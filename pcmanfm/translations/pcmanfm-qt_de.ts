@@ -727,7 +727,7 @@ geöffnet, selbst wenn dies nicht der Standard-Dateimanager ist.</translation>
     <message>
         <location filename="../main-win.ui" line="154"/>
         <source>Customized View Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Personalisierte Ansicht einstellen</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="219"/>
@@ -902,12 +902,12 @@ geöffnet, selbst wenn dies nicht der Standard-Dateimanager ist.</translation>
     <message>
         <location filename="../main-win.ui" line="946"/>
         <source>Preserve Settings Recursively from Here</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen ab hier Rekursiv beibehalten</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="951"/>
         <source>Go to Source of Inherited Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Zur Quelle der vererbten Einstellungen gehen</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="631"/>
@@ -952,7 +952,7 @@ geöffnet, selbst wenn dies nicht der Standard-Dateimanager ist.</translation>
     <message>
         <location filename="../main-win.ui" line="717"/>
         <source>Open Tab in &amp;Root Instance</source>
-        <translation>Reiter im &amp;Root-Modus öffnen</translation>
+        <translation>Tab als &amp;Root-Instanz öffnen</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="867"/>
@@ -1022,7 +1022,7 @@ geöffnet, selbst wenn dies nicht der Standard-Dateimanager ist.</translation>
     <message>
         <location filename="../main-win.ui" line="930"/>
         <source>Open Tab in &amp;Admin Mode</source>
-        <translation>Reiter als &amp;Admin öffnen</translation>
+        <translation>Tab im &amp;Admin-Modus öffnen</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="935"/>
@@ -1353,12 +1353,12 @@ geöffnet, selbst wenn dies nicht der Standard-Dateimanager ist.</translation>
     <message>
         <location filename="../application.cpp" line="168"/>
         <source>Run PCManFM-Qt as a daemon</source>
-        <translation type="unfinished"></translation>
+        <translation>PCManFM-Qt als daemon laufen lassen</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="171"/>
         <source>Quit PCManFM-Qt</source>
-        <translation type="unfinished"></translation>
+        <translation>Beende PCManFM-Qt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="174"/>
@@ -1737,7 +1737,7 @@ geöffnet, selbst wenn dies nicht der Standard-Dateimanager ist.</translation>
         <source> (%n hidden)</source>
         <translation>
             <numerusform> (%n versteckt)</numerusform>
-            <numerusform> (%n versteckt)</numerusform>
+            <numerusform> (%n versteckte)</numerusform>
         </translation>
     </message>
     <message>
