@@ -11,7 +11,7 @@
     <message>
         <location filename="../about.ui" line="25"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;PCManFM-Qt&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;PCManFM-Qt&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;PCManFM-Qt&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../about.ui" line="48"/>
@@ -22,7 +22,8 @@
         <location filename="../about.ui" line="58"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt&quot;&gt;https://github.com/lxqt/pcmanfm-qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt&quot;&gt;https://github.com/lxqt/pcmanfm-qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../about.ui" line="91"/>
@@ -186,69 +187,69 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <message>
         <location filename="../desktopentrydialog.ui" line="38"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>नाम :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="55"/>
         <source>Description:</source>
-        <translation type="unfinished"></translation>
+        <translation>विवरण :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="69"/>
         <source>Comment:</source>
-        <translation type="unfinished"></translation>
+        <translation>टिप्पणी :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="83"/>
         <source>Command:</source>
-        <translation type="unfinished"></translation>
+        <translation>आदेश :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="99"/>
         <location filename="../desktopentrydialog.ui" line="127"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="108"/>
         <source>Icon:</source>
-        <translation type="unfinished"></translation>
+        <translation>चिह्न :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="136"/>
         <location filename="../desktopentrydialog.ui" line="146"/>
         <source>Run in terminal?</source>
-        <translation type="unfinished"></translation>
+        <translation>टर्मिनल में चलाएं?</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="139"/>
         <source>Terminal:</source>
-        <translation type="unfinished"></translation>
+        <translation>टर्मिनल :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="150"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>नहीं</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="155"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>हाँ</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="163"/>
         <source>Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रकार :</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="171"/>
         <source>Application</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुप्रयोग</translation>
     </message>
     <message>
         <location filename="../desktopentrydialog.ui" line="176"/>
         <source>Link</source>
-        <translation type="unfinished"></translation>
+        <translation>लिंक</translation>
     </message>
 </context>
 <context>
@@ -256,32 +257,32 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <message>
         <location filename="../desktop-folder.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>फारम</translation>
     </message>
     <message>
         <location filename="../desktop-folder.ui" line="23"/>
         <source>Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>डेस्कटॉप</translation>
     </message>
     <message>
         <location filename="../desktop-folder.ui" line="29"/>
         <source>Desktop folder:</source>
-        <translation type="unfinished"></translation>
+        <translation>डेस्कटॉप फ़ोल्डर :</translation>
     </message>
     <message>
         <location filename="../desktop-folder.ui" line="36"/>
         <source>Image file</source>
-        <translation type="unfinished"></translation>
+        <translation>छवि फ़ाइल</translation>
     </message>
     <message>
         <location filename="../desktop-folder.ui" line="42"/>
         <source>Folder path</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोल्डर पथ</translation>
     </message>
     <message>
         <location filename="../desktop-folder.ui" line="49"/>
         <source>&amp;Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ब्राउज़ करें</translation>
     </message>
 </context>
 <context>
@@ -289,231 +290,233 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <message>
         <location filename="../desktop-preferences.ui" line="14"/>
         <source>Desktop Preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>डेस्कटॉप वरीयताएँ</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="247"/>
         <location filename="../desktop-preferences.ui" line="253"/>
         <source>Background</source>
-        <translation type="unfinished"></translation>
+        <translation>पृष्ठभूमि</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="294"/>
         <source>Wallpaper mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉलपेपर मोड :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="317"/>
         <source>Wallpaper image file:</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉलपेपर छवि फ़ाइल :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="259"/>
         <source>Select background color:</source>
-        <translation type="unfinished"></translation>
+        <translation>पृष्ठभूमि का रंग चुनें :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="326"/>
         <source>Image file</source>
-        <translation type="unfinished"></translation>
+        <translation>छवि फ़ाइल</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="332"/>
         <source>Image file path</source>
-        <translation type="unfinished"></translation>
+        <translation>छवि फ़ाइल का पथ</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="339"/>
         <source>&amp;Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ब्राउज़ करें</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="30"/>
         <source>Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>आइकन्स</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="36"/>
         <source>Icon size:</source>
-        <translation type="unfinished"></translation>
+        <translation>आइकन का आकार :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="49"/>
         <source>Label Text</source>
-        <translation type="unfinished"></translation>
+        <translation>लेबल टेक्स्ट</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="113"/>
         <source>Select shadow color:</source>
-        <translation type="unfinished"></translation>
+        <translation>छाया रंग चुनें :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="61"/>
         <source>Select font:</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ॉन्ट चुनें :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="24"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation>सामान्य</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="87"/>
         <source>Select text color:</source>
-        <translation type="unfinished"></translation>
+        <translation>टेक्स्ट का रंग चुनें :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="136"/>
         <source>Spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>रिक्ति</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="142"/>
         <source>Minimum item margins:</source>
-        <translation type="unfinished"></translation>
+        <translation>न्यूनतम आइटम मार्जिन :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="149"/>
         <source>3 px by default.</source>
-        <translation type="unfinished"></translation>
+        <translation>3 px आरंभिक मान.</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="152"/>
         <location filename="../desktop-preferences.ui" line="176"/>
         <source> px</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> px</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="165"/>
         <source>x</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">x</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="172"/>
         <source>1 px by default.
 A space is also reserved for 3 lines of text.</source>
-        <translation type="unfinished"></translation>
+        <translation>1 px आरंभिक मान.
+3 पंक्तियों के आलेख के लिए भी स्थान आरक्षित है.</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="189"/>
         <source>Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>ताला</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="212"/>
         <source>By default, desktop folders will be opened in PCManFM-Qt if they
 are left clicked, even when it is not the default file manager.</source>
-        <translation type="unfinished"></translation>
+        <translation>आरंभिक रूप में, बाएँ क्लिक से डेस्कटॉप फ़ोल्डर PCManFM-Qt में खोले जाएंगे, यदि वह
+आरंभिक फ़ाइल प्रबंधक न हो तब भी.</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="216"/>
         <source>Open desktop folders in default file manager by left clicking</source>
-        <translation type="unfinished"></translation>
+        <translation>डेस्कटॉप फ़ोल्डर को बायाँ क्लिक करके डिफ़ॉल्ट फ़ाइल प्रबंधक में खोलें</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="223"/>
         <source>Make all items stick to their positions</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी वस्तुओं को उनके स्थान पर टिकाएं</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="282"/>
         <source>Wallpaper</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉलपेपर</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="348"/>
         <source>Transform image based on EXIF data</source>
-        <translation type="unfinished"></translation>
+        <translation>EXIF डेटा के आधार पर छवि को रूपांतरित करें</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="355"/>
         <source>Individual wallpaper for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रत्येक मॉनिटर के लिए अलग-अलग वॉलपेपर</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="382"/>
         <source>Slide Show</source>
-        <translation type="unfinished"></translation>
+        <translation>स्लाइड प्रदर्शन</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="388"/>
         <source>Enable Slide Show</source>
-        <translation type="unfinished"></translation>
+        <translation>स्लाइड प्रदर्शन सक्षम करें</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="400"/>
         <source>Wallpaper image folder:</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉलपेपर छवि फ़ोल्डर :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="407"/>
         <source>Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>ब्राउज़</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="414"/>
         <source> hour(s)</source>
-        <translation type="unfinished"></translation>
+        <translation> घंटे</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="424"/>
         <source>and</source>
-        <translation type="unfinished"></translation>
+        <translation>और</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="437"/>
         <source>Intervals less than 5min will be ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>5 मिनट से कम के अंतराल पर ध्यान नहीं दिया जाएगा</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="440"/>
         <source>Interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतराल :</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="447"/>
         <source> minute(s)</source>
-        <translation type="unfinished"></translation>
+        <translation> मिनट</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="473"/>
         <source>Wallpaper folder</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉलपेपर फ़ोल्डर</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="496"/>
         <source>Randomize the slide show</source>
-        <translation type="unfinished"></translation>
+        <translation>स्लाइड प्रदर्शन को रैंडमाइज करें</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="529"/>
         <source>Visible Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>दृश्यमान शॉर्टकट</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="535"/>
         <source>Home</source>
-        <translation type="unfinished"></translation>
+        <translation>घर</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="546"/>
         <source>Trash</source>
-        <translation type="unfinished"></translation>
+        <translation>कचरा</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="557"/>
         <source>Computer</source>
-        <translation type="unfinished"></translation>
+        <translation>कम्प्यूटर</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="568"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="523"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>उन्नत</translation>
     </message>
 </context>
 <context>
@@ -521,42 +524,42 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../shortcuts.ui" line="14"/>
         <source>Hidden Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>छिपे हुए शॉर्टकट</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="21"/>
         <source>Shortcut</source>
-        <translation type="unfinished"></translation>
+        <translation>शॉर्टकट</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="26"/>
         <source>Action</source>
-        <translation type="unfinished"></translation>
+        <translation>कार्रवाई</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="31"/>
         <source>Esc</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esc</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="34"/>
         <source>Focus view, clear filter bar</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ोकस दृश्य, फ़िल्टर बार हटाएं</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="39"/>
         <source>Ctrl+Esc</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ctrl+Esc</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="42"/>
         <source>Focus side-pane</source>
-        <translation type="unfinished"></translation>
+        <translation>साइड-पेन पर फ़ोकस करें</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="47"/>
         <source>Ctrl+L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ctrl+L</translation>
     </message>
     <message>
         <location filename="../shortcuts.ui" line="50"/>
@@ -1129,7 +1132,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="867"/>
         <source>Bulk Rename</source>
-        <translation type="unfinished">अनेक नामकरण</translation>
+        <translation>अनेक नामकरण</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="870"/>
