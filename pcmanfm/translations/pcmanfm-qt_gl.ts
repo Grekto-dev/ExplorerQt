@@ -479,7 +479,8 @@ Tamén se reserva espazo para 3 liñas de texto.</translation>
         <location filename="../desktop-preferences.ui" line="303"/>
         <source>By default, desktop folders will be opened in PCManFM-Qt if they
 are left clicked, even when it is not the default file manager.</source>
-        <translation type="unfinished"></translation>
+        <translation>Por defecto, os cartafoles do escritorio abriranse en PCManFM-Qt se son
+ preme co botón esquerdo, aínda que non sexa o xestor de ficheiros predeterminado</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="307"/>
@@ -489,7 +490,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../desktop-preferences.ui" line="314"/>
         <source>Make all items stick to their positions</source>
-        <translation type="unfinished"></translation>
+        <translation>Fai que todos os elementos se adhiran ás súas posicións</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="373"/>
