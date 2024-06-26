@@ -508,7 +508,7 @@ sinistro anche se non è il gestore file predefinito.</translation>
     <message>
         <location filename="../desktop-preferences.ui" line="446"/>
         <source>Individual wallpaper for each monitor</source>
-        <translation>Immagini di sfondo diversi per ciascun monitor</translation>
+        <translation>Immagine di sfondo individuale per ciascun monitor</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="473"/>
