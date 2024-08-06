@@ -452,7 +452,7 @@ Eksempler: LydVideo, Lyd, Video, Utvikling, Utdanning, Spill, Grafikk, Nettverk,
         <location filename="../desktop-preferences.ui" line="275"/>
         <location filename="../desktop-preferences.ui" line="287"/>
         <source> px</source>
-        <translation> pk</translation>
+        <translation> px</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="168"/>
@@ -986,7 +986,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="534"/>
         <source>&amp;By File Name</source>
-        <translation>&amp;Etter filnavn</translation>
+        <translation>Etter fil&amp;navn</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="542"/>
@@ -1172,7 +1172,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
         <location filename="../main-win.ui" line="952"/>
         <location filename="../main-win.ui" line="955"/>
         <source>Create Launcher</source>
-        <translation>Skap oppstarter</translation>
+        <translation>Lag oppstarter</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1424,7 +1424,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="185"/>
         <source>&amp;Edit</source>
-        <translation>R&amp;ediger</translation>
+        <translation>&amp;Rediger</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="204"/>
@@ -1439,7 +1439,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="253"/>
         <source>Main Toolbar</source>
-        <translation>Hovedverktøyfelt</translation>
+        <translation>Hovedverktøylinje</translation>
     </message>
 </context>
 <context>
@@ -2217,7 +2217,7 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <location filename="../preferences.ui" line="469"/>
         <location filename="../preferences.ui" line="493"/>
         <source> px</source>
-        <translation> pk</translation>
+        <translation> px</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="482"/>
