@@ -143,42 +143,42 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <message>
         <location filename="../bulk-rename.ui" line="85"/>
         <source>Replacement</source>
-        <translation type="unfinished"></translation>
+        <translation>Udskiftning</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="97"/>
         <source>Find in names:</source>
-        <translation type="unfinished"></translation>
+        <translation>Find i navne:</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="107"/>
         <source>Replace with:</source>
-        <translation type="unfinished"></translation>
+        <translation>Erstat med:</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="117"/>
         <source>Case-sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Versalfølsom</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="124"/>
         <source>Regular expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Regulært udtryk</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="134"/>
         <source>Change Case</source>
-        <translation type="unfinished"></translation>
+        <translation>Skift mellem store og små bogstaver</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="146"/>
         <source>To upper case</source>
-        <translation type="unfinished"></translation>
+        <translation>Til store bogstaver</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="156"/>
         <source>To lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>Til små bogstaver</translation>
     </message>
     <message>
         <location filename="../bulk-rename.ui" line="27"/>
@@ -598,7 +598,7 @@ venstreklikkes på dem, selv hvis den ikke er defineret som standardfilhåndteri
     <message>
         <location filename="../desktop-preferences.ui" line="669"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished">Vis ikke værktøjstips for fil</translation>
+        <translation>Vis ikke værktøjstips for filer</translation>
     </message>
     <message>
         <location filename="../desktop-preferences.ui" line="498"/>
@@ -953,7 +953,7 @@ venstreklikkes på dem, selv hvis den ikke er defineret som standardfilhåndteri
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Skift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -963,7 +963,7 @@ venstreklikkes på dem, selv hvis den ikke er defineret som standardfilhåndteri
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Skift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -973,7 +973,7 @@ venstreklikkes på dem, selv hvis den ikke er defineret som standardfilhåndteri
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Skift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -983,7 +983,7 @@ venstreklikkes på dem, selv hvis den ikke er defineret som standardfilhåndteri
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Skift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -2028,12 +2028,12 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
     <message>
         <location filename="../view.cpp" line="160"/>
         <source>Show in New T&amp;ab</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis i Nyt F&amp;aneblad</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis i Nyt Vin&amp;due</translation>
     </message>
 </context>
 <context>
@@ -2376,41 +2376,46 @@ En værdi på -1 betyder, at der ikke er nogen grænse for filstørrelsen (stand
     <message>
         <location filename="../preferences.ui" line="833"/>
         <source>Terminal emulator</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terminal emulator</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="842"/>
         <source>Command:</source>
-        <translation type="unfinished">Kommando:</translation>
+        <translation>Kommando:</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="849"/>
         <source>Example: qterminal
 It is the name of the executable file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksempel: qterminal
+Det er navnet på den eksekverbare fil.</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="860"/>
         <source>Execution option:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilvalg for Udførelse:</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="867"/>
         <source>Example: -e
 It can be left empty if the terminal is already supported
 or does not have such an option; required otherwise.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eksempel: -e
+Det kan stå tomt, hvis terminalen allerede understøttes
+eller ikke har en sådan mulighed; ellers kræves det.</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="879"/>
         <source>Custom option(s):</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugerdefinerede Indstilling(er)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="886"/>
         <source>This is optional, depends on the terminal,
 and can be any group of custom options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dette er valgfrit, afhænger af terminalen 
+og kan være en hvilken som helst gruppe 
+af brugerdefinerede indstillinger.</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="964"/>
@@ -2521,7 +2526,8 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="910"/>
         <source>Example:
 lxsudo dbus-run-session -- %s</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksempel:
+lxsudo dbus-run-session -- %s</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="918"/>
@@ -2614,12 +2620,12 @@ lxsudo dbus-run-session -- %s</source>
     <message>
         <location filename="../bulkrename.cpp" line="234"/>
         <source>Nothing to find.</source>
-        <translation type="unfinished"></translation>
+        <translation>Intet at finde.</translation>
     </message>
     <message>
         <location filename="../bulkrename.cpp" line="243"/>
         <source>Invalid regular expression.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ugyldigt regulært udtryk.</translation>
     </message>
     <message>
         <location filename="../tabpage.cpp" line="1151"/>
