@@ -357,7 +357,7 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
 
 Potrebno je samo kad želiš koristiti stvorenu datoteku u glavnom izborniku. Inače, polje možeš ostaviti praznim.
 
-Primjeri: AudioVideo, Audio, Video, Razvoj, Obrazovanje, Igra, Grafike, Mreža, Ured, Postavke, Sustav, Uslužni program, Qt.</translation>
+Primjeri: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Network, Office, Settings, System, Utility, Qt.</translation>
     </message>
 </context>
 <context>
