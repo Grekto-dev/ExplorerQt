@@ -133,7 +133,7 @@ def check(svg_dir, mapping):
     want = wanted(mapping)
     for name in sorted(want):
         meta = manifest['files'].get(name)
-        path = safe_child(svg_dir, name)
+        path = Path(svg_dir) / name   # read-only; the name was validated against NAME_RE by wanted()
         if meta is None:
             problems.append(f'{name}: not in the manifest')
         elif meta['origin'] != f'fluentui-system-icons@{sha}':
