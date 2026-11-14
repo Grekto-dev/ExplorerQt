@@ -13,7 +13,7 @@ Icons / Segoe UI Variable, ícones de `imageres.dll`/shell do Windows ou qualque
 
 | Parte | Origem / licença | Onde |
 |---|---|---|
-| 65 glifos SVG (24 px; 16/20/28 px só quando o Fluent não tem 24) | Fluent UI System Icons, MIT, sem alteração | `icons/fluent/svg/` |
+| 66 glifos SVG (24 px; 16/20/28 px só quando o Fluent não tem 24) | Fluent UI System Icons, MIT, sem alteração | `icons/fluent/svg/` |
 | Texto da licença MIT (copyright Microsoft) | cópia do `LICENSE` do commit | `icons/fluent/LICENSE`, instalado como `LICENSE.Fluent-MIT` |
 | Aviso, commit, lista de arquivos | nosso | `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `packaging/debian-copyright`, README |
 | sha256 + origem (`fluentui-system-icons@<sha>`) de cada arquivo | nosso | `icons/fluent/manifest.json` |
