@@ -41,6 +41,7 @@
 
 #include "tabpage.h"
 #include "launcher.h"
+#include "explorerchrome.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/bookmarkaction.h>
 #include <libfm-qt6/fileoperation.h>
@@ -752,6 +753,7 @@ void MainWindow::createPathBar(bool usePathButtons) {
             bar->setObjectName(QStringLiteral("explorerAddress"));
             bar->setAttribute(Qt::WA_StyledBackground);
             bar->setAccessibleName(tr("Barra de endereços"));
+            explorerPolishAddress(bar);   // top front: computer glyph as first segment
             bar->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
             bar->setMinimumWidth(160);
             bar->setFixedHeight(32);

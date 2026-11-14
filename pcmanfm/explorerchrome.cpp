@@ -30,6 +30,15 @@
 #include <QStyleHints>
 #include <QGuiApplication>
 #include <libfm-qt6/pathbar.h>
+#include <libfm-qt6/filemenu.h>
+#include <QMenu>
+#include <QWidgetAction>
+#include <QScreen>
+#include <QCursor>
+#include <QTimer>
+#include <QScrollArea>
+#include <climits>
+#include <QPointer>
 
 namespace PCManFM {
 namespace {
@@ -99,6 +108,30 @@ public:
 private:
     QString name_;
 };
+// Command-bar glyph tinted with the accent while enabled (A11: cut/copy/rename/share/new are blue in Windows; the
+// Fluent set has no two-tone glyphs, so the whole glyph is tinted - an approximation, not the two-tone original).
+class AccentIcon : public QIconEngine {
+public:
+    explicit AccentIcon(QString name) : name_(std::move(name)) {}
+    QIconEngine* clone() const override { return new AccentIcon(name_); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
+        QPixmap px = ExplorerIcons::icon(name_).pixmap(size, mode, state);
+        if(mode == QIcon::Disabled || px.isNull()) return px;
+        QPainter q(&px); q.setCompositionMode(QPainter::CompositionMode_SourceIn);
+        q.fillRect(px.rect(), QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).iconAccent)));
+        return px;
+    }
+    void paint(QPainter* p, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const QPixmap px = pixmap(rect.size() * (p->device() ? p->device()->devicePixelRatio() : 1.0), mode, state);
+        p->drawPixmap(rect, px);
+    }
+private:
+    QString name_;
+};
+QIcon accentIcon(const char* name) {
+    const QString id = QString::fromLatin1(name);
+    return ExplorerIcons::icon(id).isNull() ? QIcon(new LineIcon(id)) : QIcon(new AccentIcon(id));
+}
 QIcon icon(const char* name) {
     const QString id = QString::fromLatin1(name);
     const QIcon svg = ExplorerIcons::icon(id);
@@ -234,6 +267,82 @@ bool explorerInstallFonts() {
     return true;
 }
 
+void explorerStyleFileMenu(Fm::FileMenu* menu) { explorerStyleFileMenu(menu, QPoint(INT_MIN, INT_MIN)); }
+
+void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
+    if(!menu || menu->findChild<QWidget*>(QStringLiteral("explorerMenuActionBar"))) return;
+    ExplorerAnimation::styleMenu(menu);
+    menu->setMinimumWidth(ExplorerTokens::kMenuWidth);
+    const auto& c = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
+    auto* bar = new QWidget(menu); bar->setObjectName(QStringLiteral("explorerMenuActionBar"));
+    auto* row = new QHBoxLayout(bar); row->setContentsMargins(0,0,0,0); row->setSpacing(0);
+    bar->setStyleSheet(QStringLiteral("QToolButton { border:0; border-radius:4px; background:transparent; padding:6px 4px 4px 4px; color:%1; }"
+                                      "QToolButton:hover { background:%2; } QToolButton:pressed { background:%2; } QToolButton:disabled { color:%3; }")
+                           .arg(QLatin1String(c.text), QLatin1String(c.menuHover), QLatin1String(c.textDisabled)));
+    struct Entry { QAction* action; const char* id; const char* glyph; QString label; };
+    const Entry entries[] = {{menu->cutAction(), "menuCut", "cut", QObject::tr("Recortar")}, {menu->copyAction(), "menuCopy", "copy", QObject::tr("Copiar")},
+                             {menu->renameAction(), "menuRename", "rename", QObject::tr("Renomear")}, {menu->deleteAction(), "menuDelete", "delete", QObject::tr("Excluir")}};
+    int count = 0;
+    for(const auto& e : entries) {
+        if(!e.action) continue;   // e.g. the trash has no cut/rename
+        auto* b = new QToolButton(bar); b->setObjectName(QString::fromLatin1(e.id)); b->setText(e.label); b->setAccessibleName(e.label);
+        const bool accent = e.glyph[0] == 'c' || e.glyph[0] == 'r';
+        b->setIcon(accent ? accentIcon(e.glyph) : icon(e.glyph)); b->setIconSize(QSize(20,20)); b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); b->setFixedHeight(52); b->setToolTip(e.action->text().remove(QLatin1Char('&')));
+        QAction* act = e.action;   // THE libfm action: the button only forwards to it (no duplicate behaviour)
+        const auto sync = [b, act] { b->setEnabled(act->isEnabled()); };
+        sync(); QObject::connect(act, &QAction::changed, b, sync);
+        QObject::connect(b, &QToolButton::clicked, act, [act, menu] { menu->close(); act->trigger(); });
+        row->addWidget(b); ++count;
+        // Leave the list by removeAction, NOT setVisible(false): a hidden QAction is also disabled by Qt (trigger() would do nothing).
+        menu->removeAction(act);
+    }
+    if(!count) { delete bar; return; }
+    auto* barAction = new QWidgetAction(menu); barAction->setDefaultWidget(bar);
+    auto* sep = new QAction(menu); sep->setSeparator(true);
+    // The popup direction is only known when the menu opens: below the pointer if it fits, otherwise above it.
+    const QPoint override = popupPos;
+    QObject::connect(menu, &QMenu::aboutToShow, menu, [menu, barAction, sep, override] {
+        const QList<QAction*> others = [&] { QList<QAction*> l; for(auto* a : menu->actions()) if(a != barAction && a != sep) l << a; return l; }();
+        menu->removeAction(barAction); menu->removeAction(sep);
+        menu->addAction(sep); menu->addAction(barAction);   // measure with the bar below
+        const QPoint pos = override.x() == INT_MIN ? QCursor::pos() : override;
+        const QScreen* screen = QGuiApplication::screenAt(pos); if(!screen) screen = QGuiApplication::primaryScreen();
+        const bool down = pos.y() + menu->sizeHint().height() <= screen->availableGeometry().bottom();
+        menu->removeAction(barAction); menu->removeAction(sep);
+        if(down && !others.isEmpty()) { menu->insertAction(others.first(), sep); menu->insertAction(sep, barAction); }
+        else if(down) { menu->addAction(barAction); }
+        else { menu->addAction(sep); menu->addAction(barAction); }
+    });
+}
+
+void explorerPolishAddress(QWidget* pathBar) {
+    if(!pathBar) return;
+    struct Watcher : QObject {
+        QPointer<QWidget> buttons; bool pending = false;
+        explicit Watcher(QWidget* host, QWidget* b) : QObject(host), buttons(b) {}
+        void polish() {
+            pending = false; if(!buttons) return;
+            QToolButton* first = nullptr;
+            if(buttons->layout() && buttons->layout()->count() > 0) first = qobject_cast<QToolButton*>(buttons->layout()->itemAt(0)->widget());   // root segment = layout slot 0
+            if(first && !first->property("explorerComputer").toBool() && !first->icon().isNull()) {   // only the root segment carries an icon
+                first->setProperty("explorerComputer", true); first->setToolTip(first->text());
+                first->setIcon(icon("computer")); first->setIconSize(QSize(16,16)); first->setText(QString());
+                first->setToolButtonStyle(Qt::ToolButtonIconOnly);
+            }
+        }
+        bool eventFilter(QObject* o, QEvent* e) override {
+            if(o == buttons && e->type() == QEvent::ChildAdded && !pending) { pending = true; QTimer::singleShot(0, this, [this] { polish(); }); }
+            return false;
+        }
+    };
+    if(pathBar->findChild<QObject*>(QStringLiteral("explorerAddressWatcher"))) return;
+    auto* area = pathBar->findChild<QScrollArea*>(); QWidget* buttons = area ? area->widget() : nullptr;   // Fm::PathBar keeps its segments here
+    if(!buttons) return;
+    auto* watcher = new Watcher(pathBar, buttons); watcher->setObjectName(QStringLiteral("explorerAddressWatcher"));
+    buttons->installEventFilter(watcher); watcher->polish();
+}
+
 namespace {
 QString applyTokens(QString css, const ExplorerTokens::Chrome& c, bool dark) {
     const QPair<const char*, const char*> map[] = {
@@ -244,7 +353,8 @@ QString applyTokens(QString css, const ExplorerTokens::Chrome& c, bool dark) {
         {"navHover", c.navHover}, {"navPressed", c.navPressed}, {"cmdHover", c.cmdHover}, {"cmdPressed", c.cmdPressed},
         {"capHover", c.capHover}, {"closeHover", c.closeHover}, {"closePressed", c.closePressed}, {"textSecondary", c.textSecondary},
         {"textDisabled", c.textDisabled}, {"text", c.text}, {"menuBg", c.menuBg}, {"menuBorder", c.menuBorder},
-        {"menuHover", c.menuHover}, {"segHover", c.segHover}, {"windowBorder", c.windowBorder}};
+        {"menuHover", c.menuHover}, {"segHover", c.segHover}, {"windowBorder", c.windowBorder},
+        {"menuSep", c.menuSep}, {"tipBg", c.tipBg}, {"tipBorder", c.tipBorder}};
     for(const auto& [key, value] : map) css.replace(QLatin1Char('@') + QLatin1String(key) + QLatin1Char('@'), QLatin1String(value));
     css.replace(QStringLiteral("@chevronRight@"), ExplorerIcons::resourcePath(QStringLiteral("chevron-right"), dark));
     css.replace(QStringLiteral("@chevronDown@"), ExplorerIcons::resourcePath(QStringLiteral("chevron-down"), dark));
@@ -276,7 +386,7 @@ QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator { image:none;
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
 QToolBar#explorerNavigation::separator { background:transparent; width:0; margin:0; }
 QTabBar#explorerTabs { background:transparent; }
-QTabBar::tab { background:transparent; border:0; border-top-left-radius:8px; border-top-right-radius:8px; padding:0 8px 0 12px; height:31px; margin:0; min-width:176px; max-width:239px; color:@text@; }
+QTabBar::tab { background:transparent; border:0; border-top-left-radius:8px; border-top-right-radius:8px; padding:0 8px 0 12px; height:31px; margin:0; min-width:176px; max-width:238px; color:@text@; }
 QTabBar::tab:selected { background:@tabActive@; }
 QTabBar::tab:!selected:hover { background:@tabHover@; }
 QTabBar::close-button { image:url(@tabClose@); width:16px; height:16px; border-radius:4px; subcontrol-position:right; }
@@ -290,12 +400,12 @@ QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@field
 QLineEdit#explorerSearch { background:@field@; border:1px solid @field@; border-radius:4px; padding:0 6px 0 10px; color:@text@; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch:hover { background:@fieldHover@; border-color:@fieldHover@; }
 QLineEdit#explorerSearch:focus { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; }
-QToolTip { background:@menuBg@; color:@text@; border:1px solid @menuBorder@; padding:6px; }
+QToolTip { background:@tipBg@; color:@text@; border:1px solid @tipBorder@; border-radius:4px; padding:4px 8px; }
 QMenu { background:@menuBg@; color:@text@; border:1px solid @menuBorder@; border-radius:8px; padding:4px; }
-QMenu::item { min-height:24px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }
+QMenu::item { min-height:22px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }
 QMenu::item:selected { background:@menuHover@; }
 QMenu::item:disabled { color:@textDisabled@; }
-QMenu::separator { height:1px; background:@menuBorder@; margin:4px 8px; }
+QMenu::separator { height:1px; background:@menuSep@; margin:4px 8px; }
 )CSS"), c, dark);
     // Not chrome, but no front owns them: application-wide defaults for dialogs/popups. File list rules live in
     // explorerContentStyleSheet() (widget-level sheet on the file view), navigation pane + status bar + splitter in
@@ -402,12 +512,14 @@ void MainWindow::setupExplorerChrome() {
     explorerCommands_ = new QToolBar(this); explorerCommands_->setObjectName(QStringLiteral("explorerCommands"));
     explorerCommands_->setMovable(false); explorerCommands_->setFloatable(false); explorerCommands_->setFixedHeight(ExplorerTokens::kCommandBarHeight + 1); explorerCommands_->setIconSize(QSize(20,20));
     auto command = [this](QAction* action,const char* name,const char* glyph,const QString& label) {
-        action->setIcon(icon(glyph)); action->setToolTip(label); explorerCommands_->addAction(action);
+        const QString g = QString::fromLatin1(glyph);
+        action->setIcon(g == QLatin1String("cut") || g == QLatin1String("copy") || g == QLatin1String("rename") || g == QLatin1String("share") ? accentIcon(glyph) : icon(glyph));
+        action->setToolTip(label); explorerCommands_->addAction(action);
         auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(action)); b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b); b->setFixedSize(48,ExplorerTokens::kCommandBarHeight-10);   // 48 px pitch, 34x36 hover plate
     };
     auto menuButton = [this](QMenu* menu,const char* name,const char* glyph,const QString& label) {
         ExplorerAnimation::styleMenu(menu);
-        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(icon(glyph)); b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
+        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(QString::fromLatin1(glyph) == QLatin1String("new") ? accentIcon(glyph) : icon(glyph)); b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
         b->setMenu(menu); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); explorerCommands_->addWidget(b); return b;
     };
@@ -424,9 +536,9 @@ void MainWindow::setupExplorerChrome() {
     menuButton(ui.menu_View_2,"explorerView","view",tr("Visualizar")); explorerCommands_->addSeparator();
     auto* more = menuButton(ui.actionMenu->menu(),"explorerMore","more",tr("Mais")); more->setToolButtonStyle(Qt::ToolButtonIconOnly); more->setFixedWidth(40);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
-    command(ui.actionFolderProperties,"explorerProperties","properties",tr("Propriedades da pasta"));
+    // No separate "Propriedades" button (A11 has none): the QActions stay in the context menus and on Alt+Enter.
     // "Detalhes" toggles the details pane in Windows; this app has no details pane, so the button is present but disabled.
-    explorerDetails_ = new QAction(icon("panel-details"),tr("Detalhes"),this); explorerDetails_->setEnabled(false);
+    explorerDetails_ = new QAction(accentIcon("panel-details"),tr("Detalhes"),this); explorerDetails_->setEnabled(false);
     explorerDetails_->setToolTip(tr("Painel de detalhes (indisponível nesta versão)"));
     explorerCommands_->addAction(explorerDetails_);
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerDetails_))) {
