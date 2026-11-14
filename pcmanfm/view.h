@@ -24,6 +24,7 @@
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/core/filepath.h>
 #include <QUrl>
+#include <QPointer>
 
 class QLabel;
 
@@ -72,7 +73,8 @@ private Q_SLOTS:
     void updateEmptyLabel();
 
 private:
-    QLabel* emptyLabel_ = nullptr;
+    QPointer<QLabel> emptyLabel_;   // owned by the child view's viewport, which libfm-qt recreates on mode changes
+    bool emptyTimerStarted_ = false;
     bool explorerDark_ = false;
     QList<QUrl> leftDragUrls_;
     void applyRubberBandStyle();

@@ -100,13 +100,16 @@ void View::applyRubberBandStyle() {
         emptyLabel_->setObjectName(QStringLiteral("explorerEmptyLabel"));
         emptyLabel_->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
         emptyLabel_->hide();
+    }
+    else if(emptyLabel_->parentWidget() != child->viewport()) {
+        emptyLabel_->setParent(child->viewport());
+    }
+    if(!emptyTimerStarted_) {
+        emptyTimerStarted_ = true;
         auto* timer = new QTimer(this);
         timer->setInterval(200);
         connect(timer, &QTimer::timeout, this, &View::updateEmptyLabel);
         timer->start();
-    }
-    else {
-        emptyLabel_->setParent(child->viewport());
     }
 }
 
