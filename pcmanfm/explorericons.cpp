@@ -24,7 +24,7 @@ constexpr qreal kDisabledOpacity = 0.36;   // icons/fluent/palette.json "disable
 constexpr int kFluentInk = 0x21;           // fill of every Fluent source glyph (#212121)
 constexpr int kDarkInk = 0xeb;             // palette "action" colour of the dark scheme
 
-// name -> freedesktop context directory, generated next to the themes (scripts/build_fluent_theme.py).
+// name -> "<context>/<canonical name>" (aliases share the canonical file), generated next to the themes (scripts/build_fluent_theme.py).
 const QHash<QString, QString>& registry() {
     static const QHash<QString, QString> entries = [] {
         QHash<QString, QString> map;
@@ -97,7 +97,7 @@ QString ExplorerIcons::themeName(bool dark) {
 QString ExplorerIcons::resourcePath(const QString& name, bool dark) {
     const auto it = registry().constFind(name);
     if(it == registry().cend()) return {};
-    return QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + it.value() + QLatin1Char('/') + name + QStringLiteral(".svg");
+    return QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + it.value() + QStringLiteral(".svg");
 }
 
 QString ExplorerIcons::resourcePath(const QString& name) {

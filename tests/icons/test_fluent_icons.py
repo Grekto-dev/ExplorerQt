@@ -200,10 +200,12 @@ class GeneratedTheme(unittest.TestCase):
 
     def test_names_json_lists_every_name_and_alias_with_its_directory(self):
         names = json.loads((self.out / 'names.json').read_text(encoding='utf-8'))
-        expected = {n: e['context'] for e in MAPPING['icons'] for n in [e['name']] + e['aliases']}
+        expected = {n: f"{e['context']}/{e['name']}" for e in MAPPING['icons'] for n in [e['name']] + e['aliases']}
         self.assertEqual(names, expected)
-        for n, ctx in names.items():
+        for n, target in names.items():
+            ctx = target.split('/')[0]
             self.assertTrue((self.out / 'win11-fluent' / 'scalable' / ctx / f'{n}.svg').is_file(), n)
+            self.assertTrue((self.out / 'win11-fluent' / 'scalable' / f'{target}.svg').is_file(), n)
 
     def test_folder_and_inode_directory_are_the_same_artwork(self):
         for theme in ('win11-fluent', 'win11-fluent-dark'):

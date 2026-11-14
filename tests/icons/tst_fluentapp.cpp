@@ -61,11 +61,33 @@ class FluentAppTest : public QObject {
             QVERIFY(window.grab().save(QStringLiteral("%1/mk-ref-%2.png").arg(qEnvironmentVariable("FLUENT_APP_SHOT_DIR"), dark ? QStringLiteral("dark") : QStringLiteral("light"))));
         QVERIFY2(hits >= 40, qPrintable(QStringLiteral("folder colour %1 found in %2 px (dark=%3)").arg(folder.name()).arg(hits).arg(dark)));
     }
-private slots:
+private Q_SLOTS:
     void applicationInitSelectsTheFluentTheme() {
         QCOMPARE(QIcon::themeName().startsWith(QStringLiteral("win11-fluent")), true);
         QCOMPARE(QIcon::fallbackThemeName().startsWith(QStringLiteral("win11-fluent")), true);
         QVERIFY(QIcon::hasThemeIcon(QStringLiteral("inode-directory")));
+    }
+    // Evidence only: FLUENT_APP_LIST_DIR=/tmp/mk-ref FLUENT_APP_SHOT_DIR=<dir> saves the real window listing that folder.
+    void savesWindowScreenshotsOfTheRequestedFolder() {
+        const QString dir = qEnvironmentVariable("FLUENT_APP_LIST_DIR"), out = qEnvironmentVariable("FLUENT_APP_SHOT_DIR");
+        if(dir.isEmpty() || out.isEmpty()) QSKIP("evidence run only");
+        for(bool dark : {false, true}) {
+            const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+            QPalette p;
+            p.setColor(QPalette::Window, dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
+            p.setColor(QPalette::WindowText, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+            p.setColor(QPalette::Base, dark ? QColor(0x2b, 0x2b, 0x2b) : Qt::white);
+            p.setColor(QPalette::Text, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+            QApplication::setPalette(p);
+            PCManFM::ExplorerIcons::installTheme();
+            PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(dir.toUtf8().constData()));
+            window.resize(1104, 642);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            QTRY_VERIFY(window.currentPage()->folderView()->model()->rowCount() > 0);
+            QTest::qWait(500);
+            QVERIFY(window.grab().save(QStringLiteral("%1/window-%2-%3.png").arg(out, QFileInfo(dir).fileName(), dark ? QStringLiteral("dark") : QStringLiteral("light"))));
+        }
     }
     void listingMkRefShowsTheFolderColourLight() { listingShowsTheFluentFolder(false); }
     void listingMkRefShowsTheFolderColourDark() { listingShowsTheFluentFolder(true); }

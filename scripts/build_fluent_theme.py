@@ -4,7 +4,7 @@
 
 Input : icons/fluent/{mapping.json,palette.json,manifest.json,svg/*.svg}  (Fluent UI System Icons, MIT)
 Output: <out>/<theme>/index.theme and <out>/<theme>/scalable/{actions,places,mimetypes}/<name>.svg,
-        plus <out>/names.json (name -> context)
+        plus <out>/names.json (name -> <context>/<canonical name>)
 
 The Fluent glyphs are monochrome (#212121); the only change made is swapping that fill for the palette colour of
 the glyph's category (or per-name override). Output is byte-for-byte deterministic. The script verifies every
@@ -81,7 +81,7 @@ def build(out, check_sources=True):
     names = {}
     for entry in mapping['icons']:
         for n in [entry['name']] + entry['aliases']:
-            names[n] = entry['context']
+            names[n] = f"{entry['context']}/{entry['name']}"   # aliases share the canonical artwork
     for scheme, theme in THEMES.items():
         root = out / theme
         if root.exists():
@@ -95,7 +95,7 @@ def build(out, check_sources=True):
             for n in [entry['name']] + entry['aliases']:
                 (root / 'scalable' / entry['context'] / f'{n}.svg').write_bytes(svg.encode('utf-8'))
         (root / 'index.theme').write_bytes(index_theme(scheme, theme).encode('utf-8'))
-    # name -> context directory, read by pcmanfm/explorericons.cpp (embedded as :/icons/names.json)
+    # name -> "<context>/<canonical name>", read by pcmanfm/explorericons.cpp (embedded as :/icons/names.json)
     (out / 'names.json').write_bytes((json.dumps(dict(sorted(names.items())), indent=1) + '\n').encode('utf-8'))
     return out
 

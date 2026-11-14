@@ -187,7 +187,8 @@ void ExplorerIconsTest::disabledStateIsTheNormalGlyphAtOpacity036() {
                     if(qAlpha(pn) < 200) continue;
                     ++compared;
                     QVERIFY2(qAbs(qAlpha(pd) - qRound(qAlpha(pn) * 0.36)) <= 2, qPrintable(name));
-                    QVERIFY2(qAbs(qRed(pd) - qRed(pn)) <= 2 && qAbs(qGreen(pd) - qGreen(pn)) <= 2 && qAbs(qBlue(pd) - qBlue(pn)) <= 2, qPrintable(name));
+                    // unpremultiplied RGB of a 36 %-alpha pixel carries rounding noise of a few levels
+                    QVERIFY2(qAbs(qRed(pd) - qRed(pn)) <= 6 && qAbs(qGreen(pd) - qGreen(pn)) <= 6 && qAbs(qBlue(pd) - qBlue(pn)) <= 6, qPrintable(name));
                 }
             QVERIFY2(compared > 20, qPrintable(name));
             // a glyph without a Disabled file must not look the same as Normal in dark either
