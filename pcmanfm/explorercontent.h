@@ -67,6 +67,8 @@ public:
                            const QWidget* widget = nullptr) const override;
     // Details view: icon box at +4 px and text origin at +24 px from the row start (B00: 343 -> 347/368).
     QRect subElementRect(SubElement element, const QStyleOption* option, const QWidget* widget = nullptr) const override;
+private:
+    mutable bool drawingOwnHeaderArrow_ = false;
 };
 
 // Explorer's thin scroll thumb widens (2 -> 6 px) while the pointer is over the scroll bar (B15). QSS cannot see the

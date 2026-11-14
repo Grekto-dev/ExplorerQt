@@ -542,6 +542,13 @@ private Q_SLOTS:
             for(int y = 0; y < 9; ++y)
                 if(img.pixelColor(x, y).lightness() < 180) { minX = qMin(minX, x); maxX = qMax(maxX, x); minY = qMin(minY, y); maxY = qMax(maxY, y); }
         QVERIFY2(maxX > 0, "no arrow pixels in the top band");
+        // exactly ONE chevron in the whole header (Windows A08): no ink in the top band outside the Name column's centre
+        int stray = 0;
+        for(int x = 0; x < img.width(); ++x) {
+            if(x >= cx - 30 && x < cx + 30) continue;
+            for(int y = 0; y < 6; ++y) if(img.pixelColor(x, y).lightness() < 200) { ++stray; qWarning() << "stray ink at" << x << y << hex(img.pixelColor(x, y)); break; }
+        }
+        QCOMPARE(stray, 0);
         QVERIFY(qAbs((minX + maxX) / 2 - cx) <= 4);
         QVERIFY(minY <= 1 && maxY <= 8);
     }

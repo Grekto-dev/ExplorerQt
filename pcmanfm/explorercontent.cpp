@@ -254,6 +254,9 @@ void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleO
     if(element == PE_IndicatorHeaderArrow && qobject_cast<const QHeaderView*>(widget)) {
         const auto* ho = qstyleoption_cast<const QStyleOptionHeader*>(option);
         if(!ho) return;
+        // QStyleSheetStyle also paints the sort arrow itself (right-aligned in the section) through this primitive;
+        // only the chevron requested from our own CE_HeaderSection (centred, Windows A08) is drawn.
+        if(!drawingOwnHeaderArrow_) return;
         const QColor c = explorerContentTokens(ExplorerAnimation::darkMode()).headerArrow;
         // 8 px wide, 5 px tall chevron touching the top edge (A08: apex y=136, feet y=140)
         const qreal cx = option->rect.center().x() + 0.5;
@@ -306,7 +309,9 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
             if(ho->sortIndicator != QStyleOptionHeader::None) {
                 QStyleOptionHeader arrow = *ho;
                 arrow.rect = QRect(r.center().x() - 5, r.top(), 10, 6);
+                drawingOwnHeaderArrow_ = true;
                 drawPrimitive(PE_IndicatorHeaderArrow, &arrow, painter, widget);
+                drawingOwnHeaderArrow_ = false;
             }
             return;
         }
