@@ -37,17 +37,19 @@ struct Chrome {
     const char* menuBg;          // QMenu (UNMEASURED until partB: #f9f9f9 seen in A11-hover-mais)
     const char* menuBorder;      // UNMEASURED
     const char* menuHover;       // UNMEASURED
+    const char* segHover;        // address segment hover (#f2f3f4)
+    const char* windowBorder;    // 1px window border (#7f93a1 sample)
 };
 
 inline constexpr Chrome kLight{
     "#f0f5f9", "#ccdeeb", "#c2d0df", "#f0f5f9", "#dfe9f1", "#f0f5fa", "#bfcbda", "#fbfcfd", "#f5f7f9", "#ffffff",
     "#ecedee", "#0067c0", "#ffffff", "#c0cbda", "#c0cbda", "#e7edf0", "#dfe6ea", "#f6f6f6", "#f9f9f9", "#c4d5e4",
-    "#c42b1c", "#c43e30", "#1b1b1b", "#6d6d6d", "#a0a0a0", "#f9f9f9", "#d7d7d7", "#f0f0f0"};
+    "#c42b1c", "#c43e30", "#1b1b1b", "#6d6d6d", "#a0a0a0", "#f9f9f9", "#d7d7d7", "#f0f0f0", "#f2f3f4", "#7f93a1"};
 
 inline constexpr Chrome kDark{
     "#202020", "#1c1c1c", "#2b2b2b", "#2b2b2b", "#262626", "#2b2b2b", "#383838", "#333333", "#383838", "#1f1f1f",
     "#4a4a4a", "#60cdff", "#272727", "#383838", "#3d3d3d", "#363636", "#404040", "#323232", "#3a3a3a", "#3b3b3b",
-    "#c42b1c", "#c43e30", "#f0f0f0", "#a6a6a6", "#7d7d7d", "#2b2b2b", "#454545", "#3a3a3a"};
+    "#c42b1c", "#c43e30", "#f0f0f0", "#a6a6a6", "#7d7d7d", "#2b2b2b", "#454545", "#3a3a3a", "#3a3a3a", "#3a3a3a"};
 
 inline constexpr const Chrome& chrome(bool dark) { return dark ? kDark : kLight; }
 

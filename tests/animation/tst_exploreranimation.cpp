@@ -27,8 +27,8 @@ void ExplorerAnimationTest::buttonStatesAreDistinctAndCancelOnLeave() {
     QVERIFY(css.contains(QStringLiteral(":hover")));
     QVERIFY(css.contains(QStringLiteral(":pressed")));
     QVERIFY(css.contains(QStringLiteral(":focus")));
-    QVERIFY(css.contains(QStringLiteral("#f3f3f3")));
-    QVERIFY(css.contains(QStringLiteral("#e5e5e5")));
+    QVERIFY(css.contains(QStringLiteral("#f6f6f6")));   // A11 hover plate
+    QVERIFY(css.contains(QStringLiteral("#f9f9f9")));   // A11 pressed plate
     button.setCheckable(true);
     button.setChecked(true);
     QVERIFY(button.isChecked()); // QAction/toggle semantics remain native.

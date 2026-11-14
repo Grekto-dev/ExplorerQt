@@ -1,0 +1,4 @@
+Selawik 1.01 (https://github.com/microsoft/Selawik) - SIL Open Font License 1.1, see LICENSE.
+Copyright 2015, Microsoft Corporation, with Reserved Font Name Selawik. Metric-compatible open substitute for Segoe UI.
+The shipped TTFs are byte-identical to the upstream release asset (sha256 in manifest.json); they are not modified, so the
+Reserved Font Name is not violated. No Segoe UI / Segoe UI Variable / Segoe Fluent Icons file is used or extracted.

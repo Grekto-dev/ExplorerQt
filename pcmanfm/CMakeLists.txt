@@ -2,6 +2,7 @@ set(pcmanfm_CORE_SRCS
     application.cpp
     mainwindow.cpp
     explorerchrome.cpp
+    explorerchrome.h
     explorericons.cpp
     exploreranimation.cpp
     explorertransfercontroller.cpp
@@ -72,6 +73,14 @@ qt6_add_resources(pcmanfm-core fluent_icons
     PREFIX "/icons"
     BASE "${CMAKE_BINARY_DIR}/fluent-theme"
     FILES ${EXPLORER_FLUENT_FILES})
+# Selawik (SIL OFL 1.1, microsoft/Selawik 1.01): the three unmodified TTFs, embedded as `selawik_fonts`
+# (:/fonts/selawik/*.ttf). Verified against fonts/selawik/manifest.json by scripts/fetch_selawik.py --check.
+qt6_add_resources(pcmanfm-core selawik_fonts
+    PREFIX "/fonts/selawik"
+    BASE "${PROJECT_SOURCE_DIR}/fonts/selawik"
+    FILES "${PROJECT_SOURCE_DIR}/fonts/selawik/selawk.ttf"
+          "${PROJECT_SOURCE_DIR}/fonts/selawik/selawkb.ttf"
+          "${PROJECT_SOURCE_DIR}/fonts/selawik/selawksb.ttf")
 install(FILES "${PROJECT_SOURCE_DIR}/icons/explorer/scalable/places/folder.svg"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps"
     RENAME win11-explorer-qt.svg)

@@ -273,6 +273,8 @@ private:
 private:
     QToolBar* explorerCommands_ = nullptr;
     QLineEdit* explorerSearch_ = nullptr;
+    QAction* explorerShare_ = nullptr;
+    QAction* explorerDetails_ = nullptr;
     bool explorerDark_ = false; // scheme the chrome stylesheet was last generated for
     QWidget* explorerTitle_ = nullptr;
     Ui::MainWindow ui;

@@ -3316,7 +3316,7 @@ private Q_SLOTS:
             QVERIFY2(button, qPrintable(widgetName));
             QVERIFY2(button->icon().pixmap(20,20).toImage() == PCManFM::ExplorerIcons::icon(iconName).pixmap(20,20).toImage(), qPrintable(widgetName));
         }
-        QCOMPARE(title->height(),40);
+        QCOMPARE(title->height(),39);   // 38 strip + 1px divider (measured)
         QCOMPARE(navigation->height(),49);
         QCOMPARE(commands->height(),47);
         QVERIFY2(!QIcon::fromTheme(QStringLiteral("folder")).pixmap(16,16).isNull(), "Folder icons must render without a platform theme plugin");
@@ -3335,7 +3335,7 @@ private Q_SLOTS:
         QVERIFY(!tree->alternatingRowColors());
         auto* search = window->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
         QVERIFY(search);
-        QVERIFY(search->placeholderText().contains(QStringLiteral("Filtrar")));
+        QVERIFY(search->placeholderText().startsWith(QStringLiteral("Pesquisar em ")));
         QVERIFY(!window->findChild<QMenuBar*>()->isVisible());
         QTRY_COMPARE(window->currentPage()->folderView()->model()->rowCount(), 5);
         const QString artifacts = qEnvironmentVariable("EXPLORER_TEST_ARTIFACTS");

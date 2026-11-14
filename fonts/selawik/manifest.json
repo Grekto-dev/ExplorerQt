@@ -1,0 +1,29 @@
+{
+  "name": "Selawik",
+  "version": "1.01",
+  "license": "SIL OFL 1.1",
+  "copyright": "Copyright 2015, Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik.",
+  "upstream": {
+    "repo": "https://github.com/microsoft/Selawik",
+    "tag": "1.01",
+    "commit": "b65ff9ce7c4673e75ec5c622924a6b6f61f2f876",
+    "release_asset": "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip",
+    "release_sha256": "3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423",
+    "license_url": "https://raw.githubusercontent.com/microsoft/Selawik/b65ff9ce7c4673e75ec5c622924a6b6f61f2f876/LICENSE.txt"
+  },
+  "license_sha256": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+  "files": {
+    "selawk.ttf": {
+      "sha256": "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c",
+      "weight": "Regular"
+    },
+    "selawkb.ttf": {
+      "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+      "weight": "Bold"
+    },
+    "selawksb.ttf": {
+      "sha256": "0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783",
+      "weight": "Semibold"
+    }
+  }
+}

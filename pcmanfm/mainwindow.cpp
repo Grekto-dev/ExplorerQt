@@ -1793,6 +1793,7 @@ void MainWindow::onTabPageTitleChanged() {
         }
 
         if(viewFrame == activeViewFrame_) {
+            updateExplorerSearch();   // "Pesquisar em <pasta>" follows the folder name
             if(tabPage == currentPage()) {
                 setWindowTitle(tabPage->title());
 

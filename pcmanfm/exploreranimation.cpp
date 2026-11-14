@@ -1,4 +1,5 @@
 #include "exploreranimation.h"
+#include "explorertokens.h"
 #include <QMenu>
 #include <QWidget>
 #include <QApplication>
@@ -59,34 +60,58 @@ QString ExplorerAnimation::themed(const QString& css, bool dark) {
     return out;
 }
 QString ExplorerAnimation::menuStyleSheet() {
-    // Measured visual target: light opaque popup, thin neutral edge and compact rows.
-    // Exact transition duration/easing remain indeterminate at ~65 ms median sampling.
-    return themed(QStringLiteral(
-        "QMenu { background:#f9f9f9; color:#202020; border:1px solid #d7d7d7;"
-        " border-radius:8px; padding:4px; }"
-        "QMenu::item { min-height:24px; padding:4px 28px 4px 12px;"
-        " border-radius:4px; margin:1px 2px; }"
-        "QMenu::item:selected { background:#f0f0f0; color:#202020; }"
-        "QMenu::item:disabled { color:#a0a0a0; }"
-        "QMenu::separator { height:1px; background:#e2e2e2; margin:4px 8px; }"));
+    // Light: menu surface #f9f9f9 seen in A11-hover-mais; radius/border/hover UNMEASURED until partB (see explorertokens.h).
+    // Rows are 32 px (24 + 2*4 padding). Exact transition duration/easing remain indeterminate at ~65 ms median sampling.
+    const auto& c = ExplorerTokens::chrome(darkMode());
+    return QStringLiteral(
+        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:4px; }"
+        "QMenu::item { min-height:24px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }"
+        "QMenu::item:selected { background:%4; color:%2; }"
+        "QMenu::item:disabled { color:%5; }"
+        "QMenu::separator { height:1px; background:%3; margin:4px 8px; }")
+        .arg(QLatin1String(c.menuBg), QLatin1String(c.text), QLatin1String(c.menuBorder), QLatin1String(c.menuHover), QLatin1String(c.textDisabled));
 }
 QString ExplorerAnimation::buttonStyleSheet() {
-    return themed(QStringLiteral(
+    const auto& c = ExplorerTokens::chrome(darkMode());
+    return QStringLiteral(
         "QToolButton { border:0; background:transparent; border-radius:4px; }"
-        "QToolButton:hover { background:#f3f3f3; }"
-        "QToolButton:pressed { background:#e5e5e5; }"
-        "QToolButton:checked { background:#ededed; }"
-        "QToolButton:focus { outline:1px solid #0067c0; outline-offset:-2px; }"
-        "QToolButton:disabled { color:#a0a0a0; }"));
+        "QToolButton:hover { background:%1; }"
+        "QToolButton:pressed { background:%2; }"
+        "QToolButton:checked { background:%2; }"
+        "QToolButton:focus { outline:1px solid %3; outline-offset:-2px; }"
+        "QToolButton:disabled { color:%4; }")
+        .arg(QLatin1String(c.cmdHover), QLatin1String(c.cmdPressed), QLatin1String(c.accent), QLatin1String(c.textDisabled));
 }
 void ExplorerAnimation::styleMenu(QMenu* menu) {
     if(menu) menu->setStyleSheet(menuStyleSheet());
 }
 void ExplorerAnimation::styleButton(QWidget* button) {
-    if(button && button->objectName() == QStringLiteral("explorerClose")) {
-        button->setStyleSheet(buttonStyleSheet() + QStringLiteral("QToolButton#explorerClose:hover { background:#e81123; }"));
-    } else if(button) {
-        button->setStyleSheet(buttonStyleSheet());
+    if(!button) return;
+    const auto& c = ExplorerTokens::chrome(darkMode());
+    const QString name = button->objectName();
+    QString css = buttonStyleSheet();
+    // Hover/pressed fills are measured per region: address row (A12), caption buttons (A13), command bar (A11).
+    const auto fill = [&css](const QString& selector, const char* hover, const char* pressed, const QString& extra = QString()) {
+        css += QStringLiteral("%1:hover { background:%2; %4 } %1:pressed { background:%3; %4 }")
+                   .arg(selector, QLatin1String(hover), QLatin1String(pressed), extra);
+    };
+    if(name == QLatin1String("explorerClose")) {
+        css += QStringLiteral("QToolButton { border-radius:0; } QToolButton#explorerClose:hover { background:%1; } QToolButton#explorerClose:pressed { background:%2; }")
+                   .arg(QLatin1String(c.closeHover), QLatin1String(c.closePressed));
+    } else if(name == QLatin1String("explorerMinimize") || name == QLatin1String("explorerMaximize")) {
+        css += QStringLiteral("QToolButton { border-radius:0; }");
+        fill(QStringLiteral("QToolButton"), c.capHover, c.navPressed);
+    } else if(name == QLatin1String("explorerNewTab")) {
+        fill(QStringLiteral("QToolButton"), c.tabHover, c.capHover);
+    } else if(name == QLatin1String("explorerCut") || name == QLatin1String("explorerCopy") || name == QLatin1String("explorerPaste") || name == QLatin1String("explorerRename")
+              || name == QLatin1String("explorerShare") || name == QLatin1String("explorerDelete") || name == QLatin1String("explorerProperties")) {
+        css += QStringLiteral("QToolButton { border:0 solid transparent; border-left-width:7px; border-right-width:7px; background-clip:padding; }");
+        fill(QStringLiteral("QToolButton"), c.cmdHover, c.cmdPressed, QStringLiteral("background-clip:padding;"));
+    } else if(name == QLatin1String("explorerBack") || name == QLatin1String("explorerForward") || name == QLatin1String("explorerUp") || name == QLatin1String("explorerRefresh")) {
+        // 48 px pitch with a 32 px hover plate: transparent 8 px side borders, background clipped to the padding box.
+        css += QStringLiteral("QToolButton { border:0 solid transparent; border-left-width:8px; border-right-width:8px; background-clip:padding; }");
+        fill(QStringLiteral("QToolButton"), c.navHover, c.navPressed, QStringLiteral("background-clip:padding;"));
     }
+    button->setStyleSheet(css);
 }
 }

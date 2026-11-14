@@ -32,6 +32,16 @@ Comment: Fluent UI System Icons (https://github.com/microsoft/fluentui-system-ic
  67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44), a recoloured subset embedded as a Qt resource in
  opt/win11-explorer-qt/libexec/win11-explorer-qt. Full text: /usr/share/doc/win11-explorer-qt/LICENSE.Fluent-MIT
 
+Files: usr/share/doc/win11-explorer-qt/LICENSE.Selawik-OFL
+Copyright: 2015 Microsoft Corporation, with Reserved Font Name Selawik
+License: OFL-1.1
+Comment: Selawik 1.01 (https://github.com/microsoft/Selawik, commit b65ff9ce7c4673e75ec5c622924a6b6f61f2f876), the
+ Regular/Bold/Semibold TTFs as released embedded as a Qt resource in opt/win11-explorer-qt/libexec/win11-explorer-qt.
+ SIL Open Font License 1.1, full text: /usr/share/doc/win11-explorer-qt/LICENSE.Selawik-OFL
+
+License: OFL-1.1
+ SIL OPEN FONT LICENSE Version 1.1. The complete text is in /usr/share/doc/win11-explorer-qt/LICENSE.Selawik-OFL.
+
 License: GPL-2+
  This program is free software; you can redistribute it and/or modify it under the terms of the
  GNU General Public License as published by the Free Software Foundation; either version 2 of the

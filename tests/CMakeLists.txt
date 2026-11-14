@@ -85,3 +85,12 @@ if(ENABLE_HEAVY_TRANSFER_TESTS)
     set_tests_properties(job-cancel-lifetime PROPERTIES TIMEOUT 60 LABELS "heavy;transfer"
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;MALLOC_PERTURB_=165;GLIBC_TUNABLES=glibc.malloc.tcache_count=0;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()
+
+# Pixel tests of the Explorer chrome (frente chrome, fase 5): window grab at 1104x642 against the Windows measurements.
+add_executable(tst_explorerchrome chrome/tst_explorerchrome.cpp)
+target_include_directories(tst_explorerchrome PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_compile_definitions(tst_explorerchrome PRIVATE SELAWIK_DIR="${PROJECT_SOURCE_DIR}/fonts/selawik")
+target_link_libraries(tst_explorerchrome PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-chrome COMMAND tst_explorerchrome)
+set_tests_properties(explorer-chrome PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
