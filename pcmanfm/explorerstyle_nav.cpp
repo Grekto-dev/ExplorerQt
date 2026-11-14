@@ -23,6 +23,7 @@
 #include <QPointer>
 #include <QSplitter>
 #include <QStandardPaths>
+#include <QStorageInfo>
 #include <QStyledItemDelegate>
 #include <QToolTip>
 #include <QTimer>
@@ -306,7 +307,10 @@ private:
     static bool isNetwork(Fm::PlacesModelItem* it) {
         if(it->type() != Fm::PlacesModelItem::Volume && it->type() != Fm::PlacesModelItem::Mount) return false;
         const Fm::FilePath path = it->path();
-        return path && !path.isNative();
+        if(!path) return false;
+        if(!path.isNative()) return true;                                 // smb://, sftp://, ... (GVfs without FUSE)
+        const QStorageInfo info(QString::fromUtf8(path.localPath().get()));
+        return info.isValid() && explorerIsNetworkFilesystem(info.fileSystemType(), info.device());
     }
 
     QStandardItem* makeNode(Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned) const {
@@ -528,6 +532,13 @@ void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark) {
     if(pane) if(auto* tree = qobject_cast<QTreeView*>(pane->view())) { tree->setStyleSheet(explorerNavStyleSheet(dark)); tree->viewport()->update(); }
     if(pane) if(auto* nav = navTreeOf(pane)) nav->applyStyle(dark);
     if(statusBar) { statusBar->setStyleSheet(explorerNavStyleSheet(dark)); statusBar->update(); }
+}
+
+bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device) {
+    static const QSet<QByteArray> net{"cifs", "smb3", "smbfs", "nfs", "nfs4", "davfs", "9p", "afs", "ncpfs", "ceph", "glusterfs", "lustre"};
+    if(net.contains(fsType)) return true;
+    if(fsType.startsWith("fuse.") && (fsType.contains("sshfs") || fsType.contains("dav") || fsType.contains("rclone") || fsType.contains("gvfs") || fsType.contains("curlftpfs") || fsType.contains("smb"))) return true;
+    return device.startsWith("//") || (device.contains(':') && device.startsWith('/') == false && device.contains("/dev/") == false && fsType.startsWith("fuse"));   // //server/share, host:/export
 }
 
 QString explorerStatusTotalText(int items) {

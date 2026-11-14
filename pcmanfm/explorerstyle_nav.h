@@ -3,6 +3,7 @@
 #ifndef EXPLORERSTYLE_NAV_H
 #define EXPLORERSTYLE_NAV_H
 
+#include <QByteArray>
 #include <QColor>
 #include <QString>
 #include <QtGlobal>
@@ -59,6 +60,9 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter);
 QTreeView* explorerNavTree(Fm::SidePane* pane);
 // Re-applies the stylesheet/tokens after a light<->dark change.
 void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
+
+// True when a mounted filesystem is a network share (shown under "Rede" instead of "Este Computador").
+bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device);
 
 // Status text rules of the Windows 11 Explorer (pt-BR). Pure functions so that they can be tested.
 QString explorerStatusTotalText(int items);                                          // "0 itens" "1 item" "14 itens"

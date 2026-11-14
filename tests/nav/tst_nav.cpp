@@ -105,6 +105,15 @@ private Q_SLOTS:
         QCOMPARE(explorerFormatSize(5LL * 1024 * 1024 * 1024), QStringLiteral("5,00 GB"));
     }
 
+    void networkFilesystemsAreRecognised() {
+        for(const char* fs : {"cifs", "smb3", "smbfs", "nfs", "nfs4", "fuse.sshfs", "davfs", "fuse.davfs2", "9p", "afs", "ncpfs", "fuse.rclone", "ceph", "glusterfs", "fuse.gvfsd-fuse"})
+            QVERIFY2(explorerIsNetworkFilesystem(fs, "x"), fs);
+        QVERIFY(explorerIsNetworkFilesystem("fuseblk", "//server/share"));          // device spelled like a UNC / host:path share
+        QVERIFY(explorerIsNetworkFilesystem("fuse", "host:/export"));
+        for(const char* fs : {"ext4", "btrfs", "xfs", "vfat", "exfat", "ntfs", "ntfs3", "fuseblk", "tmpfs", "iso9660", "udf"})
+            QVERIFY2(!explorerIsNetworkFilesystem(fs, "/dev/sdb1"), fs);
+    }
+
     // ---- navigation pane ----
     void paneHasMeasuredWidthAndNoGroupHeaders() {
         QTemporaryDir fx; makeFixture(fx);
