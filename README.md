@@ -28,6 +28,6 @@ Os comandos, cenários exercitados e limites dos testes estão em [docs/VERIFICA
 
 ## Créditos e licenças
 
-O código deriva do [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt), licenciado sob GPL-2.0-or-later; o [libfm-qt](https://github.com/lxqt/libfm-qt) é LGPL-2.1-or-later. Os avisos e atribuições do fork permanecem em [LICENSE](LICENSE) e [AUTHORS](AUTHORS). Ícones e interface adicionados ao fork são recursos vetoriais originais; não foram usados ativos da Microsoft.
+O código deriva do [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt), licenciado sob GPL-2.0-or-later; o [libfm-qt](https://github.com/lxqt/libfm-qt) é LGPL-2.1-or-later. Os avisos e atribuições do fork permanecem em [LICENSE](LICENSE) e [AUTHORS](AUTHORS). A interface e o tratamento de cores são código original do fork. Os glifos dos ícones são os **Fluent UI System Icons** (repositório open source [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons), licença MIT, © Microsoft Corporation, commit `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`), recoloridos por `scripts/build_fluent_theme.py`; o texto da licença acompanha o código em [icons/fluent/LICENSE](icons/fluent/LICENSE) e [icons/fluent/NOTICE](icons/fluent/NOTICE) e é instalado nos pacotes como `LICENSE.Fluent-MIT`. Nenhuma fonte (Segoe Fluent Icons/Segoe UI Variable), ícone ou outro arquivo foi extraído do Windows.
 
 O README original do upstream foi preservado em [README.upstream.md](README.upstream.md).

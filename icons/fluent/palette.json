@@ -1,0 +1,151 @@
+{
+ "schema": 1,
+ "note": "Initial plausible values (original colour treatment, not extracted from Windows). Isolated here so they can be retuned from the VM measurements in .state/fidelity/reference/phase5/. Fluent glyphs are monochrome (#212121); build_fluent_theme.py swaps that fill for these colours.",
+ "glyph_source_fill": "#212121",
+ "backgrounds": {
+  "light": "#FFFFFF",
+  "dark": "#202020"
+ },
+ "min_contrast": 3.0,
+ "disabled_opacity": 0.36,
+ "categories": {
+  "action": {
+   "light": "#424242",
+   "dark": "#EBEBEB"
+  },
+  "place": {
+   "light": "#0078D4",
+   "dark": "#60CDFF"
+  },
+  "folder": {
+   "light": "#B07D00",
+   "dark": "#FFC83D"
+  },
+  "document": {
+   "light": "#0078D4",
+   "dark": "#60CDFF"
+  },
+  "text": {
+   "light": "#767676",
+   "dark": "#C8C8C8"
+  },
+  "spreadsheet": {
+   "light": "#107C41",
+   "dark": "#6CCB5F"
+  },
+  "presentation": {
+   "light": "#CA5010",
+   "dark": "#FF9A4D"
+  },
+  "pdf": {
+   "light": "#C43E1C",
+   "dark": "#FF8F73"
+  },
+  "image": {
+   "light": "#0F6CBD",
+   "dark": "#4CC2FF"
+  },
+  "audio": {
+   "light": "#E3008C",
+   "dark": "#FF99BC"
+  },
+  "video": {
+   "light": "#8764B8",
+   "dark": "#C4B5FD"
+  },
+  "archive": {
+   "light": "#B4620F",
+   "dark": "#FFB86B"
+  },
+  "code": {
+   "light": "#0F7B6C",
+   "dark": "#5FD3C3"
+  },
+  "executable": {
+   "light": "#767676",
+   "dark": "#C8C8C8"
+  },
+  "csv": {
+   "light": "#107C41",
+   "dark": "#6CCB5F"
+  },
+  "link": {
+   "light": "#0078D4",
+   "dark": "#60CDFF"
+  },
+  "font": {
+   "light": "#7A7574",
+   "dark": "#C8C8C8"
+  },
+  "database": {
+   "light": "#038387",
+   "dark": "#4FC3F7"
+  },
+  "disk-image": {
+   "light": "#7A7574",
+   "dark": "#C8C8C8"
+  },
+  "unknown": {
+   "light": "#767676",
+   "dark": "#C8C8C8"
+  }
+ },
+ "overrides": {
+  "home": {
+   "light": "#0078D4",
+   "dark": "#60CDFF"
+  },
+  "desktop": {
+   "light": "#038387",
+   "dark": "#4FC3F7"
+  },
+  "downloads": {
+   "light": "#107C41",
+   "dark": "#6CCB5F"
+  },
+  "documents": {
+   "light": "#0F6CBD",
+   "dark": "#4CC2FF"
+  },
+  "pictures": {
+   "light": "#0F6CBD",
+   "dark": "#4CC2FF"
+  },
+  "music": {
+   "light": "#E3008C",
+   "dark": "#FF99BC"
+  },
+  "videos": {
+   "light": "#8764B8",
+   "dark": "#C4B5FD"
+  },
+  "computer": {
+   "light": "#038387",
+   "dark": "#4FC3F7"
+  },
+  "drive": {
+   "light": "#767676",
+   "dark": "#C8C8C8"
+  },
+  "usb": {
+   "light": "#767676",
+   "dark": "#C8C8C8"
+  },
+  "optical-drive": {
+   "light": "#767676",
+   "dark": "#C8C8C8"
+  },
+  "trash": {
+   "light": "#5C6B7A",
+   "dark": "#A9B7C6"
+  },
+  "favorites": {
+   "light": "#B07D00",
+   "dark": "#FFC83D"
+  },
+  "shared-folder": {
+   "light": "#B07D00",
+   "dark": "#FFC83D"
+  }
+ }
+}

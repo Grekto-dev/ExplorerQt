@@ -1,4 +1,64 @@
-# Ícones — reconstrução estática (evidência: 30/10/2026)
+# Ícones — Fluent UI System Icons (fase 5) e histórico da reconstrução estática
+
+## Estado atual (fase 5): ícones Fluent MIT de terceiros + tratamento de cor original
+
+O usuário decidiu usar os **Fluent UI System Icons** do repositório open source
+[`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons)
+(licença MIT, © 2020 Microsoft Corporation; tag `1.1.346`, commit
+`67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`). Isto **substitui** a arte vetorial desenhada à mão descrita mais
+abaixo (mantida como histórico; só `window-close`, `window-close-dark` e `onedrive` do tema legado
+`icons/explorer/` continuam em uso, este último apenas como fallback). **Proibido** e não usado: fonte Segoe Fluent
+Icons / Segoe UI Variable, ícones de `imageres.dll`/shell do Windows ou qualquer arquivo extraído do Windows.
+
+| Parte | Origem / licença | Onde |
+|---|---|---|
+| 65 glifos SVG (24 px; 16/20/28 px só quando o Fluent não tem 24) | Fluent UI System Icons, MIT, sem alteração | `icons/fluent/svg/` |
+| Texto da licença MIT (copyright Microsoft) | cópia do `LICENSE` do commit | `icons/fluent/LICENSE`, instalado como `LICENSE.Fluent-MIT` |
+| Aviso, commit, lista de arquivos | nosso | `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `packaging/debian-copyright`, README |
+| sha256 + origem (`fluentui-system-icons@<sha>`) de cada arquivo | nosso | `icons/fluent/manifest.json` |
+| Mapeamento nome de uso/alias freedesktop → glifo (`approximate`/`reason`) | nosso (GPL-2.0-or-later) | `icons/fluent/mapping.json` |
+| Cores por categoria, claro e escuro | nosso (valores iniciais) | `icons/fluent/palette.json` |
+
+Fluxo: `scripts/fetch_fluent_icons.py` (URL e SHA fixos; verifica cada SVG no manifesto; `--check` é offline e
+somente leitura; não escreve fora do projeto) → `scripts/build_fluent_theme.py` (determinístico: troca o
+preenchimento `#212121` pela cor da paleta e gera `win11-fluent` e `win11-fluent-dark`, com `index.theme` válido e
+diretórios `scalable/{actions,places,mimetypes}`, mais `names.json`) → CMake embute no qrc `fluent_icons`
+(`:/icons/win11-fluent[-dark]/...`). `Application::init()` chama `ExplorerIcons::installTheme()` antes de criar as
+views: define o tema **e** o fallback só neste processo (nada é gravado na configuração do Linux/Qt do usuário) e
+troca entre claro/escuro quando o esquema muda. Nomes freedesktop cobertos incluem `inode-directory` **e** `folder`
+(mesma arte), `folder-open`, `text-x-generic`, `application-pdf`, `image-x-generic`, `audio-x-generic`,
+`video-x-generic`, `application-zip`, `user-home`, `user-desktop`, `user-trash`, `drive-harddisk`, `computer`,
+`folder-documents`, planilhas, apresentações, código, executáveis, CSV, fontes, bancos de dados, imagens de disco
+e `unknown`.
+
+Glifos aproximados (o Fluent não tem o desenho exato; marcados `approximate:true` com motivo no mapeamento):
+`view` (Apps List), `properties` (Info), `panel-preview` (Panel Right Default 28 px), `see-more` (Chevron Double Down
+20 px), `shared-folder` (Folder People), `folder-empty` (contorno de pasta), `document-word` (Document Text),
+`presentation` (Slide Text), `archive` (Folder Zip), `executable` (App Generic) e `shortcut` (Link). Alguns glifos só
+existem em 16/20/28 px no Fluent (CD, Document Code, os dois acima); são vetoriais e escalam, mas o traço foi
+desenhado para aquele tamanho.
+
+Estados e HiDPI: `ThemedSvgEngine` escolhe o SVG do esquema efetivo; o estado **Disabled é o glifo Normal com
+opacidade 0,36** (ícones sem arquivo Disabled deixam de ficar iguais ao Normal no escuro); `scaledPixmap()` aplica
+o devicePixelRatio uma única vez (antes era aplicado duas vezes no HiDPI).
+
+Cores: o Fluent é monocromático; a paleta em `palette.json` é uma escolha **inicial e original** (não medida no
+Windows). Contraste mínimo 3:1 do glifo sobre `#FFFFFF` (claro) e `#202020` (escuro) é exigido por teste, o que
+obriga a pasta clara a ser um dourado escuro (`#B07D00`, amarelo vivo só no escuro). Será ajustada com as medições
+em `.state/fidelity/reference/phase5/`; trocar só o JSON basta. Não há alegação de paridade de cor com o Windows.
+
+Testes: `tests/icons/test_fluent_icons.py` (mapeamento, manifesto, sha256, licença, paleta/contraste, tema gerado,
+determinismo, nenhum arquivo fora do manifesto), `tests/icons/tst_explorericons.cpp` (tema embutido,
+`inode-directory`/`folder`, todos os nomes em claro e escuro com contraste, Disabled 0,36, `scaledPixmap`) e
+`tests/icons/tst_fluentapp.cpp` (Application real + MainWindow listando uma pasta: pixels da cor da pasta Fluent).
+Os testes antigos de cores medidas da arte desenhada à mão (`observedToolbarStatesRenderExplicitColors`) foram
+removidos junto com essa arte; o limiar de legibilidade do estado Disabled no escuro em `tst_explorer.cpp`
+caiu de 100 para 60 porque a opacidade 0,36 é exigida (Normal continua > 100).
+
+---
+
+# Histórico: reconstrução estática da fase 3 (arte desenhada à mão, substituída)
+
 
 ## Evidência e recortes medidos
 

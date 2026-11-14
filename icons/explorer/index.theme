@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Grekto
 [Icon Theme]
 Name=Win11 Explorer Qt
-Comment=Original icons by Grekto, no Microsoft assets
+Comment=Legacy original icons by Grekto (window-close, onedrive); fallback behind win11-fluent
 Inherits=Adwaita,hicolor
 Directories=scalable/places,scalable/mimetypes,scalable/actions
 

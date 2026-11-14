@@ -1,0 +1,87 @@
+Fluent UI System Icons (third-party, MIT)
+=========================================
+
+The monochrome glyphs in icons/fluent/svg/ are unmodified copies of files from
+https://github.com/microsoft/fluentui-system-icons
+  tag    1.1.346
+  commit 67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44
+  path   assets/<Name>/SVG/ic_fluent_<name>_<size>_<regular|filled>.svg
+
+Copyright (c) 2020 Microsoft Corporation. Released under the MIT License; the original text is
+icons/fluent/LICENSE (identical to LICENSE at the commit above) and is installed with every
+package as LICENSE.Fluent-MIT.
+
+Only the open-source repository above is used. Segoe Fluent Icons / Segoe UI Variable are NOT used, and no
+icon, font or other file was extracted from Windows (imageres.dll, shell resources, ...).
+
+What is ours (GPL-2.0-or-later, see ../../LICENSE): mapping.json (which glyph serves which name),
+palette.json (colours per category for the light and dark schemes) and scripts/build_fluent_theme.py, which
+replaces the glyphs' fill (#212121) with the palette colour when building the `win11-fluent` and
+`win11-fluent-dark` icon themes. The glyphs keep their MIT licence after recolouring.
+
+Files used (sha256 and origin of each one are pinned in manifest.json; scripts/fetch_fluent_icons.py --check verifies them):
+  ic_fluent_add_24_regular.svg
+  ic_fluent_app_generic_24_filled.svg
+  ic_fluent_apps_list_24_regular.svg
+  ic_fluent_arrow_clockwise_24_regular.svg
+  ic_fluent_arrow_download_24_filled.svg
+  ic_fluent_arrow_left_24_regular.svg
+  ic_fluent_arrow_right_24_regular.svg
+  ic_fluent_arrow_sort_24_regular.svg
+  ic_fluent_arrow_sort_down_24_regular.svg
+  ic_fluent_arrow_sort_up_24_regular.svg
+  ic_fluent_arrow_up_24_regular.svg
+  ic_fluent_cd_16_filled.svg
+  ic_fluent_chevron_double_down_20_regular.svg
+  ic_fluent_chevron_down_24_regular.svg
+  ic_fluent_chevron_left_24_regular.svg
+  ic_fluent_chevron_right_24_regular.svg
+  ic_fluent_chevron_up_24_regular.svg
+  ic_fluent_clipboard_paste_24_regular.svg
+  ic_fluent_cloud_24_filled.svg
+  ic_fluent_copy_24_regular.svg
+  ic_fluent_cut_24_regular.svg
+  ic_fluent_database_24_filled.svg
+  ic_fluent_delete_24_filled.svg
+  ic_fluent_delete_24_regular.svg
+  ic_fluent_desktop_24_filled.svg
+  ic_fluent_dismiss_24_regular.svg
+  ic_fluent_document_24_filled.svg
+  ic_fluent_document_code_16_filled.svg
+  ic_fluent_document_csv_24_filled.svg
+  ic_fluent_document_pdf_24_filled.svg
+  ic_fluent_document_question_mark_24_filled.svg
+  ic_fluent_document_table_24_filled.svg
+  ic_fluent_document_text_24_filled.svg
+  ic_fluent_filter_24_regular.svg
+  ic_fluent_folder_24_filled.svg
+  ic_fluent_folder_24_regular.svg
+  ic_fluent_folder_add_24_regular.svg
+  ic_fluent_folder_open_24_filled.svg
+  ic_fluent_folder_people_24_filled.svg
+  ic_fluent_folder_zip_24_filled.svg
+  ic_fluent_globe_24_filled.svg
+  ic_fluent_hard_drive_24_filled.svg
+  ic_fluent_home_24_filled.svg
+  ic_fluent_image_24_filled.svg
+  ic_fluent_info_24_regular.svg
+  ic_fluent_laptop_24_filled.svg
+  ic_fluent_link_24_filled.svg
+  ic_fluent_link_24_regular.svg
+  ic_fluent_more_horizontal_24_regular.svg
+  ic_fluent_music_note_2_24_filled.svg
+  ic_fluent_open_24_regular.svg
+  ic_fluent_panel_left_24_regular.svg
+  ic_fluent_panel_right_24_regular.svg
+  ic_fluent_panel_right_default_28_regular.svg
+  ic_fluent_rename_24_regular.svg
+  ic_fluent_search_24_regular.svg
+  ic_fluent_share_24_regular.svg
+  ic_fluent_slide_text_24_filled.svg
+  ic_fluent_square_24_regular.svg
+  ic_fluent_square_multiple_24_regular.svg
+  ic_fluent_star_24_filled.svg
+  ic_fluent_subtract_24_regular.svg
+  ic_fluent_text_font_24_filled.svg
+  ic_fluent_usb_stick_24_filled.svg
+  ic_fluent_video_24_filled.svg

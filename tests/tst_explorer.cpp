@@ -1366,7 +1366,9 @@ private Q_SLOTS:
             for(auto mode : {QIcon::Normal, QIcon::Disabled}) {
                 int solid = 0;
                 const int gap = iconContrast(icon, mode, bg, &solid);
-                QVERIFY2(gap > 100 && solid > 100, qPrintable(QStringLiteral("%1 mode %2: gap %3 solid-min %4").arg(name).arg(int(mode)).arg(gap).arg(solid)));
+                // Disabled is the Normal glyph at 36 % opacity (Fluent icons, palette.json), hence a lower floor than Normal.
+                const int floor = mode == QIcon::Disabled ? 60 : 100;
+                QVERIFY2(gap > floor && (mode == QIcon::Disabled || solid > 100), qPrintable(QStringLiteral("%1 mode %2: gap %3 solid-min %4").arg(name).arg(int(mode)).arg(gap).arg(solid)));
             }
         }
     }

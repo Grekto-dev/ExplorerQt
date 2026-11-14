@@ -8,9 +8,34 @@ um gerenciador novo com `QFileSystemModel` substituindo o motor existente.
 Qt 6 + `libfm-qt` mantêm as páginas, histórico, modelos, clipboard e operações.
 
 O novo executável chama-se `win11-explorer-qt`. O nome é provisório e não
-indica vínculo com Microsoft ou LXQt. A interface é código original; não
-extraímos fontes, ícones, bibliotecas, imagens de marca ou outros recursos
-proprietários do Windows.
+indica vínculo com Microsoft ou LXQt. A interface é código original. Os ícones
+são os glifos MIT do repositório open source `microsoft/fluentui-system-icons`
+(terceiros; ver "Ícones Fluent" abaixo); não extraímos fontes, ícones,
+bibliotecas, imagens de marca ou outros recursos proprietários do Windows.
+
+## Ícones Fluent (fase 5)
+
+* Origem: `microsoft/fluentui-system-icons` tag 1.1.346, commit
+  `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`, licença MIT (© Microsoft
+  Corporation). SVGs em `icons/fluent/svg/` (cópias sem alteração), hashes
+  e origem de cada arquivo em `icons/fluent/manifest.json`, texto da licença
+  em `icons/fluent/LICENSE`, aviso em `icons/fluent/NOTICE`.
+  `scripts/fetch_fluent_icons.py` baixa/verifica (URL+SHA fixos; `--check` é
+  offline).
+* Nossos: `icons/fluent/mapping.json` (nome de uso + aliases freedesktop →
+  arquivo, com `approximate`/`reason` quando o Fluent não tem o glifo exato),
+  `icons/fluent/palette.json` (cor por categoria, tema claro e escuro; troque
+  só este arquivo para ajustar às medições) e `scripts/build_fluent_theme.py`,
+  que gera deterministicamente os temas `win11-fluent` e `win11-fluent-dark`
+  (troca o preenchimento #212121 pela cor da paleta).
+* O CMake gera os temas na configuração (`${build}/fluent-theme`) e os
+  embute no qrc `fluent_icons` (prefixo `/icons`); `Application::init()`
+  inicializa o recurso e define o tema (e o fallback) antes de criar as views,
+  só dentro do processo (sem tocar na configuração de tema do usuário).
+  `ExplorerIcons` resolve os nomes de uso do chrome para esses SVGs;
+  `ThemedSvgEngine` escolhe a variante clara/escura, gera o estado
+  Disabled com opacidade 0,36 e implementa `scaledPixmap()` (dpr aplicado
+  uma única vez).
 
 ## Limites de isolamento
 

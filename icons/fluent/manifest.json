@@ -1,0 +1,336 @@
+{
+ "schema": 1,
+ "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+ "files": {
+  "ic_fluent_add_24_regular.svg": {
+   "sha256": "167c7f2703870a06ff80dbbcc5d60fa37bfae9d225f37ed3d585949239bc3431",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Add/SVG/ic_fluent_add_24_regular.svg"
+  },
+  "ic_fluent_app_generic_24_filled.svg": {
+   "sha256": "c77fc87a4a0efd4b0873ad858b49fde9d0d39ae18b42e0f2fdae67ef0e7b9b49",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/App Generic/SVG/ic_fluent_app_generic_24_filled.svg"
+  },
+  "ic_fluent_apps_list_24_regular.svg": {
+   "sha256": "9fc94ddf01b7ab8c4ba4ea0f0ca1f32fcb75492817df6fa49113d587b779336c",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Apps List/SVG/ic_fluent_apps_list_24_regular.svg"
+  },
+  "ic_fluent_arrow_clockwise_24_regular.svg": {
+   "sha256": "488566eef8203823292a19660c47d4b9c86ca64e6910848342e6b5fa3c5a7558",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Clockwise/SVG/ic_fluent_arrow_clockwise_24_regular.svg"
+  },
+  "ic_fluent_arrow_download_24_filled.svg": {
+   "sha256": "5f6d03bf77eee0d67eccb2fb5f0cb48e4137c9c6fd27508d738cf9926e6089da",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Download/SVG/ic_fluent_arrow_download_24_filled.svg"
+  },
+  "ic_fluent_arrow_left_24_regular.svg": {
+   "sha256": "746b500d735b5f6ab075151ba0588600c7bb88d43102c03b2284fd064f5080ab",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Left/SVG/ic_fluent_arrow_left_24_regular.svg"
+  },
+  "ic_fluent_arrow_right_24_regular.svg": {
+   "sha256": "4f415858d01fce575cf40c9a17f336ea848017b5697ccb464f6e0789116d60e3",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Right/SVG/ic_fluent_arrow_right_24_regular.svg"
+  },
+  "ic_fluent_arrow_sort_24_regular.svg": {
+   "sha256": "f95fb569a4ce30336a11bab1c5a90a465f7f1b1987b191977f1cd2e1f824e48f",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Sort/SVG/ic_fluent_arrow_sort_24_regular.svg"
+  },
+  "ic_fluent_arrow_sort_down_24_regular.svg": {
+   "sha256": "9bc82cdb568f1463d921162643249c20523ce8804db998d196b934805f4f4802",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Sort Down/SVG/ic_fluent_arrow_sort_down_24_regular.svg"
+  },
+  "ic_fluent_arrow_sort_up_24_regular.svg": {
+   "sha256": "98e37dd55ad090250d560b1b4e307d3d514790c52f86539b924bfa94f994e19e",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Sort Up/SVG/ic_fluent_arrow_sort_up_24_regular.svg"
+  },
+  "ic_fluent_arrow_up_24_regular.svg": {
+   "sha256": "588b480f9fff053221c9288bfbe8a9a4f063ba2c27e06366e8ad804e4b11d309",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Up/SVG/ic_fluent_arrow_up_24_regular.svg"
+  },
+  "ic_fluent_cd_16_filled.svg": {
+   "sha256": "0ddd63b5dd2fdf8a2bb1948e31677ef6cf3236162068b69f6fa712e87dbc924b",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/CD/SVG/ic_fluent_cd_16_filled.svg"
+  },
+  "ic_fluent_chevron_double_down_20_regular.svg": {
+   "sha256": "d8ff1a22aca5ad48e7175062a9c1d39000d3d4cfde90d469cf988a1825ba609b",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Chevron Double Down/SVG/ic_fluent_chevron_double_down_20_regular.svg"
+  },
+  "ic_fluent_chevron_down_24_regular.svg": {
+   "sha256": "52b3569967dcd33b226bd19a7cb3bf1bf491dd22822c4c3a8d36f80cb6612ffa",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Chevron Down/SVG/ic_fluent_chevron_down_24_regular.svg"
+  },
+  "ic_fluent_chevron_left_24_regular.svg": {
+   "sha256": "3735add64f88d63dbc609c10c93ac3c5fc09c9e93a1ad8707be5e4a95f5dc2ce",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Chevron Left/SVG/ic_fluent_chevron_left_24_regular.svg"
+  },
+  "ic_fluent_chevron_right_24_regular.svg": {
+   "sha256": "ebe7bfcc2d019af0970c8d77ecd35ab49b2981c46d923e676d1e698dc9142fc4",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Chevron Right/SVG/ic_fluent_chevron_right_24_regular.svg"
+  },
+  "ic_fluent_chevron_up_24_regular.svg": {
+   "sha256": "052900e9e89261892a758ff3eab908013678a754a312d94f19444d864e3cfb8e",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Chevron Up/SVG/ic_fluent_chevron_up_24_regular.svg"
+  },
+  "ic_fluent_clipboard_paste_24_regular.svg": {
+   "sha256": "2f9053de6de55352a4b244c1ddc15af9b9648ca9f77f6402d33616290aca292b",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Clipboard Paste/SVG/ic_fluent_clipboard_paste_24_regular.svg"
+  },
+  "ic_fluent_cloud_24_filled.svg": {
+   "sha256": "15164d02bb9a2834c1c403819e3ed4f51375481971217526446c54267c35db5c",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Cloud/SVG/ic_fluent_cloud_24_filled.svg"
+  },
+  "ic_fluent_copy_24_regular.svg": {
+   "sha256": "599789902ed3de0b58da04dbac37e9a96cba962659197ecd0ea2463799ed85dd",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Copy/SVG/ic_fluent_copy_24_regular.svg"
+  },
+  "ic_fluent_cut_24_regular.svg": {
+   "sha256": "af3d18f0d18afc680385675fdc91d6cb486611753cd7dc2341bc8907b6ae6f24",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Cut/SVG/ic_fluent_cut_24_regular.svg"
+  },
+  "ic_fluent_database_24_filled.svg": {
+   "sha256": "772f05a14cd3fc141ab2c611fc452554ddbfe0145ab2e6bfb0a2f8be4c687195",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Database/SVG/ic_fluent_database_24_filled.svg"
+  },
+  "ic_fluent_delete_24_filled.svg": {
+   "sha256": "c33611159992bdae8929f02fc48ed8e50daaf9d0be04ca44da443f28bb049f13",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Delete/SVG/ic_fluent_delete_24_filled.svg"
+  },
+  "ic_fluent_delete_24_regular.svg": {
+   "sha256": "0f0769b54d5862f2390ea7e51aab825e5dc10d4fa36da34d1559acc55799be92",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Delete/SVG/ic_fluent_delete_24_regular.svg"
+  },
+  "ic_fluent_desktop_24_filled.svg": {
+   "sha256": "dd6a852fc0536f66a0084d63b0fbf8e06564deeb6d86d9680fe64386ca57529d",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Desktop/SVG/ic_fluent_desktop_24_filled.svg"
+  },
+  "ic_fluent_dismiss_24_regular.svg": {
+   "sha256": "f23a501be08e93ad334f1705be0c9e8224a8e7457bd884fe59263db1c6a4f3dc",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Dismiss/SVG/ic_fluent_dismiss_24_regular.svg"
+  },
+  "ic_fluent_document_24_filled.svg": {
+   "sha256": "da030dc724df653e80239666147bfca459f04513351f6d9f90c463b17362edd1",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document/SVG/ic_fluent_document_24_filled.svg"
+  },
+  "ic_fluent_document_code_16_filled.svg": {
+   "sha256": "b5bf7c19decee73134541c74ae77360b2e7d98b2cce42a7769df17aeb8e6ef1d",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document Code/SVG/ic_fluent_document_code_16_filled.svg"
+  },
+  "ic_fluent_document_csv_24_filled.svg": {
+   "sha256": "9e26ca41c858c6f821fc64c740655a6c57ca558ee0b470fcfa4064550dbc2256",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document CSV/SVG/ic_fluent_document_csv_24_filled.svg"
+  },
+  "ic_fluent_document_pdf_24_filled.svg": {
+   "sha256": "85d20dfe3382e76395ee6b7aa8e3f4a60ff6cc4f49a9997df852a7fe62c251e5",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document PDF/SVG/ic_fluent_document_pdf_24_filled.svg"
+  },
+  "ic_fluent_document_question_mark_24_filled.svg": {
+   "sha256": "f5c5677cddfa8db1dc7b3e0fc0556131fb497730bcc41b1a57e6442c2a7db641",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document Question Mark/SVG/ic_fluent_document_question_mark_24_filled.svg"
+  },
+  "ic_fluent_document_table_24_filled.svg": {
+   "sha256": "1a4af3b4e6403f027b8e425c57d2adaa0c23672120c393b6d3fb13b32091fc16",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document Table/SVG/ic_fluent_document_table_24_filled.svg"
+  },
+  "ic_fluent_document_text_24_filled.svg": {
+   "sha256": "c46ddc77cfd2e905c37afc3bb648ff3c7744e512400d867647d6fd06b3a20fd4",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Document Text/SVG/ic_fluent_document_text_24_filled.svg"
+  },
+  "ic_fluent_filter_24_regular.svg": {
+   "sha256": "06d1ca481689c345922149cae48b1471135d251a9a3e7caf389ab40caaddf8f7",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Filter/SVG/ic_fluent_filter_24_regular.svg"
+  },
+  "ic_fluent_folder_24_filled.svg": {
+   "sha256": "6e695452d56425fc05d42fb3cadb8e7868097dcb20a3db4bb9c29bcb5354653b",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder/SVG/ic_fluent_folder_24_filled.svg"
+  },
+  "ic_fluent_folder_24_regular.svg": {
+   "sha256": "b223f863f213dcc1bf75a65d31a287830380c08503c79565b317c77b10e7a2e1",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder/SVG/ic_fluent_folder_24_regular.svg"
+  },
+  "ic_fluent_folder_add_24_regular.svg": {
+   "sha256": "8b37f8eab928a9be22413cf96742021047887a72bfdd0e65bd49bd73acaa6d78",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder Add/SVG/ic_fluent_folder_add_24_regular.svg"
+  },
+  "ic_fluent_folder_open_24_filled.svg": {
+   "sha256": "fb57e3b73c69d6d73eaf346fb3ebccab9294e0bcf3fb8c93354b7eb47d519388",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder Open/SVG/ic_fluent_folder_open_24_filled.svg"
+  },
+  "ic_fluent_folder_people_24_filled.svg": {
+   "sha256": "acc9ae524a221538b85030c33bf39a6207800cd004a796ba48b068a1326dcae8",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder People/SVG/ic_fluent_folder_people_24_filled.svg"
+  },
+  "ic_fluent_folder_zip_24_filled.svg": {
+   "sha256": "0761522f6f474bcdccf21c5f3a000f6d2ba5eff25800ca3eb984b2af549d3a02",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder Zip/SVG/ic_fluent_folder_zip_24_filled.svg"
+  },
+  "ic_fluent_globe_24_filled.svg": {
+   "sha256": "96336c8708ce83e1b1c14d49fa4ec345cd925d7f76d1602aeadc9a68dc8d0097",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Globe/SVG/ic_fluent_globe_24_filled.svg"
+  },
+  "ic_fluent_hard_drive_24_filled.svg": {
+   "sha256": "b76e0cdf19d4d26890b7cc13ca2caf92a1a55c73e72a0f2c10b8755c16d0f418",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Hard Drive/SVG/ic_fluent_hard_drive_24_filled.svg"
+  },
+  "ic_fluent_home_24_filled.svg": {
+   "sha256": "1f7d28af9fee0a889982a328b3b9949ec71f08c194ca1f4bbae3fbaab25b41a1",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Home/SVG/ic_fluent_home_24_filled.svg"
+  },
+  "ic_fluent_image_24_filled.svg": {
+   "sha256": "9f3dc25c105fe8683f0ca3c6f8771de3fbc23eef5b3decf0af121848a9ebfb62",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Image/SVG/ic_fluent_image_24_filled.svg"
+  },
+  "ic_fluent_info_24_regular.svg": {
+   "sha256": "ec9891767b25630079faca1b06026cab94eee56129dc1264a40d256aa65911bb",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Info/SVG/ic_fluent_info_24_regular.svg"
+  },
+  "ic_fluent_laptop_24_filled.svg": {
+   "sha256": "4c81941fbdba1c15a25214fc8e2d241dac42a8dfe5e496a5003c0801d17b00ab",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Laptop/SVG/ic_fluent_laptop_24_filled.svg"
+  },
+  "ic_fluent_link_24_filled.svg": {
+   "sha256": "429bc186d5b1e645d320551a18cc15965575dd501c61d5ff44b1c3d655629735",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Link/SVG/ic_fluent_link_24_filled.svg"
+  },
+  "ic_fluent_link_24_regular.svg": {
+   "sha256": "6792b4658fb8334e1214ec8c558e1295676d084ae7d3b7e60fe1339bfed28548",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Link/SVG/ic_fluent_link_24_regular.svg"
+  },
+  "ic_fluent_more_horizontal_24_regular.svg": {
+   "sha256": "aacb8ee10e503858f5465d18beb79f16d1ad790eb2b802127ee572062129fc3a",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/More Horizontal/SVG/ic_fluent_more_horizontal_24_regular.svg"
+  },
+  "ic_fluent_music_note_2_24_filled.svg": {
+   "sha256": "7bbe41434729ca7a48c7c06a2d9798356ec9efaeaef343f1357a8650bfdba461",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Music Note 2/SVG/ic_fluent_music_note_2_24_filled.svg"
+  },
+  "ic_fluent_open_24_regular.svg": {
+   "sha256": "1c6f88021029a3f1faa19e77f8d7d5eca72a5b01fdecca66515cabe28c74653e",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Open/SVG/ic_fluent_open_24_regular.svg"
+  },
+  "ic_fluent_panel_left_24_regular.svg": {
+   "sha256": "4f9e2178b40bfcf45e1319490d8c18a21371de42877888ce167f2af79c773176",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Panel Left/SVG/ic_fluent_panel_left_24_regular.svg"
+  },
+  "ic_fluent_panel_right_24_regular.svg": {
+   "sha256": "6f3c2964c9352fe6062ee59ef2c658cdf56ddbcf68629ac8ab0b222d9742abd9",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Panel Right/SVG/ic_fluent_panel_right_24_regular.svg"
+  },
+  "ic_fluent_panel_right_default_28_regular.svg": {
+   "sha256": "1105b78dde802878d95ca0ff14dd14eb80da3e97731c2e4f5c44b601e0eaa9ba",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Panel Right Default/SVG/ic_fluent_panel_right_default_28_regular.svg"
+  },
+  "ic_fluent_rename_24_regular.svg": {
+   "sha256": "b5e15de832d52e2e11c4e543e46a0ec1570ce3e1cbd7a1eb28830b89b49c25ca",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Rename/SVG/ic_fluent_rename_24_regular.svg"
+  },
+  "ic_fluent_search_24_regular.svg": {
+   "sha256": "dc8ec761e8cdc52032b86e15c424716ded96d168970b5b611257253a41484b62",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Search/SVG/ic_fluent_search_24_regular.svg"
+  },
+  "ic_fluent_share_24_regular.svg": {
+   "sha256": "1938a31fa87cd929b8a6f6bb321f877c4f46843443a2fc6efef291154adc78f1",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Share/SVG/ic_fluent_share_24_regular.svg"
+  },
+  "ic_fluent_slide_text_24_filled.svg": {
+   "sha256": "57ac9c21e2a40221f8a3067b5492eb655f44471683aa8c7a39dce99941b628b2",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Slide Text/SVG/ic_fluent_slide_text_24_filled.svg"
+  },
+  "ic_fluent_square_24_regular.svg": {
+   "sha256": "12323ea35cf41e62d11a2e73303d20e03dec20cb3727eb3a41be6a6c954be30f",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Square/SVG/ic_fluent_square_24_regular.svg"
+  },
+  "ic_fluent_square_multiple_24_regular.svg": {
+   "sha256": "6d32afd497461779653097ed32bf2fa282e47ec63c11210345de935a3de77cba",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Square Multiple/SVG/ic_fluent_square_multiple_24_regular.svg"
+  },
+  "ic_fluent_star_24_filled.svg": {
+   "sha256": "48375e20f37f3e05ed2581d7acf1a5293a0ae3a5463d00a31a9c557f12c9265c",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Star/SVG/ic_fluent_star_24_filled.svg"
+  },
+  "ic_fluent_subtract_24_regular.svg": {
+   "sha256": "8c2e073d38e1442d7726f60dd7886dff5b498550cdf030fae6102adac5859f0c",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Subtract/SVG/ic_fluent_subtract_24_regular.svg"
+  },
+  "ic_fluent_text_font_24_filled.svg": {
+   "sha256": "57b2bc25c4e4c683d1be3e6801be278eb733e38704437070d50ba08d5479f1a1",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Text Font/SVG/ic_fluent_text_font_24_filled.svg"
+  },
+  "ic_fluent_usb_stick_24_filled.svg": {
+   "sha256": "0e47597f063205ad669bce1ad75eebc4aba4cb9ec65c455ff3453e6f10a2e116",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Usb Stick/SVG/ic_fluent_usb_stick_24_filled.svg"
+  },
+  "ic_fluent_video_24_filled.svg": {
+   "sha256": "8df6aa9bf8c293902b2376c00915cb87ca2b83fad4c9c58b7f8c132a18c8e76e",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Video/SVG/ic_fluent_video_24_filled.svg"
+  }
+ },
+ "license": {
+  "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+  "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+  "upstream_path": "LICENSE"
+ }
+}

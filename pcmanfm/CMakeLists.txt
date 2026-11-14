@@ -64,6 +64,14 @@ qt6_add_resources(pcmanfm-core explorer_icons
     PREFIX "/icons/win11-explorer-qt"
     BASE "${PROJECT_SOURCE_DIR}/icons/explorer"
     FILES ${EXPLORER_ICON_FILES})
+# Fluent UI System Icons (MIT): themes generated from icons/fluent by scripts/build_fluent_theme.py, embedded as
+# `fluent_icons` (prefix /icons -> :/icons/win11-fluent[-dark]/..., :/icons/names.json).
+include("${PROJECT_SOURCE_DIR}/icons/fluent/FluentTheme.cmake")
+explorer_generate_fluent_theme("${CMAKE_BINARY_DIR}/fluent-theme" EXPLORER_FLUENT_FILES)
+qt6_add_resources(pcmanfm-core fluent_icons
+    PREFIX "/icons"
+    BASE "${CMAKE_BINARY_DIR}/fluent-theme"
+    FILES ${EXPLORER_FLUENT_FILES})
 install(FILES "${PROJECT_SOURCE_DIR}/icons/explorer/scalable/places/folder.svg"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps"
     RENAME win11-explorer-qt.svg)

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Original window chrome and hand-drawn icons; no Microsoft assets.
+// Original window chrome; icons are the MIT-licensed Fluent UI System Icons (icons/fluent/NOTICE), no Windows assets.
 #include "mainwindow.h"
 #include "application.h"
 #include "tabpage.h"
@@ -286,6 +286,7 @@ void MainWindow::applyExplorerTheme() {
     const bool dark = ExplorerAnimation::darkMode();
     if(dark == explorerDark_) return;
     explorerDark_ = dark;
+    ExplorerIcons::installTheme();   // views/places follow with the matching generated Fluent theme
     setStyleSheet(explorerStyleSheet());
     for(auto* button : findChildren<QToolButton*>()) {
         if(!button->styleSheet().isEmpty()) ExplorerAnimation::styleButton(button);
@@ -359,7 +360,7 @@ void MainWindow::setupExplorerChrome() {
     menuButton(ui.menu_View_2,"explorerView","view",tr("Visualizar"));
     auto* more = menuButton(ui.actionMenu->menu(),"explorerMore","more",tr("Mais")); more->setToolButtonStyle(Qt::ToolButtonIconOnly); more->setFixedWidth(40);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
-    command(ui.actionFolderProperties,"explorerProperties","view",tr("Propriedades da pasta"));
+    command(ui.actionFolderProperties,"explorerProperties","properties",tr("Propriedades da pasta"));
     addToolBarBreak(Qt::TopToolBarArea); addToolBar(Qt::TopToolBarArea,explorerCommands_);
     ui.statusbar->setSizeGripEnabled(false); ui.splitter->setHandleWidth(1); ui.splitter->setSizes({180,924}); ui.sidePane->setIconSize(QSize(16,16));
     for(auto* placesTree : ui.sidePane->findChildren<QTreeView*>()) {

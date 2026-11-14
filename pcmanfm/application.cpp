@@ -57,6 +57,9 @@
 #include "preferencesdialog.h"
 
 #include "launcher.h"
+#include "explorericons.h"
+#include <QStyleHints>
+#include <QGuiApplication>
 #include "xdgdir.h"
 #include "connectserverdialog.h"
 
@@ -64,6 +67,7 @@
 
 
 int qInitResources_explorer_icons();
+int qInitResources_fluent_icons();
 
 namespace PCManFM {
 
@@ -384,8 +388,11 @@ bool Application::parseCommandLineArgs() {
 
 void Application::init() {
     ::qInitResources_explorer_icons();
-    QIcon::setFallbackThemeName(QStringLiteral("Adwaita"));
-    QIcon::setThemeName(QStringLiteral("win11-explorer-qt"));
+    ::qInitResources_fluent_icons();
+    // Fluent UI System Icons (MIT) as theme and fallback, set before any view exists and only for this process
+    // (nothing is written to the user's Qt/Linux icon configuration).
+    ExplorerIcons::installTheme();
+    connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [] { ExplorerIcons::installTheme(); });
 
     // install the translations built-into Qt itself
     if(qtTranslator.load(QStringLiteral("qt_") + QLocale::system().name(), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {

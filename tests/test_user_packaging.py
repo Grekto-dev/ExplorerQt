@@ -34,6 +34,8 @@ def add_docs(prefix: Path):
     for name in pkg.REQUIRED_DOCS:
         if name == 'LICENSE.ICU':  # make-deb.sh re-checks the pinned sha256, so a fake text would be refused
             shutil.copy2(ROOT / 'packaging/licenses/LICENSE.ICU', dest / name)
+        elif name == 'LICENSE.Fluent-MIT':  # pinned the same way
+            shutil.copy2(ROOT / 'icons/fluent/LICENSE', dest / name)
         else:
             (dest / name).write_text(f'text of {name}\n')
 
@@ -818,7 +820,7 @@ class IcuLicenseAndCopyright(unittest.TestCase):
         pkg = load('pkg_licenses')
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / 'repo'
-            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md'):
+            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'icons/fluent/LICENSE'):
                 (repo / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / rel, repo / rel)
             (repo / 'packaging/licenses').mkdir(parents=True)
