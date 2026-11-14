@@ -8,6 +8,7 @@
 #include <libfm-qt6/placesview.h>
 #include <libfm-qt6/placesmodel.h>
 #include <libfm-qt6/placesmodelitem.h>
+#include <gio/gio.h>
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QLayout>
@@ -304,6 +305,27 @@ private:
         return {};
     }
 
+    // Fluent role of a volume/mount node: internal disk, USB/removable or optical, from the GIcon names and the drive flag.
+    static QString driveRole(Fm::PlacesModelItem* it) {
+        GIcon* icon = nullptr; bool removable = false;
+        if(it->type() == Fm::PlacesModelItem::Volume) {
+            GVolume* v = static_cast<Fm::PlacesModelVolumeItem*>(it)->volume();
+            icon = g_volume_get_icon(v);
+            if(GDrive* d = g_volume_get_drive(v)) { removable = g_drive_is_removable(d) || g_drive_is_media_removable(d); g_object_unref(d); }
+        } else if(it->type() == Fm::PlacesModelItem::Mount) {
+            GMount* m = static_cast<Fm::PlacesModelMountItem*>(it)->mount();
+            icon = g_mount_get_icon(m);
+            if(GVolume* v = g_mount_get_volume(m)) {
+                if(GDrive* d = g_volume_get_drive(v)) { removable = g_drive_is_removable(d) || g_drive_is_media_removable(d); g_object_unref(d); }
+                g_object_unref(v);
+            }
+        }
+        QStringList names;
+        if(icon && G_IS_THEMED_ICON(icon)) for(const char* const* n = g_themed_icon_get_names(G_THEMED_ICON(icon)); n && *n; ++n) names << QString::fromUtf8(*n);
+        if(icon) g_object_unref(icon);
+        return explorerDriveRole(names, removable);
+    }
+
     static bool isNetwork(Fm::PlacesModelItem* it) {
         if(it->type() != Fm::PlacesModelItem::Volume && it->type() != Fm::PlacesModelItem::Mount) return false;
         const Fm::FilePath path = it->path();
@@ -360,7 +382,7 @@ private:
             if(home) pc->appendRow(makeNode(home, QStringLiteral("folder"), QDir::home().dirName().isEmpty() ? home->text() : QDir::home().dirName(), false));
             for(int i = 0; devicesRoot && i < devicesRoot->rowCount(); ++i) {
                 auto* item = static_cast<Fm::PlacesModelItem*>(devicesRoot->child(i, 0));
-                if(item && visible(item) && !isNetwork(item)) pc->appendRow(makeNode(item, QStringLiteral("drive"), item->text(), false));
+                if(item && visible(item) && !isNetwork(item)) pc->appendRow(makeNode(item, driveRole(item), item->text(), false));
             }
         }
         if(network) {
@@ -532,6 +554,11 @@ void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark) {
     if(pane) if(auto* tree = qobject_cast<QTreeView*>(pane->view())) { tree->setStyleSheet(explorerNavStyleSheet(dark)); tree->viewport()->update(); }
     if(pane) if(auto* nav = navTreeOf(pane)) nav->applyStyle(dark);
     if(statusBar) { statusBar->setStyleSheet(explorerNavStyleSheet(dark)); statusBar->update(); }
+}
+
+QString explorerDriveRole(const QStringList& iconNames, bool removable) {
+    for(const QString& n : iconNames) if(n.contains(QLatin1String("optical")) || n.contains(QLatin1String("cdrom")) || n.contains(QLatin1String("dvd"))) return QStringLiteral("optical-drive");
+    return removable ? QStringLiteral("usb") : QStringLiteral("drive");
 }
 
 bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device) {

@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <QColor>
 #include <QString>
+#include <QStringList>
 #include <QtGlobal>
 
 class QSplitter;
@@ -63,6 +64,9 @@ void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
 
 // True when a mounted filesystem is a network share (shown under "Rede" instead of "Este Computador").
 bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device);
+
+// Fluent icon role of a drive from its GIcon names ("drive-optical", "media-removable", ...) and whether it is removable.
+QString explorerDriveRole(const QStringList& iconNames, bool removable);
 
 // Status text rules of the Windows 11 Explorer (pt-BR). Pure functions so that they can be tested.
 QString explorerStatusTotalText(int items);                                          // "0 itens" "1 item" "14 itens"

@@ -114,6 +114,15 @@ private Q_SLOTS:
             QVERIFY2(!explorerIsNetworkFilesystem(fs, "/dev/sdb1"), fs);
     }
 
+    void driveRoleFollowsGioIconNamesAndRemovability() {
+        QCOMPARE(explorerDriveRole({QStringLiteral("drive-harddisk-solidstate"), QStringLiteral("drive-harddisk")}, false), QStringLiteral("drive"));
+        QCOMPARE(explorerDriveRole({QStringLiteral("drive-removable-media-usb"), QStringLiteral("drive-removable-media")}, true), QStringLiteral("usb"));
+        QCOMPARE(explorerDriveRole({QStringLiteral("drive-harddisk-usb"), QStringLiteral("drive-harddisk")}, true), QStringLiteral("usb"));
+        QCOMPARE(explorerDriveRole({QStringLiteral("drive-optical")}, true), QStringLiteral("optical-drive"));
+        QCOMPARE(explorerDriveRole({QStringLiteral("media-optical-cd-audio"), QStringLiteral("media-optical")}, false), QStringLiteral("optical-drive"));
+        QCOMPARE(explorerDriveRole({}, false), QStringLiteral("drive"));
+    }
+
     // ---- navigation pane ----
     void paneHasMeasuredWidthAndNoGroupHeaders() {
         QTemporaryDir fx; makeFixture(fx);
