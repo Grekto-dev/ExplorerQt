@@ -338,12 +338,19 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(QString::fromUtf8(w.currentPage()->path().localPath().get()), home_, 4000);   // the personal folder is the first child
         QVERIFY(!name.isEmpty());
     }
-    void networkHasNoChevronWithoutMountsAndSelectionFollowsTheCurrentFolder() {
+    void networkChevronFollowsItsMountsAndSelectionFollowsTheCurrentFolder() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
         QVERIFY(showAndFocusPane(w, tree));
-        const QModelIndex net = findRow(tree, QStringLiteral("Rede")); QVERIFY(net.isValid());
-        QCOMPARE(tree->model()->hasChildren(net), false);                     // no network mounts in the fixture: nothing to expand
+        const QModelIndex net = findRow(tree, QStringLiteral("Rede")), pc = findRow(tree, QStringLiteral("Este Computador")); QVERIFY(net.isValid() && pc.isValid());
+        for(int i = 0; i < tree->model()->rowCount(net); ++i) QCOMPARE(tree->model()->index(i, 0, net).data(Qt::UserRole + 100).toString(), QStringLiteral("network"));
+        for(int i = 0; i < tree->model()->rowCount(pc); ++i) QVERIFY(tree->model()->index(i, 0, pc).data(Qt::UserRole + 100).toString() != QStringLiteral("network"));
+        // the chevron is drawn for "Rede" exactly when it has mounts below it (the result depends on the machine's mounts, the rule does not)
+        QTest::mouseMove(tree->viewport(), QPoint(100, 5)); QTest::qWait(30);
+        const QRect r = tree->visualRect(net); const int cy = r.bottom() + 1 - kExplorerNavItemHeight / 2;
+        const QImage img = grabView(tree); int ink = 0;
+        for(int y = cy - 8; y <= cy + 8; ++y) for(int x = kExplorerNavChevronX - 8; x <= kExplorerNavChevronX + 8; ++x) if(QColor(img.pixel(x, y)).lightness() < 200) ++ink;
+        QCOMPARE(ink > 5, tree->model()->hasChildren(net));
         w.chdir(fp(QDir(home_).filePath(QStringLiteral("Documents"))));
         QTRY_VERIFY_WITH_TIMEOUT(tree->currentIndex().isValid() && tree->currentIndex().data().toString() == QStringLiteral("Documentos"), 4000);
     }
