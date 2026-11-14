@@ -99,12 +99,13 @@ StatusBar::StatusBar(QWidget *parent):
     statusLabel_->hide();   // transient text only (see showMessage); the permanent texts are the two labels below
 
     auto* left = new QWidget(this);
-    auto* ll = new QHBoxLayout(left); ll->setContentsMargins(16, 0, 0, 0); ll->setSpacing(0);
+    auto* ll = new QHBoxLayout(left); ll->setContentsMargins(11, 0, 0, 0); ll->setSpacing(0);
     totalLabel_ = new QLabel(left); totalLabel_->setObjectName(QStringLiteral("explorerStatusTotal"));
     separator_ = new QWidget(left); separator_->setFixedSize(1, 12); separator_->setVisible(false);
     separator_->setAutoFillBackground(true);
     selectionLabel_ = new QLabel(left); selectionLabel_->setObjectName(QStringLiteral("explorerStatusSelection")); selectionLabel_->setVisible(false);
-    ll->addWidget(totalLabel_); ll->addSpacing(10); ll->addWidget(separator_); ll->addSpacing(10); ll->addWidget(selectionLabel_); ll->addStretch(1);
+    for(QLabel* l : {totalLabel_, selectionLabel_}) l->setContentsMargins(0, 0, 0, 4);   // lifts the text 1 px above the centre line (A14 rows 624..632)
+    ll->addWidget(totalLabel_); ll->addSpacing(9); ll->addWidget(separator_); ll->addSpacing(9); ll->addWidget(selectionLabel_); ll->addStretch(1);
     addWidget(left, 1);
 
     auto* right = new QWidget(this);

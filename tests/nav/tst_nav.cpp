@@ -368,6 +368,14 @@ private Q_SLOTS:
             w.currentPage()->folderView()->childView()->setFocus();
             QTest::qWait(700);
             w.grab().save(QStringLiteral("%1/nav-%2.png").arg(dir, dark ? QStringLiteral("dark") : QStringLiteral("light")));
+            // expanded "Este Computador" with the pointer over the pane (chevrons visible), as A10-expandido-hover-seta
+            const QModelIndex pc = findRow(view, QStringLiteral("Este Computador"));
+            if(pc.isValid()) {
+                view->setExpanded(pc, true);
+                QTest::mouseMove(view->viewport(), QPoint(100, view->visualRect(pc).center().y() - 40)); QTest::qWait(200);
+                view->verticalScrollBar()->setValue(view->verticalScrollBar()->maximum()); QTest::qWait(100);
+                w.grab().save(QStringLiteral("%1/nav-%2-expanded-hover.png").arg(dir, dark ? QStringLiteral("dark") : QStringLiteral("light")));
+            }
         }
     }
     void darkSchemeStaysLegible() {
@@ -431,6 +439,34 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(sel->text(), QStringLiteral("2 itens selecionados"), 4000);
         fv->childView()->selectionModel()->clearSelection();
         QTRY_VERIFY_WITH_TIMEOUT(!sel->isVisible(), 4000);
+    }
+    // A03/A14 (Windows, 1104x642 crop, bar top y=618): text ink starts x=16, rows 624..632 (bar top + 6..14), divider #f7f7f7 at x=65
+    // 11 px after the last ink column of "14 itens" (x=54) and 12 px before the first ink column of the selection text (x=77).
+    void statusTextAndDividerSitOnTheMeasuredPixels() {
+        QTemporaryDir fx; makeFixture(fx);   // 4 entries + 10 = the "14 itens" of the reference
+        for(int i = 0; i < 10; ++i) { QFile f(fx.filePath(QStringLiteral("extra%1.txt").arg(i))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(QByteArray(1024, 'x')); }
+        MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+        auto* sel = w.findChild<QLabel*>(QStringLiteral("explorerStatusSelection")); QVERIFY(sel);
+        auto* fv = w.currentPage()->folderView();
+        QTRY_VERIFY(fv->childView()->model()->rowCount() == 14);
+        fv->childView()->selectionModel()->select(fv->childView()->model()->index(1, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTRY_VERIFY_WITH_TIMEOUT(sel->isVisible(), 4000); QTest::qWait(100);
+        auto* sb = w.findChild<QStatusBar*>(); QVERIFY(sb);
+        const int top = sb->mapTo(&w, QPoint(0, 0)).y();
+        const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const auto dark = [&](int x) { for(int y = top + 2; y < top + 22; ++y) if(QColor(img.pixel(x, y)).lightness() < 160) return true; return false; };
+        int first = -1; for(int x = 5; x < 300 && first < 0; ++x) if(dark(x)) first = x;
+        QVERIFY2(first >= 15 && first <= 17, qPrintable(QStringLiteral("first ink x=%1").arg(first)));
+        int lastTotal = first; for(int x = first; x < 300 && x - lastTotal < 8; ++x) if(dark(x)) lastTotal = x;      // gap > 8 px = end of the first label
+        int div = -1; for(int x = lastTotal + 1; x < 300 && div < 0; ++x) if(img.pixel(x, top + 12) == qRgb(0xf7, 0xf7, 0xf7)) div = x;
+        QVERIFY2(div >= 0 && div - lastTotal == 11, qPrintable(QStringLiteral("divider x=%1 lastInk=%2").arg(div).arg(lastTotal)));
+        int second = -1; for(int x = div + 1; x < 400 && second < 0; ++x) if(dark(x)) second = x;
+        QVERIFY2(second - div == 12, qPrintable(QStringLiteral("second ink x=%1 divider=%2").arg(second).arg(div)));
+        int rowTop = -1; for(int y = top; y < top + 24 && rowTop < 0; ++y) for(int x = first; x <= lastTotal; ++x) if(QColor(img.pixel(x, y)).lightness() < 160) { rowTop = y; break; }
+        QVERIFY2(rowTop - top >= 5 && rowTop - top <= 6, qPrintable(QStringLiteral("ink top at bar+%1").arg(rowTop - top)));
+        int d0 = -1, d1 = -1; for(int y = top; y < top + 24; ++y) if(img.pixel(div, y) == qRgb(0xf7, 0xf7, 0xf7)) { if(d0 < 0) d0 = y; d1 = y; }
+        QCOMPARE(d1 - d0 + 1, 12);
+        QVERIFY2(d0 - top >= 5 && d0 - top <= 6, qPrintable(QStringLiteral("divider top at bar+%1").arg(d0 - top)));   // measured y 623..634 on a bar starting at 618
     }
     void modeButtonsReflectAndChangeTheViewMode() {
         QTemporaryDir fx; makeFixture(fx);
