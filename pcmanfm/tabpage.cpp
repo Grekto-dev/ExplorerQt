@@ -19,6 +19,7 @@
 
 
 #include "tabpage.h"
+#include "explorercontent.h"
 #include "launcher.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/mountoperation.h>
@@ -117,7 +118,7 @@ TabPage::TabPage(QWidget* parent):
     Settings& settings = static_cast<Application*>(qApp)->settings();
 
     // create proxy folder model to do item filtering
-    proxyModel_ = new ProxyFolderModel();
+    proxyModel_ = new ExplorerFolderProxy();
     proxyModel_->setShowHidden(settings.showHidden());
     proxyModel_->setBackupAsHidden(settings.backupAsHidden());
     proxyModel_->setShowThumbnails(settings.showThumbnails());

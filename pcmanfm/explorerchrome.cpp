@@ -334,11 +334,10 @@ QWidget#sidePane { background:white; }
 QWidget#sidePane QTreeView { background:white; border:0; outline:0; }
 QWidget#sidePane QTreeView::item { min-height:30px; padding-left:8px; }
 QAbstractItemView { background:white; border:0; selection-background-color:#cce8ff; selection-color:#202020; outline:0; }
-QAbstractItemView::item:hover { background:#f1f1f1; }
-QAbstractItemView::item:selected { background:#cce8ff; color:#202020; }
-QHeaderView { background:white; }
-QHeaderView::section { background:white; color:#555; border:0; border-right:1px solid #ededed; border-bottom:1px solid #ededed; padding:6px 8px; }
-QStatusBar { background:white; border-top:1px solid #eeeeee; min-height:24px; }
+/* phase5/content: file-list rows and header are painted by ExplorerContentStyle; these generic ::item/header rules
+   are kept only for the navigation pane (the nav front replaces them). */
+QWidget#sidePane QAbstractItemView::item:hover { background:#f1f1f1; }
+QWidget#sidePane QAbstractItemView::item:selected { background:#cce8ff; color:#202020; }
 QStatusBar::item { border:0; }
 )CSS"), dark);
     // The generic QLineEdit rule must not win over the specific chrome ones (equal specificity -> later wins).

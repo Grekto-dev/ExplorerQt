@@ -339,7 +339,7 @@ bool Settings::loadFile(QString filePath) {
                               .expandedTo(QSize(0, 0))).boundedTo(QSize(48, 48));
 
     // detailed list columns
-    customColumnWidths_ = settings.value(QStringLiteral("CustomColumnWidths"), QVariantList{300,160,100,180,180,180,100,100}).toList();
+    customColumnWidths_ = settings.value(QStringLiteral("CustomColumnWidths"), QVariantList{256,144,120,80,180,180,100,100}).toList();
     hiddenColumns_ = settings.value(QStringLiteral("HiddenColumns"), QVariantList{
         int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime),
         int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)}).toList();

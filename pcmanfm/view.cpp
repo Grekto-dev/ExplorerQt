@@ -31,6 +31,13 @@
 #include <QProxyStyle>
 #include <QStyleOption>
 #include <QDropEvent>
+#include <QLabel>
+#include <QHeaderView>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QTreeView>
+#include "explorercontent.h"
+#include "exploreranimation.h"
 #include <QMimeData>
 #include <QTimer>
 #include <libfm-qt6/fileoperation.h>
@@ -40,29 +47,6 @@
 
 namespace PCManFM {
 namespace {
-
-class ExplorerSelectionStyle final : public QProxyStyle {
-public:
-    explicit ExplorerSelectionStyle(const QString& baseStyleName)
-        : QProxyStyle(baseStyleName) {
-    }
-
-    void drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
-                     const QWidget* widget = nullptr) const override {
-        if(element == CE_RubberBand && option) {
-            painter->save();
-            // SourceOver inferred from held/released reference pixels: white
-            // -> (170,204,238), black -> (0,34,68). Keep backing text/icons.
-            painter->fillRect(option->rect, QColor(0, 102, 204, 85));
-            painter->setPen(QColor(0, 120, 212));
-            painter->setBrush(Qt::NoBrush);
-            painter->drawRect(option->rect.adjusted(0, 0, -1, -1));
-            painter->restore();
-            return;
-        }
-        QProxyStyle::drawControl(element, option, painter, widget);
-    }
-};
 
 } // namespace
 
@@ -86,16 +70,75 @@ void View::applyRubberBandStyle() {
     }
     // setViewMode(sameMode) keeps this widget. QSS may wrap child->style(),
     // so locate our explicitly parented proxy instead of inspecting that wrapper.
-    ExplorerSelectionStyle* localStyle = nullptr;
+    ExplorerContentStyle* localStyle = nullptr;
     for(auto* object : child->children()) {
-        if((localStyle = dynamic_cast<ExplorerSelectionStyle*>(object))) break;
+        if((localStyle = dynamic_cast<ExplorerContentStyle*>(object))) break;
     }
     if(!localStyle) {
-        localStyle = new ExplorerSelectionStyle(qApp->style()->objectName());
+        localStyle = new ExplorerContentStyle(qApp->style()->objectName());
         localStyle->setParent(child);
         child->setStyle(localStyle);
     }
     child->viewport()->installEventFilter(this);
+    child->installEventFilter(this);
+    // Phase 5 content: Explorer rows/header/scrollbars, local to this view (the QSS is ONE line for integration).
+    explorerDark_ = ExplorerAnimation::darkMode();
+    explorerApplyContentTheme(child, explorerDark_);
+    if(auto* tree = qobject_cast<QTreeView*>(child)) {
+        tree->setIndentation(0);
+        tree->header()->setStyle(localStyle);   // header paints through the same local style (never the app style)
+        tree->header()->setSectionsClickable(true);
+        tree->header()->setHighlightSections(false);
+        tree->header()->setMouseTracking(true);
+        tree->header()->viewport()->setMouseTracking(true);
+        tree->header()->viewport()->setAttribute(Qt::WA_Hover, true);   // hover fill on header sections
+        tree->header()->setMinimumSectionSize(40);
+        tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    }
+    if(!emptyLabel_) {
+        emptyLabel_ = new QLabel(child->viewport());
+        emptyLabel_->setObjectName(QStringLiteral("explorerEmptyLabel"));
+        emptyLabel_->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
+        emptyLabel_->hide();
+    }
+    else if(emptyLabel_->parentWidget() != child->viewport()) {
+        emptyLabel_->setParent(child->viewport());
+    }
+    if(!emptyTimerStarted_) {
+        emptyTimerStarted_ = true;
+        auto* timer = new QTimer(this);
+        timer->setInterval(200);
+        connect(timer, &QTimer::timeout, this, &View::updateEmptyLabel);
+        timer->start();
+    }
+}
+
+void View::updateEmptyLabel() {
+    auto* child = childView();
+    if(!child || !emptyLabel_ || emptyLabel_->parentWidget() != child->viewport()) return;
+    const bool empty = model() && model()->rowCount() == 0 && folder() && folder()->isLoaded();
+    if(empty) {
+        const QColor c = explorerContentTokens(explorerDark_).secondaryText;
+        QPalette p = emptyLabel_->palette();
+        p.setColor(QPalette::WindowText, c);
+        emptyLabel_->setPalette(p);
+        emptyLabel_->setText(QCoreApplication::translate("ExplorerContent", "This folder is empty."));
+        emptyLabel_->adjustSize();
+        emptyLabel_->move((child->viewport()->width() - emptyLabel_->width()) / 2, 10);
+        emptyLabel_->raise();
+    }
+    emptyLabel_->setVisible(empty);
+}
+
+bool View::event(QEvent* event) {
+    if(event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::PaletteChange) {
+        const bool dark = ExplorerAnimation::darkMode();
+        if(dark != explorerDark_ && childView()) {
+            explorerDark_ = dark;
+            explorerApplyContentTheme(childView(), dark);
+        }
+    }
+    return Fm::FolderView::event(event);
 }
 
 void View::setViewMode(Fm::FolderView::ViewMode mode) {
@@ -105,6 +148,41 @@ void View::setViewMode(Fm::FolderView::ViewMode mode) {
 }
 
 bool View::eventFilter(QObject* watched, QEvent* event) {
+    if(auto* child = childView()) {
+        if(watched == child->viewport()) {
+            switch(event->type()) {
+            case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
+                const QPoint pos = event->type() == QEvent::MouseMove ? static_cast<QMouseEvent*>(event)->position().toPoint()
+                                                                      : static_cast<QHoverEvent*>(event)->position().toPoint();
+                const int row = child->indexAt(pos).isValid() ? child->indexAt(pos).row() + 1 : 0;
+                if(child->property("explorerHoverRow").toInt() != row) {
+                    child->setProperty("explorerHoverRow", row);
+                    child->viewport()->update();
+                }
+                break;
+            }
+            case QEvent::Leave: case QEvent::HoverLeave:
+                if(child->property("explorerHoverRow").toInt() != 0) {
+                    child->setProperty("explorerHoverRow", 0);
+                    child->viewport()->update();
+                }
+                break;
+            case QEvent::MouseButtonPress:
+                child->setProperty("explorerKeyboardFocus", false);   // focus rectangle only after keyboard use
+                break;
+            case QEvent::Resize:
+                QTimer::singleShot(0, this, &View::updateEmptyLabel);
+                break;
+            default: break;
+            }
+        }
+        else if(watched == child && event->type() == QEvent::KeyPress) {
+            if(!child->property("explorerKeyboardFocus").toBool()) {
+                child->setProperty("explorerKeyboardFocus", true);
+                child->viewport()->update();
+            }
+        }
+    }
     // libfm-qt asks which action to use for an unmodified drop. Explorer instead
     // moves local files on the same filesystem. Keep other drops upstream,
     // including explicit Ctrl-copy and nonlocal/unknown filesystem cases.
