@@ -13,8 +13,11 @@
 #include <QDateTime>
 #include <QFileInfo>
 #include <QHeaderView>
+#include <QLayout>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPointer>
+#include <QScrollBar>
 #include <QStyleOption>
 #include <QTreeView>
 #include <cmath>
@@ -26,7 +29,10 @@ QString ctr(const char* source) { return QCoreApplication::translate("ExplorerCo
 constexpr int kRowHeight = 28;      // measured
 constexpr int kPillInsetY = 2;      // measured (24 px pill in a 28 px row)
 constexpr int kPillShortRight = 4;  // measured: pill ends 4 px before the last column edge
-constexpr int kPillRadius = 4;      // UNMEASURED (A03 corner pixels are antialiased ~3-4 px)
+constexpr qreal kPillRadius = 1.0;  // R2: A03/A05/A07 corner = ONE blended pixel (radius ~1); the previous 4 px was a guess
+constexpr int kListIndent = 15;     // A03: list area starts at x=160, header/rows at x=175
+constexpr int kIconBoxLeft = 4;     // B00: row starts 343, folder ink 347 (16 px box at +4), file ink 349 (12 px glyph in the box)
+constexpr int kTextOriginLeft = 24; // B00: text ink starts at +25 (368-343); glyph bearing 1 px
 constexpr int kTextPad = 8;         // measured: 14/11/2026 starts 8 px after the divider
 constexpr int kHeaderHeight = 29;   // 25 px of header (136..160) + 4 px gap before the first row (165)
 constexpr int kHeaderDrawHeight = 25;
@@ -65,7 +71,11 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.selectedHover = QColor(0xcc, 0xe8, 0xff);   // measured: hover+selected == selected
         t.selectedInactive = QColor(0xd9, 0xd9, 0xd9);
         t.hover = QColor(0xd9, 0xee, 0xff);
-        t.focusRect = QColor(0x1b, 0x1b, 0x1b);
+        t.focusRect = QColor(0x00, 0x00, 0x00);   // R2: A07 pixel read #000000 (was #1b1b1b)
+        t.selectedBorder = QColor(0x00, 0x78, 0xd4);
+        t.selectedBorderCurrent = QColor(0x00, 0x00, 0x00);
+        t.selectedBorderInactive = QColor(0x94, 0x94, 0x94);
+        t.editorBorder = QColor(0x00, 0x78, 0xd4);
         t.headerDivider = QColor(0xe5, 0xe5, 0xe5);
         t.headerHover = QColor(0xd9, 0xeb, 0xf9);
         t.headerArrow = QColor(0x7f, 0x7f, 0x7f);
@@ -82,6 +92,10 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.selectedInactive = QColor(0x3a, 0x3a, 0x3a);
         t.hover = QColor(0x2e, 0x3a, 0x48);
         t.focusRect = QColor(0xff, 0xff, 0xff);
+        t.selectedBorder = QColor(0x4c, 0xc2, 0xff);
+        t.selectedBorderCurrent = QColor(0xff, 0xff, 0xff);
+        t.selectedBorderInactive = QColor(0x70, 0x70, 0x70);
+        t.editorBorder = QColor(0x4c, 0xc2, 0xff);
         t.headerDivider = QColor(0x3a, 0x3a, 0x3a);
         t.headerHover = QColor(0x33, 0x3d, 0x4a);
         t.headerArrow = QColor(0xa0, 0xa0, 0xa0);
@@ -104,8 +118,18 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
         p.setColor(group, QPalette::Highlight, group == QPalette::Active ? t.selectedActive : t.selectedInactive);
     }
     view->setPalette(p);
+    // A03: 15 px indent left of the list (header + rows). QSS padding / contents margins are ignored by the item views, so the
+    // owning FolderView layout carries the margin and paints the same white/dark base behind it.
+    if(QWidget* owner = view->parentWidget()) {
+        if(owner->layout()) owner->layout()->setContentsMargins(kListIndent, 0, 0, 0);
+        QPalette op = owner->palette();
+        op.setColor(QPalette::Window, t.background);
+        owner->setPalette(op);
+        owner->setAutoFillBackground(true);
+    }
     view->setAlternatingRowColors(false);
     view->setProperty("explorerContent", true);
+    explorerInstallScrollBarHover();
     view->setStyleSheet(explorerContentStyleSheet(dark));
 }
 
@@ -185,8 +209,13 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
     const int row = vo->index.row();
     const bool hover = tree ? view->property("explorerHoverRow").toInt() == row + 1  // 1-based, 0 = none
                             : bool(vo->state & QStyle::State_MouseOver);
-    QColor fill;
-    if(selected) fill = (vo->state & QStyle::State_Active) ? t.selectedActive : t.selectedInactive;
+    QColor fill, border;
+    const bool active = vo->state & QStyle::State_Active;
+    const bool current = vo->state & QStyle::State_HasFocus;
+    if(selected) {
+        fill = active ? t.selectedActive : t.selectedInactive;
+        border = !active ? t.selectedBorderInactive : (current ? t.selectedBorderCurrent : t.selectedBorder);
+    }
     else if(hover) fill = t.hover;
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing, true);
@@ -195,12 +224,16 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
         painter->setBrush(fill);
         painter->drawRoundedRect(QRectF(pill), kPillRadius, kPillRadius);
     }
-    // keyboard focus: 1 px rectangle without fill (A07), only after keyboard navigation
-    if((vo->state & QStyle::State_HasFocus) && view->property("explorerKeyboardFocus").toBool()) {
-        painter->setRenderHint(QPainter::Antialiasing, false);
+    if(border.isValid()) {   // 1 px border drawn inside the 24 px pill
+        painter->setPen(QPen(border, 1));
+        painter->setBrush(Qt::NoBrush);
+        painter->drawRoundedRect(QRectF(pill).adjusted(0.5, 0.5, -0.5, -0.5), kPillRadius, kPillRadius);
+    }
+    // keyboard focus on an UNSELECTED row: 1 px rectangle without fill (A07), only after keyboard navigation
+    else if(current && view->property("explorerKeyboardFocus").toBool()) {
         painter->setPen(QPen(t.focusRect, 1));
         painter->setBrush(Qt::NoBrush);
-        painter->drawRect(pill.adjusted(0, 0, -1, -1));
+        painter->drawRoundedRect(QRectF(pill).adjusted(0.5, 0.5, -0.5, -0.5), kPillRadius, kPillRadius);
     }
     painter->restore();
 }
@@ -314,6 +347,23 @@ int ExplorerContentStyle::pixelMetric(PixelMetric metric, const QStyleOption* op
     return QProxyStyle::pixelMetric(metric, option, widget);
 }
 
+QRect ExplorerContentStyle::subElementRect(SubElement element, const QStyleOption* option, const QWidget* widget) const {
+    QRect r = QProxyStyle::subElementRect(element, option, widget);
+    const auto* tree = qobject_cast<const QTreeView*>(widget);
+    const auto* vo = qstyleoption_cast<const QStyleOptionViewItem*>(option);
+    if(tree && vo && vo->index.column() == Fm::FolderModel::ColumnFileName
+       && (element == SE_ItemViewItemDecoration || element == SE_ItemViewItemText)) {
+        const int left = vo->rect.left();
+        if(element == SE_ItemViewItemDecoration) r.moveLeft(left + kIconBoxLeft);
+        else {
+            // text rect starts after the icon box (+4 +16) plus a 4 px gap; QCommonStyle draws text inset by PM_FocusFrameHMargin+1 (8)
+            const int origin = left + kTextOriginLeft;
+            r.setLeft(origin - (pixelMetric(PM_FocusFrameHMargin, option, widget) + 1));
+        }
+    }
+    return r;
+}
+
 QSize ExplorerContentStyle::sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
                                              const QWidget* widget) const {
     if(type == CT_ItemViewItem && isOurView(widget)) {
@@ -327,6 +377,35 @@ QSize ExplorerContentStyle::sizeFromContents(ContentsType type, const QStyleOpti
         return s;
     }
     return QProxyStyle::sizeFromContents(type, option, size, widget);
+}
+
+namespace {
+class ScrollBarHoverFilter final : public QObject {
+public:
+    using QObject::QObject;
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(event->type() == QEvent::Enter || event->type() == QEvent::Leave) {
+            if(auto* sb = qobject_cast<QScrollBar*>(watched)) {
+                const bool on = event->type() == QEvent::Enter;
+                if(sb->property("explorerHover").toBool() != on) {
+                    sb->setProperty("explorerHover", on);
+                    sb->style()->unpolish(sb);   // QSS re-evaluates dynamic-property selectors on polish
+                    sb->style()->polish(sb);
+                    sb->update();
+                }
+            }
+        }
+        return false;
+    }
+};
+}
+
+void explorerInstallScrollBarHover() {
+    static QPointer<ScrollBarHoverFilter> filter;
+    if(!filter && qApp) {
+        filter = new ScrollBarHoverFilter(qApp);
+        qApp->installEventFilter(filter);
+    }
 }
 
 } // namespace PCManFM

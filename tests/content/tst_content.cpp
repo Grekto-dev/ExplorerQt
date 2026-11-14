@@ -14,6 +14,8 @@
 #include <QHeaderView>
 #include <QScrollBar>
 #include <QLabel>
+#include <QLineEdit>
+#include <QPointer>
 #include <QTranslator>
 #include <QPainter>
 #include <QStyleOptionViewItem>
@@ -157,7 +159,8 @@ private Q_SLOTS:
         }
         QCOMPARE(labels, (QStringList{QStringLiteral("Nome"), QStringLiteral("Data de modificação"),
                                       QStringLiteral("Tipo"), QStringLiteral("Tamanho")}));
-        QTRY_COMPARE(h->sectionSize(Fm::FolderModel::ColumnFileName), 256);
+        // R2 (A03): name column 175..432 inclusive = 258 px; dividers at 432/576/696/776 of the 1104 crop
+        QTRY_COMPARE(h->sectionSize(Fm::FolderModel::ColumnFileName), 258);
         QCOMPARE(h->sectionSize(Fm::FolderModel::ColumnFileMTime), 144);
         QCOMPARE(h->sectionSize(Fm::FolderModel::ColumnFileType), 120);
         QCOMPARE(h->sectionSize(Fm::FolderModel::ColumnFileSize), 80);
@@ -249,10 +252,213 @@ private Q_SLOTS:
         QTest::mouseMove(vp, QPoint(xDate, rowTop(6) + 14));
         img = grabSettled(vp).toImage();
         const int top = rowTop(3) + 2;
-        QCOMPARE(hex(img.pixelColor(xDate, top)), QStringLiteral("#1b1b1b"));
-        QCOMPARE(hex(img.pixelColor(xDate, top + 23)), QStringLiteral("#1b1b1b"));
+        QCOMPARE(hex(img.pixelColor(xDate, top)), QStringLiteral("#000000"));      // measured A07: #000000
+        QCOMPARE(hex(img.pixelColor(xDate, top + 23)), QStringLiteral("#000000"));
         QCOMPARE(hex(img.pixelColor(xDate, top + 12)), QStringLiteral("#ffffff"));
     }
+
+    // ---- R2: selection border / current row / hover (A02..A07) --------------------------------
+    // Draws one CE_ItemViewItem of row 1 through the view's real style with the given state flags and returns
+    // the canvas plus the pill geometry (x0 = left edge of the pill, top = first pill row).
+private:
+    struct Pill { QImage img; int x0 = 0; int top = 0; int w = 0; };
+    Pill drawPill(Win& w, QStyle::State state, int row = 1) {
+        Pill r;
+        QStyleOptionViewItem opt;
+        opt.initFrom(w.tree);
+        opt.widget = w.tree;
+        opt.index = w.view->model()->index(row, 0);
+        opt.rect = w.tree->visualRect(opt.index);
+        opt.state = state;
+        r.img = QImage(w.tree->viewport()->size(), QImage::Format_ARGB32);
+        r.img.fill(Qt::white);
+        QPainter p(&r.img);
+        w.tree->style()->drawControl(QStyle::CE_ItemViewItem, &opt, &p, w.tree);
+        p.end();
+        r.x0 = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName);
+        r.top = opt.rect.top() + 2;
+        r.w = w.tree->header()->length() - 4;
+        return r;
+    }
+private Q_SLOTS:
+    void selectedRowsHaveBlueBorderAndCurrentOneBlack_data() {
+        QTest::addColumn<int>("state");
+        QTest::addColumn<QString>("border");
+        QTest::addColumn<QString>("fill");
+        const int base = QStyle::State_Enabled | QStyle::State_Selected;
+        // measured: A05 non-current selected rows = #0078d4 border; A03/A04/A05 current selected = #000000 border;
+        // A06 inactive window = #949494 border on #d9d9d9
+        QTest::newRow("selected, not current") << (base | QStyle::State_Active) << "#0078d4" << "#cce8ff";
+        QTest::newRow("selected + current") << (base | QStyle::State_Active | QStyle::State_HasFocus) << "#000000" << "#cce8ff";
+        QTest::newRow("inactive window") << base << "#949494" << "#d9d9d9";
+        QTest::newRow("inactive window, current") << (base | QStyle::State_HasFocus) << "#949494" << "#d9d9d9";
+    }
+    void selectedRowsHaveBlueBorderAndCurrentOneBlack() {
+        QFETCH(int, state);
+        QFETCH(QString, border);
+        QFETCH(QString, fill);
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        const Pill pill = drawPill(w, QStyle::State(state));
+        const int midY = pill.top + 12;
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0 + pill.w / 2, pill.top)), border);          // top edge
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0 + pill.w / 2, pill.top + 23)), border);     // bottom edge (24 px tall)
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0, midY)), border);                           // left edge
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0 + pill.w - 1, midY)), border);              // right edge
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0 + pill.w / 2, pill.top + 1)), fill);        // fill right inside the border
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0 + pill.w / 2, pill.top - 1)), QStringLiteral("#ffffff"));
+    }
+    void selectionCornersAreNearlySquare() {
+        // A03/A05/A07: only the single corner pixel is blended (radius ~1 px). Radius 4 would blend ~3 px per edge.
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        const Pill pill = drawPill(w, QStyle::State_Enabled | QStyle::State_Selected | QStyle::State_Active);
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0 + 2, pill.top)), QStringLiteral("#0078d4"));
+        QCOMPARE(hex(pill.img.pixelColor(pill.x0, pill.top + 2)), QStringLiteral("#0078d4"));
+        const QColor corner = pill.img.pixelColor(pill.x0, pill.top);
+        QVERIFY2(corner != QColor(0x00, 0x78, 0xd4) && corner.lightness() > 100, qPrintable(hex(corner)));   // anti-aliased
+    }
+    void selectedAndCurrentRowsInRealWindow() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        w.tree->setFocus();
+        QTest::qWait(250);
+        auto* m = w.view->model();
+        w.tree->selectionModel()->select(QItemSelection(m->index(1, 0), m->index(3, 0)),
+                                         QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        w.tree->selectionModel()->setCurrentIndex(m->index(3, 0), QItemSelectionModel::NoUpdate);
+        QTest::mouseMove(w.tree->viewport(), QPoint(w.tree->header()->length() + 200, 300));
+        const QImage img = grabSettled(w.tree->viewport()).toImage();
+        const int x = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + 240;   // blank part of the name column
+        const int t1 = w.tree->visualRect(m->index(1, 0)).top() + 2;
+        const int t3 = w.tree->visualRect(m->index(3, 0)).top() + 2;
+        QCOMPARE(hex(img.pixelColor(x, t1)), QStringLiteral("#0078d4"));   // selected, not current
+        QCOMPARE(hex(img.pixelColor(x, t3)), QStringLiteral("#000000"));   // selected + current: dark focus border
+        QCOMPARE(hex(img.pixelColor(x, t3 + 1)), QStringLiteral("#cce8ff"));
+        // an unselected current row is NOT highlighted after mouse use (no permanent "current" tint)
+        w.tree->selectionModel()->clearSelection();
+        w.tree->setProperty("explorerKeyboardFocus", false);
+        const QImage img2 = grabSettled(w.tree->viewport()).toImage();
+        QCOMPARE(hex(img2.pixelColor(x, t3)), QStringLiteral("#ffffff"));
+        QCOMPARE(hex(img2.pixelColor(x, t3 + 12)), QStringLiteral("#ffffff"));
+    }
+    void hoverNeedsThePointerInsideTheViewport() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* vp = w.tree->viewport();
+        const int x = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileMTime) + 139;
+        const int y = w.tree->visualRect(w.view->model()->index(0, 0)).top() + 14;
+        // A hover event that arrives while the pointer is NOT over the viewport (stale/synthetic) must not paint the
+        // first row (symptom: the first folder permanently lit in the integration screenshot).
+        QHoverEvent stale(QEvent::HoverEnter, QPointF(x, y), vp->mapToGlobal(QPointF(x, y)), QPointF(-1, -1));
+        QCoreApplication::sendEvent(vp, &stale);
+        QImage img = grabSettled(vp).toImage();
+        QCOMPARE(hex(img.pixelColor(x, y)), QStringLiteral("#ffffff"));
+        // the real pointer does hover it
+        QTest::mouseMove(vp, QPoint(x, y));
+        img = grabSettled(vp).toImage();
+        QCOMPARE(hex(img.pixelColor(x, y)), QStringLiteral("#d9eeff"));
+        // after a sort the hover follows the pointer, not the old row number
+        QTest::mouseMove(vp, QPoint(x, w.tree->visualRect(w.view->model()->index(5, 0)).top() + 14));
+        img = grabSettled(vp).toImage();
+        QCOMPARE(hex(img.pixelColor(x, y)), QStringLiteral("#ffffff"));
+    }
+
+    // ---- R2: indent + column geometry (A03) -------------------------------------------------------
+    void listIsIndented15pxAndColumnsMatch() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* h = w.tree->header();
+        // list starts at x=160 in the Windows crop, rows/header at 175: 15 px recuo
+        QCOMPARE(w.tree->viewport()->mapTo(w.view, QPoint(0, 0)).x() - w.tree->frameWidth(), 15);
+        QCOMPARE(h->mapTo(w.view, QPoint(0, 0)).x() - w.tree->frameWidth(), 15);
+        // the 15 px strip is painted white, not with the window colour
+        const QImage strip = grabSettled(w.view).toImage();
+        QCOMPARE(hex(strip.pixelColor(7, 100)), QStringLiteral("#ffffff"));
+        QCOMPARE(hex(strip.pixelColor(7, 5)), QStringLiteral("#ffffff"));
+        // dividers at 432/576/696/776 (crop) = 175 + 257/401/521/601
+        QImage img = grabSettled(h->viewport()).toImage();
+        for(const int off : {257, 401, 521, 601})
+            QCOMPARE(hex(img.pixelColor(off, 10)), QStringLiteral("#e5e5e5"));
+        // header text of "Nome" starts 17 px after the column edge (192-175), "Data..." 8 px after its divider (440-432)
+        auto inkLeft = [&](int x0, int x1) {
+            for(int x = x0; x < x1; ++x) for(int y = 3; y < 22; ++y) if(img.pixelColor(x, y).lightness() < 190) return x;
+            return -1;
+        };
+        const int nome = inkLeft(2, 250);
+        QVERIFY2(nome >= 14 && nome <= 19, qPrintable(QString::number(nome)));
+        const int data = inkLeft(259, 399);
+        QVERIFY2(data - 258 >= 6 && data - 258 <= 10, qPrintable(QString::number(data - 258)));
+    }
+    void iconAndTextPositionsInTheNameColumn() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        QCOMPARE(w.tree->iconSize(), QSize(16, 16));
+        // B00: row starts at x=343; folder icon ink at +4, file ink at +6 (12 px wide in the 16 px box), text origin at +24/25
+        int docRow = -1;
+        for(int r = 0; r < w.view->model()->rowCount(); ++r)
+            if(w.view->model()->index(r, 0).data().toString() == QLatin1String("Documentos")) docRow = r;
+        QVERIFY(docRow >= 0);
+        const QImage img = grabSettled(w.tree->viewport()).toImage();
+        const int top = w.tree->visualRect(w.view->model()->index(docRow, 0)).top();
+        int iconX0 = -1, textX0 = -1;
+        for(int x = 0; x < 120 && textX0 < 0; ++x) {
+            bool ink = false;
+            for(int y = top + 4; y < top + 24; ++y) if(img.pixelColor(x, y).lightness() < 235) ink = true;
+            if(ink && iconX0 < 0) iconX0 = x;
+            if(ink && iconX0 >= 0 && x >= 22) textX0 = x;
+        }
+        QVERIFY2(iconX0 >= 3 && iconX0 <= 6, qPrintable(QStringLiteral("icon ink starts at %1").arg(iconX0)));
+        QVERIFY2(textX0 >= 24 && textX0 <= 27, qPrintable(QStringLiteral("text ink starts at %1").arg(textX0)));
+    }
+
+    // ---- R2: scrollbar thumb 2 px idle -> 6 px with the pointer over the track (B15) -------------
+    void scrollbarThumbGrowsWhenPointerIsOverTheTrack() {
+        auto w = open(many_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 60);
+        auto* sb = w.tree->verticalScrollBar();
+        QTRY_VERIFY(sb->isVisible() && sb->maximum() > 0);
+        auto thumbWidth = [&] {
+            const QImage img = grabSettled(sb).toImage();
+            int n = 0;
+            for(int x = 0; x < img.width(); ++x) if(hex(img.pixelColor(x, 30)) == QStringLiteral("#858585")) ++n;
+            return n;
+        };
+        QCOMPARE(thumbWidth(), 2);
+        // pointer over the TRACK below the thumb (not over the thumb itself): Explorer widens the thumb to 6 px
+        QTest::mouseMove(sb, QPoint(1, sb->height() - 20));
+        QTRY_COMPARE(thumbWidth(), 6);
+        QTest::mouseMove(w.tree->viewport(), QPoint(60, 60));
+        QTRY_COMPARE(thumbWidth(), 2);
+    }
+
+    // ---- R2: rename in-line (A18) -----------------------------------------------------------------
+    void renameEditorSelectsOnlyTheBaseNameAndHasAFocusBorder() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        int row = -1;
+        for(int r = 0; r < w.view->model()->rowCount(); ++r)
+            if(w.view->model()->index(r, 0).data().toString() == QLatin1String("notas.txt")) row = r;
+        QVERIFY(row >= 0);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        QTest::qWait(400);   // let the folder/thumbnail/selection-coalescing timers settle (they can close a fresh editor)
+        w.tree->setFocus();
+        w.tree->setCurrentIndex(w.view->model()->index(row, 0));
+        w.tree->edit(w.view->model()->index(row, 0));
+        QPointer<QLineEdit> editor = w.tree->viewport()->findChild<QLineEdit*>();
+        QVERIFY(editor);
+        QTest::qWait(60);   // libfm applies the partial selection from a queued 0 ms timer
+        QVERIFY(editor);
+        QCOMPARE(editor->selectedText(), QStringLiteral("notas"));
+        // UNMEASURED (A18 frames show the focus state, not the editor): 1 px accent border, white fill
+        const QImage img = grabSettled(editor.data()).toImage();
+        QCOMPARE(hex(img.pixelColor(img.width() / 2, 0)), QStringLiteral("#0078d4"));
+        QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#0078d4"));
+    }
+
 
     void sizeColumnIsRightAligned() {
         auto w = open(fixture_.path());

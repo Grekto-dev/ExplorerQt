@@ -20,8 +20,8 @@ QString explorerScrollBarStyleSheet(bool dark) {
         "QScrollBar:horizontal { background:%1; height:16px; margin:0; border:0; }\n"
         "QScrollBar::handle:vertical { background:%2; min-height:32px; margin:0 7px 0 7px; border-radius:1px; }\n"
         "QScrollBar::handle:horizontal { background:%2; min-width:32px; margin:7px 0 7px 0; border-radius:1px; }\n"
-        "QScrollBar::handle:vertical:hover, QScrollBar::handle:vertical:pressed { background:%3; margin:0 5px 0 5px; }\n"
-        "QScrollBar::handle:horizontal:hover, QScrollBar::handle:horizontal:pressed { background:%3; margin:5px 0 5px 0; }\n"
+        "QScrollBar::handle:vertical:hover, QScrollBar::handle:vertical:pressed, QScrollBar[explorerHover=\"true\"]::handle:vertical { background:%3; margin:0 5px 0 5px; }\n"
+        "QScrollBar::handle:horizontal:hover, QScrollBar::handle:horizontal:pressed, QScrollBar[explorerHover=\"true\"]::handle:horizontal { background:%3; margin:5px 0 5px 0; }\n"
         "QScrollBar::add-line, QScrollBar::sub-line { width:0; height:0; background:transparent; border:0; }\n"
         "QScrollBar::add-page, QScrollBar::sub-page { background:transparent; }\n"
         "QAbstractScrollArea::corner { background:%1; }\n")
@@ -30,8 +30,12 @@ QString explorerScrollBarStyleSheet(bool dark) {
 
 QString explorerContentStyleSheet(bool dark) {
     const ExplorerContentTokens t = explorerContentTokens(dark);
-    return QStringLiteral("QAbstractItemView[explorerContent=\"true\"] { background:%1; border:0; outline:0; }\n")
-               .arg(t.background.name(QColor::HexRgb))
+    // in-line rename editor (A18): white box with an accent border (border colour UNMEASURED, the frames show focus only)
+    return QStringLiteral("QAbstractItemView[explorerContent=\"true\"] { background:%1; border:0; outline:0; }\n"
+                          "QAbstractItemView[explorerContent=\"true\"] QLineEdit, QAbstractItemView[explorerContent=\"true\"] QTextEdit "
+                          "{ background:%1; color:%2; border:1px solid %3; border-radius:0; padding:0; selection-background-color:%4; selection-color:%2; }\n")
+               .arg(t.background.name(QColor::HexRgb), t.text.name(QColor::HexRgb), t.editorBorder.name(QColor::HexRgb),
+                    t.selectedActive.name(QColor::HexRgb))
         + explorerScrollBarStyleSheet(dark);
 }
 

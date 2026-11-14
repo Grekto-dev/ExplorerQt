@@ -26,6 +26,9 @@ QString explorerTypeText(const QString& fileName, bool isDir);
 struct ExplorerContentTokens {
     QColor background, text, secondaryText;
     QColor selectedActive, selectedHover, selectedInactive, hover, focusRect;
+    // 1 px border of a selected row: A05 non-current rows #0078d4, the current row #000000 (A03/A05), inactive window #949494 (A06)
+    QColor selectedBorder, selectedBorderCurrent, selectedBorderInactive;
+    QColor editorBorder;    // in-line rename editor border (UNMEASURED: accent)
     QColor headerDivider, headerHover, headerArrow;
     QColor scrollTrack, scrollThumb, scrollThumbHover;
 };
@@ -62,7 +65,14 @@ public:
     int pixelMetric(PixelMetric metric, const QStyleOption* option = nullptr, const QWidget* widget = nullptr) const override;
     QSize sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
                            const QWidget* widget = nullptr) const override;
+    // Details view: icon box at +4 px and text origin at +24 px from the row start (B00: 343 -> 347/368).
+    QRect subElementRect(SubElement element, const QStyleOption* option, const QWidget* widget = nullptr) const override;
 };
+
+// Explorer's thin scroll thumb widens (2 -> 6 px) while the pointer is over the scroll bar (B15). QSS cannot see the
+// widget hover, so one application-wide filter mirrors Enter/Leave of every QScrollBar into the property
+// explorerHover (and re-polishes it); the QSS in explorerScrollBarStyleSheet() keys on that property.
+void explorerInstallScrollBarHover();
 
 } // namespace PCManFM
 #endif
