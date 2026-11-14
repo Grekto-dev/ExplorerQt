@@ -2633,4 +2633,47 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Não foi possível abrir como Admin.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>File folder</source>
+        <translation>Pasta de arquivos</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Pasta compactada</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Documento de Texto</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Arquivo %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Data de modificação</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Esta pasta está vazia.</translation>
+    </message>
+</context>
 </TS>

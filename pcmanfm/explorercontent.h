@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Phase 5 / content front: Windows 11-like file list (columns, text formats, rows, header, scrollbars).
+#ifndef EXPLORERCONTENT_H
+#define EXPLORERCONTENT_H
+
+#include <QColor>
+#include <QLocale>
+#include <QString>
+#include <QProxyStyle>
+#include <libfm-qt6/proxyfoldermodel.h>
+
+class QAbstractItemView;
+
+namespace PCManFM {
+
+// Details-view "Tamanho": Explorer always shows KB rounded UP with the locale thousands separator;
+// folders are blank (see docs/fidelity/content.md for what was measured vs. assumed).
+QString explorerSizeText(quint64 bytes, const QLocale& locale = QLocale());
+// "dd/MM/yyyy HH:mm" in local time (measured: 14/11/2026 16:35).
+QString explorerDateText(qint64 secsSinceEpoch);
+// Windows pt-BR type labels derived from folder-ness/extension (own table; see explorercontent.cpp).
+QString explorerTypeText(const QString& fileName, bool isDir);
+
+// Colours per theme. Light values are measured (phase5 light reference); dark ones are UNMEASURED
+// counterparts chosen for contrast.
+struct ExplorerContentTokens {
+    QColor background, text, secondaryText;
+    QColor selectedActive, selectedHover, selectedInactive, hover, focusRect;
+    QColor headerDivider, headerHover, headerArrow;
+    QColor scrollTrack, scrollThumb, scrollThumbHover;
+};
+ExplorerContentTokens explorerContentTokens(bool dark);
+
+// QSS for scrollbars (16 px track, thin thumb, no arrows) and the file-list views. Scoped by the
+// property explorerContent=true on the views; scroll bar rules are generic so the navigation pane
+// can reuse the same function. Apply with widget->setStyleSheet() (or one line at the top level).
+QString explorerContentStyleSheet(bool dark);
+
+// Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
+void explorerApplyContentTheme(QAbstractItemView* view, bool dark);
+
+// Proxy used by every TabPage: Explorer texts for the Type/Size/Date columns and header labels.
+class ExplorerFolderProxy : public Fm::ProxyFolderModel {
+    Q_OBJECT
+public:
+    explicit ExplorerFolderProxy(QObject* parent = nullptr) : Fm::ProxyFolderModel(parent) {}
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
+};
+
+// Local style of a folder child view: Explorer rows (28 px, 2 px inset pill over all columns), header,
+// focus rectangle and the existing rubber band. Never installed application-wide.
+class ExplorerContentStyle final : public QProxyStyle {
+public:
+    explicit ExplorerContentStyle(const QString& baseStyleName);
+    void drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter,
+                       const QWidget* widget = nullptr) const override;
+    void drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
+                     const QWidget* widget = nullptr) const override;
+    int pixelMetric(PixelMetric metric, const QStyleOption* option = nullptr, const QWidget* widget = nullptr) const override;
+    QSize sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
+                           const QWidget* widget = nullptr) const override;
+};
+
+} // namespace PCManFM
+#endif

@@ -1,0 +1,332 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Phase 5 / content front. Measurements: .state/fidelity/reference/phase5/light-20261114T193431Z
+//  - rows are 28 px; the selection "pill" is 24 px tall (2 px inset), spans all columns, 1 px short of
+//    the last divider on the right (A03/A07: x 175..772, y 279..302 on a 277..305 row)
+//  - header: 25 px tall dividers #e5e5e5, text #6d6d6d, hover fill #d9ebf9, sort chevron 8x5 at the top edge
+//  - type/date/size text #6d6d6d when unselected, black when selected; names black
+#include "explorercontent.h"
+#include "exploreranimation.h"
+#include <libfm-qt6/foldermodel.h>
+#include <libfm-qt6/core/fileinfo.h>
+#include <QAbstractItemView>
+#include <QCoreApplication>
+#include <QDateTime>
+#include <QFileInfo>
+#include <QHeaderView>
+#include <QPainter>
+#include <QPainterPath>
+#include <QStyleOption>
+#include <QTreeView>
+#include <cmath>
+
+namespace PCManFM {
+namespace {
+QString ctr(const char* source) { return QCoreApplication::translate("ExplorerContent", source); }
+
+constexpr int kRowHeight = 28;      // measured
+constexpr int kPillInsetY = 2;      // measured (24 px pill in a 28 px row)
+constexpr int kPillShortRight = 4;  // measured: pill ends 4 px before the last column edge
+constexpr int kPillRadius = 4;      // UNMEASURED (A03 corner pixels are antialiased ~3-4 px)
+constexpr int kTextPad = 8;         // measured: 14/11/2026 starts 8 px after the divider
+constexpr int kHeaderHeight = 29;   // 25 px of header (136..160) + 4 px gap before the first row (165)
+constexpr int kHeaderDrawHeight = 25;
+}
+
+QString explorerSizeText(quint64 bytes, const QLocale& locale) {
+    // Explorer's Details column always counts KB (rounded up) with the thousands separator.
+    // Observed: 2..90 KB. Rounding up / separator / "always KB" follow the contract (UNMEASURED > 90 KB).
+    const quint64 kb = (bytes + 1023) / 1024;
+    return QLocale(locale).toString(kb) + QStringLiteral(" KB");
+}
+
+QString explorerDateText(qint64 secs) {
+    return QDateTime::fromSecsSinceEpoch(secs).toString(QStringLiteral("dd/MM/yyyy HH:mm"));
+}
+
+QString explorerTypeText(const QString& fileName, bool isDir) {
+    // Own table. Labels copied from what was observed in the reference (pt-BR): folder, zip, txt and the
+    // generic "Arquivo <EXT>" form (pptx, csv, jpg, mp3, xlsx, docx, py, mp4).
+    if(isDir) return ctr("File folder");
+    const QString ext = QFileInfo(fileName).suffix();
+    if(ext.isEmpty()) return ctr("File");
+    const QString lower = ext.toLower();
+    if(lower == QLatin1String("zip")) return ctr("Compressed folder");
+    if(lower == QLatin1String("txt")) return ctr("Text Document");
+    return ctr("%1 File").arg(ext.toUpper());
+}
+
+ExplorerContentTokens explorerContentTokens(bool dark) {
+    ExplorerContentTokens t;
+    if(!dark) {
+        t.background = QColor(0xff, 0xff, 0xff);
+        t.text = QColor(0x00, 0x00, 0x00);
+        t.secondaryText = QColor(0x6d, 0x6d, 0x6d);
+        t.selectedActive = QColor(0xcc, 0xe8, 0xff);
+        t.selectedHover = QColor(0xcc, 0xe8, 0xff);   // measured: hover+selected == selected
+        t.selectedInactive = QColor(0xd9, 0xd9, 0xd9);
+        t.hover = QColor(0xd9, 0xee, 0xff);
+        t.focusRect = QColor(0x1b, 0x1b, 0x1b);
+        t.headerDivider = QColor(0xe5, 0xe5, 0xe5);
+        t.headerHover = QColor(0xd9, 0xeb, 0xf9);
+        t.headerArrow = QColor(0x7f, 0x7f, 0x7f);
+        t.scrollTrack = QColor(0xf0, 0xf0, 0xf0);
+        t.scrollThumb = QColor(0x85, 0x85, 0x85);
+        t.scrollThumbHover = QColor(0x85, 0x85, 0x85);  // hover colour not measured
+    }
+    else {   // UNMEASURED dark counterparts
+        t.background = QColor(0x20, 0x20, 0x20);
+        t.text = QColor(0xff, 0xff, 0xff);
+        t.secondaryText = QColor(0xa0, 0xa0, 0xa0);
+        t.selectedActive = QColor(0x3c, 0x4f, 0x66);
+        t.selectedHover = QColor(0x3c, 0x4f, 0x66);
+        t.selectedInactive = QColor(0x3a, 0x3a, 0x3a);
+        t.hover = QColor(0x2e, 0x3a, 0x48);
+        t.focusRect = QColor(0xff, 0xff, 0xff);
+        t.headerDivider = QColor(0x3a, 0x3a, 0x3a);
+        t.headerHover = QColor(0x33, 0x3d, 0x4a);
+        t.headerArrow = QColor(0xa0, 0xa0, 0xa0);
+        t.scrollTrack = QColor(0x2b, 0x2b, 0x2b);
+        t.scrollThumb = QColor(0x9a, 0x9a, 0x9a);
+        t.scrollThumbHover = QColor(0xb4, 0xb4, 0xb4);
+    }
+    return t;
+}
+
+void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
+    if(!view) return;
+    const ExplorerContentTokens t = explorerContentTokens(dark);
+    QPalette p = view->palette();
+    for(const auto group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
+        p.setColor(group, QPalette::Base, t.background);
+        p.setColor(group, QPalette::AlternateBase, t.background);
+        p.setColor(group, QPalette::Text, t.text);
+        p.setColor(group, QPalette::HighlightedText, t.text);
+        p.setColor(group, QPalette::Highlight, group == QPalette::Active ? t.selectedActive : t.selectedInactive);
+    }
+    view->setPalette(p);
+    view->setAlternatingRowColors(false);
+    view->setProperty("explorerContent", true);
+    view->setStyleSheet(explorerContentStyleSheet(dark));
+}
+
+// ---- model ------------------------------------------------------------------------------------------------
+
+QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
+    const int col = index.column();
+    if(index.isValid() && (role == Qt::DisplayRole || role == Qt::TextAlignmentRole)) {
+        if(role == Qt::TextAlignmentRole) {
+            if(col == Fm::FolderModel::ColumnFileSize) return int(Qt::AlignRight | Qt::AlignVCenter);
+        }
+        else if(col == Fm::FolderModel::ColumnFileType || col == Fm::FolderModel::ColumnFileSize
+                || col == Fm::FolderModel::ColumnFileMTime) {
+            if(auto info = fileInfoFromIndex(index)) {
+                switch(col) {
+                case Fm::FolderModel::ColumnFileType:
+                    return explorerTypeText(QString::fromStdString(info->name()), info->isDir());
+                case Fm::FolderModel::ColumnFileSize:
+                    return info->isDir() ? QString() : explorerSizeText(info->size());
+                default:
+                    return explorerDateText(qint64(info->mtime()));
+                }
+            }
+        }
+    }
+    return Fm::ProxyFolderModel::data(index, role);
+}
+
+QVariant ExplorerFolderProxy::headerData(int section, Qt::Orientation orientation, int role) const {
+    if(orientation == Qt::Horizontal && role == Qt::DisplayRole) {
+        switch(section) {
+        case Fm::FolderModel::ColumnFileName: return ctr("Name");
+        case Fm::FolderModel::ColumnFileMTime: return ctr("Date modified");
+        case Fm::FolderModel::ColumnFileType: return ctr("Type");
+        case Fm::FolderModel::ColumnFileSize: return ctr("Size");
+        default: break;
+        }
+    }
+    if(orientation == Qt::Horizontal && role == Qt::TextAlignmentRole) return int(Qt::AlignLeft | Qt::AlignVCenter);
+    return Fm::ProxyFolderModel::headerData(section, orientation, role);
+}
+
+// ---- style ------------------------------------------------------------------------------------------------
+
+ExplorerContentStyle::ExplorerContentStyle(const QString& baseStyleName) : QProxyStyle(baseStyleName) {}
+
+namespace {
+bool isOurView(const QWidget* w) { return qobject_cast<const QAbstractItemView*>(w) != nullptr; }
+
+// first section that is actually visible (visual order)
+int firstVisibleLogical(const QHeaderView* h) {
+    for(int v = 0; v < h->count(); ++v) {
+        const int l = h->logicalIndex(v);
+        if(!h->isSectionHidden(l)) return l;
+    }
+    return 0;
+}
+
+void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbstractItemView* view) {
+        const bool dark = ExplorerAnimation::darkMode();
+    const ExplorerContentTokens t = explorerContentTokens(dark);
+    QRect rect = vo->rect;
+    const auto* tree = qobject_cast<const QTreeView*>(view);
+    if(tree) {
+        // The first visible column paints one pill across the whole row; the others paint nothing.
+        // PE_PanelItemViewRow arrives per cell; identify the first one by its rect (the index may be invalid).
+        const int first = firstVisibleLogical(tree->header());
+        if(vo->index.column() != first) return;
+        const int left = tree->header()->sectionViewportPosition(first);
+        rect = QRect(left, vo->rect.top(), qMax(0, tree->header()->length() - kPillShortRight), vo->rect.height());
+    }
+    else {
+        rect = vo->rect;
+    }
+    const QRect pill = rect.adjusted(0, kPillInsetY, 0, -kPillInsetY);
+    const bool selected = vo->state & QStyle::State_Selected;
+    const int row = vo->index.row();
+    const bool hover = tree ? view->property("explorerHoverRow").toInt() == row + 1  // 1-based, 0 = none
+                            : bool(vo->state & QStyle::State_MouseOver);
+    QColor fill;
+    if(selected) fill = (vo->state & QStyle::State_Active) ? t.selectedActive : t.selectedInactive;
+    else if(hover) fill = t.hover;
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    if(fill.isValid()) {
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(fill);
+        painter->drawRoundedRect(QRectF(pill), kPillRadius, kPillRadius);
+    }
+    // keyboard focus: 1 px rectangle without fill (A07), only after keyboard navigation
+    if((vo->state & QStyle::State_HasFocus) && view->property("explorerKeyboardFocus").toBool()) {
+        painter->setRenderHint(QPainter::Antialiasing, false);
+        painter->setPen(QPen(t.focusRect, 1));
+        painter->setBrush(Qt::NoBrush);
+        painter->drawRect(pill.adjusted(0, 0, -1, -1));
+    }
+    painter->restore();
+}
+}
+
+void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter,
+                                         const QWidget* widget) const {
+    const auto* view = qobject_cast<const QAbstractItemView*>(widget);
+    if(view && option && (element == PE_PanelItemViewItem || element == PE_PanelItemViewRow || element == PE_FrameFocusRect)) {
+        if(element == PE_FrameFocusRect) return;   // drawn together with the pill below
+        const bool isTree = qobject_cast<const QTreeView*>(widget) != nullptr;
+        // QTreeView paints PE_PanelItemViewRow per cell (hover tint over neighbours) and then ...Item;
+        // we swallow the row primitive and let the first column's item primitive paint the whole pill.
+        if(element == PE_PanelItemViewRow) return;
+        (void)isTree;
+        return;   // the pill is painted from CE_ItemViewItem (a QSS ::item rule of an ancestor would otherwise win)
+    }
+    if(element == PE_IndicatorHeaderArrow && qobject_cast<const QHeaderView*>(widget)) {
+        const auto* ho = qstyleoption_cast<const QStyleOptionHeader*>(option);
+        if(!ho) return;
+        const QColor c = explorerContentTokens(ExplorerAnimation::darkMode()).headerArrow;
+        // 8 px wide, 5 px tall chevron touching the top edge (A08: apex y=136, feet y=140)
+        const qreal cx = option->rect.center().x() + 0.5;
+        const bool up = ho->sortIndicator == QStyleOptionHeader::SortDown;  // Qt: SortDown == ascending order
+        QPainterPath path;
+        if(up) { path.moveTo(cx - 4, 4.5); path.lineTo(cx, 0.5); path.lineTo(cx + 4, 4.5); }
+        else   { path.moveTo(cx - 4, 0.5); path.lineTo(cx, 4.5); path.lineTo(cx + 4, 0.5); }
+        painter->save();
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setPen(QPen(c, 1.0));
+        painter->setBrush(Qt::NoBrush);
+        painter->drawPath(path);
+        painter->restore();
+        return;
+    }
+    QProxyStyle::drawPrimitive(element, option, painter, widget);
+}
+
+void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
+                                       const QWidget* widget) const {
+    if(element == CE_RubberBand && option) {
+        painter->save();
+        // SourceOver inferred from held/released reference pixels: white
+        // -> (170,204,238), black -> (0,34,68). Keep backing text/icons.
+        painter->fillRect(option->rect, QColor(0, 102, 204, 85));
+        painter->setPen(QColor(0, 120, 212));
+        painter->setBrush(Qt::NoBrush);
+        painter->drawRect(option->rect.adjusted(0, 0, -1, -1));
+        painter->restore();
+        return;
+    }
+    const auto* header = qobject_cast<const QHeaderView*>(widget);
+    if(header && option && (element == CE_Header || element == CE_HeaderSection || element == CE_HeaderLabel)) {
+        const auto* ho = qstyleoption_cast<const QStyleOptionHeader*>(option);
+        if(!ho) return;
+        const ExplorerContentTokens t = explorerContentTokens(ExplorerAnimation::darkMode());
+        if(element == CE_Header) {
+            drawControl(CE_HeaderSection, option, painter, widget);
+            drawControl(CE_HeaderLabel, option, painter, widget);
+            return;
+        }
+        if(element == CE_HeaderSection) {
+            QRect r = option->rect;
+            r.setHeight(qMin(r.height(), kHeaderDrawHeight));
+            painter->save();
+            painter->fillRect(option->rect, t.background);
+            if(option->state & (State_MouseOver | State_Sunken)) painter->fillRect(r, t.headerHover);
+            painter->fillRect(QRect(r.right(), r.top(), 1, r.height()), t.headerDivider);
+            painter->restore();
+            if(ho->sortIndicator != QStyleOptionHeader::None) {
+                QStyleOptionHeader arrow = *ho;
+                arrow.rect = QRect(r.center().x() - 5, r.top(), 10, 6);
+                drawPrimitive(PE_IndicatorHeaderArrow, &arrow, painter, widget);
+            }
+            return;
+        }
+        // label
+        const bool first = ho->position == QStyleOptionHeader::Beginning || ho->position == QStyleOptionHeader::OnlyOneSection;
+        QRect textRect = option->rect.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
+        textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight));
+        painter->save();
+        painter->setPen(t.secondaryText);
+        painter->setFont(ho->fontMetrics.height() > 0 ? painter->font() : painter->font());
+        painter->drawText(textRect, Qt::AlignLeft | Qt::AlignVCenter,
+                          ho->fontMetrics.elidedText(ho->text, Qt::ElideRight, textRect.width()));
+        painter->restore();
+        return;
+    }
+    if(element == CE_ItemViewItem && option) {
+        const auto* vo = qstyleoption_cast<const QStyleOptionViewItem*>(option);
+        const auto* tree = qobject_cast<const QTreeView*>(widget);
+        if(vo && isOurView(widget)) paintRowPill(vo, painter, static_cast<const QAbstractItemView*>(widget));
+        if(vo && tree && vo->index.column() != Fm::FolderModel::ColumnFileName) {
+            QStyleOptionViewItem opt(*vo);
+            const ExplorerContentTokens t = explorerContentTokens(ExplorerAnimation::darkMode());
+            const QColor c = (vo->state & State_Selected) ? t.text : t.secondaryText;
+            opt.palette.setColor(QPalette::Text, c);
+            opt.palette.setColor(QPalette::HighlightedText, c);
+            QProxyStyle::drawControl(element, &opt, painter, widget);
+            return;
+        }
+    }
+    QProxyStyle::drawControl(element, option, painter, widget);
+}
+
+int ExplorerContentStyle::pixelMetric(PixelMetric metric, const QStyleOption* option, const QWidget* widget) const {
+    if(isOurView(widget)) {
+        // QCommonStyle's text margin is PM_FocusFrameHMargin+1: 8 px as measured (A03: icon/text 8 px in)
+        if(metric == PM_FocusFrameHMargin) return 7;
+    }
+    return QProxyStyle::pixelMetric(metric, option, widget);
+}
+
+QSize ExplorerContentStyle::sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
+                                             const QWidget* widget) const {
+    if(type == CT_ItemViewItem && isOurView(widget)) {
+        QSize s = QProxyStyle::sizeFromContents(type, option, size, widget);
+        s.setHeight(kRowHeight);
+        return s;
+    }
+    if(type == CT_HeaderSection && qobject_cast<const QHeaderView*>(widget)) {
+        QSize s = QProxyStyle::sizeFromContents(type, option, size, widget);
+        s.setHeight(kHeaderHeight);
+        return s;
+    }
+    return QProxyStyle::sizeFromContents(type, option, size, widget);
+}
+
+} // namespace PCManFM

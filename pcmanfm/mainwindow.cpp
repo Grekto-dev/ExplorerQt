@@ -2296,7 +2296,6 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
     if(auto* tree = qobject_cast<QTreeView*>(tabPage->folderView()->childView())) {
         if(!tree->property("explorerLayout").toBool()) {
             tree->setAlternatingRowColors(false);
-            tree->setStyleSheet(QStringLiteral("QTreeView::item { height:26px; }"));
             auto* header = tree->header();
             header->moveSection(header->visualIndex(Fm::FolderModel::ColumnFileMTime),1);
             tree->setProperty("explorerLayout",true);

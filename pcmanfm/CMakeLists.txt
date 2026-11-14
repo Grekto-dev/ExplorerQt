@@ -10,6 +10,8 @@ set(pcmanfm_CORE_SRCS
     tabbar.cpp
     statusbar.cpp
     view.cpp
+    explorercontent.cpp
+    explorerstyle_content.cpp
     launcher.cpp
     preferencesdialog.cpp
     xdgdir.cpp

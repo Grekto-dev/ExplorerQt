@@ -25,6 +25,8 @@
 #include <libfm-qt6/core/filepath.h>
 #include <QUrl>
 
+class QLabel;
+
 
 namespace Fm {
 class FileMenu;
@@ -34,6 +36,7 @@ class FolderMenu;
 namespace PCManFM {
 
 class Settings;
+
 
 class View : public Fm::FolderView {
     Q_OBJECT
@@ -59,12 +62,18 @@ protected Q_SLOTS:
     void onSearch();
 
 protected:
+    bool event(QEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
     virtual void onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fileInfo);
     virtual void prepareFileMenu(Fm::FileMenu* menu);
     virtual void prepareFolderMenu(Fm::FolderMenu* menu);
 
+private Q_SLOTS:
+    void updateEmptyLabel();
+
 private:
+    QLabel* emptyLabel_ = nullptr;
+    bool explorerDark_ = false;
     QList<QUrl> leftDragUrls_;
     void applyRubberBandStyle();
     void launchFiles(Fm::FileInfoList files, bool inNewTabs = false);
