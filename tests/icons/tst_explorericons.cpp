@@ -226,7 +226,7 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
     // Initialize resources and scan every bundled SVG, including mode-only
     // files which are intentionally not public icon(name) registry entries.
     QVERIFY(!ExplorerIcons::resourcePath(QStringLiteral("cut")).isEmpty());
-    // legacy theme (window-close, onedrive) plus both generated Fluent themes
+    // legacy theme (window-close, ...) plus both generated Fluent themes
     for(const QString& root : {QStringLiteral(":/icons/win11-fluent/scalable"), QStringLiteral(":/icons/win11-fluent-dark/scalable")}) {
         QDirIterator fluent(root, QStringList{QStringLiteral("*.svg")}, QDir::Files, QDirIterator::Subdirectories);
         int n = 0;
@@ -260,7 +260,7 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
         QVERIFY(!svg.contains("<image"));
         QVERIFY(!svg.contains("<animate"));
     }
-    QVERIFY(count >= 29); // legacy set kept as fallback (window-close, onedrive, ...)
+    QVERIFY(count >= 28); // legacy set kept as fallback (window-close, ...)
 }
 
 QTEST_MAIN(ExplorerIconsTest)

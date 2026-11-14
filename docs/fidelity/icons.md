@@ -1,13 +1,14 @@
 # Ícones — Fluent UI System Icons (fase 5) e histórico da reconstrução estática
 
-## Estado atual (fase 5): ícones Fluent MIT de terceiros + tratamento de cor original
+## Estado atual (fase 5): ícones Fluent MIT de terceiros + cores nossas inspiradas nos tokens Fluent
 
 O usuário decidiu usar os **Fluent UI System Icons** do repositório open source
 [`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons)
 (licença MIT, © 2020 Microsoft Corporation; tag `1.1.346`, commit
 `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`). Isto **substitui** a arte vetorial desenhada à mão descrita mais
-abaixo (mantida como histórico; só `window-close`, `window-close-dark` e `onedrive` do tema legado
-`icons/explorer/` continuam em uso, este último apenas como fallback). **Proibido** e não usado: fonte Segoe Fluent
+abaixo (mantida como histórico; só `window-close` e `window-close-dark` do tema legado
+`icons/explorer/` continuam em uso; a nuvem legada `onedrive.svg` foi **removida** por imitar a marca OneDrive — o nome
+`onedrive`/`cloud` agora é o glifo genérico Fluent `Cloud`). **Proibido** e não usado: fonte Segoe Fluent
 Icons / Segoe UI Variable, ícones de `imageres.dll`/shell do Windows ou qualquer arquivo extraído do Windows.
 
 | Parte | Origem / licença | Onde |
@@ -42,20 +43,30 @@ Estados e HiDPI: `ThemedSvgEngine` escolhe o SVG do esquema efetivo; o estado **
 opacidade 0,36** (ícones sem arquivo Disabled deixam de ficar iguais ao Normal no escuro); `scaledPixmap()` aplica
 o devicePixelRatio uma única vez (antes era aplicado duas vezes no HiDPI).
 
-Cores: o Fluent é monocromático; a paleta em `palette.json` é uma escolha **inicial e original** (não medida no
-Windows). Contraste mínimo 3:1 do glifo sobre `#FFFFFF` (claro) e `#202020` (escuro) é exigido por teste, o que
-obriga a pasta clara a ser um dourado escuro (`#B07D00`, amarelo vivo só no escuro). Será ajustada com as medições
-em `.state/fidelity/reference/phase5/`; trocar só o JSON basta. Não há alegação de paridade de cor com o Windows.
+Cores: o Fluent é monocromático; a paleta em `palette.json` é **inspirada nos tokens Fluent** (nossos valores, não
+extraídos do Windows). O contraste mínimo 3:1 (regra do projeto, não do Windows) é exigido por teste sobre as
+superfícies reais, não só o fundo da página: claro `#FFFFFF/#F9F9F9/#F3F3F3/#E6E6E6` (página, barra, hover/seleção),
+escuro `#202020/#272727/#2B2B2B/#323232`, a 48 px e também a 16 px.
+
+Pasta (a maior divergência visual do tema antigo): o Fluent 1.1.346 não tem pasta colorida, então no esquema claro
+`build_fluent_theme.py` compõe (derivado MIT, determinístico) o glifo `Folder` **filled** em amarelo vivo `#FFD561`
+— mediana dos pixels do corpo da pasta em `light-20261114T193431Z/crops/A03.png`, medida com PIL e conferida por
+teste quando a captura existe — por baixo do glifo `Folder` **regular** em contorno âmbar escuro `#8A5A00`
+(`outline_file` no `mapping.json`, também fixado por sha256). O 3:1 vem do contorno (5,9:1 sobre branco, ≥ 4,7:1 sobre
+`#E6E6E6`), o corpo mantém o amarelo do Explorer. No escuro a pasta é só o glifo filled `#FFD561`.
 
 Testes: `tests/icons/test_fluent_icons.py` (mapeamento, manifesto, sha256, licença, paleta/contraste, tema gerado,
 determinismo, nenhum arquivo fora do manifesto), `tests/icons/tst_explorericons.cpp` (tema embutido,
 `inode-directory`/`folder`, todos os nomes em claro e escuro com contraste, Disabled 0,36, `scaledPixmap`) e
 `tests/icons/tst_fluentapp.cpp` (Application real + MainWindow listando uma pasta: pixels da cor da pasta Fluent).
 Os testes antigos de cores medidas da arte desenhada à mão (`observedToolbarStatesRenderExplicitColors`) foram
-removidos junto com essa arte; o limiar de legibilidade do estado Disabled no escuro em `tst_explorer.cpp`
-caiu de 100 para 40 (a 0,36 de opacidade o piso físico sobre #272727 fica perto de 48 nos glifos azuis claros do escuro) porque a opacidade 0,36 é exigida (Normal continua > 100).
+substituídos por um teste data-driven (`cut/copy/rename/delete/paste` × 16/20/24/32 × Normal/Disabled × claro/escuro).
+Disabled é verificado por **razão**: `gap(Disabled) ≈ 0,36·gap(Normal) ±10 %` (gap = distância do pixel ao fundo) e
+legível também no tema claro; o piso fixo 40 foi removido.
 
----
+Tema de ícones no app: `Application::init()` instala `win11-fluent*` e `parseCommandLineArgs()` **não** o substitui
+mais pelo `FallbackIconThemeName` (default legado `win11-explorer-qt`); o combo de ícones das Preferências lista só o
+tema embutido e fica desabilitado, e o OK não grava tema algum. Testado pelo caminho real em `tst_fluentapp`.
 
 # Histórico: reconstrução estática da fase 3 (arte desenhada à mão, substituída)
 
@@ -97,7 +108,7 @@ A geometria colorida da seleção em “Este Computador” pertence ao fundo da 
 
 ## SVGs e API
 
-`icons/explorer/` já era um tema compilado pelo glob recursivo de `pcmanfm/CMakeLists.txt`; nenhuma mudança ao CMake de produção é necessária para os SVGs. Foram acrescentadas recriações SVG autorais dos comandos observados (`actions/{cut,copy,paste,rename,delete,sort,view,more,new,share}.svg` e `places/{documents,downloads,pictures,music,videos}.svg`) e da nuvem `places/onedrive.svg`; sem screenshot raster, DLL, fonte ou recurso Microsoft. `index.theme` agora lista a seção `scalable/actions`.
+`icons/explorer/` já era um tema compilado pelo glob recursivo de `pcmanfm/CMakeLists.txt`; nenhuma mudança ao CMake de produção é necessária para os SVGs. Foram acrescentadas recriações SVG desenhadas à mão (substituídas pelo Fluent) dos comandos observados (`actions/{cut,copy,paste,rename,delete,sort,view,more,new,share}.svg` e `places/{documents,downloads,pictures,music,videos}.svg`) (a nuvem `places/onedrive.svg` foi removida depois); sem screenshot raster, DLL, fonte ou recurso Microsoft. `index.theme` agora lista a seção `scalable/actions`.
 
 `pcmanfm/explorericons.{h,cpp}` expõe `PCManFM::ExplorerIcons::icon(name)` e `resourcePath(name)`, força o registro do qrc `explorer_icons` (necessário no link estático), retorna ícone nulo para nome desconhecido e enumera aliases explicitamente. Aliases de diretório: `folder`, `inode-directory` e `folder-publicshare` compartilham exatamente o SVG `places/folder.svg`. Nomes canônicos de lugares apontam para SVGs do tema preexistentes, incluindo `downloads`, `documents`, `pictures`, `music`, `videos`, `desktop`, `computer`, `optical-drive`, `network`, `trash`, `home` e `text-document`. Esses SVGs preexistentes não foram redesenhados nesta entrega.
 

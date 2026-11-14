@@ -143,12 +143,79 @@ class Licence(unittest.TestCase):
             self.assertIn('fluentui-system-icons', (REPO / rel).read_text(encoding='utf-8'), rel)
         self.assertIn('LICENSE.Fluent-MIT', (REPO / 'scripts/make-deb.sh').read_text(encoding='utf-8'))
 
-    def test_docs_no_longer_claim_no_third_party_icons(self):
-        for rel in ('README.md', 'docs/fidelity/icons.md', 'docs/ARCHITECTURE.md', 'icons/explorer/index.theme', 'pcmanfm/explorerchrome.cpp'):
-            text = (REPO / rel).read_text(encoding='utf-8')
-            self.assertNotIn('no Microsoft assets', text, rel)
-            self.assertNotIn('sem recursos Microsoft', text, rel)
-            self.assertNotIn('recursos vetoriais originais', text, rel)
+    FALSE_CLAIMS = [
+        r'no microsoft (font|asset)', r'sem (qualquer )?recursos? (da )?microsoft', r'recursos? vetoria\w* originai', r'[ií]cones? originai',
+        r'original icons?', r'reconstru[cç][õo]es? originai', r'bundled original', r'escolha[^.\n]{0,20}original', r'recria[cç][õo]es[^.\n]{0,30}autora',
+        r'desenhos originais', r'original colou?r', r'tratamento de cor original', r'no third-party icon', r'sem [ií]cones de terceiros',
+    ]
+
+    @staticmethod
+    def tracked_text_files():
+        r = subprocess.run(['git', '-C', str(REPO), 'ls-files', '-z'], capture_output=True, text=True)
+        names = [n for n in r.stdout.split('\0') if n] if r.returncode == 0 else [
+            str(p.relative_to(REPO)) for p in REPO.rglob('*') if p.is_file() and not {'.state', '.deps', '.git', '__pycache__'} & set(p.parts)]
+        skip_prefix = ('patches/', 'packaging/licenses/', '.state/')
+        skip = {'README.upstream.md', 'tests/icons/test_fluent_icons.py', 'AUTHORS', 'CHANGELOG'}
+        for n in names:
+            if n.startswith(skip_prefix) or n in skip or n.endswith(('.svg', '.png', '.jpg', '.ico', '.qm', '.ts', '.deb', '.gz')):
+                continue
+            path = REPO / n
+            if path.is_file():
+                yield n, path.read_text(encoding='utf-8', errors='replace')
+
+    def test_no_file_of_the_repository_makes_a_false_original_or_no_microsoft_asset_claim(self):
+        scanned = 0
+        hits = []
+        for name, text in self.tracked_text_files():
+            scanned += 1
+            for pattern in self.FALSE_CLAIMS:
+                for m in re.finditer(pattern, text, re.I):
+                    hits.append(f'{name}: {m.group(0)!r}')
+        self.assertGreater(scanned, 200)       # README, docs, packaging, scripts, sources, tests: the whole repository
+        self.assertEqual(hits, [])
+
+    def test_icons_readme_describes_the_fluent_tests_not_the_removed_hand_drawn_ones(self):
+        text = (REPO / 'tests/icons/README.md').read_text(encoding='utf-8')
+        for stale in ('observedToolbarStatesRenderExplicitColors', 'EXPLORER_ICONS_STATE_ARTIFACTS', '40 PNGs', 'make_state_sheet'):
+            self.assertNotIn(stale, text)
+        for current in ('Fluent', 'test_fluent_icons.py', 'tst_explorericons', 'tst_fluentapp', '67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44'):
+            self.assertIn(current, text)
+        self.assertFalse((REPO / 'tests/icons/make_state_sheet.py').exists())
+
+    def test_debian_copyright_covers_the_glyphs_and_carries_the_full_mit_text(self):
+        text = (REPO / 'packaging/debian-copyright').read_text(encoding='utf-8')
+        stanza = next(s for s in text.split('\n\n') if 'Fluent UI System Icons' in s and s.startswith('Files:'))
+        files = stanza.split('Copyright:')[0]
+        self.assertIn('icons/fluent/svg/*', files)                                   # the glyphs themselves (source form)
+        self.assertIn('opt/win11-explorer-qt/libexec/win11-explorer-qt', files)      # the binary that embeds them
+        self.assertIn('MIT', stanza.split('Comment:')[0])
+        paragraph = next(s for s in text.split('\n\n') if s.startswith('License: MIT'))
+        body = (FLUENT / 'LICENSE').read_text(encoding='utf-8').split('\n\n', 2)[2]    # licence text without title/copyright
+        flat = lambda t: re.sub(r'\s+', ' ', t.replace('\n .\n', '\n').replace('\n .', '\n')).strip()
+        self.assertIn(flat(body.split('\n\n')[0]), flat(paragraph))
+        for chunk in body.split('\n\n'):
+            self.assertIn(flat(chunk), flat(paragraph))
+        self.assertIn('Copyright (c) 2020 Microsoft Corporation', text)
+
+    def test_palette_docs_say_inspired_by_fluent_tokens(self):
+        text = (REPO / 'docs/fidelity/icons.md').read_text(encoding='utf-8')
+        self.assertIn('inspirada nos tokens Fluent', text)
+        self.assertNotIn('inicial e original', text)
+
+
+class NoBrandArtwork(unittest.TestCase):
+    def test_legacy_theme_has_no_onedrive_brand_mark(self):
+        self.assertFalse((REPO / 'icons/explorer/scalable/places/onedrive.svg').exists())
+        for p in (REPO / 'icons/explorer').rglob('*'):
+            if p.is_file():
+                text = p.read_text(encoding='utf-8', errors='replace').lower()
+                self.assertNotIn('onedrive', text, p)
+                self.assertNotIn('#138be2', text, p)
+
+    def test_cloud_place_is_the_generic_fluent_cloud_glyph(self):
+        entry = next(e for e in MAPPING['icons'] if e['name'] == 'onedrive')
+        self.assertEqual((entry['fluent'], entry['file']), ('Cloud', 'ic_fluent_cloud_24_filled.svg'))
+        self.assertIn('cloud', entry['aliases'])
 
 
 class Palette(unittest.TestCase):
