@@ -253,5 +253,122 @@ class Fetcher(unittest.TestCase):
             self.assertIn('ic_fluent_folder_24_filled.svg', r.stdout + r.stderr)
 
 
+def load_fetcher():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('fetch_fluent_icons_under_test', SCRIPTS / 'fetch_fluent_icons.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class FetcherSecurity(unittest.TestCase):
+    """fetch_fluent_icons.py must never turn mapping data into a path outside the project or an unbounded download."""
+
+    def setUp(self):
+        self.fetch = load_fetcher()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.project = Path(self.tmp.name).resolve() / 'project'
+        (self.project / 'icons' / 'fluent').mkdir(parents=True)
+
+    def mapping(self, **override):
+        entry = {'name': 'x', 'file': 'ic_fluent_ok_24_regular.svg', 'upstream_path': 'assets/Ok/SVG/ic_fluent_ok_24_regular.svg'}
+        entry.update(override.pop('entry', {}))
+        data = {'upstream': {'sha': SHA, 'license_file': 'LICENSE'}, 'icons': [entry]}
+        data['upstream'].update(override)
+        return data
+
+    def run_main(self, mapping, *args):
+        (self.project / 'icons' / 'fluent' / 'mapping.json').write_text(json.dumps(mapping), encoding='utf-8')
+        self.fetch.REPO = self.project
+        self.fetch.FLUENT = self.project / 'icons' / 'fluent'
+        old = sys.argv
+        sys.argv = ['fetch_fluent_icons.py', '--cache', str(self.project / '.state' / 'c'), '--svg-dir', str(self.project / 'icons' / 'fluent' / 'svg'), *args]
+        try:
+            with self.assertRaises(SystemExit) as cm:
+                self.fetch.main()
+        finally:
+            sys.argv = old
+        return cm.exception.code
+
+    def written_outside(self):
+        return sorted(p.name for p in Path(self.tmp.name).iterdir() if p.name != 'project')
+
+    def test_names_must_match_the_strict_pattern(self):
+        for bad in ('../../../evil.svg', '..\\evil.svg', 'ic_fluent_x.svg/../../evil.svg', 'IC_FLUENT_X.svg', 'ic_fluent_x.png', 'ic_fluent_.svg',
+                    '/etc/passwd', 'ic_fluent_x.svg\n', 'ic_fluent_a b.svg'):
+            with self.subTest(name=bad):
+                with self.assertRaises(SystemExit):
+                    self.fetch.validate_mapping(self.mapping(entry={'file': bad, 'upstream_path': 'assets/A/SVG/' + bad}))
+        self.fetch.validate_mapping(self.mapping())
+
+    def test_sha_must_be_40_lowercase_hex(self):
+        for bad in ('../../x', SHA[:39], SHA + '0', SHA.upper(), 'g' * 40, ''):
+            with self.subTest(sha=bad):
+                with self.assertRaises(SystemExit):
+                    self.fetch.validate_mapping(self.mapping(sha=bad))
+
+    def test_upstream_path_must_be_a_plain_svg_path_for_the_same_file(self):
+        for bad in ('assets/Ok/SVG/../../../x.svg', 'https://evil/x', 'assets/Ok/SVG/ic_fluent_other_24_regular.svg', 'assets//SVG/ic_fluent_ok_24_regular.svg'):
+            with self.subTest(path=bad):
+                with self.assertRaises(SystemExit):
+                    self.fetch.validate_mapping(self.mapping(entry={'upstream_path': bad}))
+
+    def test_update_manifest_with_a_traversing_name_writes_nothing_outside_the_project(self):
+        evil = '../../../evil.svg'
+        code = self.run_main(self.mapping(entry={'file': evil, 'upstream_path': 'assets/A/SVG/' + evil}), '--update-manifest', '--offline')
+        self.assertNotEqual(code, 0)
+        self.assertEqual(self.written_outside(), [])
+        self.assertFalse((Path(self.tmp.name) / 'evil.svg').exists())
+        self.assertFalse((self.project / 'evil.svg').exists())
+
+    def test_normal_run_with_a_traversing_sha_or_name_is_refused_before_any_io(self):
+        self.assertNotEqual(self.run_main(self.mapping(sha='../../../evil')), 0)
+        self.assertNotEqual(self.run_main(self.mapping(entry={'file': '../../../evil.svg', 'upstream_path': 'assets/A/SVG/../../../evil.svg'})), 0)
+        self.assertEqual(self.written_outside(), [])
+        self.assertFalse((self.project / '.state').exists())
+
+    def test_final_path_is_resolved_inside_the_target_directory(self):
+        base = self.project / 'svg'
+        base.mkdir()
+        outside = Path(self.tmp.name) / 'outside'
+        outside.mkdir()
+        (base / 'ic_fluent_link_24_regular.svg').symlink_to(outside / 'target.svg')
+        with self.assertRaises(SystemExit):
+            self.fetch.REPO = self.project
+            self.fetch.safe_child(base, 'ic_fluent_link_24_regular.svg')
+        self.assertEqual(self.fetch.safe_child(base, 'ic_fluent_ok_24_regular.svg'), base / 'ic_fluent_ok_24_regular.svg')
+
+    def test_download_is_size_limited(self):
+        import io
+
+        class Opener:
+            def open(self, req, timeout=None):
+                return io.BytesIO(b'x' * (self.fetch_limit + 1))
+
+        opener = Opener()
+        opener.fetch_limit = self.fetch.MAX_DOWNLOAD_BYTES
+        with self.assertRaises(SystemExit):
+            self.fetch.download('https://raw.githubusercontent.com/x', opener=opener)
+
+    def test_redirects_leave_only_the_expected_https_host_are_refused(self):
+        import urllib.request
+        handler = self.fetch.StrictRedirectHandler()
+        req = urllib.request.Request('https://raw.githubusercontent.com/a')
+        for target in ('http://raw.githubusercontent.com/b', 'https://evil.example/b', 'https://raw.githubusercontent.com.evil.example/b',
+                       'file:///etc/passwd', 'https://user@evil.example/b'):
+            with self.subTest(target=target):
+                with self.assertRaises(SystemExit):
+                    handler.redirect_request(req, None, 302, 'Found', {}, target)
+        ok = handler.redirect_request(req, None, 302, 'Found', {}, 'https://raw.githubusercontent.com/b')
+        self.assertIsNotNone(ok)
+
+    def test_download_refuses_a_url_outside_the_expected_host(self):
+        for url in ('http://raw.githubusercontent.com/x', 'https://evil.example/x', 'file:///etc/passwd'):
+            with self.subTest(url=url):
+                with self.assertRaises(SystemExit):
+                    self.fetch.download(url, opener=object())
+
+
 if __name__ == '__main__':
     unittest.main()
