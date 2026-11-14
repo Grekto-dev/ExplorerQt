@@ -214,13 +214,18 @@ private Q_SLOTS:
         view->setCurrentIndex(doc);
         QStringList actions;
         QTimer::singleShot(300, [&] {
-            if(auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) { for(QAction* a : menu->actions()) actions << a->text(); menu->close(); }
+            for(QMenu* menu : view->findChildren<QMenu*>()) {
+                if(!menu->isVisible()) continue;
+                for(QAction* a : menu->actions()) actions << a->text();
+                menu->close();
+            }
         });
         const QPoint pos(60, view->visualRect(doc).center().y());
         QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, view->viewport()->mapToGlobal(pos));
         QApplication::sendEvent(view->viewport(), &ev);
+        QTest::qWait(450);
         QVERIFY2(!actions.isEmpty(), "no context menu appeared");
-        QVERIFY2(actions.join(QLatin1Char('|')).contains(QStringLiteral("Tab"), Qt::CaseInsensitive) || actions.join(QLatin1Char('|')).contains(QStringLiteral("guia"), Qt::CaseInsensitive),
+        QVERIFY2(actions.join(QLatin1Char('|')).contains(QStringLiteral("Nova Aba"), Qt::CaseInsensitive) && actions.join(QLatin1Char('|')).contains(QStringLiteral("Nova Janela"), Qt::CaseInsensitive),
                  qPrintable(actions.join(QLatin1Char('|'))));
     }
     void scrollBarOfThePaneIs16pxWideWithTheMeasuredColours() {

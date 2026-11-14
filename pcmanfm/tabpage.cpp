@@ -20,6 +20,7 @@
 
 #include "tabpage.h"
 #include "launcher.h"
+#include "explorerstyle_nav.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/mountoperation.h>
 #include <libfm-qt6/proxyfoldermodel.h>
@@ -622,15 +623,8 @@ QString TabPage::formatStatusText() {
         int total_files = files.size();
         int shown_files = proxyModel_->rowCount();
         int hidden_files = total_files - shown_files;
-        QString text = tr("%n item(s)", "", shown_files);
-        if(hidden_files > 0) {
-            text += tr(" (%n hidden)", "", hidden_files);
-        }
-        auto fi = folder_->info();
-        if (fi && fi->isSymlink()) {
-            text += QStringLiteral(" (%1)")
-                    .arg(tr("Link to") + QChar(QChar::Space) + QString::fromStdString(fi->target()));
-        }
+        Q_UNUSED(hidden_files); // Windows shows only the visible item count
+        QString text = explorerStatusTotalText(shown_files);
         return text;
     }
     return QString();
@@ -841,66 +835,17 @@ void TabPage::onSelChanged() {
     if(folderView_->hasSelection()) {
         auto files = folderView_->selectedFiles();
         int numSel = files.size();
-        /* FIXME: display total size of all selected files. */
-        if(numSel == 1) { /* only one file is selected (also, tell if it is a symlink)*/
-            auto& fi = files.front();
-            if(!fi->isDir()) {
-                QString name = static_cast<Application*>(qApp)->settings().showFullNames()
-                               && strcmp(fi->dirPath().uriScheme().get(), "menu") != 0
-                                   ? QString::fromStdString(fi->name())
-                                   : fi->displayName();
-                if(fi->isSymlink()) {
-                    msg = QStringLiteral("\"%1\" (%2) %3 (%4)")
-                          .arg(name,
-                          Fm::formatFileSize(fi->size(), fm_config->si_unit),
-                          QString::fromUtf8(fi->mimeType()->desc()),
-                          tr("Link to") + QChar(QChar::Space) + QString::fromStdString(fi->target()));
-                }
-                else {
-                    msg = QStringLiteral("\"%1\" (%2) %3")
-                          .arg(name,
-                          Fm::formatFileSize(fi->size(), fm_config->si_unit), // FIXME: deprecate fm_config
-                          QString::fromUtf8(fi->mimeType()->desc()));
-                }
+        // Windows 11: "1 item selecionado  90,0 KB" / "N itens selecionados  X"; no size when a folder is selected.
+        // (Not counted for huge selections: that isn't lightweight.)
+        qint64 sum = 0;
+        bool sizeKnown = numSel < 1000;
+        if(sizeKnown) {
+            for(auto& fi: files) {
+                if(fi->isDir()) { sizeKnown = false; break; }
+                sum += fi->size();
             }
-            else {
-                if(fi->isSymlink()) {
-                    msg = QStringLiteral("\"%1\" %2 (%3)")
-                          .arg(fi->displayName(),
-                          QString::fromUtf8(fi->mimeType()->desc()),
-                          tr("Link to") + QChar(QChar::Space) + QString::fromStdString(fi->target()));
-                }
-                else {
-                    msg = QStringLiteral("\"%1\" %2")
-                          .arg(fi->displayName(),
-                          QString::fromUtf8(fi->mimeType()->desc()));
-                }
-            }
-            /* FIXME: should we support statusbar plugins as in the gtk+ version? */
         }
-        else {
-            goffset sum;
-            msg = tr("%n item(s) selected", nullptr, numSel);
-            /* don't count if too many files are selected, that isn't lightweight */
-            if(numSel < 1000) {
-                sum = 0;
-                for(auto& fi: files) {
-                    if(fi->isDir()) {
-                        /* if we got a directory then we cannot tell it's size
-                        unless we do deep count but we cannot afford it */
-                        sum = -1;
-                        break;
-                    }
-                    sum += fi->size();
-                }
-                if(sum >= 0) {
-                    msg += QStringLiteral(" (%1)").arg(Fm::formatFileSize(sum, fm_config->si_unit)); // FIXME: deprecate fm_config
-                }
-                /* FIXME: should we support statusbar plugins as in the gtk+ version? */
-            }
-            /* FIXME: can we show some more info on selection?
-                that isn't lightweight if a lot of files are selected */
-        }
+        msg = explorerStatusSelectionText(numSel, sum, sizeKnown);
     }
     statusText_[StatusTextSelectedFiles] = msg;
     Q_EMIT statusChanged(StatusTextSelectedFiles, msg);

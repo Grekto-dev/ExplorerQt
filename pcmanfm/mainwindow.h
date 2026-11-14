@@ -278,7 +278,6 @@ private:
     Ui::MainWindow ui;
     Fm::PathEdit* pathEntry_;
     Fm::PathBar* pathBar_;
-    QLabel* fsInfoLabel_;
     std::shared_ptr<Fm::Bookmarks> bookmarks_;
     Launcher fileLauncher_;
     int rightClickIndex_;

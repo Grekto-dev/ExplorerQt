@@ -6,6 +6,7 @@
 #include "tabpage.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
+#include "explorerstyle_nav.h"
 #include <QStyledItemDelegate>
 #include <QStyleOptionViewItem>
 #include <QTreeView>
@@ -98,35 +99,6 @@ QIcon icon(const char* name) {
     const QIcon svg = ExplorerIcons::icon(id);
     return svg.isNull() ? QIcon(new LineIcon(id)) : svg;
 }
-
-class ExplorerPlacesDelegate final : public QStyledItemDelegate {
-public:
-    using QStyledItemDelegate::QStyledItemDelegate;
-protected:
-    void initStyleOption(QStyleOptionViewItem* option, const QModelIndex& index) const override {
-        QStyledItemDelegate::initStyleOption(option, index);
-        // paint() initializes the option itself: replace only AFTER that base
-        // initialization, without mutating the places model or its actions.
-        const QString source = option->icon.name();
-        // Translate existing Linux places' icon roles, not paths/services. The
-        // bookmark/model/action remains upstream; no OneDrive node is invented.
-        static const QHash<QString, QString> placeRoles{
-            {QStringLiteral("user-home"), QStringLiteral("home")},
-            {QStringLiteral("folder-download"), QStringLiteral("downloads")},
-            {QStringLiteral("folder-downloads"), QStringLiteral("downloads")},
-            {QStringLiteral("folder-documents"), QStringLiteral("documents")},
-            {QStringLiteral("folder-pictures"), QStringLiteral("pictures")},
-            {QStringLiteral("folder-music"), QStringLiteral("music")},
-            {QStringLiteral("folder-videos"), QStringLiteral("videos")},
-            {QStringLiteral("user-desktop"), QStringLiteral("desktop")},
-            {QStringLiteral("network-workgroup"), QStringLiteral("network")},
-            {QStringLiteral("drive-optical"), QStringLiteral("optical-drive")},
-            {QStringLiteral("user-trash"), QStringLiteral("trash")},
-            {QStringLiteral("user-trash-full"), QStringLiteral("trash")}};
-        const QIcon replacement = ExplorerIcons::icon(placeRoles.value(source, source));
-        if(!replacement.isNull()) option->icon = replacement;
-    }
-};
 
 class TitleBar : public QWidget {
 public:
@@ -296,6 +268,7 @@ void MainWindow::applyExplorerTheme() {
         if(!menu->styleSheet().isEmpty()) ExplorerAnimation::styleMenu(menu);
     }
     if(explorerSearch_) explorerSearch_->update();
+    applyExplorerNavStyle(ui.sidePane, ui.statusbar, dark);   // nav front
 }
 
 void MainWindow::setupExplorerChrome() {
@@ -363,10 +336,10 @@ void MainWindow::setupExplorerChrome() {
     command(ui.actionFolderProperties,"explorerProperties","properties",tr("Propriedades da pasta"));
     addToolBarBreak(Qt::TopToolBarArea); addToolBar(Qt::TopToolBarArea,explorerCommands_);
     ui.statusbar->setSizeGripEnabled(false); ui.splitter->setHandleWidth(1); ui.splitter->setSizes({180,924}); ui.sidePane->setIconSize(QSize(16,16));
-    for(auto* placesTree : ui.sidePane->findChildren<QTreeView*>()) {
-        placesTree->setItemDelegate(new ExplorerPlacesDelegate(placesTree));
-    }
     if(auto* combo = ui.sidePane->findChild<QComboBox*>()) combo->hide();
-    if(auto* layout = ui.sidePane->layout()) layout->setContentsMargins(4,8,4,0);
+    if(auto* layout = ui.sidePane->layout()) layout->setContentsMargins(0,0,0,0);
+    setupExplorerNav(ui.sidePane, ui.splitter);   // nav front: Windows-like places tree (replaces ExplorerPlacesDelegate)
+    applyExplorerNavStyle(ui.sidePane, ui.statusbar, ExplorerAnimation::darkMode());
+    connect(ui.sidePane, &Fm::SidePane::modeChanged, this, [this] { QTimer::singleShot(0, this, [this] { setupExplorerNav(ui.sidePane, nullptr); }); });
 }
 }

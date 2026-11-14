@@ -252,11 +252,16 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
         styleView(tree, ExplorerAnimation::darkMode());   // directory-tree mode keeps the libfm delegate, only the pane look changes
     }
     if(splitter) {
-        const QList<int> sizes = splitter->sizes();
-        const int total = sizes.value(0) + sizes.value(1);
-        if(total > kExplorerNavPaneWidth) splitter->setSizes({kExplorerNavPaneWidth, total - kExplorerNavPaneWidth});
         splitter->setStyleSheet(QStringLiteral("QSplitter::handle { background:%1; width:1px; }")
                                     .arg(explorerNavTokens(ExplorerAnimation::darkMode()).splitter.name()));
+        // the width is applied once the splitter has its real geometry (the saved "SplitterPos" of upstream is ignored)
+        QPointer<QSplitter> sp(splitter);
+        QTimer::singleShot(0, splitter, [sp] {
+            if(!sp) return;
+            const int total = sp->width() - sp->handleWidth();
+            sp->setStretchFactor(0, 0); sp->setStretchFactor(1, 1);
+            if(total > kExplorerNavPaneWidth) sp->setSizes({kExplorerNavPaneWidth, total - kExplorerNavPaneWidth});
+        });
     }
 }
 
