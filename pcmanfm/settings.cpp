@@ -132,7 +132,7 @@ Settings::Settings():
     bigIconSize_(48),
     smallIconSize_(16),
     sidePaneIconSize_(16),
-    thumbnailIconSize_(128),
+    thumbnailIconSize_(96),   // R2: Windows "Ícones grandes" = 96 px icons (A09 L); 128 was the PCManFM default
     onlyUserTemplates_(false),
     templateTypeOnce_(false),
     templateRunApp_(false),
@@ -333,7 +333,7 @@ bool Settings::loadFile(QString filePath) {
     bigIconSize_ = toIconSize(settings.value(QStringLiteral("BigIconSize"), 48).toInt(), Big);
     smallIconSize_ = toIconSize(settings.value(QStringLiteral("SmallIconSize"), 16).toInt(), Small);
     sidePaneIconSize_ = toIconSize(settings.value(QStringLiteral("SidePaneIconSize"), 16).toInt(), Small);
-    thumbnailIconSize_ = toIconSize(settings.value(QStringLiteral("ThumbnailIconSize"), 128).toInt(), Thumbnail);
+    thumbnailIconSize_ = toIconSize(settings.value(QStringLiteral("ThumbnailIconSize"), 96).toInt(), Thumbnail);
 
     folderViewCellMargins_ = (settings.value(QStringLiteral("FolderViewCellMargins"), QSize(3, 3)).toSize()
                               .expandedTo(QSize(0, 0))).boundedTo(QSize(48, 48));

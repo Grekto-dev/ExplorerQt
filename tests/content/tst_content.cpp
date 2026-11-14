@@ -15,6 +15,8 @@
 #include <QScrollBar>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListView>
+#include <QTextEdit>
 #include <QPointer>
 #include <QTranslator>
 #include <QPainter>
@@ -460,6 +462,31 @@ private Q_SLOTS:
     }
 
 
+    void renameEditorInIconModeKeepsExtensionAndHasBorder() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        w.window->currentPage()->setViewMode(Fm::FolderView::IconMode);
+        auto* list = qobject_cast<QListView*>(w.window->currentPage()->folderView()->childView());
+        QVERIFY(list);
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        QTest::qWait(400);
+        int row = -1;
+        for(int r = 0; r < w.view->model()->rowCount(); ++r)
+            if(w.view->model()->index(r, 0).data().toString() == QLatin1String("notas.txt")) row = r;
+        QVERIFY(row >= 0);
+        list->setFocus();
+        list->setCurrentIndex(w.view->model()->index(row, 0));
+        list->edit(w.view->model()->index(row, 0));
+        QPointer<QTextEdit> editor = list->viewport()->findChild<QTextEdit*>();
+        QVERIFY(editor);
+        QTest::qWait(60);
+        QVERIFY(editor);
+        QCOMPARE(editor->textCursor().selectedText(), QStringLiteral("notas"));   // the extension stays outside the selection
+        const QImage img = grabSettled(editor.data()).toImage();
+        QCOMPARE(hex(img.pixelColor(img.width() / 2, 0)), QStringLiteral("#0078d4"));
+        QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#0078d4"));
+    }
+
     void sizeColumnIsRightAligned() {
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
@@ -599,7 +626,11 @@ private Q_SLOTS:
             for(int r = 0; r < w.view->model()->rowCount(); ++r)
                 if(w.view->model()->index(r, 0).data().toString() == sel)
                     w.tree->selectionModel()->select(w.view->model()->index(r, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
-            QTest::qWait(150);
+            for(int r = 0; r < w.view->model()->rowCount(); ++r)
+                if(w.view->model()->index(r, 0).data().toString() == sel) w.tree->selectionModel()->setCurrentIndex(w.view->model()->index(r, 0), QItemSelectionModel::NoUpdate);
+            w.window->activateWindow();
+            w.tree->setFocus();
+            QTest::qWait(300);
             QVERIFY(w.window->grab().save(QDir(out).filePath(dark ? QStringLiteral("content-dark.png") : QStringLiteral("content-light.png"))));
         }
     }
