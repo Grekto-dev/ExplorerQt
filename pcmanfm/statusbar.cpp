@@ -104,7 +104,7 @@ StatusBar::StatusBar(QWidget *parent):
     separator_ = new QWidget(left); separator_->setFixedSize(1, 12); separator_->setVisible(false);
     separator_->setAutoFillBackground(true);
     selectionLabel_ = new QLabel(left); selectionLabel_->setObjectName(QStringLiteral("explorerStatusSelection")); selectionLabel_->setVisible(false);
-    ll->addWidget(totalLabel_); ll->addSpacing(10); ll->addWidget(separator_); ll->addSpacing(10); ll->addWidget(selectionLabel_);
+    ll->addWidget(totalLabel_); ll->addSpacing(10); ll->addWidget(separator_); ll->addSpacing(10); ll->addWidget(selectionLabel_); ll->addStretch(1);
     addWidget(left, 1);
 
     auto* right = new QWidget(this);

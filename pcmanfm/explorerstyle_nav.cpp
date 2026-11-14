@@ -29,8 +29,8 @@ constexpr int kRoleKey = Qt::UserRole + 100;     // semantic icon role we attach
 constexpr int kPinnedKey = Qt::UserRole + 101;   // bool: show the pin glyph
 constexpr int kIconLeft = 36;                    // measured: icon box starts at x=37 in the crop (pane at x=1)
 constexpr int kTextLeft = 55;                    // measured: label ink starts at x~56 in the crop
-constexpr int kLabelRightPad = 8;
-constexpr int kPinWidth = 24;
+constexpr int kLabelRightPad = 4;
+constexpr int kPinWidth = 18;
 
 QString trNav(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerNav", s); }
 
@@ -112,7 +112,7 @@ public:
         p->setPen(t.text);
         p->setFont(option.font);
         p->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, option.fontMetrics.elidedText(index.data(Qt::DisplayRole).toString(), Qt::ElideRight, textRect.width()));
-        if(pinned) drawPin(p, QPoint(row.right() - 20, row.top() + kExplorerNavItemHeight / 2), t.glyph);
+        if(pinned) drawPin(p, QPoint(row.right() - 10, row.top() + kExplorerNavItemHeight / 2), t.glyph);
         p->restore();
     }
 
