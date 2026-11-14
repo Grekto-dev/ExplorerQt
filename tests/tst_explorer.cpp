@@ -1298,7 +1298,7 @@ private Q_SLOTS:
         int bg = 0, text = 0, viewBg = 0;
         QVERIFY(inspect(bg, text, viewBg));
         QCOMPARE(bg, 255);                       // measured light chrome unchanged: white list area
-        QCOMPARE(text, QColor(0x20,0x20,0x20).lightness());
+        QCOMPARE(text, QColor(0x1b,0x1b,0x1b).lightness());   // fase 5: measured primary text #1b1b1b (A11 cmd_text_darkest)
         QPalette dark;
         dark.setColor(QPalette::Window, QColor(0x20,0x20,0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0,0xf0,0xf0));
         dark.setColor(QPalette::Base, QColor(0x2b,0x2b,0x2b)); dark.setColor(QPalette::Text, QColor(0xf0,0xf0,0xf0));
@@ -1400,7 +1400,9 @@ private Q_SLOTS:
         for(int i = 1; i < darkSnap.size(); ++i) {   // buttons and menus restyled too, none left on the light sheet
             QVERIFY2(!darkSnap.at(i).contains(QStringLiteral("#f3f3f3")) && !darkSnap.at(i).contains(QStringLiteral("background:#f9f9f9")), qPrintable(darkSnap.at(i)));
         }
-        QVERIFY(window.styleSheet().contains(QStringLiteral("window-close-dark.svg")));
+        // Tab close glyph: the dark-scheme Fluent "tab-close" artwork replaces the light one (fase 5: from the generated theme).
+        QVERIFY(window.styleSheet().contains(PCManFM::ExplorerIcons::resourcePath(QStringLiteral("tab-close"), true)));
+        QVERIFY(!window.styleSheet().contains(PCManFM::ExplorerIcons::resourcePath(QStringLiteral("tab-close"), false)));
         int solid = 0;
         QVERIFY2(iconContrast(more()->icon(), QIcon::Normal, QColor(0x27,0x27,0x27), &solid) > 100, "More icon invisible on dark chrome");
         QApplication::setPalette(light);
