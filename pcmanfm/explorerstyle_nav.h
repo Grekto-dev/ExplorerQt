@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Phase 5 "nav" front: navigation pane (libfm PlacesView restyled as the Windows 11 tree) and status bar.
+#ifndef EXPLORERSTYLE_NAV_H
+#define EXPLORERSTYLE_NAV_H
+
+#include <QColor>
+#include <QString>
+#include <QtGlobal>
+
+class QSplitter;
+class QWidget;
+
+namespace Fm { class SidePane; }
+
+namespace PCManFM {
+
+// Colours/metrics for the navigation pane and status bar. Light values are measured on Windows 11 (build 26300,
+// 96 DPI, see .state/fidelity/reference/phase5/light-*/measurements.json and crops A10/A14). Dark values are our own
+// legible counterparts (UNMEASURED: no dark reference exists for this phase).
+struct ExplorerNavTokens {
+    QColor background;      // pane and status bar background
+    QColor hover;           // hovered item (light: #e5f3ff measured in A10-hover-*)
+    QColor selectedFocus;   // current item while the pane has keyboard focus (#cce8ff)
+    QColor selectedBlur;    // current item without focus (#d9d9d9)
+    QColor divider;         // thin group divider (#d6d6d6)
+    QColor splitter;        // 1px line between pane and file area (#f7f7f7)
+    QColor text;            // item text
+    QColor glyph;           // pin / chevron / status mode glyphs (#555555 in the status bar)
+    QColor scrollTrack;     // #f0f0f0
+    QColor scrollThumb;     // #858585
+    QColor modeActiveFill;  // active status-bar mode button fill (#e5f3fb)
+    QColor modeActiveBorder;// active status-bar mode button border (#0078d4)
+    QColor modeHover;       // UNMEASURED hover of the inactive mode button
+    QColor statusSeparator; // vertical separator between "N itens" and the selection text (#f7f7f7)
+};
+
+constexpr int kExplorerNavItemHeight = 32;      // UIA: nav item height
+constexpr int kExplorerNavIconSize = 16;
+constexpr int kExplorerNavPaneWidth = 158;      // x 1..158 including the 16px scrollbar track
+constexpr int kExplorerNavDividerExtra = 33;    // extra pitch where the "Este Computador" group starts (measured: 65 = 32 + 33)
+constexpr int kExplorerStatusBarHeight = 24;
+constexpr int kExplorerStatusButtonSize = 24;
+
+const ExplorerNavTokens& explorerNavTokens(bool dark);
+
+// QSS for the navigation pane (scroll bar) and status bar. Chrome does not call it; the owner of the integration may
+// also set it on the main window, but applyExplorerNavStyle() already applies it to the two widgets.
+QString explorerNavStyleSheet(bool dark);
+
+// Installs the Windows-like delegate, hides the Places/Devices/Bookmarks group headers, adds the pinned XDG folders
+// and sets the pane width. Idempotent; reinstalls itself when the side pane switches back to the places mode.
+void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter);
+// Re-applies the stylesheet/tokens after a light<->dark change.
+void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
+
+// Status text rules of the Windows 11 Explorer (pt-BR). Pure functions so that they can be tested.
+QString explorerStatusTotalText(int items);                                          // "0 itens" "1 item" "14 itens"
+QString explorerStatusSelectionText(int selected, qint64 bytes, bool sizeKnown);    // "1 item selecionado  90,0 KB"
+QString explorerFormatSize(qint64 bytes);                                            // 3 significant digits, KB/MB/GB (1024)
+
+} // namespace PCManFM
+
+#endif

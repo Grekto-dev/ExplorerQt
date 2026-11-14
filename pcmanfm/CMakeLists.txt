@@ -4,6 +4,7 @@ set(pcmanfm_CORE_SRCS
     explorerchrome.cpp
     explorericons.cpp
     exploreranimation.cpp
+    explorerstyle_nav.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp
     tabpage.cpp

@@ -1,0 +1,350 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Phase 5 "nav" front: pixel tests of the navigation pane and status bar against the Windows 11 measurements
+// (.state/fidelity/reference/phase5/light-*/measurements.json; crops A10, A14, A16).
+#include "application.h"
+#include "mainwindow.h"
+#include "tabpage.h"
+#include "view.h"
+#include "exploreranimation.h"
+#include "explorerstyle_nav.h"
+#include <libfm-qt6/sidepane.h>
+#include <libfm-qt6/folderview.h>
+#include <libfm-qt6/core/folderconfig.h>
+#include <QtTest>
+#include <QTemporaryDir>
+#include <QTreeView>
+#include <QStatusBar>
+#include <QSplitter>
+#include <QToolButton>
+#include <QLabel>
+#include <QScrollBar>
+#include <QMenu>
+#include <QAction>
+#include <QImage>
+#include <QScopeGuard>
+
+using namespace PCManFM;
+
+namespace {
+QString hex(QRgb c) { return QStringLiteral("#%1").arg(c & 0xffffff, 6, 16, QLatin1Char('0')); }
+}
+
+class NavTest : public QObject {
+    Q_OBJECT
+    QString home_;
+
+    static Fm::FilePath fp(const QString& p) { return Fm::FilePath::fromLocalPath(p.toUtf8().constData()); }
+
+    // Returns the proxy index (column 0) of the first row whose text is `text`.
+    static QModelIndex findRow(QTreeView* view, const QString& text) {
+        QAbstractItemModel* m = view->model();
+        for(int r = 0; r < m->rowCount(); ++r) {
+            const QModelIndex root = m->index(r, 0);
+            for(int c = 0; c < m->rowCount(root); ++c) {
+                const QModelIndex idx = m->index(c, 0, root);
+                if(idx.data().toString() == text) return idx;
+            }
+        }
+        return {};
+    }
+    static QStringList visibleTexts(QTreeView* view) {
+        QStringList out; QAbstractItemModel* m = view->model();
+        for(int r = 0; r < m->rowCount(); ++r) {
+            const QModelIndex root = m->index(r, 0);
+            for(int c = 0; c < m->rowCount(root); ++c) {
+                const QModelIndex idx = m->index(c, 0, root);
+                if(!view->isRowHidden(idx.row(), root) && view->visualRect(idx).height() > 0) out << idx.data().toString();
+            }
+        }
+        return out;
+    }
+    static QTreeView* placesView(MainWindow& w) {
+        auto* pane = w.findChild<Fm::SidePane*>();
+        return pane ? qobject_cast<QTreeView*>(pane->view()) : nullptr;
+    }
+    static QImage grabView(QTreeView* v) { return v->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32); }
+    static bool showAndFocusPane(MainWindow& w, QTreeView* v) {
+        w.resize(1104, 642); w.show();
+        if(!QTest::qWaitForWindowExposed(&w)) return false;
+        w.activateWindow(); QTest::qWait(50);
+        v->setFocus(); return true;
+    }
+    void makeFixture(QTemporaryDir& d) {
+        QVERIFY(d.isValid());
+        for(const char* n : {"a.txt", "b.txt", "c.txt"}) {
+            QFile f(d.filePath(QString::fromLatin1(n))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(QByteArray(30720, 'x'));
+        }
+        QVERIFY(QDir(d.path()).mkdir(QStringLiteral("sub")));
+    }
+
+private Q_SLOTS:
+    void initTestCase() {
+        home_ = qEnvironmentVariable("HOME");
+        for(const char* n : {"Downloads", "Documents", "Pictures", "Music", "Videos", "Desktop"}) QDir().mkpath(home_ + QLatin1Char('/') + QString::fromLatin1(n));
+        QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
+    }
+
+    // ---- status text rules (pure) ----
+    void statusTotalTextFollowsWindowsPluralisation() {
+        QCOMPARE(explorerStatusTotalText(0), QStringLiteral("0 itens"));
+        QCOMPARE(explorerStatusTotalText(1), QStringLiteral("1 item"));
+        QCOMPARE(explorerStatusTotalText(14), QStringLiteral("14 itens"));
+    }
+    void statusSelectionTextCountsAndTotalSize() {
+        QCOMPARE(explorerStatusSelectionText(1, 92160, true), QStringLiteral("1 item selecionado  90,0 KB"));   // contract example
+        QCOMPARE(explorerStatusSelectionText(3, 1572864, true), QStringLiteral("3 itens selecionados  1,50 MB"));
+        QCOMPARE(explorerStatusSelectionText(2, 0, false), QStringLiteral("2 itens selecionados"));           // a folder is included: no size
+        QCOMPARE(explorerStatusSelectionText(1, 512, true), QStringLiteral("1 item selecionado  512 bytes"));
+        QCOMPARE(explorerStatusSelectionText(0, 0, true), QString());
+    }
+    void sizeFormatUsesThreeSignificantDigits() {
+        QCOMPARE(explorerFormatSize(0), QStringLiteral("0 bytes"));
+        QCOMPARE(explorerFormatSize(1024), QStringLiteral("1,00 KB"));
+        QCOMPARE(explorerFormatSize(12595), QStringLiteral("12,3 KB"));
+        QCOMPARE(explorerFormatSize(130 * 1024), QStringLiteral("130 KB"));
+        QCOMPARE(explorerFormatSize(5LL * 1024 * 1024 * 1024), QStringLiteral("5,00 GB"));
+    }
+
+    // ---- navigation pane ----
+    void paneHasMeasuredWidthAndNoGroupHeaders() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        auto* pane = w.findChild<Fm::SidePane*>();
+        QCOMPARE(pane->width(), kExplorerNavPaneWidth);
+        QCOMPARE(view->iconSize(), QSize(kExplorerNavIconSize, kExplorerNavIconSize));
+        QAbstractItemModel* m = view->model();
+        QVERIFY(m->rowCount() >= 2);
+        for(int r = 0; r < m->rowCount(); ++r) {       // group header rows ("Places"/"Devices"/"Bookmarks") take no pixels
+            const QString t = m->index(r, 0).data().toString();
+            if(t == QStringLiteral("Bookmarks") || t == QStringLiteral("Marcadores")) continue; // may become a plain divider
+            QCOMPARE(view->visualRect(m->index(r, 0)).height(), 0);
+        }
+    }
+    void itemsUseWindowsNamesAndOrder() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QStringList t = visibleTexts(view);
+        const QStringList want{QStringLiteral("Início"), QStringLiteral("Downloads"), QStringLiteral("Documentos"), QStringLiteral("Imagens"),
+                               QStringLiteral("Músicas"), QStringLiteral("Vídeos"), QStringLiteral("Área de Trabalho")};
+        int last = -1;
+        for(const QString& n : want) { const int i = t.indexOf(n); QVERIFY2(i > last, qPrintable(n + QStringLiteral(" in ") + t.join(QLatin1Char('|')))); last = i; }
+        const int pc = t.indexOf(QStringLiteral("Este Computador")), net = t.indexOf(QStringLiteral("Rede"));
+        QVERIFY2(pc > last && net > pc, qPrintable(t.join(QLatin1Char('|'))));
+        QVERIFY(!t.contains(QStringLiteral("Applications")) && !t.contains(QStringLiteral("Aplicativos")));
+    }
+    void everyItemIs32PxHighAndComputerStartsAGroupDivider() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex dl = findRow(view, QStringLiteral("Downloads")), doc = findRow(view, QStringLiteral("Documentos"));
+        QVERIFY(dl.isValid() && doc.isValid());
+        QCOMPARE(view->visualRect(dl).height(), kExplorerNavItemHeight);
+        QCOMPARE(view->visualRect(doc).y() - view->visualRect(dl).y(), kExplorerNavItemHeight);
+        const QModelIndex pc = findRow(view, QStringLiteral("Este Computador")), prev = findRow(view, QStringLiteral("Área de Trabalho"));
+        QVERIFY(pc.isValid() && prev.isValid());
+        // measured pitch from the last pinned item to "Este Computador" is 65 px (32 + 33 divider); Trash sits in between
+        const QModelIndex trash = findRow(view, QStringLiteral("Lixeira"));
+        const QModelIndex before = trash.isValid() ? trash : prev;
+        QCOMPARE(view->visualRect(pc).bottom() - view->visualRect(before).bottom(), kExplorerNavItemHeight + kExplorerNavDividerExtra);
+    }
+    void selectionColoursFollowKeyboardFocus() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex doc = findRow(view, QStringLiteral("Documentos")); QVERIFY(doc.isValid());
+        view->setCurrentIndex(doc);
+        const QRect r = view->visualRect(doc);
+        const QPoint probe(10, r.center().y());
+        QTRY_VERIFY(view->hasFocus());
+        QCOMPARE(hex(grabView(view).pixel(probe)), QStringLiteral("#cce8ff"));          // with focus
+        w.currentPage()->folderView()->childView()->setFocus();
+        QTRY_VERIFY(!view->hasFocus());
+        QCOMPARE(hex(grabView(view).pixel(probe)), QStringLiteral("#d9d9d9"));          // without focus
+        QCOMPARE(hex(grabView(view).pixel(QPoint(10, view->visualRect(findRow(view, QStringLiteral("Imagens"))).center().y()))), QStringLiteral("#ffffff"));
+    }
+    void hoverPaintsMeasuredColourAndPaneIsWhite() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex img = findRow(view, QStringLiteral("Imagens")); QVERIFY(img.isValid());
+        const QRect r = view->visualRect(img);
+        QTest::mouseMove(view->viewport(), QPoint(60, r.center().y()));
+        QTRY_COMPARE(hex(grabView(view).pixel(QPoint(10, r.center().y()))), QStringLiteral("#e5f3ff"));
+        QCOMPARE(hex(grabView(view).pixel(QPoint(10, view->visualRect(findRow(view, QStringLiteral("Músicas"))).center().y()))), QStringLiteral("#ffffff"));
+        // 32 rows of hover: just inside the top and bottom edge, none just outside
+        const QImage img2 = grabView(view);
+        QCOMPARE(hex(img2.pixel(QPoint(60, r.top()))), QStringLiteral("#e5f3ff"));
+        QCOMPARE(hex(img2.pixel(QPoint(60, r.bottom()))), QStringLiteral("#e5f3ff"));
+        QCOMPARE(hex(img2.pixel(QPoint(60, r.bottom() + 1))), QStringLiteral("#ffffff"));
+    }
+    void iconsAre16pxAtTheMeasuredColumn() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex dl = findRow(view, QStringLiteral("Downloads")); QVERIFY(dl.isValid());
+        const QRect r = view->visualRect(dl);
+        const QImage img = grabView(view);
+        int minX = 999, maxX = -1, minY = 999, maxY = -1;
+        for(int y = r.top(); y <= r.bottom(); ++y) for(int x = 28; x < 54; ++x) {
+            if(img.pixel(x, y) != qRgb(255, 255, 255)) { minX = qMin(minX, x); maxX = qMax(maxX, x); minY = qMin(minY, y); maxY = qMax(maxY, y); }
+        }
+        QVERIFY2(maxX >= 0, "icon not painted");
+        QVERIFY2(minX >= 37 && maxX <= 52, qPrintable(QStringLiteral("icon x %1..%2").arg(minX).arg(maxX)));   // measured 38..53 in the crop (pane starts at 1)
+        QVERIFY2(maxY - minY + 1 <= kExplorerNavIconSize && maxY - minY + 1 >= 10, qPrintable(QStringLiteral("icon h %1").arg(maxY - minY + 1)));
+        // text starts at the measured column (~55) and nothing is painted in the chevron column when the pane is not hovered
+        int textX = 999; for(int y = r.top(); y <= r.bottom(); ++y) for(int x = 54; x < 100; ++x) if(img.pixel(x, y) != qRgb(255, 255, 255)) textX = qMin(textX, x);
+        QVERIFY2(textX >= 55 && textX <= 60, qPrintable(QString::number(textX)));
+    }
+    void clickingAPlaceChangesDirectory() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex doc = findRow(view, QStringLiteral("Documentos")); QVERIFY(doc.isValid());
+        QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, QPoint(60, view->visualRect(doc).center().y()));
+        const QString want = QDir(home_).filePath(QStringLiteral("Documents"));
+        QTRY_COMPARE_WITH_TIMEOUT(QString::fromUtf8(w.currentPage()->path().localPath().get()), want, 4000);
+    }
+    void contextMenuOfAPlaceStillOffersOpenInNewTab() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex doc = findRow(view, QStringLiteral("Documentos")); QVERIFY(doc.isValid());
+        view->setCurrentIndex(doc);
+        QStringList actions;
+        QTimer::singleShot(300, [&] {
+            if(auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) { for(QAction* a : menu->actions()) actions << a->text(); menu->close(); }
+        });
+        const QPoint pos(60, view->visualRect(doc).center().y());
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, view->viewport()->mapToGlobal(pos));
+        QApplication::sendEvent(view->viewport(), &ev);
+        QVERIFY2(!actions.isEmpty(), "no context menu appeared");
+        QVERIFY2(actions.join(QLatin1Char('|')).contains(QStringLiteral("Tab"), Qt::CaseInsensitive) || actions.join(QLatin1Char('|')).contains(QStringLiteral("guia"), Qt::CaseInsensitive),
+                 qPrintable(actions.join(QLatin1Char('|'))));
+    }
+    void scrollBarOfThePaneIs16pxWideWithTheMeasuredColours() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        QVERIFY(explorerNavStyleSheet(false).contains(QStringLiteral("#f0f0f0")) && explorerNavStyleSheet(false).contains(QStringLiteral("#858585")));
+        QVERIFY(explorerNavStyleSheet(false).contains(QStringLiteral("16px")));
+        QCOMPARE(view->verticalScrollBar()->sizeHint().width(), 16);
+    }
+    void darkSchemeStaysLegible() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        QPalette dark;
+        dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        dark.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); dark.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+        QApplication::setPalette(dark);
+        QVERIFY(ExplorerAnimation::darkMode());
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QModelIndex doc = findRow(view, QStringLiteral("Documentos")); QVERIFY(doc.isValid());
+        view->setCurrentIndex(doc);
+        const QImage img = grabView(view);
+        const QRect r = view->visualRect(doc);
+        QVERIFY(QColor(img.pixel(QPoint(10, view->visualRect(findRow(view, QStringLiteral("Imagens"))).center().y()))).lightness() < 90);   // pane is dark
+        const QColor sel(img.pixel(QPoint(10, r.center().y())));
+        QVERIFY2(sel.lightness() < 120 && sel != QColor(0xcc, 0xe8, 0xff), qPrintable(sel.name()));
+        // text pixels are far lighter than the selection fill
+        int maxL = 0; for(int y = r.top(); y <= r.bottom(); ++y) for(int x = 55; x < 110; ++x) maxL = qMax(maxL, QColor(img.pixel(x, y)).lightness());
+        QVERIFY2(maxL - sel.lightness() > 100, qPrintable(QString::number(maxL)));
+        // the status bar is dark too and its glyph/text are legible
+        auto* sb = w.findChild<QStatusBar*>();
+        const QImage sbImg = sb->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        QVERIFY(QColor(sbImg.pixel(sbImg.width() / 2, sbImg.height() / 2)).lightness() < 90);
+    }
+
+    // ---- status bar ----
+    void statusBarIs24PxWhiteWithNoFreeSpace() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+        auto* sb = w.findChild<QStatusBar*>(); QVERIFY(sb);
+        QCOMPARE(sb->height(), kExplorerStatusBarHeight);
+        const QImage img = sb->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        QCOMPARE(hex(img.pixel(img.width() / 2, 12)), QStringLiteral("#ffffff"));
+        QCOMPARE(hex(img.pixel(img.width() / 2, 0)), QStringLiteral("#ffffff"));      // measured: no divider line at the top of the bar
+        for(auto* l : sb->findChildren<QLabel*>()) {
+            const QString t = l->text();
+            QVERIFY2(!t.contains(QStringLiteral("Free space"), Qt::CaseInsensitive) && !t.contains(QStringLiteral("livre"), Qt::CaseInsensitive), qPrintable(t));
+        }
+    }
+    void statusBarShowsTotalThenSelectionWithSize() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+        auto* total = w.findChild<QLabel*>(QStringLiteral("explorerStatusTotal")); QVERIFY(total);
+        auto* sel = w.findChild<QLabel*>(QStringLiteral("explorerStatusSelection")); QVERIFY(sel);
+        QTRY_COMPARE_WITH_TIMEOUT(total->text(), QStringLiteral("4 itens"), 4000);
+        QVERIFY(!sel->isVisible());
+        auto* fv = w.currentPage()->folderView();
+        QTRY_VERIFY(fv->childView()->model()->rowCount() == 4);
+        // select one file: "1 item selecionado  30,0 KB"
+        const QModelIndex first = fv->childView()->model()->index(1, 0);   // folders sort first: row 0 = sub, row 1 = a.txt
+        fv->childView()->selectionModel()->select(first, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTRY_COMPARE_WITH_TIMEOUT(sel->text(), QStringLiteral("1 item selecionado  30,0 KB"), 4000);
+        QTRY_VERIFY(sel->isVisible());
+        QCOMPARE(total->text(), QStringLiteral("4 itens"));
+        // folder included: no size
+        fv->childView()->selectionModel()->select(fv->childView()->model()->index(0, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        QTRY_COMPARE_WITH_TIMEOUT(sel->text(), QStringLiteral("2 itens selecionados"), 4000);
+        fv->childView()->selectionModel()->clearSelection();
+        QTRY_VERIFY_WITH_TIMEOUT(!sel->isVisible(), 4000);
+    }
+    void modeButtonsReflectAndChangeTheViewMode() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+        auto* sb = w.findChild<QStatusBar*>();
+        auto* details = sb->findChild<QToolButton*>(QStringLiteral("explorerStatusDetails")); QVERIFY(details);
+        auto* large = sb->findChild<QToolButton*>(QStringLiteral("explorerStatusLargeIcons")); QVERIFY(large);
+        QCOMPARE(details->size(), QSize(kExplorerStatusButtonSize, kExplorerStatusButtonSize));
+        QCOMPARE(large->size(), QSize(kExplorerStatusButtonSize, kExplorerStatusButtonSize));
+        QVERIFY(!details->toolTip().isEmpty() && !large->toolTip().isEmpty() && details->toolTip() != large->toolTip());
+        QVERIFY(large->x() > details->x() && large->x() - details->x() == kExplorerStatusButtonSize);     // adjacent, details first
+        QVERIFY2(sb->width() - (large->mapTo(sb, QPoint(0, 0)).x() + large->width()) <= 6, "buttons hug the right edge (measured margin 5)");
+        QTest::mouseClick(details, Qt::LeftButton);
+        QTRY_VERIFY(details->property("explorerActive").toBool());
+        QVERIFY(!large->property("explorerActive").toBool());
+        const auto pix = [&](QToolButton* b, int x, int y) { return hex(b->grab().toImage().convertToFormat(QImage::Format_RGB32).pixel(x, y)); };
+        // measured (A14): active = #0078d4 1px border, #e5f3fb fill, #555555 glyph (details lines at y 8/11/14/17, x 7..18)
+        QCOMPARE(pix(details, 0, 12), QStringLiteral("#0078d4"));
+        QCOMPARE(pix(details, 3, 12), QStringLiteral("#e5f3fb"));
+        QCOMPARE(pix(details, 10, 8), QStringLiteral("#555555"));
+        QCOMPARE(pix(details, 10, 11), QStringLiteral("#555555"));
+        QCOMPARE(pix(details, 10, 14), QStringLiteral("#555555"));
+        QCOMPARE(pix(details, 10, 17), QStringLiteral("#555555"));
+        QCOMPARE(pix(details, 10, 9), QStringLiteral("#e5f3fb"));
+        QCOMPARE(pix(large, 3, 12), QStringLiteral("#ffffff"));           // inactive: no fill, no border
+        QCOMPARE(pix(large, 0, 12), QStringLiteral("#ffffff"));
+        QCOMPARE(pix(large, 6, 9), QStringLiteral("#555555"));            // large-icons glyph: left edge of the frame (x 6, y 6..15)
+        QCOMPARE(pix(large, 10, 17), QStringLiteral("#555555"));          // underline at y 17
+        QTest::mouseClick(large, Qt::LeftButton);
+        QTRY_VERIFY(large->property("explorerActive").toBool());
+        QVERIFY(!details->property("explorerActive").toBool());
+        QCOMPARE(w.currentPage()->viewMode(), Fm::FolderView::IconMode);
+        QCOMPARE(pix(large, 0, 12), QStringLiteral("#0078d4"));
+        QCOMPARE(pix(details, 0, 12), QStringLiteral("#ffffff"));
+        QTest::mouseClick(details, Qt::LeftButton);
+        QTRY_COMPARE(w.currentPage()->viewMode(), Fm::FolderView::DetailedListMode);
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir home;
+    if(!home.isValid()) return 2;
+    qputenv("HOME", home.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", (home.path() + QStringLiteral("/.config")).toUtf8());
+    qputenv("XDG_CACHE_HOME", (home.path() + QStringLiteral("/.cache")).toUtf8());
+    qputenv("XDG_DATA_HOME", (home.path() + QStringLiteral("/.local/share")).toUtf8());
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(QStringLiteral("nav-test"));
+    const auto folderConfig = (home.path() + QStringLiteral("/folders.conf")).toUtf8();
+    Fm::FolderConfig::init(folderConfig.constData());
+    app.setQuitOnLastWindowClosed(false);
+    NavTest test;
+    return QTest::qExec(&test, argc, argv);
+}
+#include "tst_nav.moc"
