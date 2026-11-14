@@ -17,6 +17,12 @@ MANIFEST = json.loads((FLUENT / 'manifest.json').read_text(encoding='utf-8')) if
 PALETTE = json.loads((FLUENT / 'palette.json').read_text(encoding='utf-8')) if (FLUENT / 'palette.json').exists() else {}
 SHA = '67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44'
 LIGHT_BG, DARK_BG = '#FFFFFF', '#202020'
+# Real chrome / list / hover / selection surfaces of the two schemes (contrast must hold on every one, not only on the page background).
+LIGHT_SURFACES = ['#FFFFFF', '#F9F9F9', '#F3F3F3', '#E6E6E6']
+DARK_SURFACES = ['#202020', '#272727', '#2B2B2B', '#323232']
+# sha256 of the MIT LICENSE of microsoft/fluentui-system-icons @ 67e6dec (literal, NOT derived from our own manifest).
+FLUENT_LICENSE_SHA256_LITERAL = '69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f'
+FOLDER_REFERENCE = REPO.parents[2] / '.state/fidelity/reference/phase5/light-20261114T193431Z/crops/A03.png'
 
 REQUIRED_USAGE = [
     # chrome / actions
@@ -106,6 +112,7 @@ class Licence(unittest.TestCase):
         text = (FLUENT / 'LICENSE').read_text(encoding='utf-8')
         self.assertIn('MIT License', text)
         self.assertIn('Copyright (c) 2020 Microsoft Corporation', text)
+        self.assertEqual(sha256(FLUENT / 'LICENSE'), FLUENT_LICENSE_SHA256_LITERAL)
         self.assertEqual(sha256(FLUENT / 'LICENSE'), MANIFEST['license']['sha256'])
         self.assertEqual(MANIFEST['license']['origin'], 'fluentui-system-icons@' + SHA)
 
@@ -120,6 +127,7 @@ class Licence(unittest.TestCase):
         sys.path.insert(0, str(SCRIPTS))
         import pkg_licenses
         self.assertIn('LICENSE.Fluent-MIT', pkg_licenses.REQUIRED_DOCS)
+        self.assertEqual(pkg_licenses.FLUENT_LICENSE_SHA256, FLUENT_LICENSE_SHA256_LITERAL)
         self.assertEqual(pkg_licenses.FLUENT_LICENSE_SHA256, sha256(FLUENT / 'LICENSE'))
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / 'doc'
@@ -151,19 +159,46 @@ class Palette(unittest.TestCase):
             for scheme in ('light', 'dark'):
                 self.assertRegex(colours[scheme], r'^#[0-9A-Fa-f]{6}$', f'{cat}/{scheme}')
 
-    def test_glyph_contrast_is_at_least_3_to_1_on_both_backgrounds(self):
+    def test_glyph_contrast_is_at_least_3_to_1_on_every_real_surface(self):
         every = dict(PALETTE['categories'])
         every.update({'override:' + k: v for k, v in PALETTE['overrides'].items()})
         self.assertEqual(PALETTE['backgrounds'], {'light': LIGHT_BG, 'dark': DARK_BG})
+        self.assertEqual(PALETTE['surfaces'], {'light': LIGHT_SURFACES, 'dark': DARK_SURFACES})
         for cat, colours in every.items():
-            self.assertGreaterEqual(contrast(colours['light'], LIGHT_BG), 3.0, f"{cat} light {colours['light']}")
-            self.assertGreaterEqual(contrast(colours['dark'], DARK_BG), 3.0, f"{cat} dark {colours['dark']}")
+            for bg in LIGHT_SURFACES:
+                self.assertGreaterEqual(contrast(colours['light'], bg), 3.0, f"{cat} light {colours['light']} on {bg}")
+            for bg in DARK_SURFACES:
+                self.assertGreaterEqual(contrast(colours['dark'], bg), 3.0, f"{cat} dark {colours['dark']} on {bg}")
+
+    def test_light_folder_is_a_vivid_yellow_fill_whose_outline_carries_the_contrast(self):
+        fill = PALETTE['fills']['folder']['light']
+        outline = PALETTE['categories']['folder']['light']
+        r, g, b = (int(fill[i:i + 2], 16) for i in (1, 3, 5))
+        self.assertTrue(r >= 240 and 180 <= g <= 235 and b <= 130, fill)     # vivid yellow, not mustard/brown
+        self.assertLess(contrast(fill, '#FFFFFF'), 3.0)                       # the fill alone could never pass 3:1 ...
+        for bg in LIGHT_SURFACES:
+            self.assertGreaterEqual(contrast(outline, bg), 3.0, f'outline {outline} on {bg}')   # ... the outline does
+        r, g, b = (int(outline[i:i + 2], 16) for i in (1, 3, 5))
+        self.assertTrue(r > g > b and r < 0xB0, outline)                      # dark amber outline
+
+    def test_folder_fill_is_the_one_measured_in_the_windows_reference(self):
+        if not FOLDER_REFERENCE.is_file():
+            self.skipTest('reference capture not present (ignored, local-only evidence)')
+        from PIL import Image
+        import statistics
+        im = Image.open(FOLDER_REFERENCE).convert('RGB')
+        px = [im.getpixel((x, y)) for y in range(168, 192) for x in range(175, 200)]
+        px = [p for p in px if p[0] > 200 and p[2] < 150 and p[0] - p[2] > 90]
+        self.assertGreater(len(px), 100)
+        median = '#%02X%02X%02X' % tuple(int(statistics.median(ch)) for ch in zip(*px))
+        self.assertEqual(PALETTE['fills']['folder']['light'], median)
+        self.assertEqual(PALETTE['fills']['folder']['measured_from'].split('#')[0].strip(), 'light-20261114T193431Z/crops/A03.png')
 
     def test_folder_stays_yellowish_in_both_schemes(self):
         for scheme in ('light', 'dark'):
-            c = PALETTE['categories']['folder'][scheme]
+            c = PALETTE['fills']['folder'][scheme] if scheme in PALETTE['fills']['folder'] else PALETTE['categories']['folder'][scheme]
             r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
-            self.assertTrue(r > g > b and r - b > 100, c)
+            self.assertTrue(r > g > b and r - b > 100 and g > 150, c)
 
 
 class GeneratedTheme(unittest.TestCase):
@@ -221,6 +256,26 @@ class GeneratedTheme(unittest.TestCase):
         light = (self.out / 'win11-fluent/scalable/places/folder.svg').read_bytes()
         dark = (self.out / 'win11-fluent-dark/scalable/places/folder.svg').read_bytes()
         self.assertNotEqual(light, dark)
+
+    def test_light_folder_composes_the_yellow_filled_glyph_under_the_dark_regular_outline(self):
+        fill = PALETTE['fills']['folder']['light'].upper()
+        outline = PALETTE['categories']['folder']['light'].upper()
+        for name in ('folder', 'inode-directory', 'folder-open'):
+            svg = (self.out / 'win11-fluent/scalable/places' / f'{name}.svg').read_text(encoding='utf-8')
+            self.assertEqual(svg.count('<path'), 2, name)
+            self.assertLess(svg.index(f'fill="{fill}"'), svg.index(f'fill="{outline}"'), name)   # fill first, outline on top
+            self.assertNotIn('#212121', svg)
+        dark = (self.out / 'win11-fluent-dark/scalable/places/folder.svg').read_text(encoding='utf-8')
+        self.assertEqual(dark.count('<path'), 1)                    # no outline needed on dark surfaces
+        self.assertIn(f'fill="{PALETTE["categories"]["folder"]["dark"].upper()}"', dark)
+
+    def test_composite_sources_are_pinned_like_every_other_file(self):
+        for e in MAPPING['icons']:
+            if 'outline_file' in e:
+                self.assertIn(e['outline_file'], MANIFEST['files'])
+                self.assertTrue((FLUENT / 'svg' / e['outline_file']).is_file())
+                self.assertTrue(e['outline_upstream_path'].endswith('/SVG/' + e['outline_file']))
+        self.assertEqual({e['name'] for e in MAPPING['icons'] if 'outline_file' in e}, {'folder', 'folder-open'})
 
     def test_build_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -13,6 +13,7 @@ source SVG against the manifest, and only ever deletes the two theme directories
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -39,6 +40,21 @@ def colour_for(palette, entry, scheme):
     if len(value) != 7 or not value.startswith('#'):
         die(f'bad colour {value!r} for {entry["name"]}')
     return value.upper()
+
+
+def compose(entry, palette, scheme, sources):
+    """Single-colour glyph, or (palette "fills") the filled glyph in its fill colour under the regular outline glyph in
+    the category colour, so that the 3:1 contrast comes from the outline while the body keeps its vivid colour."""
+    svg = sources[entry['file']]
+    fill = palette.get('fills', {}).get(entry['category'], {}).get(scheme)
+    if 'outline_file' not in entry or fill is None or entry['name'] in palette.get('overrides', {}):
+        return svg.replace(f'fill="{SOURCE_FILL}"', f'fill="{colour_for(palette, entry, scheme)}"')
+    body = svg.replace(f'fill="{SOURCE_FILL}"', f'fill="{fill.upper()}"')
+    paths = re.findall(r'<path\b[^>]*/>', sources[entry['outline_file']])
+    if not paths or body.count('</svg>') != 1:
+        die(f"{entry['outline_file']}: no outline path to compose")
+    outline = ''.join(p.replace(f'fill="{SOURCE_FILL}"', f'fill="{colour_for(palette, entry, scheme)}"') + '\n' for p in paths)
+    return body.replace('</svg>', outline + '</svg>')
 
 
 def index_theme(scheme, theme):
@@ -69,15 +85,15 @@ def build(out, check_sources=True):
     out.mkdir(parents=True, exist_ok=True)
     sources = {}
     for entry in mapping['icons']:
-        name = entry['file']
-        if name not in sources:
-            data = (FLUENT / 'svg' / name).read_bytes()
-            if check_sources and hashlib.sha256(data).hexdigest() != manifest['files'][name]['sha256']:
-                die(f'{name}: sha256 differs from the manifest')
-            text = data.decode('utf-8')
-            if text.count(f'fill="{SOURCE_FILL}"') < 1:
-                die(f'{name}: unexpected fill (expected {SOURCE_FILL})')
-            sources[name] = text
+        for name in [entry['file']] + ([entry['outline_file']] if 'outline_file' in entry else []):
+            if name not in sources:
+                data = (FLUENT / 'svg' / name).read_bytes()
+                if check_sources and hashlib.sha256(data).hexdigest() != manifest['files'][name]['sha256']:
+                    die(f'{name}: sha256 differs from the manifest')
+                text = data.decode('utf-8')
+                if text.count(f'fill="{SOURCE_FILL}"') < 1:
+                    die(f'{name}: unexpected fill (expected {SOURCE_FILL})')
+                sources[name] = text
     names = {}
     for entry in mapping['icons']:
         for n in [entry['name']] + entry['aliases']:
@@ -91,7 +107,7 @@ def build(out, check_sources=True):
         for c in CONTEXTS:
             (root / 'scalable' / c).mkdir(parents=True)
         for entry in mapping['icons']:
-            svg = sources[entry['file']].replace(f'fill="{SOURCE_FILL}"', f'fill="{colour_for(palette, entry, scheme)}"')
+            svg = compose(entry, palette, scheme, sources)
             for n in [entry['name']] + entry['aliases']:
                 (root / 'scalable' / entry['context'] / f'{n}.svg').write_bytes(svg.encode('utf-8'))
         (root / 'index.theme').write_bytes(index_theme(scheme, theme).encode('utf-8'))

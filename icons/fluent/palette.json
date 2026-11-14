@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "note": "Initial plausible values (original colour treatment, not extracted from Windows). Isolated here so they can be retuned from the VM measurements in .state/fidelity/reference/phase5/. Fluent glyphs are monochrome (#212121); build_fluent_theme.py swaps that fill for these colours.",
+ "note": "Colour tokens of this project, inspired by the public Fluent design tokens (not extracted from Windows); the light folder fill is the colour measured in the Windows reference capture. Isolated here so they can be retuned. Fluent glyphs are monochrome (#212121); build_fluent_theme.py swaps that fill for these colours.",
  "glyph_source_fill": "#212121",
  "backgrounds": {
   "light": "#FFFFFF",
@@ -18,8 +18,8 @@
    "dark": "#60CDFF"
   },
   "folder": {
-   "light": "#B07D00",
-   "dark": "#FFC83D"
+   "light": "#8A5A00",
+   "dark": "#FFD561"
   },
   "document": {
    "light": "#0078D4",
@@ -140,12 +140,32 @@
    "dark": "#A9B7C6"
   },
   "favorites": {
-   "light": "#B07D00",
-   "dark": "#FFC83D"
+   "light": "#9A6B00",
+   "dark": "#FFD561"
   },
   "shared-folder": {
-   "light": "#B07D00",
-   "dark": "#FFC83D"
+   "light": "#9A6B00",
+   "dark": "#FFD561"
+  }
+ },
+ "surfaces": {
+  "light": [
+   "#FFFFFF",
+   "#F9F9F9",
+   "#F3F3F3",
+   "#E6E6E6"
+  ],
+  "dark": [
+   "#202020",
+   "#272727",
+   "#2B2B2B",
+   "#323232"
+  ]
+ },
+ "fills": {
+  "folder": {
+   "light": "#FFD561",
+   "measured_from": "light-20261114T193431Z/crops/A03.png # median of the folder body pixels (x175-200,y168-192) with PIL; bottom edge measured #F4B208"
   }
  }
 }

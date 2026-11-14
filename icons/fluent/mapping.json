@@ -728,7 +728,9 @@
     "inode-directory",
     "folder-templates"
    ],
-   "approximate": false
+   "approximate": false,
+   "outline_file": "ic_fluent_folder_24_regular.svg",
+   "outline_upstream_path": "assets/Folder/SVG/ic_fluent_folder_24_regular.svg"
   },
   {
    "name": "folder-open",
@@ -743,7 +745,9 @@
     "folder-drag-accept",
     "folder-visiting"
    ],
-   "approximate": false
+   "approximate": false,
+   "outline_file": "ic_fluent_folder_open_24_regular.svg",
+   "outline_upstream_path": "assets/Folder Open/SVG/ic_fluent_folder_open_24_regular.svg"
   },
   {
    "name": "folder-empty",
