@@ -53,7 +53,7 @@ determinismo, nenhum arquivo fora do manifesto), `tests/icons/tst_explorericons.
 `tests/icons/tst_fluentapp.cpp` (Application real + MainWindow listando uma pasta: pixels da cor da pasta Fluent).
 Os testes antigos de cores medidas da arte desenhada à mão (`observedToolbarStatesRenderExplicitColors`) foram
 removidos junto com essa arte; o limiar de legibilidade do estado Disabled no escuro em `tst_explorer.cpp`
-caiu de 100 para 60 porque a opacidade 0,36 é exigida (Normal continua > 100).
+caiu de 100 para 40 (a 0,36 de opacidade o piso físico sobre #272727 fica perto de 48 nos glifos azuis claros do escuro) porque a opacidade 0,36 é exigida (Normal continua > 100).
 
 ---
 
