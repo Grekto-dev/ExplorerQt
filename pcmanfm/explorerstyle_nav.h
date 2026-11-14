@@ -8,6 +8,7 @@
 #include <QtGlobal>
 
 class QSplitter;
+class QTreeView;
 class QWidget;
 
 namespace Fm { class SidePane; }
@@ -38,6 +39,8 @@ constexpr int kExplorerNavItemHeight = 32;      // UIA: nav item height
 constexpr int kExplorerNavIconSize = 16;
 constexpr int kExplorerNavPaneWidth = 158;      // x 1..158 including the 16px scrollbar track
 constexpr int kExplorerNavDividerExtra = 33;    // extra pitch where the "Este Computador" group starts (measured: 65 = 32 + 33)
+constexpr int kExplorerNavChildIndent = 8;      // A10 expanded: chevron 17->25, icon 36->44, label 56->64 for the children of "Este Computador"
+constexpr int kExplorerNavChevronX = 17;        // centre of the 16px chevron box (A10 crop: x~17.5)
 constexpr int kExplorerStatusBarHeight = 24;
 constexpr int kExplorerStatusButtonSize = 24;
 
@@ -50,6 +53,10 @@ QString explorerNavStyleSheet(bool dark);
 // Installs the Windows-like delegate, hides the Places/Devices/Bookmarks group headers, adds the pinned XDG folders
 // and sets the pane width. Idempotent; reinstalls itself when the side pane switches back to the places mode.
 void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter);
+// The visible Windows-like tree of the pane (objectName "explorerNavTree"): a QTreeView over our own model that mirrors the
+// libfm places model (Fm::PlacesView stays alive but hidden: it owns the mount/eject/hide/context-menu logic and is driven by
+// the tree). nullptr when the pane is in the directory-tree mode.
+QTreeView* explorerNavTree(Fm::SidePane* pane);
 // Re-applies the stylesheet/tokens after a light<->dark change.
 void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
 

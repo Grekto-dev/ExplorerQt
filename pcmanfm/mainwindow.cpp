@@ -37,6 +37,7 @@
 #include <QClipboard>
 #include <QDebug>
 #include <QTreeView>
+#include "explorerstyle_nav.h"
 #include <QHeaderView>
 
 #include "tabpage.h"
@@ -328,7 +329,8 @@ MainWindow::MainWindow(Fm::FilePath path):
     shortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Escape), this);
     connect(shortcut, &QShortcut::activated, [this] {
         if(ui.sidePane->isVisible() && ui.sidePane->view()) {
-            ui.sidePane->view()->setFocus();
+            if(QTreeView* nav = explorerNavTree(ui.sidePane)) nav->setFocus();   // the visible tree (the libfm view is its hidden engine)
+            else ui.sidePane->view()->setFocus();
         }
     });
 

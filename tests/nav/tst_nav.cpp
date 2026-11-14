@@ -37,33 +37,30 @@ class NavTest : public QObject {
 
     static Fm::FilePath fp(const QString& p) { return Fm::FilePath::fromLocalPath(p.toUtf8().constData()); }
 
-    // Returns the proxy index (column 0) of the first row whose text is `text`.
+    // Depth-first walk of every row (top level and children), calling f(index).
+    template<class F> static void walk(QAbstractItemModel* m, const QModelIndex& parent, F&& f) {
+        for(int r = 0; r < m->rowCount(parent); ++r) { const QModelIndex idx = m->index(r, 0, parent); f(idx); walk(m, idx, f); }
+    }
+    // Returns the index (column 0) of the first row whose text is `text`.
     static QModelIndex findRow(QTreeView* view, const QString& text) {
-        QAbstractItemModel* m = view->model();
-        for(int r = 0; r < m->rowCount(); ++r) {
-            const QModelIndex root = m->index(r, 0);
-            for(int c = 0; c < m->rowCount(root); ++c) {
-                const QModelIndex idx = m->index(c, 0, root);
-                if(idx.data().toString() == text) return idx;
-            }
-        }
-        return {};
+        QModelIndex found;
+        walk(view->model(), QModelIndex(), [&](const QModelIndex& i) { if(!found.isValid() && i.data().toString() == text) found = i; });
+        return found;
     }
     static QStringList visibleTexts(QTreeView* view) {
-        QStringList out; QAbstractItemModel* m = view->model();
-        for(int r = 0; r < m->rowCount(); ++r) {
-            const QModelIndex root = m->index(r, 0);
-            for(int c = 0; c < m->rowCount(root); ++c) {
-                const QModelIndex idx = m->index(c, 0, root);
-                if(!view->isRowHidden(idx.row(), root) && view->visualRect(idx).height() > 0) out << idx.data().toString();
-            }
-        }
+        QStringList out;
+        walk(view->model(), QModelIndex(), [&](const QModelIndex& i) {
+            if(!view->isRowHidden(i.row(), i.parent()) && view->visualRect(i).height() > 0) out << i.data().toString(); });
         return out;
     }
+    // The visible tree of the pane (falls back to the libfm view while the tree does not exist).
     static QTreeView* placesView(MainWindow& w) {
         auto* pane = w.findChild<Fm::SidePane*>();
-        return pane ? qobject_cast<QTreeView*>(pane->view()) : nullptr;
+        if(!pane) return nullptr;
+        if(QTreeView* tree = explorerNavTree(pane)) return tree;
+        return qobject_cast<QTreeView*>(pane->view());
     }
+    static QTreeView* navTree(MainWindow& w) { auto* pane = w.findChild<Fm::SidePane*>(); return pane ? explorerNavTree(pane) : nullptr; }
     static QImage grabView(QTreeView* v) { return v->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32); }
     static bool showAndFocusPane(MainWindow& w, QTreeView* v) {
         w.resize(1104, 642); w.show();
@@ -118,10 +115,10 @@ private Q_SLOTS:
         QCOMPARE(view->iconSize(), QSize(kExplorerNavIconSize, kExplorerNavIconSize));
         QAbstractItemModel* m = view->model();
         QVERIFY(m->rowCount() >= 2);
-        for(int r = 0; r < m->rowCount(); ++r) {       // group header rows ("Places"/"Devices"/"Bookmarks") take no pixels
+        for(int r = 0; r < m->rowCount(); ++r) {       // no group header rows ("Places"/"Devices"/"Bookmarks"): every top-level row is a real 32 px item
             const QString t = m->index(r, 0).data().toString();
-            if(t == QStringLiteral("Bookmarks") || t == QStringLiteral("Marcadores")) continue; // may become a plain divider
-            QCOMPARE(view->visualRect(m->index(r, 0)).height(), 0);
+            QVERIFY2(t != QStringLiteral("Places") && t != QStringLiteral("Devices") && t != QStringLiteral("Bookmarks") && t != QStringLiteral("Marcadores"), qPrintable(t));
+            QVERIFY2(view->visualRect(m->index(r, 0)).height() >= kExplorerNavItemHeight, qPrintable(t));
         }
     }
     void itemsUseWindowsNamesAndOrder() {
@@ -242,7 +239,7 @@ private Q_SLOTS:
         view->setCurrentIndex(doc);
         QStringList actions;
         QTimer::singleShot(300, [&] {
-            for(QMenu* menu : view->findChildren<QMenu*>()) {
+            for(QMenu* menu : w.findChildren<QMenu*>()) {
                 if(!menu->isVisible()) continue;
                 for(QAction* a : menu->actions()) actions << a->text();
                 menu->close();
@@ -256,6 +253,92 @@ private Q_SLOTS:
         QVERIFY2(actions.join(QLatin1Char('|')).contains(QStringLiteral("Nova Aba"), Qt::CaseInsensitive) && actions.join(QLatin1Char('|')).contains(QStringLiteral("Nova Janela"), Qt::CaseInsensitive),
                  qPrintable(actions.join(QLatin1Char('|'))));
     }
+    // ---- round 2: real tree with expanders (A10) ----
+    void paneIsATreeWithOnlyWindowsTopLevelItemsAndDrivesInsideThisComputer() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY2(tree, "no explorerNavTree in the side pane");
+        QCOMPARE(tree->objectName(), QStringLiteral("explorerNavTree"));
+        QVERIFY(showAndFocusPane(w, tree));
+        QAbstractItemModel* m = tree->model();
+        QStringList top; for(int r = 0; r < m->rowCount(); ++r) top << m->index(r, 0).data().toString();
+        const int home = top.indexOf(QStringLiteral("Início")), dl = top.indexOf(QStringLiteral("Downloads")), pc = top.indexOf(QStringLiteral("Este Computador")),
+                  net = top.indexOf(QStringLiteral("Rede")), trash = top.indexOf(QStringLiteral("Lixeira"));
+        QVERIFY2(home == 0 && dl == 1 && pc > dl && net == pc + 1, qPrintable(top.join(QLatin1Char('|'))));
+        if(trash >= 0) QVERIFY2(trash < pc, "Lixeira stays with the pinned group, before the divider");
+        QVERIFY2(!top.contains(QStringLiteral("Places")) && !top.contains(QStringLiteral("Devices")) && !top.contains(QStringLiteral("Bookmarks")), qPrintable(top.join(QLatin1Char('|'))));
+        const QModelIndex pcIdx = findRow(tree, QStringLiteral("Este Computador"));
+        QVERIFY2(m->rowCount(pcIdx) >= 1, "Este Computador has no children (personal folder / drives)");
+        QVERIFY2(!tree->isExpanded(pcIdx), "collapsed by default (A10-default)");
+        for(int r = 0; r < m->rowCount(); ++r) QCOMPARE(tree->visualRect(m->index(r, 0)).height() > 0, true);
+    }
+    void chevronAppearsOnlyWhilePointerIsOverThePaneAndRotatesOnExpand() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador")); QVERIFY(pc.isValid());
+        const QRect r = tree->visualRect(pc);
+        const int cy = r.bottom() + 1 - kExplorerNavItemHeight / 2;
+        const QRect box(kExplorerNavChevronX - 8, cy - 8, 16, 16);
+        const auto inkIn = [&](const QImage& img) { int n = 0; for(int y = box.top(); y <= box.bottom(); ++y) for(int x = box.left(); x <= box.right(); ++x) if(QColor(img.pixel(x, y)).lightness() < 200) ++n; return n; };
+        QCOMPARE(inkIn(grabView(tree)), 0);                                  // pointer outside the pane: no chevron
+        QTest::mouseMove(tree->viewport(), QPoint(100, 5)); QTest::qWait(30);
+        QTRY_VERIFY(inkIn(grabView(tree)) > 5);                              // pointer over the pane: chevron is drawn
+        const QImage collapsed = grabView(tree);
+        // collapsed "›" is taller than wide, expanded "ˇ" wider than tall (A10: 5x9 vs 10x6 px of ink)
+        const auto bounds = [&](const QImage& img) { int x0 = 99999, x1 = -1, y0 = 99999, y1 = -1; for(int y = box.top(); y <= box.bottom(); ++y) for(int x = box.left(); x <= box.right(); ++x) if(QColor(img.pixel(x, y)).lightness() < 200) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); } return QSize(x1 - x0 + 1, y1 - y0 + 1); };
+        QVERIFY2(bounds(collapsed).height() > bounds(collapsed).width(), qPrintable(QStringLiteral("%1x%2").arg(bounds(collapsed).width()).arg(bounds(collapsed).height())));
+        tree->setExpanded(pc, true); QTest::qWait(30);
+        const QImage open = grabView(tree);
+        QVERIFY2(bounds(open).width() > bounds(open).height(), qPrintable(QStringLiteral("%1x%2").arg(bounds(open).width()).arg(bounds(open).height())));
+    }
+    void clickingTheChevronExpandsWithoutNavigatingAndChildrenAreIndented() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QString before = QString::fromUtf8(w.currentPage()->path().localPath().get());
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador")); QVERIFY(pc.isValid());
+        const QRect r = tree->visualRect(pc);
+        QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(kExplorerNavChevronX, r.bottom() + 1 - kExplorerNavItemHeight / 2));
+        QTRY_VERIFY(tree->isExpanded(pc));
+        QTest::qWait(300);
+        QCOMPARE(QString::fromUtf8(w.currentPage()->path().localPath().get()), before);   // the chevron never navigates
+        const QModelIndex child = tree->model()->index(0, 0, pc); QVERIFY(child.isValid());
+        const QRect cr = tree->visualRect(child);
+        QCOMPARE(cr.height(), kExplorerNavItemHeight);
+        QTest::mouseMove(tree->viewport(), QPoint(100, 5)); QTest::qWait(30);
+        const QImage img = grabView(tree);
+        int minX = 999; for(int y = cr.top(); y <= cr.bottom(); ++y) for(int x = 28; x < 54 + kExplorerNavChildIndent; ++x) if(QColor(img.pixel(x, y)).lightness() < 235 && x > kExplorerNavChevronX + kExplorerNavChildIndent + 8) minX = qMin(minX, x);
+        QVERIFY2(minX >= 36 + kExplorerNavChildIndent && minX <= 36 + kExplorerNavChildIndent + 2, qPrintable(QString::number(minX)));   // icon of a child starts 8 px right of the top-level ones
+        tree->setExpanded(pc, false); QTest::qWait(30);
+        QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(kExplorerNavChevronX, r.bottom() + 1 - kExplorerNavItemHeight / 2));
+        QTRY_VERIFY(tree->isExpanded(pc));
+    }
+    void clickingTheLabelOfAChildNavigatesAndKeyboardArrowsExpand() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador")); QVERIFY(pc.isValid());
+        tree->setCurrentIndex(pc); QTest::keyClick(tree, Qt::Key_Right);
+        QTRY_VERIFY(tree->isExpanded(pc));
+        QTest::keyClick(tree, Qt::Key_Left);
+        QTRY_VERIFY(!tree->isExpanded(pc));
+        tree->setExpanded(pc, true); QTest::qWait(30);
+        const QModelIndex child = tree->model()->index(0, 0, pc);
+        const QString name = child.data().toString();
+        QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(80, tree->visualRect(child).center().y()));
+        QTRY_COMPARE_WITH_TIMEOUT(QString::fromUtf8(w.currentPage()->path().localPath().get()), home_, 4000);   // the personal folder is the first child
+        QVERIFY(!name.isEmpty());
+    }
+    void networkHasNoChevronWithoutMountsAndSelectionFollowsTheCurrentFolder() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex net = findRow(tree, QStringLiteral("Rede")); QVERIFY(net.isValid());
+        QCOMPARE(tree->model()->hasChildren(net), false);                     // no network mounts in the fixture: nothing to expand
+        w.chdir(fp(QDir(home_).filePath(QStringLiteral("Documents"))));
+        QTRY_VERIFY_WITH_TIMEOUT(tree->currentIndex().isValid() && tree->currentIndex().data().toString() == QStringLiteral("Documentos"), 4000);
+    }
+
     void scrollBarOfThePaneIs16pxWideWithTheMeasuredColours() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
