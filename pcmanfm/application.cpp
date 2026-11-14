@@ -270,9 +270,9 @@ bool Application::parseCommandLineArgs() {
         Fm::FolderConfig::init(perFolderConfigFile.toLocal8Bit().constData());
 
 
-        if(settings_.useFallbackIconTheme()) {
-            QIcon::setThemeName(settings_.fallbackIconThemeName());
-        }
+        // The bundled Fluent theme (installed by init()) stays the icon theme: the FallbackIconThemeName preference
+        // (default: the legacy "win11-explorer-qt") must not replace it, or views/places would lose the Fluent glyphs.
+        ExplorerIcons::installTheme();
 
         // desktop icon management
         if(parser.isSet(desktopOption)) {

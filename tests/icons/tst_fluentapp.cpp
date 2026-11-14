@@ -4,6 +4,8 @@
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "view.h"
+#include "preferencesdialog.h"
+#include "settings.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/core/folderconfig.h>
@@ -15,6 +17,17 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QAbstractItemView>
+#include <QComboBox>
+#include <QDir>
+#include <QSettings>
+
+// Application::parseCommandLineArgs() is protected: the test drives the real one (what exec() runs after init()).
+class TestApplication : public PCManFM::Application {
+public:
+    using PCManFM::Application::Application;
+    bool parseArgs() { return parseCommandLineArgs(); }
+};
+static TestApplication* g_app = nullptr;
 
 class FluentAppTest : public QObject {
     Q_OBJECT
@@ -23,6 +36,12 @@ class FluentAppTest : public QObject {
         if(!f.open(QIODevice::ReadOnly)) return {};
         const QJsonObject cats = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("categories")).toObject();
         return QColor(cats.value(key).toObject().value(dark ? QStringLiteral("dark") : QStringLiteral("light")).toString());
+    }
+    static QColor paletteFillColour(const QString& key) {
+        QFile f(QStringLiteral(FLUENT_PALETTE_JSON));
+        if(!f.open(QIODevice::ReadOnly)) return {};
+        const QJsonObject fills = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("fills")).toObject();
+        return QColor(fills.value(key).toObject().value(QStringLiteral("light")).toString());
     }
     static int countNear(const QImage& img, const QColor& c) {
         int n = 0;
@@ -54,9 +73,12 @@ class FluentAppTest : public QObject {
         QTRY_COMPARE(view->model()->rowCount(), 2);
         QTest::qWait(300);
         const QImage shot = view->childView()->viewport()->grab().toImage();
-        const QColor folder = paletteColour(QStringLiteral("folder"), dark);
-        QVERIFY(folder.isValid());
+        // dark: the filled glyph in the folder colour; light: yellow fill (palette "fills") under the dark outline (category colour)
+        const QColor outline = paletteColour(QStringLiteral("folder"), dark);
+        const QColor folder = dark ? outline : paletteFillColour(QStringLiteral("folder"));
+        QVERIFY(outline.isValid() && folder.isValid());
         const int hits = countNear(shot, folder);
+        if(!dark) QVERIFY2(countNear(shot, outline) >= 10, qPrintable(QStringLiteral("folder outline %1 found in %2 px").arg(outline.name()).arg(countNear(shot, outline))));
         if(qEnvironmentVariableIsSet("FLUENT_APP_SHOT_DIR"))
             QVERIFY(window.grab().save(QStringLiteral("%1/mk-ref-%2.png").arg(qEnvironmentVariable("FLUENT_APP_SHOT_DIR"), dark ? QStringLiteral("dark") : QStringLiteral("light"))));
         QVERIFY2(hits >= 40, qPrintable(QStringLiteral("folder colour %1 found in %2 px (dark=%3)").arg(folder.name()).arg(hits).arg(dark)));
@@ -91,6 +113,58 @@ private Q_SLOTS:
     }
     void listingMkRefShowsTheFolderColourLight() { listingShowsTheFluentFolder(false); }
     void listingMkRefShowsTheFolderColourDark() { listingShowsTheFluentFolder(true); }
+
+    // Review finding: with an empty/hicolor system theme Settings::useFallbackIconTheme() is true and
+    // parseCommandLineArgs() (run by exec() AFTER init()) replaced the Fluent theme with FallbackIconThemeName.
+    void realStartupPathKeepsTheFluentThemeWhenTheSystemThemeIsEmpty() {
+        const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+        QPalette p;
+        p.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0));
+        p.setColor(QPalette::WindowText, Qt::black);
+        p.setColor(QPalette::Base, Qt::white);
+        p.setColor(QPalette::Text, Qt::black);
+        QApplication::setPalette(p);
+        QVERIFY2(g_app->settings().useFallbackIconTheme(), "the system theme must have been empty/hicolor for this test to mean anything");
+        g_app->parseArgs();                                         // as exec(), with the legacy default FallbackIconThemeName
+        QCOMPARE(g_app->settings().fallbackIconThemeName(), QStringLiteral("win11-explorer-qt"));
+        QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));
+        QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-fluent"));
+        // views and places resolve names through that theme: the sidebar "home" glyph is the Fluent one
+        const QImage home = QIcon::fromTheme(QStringLiteral("user-home")).pixmap(24, 24).toImage();
+        const QImage fluentHome = PCManFM::ExplorerIcons::icon(QStringLiteral("home")).pixmap(24, 24).toImage();
+        QVERIFY(!home.isNull());
+        QVERIFY(home == fluentHome);
+    }
+    void aSavedFallbackThemePreferenceDoesNotReplaceFluent() {
+        const QString dir = g_app->settings().profileDir(QStringLiteral("fluent-ui-test"));
+        QVERIFY(QDir().mkpath(dir));
+        {
+            QSettings conf(dir + QStringLiteral("/settings.conf"), QSettings::IniFormat);
+            conf.setValue(QStringLiteral("System/FallbackIconThemeName"), QStringLiteral("oxygen"));
+        }
+        g_app->parseArgs();
+        QCOMPARE(g_app->settings().fallbackIconThemeName(), QStringLiteral("oxygen"));   // loaded from the file ...
+        QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));                     // ... but never applied
+        QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-fluent"));
+    }
+    void preferencesDialogNeitherSwapsNorSavesAnIconTheme() {
+        g_app->parseArgs();
+        const QString before = g_app->settings().fallbackIconThemeName();
+        PCManFM::PreferencesDialog* dialogPtr = nullptr;      // created by the real parseCommandLineArgs() (--show-pref display)
+        for(QWidget* w : QApplication::topLevelWidgets())
+            if((dialogPtr = qobject_cast<PCManFM::PreferencesDialog*>(w))) break;
+        QVERIFY(dialogPtr);
+        PCManFM::PreferencesDialog& dialog = *dialogPtr;
+        auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("iconTheme"));
+        QVERIFY(combo);
+        QVERIFY2(!combo->isEnabled(), "the icon theme combo must be disabled: the bundled Fluent theme is not user-selectable");
+        QCOMPARE(combo->count(), 1);
+        QCOMPARE(combo->itemData(0).toString(), QStringLiteral("win11-fluent"));
+        QVERIFY(!combo->toolTip().isEmpty());
+        dialog.accept();                                            // OK with the page untouched
+        QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));
+        QCOMPARE(g_app->settings().fallbackIconThemeName(), before);
+    }
 };
 
 int main(int argc, char** argv) {
@@ -101,7 +175,12 @@ int main(int argc, char** argv) {
     qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
     qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
-    PCManFM::Application app(argc, argv);
+    // Own argv: --show-pref opens the real Preferences dialog instead of a file window.
+    QByteArray a0 = argv[0], a1 = "-p", a2 = "fluent-ui-test", a3 = "--show-pref", a4 = "display";
+    char* appArgv[] = {a0.data(), a1.data(), a2.data(), a3.data(), a4.data(), nullptr};
+    int appArgc = 5;
+    TestApplication app(appArgc, appArgv);
+    g_app = &app;
     app.init();
     app.settings().load(QStringLiteral("fluent-ui-test"));
     const auto folderConfig = (config.path() + QStringLiteral("/folders.conf")).toUtf8();
