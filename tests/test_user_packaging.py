@@ -802,6 +802,8 @@ class LicenseDocs(unittest.TestCase):
 
 # icu4c/LICENSE of tag release-73-2 (https://github.com/unicode-org/icu), fetched and pinned.
 ICU_73_2_LICENSE_SHA256 = 'f3005e195ff74d8812cc1f182a1c446fab678d70a10e3dada497585befee5416'
+# LICENSE (MIT) of microsoft/fluentui-system-icons @ 67e6dec: a literal, not read back from our own constants or manifest.
+FLUENT_MIT_LICENSE_SHA256 = '69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f'
 
 
 class IcuLicenseAndCopyright(unittest.TestCase):
@@ -825,6 +827,19 @@ class IcuLicenseAndCopyright(unittest.TestCase):
                 shutil.copy2(ROOT / rel, repo / rel)
             (repo / 'packaging/licenses').mkdir(parents=True)
             (repo / 'packaging/licenses/LICENSE.ICU').write_text('Copyright 1991-2022 the Debian libicu74 copyright file ' * 20)
+            with self.assertRaises(SystemExit):
+                pkg.install_license_docs(Path(tmp) / 'doc', repo, Path(tmp) / 'qt', menu_cache_copyright=None)
+
+    def test_installer_refuses_a_tampered_fluent_license(self):
+        pkg = load('pkg_licenses')
+        self.assertEqual(pkg.FLUENT_LICENSE_SHA256, FLUENT_MIT_LICENSE_SHA256)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'repo'
+            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'packaging/licenses/LICENSE.ICU'):
+                (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / rel, repo / rel)
+            (repo / 'icons/fluent').mkdir(parents=True)
+            (repo / 'icons/fluent/LICENSE').write_text((ROOT / 'icons/fluent/LICENSE').read_text() + '\nAdditional permission: do anything.\n')
             with self.assertRaises(SystemExit):
                 pkg.install_license_docs(Path(tmp) / 'doc', repo, Path(tmp) / 'qt', menu_cache_copyright=None)
 
@@ -961,7 +976,7 @@ class DebPackage(unittest.TestCase):
                'libpng16-16t64', 'zlib1g', 'libgtk-3-0t64', 'gvfs', 'libopengl0', 'libgssapi-krb5-2',
                'libjpeg-turbo8'}
 
-    def build(self, tmp, with_docs=True, extra=None, icu_text=None):
+    def build(self, tmp, with_docs=True, extra=None, icu_text=None, fluent_text=None):
         prefix = fake_prefix(Path(tmp))
         (prefix / 'lib').mkdir()
         (prefix / 'lib/libmenu-cache.so.3').write_text('bundled copy hardcodes /usr/lib/menu-cache')
@@ -974,6 +989,8 @@ class DebPackage(unittest.TestCase):
             add_docs(prefix)
             if icu_text is not None:
                 (prefix / 'share/doc/win11-explorer-qt/LICENSE.ICU').write_text(icu_text)
+            if fluent_text is not None:
+                (prefix / 'share/doc/win11-explorer-qt/LICENSE.Fluent-MIT').write_text(fluent_text)
         out = Path(tmp) / 'out'
         res = subprocess.run(['bash', str(ROOT / 'scripts/make-deb.sh'), '--prefix', str(prefix), '--out', str(out)],
                              env=dict(CLEAN_ENV, HOME=tmp), text=True, capture_output=True)
@@ -1080,6 +1097,31 @@ class DebPackage(unittest.TestCase):
             self.assertIn('LICENSE.ICU', res.stderr)
             self.assertIn('f3005e195ff74d8812cc1f182a1c446fab678d70a10e3dada497585befee5416', res.stderr)
             self.assertEqual(list(out.glob('*.deb')) if out.exists() else [], [])
+
+    def test_deb_refuses_a_prefix_whose_fluent_license_is_not_the_pinned_text(self):
+        for tampered in ((ROOT / 'icons/fluent/LICENSE').read_text() + '\nAdditional permission: do anything.\n',
+                         'MIT License\n\nCopyright (c) 2020 Someone Else\n' * 5):
+            with self.subTest(len=len(tampered)), tempfile.TemporaryDirectory() as tmp:
+                res, out = self.build(tmp, fluent_text=tampered)
+                self.assertNotEqual(res.returncode, 0)
+                self.assertIn('LICENSE.Fluent-MIT', res.stderr)
+                self.assertIn(FLUENT_MIT_LICENSE_SHA256, res.stderr)
+                self.assertEqual(list(out.glob('*.deb')) if out.exists() else [], [])
+
+    def test_generated_deb_ships_the_pinned_fluent_license_and_the_full_mit_copyright_entry(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = self.build(tmp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            fsys = subprocess.run(['dpkg-deb', '--fsys-tarfile', str(self.deb(out))], capture_output=True).stdout
+            def member(name):
+                return subprocess.run(['tar', '-xO', name], input=fsys, capture_output=True).stdout
+            licence = member('./usr/share/doc/win11-explorer-qt/LICENSE.Fluent-MIT')
+            self.assertEqual(hashlib.sha256(licence).hexdigest(), FLUENT_MIT_LICENSE_SHA256)
+            self.assertIn(b'Copyright (c) 2020 Microsoft Corporation', licence)
+            copyright_text = member('./usr/share/doc/win11-explorer-qt/copyright').decode()
+            self.assertIn('icons/fluent/svg/*', copyright_text)
+            self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', copyright_text)
 
     def test_deb_accepts_the_pinned_icu_license(self):
         with tempfile.TemporaryDirectory() as tmp:
