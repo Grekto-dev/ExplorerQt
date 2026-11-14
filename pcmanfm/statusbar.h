@@ -21,6 +21,9 @@
 #include <QLabel>
 #include <QTimer>
 
+class QAction;
+class QToolButton;
+
 namespace PCManFM {
 
 class Label : public QLabel {
@@ -45,6 +48,14 @@ public:
     explicit StatusBar(QWidget *parent = nullptr);
     ~StatusBar();
 
+    // Windows 11 layout: "14 itens" | "1 item selecionado  90,0 KB" on the left, two mode buttons on the right.
+    // `selection` empty hides the second part. showMessage() keeps working for transient texts.
+    void setStatus(const QString& total, const QString& selection);
+    // Free space is not shown in the bar (Windows does not); it is the tooltip of the item count.
+    void setFsInfo(const QString& text);
+    // Detailed list / large icons buttons mirror these checkable actions (the group keeps them exclusive).
+    void setModeActions(QAction* details, QAction* largeIcons);
+
 public Q_SLOTS:
     void showMessage(const QString &message, int timeout = 0);
 
@@ -53,6 +64,11 @@ protected Q_SLOTS:
 
 private:
     Label* statusLabel_; // for a stable (elided) text
+    QLabel* totalLabel_;
+    QWidget* separator_;
+    QLabel* selectionLabel_;
+    QToolButton* detailsButton_ = nullptr;
+    QToolButton* largeButton_ = nullptr;
     QTimer* messageTimer_;
     QString lastMessage_;
     int lastTimeOut_;

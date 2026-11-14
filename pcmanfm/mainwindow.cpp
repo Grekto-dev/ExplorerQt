@@ -216,8 +216,8 @@ MainWindow::MainWindow(Fm::FilePath path):
     connect(ui.splitter, &QSplitter::splitterMoved, this, &MainWindow::onSplitterMoved);
 
     // add filesystem info to status bar
-    fsInfoLabel_ = new QLabel(ui.statusbar);
-    ui.statusbar->addPermanentWidget(fsInfoLabel_);
+    // (free space is no longer a bar item: StatusBar::setFsInfo() keeps it as the item-count tooltip)
+    ui.statusbar->setModeActions(ui.actionDetailedList, ui.actionIconView);
 
     // setup the splitter
     ui.splitter->setStretchFactor(1, 1); // only the right pane can be stretched
@@ -1551,15 +1551,8 @@ void MainWindow::onTabBarCurrentChanged(int index) {
 
 void MainWindow::updateStatusBarForCurrentPage() {
     TabPage* tabPage = currentPage();
-    QString text = tabPage->statusText(TabPage::StatusTextSelectedFiles);
-    if(text.isEmpty()) {
-        text = tabPage->statusText(TabPage::StatusTextNormal);
-    }
-    ui.statusbar->showMessage(text);
-
-    text = tabPage->statusText(TabPage::StatusTextFSInfo);
-    fsInfoLabel_->setText(text);
-    fsInfoLabel_->setVisible(!text.isEmpty());
+    ui.statusbar->setStatus(tabPage->statusText(TabPage::StatusTextNormal), tabPage->statusText(TabPage::StatusTextSelectedFiles));
+    ui.statusbar->setFsInfo(tabPage->statusText(TabPage::StatusTextFSInfo));
 }
 
 void MainWindow::updateViewMenuForCurrentPage() {
@@ -1699,8 +1692,8 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
                 pathBar_->setPath(tabPage->path());
             }
         }
-        ui.statusbar->showMessage(tabPage->statusText());
-        fsInfoLabel_->setText(tabPage->statusText(TabPage::StatusTextFSInfo));
+        ui.statusbar->setStatus(tabPage->statusText(), tabPage->statusText(TabPage::StatusTextSelectedFiles));
+        ui.statusbar->setFsInfo(tabPage->statusText(TabPage::StatusTextFSInfo));
         if(setFocus) {
             tabPage->folderView()->childView()->setFocus();
         }
@@ -1825,18 +1818,11 @@ void MainWindow::onTabPageStatusChanged(int type, QString statusText) {
         case TabPage::StatusTextSelectedFiles: {
             // although the status text may change very frequently,
             // the text of PCManFM::StatusBar is updated with a delay
-            QString text = tabPage->statusText(TabPage::StatusTextSelectedFiles);
-            if(text.isEmpty()) {
-                ui.statusbar->showMessage(tabPage->statusText(TabPage::StatusTextNormal));
-            }
-            else {
-                ui.statusbar->showMessage(text);
-            }
+            ui.statusbar->setStatus(tabPage->statusText(TabPage::StatusTextNormal), tabPage->statusText(TabPage::StatusTextSelectedFiles));
             break;
         }
         case TabPage::StatusTextFSInfo:
-            fsInfoLabel_->setText(tabPage->statusText(TabPage::StatusTextFSInfo));
-            fsInfoLabel_->setVisible(!statusText.isEmpty());
+            ui.statusbar->setFsInfo(statusText);
             break;
         }
     }

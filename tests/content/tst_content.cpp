@@ -278,8 +278,20 @@ private Q_SLOTS:
         for(int x = left; x < right; ++x)
             for(int y = top + 4; y < top + 24; ++y)
                 if(img.pixelColor(x, y).lightness() < darkest.lightness()) darkest = img.pixelColor(x, y);
-        // measured #6d6d6d; our text rasteriser antialiases stems slightly lighter, so allow 3 levels per channel
-        QVERIFY2(qAbs(darkest.red() - 0x6d) <= 3 && qAbs(darkest.green() - 0x6d) <= 3 && qAbs(darkest.blue() - 0x6d) <= 3, qPrintable(hex(darkest)));
+        // measured #6d6d6d. Phase 5 integration: the window now uses the embedded Selawik 9 pt, whose 1 px stems never
+        // reach full ink (darkest pixel #707276 instead of #6d6d6d with the former fallback font). The tolerance stays 3
+        // levels per channel, but the reference is the darkest pixel of the SAME string painted in #6d6d6d with the
+        // SAME font on white (font-independent proof that the secondary colour is what is painted).
+        const QString sizeText = w.view->model()->index(row, Fm::FolderModel::ColumnFileSize).data().toString();
+        QImage ref(200, 30, QImage::Format_RGB32); ref.fill(Qt::white);
+        { QPainter rp(&ref); rp.setFont(w.tree->font()); rp.setPen(QColor(0x6d, 0x6d, 0x6d)); rp.drawText(QRect(0, 0, 200, 30), Qt::AlignRight | Qt::AlignVCenter, sizeText); }
+        QColor refDarkest(255, 255, 255);
+        for(int y = 0; y < ref.height(); ++y) for(int x = 0; x < ref.width(); ++x)
+            if(ref.pixelColor(x, y).lightness() < refDarkest.lightness()) refDarkest = ref.pixelColor(x, y);
+        // Widget text is LCD-antialiased (colour fringes: darkest #707276), so the comparison is on the channel MEAN.
+        const auto mean = [](const QColor& c) { return (c.red() + c.green() + c.blue()) / 3; };
+        QVERIFY2(qAbs(mean(darkest) - mean(refDarkest)) <= 3,
+                 qPrintable(QStringLiteral("view %1 vs painted-#6d6d6d reference %2").arg(hex(darkest), hex(refDarkest))));
     }
 
     void headerLooksLikeExplorer() {

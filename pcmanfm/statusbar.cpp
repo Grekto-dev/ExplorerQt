@@ -17,10 +17,47 @@
 #include "statusbar.h"
 #include <QPainter>
 #include <QStyleOption>
+#include <QAction>
+#include <QToolButton>
+#include <QHBoxLayout>
+#include "explorerstyle_nav.h"
+#include "exploreranimation.h"
 
 #define MESSAGE_DELAY 250
 
 namespace PCManFM {
+
+namespace {
+// Status-bar mode button: 24x24, measured glyphs (A14): details = 4 lines x 12 px at y 8/11/14/17, large icons =
+// 12x10 frame at x 6..17,y 6..15 with a line under it at y 17; active = 1px #0078d4 border + #e5f3fb fill.
+class ModeButton : public QToolButton {
+public:
+    enum Kind { Details, LargeIcons };
+    ModeButton(Kind kind, QWidget* parent) : QToolButton(parent), kind_(kind) {
+        setFixedSize(kExplorerStatusButtonSize, kExplorerStatusButtonSize);
+        setAutoRaise(true); setFocusPolicy(Qt::NoFocus); setCheckable(true);
+    }
+protected:
+    void nextCheckState() override {}   // the checked state belongs to the view-mode action, not to the click
+    void paintEvent(QPaintEvent*) override {
+        const ExplorerNavTokens& t = explorerNavTokens(ExplorerAnimation::darkMode());
+        QPainter p(this);
+        p.fillRect(rect(), t.background);
+        const bool active = isChecked();
+        if(active) { p.fillRect(rect(), t.modeActiveFill); p.setPen(t.modeActiveBorder); p.drawRect(rect().adjusted(0, 0, -1, -1)); }
+        else if(underMouse() || isDown()) p.fillRect(rect(), t.modeHover);
+        p.setPen(t.glyph);
+        if(kind_ == Details) {
+            for(int y : {8, 11, 14, 17}) p.drawLine(7, y, 18, y);
+        } else {
+            p.drawRect(QRect(6, 6, 11, 9));
+            p.drawLine(6, 17, 17, 17);
+        }
+    }
+private:
+    Kind kind_;
+};
+}
 
 Label::Label(QWidget* parent, Qt::WindowFlags f):
   QLabel(parent, f),
@@ -59,6 +96,28 @@ StatusBar::StatusBar(QWidget *parent):
     // 4px space on both sides (not to be mixed with the permanent widget)
     statusLabel_->setContentsMargins(4, 0, 4, 0);
     addWidget(statusLabel_);
+    statusLabel_->hide();   // transient text only (see showMessage); the permanent texts are the two labels below
+
+    auto* left = new QWidget(this);
+    auto* ll = new QHBoxLayout(left); ll->setContentsMargins(16, 0, 0, 0); ll->setSpacing(0);
+    totalLabel_ = new QLabel(left); totalLabel_->setObjectName(QStringLiteral("explorerStatusTotal"));
+    separator_ = new QWidget(left); separator_->setFixedSize(1, 12); separator_->setVisible(false);
+    separator_->setAutoFillBackground(true);
+    selectionLabel_ = new QLabel(left); selectionLabel_->setObjectName(QStringLiteral("explorerStatusSelection")); selectionLabel_->setVisible(false);
+    ll->addWidget(totalLabel_); ll->addSpacing(10); ll->addWidget(separator_); ll->addSpacing(10); ll->addWidget(selectionLabel_); ll->addStretch(1);
+    addWidget(left, 1);
+
+    auto* right = new QWidget(this);
+    auto* rl = new QHBoxLayout(right); rl->setContentsMargins(0, 0, 4, 0); rl->setSpacing(0);
+    detailsButton_ = new ModeButton(ModeButton::Details, right); detailsButton_->setObjectName(QStringLiteral("explorerStatusDetails"));
+    largeButton_ = new ModeButton(ModeButton::LargeIcons, right); largeButton_->setObjectName(QStringLiteral("explorerStatusLargeIcons"));
+    detailsButton_->setToolTip(tr("Detalhes")); largeButton_->setToolTip(tr("Ícones grandes"));
+    detailsButton_->setAccessibleName(tr("Detalhes")); largeButton_->setAccessibleName(tr("Ícones grandes"));
+    rl->addWidget(detailsButton_); rl->addWidget(largeButton_);
+    addPermanentWidget(right);
+    setSizeGripEnabled(false);
+    setFixedHeight(kExplorerStatusBarHeight);
+    setContentsMargins(0, 0, 0, 0);
 
     messageTimer_ = new QTimer (this);
     messageTimer_->setSingleShot(true);
@@ -70,6 +129,35 @@ StatusBar::~StatusBar() {
     if(messageTimer_) {
         messageTimer_->stop();
         delete messageTimer_;
+    }
+}
+
+void StatusBar::setStatus(const QString& total, const QString& selection) {
+    totalLabel_->setText(total);
+    selectionLabel_->setText(selection);
+    const bool has = !selection.isEmpty();
+    separator_->setVisible(has); selectionLabel_->setVisible(has);
+    QPalette pal = separator_->palette();
+    pal.setColor(QPalette::Window, explorerNavTokens(ExplorerAnimation::darkMode()).statusSeparator);
+    separator_->setPalette(pal);
+}
+
+void StatusBar::setFsInfo(const QString& text) {
+    totalLabel_->setToolTip(text);
+}
+
+void StatusBar::setModeActions(QAction* details, QAction* largeIcons) {
+    const auto bind = [](QToolButton* b, QAction* a) {
+        if(!a) return;
+        b->setChecked(a->isChecked());
+        QObject::connect(a, &QAction::toggled, b, &QToolButton::setChecked);
+        QObject::connect(b, &QToolButton::clicked, a, [a] { a->trigger(); });
+    };
+    bind(detailsButton_, details); bind(largeButton_, largeIcons);
+    // the property is the testable mirror of the painted state
+    for(QToolButton* b : {detailsButton_, largeButton_}) {
+        b->setProperty("explorerActive", b->isChecked());
+        QObject::connect(b, &QToolButton::toggled, b, [b](bool on) { b->setProperty("explorerActive", on); b->update(); });
     }
 }
 

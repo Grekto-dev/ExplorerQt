@@ -35,6 +35,8 @@ ExplorerContentTokens explorerContentTokens(bool dark);
 // property explorerContent=true on the views; scroll bar rules are generic so the navigation pane
 // can reuse the same function. Apply with widget->setStyleSheet() (or one line at the top level).
 QString explorerContentStyleSheet(bool dark);
+// The ONLY QScrollBar QSS in the app (file list and navigation pane share it).
+QString explorerScrollBarStyleSheet(bool dark);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);
