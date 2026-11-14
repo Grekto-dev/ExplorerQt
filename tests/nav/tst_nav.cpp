@@ -7,6 +7,8 @@
 #include "view.h"
 #include "exploreranimation.h"
 #include "explorerstyle_nav.h"
+#include "explorericons.h"
+#include <QPainter>
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/core/folderconfig.h>
@@ -67,6 +69,7 @@ class NavTest : public QObject {
         w.resize(1104, 642); w.show();
         if(!QTest::qWaitForWindowExposed(&w)) return false;
         w.activateWindow(); QTest::qWait(50);
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(30);   // pointer away from the pane
         v->setFocus(); return true;
     }
     void makeFixture(QTemporaryDir& d) {
@@ -197,6 +200,31 @@ private Q_SLOTS:
         int textX = 999; for(int y = r.top(); y <= r.bottom(); ++y) for(int x = 54; x < 100; ++x) if(img.pixel(x, y) != qRgb(255, 255, 255)) textX = qMin(textX, x);
         QVERIFY2(textX >= 55 && textX <= 60, qPrintable(QString::number(textX)));
     }
+    // Replaces tst_explorer::placesDelegatePaintsReplacementNotModelArtwork (it exercised the removed ExplorerPlacesDelegate
+    // on a foreign flat model): same property on the real places view - the Fluent replacement is painted, the model is not mutated.
+    void placesDelegatePaintsFluentReplacementNotModelArtwork() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
+        QVERIFY(showAndFocusPane(w, view));
+        const QList<QPair<QString, QString>> rows{{QStringLiteral("Downloads"), QStringLiteral("downloads")}, {QStringLiteral("Documentos"), QStringLiteral("documents")},
+            {QStringLiteral("Imagens"), QStringLiteral("pictures")}, {QStringLiteral("Músicas"), QStringLiteral("music")}, {QStringLiteral("Vídeos"), QStringLiteral("videos")},
+            {QStringLiteral("Área de Trabalho"), QStringLiteral("desktop")}, {QStringLiteral("Este Computador"), QStringLiteral("computer")}, {QStringLiteral("Rede"), QStringLiteral("network")},
+            {QStringLiteral("Lixeira"), QStringLiteral("trash")}, {QStringLiteral("Início"), QStringLiteral("home")}};
+        for(const auto& [label, role] : rows) {
+            const QModelIndex idx = findRow(view, label);
+            if(!idx.isValid()) { QVERIFY2(label == QStringLiteral("Lixeira") || label == QStringLiteral("Área de Trabalho"), qPrintable(label)); continue; }
+            const qint64 before = idx.data(Qt::DecorationRole).value<QIcon>().cacheKey();
+            const QImage got = grabView(view);
+            const QRect r = view->visualRect(idx);
+            const int top = r.bottom() + 1 - kExplorerNavItemHeight + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2;
+            const QRect box(36, top, kExplorerNavIconSize, kExplorerNavIconSize);
+            QImage want(got.size(), QImage::Format_RGB32); want.fill(Qt::white);
+            { QPainter p(&want); ExplorerIcons::icon(role).paint(&p, box, Qt::AlignCenter, QIcon::Normal); }
+            if(got.copy(box) != want.copy(box)) { got.copy(box).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/nav/got_%1.png").arg(role)); want.copy(box).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/nav/want_%1.png").arg(role)); }
+            QVERIFY2(got.copy(box) == want.copy(box), qPrintable(label + QStringLiteral(" box %1,%2 row %3..%4").arg(box.x()).arg(box.y()).arg(r.top()).arg(r.bottom())));
+            QCOMPARE(idx.data(Qt::DecorationRole).value<QIcon>().cacheKey(), before);
+        }
+    }
     void clickingAPlaceChangesDirectory() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
@@ -235,6 +263,29 @@ private Q_SLOTS:
         QVERIFY(explorerNavStyleSheet(false).contains(QStringLiteral("#f0f0f0")) && explorerNavStyleSheet(false).contains(QStringLiteral("#858585")));
         QVERIFY(explorerNavStyleSheet(false).contains(QStringLiteral("16px")));
         QCOMPARE(view->verticalScrollBar()->sizeHint().width(), 16);
+    }
+    // Evidence only (skipped unless NAV_SHOT_DIR is set): 1104x642 window grabs of /tmp/mk-ref, light and dark.
+    void saveScreenshots() {
+        const QString dir = qEnvironmentVariable("NAV_SHOT_DIR");
+        if(dir.isEmpty()) QSKIP("NAV_SHOT_DIR not set");
+        QDir().mkpath(dir);
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(bool dark : {false, true}) {
+            if(dark) {
+                QPalette pal; pal.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); pal.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+                pal.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); pal.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0)); QApplication::setPalette(pal);
+            }
+            MainWindow w(fp(QStringLiteral("/tmp/mk-ref"))); auto* view = placesView(w); QVERIFY(view);
+            QVERIFY(showAndFocusPane(w, view));
+            QTRY_VERIFY_WITH_TIMEOUT(w.currentPage()->folderView()->childView()->model() && w.currentPage()->folderView()->childView()->model()->rowCount() > 0, 4000);
+            auto* fv = w.currentPage()->folderView()->childView();
+            fv->selectionModel()->select(fv->model()->index(5, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            const QModelIndex dl = findRow(view, QStringLiteral("Início")); if(dl.isValid()) view->setCurrentIndex(dl);
+            w.currentPage()->folderView()->childView()->setFocus();
+            QTest::qWait(700);
+            w.grab().save(QStringLiteral("%1/nav-%2.png").arg(dir, dark ? QStringLiteral("dark") : QStringLiteral("light")));
+        }
     }
     void darkSchemeStaysLegible() {
         const QPalette original = QApplication::palette();

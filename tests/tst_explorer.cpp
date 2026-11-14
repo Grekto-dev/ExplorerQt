@@ -2468,67 +2468,6 @@ private Q_SLOTS:
         QVERIFY(!QFile::exists(copied.fileName())); QVERIFY(QFile::exists(source.fileName()));
         QApplication::clipboard()->clear();
     }
-    void placesDelegatePaintsReplacementNotModelArtwork() {
-        class NamedIcon final : public QIconEngine {
-        public:
-            explicit NamedIcon(QString name) : name_(std::move(name)) {}
-            QIconEngine* clone() const override { return new NamedIcon(name_); }
-            QString iconName() override { return name_; }
-            QString name_;
-            void paint(QPainter* p, const QRect& r, QIcon::Mode, QIcon::State) override {
-                p->fillRect(r, Qt::magenta);
-            }
-        };
-        QTemporaryDir fixture;
-        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(fixture.path().toUtf8().constData()));
-        auto* side = window.findChild<QWidget*>(QStringLiteral("sidePane"));
-        QVERIFY(side);
-        auto trees = side->findChildren<QTreeView*>();
-        QVERIFY(!trees.isEmpty());
-        auto* tree = trees.first();
-        auto* delegate = tree->itemDelegate();
-        QStandardItemModel model(1, 1);
-        model.setData(model.index(0,0), QUrl::fromLocalFile(fixture.path()), Qt::UserRole);
-        const auto unchangedPath = model.index(0,0).data(Qt::UserRole);
-        QStyleOptionViewItem option;
-        option.initFrom(tree);
-        option.rect = QRect(0,0,160,32);
-        option.decorationSize = QSize(16,16);
-        auto render = [&](QAbstractItemDelegate* d) {
-            QImage image(160,32,QImage::Format_ARGB32);
-            image.fill(Qt::white);
-            QPainter painter(&image);
-            d->paint(&painter, option, model.index(0,0));
-            return image;
-        };
-        QStyledItemDelegate upstream;
-        const QList<QPair<QString,QString>> places{
-            {QStringLiteral("folder"), QStringLiteral("folder")},
-            {QStringLiteral("user-home"), QStringLiteral("home")},
-            {QStringLiteral("folder-download"), QStringLiteral("downloads")},
-            {QStringLiteral("folder-documents"), QStringLiteral("documents")},
-            {QStringLiteral("folder-pictures"), QStringLiteral("pictures")},
-            {QStringLiteral("folder-music"), QStringLiteral("music")},
-            {QStringLiteral("folder-videos"), QStringLiteral("videos")},
-            {QStringLiteral("user-desktop"), QStringLiteral("desktop")},
-            {QStringLiteral("computer"), QStringLiteral("computer")},
-            {QStringLiteral("network-workgroup"), QStringLiteral("network")},
-            {QStringLiteral("drive-optical"), QStringLiteral("optical-drive")},
-            {QStringLiteral("user-trash"), QStringLiteral("trash")}};
-        for(const auto& [sourceName, semanticRole] : places) {
-            model.setData(model.index(0,0), QIcon(new NamedIcon(sourceName)), Qt::DecorationRole);
-            const auto actual = render(delegate);
-            QVERIFY2(actual != render(&upstream), qPrintable(sourceName));
-            QCOMPARE(model.index(0,0).data(Qt::DecorationRole).value<QIcon>().name(), sourceName);
-            QCOMPARE(model.index(0,0).data(Qt::UserRole), unchangedPath);
-            const auto replacement = PCManFM::ExplorerIcons::icon(semanticRole);
-            QVERIFY(!replacement.isNull());
-            model.setData(model.index(0,0), replacement, Qt::DecorationRole);
-            QCOMPARE(actual, render(&upstream));
-        }
-        model.setData(model.index(0,0), QIcon(new NamedIcon(QStringLiteral("unobserved-service"))), Qt::DecorationRole);
-        QCOMPARE(render(delegate), render(&upstream));
-    }
     void repeatedModeAndNavigationReuseOneLocalStyle() {
         QTemporaryDir fixture;
         QVERIFY(QDir(fixture.path()).mkdir(QStringLiteral("child")));
