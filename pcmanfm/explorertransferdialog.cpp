@@ -69,7 +69,7 @@ private:
     Qt::FocusReason focusReason_ = Qt::OtherFocusReason;
 };
 
-// Glyphs are drawn, not font characters: no Microsoft font/asset is bundled.
+// Glyphs are drawn, not font characters: no Segoe/Windows font or shell asset is bundled (the MIT Fluent glyphs are credited in icons/fluent/NOTICE).
 class GlyphButton final : public FocusRingButton {
 public:
     explicit GlyphButton(const QString& glyph, QWidget* parent) : FocusRingButton(parent) {

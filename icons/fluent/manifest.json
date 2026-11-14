@@ -192,6 +192,11 @@
    "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
    "upstream_path": "assets/Folder Open/SVG/ic_fluent_folder_open_24_filled.svg"
   },
+  "ic_fluent_folder_open_24_regular.svg": {
+   "sha256": "d1a653db2d775144808d375b0f5c2a0b64db646e54e54283ecce1610882352c9",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Folder Open/SVG/ic_fluent_folder_open_24_regular.svg"
+  },
   "ic_fluent_folder_people_24_filled.svg": {
    "sha256": "acc9ae524a221538b85030c33bf39a6207800cd004a796ba48b068a1326dcae8",
    "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",

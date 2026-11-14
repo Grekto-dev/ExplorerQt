@@ -3,6 +3,7 @@
 #include "exploreranimation.h"
 #include <QApplication>
 #include <QHash>
+#include <QSet>
 #include <cmath>
 #include <QFile>
 #include <QJsonArray>
@@ -25,6 +26,11 @@ private slots:
     void fluentThemeIsEmbeddedAndFolderNamesResolveToIt();
     void everyUsageNameHasAnIconInLightAndDarkWithEnoughContrast();
     void disabledStateIsTheNormalGlyphAtOpacity036();
+    void disabledGapIs036OfTheNormalGapAndLegibleOnLightAndDark();
+    void toolbarGlyphsRenderInEveryModeSizeAndScheme_data();
+    void toolbarGlyphsRenderInEveryModeSizeAndScheme();
+    void glyphContrastHoldsAt16pxAndOnEveryRealSurface();
+    void lightFolderOutlineCarriesTheContrastOverTheYellowFill();
     void scaledPixmapAppliesTheDevicePixelRatioOnce();
     void darkRecolorMapsTheFluentInkToTheDarkInk();
     void svgResourcesAreLocalAndPassive();
@@ -126,6 +132,50 @@ QStringList usageNames(QStringList* aliases = nullptr) {
     }
     return names;
 }
+
+// Gap (qGray distance) between the background and a glyph pixel composited over it.
+int gapOver(const QColor& bg, QRgb px) {
+    const int a = qAlpha(px);
+    const int r = (qRed(px) * a + bg.red() * (255 - a)) / 255, g = (qGreen(px) * a + bg.green() * (255 - a)) / 255, b = (qBlue(px) * a + bg.blue() * (255 - a)) / 255;
+    return qAbs(qGray(r, g, b) - qGray(bg.rgb()));
+}
+// Mean gap of the glyph pixels that are solid in the Normal render (same pixel set for Normal and Disabled).
+double meanGap(const QImage& normal, const QImage& image, const QColor& bg, int* count = nullptr) {
+    double sum = 0; int n = 0;
+    for(int y = 0; y < normal.height(); ++y)
+        for(int x = 0; x < normal.width(); ++x)
+            if(qAlpha(normal.pixel(x, y)) >= 250) { sum += gapOver(bg, image.pixel(x, y)); ++n; }
+    if(count) *count = n;
+    return n ? sum / n : 0;
+}
+// Most frequent RGB among pixels with alpha >= 64 (the ink colour, independent of anti-aliasing), optionally only dark ones.
+QRgb inkColour(const QImage& img, bool darkestOnly = false) {
+    QHash<QRgb, int> counts;
+    for(int y = 0; y < img.height(); ++y)
+        for(int x = 0; x < img.width(); ++x) {
+            const QRgb p = img.pixel(x, y);
+            if(qAlpha(p) < 64) continue;
+            if(darkestOnly && luminance(p) > 0.40) continue;
+            ++counts[qRgb(qRed(p), qGreen(p), qBlue(p))];
+        }
+    QRgb best = 0; int n = 0;
+    for(auto it = counts.cbegin(); it != counts.cend(); ++it) if(it.value() > n) { n = it.value(); best = it.key(); }
+    return n ? best : 0;
+}
+QSet<QString> compositeNames() {
+    QFile f(QStringLiteral(FLUENT_MAPPING_JSON));
+    QSet<QString> names;
+    if(!f.open(QIODevice::ReadOnly)) return names;
+    for(const QJsonValue& v : QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("icons")).toArray()) {
+        const QJsonObject o = v.toObject();
+        if(!o.contains(QStringLiteral("outline_file"))) continue;
+        names.insert(o.value(QStringLiteral("name")).toString());
+        for(const QJsonValue& a : o.value(QStringLiteral("aliases")).toArray()) names.insert(a.toString());
+    }
+    return names;
+}
+const QStringList kLightSurfaces{QStringLiteral("#ffffff"), QStringLiteral("#f9f9f9"), QStringLiteral("#f3f3f3"), QStringLiteral("#e6e6e6")};
+const QStringList kDarkSurfaces{QStringLiteral("#202020"), QStringLiteral("#272727"), QStringLiteral("#2b2b2b"), QStringLiteral("#323232")};
 }
 
 void ExplorerIconsTest::fluentThemeIsEmbeddedAndFolderNamesResolveToIt() {
@@ -157,6 +207,7 @@ void ExplorerIconsTest::everyUsageNameHasAnIconInLightAndDarkWithEnoughContrast(
     QStringList aliases;
     const QStringList names = usageNames(&aliases);
     QVERIFY2(names.size() >= 70, qPrintable(QString::number(names.size())));
+    const QSet<QString> composite = compositeNames();
     for(bool dark : {false, true}) {
         setScheme(dark);
         const QRgb background = dark ? qRgb(0x20, 0x20, 0x20) : qRgb(0xff, 0xff, 0xff);
@@ -164,7 +215,7 @@ void ExplorerIconsTest::everyUsageNameHasAnIconInLightAndDarkWithEnoughContrast(
             const QIcon icon = ExplorerIcons::icon(name);
             QVERIFY2(!icon.isNull(), qPrintable(name));
             const QImage img = icon.pixmap(48, 48).toImage().convertToFormat(QImage::Format_ARGB32);
-            const QRgb ink = glyphColour(img);
+            const QRgb ink = (!dark && composite.contains(name)) ? inkColour(img, true) : glyphColour(img);   // light folder: the outline carries the contrast
             QVERIFY2(ink != 0, qPrintable(name + (dark ? QStringLiteral(" dark") : QStringLiteral(" light"))));
             QVERIFY2(contrast(ink, background) >= 3.0, qPrintable(QStringLiteral("%1 %2: %3").arg(name, dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(contrast(ink, background))));
         }
@@ -197,6 +248,109 @@ void ExplorerIconsTest::disabledStateIsTheNormalGlyphAtOpacity036() {
     }
 }
 
+void ExplorerIconsTest::disabledGapIs036OfTheNormalGapAndLegibleOnLightAndDark() {
+    const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+    QStringList aliases;
+    const QStringList names = usageNames(&aliases);
+    for(bool dark : {false, true}) {
+        setScheme(dark);
+        for(const QString& surface : dark ? kDarkSurfaces : kLightSurfaces) {
+            const QColor bg(surface);
+            for(const QString& name : names) {
+                const QIcon icon = ExplorerIcons::icon(name);
+                const QImage n = icon.pixmap(QSize(32, 32), QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32);
+                const QImage d = icon.pixmap(QSize(32, 32), QIcon::Disabled).toImage().convertToFormat(QImage::Format_ARGB32);
+                int solid = 0;
+                const double gn = meanGap(n, n, bg, &solid);
+                if(solid < 8) continue;                       // outline-only glyphs have no solid pixels at 32 px: covered by the 16/48 px tests
+                const double gd = meanGap(n, d, bg);
+                const QString what = QStringLiteral("%1 %2 on %3: gap(Normal) %4, gap(Disabled) %5").arg(name, dark ? QStringLiteral("dark") : QStringLiteral("light"), surface).arg(gn).arg(gd);
+                QVERIFY2(qAbs(gd - 0.36 * gn) <= 0.10 * 0.36 * gn + 1.0, qPrintable(what));   // 0.36 x Normal, +-10 %
+                QVERIFY2(gd > 0.5, qPrintable(what));                                          // still visible on this surface
+            }
+        }
+    }
+}
+
+void ExplorerIconsTest::toolbarGlyphsRenderInEveryModeSizeAndScheme_data() {
+    QTest::addColumn<QString>("name");
+    QTest::addColumn<bool>("disabled");
+    QTest::addColumn<int>("size");
+    QTest::addColumn<bool>("dark");
+    for(const QString& name : {QStringLiteral("cut"), QStringLiteral("copy"), QStringLiteral("paste"), QStringLiteral("rename"), QStringLiteral("delete")})
+        for(bool disabled : {false, true})
+            for(int size : {16, 20, 24, 32})
+                for(bool dark : {false, true})
+                    QTest::newRow(qPrintable(QStringLiteral("%1-%2-%3-%4").arg(name, disabled ? QStringLiteral("disabled") : QStringLiteral("normal")).arg(size).arg(dark ? QStringLiteral("dark") : QStringLiteral("light"))))
+                        << name << disabled << size << dark;
+}
+
+void ExplorerIconsTest::toolbarGlyphsRenderInEveryModeSizeAndScheme() {
+    QFETCH(QString, name); QFETCH(bool, disabled); QFETCH(int, size); QFETCH(bool, dark);
+    const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+    setScheme(dark);
+    const QIcon icon = ExplorerIcons::icon(name);
+    QVERIFY(!icon.isNull());
+    const QImage img = icon.pixmap(QSize(size, size), disabled ? QIcon::Disabled : QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32);
+    QCOMPARE(img.size(), QSize(size, size));
+    const QImage normalImg = icon.pixmap(QSize(size, size), QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32);
+    int normalAlpha = 0;
+    for(int y = 0; y < size; ++y) for(int x = 0; x < size; ++x) normalAlpha = qMax(normalAlpha, qAlpha(normalImg.pixel(x, y)));
+    const int minAlpha = disabled ? 20 : 64;                  // Disabled alpha = 0.36 x Normal alpha
+    QVERIFY2(inkColour(img, false) != 0 || disabled, "no glyph pixels");
+    // the palette colour of the action category in this scheme
+    const QColor wanted = dark ? QColor(0xeb, 0xeb, 0xeb) : QColor(0x42, 0x42, 0x42);
+    int hits = 0, maxAlpha = 0;
+    for(int y = 0; y < size; ++y)
+        for(int x = 0; x < size; ++x) {
+            const QRgb p = img.pixel(x, y);
+            if(qAlpha(p) >= minAlpha && qAbs(qRed(p) - wanted.red()) <= 6 && qAbs(qGreen(p) - wanted.green()) <= 6 && qAbs(qBlue(p) - wanted.blue()) <= 6) ++hits;
+            maxAlpha = qMax(maxAlpha, qAlpha(p));
+        }
+    QVERIFY2(hits >= size / 2, qPrintable(QStringLiteral("only %1 px of the palette colour %2").arg(hits).arg(wanted.name())));
+    if(disabled) QVERIFY2(qAbs(maxAlpha - qRound(normalAlpha * 0.36)) <= 3, qPrintable(QStringLiteral("max alpha %1, Normal %2").arg(maxAlpha).arg(normalAlpha)));   // 36 % opacity
+    else QVERIFY2(maxAlpha >= 200, qPrintable(QString::number(maxAlpha)));
+}
+
+void ExplorerIconsTest::glyphContrastHoldsAt16pxAndOnEveryRealSurface() {
+    const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+    QStringList aliases;
+    const QStringList names = usageNames(&aliases);
+    const QSet<QString> composite = compositeNames();
+    for(bool dark : {false, true}) {
+        setScheme(dark);
+        for(const QString& name : names) {
+            const QIcon icon = ExplorerIcons::icon(name);
+            for(int size : {16, 48}) {
+                const QImage img = icon.pixmap(size, size).toImage().convertToFormat(QImage::Format_ARGB32);
+                // light composites: the dark outline is the ink that must reach 3:1; everything else: the dominant ink colour
+                const QRgb ink = inkColour(img, !dark && composite.contains(name));
+                QVERIFY2(ink != 0, qPrintable(QStringLiteral("%1 %2 px: no ink").arg(name).arg(size)));
+                for(const QString& surface : dark ? kDarkSurfaces : kLightSurfaces) {
+                    const double c = contrast(ink, QColor(surface).rgb());
+                    QVERIFY2(c >= 3.0, qPrintable(QStringLiteral("%1 %2 %3px on %4: contrast %5").arg(name, dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(size).arg(surface).arg(c)));
+                }
+            }
+        }
+    }
+}
+
+void ExplorerIconsTest::lightFolderOutlineCarriesTheContrastOverTheYellowFill() {
+    const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+    setScheme(false);
+    for(const QString& name : {QStringLiteral("folder"), QStringLiteral("inode-directory"), QStringLiteral("folder-open")}) {
+        const QImage img = ExplorerIcons::icon(name).pixmap(48, 48).toImage().convertToFormat(QImage::Format_ARGB32);
+        const QRgb fill = glyphColour(img);                      // most frequent opaque pixel: the body
+        const QColor f = QColor::fromRgb(fill);
+        QVERIFY2(f.red() >= 240 && f.green() >= 180 && f.blue() <= 130, qPrintable(name + QStringLiteral(" body ") + f.name()));   // vivid yellow
+        QVERIFY2(contrast(fill, qRgb(0xff, 0xff, 0xff)) < 3.0, qPrintable(name));                                      // the fill alone would fail 3:1 ...
+        const QRgb outline = inkColour(img, true);
+        QVERIFY2(outline != 0, qPrintable(name));
+        for(const QString& surface : kLightSurfaces)                                                                    // ... the outline passes it everywhere
+            QVERIFY2(contrast(outline, QColor(surface).rgb()) >= 3.0, qPrintable(QStringLiteral("%1 outline %2 on %3").arg(name, QColor::fromRgb(outline).name(), surface)));
+    }
+}
+
 void ExplorerIconsTest::scaledPixmapAppliesTheDevicePixelRatioOnce() {
     setScheme(false);
     for(bool dark : {false, true}) {
@@ -226,7 +380,7 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
     // Initialize resources and scan every bundled SVG, including mode-only
     // files which are intentionally not public icon(name) registry entries.
     QVERIFY(!ExplorerIcons::resourcePath(QStringLiteral("cut")).isEmpty());
-    // legacy theme (window-close, onedrive) plus both generated Fluent themes
+    // legacy theme (window-close, ...) plus both generated Fluent themes
     for(const QString& root : {QStringLiteral(":/icons/win11-fluent/scalable"), QStringLiteral(":/icons/win11-fluent-dark/scalable")}) {
         QDirIterator fluent(root, QStringList{QStringLiteral("*.svg")}, QDir::Files, QDirIterator::Subdirectories);
         int n = 0;
@@ -260,7 +414,7 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
         QVERIFY(!svg.contains("<image"));
         QVERIFY(!svg.contains("<animate"));
     }
-    QVERIFY(count >= 29); // legacy set kept as fallback (window-close, onedrive, ...)
+    QVERIFY(count >= 28); // legacy set kept as fallback (window-close, ...)
 }
 
 QTEST_MAIN(ExplorerIconsTest)

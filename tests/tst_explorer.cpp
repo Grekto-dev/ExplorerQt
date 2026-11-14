@@ -1333,44 +1333,37 @@ private Q_SLOTS:
         if(solidMin) *solidMin = minSolid;
         return best;
     }
-    void everyChromeIconIsLegibleOnDarkAndUnchangedOnLight() {
+    // Normal is legible; Disabled is the Normal glyph at 0.36 opacity, so its gap to the background is
+    // 0.36 x gap(Normal) +-10 % (a fixed floor would hide a regression of the opacity itself).
+    void expectLegibleStates(const QStringList& names, const QColor& bg, const char* scheme) {
+        for(const auto& name : names) {
+            const QIcon icon = PCManFM::ExplorerIcons::icon(name);
+            QVERIFY2(!icon.isNull(), qPrintable(name));
+            int solidNormal = 0, solidDisabled = 0;
+            const int normal = iconContrast(icon, QIcon::Normal, bg, &solidNormal);
+            const int disabled = iconContrast(icon, QIcon::Disabled, bg, &solidDisabled);
+            // The light folder is a vivid yellow body (low contrast by design) inside a dark outline that carries the 3:1.
+            const bool composite = name == QLatin1String("folder") && bg.lightness() > 128;
+            QVERIFY2(normal > 100 && (composite || solidNormal > 100), qPrintable(QStringLiteral("%1 %2 Normal: gap %3 solid-min %4").arg(name, QLatin1String(scheme)).arg(normal).arg(solidNormal)));
+            const double want = 0.36 * normal;
+            QVERIFY2(qAbs(disabled - want) <= 0.10 * want + 1.0,
+                     qPrintable(QStringLiteral("%1 %2 Disabled gap %3, wanted 0.36 x %4 = %5 +-10%").arg(name, QLatin1String(scheme)).arg(disabled).arg(normal).arg(want)));
+            QVERIFY2(disabled < normal, qPrintable(name));    // never looks enabled
+        }
+    }
+    void everyChromeIconIsLegibleInBothSchemesAndDisabledIsOpacity036() {
         const QPalette original = QApplication::palette();
         const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
         const QStringList names{QStringLiteral("new"), QStringLiteral("sort"), QStringLiteral("view"), QStringLiteral("more"),
             QStringLiteral("cut"), QStringLiteral("copy"), QStringLiteral("paste"), QStringLiteral("rename"), QStringLiteral("delete"),
             QStringLiteral("share"), QStringLiteral("folder"), QStringLiteral("home"), QStringLiteral("trash"), QStringLiteral("computer")};
-        // Light: pixel-identical to the plain SVG rendering that shipped before the dark theme.
         QPalette light; light.setColor(QPalette::Window, QColor(0xf0,0xf0,0xf0)); light.setColor(QPalette::WindowText, Qt::black);
         QApplication::setPalette(light);
         QVERIFY(!PCManFM::ExplorerAnimation::darkMode());
-        for(const auto& name : names) {
-            const QString path = PCManFM::ExplorerIcons::resourcePath(name);
-            const QIcon icon = PCManFM::ExplorerIcons::icon(name);
-            QVERIFY2(!icon.isNull(), qPrintable(name));
-            QString normalPath = path; normalPath.replace(QStringLiteral(".svg"), QStringLiteral("-normal.svg"));
-            const bool stateful = QFile::exists(normalPath);
-            const QImage got = icon.pixmap(QSize(24, 24), QIcon::Normal, QIcon::Off).toImage();
-            const QImage want = QIcon(stateful ? normalPath : path).pixmap(QSize(24, 24), QIcon::Normal, QIcon::Off).toImage();
-            QVERIFY2(got == want, qPrintable(QStringLiteral("light Normal differs: ") + name));
-            if(stateful) {
-                QVERIFY2(icon.pixmap(QSize(24, 24), QIcon::Disabled, QIcon::Off).toImage() == QIcon(path).pixmap(QSize(24, 24), QIcon::Normal, QIcon::Off).toImage(),
-                         qPrintable(QStringLiteral("light Disabled differs: ") + name));
-            }
-        }
-        // Dark: every icon is readable against the dark chrome (#272727), in both modes.
+        for(const char* hex : {"#ffffff", "#f3f3f3", "#e6e6e6"}) expectLegibleStates(names, QColor(QLatin1String(hex)), "light");
         QApplication::setPalette(darkTestPalette());
         QVERIFY(PCManFM::ExplorerAnimation::darkMode());
-        const QColor bg(0x27,0x27,0x27);
-        for(const auto& name : names) {
-            const QIcon icon = PCManFM::ExplorerIcons::icon(name);
-            for(auto mode : {QIcon::Normal, QIcon::Disabled}) {
-                int solid = 0;
-                const int gap = iconContrast(icon, mode, bg, &solid);
-                // Disabled is the Normal glyph at 36 % opacity (Fluent icons, palette.json), hence a lower floor than Normal.
-                const int floor = mode == QIcon::Disabled ? 40 : 100;
-                QVERIFY2(gap > floor && (mode == QIcon::Disabled || solid > 100), qPrintable(QStringLiteral("%1 mode %2: gap %3 solid-min %4").arg(name).arg(int(mode)).arg(gap).arg(solid)));
-            }
-        }
+        expectLegibleStates(names, QColor(0x27, 0x27, 0x27), "dark");
     }
     void windowButtonsTabCloseAndMenusFollowAPaletteSwitchAtRuntime() {
         QTemporaryDir folder; QVERIFY(folder.isValid());

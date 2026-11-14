@@ -217,7 +217,7 @@ bool Settings::loadFile(QString filePath) {
     if(fallbackIconThemeName_.isEmpty()) {
         // FIXME: we should choose one from installed icon themes or get
         // the value from XSETTINGS instead of hard code a fallback value.
-        fallbackIconThemeName_ = QLatin1String("win11-explorer-qt"); // bundled original icons
+        fallbackIconThemeName_ = QLatin1String("win11-explorer-qt"); // legacy bundled theme, only a preference: Application keeps win11-fluent as the icon theme
     }
     suCommand_ = settings.value(QStringLiteral("SuCommand"), QStringLiteral("lxqt-sudo %s")).toString();
     setTerminal(settings.value(QStringLiteral("Terminal"), QStringLiteral("xterm")).toString());
