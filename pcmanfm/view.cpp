@@ -35,6 +35,9 @@
 #include <QLabel>
 #include <QHeaderView>
 #include <QCursor>
+#include <QLineEdit>
+#include <QTextEdit>
+#include <QPointer>
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QTreeView>
@@ -154,12 +157,11 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
         if(watched == child->viewport()) {
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
-                const QPoint pos = event->type() == QEvent::MouseMove ? static_cast<QMouseEvent*>(event)->position().toPoint()
-                                                                      : static_cast<QHoverEvent*>(event)->position().toPoint();
-                // hover only while the pointer really is over the viewport: a stale/synthetic hover event must not light a row
-                // (a QHoverEvent/MouseMove whose position disagrees with the real cursor is stale: ignore it)
-                const QPoint cursor = child->viewport()->mapFromGlobal(QCursor::pos());
-                const bool real = child->viewport()->underMouse() && (cursor - pos).manhattanLength() <= 4;
+                // The row comes from the REAL cursor (QCursor::pos mapped to the viewport), never from the event: events are queued,
+                // so on a fast move the event position lags behind the pointer (the row would blink off), and a stale/synthetic
+                // hover event must not light a row when the pointer is not over the viewport.
+                const QPoint pos = child->viewport()->mapFromGlobal(QCursor::pos());
+                const bool real = child->viewport()->rect().contains(pos);
                 const int row = (real && child->indexAt(pos).isValid()) ? child->indexAt(pos).row() + 1 : 0;
                 if(child->property("explorerHoverRow").toInt() != row) {
                     child->setProperty("explorerHoverRow", row);
@@ -179,6 +181,23 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
             case QEvent::Resize:
                 QTimer::singleShot(0, this, &View::updateEmptyLabel);
                 break;
+            case QEvent::ChildAdded: {
+                // An item editor was parented to the viewport. libfm-qt's FolderItemDelegate::setEditorData selects 0..lastIndexOf('.'),
+                // which is empty for a dotfile ('.bashrc'); Windows selects the whole name. Wait two event-loop turns: libfm applies its
+                // own selection from a queued 0 ms timer created after this child.
+                QPointer<QObject> editor = static_cast<QChildEvent*>(event)->child();
+                QTimer::singleShot(0, this, [editor] {
+                    QTimer::singleShot(0, editor.data(), [editor] {
+                        if(auto* le = qobject_cast<QLineEdit*>(editor.data())) {
+                            if(le->text().lastIndexOf(QLatin1Char('.')) == 0 && le->selectedText().isEmpty()) le->selectAll();
+                        }
+                        else if(auto* te = qobject_cast<QTextEdit*>(editor.data())) {
+                            if(te->toPlainText().lastIndexOf(QLatin1Char('.')) == 0 && te->textCursor().selectedText().isEmpty()) te->selectAll();
+                        }
+                    });
+                });
+                break;
+            }
             default: break;
             }
         }

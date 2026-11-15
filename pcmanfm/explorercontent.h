@@ -59,9 +59,12 @@ struct ExplorerViewModeSpec {
 };
 const QVector<ExplorerViewModeSpec>& explorerViewModeSpecs();
 const ExplorerViewModeSpec* explorerViewModeSpec(const char* id);
-// Configures the libfm icon size of the mode's spec and switches the view to it. Returns false for unavailable modes
-// (view untouched).
-bool explorerApplyViewMode(Fm::FolderView* view, const char* id);
+// Configures the libfm icon size of the mode's spec and switches the TAB to it through TabPage::setViewMode (the
+// production path): the recreated child view gets View::applyRubberBandStyle (local ExplorerContentStyle, theme, filters),
+// folderSettings_ follows and the page re-installs its own filters. Returns false for unavailable modes (page untouched).
+// NOT wired to the menu/shortcuts/status bar: see docs/FIDELITY_A09_VIEW_MODES.md for the exact touch points.
+class TabPage;
+bool explorerApplyViewMode(TabPage* page, const char* id);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);

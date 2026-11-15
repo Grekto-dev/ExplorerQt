@@ -21,6 +21,9 @@
 #include <QTranslator>
 #include <QPainter>
 #include <QStyleOptionViewItem>
+#include <QSettings>
+#include <QStatusBar>
+#include "settings.h"
 
 using namespace PCManFM;
 
@@ -31,6 +34,21 @@ QPixmap grabSettled(QWidget* w) {
     QCoreApplication::processEvents();
     QTest::qWait(30);
     return w->grab();
+}
+
+// the ExplorerContentStyle installed by View::applyRubberBandStyle on a child view (null if the view never got it)
+PCManFM::ExplorerContentStyle* localContentStyle(QWidget* child) {
+    for(auto* o : child->children())
+        if(auto* st = dynamic_cast<PCManFM::ExplorerContentStyle*>(o)) return st;
+    return nullptr;
+}
+// number of pixels inside `r` with exactly this colour (the 1 px pill border of a selected label)
+int pixelsOfColor(const QImage& img, const QRect& r, const QColor& c) {
+    int n = 0;
+    for(int y = qMax(0, r.top()); y <= qMin(img.height() - 1, r.bottom()); ++y)
+        for(int x = qMax(0, r.left()); x <= qMin(img.width() - 1, r.right()); ++x)
+            if(img.pixelColor(x, y) == c) ++n;
+    return n;
 }
 
 bool writeFile(const QString& path, qint64 bytes) {
@@ -266,6 +284,16 @@ private:
     struct Pill { QImage img; int x0 = 0; int top = 0; int w = 0; };
     Pill drawPill(Win& w, QStyle::State state, int row = 1) {
         Pill r;
+        // "current" is the view's real current row + view focus (not a cell state flag)
+        if(state & QStyle::State_HasFocus) {
+            w.window->activateWindow();
+            QTest::qWaitForWindowActive(w.window.get());
+            w.tree->setFocus();
+            w.tree->selectionModel()->setCurrentIndex(w.view->model()->index(row, 0), QItemSelectionModel::NoUpdate);
+        }
+        else {
+            w.tree->clearFocus();
+        }
         QStyleOptionViewItem opt;
         opt.initFrom(w.tree);
         opt.widget = w.tree;
@@ -366,6 +394,149 @@ private Q_SLOTS:
         QTest::mouseMove(vp, QPoint(x, w.tree->visualRect(w.view->model()->index(5, 0)).top() + 14));
         img = grabSettled(vp).toImage();
         QCOMPARE(hex(img.pixelColor(x, y)), QStringLiteral("#ffffff"));
+    }
+
+    // Review fix: the black "current" border follows the CURRENT ROW and the view focus, not the column-0 cell's HasFocus
+    // (QTreeView only sets HasFocus on the cell of currentIndex(): clicking Data/Tipo/Tamanho turned the border blue).
+    void currentRowBorderStaysBlackWhenTheCurrentCellIsInAnotherColumn() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        w.tree->setFocus();
+        QTest::qWait(250);
+        auto* m = w.view->model();
+        w.tree->selectionModel()->select(m->index(3, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        w.tree->selectionModel()->setCurrentIndex(m->index(3, Fm::FolderModel::ColumnFileMTime), QItemSelectionModel::NoUpdate);
+        QTest::mouseMove(w.tree->viewport(), QPoint(w.tree->header()->length() + 200, 300));
+        const QImage img = grabSettled(w.tree->viewport()).toImage();
+        const int x = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + 240;
+        const int t3 = w.tree->visualRect(m->index(3, 0)).top() + 2;
+        QCOMPARE(hex(img.pixelColor(x, t3)), QStringLiteral("#000000"));
+        // another selected row that is not current keeps the blue border
+        w.tree->selectionModel()->select(m->index(1, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        const QImage img2 = grabSettled(w.tree->viewport()).toImage();
+        QCOMPARE(hex(img2.pixelColor(x, w.tree->visualRect(m->index(1, 0)).top() + 2)), QStringLiteral("#0078d4"));
+        // without view focus no row is "current"
+        w.tree->clearFocus();
+        w.window->statusBar()->setFocus();
+        const QImage img3 = grabSettled(w.tree->viewport()).toImage();
+        if(!w.tree->hasFocus()) QVERIFY2(hex(img3.pixelColor(x, t3)) != QStringLiteral("#000000"), "a view without focus has no black current row");
+    }
+    // Review fix: hover follows the REAL cursor (QCursor::pos mapped to the viewport), not the position of a queued event:
+    // a lagging HoverMove (the pointer already moved on) must neither blink the row off nor light the stale one.
+    void hoverFollowsTheCursorNotALaggingEvent() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* vp = w.tree->viewport();
+        const int x = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileMTime) + 139;
+        const int yReal = w.tree->visualRect(w.view->model()->index(1, 0)).top() + 14;
+        const int yLag = w.tree->visualRect(w.view->model()->index(4, 0)).top() + 14;
+        QTest::mouseMove(vp, QPoint(x, yReal));
+        QImage img = grabSettled(vp).toImage();
+        QCOMPARE(hex(img.pixelColor(x, yReal)), QStringLiteral("#d9eeff"));
+        QHoverEvent lag(QEvent::HoverMove, QPointF(x, yLag), vp->mapToGlobal(QPointF(x, yLag)), QPointF(x, yReal));
+        QCoreApplication::sendEvent(vp, &lag);
+        img = grabSettled(vp).toImage();
+        QCOMPARE(hex(img.pixelColor(x, yReal)), QStringLiteral("#d9eeff"));   // the row under the cursor stays lit
+        QCOMPARE(hex(img.pixelColor(x, yLag)), QStringLiteral("#ffffff"));    // the stale row is not lit
+    }
+    // Review fix: a scroll bar hidden under the pointer must not stay in the 6 px hover state.
+    void hidingAScrollBarClearsItsHoverProperty() {
+        auto w = open(many_.path());
+        QTRY_VERIFY(w.view->model()->rowCount() >= 60);
+        auto* sb = w.tree->verticalScrollBar();
+        QTRY_VERIFY(sb->isVisible());
+        QEvent enter(QEvent::Enter);
+        QCoreApplication::sendEvent(sb, &enter);
+        QVERIFY(sb->property("explorerHover").toBool());
+        sb->hide();
+        QVERIFY2(!sb->property("explorerHover").toBool(), "explorerHover stayed true after the bar was hidden");
+    }
+    // Windows selects the WHOLE name of a dotfile ('.bashrc'), the base name of 'a.tar.gz' ('a.tar'), all of a name
+    // without extension / a folder. libfm selects 0..lastIndexOf('.') (nothing for '.bashrc'); fixed in the project (View).
+    void renameEditorSelection_data() {
+        QTest::addColumn<QString>("name");
+        QTest::addColumn<bool>("dir");
+        QTest::addColumn<QString>("selected");
+        QTest::newRow("dotfile") << QStringLiteral(".bashrc") << false << QStringLiteral(".bashrc");
+        QTest::newRow("tar.gz") << QStringLiteral("a.tar.gz") << false << QStringLiteral("a.tar");
+        QTest::newRow("no extension") << QStringLiteral("Makefile") << false << QStringLiteral("Makefile");
+        QTest::newRow("folder with dot") << QStringLiteral("v1.2") << true << QStringLiteral("v1.2");
+        QTest::newRow("unicode") << QStringLiteral("relatório-açaí.docx") << false << QStringLiteral("relatório-açaí");
+        QTest::newRow("unicode dotfile") << QStringLiteral(".configuração") << false << QStringLiteral(".configuração");
+    }
+    void renameEditorSelection() {
+        QFETCH(QString, name);
+        QFETCH(bool, dir);
+        QFETCH(QString, selected);
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        if(dir) QVERIFY(QDir(d.path()).mkdir(name));
+        else QVERIFY(writeFile(QDir(d.path()).filePath(name), 10));
+        for(const bool icons : {false, true}) {
+            auto w = open(d.path());
+            w.window->currentPage()->setShowHidden(true);   // dotfiles are hidden by default
+            QTRY_COMPARE(w.view->model()->rowCount(), 1);
+            if(icons) QVERIFY(explorerApplyViewMode(w.window->currentPage(), "m"));
+            auto* child = w.view->childView();
+            w.window->activateWindow();
+            QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+            QTest::qWait(400);
+            child->setFocus();
+            child->setCurrentIndex(w.view->model()->index(0, 0));
+            child->edit(w.view->model()->index(0, 0));
+            QTest::qWait(120);
+            QString got;
+            if(auto* le = child->viewport()->findChild<QLineEdit*>()) got = le->selectedText();
+            else if(auto* te = child->viewport()->findChild<QTextEdit*>()) got = te->textCursor().selectedText();
+            else QFAIL("no rename editor");
+            QCOMPARE(got, selected);
+        }
+    }
+    // Migration: only the EXACT old defaults (CustomColumnWidths 256,.. and ThumbnailIconSize 128) move to the new ones.
+    void oldDefaultsMigrateButUserChoicesSurvive_data() {
+        QTest::addColumn<QVariantList>("widths");
+        QTest::addColumn<int>("thumb");
+        QTest::addColumn<bool>("versioned");
+        QTest::addColumn<QVariantList>("wantWidths");
+        QTest::addColumn<int>("wantThumb");
+        const QVariantList oldW{256, 144, 120, 80, 180, 180, 100, 100}, newW{258, 144, 120, 80, 180, 180, 100, 100}, mine{300, 144, 120, 80, 180, 180, 100, 100};
+        QTest::newRow("exact old defaults") << oldW << 128 << false << newW << 96;
+        QTest::newRow("user widths, old thumb") << mine << 128 << false << mine << 96;
+        QTest::newRow("old widths, user thumb") << oldW << 160 << false << newW << 160;
+        QTest::newRow("user choices both") << mine << 64 << false << mine << 64;
+        QTest::newRow("already migrated: explicit 128/256 kept") << oldW << 128 << true << oldW << 128;
+    }
+    void oldDefaultsMigrateButUserChoicesSurvive() {
+        QFETCH(QVariantList, widths);
+        QFETCH(int, thumb);
+        QFETCH(bool, versioned);
+        QFETCH(QVariantList, wantWidths);
+        QFETCH(int, wantThumb);
+        auto& st = static_cast<Application*>(qApp)->settings();
+        const QString file = st.profileDir(QStringLiteral("migration-test")) + QStringLiteral("/settings.conf");
+        QDir().mkpath(QFileInfo(file).absolutePath());
+        QFile::remove(file);
+        {
+            QSettings ini(file, QSettings::IniFormat);
+            ini.beginGroup(QStringLiteral("FolderView"));
+            ini.setValue(QStringLiteral("ThumbnailIconSize"), thumb);
+            ini.setValue(QStringLiteral("CustomColumnWidths"), widths);
+            if(versioned) ini.setValue(QStringLiteral("ExplorerDefaultsVersion"), 2);
+            ini.endGroup();
+        }
+        QVERIFY(st.load(QStringLiteral("migration-test")));
+        QCOMPARE(st.thumbnailIconSize(), wantThumb);
+        QList<int> want;
+        for(const auto& v : wantWidths) want << v.toInt();
+        QCOMPARE(st.getCustomColumnWidths(), want);
+        // the next save writes the version marker: a later explicit 128 is the user's and survives
+        QVERIFY(st.save(QStringLiteral("migration-test")));
+        QVERIFY(st.load(QStringLiteral("migration-test")));
+        QCOMPARE(st.thumbnailIconSize(), wantThumb);
+        QFile::remove(file);
+        st.load(QStringLiteral("ui-test"));
     }
 
     // ---- R2: indent + column geometry (A03) -------------------------------------------------------
@@ -519,7 +690,7 @@ private Q_SLOTS:
         QFETCH(int, icon);
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
-        QVERIFY(explorerApplyViewMode(w.view, id.toLatin1().constData()));
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), id.toLatin1().constData()));
         QCOMPARE(int(w.view->viewMode()), mode);
         QCOMPARE(w.view->iconSize(Fm::FolderView::ViewMode(mode)), QSize(icon, icon));
         QTest::qWait(60);
@@ -527,14 +698,54 @@ private Q_SLOTS:
             auto* list = qobject_cast<QListView*>(w.view->childView());
             QVERIFY(list);
             QCOMPARE(list->iconSize(), QSize(icon, icon));
+            QVERIFY2(localContentStyle(list), "production path must style the recreated QListView");
+            QCOMPARE(int(w.window->currentPage()->viewMode()), mode);   // TabPage/folderSettings_ followed
             // our measured item pitch next to the Windows one (informational record of the remaining difference)
             const QRect r0 = list->visualRect(w.view->model()->index(0, 0));
             const QRect r1 = list->visualRect(w.view->model()->index(1, 0));
             qInfo().noquote() << "A09 measured-vs-ours" << id << "windows pitch" << explorerViewModeSpec(id.toLatin1().constData())->windowsPitch
                               << "ours item" << r0.size() << "dx" << (r1.x() - r0.x()) << "dy" << (r1.y() - r0.y());
         }
-        QVERIFY(!explorerApplyViewMode(w.view, "tiles"));
+        QVERIFY(!explorerApplyViewMode(w.window->currentPage(), "tiles"));
         QCOMPARE(int(w.view->viewMode()), mode);    // an unavailable mode leaves the view alone
+    }
+
+    // Review fix: the A09 switch must go through the PRODUCTION path (TabPage::setViewMode -> View::setViewMode), so the
+    // QListView libfm recreates gets the local style/theme and the page state follows. The old FolderView::setViewMode
+    // call (non-virtual) skipped View::applyRubberBandStyle().
+    void switchingToAnIconModeKeepsTheLocalStyleThemeAndPageState() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        TabPage* page = w.window->currentPage();
+        QVERIFY(localContentStyle(w.tree));                       // details view: control
+        const QString appStyle = qApp->style()->objectName();
+        QVERIFY(explorerApplyViewMode(page, "m"));
+        auto* list = qobject_cast<QListView*>(w.view->childView());
+        QVERIFY(list);
+        QVERIFY2(localContentStyle(list), "the recreated QListView has no local ExplorerContentStyle");
+        QVERIFY2(list->property("explorerContent").toBool(), "the recreated QListView has no explorerContent theme");
+        QVERIFY(list->styleSheet().contains(QLatin1String("explorerContent")));
+        QCOMPARE(qApp->style()->objectName(), appStyle);          // still never an application-wide style
+        QCOMPARE(int(page->viewMode()), int(Fm::FolderView::IconMode));   // folderSettings_ followed
+        // selection pill (border) comes from our style, not the default highlight box
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        list->setFocus();
+        QTest::qWait(300);
+        list->selectionModel()->select(w.view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect);
+        list->selectionModel()->select(w.view->model()->index(1, 0), QItemSelectionModel::Select);
+        list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
+        QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+        const QImage img = grabSettled(list->viewport()).toImage();
+        const ExplorerContentTokens t = explorerContentTokens(false);
+        QVERIFY2(pixelsOfColor(img, list->visualRect(w.view->model()->index(1, 0)), t.selectedBorder) >= 20, "no #0078d4 pill border on the selected icon label");
+        QVERIFY2(pixelsOfColor(img, list->visualRect(w.view->model()->index(0, 0)), t.selectedBorderCurrent) >= 20, "no #000 border on the current selected icon label");
+        // and back to details: the tree is recreated and styled again
+        QVERIFY(explorerApplyViewMode(page, "details"));
+        auto* tree = qobject_cast<QTreeView*>(w.view->childView());
+        QVERIFY(tree);
+        QVERIFY(localContentStyle(tree));
+        QCOMPARE(int(page->viewMode()), int(Fm::FolderView::DetailedListMode));
     }
 
     // ---- R2: long names in the icon modes + "current" item without highlight ------------------------------
@@ -548,9 +759,10 @@ private Q_SLOTS:
         QVERIFY(writeFile(QDir(dir.path()).filePath(QStringLiteral("notas.txt")), 10));
         auto w = open(dir.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 2);
-        QVERIFY(explorerApplyViewMode(w.view, "m"));
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "m"));
         auto* list = qobject_cast<QListView*>(w.view->childView());
         QVERIFY(list);
+        QVERIFY2(localContentStyle(list), "production path must style the recreated QListView");
         QTest::qWait(300);
         const QModelIndex idx = [&] { for(int r = 0; r < 2; ++r) if(w.view->model()->index(r, 0).data().toString() == longName) return w.view->model()->index(r, 0); return QModelIndex(); }();
         QVERIFY(idx.isValid());
@@ -574,13 +786,22 @@ private Q_SLOTS:
     void currentItemInIconModeHasNoHighlightWithoutSelection() {
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
-        QVERIFY(explorerApplyViewMode(w.view, "m"));
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "m"));
         auto* list = qobject_cast<QListView*>(w.view->childView());
         QVERIFY(list);
+        QVERIFY2(localContentStyle(list), "the production switch must leave the icon view with our local style");
         w.window->activateWindow();
         QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
         list->setFocus();
         QTest::qWait(300);
+        {   // positive control: the same grab setup shows OUR pill border for a selected current icon
+            list->selectionModel()->select(w.view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect);
+            list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
+            QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+            const QImage sel = grabSettled(list->viewport()).toImage();
+            QVERIFY2(pixelsOfColor(sel, list->visualRect(w.view->model()->index(0, 0)), explorerContentTokens(false).selectedBorderCurrent) >= 20,
+                     "selected current icon has no #000 pill border");
+        }
         list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
         list->selectionModel()->clearSelection();
         QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
@@ -742,7 +963,7 @@ private Q_SLOTS:
             auto w = open(QStringLiteral("/tmp/mk-ref"), dark);
             QTRY_VERIFY(w.view->model()->rowCount() > 5);
             for(const char* id : {"xl", "l", "m", "s", "list", "details"}) {
-                QVERIFY(explorerApplyViewMode(w.view, id));
+                QVERIFY(explorerApplyViewMode(w.window->currentPage(), id));
                 QTest::qWait(300);
                 w.window->activateWindow();
                 w.view->childView()->setFocus();
@@ -782,8 +1003,18 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
+    // Hermetic like tests/icons/tst_fluentapp.cpp (fc134f7): no platform theme and NO session bus, so Application is the
+    // primary instance whatever else runs (installed app, sibling worktree, parallel test).
+    qputenv("QT_QPA_PLATFORMTHEME", "");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", noBus);
+    qputenv("HOME", config.path().toUtf8());
     qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+    qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
+    qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(QStringLiteral("ui-test"));

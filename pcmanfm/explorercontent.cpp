@@ -6,6 +6,7 @@
 //  - type/date/size text #6d6d6d when unselected, black when selected; names black
 #include "explorercontent.h"
 #include "exploreranimation.h"
+#include "tabpage.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <QAbstractItemView>
@@ -211,7 +212,10 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
                             : bool(vo->state & QStyle::State_MouseOver);
     QColor fill, border;
     const bool active = vo->state & QStyle::State_Active;
-    const bool current = vo->state & QStyle::State_HasFocus;
+    // "current" = the view's current ROW while the view has focus. State_HasFocus is only set on the cell of
+    // currentIndex() (one column), so a click in Data/Tipo/Tamanho would otherwise lose the black border of column 0.
+    const bool current = view->hasFocus() && view->currentIndex().isValid() && view->currentIndex().row() == row
+                         && view->currentIndex().parent() == vo->index.parent();
     if(selected) {
         fill = active ? t.selectedActive : t.selectedInactive;
         border = !active ? t.selectedBorderInactive : (current ? t.selectedBorderCurrent : t.selectedBorder);
@@ -248,8 +252,13 @@ void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleO
         // QTreeView paints PE_PanelItemViewRow per cell (hover tint over neighbours) and then ...Item;
         // we swallow the row primitive and let the first column's item primitive paint the whole pill.
         if(element == PE_PanelItemViewRow) return;
-        (void)isTree;
-        return;   // the pill is painted from CE_ItemViewItem (a QSS ::item rule of an ancestor would otherwise win)
+        // Details: the pill is painted from CE_ItemViewItem (a QSS ::item rule of an ancestor would otherwise win).
+        // Icon/compact/thumbnail: libfm's FolderItemDelegate never calls CE_ItemViewItem; it asks this primitive for the
+        // selection/hover background of the LABEL rectangle only (the icon is not highlighted: libfm exposes no item rect).
+        if(!isTree && element == PE_PanelItemViewItem)
+            if(const auto* vo = qstyleoption_cast<const QStyleOptionViewItem*>(option))
+                if(vo->state & (State_Selected | State_MouseOver)) paintRowPill(vo, painter, view);
+        return;
     }
     if(element == PE_IndicatorHeaderArrow && qobject_cast<const QHeaderView*>(widget)) {
         const auto* ho = qstyleoption_cast<const QStyleOptionHeader*>(option);
@@ -389,9 +398,9 @@ class ScrollBarHoverFilter final : public QObject {
 public:
     using QObject::QObject;
     bool eventFilter(QObject* watched, QEvent* event) override {
-        if(event->type() == QEvent::Enter || event->type() == QEvent::Leave) {
+        if(event->type() == QEvent::Enter || event->type() == QEvent::Leave || event->type() == QEvent::Hide) {
             if(auto* sb = qobject_cast<QScrollBar*>(watched)) {
-                const bool on = event->type() == QEvent::Enter;
+                const bool on = event->type() == QEvent::Enter;   // Leave and Hide (a bar hidden under the pointer gets no Leave) clear
                 if(sb->property("explorerHover").toBool() != on) {
                     sb->setProperty("explorerHover", on);
                     sb->style()->unpolish(sb);   // QSS re-evaluates dynamic-property selectors on polish
@@ -439,11 +448,12 @@ const ExplorerViewModeSpec* explorerViewModeSpec(const char* id) {
     return nullptr;
 }
 
-bool explorerApplyViewMode(Fm::FolderView* view, const char* id) {
-    const ExplorerViewModeSpec* s = view ? explorerViewModeSpec(id) : nullptr;
+bool explorerApplyViewMode(TabPage* page, const char* id) {
+    const ExplorerViewModeSpec* s = page ? explorerViewModeSpec(id) : nullptr;
     if(!s || !s->available) return false;
+    Fm::FolderView* view = page->folderView();
     view->setIconSize(s->libfmMode, QSize(s->libfmIconPx, s->libfmIconPx));
-    view->setViewMode(s->libfmMode);
+    page->setViewMode(s->libfmMode);   // NOT view->setViewMode(): FolderView's is non-virtual and skips View::applyRubberBandStyle()
     return true;
 }
 

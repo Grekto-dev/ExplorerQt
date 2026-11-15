@@ -37,7 +37,7 @@ SortColumn=name
 BigIconSize=48
 SmallIconSize=24
 SidePaneIconSize=24
-ThumbnailIconSize=128
+ThumbnailIconSize=96
 
 [Window]
 FixedHeight=600
