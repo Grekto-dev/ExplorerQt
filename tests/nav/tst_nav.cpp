@@ -914,7 +914,9 @@ private Q_SLOTS:
             bookmarks->remove(b);                                                         // rowsRemoved ... and the same text comes back
             bookmarks->insert(fp(fx.filePath(QStringLiteral("reuse"))), QStringLiteral("Reuse"), -1);
             QTest::qWait(30);
-            QTRY_VERIFY(findRow(tree, QStringLiteral("Reuse")).isValid());
+            // the rebuild is queued behind the bookmark save: wait for the node to point to a live item (it never does when the
+            // rebuild was skipped over the dead nodes)
+            QTRY_VERIFY_WITH_TIMEOUT(findRow(tree, QStringLiteral("Reuse")).isValid() && srcItem(findRow(tree, QStringLiteral("Reuse"))), 3000);
             const QStandardItem* after = srcItem(findRow(tree, QStringLiteral("Reuse")));
             QVERIFY2(after, "the node of the recreated bookmark points to no live item");
             if(after == before) ++reused;
@@ -928,6 +930,10 @@ private Q_SLOTS:
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(80, tree->visualRect(row).center().y()));
         QTRY_COMPARE_WITH_TIMEOUT(count, 1, 2000);
         QCOMPARE(last, fx.filePath(QStringLiteral("reuse")));
+        // leave the shared bookmarks as found (an extra row would give the pane a scroll bar for the next tests)
+        bookmarks->remove(bookmark());
+        QTRY_VERIFY_WITH_TIMEOUT(!findRow(tree, QStringLiteral("Reuse")).isValid(), 3000);
+        QVERIFY(!bookmark());
     }
 
     // ---- file drops: every refusal of the PlacesView rules, and what the jobs do with the accepted-but-impossible ones ----
