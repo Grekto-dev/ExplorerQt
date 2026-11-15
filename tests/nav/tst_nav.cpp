@@ -493,6 +493,33 @@ private Q_SLOTS:
         QCOMPARE(d1 - d0 + 1, 12);
         QVERIFY2(d0 - top >= 5 && d0 - top <= 6, qPrintable(QStringLiteral("divider top at bar+%1").arg(d0 - top)));   // measured y 623..634 on a bar starting at 618
     }
+    // A14-sem-selecao (Windows): the divider after "14 itens" is there even with nothing selected (x=65, 12 px, #f7f7f7);
+    // A03 (with a selection): a second one trails the selection text (ink ends x=217, divider x=229).
+    void statusDividersFollowEachTextEvenWithoutSelection() {
+        QTemporaryDir fx; makeFixture(fx);
+        for(int i = 0; i < 10; ++i) { QFile f(fx.filePath(QStringLiteral("extra%1.txt").arg(i))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(QByteArray(1024, 'x')); }
+        MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+        auto* fv = w.currentPage()->folderView();
+        QTRY_VERIFY(fv->childView()->model()->rowCount() == 14);
+        QTRY_COMPARE_WITH_TIMEOUT(w.findChild<QLabel*>(QStringLiteral("explorerStatusTotal"))->text(), QStringLiteral("14 itens"), 4000);
+        QTest::qWait(150);
+        auto* sb = w.findChild<QStatusBar*>(); QVERIFY(sb);
+        const int top = sb->mapTo(&w, QPoint(0, 0)).y();
+        const auto dividers = [&] {
+            const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32); QList<int> xs;
+            for(int x = 0; x < 400; ++x) { int n = 0; for(int y = top; y < top + 24; ++y) if(img.pixel(x, y) == qRgb(0xf7, 0xf7, 0xf7)) ++n; if(n == 12) xs << x; }
+            return xs; };
+        QCOMPARE(dividers().size(), 1);                              // no selection: one divider after the total
+        QCOMPARE(dividers().first(), 65);
+        fv->childView()->selectionModel()->select(fv->childView()->model()->index(1, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        auto* sel = w.findChild<QLabel*>(QStringLiteral("explorerStatusSelection"));
+        QTRY_VERIFY_WITH_TIMEOUT(sel->isVisible(), 4000); QTest::qWait(150);
+        const QList<int> two = dividers();
+        QCOMPARE(two.size(), 2);                                     // selection: divider after the total AND after the selection text
+        const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        int lastInk = -1; for(int x = two[0] + 1; x < two[1]; ++x) for(int y = top + 2; y < top + 22; ++y) if(QColor(img.pixel(x, y)).lightness() < 160) { lastInk = x; break; }
+        QVERIFY2(two[1] - lastInk >= 11 && two[1] - lastInk <= 12, qPrintable(QStringLiteral("trailing divider %1, last ink %2").arg(two[1]).arg(lastInk)));
+    }
     void modeButtonsReflectAndChangeTheViewMode() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));

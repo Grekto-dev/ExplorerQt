@@ -101,11 +101,14 @@ StatusBar::StatusBar(QWidget *parent):
     auto* left = new QWidget(this);
     auto* ll = new QHBoxLayout(left); ll->setContentsMargins(11, 0, 0, 0); ll->setSpacing(0);
     totalLabel_ = new QLabel(left); totalLabel_->setObjectName(QStringLiteral("explorerStatusTotal"));
-    separator_ = new QWidget(left); separator_->setFixedSize(1, 12); separator_->setVisible(false);
-    separator_->setAutoFillBackground(true);
+    // Windows draws a divider after EVERY text of the bar (A14-sem-selecao: one after "N itens"; A03: also one after the
+    // selection text), so the first one is always visible and the trailing one follows the selection label.
+    separator_ = new QWidget(left); separator_->setFixedSize(1, 12);
+    trailingSeparator_ = new QWidget(left); trailingSeparator_->setFixedSize(1, 12); trailingSeparator_->setVisible(false);
+    for(QWidget* d : {separator_, trailingSeparator_}) d->setAutoFillBackground(true);
     selectionLabel_ = new QLabel(left); selectionLabel_->setObjectName(QStringLiteral("explorerStatusSelection")); selectionLabel_->setVisible(false);
     for(QLabel* l : {totalLabel_, selectionLabel_}) l->setContentsMargins(0, 0, 0, 4);   // lifts the text 1 px above the centre line (A14 rows 624..632)
-    ll->addWidget(totalLabel_); ll->addSpacing(9); ll->addWidget(separator_); ll->addSpacing(9); ll->addWidget(selectionLabel_); ll->addStretch(1);
+    ll->addWidget(totalLabel_); ll->addSpacing(9); ll->addWidget(separator_); ll->addSpacing(9); ll->addWidget(selectionLabel_); ll->addSpacing(9); ll->addWidget(trailingSeparator_); ll->addStretch(1);
     addWidget(left, 1);
 
     auto* right = new QWidget(this);
@@ -116,6 +119,7 @@ StatusBar::StatusBar(QWidget *parent):
     detailsButton_->setAccessibleName(tr("Detalhes")); largeButton_->setAccessibleName(tr("Ícones grandes"));
     rl->addWidget(detailsButton_); rl->addWidget(largeButton_);
     addPermanentWidget(right);
+    setStatus(QString(), QString());                       // paints the divider colour before the first folder status arrives
     setSizeGripEnabled(false);
     setFixedHeight(kExplorerStatusBarHeight);
     setContentsMargins(0, 0, 0, 0);
@@ -137,10 +141,12 @@ void StatusBar::setStatus(const QString& total, const QString& selection) {
     totalLabel_->setText(total);
     selectionLabel_->setText(selection);
     const bool has = !selection.isEmpty();
-    separator_->setVisible(has); selectionLabel_->setVisible(has);
-    QPalette pal = separator_->palette();
-    pal.setColor(QPalette::Window, explorerNavTokens(ExplorerAnimation::darkMode()).statusSeparator);
-    separator_->setPalette(pal);
+    selectionLabel_->setVisible(has); trailingSeparator_->setVisible(has);
+    for(QWidget* d : {separator_, trailingSeparator_}) {      // re-read the token: the scheme can change between updates
+        QPalette pal = d->palette();
+        pal.setColor(QPalette::Window, explorerNavTokens(ExplorerAnimation::darkMode()).statusSeparator);
+        d->setPalette(pal);
+    }
 }
 
 void StatusBar::setFsInfo(const QString& text) {

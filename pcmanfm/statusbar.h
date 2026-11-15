@@ -66,6 +66,7 @@ private:
     Label* statusLabel_; // for a stable (elided) text
     QLabel* totalLabel_;
     QWidget* separator_;
+    QWidget* trailingSeparator_;
     QLabel* selectionLabel_;
     QToolButton* detailsButton_ = nullptr;
     QToolButton* largeButton_ = nullptr;
