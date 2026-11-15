@@ -34,15 +34,15 @@ struct Chrome {
     const char* text;            // primary (#1b1b1b)
     const char* textSecondary;   // #6d6d6d
     const char* textDisabled;    // UNMEASURED: derived
-    const char* menuBg;          // QMenu (partB B01: #fcfcfc)
-    const char* menuBorder;      // partB: 1px ~#f0f0f0
-    const char* menuHover;       // partB: #f2f2f3
+    const char* menuBg;          // QMenu (light partB B01: #fcfcfc; dark UNMEASURED: own value)
+    const char* menuBorder;      // light partB: 1px ~#f0f0f0; dark UNMEASURED (own value)
+    const char* menuHover;       // light partB: #f2f2f3; dark UNMEASURED (own value)
     const char* segHover;        // address segment hover (#f2f3f4)
     const char* windowBorder;    // 1px window border (#7f93a1 sample)
-    const char* menuSep;         // QMenu separator (partB: 1px #ededed)
-    const char* tipBg;           // tooltip fill (partB #f9f9f9)
-    const char* tipBorder;       // tooltip 1px border (partB ~#e9e9e9)
-    const char* iconAccent;      // command-bar glyph blue when enabled (A11 crop: #0078d4; dark: own legible blue)
+    const char* menuSep;         // QMenu separator (light partB: 1px #ededed; dark UNMEASURED)
+    const char* tipBg;           // tooltip fill (light partB #f9f9f9; dark UNMEASURED)
+    const char* tipBorder;       // tooltip 1px border (light partB ~#e9e9e9; dark UNMEASURED)
+    const char* iconAccent;      // command-bar glyph blue when enabled (light A11 crop: #0078d4; dark UNMEASURED: own legible blue #60cdff)
 };
 
 inline constexpr Chrome kLight{
