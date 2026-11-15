@@ -239,7 +239,8 @@ public:
         if(places_ == places) { rebuild(); return; }
         disconnectPlaces();
         places_ = places;
-        if(!places_) { model_->clear(); signature_.clear(); return; }
+        signature_.clear(); built_.clear();      // another view/model: nothing built from the old one can be reused
+        if(!places_) { model_->clear(); return; }
         QAbstractItemModel* pm = places_->model();
         const auto kick = [t = timer_] { t->start(); };
         conns_ << connect(pm, &QAbstractItemModel::rowsInserted, timer_, kick)
@@ -361,6 +362,16 @@ private:
         if(!pidx.isValid() || !pidx.parent().isValid()) return {};
         if(mime->hasFormat(QStringLiteral("application/x-bookmark-row"))) return places_->model()->canDropMimeData(mime, Qt::MoveAction, -1, -1, pidx) ? pidx : QModelIndex();
         if(!mime->hasUrls()) return {};
+        // PlacesView refuses an empty list; here also a URL no job could read (no scheme, or a scheme GVfs does not know)
+        const QList<QUrl> urls = mime->urls();
+        if(urls.isEmpty()) return {};
+        const char* const* known = g_vfs_get_supported_uri_schemes(g_vfs_get_default());
+        for(const QUrl& u : urls) {
+            bool ok = false;
+            const QByteArray scheme = u.scheme().toLatin1();
+            for(int i = 0; u.isValid() && !scheme.isEmpty() && known && known[i] && !ok; ++i) ok = scheme.compare(known[i], Qt::CaseInsensitive) == 0;
+            if(!ok) return {};
+        }
         Fm::PlacesModelItem* item = placesItem(pidx);
         if(!item || item->type() == Fm::PlacesModelItem::Mount) return {};
         if(item->type() == Fm::PlacesModelItem::Volume && !static_cast<Fm::PlacesModelVolumeItem*>(item)->isMounted()) return {};
@@ -547,9 +558,17 @@ private:
         // Nothing the tree shows changed (an icon refresh of the trash, a mount update ...): keep everything as it is,
         // scroll position, keyboard cursor and expansions included.
         QStringList sig;
-        for(const Plan& p : std::as_const(plan)) sig << QStringLiteral("%1|%2|%3|%4|%5").arg(quintptr(p.src)).arg(p.role, p.text).arg(p.pinned).arg(p.parent);
-        if(sig == signature_ && model_->rowCount() > 0) return;
+        for(const Plan& p : std::as_const(plan)) sig << QStringLiteral("%1|%2|%3|%4|%5").arg(p.src ? QString::fromUtf8(p.src->path() ? p.src->path().toString().get() : "") : QString()).arg(p.role, p.text).arg(p.pinned).arg(p.parent);
+        // The signature is made of VALUES (uri, role, text, pin, parent), never of item addresses: the PlacesModel recreates its
+        // items on every bookmark change and a freed address is reused. Skipping also needs every node to still point to the
+        // live item of the plan (a valid persistent index equal to the planned one).
+        QList<QPersistentModelIndex> now;
+        for(const Plan& p : std::as_const(plan)) now << QPersistentModelIndex(p.src->index());
+        bool nodesLive = model_->rowCount() > 0 && built_.size() == now.size();
+        for(int i = 0; nodesLive && i < now.size(); ++i) nodesLive = built_[i].isValid() && built_[i] == now[i];
+        if(sig == signature_ && nodesLive) return;
         signature_ = sig;
+        built_ = now;
         setProperty("explorerNavRebuilds", property("explorerNavRebuilds").toInt() + 1);
 
         // state to carry over the rebuild: expanded parents, scroll value and the keyboard cursor (by source item)
@@ -598,6 +617,7 @@ private:
     QSet<QString> expandedKeys_;
     QList<QMetaObject::Connection> conns_;
     QStringList signature_;
+    QList<QPersistentModelIndex> built_;       // source index each planned node was built from (liveness check of the skip path)
 };
 
 
