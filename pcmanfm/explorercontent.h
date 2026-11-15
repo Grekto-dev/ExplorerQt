@@ -7,6 +7,9 @@
 #include <QLocale>
 #include <QString>
 #include <QProxyStyle>
+#include <QSize>
+#include <QVector>
+#include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 
 class QAbstractItemView;
@@ -26,6 +29,9 @@ QString explorerTypeText(const QString& fileName, bool isDir);
 struct ExplorerContentTokens {
     QColor background, text, secondaryText;
     QColor selectedActive, selectedHover, selectedInactive, hover, focusRect;
+    // 1 px border of a selected row: A05 non-current rows #0078d4, the current row #000000 (A03/A05), inactive window #949494 (A06)
+    QColor selectedBorder, selectedBorderCurrent, selectedBorderInactive;
+    QColor editorBorder;    // in-line rename editor border (UNMEASURED: accent)
     QColor headerDivider, headerHover, headerArrow;
     QColor scrollTrack, scrollThumb, scrollThumbHover;
 };
@@ -37,6 +43,25 @@ ExplorerContentTokens explorerContentTokens(bool dark);
 QString explorerContentStyleSheet(bool dark);
 // The ONLY QScrollBar QSS in the app (file list and navigation pane share it).
 QString explorerScrollBarStyleSheet(bool dark);
+
+
+// A09: the eight Windows 11 "Visualizar" modes, measured in the VM (measurements.json view_modes_A09_item_positions_UIA:
+// pitch = distance between neighbouring item origins, icon = glyph edge). Each is mapped to the libfm-qt mode that
+// can express it; modes libfm-qt has no layout for are listed as unavailable (never faked by an unrelated mode).
+struct ExplorerViewModeSpec {
+    const char* id;                    // xl, l, m, s, list, details, tiles, content
+    int windowsIconPx;                 // measured/nominal icon edge in the Windows mode
+    QSize windowsPitch;                // measured item pitch (0 = single column / not applicable)
+    bool available;                    // libfm-qt has an equivalent layout
+    Fm::FolderView::ViewMode libfmMode;// meaningful only when available
+    int libfmIconPx;                   // icon edge we configure for that libfm mode
+    const char* note;
+};
+const QVector<ExplorerViewModeSpec>& explorerViewModeSpecs();
+const ExplorerViewModeSpec* explorerViewModeSpec(const char* id);
+// Configures the libfm icon size of the mode's spec and switches the view to it. Returns false for unavailable modes
+// (view untouched).
+bool explorerApplyViewMode(Fm::FolderView* view, const char* id);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);
@@ -62,7 +87,16 @@ public:
     int pixelMetric(PixelMetric metric, const QStyleOption* option = nullptr, const QWidget* widget = nullptr) const override;
     QSize sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
                            const QWidget* widget = nullptr) const override;
+    // Details view: icon box at +4 px and text origin at +24 px from the row start (B00: 343 -> 347/368).
+    QRect subElementRect(SubElement element, const QStyleOption* option, const QWidget* widget = nullptr) const override;
+private:
+    mutable bool drawingOwnHeaderArrow_ = false;
 };
+
+// Explorer's thin scroll thumb widens (2 -> 6 px) while the pointer is over the scroll bar (B15). QSS cannot see the
+// widget hover, so one application-wide filter mirrors Enter/Leave of every QScrollBar into the property
+// explorerHover (and re-polishes it); the QSS in explorerScrollBarStyleSheet() keys on that property.
+void explorerInstallScrollBarHover();
 
 } // namespace PCManFM
 #endif

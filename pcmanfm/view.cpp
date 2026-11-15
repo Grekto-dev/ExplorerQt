@@ -33,6 +33,7 @@
 #include <QDropEvent>
 #include <QLabel>
 #include <QHeaderView>
+#include <QCursor>
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QTreeView>
@@ -154,7 +155,11 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
                 const QPoint pos = event->type() == QEvent::MouseMove ? static_cast<QMouseEvent*>(event)->position().toPoint()
                                                                       : static_cast<QHoverEvent*>(event)->position().toPoint();
-                const int row = child->indexAt(pos).isValid() ? child->indexAt(pos).row() + 1 : 0;
+                // hover only while the pointer really is over the viewport: a stale/synthetic hover event must not light a row
+                // (a QHoverEvent/MouseMove whose position disagrees with the real cursor is stale: ignore it)
+                const QPoint cursor = child->viewport()->mapFromGlobal(QCursor::pos());
+                const bool real = child->viewport()->underMouse() && (cursor - pos).manhattanLength() <= 4;
+                const int row = (real && child->indexAt(pos).isValid()) ? child->indexAt(pos).row() + 1 : 0;
                 if(child->property("explorerHoverRow").toInt() != row) {
                     child->setProperty("explorerHoverRow", row);
                     child->viewport()->update();
