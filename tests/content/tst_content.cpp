@@ -487,6 +487,110 @@ private Q_SLOTS:
         QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#0078d4"));
     }
 
+    // ---- R2: A09 view modes ---------------------------------------------------------------------
+    void viewModeTableMatchesTheMeasuredWindowsModes() {
+        const auto& specs = explorerViewModeSpecs();
+        QStringList ids;
+        for(const auto& sp : specs) ids << QString::fromLatin1(sp.id);
+        QCOMPARE(ids, (QStringList{QStringLiteral("xl"), QStringLiteral("l"), QStringLiteral("m"), QStringLiteral("s"),
+                                   QStringLiteral("list"), QStringLiteral("details"), QStringLiteral("tiles"), QStringLiteral("content")}));
+        QCOMPARE(explorerViewModeSpec("xl")->windowsIconPx, 256);
+        QCOMPARE(explorerViewModeSpec("l")->windowsPitch, QSize(116, 132));   // UIA distinct x 395/511/627, y 320/452
+        QCOMPARE(explorerViewModeSpec("m")->windowsPitch, QSize(77, 84));
+        QCOMPARE(explorerViewModeSpec("tiles")->windowsPitch, QSize(254, 56));
+        QVERIFY(!explorerViewModeSpec("tiles")->available);     // no libfm-qt layout: recorded, not faked
+        QVERIFY(!explorerViewModeSpec("content")->available);
+        QVERIFY(!explorerViewModeSpec("nope"));
+    }
+    void applyingAViewModeSetsTheLibfmModeAndIconSize_data() {
+        QTest::addColumn<QString>("id");
+        QTest::addColumn<int>("mode");
+        QTest::addColumn<int>("icon");
+        QTest::newRow("xl") << QStringLiteral("xl") << int(Fm::FolderView::ThumbnailMode) << 256;
+        QTest::newRow("l") << QStringLiteral("l") << int(Fm::FolderView::ThumbnailMode) << 96;
+        QTest::newRow("m") << QStringLiteral("m") << int(Fm::FolderView::IconMode) << 48;
+        QTest::newRow("s") << QStringLiteral("s") << int(Fm::FolderView::CompactMode) << 16;
+        QTest::newRow("list") << QStringLiteral("list") << int(Fm::FolderView::CompactMode) << 16;
+        QTest::newRow("details") << QStringLiteral("details") << int(Fm::FolderView::DetailedListMode) << 16;
+    }
+    void applyingAViewModeSetsTheLibfmModeAndIconSize() {
+        QFETCH(QString, id);
+        QFETCH(int, mode);
+        QFETCH(int, icon);
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        QVERIFY(explorerApplyViewMode(w.view, id.toLatin1().constData()));
+        QCOMPARE(int(w.view->viewMode()), mode);
+        QCOMPARE(w.view->iconSize(Fm::FolderView::ViewMode(mode)), QSize(icon, icon));
+        QTest::qWait(60);
+        if(mode != Fm::FolderView::DetailedListMode) {
+            auto* list = qobject_cast<QListView*>(w.view->childView());
+            QVERIFY(list);
+            QCOMPARE(list->iconSize(), QSize(icon, icon));
+            // our measured item pitch next to the Windows one (informational record of the remaining difference)
+            const QRect r0 = list->visualRect(w.view->model()->index(0, 0));
+            const QRect r1 = list->visualRect(w.view->model()->index(1, 0));
+            qInfo().noquote() << "A09 measured-vs-ours" << id << "windows pitch" << explorerViewModeSpec(id.toLatin1().constData())->windowsPitch
+                              << "ours item" << r0.size() << "dx" << (r1.x() - r0.x()) << "dy" << (r1.y() - r0.y());
+        }
+        QVERIFY(!explorerApplyViewMode(w.view, "tiles"));
+        QCOMPARE(int(w.view->viewMode()), mode);    // an unavailable mode leaves the view alone
+    }
+
+    // ---- R2: long names in the icon modes + "current" item without highlight ------------------------------
+    // Windows A18-icones-medios-nomes-longos (48 px mode) shows a long name wrapped at ANY character and cut with "..." on its
+    // last line (4 lines measured); libfm-qt's delegate wraps the same way but its grid reserves 3 lines (not patched here).
+    void iconModeWrapsLongNamesAndElidesTheLastLine() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString longName = QStringLiteral("apresentação-institucional-da-empresa-para-clientes-2026-versão-final.pptx");
+        QVERIFY(writeFile(QDir(dir.path()).filePath(longName), 10));
+        QVERIFY(writeFile(QDir(dir.path()).filePath(QStringLiteral("notas.txt")), 10));
+        auto w = open(dir.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 2);
+        QVERIFY(explorerApplyViewMode(w.view, "m"));
+        auto* list = qobject_cast<QListView*>(w.view->childView());
+        QVERIFY(list);
+        QTest::qWait(300);
+        const QModelIndex idx = [&] { for(int r = 0; r < 2; ++r) if(w.view->model()->index(r, 0).data().toString() == longName) return w.view->model()->index(r, 0); return QModelIndex(); }();
+        QVERIFY(idx.isValid());
+        const QRect rect = list->visualRect(idx);
+        const QImage img = grabSettled(list->viewport()).toImage();
+        // ink bands below the icon
+        int lines = 0;
+        bool inBand = false;
+        const int top = rect.top() + 2 + list->iconSize().height() + 2;
+        for(int y = top; y < rect.bottom(); ++y) {
+            bool ink = false;
+            for(int x = rect.left() + 2; x < rect.right() - 2 && !ink; ++x) ink = img.pixelColor(x, y).lightness() < 140;
+            if(ink && !inBand) ++lines;
+            inBand = ink;
+        }
+        qInfo().noquote() << "A18 long name lines (ours, 48 px mode):" << lines << "(Windows measured: 4)";
+        QVERIFY2(lines >= 2 && lines <= 4, qPrintable(QString::number(lines)));
+        // the name is not shown whole: the delegate elided it (its full width would need one very long line)
+        QVERIFY(QFontMetrics(list->font()).horizontalAdvance(longName) > rect.width() * lines);
+    }
+    void currentItemInIconModeHasNoHighlightWithoutSelection() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        QVERIFY(explorerApplyViewMode(w.view, "m"));
+        auto* list = qobject_cast<QListView*>(w.view->childView());
+        QVERIFY(list);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        list->setFocus();
+        QTest::qWait(300);
+        list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
+        list->selectionModel()->clearSelection();
+        QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+        const QImage img = grabSettled(list->viewport()).toImage();
+        const QRect r = list->visualRect(w.view->model()->index(0, 0));
+        for(const QPoint& p : {QPoint(r.left() + 1, r.top() + 1), QPoint(r.center().x(), r.top() + 1), QPoint(r.left() + 1, r.center().y()),
+                               QPoint(r.right() - 1, r.bottom() - 1)})
+            QVERIFY2(img.pixelColor(p).lightness() > 250 || img.pixelColor(p) == QColor(Qt::white), qPrintable(hex(img.pixelColor(p))));
+    }
+
     void sizeColumnIsRightAligned() {
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);

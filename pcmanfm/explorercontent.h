@@ -7,6 +7,9 @@
 #include <QLocale>
 #include <QString>
 #include <QProxyStyle>
+#include <QSize>
+#include <QVector>
+#include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 
 class QAbstractItemView;
@@ -40,6 +43,25 @@ ExplorerContentTokens explorerContentTokens(bool dark);
 QString explorerContentStyleSheet(bool dark);
 // The ONLY QScrollBar QSS in the app (file list and navigation pane share it).
 QString explorerScrollBarStyleSheet(bool dark);
+
+
+// A09: the eight Windows 11 "Visualizar" modes, measured in the VM (measurements.json view_modes_A09_item_positions_UIA:
+// pitch = distance between neighbouring item origins, icon = glyph edge). Each is mapped to the libfm-qt mode that
+// can express it; modes libfm-qt has no layout for are listed as unavailable (never faked by an unrelated mode).
+struct ExplorerViewModeSpec {
+    const char* id;                    // xl, l, m, s, list, details, tiles, content
+    int windowsIconPx;                 // measured/nominal icon edge in the Windows mode
+    QSize windowsPitch;                // measured item pitch (0 = single column / not applicable)
+    bool available;                    // libfm-qt has an equivalent layout
+    Fm::FolderView::ViewMode libfmMode;// meaningful only when available
+    int libfmIconPx;                   // icon edge we configure for that libfm mode
+    const char* note;
+};
+const QVector<ExplorerViewModeSpec>& explorerViewModeSpecs();
+const ExplorerViewModeSpec* explorerViewModeSpec(const char* id);
+// Configures the libfm icon size of the mode's spec and switches the view to it. Returns false for unavailable modes
+// (view untouched).
+bool explorerApplyViewMode(Fm::FolderView* view, const char* id);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);

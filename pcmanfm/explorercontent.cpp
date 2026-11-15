@@ -413,4 +413,38 @@ void explorerInstallScrollBarHover() {
     }
 }
 
+
+// ---- A09 view modes ------------------------------------------------------------------------------
+// Pitches: UIA distinct item origins of /tmp A09 fixture (xl 303x277, l 116x132, m 77x84, s 309x31, list 33 rows, details
+// 28 rows, tiles 254x56, content 48 rows). Icon edges 256/96/48/16/16/16/48/32 are the Windows sizes of those modes.
+// libfm-qt equivalents: thumbnail (any 64..256), icon (32..96), compact (16..48 flowing top-to-bottom), detailed.
+// Tiles (icon + 2 text lines beside it) and Content (rows with a thumbnail and metadata) have no libfm-qt layout.
+const QVector<ExplorerViewModeSpec>& explorerViewModeSpecs() {
+    static const QVector<ExplorerViewModeSpec> specs = {
+        {"xl", 256, QSize(303, 277), true, Fm::FolderView::ThumbnailMode, 256, "thumbnail mode at its 256 px size"},
+        {"l", 96, QSize(116, 132), true, Fm::FolderView::ThumbnailMode, 96, "thumbnail mode at 96 px (our default)"},
+        {"m", 48, QSize(77, 84), true, Fm::FolderView::IconMode, 48, "icon mode at 48 px"},
+        {"s", 16, QSize(309, 31), true, Fm::FolderView::CompactMode, 16, "approximation: libfm compact flows top-to-bottom; Windows small icons flow left-to-right"},
+        {"list", 16, QSize(0, 33), true, Fm::FolderView::CompactMode, 16, "compact mode (columns flowing top-to-bottom, like Windows List)"},
+        {"details", 16, QSize(0, 28), true, Fm::FolderView::DetailedListMode, 16, "detailed list"},
+        {"tiles", 48, QSize(254, 56), false, Fm::FolderView::IconMode, 48, "NOT AVAILABLE: libfm-qt has no icon-with-two-text-lines tile layout"},
+        {"content", 32, QSize(0, 48), false, Fm::FolderView::DetailedListMode, 32, "NOT AVAILABLE: libfm-qt has no content rows (thumbnail + metadata lines)"},
+    };
+    return specs;
+}
+
+const ExplorerViewModeSpec* explorerViewModeSpec(const char* id) {
+    for(const auto& s : explorerViewModeSpecs())
+        if(qstrcmp(s.id, id) == 0) return &s;
+    return nullptr;
+}
+
+bool explorerApplyViewMode(Fm::FolderView* view, const char* id) {
+    const ExplorerViewModeSpec* s = view ? explorerViewModeSpec(id) : nullptr;
+    if(!s || !s->available) return false;
+    view->setIconSize(s->libfmMode, QSize(s->libfmIconPx, s->libfmIconPx));
+    view->setViewMode(s->libfmMode);
+    return true;
+}
+
 } // namespace PCManFM
