@@ -737,6 +737,21 @@ private Q_SLOTS:
             QTest::qWait(300);
             QVERIFY(w.window->grab().save(QDir(out).filePath(dark ? QStringLiteral("content-dark.png") : QStringLiteral("content-light.png"))));
         }
+        // A09: one grab per mapped view mode (light + dark) with the first item selected
+        for(const bool dark : {false, true}) {
+            auto w = open(QStringLiteral("/tmp/mk-ref"), dark);
+            QTRY_VERIFY(w.view->model()->rowCount() > 5);
+            for(const char* id : {"xl", "l", "m", "s", "list", "details"}) {
+                QVERIFY(explorerApplyViewMode(w.view, id));
+                QTest::qWait(300);
+                w.window->activateWindow();
+                w.view->childView()->setFocus();
+                w.view->childView()->selectionModel()->select(w.view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect);
+                w.view->childView()->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
+                QTest::qWait(300);
+                QVERIFY(w.window->grab().save(QDir(out).filePath(QStringLiteral("mode-%1-%2.png").arg(QLatin1String(id), dark ? QStringLiteral("dark") : QStringLiteral("light")))));
+            }
+        }
     }
 
     void darkThemeStaysLegible() {
