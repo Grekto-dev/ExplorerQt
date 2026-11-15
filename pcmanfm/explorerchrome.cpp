@@ -36,6 +36,8 @@
 #include <QScreen>
 #include <QCursor>
 #include <QTimer>
+#include <QKeyEvent>
+#include <QKeySequence>
 #include <QScrollArea>
 #include <climits>
 #include <QPointer>
@@ -146,7 +148,7 @@ public:
         auto* row = new QHBoxLayout(this); row->setContentsMargins(8,0,0,0); row->setSpacing(0);
         tabs->setProperty("explorerTabs",true); tabs->setObjectName(QStringLiteral("explorerTabs"));
         tabs->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Preferred);
-        tabs->setAutoHide(false); tabs->setTabsClosable(true); tabs->setIconSize(QSize(0,0));   // icon is painted by TabBar::paintEvent (left-aligned, A13)
+        tabs->setAutoHide(false); tabs->setTabsClosable(true); tabs->setIconSize(QSize(0,0));   // icon+title are painted by TabBar (paintEvent and the floating drag tab; left-aligned, A13)
         tabs->setExpanding(false); tabs->setDrawBase(false);
         row->addWidget(tabs,0,Qt::AlignBottom);
         auto* addHost = new QWidget(this); addHost->setFixedSize(40,ExplorerTokens::kStripHeight);   // "+" centred at y=20 like the reference
@@ -267,38 +269,118 @@ bool explorerInstallFonts() {
     return true;
 }
 
+namespace {
+// Keyboard model of the file-menu action bar. The four libfm actions leave the list (they are drawn as buttons), so what the
+// list used to give for free is kept here:
+//  - Down/Up land on the bar (QMenu treats it as one entry) and put the focus on its first/last enabled button;
+//  - Left/Right/Home/End move between the enabled buttons; Enter/Return/Space activate the focused one (once);
+//  - the libfm mnemonics of the removed entries ("&Move to Trash"/"&Delete" -> T/D, no modifier, as QMenu does) still work;
+//    when another entry shares the letter ("Open in New Win&dow" next to "&Delete") the key cycles through all the
+//    candidates, bar button included, like QMenu does for ordinary entries, instead of shadowing either of them.
+class MenuBarKeys : public QObject {
+public:
+    struct Item { QAction* action; QToolButton* button; };
+    MenuBarKeys(QMenu* menu, QWidgetAction* barAction, QList<Item> items) : QObject(menu), menu_(menu), barAction_(barAction), items_(std::move(items)) {
+        menu->installEventFilter(this);
+        for(const auto& it : items_) it.button->installEventFilter(this);
+        QObject::connect(menu, &QMenu::aboutToHide, this, [this] { cycle_ = -1; });
+    }
+    bool eventFilter(QObject* o, QEvent* e) override {
+        if(e->type() != QEvent::KeyPress) return false;
+        auto* ke = static_cast<QKeyEvent*>(e);
+        const int k = ke->key();
+        if(auto* b = qobject_cast<QToolButton*>(o)) {   // focus is inside the bar
+            if(k == Qt::Key_Left || k == Qt::Key_Right) { step(b, ((k == Qt::Key_Right) == (b->layoutDirection() == Qt::LeftToRight)) ? 1 : -1); return true; }
+            if(k == Qt::Key_Home || k == Qt::Key_End) { focusEnabled(k == Qt::Key_Home); return true; }
+            if(k == Qt::Key_Return || k == Qt::Key_Enter) { if(b->isEnabled()) b->click(); return true; }
+            // Space: QAbstractButton clicks on its own; Up/Down/Escape travel on to the QMenu.
+        }
+        if(k == Qt::Key_Down || k == Qt::Key_Up) {
+            if(o == menu_) QTimer::singleShot(0, this, [this, up = (k == Qt::Key_Up)] { arrive(up); });   // after the menu moved its active entry
+            return false;
+        }
+        if(!(ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) return mnemonic(k);
+        return false;
+    }
+private:
+    struct Cand { QAction* list; int bar; };
+    QList<QToolButton*> enabledButtons() const { QList<QToolButton*> l; for(const auto& it : items_) if(it.button->isEnabled()) l << it.button; return l; }
+    void focusEnabled(bool first) { const auto l = enabledButtons(); if(!l.isEmpty()) (first ? l.first() : l.last())->setFocus(Qt::TabFocusReason); }
+    void step(QToolButton* from, int dir) {
+        const auto l = enabledButtons(); if(l.isEmpty()) return;
+        const int i = l.indexOf(from);
+        l.at(i < 0 ? 0 : (i + dir + l.size()) % l.size())->setFocus(Qt::TabFocusReason);
+    }
+    void arrive(bool up) {
+        if(!menu_->isVisible()) return;
+        if(menu_->activeAction() == barAction_) { focusEnabled(!up); return; }
+        QWidget* f = QApplication::focusWidget();   // moved on to a list entry: give the keyboard back to the menu
+        if(f && f != menu_ && barAction_->defaultWidget() && barAction_->defaultWidget()->isAncestorOf(f)) menu_->setFocus(Qt::OtherFocusReason);
+    }
+    static int mnemonicKey(const QString& text) { const QKeySequence m = QKeySequence::mnemonic(text); return m.isEmpty() ? 0 : int(m[0].key()); }
+    void activate(const Cand& c) {
+        if(c.list) { menu_->close(); c.list->trigger(); return; }
+        items_[c.bar].button->click();
+    }
+    bool mnemonic(int key) {
+        if(key < Qt::Key_A || key > Qt::Key_Z) return false;
+        QList<Cand> barCands, listCands; bool barFirst = true, seenBar = false;
+        for(int i = 0; i < items_.size(); ++i) if(items_[i].button->isEnabled() && mnemonicKey(items_[i].action->text()) == key) barCands << Cand{nullptr, i};
+        if(barCands.isEmpty()) return false;   // not ours: QMenu handles the letter as usual
+        for(QAction* a : menu_->actions()) {
+            if(a == barAction_) { seenBar = true; continue; }
+            if(a->isSeparator() || !a->isVisible() || !a->isEnabled() || qobject_cast<QWidgetAction*>(a) || mnemonicKey(a->text()) != key) continue;
+            if(!seenBar) barFirst = false;
+            listCands << Cand{a, -1};
+        }
+        QList<Cand> cands = barFirst ? barCands + listCands : listCands + barCands;
+        if(cands.size() == 1) { activate(cands.first()); return true; }
+        cycle_ = (cycle_ + 1) % cands.size();
+        const Cand c = cands.at(cycle_);
+        if(c.list) { menu_->setActiveAction(c.list); menu_->setFocus(Qt::OtherFocusReason); }
+        else { menu_->setActiveAction(barAction_); items_[c.bar].button->setFocus(Qt::TabFocusReason); }
+        return true;
+    }
+    QMenu* menu_; QWidgetAction* barAction_; QList<Item> items_; int cycle_ = -1;
+};
+}  // namespace
+
 void explorerStyleFileMenu(Fm::FileMenu* menu) { explorerStyleFileMenu(menu, QPoint(INT_MIN, INT_MIN)); }
 
 void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
-    if(!menu || menu->findChild<QWidget*>(QStringLiteral("explorerMenuActionBar"))) return;
+    // Idempotent: the bar widget is parentless until the menu first shows (QWidgetAction owns it), so findChild cannot guard.
+    if(!menu || menu->property("explorerFileMenuStyled").toBool()) return;
+    menu->setProperty("explorerFileMenuStyled", true);
     ExplorerAnimation::styleMenu(menu);
     menu->setMinimumWidth(ExplorerTokens::kMenuWidth);
     const auto& c = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
     auto* bar = new QWidget(menu); bar->setObjectName(QStringLiteral("explorerMenuActionBar"));
     auto* row = new QHBoxLayout(bar); row->setContentsMargins(0,0,0,0); row->setSpacing(0);
     bar->setStyleSheet(QStringLiteral("QToolButton { border:0; border-radius:4px; background:transparent; padding:6px 4px 4px 4px; color:%1; }"
-                                      "QToolButton:hover { background:%2; } QToolButton:pressed { background:%2; } QToolButton:disabled { color:%3; }")
+                                      "QToolButton:hover, QToolButton:focus { background:%2; } QToolButton:pressed { background:%2; } QToolButton:disabled { color:%3; }")
                            .arg(QLatin1String(c.text), QLatin1String(c.menuHover), QLatin1String(c.textDisabled)));
     struct Entry { QAction* action; const char* id; const char* glyph; QString label; };
     const Entry entries[] = {{menu->cutAction(), "menuCut", "cut", QObject::tr("Recortar")}, {menu->copyAction(), "menuCopy", "copy", QObject::tr("Copiar")},
                              {menu->renameAction(), "menuRename", "rename", QObject::tr("Renomear")}, {menu->deleteAction(), "menuDelete", "delete", QObject::tr("Excluir")}};
-    int count = 0;
+    QList<MenuBarKeys::Item> items;
     for(const auto& e : entries) {
         if(!e.action) continue;   // e.g. the trash has no cut/rename
         auto* b = new QToolButton(bar); b->setObjectName(QString::fromLatin1(e.id)); b->setText(e.label); b->setAccessibleName(e.label);
         const bool accent = e.glyph[0] == 'c' || e.glyph[0] == 'r';
         b->setIcon(accent ? accentIcon(e.glyph) : icon(e.glyph)); b->setIconSize(QSize(20,20)); b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+        b->setFocusPolicy(Qt::TabFocus);   // reachable from the keyboard (MenuBarKeys drives it); a mouse click does not leave a focus plate behind
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); b->setFixedHeight(52); b->setToolTip(e.action->text().remove(QLatin1Char('&')));
         QAction* act = e.action;   // THE libfm action: the button only forwards to it (no duplicate behaviour)
         const auto sync = [b, act] { b->setEnabled(act->isEnabled()); };
         sync(); QObject::connect(act, &QAction::changed, b, sync);
         QObject::connect(b, &QToolButton::clicked, act, [act, menu] { menu->close(); act->trigger(); });
-        row->addWidget(b); ++count;
+        row->addWidget(b); items << MenuBarKeys::Item{act, b};
         // Leave the list by removeAction, NOT setVisible(false): a hidden QAction is also disabled by Qt (trigger() would do nothing).
         menu->removeAction(act);
     }
-    if(!count) { delete bar; return; }
+    if(items.isEmpty()) { delete bar; return; }
     auto* barAction = new QWidgetAction(menu); barAction->setDefaultWidget(bar);
+    new MenuBarKeys(menu, barAction, items);
     auto* sep = new QAction(menu); sep->setSeparator(true);
     // The popup direction is only known when the menu opens: below the pointer if it fits, otherwise above it.
     const QPoint override = popupPos;

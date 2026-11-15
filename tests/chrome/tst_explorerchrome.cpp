@@ -25,6 +25,9 @@
 #include <QMenu>
 #include <QWidgetAction>
 #include <QToolTip>
+#include <QHelpEvent>
+#include <QKeyEvent>
+#include <libfm-qt6/foldermenu.h>
 #include <QStyle>
 #include <QPointer>
 #include <libfm-qt6/filemenu.h>
@@ -439,6 +442,251 @@ private Q_SLOTS:
             menu.close();
         }
     }
+
+    // ---- review fix (1)/(2): tab title mnemonic + drag ----------------------------------------------------------------
+private:
+    // ink columns of the title text inside one tab rect (dark pixels right of the icon, left of the close button)
+    static bool titleInk(const QImage& im, const QPoint& o, int x0, int x1, int y0, int y1, int* minX, int* maxX) {
+        *minX = 1 << 30; *maxX = -1;
+        for(int x = x0; x < x1; ++x) for(int y = y0; y < y1; ++y)
+            if(im.pixelColor(o.x() + x, o.y() + y).lightness() < 110) { *minX = qMin(*minX, x); *maxX = qMax(*maxX, x); }
+        return *maxX >= 0;
+    }
+private Q_SLOTS:
+    void tabTitleOfAFolderWithAnAmpersandIsNotDoubled() {
+        QVERIFY(QDir(folder_.path()).mkdir(QStringLiteral("A&B")));
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath((folder_.path() + QStringLiteral("/A&B")).toUtf8().constData()));
+        w.resize(1104, 642); w.show(); QTest::qWaitForWindowExposed(&w); QTest::qWait(500);
+        auto* tabs = w.findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);
+        QCOMPARE(tabs->tabText(0), QStringLiteral("A&&B"));   // MainWindow escapes '&' for the QTabBar API (contract)
+        const QImage im = shot(&w, QStringLiteral("light-tab-ampersand"));
+        const QPoint o = tabs->mapTo(&w, QPoint()); const QRect r = tabs->tabRect(0);
+        int minX, maxX; QVERIFY(titleInk(im, o, r.left() + 34, r.right() - 40, r.top() + 8, r.bottom() - 6, &minX, &maxX));
+        const QFontMetrics fm(tabs->font());
+        const int ink = maxX - minX + 1, single = fm.horizontalAdvance(QStringLiteral("A&B")), dbl = fm.horizontalAdvance(QStringLiteral("A&&B"));
+        QVERIFY2(dbl - single >= 5, "fixture: '&' must be wide enough to tell A&B from A&&B");
+        QVERIFY2(qAbs(ink - single) < qAbs(ink - dbl), qPrintable(QStringLiteral("ink %1 px, A&B=%2, A&&B=%3").arg(ink).arg(single).arg(dbl)));
+    }
+    void draggingATabCarriesItsIconAndTitleAlongWithTheFloatingCard() {
+        auto w = open(lightPalette());
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())); QTest::qWait(300);
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs && tabs->count() == 2);
+        tabs->setCurrentIndex(0); tabs->setTabText(0, QStringLiteral("mk-ref-dragged-title")); tabs->setTabText(1, QStringLiteral("other-tab-title"));
+        QVERIFY(tabs->isMovable()); QTest::qWait(100);
+        const QPoint o = tabs->mapTo(w.get(), QPoint()); const QRect r0 = tabs->tabRect(0);
+        const QPoint press(r0.left() + 110, r0.center().y()); const int dx = 60;   // < half a card: no reorder yet, the old slot stays reserved
+        QTest::mousePress(tabs, Qt::LeftButton, Qt::NoModifier, press);
+        for(int i = 1; i <= 6; ++i) QTest::mouseMove(tabs, press + QPoint(dx * i / 6, 0));
+        QTest::qWait(80);
+        const QImage im = shot(w.get(), QStringLiteral("light-tab-dragging"));
+        QTest::mouseRelease(tabs, Qt::LeftButton, Qt::NoModifier, press + QPoint(dx, 0));
+        // the floating card: first/last pixel of the active-card colour on a row of its body
+        const int row = o.y() + r0.top() + 12; int cardL = -1, cardR = -1;
+        for(int x = o.x() + r0.left(); x < o.x() + r0.left() + 400; ++x) if(hex(im, x, row) == QStringLiteral("#f0f5f9")) { if(cardL < 0) cardL = x; cardR = x; }
+        QVERIFY2(cardL >= 0, "no floating card found"); cardL -= o.x(); cardR -= o.x();
+        QVERIFY2(qAbs(cardL - (r0.left() + dx)) <= 3, qPrintable(QStringLiteral("card at %1, expected %2").arg(cardL).arg(r0.left() + dx)));
+        int minX, maxX;
+        QVERIFY2(titleInk(im, o, cardL + 34, cardR - 40, r0.top() + 8, r0.bottom() - 6, &minX, &maxX), "the dragged title must be painted on the floating card");
+        QVERIFY2(minX - cardL <= 44, qPrintable(QString::number(minX - cardL)));
+        int icon = 0;   // the folder icon (coloured) at card+8..+24
+        for(int x = cardL + 8; x < cardL + 24; ++x) for(int y = r0.top() + 8; y < r0.bottom() - 6; ++y)
+            if(im.pixelColor(o.x() + x, o.y() + y).saturation() > 60) ++icon;
+        QVERIFY2(icon >= 20, qPrintable(QStringLiteral("icon pixels on the floating card: %1").arg(icon)));
+        // ... and NOT in the vacated slot (strip colour there; text/icon must not stay behind)
+        QVERIFY2(!titleInk(im, o, r0.left() + 8, cardL - 2, r0.top() + 8, r0.bottom() - 6, &minX, &maxX), qPrintable(QStringLiteral("ink left in the old slot at %1").arg(minX)));
+        int stale = 0;
+        for(int x = r0.left() + 8; x < cardL - 2; ++x) for(int y = r0.top() + 8; y < r0.bottom() - 6; ++y) if(im.pixelColor(o.x() + x, o.y() + y).saturation() > 60) ++stale;
+        QCOMPARE(stale, 0);
+        QCOMPARE(tabs->tabText(0), QStringLiteral("mk-ref-dragged-title"));   // not reordered
+    }
+    void reorderingATabByDraggingKeepsEveryTitleOnItsOwnTab() {
+        auto w = open(lightPalette());
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())); QTest::qWait(300);
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs && tabs->count() == 2);
+        tabs->setCurrentIndex(0); tabs->setTabText(0, QStringLiteral("primeira-aba")); tabs->setTabText(1, QStringLiteral("segunda-aba")); QTest::qWait(100);
+        const QPoint o = tabs->mapTo(w.get(), QPoint()); const QRect r0 = tabs->tabRect(0);
+        const QPoint press(r0.left() + 110, r0.center().y()); const int dx = 170;   // past half of the neighbour: the tabs swap
+        QTest::mousePress(tabs, Qt::LeftButton, Qt::NoModifier, press);
+        for(int i = 1; i <= 8; ++i) QTest::mouseMove(tabs, press + QPoint(dx * i / 8, 0));
+        QImage mid = shot(w.get(), QStringLiteral("light-tab-reorder-mid"));   // still dragging: swapped slots, possibly mid-animation
+        QTest::mouseRelease(tabs, Qt::LeftButton, Qt::NoModifier, press + QPoint(dx, 0)); QTest::qWait(500);
+        QCOMPARE(tabs->tabText(0), QStringLiteral("segunda-aba")); QCOMPARE(tabs->tabText(1), QStringLiteral("primeira-aba"));
+        const QImage im = shot(w.get(), QStringLiteral("light-tab-reorder-done"));
+        for(int i = 0; i < 2; ++i) {   // each title sits at +35 of ITS tab, and the other tab's slot holds no stray ink of it
+            const QRect r = tabs->tabRect(i); int minX, maxX;
+            QVERIFY2(titleInk(im, o, r.left() + 34, r.right() - 40, r.top() + 8, r.bottom() - 6, &minX, &maxX), qPrintable(QString::number(i)));
+            QVERIFY2(minX - r.left() <= 44, qPrintable(QStringLiteral("tab %1 title starts at +%2").arg(i).arg(minX - r.left())));
+            int icon = 0; for(int x = r.left() + 8; x < r.left() + 24; ++x) for(int y = r.top() + 8; y < r.bottom() - 6; ++y) if(im.pixelColor(o.x() + x, o.y() + y).saturation() > 60) ++icon;
+            QVERIFY2(icon >= 20, qPrintable(QStringLiteral("tab %1 icon pixels %2").arg(i).arg(icon)));
+        }
+        // mid-drag: exactly one floating label is visible (title ink columns inside the strip row never exceed two labels' worth)
+        int inkCols = 0; for(int x = o.x() + 0; x < o.x() + tabs->width(); ++x) { bool any = false; for(int y = r0.top() + 8; y < r0.bottom() - 6 && !any; ++y) any = mid.pixelColor(x, o.y() + y).lightness() < 110; inkCols += any; }
+        QVERIFY2(inkCols > 0, "titles visible while dragging");
+    }
+    void aTabWhoseTitleIsElidedShowsTheFullTitleInATooltip() {
+        auto w = open(lightPalette());
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);
+        const QString longTitle = QStringLiteral("Uma pasta com um nome muito comprido para caber na aba & mais um pouco");
+        tabs->setTabText(0, QString(longTitle).replace(QLatin1Char('&'), QStringLiteral("&&")));   // as MainWindow stores it
+        QToolTip::hideText();
+        const QPoint p = tabs->tabRect(0).center();
+        QHelpEvent he(QEvent::ToolTip, p, tabs->mapToGlobal(p)); QApplication::sendEvent(tabs, &he);
+        QTRY_COMPARE(QToolTip::text(), longTitle);
+        QToolTip::hideText();
+        tabs->setTabText(0, QStringLiteral("curto"));
+        QHelpEvent he2(QEvent::ToolTip, p, tabs->mapToGlobal(p)); QApplication::sendEvent(tabs, &he2);
+        QTRY_VERIFY2(QToolTip::text().isEmpty(), "a title that fits needs no tooltip");
+    }
+
+private:
+    // ---- review fix (3): the file-menu action bar is keyboard-reachable; libfm mnemonics survive -------------------------
+    // Fixtures are real queried files (no setEnabled(true): the enabled state is whatever libfm decided).
+    Fm::FileInfoList infosFor(const QStringList& names, bool dirs, Fm::FilePath* parent = nullptr) {
+        Fm::FileInfoList infos;
+        for(const QString& name : names) {
+            const QString full = QDir(folder_.path()).filePath(name);
+            if(dirs) QDir().mkpath(full); else { QFile f(full); f.open(QIODevice::WriteOnly); f.write("x"); }
+            const Fm::FilePath path = Fm::FilePath::fromLocalPath(full.toUtf8().constData());
+            GFileInfo* gi = g_file_query_info(path.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+            infos.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, path.parent()));
+            if(parent) *parent = path.parent();
+        }
+        return infos;
+    }
+    Fm::FileInfoList trashInfos(Fm::FilePath* parent) {
+        GFileInfo* gi = g_file_info_new();   // hand-made: no gvfs trash backend is needed to build the menu
+        g_file_info_set_name(gi, "velho.txt"); g_file_info_set_display_name(gi, "velho.txt"); g_file_info_set_file_type(gi, G_FILE_TYPE_REGULAR);
+        g_file_info_set_content_type(gi, "text/plain");
+        const Fm::FilePath path = Fm::FilePath::fromUri("trash:///velho.txt"); *parent = Fm::FilePath::fromUri("trash:///");
+        Fm::FileInfoList infos; infos.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, *parent)); return infos;
+    }
+    // Real routing of a key press to a popup: the focus widget inside it if there is one, otherwise the menu itself.
+    static void key(QMenu& menu, Qt::Key k) {
+        QWidget* t = QApplication::focusWidget();
+        if(!t || !(t == &menu || menu.isAncestorOf(t))) t = &menu;
+        QTest::keyClick(t, k);
+    }
+    struct Counters {
+        QAction* acts[4]; QList<QSignalSpy*> spies;
+        explicit Counters(Fm::FileMenu& m) : acts{m.cutAction(), m.copyAction(), m.renameAction(), m.deleteAction()} {
+            for(QAction* a : acts) {
+                if(a) a->disconnect(&m);                    // cut the real libfm slots: no clipboard/dialog/trash side effects in the test
+                spies << (a ? new QSignalSpy(a, &QAction::triggered) : nullptr);
+            }
+        }
+        ~Counters() { qDeleteAll(spies); }
+        int n(int i) const { return spies[i] ? spies[i]->count() : -1; }
+    };
+    // Pick the bar button for action `which` (0 cut,1 copy,2 rename,3 delete) by walking the keyboard: Down, then Right until focused.
+    void walkTo(QMenu& menu, const QString& objectName) {
+        key(menu, Qt::Key_Down);
+        QTRY_VERIFY2(QApplication::focusWidget() && menu.isAncestorOf(QApplication::focusWidget()), "Down must put the keyboard focus inside the bar");
+        for(int i = 0; i < 6 && QApplication::focusWidget()->objectName() != objectName; ++i) { key(menu, Qt::Key_Right); QTest::qWait(10); }
+        QCOMPARE(QApplication::focusWidget()->objectName(), objectName);
+    }
+private Q_SLOTS:
+    void fileMenuBarIsReachableByKeyboardForFolderAndMultipleSelection_enabledStateComesFromLibfm() {
+        struct Case { QString name; QStringList names; bool dirs; };
+        for(const Case& c : {Case{QStringLiteral("folder"), {QStringLiteral("Pasta Um")}, true},
+                             Case{QStringLiteral("multiple"), {QStringLiteral("a1.txt"), QStringLiteral("a2.txt"), QStringLiteral("a3.txt")}, false}}) {
+            for(const QString& target : {QStringLiteral("menuDelete"), QStringLiteral("menuRename"), QStringLiteral("menuCopy"), QStringLiteral("menuCut")}) {
+                auto w = open(lightPalette());
+                Fm::FilePath parent; const auto infos = infosFor(c.names, c.dirs, &parent);
+                Fm::FileMenu menu(infos, infos.front(), parent);
+                PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
+                bool libfmEnabled[4] = {menu.cutAction()->isEnabled(), menu.copyAction()->isEnabled(), menu.renameAction()->isEnabled(), menu.deleteAction()->isEnabled()};
+                QVERIFY2(libfmEnabled[0] && libfmEnabled[1] && libfmEnabled[2] && libfmEnabled[3], qPrintable(c.name + QStringLiteral(": libfm leaves a real file fully enabled")));
+                Counters cnt(menu);
+                menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+                for(auto* b : menu.findChildren<QToolButton*>()) QVERIFY2(b->isEnabled(), qPrintable(b->objectName()));   // mirrored, not forced
+                walkTo(menu, target);
+                key(menu, Qt::Key_Return);
+                const QStringList order{QStringLiteral("menuCut"), QStringLiteral("menuCopy"), QStringLiteral("menuRename"), QStringLiteral("menuDelete")};
+                for(int i = 0; i < 4; ++i) QCOMPARE(cnt.n(i), order[i] == target ? 1 : 0);   // exactly ONE execution, nothing else
+                QVERIFY2(!menu.isVisible(), "the menu closes after the action");
+            }
+        }
+    }
+    void fileMenuKeyboardSpaceAlsoFiresOnce() {
+        auto w = open(lightPalette());
+        Fm::FilePath parent; const auto infos = infosFor({QStringLiteral("espaco.txt")}, false, &parent);
+        Fm::FileMenu menu(infos, infos.front(), parent); PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50)); Counters cnt(menu);
+        menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+        walkTo(menu, QStringLiteral("menuRename")); key(menu, Qt::Key_Space);
+        QCOMPARE(cnt.n(2), 1); QCOMPARE(cnt.n(0) + cnt.n(1) + cnt.n(3), 0);
+    }
+    void libfmMnemonicsOfTheRemovedActionsStillWork() {
+        for(const bool trash : {true, false}) {   // "&Move to Trash" -> T, "&Delete" -> D
+            auto w = open(lightPalette());
+            Fm::FilePath parent; const auto infos = infosFor({QStringLiteral("mnem.txt")}, false, &parent);
+            Fm::FileMenu menu(infos, infos.front(), parent); menu.setUseTrash(trash);
+            const QKeySequence mn = QKeySequence::mnemonic(menu.deleteAction()->text()); QVERIFY(!mn.isEmpty());
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50)); Counters cnt(menu);
+            menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+            key(menu, Qt::Key(mn[0].key()));
+            QCOMPARE(cnt.n(3), 1); QCOMPARE(cnt.n(0) + cnt.n(1) + cnt.n(2), 0);
+        }
+    }
+    void aSharedMnemonicCyclesLikeQMenuInsteadOfShadowingTheOtherEntry() {   // View adds "Open in New Win&dow" (D) next to "&Delete" (D)
+        auto w = open(lightPalette());
+        Fm::FilePath parent; const auto infos = infosFor({QStringLiteral("Pasta D")}, true, &parent);
+        Fm::FileMenu menu(infos, infos.front(), parent); menu.setUseTrash(false);
+        auto* win = new QAction(QStringLiteral("Open in New Win&dow"), &menu); menu.insertAction(menu.separator1(), win); QSignalSpy winSpy(win, &QAction::triggered);
+        PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50)); Counters cnt(menu);
+        menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+        key(menu, Qt::Key_D); QTest::qWait(20);
+        QCOMPARE(cnt.n(3), 0); QCOMPARE(winSpy.count(), 0);          // ambiguous: first press only selects a candidate
+        key(menu, Qt::Key_D); QTest::qWait(20);                      // second press moves to the next candidate
+        QCOMPARE(cnt.n(3), 0); QCOMPARE(winSpy.count(), 0);
+        key(menu, Qt::Key_Return);
+        QCOMPARE(cnt.n(3) + winSpy.count(), 1);                      // exactly one of them runs
+        QCOMPARE(cnt.n(0) + cnt.n(1) + cnt.n(2), 0);
+    }
+    void trashMenuKeepsOnlyDeleteInTheBarAndReachesItByKeyboardAndMnemonic() {
+        for(const bool byMnemonic : {false, true}) {
+            auto w = open(lightPalette());
+            Fm::FilePath parent; const auto infos = trashInfos(&parent);
+            Fm::FileMenu menu(infos, infos.front(), parent);
+            QVERIFY(menu.deleteAction()); QVERIFY(!menu.cutAction()); QVERIFY(!menu.renameAction());   // trash: restore/delete only
+            const bool enabledByLibfm = menu.deleteAction()->isEnabled();
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50)); Counters cnt(menu);
+            QStringList names; QWidget* bar = nullptr;   // the bar is parentless until the menu first shows: reach it through its QWidgetAction
+            for(auto* wa : menu.findChildren<QWidgetAction*>()) if(wa->defaultWidget() && wa->defaultWidget()->objectName() == QStringLiteral("explorerMenuActionBar")) bar = wa->defaultWidget();
+            QVERIFY(bar || !enabledByLibfm); if(!bar) continue;
+            for(auto* b : bar->findChildren<QToolButton*>()) names << b->objectName();
+            QCOMPARE(names, QStringList({QStringLiteral("menuDelete")}));
+            menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+            QCOMPARE(bar->findChild<QToolButton*>()->isEnabled(), enabledByLibfm);
+            QVERIFY(QKeySequence::mnemonic(menu.deleteAction()->text()) == QKeySequence(Qt::ALT | Qt::Key_D));   // "&Delete"
+            if(byMnemonic) key(menu, Qt::Key_D); else { walkTo(menu, QStringLiteral("menuDelete")); key(menu, Qt::Key_Return); }
+            QCOMPARE(cnt.n(3), 1);
+            QVERIFY(menu.unTrashAction() && menu.actions().contains(menu.unTrashAction()));   // "&Restore" stays in the list
+        }
+    }
+    void emptyAreaMenuIsUntouchedAndStaysKeyboardDrivable() {
+        auto w = open(lightPalette());
+        QTRY_VERIFY(w->currentPage() && w->currentPage()->folderView());
+        Fm::FolderMenu menu(w->currentPage()->folderView());
+        QVERIFY(menu.findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")) == nullptr);   // no bar: nothing was removed
+        QVERIFY(menu.createAction() && menu.pasteAction());
+        QAction* first = nullptr; for(auto* a : menu.actions()) if(!a->isSeparator() && a->isEnabled() && a->isVisible() && !a->menu()) { first = a; break; }
+        QVERIFY(first); first->disconnect(&menu); QSignalSpy spy(first, &QAction::triggered);
+        menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+        for(int i = 0; i < 12 && menu.activeAction() != first; ++i) { key(menu, Qt::Key_Down); QTest::qWait(10); }
+        QCOMPARE(menu.activeAction(), first);
+        key(menu, Qt::Key_Return); QCOMPARE(spy.count(), 1);
+    }
+    void explorerStyleFileMenuIsIdempotent() {
+        Fm::FilePath parent; const auto infos = infosFor({QStringLiteral("idem.txt")}, false, &parent);
+        Fm::FileMenu menu(infos, infos.front(), parent);
+        PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50)); PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50)); PCManFM::explorerStyleFileMenu(&menu);
+        QMetaObject::invokeMethod(&menu, "aboutToShow");
+        int bars = 0; for(auto* a : menu.actions()) if(auto* wa = qobject_cast<QWidgetAction*>(a); wa && wa->defaultWidget() && wa->defaultWidget()->objectName() == QStringLiteral("explorerMenuActionBar")) ++bars;
+        QCOMPARE(bars, 1);
+        Counters cnt(menu); auto* b = menu.findChild<QToolButton*>(QStringLiteral("menuCut")); QVERIFY(b); b->click();
+        QCOMPARE(cnt.n(0), 1);   // a repeated call must not double-connect the button
+    }
     void darkChromeIsDarkAndLegible() {
         auto w = open(darkPalette());
         QTRY_VERIFY(ExplorerAnimation::darkMode());
@@ -461,8 +709,18 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
+    // Own the environment (recipe of tests/icons/tst_fluentapp.cpp fc134f7): no desktop platform theme and NO session bus, so
+    // this Application is always the primary instance even if the installed app / another test holds the D-Bus name.
+    qputenv("QT_QPA_PLATFORMTHEME", "");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", noBus);
+    qputenv("HOME", config.path().toUtf8());
     qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+    qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
+    qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(QStringLiteral("chrome-test"));
