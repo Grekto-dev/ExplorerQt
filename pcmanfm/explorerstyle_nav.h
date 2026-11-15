@@ -5,6 +5,7 @@
 
 #include <QByteArray>
 #include <QColor>
+#include <QList>
 #include <QString>
 #include <QStringList>
 #include <QtGlobal>
@@ -61,6 +62,10 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter);
 QTreeView* explorerNavTree(Fm::SidePane* pane);
 // Re-applies the stylesheet/tokens after a light<->dark change.
 void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
+
+struct ExplorerMountEntry { QByteArray mountPoint, fsType, source; };
+// Parses the text of /proc/self/mountinfo (pure; used instead of statfs so that a stalled network mount never blocks the GUI).
+QList<ExplorerMountEntry> explorerParseMountInfo(const QByteArray& text);
 
 // True when a mounted filesystem is a network share (shown under "Rede" instead of "Este Computador").
 bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device);

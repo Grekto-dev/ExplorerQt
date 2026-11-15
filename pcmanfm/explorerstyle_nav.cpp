@@ -8,6 +8,8 @@
 #include <libfm-qt6/placesview.h>
 #include <libfm-qt6/placesmodel.h>
 #include <libfm-qt6/placesmodelitem.h>
+#include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/utilities.h>
 #include <gio/gio.h>
 #include <QApplication>
 #include <QContextMenuEvent>
@@ -24,7 +26,16 @@
 #include <QPointer>
 #include <QSplitter>
 #include <QStandardPaths>
-#include <QStorageInfo>
+#include <QDrag>
+#include <QDragEnterEvent>
+#include <QDragLeaveEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
+#include <QFile>
+#include <QHash>
+#include <QMimeData>
+#include <QScrollBar>
+#include <memory>
 #include <QStyledItemDelegate>
 #include <QToolTip>
 #include <QTimer>
@@ -55,6 +66,21 @@ const ExplorerNavTokens kDark{                  // UNMEASURED
     QColor(0x45, 0x45, 0x45), QColor(0x2e, 0x2e, 0x2e), QColor(0xf0, 0xf0, 0xf0), QColor(0xc0, 0xc0, 0xc0),
     QColor(0x2b, 0x2b, 0x2b), QColor(0x7d, 0x7d, 0x7d), QColor(0x1d, 0x4e, 0x7a), QColor(0x60, 0xcd, 0xff),
     QColor(0x38, 0x38, 0x38), QColor(0x2e, 0x2e, 0x2e)};
+
+// "Copiar aqui / Mover aqui / Criar link simbólico aqui / Cancelar" (libfm's DndActionMenu is not exported, so this is our own).
+Qt::DropAction askDropAction(Qt::DropActions possible, const QPoint& pos, QWidget* parent) {
+    QMenu menu(parent);
+    QAction* copy = possible.testFlag(Qt::CopyAction) ? menu.addAction(trNav("Copiar aqui")) : nullptr;
+    QAction* move = possible.testFlag(Qt::MoveAction) ? menu.addAction(trNav("Mover aqui")) : nullptr;
+    QAction* link = possible.testFlag(Qt::LinkAction) ? menu.addAction(trNav("Criar link simbólico aqui")) : nullptr;
+    menu.addSeparator();
+    menu.addAction(trNav("Cancelar"));
+    const QAction* chosen = menu.exec(pos);
+    if(chosen && chosen == copy) return Qt::CopyAction;
+    if(chosen && chosen == move) return Qt::MoveAction;
+    if(chosen && chosen == link) return Qt::LinkAction;
+    return Qt::IgnoreAction;
+}
 
 Fm::PlacesModelItem* placesItem(const QModelIndex& proxyIndex) {
     auto* proxy = qobject_cast<QSortFilterProxyModel*>(const_cast<QAbstractItemModel*>(proxyIndex.model()));
@@ -172,10 +198,14 @@ private:
 // new tab/window, mount/unmount/eject, hide ...): the tree only translates its own indices to the places proxy.
 constexpr int kSrcRole = Qt::UserRole + 102;      // QPersistentModelIndex of the PlacesModel item behind a node
 
+void installItems(Fm::PlacesModel* model);
+
 class NavTree final : public QTreeView {
 public:
     explicit NavTree(QWidget* parent) : QTreeView(parent), model_(new QStandardItemModel(this)), timer_(new QTimer(this)) {
         setObjectName(QStringLiteral("explorerNavTree"));
+        setAccessibleName(trNav("Painel de navegação"));
+        setAccessibleDescription(trNav("Locais fixados, Este Computador e Rede"));
         setModel(model_);
         setHeaderHidden(true);
         setIndentation(0);                       // indentation is painted by the delegate (8 px for children, measured in A10)
@@ -186,7 +216,12 @@ public:
         setUniformRowHeights(false);
         setEditTriggers(NoEditTriggers);
         setSelectionMode(SingleSelection);
-        setAcceptDrops(false);
+        // Drops of files on a place and bookmark drags (see dragMoveEvent/dropEvent/startDrag below): the rules of Fm::PlacesView,
+        // applied to the item the node maps to (the hidden view cannot receive them: Qt re-routes drag events by widget geometry).
+        setAcceptDrops(true);
+        setDragEnabled(true);
+        setDragDropMode(DragDrop);
+        setDefaultDropAction(Qt::MoveAction);
         setIconSize(QSize(kExplorerNavIconSize, kExplorerNavIconSize));
         setMouseTracking(true);
         setFrameShape(QFrame::NoFrame);
@@ -198,18 +233,24 @@ public:
         applyStyle(ExplorerAnimation::darkMode());
     }
 
+    // The six proxy signals (and the selection sync) are connected once per PlacesView: the connections are kept and cut when the
+    // view changes or dies (the shared static proxy of libfm outlives every view and this tree's timer).
     void attach(Fm::PlacesView* places) {
         if(places_ == places) { rebuild(); return; }
+        disconnectPlaces();
         places_ = places;
-        if(!places_) { model_->clear(); return; }
+        if(!places_) { model_->clear(); signature_.clear(); return; }
         QAbstractItemModel* pm = places_->model();
-        connect(pm, &QAbstractItemModel::rowsInserted, timer_, [t = timer_] { t->start(); });
-        connect(pm, &QAbstractItemModel::rowsRemoved, timer_, [t = timer_] { t->start(); });
-        connect(pm, &QAbstractItemModel::rowsMoved, timer_, [t = timer_] { t->start(); });
-        connect(pm, &QAbstractItemModel::layoutChanged, timer_, [t = timer_] { t->start(); });
-        connect(pm, &QAbstractItemModel::modelReset, timer_, [t = timer_] { t->start(); });
-        connect(pm, &QAbstractItemModel::dataChanged, timer_, [t = timer_] { t->start(); });
-        connect(places_->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { syncSelection(); });
+        const auto kick = [t = timer_] { t->start(); };
+        conns_ << connect(pm, &QAbstractItemModel::rowsInserted, timer_, kick)
+               << connect(pm, &QAbstractItemModel::rowsRemoved, timer_, kick)
+               << connect(pm, &QAbstractItemModel::rowsMoved, timer_, kick)
+               << connect(pm, &QAbstractItemModel::layoutChanged, timer_, kick)
+               << connect(pm, &QAbstractItemModel::modelReset, timer_, kick)
+               << connect(pm, &QAbstractItemModel::dataChanged, timer_, kick)
+               << connect(places_->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { syncSelection(); })
+               << connect(places_, &QObject::destroyed, this, [this] { disconnectPlaces(); });
+        setProperty("explorerNavConnections", int(conns_.size()));      // observable by the tests: constant over mode round trips
         rebuild();
     }
 
@@ -241,36 +282,122 @@ protected:
         }
         QTreeView::mouseReleaseEvent(e);
     }
+    // Enter: a node WITH children (Este Computador, Rede) expands/collapses and does not navigate - the same rule as the
+    // libfm PlacesView, where Enter on a group root toggles it and Enter on a child opens it. A leaf node opens its place.
+    // Clicking the label of a parent still navigates (computer:///, network:///), only the keyboard follows the PlacesView.
     void keyPressEvent(QKeyEvent* e) override {
         if((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && !(e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
             const QModelIndex idx = currentIndex();
-            if(idx.isValid()) { activate(idx, 0); return; }
+            if(idx.isValid()) {
+                if(model_->hasChildren(idx)) setExpanded(idx, !isExpanded(idx));
+                else activate(idx, 0);
+                return;
+            }
         }
         if(e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) return;   // same as Fm::PlacesView: keep the shortcuts of the window
         QTreeView::keyPressEvent(e);
     }
     void contextMenuEvent(QContextMenuEvent* e) override {
-        const QModelIndex idx = indexAt(e->pos());
-        if(!idx.isValid() || !places_) return;
-        const QModelIndex pidx = proxyIndex(idx);
-        if(!pidx.isValid()) return;
-        // The hidden libfm view builds the menu for the row under the event position and pops it up at its own mapToGlobal():
-        // give it the same size and place it so that the row maps to the real click position.
-        places_->resize(size());
-        places_->expandAll();
-        places_->scrollToTop();
-        const QPoint p = places_->visualRect(pidx).center();
+        QPoint p;
+        if(!mapToPlaces(viewport()->mapFromGlobal(e->globalPos()), &p)) return;
+        // The hidden libfm view builds the menu for the row under the event position (the item is carried by each QAction as a
+        // source index) and pops it up at its own mapToGlobal(): place it so that the row maps to the real click position.
+        // The tree selection is NOT moved: the right click must not displace the highlight of the current folder.
         places_->move(places_->pos() + (e->globalPos() - places_->viewport()->mapToGlobal(p)));
-        places_->setCurrentIndex(pidx);
         QContextMenuEvent forwarded(QContextMenuEvent::Mouse, p, e->globalPos());
         QApplication::sendEvent(places_->viewport(), &forwarded);
         e->accept();
     }
 
+    // ---- drag and drop: same rules as Fm::PlacesView::dropEvent / PlacesModel::dropMimeData, applied to the place under the pointer ----
+    //  - files (text/uri-list) on a place: copy / move / symlink into its folder (menu "Copiar aqui / Mover aqui ..."), on the Lixeira: trash;
+    //    not on an unmounted volume, a mount, "Este Computador", "Rede" or the applications menu;
+    //  - a bookmark row (application/x-bookmark-row) on another bookmark: reorders the bookmarks (PlacesModel does it).
+    // Dropping a folder BETWEEN bookmarks to create one, and the insertion line between rows, are not restored (drop on the item only).
+    void dragEnterEvent(QDragEnterEvent* e) override { checkDrag(e); }
+    void dragMoveEvent(QDragMoveEvent* e) override { checkDrag(e); }
+    void dragLeaveEvent(QDragLeaveEvent* e) override { e->accept(); }
+    void dropEvent(QDropEvent* e) override {
+        const QModelIndex pidx = dropTarget(e->mimeData(), e->position().toPoint());
+        if(!pidx.isValid()) { e->ignore(); return; }
+        if(e->mimeData()->hasFormat(QStringLiteral("application/x-bookmark-row"))) {
+            e->setDropAction(Qt::MoveAction);
+            e->setAccepted(places_->model()->dropMimeData(e->mimeData(), Qt::MoveAction, -1, -1, pidx));
+            return;
+        }
+        Fm::PlacesModelItem* item = placesItem(pidx);
+        const Fm::FilePath dest = item->path();
+        const Fm::FilePathList sources = Fm::pathListFromQUrls(e->mimeData()->urls());
+        const QPoint where = viewport()->mapToGlobal(e->position().toPoint());
+        e->setDropAction(Qt::CopyAction); e->accept();
+        QTimer::singleShot(0, this, [this, dest, sources, where] {      // the menu runs a nested loop: leave the event first
+            if(strcmp(dest.toString().get(), "trash:///") == 0) {
+                if(askDropAction(Qt::MoveAction, where, viewport()) == Qt::MoveAction) Fm::FileOperation::trashFiles(sources, false);
+                return;
+            }
+            switch(askDropAction(Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, where, viewport())) {
+            case Qt::CopyAction: Fm::FileOperation::copyFiles(sources, dest); break;
+            case Qt::MoveAction: Fm::FileOperation::moveFiles(sources, dest); break;
+            case Qt::LinkAction: Fm::FileOperation::symlinkFiles(sources, dest); break;
+            default: break;
+            }
+        });
+    }
+    void startDrag(Qt::DropActions) override {      // only bookmark rows produce a payload (PlacesModel::mimeData)
+        const QModelIndex pidx = proxyIndex(currentIndex());
+        if(!places_ || !pidx.isValid()) return;
+        QMimeData* data = places_->model()->mimeData({pidx});
+        if(!data) return;
+        auto* drag = new QDrag(this);
+        drag->setMimeData(data);
+        drag->exec(Qt::MoveAction);
+    }
+
 private:
+    // Proxy index of the place a drop at `pos` would land on, or invalid when the PlacesView rules refuse it.
+    QModelIndex dropTarget(const QMimeData* mime, const QPoint& pos) const {
+        if(!places_ || !mime) return {};
+        const QModelIndex pidx = proxyIndex(indexAt(pos));
+        if(!pidx.isValid() || !pidx.parent().isValid()) return {};
+        if(mime->hasFormat(QStringLiteral("application/x-bookmark-row"))) return places_->model()->canDropMimeData(mime, Qt::MoveAction, -1, -1, pidx) ? pidx : QModelIndex();
+        if(!mime->hasUrls()) return {};
+        Fm::PlacesModelItem* item = placesItem(pidx);
+        if(!item || item->type() == Fm::PlacesModelItem::Mount) return {};
+        if(item->type() == Fm::PlacesModelItem::Volume && !static_cast<Fm::PlacesModelVolumeItem*>(item)->isMounted()) return {};
+        const Fm::FilePath path = item->path();
+        if(!path) return {};
+        const QByteArray uri(path.toString().get());
+        if(uri == "menu://applications/" || uri == "network:///" || uri == "computer:///") return {};
+        return pidx;
+    }
+    void checkDrag(QDragMoveEvent* e) {
+        const bool ok = dropTarget(e->mimeData(), e->position().toPoint()).isValid();
+        e->setAccepted(ok);
+        if(ok) e->setDropAction(e->mimeData()->hasFormat(QStringLiteral("application/x-bookmark-row")) ? Qt::MoveAction : Qt::CopyAction);
+    }
+    // Gives the hidden PlacesView the size of this tree and maps a position of this viewport to the point of the hidden view's
+    // viewport that lies on the same row (its context menu is built for the row under the event position).
+    bool mapToPlaces(const QPoint& pos, QPoint* out) {
+        if(!places_) return false;
+        const QModelIndex idx = indexAt(pos);
+        if(!idx.isValid()) return false;
+        const QModelIndex pidx = proxyIndex(idx);
+        if(!pidx.isValid()) return false;
+        places_->resize(size());
+        places_->expandAll();
+        places_->scrollToTop();
+        *out = places_->visualRect(pidx).center();
+        return true;
+    }
+    void disconnectPlaces() {
+        for(const QMetaObject::Connection& c : std::as_const(conns_)) disconnect(c);
+        conns_.clear();
+        setProperty("explorerNavConnections", 0);
+    }
+
     QModelIndex proxyIndex(const QModelIndex& node) const {
         auto* proxy = places_ ? qobject_cast<QSortFilterProxyModel*>(places_->model()) : nullptr;
-        if(!proxy) return {};
+        if(!proxy || !node.isValid()) return {};
         const QModelIndex src(node.data(kSrcRole).value<QPersistentModelIndex>());
         return src.isValid() ? proxy->mapFromSource(src) : QModelIndex();
     }
@@ -292,8 +419,11 @@ private:
         if(sel.isEmpty()) { selectionModel()->clearSelection(); return; }
         const QPersistentModelIndex want(proxy->mapToSource(sel.first().sibling(sel.first().row(), 0)));
         const QModelIndex node = find(QModelIndex(), want);
-        if(node.isValid()) selectionModel()->setCurrentIndex(node, QItemSelectionModel::ClearAndSelect);
-        else selectionModel()->clearSelection();
+        if(node.isValid()) {
+            // a place inside a collapsed parent (a drive of "Este Computador") must be visible when it is the current one
+            for(QModelIndex p = node.parent(); p.isValid(); p = p.parent()) if(!isExpanded(p)) setExpanded(p, true);
+            selectionModel()->setCurrentIndex(node, QItemSelectionModel::ClearAndSelect);
+        } else selectionModel()->clearSelection();
     }
     QModelIndex find(const QModelIndex& parent, const QPersistentModelIndex& src) const {
         for(int r = 0; r < model_->rowCount(parent); ++r) {
@@ -326,13 +456,28 @@ private:
         return explorerDriveRole(names, removable);
     }
 
-    static bool isNetwork(Fm::PlacesModelItem* it) {
-        if(it->type() != Fm::PlacesModelItem::Volume && it->type() != Fm::PlacesModelItem::Mount) return false;
-        const Fm::FilePath path = it->path();
-        if(!path) return false;
-        if(!path.isNative()) return true;                                 // smb://, sftp://, ... (GVfs without FUSE)
-        const QStorageInfo info(QString::fromUtf8(path.localPath().get()));
-        return info.isValid() && explorerIsNetworkFilesystem(info.fileSystemType(), info.device());
+    // Network or local? Decided without touching the mounted filesystem (a stalled NFS/CIFS must not freeze the GUI thread):
+    // the item gives its GMount (GIO objects hold the cached state, no I/O); a non-native root (smb://, sftp://, ...) is a share; a
+    // native root is looked up in /proc/self/mountinfo (kernel memory, never blocks) for its filesystem type and source.
+    // No QStorageInfo/statfs/stat on the mount point anywhere. An unmounted volume is local.
+    static bool isNetwork(Fm::PlacesModelItem* it, const QHash<QByteArray, ExplorerMountEntry>& mounts) {
+        GMount* mount = nullptr;
+        if(it->type() == Fm::PlacesModelItem::Volume) mount = g_volume_get_mount(static_cast<Fm::PlacesModelVolumeItem*>(it)->volume());
+        else if(it->type() == Fm::PlacesModelItem::Mount) mount = G_MOUNT(g_object_ref(static_cast<Fm::PlacesModelMountItem*>(it)->mount()));
+        else return false;
+        if(!mount) return false;
+        bool net = false;
+        if(GFile* root = g_mount_get_root(mount)) {
+            if(!g_file_is_native(root)) net = true;
+            else if(char* local = g_file_get_path(root)) {
+                const auto found = mounts.constFind(QByteArray(local));
+                if(found != mounts.cend()) net = explorerIsNetworkFilesystem(found->fsType, found->source);
+                g_free(local);
+            }
+            g_object_unref(root);
+        }
+        g_object_unref(mount);
+        return net;
     }
 
     QStandardItem* makeNode(Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned) const {
@@ -345,20 +490,28 @@ private:
         return node;
     }
 
+    // One planned node of the tree: where it comes from, how it shows and under which parent (index in the plan, -1 = top).
+    struct Plan { Fm::PlacesModelItem* src; QString role, text; bool pinned; int parent; };
+
     void rebuild() {
-        auto pm = Fm::PlacesModel::globalInstance();
-        auto* proxy = places_ ? qobject_cast<QSortFilterProxyModel*>(places_->model()) : nullptr;
-        if(!pm || !proxy) return;
-        QSet<QString> open;
-        for(const QString& k : {QStringLiteral("computer"), QStringLiteral("network")}) {
-            const QModelIndex i = findRole(k);
-            if(i.isValid() ? isExpanded(i) : expandedKeys_.contains(k)) open.insert(k);
-        }
-        expandedKeys_ = open;
-        const auto visible = [&](QStandardItem* it) { return proxy->mapFromSource(it->index()).isValid(); };
+        // The proxy and its source come from the live view: nothing is built (and no global PlacesModel is created) in the
+        // directory-tree mode, when no PlacesView exists.
+        if(!places_) return;
+        auto* proxy = qobject_cast<QSortFilterProxyModel*>(places_->model());
+        auto* pm = proxy ? qobject_cast<Fm::PlacesModel*>(proxy->sourceModel()) : nullptr;
+        if(!pm) return;
         QStandardItem* placesRoot = pm->item(0); QStandardItem* devicesRoot = pm->item(1); QStandardItem* bookmarksRoot = pm->item(2);
-        model_->clear();
-        QStandardItem* top = model_->invisibleRootItem();
+        // items created after installItems() (the Lixeira of setShowTrash(true), ...) get their role/name now
+        for(int i = 0; placesRoot && i < placesRoot->rowCount(); ++i) {
+            QStandardItem* it = placesRoot->child(i, 0);
+            if(it && !it->data(kRoleKey).isValid()) { installItems(pm); break; }
+        }
+        const auto visible = [&](QStandardItem* it) { return proxy->mapFromSource(it->index()).isValid(); };
+        QHash<QByteArray, ExplorerMountEntry> mounts;
+        for(const ExplorerMountEntry& m : explorerParseMountInfo(readMountInfo())) mounts.insert(m.mountPoint, m);
+
+        QList<Plan> plan;
+        const auto add = [&](Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned, int parent) { plan.append({src, role, text, pinned, parent}); return int(plan.size()) - 1; };
         Fm::PlacesModelItem* computer = nullptr; Fm::PlacesModelItem* network = nullptr; Fm::PlacesModelItem* trash = nullptr; Fm::PlacesModelItem* home = nullptr;
         for(int i = 0; placesRoot && i < placesRoot->rowCount(); ++i) {
             auto* item = static_cast<Fm::PlacesModelItem*>(placesRoot->child(i, 0));
@@ -369,32 +522,67 @@ private:
             if(role == QLatin1String("network")) { network = item; continue; }
             if(role == QLatin1String("trash")) { trash = item; continue; }
             if(role == QLatin1String("home")) home = item;
-            top->appendRow(makeNode(item, role.isEmpty() ? QStringLiteral("folder") : role, item->text(), item->data(kPinnedKey).toBool()));
+            add(item, role.isEmpty() ? QStringLiteral("folder") : role, item->text(), item->data(kPinnedKey).toBool(), -1);
         }
         for(int i = 0; bookmarksRoot && i < bookmarksRoot->rowCount(); ++i) {
             auto* item = static_cast<Fm::PlacesModelItem*>(bookmarksRoot->child(i, 0));
-            if(item && visible(item)) top->appendRow(makeNode(item, QStringLiteral("folder"), item->text(), false));
+            if(item && visible(item)) add(item, QStringLiteral("folder"), item->text(), false, -1);
         }
-        if(trash) top->appendRow(makeNode(trash, QStringLiteral("trash"), trash->text(), false));
+        if(trash) add(trash, QStringLiteral("trash"), trash->text(), false, -1);
         if(computer) {
-            QStandardItem* pc = makeNode(computer, QStringLiteral("computer"), computer->text(), false);
-            top->appendRow(pc);
-            if(home) pc->appendRow(makeNode(home, QStringLiteral("folder"), QDir::home().dirName().isEmpty() ? home->text() : QDir::home().dirName(), false));
+            const int pc = add(computer, QStringLiteral("computer"), computer->text(), false, -1);
+            if(home) add(home, QStringLiteral("folder"), QDir::home().dirName().isEmpty() ? home->text() : QDir::home().dirName(), false, pc);
             for(int i = 0; devicesRoot && i < devicesRoot->rowCount(); ++i) {
                 auto* item = static_cast<Fm::PlacesModelItem*>(devicesRoot->child(i, 0));
-                if(item && visible(item) && !isNetwork(item)) pc->appendRow(makeNode(item, driveRole(item), item->text(), false));
+                if(item && visible(item) && !isNetwork(item, mounts)) add(item, driveRole(item), item->text(), false, pc);
             }
         }
         if(network) {
-            QStandardItem* net = makeNode(network, QStringLiteral("network"), network->text(), false);
-            top->appendRow(net);
+            const int net = add(network, QStringLiteral("network"), network->text(), false, -1);
             for(int i = 0; devicesRoot && i < devicesRoot->rowCount(); ++i) {
                 auto* item = static_cast<Fm::PlacesModelItem*>(devicesRoot->child(i, 0));
-                if(item && visible(item) && isNetwork(item)) net->appendRow(makeNode(item, QStringLiteral("network"), item->text(), false));
+                if(item && visible(item) && isNetwork(item, mounts)) add(item, QStringLiteral("network"), item->text(), false, net);
             }
         }
+        // Nothing the tree shows changed (an icon refresh of the trash, a mount update ...): keep everything as it is,
+        // scroll position, keyboard cursor and expansions included.
+        QStringList sig;
+        for(const Plan& p : std::as_const(plan)) sig << QStringLiteral("%1|%2|%3|%4|%5").arg(quintptr(p.src)).arg(p.role, p.text).arg(p.pinned).arg(p.parent);
+        if(sig == signature_ && model_->rowCount() > 0) return;
+        signature_ = sig;
+        setProperty("explorerNavRebuilds", property("explorerNavRebuilds").toInt() + 1);
+
+        // state to carry over the rebuild: expanded parents, scroll value and the keyboard cursor (by source item)
+        QSet<QString> open;
+        for(const QString& k : {QStringLiteral("computer"), QStringLiteral("network")}) {
+            const QModelIndex i = findRole(k);
+            if(i.isValid() ? isExpanded(i) : expandedKeys_.contains(k)) open.insert(k);
+        }
+        expandedKeys_ = open;
+        const int scroll = verticalScrollBar()->value();
+        const QPersistentModelIndex cursor(currentIndex().isValid() ? QPersistentModelIndex(currentIndex().data(kSrcRole).value<QPersistentModelIndex>()) : QPersistentModelIndex());
+        const bool keepCursor = hasFocus() && cursor.isValid();
+
+        setUpdatesEnabled(false);
+        model_->clear();
+        QList<QStandardItem*> nodes;
+        for(const Plan& p : std::as_const(plan)) {
+            QStandardItem* node = makeNode(p.src, p.role, p.text, p.pinned);
+            (p.parent < 0 ? model_->invisibleRootItem() : nodes[p.parent])->appendRow(node);
+            nodes << node;
+        }
         for(const QString& k : std::as_const(expandedKeys_)) { const QModelIndex i = findRole(k); if(i.isValid()) setExpanded(i, true); }
-        syncSelection();
+        if(keepCursor && find(QModelIndex(), cursor).isValid()) selectionModel()->setCurrentIndex(find(QModelIndex(), cursor), QItemSelectionModel::ClearAndSelect);
+        else syncSelection();
+        doItemsLayout();
+        verticalScrollBar()->setValue(qMin(scroll, verticalScrollBar()->maximum()));
+        setUpdatesEnabled(true);
+    }
+    static QByteArray readMountInfo() {
+        // EXPLORER_NAV_MOUNTINFO: test seam (a file in the mountinfo format); the real table lives in /proc and never blocks
+        const QString over = qEnvironmentVariable("EXPLORER_NAV_MOUNTINFO");
+        QFile f(over.isEmpty() ? QStringLiteral("/proc/self/mountinfo") : over);
+        return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
     }
     QModelIndex findRole(const QString& role) const {
         for(int r = 0; r < model_->rowCount(); ++r) {
@@ -408,6 +596,8 @@ private:
     QTimer* timer_;
     QPointer<Fm::PlacesView> places_;
     QSet<QString> expandedKeys_;
+    QList<QMetaObject::Connection> conns_;
+    QStringList signature_;
 };
 
 
@@ -562,10 +752,36 @@ QString explorerDriveRole(const QStringList& iconNames, bool removable) {
 }
 
 bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device) {
-    static const QSet<QByteArray> net{"cifs", "smb3", "smbfs", "nfs", "nfs4", "davfs", "9p", "afs", "ncpfs", "ceph", "glusterfs", "lustre"};
-    if(net.contains(fsType)) return true;
-    if(fsType.startsWith("fuse.") && (fsType.contains("sshfs") || fsType.contains("dav") || fsType.contains("rclone") || fsType.contains("gvfs") || fsType.contains("curlftpfs") || fsType.contains("smb"))) return true;
-    return device.startsWith("//") || (device.contains(':') && device.startsWith('/') == false && device.contains("/dev/") == false && fsType.startsWith("fuse"));   // //server/share, host:/export
+    static const QSet<QByteArray> net{"cifs", "smb3", "smbfs", "nfs", "nfs4", "davfs", "9p", "afs", "ncpfs", "ceph", "glusterfs", "lustre", "orangefs",
+                                      "fuse.sshfs", "fuse.davfs", "fuse.davfs2", "fuse.rclone", "fuse.curlftpfs", "fuse.s3fs", "fuse.gcsfuse",
+                                      "fuse.ceph-fuse", "fuse.glusterfs", "fuse.smbnetfs", "fuse.cifs", "fuse.nfs", "fuse.mergerfs-remote"};
+    if(net.contains(fsType)) return true;                       // "fuse.gvfsd-fuse" is the GVfs root, not a share: its shares are non-native mounts
+    // "//server/share" (any filesystem) and "host:/export" (a source that is not a path)
+    if(device.startsWith("//")) return true;
+    return !device.startsWith('/') && device.contains(":/") && !device.contains(' ');
+}
+
+QList<ExplorerMountEntry> explorerParseMountInfo(const QByteArray& text) {
+    // "36 35 98:0 /mnt1 /mnt2 rw,noatime master:1 - ext3 /dev/root rw": field 5 = mount point, after " - " the type and the source.
+    // Spaces, tabs, newlines and backslashes inside a field are written as octal escapes (040, 011, 012, 134 after a backslash).
+    const auto unescape = [](const QByteArray& f) {
+        QByteArray out;
+        for(int i = 0; i < f.size(); ++i) {
+            if(f[i] == '\\' && i + 3 < f.size() && f[i + 1] >= '0' && f[i + 1] <= '3') { out.append(char(f.mid(i + 1, 3).toInt(nullptr, 8))); i += 3; }
+            else out.append(f[i]);
+        }
+        return out;
+    };
+    QList<ExplorerMountEntry> list;
+    for(const QByteArray& line : text.split('\n')) {
+        const int dash = line.indexOf(" - ");
+        if(dash < 0) continue;
+        const QList<QByteArray> head = line.left(dash).split(' ');
+        const QList<QByteArray> tail = line.mid(dash + 3).split(' ');
+        if(head.size() < 5 || tail.size() < 2) continue;
+        list.append({unescape(head[4]), tail[0], unescape(tail[1])});
+    }
+    return list;
 }
 
 QString explorerStatusTotalText(int items) {
