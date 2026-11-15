@@ -83,6 +83,9 @@ int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWid
         // follow the style
         return QCommonStyle::styleHint(hint,option,widget,returnData);
     }
+    if(hint == QStyle::SH_ToolTip_WakeUpDelay) {
+        return 500; // partB: Explorer tooltips appear after ~0.5 s
+    }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
 }
 

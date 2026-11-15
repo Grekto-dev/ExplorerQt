@@ -3248,7 +3248,9 @@ private Q_SLOTS:
         for(const auto& [widgetName, iconName] : wiredIcons) {
             auto* button = window->findChild<QToolButton*>(widgetName);
             QVERIFY2(button, qPrintable(widgetName));
-            QVERIFY2(button->icon().pixmap(20,20).toImage() == PCManFM::ExplorerIcons::icon(iconName).pixmap(20,20).toImage(), qPrintable(widgetName));
+            const bool accented = iconName == QLatin1String("cut") || iconName == QLatin1String("copy") || iconName == QLatin1String("rename");   // A11: accent ink when enabled (top r2)
+            const bool same = button->icon().pixmap(20,20).toImage() == PCManFM::ExplorerIcons::icon(iconName).pixmap(20,20).toImage();
+            QVERIFY2(accented ? !button->icon().isNull() && !same : same, qPrintable(widgetName));
         }
         QCOMPARE(title->height(),39);   // 38 strip + 1px divider (measured)
         QCOMPARE(navigation->height(),49);

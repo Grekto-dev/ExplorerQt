@@ -22,6 +22,14 @@
 #include <QJsonObject>
 #include <QScreen>
 #include <QScopeGuard>
+#include <QMenu>
+#include <QWidgetAction>
+#include <QToolTip>
+#include <QStyle>
+#include <QPointer>
+#include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/core/fileinfo.h>
+#include <libfm-qt6/pathbar.h>
 #include <libfm-qt6/core/folderconfig.h>
 
 using PCManFM::ExplorerAnimation;
@@ -89,7 +97,8 @@ private Q_SLOTS:
         QCOMPARE(hex(im, 700, 135), QStringLiteral("#c0cbda"));    // divider y=135
         QCOMPARE(hex(im, 30, 12), QStringLiteral("#f0f5f9"));      // active tab (x=11..246 in the reference)
         QCOMPARE(hex(im, 30, 12 + 0), im.pixelColor(30, 30).name());   // tab continues down to the address row
-        const QColor field = im.pixelColor(500, 64);
+        auto* addr = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(addr);
+        const QColor field = im.pixelColor(addr->mapTo(w.get(), QPoint(addr->width() - 40, 16)));   // far right: never under the breadcrumb text
         QVERIFY2(field.name() == QStringLiteral("#fbfcfd") || field.name() == QStringLiteral("#fafcfd"), qPrintable(field.name()));   // address field
     }
     void lightTabIsClearlyLighterThanTheStrip() {
@@ -213,6 +222,222 @@ private Q_SLOTS:
                      files.value(it.fileName()).toObject().value(QStringLiteral("sha256")).toString());
         }
         QCOMPARE(seen.size(), files.size());
+    }
+
+    // ---- round 2 (frente top): tab card, address, command bar, menus, tooltips ----
+    void commandBarDropsTheExtraPropertiesButtonButKeepsTheShortcutAction() {
+        auto w = open(lightPalette());
+        auto* cmd = w->findChild<QToolBar*>(QStringLiteral("explorerCommands"));
+        QVERIFY(cmd);
+        QVERIFY(!cmd->findChild<QToolButton*>(QStringLiteral("explorerProperties")));
+        // no button of the bar is bound to the folder-properties action any more
+        for(auto* b : cmd->findChildren<QToolButton*>()) QVERIFY2(!b->defaultAction() || b->defaultAction()->objectName() != QStringLiteral("actionFolderProperties"), qPrintable(b->objectName()));
+        auto* props = w->findChild<QAction*>(QStringLiteral("actionFileProperties"));
+        QVERIFY(props); QCOMPARE(props->shortcut(), QKeySequence(Qt::ALT | Qt::Key_Return));   // Alt+Enter stays
+        QVERIFY(!w->findChild<QAction*>(QStringLiteral("actionFolderProperties"))->associatedObjects().contains(cmd));
+    }
+    void tooltipsWakeUpAfter500msAndLookLikeTheMeasuredTip() {
+        QCOMPARE(QApplication::style()->styleHint(QStyle::SH_ToolTip_WakeUpDelay), 500);   // partB: ~0.5 s
+        auto w = open(lightPalette());
+        QToolTip::showText(w->mapToGlobal(QPoint(300, 300)), QStringLiteral("Voltar"), w.get());
+        QTRY_VERIFY(QToolTip::isVisible());
+        QWidget* tip = nullptr;
+        for(QWidget* t : QApplication::topLevelWidgets()) if(t->inherits("QTipLabel") && t->isVisible()) tip = t;
+        QVERIFY(tip);
+        const QImage im = tip->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        QCOMPARE(hex(im, im.width() / 2, 4), QStringLiteral("#f9f9f9"));     // tip fill (partB: #f9f9f9)
+        QCOMPARE(hex(im, im.width() / 2, 0), QStringLiteral("#e9e9e9"));      // 1px border (partB ~#e9e9e9)
+        QToolTip::hideText();
+    }
+    void contextMenuUsesTheMeasuredMetrics() {
+        auto w = open(lightPalette());
+        QMenu menu(w.get());
+        auto* a = menu.addAction(QStringLiteral("Abrir")); menu.addAction(QStringLiteral("Abrir em nova guia"));
+        menu.addSeparator(); auto* c = menu.addAction(QStringLiteral("Propriedades"));
+        menu.setStyleSheet(PCManFM::ExplorerAnimation::menuStyleSheet());
+        menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
+        QCOMPARE(menu.actionGeometry(a).height(), 32);                                   // item step 32 px
+        QCOMPARE(menu.actionGeometry(c).top() - menu.actionGeometry(menu.actions().at(1)).bottom() - 1, 9);   // separator row +9 px
+        QImage im = menu.grab().toImage().convertToFormat(QImage::Format_ARGB32);
+        const QRect r = menu.actionGeometry(menu.actions().at(1));
+        QCOMPARE(hex(im, im.width() - 6, im.height() / 2), QStringLiteral("#fcfcfc"));    // fill
+        // radius 8: the 1px border arc passes through (2,2) while (1,1) is outside it and (3,3) inside it (a square frame would not)
+        QVERIFY2(im.pixelColor(2, 2).lightness() < 250 && im.pixelColor(3, 3).name() == QStringLiteral("#fcfcfc") && im.pixelColor(im.width() / 2, 0).name() == QStringLiteral("#f0f0f0"), "corner must be rounded (radius 8)");
+        menu.setActiveAction(menu.actions().at(1)); QTest::qWait(60);
+        im = menu.grab().toImage().convertToFormat(QImage::Format_ARGB32);
+        QCOMPARE(hex(im, r.center().x(), r.center().y() + 8), QStringLiteral("#f2f2f3"));   // hover (partB)
+        menu.close();
+    }
+    Fm::FileInfoList oneFile(const QString& name, Fm::FilePath* parent = nullptr) {
+        QFile f(QDir(folder_.path()).filePath(name)); f.open(QIODevice::WriteOnly); f.write("x"); f.close();
+        const Fm::FilePath path = Fm::FilePath::fromLocalPath(f.fileName().toUtf8().constData());
+        GFileInfo* gi = g_file_query_info(path.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+        Fm::FileInfoList infos; infos.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, path.parent()));
+        if(parent) *parent = path.parent();
+        return infos;
+    }
+    void fileContextMenuHasTheActionBarOnTopWhenItOpensDownAndAtTheBottomWhenUp() {
+        auto w = open(lightPalette());
+        Fm::FilePath parent; const auto infos = oneFile(QStringLiteral("relatorio.docx"), &parent);
+        for(const bool down : {true, false}) {
+            Fm::FileMenu menu(infos, infos.front(), parent);
+            const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
+            PCManFM::explorerStyleFileMenu(&menu, down ? QPoint(50, 50) : QPoint(50, avail.bottom() - 4));
+            QMetaObject::invokeMethod(&menu, "aboutToShow");   // direction is decided when the menu is about to open
+            auto* bar = menu.findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")); QVERIFY(bar);
+            QWidgetAction* barAction = nullptr;
+            for(auto* act : menu.actions()) if(auto* wa = qobject_cast<QWidgetAction*>(act); wa && wa->defaultWidget() == bar) barAction = wa;
+            QVERIFY(barAction);
+            const auto visible = [&] { QList<QAction*> v; for(auto* act : menu.actions()) if(act->isVisible()) v << act; return v; }();
+            QCOMPARE(visible.first() == barAction, down); QCOMPARE(visible.last() == barAction, !down);
+            // the bar reuses the libfm actions: same objects, hidden from the list, no copies
+            QStringList names; for(auto* b : bar->findChildren<QToolButton*>()) names << b->objectName();
+            QCOMPARE(names, QStringList({QStringLiteral("menuCut"), QStringLiteral("menuCopy"), QStringLiteral("menuRename"), QStringLiteral("menuDelete")}));
+            for(auto* act : {menu.cutAction(), menu.copyAction(), menu.renameAction(), menu.deleteAction()}) { QVERIFY(act); QCOMPARE(menu.actions().count(act), 0); QVERIFY(act->isVisible()); QCOMPARE(act->parent(), &menu); }   // same libfm QAction, out of the list, still alive
+            // (the fixture's pseudo-file reports no deletable/accessible flags: enable explicitly; the buttons mirror the action state)
+            menu.cutAction()->setEnabled(true); QVERIFY(bar->findChild<QToolButton*>(QStringLiteral("menuCut"))->isEnabled());   // buttons mirror the action state
+            QSignalSpy cut(menu.cutAction(), &QAction::triggered);
+            bar->findChild<QToolButton*>(QStringLiteral("menuCut"))->click();
+            QCOMPARE(cut.count(), 1);
+            QCOMPARE(bar->findChild<QToolButton*>(QStringLiteral("menuCut"))->text(), QStringLiteral("Recortar"));
+        }
+    }
+    void fileContextMenuActionBarPaintsMeasuredHoverAndIsLegibleInDark() {
+        for(const bool dark : {false, true}) {
+            auto w = open(dark ? darkPalette() : lightPalette());
+            Fm::FilePath parent; const auto infos = oneFile(QStringLiteral("dados.csv"), &parent);
+            Fm::FileMenu menu(infos, infos.front(), parent);
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
+            menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(150);
+            QVERIFY(menu.minimumWidth() >= 300);
+            auto* copy = menu.findChild<QToolButton*>(QStringLiteral("menuCopy")); QVERIFY(copy);
+            menu.copyAction()->setEnabled(true);
+            QTest::mouseMove(&menu, QPoint(menu.width() - 3, menu.height() - 3)); QTest::qWait(60);   // pointer away from the buttons (no stale hover)
+            QImage im = menu.grab().toImage().convertToFormat(QImage::Format_ARGB32);
+            const QPoint cp = copy->mapTo(&menu, QPoint(4, 3));
+            if(!out_.isEmpty()) { QDir().mkpath(out_); im.save(out_ + (dark ? QStringLiteral("/menu-file-dark.png") : QStringLiteral("/menu-file-light.png"))); }
+            QCOMPARE(hex(im, cp.x(), cp.y()), dark ? QString::fromLatin1(PCManFM::ExplorerTokens::kDark.menuBg) : QStringLiteral("#fcfcfc"));
+            QTest::mouseMove(&menu, cp); QTest::qWait(30); QTest::mouseMove(copy, QPoint(4, 3)); QTest::qWait(80);
+            im = menu.grab().toImage().convertToFormat(QImage::Format_ARGB32);
+            QCOMPARE(hex(im, cp.x(), cp.y()), dark ? QString::fromLatin1(PCManFM::ExplorerTokens::kDark.menuHover) : QStringLiteral("#f2f2f3"));
+            menu.close();
+        }
+    }
+    void addressBarStartsWithTheComputerIconAndSegmentsHaveChevrons() {
+        auto w = open(lightPalette());
+        auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
+        QTRY_VERIFY(bar->findChildren<QToolButton*>().size() >= 2);
+        QToolButton* first = nullptr; int x = 1 << 30;
+        for(auto* b : bar->findChildren<QToolButton*>()) if(b->isVisible() && b->isCheckable() && b->x() < x) { first = b; x = b->x(); }
+        QVERIFY(first);
+        QVERIFY(!first->icon().isNull());
+        QCOMPARE(first->property("explorerComputer").toBool(), true);       // computer glyph (Fluent "laptop"), not the disk
+        QVERIFY(first->text().isEmpty() || first->toolButtonStyle() == Qt::ToolButtonIconOnly);   // "Este Computador" = icon only like A12
+    }
+    void addressBarRendersChevronsBetweenSegments() {
+        auto w = open(lightPalette());
+        auto* a = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(a);
+        const QImage im = shot(w.get(), QStringLiteral("light-addr-segments"));
+        // a segment button is followed by a chevron glyph: dark ink pixels inside the last 20px of some segment
+        int inked = 0; const QPoint o = a->mapTo(w.get(), QPoint());
+        for(int px = 0; px < a->width(); ++px) for(int py = 8; py < 24; ++py) if(im.pixelColor(o.x() + px, o.y() + py).lightness() < 120) ++inked;
+        QVERIFY2(inked > 40, qPrintable(QString::number(inked)));
+    }
+    void longPathShowsAnEllipsisButtonAndChevronInsteadOfScrollArrows() {
+        QString deep = folder_.path();
+        for(int i = 0; i < 12; ++i) { deep += QStringLiteral("/segmento-bem-longo-%1").arg(i); }
+        QVERIFY(QDir().mkpath(deep));
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(deep.toUtf8().constData()));
+        w.resize(1104, 642); w.show(); QTest::qWaitForWindowExposed(&w); QTest::qWait(500);
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        const auto direct = bar->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
+        QVERIFY(direct.size() >= 2);
+        QToolButton* more = direct.first();   // Fm::PathBar scroll-to-start button, shown as the A12 "…" disclosure
+        QTRY_VERIFY(more->isVisible());
+        QCOMPARE(more->text(), QString::fromUtf8("\u2026"));
+        QCOMPARE(more->arrowType(), Qt::NoArrow);
+        QVERIFY(more->objectName() == QLatin1String("explorerPathMore"));
+        QToolButton* end = direct.last(); QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
+        if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
+    }
+    void addressEditModeIs32pxWithATwoPixelAccentLineOnlyWhileEditing() {
+        auto w = open(lightPalette());
+        auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* addr = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(addr);
+        const QPoint o = addr->mapTo(w.get(), QPoint());
+        const auto blueRowsAt = [&](const QImage& im, int x) { int n = 0; for(int y = 0; y < addr->height(); ++y) { const QColor c = im.pixelColor(o.x() + x, o.y() + y); if(c.blue() > 150 && c.red() < 60 && c.green() > 80 && c.green() < 160) ++n; } return n; };
+        const int probe = addr->width() / 2;
+        QCOMPARE(blueRowsAt(shot(w.get(), QStringLiteral("light-addr-idle")), probe), 0);   // no accent line when idle
+        bar->openEditor(); QTest::qWait(200);
+        auto* edit = bar->findChild<QLineEdit*>(); QVERIFY(edit); QTRY_VERIFY(edit->isVisible());
+        QCOMPARE(edit->height(), 32);
+        edit->deselect();   // the select-all highlight is also accent blue; probe only the underline
+        const QImage im = shot(w.get(), QStringLiteral("light-addr-edit"));
+        QCOMPARE(blueRowsAt(im, probe), 2);   // A12 modo-edicao: 2 px #0078d4 line along the bottom edge
+        bar->closeEditor(); QTest::qWait(100);
+        QCOMPARE(blueRowsAt(shot(w.get(), QStringLiteral("light-addr-idle2")), probe), 0);
+    }
+    void hoveringAnAddressSegmentPaintsARoundedPlate() {
+        auto w = open(lightPalette());
+        auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
+        QToolButton* seg = nullptr;   // the last (current) path segment
+        for(auto* b : bar->findChildren<QToolButton*>()) if(b->isVisible() && b->isCheckable() && (!seg || b->x() > seg->x())) seg = b;
+        QVERIFY(seg); const QPoint inWin = seg->mapTo(w.get(), QPoint());
+        QTest::mouseMove(w.get(), inWin + QPoint(seg->width() / 2, seg->height() / 2)); QTest::qWait(250);
+        QTest::mouseMove(seg, QPoint(seg->width() / 2, seg->height() / 2)); QTest::qWait(250);
+        QVERIFY(seg->underMouse() || seg->testAttribute(Qt::WA_UnderMouse));
+        const QImage im = shot(w.get(), QStringLiteral("light-addr-seg-hover"));
+        // plate colour #f2f3f4 (segHover) inside the segment, away from the text; field (#fbfcfd) just outside it
+        QCOMPARE(hex(im, inWin.x() + 3, inWin.y() + seg->height() / 2), QStringLiteral("#f2f3f4"));
+    }
+    void tabTitleIsLeftAlignedAfterTheFolderIconLikeA13() {
+        auto w = open(lightPalette());
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);
+        tabs->setTabText(0, QStringLiteral("mk-ref"));   // short title: a centred label would sit near +100, a left-aligned one near +35
+        const QImage im = shot(w.get(), QStringLiteral("light-tab-title"));
+        const QPoint o = tabs->mapTo(w.get(), QPoint()); const QRect r = tabs->tabRect(0);
+        int minX = 1 << 30, maxX = -1;   // ink columns of the title text (dark pixels right of the 16px icon, left of the close button)
+        for(int x = r.left() + 34; x < r.right() - 30; ++x) for(int y = r.top() + 8; y < r.bottom() - 6; ++y)
+            if(im.pixelColor(o.x() + x, o.y() + y).lightness() < 110) { minX = qMin(minX, x); maxX = qMax(maxX, x); }
+        QVERIFY2(maxX >= 0, "no title ink found");
+        // A13: icon at +8..+24, title text starts at ~+34 (left-aligned), nowhere near the centre of a 240 px card
+        QVERIFY2(minX - r.left() <= 44, qPrintable(QString::number(minX - r.left())));
+    }
+    void inactiveTabsHaveNoFillAndActiveTabHasMeasuredCardWidth() {
+        auto w = open(lightPalette());
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())); QTest::qWait(300);
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs && tabs->count() == 2);
+        const QImage im = shot(w.get(), QStringLiteral("light-2tabs"));
+        const QPoint o = tabs->mapTo(w.get(), QPoint());
+        const int active = tabs->currentIndex(), other = 1 - active;
+        QCOMPARE(hex(im, o.x() + tabs->tabRect(active).center().x(), o.y() + tabs->tabRect(active).top() + 12), QStringLiteral("#f0f5f9"));
+        QCOMPARE(hex(im, o.x() + tabs->tabRect(other).center().x(), o.y() + tabs->tabRect(other).top() + 12), QStringLiteral("#ccdeeb"));   // inactive: strip colour, no fill
+        // A13: active card x=249..488 (240 px with the AA edge pixels)
+        QVERIFY2(qAbs(tabs->tabRect(active).width() - 240) <= 1, qPrintable(QString::number(tabs->tabRect(active).width())));
+    }
+    // Evidence helper (skipped unless CHROME_FIXTURE=<folder> and CHROME_ARTIFACTS are set): real fixture grabs, light and dark.
+    void evidenceGrabsOfARealFixtureFolder() {
+        const QString fixture = qEnvironmentVariable("CHROME_FIXTURE");
+        if(fixture.isEmpty() || out_.isEmpty()) QSKIP("set CHROME_FIXTURE and CHROME_ARTIFACTS");
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : lightPalette());
+            PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(fixture.toUtf8().constData()));
+            w.resize(1104, 642); w.show(); QTest::qWaitForWindowExposed(&w); QTest::qWait(600);
+            w.addTab(Fm::FilePath::fromLocalPath(fixture.toUtf8().constData())); QTest::qWait(300);
+            const QString tag = dark ? QStringLiteral("dark") : QStringLiteral("light");
+            QDir().mkpath(out_); w.grab().save(out_ + QLatin1Char('/') + tag + QStringLiteral("-fixture-1104x642.png"));
+            Fm::FilePath parent; QDir dir(fixture); const auto infos = [&] {
+                const Fm::FilePath path = Fm::FilePath::fromLocalPath(dir.filePath(QStringLiteral("notas.txt")).toUtf8().constData());
+                GFileInfo* gi = g_file_query_info(path.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+                Fm::FileInfoList l; l.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, path.parent())); parent = path.parent(); return l; }();
+            Fm::FileMenu menu(infos, infos.front(), parent);
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
+            menu.popup(w.mapToGlobal(QPoint(300, 200))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(200);
+            menu.cutAction()->setEnabled(true); menu.copyAction()->setEnabled(true); menu.renameAction()->setEnabled(true); QTest::qWait(60);
+            menu.grab().save(out_ + QLatin1Char('/') + tag + QStringLiteral("-filemenu.png"));
+            menu.close();
+        }
     }
     void darkChromeIsDarkAndLegible() {
         auto w = open(darkPalette());

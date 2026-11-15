@@ -26,6 +26,7 @@
 #include "application.h"
 #include "mainwindow.h"
 #include "launcher.h"
+#include "explorerchrome.h"
 #include <QAction>
 #include <QPainter>
 #include <QProxyStyle>
@@ -379,6 +380,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             menu->insertAction(menu->separator1(), action);
         }
     }
+    explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {

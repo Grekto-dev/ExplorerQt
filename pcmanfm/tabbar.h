@@ -54,6 +54,7 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void dragEnterEvent(QDragEnterEvent *event) override;
+    void paintEvent(QPaintEvent *event) override;
     QSize tabSizeHint (int index) const override;
     QSize minimumTabSizeHint (int index) const override;
     void tabInserted(int index) override;

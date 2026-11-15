@@ -60,16 +60,16 @@ QString ExplorerAnimation::themed(const QString& css, bool dark) {
     return out;
 }
 QString ExplorerAnimation::menuStyleSheet() {
-    // Light: menu surface #f9f9f9 seen in A11-hover-mais; radius/border/hover UNMEASURED until partB (see explorertokens.h).
-    // Rows are 32 px (24 + 2*4 padding). Exact transition duration/easing remain indeterminate at ~65 ms median sampling.
+    // partB: surface #fcfcfc, border 1px ~#f0f0f0, radius 8, hover #f2f2f3, item step 32 px (22 + 2*4 padding + 2*1 margin),
+    // separator row 9 px (1 + 2*4). Transition duration/easing remain indeterminate at ~65 ms median sampling.
     const auto& c = ExplorerTokens::chrome(darkMode());
     return QStringLiteral(
         "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:4px; }"
-        "QMenu::item { min-height:24px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }"
+        "QMenu::item { min-height:22px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }"
         "QMenu::item:selected { background:%4; color:%2; }"
         "QMenu::item:disabled { color:%5; }"
-        "QMenu::separator { height:1px; background:%3; margin:4px 8px; }")
-        .arg(QLatin1String(c.menuBg), QLatin1String(c.text), QLatin1String(c.menuBorder), QLatin1String(c.menuHover), QLatin1String(c.textDisabled));
+        "QMenu::separator { height:1px; background:%6; margin:4px 8px; }")
+        .arg(QLatin1String(c.menuBg), QLatin1String(c.text), QLatin1String(c.menuBorder), QLatin1String(c.menuHover), QLatin1String(c.textDisabled), QLatin1String(c.menuSep));
 }
 QString ExplorerAnimation::buttonStyleSheet() {
     const auto& c = ExplorerTokens::chrome(darkMode());
