@@ -369,7 +369,7 @@ private Q_SLOTS:
         auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
         auto* addr = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(addr);
         const QPoint o = addr->mapTo(w.get(), QPoint());
-        const auto blueRowsAt = [&](const QImage& im, int x) { int n = 0; for(int y = 0; y < addr->height(); ++y) { const QColor c = im.pixelColor(o.x() + x, o.y() + y); if(c.blue() > 150 && c.red() < 60 && c.green() > 80 && c.green() < 160) ++n; } return n; };
+        const auto blueRowsAt = [&](const QImage& im, int x) { int n = 0; for(int y = addr->height() - 6; y < addr->height(); ++y) {   /* bottom band only: the underline lives there; glyph subpixel fringes of the typed path (random temp dir name) are also blue-ish higher up */ const QColor c = im.pixelColor(o.x() + x, o.y() + y); if(c.blue() > 150 && c.red() < 60 && c.green() > 80 && c.green() < 160) ++n; } return n; };
         const int probe = addr->width() / 2;
         QCOMPARE(blueRowsAt(shot(w.get(), QStringLiteral("light-addr-idle")), probe), 0);   // no accent line when idle
         bar->openEditor(); QTest::qWait(200);
