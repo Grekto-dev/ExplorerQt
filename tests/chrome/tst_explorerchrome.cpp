@@ -452,6 +452,18 @@ private:
             if(im.pixelColor(o.x() + x, o.y() + y).lightness() < 110) { *minX = qMin(*minX, x); *maxX = qMax(*maxX, x); }
         return *maxX >= 0;
     }
+    // Start column of the title text: the widest run of ink columns (gap <= 6 px) of at least 25 px in [x0,x1); the folder icon and
+    // the close button are narrower, so they do not count. -1: no title there.
+    static int titleStart(const QImage& im, const QPoint& o, int x0, int x1, int y0, int y1) {
+        int best = -1, bestW = 24, runStart = -1, last = -100;
+        for(int x = x0; x <= x1; ++x) {
+            bool any = false;
+            if(x < x1) for(int y = y0; y < y1 && !any; ++y) any = im.pixelColor(o.x() + x, o.y() + y).lightness() < 110;
+            if(any) { if(runStart < 0) runStart = x; last = x; }
+            else if(runStart >= 0 && x - last > 6) { if(last - runStart + 1 > bestW) { bestW = last - runStart + 1; best = runStart; } runStart = -1; }
+        }
+        return best;
+    }
 private Q_SLOTS:
     void tabTitleOfAFolderWithAnAmpersandIsNotDoubled() {
         QVERIFY(QDir(folder_.path()).mkdir(QStringLiteral("A&B")));
@@ -523,6 +535,70 @@ private Q_SLOTS:
         // mid-drag: exactly one floating label is visible (title ink columns inside the strip row never exceed two labels' worth)
         int inkCols = 0; for(int x = o.x() + 0; x < o.x() + tabs->width(); ++x) { bool any = false; for(int y = r0.top() + 8; y < r0.bottom() - 6 && !any; ++y) any = mid.pixelColor(x, o.y() + y).lightness() < 110; inkCols += any; }
         QVERIFY2(inkCols > 0, "titles visible while dragging");
+    }
+    // ---- review round 3: the tabs that SLIDE (the neighbour that is pushed aside, the tab that is dropped) -------------------
+    // QTabBar animates their card by dragOffset for ~250 ms (tabRect() does not include it). The title has to ride on the card:
+    // frames are captured at several instants of the animation, from the first one (no event processed since the swap/release).
+private:
+    struct Frame { qint64 ms; QImage im; };
+    QList<Frame> sampleFrames(PCManFM::MainWindow* w, int forMs) {
+        QList<Frame> frames; QElapsedTimer t; t.start();
+        frames << Frame{0, w->grab().toImage().convertToFormat(QImage::Format_RGB32)};   // before any event: start of the animation
+        while(t.elapsed() < forMs) { QTest::qWait(8); frames << Frame{t.elapsed(), w->grab().toImage().convertToFormat(QImage::Format_RGB32)}; }
+        return frames;
+    }
+private Q_SLOTS:
+    void theNeighbourPushedAsideByAReorderCarriesItsTitleWithItsSlidingCard() {
+        auto w = open(lightPalette());
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())); QTest::qWait(300);
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs && tabs->count() == 2);
+        tabs->setCurrentIndex(0); tabs->setTabText(0, QStringLiteral("primeira-aba")); tabs->setTabText(1, QStringLiteral("segunda-aba")); QTest::qWait(100);
+        const QPoint o = tabs->mapTo(w.get(), QPoint()); const QRect r0 = tabs->tabRect(0), r1 = tabs->tabRect(1);
+        const QPoint press(r0.left() + 110, r0.center().y()); const int dx = r1.left() - r0.left();   // dropped exactly on the other slot: only the neighbour animates
+        QTest::mousePress(tabs, Qt::LeftButton, Qt::NoModifier, press);
+        for(int i = 1; i <= 8; ++i) QTest::mouseMove(tabs, press + QPoint(dx * i / 8, 0));
+        QCOMPARE(tabs->tabText(0), QStringLiteral("segunda-aba"));   // swapped: the neighbour now slides from slot 1 to slot 0
+        QTest::mouseRelease(tabs, Qt::LeftButton, Qt::NoModifier, press + QPoint(dx, 0));
+        const auto frames = sampleFrames(w.get(), 330);
+        // the neighbour's title can only be left of the dropped tab's icon (+8): [slot0+34, slot1+6)
+        QList<int> offs; int intermediate = 0; int prev = 1 << 30;
+        for(const Frame& f : frames) {
+            const int s = titleStart(f.im, o, r0.left() + 34, r1.left() + 6, r0.top() + 8, r0.bottom() - 6);
+            const int d = s < 0 ? -1000 : s - (r0.left() + 35);   // how far the title is from its final position (-1000: no title in that range)
+            offs << d;
+            if(f.ms == 0)
+                QVERIFY2(s < 0, qPrintable(QStringLiteral("first frame: the card is still under the dropped tab, but its title already sits at slot+%1").arg(s - r0.left())));
+            if(s >= 0) { QVERIFY2(d <= prev + 2, qPrintable(QStringLiteral("title went back: %1 after %2 (t=%3 ms)").arg(d).arg(prev).arg(f.ms))); prev = qMin(prev, d); if(d > 10 && d < 190) ++intermediate; }
+        }
+        QVERIFY2(intermediate >= 2, qPrintable(QStringLiteral("only %1 frames caught the title in transit: %2").arg(intermediate).arg([&]{ QStringList l; for(int v : offs) l << QString::number(v); return l.join(QLatin1Char(',')); }())));
+        QVERIFY2(offs.last() >= -3 && offs.last() <= 3, qPrintable(QStringLiteral("final title offset %1").arg(offs.last())));
+    }
+    void theDroppedTabCarriesItsTitleAndIconWhileItsCardSlidesIntoPlace() {
+        auto w = open(lightPalette());
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())); QTest::qWait(300);
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs && tabs->count() == 2);
+        tabs->setCurrentIndex(0); tabs->setTabText(0, QStringLiteral("primeira-aba")); tabs->setTabText(1, QStringLiteral("segunda-aba")); QTest::qWait(100);
+        const QPoint o = tabs->mapTo(w.get(), QPoint()); const QRect r0 = tabs->tabRect(0), r1 = tabs->tabRect(1);
+        const QPoint press(r0.left() + 110, r0.center().y()); const int dx = 135;   // just past the swap: released far from its slot, a long slide
+        QTest::mousePress(tabs, Qt::LeftButton, Qt::NoModifier, press);
+        for(int i = 1; i <= 8; ++i) QTest::mouseMove(tabs, press + QPoint(dx * i / 8, 0));
+        QCOMPARE(tabs->tabText(0), QStringLiteral("segunda-aba"));
+        QTest::mouseRelease(tabs, Qt::LeftButton, Qt::NoModifier, press + QPoint(dx, 0));
+        const auto frames = sampleFrames(w.get(), 330);
+        int moving = 0, withLabel = 0, withCard = 0;
+        for(const Frame& f : frames) {
+            const int row = o.y() + r0.top() + 12; int cardL = -1;
+            for(int x = o.x() + r0.left(); x < o.x() + r0.left() + 400; ++x) if(hex(f.im, x, row) == QStringLiteral("#f0f5f9")) { cardL = x - o.x(); break; }
+            if(cardL < 0) continue;   // not found (rounded corner / hover): only frames that show the card count
+            ++withCard;
+            if(qAbs(cardL - r1.left()) >= 20) ++moving;
+            int minX, maxX;   // the title starts at +35 of ITS card, wherever the card is right now
+            if(titleInk(f.im, o, cardL + 34, cardL + 46, r0.top() + 8, r0.bottom() - 6, &minX, &maxX)) ++withLabel;
+            else if(qAbs(cardL - r1.left()) >= 20)
+                QVERIFY2(false, qPrintable(QStringLiteral("t=%1 ms: card at %2 (slot %3) but no title ink at card+35").arg(f.ms).arg(cardL).arg(r1.left())));
+        }
+        QVERIFY2(moving >= 3, qPrintable(QStringLiteral("fixture: only %1 frames caught the card sliding (%2 with a card)").arg(moving).arg(withCard)));
+        QVERIFY2(withLabel >= moving, "title must follow the card in every sliding frame");
     }
     void aTabWhoseTitleIsElidedShowsTheFullTitleInATooltip() {
         auto w = open(lightPalette());

@@ -70,6 +70,7 @@ protected:
 private:
     void paintLabel(QPainter* p, const QRect& card, const QIcon& icon, const QString& text) const;
     QWidget* floatingTab() const;
+    int slideOffset(int index) const;
     void watchFloatingTab();
     QPointer<QWidget> floatingWatched_;
     QPoint dragStartPosition_;
