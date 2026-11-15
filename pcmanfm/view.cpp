@@ -186,6 +186,7 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
                 // own selection from a queued 0 ms timer created after this child.
                 QPointer<QObject> editor = static_cast<QChildEvent*>(event)->child();
                 QTimer::singleShot(0, this, [editor] {
+                    if(!editor) return;   // the editor may already be gone: a null timer context would run the lambda anyway
                     QTimer::singleShot(0, editor.data(), [editor] {
                         if(auto* le = qobject_cast<QLineEdit*>(editor.data())) {
                             if(le->text().lastIndexOf(QLatin1Char('.')) == 0 && le->selectedText().isEmpty()) le->selectAll();

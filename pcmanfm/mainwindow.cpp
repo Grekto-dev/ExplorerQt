@@ -1340,25 +1340,35 @@ void MainWindow::on_actionHiddenShortcuts_triggered() {
 void MainWindow::on_actionIconView_triggered() {
     TabPage* page = currentPage();
     page->setViewMode(Fm::FolderView::IconMode);
-    setTabIcon(page);
+    viewModeChanged(page);
 }
 
 void MainWindow::on_actionCompactView_triggered() {
     TabPage* page = currentPage();
     page->setViewMode(Fm::FolderView::CompactMode);
-    setTabIcon(page);
+    viewModeChanged(page);
 }
 
 void MainWindow::on_actionDetailedList_triggered() {
     TabPage* page = currentPage();
     page->setViewMode(Fm::FolderView::DetailedListMode);
-    setTabIcon(page);
+    viewModeChanged(page);
 }
 
 void MainWindow::on_actionThumbnailView_triggered() {
     TabPage* page = currentPage();
     page->setViewMode(Fm::FolderView::ThumbnailMode);
-    setTabIcon(page);
+    viewModeChanged(page);
+}
+
+void MainWindow::viewModeChanged(TabPage* page) {
+    if(!page) {
+        return;
+    }
+    setTabIcon(page);   // also does the Explorer details layout of a recreated tree (explorerLayout)
+    if(page == currentPage()) {
+        updateViewMenuForCurrentPage();   // check the action of the new mode (no triggered() is emitted by setChecked)
+    }
 }
 
 void MainWindow::onTabBarCloseRequested(int index) {

@@ -96,6 +96,10 @@ public:
 
     void updateFromSettings(Settings& settings);
 
+    // Common tail of every view-mode switch (on_action*View_triggered and explorerApplyViewMode): tab icon + the Explorer
+    // details layout (zebra off, Data column second) of a freshly created tree, and the checkable View-menu actions.
+    void viewModeChanged(TabPage* page);
+
     static MainWindow* lastActive() {
         return lastActive_;
     }
