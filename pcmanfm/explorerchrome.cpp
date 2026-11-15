@@ -408,7 +408,7 @@ QWidget#explorerAddress QToolButton#explorerPathMore { background-image:none; pa
 QWidget#explorerAddress QToolButton#explorerPathEnd { background-image:none; padding:0; }
 QWidget#explorerAddress QToolButton:hover { background-color:@segHover@; }
 QWidget#explorerAddress QToolButton:pressed { background-color:@navPressed@; }
-QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; border-radius:4px; padding:0 8px; selection-background-color:@accent@; selection-color:#ffffff; }
+QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; border-radius:4px; padding:0 8px; min-height:29px; max-height:29px; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch { background:@field@; border:1px solid @field@; border-radius:4px; padding:0 6px 0 10px; color:@text@; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch:hover { background:@fieldHover@; border-color:@fieldHover@; }
 QLineEdit#explorerSearch:focus { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; }

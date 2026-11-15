@@ -361,6 +361,23 @@ private Q_SLOTS:
         QToolButton* end = direct.last(); QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
         if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
     }
+    void addressEditModeIs32pxWithATwoPixelAccentLineOnlyWhileEditing() {
+        auto w = open(lightPalette());
+        auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* addr = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(addr);
+        const QPoint o = addr->mapTo(w.get(), QPoint());
+        const auto blueRowsAt = [&](const QImage& im, int x) { int n = 0; for(int y = 0; y < addr->height(); ++y) { const QColor c = im.pixelColor(o.x() + x, o.y() + y); if(c.blue() > 150 && c.red() < 60 && c.green() > 80 && c.green() < 160) ++n; } return n; };
+        const int probe = addr->width() / 2;
+        QCOMPARE(blueRowsAt(shot(w.get(), QStringLiteral("light-addr-idle")), probe), 0);   // no accent line when idle
+        bar->openEditor(); QTest::qWait(200);
+        auto* edit = bar->findChild<QLineEdit*>(); QVERIFY(edit); QTRY_VERIFY(edit->isVisible());
+        QCOMPARE(edit->height(), 32);
+        edit->deselect();   // the select-all highlight is also accent blue; probe only the underline
+        const QImage im = shot(w.get(), QStringLiteral("light-addr-edit"));
+        QCOMPARE(blueRowsAt(im, probe), 2);   // A12 modo-edicao: 2 px #0078d4 line along the bottom edge
+        bar->closeEditor(); QTest::qWait(100);
+        QCOMPARE(blueRowsAt(shot(w.get(), QStringLiteral("light-addr-idle2")), probe), 0);
+    }
     void tabTitleIsLeftAlignedAfterTheFolderIconLikeA13() {
         auto w = open(lightPalette());
         auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);
