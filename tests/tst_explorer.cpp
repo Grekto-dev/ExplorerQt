@@ -6,6 +6,7 @@
 #include "preferencesdialog.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
+#include "explorertokens.h"
 #include "explorertransferdialog.h"
 #include <fileoperation.h>
 #include <QMessageBox>
@@ -3245,12 +3246,28 @@ private Q_SLOTS:
             {QStringLiteral("explorerRename"),QStringLiteral("rename")}, {QStringLiteral("explorerDelete"),QStringLiteral("delete")},
             {QStringLiteral("explorerSort"),QStringLiteral("sort")}, {QStringLiteral("explorerView"),QStringLiteral("view")},
             {QStringLiteral("explorerMore"),QStringLiteral("more")}};
+        // Every button must carry the glyph of ITS name. Plain buttons: pixel-identical to the glyph of that name. Accent buttons
+        // (A11: cut/copy/rename are accent ink): identical to that name's glyph recoloured with the accent token by the one known
+        // recolouring (alpha kept, colour replaced) - so a glyph swapped between buttons, or any other icon, fails.
+        const auto accentOf = [](const QString& name) {
+            QPixmap px = PCManFM::ExplorerIcons::icon(name).pixmap(20,20);
+            QPainter q(&px); q.setCompositionMode(QPainter::CompositionMode_SourceIn);
+            q.fillRect(px.rect(), QColor(QLatin1String(PCManFM::ExplorerTokens::chrome(PCManFM::ExplorerAnimation::darkMode()).iconAccent)));
+            q.end(); return px.toImage().convertToFormat(QImage::Format_ARGB32);
+        };
+        const QStringList accentGlyphs{QStringLiteral("cut"), QStringLiteral("copy"), QStringLiteral("rename")};
+        QMap<QString, QImage> seen;
         for(const auto& [widgetName, iconName] : wiredIcons) {
             auto* button = window->findChild<QToolButton*>(widgetName);
             QVERIFY2(button, qPrintable(widgetName));
-            const bool accented = iconName == QLatin1String("cut") || iconName == QLatin1String("copy") || iconName == QLatin1String("rename");   // A11: accent ink when enabled (top r2)
-            const bool same = button->icon().pixmap(20,20).toImage() == PCManFM::ExplorerIcons::icon(iconName).pixmap(20,20).toImage();
-            QVERIFY2(accented ? !button->icon().isNull() && !same : same, qPrintable(widgetName));
+            const QImage actual = button->icon().pixmap(20,20).toImage().convertToFormat(QImage::Format_ARGB32);
+            const QImage plain = PCManFM::ExplorerIcons::icon(iconName).pixmap(20,20).toImage().convertToFormat(QImage::Format_ARGB32);
+            QVERIFY2(!actual.isNull() && !plain.isNull(), qPrintable(widgetName));
+            const QImage expected = accentGlyphs.contains(iconName) ? accentOf(iconName) : plain;
+            QVERIFY2(actual == expected, qPrintable(QStringLiteral("%1 must show the '%2' glyph").arg(widgetName, iconName)));
+            for(auto it = seen.cbegin(); it != seen.cend(); ++it)   // and the glyphs are really different from one another
+                QVERIFY2(actual != it.value(), qPrintable(QStringLiteral("%1 shows the same pixels as %2").arg(widgetName, it.key())));
+            seen.insert(widgetName, actual);
         }
         QCOMPARE(title->height(),39);   // 38 strip + 1px divider (measured)
         QCOMPARE(navigation->height(),49);
