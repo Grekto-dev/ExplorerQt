@@ -13,6 +13,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QPalette>
+#include <QPointer>
 #include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTest>
@@ -84,6 +85,26 @@ class FluentAppTest : public QObject {
         QVERIFY2(hits >= 40, qPrintable(QStringLiteral("folder colour %1 found in %2 px (dark=%3)").arg(folder.name()).arg(hits).arg(dark)));
     }
 private Q_SLOTS:
+    // Hermeticity: every case starts from the same global state, whatever ran before it (or in which order),
+    // and none depends on the desktop the test happens to run in.
+    void init() {
+        QApplication::setPalette(QPalette());
+        QFile::remove(g_app->settings().profileDir(QStringLiteral("fluent-ui-test")) + QStringLiteral("/settings.conf"));
+        g_app->settings().load(QStringLiteral("fluent-ui-test"));   // back to the defaults: no preference leaks between cases
+    }
+    void cleanup() {
+        QApplication::setPalette(QPalette());
+        QList<QPointer<PCManFM::PreferencesDialog>> dialogs;          // the --show-pref dialog parseArgs() leaves behind
+        for(QWidget* w : QApplication::topLevelWidgets())
+            if(auto* d = qobject_cast<PCManFM::PreferencesDialog*>(w)) dialogs << d;
+        for(const auto& d : dialogs) delete d.data();
+    }
+    // Guards the isolation done in main(): a second instance (a running app / another test on the same session bus)
+    // makes parseCommandLineArgs() forward over D-Bus and skip the profile/theme/dialog work these cases exercise.
+    void theTestRunsAsTheOnlyInstanceWithAnEmptySystemIconTheme() {
+        QVERIFY2(g_app->isPrimary(), "another instance owns the single-instance D-Bus name: the test must have a private/absent session bus");
+        QVERIFY2(g_app->settings().useFallbackIconTheme(), qPrintable(QStringLiteral("a platform theme supplied the system icon theme %1").arg(QIcon::themeName())));
+    }
     void applicationInitSelectsTheFluentTheme() {
         QCOMPARE(QIcon::themeName().startsWith(QStringLiteral("win11-fluent")), true);
         QCOMPARE(QIcon::fallbackThemeName().startsWith(QStringLiteral("win11-fluent")), true);
@@ -170,6 +191,16 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
+    // Own the process environment: no desktop platform theme (it would supply a system icon theme / colour scheme),
+    // no GTK/style overrides, and NO session bus. With a bus, Application is only the primary instance if nobody else
+    // (the installed app, another test, a second copy of this one) holds org.grekto.Win11ExplorerQt; otherwise
+    // parseCommandLineArgs() forwards over D-Bus and nothing below is exercised. An unreachable address makes the
+    // Application run standalone as primary (its documented no-bus path).
+    qputenv("QT_QPA_PLATFORMTHEME", "");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", noBus);
     qputenv("HOME", config.path().toUtf8());
     qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
     qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
