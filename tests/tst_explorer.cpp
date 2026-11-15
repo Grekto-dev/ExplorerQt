@@ -2450,6 +2450,7 @@ private Q_SLOTS:
         QTest::mouseClick(paste,Qt::LeftButton);
         QFile copied(QDir(destinationDir).filePath(QStringLiteral("original.txt")));
         QTRY_VERIFY_WITH_TIMEOUT(copied.exists(),5000);
+        QTRY_COMPARE_WITH_TIMEOUT(copied.size(),qint64(16),5000);   // the copy is created before its bytes land
         QVERIFY(copied.open(QIODevice::ReadOnly)); QCOMPARE(copied.readAll(),QByteArray("engine-roundtrip")); copied.close();
         view = window->currentPage()->folderView();
         QTRY_COMPARE(view->model()->rowCount(),1);
