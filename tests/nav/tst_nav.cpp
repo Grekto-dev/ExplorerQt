@@ -529,6 +529,101 @@ private Q_SLOTS:
         QTest::mouseClick(details, Qt::LeftButton);
         QTRY_COMPARE(w.currentPage()->viewMode(), Fm::FolderView::DetailedListMode);
     }
+
+    // ---- round 3: health of the engine behind the tree (no double connection, no second tree), scroll, pins, dark ----
+    void clickEmitsChdirOnceAndModeRoundTripKeepsASingleTree() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto* pane = w.findChild<Fm::SidePane*>();
+        int count = 0;
+        QObject::connect(pane, &Fm::SidePane::chdirRequested, pane, [&](int, const Fm::FilePath&) { ++count; });
+        const auto clickDocs = [&](QTreeView* t) {
+            count = 0;
+            const QModelIndex doc = findRow(t, QStringLiteral("Documentos")); QVERIFY(doc.isValid());
+            QTest::mouseClick(t->viewport(), Qt::LeftButton, {}, QPoint(80, t->visualRect(doc).center().y()));
+            QTest::qWait(250);
+            QCOMPARE(count, 1);                                  // one click = one request (the hidden libfm view is not wired twice)
+        };
+        clickDocs(tree);
+        // directory-tree mode and back: the places tree is rebuilt exactly once
+        pane->setMode(Fm::SidePane::ModeDirTree); QTest::qWait(100);
+        QVERIFY2(!explorerNavTree(pane), "the places tree must be hidden in directory-tree mode");
+        pane->setMode(Fm::SidePane::ModePlaces); QTest::qWait(150);
+        QCOMPARE(pane->findChildren<QTreeView*>(QStringLiteral("explorerNavTree")).size(), 1);
+        auto* again = explorerNavTree(pane); QVERIFY(again);
+        QVERIFY2(!qobject_cast<QTreeView*>(pane->view())->isVisible(), "libfm PlacesView stays hidden behind the tree");
+        w.chdir(fp(fx.path())); QTest::qWait(150);
+        clickDocs(again);
+        // every node maps back to the libfm model (open/mount/eject/hide run there)
+        walk(again->model(), QModelIndex(), [&](const QModelIndex& i) { QVERIFY2(i.data(Qt::UserRole + 102).value<QPersistentModelIndex>().isValid(), qPrintable(i.data().toString())); });
+    }
+    void paneScrollThumbIsThinWhenIdleAndWidensOnHover() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        w.resize(1104, 300); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); w.activateWindow();
+        tree->setFocus(); QTest::qWait(100);
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador")); tree->setExpanded(pc, true);
+        auto* sb = tree->verticalScrollBar();
+        QTRY_VERIFY(sb->isVisible() && sb->maximum() > 0);
+        QCOMPARE(sb->width(), 16);
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(80);
+        const auto shot = [&] { return sb->grab().toImage().convertToFormat(QImage::Format_RGB32); };
+        QImage idle = shot();
+        QCOMPARE(hex(idle.pixel(8, 8)), QStringLiteral("#858585"));       // thin thumb (2 px) centred on the 16 px track
+        QCOMPARE(hex(idle.pixel(7, 8)), QStringLiteral("#858585"));
+        QCOMPARE(hex(idle.pixel(5, 8)), QStringLiteral("#f0f0f0"));
+        QCOMPARE(hex(idle.pixel(10, 8)), QStringLiteral("#f0f0f0"));
+        QTest::mouseMove(sb, QPoint(8, 8)); QTest::qWait(150);
+        QImage hov = shot();
+        QCOMPARE(hex(hov.pixel(5, 8)), QStringLiteral("#858585"));        // 6 px thumb while the pointer is over the track
+        QCOMPARE(hex(hov.pixel(10, 8)), QStringLiteral("#858585"));
+        QCOMPARE(hex(hov.pixel(3, 8)), QStringLiteral("#f0f0f0"));
+    }
+    void onlyPinnedItemsCarryAPinAndTheChevronStaysOffUntilHover() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QImage img = grabView(tree);
+        const auto pinInk = [&](const QString& name) { const QRect r = tree->visualRect(findRow(tree, name)); int n = 0;
+            const int cy = r.bottom() + 1 - kExplorerNavItemHeight / 2;
+            for(int y = cy - 8; y <= cy + 8; ++y) for(int x = tree->viewport()->width() - 22; x < tree->viewport()->width(); ++x) if(QColor(img.pixel(x, y)).lightness() < 170) ++n; return n; };
+        QVERIFY(pinInk(QStringLiteral("Downloads")) > 4);
+        QVERIFY(pinInk(QStringLiteral("Documentos")) > 4);
+        QCOMPARE(pinInk(QStringLiteral("Início")), 0);
+        QCOMPARE(pinInk(QStringLiteral("Rede")), 0);
+        // order: Início, pinned..., divider, Este Computador, Rede
+        const QRect pc = tree->visualRect(findRow(tree, QStringLiteral("Este Computador")));
+        const QRect dl = tree->visualRect(findRow(tree, QStringLiteral("Downloads")));
+        QVERIFY(pc.top() > dl.top());
+        QCOMPARE(hex(img.pixel(40, pc.top() + kExplorerNavDividerExtra / 2)), hex(explorerNavTokens(false).divider.rgb()));
+    }
+    void darkTreeChevronPinAndDividerAreLegible() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        QPalette dark;
+        dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        dark.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); dark.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+        QApplication::setPalette(dark);
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        QTest::mouseMove(tree->viewport(), QPoint(100, 5)); QTest::qWait(60);
+        const QImage img = grabView(tree);
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+        const QRect r = tree->visualRect(pc); const int cy = r.bottom() + 1 - kExplorerNavItemHeight / 2;
+        int light = 0; for(int y = cy - 8; y <= cy + 8; ++y) for(int x = kExplorerNavChevronX - 8; x <= kExplorerNavChevronX + 8; ++x) if(QColor(img.pixel(x, y)).lightness() > 150) ++light;
+        QVERIFY2(light > 5, "chevron must be light ink on the dark pane");
+        const QRect dl = tree->visualRect(findRow(tree, QStringLiteral("Downloads"))); int pin = 0;
+        for(int y = dl.center().y() - 8; y <= dl.center().y() + 8; ++y) for(int x = tree->viewport()->width() - 22; x < tree->viewport()->width(); ++x) if(QColor(img.pixel(x, y)).lightness() > 120) ++pin;
+        QVERIFY2(pin > 4, "pin must be light on the dark pane");
+        const QColor div(img.pixel(40, r.top() + kExplorerNavDividerExtra / 2));
+        QVERIFY2(div.lightness() > QColor(img.pixel(40, r.top() + 3)).lightness() + 10, qPrintable(div.name()));
+        // text of an ordinary row is light, icon is not black
+        const QRect dr = tree->visualRect(findRow(tree, QStringLiteral("Imagens"))); int maxText = 0, maxIcon = 0;
+        for(int y = dr.top(); y <= dr.bottom(); ++y) { for(int x = 55; x < 110; ++x) maxText = qMax(maxText, QColor(img.pixel(x, y)).lightness()); for(int x = 36; x < 52; ++x) maxIcon = qMax(maxIcon, QColor(img.pixel(x, y)).lightness()); }
+        QVERIFY2(maxText > 180 && maxIcon > 120, qPrintable(QStringLiteral("%1 %2").arg(maxText).arg(maxIcon)));
+    }
 };
 
 int main(int argc, char** argv) {
