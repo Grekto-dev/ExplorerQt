@@ -22,8 +22,11 @@
 #define FM_TABBAR_H
 
 #include <QTabBar>
+#include <QPointer>
 
 class QMouseEvent;
+class QPainter;
+class QIcon;
 
 namespace PCManFM {
 
@@ -42,6 +45,9 @@ public:
         dragStartPosition_ = QPoint();
     }
 
+    // Title as shown on the tab: undo the '&&' mnemonic escape MainWindow applies for QTabBar.
+    static QString displayTitle(const QString& tabText);
+
     // An object property used for knowing whether
     // a tab is dropped into one of our windows:
     static const char* tabDropped;
@@ -54,12 +60,18 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void dragEnterEvent(QDragEnterEvent *event) override;
+    bool event(QEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void paintEvent(QPaintEvent *event) override;
     QSize tabSizeHint (int index) const override;
     QSize minimumTabSizeHint (int index) const override;
     void tabInserted(int index) override;
 
 private:
+    void paintLabel(QPainter* p, const QRect& card, const QIcon& icon, const QString& text) const;
+    QWidget* floatingTab() const;
+    void watchFloatingTab();
+    QPointer<QWidget> floatingWatched_;
     QPoint dragStartPosition_;
     bool dragStarted_;
     bool detachable_;
