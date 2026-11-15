@@ -378,6 +378,19 @@ private Q_SLOTS:
         bar->closeEditor(); QTest::qWait(100);
         QCOMPARE(blueRowsAt(shot(w.get(), QStringLiteral("light-addr-idle2")), probe), 0);
     }
+    void hoveringAnAddressSegmentPaintsARoundedPlate() {
+        auto w = open(lightPalette());
+        auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
+        QToolButton* seg = nullptr;   // the last (current) path segment
+        for(auto* b : bar->findChildren<QToolButton*>()) if(b->isVisible() && b->isCheckable() && (!seg || b->x() > seg->x())) seg = b;
+        QVERIFY(seg); const QPoint inWin = seg->mapTo(w.get(), QPoint());
+        QTest::mouseMove(w.get(), inWin + QPoint(seg->width() / 2, seg->height() / 2)); QTest::qWait(250);
+        QTest::mouseMove(seg, QPoint(seg->width() / 2, seg->height() / 2)); QTest::qWait(250);
+        QVERIFY(seg->underMouse() || seg->testAttribute(Qt::WA_UnderMouse));
+        const QImage im = shot(w.get(), QStringLiteral("light-addr-seg-hover"));
+        // plate colour #f2f3f4 (segHover) inside the segment, away from the text; field (#fbfcfd) just outside it
+        QCOMPARE(hex(im, inWin.x() + 3, inWin.y() + seg->height() / 2), QStringLiteral("#f2f3f4"));
+    }
     void tabTitleIsLeftAlignedAfterTheFolderIconLikeA13() {
         auto w = open(lightPalette());
         auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);
