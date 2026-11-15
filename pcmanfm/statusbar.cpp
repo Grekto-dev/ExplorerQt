@@ -105,6 +105,7 @@ StatusBar::StatusBar(QWidget *parent):
     // selection text), so the first one is always visible and the trailing one follows the selection label.
     separator_ = new QWidget(left); separator_->setFixedSize(1, 12);
     trailingSeparator_ = new QWidget(left); trailingSeparator_->setFixedSize(1, 12); trailingSeparator_->setVisible(false);
+    separator_->setObjectName(QStringLiteral("explorerStatusDivider")); trailingSeparator_->setObjectName(QStringLiteral("explorerStatusTrailingDivider"));
     for(QWidget* d : {separator_, trailingSeparator_}) d->setAutoFillBackground(true);
     selectionLabel_ = new QLabel(left); selectionLabel_->setObjectName(QStringLiteral("explorerStatusSelection")); selectionLabel_->setVisible(false);
     for(QLabel* l : {totalLabel_, selectionLabel_}) l->setContentsMargins(0, 0, 0, 4);   // lifts the text 1 px above the centre line (A14 rows 624..632)
