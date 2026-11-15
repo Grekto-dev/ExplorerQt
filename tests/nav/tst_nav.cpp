@@ -21,6 +21,7 @@
 #include <QLabel>
 #include <QScrollBar>
 #include <QMenu>
+#include <QMessageBox>
 #include <QAction>
 #include <QImage>
 #include <QScopeGuard>
@@ -215,6 +216,43 @@ class NavTest : public QObject {
         d.root = pm->item(1); pm->item(1)->appendRow(item); d.items << item;
         return item;
     }
+
+    static bool menuVisible() { for(QWidget* t : QApplication::topLevelWidgets()) if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible()) return true; return false; }
+    QPoint rowPos(QTreeView* tree, const QModelIndex& node) const { return QPoint(70, tree->visualRect(node).bottom() + 1 - kExplorerNavItemHeight / 2); }
+    // Full drag (enter, move, drop) of `mime` on `node`. Returns whether the move was accepted; when it was, the drop menu is
+    // answered with entry `entry` (-1: leave it alone) and `menuSize` tells how many actions it had.
+    bool dragOnto(QTreeView* tree, const QModelIndex& node, QMimeData* mime, int entry, int* menuSize = nullptr, bool waitForMenu = true) {
+        const QPoint pos = rowPos(tree, node);
+        QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(tree->viewport(), &enter);
+        QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(tree->viewport(), &move);
+        QTimer poll; int picked = 0; int size = 0;
+        QObject::connect(&poll, &QTimer::timeout, &poll, [&] {
+            for(QWidget* t : QApplication::topLevelWidgets()) {
+                if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible() && !realActions(m).isEmpty() && picked == 0) {
+                    size = int(realActions(m).size());
+                    menuTexts_.clear(); for(QAction* a : realActions(m)) menuTexts_ << a->text();
+                    if(entry >= 0) QTest::mouseClick(m, Qt::LeftButton, {}, m->actionGeometry(realActions(m)[entry]).center()); else m->close();
+                    ++picked;
+                }
+                // a job that fails shows its error dialog: it is not what is being tested, close it
+                if(auto* d = qobject_cast<QMessageBox*>(t); d && d->isVisible()) d->close();
+            }
+        });
+        poll.start(40);
+        QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, Qt::NoModifier);
+        dropEv.setDropAction(Qt::CopyAction);
+        QApplication::sendEvent(tree->viewport(), &dropEv);
+        if(move.isAccepted() && waitForMenu) QTest::qWait(1500), QTest::qWait(0);      // the menu runs after the event: give it time
+        else QTest::qWait(250);
+        if(menuSize) *menuSize = size;
+        for(QWidget* t : QApplication::topLevelWidgets()) if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible()) m->close();
+        if(!move.isAccepted()) { [&] { QVERIFY2(!dropEv.isAccepted(), "a refused place must ignore the drop too"); QCOMPARE(picked, 0); }(); }
+        return move.isAccepted();
+    }
+    QStringList menuTexts_;
+    static QByteArray listOf(const QStringList& uris) { QByteArray b; for(const QString& u : uris) b += u.toUtf8() + "\r\n"; return b; }
 
 private Q_SLOTS:
     // popups and the progress/transfer dialogs of the file operations started by a test must not outlive it (they would take the
@@ -840,6 +878,251 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(order(), (QStringList{QStringLiteral("Alfa"), QStringLiteral("Zeta")}), 3000);
         QTRY_VERIFY(findRow(tree, QStringLiteral("Alfa")).row() < findRow(tree, QStringLiteral("Zeta")).row());
         verifyMapping(tree);
+    }
+
+    // ---- round 3: stale signature, drop refusals, MainWindow x global Bookmarks ----
+    // A node whose persistent index is dead acts on nothing (click, menu, drop and drag become silent no-ops): every node of
+    // the tree must map to a LIVE item, whatever recreated the items of the PlacesModel.
+    void theTreeNeverSkipsARebuildOverDeadNodes() {
+        QTemporaryDir fx; makeFixture(fx);
+        QVERIFY(QDir(fx.path()).mkdir(QStringLiteral("reuse")));
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto* pane = paneOf(w);
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name() == QStringLiteral("Reuse")) bookmarks->remove(b); });
+        const auto bookmark = [&]() { for(const auto& b : bookmarks->items()) if(b->name() == QStringLiteral("Reuse")) return b; return std::shared_ptr<const Fm::BookmarkItem>(); };
+        bookmarks->insert(fp(fx.filePath(QStringLiteral("reuse"))), QStringLiteral("Reuse"), -1);
+        QTRY_VERIFY(findRow(tree, QStringLiteral("Reuse")).isValid());
+        verifyMapping(tree);
+        // (a) DirTree and back in ONE window, several times, each followed by the mapping check (the old test checked it only before)
+        for(int i = 0; i < 3; ++i) {
+            pane->setMode(Fm::SidePane::ModeDirTree); QTest::qWait(60);
+            pane->setMode(Fm::SidePane::ModePlaces); QTest::qWait(150);
+            auto* again = explorerNavTree(pane); QVERIFY(again);
+            QTRY_VERIFY(findRow(again, QStringLiteral("Reuse")).isValid());
+            verifyMapping(again);
+        }
+        tree = explorerNavTree(pane);
+        // (b) the PlacesModel deletes and recreates EVERY bookmark item on each change: with a single bookmark the allocator hands
+        //     the same address back (LIFO), the text/role/parent are the same and only the item behind the node is new.
+        int reused = 0;
+        for(int i = 0; i < 40; ++i) {
+            const QStandardItem* before = srcItem(findRow(tree, QStringLiteral("Reuse")));
+            QVERIFY(before);
+            const auto b = bookmark(); QVERIFY(b);
+            bookmarks->remove(b);                                                         // rowsRemoved ... and the same text comes back
+            bookmarks->insert(fp(fx.filePath(QStringLiteral("reuse"))), QStringLiteral("Reuse"), -1);
+            QTest::qWait(30);
+            QTRY_VERIFY(findRow(tree, QStringLiteral("Reuse")).isValid());
+            const QStandardItem* after = srcItem(findRow(tree, QStringLiteral("Reuse")));
+            QVERIFY2(after, "the node of the recreated bookmark points to no live item");
+            if(after == before) ++reused;
+            verifyMapping(tree);
+        }
+        qInfo() << "bookmark item address reused in" << reused << "of 40 recreations";
+        // (c) a click and a context menu on the recreated row still act on it
+        int count = 0; QString last;
+        QObject::connect(pane, &Fm::SidePane::chdirRequested, pane, [&](int, const Fm::FilePath& p) { ++count; last = QString::fromUtf8(p.localPath().get()); });
+        const QModelIndex row = findRow(tree, QStringLiteral("Reuse"));
+        QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(80, tree->visualRect(row).center().y()));
+        QTRY_COMPARE_WITH_TIMEOUT(count, 1, 2000);
+        QCOMPARE(last, fx.filePath(QStringLiteral("reuse")));
+    }
+
+    // ---- file drops: every refusal of the PlacesView rules, and what the jobs do with the accepted-but-impossible ones ----
+    void dropsAreRefusedWithoutMenuOrJobForEveryInvalidTarget() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto pm = Fm::PlacesModel::globalInstance();
+        FakeDevices dev;
+        addVolume(dev, pm.get(), "Unmounted V", "NOMNT-V"); addMount(dev, pm.get(), "Share Drop", "smb://srv/drop");
+        tree->setExpanded(findRow(tree, QStringLiteral("Este Computador")), true);
+        tree->setExpanded(findRow(tree, QStringLiteral("Rede")), true);
+        QTRY_VERIFY(findRow(tree, QStringLiteral("Unmounted V")).isValid() && findRow(tree, QStringLiteral("Share Drop")).isValid());
+        const QString docs = QDir(home_).filePath(QStringLiteral("Documents"));
+        QFile::remove(docs + QStringLiteral("/c.txt"));
+        const QString src = fx.filePath(QStringLiteral("c.txt"));
+        const auto none = [&] { return QDir(docs).entryList(QDir::Files).contains(QStringLiteral("c.txt")); };
+        // (1) an unmounted volume, (2) a mount (a share) refuse a file drag
+        for(const QString& label : {QStringLiteral("Unmounted V"), QStringLiteral("Share Drop")}) {
+            QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)});
+            QVERIFY2(!dragOnto(tree, findRow(tree, label), &mime, 0), qPrintable(label));
+            QVERIFY2(!menuVisible(), qPrintable(label));
+        }
+        // (3) an empty uri-list (only a comment) is no drop at all: no menu, no job, not even accepted
+        for(const QByteArray& payload : {QByteArray("# nothing here\r\n"), QByteArray("\r\n"), QByteArray("# a\r\n# b\r\n\r\n")}) {
+            QMimeData mime; mime.setData(QStringLiteral("text/uri-list"), payload);
+            QVERIFY(mime.hasUrls());          // advertised as a uri-list, but nothing usable in it (Qt may hand over an invalid blank url)
+            QVERIFY2(!dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0), payload.constData());
+            QVERIFY(!menuVisible());
+        }
+        // (4) locations no job could read (no scheme, a scheme nobody serves): refused up front
+        for(const QString& bad : {QStringLiteral("relative/path.txt"), QStringLiteral("nosuchscheme://host/path")}) {
+            QMimeData mime; mime.setData(QStringLiteral("text/uri-list"), listOf({bad}));
+            QVERIFY2(!dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0), qPrintable(bad));
+        }
+        // (5) a valid list with ONE bad entry is refused as a whole (nothing is copied half-way)
+        { QMimeData mime; mime.setData(QStringLiteral("text/uri-list"), listOf({QUrl::fromLocalFile(src).toString(), QStringLiteral("nosuchscheme://x/y")}));
+          QVERIFY(!dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0)); }
+        QVERIFY(!none());
+        QVERIFY(QFile::exists(src));
+        // and the same valid file IS accepted by a normal place (the refusals above are not a broken drop)
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copiar, Mover, Criar link, Cancelar
+        QTRY_VERIFY_WITH_TIMEOUT(none(), 5000);
+        QFile::remove(docs + QStringLiteral("/c.txt"));
+    }
+
+    void droppingOnTheTrashOffersOnlyMoveAndTrashesTheFile() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto pm = Fm::PlacesModel::globalInstance();
+        const bool had = pm->showTrash();
+        const auto restore = qScopeGuard([&] { pm->setShowTrash(had); });
+        pm->setShowTrash(true);
+        if(!pm->showTrash()) QSKIP("this session has no trash:/// (GVfs missing)");
+        QTRY_VERIFY(findRow(tree, QStringLiteral("Lixeira")).isValid());
+        const QString src = fx.filePath(QStringLiteral("a.txt"));
+        // "Cancel" (menu closed without a choice): nothing happens to the file
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Lixeira")), &mime, -1, &n)); QVERIFY2(n == 2, qPrintable(menuTexts_.join(QLatin1Char('|')))); }
+        QVERIFY(QFile::exists(src));
+        // "Mover aqui": the only entry, and the file goes to the trash (not copied into it, not symlinked)
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Lixeira")), &mime, 0, &n)); QVERIFY2(n == 2, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // "Mover aqui" + "Cancelar", no copy/link
+        QTRY_VERIFY_WITH_TIMEOUT(!QFile::exists(src), 6000);
+        const QString trashFiles = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/Trash/files");
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(trashFiles + QStringLiteral("/a.txt")), 4000);
+    }
+
+    void aFolderDroppedIntoItselfOrADescendantLosesNothing() {
+        QTemporaryDir fx; makeFixture(fx);
+        const QString top = fx.filePath(QStringLiteral("top"));
+        QVERIFY(QDir().mkpath(top + QStringLiteral("/inner/deep")));
+        for(const QString& f : {top + QStringLiteral("/t.txt"), top + QStringLiteral("/inner/i.txt"), top + QStringLiteral("/inner/deep/d.txt")}) {
+            QFile file(f); QVERIFY(file.open(QIODevice::WriteOnly)); file.write(f.toUtf8());
+        }
+        const auto snapshot = [&] { QStringList l; QDirIterator it(top, QDir::AllEntries | QDir::NoDotAndDotDot | QDir::System, QDirIterator::Subdirectories);
+                                    while(it.hasNext()) { it.next(); l << it.filePath().mid(top.size()) + QLatin1Char(it.fileInfo().isFile() ? ':' : '/') + QString::number(it.fileInfo().size()); }
+                                    l.sort(); return l; };
+        const QStringList before = snapshot();
+        QCOMPARE(before.size(), 5);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        // the job reports its refusal in a dialog that runs its own loop: close whatever dialog shows up (and say which)
+        QStringList dialogs; QTimer killer;
+        QObject::connect(&killer, &QTimer::timeout, &killer, [&] {
+            for(QWidget* t : QApplication::topLevelWidgets()) if(auto* d = qobject_cast<QDialog*>(t); d && d->isVisible()) {
+                dialogs << QString::fromLatin1(d->metaObject()->className()) + QLatin1Char(':') + d->windowTitle();
+                if(auto* mb = qobject_cast<QMessageBox*>(d)) dialogs << mb->text();
+                d->done(QDialog::Rejected);
+            }
+        });
+        killer.start(50);
+        const auto report = qScopeGuard([&] { qInfo() << "dialogs seen:" << dialogs; });
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name().startsWith(QStringLiteral("Loop "))) bookmarks->remove(b); });
+        bookmarks->insert(fp(top), QStringLiteral("Loop self"), -1);
+        bookmarks->insert(fp(top + QStringLiteral("/inner/deep")), QStringLiteral("Loop deep"), -1);
+        QTRY_VERIFY(findRow(tree, QStringLiteral("Loop deep")).isValid());
+        // the tree does not refuse these on the UI (as PlacesView): the menu opens...
+        for(const QString& label : {QStringLiteral("Loop self"), QStringLiteral("Loop deep")}) {
+            for(int entry : {0, 1}) {                                       // Copiar aqui, Mover aqui
+                QMimeData mime; mime.setUrls({QUrl::fromLocalFile(top)}); int n = 0;
+                QVERIFY2(dragOnto(tree, findRow(tree, label), &mime, entry, &n), qPrintable(label));
+                QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|'))));
+                // ... and the job refuses: wait for it, then the folder is exactly as it was and nothing was nested into it
+                QTest::qWait(800);
+                QCOMPARE(snapshot(), before);
+                QVERIFY2(!QFileInfo::exists(top + QStringLiteral("/top")) && !QFileInfo::exists(top + QStringLiteral("/inner/deep/top")), qPrintable(label));
+                QVERIFY(QFileInfo::exists(top + QStringLiteral("/inner/deep/d.txt")));
+            }
+        }
+    }
+
+    void dropsOfSeveralDirectoriesAndLinksReachThePlace() {
+        QTemporaryDir fx; makeFixture(fx);
+        QTemporaryDir other; QVERIFY(other.isValid());
+        { QFile f(other.filePath(QStringLiteral("o.txt"))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("other"); }
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QString docs = QDir(home_).filePath(QStringLiteral("Documents"));
+        for(const QString& n : {QStringLiteral("a.txt"), QStringLiteral("o.txt"), QStringLiteral("sub")}) { QFile::remove(docs + QLatin1Char('/') + n); QDir(docs + QLatin1Char('/') + n).removeRecursively(); }
+        // files of TWO directories in one drop: all arrive, the sources stay (copy)
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(fx.filePath(QStringLiteral("a.txt"))), QUrl::fromLocalFile(other.filePath(QStringLiteral("o.txt")))}); int n = 0;
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copiar, Mover, Criar link, Cancelar
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(docs + QStringLiteral("/a.txt")) && QFile::exists(docs + QStringLiteral("/o.txt")), 6000);
+        QVERIFY(QFile::exists(fx.filePath(QStringLiteral("a.txt"))) && QFile::exists(other.filePath(QStringLiteral("o.txt"))));
+        // a folder next to a file (several kinds at once), moved: both arrive and leave the origin
+        QFile::remove(docs + QStringLiteral("/a.txt"));
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(fx.filePath(QStringLiteral("a.txt"))), QUrl::fromLocalFile(fx.filePath(QStringLiteral("sub")))});
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 1)); }
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(docs + QStringLiteral("/a.txt")) && QFileInfo(docs + QStringLiteral("/sub")).isDir(), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(!QFile::exists(fx.filePath(QStringLiteral("a.txt"))) && !QFileInfo::exists(fx.filePath(QStringLiteral("sub"))), 6000);
+        // "Criar link": a symbolic link in the place that points to the ORIGINAL (the source is untouched)
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(other.filePath(QStringLiteral("o.txt")))}); QFile::remove(docs + QStringLiteral("/o.txt"));
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 2)); }
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo(docs + QStringLiteral("/o.txt")).isSymLink(), 6000);
+        QCOMPARE(QFileInfo(docs + QStringLiteral("/o.txt")).symLinkTarget(), other.filePath(QStringLiteral("o.txt")));
+        QVERIFY(QFile::exists(other.filePath(QStringLiteral("o.txt"))));
+        QFile::remove(docs + QStringLiteral("/o.txt")); QFile::remove(docs + QStringLiteral("/a.txt")); QDir(docs + QStringLiteral("/sub")).removeRecursively();
+    }
+
+    // ---- MainWindow x the global Bookmarks ----
+    // A change emitted while the window is being destroyed (its widgets are already gone, ~QObject has not cut the
+    // connections yet) must not reach onBookmarksChanged: it used to dereference the deleted menu.
+    void aBookmarkChangeDuringWindowDestructionIsHarmless() {
+        QTemporaryDir fx; makeFixture(fx);
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        for(int i = 0; i < 6; ++i) {
+            auto* w = new MainWindow(fp(fx.path()));
+            w->show(); QVERIFY(QTest::qWaitForWindowExposed(w));
+            // created last = deleted after the menus (children are deleted in creation order)
+            auto* late = new QObject(w);
+            QObject::connect(late, &QObject::destroyed, [&] { Q_EMIT bookmarks->changed(); });
+            delete w;                                   // the lambda above emits Bookmarks::changed from inside ~QWidget
+            QTest::qWait(30);
+        }
+    }
+    // Several windows alive while the bookmarks change: each rebuilds its menu in place, without accumulating separators or
+    // orphan actions (the old code removed the actions without deleting them and added a separator every time).
+    void theBookmarksMenuDoesNotLeakActionsAcrossChanges() {
+        QTemporaryDir fx; makeFixture(fx);
+        for(const char* n : {"b1", "b2"}) QVERIFY(QDir(fx.path()).mkdir(QString::fromLatin1(n)));
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name().startsWith(QStringLiteral("Menu "))) bookmarks->remove(b); });
+        MainWindow w1(fp(fx.path())); MainWindow w2(fp(fx.path()));
+        const auto menuOf = [](MainWindow& w) { return w.findChild<QMenu*>(QStringLiteral("menu_Bookmarks")); };
+        const auto settle = [] { QTest::qWait(20); QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete); QTest::qWait(20); };
+        for(MainWindow* w : {&w1, &w2}) QVERIFY(menuOf(*w));
+        settle();
+        const int base1 = int(menuOf(w1)->actions().size()), baseKids = int(menuOf(w1)->findChildren<QAction*>(Qt::FindDirectChildrenOnly).size());
+        bookmarks->insert(fp(fx.filePath(QStringLiteral("b1"))), QStringLiteral("Menu one"), -1);
+        bookmarks->insert(fp(fx.filePath(QStringLiteral("b2"))), QStringLiteral("Menu two"), -1);
+        settle();
+        const int with2 = int(menuOf(w1)->actions().size());
+        QCOMPARE(with2, base1 + 2);
+        const int kids2 = int(menuOf(w1)->findChildren<QAction*>(Qt::FindDirectChildrenOnly).size());
+        for(int i = 0; i < 12; ++i) {                      // reorder (what the drag does) and rename again and again
+            const auto items = bookmarks->items(); std::shared_ptr<const Fm::BookmarkItem> last;
+            for(const auto& b : items) if(b->name().startsWith(QStringLiteral("Menu "))) last = b;
+            bookmarks->reorder(last, 0);
+            settle();
+        }
+        for(MainWindow* w : {&w1, &w2}) {
+            QMenu* m = menuOf(*w);
+            QCOMPARE(int(m->actions().size()), with2);                                    // no extra separators in the menu
+            int separators = 0; for(QAction* a : m->actions()) separators += a->isSeparator();
+            QCOMPARE(separators, 1);
+            QCOMPARE(int(m->findChildren<QAction*>(Qt::FindDirectChildrenOnly).size()), kids2);   // and no orphan actions kept alive
+        }
+        for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name().startsWith(QStringLiteral("Menu "))) bookmarks->remove(b);
+        settle();
+        QCOMPARE(int(menuOf(w1)->actions().size()), base1);
+        QCOMPARE(int(menuOf(w1)->findChildren<QAction*>(Qt::FindDirectChildrenOnly).size()), baseKids);
     }
     // Evidence only (skipped unless NAV_SHOT_DIR is set): 1104x642 window grabs of /tmp/mk-ref, light and dark.
     void saveScreenshots() {

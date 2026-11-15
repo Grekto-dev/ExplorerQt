@@ -425,6 +425,11 @@ MainWindow::MainWindow(Fm::FilePath path):
 }
 
 MainWindow::~MainWindow() {
+    // The global Bookmarks outlives every window and ~QWidget deletes the menus before ~QObject cuts the connections:
+    // a change emitted in between would run onBookmarksChanged on freed ui pointers.
+    if(bookmarks_) {
+        disconnect(bookmarks_.get(), nullptr, this, nullptr);
+    }
     // The breadcrumb's address editor (Fm::PathEdit) reacts to losing focus by editing the
     // PathBar's layout; if that happens while this window is being torn down it crashes
     // (SIGSEGV in PathEdit::focusOutEvent -> PathBar::closeEditor). Close the editors and drop
@@ -1925,6 +1930,7 @@ void MainWindow::onBookmarksChanged() {
         QAction* action = *it;
         ++it;
         ui.menu_Bookmarks->removeAction(action);
+        action->deleteLater();      // bookmark actions and the old separator are owned by the menu: do not leak them
     }
 
     loadBookmarksMenu();
