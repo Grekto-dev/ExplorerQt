@@ -343,6 +343,24 @@ private Q_SLOTS:
         for(int px = 0; px < a->width(); ++px) for(int py = 8; py < 24; ++py) if(im.pixelColor(o.x() + px, o.y() + py).lightness() < 120) ++inked;
         QVERIFY2(inked > 40, qPrintable(QString::number(inked)));
     }
+    void longPathShowsAnEllipsisButtonAndChevronInsteadOfScrollArrows() {
+        QString deep = folder_.path();
+        for(int i = 0; i < 12; ++i) { deep += QStringLiteral("/segmento-bem-longo-%1").arg(i); }
+        QVERIFY(QDir().mkpath(deep));
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(deep.toUtf8().constData()));
+        w.resize(1104, 642); w.show(); QTest::qWaitForWindowExposed(&w); QTest::qWait(500);
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        const auto direct = bar->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
+        QVERIFY(direct.size() >= 2);
+        QToolButton* more = direct.first();   // Fm::PathBar scroll-to-start button, shown as the A12 "…" disclosure
+        QTRY_VERIFY(more->isVisible());
+        QCOMPARE(more->text(), QString::fromUtf8("\u2026"));
+        QCOMPARE(more->arrowType(), Qt::NoArrow);
+        QVERIFY(more->objectName() == QLatin1String("explorerPathMore"));
+        QToolButton* end = direct.last(); QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
+        if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
+    }
     void tabTitleIsLeftAlignedAfterTheFolderIconLikeA13() {
         auto w = open(lightPalette());
         auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);

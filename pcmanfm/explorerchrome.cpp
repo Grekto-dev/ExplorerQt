@@ -318,6 +318,16 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
 
 void explorerPolishAddress(QWidget* pathBar) {
     if(!pathBar) return;
+    // Fm::PathBar has no ellipsis API: its two scroll buttons (first/last direct tool buttons) are re-dressed as the A12
+    // "…" disclosure (collapsed ancestors, scrolls to the start) and a chevron (scrolls to the end). Behaviour is untouched.
+    const auto direct = pathBar->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
+    if(direct.size() >= 2) {
+        QToolButton* more = direct.first(); QToolButton* end = direct.last();
+        more->setObjectName(QStringLiteral("explorerPathMore")); more->setArrowType(Qt::NoArrow);
+        more->setText(QString::fromUtf8("\u2026")); more->setToolButtonStyle(Qt::ToolButtonTextOnly); more->setFixedWidth(28);
+        end->setObjectName(QStringLiteral("explorerPathEnd")); end->setArrowType(Qt::NoArrow);
+        end->setIcon(icon("chevron-right")); end->setIconSize(QSize(16,16)); end->setToolButtonStyle(Qt::ToolButtonIconOnly); end->setFixedWidth(24);
+    }
     struct Watcher : QObject {
         QPointer<QWidget> buttons; bool pending = false;
         explicit Watcher(QWidget* host, QWidget* b) : QObject(host), buttons(b) {}
@@ -394,6 +404,8 @@ QTabBar::close-button:hover { background:@navHover@; }
 QWidget#explorerAddress { background:@field@; border:0; border-radius:4px; }
 QWidget#explorerAddress:hover { background:@fieldHover@; }
 QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 20px 0 8px; margin:2px 0; min-height:28px; color:@text@; background-image:url(@chevronRight@); background-repeat:no-repeat; background-position:right center; }
+QWidget#explorerAddress QToolButton#explorerPathMore { background-image:none; padding:0; }
+QWidget#explorerAddress QToolButton#explorerPathEnd { background-image:none; padding:0; }
 QWidget#explorerAddress QToolButton:hover { background-color:@segHover@; }
 QWidget#explorerAddress QToolButton:pressed { background-color:@navPressed@; }
 QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; border-radius:4px; padding:0 8px; selection-background-color:@accent@; selection-color:#ffffff; }
