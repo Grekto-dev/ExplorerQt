@@ -340,6 +340,25 @@ bool Settings::loadFile(QString filePath) {
 
     // detailed list columns
     customColumnWidths_ = settings.value(QStringLiteral("CustomColumnWidths"), QVariantList{258,144,120,80,180,180,100,100}).toList();
+    // One-time migration of the PCManFM defaults this fork changed (saveFile always writes every key, so existing profiles
+    // carry the OLD defaults): only when the profile predates the marker AND the value is still EXACTLY the old default
+    // (256,144,120,80,180,180,100,100 / 128); anything the user set differently is kept. saveFile() writes the marker.
+    if(settings.value(QStringLiteral("ExplorerDefaultsVersion"), 0).toInt() < 2) {
+        if(thumbnailIconSize_ == 128) {
+            thumbnailIconSize_ = 96;
+        }
+        const QList<int> oldWidths{256, 144, 120, 80, 180, 180, 100, 100};
+        QList<int> cur;
+        bool ok = true;
+        for(const QVariant& v : std::as_const(customColumnWidths_)) {
+            bool conv = false;
+            cur << v.toInt(&conv);
+            ok = ok && conv;
+        }
+        if(ok && cur == oldWidths) {
+            customColumnWidths_ = QVariantList{258,144,120,80,180,180,100,100};
+        }
+    }
     hiddenColumns_ = settings.value(QStringLiteral("HiddenColumns"), QVariantList{
         int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime),
         int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)}).toList();
@@ -503,6 +522,7 @@ bool Settings::saveFile(QString filePath) {
 
     // detailed list columns
     settings.setValue(QStringLiteral("CustomColumnWidths"), customColumnWidths_);
+    settings.setValue(QStringLiteral("ExplorerDefaultsVersion"), 2);
     QList<int> columns = getHiddenColumns();
     std::sort(columns.begin(), columns.end());
     QList<QVariant> hiddenColumns;

@@ -212,7 +212,10 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
                             : bool(vo->state & QStyle::State_MouseOver);
     QColor fill, border;
     const bool active = vo->state & QStyle::State_Active;
-    const bool current = vo->state & QStyle::State_HasFocus;
+    // "current" = the view's current ROW while the view has focus. State_HasFocus is only set on the cell of
+    // currentIndex() (one column), so a click in Data/Tipo/Tamanho would otherwise lose the black border of column 0.
+    const bool current = view->hasFocus() && view->currentIndex().isValid() && view->currentIndex().row() == row
+                         && view->currentIndex().parent() == vo->index.parent();
     if(selected) {
         fill = active ? t.selectedActive : t.selectedInactive;
         border = !active ? t.selectedBorderInactive : (current ? t.selectedBorderCurrent : t.selectedBorder);
@@ -395,9 +398,9 @@ class ScrollBarHoverFilter final : public QObject {
 public:
     using QObject::QObject;
     bool eventFilter(QObject* watched, QEvent* event) override {
-        if(event->type() == QEvent::Enter || event->type() == QEvent::Leave) {
+        if(event->type() == QEvent::Enter || event->type() == QEvent::Leave || event->type() == QEvent::Hide) {
             if(auto* sb = qobject_cast<QScrollBar*>(watched)) {
-                const bool on = event->type() == QEvent::Enter;
+                const bool on = event->type() == QEvent::Enter;   // Leave and Hide (a bar hidden under the pointer gets no Leave) clear
                 if(sb->property("explorerHover").toBool() != on) {
                     sb->setProperty("explorerHover", on);
                     sb->style()->unpolish(sb);   // QSS re-evaluates dynamic-property selectors on polish
