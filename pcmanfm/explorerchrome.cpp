@@ -531,7 +531,8 @@ void MainWindow::setupExplorerChrome() {
     };
     auto menuButton = [this](QMenu* menu,const char* name,const char* glyph,const QString& label) {
         ExplorerAnimation::styleMenu(menu);
-        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(QString::fromLatin1(glyph) == QLatin1String("new") ? accentIcon(glyph) : icon(glyph)); b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
+        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(icon(glyph));   // A11: the "+" of Novo is plain ink, only cut/copy/rename/share carry the accent
+         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
         b->setMenu(menu); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); explorerCommands_->addWidget(b); return b;
     };
