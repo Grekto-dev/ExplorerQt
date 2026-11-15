@@ -146,7 +146,7 @@ public:
         auto* row = new QHBoxLayout(this); row->setContentsMargins(8,0,0,0); row->setSpacing(0);
         tabs->setProperty("explorerTabs",true); tabs->setObjectName(QStringLiteral("explorerTabs"));
         tabs->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Preferred);
-        tabs->setAutoHide(false); tabs->setTabsClosable(true); tabs->setIconSize(QSize(16,16));
+        tabs->setAutoHide(false); tabs->setTabsClosable(true); tabs->setIconSize(QSize(0,0));   // icon is painted by TabBar::paintEvent (left-aligned, A13)
         tabs->setExpanding(false); tabs->setDrawBase(false);
         row->addWidget(tabs,0,Qt::AlignBottom);
         auto* addHost = new QWidget(this); addHost->setFixedSize(40,ExplorerTokens::kStripHeight);   // "+" centred at y=20 like the reference
@@ -386,7 +386,7 @@ QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator { image:none;
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
 QToolBar#explorerNavigation::separator { background:transparent; width:0; margin:0; }
 QTabBar#explorerTabs { background:transparent; }
-QTabBar::tab { background:transparent; border:0; border-top-left-radius:8px; border-top-right-radius:8px; padding:0 8px 0 12px; height:31px; margin:0; min-width:176px; max-width:238px; color:@text@; }
+QTabBar::tab { background:transparent; border:0; border-top-left-radius:8px; border-top-right-radius:8px; padding:0; height:31px; margin:0; min-width:176px; max-width:238px; color:transparent; }
 QTabBar::tab:selected { background:@tabActive@; }
 QTabBar::tab:!selected:hover { background:@tabHover@; }
 QTabBar::close-button { image:url(@tabClose@); width:16px; height:16px; border-radius:4px; subcontrol-position:right; }

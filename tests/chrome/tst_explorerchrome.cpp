@@ -343,6 +343,19 @@ private Q_SLOTS:
         for(int px = 0; px < a->width(); ++px) for(int py = 8; py < 24; ++py) if(im.pixelColor(o.x() + px, o.y() + py).lightness() < 120) ++inked;
         QVERIFY2(inked > 40, qPrintable(QString::number(inked)));
     }
+    void tabTitleIsLeftAlignedAfterTheFolderIconLikeA13() {
+        auto w = open(lightPalette());
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs")); QVERIFY(tabs);
+        tabs->setTabText(0, QStringLiteral("mk-ref"));   // short title: a centred label would sit near +100, a left-aligned one near +35
+        const QImage im = shot(w.get(), QStringLiteral("light-tab-title"));
+        const QPoint o = tabs->mapTo(w.get(), QPoint()); const QRect r = tabs->tabRect(0);
+        int minX = 1 << 30, maxX = -1;   // ink columns of the title text (dark pixels right of the 16px icon, left of the close button)
+        for(int x = r.left() + 34; x < r.right() - 30; ++x) for(int y = r.top() + 8; y < r.bottom() - 6; ++y)
+            if(im.pixelColor(o.x() + x, o.y() + y).lightness() < 110) { minX = qMin(minX, x); maxX = qMax(maxX, x); }
+        QVERIFY2(maxX >= 0, "no title ink found");
+        // A13: icon at +8..+24, title text starts at ~+34 (left-aligned), nowhere near the centre of a 240 px card
+        QVERIFY2(minX - r.left() <= 44, qPrintable(QString::number(minX - r.left())));
+    }
     void inactiveTabsHaveNoFillAndActiveTabHasMeasuredCardWidth() {
         auto w = open(lightPalette());
         w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())); QTest::qWait(300);
@@ -354,6 +367,29 @@ private Q_SLOTS:
         QCOMPARE(hex(im, o.x() + tabs->tabRect(other).center().x(), o.y() + tabs->tabRect(other).top() + 12), QStringLiteral("#ccdeeb"));   // inactive: strip colour, no fill
         // A13: active card x=249..488 (240 px with the AA edge pixels)
         QVERIFY2(qAbs(tabs->tabRect(active).width() - 240) <= 1, qPrintable(QString::number(tabs->tabRect(active).width())));
+    }
+    // Evidence helper (skipped unless CHROME_FIXTURE=<folder> and CHROME_ARTIFACTS are set): real fixture grabs, light and dark.
+    void evidenceGrabsOfARealFixtureFolder() {
+        const QString fixture = qEnvironmentVariable("CHROME_FIXTURE");
+        if(fixture.isEmpty() || out_.isEmpty()) QSKIP("set CHROME_FIXTURE and CHROME_ARTIFACTS");
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : lightPalette());
+            PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(fixture.toUtf8().constData()));
+            w.resize(1104, 642); w.show(); QTest::qWaitForWindowExposed(&w); QTest::qWait(600);
+            w.addTab(Fm::FilePath::fromLocalPath(fixture.toUtf8().constData())); QTest::qWait(300);
+            const QString tag = dark ? QStringLiteral("dark") : QStringLiteral("light");
+            QDir().mkpath(out_); w.grab().save(out_ + QLatin1Char('/') + tag + QStringLiteral("-fixture-1104x642.png"));
+            Fm::FilePath parent; QDir dir(fixture); const auto infos = [&] {
+                const Fm::FilePath path = Fm::FilePath::fromLocalPath(dir.filePath(QStringLiteral("notas.txt")).toUtf8().constData());
+                GFileInfo* gi = g_file_query_info(path.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+                Fm::FileInfoList l; l.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, path.parent())); parent = path.parent(); return l; }();
+            Fm::FileMenu menu(infos, infos.front(), parent);
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
+            menu.popup(w.mapToGlobal(QPoint(300, 200))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(200);
+            menu.cutAction()->setEnabled(true); menu.copyAction()->setEnabled(true); menu.renameAction()->setEnabled(true); QTest::qWait(60);
+            menu.grab().save(out_ + QLatin1Char('/') + tag + QStringLiteral("-filemenu.png"));
+            menu.close();
+        }
     }
     void darkChromeIsDarkAndLegible() {
         auto w = open(darkPalette());

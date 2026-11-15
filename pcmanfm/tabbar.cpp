@@ -19,6 +19,10 @@
 
 
 #include "tabbar.h"
+#include "explorertokens.h"
+#include "exploreranimation.h"
+#include <QPainter>
+#include <QPaintEvent>
 #include <QPointer>
 #include <QMouseEvent>
 #include <QApplication>
@@ -150,6 +154,31 @@ void TabBar::mouseReleaseEvent(QMouseEvent *event) {
 void TabBar::dragEnterEvent(QDragEnterEvent *event) {
     if(detachable_ && event->mimeData()->hasFormat(QStringLiteral("application/pcmanfm-qt-tab"))) {
         event->ignore();
+    }
+}
+
+// Explorer look (A13): QSS paints the card; the title is transparent there and drawn here, left-aligned, with the
+// 16 px icon at +8 and the title at +35 from the card edge (the close button keeps the right edge, 40 px reserved).
+void TabBar::paintEvent(QPaintEvent* event) {
+    QTabBar::paintEvent(event);
+    if(!property("explorerTabs").toBool()) {
+        return;
+    }
+    const auto& c = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
+    QPainter p(this);
+    for(int i = 0; i < count(); ++i) {
+        const QRect r = tabRect(i);
+        if(!r.intersects(event->rect())) {
+            continue;
+        }
+        const QIcon ic = tabIcon(i);
+        if(!ic.isNull()) {
+            p.drawPixmap(QRect(r.left() + 8, r.top() + (r.height() - 16) / 2, 16, 16), ic.pixmap(QSize(16, 16), devicePixelRatioF()));
+        }
+        const QRect textRect(r.left() + 35, r.top(), qMax(0, r.width() - 35 - 40), r.height());
+        p.setPen(QColor(QLatin1String(c.text)));
+        p.drawText(textRect, Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine,
+                   QFontMetrics(font()).elidedText(tabText(i), Qt::ElideRight, textRect.width()));
     }
 }
 
