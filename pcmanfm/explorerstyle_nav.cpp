@@ -8,7 +8,15 @@
 #include <libfm-qt6/placesview.h>
 #include <libfm-qt6/placesmodel.h>
 #include <libfm-qt6/placesmodelitem.h>
+#include <gio/gio.h>
 #include <QApplication>
+#include <QContextMenuEvent>
+#include <QLayout>
+#include <QMenu>
+#include <QMouseEvent>
+#include <QSet>
+#include <QSortFilterProxyModel>
+#include <QStandardItemModel>
 #include <QHelpEvent>
 #include <QLocale>
 #include <QPainter>
@@ -16,6 +24,7 @@
 #include <QPointer>
 #include <QSplitter>
 #include <QStandardPaths>
+#include <QStorageInfo>
 #include <QStyledItemDelegate>
 #include <QToolTip>
 #include <QTimer>
@@ -58,6 +67,8 @@ Fm::PlacesModelItem* placesItem(const QModelIndex& proxyIndex) {
 }
 
 QString semanticRole(const QModelIndex& index) {
+    const QString own = index.data(kRoleKey).toString();       // our tree stores the role on its nodes
+    if(!own.isEmpty()) return own;
     Fm::PlacesModelItem* item = placesItem(index);
     if(!item) return {};
     const QString key = item->data(kRoleKey).toString();
@@ -72,9 +83,10 @@ QString semanticRole(const QModelIndex& index) {
 
 class NavDelegate final : public QStyledItemDelegate {
 public:
-    using QStyledItemDelegate::QStyledItemDelegate;
+    // tree=false: the hidden libfm view (group headers are zero-height roots); tree=true: our own tree (real top-level rows).
+    explicit NavDelegate(QObject* parent, bool tree = false) : QStyledItemDelegate(parent), tree_(tree) {}
 
-    static bool isRoot(const QModelIndex& i) { return !i.parent().isValid(); }
+    bool isRoot(const QModelIndex& i) const { return !tree_ && !i.parent().isValid(); }
     static bool startsGroup(const QModelIndex& i) { return i.data(kRoleKey).toString() == QLatin1String("computer"); }
 
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override {
@@ -95,6 +107,7 @@ public:
         const bool hover = option.state & QStyle::State_MouseOver;
         const QWidget* w = option.widget;
         const bool focused = w && w->hasFocus() && w->window()->isActiveWindow();
+        const int off = tree_ && index.parent().isValid() ? kExplorerNavChildIndent : 0;
         p->save();
         p->setRenderHint(QPainter::Antialiasing, true);
         if(selected || hover) {
@@ -105,15 +118,23 @@ public:
         p->setRenderHint(QPainter::Antialiasing, false);
         const QString role = semanticRole(index);
         const QIcon icon = ExplorerIcons::icon(role);
-        const QRect iconRect(kIconLeft, row.top() + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2, kExplorerNavIconSize, kExplorerNavIconSize);
+        const QRect iconRect(kIconLeft + off, row.top() + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2, kExplorerNavIconSize, kExplorerNavIconSize);
         if(!icon.isNull()) icon.paint(p, iconRect, Qt::AlignCenter, QIcon::Normal);
         const bool pinned = index.data(kPinnedKey).toBool();
         const int right = row.right() - kLabelRightPad - (pinned ? kPinWidth : 0);
-        const QRect textRect(kTextLeft, row.top(), qMax(0, right - kTextLeft + 1), kExplorerNavItemHeight);
+        const QRect textRect(kTextLeft + off, row.top(), qMax(0, right - kTextLeft - off + 1), kExplorerNavItemHeight);
         p->setPen(t.text);
         p->setFont(option.font);
         p->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, option.fontMetrics.elidedText(index.data(Qt::DisplayRole).toString(), Qt::ElideRight, textRect.width()));
         if(pinned) drawPin(p, QPoint(row.right() - 10, row.top() + kExplorerNavItemHeight / 2), t.glyph);
+        // expander: 16 px Fluent chevron, only while the pointer is over the pane (A10-hover-seta); right = collapsed, down = expanded
+        if(tree_ && index.model()->hasChildren(index) && w) {
+            const auto* view = qobject_cast<const QTreeView*>(w);
+            if(view && view->viewport()->underMouse()) {
+                const QIcon chev = ExplorerIcons::icon(view->isExpanded(index) ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right"));
+                chev.paint(p, QRect(kExplorerNavChevronX + off - 8, row.top() + (kExplorerNavItemHeight - 16) / 2, 16, 16), Qt::AlignCenter, QIcon::Normal);
+            }
+        }
         p->restore();
     }
 
@@ -131,6 +152,7 @@ public:
     }
 
 private:
+    bool tree_;
     // Small pin glyph (UNMEASURED shape: the Windows one is a pushpin tilted 45 degrees).
     static void drawPin(QPainter* p, QPoint c, const QColor& colour) {
         p->save(); p->setRenderHint(QPainter::Antialiasing, true);
@@ -142,6 +164,256 @@ private:
         p->restore();
     }
 };
+
+// ---- the visible tree ------------------------------------------------------------------------------------------------
+// Mirrors the libfm places model (through the places proxy, so "hide" settings are honoured) in the Windows 11 layout:
+//   Início, pinned XDG folders, desktop, user bookmarks, Lixeira | Este Computador (personal folder + drives) | Rede (mounts).
+// Every action is executed by the hidden Fm::PlacesView (open, middle-click new tab, mount-on-click, context menu with
+// new tab/window, mount/unmount/eject, hide ...): the tree only translates its own indices to the places proxy.
+constexpr int kSrcRole = Qt::UserRole + 102;      // QPersistentModelIndex of the PlacesModel item behind a node
+
+class NavTree final : public QTreeView {
+public:
+    explicit NavTree(QWidget* parent) : QTreeView(parent), model_(new QStandardItemModel(this)), timer_(new QTimer(this)) {
+        setObjectName(QStringLiteral("explorerNavTree"));
+        setModel(model_);
+        setHeaderHidden(true);
+        setIndentation(0);                       // indentation is painted by the delegate (8 px for children, measured in A10)
+        setRootIsDecorated(false);
+        setItemsExpandable(true);
+        setExpandsOnDoubleClick(false);
+        setAnimated(false);
+        setUniformRowHeights(false);
+        setEditTriggers(NoEditTriggers);
+        setSelectionMode(SingleSelection);
+        setAcceptDrops(false);
+        setIconSize(QSize(kExplorerNavIconSize, kExplorerNavIconSize));
+        setMouseTracking(true);
+        setFrameShape(QFrame::NoFrame);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setItemDelegate(new NavDelegate(this, true));
+        timer_->setSingleShot(true); timer_->setInterval(0);
+        connect(timer_, &QTimer::timeout, this, [this] { rebuild(); });
+        connect(this, &QTreeView::clicked, this, [this](const QModelIndex& i) { activate(i, 0); });
+        applyStyle(ExplorerAnimation::darkMode());
+    }
+
+    void attach(Fm::PlacesView* places) {
+        if(places_ == places) { rebuild(); return; }
+        places_ = places;
+        if(!places_) { model_->clear(); return; }
+        QAbstractItemModel* pm = places_->model();
+        connect(pm, &QAbstractItemModel::rowsInserted, timer_, [t = timer_] { t->start(); });
+        connect(pm, &QAbstractItemModel::rowsRemoved, timer_, [t = timer_] { t->start(); });
+        connect(pm, &QAbstractItemModel::rowsMoved, timer_, [t = timer_] { t->start(); });
+        connect(pm, &QAbstractItemModel::layoutChanged, timer_, [t = timer_] { t->start(); });
+        connect(pm, &QAbstractItemModel::modelReset, timer_, [t = timer_] { t->start(); });
+        connect(pm, &QAbstractItemModel::dataChanged, timer_, [t = timer_] { t->start(); });
+        connect(places_->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { syncSelection(); });
+        rebuild();
+    }
+
+    void applyStyle(bool dark) { setStyleSheet(explorerNavStyleSheet(dark)); viewport()->update(); }
+
+protected:
+    void drawBranches(QPainter*, const QRect&, const QModelIndex&) const override {}
+
+    bool viewportEvent(QEvent* e) override {
+        if(e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave) viewport()->update();
+        return QTreeView::viewportEvent(e);
+    }
+    void focusInEvent(QFocusEvent* e) override { QTreeView::focusInEvent(e); viewport()->update(); }
+
+    void mousePressEvent(QMouseEvent* e) override {
+        const QModelIndex idx = indexAt(e->pos());
+        if(e->button() == Qt::MiddleButton && idx.isValid()) { activate(idx, 1); return; }   // middle click opens a new tab (libfm rule)
+        QTreeView::mousePressEvent(e);
+    }
+    void mouseReleaseEvent(QMouseEvent* e) override {
+        const QModelIndex idx = indexAt(e->pos());
+        if(e->button() == Qt::LeftButton && idx.isValid() && model_->hasChildren(idx)) {
+            const int off = idx.parent().isValid() ? kExplorerNavChildIndent : 0;
+            if(e->pos().x() < kExplorerNavChevronX + off + 9) {     // the 16 px chevron box (plus the pane edge): expand/collapse only
+                setExpanded(idx, !isExpanded(idx));
+                e->accept();
+                return;
+            }
+        }
+        QTreeView::mouseReleaseEvent(e);
+    }
+    void keyPressEvent(QKeyEvent* e) override {
+        if((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && !(e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
+            const QModelIndex idx = currentIndex();
+            if(idx.isValid()) { activate(idx, 0); return; }
+        }
+        if(e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) return;   // same as Fm::PlacesView: keep the shortcuts of the window
+        QTreeView::keyPressEvent(e);
+    }
+    void contextMenuEvent(QContextMenuEvent* e) override {
+        const QModelIndex idx = indexAt(e->pos());
+        if(!idx.isValid() || !places_) return;
+        const QModelIndex pidx = proxyIndex(idx);
+        if(!pidx.isValid()) return;
+        // The hidden libfm view builds the menu for the row under the event position and pops it up at its own mapToGlobal():
+        // give it the same size and place it so that the row maps to the real click position.
+        places_->resize(size());
+        places_->expandAll();
+        places_->scrollToTop();
+        const QPoint p = places_->visualRect(pidx).center();
+        places_->move(places_->pos() + (e->globalPos() - places_->viewport()->mapToGlobal(p)));
+        places_->setCurrentIndex(pidx);
+        QContextMenuEvent forwarded(QContextMenuEvent::Mouse, p, e->globalPos());
+        QApplication::sendEvent(places_->viewport(), &forwarded);
+        e->accept();
+    }
+
+private:
+    QModelIndex proxyIndex(const QModelIndex& node) const {
+        auto* proxy = places_ ? qobject_cast<QSortFilterProxyModel*>(places_->model()) : nullptr;
+        if(!proxy) return {};
+        const QModelIndex src(node.data(kSrcRole).value<QPersistentModelIndex>());
+        return src.isValid() ? proxy->mapFromSource(src) : QModelIndex();
+    }
+
+    // type 0 = open here, 1 = new tab. The hidden view runs its own click/press slots: mounting an unmounted volume first,
+    // then emitting chdirRequested() to the side pane that MainWindow listens to.
+    void activate(const QModelIndex& node, int type) {
+        if(!places_) return;
+        const QModelIndex pidx = proxyIndex(node);
+        if(!pidx.isValid()) return;
+        if(type == 1) Q_EMIT places_->pressed(pidx); else Q_EMIT places_->clicked(pidx);
+    }
+
+    void syncSelection() {
+        if(!places_ || !places_->selectionModel()) return;
+        auto* proxy = qobject_cast<QSortFilterProxyModel*>(places_->model());
+        if(!proxy) return;
+        const QModelIndexList sel = places_->selectionModel()->selectedIndexes();
+        if(sel.isEmpty()) { selectionModel()->clearSelection(); return; }
+        const QPersistentModelIndex want(proxy->mapToSource(sel.first().sibling(sel.first().row(), 0)));
+        const QModelIndex node = find(QModelIndex(), want);
+        if(node.isValid()) selectionModel()->setCurrentIndex(node, QItemSelectionModel::ClearAndSelect);
+        else selectionModel()->clearSelection();
+    }
+    QModelIndex find(const QModelIndex& parent, const QPersistentModelIndex& src) const {
+        for(int r = 0; r < model_->rowCount(parent); ++r) {
+            const QModelIndex i = model_->index(r, 0, parent);
+            if(QPersistentModelIndex(i.data(kSrcRole).value<QPersistentModelIndex>()) == src) return i;
+            const QModelIndex c = find(i, src);
+            if(c.isValid()) return c;
+        }
+        return {};
+    }
+
+    // Fluent role of a volume/mount node: internal disk, USB/removable or optical, from the GIcon names and the drive flag.
+    static QString driveRole(Fm::PlacesModelItem* it) {
+        GIcon* icon = nullptr; bool removable = false;
+        if(it->type() == Fm::PlacesModelItem::Volume) {
+            GVolume* v = static_cast<Fm::PlacesModelVolumeItem*>(it)->volume();
+            icon = g_volume_get_icon(v);
+            if(GDrive* d = g_volume_get_drive(v)) { removable = g_drive_is_removable(d) || g_drive_is_media_removable(d); g_object_unref(d); }
+        } else if(it->type() == Fm::PlacesModelItem::Mount) {
+            GMount* m = static_cast<Fm::PlacesModelMountItem*>(it)->mount();
+            icon = g_mount_get_icon(m);
+            if(GVolume* v = g_mount_get_volume(m)) {
+                if(GDrive* d = g_volume_get_drive(v)) { removable = g_drive_is_removable(d) || g_drive_is_media_removable(d); g_object_unref(d); }
+                g_object_unref(v);
+            }
+        }
+        QStringList names;
+        if(icon && G_IS_THEMED_ICON(icon)) for(const char* const* n = g_themed_icon_get_names(G_THEMED_ICON(icon)); n && *n; ++n) names << QString::fromUtf8(*n);
+        if(icon) g_object_unref(icon);
+        return explorerDriveRole(names, removable);
+    }
+
+    static bool isNetwork(Fm::PlacesModelItem* it) {
+        if(it->type() != Fm::PlacesModelItem::Volume && it->type() != Fm::PlacesModelItem::Mount) return false;
+        const Fm::FilePath path = it->path();
+        if(!path) return false;
+        if(!path.isNative()) return true;                                 // smb://, sftp://, ... (GVfs without FUSE)
+        const QStorageInfo info(QString::fromUtf8(path.localPath().get()));
+        return info.isValid() && explorerIsNetworkFilesystem(info.fileSystemType(), info.device());
+    }
+
+    QStandardItem* makeNode(Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned) const {
+        auto* node = new QStandardItem(text);
+        node->setEditable(false);
+        node->setData(role, kRoleKey);
+        node->setData(pinned, kPinnedKey);
+        node->setData(QVariant::fromValue(QPersistentModelIndex(src->index())), kSrcRole);
+        node->setToolTip(QString());
+        return node;
+    }
+
+    void rebuild() {
+        auto pm = Fm::PlacesModel::globalInstance();
+        auto* proxy = places_ ? qobject_cast<QSortFilterProxyModel*>(places_->model()) : nullptr;
+        if(!pm || !proxy) return;
+        QSet<QString> open;
+        for(const QString& k : {QStringLiteral("computer"), QStringLiteral("network")}) {
+            const QModelIndex i = findRole(k);
+            if(i.isValid() ? isExpanded(i) : expandedKeys_.contains(k)) open.insert(k);
+        }
+        expandedKeys_ = open;
+        const auto visible = [&](QStandardItem* it) { return proxy->mapFromSource(it->index()).isValid(); };
+        QStandardItem* placesRoot = pm->item(0); QStandardItem* devicesRoot = pm->item(1); QStandardItem* bookmarksRoot = pm->item(2);
+        model_->clear();
+        QStandardItem* top = model_->invisibleRootItem();
+        Fm::PlacesModelItem* computer = nullptr; Fm::PlacesModelItem* network = nullptr; Fm::PlacesModelItem* trash = nullptr; Fm::PlacesModelItem* home = nullptr;
+        for(int i = 0; placesRoot && i < placesRoot->rowCount(); ++i) {
+            auto* item = static_cast<Fm::PlacesModelItem*>(placesRoot->child(i, 0));
+            if(!item || !visible(item)) continue;
+            const QString role = item->data(kRoleKey).toString();
+            if(role == QLatin1String("hidden")) continue;
+            if(role == QLatin1String("computer")) { computer = item; continue; }
+            if(role == QLatin1String("network")) { network = item; continue; }
+            if(role == QLatin1String("trash")) { trash = item; continue; }
+            if(role == QLatin1String("home")) home = item;
+            top->appendRow(makeNode(item, role.isEmpty() ? QStringLiteral("folder") : role, item->text(), item->data(kPinnedKey).toBool()));
+        }
+        for(int i = 0; bookmarksRoot && i < bookmarksRoot->rowCount(); ++i) {
+            auto* item = static_cast<Fm::PlacesModelItem*>(bookmarksRoot->child(i, 0));
+            if(item && visible(item)) top->appendRow(makeNode(item, QStringLiteral("folder"), item->text(), false));
+        }
+        if(trash) top->appendRow(makeNode(trash, QStringLiteral("trash"), trash->text(), false));
+        if(computer) {
+            QStandardItem* pc = makeNode(computer, QStringLiteral("computer"), computer->text(), false);
+            top->appendRow(pc);
+            if(home) pc->appendRow(makeNode(home, QStringLiteral("folder"), QDir::home().dirName().isEmpty() ? home->text() : QDir::home().dirName(), false));
+            for(int i = 0; devicesRoot && i < devicesRoot->rowCount(); ++i) {
+                auto* item = static_cast<Fm::PlacesModelItem*>(devicesRoot->child(i, 0));
+                if(item && visible(item) && !isNetwork(item)) pc->appendRow(makeNode(item, driveRole(item), item->text(), false));
+            }
+        }
+        if(network) {
+            QStandardItem* net = makeNode(network, QStringLiteral("network"), network->text(), false);
+            top->appendRow(net);
+            for(int i = 0; devicesRoot && i < devicesRoot->rowCount(); ++i) {
+                auto* item = static_cast<Fm::PlacesModelItem*>(devicesRoot->child(i, 0));
+                if(item && visible(item) && isNetwork(item)) net->appendRow(makeNode(item, QStringLiteral("network"), item->text(), false));
+            }
+        }
+        for(const QString& k : std::as_const(expandedKeys_)) { const QModelIndex i = findRole(k); if(i.isValid()) setExpanded(i, true); }
+        syncSelection();
+    }
+    QModelIndex findRole(const QString& role) const {
+        for(int r = 0; r < model_->rowCount(); ++r) {
+            const QModelIndex i = model_->index(r, 0);
+            if(i.data(kRoleKey).toString() == role) return i;
+        }
+        return {};
+    }
+
+    QStandardItemModel* model_;
+    QTimer* timer_;
+    QPointer<Fm::PlacesView> places_;
+    QSet<QString> expandedKeys_;
+};
+
+
+NavTree* navTreeOf(QWidget* pane) {     // no Q_OBJECT here: look it up by name as a QTreeView
+    return pane ? static_cast<NavTree*>(pane->findChild<QTreeView*>(QStringLiteral("explorerNavTree"), Qt::FindDirectChildrenOnly)) : nullptr;
+}
 
 struct Pinned { QStandardPaths::StandardLocation loc; const char* role; const char* label; };
 
@@ -235,6 +507,9 @@ QString explorerNavStyleSheet(bool dark) {
 
 void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
     if(!pane) return;
+    if(!qobject_cast<Fm::PlacesView*>(pane->view())) {
+        if(auto* t = navTreeOf(pane)) t->hide();   // directory-tree mode
+    }
     if(auto* places = qobject_cast<Fm::PlacesView*>(pane->view())) {
         if(auto model = Fm::PlacesModel::globalInstance()) installItems(model.get());
         places->setItemDelegateForColumn(0, new NavDelegate(places));
@@ -247,6 +522,12 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
             QObject::connect(places->model(), sig, timer, [timer] { timer->start(); });
         }
         QObject::connect(places->model(), &QAbstractItemModel::layoutChanged, timer, [timer] { timer->start(); });
+        // The visible pane is our own tree; the libfm view stays alive (hidden) as the engine behind it.
+        auto* tree = navTreeOf(pane);
+        if(!tree) { tree = new NavTree(pane); if(pane->layout()) pane->layout()->addWidget(tree); }
+        places->hide();
+        tree->show();
+        tree->attach(places);
     } else if(auto* tree = qobject_cast<QTreeView*>(pane->view())) {
         styleView(tree, ExplorerAnimation::darkMode());   // directory-tree mode keeps the libfm delegate, only the pane look changes
     }
@@ -264,9 +545,27 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
     }
 }
 
+QTreeView* explorerNavTree(Fm::SidePane* pane) {
+    auto* t = navTreeOf(pane);
+    return t && !t->isHidden() ? t : nullptr;
+}
+
 void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark) {
     if(pane) if(auto* tree = qobject_cast<QTreeView*>(pane->view())) { tree->setStyleSheet(explorerNavStyleSheet(dark)); tree->viewport()->update(); }
+    if(pane) if(auto* nav = navTreeOf(pane)) nav->applyStyle(dark);
     if(statusBar) { statusBar->setStyleSheet(explorerNavStyleSheet(dark)); statusBar->update(); }
+}
+
+QString explorerDriveRole(const QStringList& iconNames, bool removable) {
+    for(const QString& n : iconNames) if(n.contains(QLatin1String("optical")) || n.contains(QLatin1String("cdrom")) || n.contains(QLatin1String("dvd"))) return QStringLiteral("optical-drive");
+    return removable ? QStringLiteral("usb") : QStringLiteral("drive");
+}
+
+bool explorerIsNetworkFilesystem(const QByteArray& fsType, const QByteArray& device) {
+    static const QSet<QByteArray> net{"cifs", "smb3", "smbfs", "nfs", "nfs4", "davfs", "9p", "afs", "ncpfs", "ceph", "glusterfs", "lustre"};
+    if(net.contains(fsType)) return true;
+    if(fsType.startsWith("fuse.") && (fsType.contains("sshfs") || fsType.contains("dav") || fsType.contains("rclone") || fsType.contains("gvfs") || fsType.contains("curlftpfs") || fsType.contains("smb"))) return true;
+    return device.startsWith("//") || (device.contains(':') && device.startsWith('/') == false && device.contains("/dev/") == false && fsType.startsWith("fuse"));   // //server/share, host:/export
 }
 
 QString explorerStatusTotalText(int items) {
