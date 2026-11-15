@@ -7,6 +7,7 @@
 #include "explorercontent.h"
 #include "exploreranimation.h"
 #include "tabpage.h"
+#include "mainwindow.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <QAbstractItemView>
@@ -255,9 +256,12 @@ void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleO
         // Details: the pill is painted from CE_ItemViewItem (a QSS ::item rule of an ancestor would otherwise win).
         // Icon/compact/thumbnail: libfm's FolderItemDelegate never calls CE_ItemViewItem; it asks this primitive for the
         // selection/hover background of the LABEL rectangle only (the icon is not highlighted: libfm exposes no item rect).
+        // Horizontal modes (compact/list: decoration Left/Right) reach here from QCommonStyle's CE_ItemViewItem, which our
+        // drawControl already painted the pill for: only the vertical layouts (decoration Top/Bottom) paint it here.
         if(!isTree && element == PE_PanelItemViewItem)
             if(const auto* vo = qstyleoption_cast<const QStyleOptionViewItem*>(option))
-                if(vo->state & (State_Selected | State_MouseOver)) paintRowPill(vo, painter, view);
+                if((vo->decorationPosition == QStyleOptionViewItem::Top || vo->decorationPosition == QStyleOptionViewItem::Bottom)
+                   && (vo->state & (State_Selected | State_MouseOver))) paintRowPill(vo, painter, view);
         return;
     }
     if(element == PE_IndicatorHeaderArrow && qobject_cast<const QHeaderView*>(widget)) {
@@ -454,6 +458,8 @@ bool explorerApplyViewMode(TabPage* page, const char* id) {
     Fm::FolderView* view = page->folderView();
     view->setIconSize(s->libfmMode, QSize(s->libfmIconPx, s->libfmIconPx));
     page->setViewMode(s->libfmMode);   // NOT view->setViewMode(): FolderView's is non-virtual and skips View::applyRubberBandStyle()
+    // same tail as MainWindow::on_action*_triggered: details layout of the recreated tree, tab icon, checked menu action
+    if(auto* mw = qobject_cast<MainWindow*>(page->window())) mw->viewModeChanged(page);
     return true;
 }
 

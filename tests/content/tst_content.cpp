@@ -539,6 +539,38 @@ private Q_SLOTS:
         st.load(QStringLiteral("ui-test"));
     }
 
+    // Review 2 (6): proves the "once": migrate, save, THEN the user picks 128 / 256,... explicitly. Without the marker written by
+    // saveFile() the next load would migrate the user's value again.
+    void explicitOldDefaultValuesChosenAfterMigrationSurvive() {
+        auto& st = static_cast<Application*>(qApp)->settings();
+        const QString file = st.profileDir(QStringLiteral("migration-once")) + QStringLiteral("/settings.conf");
+        QDir().mkpath(QFileInfo(file).absolutePath());
+        QFile::remove(file);
+        {
+            QSettings ini(file, QSettings::IniFormat);
+            ini.beginGroup(QStringLiteral("FolderView"));
+            ini.setValue(QStringLiteral("ThumbnailIconSize"), 128);
+            ini.setValue(QStringLiteral("CustomColumnWidths"), QVariantList{256, 144, 120, 80, 180, 180, 100, 100});
+            ini.endGroup();
+        }
+        QVERIFY(st.load(QStringLiteral("migration-once")));
+        QCOMPARE(st.thumbnailIconSize(), 96);                                   // migrated
+        QCOMPARE(st.getCustomColumnWidths().value(0), 258);
+        QVERIFY(st.save(QStringLiteral("migration-once")));
+        st.setThumbnailIconSize(128);                                           // the user's own later choice
+        st.setCustomColumnWidths(QList<int>{256, 144, 120, 80, 180, 180, 100, 100});
+        QVERIFY(st.save(QStringLiteral("migration-once")));
+        QVERIFY(st.load(QStringLiteral("migration-once")));
+        QCOMPARE(st.thumbnailIconSize(), 128);
+        QCOMPARE(st.getCustomColumnWidths(), (QList<int>{256, 144, 120, 80, 180, 180, 100, 100}));
+        {
+            QSettings ini(file, QSettings::IniFormat);
+            QCOMPARE(ini.value(QStringLiteral("FolderView/ExplorerDefaultsVersion")).toInt(), 2);
+        }
+        QFile::remove(file);
+        st.load(QStringLiteral("ui-test"));
+    }
+
     // ---- R2: indent + column geometry (A03) -------------------------------------------------------
     void listIsIndented15pxAndColumnsMatch() {
         auto w = open(fixture_.path());
@@ -746,6 +778,86 @@ private Q_SLOTS:
         QVERIFY(tree);
         QVERIFY(localContentStyle(tree));
         QCOMPARE(int(page->viewMode()), int(Fm::FolderView::DetailedListMode));
+    }
+
+    // Review 2 (1): the A09 switch must be EQUIVALENT to MainWindow::on_action*_triggered (page->setViewMode + the setTabIcon
+    // layout step): after details -> icons -> details the recreated tree is Nome|Data|Tipo|Tamanho without zebra, the checkable
+    // view actions follow, and the production action path yields the same layout.
+    void roundTripThroughIconsKeepsTheDetailsLayoutAndMenu() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        TabPage* page = w.window.get()->currentPage();
+        auto visualOrder = [](QTreeView* t) {
+            QList<int> order;
+            for(int v = 0; v < t->header()->count(); ++v) {
+                const int l = t->header()->logicalIndex(v);
+                if(!t->header()->isSectionHidden(l)) order << l;
+            }
+            return order;
+        };
+        const QList<int> want{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime,
+                              Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize};
+        auto* actDetails = w.window->findChild<QAction*>(QStringLiteral("actionDetailedList"));
+        auto* actIcons = w.window->findChild<QAction*>(QStringLiteral("actionIconView"));
+        QVERIFY(actDetails && actIcons);
+        QVERIFY(explorerApplyViewMode(page, "m"));
+        QVERIFY(actIcons->isChecked());
+        QVERIFY(!actDetails->isChecked());
+        QVERIFY(explorerApplyViewMode(page, "details"));
+        auto* tree = qobject_cast<QTreeView*>(w.view->childView());
+        QVERIFY(tree);
+        QCOMPARE(visualOrder(tree), want);
+        QVERIFY2(!tree->alternatingRowColors(), "zebra must be off after returning to Details");
+        QVERIFY(actDetails->isChecked());
+        QVERIFY(!actIcons->isChecked());
+        // the production action path ends in the same layout
+        actIcons->trigger();
+        actDetails->trigger();
+        tree = qobject_cast<QTreeView*>(w.view->childView());
+        QVERIFY(tree);
+        QCOMPARE(visualOrder(tree), want);
+        QVERIFY(!tree->alternatingRowColors());
+    }
+
+    // Review 2 (2): in the horizontal modes (compact 's'/'list') libfm calls CE_ItemViewItem, which paints the pill and whose
+    // QCommonStyle implementation then asks PE_PanelItemViewItem again. Exactly one pill must reach the painter: the corner
+    // pixels (antialiased, so a second coat of the same colour would darken them) equal those of the single-paint primitive.
+    void horizontalModesPaintThePillOnce_data() {
+        QTest::addColumn<QString>("id");
+        QTest::newRow("s") << QStringLiteral("s");
+        QTest::newRow("list") << QStringLiteral("list");
+    }
+    void horizontalModesPaintThePillOnce() {
+        QFETCH(QString, id);
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), id.toLatin1().constData()));
+        auto* list = qobject_cast<QListView*>(w.view->childView());
+        QVERIFY(list);
+        auto* st = localContentStyle(list);
+        QVERIFY(st);
+        auto render = [&](bool viaControl) {
+            QImage img(120, 40, QImage::Format_ARGB32_Premultiplied);
+            img.fill(Qt::white);
+            QStyleOptionViewItem opt;
+            opt.initFrom(list);
+            opt.rect = QRect(8, 6, 100, 28);
+            opt.state = QStyle::State_Enabled | QStyle::State_Active | QStyle::State_Selected;
+            opt.index = w.view->model()->index(0, 0);
+            opt.decorationPosition = viaControl ? QStyleOptionViewItem::Left : QStyleOptionViewItem::Top;
+            QPainter p(&img);
+            if(viaControl) st->drawControl(QStyle::CE_ItemViewItem, &opt, &p, list);   // what libfm calls in horizontal modes
+            else st->drawPrimitive(QStyle::PE_PanelItemViewItem, &opt, &p, list);      // what libfm calls in icon modes (one paint)
+            p.end();
+            return img;
+        };
+        const QImage once = render(false), viaControl = render(true);
+        // the primitive really painted something (positive control: not both blank)
+        QVERIFY2(once.pixelColor(60, 20) != QColor(Qt::white), "reference render is blank");
+        QVERIFY2(viaControl.pixelColor(60, 20) != QColor(Qt::white), "CE_ItemViewItem painted no pill");
+        for(int y = 4; y < 12; ++y)
+            for(int x = 6; x < 14; ++x)
+                QVERIFY2(viaControl.pixel(x, y) == once.pixel(x, y), qPrintable(QStringLiteral("corner (%1,%2) %3 != %4").arg(x).arg(y).arg(hex(viaControl.pixelColor(x, y)), hex(once.pixelColor(x, y)))));
     }
 
     // ---- R2: long names in the icon modes + "current" item without highlight ------------------------------

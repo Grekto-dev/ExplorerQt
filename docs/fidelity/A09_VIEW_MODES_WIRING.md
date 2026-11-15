@@ -21,5 +21,8 @@ Wiring the 8 Windows modes (Ctrl+Shift+1..8) is not "minimal" in `explorerchrome
   `StatusBar::setModeActions`); they would move to the `details` and `l` actions;
 * `explorerchrome.cpp:421-424` builds the "Visualizar" tool button from `ui.menu_View_2` (owned by the `top` front).
 The integrator can wire it by calling `explorerApplyViewMode(currentPage(), id)` from each new action's `triggered`.
+`explorerApplyViewMode` ends in `MainWindow::viewModeChanged(page)` (the same tail as `on_action*_triggered`: `setTabIcon` = tab icon +
+zebra off + Data column second in a recreated tree, then `updateViewMenuForCurrentPage` = checked View action), so no extra step is needed;
+note the checked-action update only knows the 4 existing actions until the 6 new ones exist.
 Icon modes: libfm-qt asks the style for the selection/hover background of the LABEL rectangle only
 (`PE_PanelItemViewItem`); the pill is therefore drawn behind the label, not around icon+label as in Windows (difference).
