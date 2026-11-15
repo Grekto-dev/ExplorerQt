@@ -452,6 +452,18 @@ private:
             if(im.pixelColor(o.x() + x, o.y() + y).lightness() < 110) { *minX = qMin(*minX, x); *maxX = qMax(*maxX, x); }
         return *maxX >= 0;
     }
+    // Start column of the title text: the widest run of ink columns (gap <= 6 px) of at least 25 px in [x0,x1); the folder icon and
+    // the close button are narrower, so they do not count. -1: no title there.
+    static int titleStart(const QImage& im, const QPoint& o, int x0, int x1, int y0, int y1) {
+        int best = -1, bestW = 24, runStart = -1, last = -100;
+        for(int x = x0; x <= x1; ++x) {
+            bool any = false;
+            if(x < x1) for(int y = y0; y < y1 && !any; ++y) any = im.pixelColor(o.x() + x, o.y() + y).lightness() < 110;
+            if(any) { if(runStart < 0) runStart = x; last = x; }
+            else if(runStart >= 0 && x - last > 6) { if(last - runStart + 1 > bestW) { bestW = last - runStart + 1; best = runStart; } runStart = -1; }
+        }
+        return best;
+    }
 private Q_SLOTS:
     void tabTitleOfAFolderWithAnAmpersandIsNotDoubled() {
         QVERIFY(QDir(folder_.path()).mkdir(QStringLiteral("A&B")));
@@ -551,15 +563,15 @@ private Q_SLOTS:
         // the neighbour's title can only be left of the dropped tab's icon (+8): [slot0+34, slot1+6)
         QList<int> offs; int intermediate = 0; int prev = 1 << 30;
         for(const Frame& f : frames) {
-            int minX, maxX; const bool ink = titleInk(f.im, o, r0.left() + 34, r1.left() + 6, r0.top() + 8, r0.bottom() - 6, &minX, &maxX);
-            const int d = ink ? minX - (r0.left() + 35) : -1;   // how far the title is from its final position (-1: no title there)
+            const int s = titleStart(f.im, o, r0.left() + 34, r1.left() + 6, r0.top() + 8, r0.bottom() - 6);
+            const int d = s < 0 ? -1000 : s - (r0.left() + 35);   // how far the title is from its final position (-1000: no title in that range)
             offs << d;
             if(f.ms == 0)
-                QVERIFY2(!ink, qPrintable(QStringLiteral("first frame: the card is still under the dropped tab, but its title already sits at slot+%1").arg(minX - r0.left())));
-            if(ink) { QVERIFY2(d <= prev + 2, qPrintable(QStringLiteral("title went back: %1 after %2 (t=%3 ms)").arg(d).arg(prev).arg(f.ms))); prev = qMin(prev, d); if(d > 10 && d < 190) ++intermediate; }
+                QVERIFY2(s < 0, qPrintable(QStringLiteral("first frame: the card is still under the dropped tab, but its title already sits at slot+%1").arg(s - r0.left())));
+            if(s >= 0) { QVERIFY2(d <= prev + 2, qPrintable(QStringLiteral("title went back: %1 after %2 (t=%3 ms)").arg(d).arg(prev).arg(f.ms))); prev = qMin(prev, d); if(d > 10 && d < 190) ++intermediate; }
         }
         QVERIFY2(intermediate >= 2, qPrintable(QStringLiteral("only %1 frames caught the title in transit: %2").arg(intermediate).arg([&]{ QStringList l; for(int v : offs) l << QString::number(v); return l.join(QLatin1Char(',')); }())));
-        QVERIFY2(offs.last() >= -2 && offs.last() <= 9, qPrintable(QStringLiteral("final title offset %1").arg(offs.last())));
+        QVERIFY2(offs.last() >= -3 && offs.last() <= 3, qPrintable(QStringLiteral("final title offset %1").arg(offs.last())));
     }
     void theDroppedTabCarriesItsTitleAndIconWhileItsCardSlidesIntoPlace() {
         auto w = open(lightPalette());

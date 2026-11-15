@@ -224,6 +224,27 @@ bool TabBar::eventFilter(QObject* watched, QEvent* event) {
     return QTabBar::eventFilter(watched, event);
 }
 
+// How far QTabBar has pushed the tab's card off tabRect(i) right now: the ~250 ms slide (dragOffset) of the neighbour that a
+// reorder moves aside and of the tab that has just been dropped. tabRect() does not include it and the offset itself is private;
+// but QTabBar moves the tab's own buttons with the card (QTabBarPrivate::layoutTab "Make buttons follow tab", the same offset
+// paintEvent applies to the card), so the shift is how far a button sits from where the style says its tab keeps it.
+// Public API only; a tab without any button (no close button) has nothing to measure and falls back to tabRect(i).
+int TabBar::slideOffset(int index) const {
+    if(shape() != QTabBar::RoundedNorth && shape() != QTabBar::TriangularNorth && shape() != QTabBar::RoundedSouth && shape() != QTabBar::TriangularSouth) {
+        return 0;
+    }
+    QStyleOptionTab opt;
+    initStyleOption(&opt, index);
+    const struct { QTabBar::ButtonPosition side; QStyle::SubElement home; } sides[] = {
+        {QTabBar::RightSide, QStyle::SE_TabBarTabRightButton}, {QTabBar::LeftSide, QStyle::SE_TabBarTabLeftButton}};
+    for(const auto& s : sides) {
+        if(const QWidget* b = tabButton(index, s.side)) {
+            return b->x() - style()->subElementRect(s.home, &opt, this).x();
+        }
+    }
+    return 0;
+}
+
 void TabBar::paintEvent(QPaintEvent* event) {
     QTabBar::paintEvent(event);
     if(!property("explorerTabs").toBool()) {
@@ -232,7 +253,7 @@ void TabBar::paintEvent(QPaintEvent* event) {
     const bool dragging = floatingTab() != nullptr;
     QPainter p(this);
     for(int i = 0; i < count(); ++i) {
-        const QRect r = tabRect(i);
+        const QRect r = tabRect(i).translated(slideOffset(i), 0);   // where the card is drawn right now
         if(!r.intersects(event->rect()) || (dragging && i == currentIndex())) {
             continue;
         }
