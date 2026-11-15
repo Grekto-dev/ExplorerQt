@@ -33,6 +33,21 @@ QPixmap grabSettled(QWidget* w) {
     return w->grab();
 }
 
+// the ExplorerContentStyle installed by View::applyRubberBandStyle on a child view (null if the view never got it)
+PCManFM::ExplorerContentStyle* localContentStyle(QWidget* child) {
+    for(auto* o : child->children())
+        if(auto* st = dynamic_cast<PCManFM::ExplorerContentStyle*>(o)) return st;
+    return nullptr;
+}
+// number of pixels inside `r` with exactly this colour (the 1 px pill border of a selected label)
+int pixelsOfColor(const QImage& img, const QRect& r, const QColor& c) {
+    int n = 0;
+    for(int y = qMax(0, r.top()); y <= qMin(img.height() - 1, r.bottom()); ++y)
+        for(int x = qMax(0, r.left()); x <= qMin(img.width() - 1, r.right()); ++x)
+            if(img.pixelColor(x, y) == c) ++n;
+    return n;
+}
+
 bool writeFile(const QString& path, qint64 bytes) {
     QFile f(path);
     if(!f.open(QIODevice::WriteOnly)) return false;
@@ -519,7 +534,7 @@ private Q_SLOTS:
         QFETCH(int, icon);
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
-        QVERIFY(explorerApplyViewMode(w.view, id.toLatin1().constData()));
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), id.toLatin1().constData()));
         QCOMPARE(int(w.view->viewMode()), mode);
         QCOMPARE(w.view->iconSize(Fm::FolderView::ViewMode(mode)), QSize(icon, icon));
         QTest::qWait(60);
@@ -527,14 +542,54 @@ private Q_SLOTS:
             auto* list = qobject_cast<QListView*>(w.view->childView());
             QVERIFY(list);
             QCOMPARE(list->iconSize(), QSize(icon, icon));
+            QVERIFY2(localContentStyle(list), "production path must style the recreated QListView");
+            QCOMPARE(int(w.window->currentPage()->viewMode()), mode);   // TabPage/folderSettings_ followed
             // our measured item pitch next to the Windows one (informational record of the remaining difference)
             const QRect r0 = list->visualRect(w.view->model()->index(0, 0));
             const QRect r1 = list->visualRect(w.view->model()->index(1, 0));
             qInfo().noquote() << "A09 measured-vs-ours" << id << "windows pitch" << explorerViewModeSpec(id.toLatin1().constData())->windowsPitch
                               << "ours item" << r0.size() << "dx" << (r1.x() - r0.x()) << "dy" << (r1.y() - r0.y());
         }
-        QVERIFY(!explorerApplyViewMode(w.view, "tiles"));
+        QVERIFY(!explorerApplyViewMode(w.window->currentPage(), "tiles"));
         QCOMPARE(int(w.view->viewMode()), mode);    // an unavailable mode leaves the view alone
+    }
+
+    // Review fix: the A09 switch must go through the PRODUCTION path (TabPage::setViewMode -> View::setViewMode), so the
+    // QListView libfm recreates gets the local style/theme and the page state follows. The old FolderView::setViewMode
+    // call (non-virtual) skipped View::applyRubberBandStyle().
+    void switchingToAnIconModeKeepsTheLocalStyleThemeAndPageState() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        TabPage* page = w.window->currentPage();
+        QVERIFY(localContentStyle(w.tree));                       // details view: control
+        const QString appStyle = qApp->style()->objectName();
+        QVERIFY(explorerApplyViewMode(page, "m"));
+        auto* list = qobject_cast<QListView*>(w.view->childView());
+        QVERIFY(list);
+        QVERIFY2(localContentStyle(list), "the recreated QListView has no local ExplorerContentStyle");
+        QVERIFY2(list->property("explorerContent").toBool(), "the recreated QListView has no explorerContent theme");
+        QVERIFY(list->styleSheet().contains(QLatin1String("explorerContent")));
+        QCOMPARE(qApp->style()->objectName(), appStyle);          // still never an application-wide style
+        QCOMPARE(int(page->viewMode()), int(Fm::FolderView::IconMode));   // folderSettings_ followed
+        // selection pill (border) comes from our style, not the default highlight box
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        list->setFocus();
+        QTest::qWait(300);
+        list->selectionModel()->select(w.view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect);
+        list->selectionModel()->select(w.view->model()->index(1, 0), QItemSelectionModel::Select);
+        list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
+        QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+        const QImage img = grabSettled(list->viewport()).toImage();
+        const ExplorerContentTokens t = explorerContentTokens(false);
+        QVERIFY2(pixelsOfColor(img, list->visualRect(w.view->model()->index(1, 0)), t.selectedBorder) >= 20, "no #0078d4 pill border on the selected icon label");
+        QVERIFY2(pixelsOfColor(img, list->visualRect(w.view->model()->index(0, 0)), t.selectedBorderCurrent) >= 20, "no #000 border on the current selected icon label");
+        // and back to details: the tree is recreated and styled again
+        QVERIFY(explorerApplyViewMode(page, "details"));
+        auto* tree = qobject_cast<QTreeView*>(w.view->childView());
+        QVERIFY(tree);
+        QVERIFY(localContentStyle(tree));
+        QCOMPARE(int(page->viewMode()), int(Fm::FolderView::DetailedListMode));
     }
 
     // ---- R2: long names in the icon modes + "current" item without highlight ------------------------------
@@ -548,9 +603,10 @@ private Q_SLOTS:
         QVERIFY(writeFile(QDir(dir.path()).filePath(QStringLiteral("notas.txt")), 10));
         auto w = open(dir.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 2);
-        QVERIFY(explorerApplyViewMode(w.view, "m"));
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "m"));
         auto* list = qobject_cast<QListView*>(w.view->childView());
         QVERIFY(list);
+        QVERIFY2(localContentStyle(list), "production path must style the recreated QListView");
         QTest::qWait(300);
         const QModelIndex idx = [&] { for(int r = 0; r < 2; ++r) if(w.view->model()->index(r, 0).data().toString() == longName) return w.view->model()->index(r, 0); return QModelIndex(); }();
         QVERIFY(idx.isValid());
@@ -574,13 +630,22 @@ private Q_SLOTS:
     void currentItemInIconModeHasNoHighlightWithoutSelection() {
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
-        QVERIFY(explorerApplyViewMode(w.view, "m"));
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "m"));
         auto* list = qobject_cast<QListView*>(w.view->childView());
         QVERIFY(list);
+        QVERIFY2(localContentStyle(list), "the production switch must leave the icon view with our local style");
         w.window->activateWindow();
         QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
         list->setFocus();
         QTest::qWait(300);
+        {   // positive control: the same grab setup shows OUR pill border for a selected current icon
+            list->selectionModel()->select(w.view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect);
+            list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
+            QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+            const QImage sel = grabSettled(list->viewport()).toImage();
+            QVERIFY2(pixelsOfColor(sel, list->visualRect(w.view->model()->index(0, 0)), explorerContentTokens(false).selectedBorderCurrent) >= 20,
+                     "selected current icon has no #000 pill border");
+        }
         list->selectionModel()->setCurrentIndex(w.view->model()->index(0, 0), QItemSelectionModel::NoUpdate);
         list->selectionModel()->clearSelection();
         QTest::mouseMove(list->viewport(), QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
@@ -742,7 +807,7 @@ private Q_SLOTS:
             auto w = open(QStringLiteral("/tmp/mk-ref"), dark);
             QTRY_VERIFY(w.view->model()->rowCount() > 5);
             for(const char* id : {"xl", "l", "m", "s", "list", "details"}) {
-                QVERIFY(explorerApplyViewMode(w.view, id));
+                QVERIFY(explorerApplyViewMode(w.window->currentPage(), id));
                 QTest::qWait(300);
                 w.window->activateWindow();
                 w.view->childView()->setFocus();
@@ -782,8 +847,18 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
+    // Hermetic like tests/icons/tst_fluentapp.cpp (fc134f7): no platform theme and NO session bus, so Application is the
+    // primary instance whatever else runs (installed app, sibling worktree, parallel test).
+    qputenv("QT_QPA_PLATFORMTHEME", "");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", noBus);
+    qputenv("HOME", config.path().toUtf8());
     qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+    qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
+    qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(QStringLiteral("ui-test"));
