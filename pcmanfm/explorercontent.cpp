@@ -459,7 +459,7 @@ bool explorerApplyViewMode(TabPage* page, const char* id) {
     view->setIconSize(s->libfmMode, QSize(s->libfmIconPx, s->libfmIconPx));
     page->setViewMode(s->libfmMode);   // NOT view->setViewMode(): FolderView's is non-virtual and skips View::applyRubberBandStyle()
     // same tail as MainWindow::on_action*_triggered: details layout of the recreated tree, tab icon, checked menu action
-    if(auto* mw = qobject_cast<MainWindow*>(page->window())) mw->viewModeChanged(page);
+    if(auto* mw = qobject_cast<MainWindow*>(page->window())) mw->viewModeChanged(page, s->id);
     return true;
 }
 

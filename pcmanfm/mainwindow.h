@@ -36,6 +36,8 @@
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/bookmarks.h>
 
+class QActionGroup;
+
 namespace Fm {
 class PathEdit;
 class PathBar;
@@ -96,9 +98,8 @@ public:
 
     void updateFromSettings(Settings& settings);
 
-    // Common tail of every view-mode switch (on_action*View_triggered and explorerApplyViewMode): tab icon + the Explorer
-    // details layout (zebra off, Data column second) of a freshly created tree, and the checkable View-menu actions.
-    void viewModeChanged(TabPage* page);
+    // Common tail for legacy actions and A09: restore the Details layout and sync the active tab's menu.
+    void viewModeChanged(TabPage* page, const char* explorerModeId = nullptr);
 
     static MainWindow* lastActive() {
         return lastActive_;
@@ -256,6 +257,7 @@ protected:
 
 private:
     void setupExplorerChrome();
+    void setupExplorerViewMenu();
     void updateExplorerSearch();
     void updateExplorerDeleteLabel();
     void applyExplorerTheme(); // re-style chrome/menus/buttons when the effective palette flips light<->dark
@@ -279,6 +281,7 @@ private:
     QLineEdit* explorerSearch_ = nullptr;
     QAction* explorerShare_ = nullptr;
     QAction* explorerDetails_ = nullptr;
+    QActionGroup* explorerViewModes_ = nullptr;
     bool explorerDark_ = false; // scheme the chrome stylesheet was last generated for
     QWidget* explorerTitle_ = nullptr;
     Ui::MainWindow ui;

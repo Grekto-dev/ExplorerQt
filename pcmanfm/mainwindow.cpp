@@ -43,6 +43,10 @@
 #include "tabpage.h"
 #include "launcher.h"
 #include "explorerchrome.h"
+#include "exploreranimation.h"
+#include "explorercontent.h"
+#include "explorericons.h"
+#include "explorertokens.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/bookmarkaction.h>
 #include <libfm-qt6/fileoperation.h>
@@ -246,6 +250,10 @@ MainWindow::MainWindow(Fm::FilePath path):
     group->addAction(ui.actionCompactView);
     group->addAction(ui.actionThumbnailView);
     group->addAction(ui.actionDetailedList);
+    // These window shortcuts keep the original libfm mode and configured size;
+    // the six measured menu rows must not take over their key sequences.
+    addActions(group->actions());
+    addAction(ui.actionShowHidden);
 
     group = new QActionGroup(ui.menuSorting);
     group->setExclusive(true);
@@ -401,6 +409,7 @@ MainWindow::MainWindow(Fm::FilePath path):
         setAcceptDrops(true); // we want tab dnd in the simple mode
     }
     setupExplorerChrome();
+    setupExplorerViewMenu();
     createPathBar(settings.pathBarButtons());
 
     if(settings.pathBarButtons()) {
@@ -1346,34 +1355,97 @@ void MainWindow::on_actionHiddenShortcuts_triggered() {
     dialog.exec();
 }
 
+void MainWindow::setupExplorerViewMenu() {
+    auto* menu = ui.menu_View_2;
+    // Chrome attaches the legacy actions here; keep them only in Mostrar.
+    menu->removeAction(ui.actionShowHidden);
+    menu->removeAction(ui.actionShowThumbnails);
+    explorerViewModes_ = new QActionGroup(menu);
+    explorerViewModes_->setExclusive(true);
+
+    const auto frame = ExplorerIcons::icon(QStringLiteral("maximize"));
+    const auto list = ExplorerIcons::icon(QStringLiteral("view"));
+    const struct {
+        const char* id;
+        QString label;
+        QIcon icon;
+    } rows[] = {
+        {"xl", tr("Ícones extra grandes"), frame},
+        {"l", tr("Ícones grandes"), frame},
+        {"m", tr("Ícones médios"), frame},
+        {"s", tr("Ícones pequenos"), ui.actionIconView->icon()},
+        {"list", tr("Lista"), list},
+        {"details", tr("Detalhes"), list},
+        {"tiles", tr("Blocos"), {}},
+        {"content", tr("Conteúdo"), {}},
+    };
+    auto* show = ui.menuViewShow->menuAction();
+    for(const auto& row : rows) {
+        const auto* spec = explorerViewModeSpec(row.id);
+        auto* action = new QAction(row.icon, row.label, menu);
+        menu->insertAction(show, action);
+        if(spec && spec->available) {
+            action->setCheckable(true);
+            action->setData(QByteArray(spec->id));
+            explorerViewModes_->addAction(action);
+            connect(action, &QAction::triggered, this, [this, spec] {
+                explorerApplyViewMode(currentPage(), spec->id);
+            });
+        }
+        else {
+            action->setEnabled(false);
+        }
+    }
+    menu->insertSeparator(show);
+    connect(menu, &QMenu::aboutToShow, this, [this, menu] {
+        // Add a visible current-row cue even when Qt uses the indicator
+        // column for the action icon. The ordinary hover keeps priority.
+        const auto& colors = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
+        const QString css = ExplorerAnimation::menuStyleSheet() + QStringLiteral(
+            "QMenu#menu_View_2::item:checked:!selected { background-color: %1; }")
+            .arg(QLatin1String(colors.menuBorder));
+        if(menu->styleSheet() != css) menu->setStyleSheet(css);
+        updateViewMenuForCurrentPage();
+    });
+    updateViewMenuForCurrentPage();
+}
+
+static void applyLegacyViewMode(MainWindow* window, Fm::FolderView::ViewMode mode) {
+    if(auto* page = window->currentPage()) {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        int size = settings.smallIconSize();
+        if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();
+        else if(mode == Fm::FolderView::ThumbnailMode) size = settings.thumbnailIconSize();
+        // A09 may have resized this slot, but status and shortcuts use Preferences.
+        page->folderView()->setIconSize(mode, QSize(size, size));
+        page->setViewMode(mode);
+        window->viewModeChanged(page);
+    }
+}
+
 void MainWindow::on_actionIconView_triggered() {
-    TabPage* page = currentPage();
-    page->setViewMode(Fm::FolderView::IconMode);
-    viewModeChanged(page);
+    applyLegacyViewMode(this, Fm::FolderView::IconMode);
 }
 
 void MainWindow::on_actionCompactView_triggered() {
-    TabPage* page = currentPage();
-    page->setViewMode(Fm::FolderView::CompactMode);
-    viewModeChanged(page);
+    applyLegacyViewMode(this, Fm::FolderView::CompactMode);
 }
 
 void MainWindow::on_actionDetailedList_triggered() {
-    TabPage* page = currentPage();
-    page->setViewMode(Fm::FolderView::DetailedListMode);
-    viewModeChanged(page);
+    applyLegacyViewMode(this, Fm::FolderView::DetailedListMode);
 }
 
 void MainWindow::on_actionThumbnailView_triggered() {
-    TabPage* page = currentPage();
-    page->setViewMode(Fm::FolderView::ThumbnailMode);
-    viewModeChanged(page);
+    applyLegacyViewMode(this, Fm::FolderView::ThumbnailMode);
 }
 
-void MainWindow::viewModeChanged(TabPage* page) {
+void MainWindow::viewModeChanged(TabPage* page, const char* explorerModeId) {
     if(!page) {
         return;
     }
+    // Small Icons and List share even the same icon size. Only an explicit
+    // Small Icons choice needs a hint, owned by the page (also when moved).
+    page->setProperty("explorerCompactSmallIcons", explorerModeId && qstrcmp(explorerModeId, "s") == 0);
     setTabIcon(page);   // also does the Explorer details layout of a recreated tree (explorerLayout)
     if(page == currentPage()) {
         updateViewMenuForCurrentPage();   // check the action of the new mode (no triggered() is emitted by setChecked)
@@ -1589,27 +1661,42 @@ void MainWindow::updateViewMenuForCurrentPage() {
 
         // view mode
         QAction* modeAction = nullptr;
+        QByteArray explorerMode;
 
         switch(tabPage->viewMode()) {
         case Fm::FolderView::IconMode:
             modeAction = ui.actionIconView;
+            explorerMode = "m";
             break;
 
         case Fm::FolderView::CompactMode:
             modeAction = ui.actionCompactView;
+            explorerMode = tabPage->property("explorerCompactSmallIcons").toBool() ? "s" : "list";
             break;
 
         case Fm::FolderView::DetailedListMode:
             modeAction = ui.actionDetailedList;
+            explorerMode = "details";
             break;
 
-        case Fm::FolderView::ThumbnailMode:
+        case Fm::FolderView::ThumbnailMode: {
             modeAction = ui.actionThumbnailView;
+            const int xl = explorerViewModeSpec("xl")->libfmIconPx;
+            explorerMode = tabPage->folderView()->iconSize(Fm::FolderView::ThumbnailMode) == QSize(xl, xl) ? "xl" : "l";
             break;
+        }
         }
 
         Q_ASSERT(modeAction != nullptr);
         modeAction->setChecked(true);
+        if(explorerViewModes_) {
+            for(auto* action : explorerViewModes_->actions()) {
+                if(action->data().toByteArray() == explorerMode) {
+                    action->setChecked(true);
+                    break;
+                }
+            }
+        }
 
         // sort menu
         // WARNING: Since libfm-qt may have a column that is not handled here,
@@ -2399,6 +2486,7 @@ void MainWindow::updateFromSettings(Settings& settings) {
             }
         }
     }
+    updateViewMenuForCurrentPage();
 }
 
 void MainWindow::on_actionOpenAsAdmin_triggered() {
