@@ -27,6 +27,7 @@
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QKeyEvent>
+#include <QUrl>
 #include <libfm-qt6/foldermenu.h>
 #include <QStyle>
 #include <QPointer>
@@ -87,6 +88,31 @@ private Q_SLOTS:
         QCOMPARE(nav->height(), 48 + 1);                         // 48 row + divider (y=40..88)
         QCOMPARE(cmd->mapTo(w.get(), QPoint()).y(), 89);
         QCOMPARE(cmd->height(), 46 + 1);                         // 46 bar + divider (y=89..135)
+    }
+    void addressAndSearchAlignWithTheMeasuredFields() {
+        auto w = open(lightPalette());
+        auto* address = w->findChild<QWidget*>(QStringLiteral("explorerAddress"));
+        auto* search = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
+        QVERIFY(address && search);
+        QCOMPARE(w->width(), 1104);
+        const int addressX = address->mapTo(w.get(), QPoint()).x();
+        const int addressEnd = addressX + address->width();
+        const int searchX = search->mapTo(w.get(), QPoint()).x();
+        const int searchEnd = searchX + search->width(); // exclusive
+        qInfo("1104px client: address x=%d; search [%d,%d), width=%d", addressX, searchX, searchEnd, search->width());
+        // Visible client pixels from the November 18 light reference; the y=52
+        // scan is clear of the fields' rounded corners and contents.
+        QVERIFY(qAbs(addressX - 202) <= 2);
+        QVERIFY(qAbs(addressEnd - 831) <= 2);
+        QVERIFY(qAbs(searchX - 839) <= 2);
+        QVERIFY(qAbs(searchEnd - 1092) <= 2);
+        QCOMPARE(search->width(), 253);
+        const QImage im = shot(w.get(), QStringLiteral("light-top-geometry"));
+        QCOMPARE(hex(im, addressX - 1, 52), QStringLiteral("#f0f5fa"));
+        QCOMPARE(hex(im, addressX + 2, 52), QStringLiteral("#fbfcfd"));
+        QCOMPARE(hex(im, searchX - 1, 52), QStringLiteral("#f0f5fa"));
+        QCOMPARE(hex(im, searchX + 2, 52), QStringLiteral("#fbfcfd"));
+        QCOMPARE(hex(im, searchEnd, 52), QStringLiteral("#f0f5fa"));
     }
     void lightColoursMatchTheMeasuredPixels() {
         auto w = open(lightPalette());
@@ -363,6 +389,128 @@ private Q_SLOTS:
         QVERIFY(more->objectName() == QLatin1String("explorerPathMore"));
         QToolButton* end = direct.last(); QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
         if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
+    }
+    void breadcrumbOverflowListsHiddenAncestorsAndNavigatesWithHistory() {
+        const QString target = folder_.filePath(QStringLiteral("Pasta & 100%"));
+        const QString recent = QStringLiteral("Visível");
+        QString deep = target;
+        for(int i = 0; i < 9; ++i) deep += QStringLiteral("/ancestral-com-nome-longo-%1").arg(i);
+        deep += QLatin1Char('/') + recent + QStringLiteral("/Atual");
+        QVERIFY(QDir().mkpath(deep));
+        const auto deepest = Fm::FilePath::fromLocalPath(deep.toUtf8().constData());
+        const auto expected = Fm::FilePath::fromLocalPath(target.toUtf8().constData());
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(deepest);
+        w.resize(1104, 642);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        QTRY_VERIFY(w.currentPage()->path() == deepest && more->isVisible() && more->isEnabled());
+        QTest::mouseClick(more, Qt::LeftButton);
+        auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+        QVERIFY2(menu, "Clicking the breadcrumb ellipsis must open a menu, not scroll the path");
+        QAction* ancestor = nullptr;
+        int targetIndex = -1;
+        int nearerIndex = -1;
+        for(auto* action : menu->actions()) {
+            const QString label = action->text();
+            QVERIFY(label != recent && label != QStringLiteral("Atual"));
+            if(label == QStringLiteral("Pasta && 100%")) { ancestor = action; targetIndex = menu->actions().indexOf(action); }
+            if(label == QStringLiteral("ancestral-com-nome-longo-0")) nearerIndex = menu->actions().indexOf(action);
+        }
+        QVERIFY(ancestor);
+        QVERIFY(nearerIndex >= 0 && nearerIndex < targetIndex);
+        if(!out_.isEmpty()) menu->grab().save(out_ + QStringLiteral("/light-breadcrumb-overflow.png"));
+        QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(ancestor).center());
+        QTRY_VERIFY(w.currentPage()->path() == expected);
+        auto* back = w.findChild<QToolButton*>(QStringLiteral("explorerBack")); QVERIFY(back);
+        auto* forward = w.findChild<QToolButton*>(QStringLiteral("explorerForward")); QVERIFY(forward);
+        QTest::mouseClick(back, Qt::LeftButton);
+        QTRY_VERIFY(w.currentPage()->path() == deepest);
+        QTest::mouseClick(forward, Qt::LeftButton);
+        QTRY_VERIFY(w.currentPage()->path() == expected);
+    }
+    void breadcrumbOverflowTracksResizeAndLeavesAltDWorking() {
+        const QString deep = folder_.filePath(QStringLiteral("ancestral-com-nome-longo/filho-com-nome-longo/Atual"));
+        QVERIFY(QDir().mkpath(deep));
+        const auto path = Fm::FilePath::fromLocalPath(deep.toUtf8().constData());
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(path);
+        constexpr int wide = 2400;  // accommodate the isolated TMPDIR's ancestors too
+        w.resize(wide, 642);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        QTRY_VERIFY(w.currentPage()->path() == path && !more->isVisible());
+        w.resize(760, 642);
+        QTRY_VERIFY(more->isVisible() && more->isEnabled());
+        more->setFocus(Qt::TabFocusReason);
+        QTRY_VERIFY(more->hasFocus());
+        QTest::keyClick(more, Qt::Key_Space);
+        auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget()); QVERIFY(menu);
+        QTest::keyClick(menu, Qt::Key_Escape);
+        QTRY_VERIFY(!QApplication::activePopupWidget());
+        // Drain the offscreen platform's queued focus-window events from closing
+        // the popup before simulating the next shortcut in the active window.
+        QCoreApplication::processEvents();
+        w.activateWindow();
+        QCoreApplication::processEvents();
+        QTRY_VERIFY(w.isActiveWindow());
+        auto* view = w.currentPage()->folderView()->childView();
+        view->setFocus();
+        QTRY_VERIFY(view->hasFocus());
+        QTest::keyClick(&w, Qt::Key_D, Qt::AltModifier);
+        QPointer<QLineEdit> edit = bar->findChild<QLineEdit*>();
+        QVERIFY2(edit, "Alt+D did not construct the address editor");
+        QCOMPARE(edit->selectedText(), deep);
+        QTRY_VERIFY(edit && edit->isVisible() && edit->hasFocus());
+        QVERIFY(!more->isVisible());
+        bar->closeEditor();
+        QTRY_VERIFY(more->isVisible());
+        w.resize(wide, 642);
+        QTRY_VERIFY(!more->isVisible());
+        QVERIFY(w.currentPage()->path() == path);
+    }
+    void breadcrumbOverflowPreservesEscapedRemoteUri() {
+        // Standalone PathBar: exercise its real chdir signal without connecting to a server.
+        const auto target = Fm::FilePath::fromUri("smb://example.invalid/share/Pasta%20%26%20100%25");
+        auto deep = target;
+        for(int i = 0; i < 6; ++i) deep = deep.child("ancestral-com-nome-longo");
+        Fm::PathBar bar;
+        bar.setObjectName(QStringLiteral("explorerAddress"));
+        bar.setStyleSheet(PCManFM::explorerStyleSheet(false));
+        bar.resize(350, 32);
+        bar.setPath(deep);
+        PCManFM::explorerPolishAddress(&bar);
+        Fm::FilePath navigated;
+        connect(&bar, &Fm::PathBar::chdir, this, [&](const Fm::FilePath& path) { navigated = path; });
+        bar.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&bar));
+        auto* more = bar.findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        QTRY_VERIFY(more->isVisible() && more->isEnabled());
+        QTest::mouseClick(more, Qt::LeftButton);
+        auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget()); QVERIFY(menu);
+        QAction* ancestor = nullptr;
+        for(auto* action : menu->actions()) if(action->text() == QStringLiteral("Pasta && 100%")) ancestor = action;
+        QVERIFY(ancestor);
+        menu->setActiveAction(ancestor);
+        QTest::keyClick(menu, Qt::Key_Return);
+        QVERIFY(navigated);
+        const QByteArray uri(navigated.uri().get());
+        const auto parsed = QUrl::fromEncoded(uri, QUrl::StrictMode);
+        QVERIFY(parsed.isValid());
+        QCOMPARE(parsed.scheme(), QStringLiteral("smb"));
+        QCOMPARE(parsed.host(), QStringLiteral("example.invalid"));
+        // The VFS can normalize %26 to a literal '&' without changing the target.
+        // Split before decoding so an escaped slash cannot masquerade as a separator.
+        QStringList components;
+        for(const auto& part : parsed.path(QUrl::FullyEncoded).split(QLatin1Char('/'), Qt::KeepEmptyParts)) {
+            components << QUrl::fromPercentEncoding(part.toLatin1());
+        }
+        QCOMPARE(components, (QStringList{QString(), QStringLiteral("share"), QStringLiteral("Pasta & 100%")}));
+        QVERIFY(uri.endsWith("100%25"));
     }
     void addressEditModeIs32pxWithATwoPixelAccentLineOnlyWhileEditing() {
         auto w = open(lightPalette());
