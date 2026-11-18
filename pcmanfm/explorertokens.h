@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Shared colour/size tokens of the Explorer look. Light values are MEASURED on Windows 11 (light theme, 96 dpi;
-// .state/fidelity/reference/phase5/light-*/measurements.json and crops A03/A11/A12/A13). Dark values are our own
-// legible counterparts (fase 2) and are NOT measured in this phase. Mica does not exist on Linux: the measured strip
-// colour is Mica tinted by the blue wallpaper, so the light strip below is that measured sample used as a solid colour.
+// Shared colour/size tokens of the Explorer look. Light reference: 96 DPI, phase 5 crops A03/A11/A12/A13.
+// Dark surface samples: .state/p5/visual-20261118/vm-dark-details.png (1104x642, 96 DPI, client coordinates).
+// Mica varies over the frame; Qt uses representative solid samples, not the material or wallpaper.
 #pragma once
 
 namespace PCManFM::ExplorerTokens {
@@ -51,8 +50,11 @@ inline constexpr Chrome kLight{
     "#c42b1c", "#c43e30", "#1b1b1b", "#6d6d6d", "#a0a0a0", "#fcfcfc", "#f0f0f0", "#f2f2f3", "#f2f3f4", "#7f93a1", "#ededed", "#f9f9f9", "#e9e9e9", "#0078d4"};
 
 inline constexpr Chrome kDark{
-    "#202020", "#1c1c1c", "#2b2b2b", "#2b2b2b", "#262626", "#2b2b2b", "#383838", "#333333", "#383838", "#1f1f1f",
-    "#4a4a4a", "#60cdff", "#272727", "#383838", "#3d3d3d", "#363636", "#404040", "#323232", "#3a3a3a", "#3b3b3b",
+    // Window background follows the content surface. Strip, strip bottom, tab, address row and field use solid samples.
+    // Hover/pressed/edit states, focus accent, command-group separators, ink and outer border remain UNMEASURED.
+    "#191919", "#000c19", "#000b17", "#1a2126", "#262626", "#1a2128", "#3a3a3a", "#272d34", "#383838", "#1f1f1f",
+    "#4a4a4a", "#60cdff", "#191919", "#3a3a3a", "#3d3d3d", "#363636", "#404040", "#323232", "#3a3a3a", "#3b3b3b",
+    // vm-dark-context-full.png did not show a popup: dark menu and tooltip colours remain UNMEASURED.
     "#c42b1c", "#c43e30", "#f0f0f0", "#a6a6a6", "#7d7d7d", "#2b2b2b", "#454545", "#3a3a3a", "#3a3a3a", "#3a3a3a", "#3d3d3d", "#2b2b2b", "#454545", "#60cdff"};
 
 inline constexpr const Chrome& chrome(bool dark) { return dark ? kDark : kLight; }

@@ -19,10 +19,11 @@ namespace Fm { class SidePane; }
 namespace PCManFM {
 
 // Colours/metrics for the navigation pane and status bar. Light values are measured on Windows 11 (build 26300,
-// 96 DPI, see .state/fidelity/reference/phase5/light-*/measurements.json and crops A10/A14). Dark values are our own
-// legible counterparts (UNMEASURED: no dark reference exists for this phase).
+// 96 DPI, see .state/fidelity/reference/phase5/light-*/measurements.json and crops A10/A14).
+// Dark surface/status samples are from .state/p5/visual-20261118/vm-dark-selected.png (96 DPI).
 struct ExplorerNavTokens {
-    QColor background;      // pane and status bar background
+    QColor background;      // status bar and inactive status button background
+    QColor paneBackground;  // navigation pane background
     QColor hover;           // hovered item (light: #e5f3ff measured in A10-hover-*)
     QColor selectedFocus;   // current item while the pane has keyboard focus (#cce8ff)
     QColor selectedBlur;    // current item without focus (#d9d9d9)
@@ -30,8 +31,7 @@ struct ExplorerNavTokens {
     QColor splitter;        // 1px line between pane and file area (#f7f7f7)
     QColor text;            // item text
     QColor glyph;           // pin / chevron / status mode glyphs (#555555 in the status bar)
-    QColor scrollTrack;     // #f0f0f0
-    QColor scrollThumb;     // #858585
+
     QColor modeActiveFill;  // active status-bar mode button fill (#e5f3fb)
     QColor modeActiveBorder;// active status-bar mode button border (#0078d4)
     QColor modeHover;       // UNMEASURED hover of the inactive mode button

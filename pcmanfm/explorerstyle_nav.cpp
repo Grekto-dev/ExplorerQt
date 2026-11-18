@@ -55,17 +55,20 @@ constexpr int kPinWidth = 18;
 
 QString trNav(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerNav", s); }
 
-// Windows 11 light values measured on the reference (A10); dark are our own legible counterparts (UNMEASURED).
+// Windows 11 light values measured on the reference (A10/A14).
 const ExplorerNavTokens kLight{
-    QColor(0xff, 0xff, 0xff), QColor(0xe5, 0xf3, 0xff), QColor(0xcc, 0xe8, 0xff), QColor(0xd9, 0xd9, 0xd9),
+    QColor(0xff, 0xff, 0xff), QColor(0xff, 0xff, 0xff),
+    QColor(0xe5, 0xf3, 0xff), QColor(0xcc, 0xe8, 0xff), QColor(0xd9, 0xd9, 0xd9),
     QColor(0xd6, 0xd6, 0xd6), QColor(0xf7, 0xf7, 0xf7), QColor(0x1b, 0x1b, 0x1b), QColor(0x55, 0x55, 0x55),
-    QColor(0xf0, 0xf0, 0xf0), QColor(0x85, 0x85, 0x85), QColor(0xe5, 0xf3, 0xfb), QColor(0x00, 0x78, 0xd4),
+    QColor(0xe5, 0xf3, 0xfb), QColor(0x00, 0x78, 0xd4),
     QColor(0xf0, 0xf0, 0xf0), QColor(0xf7, 0xf7, 0xf7)};
-const ExplorerNavTokens kDark{                  // UNMEASURED
-    QColor(0x27, 0x27, 0x27), QColor(0x33, 0x33, 0x33), QColor(0x1d, 0x4e, 0x7a), QColor(0x3a, 0x3a, 0x3a),
-    QColor(0x45, 0x45, 0x45), QColor(0x2e, 0x2e, 0x2e), QColor(0xf0, 0xf0, 0xf0), QColor(0xc0, 0xc0, 0xc0),
-    QColor(0x2b, 0x2b, 0x2b), QColor(0x7d, 0x7d, 0x7d), QColor(0x1d, 0x4e, 0x7a), QColor(0x60, 0xcd, 0xff),
-    QColor(0x38, 0x38, 0x38), QColor(0x2e, 0x2e, 0x2e)};
+const ExplorerNavTokens kDark{
+    QColor(0x1c, 0x1c, 0x1c), QColor(0x19, 0x19, 0x19),  // status, pane
+    QColor(0x33, 0x33, 0x33), QColor(0x1d, 0x4e, 0x7a), QColor(0x3a, 0x3a, 0x3a),  // unmeasured nav states
+    QColor(0x45, 0x45, 0x45), QColor(0x2b, 0x2b, 0x2b),  // group divider (unchanged), splitter
+    QColor(0xf0, 0xf0, 0xf0), QColor(0xc0, 0xc0, 0xc0),  // retained ink (shared across nav/status states)
+    QColor(0x4d, 0x4d, 0x4d), QColor(0x63, 0x63, 0x63),  // active status mode fill/border
+    QColor(0x38, 0x38, 0x38), QColor(0xf7, 0xf7, 0xf7)}; // unmeasured mode hover, measured status separator
 
 // "Copiar aqui / Mover aqui / Criar link simbólico aqui / Cancelar" (libfm's DndActionMenu is not exported, so this is our own).
 Qt::DropAction askDropAction(Qt::DropActions possible, const QPoint& pos, QWidget* parent) {
@@ -709,9 +712,9 @@ QString explorerNavStyleSheet(bool dark) {
     return QStringLiteral(
         "QTreeView { background:%1; border:0; outline:0; }\n"
         "QTreeView::item { min-height:0; padding:0; border:0; }\n"
-        "QStatusBar { background:%1; border:0; min-height:%2px; max-height:%2px; }\n"
+        "QStatusBar { background:%2; border:0; min-height:%3px; max-height:%3px; }\n"
         "QStatusBar::item { border:0; }\n")
-        .arg(t.background.name()).arg(kExplorerStatusBarHeight)
+        .arg(t.paneBackground.name(), t.background.name()).arg(kExplorerStatusBarHeight)
         + explorerScrollBarStyleSheet(dark);
 }
 

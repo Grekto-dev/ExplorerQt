@@ -15,6 +15,7 @@
 #include <QtTest>
 #include <QTemporaryDir>
 #include <QTreeView>
+#include <QHeaderView>
 #include <QStatusBar>
 #include <QSplitter>
 #include <QToolButton>
@@ -37,11 +38,21 @@
 #include <libfm-qt6/placesmodelitem.h>
 #include <libfm-qt6/core/bookmarks.h>
 #include <gio/gio.h>
+#include <cmath>
 
 using namespace PCManFM;
 
 namespace {
 QString hex(QRgb c) { return QStringLiteral("#%1").arg(c & 0xffffff, 6, 16, QLatin1Char('0')); }
+
+double contrast(QColor a, QColor b) {
+    const auto luminance = [](QColor c) {
+        const auto linear = [](double x) { return x <= 0.04045 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
+        return 0.2126 * linear(c.redF()) + 0.7152 * linear(c.greenF()) + 0.0722 * linear(c.blueF());
+    };
+    const double x = luminance(a), y = luminance(b);
+    return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
+}
 
 // ---- fake GIO objects: devices that exist only inside the PlacesModel (no real volume, no mount, no I/O) ----
 // They record which one was asked to mount/eject/unmount, so that the tests can tell the item that was clicked from its neighbour.
@@ -1161,6 +1172,136 @@ private Q_SLOTS:
             }
         }
     }
+    void measuredDarkWindowPixels() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        QPalette palette = original;
+        palette.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20));
+        palette.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        palette.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b));
+        palette.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+        QApplication::setPalette(palette);
+        QVERIFY(ExplorerAnimation::darkMode());
+
+        QTemporaryDir fixture;
+        makeFixture(fixture);
+        for(int i = 0; i < 10; ++i) {
+            QFile file(fixture.filePath(QStringLiteral("sample-%1.txt").arg(i)));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            QCOMPARE(file.write(QByteArray(1024, 'x')), 1024);
+        }
+        MainWindow w(fp(fixture.path()));
+        auto* pane = placesView(w);
+        QVERIFY(pane);
+        QVERIFY(showAndFocusPane(w, pane));
+        auto* files = qobject_cast<QTreeView*>(w.currentPage()->folderView()->childView());
+        QVERIFY(files);
+        QTRY_COMPARE(files->model()->rowCount(), 14);
+        auto* status = w.findChild<QStatusBar*>();
+        auto* details = w.findChild<QToolButton*>(QStringLiteral("explorerStatusDetails"));
+        auto* large = w.findChild<QToolButton*>(QStringLiteral("explorerStatusLargeIcons"));
+        auto* label = w.findChild<QLabel*>(QStringLiteral("explorerStatusSelection"));
+        auto* trailing = w.findChild<QWidget*>(QStringLiteral("explorerStatusTrailingDivider"));
+        auto* search = w.findChild<QWidget*>(QStringLiteral("explorerSearch"));
+        auto* cut = w.findChild<QToolButton*>(QStringLiteral("explorerCut"));
+        auto* splitter = w.findChild<QSplitter*>(QStringLiteral("splitter"));
+        QVERIFY(status && details && large && label && trailing && search && cut && splitter);
+        QVERIFY(details->isChecked() && !large->isChecked());
+        QVERIFY(!cut->isEnabled());
+        QVERIFY(!label->isVisible());
+        QVERIFY(!pane->verticalScrollBar()->isVisible());  // short fixture: do not force the reference's overflow rail
+
+        const QString evidenceDir = qEnvironmentVariable("EXPLORER_DARK_PIXEL_ARTIFACTS");
+        const QImage emptySelection = w.grab().toImage();
+        if(!evidenceDir.isEmpty()) QVERIFY(emptySelection.save(QDir(evidenceDir).filePath(QStringLiteral("details.png"))));
+
+        const QModelIndex index = files->model()->index(5, 0);
+        QVERIFY(index.isValid());
+        files->setFocus(Qt::TabFocusReason);
+        files->selectionModel()->setCurrentIndex(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTRY_VERIFY(files->hasFocus() && w.isActiveWindow() && files->selectionModel()->isSelected(index));
+        QTRY_VERIFY(label->isVisible() && cut->isEnabled());
+        const QImage selected = w.grab().toImage();
+        if(!evidenceDir.isEmpty()) QVERIFY(selected.save(QDir(evidenceDir).filePath(QStringLiteral("selected.png"))));
+        QCOMPARE(selected.size(), QSize(1104, 642));
+
+        QStringList errors;
+        const auto check = [&](const char* region, const QImage& image, QPoint pt, const char* expected) {
+            const QString name = QString::fromLatin1(region);
+            if(!image.rect().contains(pt)) {
+                errors << name + QStringLiteral(": outside grab");
+                return;
+            }
+            const QString actual = hex(image.pixel(pt));
+            qInfo().noquote() << name << pt << actual;
+            if(actual != QLatin1String(expected)) errors << name + QStringLiteral(": %1 != %2").arg(actual, QLatin1String(expected));
+        };
+        // 2026-11-18 Windows reference, 1104x642 at 96 DPI. Select flat pixels, not glyph edges.
+        check("Mica strip (solid sample)", selected, QPoint(850, 18), "#000c19");
+        check("Mica strip bottom (solid sample)", selected, QPoint(850, 39), "#000b17");
+        check("active tab", selected, QPoint(150, 17), "#1a2126");
+        check("address row", selected, QPoint(850, 45), "#1a2128");
+        check("address field", selected, QPoint(550, 74), "#272d34");
+        check("search field", selected, search->mapTo(&w, QPoint(search->width() - 32, search->height() - 7)), "#272d34");
+        check("address divider", selected, QPoint(850, 88), "#3a3a3a");
+        check("command bar", selected, QPoint(850, 110), "#191919");
+        check("command divider", selected, QPoint(850, 135), "#3a3a3a");
+        check("content", selected, QPoint(600, 570), "#191919");
+        check("navigation", selected, pane->viewport()->mapTo(&w, QPoint(120, 310)), "#191919");
+        // The splitter handle's grab area extends over the panes; sample the painted line between them.
+        check("navigation splitter", selected, splitter->mapTo(&w, QPoint(splitter->widget(0)->geometry().right() + 1, 310)), "#2b2b2b");
+        check("status", selected, status->mapTo(&w, QPoint(800, 12)), "#1c1c1c");
+        check("active Details fill", selected, details->mapTo(&w, QPoint(3, 3)), "#4d4d4d");
+        check("active Details border", selected, details->mapTo(&w, QPoint(0, 12)), "#636363");
+        check("inactive mode", selected, large->mapTo(&w, QPoint(3, 3)), "#1c1c1c");
+        check("status selection divider", selected, trailing->mapTo(&w, QPoint(0, 6)), "#f7f7f7");
+
+        const QRect row = files->visualRect(index);
+        QVERIFY(row.width() > 96 && row.height() > 8);
+        const QRect rowInWindow(files->viewport()->mapTo(&w, row.topLeft()), row.size());
+        const QPoint fill(rowInWindow.right() - 12, rowInWindow.center().y());
+        const QPoint focus(rowInWindow.left(), rowInWindow.center().y());
+        check("row before selection", emptySelection, fill, "#191919");
+        check("active selected row", selected, fill, "#505050");
+        check("focused row border", selected, focus, "#c3c3c3");
+        auto* header = files->header();
+        check("header divider", selected, header->viewport()->mapTo(&w, QPoint(row.right(), 12)), "#636363");
+
+        // Actual raster contrast: sample the strongest text strokes, not chromatic antialiasing fringes.
+        const auto checkInk = [&](const char* name, QRect area, QColor bg, double minimum, int minPixels) {
+            int visible = 0;
+            double strongest = 0;
+            area = area.intersected(selected.rect());
+            for(int y = area.top(); y <= area.bottom(); ++y) {
+                for(int x = area.left(); x <= area.right(); ++x) {
+                    const double ratio = contrast(selected.pixelColor(x, y), bg);
+                    strongest = qMax(strongest, ratio);
+                    visible += ratio >= minimum;
+                }
+            }
+            qInfo().noquote() << name << strongest << visible;
+            if(visible < minPixels) errors << QString::fromLatin1(name) + QStringLiteral(": insufficient contrast");
+        };
+        const QColor fillColor = selected.pixelColor(fill);
+        checkInk("selected filename text (4.5:1)", rowInWindow.adjusted(24, 4, -4, -4), fillColor, 4.5, 8);
+        checkInk("status selection text (4.5:1)", QRect(label->mapTo(&w, QPoint()), label->size()),
+                 selected.pixelColor(status->mapTo(&w, QPoint(800, 12))), 4.5, 8);
+        checkInk("active Details glyph (3:1)", QRect(details->mapTo(&w, QPoint(5, 5)), QSize(15, 14)),
+                 selected.pixelColor(details->mapTo(&w, QPoint(3, 3))), 3.0, 8);
+        const double focusRatio = contrast(selected.pixelColor(focus), fillColor);
+        qInfo() << "focus contrast" << focusRatio;
+        if(focusRatio < 3.0) errors << QStringLiteral("selected row focus: contrast < 3:1");
+
+        // An overflowing pane uses the shared scrollbar QSS; the normal window above does not force a rail.
+        w.resize(1104, 340);
+        pane->expandAll();
+        auto* rail = pane->verticalScrollBar();
+        QTRY_VERIFY(rail->isVisible() && rail->maximum() > 0);
+        const QImage railImage = rail->grab().toImage();
+        check("overflow scrollbar track", railImage, QPoint(1, railImage.height() / 2), "#171717");
+        QVERIFY2(errors.isEmpty(), qPrintable(errors.join(QLatin1Char('\n'))));
+    }
+
     void darkSchemeStaysLegible() {
         const QPalette original = QApplication::palette();
         const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
