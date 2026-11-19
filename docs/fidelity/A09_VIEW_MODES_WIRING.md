@@ -16,23 +16,42 @@ atalhos de teclado para essas linhas.
 | Blocos | `tiles` | indisponível | — |
 | Conteúdo | `content` | indisponível | — |
 
-Os seis itens ativos passam por `explorerApplyViewMode` → `TabPage::setViewMode`
-→ `MainWindow::viewModeChanged`, preservando os filtros e o estilo da vista
-recriada, além da ordem Nome/Data/Tipo/Tamanho sem zebra em Detalhes. A marca
-exclusiva usa o modo da aba e o tamanho para distinguir `xl`/`l`. A distinção
-entre `s` e `list` precisa de um marcador na própria aba, pois ambos usam o
-mesmo modo e tamanho. A configuração de visualização por pasta continua
-salvando o modo libfm-qt, não um novo ID A09 nem um novo tamanho persistente.
+Os seis itens ativos passam por `explorerApplyViewMode` → `TabPage` →
+`MainWindow::viewModeChanged`, preservando os filtros e o estilo da vista
+recriada, além da ordem Nome/Data/Tipo/Tamanho sem zebra em Detalhes.
+
+A escolha explícita (variante e tamanho) vale só para a aba e a pasta atuais.
+Recarregar a pasta ou aplicar Preferências sem mudar o modo da aba mantém a
+escolha. Um novo tamanho em Preferências vira padrão das outras pastas, sem
+substituir a escolha ativa. Navegar para outro caminho, inclusive no histórico,
+ou mudar de modo por outro fluxo descarta a escolha e aplica o tamanho
+configurado para o modo resultante. Voltar à pasta não recupera a variante.
+Uma visualização personalizada por pasta continua salvando somente o modo
+libfm-qt, não o ID A09 nem o tamanho.
+
+A marca acompanha a escolha explícita enquanto ela vale. Sem ela, Compact
+marca Lista (mesmo tendo o tamanho de Ícones pequenos), e Thumbnail marca
+Ícones grandes, ou Ícones extra grandes se o tamanho configurado for 256 px.
 O menu usa o passo de 32 px do estilo Qt existente e uma faixa de fundo para
 indicar a linha marcada, em vez do ponto separado da captura do Windows.
 
 **Mostrar** reutiliza as ações Linux de ocultos (`Ctrl+H`) e miniaturas.
 `Ctrl+Shift+1/2/3/4` continuam selecionando, respectivamente, Icon, Thumbnail,
-Compact e DetailedList com os tamanhos das Preferências. A barra de status
-mantém as ações anteriores de DetailedList e Icon (o botão de ícones reflete
-como Ícones médios no menu, sem mudar o tamanho configurado). Com um tamanho
-personalizado, a marca indica a família do modo e não um tamanho exato.
-Nenhum atalho novo foi adicionado.
+Compact e DetailedList com os tamanhos das Preferências. Esses atalhos e os
+botões de status descartam a escolha explícita mesmo no mesmo modo libfm-qt.
+A barra de status mantém as ações anteriores de DetailedList e Icon (o botão
+de ícones marca Ícones médios no menu, sem mudar o tamanho configurado).
+Com um tamanho personalizado, a marca indica a família do modo e não um
+tamanho exato. Nenhum atalho novo foi adicionado.
+
+## Regressões automatizadas
+
+O teste `explorer-content` (QtTest, offscreen) abre o menu real e confirma
+Preferências pelo botão OK. Cobre a transição para outra pasta com Icon,
+Thumbnail e Compact; voltar pelo histórico; recarregar a mesma pasta;
+confirmar Preferências com ou sem alteração de tamanho; e abrir a mesma pasta
+em outra aba com o modo salvo, mas sem a escolha A09. Também cobre Detalhes,
+Mostrar, os quatro atalhos legados e a troca pela barra de status.
 
 ## Lacunas
 

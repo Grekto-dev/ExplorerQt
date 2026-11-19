@@ -99,7 +99,7 @@ public:
     void updateFromSettings(Settings& settings);
 
     // Common tail for legacy actions and A09: restore the Details layout and sync the active tab's menu.
-    void viewModeChanged(TabPage* page, const char* explorerModeId = nullptr);
+    void viewModeChanged(TabPage* page);
 
     static MainWindow* lastActive() {
         return lastActive_;

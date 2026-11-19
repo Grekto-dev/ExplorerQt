@@ -1412,13 +1412,7 @@ void MainWindow::setupExplorerViewMenu() {
 
 static void applyLegacyViewMode(MainWindow* window, Fm::FolderView::ViewMode mode) {
     if(auto* page = window->currentPage()) {
-        auto& settings = static_cast<Application*>(qApp)->settings();
-        int size = settings.smallIconSize();
-        if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();
-        else if(mode == Fm::FolderView::ThumbnailMode) size = settings.thumbnailIconSize();
-        // A09 may have resized this slot, but status and shortcuts use Preferences.
-        page->folderView()->setIconSize(mode, QSize(size, size));
-        page->setViewMode(mode);
+        page->setLegacyViewMode(mode);
         window->viewModeChanged(page);
     }
 }
@@ -1439,13 +1433,10 @@ void MainWindow::on_actionThumbnailView_triggered() {
     applyLegacyViewMode(this, Fm::FolderView::ThumbnailMode);
 }
 
-void MainWindow::viewModeChanged(TabPage* page, const char* explorerModeId) {
+void MainWindow::viewModeChanged(TabPage* page) {
     if(!page) {
         return;
     }
-    // Small Icons and List share even the same icon size. Only an explicit
-    // Small Icons choice needs a hint, owned by the page (also when moved).
-    page->setProperty("explorerCompactSmallIcons", explorerModeId && qstrcmp(explorerModeId, "s") == 0);
     setTabIcon(page);   // also does the Explorer details layout of a recreated tree (explorerLayout)
     if(page == currentPage()) {
         updateViewMenuForCurrentPage();   // check the action of the new mode (no triggered() is emitted by setChecked)
@@ -1671,7 +1662,7 @@ void MainWindow::updateViewMenuForCurrentPage() {
 
         case Fm::FolderView::CompactMode:
             modeAction = ui.actionCompactView;
-            explorerMode = tabPage->property("explorerCompactSmallIcons").toBool() ? "s" : "list";
+            explorerMode = "list";
             break;
 
         case Fm::FolderView::DetailedListMode:
@@ -1689,6 +1680,9 @@ void MainWindow::updateViewMenuForCurrentPage() {
 
         Q_ASSERT(modeAction != nullptr);
         modeAction->setChecked(true);
+        if(const char* selected = tabPage->explorerViewModeId()) {
+            explorerMode = selected;
+        }
         if(explorerViewModes_) {
             for(auto* action : explorerViewModes_->actions()) {
                 if(action->data().toByteArray() == explorerMode) {

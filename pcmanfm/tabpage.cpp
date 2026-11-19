@@ -708,6 +708,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     // Only a real navigation invalidates a pending restore (the early returns above must not).
     restorePending_ = false;
     ++navGeneration_;
+    clearExplorerViewMode();
     if(folder_) {
 
         // reset the status selected text
@@ -902,6 +903,10 @@ void TabPage::up() {
 
 void TabPage::updateFromSettings(Settings& settings) {
     folderView_->updateFromSettings(settings);
+    // Preferences supplies the default slots, not a new choice for this folder.
+    if(explorerViewModeId()) {
+        applyViewIconSize(folderView_->viewMode(), settings);
+    }
     if(settings.noItemTooltip()) {
         folderView_->childView()->viewport()->removeEventFilter(this);
         folderView_->childView()->viewport()->installEventFilter(this);
@@ -911,8 +916,64 @@ void TabPage::updateFromSettings(Settings& settings) {
     }
 }
 
+const ExplorerViewModeSpec* TabPage::explorerViewModeFor(Fm::FolderView::ViewMode mode) const {
+    if(explorerViewChoice_ && explorerViewChoice_->path == path() && explorerViewChoice_->spec->libfmMode == mode) {
+        return explorerViewChoice_->spec;
+    }
+    return nullptr;
+}
+
+const char* TabPage::explorerViewModeId() const {
+    const auto* spec = explorerViewModeFor(folderView_->viewMode());
+    return spec ? spec->id : nullptr;
+}
+
+void TabPage::applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& settings) {
+    int size = settings.smallIconSize();
+    if(const auto* spec = explorerViewModeFor(mode)) size = spec->libfmIconPx;
+    else if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();
+    else if(mode == Fm::FolderView::ThumbnailMode) size = settings.thumbnailIconSize();
+    const QSize pixels(size, size);
+    if(folderView_->iconSize(mode) != pixels) {
+        folderView_->setIconSize(mode, pixels);
+    }
+}
+
+void TabPage::clearExplorerViewMode() {
+    if(explorerViewChoice_) {
+        const auto mode = explorerViewChoice_->spec->libfmMode;
+        explorerViewChoice_.reset();
+        // libfm keeps a size per mode even when that mode is no longer visible.
+        applyViewIconSize(mode, static_cast<Application*>(qApp)->settings());
+    }
+}
+
+bool TabPage::setExplorerViewMode(const char* id) {
+    const auto* spec = explorerViewModeSpec(id);
+    const auto currentPath = path();
+    if(!spec || !spec->available || !currentPath) {
+        return false;
+    }
+    if(!explorerViewModeFor(spec->libfmMode)) {
+        clearExplorerViewMode();
+    }
+    explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
+    setViewMode(spec->libfmMode);
+    return true;
+}
+
+void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode) {
+    // Legacy commands opt out even when reselecting the same libfm mode.
+    clearExplorerViewMode();
+    setViewMode(mode);
+}
+
 void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
     Settings& settings = static_cast<Application*>(qApp)->settings();
+    if(!explorerViewModeFor(mode)) {
+        clearExplorerViewMode();
+    }
+    applyViewIconSize(mode, settings);
     if(folderSettings_.viewMode() != mode) {
         folderSettings_.setViewMode(mode);
         if(!changingDir_ && folderSettings_.isCustomized()) {
