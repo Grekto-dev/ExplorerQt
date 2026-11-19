@@ -1174,7 +1174,13 @@ private Q_SLOTS:
     }
     void measuredDarkWindowPixels() {
         const QPalette original = QApplication::palette();
-        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        const QString originalTheme = QIcon::themeName();
+        const QString originalFallback = QIcon::fallbackThemeName();
+        const auto restore = qScopeGuard([&] {
+            QApplication::setPalette(original);
+            QIcon::setThemeName(originalTheme);
+            QIcon::setFallbackThemeName(originalFallback);
+        });
         QPalette palette = original;
         palette.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20));
         palette.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
@@ -1182,6 +1188,9 @@ private Q_SLOTS:
         palette.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
         QApplication::setPalette(palette);
         QVERIFY(ExplorerAnimation::darkMode());
+        // Application::init() installed the original scheme. Install again after forcing the test palette,
+        // before constructing the window/models (as in the fluent-app dark listing test).
+        ExplorerIcons::installTheme();
 
         QTemporaryDir fixture;
         makeFixture(fixture);
@@ -1215,7 +1224,8 @@ private Q_SLOTS:
         const QImage emptySelection = w.grab().toImage();
         if(!evidenceDir.isEmpty()) QVERIFY(emptySelection.save(QDir(evidenceDir).filePath(QStringLiteral("details.png"))));
 
-        const QModelIndex index = files->model()->index(5, 0);
+        const QString filename = QStringLiteral("sample-1.txt");
+        const QModelIndex index = findRow(files, filename);
         QVERIFY(index.isValid());
         files->setFocus(Qt::TabFocusReason);
         files->selectionModel()->setCurrentIndex(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
@@ -1226,6 +1236,10 @@ private Q_SLOTS:
         QCOMPARE(selected.size(), QSize(1104, 642));
 
         QStringList errors;
+        const QString darkTheme = QStringLiteral("win11-fluent-dark");
+        qInfo() << "icon theme/fallback" << QIcon::themeName() << QIcon::fallbackThemeName();
+        if(QIcon::themeName() != darkTheme || QIcon::fallbackThemeName() != darkTheme)
+            errors << QStringLiteral("Fluent dark theme and fallback must be installed");
         const auto check = [&](const char* region, const QImage& image, QPoint pt, const char* expected) {
             const QString name = QString::fromLatin1(region);
             if(!image.rect().contains(pt)) {
@@ -1267,27 +1281,88 @@ private Q_SLOTS:
         auto* header = files->header();
         check("header divider", selected, header->viewport()->mapTo(&w, QPoint(row.right(), 12)), "#636363");
 
-        // Actual raster contrast: sample the strongest text strokes, not chromatic antialiasing fringes.
-        const auto checkInk = [&](const char* name, QRect area, QColor bg, double minimum, int minPixels) {
-            int visible = 0;
+        // Only measure at the reference stencil's stroke cores. The stencil must not come from
+        // the pixels being tested: a focus border or a stray high-contrast mark isn't a glyph.
+        const auto checkInk = [&](const char* name, const QImage& image, const QImage& mask, QPoint origin, QColor bg,
+                                  double minimum, QColor expectedInk = {}) {
+            int cores = 0, visible = 0;
             double strongest = 0;
-            area = area.intersected(selected.rect());
-            for(int y = area.top(); y <= area.bottom(); ++y) {
-                for(int x = area.left(); x <= area.right(); ++x) {
-                    const double ratio = contrast(selected.pixelColor(x, y), bg);
-                    strongest = qMax(strongest, ratio);
-                    visible += ratio >= minimum;
+            QColor strongestInk;
+            if(!image.rect().contains(QRect(origin, mask.size()))) {
+                errors << QString::fromLatin1(name) + QStringLiteral(": mask outside grab");
+                return;
+            }
+            for(int y = 0; y < mask.height(); ++y) {
+                for(int x = 0; x < mask.width(); ++x) {
+                    if(qAlpha(mask.pixel(x, y)) < (expectedInk.isValid() ? 255 : 200)) continue;
+                    ++cores;
+                    const QColor ink = image.pixelColor(origin + QPoint(x, y));
+                    const double ratio = contrast(ink, bg);
+                    if(ratio > strongest) {
+                        strongest = ratio;
+                        strongestInk = ink;
+                    }
+                    // An untinted, opaque SVG core should retain the dark text-document token.
+                    visible += ratio >= minimum && (!expectedInk.isValid() ||
+                               (qAbs(ink.red() - expectedInk.red()) <= 3 &&
+                                qAbs(ink.green() - expectedInk.green()) <= 3 &&
+                                qAbs(ink.blue() - expectedInk.blue()) <= 3));
                 }
             }
-            qInfo().noquote() << name << strongest << visible;
-            if(visible < minPixels) errors << QString::fromLatin1(name) + QStringLiteral(": insufficient contrast");
+            qInfo().noquote() << name << "peak" << strongest << strongestInk.name()
+                              << "passing cores" << visible << '/' << cores;
+            // Require coverage of the glyphs, not just a handful of coincident pixels. Allow some
+            // rasterization differences at edges (e.g. subpixel text on the widget vs. the alpha mask).
+            if(cores < 8 || visible * 4 < cores * 3)
+                errors << QString::fromLatin1(name) + QStringLiteral(": insufficient matching strokes");
+        };
+        const auto textMask = [](QSize size, const QFont& font, int alignment, const QString& text) {
+            QImage mask(size, QImage::Format_ARGB32_Premultiplied);
+            mask.fill(Qt::transparent);
+            QPainter p(&mask);
+            p.setFont(font);
+            p.setPen(Qt::white);
+            p.drawText(mask.rect(), alignment, text);
+            return mask;
         };
         const QColor fillColor = selected.pixelColor(fill);
-        checkInk("selected filename text (4.5:1)", rowInWindow.adjusted(24, 4, -4, -4), fillColor, 4.5, 8);
-        checkInk("status selection text (4.5:1)", QRect(label->mapTo(&w, QPoint()), label->size()),
-                 selected.pixelColor(status->mapTo(&w, QPoint(800, 12))), 4.5, 8);
-        checkInk("active Details glyph (3:1)", QRect(details->mapTo(&w, QPoint(5, 5)), QSize(15, 14)),
-                 selected.pixelColor(details->mapTo(&w, QPoint(3, 3))), 3.0, 8);
+        // Details geometry (B00): a 16 px icon box at +4, then a 4 px gap, then text at +24.
+        // Bound the filename mask by its font advance; neither the icon nor trailing whitespace can vote.
+        const QRect nameArea = rowInWindow.adjusted(24, 0, 0, 0);
+        const int textWidth = QFontMetrics(files->font()).horizontalAdvance(filename) + 2;
+        QVERIFY(nameArea.width() > textWidth);
+        checkInk("selected filename text (4.5:1)", selected, textMask(QSize(textWidth, nameArea.height()), files->font(),
+                 Qt::AlignLeft | Qt::AlignVCenter, filename), nameArea.topLeft(), fillColor, 4.5);
+        const QSize iconSize(16, 16);
+        // Use the embedded dark artwork, not fromTheme() or the model (those are what the grab tests).
+        const QIcon textIcon(ExplorerIcons::resourcePath(QStringLiteral("text-plain"), true));
+        const QImage iconMask = textIcon.pixmap(iconSize).toImage();
+        QVERIFY(!iconMask.isNull());
+        const QPoint iconOrigin = rowInWindow.topLeft() + QPoint(4, (row.height() - iconSize.height()) / 2);
+        // Qt tints the selected QIcon. Verify the actual source colour before selection, and the
+        // contrast of the composited icon (not of the untinted token) after selection.
+        checkInk("unselected txt icon (dark #c8c8c8)", emptySelection, iconMask, iconOrigin, emptySelection.pixelColor(fill), 3.0,
+                 QColor(0xc8, 0xc8, 0xc8));
+        checkInk("selected txt icon (3:1)", selected, iconMask, iconOrigin, fillColor, 3.0);
+        const int margin = label->margin();
+        const QRect labelText = label->contentsRect().adjusted(margin, margin, -margin, -margin);
+        checkInk("status selection text (4.5:1)", selected, textMask(labelText.size(), label->font(), label->alignment(), label->text()),
+                 label->mapTo(&w, labelText.topLeft()), selected.pixelColor(status->mapTo(&w, QPoint(800, 12))), 4.5);
+
+        // A14: the four 12 px Details strokes, not the frame; the measured frame is only ~2.84:1
+        // against the inactive mode fill. Preserve that sample, without claiming 3:1 for the frame.
+        QImage detailsMask(12, 10, QImage::Format_ARGB32_Premultiplied);
+        detailsMask.fill(Qt::transparent);
+        {
+            QPainter p(&detailsMask);
+            p.setPen(Qt::white);
+            for(int y : {0, 3, 6, 9}) p.drawLine(0, y, 11, y);
+        }
+        checkInk("active Details glyph (3:1)", selected, detailsMask, details->mapTo(&w, QPoint(7, 8)),
+                 selected.pixelColor(details->mapTo(&w, QPoint(3, 3))), 3.0);
+        qInfo() << "active Details border vs inactive fill (measurement only)"
+                << contrast(selected.pixelColor(details->mapTo(&w, QPoint(0, 12))),
+                            selected.pixelColor(large->mapTo(&w, QPoint(3, 3))));
         const double focusRatio = contrast(selected.pixelColor(focus), fillColor);
         qInfo() << "focus contrast" << focusRatio;
         if(focusRatio < 3.0) errors << QStringLiteral("selected row focus: contrast < 3:1");
