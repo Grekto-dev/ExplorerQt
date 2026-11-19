@@ -400,6 +400,26 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
 }
 
 namespace {
+class BreadcrumbPopupInvalidator : public QObject {
+public:
+    BreadcrumbPopupInvalidator(QMenu* menu, QWidget* viewport, QToolButton* anchor)
+        : QObject(menu), menu_(menu) {
+        viewport->installEventFilter(this);
+        anchor->installEventFilter(this);
+    }
+
+protected:
+    bool eventFilter(QObject*, QEvent* event) override {
+        if(menu_->isVisible() && (event->type() == QEvent::Resize || event->type() == QEvent::Hide)) {
+            menu_->close();
+        }
+        return false;
+    }
+
+private:
+    QMenu* menu_;
+};
+
 void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* more) {
     // Keep libfm's visibility/enabled state, wheel scrolling and end arrow.
     // Only replace the start arrow's click; do not remove/reparent any segment.
@@ -409,6 +429,10 @@ void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* m
     more->setAccessibleName(QObject::tr("Pastas ancestrais ocultas"));
     more->setToolTip(more->accessibleName());
     auto* menu = new QMenu(more);
+    // Each opening snapshots which ancestors are clipped. Dismiss that
+    // snapshot if the viewport changes or the anchor is hidden (e.g. editing).
+    new BreadcrumbPopupInvalidator(menu, area->viewport(), more);
+    QObject::connect(area->horizontalScrollBar(), &QScrollBar::valueChanged, menu, &QMenu::close);
     QObject::connect(bar, &Fm::PathBar::chdir, menu, &QMenu::close);
     QObject::connect(more, &QToolButton::clicked, menu, [more, area, menu] {
         menu->clear();

@@ -27,6 +27,8 @@
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QKeyEvent>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QUrl>
 #include <libfm-qt6/foldermenu.h>
 #include <QStyle>
@@ -472,6 +474,108 @@ private Q_SLOTS:
         w.resize(wide, 642);
         QTRY_VERIFY(!more->isVisible());
         QVERIFY(w.currentPage()->path() == path);
+    }
+    void breadcrumbOverflowDismissesStalePopup_data() {
+        QTest::addColumn<QString>("change");
+        QTest::newRow("resize-hides-button") << QStringLiteral("wide");
+        QTest::newRow("resize-keeps-button") << QStringLiteral("wider");
+        QTest::newRow("scroll-keeps-button") << QStringLiteral("scroll");
+        QTest::newRow("open-editor") << QStringLiteral("editor");
+        QTest::newRow("change-path") << QStringLiteral("path");
+    }
+    void breadcrumbOverflowDismissesStalePopup() {
+        QFETCH(QString, change);
+        QString suffix;
+        const int depth = change == QLatin1String("wide") ? 3 : 6;
+        for(int i = 0; i < depth; ++i) suffix += QStringLiteral("/ancestral-com-nome-longo-%1").arg(i);
+        suffix += QStringLiteral("/Atual");
+        const QString deep = folder_.filePath(QStringLiteral("Antes")) + suffix;
+        const QString other = folder_.filePath(QStringLiteral("Depois")) + suffix;
+        QVERIFY(QDir().mkpath(deep));
+        QVERIFY(QDir().mkpath(other));
+        const auto path = Fm::FilePath::fromLocalPath(deep.toUtf8().constData());
+        const auto otherPath = Fm::FilePath::fromLocalPath(other.toUtf8().constData());
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(path);
+        w.resize(760, 642);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        auto* area = bar->findChild<QScrollArea*>(); QVERIFY(area);
+        auto* scroll = area->horizontalScrollBar();
+        QTRY_VERIFY(w.currentPage()->path() == path && more->isVisible() && more->isEnabled());
+        QTRY_COMPARE(scroll->value(), scroll->maximum());
+        QVERIFY(scroll->value() > scroll->minimum() + 1);
+        QTest::mouseClick(more, Qt::LeftButton);
+        QPointer<QMenu> menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+        QVERIFY(menu && menu->isVisible() && !menu->actions().isEmpty());
+
+        QPointer<QLineEdit> edit;
+        const auto labels = [](const QMenu* popup) {
+            QStringList result;
+            for(const auto* action : popup->actions()) result << action->text();
+            return result;
+        };
+        const auto original = labels(menu);
+        if(change == QLatin1String("wide")) {
+            w.resize(2400, 642);
+            QTRY_COMPARE(w.width(), 2400);
+            QTRY_VERIFY_WITH_TIMEOUT(!more->isVisible(), 1000);
+        }
+        else if(change == QLatin1String("wider")) {
+            const int oldWidth = area->viewport()->width();
+            w.resize(900, 642);
+            QTRY_VERIFY(area->viewport()->width() > oldWidth);
+            QVERIFY(more->isVisible() && more->isEnabled());
+        }
+        else if(change == QLatin1String("scroll")) {
+            const int position = scroll->minimum() + (scroll->value() - scroll->minimum()) / 2;
+            scroll->setValue(position);
+            QCOMPARE(scroll->value(), position);
+            QVERIFY(more->isVisible() && more->isEnabled());
+        }
+        else if(change == QLatin1String("editor")) {
+            // Drain focus-window events from opening the offscreen popup
+            // before making the editor explicitly replace the breadcrumbs.
+            QCoreApplication::processEvents();
+            QVERIFY(menu && menu->isVisible());
+            bar->openEditor();
+            edit = bar->findChild<QLineEdit*>();
+            QVERIFY(edit && area->isHidden());
+            QCOMPARE(edit->selectedText(), deep);
+            QVERIFY(!more->isVisible());
+        }
+        else {
+            w.chdir(otherPath);
+            QTRY_VERIFY(w.currentPage()->path() == otherPath && bar->path() == otherPath);
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(!menu || !menu->isVisible(), 1000);
+        QVERIFY(!QApplication::activePopupWidget());
+        QVERIFY(w.currentPage()->path() == (change == QLatin1String("path") ? otherPath : path));
+
+        if(change == QLatin1String("editor")) QTRY_VERIFY(edit && edit->isVisible() && edit->hasFocus());
+
+        if(change == QLatin1String("scroll") || change == QLatin1String("path")) {
+            QCoreApplication::processEvents();
+            w.activateWindow();
+            QCoreApplication::processEvents();
+            QTRY_VERIFY(w.isActiveWindow());
+            if(change == QLatin1String("path")) QTRY_COMPARE(scroll->value(), scroll->maximum());
+            QTRY_VERIFY(more->isVisible() && more->isEnabled());
+            QTest::mouseClick(more, Qt::LeftButton);
+            auto* reopened = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            QVERIFY(reopened && !reopened->actions().isEmpty());
+            const auto updated = labels(reopened);
+            if(change == QLatin1String("scroll")) {
+                QVERIFY(updated.size() < original.size());
+            }
+            else {
+                QVERIFY(original.contains(QStringLiteral("Antes")));
+                QVERIFY(!updated.contains(QStringLiteral("Antes")));
+                QVERIFY(updated.contains(QStringLiteral("Depois")));
+            }
+        }
     }
     void breadcrumbOverflowPreservesEscapedRemoteUri() {
         // Standalone PathBar: exercise its real chdir signal without connecting to a server.
