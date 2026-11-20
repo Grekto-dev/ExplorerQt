@@ -1233,6 +1233,10 @@ private Q_SLOTS:
         QTRY_VERIFY(label->isVisible() && cut->isEnabled());
         const QImage selected = w.grab().toImage();
         if(!evidenceDir.isEmpty()) QVERIFY(selected.save(QDir(evidenceDir).filePath(QStringLiteral("selected.png"))));
+        // The pixel geometry and stencils assume 1:1 raster grabs, with unelided LTR ASCII text.
+        QCOMPARE(emptySelection.devicePixelRatio(), 1.0);
+        QCOMPARE(selected.devicePixelRatio(), 1.0);
+        QCOMPARE(files->layoutDirection(), Qt::LeftToRight);
         QCOMPARE(selected.size(), QSize(1104, 642));
 
         QStringList errors;
@@ -1284,7 +1288,7 @@ private Q_SLOTS:
         // Only measure at the reference stencil's stroke cores. The stencil must not come from
         // the pixels being tested: a focus border or a stray high-contrast mark isn't a glyph.
         const auto checkInk = [&](const char* name, const QImage& image, const QImage& mask, QPoint origin, QColor bg,
-                                  double minimum, QColor expectedInk = {}) {
+                                  double minimum, QColor expectedInk = {}, int minCores = 8, int minAlpha = 200) {
             int cores = 0, visible = 0;
             double strongest = 0;
             QColor strongestInk;
@@ -1294,7 +1298,7 @@ private Q_SLOTS:
             }
             for(int y = 0; y < mask.height(); ++y) {
                 for(int x = 0; x < mask.width(); ++x) {
-                    if(qAlpha(mask.pixel(x, y)) < (expectedInk.isValid() ? 255 : 200)) continue;
+                    if(qAlpha(mask.pixel(x, y)) < (expectedInk.isValid() ? 255 : minAlpha)) continue;
                     ++cores;
                     const QColor ink = image.pixelColor(origin + QPoint(x, y));
                     const double ratio = contrast(ink, bg);
@@ -1313,7 +1317,7 @@ private Q_SLOTS:
                               << "passing cores" << visible << '/' << cores;
             // Require coverage of the glyphs, not just a handful of coincident pixels. Allow some
             // rasterization differences at edges (e.g. subpixel text on the widget vs. the alpha mask).
-            if(cores < 8 || visible * 4 < cores * 3)
+            if(cores < minCores || visible * 4 < cores * 3)
                 errors << QString::fromLatin1(name) + QStringLiteral(": insufficient matching strokes");
         };
         const auto textMask = [](QSize size, const QFont& font, int alignment, const QString& text) {
@@ -1333,11 +1337,29 @@ private Q_SLOTS:
         QVERIFY(nameArea.width() > textWidth);
         checkInk("selected filename text (4.5:1)", selected, textMask(QSize(textWidth, nameArea.height()), files->font(),
                  Qt::AlignLeft | Qt::AlignVCenter, filename), nameArea.topLeft(), fillColor, 4.5);
+        // In this fixture the digit distinguishes otherwise identical filenames. Give it its own
+        // stencil at the shaped prefix advance: the rest of the name cannot cover for missing ink.
+        // The thin digit has few fully covered pixels in the grayscale mask, so admit partial
+        // mask coverage here, but still require 4.5:1 in the actual (potentially subpixel) raster.
+        const qsizetype digitIndex = filename.indexOf(QLatin1Char('1'));
+        QVERIFY(digitIndex >= 0);
+        QImage digitMask(QSize(textWidth, nameArea.height()), QImage::Format_ARGB32_Premultiplied);
+        digitMask.fill(Qt::transparent);
+        {
+            QPainter p(&digitMask);
+            p.setFont(files->font());
+            p.setPen(Qt::white);
+            QRectF slot(digitMask.rect());
+            slot.setLeft(QFontMetricsF(files->font()).horizontalAdvance(filename, int(digitIndex)));
+            p.drawText(slot, Qt::AlignLeft | Qt::AlignVCenter, filename.mid(digitIndex, 1));
+        }
+        checkInk("selected filename digit '1' (4.5:1)", selected, digitMask, nameArea.topLeft(), fillColor, 4.5, {}, 4, 160);
         const QSize iconSize(16, 16);
         // Use the embedded dark artwork, not fromTheme() or the model (those are what the grab tests).
         const QIcon textIcon(ExplorerIcons::resourcePath(QStringLiteral("text-plain"), true));
         const QImage iconMask = textIcon.pixmap(iconSize).toImage();
         QVERIFY(!iconMask.isNull());
+        QCOMPARE(iconMask.devicePixelRatio(), 1.0);
         const QPoint iconOrigin = rowInWindow.topLeft() + QPoint(4, (row.height() - iconSize.height()) / 2);
         // Qt tints the selected QIcon. Verify the actual source colour before selection, and the
         // contrast of the composited icon (not of the untinted token) after selection.
