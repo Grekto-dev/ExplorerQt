@@ -3242,12 +3242,12 @@ private Q_SLOTS:
         auto* commands = window->findChild<QToolBar*>(QStringLiteral("explorerCommands"));
         QVERIFY(commands);
         const QList<QPair<QString,QString>> wiredIcons{
-            {QStringLiteral("explorerNew"),QStringLiteral("new")}, {QStringLiteral("explorerCut"),QStringLiteral("cut")},
+            {QStringLiteral("explorerCut"),QStringLiteral("cut")},
             {QStringLiteral("explorerCopy"),QStringLiteral("copy")}, {QStringLiteral("explorerPaste"),QStringLiteral("paste")},
             {QStringLiteral("explorerRename"),QStringLiteral("rename")}, {QStringLiteral("explorerDelete"),QStringLiteral("delete")},
-            {QStringLiteral("explorerSort"),QStringLiteral("sort")}, {QStringLiteral("explorerView"),QStringLiteral("view")},
             {QStringLiteral("explorerMore"),QStringLiteral("more")}};
-        // Every button must carry the glyph of ITS name. Plain buttons: pixel-identical to the glyph of that name. Accent buttons
+        // Original New/Sort/View/Details vectors are verified by ChromeTest::annotatedCommandInk.
+        // The remaining buttons must carry the Fluent glyph of their name. Plain buttons: pixel-identical to that glyph. Accent buttons
         // (A11: cut/copy/rename are accent ink): identical to that name's glyph recoloured with the accent token by the one known
         // recolouring (alpha kept, colour replaced) - so a glyph swapped between buttons, or any other icon, fails.
         const auto accentOf = [](const QString& name) {

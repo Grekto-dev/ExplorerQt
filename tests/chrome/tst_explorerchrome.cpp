@@ -182,11 +182,115 @@ private Q_SLOTS:
         QCOMPARE(find(QStringLiteral("explorerSort"))->text(), QStringLiteral("Classificar"));
         QCOMPARE(find(QStringLiteral("explorerView"))->text(), QStringLiteral("Visualizar"));
         QCOMPARE(find(QStringLiteral("explorerDetails"))->text(), QStringLiteral("Detalhes"));
-        QVERIFY(!find(QStringLiteral("explorerDetails"))->isEnabled());    // no details pane in this app: shown disabled, documented
+        const auto* details = find(QStringLiteral("explorerDetails"));
+        QVERIFY(!details->isEnabled());
+        QVERIFY(details->defaultAction() && !details->defaultAction()->isEnabled());
+        QVERIFY(!details->defaultAction()->isCheckable());
+        QCOMPARE(details->toolTip(), QStringLiteral("Painel de detalhes (indisponível nesta versão)"));
         QVERIFY(!find(QStringLiteral("explorerShare"))->isEnabled());
         QCOMPARE(find(QStringLiteral("explorerCopy"))->toolButtonStyle(), Qt::ToolButtonIconOnly);
         // Detalhes sits at the right edge, after the spacer
         QVERIFY(find(QStringLiteral("explorerDetails"))->mapTo(cmd, QPoint()).x() > cmd->width() - 140);
+    }
+    void annotatedCommandInk_data() {
+        QTest::addColumn<QRect>("roi");
+        QTest::addColumn<QRect>("expected");
+        QTest::addColumn<bool>("dark");
+        for(const bool dark : {false, true}) {
+            // Client coordinates at 96 dpi; these ROIs end before the first
+            // label pixel (44, 436, 555, 1034 in the light reference).
+            QTest::newRow(dark ? "new-dark" : "new-light") << QRect(15, 100, 25, 25) << QRect(19, 105, 15, 15) << dark;
+            QTest::newRow(dark ? "sort-dark" : "sort-light") << QRect(405, 100, 27, 25) << QRect(412, 107, 16, 12) << dark;
+            QTest::newRow(dark ? "view-dark" : "view-light") << QRect(525, 100, 26, 25) << QRect(531, 108, 16, 10) << dark;
+            QTest::newRow(dark ? "details-dark" : "details-light") << QRect(1002, 100, 27, 25) << QRect(1009, 107, 16, 12) << dark;
+        }
+    }
+    void annotatedCommandInk() {
+        QFETCH(QRect, roi);
+        QFETCH(QRect, expected);
+        QFETCH(bool, dark);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        const QImage im = shot(w.get(), dark ? QStringLiteral("commands-dark-1x") : QStringLiteral("commands-light-1x"));
+        QCOMPARE(im.size(), QSize(1104, 642));
+        QCOMPARE(im.devicePixelRatio(), 1.0);
+        const QColor bg = im.pixelColor(750, 112);
+        const auto ink = [&](int x, int y) {
+            const QColor c = im.pixelColor(x, y);
+            return qMax(qAbs(c.red() - bg.red()), qMax(qAbs(c.green() - bg.green()), qAbs(c.blue() - bg.blue()))) >= 18;
+        };
+        const auto blue = [&](int x, int y) {
+            const QColor c = im.pixelColor(x, y);
+            return c.blue() - c.red() >= 40;
+        };
+        QRect bounds;
+        int count = 0;
+        for(int y = roi.top(); y <= roi.bottom(); ++y) {
+            for(int x = roi.left(); x <= roi.right(); ++x) {
+                if(ink(x, y)) {
+                    bounds |= QRect(x, y, 1, 1);
+                    ++count;
+                }
+            }
+        }
+        qInfo("command ink: x=%d y=%d w=%d h=%d pixels=%d", bounds.x(), bounds.y(), bounds.width(), bounds.height(), count);
+        QCOMPARE(bounds, expected);
+        const int x = bounds.x(), y = bounds.y();
+        switch(x) {
+        case 19:    // grey ring around the blue plus, including empty interior quadrants
+            QVERIFY(count >= 60 && count <= 102);
+            QVERIFY(ink(x + 7, y) && !blue(x + 7, y));
+            QVERIFY(blue(x + 7, y + 4) && blue(x + 4, y + 7) && blue(x + 7, y + 7));
+            QVERIFY(!ink(x + 4, y + 4) && !ink(x + 10, y + 10));
+            break;
+        case 412:   // up/down shafts, distinct tones, and crossing-free negative space
+            QVERIFY(count >= 48 && count <= 85);
+            QVERIFY(ink(x + 4, y + 10) && !blue(x + 4, y + 10));
+            QVERIFY(blue(x + 11, y + 1) && blue(x + 11, y + 10));
+            QVERIFY(!ink(x + 7, y + 5));
+            break;
+        case 531:   // exactly four 16px unbulleted rules at a 3px pitch
+            QCOMPARE(count, 64);
+            for(int dy = 0; dy < 10; ++dy)
+                for(int dx = 0; dx < 16; ++dx)
+                    QCOMPARE(ink(x + dx, y + dy), dy % 3 == 0);
+            break;
+        case 1009:  // left outline, right rail and three blue marks, not a solid rectangle
+            QVERIFY(count >= 65 && count <= 96);
+            QVERIFY(ink(x, y + 6) && !blue(x, y + 6) && !ink(x + 5, y + 6));
+            QVERIFY(blue(x + 9, y + 6) && blue(x + 15, y + 6));
+            QVERIFY(blue(x + 12, y + 4) && !ink(x + 12, y + 5) && blue(x + 12, y + 6) && blue(x + 12, y + 8));
+            break;
+        }
+    }
+    void annotatedCommandSeparatorsAreSubtleAndAligned_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void annotatedCommandSeparatorsAreSubtleAndAligned() {
+        QFETCH(bool, dark);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        const QImage im = shot(w.get(), dark ? QStringLiteral("commands-separators-dark-1x") : QStringLiteral("commands-separators-light-1x"));
+        // Three 1px dividers, all y=97..128 in the clean light and dark frames.
+        const QColor bg = im.pixelColor(750, 112);
+        const int centerGray = dark ? 44 : 240;
+        const int tipGray = dark ? 39 : 244;
+        const QColor tip(tipGray, tipGray, tipGray);
+        for(const int x : {102, 395, 636}) {
+            const QColor edge = im.pixelColor(x, 112);
+            qInfo("command divider: x=%d colour=%s", x, qPrintable(edge.name()));
+            QCOMPARE(edge, QColor(centerGray, centerGray, centerGray));
+            for(int y = 95; y <= 130; ++y) {
+                const QColor expected = y == 97 || y == 128 ? tip : y >= 98 && y <= 127 ? edge : bg;
+                QCOMPARE(im.pixelColor(x, y), expected);
+                QCOMPARE(im.pixelColor(x - 1, y), bg);
+                QCOMPARE(im.pixelColor(x + 1, y), bg);
+            }
+        }
+        if(!dark) {
+            QCOMPARE(im.pixelColor(700, 88).name(), QStringLiteral("#bfcbda"));
+            QCOMPARE(im.pixelColor(700, 135).name(), QStringLiteral("#c0cbda"));
+        }
     }
     void commandButtonHoverPaintsTheMeasuredPlate() {
         auto w = open(lightPalette());

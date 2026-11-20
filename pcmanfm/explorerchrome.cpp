@@ -141,6 +141,110 @@ QIcon icon(const char* name) {
     return svg.isNull() ? QIcon(new LineIcon(id)) : svg;
 }
 
+enum class CommandGlyph { New, Sort, View, Details };
+
+// Original vector drawings on the 20 logical px command grid. Keep the
+// enabled and disabled artwork separate from Qt's generated icon tint.
+class CommandIcon final : public QIconEngine {
+public:
+    explicit CommandIcon(CommandGlyph glyph) : glyph_(glyph) {}
+    QIconEngine* clone() const override { return new CommandIcon(glyph_); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
+        return scaledPixmap(size, mode, state, 1.0);
+    }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+        // QIcon passed the logical size before Qt 6.8.
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        QPixmap px(size * scale);
+#else
+        QPixmap px(size);
+#endif
+        px.fill(Qt::transparent);
+        {
+            QPainter p(&px);
+            paint(&p, px.rect(), mode, state);
+        }
+        px.setDevicePixelRatio(scale);
+        return px;
+    }
+    void paint(QPainter* p, const QRect& rect, QIcon::Mode mode, QIcon::State) override {
+        const bool dark = ExplorerAnimation::darkMode();
+        const auto& palette = ExplorerTokens::chrome(dark);
+        QColor ink(dark ? 211 : 85, dark ? 211 : 85, dark ? 211 : 85);
+        QColor blue(QLatin1String(palette.iconAccent));
+        if(mode == QIcon::Disabled) {
+            ink = QColor(QLatin1String(palette.textDisabled));
+            blue.setAlphaF(0.5);
+        }
+
+        p->save();
+        p->translate(rect.topLeft());
+        p->scale(rect.width() / 20.0, rect.height() / 20.0);
+        // Centre the ink in the row; leave the label gap in the icon box.
+        p->translate(glyph_ == CommandGlyph::Sort ? 0 : -1, -3);
+        p->setRenderHint(QPainter::Antialiasing);
+        p->setBrush(Qt::NoBrush);
+        const auto pen = [p](const QColor& color) { p->setPen(QPen(color, 1, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin)); };
+        const auto line = [p](qreal x, qreal y, qreal x2, qreal y2) { p->drawLine(QPointF(x, y), QPointF(x2, y2)); };
+        pen(ink);
+        switch(glyph_) {
+        case CommandGlyph::New:
+            p->drawEllipse(QPointF(9.5, 10.5), 6.8, 6.8);
+            pen(blue);
+            line(9.5, 7.5, 9.5, 13.5);
+            line(6.5, 10.5, 12.5, 10.5);
+            break;
+        case CommandGlyph::Sort: {
+            QPainterPath up;
+            up.moveTo(3.2, 9.35); up.lineTo(6.5, 5.6); up.lineTo(10.3, 9.35);
+            p->drawPath(up);
+            line(6.5, 5.65, 6.5, 16.35);
+            pen(blue);
+            QPainterPath down;
+            down.moveTo(9.75, 12.65); down.lineTo(13.5, 16.35); down.lineTo(17.25, 12.65);
+            p->drawPath(down);
+            line(13.5, 5.65, 13.5, 16.35);
+            break;
+        }
+        case CommandGlyph::View:
+            for(int y : {6, 9, 12, 15}) p->fillRect(QRect(2, y, 16, 1), ink);
+            break;
+        case CommandGlyph::Details: {
+            const QRectF outline(2.5, 5.5, 15, 11);
+            p->save();
+            p->setClipRect(QRect(0, 0, 11, 20));
+            p->drawRoundedRect(outline, 2.2, 2.2);
+            p->restore();
+            p->setClipRect(QRect(11, 0, 9, 20));
+            pen(blue);
+            p->drawRoundedRect(outline, 2.2, 2.2);
+            p->fillRect(QRect(11, 5, 1, 12), blue);
+            for(int y : {9, 11, 13}) p->fillRect(QRect(13, y, 3, 1), blue);
+            break;
+        }
+        }
+        p->restore();
+    }
+private:
+    CommandGlyph glyph_;
+};
+
+class CommandDivider final : public QWidget {
+public:
+    explicit CommandDivider(QWidget* parent) : QWidget(parent) {
+        setFixedSize(5, 34);
+    }
+private:
+    void paintEvent(QPaintEvent*) override {
+        const bool dark = ExplorerAnimation::darkMode();
+        const int body = dark ? 44 : 240;
+        const int end = dark ? 39 : 244;
+        QPainter p(this);
+        p.fillRect(3, 0, 1, 32, QColor(end, end, end));
+        p.fillRect(3, 1, 1, 30, QColor(body, body, body));
+    }
+};
+
 class TitleBar : public QWidget {
 public:
     TitleBar(QWidget* parent, TabBar* tabs, QAction* newTab) : QWidget(parent) {
@@ -533,13 +637,19 @@ QWidget { color:@text@; }
 QToolBar { border:0; spacing:4px; background:@window@; }
 QToolBar#explorerTitleToolbar, QWidget#explorerTitleBar { background:@stripBg@; padding:0; margin:0; border:0; }
 QToolBar#explorerNavigation { min-height:48px; max-height:48px; padding:0 3px; spacing:0; background:@rowBg@; border-bottom:1px solid @rowDivider@; }
-QToolBar#explorerCommands { min-height:46px; max-height:46px; background:@commandBg@; padding:0 10px; spacing:0; border-bottom:1px solid @commandDivider@; }
+QToolBar#explorerCommands { min-height:46px; max-height:46px; background:@commandBg@; padding:0 8px; spacing:0; border-bottom:1px solid @commandDivider@; }
 QToolButton { border:0; background:transparent; border-radius:4px; padding:5px; }
 QToolButton:hover { background:@cmdHover@; }
 QToolButton:pressed, QToolButton:checked { background:@cmdPressed@; }
 QToolButton:disabled { color:@textDisabled@; }
-QToolBar#explorerCommands QToolButton::menu-indicator { image:url(@chevronDown@); width:12px; height:12px; subcontrol-origin:padding; subcontrol-position:right center; right:6px; }
-QToolBar#explorerCommands QToolButton[popupMode="2"] { padding-right:24px; }
+QToolBar#explorerCommands QToolButton { padding:0 5px; }
+QToolBar#explorerCommands QToolButton::menu-indicator { image:url(@chevronDown@); width:8px; height:8px; subcontrol-origin:padding; subcontrol-position:right center; right:14px; }
+QToolBar#explorerCommands QToolButton[popupMode="2"] { padding-right:20px; }
+QToolBar#explorerCommands QToolButton#explorerNew { padding-left:7px; }
+QToolBar#explorerCommands QToolButton#explorerNew::menu-indicator { right:13px; }
+QToolBar#explorerCommands QToolButton#explorerSort { padding-left:11px; }
+QToolBar#explorerCommands QToolButton#explorerView { padding-left:12px; }
+QToolBar#explorerCommands QToolButton#explorerDetails { padding-left:2px; }
 QToolBar#explorerCommands QToolButton#explorerMore { padding-right:5px; }
 QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator { image:none; width:0; height:0; }
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
@@ -633,6 +743,8 @@ void MainWindow::setupExplorerChrome() {
     explorerDark_ = ExplorerAnimation::darkMode();
     // QToolBar caches style-derived layout metrics at polish time.
     ui.toolBar->setObjectName(QStringLiteral("explorerNavigation"));
+    explorerCommands_ = new QToolBar(this);
+    explorerCommands_->setObjectName(QStringLiteral("explorerCommands"));
     setStyleSheet(explorerStyleSheet());
     new FrameController(this);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyExplorerTheme(); });
@@ -683,42 +795,45 @@ void MainWindow::setupExplorerChrome() {
     auto* tabs = activeViewFrame_->getTabBar(); activeViewFrame_->layout()->removeWidget(tabs);
     explorerTitle_ = new TitleBar(titleToolbar,tabs,ui.actionNewTab); explorerTitle_->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
     titleToolbar->addWidget(explorerTitle_); insertToolBar(ui.toolBar,titleToolbar); insertToolBarBreak(ui.toolBar);
-    explorerCommands_ = new QToolBar(this); explorerCommands_->setObjectName(QStringLiteral("explorerCommands"));
     explorerCommands_->setMovable(false); explorerCommands_->setFloatable(false); explorerCommands_->setFixedHeight(ExplorerTokens::kCommandBarHeight + 1); explorerCommands_->setIconSize(QSize(20,20));
+    const auto divider = [this] { explorerCommands_->addWidget(new CommandDivider(explorerCommands_)); };
     auto command = [this](QAction* action,const char* name,const char* glyph,const QString& label) {
         const QString g = QString::fromLatin1(glyph);
         action->setIcon(g == QLatin1String("cut") || g == QLatin1String("copy") || g == QLatin1String("rename") || g == QLatin1String("share") ? accentIcon(glyph) : icon(glyph));
         action->setToolTip(label); explorerCommands_->addAction(action);
         auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(action)); b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b); b->setFixedSize(48,ExplorerTokens::kCommandBarHeight-10);   // 48 px pitch, 34x36 hover plate
     };
-    auto menuButton = [this](QMenu* menu,const char* name,const char* glyph,const QString& label) {
+    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width) {
         ExplorerAnimation::styleMenu(menu);
-        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(icon(glyph));   // A11: the "+" of Novo is plain ink, only cut/copy/rename/share carry the accent
-         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
+        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(glyph);
+        b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
-        b->setMenu(menu); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); explorerCommands_->addWidget(b); return b;
+        b->setMenu(menu); b->setMinimumWidth(width); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10);
+        explorerCommands_->addWidget(b); return b;
     };
-    menuButton(ui.menuCreateNew,"explorerNew","new",tr("Novo")); explorerCommands_->addSeparator();
+    // 96 dpi group spacing from A11; minimums leave room for wider translations.
+    menuButton(ui.menuCreateNew,"explorerNew",QIcon(new CommandIcon(CommandGlyph::New)),tr("Novo"),90); divider();
     command(ui.actionCut,"explorerCut","cut",tr("Recortar")); command(ui.actionCopy,"explorerCopy","copy",tr("Copiar")); command(ui.actionPaste,"explorerPaste","paste",tr("Colar"));
     command(ui.actionRename,"explorerRename","rename",tr("Renomear"));
     // "Compartilhar" exists in the measured Windows bar; Linux has no share target, so it is shown disabled (not invented).
     explorerShare_ = new QAction(icon("share"),tr("Compartilhar"),this); explorerShare_->setEnabled(false);
     command(explorerShare_,"explorerShare","share",tr("Compartilhar")); explorerShare_->setToolTip(tr("Compartilhar (indisponível nesta versão)"));
-    if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerShare_))) b->setToolTip(explorerShare_->toolTip()); command(ui.actionDelete,"explorerDelete","delete",tr("Mover para a Lixeira")); updateExplorerDeleteLabel(); explorerCommands_->addSeparator();
-    menuButton(ui.menuSorting,"explorerSort","sort",tr("Classificar")); // Hidden/thumbnails live in the Exibir submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
+    if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerShare_))) b->setToolTip(explorerShare_->toolTip());
+    command(ui.actionDelete,"explorerDelete","delete",tr("Mover para a Lixeira")); updateExplorerDeleteLabel(); divider();
+    menuButton(ui.menuSorting,"explorerSort",QIcon(new CommandIcon(CommandGlyph::Sort)),tr("Classificar"),119); // Hidden/thumbnails live in the Exibir submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
     ui.menu_View_2->addAction(ui.actionShowHidden); ui.menu_View_2->addAction(ui.actionShowThumbnails);
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
-    menuButton(ui.menu_View_2,"explorerView","view",tr("Visualizar")); explorerCommands_->addSeparator();
-    auto* more = menuButton(ui.actionMenu->menu(),"explorerMore","more",tr("Mais")); more->setToolButtonStyle(Qt::ToolButtonIconOnly); more->setFixedWidth(40);
+    menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117); divider();
+    auto* more = menuButton(ui.actionMenu->menu(),"explorerMore",icon("more"),tr("Mais"),42); more->setToolButtonStyle(Qt::ToolButtonIconOnly); more->setFixedWidth(42);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
     // No separate "Propriedades" button (A11 has none): the QActions stay in the context menus and on Alt+Enter.
     // "Detalhes" toggles the details pane in Windows; this app has no details pane, so the button is present but disabled.
-    explorerDetails_ = new QAction(accentIcon("panel-details"),tr("Detalhes"),this); explorerDetails_->setEnabled(false);
+    explorerDetails_ = new QAction(QIcon(new CommandIcon(CommandGlyph::Details)),tr("Detalhes"),this); explorerDetails_->setEnabled(false);
     explorerDetails_->setToolTip(tr("Painel de detalhes (indisponível nesta versão)"));
     explorerCommands_->addAction(explorerDetails_);
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerDetails_))) {
         b->setObjectName(QStringLiteral("explorerDetails")); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        b->setIconSize(QSize(20,20)); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
+        b->setIconSize(QSize(20,20)); b->setMinimumWidth(91); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
     }
     addToolBarBreak(Qt::TopToolBarArea); addToolBar(Qt::TopToolBarArea,explorerCommands_);
     ui.statusbar->setSizeGripEnabled(false); ui.splitter->setHandleWidth(1); ui.splitter->setSizes({180,924}); ui.sidePane->setIconSize(QSize(16,16));
