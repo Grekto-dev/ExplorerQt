@@ -19,6 +19,7 @@
 #include <QToolButton>
 #include <QHBoxLayout>
 #include <QMouseEvent>
+#include <QResizeEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QIconEngine>
@@ -153,11 +154,12 @@ public:
         return scaledPixmap(size, mode, state, 1.0);
     }
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
-        // QIcon passed the logical size before Qt 6.8.
+        // Before 6.8 QIcon already passed physical pixels. Since 6.8 it
+        // passes the logical size, so rasterize at physical size here.
 #if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
-        QPixmap px(size * scale);
-#else
         QPixmap px(size);
+#else
+        QPixmap px(size * scale);
 #endif
         px.fill(Qt::transparent);
         {
@@ -243,6 +245,33 @@ private:
         p.fillRect(3, 0, 1, 32, QColor(end, end, end));
         p.fillRect(3, 1, 1, 30, QColor(body, body, body));
     }
+};
+
+class CommandToolBar final : public QToolBar {
+public:
+    explicit CommandToolBar(QWidget* parent) : QToolBar(parent) {}
+
+    void addOperationButton(QToolButton* button) {
+        operationButtons_.append(button);
+        button->setFixedSize(kWidePitch, ExplorerTokens::kCommandBarHeight - 10);
+    }
+
+private:
+    void resizeEvent(QResizeEvent* event) override {
+        // At the 760px client minimum the wide pitches would push Details
+        // into Qt's extension. Reclaim 6 * 4px from the icon-only buttons;
+        // their glyphs and the menu/label widths stay unchanged.
+        const int pitch = event->size().width() < kCompactBelow ? kCompactPitch : kWidePitch;
+        for(auto* button : operationButtons_) {
+            if(button->minimumWidth() != pitch) button->setFixedWidth(pitch);
+        }
+        QToolBar::resizeEvent(event);
+    }
+
+    static constexpr int kCompactBelow = 800;
+    static constexpr int kWidePitch = 48;
+    static constexpr int kCompactPitch = 44;
+    QList<QToolButton*> operationButtons_;
 };
 
 class TitleBar : public QWidget {
@@ -743,7 +772,8 @@ void MainWindow::setupExplorerChrome() {
     explorerDark_ = ExplorerAnimation::darkMode();
     // QToolBar caches style-derived layout metrics at polish time.
     ui.toolBar->setObjectName(QStringLiteral("explorerNavigation"));
-    explorerCommands_ = new QToolBar(this);
+    auto* commands = new CommandToolBar(this);
+    explorerCommands_ = commands;
     explorerCommands_->setObjectName(QStringLiteral("explorerCommands"));
     setStyleSheet(explorerStyleSheet());
     new FrameController(this);
@@ -797,11 +827,13 @@ void MainWindow::setupExplorerChrome() {
     titleToolbar->addWidget(explorerTitle_); insertToolBar(ui.toolBar,titleToolbar); insertToolBarBreak(ui.toolBar);
     explorerCommands_->setMovable(false); explorerCommands_->setFloatable(false); explorerCommands_->setFixedHeight(ExplorerTokens::kCommandBarHeight + 1); explorerCommands_->setIconSize(QSize(20,20));
     const auto divider = [this] { explorerCommands_->addWidget(new CommandDivider(explorerCommands_)); };
-    auto command = [this](QAction* action,const char* name,const char* glyph,const QString& label) {
+    auto command = [commands](QAction* action,const char* name,const char* glyph,const QString& label) {
         const QString g = QString::fromLatin1(glyph);
         action->setIcon(g == QLatin1String("cut") || g == QLatin1String("copy") || g == QLatin1String("rename") || g == QLatin1String("share") ? accentIcon(glyph) : icon(glyph));
-        action->setToolTip(label); explorerCommands_->addAction(action);
-        auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(action)); b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b); b->setFixedSize(48,ExplorerTokens::kCommandBarHeight-10);   // 48 px pitch, 34x36 hover plate
+        action->setToolTip(label); commands->addAction(action);
+        auto* b = qobject_cast<QToolButton*>(commands->widgetForAction(action));
+        b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b);
+        commands->addOperationButton(b);
     };
     auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width) {
         ExplorerAnimation::styleMenu(menu);
