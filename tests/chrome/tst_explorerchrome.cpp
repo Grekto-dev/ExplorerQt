@@ -367,12 +367,27 @@ private Q_SLOTS:
     }
     void addressBarRendersChevronsBetweenSegments() {
         auto w = open(lightPalette());
-        auto* a = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(a);
+        w->resize(1600, 642);
+        auto* bar = w->findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* area = bar->findChild<QScrollArea*>(); QVERIFY(area);
+        auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        QTRY_VERIFY(!more->isVisible());
         const QImage im = shot(w.get(), QStringLiteral("light-addr-segments"));
-        // a segment button is followed by a chevron glyph: dark ink pixels inside the last 20px of some segment
-        int inked = 0; const QPoint o = a->mapTo(w.get(), QPoint());
-        for(int px = 0; px < a->width(); ++px) for(int py = 8; py < 24; ++py) if(im.pixelColor(o.x() + px, o.y() + py).lightness() < 120) ++inked;
-        QVERIFY2(inked > 40, qPrintable(QString::number(inked)));
+        QCOMPARE(im.devicePixelRatio(), 1.0);
+        const auto segments = area->widget()->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
+        QVERIFY(segments.size() >= 2);
+        for(const auto* segment : segments) {
+            const QPoint o = segment->mapTo(w.get(), QPoint());
+            QRect ink;
+            // Isolate the separator: measure only its reserved trailing padding, never the label.
+            for(int x = segment->width() - 17; x < segment->width(); ++x) {
+                for(int y = 5; y < segment->height() - 5; ++y) {
+                    if(im.pixelColor(o + QPoint(x, y)).lightness() < 210) ink |= QRect(x, y, 1, 1);
+                }
+            }
+            QCOMPARE(ink.size(), QSize(5, 8));
+            QVERIFY(qAbs(ink.center().y() - segment->rect().center().y()) <= 1);
+        }
     }
     void longPathShowsAnEllipsisButtonAndChevronInsteadOfScrollArrows() {
         QString deep = folder_.path();
@@ -391,6 +406,90 @@ private Q_SLOTS:
         QVERIFY(more->objectName() == QLatin1String("explorerPathMore"));
         QToolButton* end = direct.last(); QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
         if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
+    }
+    void breadcrumbEndScrollerOnlyAppearsWhenItCanScroll() {
+        QString deep = folder_.path();
+        for(int i = 0; i < 8; ++i) deep += QStringLiteral("/pasta-ancestral-para-rolagem-%1").arg(i);
+        QVERIFY(QDir().mkpath(deep));
+        const auto path = Fm::FilePath::fromLocalPath(deep.toUtf8().constData());
+        PCManFM::MainWindow w(path);
+        w.resize(1104, 642);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* end = bar->findChild<QToolButton*>(QStringLiteral("explorerPathEnd")); QVERIFY(end);
+        auto* area = bar->findChild<QScrollArea*>(); QVERIFY(area);
+        auto* scroll = area->horizontalScrollBar();
+        QTRY_VERIFY(scroll->maximum() > scroll->minimum());
+        QTRY_COMPARE(scroll->value(), scroll->maximum());
+        shot(&w, QStringLiteral("breadcrumb-current-end"));
+        QTRY_VERIFY(!end->isVisible());
+
+        // Moving toward earlier crumbs brings back the real forward scroller.
+        const int start = scroll->value();
+        const QPoint point = area->widget()->mapFrom(area->viewport(), area->viewport()->rect().center());
+        QWheelEvent wheel(point, area->widget()->mapToGlobal(point), QPoint(), QPoint(0, 120),
+                          Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(area->widget(), &wheel);
+        QTRY_VERIFY(scroll->value() < start);
+        QTRY_VERIFY(end->isVisible() && end->isEnabled());
+        const int beforeClick = scroll->value();
+        QTest::mouseClick(end, Qt::LeftButton);
+        QVERIFY(scroll->value() > beforeClick);
+        QVERIFY(w.currentPage()->path() == path);
+
+        // Going up can leave forward segments in PathBar, not just the current path.
+        auto parent = path;
+        for(int i = 0; i < 5; ++i) parent = parent.parent();
+        w.chdir(parent);
+        QTRY_VERIFY(w.currentPage()->path() == parent && bar->path() == parent);
+        QTRY_VERIFY(end->isVisible() && end->isEnabled());
+        shot(&w, QStringLiteral("breadcrumb-history-scroller"));
+        scroll->setValue(scroll->maximum());
+        QTRY_VERIFY(!end->isVisible());
+    }
+    void breadcrumbOverflowStartsWithEllipsisAndWholeAncestor() {
+        const QString deep = folder_.filePath(QStringLiteral("reference-path-with-long-ancestors/private-fixture/Public/ExplorerFidelityPhase5/task-owned/mk-ref"));
+        QVERIFY(QDir().mkpath(deep));
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(deep.toUtf8().constData()));
+        w.resize(1104, 642);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
+        auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        auto* area = bar->findChild<QScrollArea*>(); QVERIFY(area);
+        auto* viewport = area->viewport();
+        auto* scroll = area->horizontalScrollBar();
+        QTRY_VERIFY(more->isVisible() && more->isEnabled());
+        // Seek a reproducible boundary inside a preceding name, independent of TMPDIR/font metrics.
+        bool clippedAncestor = false;
+        for(int width = 1104; width > 940 && !clippedAncestor; width -= 11) {
+            w.resize(width, 642);
+            QTest::qWait(30);
+            for(const auto* segment : area->widget()->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly)) {
+                const QRect r(segment->mapTo(viewport, QPoint()), segment->size());
+                if(!segment->isChecked() && r.left() < -12 && r.right() > 20) clippedAncestor = true;
+            }
+        }
+        QVERIFY(clippedAncestor);
+        QTRY_COMPARE(scroll->value(), scroll->maximum());
+        const auto im = shot(&w, QStringLiteral("breadcrumb-overflow-layout"));
+        const QRect hit(more->mapTo(&w, QPoint()), more->size());
+        const QPoint v = viewport->mapTo(&w, QPoint());
+        QVERIFY(hit.right() < v.x());
+        int dots = 0;
+        for(int x = hit.center().x() - 8; x <= hit.center().x() + 8; ++x) {
+            for(int y = hit.center().y() - 3; y <= hit.center().y() + 4; ++y) {
+                if(im.pixelColor(x, y).lightness() < 180) ++dots;
+            }
+        }
+        QVERIFY(dots >= 3);
+        // The beginning of the viewport should not expose a clipped ancestor label or its chevron.
+        for(int x = 0; x <= 20; ++x) {
+            for(int y = 5; y < viewport->height() - 5; ++y) {
+                QVERIFY2(im.pixelColor(v + QPoint(x, y)).lightness() >= 210, "A partial ancestor is painted after the ellipsis");
+            }
+        }
     }
     void breadcrumbOverflowListsHiddenAncestorsAndNavigatesWithHistory() {
         const QString target = folder_.filePath(QStringLiteral("Pasta & 100%"));
