@@ -39,6 +39,7 @@
 #include <QKeyEvent>
 #include <QKeySequence>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <climits>
 #include <QPointer>
 
@@ -398,15 +399,84 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
     });
 }
 
+namespace {
+class BreadcrumbPopupInvalidator : public QObject {
+public:
+    BreadcrumbPopupInvalidator(QMenu* menu, QWidget* viewport, QToolButton* anchor)
+        : QObject(menu), menu_(menu) {
+        viewport->installEventFilter(this);
+        anchor->installEventFilter(this);
+    }
+
+protected:
+    bool eventFilter(QObject*, QEvent* event) override {
+        if(menu_->isVisible() && (event->type() == QEvent::Resize || event->type() == QEvent::Hide)) {
+            menu_->close();
+        }
+        return false;
+    }
+
+private:
+    QMenu* menu_;
+};
+
+void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* more) {
+    // Keep libfm's visibility/enabled state, wheel scrolling and end arrow.
+    // Only replace the start arrow's click; do not remove/reparent any segment.
+    QObject::disconnect(more, &QToolButton::clicked, bar, nullptr);
+    more->setAutoRepeat(false);
+    more->setFocusPolicy(Qt::TabFocus);
+    more->setAccessibleName(QObject::tr("Pastas ancestrais ocultas"));
+    more->setToolTip(more->accessibleName());
+    auto* menu = new QMenu(more);
+    // Each opening snapshots which ancestors are clipped. Dismiss that
+    // snapshot if the viewport changes or the anchor is hidden (e.g. editing).
+    new BreadcrumbPopupInvalidator(menu, area->viewport(), more);
+    QObject::connect(area->horizontalScrollBar(), &QScrollBar::valueChanged, menu, &QMenu::close);
+    QObject::connect(bar, &Fm::PathBar::chdir, menu, &QMenu::close);
+    QObject::connect(more, &QToolButton::clicked, menu, [more, area, menu] {
+        menu->clear();
+        auto* viewport = area->viewport();
+        auto* segments = area->widget()->layout();
+        const QRect visible = viewport->rect();
+        const bool rtl = area->layoutDirection() == Qt::RightToLeft;
+        for(int i = 0; i < segments->count(); ++i) {
+            auto* segment = qobject_cast<QToolButton*>(segments->itemAt(i)->widget());
+            // PathBar can retain later segments after navigating up. Only
+            // entries before the checked segment are its ancestors.
+            if(!segment || segment->isChecked()) break;
+            const QRect rect(segment->mapTo(viewport, QPoint()), segment->size());
+            if(rtl ? rect.right() <= visible.right() : rect.left() >= visible.left()) continue;
+            const QString label = segment->text().isEmpty() ? segment->toolTip() : segment->text();
+            auto* action = new QAction(label, menu); // libfm already escaped '&' for display
+            menu->insertAction(menu->actions().value(0), action); // nearest ancestor first
+            // Use the real segment's navigation, not a URI assembled from its label.
+            QObject::connect(action, &QAction::triggered, segment, &QToolButton::click);
+        }
+        if(menu->isEmpty()) {
+            // E.g. an oversized current segment with no hidden ancestors.
+            area->horizontalScrollBar()->triggerAction(QAbstractSlider::SliderSingleStepSub);
+            return;
+        }
+        menu->popup(more->mapToGlobal(QPoint(0, more->height())));
+    });
+}
+} // namespace
+
 void explorerPolishAddress(QWidget* pathBar) {
-    if(!pathBar) return;
-    // Fm::PathBar has no ellipsis API: its two scroll buttons (first/last direct tool buttons) are re-dressed as the A12
-    // "…" disclosure (collapsed ancestors, scrolls to the start) and a chevron (scrolls to the end). Behaviour is untouched.
-    const auto direct = pathBar->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
-    if(direct.size() >= 2) {
+    auto* bar = qobject_cast<Fm::PathBar*>(pathBar);
+    if(!bar || bar->findChild<QObject*>(QStringLiteral("explorerAddressWatcher"))) return;
+    auto* area = bar->findChild<QScrollArea*>();
+    QWidget* buttons = area ? area->widget() : nullptr;
+    if(!buttons || !buttons->layout()) return;
+    // The pinned libfm-qt exposes no overflow API. Its start/end scrollers
+    // are the two direct tool buttons; the actual segments stay in its viewport.
+    const auto direct = bar->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
+    if(direct.size() == 2) {
         QToolButton* more = direct.first(); QToolButton* end = direct.last();
         more->setObjectName(QStringLiteral("explorerPathMore")); more->setArrowType(Qt::NoArrow);
         more->setText(QString::fromUtf8("\u2026")); more->setToolButtonStyle(Qt::ToolButtonTextOnly); more->setFixedWidth(28);
+        setupBreadcrumbOverflow(bar, area, more);
         end->setObjectName(QStringLiteral("explorerPathEnd")); end->setArrowType(Qt::NoArrow);
         end->setIcon(icon("chevron-right")); end->setIconSize(QSize(16,16)); end->setToolButtonStyle(Qt::ToolButtonIconOnly); end->setFixedWidth(24);
     }
@@ -428,9 +498,6 @@ void explorerPolishAddress(QWidget* pathBar) {
             return false;
         }
     };
-    if(pathBar->findChild<QObject*>(QStringLiteral("explorerAddressWatcher"))) return;
-    auto* area = pathBar->findChild<QScrollArea*>(); QWidget* buttons = area ? area->widget() : nullptr;   // Fm::PathBar keeps its segments here
-    if(!buttons) return;
     auto* watcher = new Watcher(pathBar, buttons); watcher->setObjectName(QStringLiteral("explorerAddressWatcher"));
     buttons->installEventFilter(watcher); watcher->polish();
 }
@@ -465,7 +532,7 @@ QMainWindow#MainWindow { background:@window@; border:1px solid @windowBorder@; }
 QWidget { color:@text@; }
 QToolBar { border:0; spacing:4px; background:@window@; }
 QToolBar#explorerTitleToolbar, QWidget#explorerTitleBar { background:@stripBg@; padding:0; margin:0; border:0; }
-QToolBar#explorerNavigation { min-height:48px; max-height:48px; padding:0 11px 0 8px; spacing:8px; background:@rowBg@; border-bottom:1px solid @rowDivider@; }
+QToolBar#explorerNavigation { min-height:48px; max-height:48px; padding:0 3px; spacing:0; background:@rowBg@; border-bottom:1px solid @rowDivider@; }
 QToolBar#explorerCommands { min-height:46px; max-height:46px; background:@commandBg@; padding:0 10px; spacing:0; border-bottom:1px solid @commandDivider@; }
 QToolButton { border:0; background:transparent; border-radius:4px; padding:5px; }
 QToolButton:hover { background:@cmdHover@; }
@@ -564,6 +631,8 @@ void MainWindow::setupExplorerChrome() {
     if(!explorerInstallFonts()) setFont(QFont(QStringLiteral("Noto Sans"),ExplorerTokens::kFontPointSize));   // Selawik 9 pt = application font when embedded
     setWindowIcon(icon("folder"));
     explorerDark_ = ExplorerAnimation::darkMode();
+    // QToolBar caches style-derived layout metrics at polish time.
+    ui.toolBar->setObjectName(QStringLiteral("explorerNavigation"));
     setStyleSheet(explorerStyleSheet());
     new FrameController(this);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyExplorerTheme(); });
@@ -571,7 +640,7 @@ void MainWindow::setupExplorerChrome() {
     connect(new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_E),this), &QShortcut::activated, this, [this] { explorerSearch_->setFocus(); explorerSearch_->selectAll(); });
     connect(new QShortcut(QKeySequence(Qt::Key_F6),this), &QShortcut::activated, this, &MainWindow::focusPathEntry);
     ui.menubar->hide(); ui.actionMenu_bar->setVisible(false);
-    ui.toolBar->clear(); ui.toolBar->setObjectName(QStringLiteral("explorerNavigation"));
+    ui.toolBar->clear();
     ui.toolBar->setFixedHeight(49); ui.toolBar->setIconSize(QSize(18,18)); ui.toolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
     auto nav = [this](QAction* action,const char* name,const char* glyph,const QString& label) {
         action->setIcon(icon(glyph)); action->setToolTip(label); action->setText(label); ui.toolBar->addAction(action);
@@ -584,6 +653,11 @@ void MainWindow::setupExplorerChrome() {
     };
     nav(ui.actionGoBack,"explorerBack","back",tr("Voltar")); nav(ui.actionGoForward,"explorerForward","forward",tr("Avançar"));
     nav(ui.actionGoUp,"explorerUp","up",tr("Uma pasta acima")); nav(ui.actionReload,"explorerRefresh","refresh",tr("Atualizar"));
+    // Keep the four navigation hit targets on a 48 px pitch; the address
+    // field is inserted before actionGo, after this extra inset.
+    auto* addressInset = new QWidget(ui.toolBar);
+    addressInset->setFixedWidth(6);
+    ui.toolBar->addWidget(addressInset);
     ui.toolBar->addAction(ui.actionGo); ui.actionGo->setVisible(false);
     explorerSearch_ = new QLineEdit(this); explorerSearch_->setObjectName(QStringLiteral("explorerSearch"));
     // Label matches Windows ("Pesquisar em <pasta>"), behaviour stays the LOCAL name filter of the current folder (no recursive
@@ -591,7 +665,13 @@ void MainWindow::setupExplorerChrome() {
     explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(tr("esta pasta"))); explorerSearch_->setAccessibleName(tr("Filtrar arquivos nesta pasta"));
     explorerSearch_->setToolTip(tr("Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu Mais."));
     explorerSearch_->setClearButtonEnabled(true); explorerSearch_->setFixedSize(253,ExplorerTokens::kFieldHeight);
-    explorerSearch_->addAction(icon("search"),QLineEdit::TrailingPosition); ui.toolBar->addWidget(explorerSearch_);
+    explorerSearch_->addAction(icon("search"),QLineEdit::TrailingPosition);
+    auto* searchHost = new QWidget(ui.toolBar);
+    auto* searchLayout = new QHBoxLayout(searchHost);
+    searchLayout->setContentsMargins(8, 0, 8, 0);
+    searchLayout->setSizeConstraint(QLayout::SetFixedSize);
+    searchLayout->addWidget(explorerSearch_);
+    ui.toolBar->addWidget(searchHost);
     connect(explorerSearch_, &QLineEdit::textChanged, this, [this](const QString& text) {
         if(auto* page = currentPage()) {
             page->setFilterStr(text);
