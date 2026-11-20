@@ -397,14 +397,12 @@ private Q_SLOTS:
         PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(deep.toUtf8().constData()));
         w.resize(1104, 642); w.show(); QTest::qWaitForWindowExposed(&w); QTest::qWait(500);
         auto* bar = w.findChild<Fm::PathBar*>(); QVERIFY(bar);
-        const auto direct = bar->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
-        QVERIFY(direct.size() >= 2);
-        QToolButton* more = direct.first();   // Fm::PathBar scroll-to-start button, shown as the A12 "…" disclosure
+        auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        auto* end = bar->findChild<QToolButton*>(QStringLiteral("explorerPathEnd")); QVERIFY(end);
         QTRY_VERIFY(more->isVisible());
         QCOMPARE(more->text(), QString::fromUtf8("\u2026"));
         QCOMPARE(more->arrowType(), Qt::NoArrow);
-        QVERIFY(more->objectName() == QLatin1String("explorerPathMore"));
-        QToolButton* end = direct.last(); QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
+        QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
         if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
     }
     void breadcrumbEndScrollerOnlyAppearsWhenItCanScroll() {
