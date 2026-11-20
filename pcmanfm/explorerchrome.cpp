@@ -201,11 +201,12 @@ public:
         setObjectName(QStringLiteral("explorerTitleBar")); setFixedHeight(ExplorerTokens::kStripHeight + 1);   // 38 + 1px divider (painted below)
         setAttribute(Qt::WA_StyledBackground, false);
         auto* row = new QHBoxLayout(this); row->setContentsMargins(8,0,0,0); row->setSpacing(0);
-        tabs->setProperty("explorerTabs",true); tabs->setObjectName(QStringLiteral("explorerTabs"));
+        tabs->setObjectName(QStringLiteral("explorerTabs"));
         tabs->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Preferred);
-        tabs->setAutoHide(false); tabs->setTabsClosable(true); tabs->setIconSize(QSize(0,0));   // icon+title are painted by TabBar (paintEvent and the floating drag tab; left-aligned, A13)
+        tabs->setAutoHide(false); tabs->setIconSize(QSize(0,0));   // icon+title are painted by TabBar (paintEvent and the floating drag tab; left-aligned, A13)
         tabs->setExpanding(false); tabs->setDrawBase(false);
         row->addWidget(tabs,0,Qt::AlignBottom);
+        tabs->enableExplorerTabs();
         tabs->installEventFilter(this);
         connect(tabs, &TabBar::activeCardGeometryChanged, this, &TitleBar::updateJoin);
         connect(tabs, &QTabBar::tabMoved, this, &TitleBar::updateJoin);

@@ -47,6 +47,7 @@ public:
 
     // Title as shown on the tab: undo the '&&' mnemonic escape MainWindow applies for QTabBar.
     static QString displayTitle(const QString& tabText);
+    void enableExplorerTabs();
 
     // Visual geometry for the title strip's join; tabRect() alone misses the drag offset.
     QRect activeCardRect() const;
@@ -78,9 +79,11 @@ private:
     QWidget* floatingTab() const;
     int slideOffset(int index) const;
     void watchFloatingTab();
-    void watchActiveButton();
+    void addSlideAnchor(int index);
+    void watchActiveAnchor();
+    ButtonPosition slideAnchorSide() const;
     QPointer<QWidget> floatingWatched_;
-    QPointer<QWidget> activeButton_;
+    QPointer<QWidget> activeAnchor_;
     QPoint dragStartPosition_;
     bool dragStarted_;
     bool detachable_;

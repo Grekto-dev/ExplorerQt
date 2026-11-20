@@ -48,7 +48,29 @@ TabBar::TabBar(QWidget *parent):
     detachable_(true)
 {
     setElideMode(Qt::ElideRight); // works with minimumTabSizeHint()
-    connect(this, &QTabBar::currentChanged, this, &TabBar::watchActiveButton);
+    connect(this, &QTabBar::currentChanged, this, &TabBar::watchActiveAnchor);
+}
+
+void TabBar::enableExplorerTabs() {
+    setProperty("explorerTabs", true);
+    for(int i = 0; i < count(); ++i) addSlideAnchor(i);
+    watchActiveAnchor();
+}
+
+QTabBar::ButtonPosition TabBar::slideAnchorSide() const {
+    return style()->styleHint(QStyle::SH_TabBar_CloseButtonPosition, nullptr, this) == LeftSide ? RightSide : LeftSide;
+}
+
+void TabBar::addSlideAnchor(int index) {
+    const auto side = slideAnchorSide();
+    if(tabButton(index, side)) return;
+    // Let QTabBar lay out this point with the card, including drag animation and scrolling.
+    // Qt only replaces/removes the widget on the close side when tabsClosable changes.
+    auto* anchor = new QWidget(this);
+    anchor->setFixedSize(0, 0);
+    anchor->setFocusPolicy(Qt::NoFocus);
+    anchor->setAttribute(Qt::WA_TransparentForMouseEvents);
+    setTabButton(index, side, anchor);
 }
 
 void TabBar::mousePressEvent(QMouseEvent *event) {
@@ -217,7 +239,7 @@ void TabBar::watchFloatingTab() {
 }
 
 bool TabBar::eventFilter(QObject* watched, QEvent* event) {
-    if((watched == floatingWatched_ || watched == activeButton_)
+    if((watched == floatingWatched_ || watched == activeAnchor_)
        && (event->type() == QEvent::Move || event->type() == QEvent::Show || event->type() == QEvent::Hide)) {
         Q_EMIT activeCardGeometryChanged();
     }
@@ -254,42 +276,35 @@ QRegion TabBar::scrollButtonRegion() const {
     return blocked;
 }
 
-void TabBar::watchActiveButton() {
+void TabBar::watchActiveAnchor() {
     if(!property("explorerTabs").toBool()) return;
-    QWidget* button = tabButton(currentIndex(), QTabBar::RightSide);
-    if(!button) button = tabButton(currentIndex(), QTabBar::LeftSide);
-    if(button != activeButton_) {
-        if(activeButton_) activeButton_->removeEventFilter(this);
-        activeButton_ = button;
-        if(activeButton_) activeButton_->installEventFilter(this);
+    QWidget* anchor = tabButton(currentIndex(), slideAnchorSide());
+    if(anchor != activeAnchor_) {
+        if(activeAnchor_) activeAnchor_->removeEventFilter(this);
+        activeAnchor_ = anchor;
+        if(activeAnchor_) activeAnchor_->installEventFilter(this);
     }
     Q_EMIT activeCardGeometryChanged();
 }
 
 void TabBar::tabLayoutChange() {
     QTabBar::tabLayoutChange();
-    watchActiveButton();
+    watchActiveAnchor();
 }
 
-// How far QTabBar has pushed the tab's card off tabRect(i) right now: the ~250 ms slide (dragOffset) of the neighbour that a
-// reorder moves aside and of the tab that has just been dropped. tabRect() does not include it and the offset itself is private;
-// but QTabBar moves the tab's own buttons with the card (QTabBarPrivate::layoutTab "Make buttons follow tab", the same offset
-// paintEvent applies to the card), so the shift is how far a button sits from where the style says its tab keeps it.
-// Public API only; a tab without any button (no close button) has nothing to measure and falls back to tabRect(i).
+// tabRect() includes scrolling but not the animated displacement. Qt's side widgets
+// move with the painted tab; subtract the style's undisplaced position to get the slide.
 int TabBar::slideOffset(int index) const {
     if(shape() != QTabBar::RoundedNorth && shape() != QTabBar::TriangularNorth && shape() != QTabBar::RoundedSouth && shape() != QTabBar::TriangularSouth) {
         return 0;
     }
+    const auto side = slideAnchorSide();
+    const QWidget* anchor = tabButton(index, side);
+    if(!anchor) return 0;
     QStyleOptionTab opt;
     initStyleOption(&opt, index);
-    const struct { QTabBar::ButtonPosition side; QStyle::SubElement home; } sides[] = {
-        {QTabBar::RightSide, QStyle::SE_TabBarTabRightButton}, {QTabBar::LeftSide, QStyle::SE_TabBarTabLeftButton}};
-    for(const auto& s : sides) {
-        if(const QWidget* b = tabButton(index, s.side)) {
-            return b->x() - style()->subElementRect(s.home, &opt, this).x();
-        }
-    }
-    return 0;
+    const auto home = side == LeftSide ? QStyle::SE_TabBarTabLeftButton : QStyle::SE_TabBarTabRightButton;
+    return anchor->x() - style()->subElementRect(home, &opt, this).x();
 }
 
 void TabBar::paintEvent(QPaintEvent* event) {
@@ -350,6 +365,7 @@ QSize TabBar::minimumTabSizeHint(int index) const {
 }
 
 void TabBar::tabInserted(int index) {
+    if(property("explorerTabs").toBool()) addSlideAnchor(index);
     // WARNING: Qt6 has a bug that does not show the tabbar in our window on inserting the first
     // tab unless the tab layout is updated after its insertion. Usually, the tab text is reset
     // in MainWindow and the layout is updated, but it is also possible that the text is never

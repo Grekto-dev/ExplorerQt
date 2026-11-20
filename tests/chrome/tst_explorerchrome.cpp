@@ -27,6 +27,7 @@
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QKeyEvent>
+#include <QPaintEvent>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QUrl>
@@ -1010,6 +1011,177 @@ private Q_SLOTS:
         }
         QVERIFY2(moving >= 3, qPrintable(QStringLiteral("fixture: only %1 frames caught the card sliding (%2 with a card)").arg(moving).arg(withCard)));
         QVERIFY2(withLabel >= moving, "title must follow the card in every sliding frame");
+    }
+private:
+    class DividerPaints : public QObject {
+    public:
+        explicit DividerPaints(QWidget* title) : y_(title->height() - 1) { title->installEventFilter(this); }
+        int count = 0;
+    protected:
+        bool eventFilter(QObject*, QEvent* event) override {
+            // x=0 is outside the tab bar (the title layout leaves an 8 px gutter).
+            // A repaint of only the child tab bar does not invalidate this part of the parent.
+            if(event->type() == QEvent::Paint &&
+               static_cast<QPaintEvent*>(event)->region().contains(QPoint(0, y_))) ++count;
+            return false;
+        }
+    private:
+        const int y_;
+    };
+    static QImage paintedTitle(PCManFM::MainWindow* w) {
+        // The offscreen QPA reads the window's backing store; unlike QWidget::grab(), this does not send Paint events.
+        return w->screen()->grabWindow(w->winId(), 0, 0, w->width(), 40).toImage();
+    }
+    void saveTitleFrame(const QImage& image, const QString& name) {
+        if(!out_.isEmpty()) {
+            QDir().mkpath(out_);
+            image.save(QDir(out_).filePath(name + QStringLiteral(".png")));
+        }
+    }
+private Q_SLOTS:
+    void dividerFollowsAnOffsetDropWithoutCloseButton() {
+        auto w = open(lightPalette());
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs"));
+        auto* title = w->findChild<QWidget*>(QStringLiteral("explorerTitleBar"));
+        QVERIFY(tabs && title);
+        auto& settings = static_cast<PCManFM::Application*>(qApp)->settings();
+        const auto restore = qScopeGuard([&] { settings.setShowTabClose(true); });
+        QVERIFY(settings.showTabClose() && tabs->tabsClosable());
+        const QRect defaultTab = tabs->tabRect(0);
+        const auto closeSide = static_cast<QTabBar::ButtonPosition>(
+            tabs->style()->styleHint(QStyle::SH_TabBar_CloseButtonPosition, nullptr, tabs));
+        QPointer<QWidget> close = tabs->tabButton(0, closeSide);
+        QVERIFY(close && close->isVisible());
+        const QRect closeHit = close->geometry();
+        const auto setShowClose = [&](bool value) {
+            settings.setShowTabClose(value);
+            w->updateFromSettings(settings); // same path as applying Preferences
+        };
+        setShowClose(false);
+        QVERIFY(!tabs->tabsClosable());
+        QTRY_VERIFY(close.isNull());
+        QVERIFY(!tabs->tabButton(0, closeSide));
+        QCOMPARE(tabs->tabRect(0), defaultTab);
+        QCOMPARE(tabs->tabAt(closeHit.center()), 0);
+        QVERIFY(!tabs->childAt(closeHit.center()));
+        setShowClose(true);
+        close = tabs->tabButton(0, closeSide);
+        QVERIFY(close && close->isVisible());
+        QCOMPARE(close->geometry(), closeHit);
+        setShowClose(false);
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
+        QTRY_COMPARE(tabs->count(), 2);
+        tabs->setCurrentIndex(0);
+        tabs->setTabText(0, QStringLiteral("primeira-aba"));
+        tabs->setTabText(1, QStringLiteral("segunda-aba"));
+        QTest::qWait(100);
+        const int origin = tabs->mapTo(w.get(), QPoint()).x();
+        const int slot = origin + tabs->tabRect(1).left();
+        const QPoint press = tabs->tabRect(0).center(), delta(135, 0);
+        const QColor active(QStringLiteral("#f0f5f9")), divider(QStringLiteral("#c2d0df"));
+        const auto edge = [&](const QImage& image, int y) {
+            for(int x = origin; x < slot + 50; ++x) if(image.pixelColor(x, y) == active) return x;
+            return -1;
+        };
+        DividerPaints paints(title);
+        QTest::mousePress(tabs, Qt::LeftButton, {}, press);
+        for(int i = 1; i <= 8; ++i) QTest::mouseMove(tabs, press + delta * i / 8);
+        QTRY_COMPARE(tabs->currentIndex(), 1);
+        QTest::qWait(32); // let the floating card and its join reach the backing store
+        const int heldEdge = edge(paintedTitle(w.get()), 34);
+        QTest::mouseRelease(tabs, Qt::LeftButton, {}, press + delta);
+
+        // First frame, before the animation clock advances. Only this frame is explicitly rendered.
+        const QImage first = w->grab(QRect(0, 0, w->width(), 40)).toImage();
+        const int firstCard = edge(first, 34), firstJoin = edge(first, 39);
+        saveTitleFrame(first, QStringLiteral("drop-000-render"));
+        const int paintsAtRelease = paints.count; // don't count the explicit render as an update
+        QElapsedTimer elapsed; elapsed.start();
+        int moving = 0, stale = 0, previous = -1, mismatched = 0;
+        while(elapsed.elapsed() < 300) {
+            QTest::qWait(6);
+            const QImage image = paintedTitle(w.get());
+            const int card = edge(image, 34), join = edge(image, 39);
+            if(card < heldEdge || card >= slot - 3 || card == previous) continue;
+            ++moving; previous = card;
+            mismatched += qAbs(join - card) > 2;
+            stale += image.pixelColor(card - 6, 39) != divider;
+            qInfo("drop t=%lld ms: x(card)=%d x(y39)=%d; title paint events=%d",
+                  elapsed.elapsed(), card, join, paints.count - paintsAtRelease);
+            saveTitleFrame(image, QStringLiteral("drop-%1-backing").arg(moving));
+        }
+        const QImage last = paintedTitle(w.get());
+        qInfo("drop: held=%d first=%d/%d slot=%d final=%d/%d; moving=%d mismatched=%d stale=%d normal title paints=%d",
+              heldEdge, firstCard, firstJoin, slot, edge(last, 34), edge(last, 39),
+              moving, mismatched, stale, paints.count - paintsAtRelease);
+        QVERIFY(slot - heldEdge >= 60 && heldEdge > origin);
+        QVERIFY(qAbs(firstCard - heldEdge) <= 2);
+        QVERIFY2(qAbs(firstJoin - firstCard) <= 2, "y39 jumped to the slot on release");
+        QVERIFY(moving >= 3);
+        QVERIFY2(paints.count - paintsAtRelease >= 3, "the parent must repaint even outside the tab bar during the animation");
+        QCOMPARE(mismatched, 0);
+        QCOMPARE(stale, 0);
+        QCOMPARE(edge(last, 34), slot);
+        QVERIFY(qAbs(edge(last, 39) - slot) <= 2);
+    }
+    void dividerRepaintsWhenScrollingWithoutChangingSelection() {
+        auto w = open(lightPalette());
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs"));
+        auto* title = w->findChild<QWidget*>(QStringLiteral("explorerTitleBar"));
+        QVERIFY(tabs && title);
+        tabs->setTabsClosable(false);
+        tabs->setUsesScrollButtons(true);
+        for(int i = 1; i < 6; ++i) w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
+        QTRY_COMPARE(tabs->count(), 6);
+        tabs->setCurrentIndex(0);
+        QTest::qWait(100);
+        QToolButton *left = nullptr, *right = nullptr;
+        for(auto* button : tabs->findChildren<QToolButton*>(Qt::FindDirectChildrenOnly)) {
+            if(button->arrowType() == Qt::LeftArrow) left = button;
+            if(button->arrowType() == Qt::RightArrow) right = button;
+        }
+        QVERIFY(left && right && right->isVisible() && right->isEnabled());
+        const QRect before = tabs->tabRect(0);
+        const int x = tabs->mapTo(w.get(), before.center()).x();
+        const QColor active(QStringLiteral("#f0f5f9")), divider(QStringLiteral("#c2d0df"));
+        QCOMPARE(paintedTitle(w.get()).pixelColor(x, 39), active);
+        DividerPaints paints(title);
+        for(int i = 0; i < 3 && tabs->rect().intersects(tabs->tabRect(0)); ++i) QTest::mouseClick(right, Qt::LeftButton);
+        QTest::qWait(45);
+        QCOMPARE(tabs->currentIndex(), 0);
+        QVERIFY(!tabs->rect().intersects(tabs->tabRect(0)));
+        const QImage scrolled = paintedTitle(w.get());
+        saveTitleFrame(scrolled, QStringLiteral("scroll-away-backing"));
+        qInfo("scroll: tab left %d -> %d, y39 at old centre=%s, title paints=%d",
+              before.left(), tabs->tabRect(0).left(), qPrintable(hex(scrolled, x, 39)), paints.count);
+        QCOMPARE(scrolled.pixelColor(x, 39), divider);
+        QVERIFY(paints.count > 0);
+        paints.count = 0;
+        for(int i = 0; i < 3 && tabs->tabRect(0) != before; ++i) QTest::mouseClick(left, Qt::LeftButton);
+        QTest::qWait(45);
+        QCOMPARE(tabs->currentIndex(), 0);
+        QCOMPARE(tabs->tabRect(0), before);
+        const QImage restored = paintedTitle(w.get());
+        saveTitleFrame(restored, QStringLiteral("scroll-back-backing"));
+        QCOMPARE(restored.pixelColor(x, 39), active);
+        QVERIFY(paints.count > 0);
+
+        // A selected tab can be only partly visible when it scrolls under the arrows.
+        tabs->setCurrentIndex(4);
+        QTest::qWait(45);
+        QTest::mouseClick(left, Qt::LeftButton);
+        QTest::qWait(45);
+        QCOMPARE(tabs->currentIndex(), 4);
+        const QRect clipped = tabs->tabRect(4);
+        const int leftArrow = left->geometry().left();
+        QVERIFY(clipped.left() < leftArrow - 10 && clipped.right() >= leftArrow);
+        const QImage partial = paintedTitle(w.get());
+        saveTitleFrame(partial, QStringLiteral("scroll-partial-backing"));
+        QCOMPARE(partial.pixelColor(tabs->mapTo(w.get(), QPoint(leftArrow - 10, 0)).x(), 39), active);
+        for(auto* button : {left, right}) {
+            const int buttonX = tabs->mapTo(w.get(), button->geometry().center()).x();
+            QVERIFY(partial.pixelColor(buttonX, 39) != active);
+        }
     }
     void aTabWhoseTitleIsElidedShowsTheFullTitleInATooltip() {
         auto w = open(lightPalette());
