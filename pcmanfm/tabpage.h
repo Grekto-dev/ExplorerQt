@@ -307,6 +307,7 @@ Q_SIGNALS:
     void forwardRequested();
     void backwardRequested();
     void folderUnmounted();
+    void folderRemovalFallbackFinished();
     void backspacePressed();
     // emitted after a failed navigation put the tab back on the previous folder
     void previousFolderRestored();

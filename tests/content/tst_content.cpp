@@ -27,6 +27,7 @@
 #include <QStyleOptionViewItem>
 #include <QSettings>
 #include <QStatusBar>
+#include <QActionGroup>
 #include <QScopeGuard>
 #include <QTimer>
 #include <QToolButton>
@@ -953,6 +954,80 @@ private Q_SLOTS:
         QCOMPARE(tab->viewMode(), mode);
         QCOMPARE(w.view->childView()->iconSize(), QSize(defaultPx, defaultPx));
         menuRow(defaultRow);
+    }
+
+    void visualViewChoiceResyncsAfterFolderRemoval_data() {
+        QTest::addColumn<bool>("removeFromActiveTab");
+        QTest::newRow("active-tab") << true;
+        QTest::newRow("inactive-tab") << false;
+    }
+
+    void visualViewChoiceResyncsAfterFolderRemoval() {
+        QFETCH(bool, removeFromActiveTab);
+        using Mode = Fm::FolderView::ViewMode;
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const auto oldMode = settings.viewMode();
+        const int oldSize = settings.thumbnailIconSize();
+        const bool oldClose = settings.closeOnUnmount();
+        const auto restore = qScopeGuard([&] {
+            settings.setViewMode(oldMode);
+            settings.setThumbnailIconSize(oldSize);
+            settings.setCloseOnUnmount(oldClose);
+        });
+        settings.setViewMode(Mode::ThumbnailMode);
+        settings.setThumbnailIconSize(96);
+        settings.setCloseOnUnmount(false);
+
+        const auto home = Fm::FilePath::homeDir(); // HOME is the fixture set in main().
+        QCOMPARE(home, Fm::FilePath::fromLocalPath(QDir::homePath().toUtf8().constData()));
+        QTemporaryDir removed, survivor;
+        QVERIFY(removed.isValid() && survivor.isValid());
+        auto w = open(removed.path());
+        QPointer<TabPage> removedTab = w.window->currentPage();
+        QVERIFY(removedTab && removedTab->folder());
+        QTRY_VERIFY(removedTab->folder()->isLoaded());
+        clickViewRow(w.window.get(), 0); // XL
+
+        auto* button = w.window->findChild<QToolButton*>(QStringLiteral("explorerView"));
+        QVERIFY(button && button->menu());
+        auto* menu = button->menu();
+        auto* xl = menu->actions().at(0);
+        auto* group = xl->actionGroup();
+        QVERIFY(group && group->checkedAction());
+        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("xl"));
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(256, 256));
+
+        auto* tabs = w.window->findChild<TabBar*>();
+        QVERIFY(tabs);
+        if(!removeFromActiveTab) {
+            w.window->addTab(Fm::FilePath::fromLocalPath(survivor.path().toUtf8().constData()));
+            QCOMPARE(tabs->count(), 2);
+            tabs->setCurrentIndex(1);
+            QVERIFY(w.window->currentPage() != removedTab);
+            clickViewRow(w.window.get(), 0); // Keep the other tab at XL too.
+        }
+        auto* active = w.window->currentPage();
+        QSignalSpy menuOpened(menu, &QMenu::aboutToShow);
+        QSignalSpy viewTriggered(group, &QActionGroup::triggered);
+        QSignalSpy xlToggled(xl, &QAction::toggled);
+
+        QVERIFY(removed.remove()); // Let libfm's directory monitor drive the real fallback.
+        QTRY_VERIFY(removedTab && removedTab->path() == home);
+        QCOMPARE(w.window->currentPage(), active);
+        QCOMPARE(removedTab->viewMode(), Mode::ThumbnailMode);
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(96, 96));
+        QVERIFY(group->checkedAction());
+        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray(removeFromActiveTab ? "l" : "xl"));
+        if(!removeFromActiveTab) {
+            QCOMPARE(xlToggled.size(), 0);
+            QCOMPARE(active->folderView()->childView()->iconSize(), QSize(256, 256));
+            tabs->setCurrentIndex(0);
+            QCOMPARE(w.window->currentPage(), removedTab.data());
+            QVERIFY(group->checkedAction());
+            QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("l"));
+        }
+        QCOMPARE(menuOpened.size(), 0);
+        QCOMPARE(viewTriggered.size(), 0);
     }
 
     void visualViewChoiceSurvivesPreferences_data() {

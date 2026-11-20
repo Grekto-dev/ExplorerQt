@@ -792,6 +792,9 @@ int MainWindow::addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath
     connect(page, &TabPage::forwardRequested, this, &MainWindow::on_actionGoForward_triggered);
     connect(page, &TabPage::backspacePressed, this, &MainWindow::on_actionGoUp_triggered);
     connect(page, &TabPage::folderUnmounted, this, &MainWindow::onFolderUnmounted);
+    connect(page, &TabPage::folderRemovalFallbackFinished, this, [this, page] {
+        viewModeChanged(page); // Only the active page updates the shared view actions.
+    });
     connect(page, &TabPage::previousFolderRestored, this, [this, page] {
         // C05: a failed navigation was rolled back; resync the address bar and icon
         if(page == currentPage()) {

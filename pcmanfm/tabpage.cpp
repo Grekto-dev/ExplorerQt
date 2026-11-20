@@ -644,6 +644,8 @@ void TabPage::onFolderRemoved() {
     }
     else {
         chdir(Fm::FilePath::homeDir());
+        // chdir clears the temporary view choice and applies the destination's settings.
+        Q_EMIT folderRemovalFallbackFinished();
     }
 }
 
