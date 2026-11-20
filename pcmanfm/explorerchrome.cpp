@@ -431,7 +431,9 @@ public:
         else paintBreadcrumbChevron(*painter, box, ink, button_->layoutDirection() == Qt::RightToLeft);
     }
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
-        QPixmap pixmap(size * scale);
+        const QSize pixels = size * scale;
+        if(pixels.isEmpty()) return {};
+        QPixmap pixmap(pixels);
         pixmap.setDevicePixelRatio(scale);
         pixmap.fill(Qt::transparent);
         QPainter painter(&pixmap);
@@ -448,22 +450,60 @@ private:
 
 class BreadcrumbPopupInvalidator : public QObject {
 public:
-    BreadcrumbPopupInvalidator(QMenu* menu, QWidget* viewport, QToolButton* anchor)
-        : QObject(menu), menu_(menu) {
-        viewport->installEventFilter(this);
-        anchor->installEventFilter(this);
+    BreadcrumbPopupInvalidator(QMenu* menu, QScrollArea* area, QToolButton* anchor)
+        : QObject(menu), menu_(menu), area_(area), anchor_(anchor) {
+        area_->installEventFilter(this);
+        area_->viewport()->installEventFilter(this);
+        area_->widget()->installEventFilter(this);
+    }
+
+    void open() {
+        // An ancestor can move the global anchor without a Move on the button.
+        for(QWidget* widget = anchor_; widget; widget = widget->parentWidget()) {
+            widget->installEventFilter(this);
+            if(widget->isWindow()) break;
+        }
+        snapshot_ = geometry();
+        menu_->popup(anchor_->mapToGlobal(QPoint(0, anchor_->height())));
     }
 
 protected:
     bool eventFilter(QObject*, QEvent* event) override {
-        if(menu_->isVisible() && (event->type() == QEvent::Resize || event->type() == QEvent::Hide)) {
+        if(!menu_->isVisible()) return false;
+        switch(event->type()) {
+        case QEvent::Hide:
             menu_->close();
+            break;
+        case QEvent::Move:
+        case QEvent::Resize:
+        case QEvent::LayoutDirectionChange:
+            // Ignore deferred notifications for the geometry already in use.
+            if(geometry() != snapshot_) menu_->close();
+            break;
+        default:
+            break;
         }
         return false;
     }
 
 private:
+    struct Geometry {
+        QRect anchor;
+        QRect viewport;
+        QRect content;
+        Qt::LayoutDirection direction;
+        bool operator==(const Geometry&) const = default;
+    };
+    Geometry geometry() const {
+        auto* viewport = area_->viewport();
+        return {QRect(anchor_->mapToGlobal(QPoint()), anchor_->size()),
+                QRect(viewport->mapToGlobal(QPoint()), viewport->size()),
+                area_->widget()->geometry(), area_->layoutDirection()};
+    }
     QMenu* menu_;
+    QScrollArea* area_;
+    QToolButton* anchor_;
+    Geometry snapshot_{};
 };
 
 void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* more) {
@@ -477,10 +517,10 @@ void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* m
     auto* menu = new QMenu(more);
     // Each opening snapshots which ancestors are clipped. Dismiss that
     // snapshot if the viewport changes or the anchor is hidden (e.g. editing).
-    new BreadcrumbPopupInvalidator(menu, area->viewport(), more);
+    auto* popup = new BreadcrumbPopupInvalidator(menu, area, more);
     QObject::connect(area->horizontalScrollBar(), &QScrollBar::valueChanged, menu, &QMenu::close);
     QObject::connect(bar, &Fm::PathBar::chdir, menu, &QMenu::close);
-    QObject::connect(more, &QToolButton::clicked, menu, [more, area, menu] {
+    QObject::connect(more, &QToolButton::clicked, menu, [area, menu, popup] {
         menu->clear();
         auto* viewport = area->viewport();
         auto* segments = area->widget()->layout();
@@ -504,34 +544,74 @@ void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* m
             area->horizontalScrollBar()->triggerAction(QAbstractSlider::SliderSingleStepSub);
             return;
         }
-        menu->popup(more->mapToGlobal(QPoint(0, more->height())));
+        popup->open();
     });
 }
 
 class BreadcrumbSeparators : public QWidget {
 public:
-    BreadcrumbSeparators(Fm::PathBar* bar, QScrollArea* area, QWidget* endSlot)
-        : QWidget(area->viewport()), bar_(bar), area_(area), endSlot_(endSlot) {
+    BreadcrumbSeparators(Fm::PathBar* bar, QScrollArea* area, QWidget* endSlot, QToolButton* end)
+        : QWidget(area->viewport()), bar_(bar), area_(area), endSlot_(endSlot), end_(end) {
         setAttribute(Qt::WA_TransparentForMouseEvents);
         setFocusPolicy(Qt::NoFocus);
         setObjectName(QStringLiteral("explorerAddressWatcher"));
+        bar_->installEventFilter(this);
         area_->installEventFilter(this);
         area_->viewport()->installEventFilter(this);
         area_->widget()->installEventFilter(this);
         auto* scroll = area_->horizontalScrollBar();
         connect(scroll, &QScrollBar::valueChanged, this, [this] { scheduleUpdate(); });
         connect(scroll, &QScrollBar::rangeChanged, this, [this] { scheduleUpdate(); });
-        connect(bar, &Fm::PathBar::chdir, this, [this] { scheduleUpdate(); });
+        connect(bar, &Fm::PathBar::chdir, this, [this] {
+            scheduleUpdate();
+            scheduleCurrentRtlReveal();
+        });
         // Size the existing root before the first PathBar layout and popup.
         sync();
         show();
     }
 
 protected:
-    bool eventFilter(QObject*, QEvent* event) override {
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(watched == bar_) {
+            if(event->type() == QEvent::Wheel && endSlot_ && end_ && endSlot_->isHidden() && !end_->isHidden() && area_->isVisible()) {
+                auto* wheel = static_cast<QWheelEvent*>(event);
+                if(endSlot_->geometry().contains(wheel->position().toPoint())) {
+                    // At the end, the reserved strip is blank and hits PathBar.
+                    if(wheel->angleDelta().y() > 0) {
+                        area_->horizontalScrollBar()->triggerAction(QAbstractSlider::SliderSingleStepSub);
+                    }
+                    wheel->accept();
+                    return true;
+                }
+            }
+            return false;
+        }
+        if(event->type() == QEvent::FocusIn) {
+            auto* segment = qobject_cast<QToolButton*>(watched);
+            const auto reason = static_cast<QFocusEvent*>(event)->reason();
+            if(segment && (reason == Qt::TabFocusReason || reason == Qt::BacktabFocusReason ||
+                           reason == Qt::ShortcutFocusReason || reason == Qt::OtherFocusReason)) {
+                // Let Qt finish focus traversal. A mouse press must not move
+                // a partial crumb before its release arrives.
+                QTimer::singleShot(0, this, [this, button = QPointer<QToolButton>(segment)] {
+                    if(button && button->hasFocus()) reveal(button);
+                });
+            }
+        }
+        if(watched == area_) {
+            if(event->type() == QEvent::LayoutDirectionChange) {
+                // Reposition the content using Qt's own alignment/scroll
+                // mapping even when the slider retains its old value.
+                area_->setAlignment(area_->alignment());
+                scheduleCurrentRtlReveal();
+            }
+            else if(event->type() == QEvent::Resize || event->type() == QEvent::Show) scheduleCurrentRtlReveal();
+        }
         switch(event->type()) {
         case QEvent::ChildAdded:
         case QEvent::LayoutRequest:
+        case QEvent::Move:
         case QEvent::Resize:
         case QEvent::Show:
         case QEvent::Hide:
@@ -550,7 +630,7 @@ protected:
         auto* layout = area_->widget()->layout();
         for(int i = 0; i < layout->count(); ++i) {
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
-            if(!segment || !segment->isVisible() || !segment->mask().isEmpty()) continue;
+            if(!segment || !segment->isVisible()) continue;
             const QRect bounds(segment->mapTo(parentWidget(), QPoint()), segment->size());
             if(!bounds.intersects(rect())) continue;
             constexpr int trailing = 16; // within the trailing padding of #explorerAddress
@@ -560,6 +640,41 @@ protected:
     }
 
 private:
+    void reveal(QToolButton* segment) const {
+        if(!segment->isVisible()) return;
+        auto* viewport = area_->viewport();
+        const QRect bounds(segment->mapTo(viewport, QPoint()), segment->size());
+        const QRect visible = viewport->rect();
+        if(visible.isEmpty() || visible.contains(bounds)) return;
+        const bool rtl = area_->layoutDirection() == Qt::RightToLeft;
+        int dx = 0;
+        if(bounds.width() > visible.width()) {
+            dx = rtl ? bounds.right() - visible.right() : bounds.left() - visible.left();
+        }
+        else if(bounds.left() < visible.left()) dx = bounds.left() - visible.left();
+        else if(bounds.right() > visible.right()) dx = bounds.right() - visible.right();
+        auto* scroll = area_->horizontalScrollBar();
+        // Increasing the slider moves content left in LTR, right in RTL.
+        scroll->setValue(scroll->value() + (rtl ? -dx : dx));
+    }
+
+    void scheduleCurrentRtlReveal() {
+        if(rtlRevealPending_ || area_->layoutDirection() != Qt::RightToLeft) return;
+        rtlRevealPending_ = true;
+        // Wait beyond libfm's queued ensureWidgetVisible on setPath/resize.
+        QTimer::singleShot(0, this, [this] {
+            QTimer::singleShot(0, this, [this] {
+                rtlRevealPending_ = false;
+                if(!area_->isVisible() || area_->layoutDirection() != Qt::RightToLeft) return;
+                auto* layout = area_->widget()->layout();
+                for(int i = 0; i < layout->count(); ++i) {
+                    auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
+                    if(segment && segment->isChecked()) { reveal(segment); return; }
+                }
+            });
+        });
+    }
+
     void scheduleUpdate() {
         if(pending_) return;
         pending_ = true;
@@ -577,10 +692,10 @@ private:
         setGeometry(parentWidget()->rect());
 
         auto* layout = area_->widget()->layout();
-        const bool rtl = layoutDirection() == Qt::RightToLeft;
         for(int i = 0; i < layout->count(); ++i) {
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
             if(!segment) continue;
+            segment->installEventFilter(this);
             if(i == 0 && bar_->path().isValid() && bar_->path().isNative() &&
                !segment->property("explorerComputer").toBool()) {
                 // Only the real local '/' is represented by the computer.
@@ -593,17 +708,6 @@ private:
                 segment->setText(QString());
                 segment->setToolButtonStyle(Qt::ToolButtonIconOnly);
             }
-            // Mask the leading fragment before the first complete crumb, but
-            // keep its geometry, keyboard focus and real menu action intact.
-            // The current or an oversized segment must remain readable by scrolling.
-            const QRect bounds(segment->mapTo(parentWidget(), QPoint()), segment->size());
-            const bool clippedAtStart = rtl ? bounds.right() >= width() : bounds.left() < 0;
-            const bool hide = clippedAtStart && bounds.intersects(rect()) &&
-                              !segment->isChecked() && bounds.width() <= width();
-            // An empty region clears a QWidget mask. Use a nonempty region
-            // outside the widget so neither the fragment nor its hit area leaks.
-            if(hide && segment->mask().isEmpty()) segment->setMask(QRegion(-1, -1, 1, 1));
-            else if(!hide && !segment->mask().isEmpty()) segment->clearMask();
         }
         update();
     }
@@ -611,7 +715,9 @@ private:
     Fm::PathBar* bar_;
     QScrollArea* area_;
     QPointer<QWidget> endSlot_;
+    QPointer<QToolButton> end_;
     bool pending_ = false;
+    bool rtlRevealPending_ = false;
 };
 } // namespace
 
@@ -647,7 +753,7 @@ void explorerPolishAddress(QWidget* pathBar) {
     end->setToolButtonStyle(Qt::ToolButtonIconOnly); end->setFixedWidth(24);
     end->setAccessibleName(QObject::tr("Rolar para o fim do caminho"));
     end->setToolTip(end->accessibleName());
-    new BreadcrumbSeparators(bar, area, endSlot);
+    new BreadcrumbSeparators(bar, area, endSlot, end);
 }
 
 namespace {

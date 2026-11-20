@@ -86,6 +86,22 @@ A referência contém um conjunto sintético: pastas Documentos, Imagens e
 Projetos; arquivos Leia-me.txt e Notas.txt. Capturas e medições brutas ficam
 em `.state/reference/` e não são incorporadas como recursos da aplicação.
 
+### Recorte da barra de endereços
+
+A barra usa os segmentos reais do `PathBar`. Como em `d2f6a86`, se o
+limite do viewport corta um ancestral, pode sobrar um fragmento visível e
+clicável depois das reticências. O menu inclui esse ancestral; nenhuma
+máscara remove a área clicável sem remover o widget do percurso de foco.
+O teste de teclado verifica que Tab revela o segmento e Espaço navega;
+isso não equivale a uma auditoria de acessibilidade com leitor de tela.
+
+Em RTL, a camada de interface converte o deslocamento físico do viewport
+para o sentido lógico da rolagem. Ela corrige a revelação do segmento ativo
+depois da atualização de caminho/layout do libfm-qt, sem mudar seu backend.
+Um segmento mais largo que o viewport ainda exige rolagem para ler o resto.
+O menu é fechado se a posição, a área visível ou a direção usadas na
+abertura ficarem obsoletas, mesmo sem mudança no valor da barra de rolagem.
+
 ## Etapas seguintes, sem promessa de paridade nesta primeira versão
 
 1. Estrutura da janela e navegação funcional sobre os componentes upstream.

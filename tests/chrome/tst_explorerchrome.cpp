@@ -9,6 +9,7 @@
 #include "exploreranimation.h"
 #include "explorericons.h"
 #include <QtTest>
+#include <QtTest/qtestwheel.h>
 #include <QTemporaryDir>
 #include <QToolBar>
 #include <QToolButton>
@@ -27,6 +28,7 @@
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QKeyEvent>
+#include <QMoveEvent>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QUrl>
@@ -405,12 +407,19 @@ private Q_SLOTS:
         QCOMPARE(end->arrowType(), Qt::NoArrow); QVERIFY(!end->icon().isNull());   // chevron icon, not the Qt arrow
         if(!out_.isEmpty()) { w.grab().save(out_ + QStringLiteral("/light-addr-long.png")); }
     }
+    void breadcrumbEndScrollerOnlyAppearsWhenItCanScroll_data() {
+        QTest::addColumn<Qt::LayoutDirection>("direction");
+        QTest::newRow("ltr") << Qt::LeftToRight;
+        QTest::newRow("rtl") << Qt::RightToLeft;
+    }
     void breadcrumbEndScrollerOnlyAppearsWhenItCanScroll() {
+        QFETCH(Qt::LayoutDirection, direction);
         QString deep = folder_.path();
         for(int i = 0; i < 8; ++i) deep += QStringLiteral("/pasta-ancestral-para-rolagem-%1").arg(i);
         QVERIFY(QDir().mkpath(deep));
         const auto path = Fm::FilePath::fromLocalPath(deep.toUtf8().constData());
         PCManFM::MainWindow w(path);
+        w.setLayoutDirection(direction);
         w.resize(1104, 642);
         w.show();
         QVERIFY(QTest::qWaitForWindowExposed(&w));
@@ -425,15 +434,26 @@ private Q_SLOTS:
 
         // Moving toward earlier crumbs brings back the real forward scroller.
         const int start = scroll->value();
-        const QPoint point = area->widget()->mapFrom(area->viewport(), area->viewport()->rect().center());
-        QWheelEvent wheel(point, area->widget()->mapToGlobal(point), QPoint(), QPoint(0, 120),
-                          Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
-        QApplication::sendEvent(area->widget(), &wheel);
-        QTRY_VERIFY(scroll->value() < start);
+        const QPoint terminal = end->mapTo(&w, end->rect().center());
+        QCOMPARE(end->width(), 24);
+        const QPoint inViewport = area->viewport()->mapFrom(&w, terminal);
+        QVERIFY(direction == Qt::RightToLeft ? inViewport.x() < 0 : inViewport.x() >= area->viewport()->width());
+        QVERIFY(bar->rect().contains(bar->mapFrom(&w, terminal)));
+        QCOMPARE(w.childAt(terminal), bar); // no invisible duplicate hit target
+        QTest::wheelEvent(w.windowHandle(), terminal, QPoint(0, -120));
+        QCOMPARE(scroll->value(), start);
+        QTest::wheelEvent(w.windowHandle(), terminal, QPoint(0, 120));
+        QTRY_COMPARE(scroll->value(), start - scroll->singleStep());
         QTRY_VERIFY(end->isVisible() && end->isEnabled());
-        const int beforeClick = scroll->value();
-        QTest::mouseClick(end, Qt::LeftButton);
-        QVERIFY(scroll->value() > beforeClick);
+        QCOMPARE(end->mapTo(&w, end->rect().center()), terminal);
+        QCOMPARE(w.childAt(terminal), end);
+        QTest::wheelEvent(w.windowHandle(), terminal, QPoint(0, -120));
+        QTRY_COMPARE(scroll->value(), start);
+        QTRY_VERIFY(!end->isVisible());
+        QTest::wheelEvent(w.windowHandle(), terminal, QPoint(0, 120));
+        QTRY_VERIFY(end->isVisible() && end->isEnabled());
+        QTest::mouseClick(w.windowHandle(), Qt::LeftButton, {}, terminal);
+        QCOMPARE(scroll->value(), start);
         QVERIFY(w.currentPage()->path() == path);
 
         // Going up can leave forward segments in PathBar, not just the current path.
@@ -446,7 +466,7 @@ private Q_SLOTS:
         scroll->setValue(scroll->maximum());
         QTRY_VERIFY(!end->isVisible());
     }
-    void breadcrumbOverflowStartsWithEllipsisAndWholeAncestor() {
+    void breadcrumbOverflowKeepsPartialAndWholeAncestorsInteractive() {
         const QString deep = folder_.filePath(QStringLiteral("reference-path-with-long-ancestors/private-fixture/Public/ExplorerFidelityPhase5/task-owned/mk-ref"));
         QVERIFY(QDir().mkpath(deep));
         PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(deep.toUtf8().constData()));
@@ -460,13 +480,13 @@ private Q_SLOTS:
         auto* scroll = area->horizontalScrollBar();
         QTRY_VERIFY(more->isVisible() && more->isEnabled());
         // Seek a reproducible boundary inside a preceding name, independent of TMPDIR/font metrics.
-        bool clippedAncestor = false;
+        QToolButton* clippedAncestor = nullptr;
         for(int width = 1104; width > 940 && !clippedAncestor; width -= 11) {
             w.resize(width, 642);
             QTest::qWait(30);
-            for(const auto* segment : area->widget()->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly)) {
+            for(auto* segment : area->widget()->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly)) {
                 const QRect r(segment->mapTo(viewport, QPoint()), segment->size());
-                if(!segment->isChecked() && r.left() < -12 && r.right() > 20) clippedAncestor = true;
+                if(!segment->isChecked() && r.left() < -12 && r.right() > 20) clippedAncestor = segment;
             }
         }
         QVERIFY(clippedAncestor);
@@ -482,12 +502,65 @@ private Q_SLOTS:
             }
         }
         QVERIFY(dots >= 3);
-        // The beginning of the viewport should not expose a clipped ancestor label or its chevron.
-        for(int x = 0; x <= 20; ++x) {
-            for(int y = 5; y < viewport->height() - 5; ++y) {
-                QVERIFY2(im.pixelColor(v + QPoint(x, y)).lightness() >= 210, "A partial ancestor is painted after the ellipsis");
-            }
+        // The residual fragment and the whole checked segment remain real hit targets.
+        const QPoint partialHit = v + QPoint(10, viewport->height() / 2);
+        QCOMPARE(w.childAt(partialHit), clippedAncestor);
+        QVERIFY(clippedAncestor->mask().isEmpty());
+        auto* checked = area->widget()->findChild<QToolButton*>(QString(), Qt::FindDirectChildrenOnly);
+        QVERIFY(checked && checked->isChecked()); // libfm creates the leaf first
+        QCOMPARE(w.childAt(checked->mapTo(&w, checked->rect().center())), checked);
+        QVERIFY(checked->mask().isEmpty());
+        auto expected = bar->path().parent();
+        while(expected && QString::fromUtf8(expected.baseName().get()) != clippedAncestor->text()) {
+            expected = expected.parent();
         }
+        QVERIFY(expected.isValid());
+        QTest::mouseClick(w.windowHandle(), Qt::LeftButton, {}, partialHit);
+        QTRY_VERIFY(w.currentPage()->path() == expected);
+    }
+    void breadcrumbTabRevealsClippedTarget_data() {
+        QTest::addColumn<Qt::LayoutDirection>("direction");
+        QTest::newRow("ltr") << Qt::LeftToRight;
+        QTest::newRow("rtl") << Qt::RightToLeft;
+    }
+    void breadcrumbTabRevealsClippedTarget() {
+        QFETCH(Qt::LayoutDirection, direction);
+        const auto ancestor = Fm::FilePath::fromLocalPath("/ancestral-alvo-com-nome-longo");
+        auto deep = ancestor;
+        for(int i = 0; i < 6; ++i) deep = deep.child("pasta-ancestral-com-nome-longo");
+        deep = deep.child("Atual");
+        Fm::PathBar bar;
+        bar.setLayoutDirection(direction);
+        bar.setObjectName(QStringLiteral("explorerAddress"));
+        bar.setStyleSheet(PCManFM::explorerStyleSheet(false));
+        PCManFM::explorerPolishAddress(&bar);
+        bar.resize(350, 32);
+        bar.setPath(deep);
+        bar.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&bar));
+        auto* area = bar.findChild<QScrollArea*>(); QVERIFY(area);
+        auto* viewport = area->viewport();
+        auto* segments = area->widget()->layout();
+        auto* target = qobject_cast<QToolButton*>(segments->itemAt(1)->widget()); QVERIFY(target);
+        auto* current = qobject_cast<QToolButton*>(segments->itemAt(segments->count() - 2)->widget());
+        QVERIFY(current && current->isChecked());
+        auto* more = bar.findChild<QToolButton*>(QStringLiteral("explorerPathMore")); QVERIFY(more);
+        const auto bounds = [viewport](auto* button) { return QRect(button->mapTo(viewport, QPoint()), button->size()); };
+        QTRY_VERIFY_WITH_TIMEOUT(viewport->rect().contains(bounds(current)), 1000);
+        QVERIFY(!viewport->rect().intersects(bounds(target)));
+        QCOMPARE(bar.childAt(current->mapTo(&bar, current->rect().center())), current);
+        QVERIFY(more->isEnabled());
+        QWidget::setTabOrder(more, target);
+        more->setFocus(Qt::TabFocusReason);
+        QTRY_VERIFY(more->hasFocus());
+        QTest::keyClick(bar.windowHandle(), Qt::Key_Tab);
+        QTRY_VERIFY(target->hasFocus());
+        QTRY_VERIFY_WITH_TIMEOUT(viewport->rect().contains(bounds(target)), 1000);
+        QCOMPARE(bar.childAt(target->mapTo(&bar, target->rect().center())), target);
+        QTest::keyClick(bar.windowHandle(), Qt::Key_Space);
+        QTRY_VERIFY(bar.path() == ancestor && target->isChecked());
+        QVERIFY(current->isVisible() && !current->isChecked()); // forward crumb retained
+        QVERIFY(viewport->rect().contains(bounds(target)));
     }
     void breadcrumbOverflowListsHiddenAncestorsAndNavigatesWithHistory() {
         const QString target = folder_.filePath(QStringLiteral("Pasta & 100%"));
@@ -577,6 +650,8 @@ private Q_SLOTS:
         QTest::newRow("resize-hides-button") << QStringLiteral("wide");
         QTest::newRow("resize-keeps-button") << QStringLiteral("wider");
         QTest::newRow("scroll-keeps-button") << QStringLiteral("scroll");
+        QTest::newRow("move-window-without-resize") << QStringLiteral("move");
+        QTest::newRow("direction-without-scroll") << QStringLiteral("direction");
         QTest::newRow("open-editor") << QStringLiteral("editor");
         QTest::newRow("change-path") << QStringLiteral("path");
     }
@@ -607,6 +682,8 @@ private Q_SLOTS:
         QTest::mouseClick(more, Qt::LeftButton);
         QPointer<QMenu> menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
         QVERIFY(menu && menu->isVisible() && !menu->actions().isEmpty());
+        QCoreApplication::processEvents();
+        QVERIFY(menu && menu->isVisible()); // no deferred opening geometry should close it
 
         QPointer<QLineEdit> edit;
         const auto labels = [](const QMenu* popup) {
@@ -632,6 +709,16 @@ private Q_SLOTS:
             QCOMPARE(scroll->value(), position);
             QVERIFY(more->isVisible() && more->isEnabled());
         }
+        else if(change == QLatin1String("move") || change == QLatin1String("direction")) {
+            const QSize viewportSize = area->viewport()->size();
+            const QPoint oldAnchor = more->mapToGlobal(QPoint());
+            const int value = scroll->value();
+            if(change == QLatin1String("move")) w.move(w.pos() + QPoint(12, 9));
+            else bar->setLayoutDirection(Qt::RightToLeft);
+            QTRY_VERIFY(more->mapToGlobal(QPoint()) != oldAnchor);
+            QCOMPARE(area->viewport()->size(), viewportSize);
+            QCOMPARE(scroll->value(), value);
+        }
         else if(change == QLatin1String("editor")) {
             // Drain focus-window events from opening the offscreen popup
             // before making the editor explicitly replace the breadcrumbs.
@@ -653,7 +740,8 @@ private Q_SLOTS:
 
         if(change == QLatin1String("editor")) QTRY_VERIFY(edit && edit->isVisible() && edit->hasFocus());
 
-        if(change == QLatin1String("scroll") || change == QLatin1String("path")) {
+        if(change == QLatin1String("scroll") || change == QLatin1String("path") ||
+           change == QLatin1String("move") || change == QLatin1String("direction")) {
             QCoreApplication::processEvents();
             w.activateWindow();
             QCoreApplication::processEvents();
@@ -663,15 +751,23 @@ private Q_SLOTS:
             QTest::mouseClick(more, Qt::LeftButton);
             auto* reopened = qobject_cast<QMenu*>(QApplication::activePopupWidget());
             QVERIFY(reopened && !reopened->actions().isEmpty());
+            if(change == QLatin1String("move")) {
+                // A delayed notification can arrive after reopening, while its
+                // new geometry is already the one we used for the snapshot.
+                QCoreApplication::postEvent(more, new QMoveEvent(more->pos(), more->pos() - QPoint(1, 0)));
+            }
+            QCoreApplication::processEvents();
+            QCOMPARE(QApplication::activePopupWidget(), reopened);
             const auto updated = labels(reopened);
             if(change == QLatin1String("scroll")) {
                 QVERIFY(updated.size() < original.size());
             }
-            else {
+            else if(change == QLatin1String("path")) {
                 QVERIFY(original.contains(QStringLiteral("Antes")));
                 QVERIFY(!updated.contains(QStringLiteral("Antes")));
                 QVERIFY(updated.contains(QStringLiteral("Depois")));
             }
+            else QCOMPARE(updated, original);
         }
     }
     void breadcrumbOverflowPreservesEscapedRemoteUri() {
