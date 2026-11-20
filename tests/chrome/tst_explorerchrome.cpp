@@ -137,6 +137,47 @@ private Q_SLOTS:
         const QImage im = shot(w.get(), QStringLiteral("light-tab"));
         QVERIFY(im.pixelColor(30, 12).lightness() > im.pixelColor(700, 12).lightness());
     }
+    void dividerJoinsOnlyTheSelectedTab_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void dividerJoinsOnlyTheSelectedTab() {
+        QFETCH(bool, dark);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs"));
+        auto* title = w->findChild<QWidget*>(QStringLiteral("explorerTitleBar"));
+        QVERIFY(tabs && title);
+        const QString prefix = dark ? QStringLiteral("title-dark-") : QStringLiteral("title-light-");
+        const auto& colors = PCManFM::ExplorerTokens::chrome(dark);
+        const int y = title->mapTo(w.get(), QPoint(0, title->height() - 1)).y();
+        QCOMPARE(y, 39);
+        const QImage one = shot(w.get(), prefix + QStringLiteral("tab-single"));
+        QCOMPARE(hex(one, 80, y), QString::fromLatin1(colors.tabActive));
+        QCOMPARE(hex(one, 700, y), QString::fromLatin1(colors.stripDivider));
+        // The foot fans out briefly at the join; it does not fill the left gutter.
+        const int left = tabs->mapTo(w.get(), tabs->tabRect(0).topLeft()).x();
+        QVERIFY(hex(one, left - 1, y) != QString::fromLatin1(colors.stripDivider));
+        QCOMPARE(hex(one, left - 1, y - 5), QString::fromLatin1(colors.stripBg));
+        QCOMPARE(hex(one, left - 6, y), QString::fromLatin1(colors.stripDivider));
+        if(!dark) {
+            QCOMPARE(hex(one, 700, one.height() - 2), QStringLiteral("#ffffff"));
+            QCOMPARE(hex(one, 700, one.height() - 1), QString::fromLatin1(colors.windowBorder));
+        }
+
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
+        QTRY_COMPARE(tabs->count(), 2);
+        for(int i : {0, 1}) {
+            QTest::mouseClick(tabs, Qt::LeftButton, {}, tabs->tabRect(i).center());
+            QCOMPARE(tabs->currentIndex(), i);
+            const QImage im = shot(w.get(), prefix + QStringLiteral("tab-selected-%1").arg(i + 1));
+            const int activeX = tabs->mapTo(w.get(), tabs->tabRect(i).center()).x();
+            const int inactiveX = tabs->mapTo(w.get(), tabs->tabRect(1 - i).center()).x();
+            QCOMPARE(hex(im, activeX, y), QString::fromLatin1(colors.tabActive));
+            QCOMPARE(hex(im, inactiveX, y), QString::fromLatin1(colors.stripDivider));
+            QCOMPARE(hex(im, 700, y), QString::fromLatin1(colors.stripDivider));
+        }
+    }
     void tabHasRoundedTopCornersAndFolderIconAndClose() {
         auto w = open(lightPalette());
         const QImage im = shot(w.get(), QStringLiteral("light-tab-corner"));
@@ -165,6 +206,120 @@ private Q_SLOTS:
         QTest::mouseMove(min, QPoint(3, 3)); QTest::qWait(60);
         im = shot(w.get(), QStringLiteral("light-min-hover"));
         QCOMPARE(hex(im, m.x(), m.y()), QStringLiteral("#c4d5e4"));
+    }
+    void captionGlyphsHaveMeasuredInkWithoutShrinkingTheirHitAreas_data() {
+        QTest::addColumn<QByteArray>("control");
+        QTest::addColumn<QRect>("expectedInk"); // button-local, independent of the plate
+        QTest::newRow("minimize") << QByteArray("explorerMinimize") << QRect(19, 14, 10, 1);
+        QTest::newRow("maximize") << QByteArray("explorerMaximize") << QRect(18, 9, 10, 10);
+        QTest::newRow("close") << QByteArray("explorerClose") << QRect(18, 9, 10, 10);
+    }
+    void captionGlyphsHaveMeasuredInkWithoutShrinkingTheirHitAreas() {
+        QFETCH(QByteArray, control);
+        QFETCH(QRect, expectedInk);
+        auto w = open(lightPalette());
+        QCOMPARE(w->size(), QSize(1104, 642));
+        auto* b = w->findChild<QToolButton*>(QString::fromLatin1(control));
+        QVERIFY(b);
+        QCOMPARE(b->size(), QSize(46, 30));
+        QVERIFY(w->isActiveWindow());
+        QTest::mouseMove(w.get(), QPoint(700, 16));
+        const QPoint origin = b->mapTo(w.get(), QPoint());
+        const auto ink = [&](const QImage& im, QPoint topLeft) {
+            const QColor plate = im.pixelColor(topLeft + QPoint(5, 15));
+            QRect bounds;
+            for(int y = 4; y < 24; ++y) {
+                for(int x = 6; x < b->width() - 6; ++x) {
+                    const QColor c = im.pixelColor(topLeft + QPoint(x, y));
+                    const int delta = qMax(qAbs(c.red() - plate.red()),
+                                           qMax(qAbs(c.green() - plate.green()), qAbs(c.blue() - plate.blue())));
+                    if(delta >= 20) bounds |= QRect(x, y, 1, 1);
+                }
+            }
+            return bounds;
+        };
+        const auto capture = [&](const QString& state) {
+            return shot(w.get(), QStringLiteral("title-light-") + QString::fromLatin1(QTest::currentDataTag())
+                        + QLatin1Char('-') + state);
+        };
+        QCOMPARE(ink(capture(QStringLiteral("normal")), origin), expectedInk);
+        const QPoint hit(8, 24); // inside the button, well outside the ink
+        QTest::mouseMove(b, hit);
+        QTRY_VERIFY(b->underMouse());
+        const bool isClose = control == "explorerClose";
+        const QPoint platePoint = origin + hit;
+        // The endpoints are antialiased. Check the white core, not a corner blended with red.
+        const auto hasWhiteCore = [&](const QImage& im) {
+            const QColor core = im.pixelColor(origin + expectedInk.center());
+            return core.red() >= 248 && core.green() >= 220 && core.blue() >= 220;
+        };
+        const QImage hover = capture(QStringLiteral("hover"));
+        QCOMPARE(hover.pixelColor(platePoint).name(), isClose ? QStringLiteral("#c42b1c") : QStringLiteral("#c4d5e4"));
+        QCOMPARE(ink(hover, origin), expectedInk);
+        if(isClose) QVERIFY(hasWhiteCore(hover));
+        QSignalSpy clicked(b, &QToolButton::clicked);
+        QTest::mousePress(b, Qt::LeftButton, {}, hit);
+        const auto pressed = capture(QStringLiteral("pressed"));
+        const bool held = b->isDown();
+        QTest::mouseRelease(b, Qt::LeftButton, {}, QPoint(-2, 24));
+        QVERIFY(held);
+        QCOMPARE(clicked.size(), 0);
+        QCOMPARE(pressed.pixelColor(platePoint).name(), isClose ? QStringLiteral("#c43e30") : QStringLiteral("#dfe6ea"));
+        QCOMPARE(ink(pressed, origin), expectedInk);
+        if(isClose) QVERIFY(hasWhiteCore(pressed));
+
+        QTest::mouseMove(w.get(), QPoint(700, 16));
+        QVERIFY(b->focusPolicy() & Qt::TabFocus);
+        b->setFocus(Qt::TabFocusReason);
+        QVERIFY(b->hasFocus());
+        const auto focused = capture(QStringLiteral("focus"));
+        QCOMPARE(ink(focused, origin), expectedInk);
+        bool foundFocus = false;
+        for(int x = 4; x < b->width() - 4; ++x)
+            for(int y = 0; y < 4; ++y)
+                foundFocus |= hex(focused, origin.x() + x, origin.y() + y) == QStringLiteral("#0067c0");
+        QVERIFY2(foundFocus, "keyboard focus must be visible without changing the glyph");
+
+        if(control == "explorerMaximize") {
+            const QSize normalSize = w->size();
+            QTest::mouseClick(b, Qt::LeftButton, {}, hit);
+            QTRY_VERIFY(w->isMaximized());
+            QCOMPARE(clicked.size(), 1);
+            QCOMPARE(b->accessibleName(), QStringLiteral("Restaurar"));
+            QCOMPARE(b->toolTip(), b->accessibleName());
+            QCOMPARE(b->size(), QSize(46, 30));
+            QTest::mouseMove(w.get(), QPoint(700, 16));
+            const QImage restoredGlyph = capture(QStringLiteral("restore"));
+            const QPoint restoreOrigin = b->mapTo(w.get(), QPoint());
+            QCOMPARE(ink(restoredGlyph, restoreOrigin), expectedInk);
+            const QRect r = expectedInk.translated(restoreOrigin);
+            // Two overlapping squares: there is ink in the rear top-right and front bottom-left,
+            // but not in the other two bounding corners or the overlapping interior.
+            const QColor bg = restoredGlyph.pixelColor(restoreOrigin + QPoint(5, 15));
+            QCOMPARE(restoredGlyph.pixelColor(r.topLeft()), bg);
+            QCOMPARE(restoredGlyph.pixelColor(r.bottomRight()), bg);
+            QCOMPARE(restoredGlyph.pixelColor(r.center()), bg);
+            QVERIFY(restoredGlyph.pixelColor(r.topRight()) != bg);
+            QVERIFY(restoredGlyph.pixelColor(r.bottomLeft()) != bg);
+            QTest::keyClick(b, Qt::Key_Space);
+            QTRY_VERIFY(!w->isMaximized());
+            // The offscreen screen is smaller than this fixture. Do not persist its
+            // clamped restore geometry into the next MainWindow test.
+            w->resize(normalSize);
+            QCOMPARE(clicked.size(), 2);
+            QCOMPARE(b->accessibleName(), QStringLiteral("Maximizar"));
+        } else if(isClose) {
+            QPointer<PCManFM::MainWindow> closed = w.release(); // WA_DeleteOnClose
+            QTest::mouseClick(b, Qt::LeftButton, {}, hit);
+            QCOMPARE(clicked.size(), 1);
+            QTRY_VERIFY(closed.isNull());
+        } else {
+            QTest::mouseClick(b, Qt::LeftButton, {}, hit);
+            QCOMPARE(clicked.size(), 1);
+            QTRY_VERIFY(w->isMinimized());
+            w->showNormal();
+            w->resize(1104, 642);
+        }
     }
     void commandBarHasMeasuredButtonsInOrderWithPtBrLabels() {
         auto w = open(lightPalette());
@@ -762,6 +917,8 @@ private Q_SLOTS:
         int stale = 0;
         for(int x = r0.left() + 8; x < cardL - 2; ++x) for(int y = r0.top() + 8; y < r0.bottom() - 6; ++y) if(im.pixelColor(o.x() + x, o.y() + y).saturation() > 60) ++stale;
         QCOMPARE(stale, 0);
+        QCOMPARE(hex(im, o.x() + cardL + 12, 39), QStringLiteral("#f0f5f9"));
+        QCOMPARE(hex(im, o.x() + r0.left() + 12, 39), QStringLiteral("#c2d0df"));
         QCOMPARE(tabs->tabText(0), QStringLiteral("mk-ref-dragged-title"));   // not reordered
     }
     void reorderingATabByDraggingKeepsEveryTitleOnItsOwnTab() {
@@ -839,10 +996,12 @@ private Q_SLOTS:
         const auto frames = sampleFrames(w.get(), 330);
         int moving = 0, withLabel = 0, withCard = 0;
         for(const Frame& f : frames) {
-            const int row = o.y() + r0.top() + 12; int cardL = -1;
+            const int row = 34; int cardL = -1; // below either tab's icon/label, above the feet
             for(int x = o.x() + r0.left(); x < o.x() + r0.left() + 400; ++x) if(hex(f.im, x, row) == QStringLiteral("#f0f5f9")) { cardL = x - o.x(); break; }
             if(cardL < 0) continue;   // not found (rounded corner / hover): only frames that show the card count
             ++withCard;
+            QCOMPARE(hex(f.im, o.x() + cardL + 12, 39), QStringLiteral("#f0f5f9"));
+            QCOMPARE(hex(f.im, o.x() + cardL - 6, 39), QStringLiteral("#c2d0df"));
             if(qAbs(cardL - r1.left()) >= 20) ++moving;
             int minX, maxX;   // the title starts at +35 of ITS card, wherever the card is right now
             if(titleInk(f.im, o, cardL + 34, cardL + 46, r0.top() + 8, r0.bottom() - 6, &minX, &maxX)) ++withLabel;

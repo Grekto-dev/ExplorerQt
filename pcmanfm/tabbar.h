@@ -48,12 +48,17 @@ public:
     // Title as shown on the tab: undo the '&&' mnemonic escape MainWindow applies for QTabBar.
     static QString displayTitle(const QString& tabText);
 
+    // Visual geometry for the title strip's join; tabRect() alone misses the drag offset.
+    QRect activeCardRect() const;
+    QRegion scrollButtonRegion() const;
+
     // An object property used for knowing whether
     // a tab is dropped into one of our windows:
     static const char* tabDropped;
 
 Q_SIGNALS:
     void tabDetached();
+    void activeCardGeometryChanged();
 
 protected:
     void mouseReleaseEvent(QMouseEvent *event) override;
@@ -66,13 +71,16 @@ protected:
     QSize tabSizeHint (int index) const override;
     QSize minimumTabSizeHint (int index) const override;
     void tabInserted(int index) override;
+    void tabLayoutChange() override;
 
 private:
     void paintLabel(QPainter* p, const QRect& card, const QIcon& icon, const QString& text) const;
     QWidget* floatingTab() const;
     int slideOffset(int index) const;
     void watchFloatingTab();
+    void watchActiveButton();
     QPointer<QWidget> floatingWatched_;
+    QPointer<QWidget> activeButton_;
     QPoint dragStartPosition_;
     bool dragStarted_;
     bool detachable_;

@@ -22,6 +22,7 @@
 #include "explorertokens.h"
 #include "exploreranimation.h"
 #include <QPainter>
+#include <QRegion>
 #include <QPaintEvent>
 #include <QPointer>
 #include <QMouseEvent>
@@ -29,6 +30,7 @@
 #include <QDrag>
 #include <QStyleOptionTab>
 #include <QToolTip>
+#include <QToolButton>
 #include <QHelpEvent>
 #include <QFontMetrics>
 #include <QMimeData>
@@ -46,6 +48,7 @@ TabBar::TabBar(QWidget *parent):
     detachable_(true)
 {
     setElideMode(Qt::ElideRight); // works with minimumTabSizeHint()
+    connect(this, &QTabBar::currentChanged, this, &TabBar::watchActiveButton);
 }
 
 void TabBar::mousePressEvent(QMouseEvent *event) {
@@ -208,11 +211,16 @@ void TabBar::watchFloatingTab() {
         if(isFloatingTab(o) && o != floatingWatched_) {
             o->installEventFilter(this);
             floatingWatched_ = static_cast<QWidget*>(o);
+            Q_EMIT activeCardGeometryChanged();
         }
     }
 }
 
 bool TabBar::eventFilter(QObject* watched, QEvent* event) {
+    if((watched == floatingWatched_ || watched == activeButton_)
+       && (event->type() == QEvent::Move || event->type() == QEvent::Show || event->type() == QEvent::Hide)) {
+        Q_EMIT activeCardGeometryChanged();
+    }
     if(event->type() == QEvent::Paint && watched == floatingWatched_ && property("explorerTabs").toBool() && currentIndex() >= 0) {
         auto* w = static_cast<QWidget*>(watched);
         watched->event(event);   // its own painting first (the card), then the label on top of it
@@ -222,6 +230,45 @@ bool TabBar::eventFilter(QObject* watched, QEvent* event) {
         return true;
     }
     return QTabBar::eventFilter(watched, event);
+}
+
+QRect TabBar::activeCardRect() const {
+    const int i = currentIndex();
+    if(i < 0 || !isTabVisible(i)) return {};
+    const QRect slot = tabRect(i);
+    if(const QWidget* floating = floatingTab()) {
+        const int overlap = qMax(0, (floating->width() - slot.width()) / 2);
+        return floating->geometry().adjusted(overlap, 0, -overlap, 0).intersected(rect());
+    }
+    return slot.translated(slideOffset(i), 0).intersected(rect());
+}
+
+QRegion TabBar::scrollButtonRegion() const {
+    QRegion blocked;
+    if(usesScrollButtons()) {
+        // Qt's direct tool-button children are its scroll arrows, not its tab close buttons.
+        for(const auto* button : findChildren<QToolButton*>(Qt::FindDirectChildrenOnly)) {
+            if(!button->isHidden()) blocked += button->geometry();
+        }
+    }
+    return blocked;
+}
+
+void TabBar::watchActiveButton() {
+    if(!property("explorerTabs").toBool()) return;
+    QWidget* button = tabButton(currentIndex(), QTabBar::RightSide);
+    if(!button) button = tabButton(currentIndex(), QTabBar::LeftSide);
+    if(button != activeButton_) {
+        if(activeButton_) activeButton_->removeEventFilter(this);
+        activeButton_ = button;
+        if(activeButton_) activeButton_->installEventFilter(this);
+    }
+    Q_EMIT activeCardGeometryChanged();
+}
+
+void TabBar::tabLayoutChange() {
+    QTabBar::tabLayoutChange();
+    watchActiveButton();
 }
 
 // How far QTabBar has pushed the tab's card off tabRect(i) right now: the ~250 ms slide (dragOffset) of the neighbour that a
