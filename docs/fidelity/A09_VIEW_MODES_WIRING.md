@@ -1,28 +1,62 @@
-# A09 view modes: public function and (not yet done) wiring
+# A09 — menu Visualizar
 
-`PCManFM::explorerApplyViewMode(TabPage*, id)` (pcmanfm/explorercontent.h) applies one row of the measured table
-(`xl l m s list details`; `tiles`/`content` return false and leave the page untouched). It goes through
-`TabPage::setViewMode`, i.e. `View::setViewMode`: the QListView/QTreeView libfm-qt recreates gets
-`applyRubberBandStyle()` (local `ExplorerContentStyle`, `explorerContent` theme/QSS, hover/keyboard filters), the
-`TabPage` re-installs its own filters and `folderSettings_` follows. (A `Fm::FolderView*` overload was removed:
-`FolderView::setViewMode` is not virtual and skipped all of that.) Guarded by `tests/content`:
-`applyingAViewModeSetsTheLibfmModeAndIconSize`, `switchingToAnIconModeKeepsTheLocalStyleThemeAndPageState`,
-`currentItemInIconModeHasNoHighlightWithoutSelection`, `iconModeWrapsLongNamesAndElidesTheLastLine`.
+Na captura pt-BR de 18/11/2026 (`vm-light-view-full.png`), o recorte DWM da
+janela é `(168,120)`, 1104×642. Os oito modos aparecem na ordem abaixo, com
+passo de ~32 px, antes dos painéis e de **Mostrar**. A captura não comprova
+atalhos de teclado para essas linhas.
 
-## NOT wired (deliberate): why and exact touch points
-Wiring the 8 Windows modes (Ctrl+Shift+1..8) is not "minimal" in `explorerchrome.*`/`mainwindow.*`:
-* the "Visualizar" menu (`ui.menu_View_2`, main-win.ui:129-138) only has the 4 upstream actions
-  `actionIconView/ThumbnailView/CompactView/DetailedList` whose shortcuts are Ctrl+Shift+1/2/3/4 (main-win.ui:414-456);
-  8 modes need 6 new checkable QActions in an exclusive group and the 4 old shortcuts cleared (otherwise ambiguous);
-* the current mode cannot be recovered from `TabPage::viewMode()` (xl and l are both ThumbnailMode, s and list both
-  CompactMode), so `MainWindow::updateUIForCurrentPage()` (mainwindow.cpp ~1574-1595, the `switch(tabPage->viewMode())`) needs
-  a per-page "A09 id" (or a reverse lookup on mode + `iconSize`);
-* the status-bar buttons are bound to `ui.actionDetailedList` / `ui.actionIconView` in `MainWindow` (mainwindow.cpp:220,
-  `StatusBar::setModeActions`); they would move to the `details` and `l` actions;
-* `explorerchrome.cpp:421-424` builds the "Visualizar" tool button from `ui.menu_View_2` (owned by the `top` front).
-The integrator can wire it by calling `explorerApplyViewMode(currentPage(), id)` from each new action's `triggered`.
-`explorerApplyViewMode` ends in `MainWindow::viewModeChanged(page)` (the same tail as `on_action*_triggered`: `setTabIcon` = tab icon +
-zebra off + Data column second in a recreated tree, then `updateViewMenuForCurrentPage` = checked View action), so no extra step is needed;
-note the checked-action update only knows the 4 existing actions until the 6 new ones exist.
-Icon modes: libfm-qt asks the style for the selection/hover background of the LABEL rectangle only
-(`PE_PanelItemViewItem`); the pill is therefore drawn behind the label, not around icon+label as in Windows (difference).
+| Item | ID A09 | Modo libfm-qt | Tamanho |
+|---|---|---|---:|
+| Ícones extra grandes | `xl` | Thumbnail | 256 px |
+| Ícones grandes | `l` | Thumbnail | 96 px |
+| Ícones médios | `m` | Icon | 48 px |
+| Ícones pequenos | `s` | Compact | 16 px |
+| Lista | `list` | Compact | 16 px |
+| Detalhes | `details` | DetailedList | 16 px |
+| Blocos | `tiles` | indisponível | — |
+| Conteúdo | `content` | indisponível | — |
+
+Os seis itens ativos passam por `explorerApplyViewMode` → `TabPage` →
+`MainWindow::viewModeChanged`, preservando os filtros e o estilo da vista
+recriada, além da ordem Nome/Data/Tipo/Tamanho sem zebra em Detalhes.
+
+A escolha explícita (variante e tamanho) vale só para a aba e a pasta atuais.
+Recarregar a pasta ou aplicar Preferências sem mudar o modo da aba mantém a
+escolha. Um novo tamanho em Preferências vira padrão das outras pastas, sem
+substituir a escolha ativa. Navegar para outro caminho, inclusive no histórico,
+ou mudar de modo por outro fluxo descarta a escolha e aplica o tamanho
+configurado para o modo resultante. Voltar à pasta não recupera a variante.
+Uma visualização personalizada por pasta continua salvando somente o modo
+libfm-qt, não o ID A09 nem o tamanho.
+
+A marca acompanha a escolha explícita enquanto ela vale. Sem ela, Compact
+marca Lista (mesmo tendo o tamanho de Ícones pequenos), e Thumbnail marca
+Ícones grandes, ou Ícones extra grandes se o tamanho configurado for 256 px.
+O menu usa o passo de 32 px do estilo Qt existente e uma faixa de fundo para
+indicar a linha marcada, em vez do ponto separado da captura do Windows.
+
+**Mostrar** reutiliza as ações Linux de ocultos (`Ctrl+H`) e miniaturas.
+`Ctrl+Shift+1/2/3/4` continuam selecionando, respectivamente, Icon, Thumbnail,
+Compact e DetailedList com os tamanhos das Preferências. Esses atalhos e os
+botões de status descartam a escolha explícita mesmo no mesmo modo libfm-qt.
+A barra de status mantém as ações anteriores de DetailedList e Icon (o botão
+de ícones marca Ícones médios no menu, sem mudar o tamanho configurado).
+Com um tamanho personalizado, a marca indica a família do modo e não um
+tamanho exato. Nenhum atalho novo foi adicionado.
+
+## Regressões automatizadas
+
+O teste `explorer-content` (QtTest, offscreen) abre o menu real e confirma
+Preferências pelo botão OK. Cobre a transição para outra pasta com Icon,
+Thumbnail e Compact; voltar pelo histórico; recarregar a mesma pasta;
+confirmar Preferências com ou sem alteração de tamanho; e abrir a mesma pasta
+em outra aba com o modo salvo, mas sem a escolha A09. Também cobre Detalhes,
+Mostrar, os quatro atalhos legados e a troca pela barra de status.
+
+## Lacunas
+
+- Blocos e Conteúdo aparecem desabilitados: libfm-qt não fornece esses layouts.
+  Os painéis de detalhes e de visualização não foram simulados nem adicionados.
+- Ícones pequenos ainda fluem de cima para baixo como Lista, não da esquerda
+  para a direita como no Windows. O realce do modo de ícones cobre o rótulo,
+  não o conjunto ícone+rótulo, e o espaçamento da grade não é idêntico.

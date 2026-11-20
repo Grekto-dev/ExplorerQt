@@ -453,11 +453,7 @@ const ExplorerViewModeSpec* explorerViewModeSpec(const char* id) {
 }
 
 bool explorerApplyViewMode(TabPage* page, const char* id) {
-    const ExplorerViewModeSpec* s = page ? explorerViewModeSpec(id) : nullptr;
-    if(!s || !s->available) return false;
-    Fm::FolderView* view = page->folderView();
-    view->setIconSize(s->libfmMode, QSize(s->libfmIconPx, s->libfmIconPx));
-    page->setViewMode(s->libfmMode);   // NOT view->setViewMode(): FolderView's is non-virtual and skips View::applyRubberBandStyle()
+    if(!page || !page->setExplorerViewMode(id)) return false;
     // same tail as MainWindow::on_action*_triggered: details layout of the recreated tree, tab icon, checked menu action
     if(auto* mw = qobject_cast<MainWindow*>(page->window())) mw->viewModeChanged(page);
     return true;

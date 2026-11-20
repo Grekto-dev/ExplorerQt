@@ -130,11 +130,14 @@
      <property name="title">
       <string>&amp;View</string>
      </property>
-     <addaction name="actionIconView"/>
-     <addaction name="actionThumbnailView"/>
-     <addaction name="actionCompactView"/>
-     <addaction name="actionDetailedList"/>
-     <addaction name="separator"/>
+     <widget class="QMenu" name="menuViewShow">
+      <property name="title">
+       <string>Mostrar</string>
+      </property>
+      <addaction name="actionShowHidden"/>
+      <addaction name="actionShowThumbnails"/>
+     </widget>
+     <addaction name="menuViewShow"/>
     </widget>
     <widget class="QMenu" name="menuToolbars">
      <property name="title">
@@ -169,8 +172,6 @@
     </widget>
     <addaction name="actionReload"/>
     <addaction name="separator"/>
-    <addaction name="actionShowHidden"/>
-    <addaction name="actionShowThumbnails"/>
     <addaction name="actionSplitView"/>
     <addaction name="menuSorting"/>
     <addaction name="menu_View_2"/>

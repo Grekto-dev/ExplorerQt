@@ -24,6 +24,7 @@
 #include <QWidget>
 #include <QVBoxLayout>
 #include <QLineEdit>
+#include <optional>
 #include <libfm-qt6/browsehistory.h>
 #include "view.h"
 #include "settings.h"
@@ -42,6 +43,7 @@ class CachedFolderModel;
 namespace PCManFM {
 
 class Launcher;
+struct ExplorerViewModeSpec;
 
 class ProxyFilter : public Fm::ProxyFolderModelFilter {
 public:
@@ -137,6 +139,9 @@ public:
     }
 
     void setViewMode(Fm::FolderView::ViewMode mode);
+    void setLegacyViewMode(Fm::FolderView::ViewMode mode);
+    bool setExplorerViewMode(const char* id);
+    const char* explorerViewModeId() const;
 
     void sort(int col, Qt::SortOrder order = Qt::AscendingOrder);
 
@@ -174,7 +179,7 @@ public:
 
     void saveFolderSorting();
 
-    Fm::FilePath path() {
+    Fm::FilePath path() const {
         return folder_ ? folder_->path() : Fm::FilePath();
     }
 
@@ -302,6 +307,7 @@ Q_SIGNALS:
     void forwardRequested();
     void backwardRequested();
     void folderUnmounted();
+    void folderRemovalFallbackFinished();
     void backspacePressed();
     // emitted after a failed navigation put the tab back on the previous folder
     void previousFolderRestored();
@@ -319,6 +325,9 @@ protected Q_SLOTS:
 
 private:
     void freeFolder();
+    void clearExplorerViewMode();
+    void applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& settings);
+    const ExplorerViewModeSpec* explorerViewModeFor(Fm::FolderView::ViewMode mode) const;
     QString formatStatusText();
     void localizeTitle(const Fm::FilePath& path);
 
@@ -353,6 +362,12 @@ private:
     quint64 navGeneration_ = 0; // bumped by every chdir(); stale deferred restores are dropped
     bool overrideCursor_;
     FolderSettings folderSettings_;
+    // Transient presentation only. FolderSettings still owns the legacy mode.
+    struct ExplorerViewChoice {
+        Fm::FilePath path;
+        const ExplorerViewModeSpec* spec;
+    };
+    std::optional<ExplorerViewChoice> explorerViewChoice_;
     QTimer* selectionTimer_;
     FilterBar* filterBar_;
     QStringList filesToTrust_;

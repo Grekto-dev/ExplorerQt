@@ -3,6 +3,7 @@
 // (.state/fidelity/reference/phase5/light-*). Pixel checks run on the real offscreen window.
 #include "application.h"
 #include "mainwindow.h"
+#include "preferencesdialog.h"
 #include "tabpage.h"
 #include "view.h"
 #include "explorercontent.h"
@@ -18,11 +19,19 @@
 #include <QListView>
 #include <QTextEdit>
 #include <QPointer>
+#include <QComboBox>
+#include <QDialogButtonBox>
+#include <QPushButton>
 #include <QTranslator>
 #include <QPainter>
 #include <QStyleOptionViewItem>
 #include <QSettings>
 #include <QStatusBar>
+#include <QActionGroup>
+#include <QScopeGuard>
+#include <QTimer>
+#include <QToolButton>
+#include <functional>
 #include "settings.h"
 
 using namespace PCManFM;
@@ -96,6 +105,50 @@ class ContentTest : public QObject {
         w.view = w.window->currentPage()->folderView();
         w.tree = qobject_cast<QTreeView*>(w.view->childView());
         return w;
+    }
+
+    // QToolButton::showMenu() runs a nested event loop. Interact with the actual
+    // popup there, and always dismiss it, including after a failed assertion.
+    void withViewMenu(MainWindow* window, const std::function<void(QMenu*)>& interact) {
+        auto* button = window->findChild<QToolButton*>(QStringLiteral("explorerView"));
+        QVERIFY(button && button->menu());
+        auto* menu = button->menu();
+        bool opened = false;
+        QTimer timer;
+        timer.setSingleShot(true);
+        connect(&timer, &QTimer::timeout, menu, [&] {
+            const auto close = qScopeGuard([menu] { menu->hide(); });
+            opened = menu->isVisible();
+            QVERIFY(opened);
+            interact(menu);
+        });
+        timer.start(0);
+        button->showMenu();
+        QVERIFY(opened);
+    }
+
+    static int checkedViewRow(QMenu* menu) {
+        int row = -1;
+        const auto actions = menu->actions();
+        for(int i = 0; i < actions.size(); ++i) {
+            if(actions[i]->isChecked()) {
+                if(row != -1) return -2;
+                row = i;
+            }
+        }
+        return row;
+    }
+
+    void clickViewRow(MainWindow* window, int row) {
+        withViewMenu(window, [row](QMenu* menu) {
+            const auto actions = menu->actions();
+            QVERIFY(row < actions.size());
+            auto* action = actions.at(row);
+            QVERIFY(action->isEnabled() && action->isCheckable());
+            QTest::mouseClick(menu, Qt::LeftButton, Qt::NoModifier, menu->actionGeometry(action).center());
+            QVERIFY(!menu->isVisible());
+            QCOMPARE(checkedViewRow(menu), row);
+        });
     }
 
 private Q_SLOTS:
@@ -691,6 +744,441 @@ private Q_SLOTS:
     }
 
     // ---- R2: A09 view modes ---------------------------------------------------------------------
+    void visualViewMenuOffersMeasuredModesAndAppliesThem() {
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        using Mode = Fm::FolderView::ViewMode;
+        const Mode modes[] = {Mode::ThumbnailMode, Mode::ThumbnailMode, Mode::IconMode,
+                              Mode::CompactMode, Mode::CompactMode, Mode::DetailedListMode};
+        const int pixels[] = {256, 96, 48, 16, 16, 16};
+        withViewMenu(w.window.get(), [&](QMenu* menu) {
+            const QStringList labels{QStringLiteral("Ícones extra grandes"), QStringLiteral("Ícones grandes"),
+                                     QStringLiteral("Ícones médios"), QStringLiteral("Ícones pequenos"),
+                                     QStringLiteral("Lista"), QStringLiteral("Detalhes"),
+                                     QStringLiteral("Blocos"), QStringLiteral("Conteúdo")};
+            const auto actions = menu->actions();
+            QCOMPARE(actions.size(), 10);
+            QList<int> steps;
+            for(int i = 0; i < labels.size(); ++i) {
+                QCOMPARE(actions[i]->text(), labels[i]);
+                QCOMPARE(actions[i]->isEnabled(), i < 6);
+                QCOMPARE(actions[i]->isCheckable(), i < 6);
+                QVERIFY(actions[i]->shortcut().isEmpty());
+                if(i < 6) QVERIFY(!actions[i]->icon().isNull());
+                if(i > 0) {
+                    const int step = menu->actionGeometry(actions[i]).top() - menu->actionGeometry(actions[i-1]).top();
+                    QVERIFY2(qAbs(step - 32) <= 2, qPrintable(QStringLiteral("item step: %1 px").arg(step)));
+                    steps << step;
+                }
+            }
+            qInfo() << "A09 menu steps (px):" << steps;
+            QVERIFY(actions[8]->isSeparator());
+            QVERIFY(actions[9]->menu());
+            QCOMPARE(actions[9]->text(), QStringLiteral("Mostrar"));
+            QCOMPARE(checkedViewRow(menu), 5);
+            for(int row : {6, 7}) {
+                QTest::mouseClick(menu, Qt::LeftButton, Qt::NoModifier, menu->actionGeometry(actions[row]).center());
+                QVERIFY(menu->isVisible());
+                QCOMPARE(checkedViewRow(menu), 5);
+                QCOMPARE(w.window->currentPage()->viewMode(), Mode::DetailedListMode);
+            }
+            if(qEnvironmentVariableIsSet("EXPLORER_VIEW_MENU_PROOF")) {
+                QVERIFY(menu->grab().save(qEnvironmentVariable("EXPLORER_VIEW_MENU_PROOF")));
+            }
+        });
+        if(QTest::currentTestFailed()) return;
+        for(int i = 0; i < 6; ++i) {
+            clickViewRow(w.window.get(), i);
+            QCOMPARE(w.window->currentPage()->viewMode(), modes[i]);
+            QCOMPARE(w.view->childView()->iconSize(), QSize(pixels[i], pixels[i]));
+        }
+        auto* tree = qobject_cast<QTreeView*>(w.view->childView());
+        QVERIFY(tree);
+        QVERIFY(!tree->alternatingRowColors());
+        QList<int> order;
+        for(int i = 0; i < tree->header()->count(); ++i) {
+            const int logical = tree->header()->logicalIndex(i);
+            if(!tree->header()->isSectionHidden(logical)) order << logical;
+        }
+        QCOMPARE(order, (QList<int>{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime,
+                                    Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize}));
+    }
+
+    void visualViewMenuFollowsTabsStatusAndLegacyShortcuts() {
+        using Mode = Fm::FolderView::ViewMode;
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const int big = settings.bigIconSize(), small = settings.smallIconSize(), thumb = settings.thumbnailIconSize();
+        const auto restore = qScopeGuard([&] {
+            settings.setBigIconSize(big);
+            settings.setSmallIconSize(small);
+            settings.setThumbnailIconSize(thumb);
+        });
+        settings.setBigIconSize(64);
+        settings.setSmallIconSize(24);
+        settings.setThumbnailIconSize(128);
+        auto w = open(fixture_.path());
+        auto* first = w.window->currentPage();
+        auto* tabs = w.window->findChild<TabBar*>();
+        QVERIFY(tabs);
+        const auto verifyChecked = [&](int row) {
+            withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), row); });
+        };
+        clickViewRow(w.window.get(), 3); // Small and List share mode and size, but not the selected row.
+        w.window->addTab(Fm::FilePath::fromLocalPath(empty_.path().toUtf8().constData()));
+        QCOMPARE(tabs->count(), 2);
+        tabs->setCurrentIndex(1);
+        auto* second = w.window->currentPage();
+        QVERIFY(second != first);
+        clickViewRow(w.window.get(), 4);
+        tabs->setCurrentIndex(0);
+        QCOMPARE(w.window->currentPage(), first);
+        verifyChecked(3);
+        tabs->setCurrentIndex(1);
+        verifyChecked(4);
+        clickViewRow(w.window.get(), 0);
+        tabs->setCurrentIndex(0);
+        clickViewRow(w.window.get(), 1);
+        tabs->setCurrentIndex(1);
+        verifyChecked(0);
+        QCOMPARE(second->folderView()->childView()->iconSize(), QSize(256, 256));
+        tabs->setCurrentIndex(0);
+        verifyChecked(1);
+        QCOMPARE(first->folderView()->childView()->iconSize(), QSize(96, 96));
+
+        auto* details = w.window->findChild<QToolButton*>(QStringLiteral("explorerStatusDetails"));
+        auto* large = w.window->findChild<QToolButton*>(QStringLiteral("explorerStatusLargeIcons"));
+        QVERIFY(details && large);
+        QTest::mouseClick(details, Qt::LeftButton);
+        verifyChecked(5);
+        QTest::mouseClick(large, Qt::LeftButton);
+        verifyChecked(2); // The status shortcut retains its existing IconMode behavior.
+        QVERIFY(large->isChecked() && !details->isChecked());
+        clickViewRow(w.window.get(), 2);
+        QTest::mouseClick(large, Qt::LeftButton); // same libfm mode, but the legacy size wins
+        QCOMPARE(first->folderView()->childView()->iconSize(), QSize(64, 64));
+
+        const Mode modes[] = {Mode::IconMode, Mode::ThumbnailMode, Mode::CompactMode, Mode::DetailedListMode};
+        const int pixels[] = {64, 128, 24, 24};
+        const int rows[] = {2, 1, 4, 5};
+        const int preselectedRows[] = {2, 0, 3, 5};
+        const char* legacy[] = {"actionIconView", "actionThumbnailView", "actionCompactView", "actionDetailedList"};
+        // Choose an A09 size first, then prove the legacy key still uses Preferences.
+        for(int i = 0; i < 4; ++i) {
+            clickViewRow(w.window.get(), preselectedRows[i]);
+            auto* action = w.window->findChild<QAction*>(QString::fromLatin1(legacy[i]));
+            QVERIFY(action);
+            QSignalSpy triggered(action, &QAction::triggered);
+            // Offscreen may leave the popup as the active window until Qt
+            // processes activation/focus back on the main window.
+            w.window->activateWindow();
+            QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+            auto* keyboard = w.window->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
+            QVERIFY(keyboard);
+            keyboard->setFocus();
+            QTRY_COMPARE_WITH_TIMEOUT(QApplication::focusWidget(), keyboard, 1000);
+            QTest::keyClick(keyboard, Qt::Key(Qt::Key_1 + i), Qt::ControlModifier | Qt::ShiftModifier);
+            QCOMPARE(triggered.size(), 1);
+            QCOMPARE(first->viewMode(), modes[i]);
+            QCOMPARE(first->folderView()->childView()->iconSize(), QSize(pixels[i], pixels[i]));
+            verifyChecked(rows[i]);
+        }
+        QCOMPARE(settings.bigIconSize(), 64);
+        QCOMPARE(settings.thumbnailIconSize(), 128);
+        QCOMPARE(settings.smallIconSize(), 24);
+    }
+
+    void visualViewChoiceEndsAtFolderBoundary_data() {
+        using Mode = Fm::FolderView::ViewMode;
+        QTest::addColumn<int>("modeValue");
+        QTest::addColumn<int>("choiceRow");
+        QTest::addColumn<int>("choicePx");
+        QTest::addColumn<int>("defaultRow");
+        QTest::addColumn<int>("defaultPx");
+        QTest::newRow("medium-to-icon") << int(Mode::IconMode) << 2 << 48 << 2 << 64;
+        QTest::newRow("xl-to-thumbnail") << int(Mode::ThumbnailMode) << 0 << 256 << 1 << 96;
+        QTest::newRow("small-to-compact") << int(Mode::CompactMode) << 3 << 16 << 4 << 16;
+    }
+
+    void visualViewChoiceEndsAtFolderBoundary() {
+        QFETCH(int, modeValue);
+        QFETCH(int, choiceRow);
+        QFETCH(int, choicePx);
+        QFETCH(int, defaultRow);
+        QFETCH(int, defaultPx);
+        using Mode = Fm::FolderView::ViewMode;
+        const auto mode = Mode(modeValue);
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const auto oldMode = settings.viewMode();
+        const int big = settings.bigIconSize(), small = settings.smallIconSize(), thumb = settings.thumbnailIconSize();
+        const auto restore = qScopeGuard([&] {
+            settings.setViewMode(oldMode);
+            settings.setBigIconSize(big);
+            settings.setSmallIconSize(small);
+            settings.setThumbnailIconSize(thumb);
+        });
+        settings.setViewMode(mode);
+        settings.setBigIconSize(64);
+        settings.setSmallIconSize(16); // Small and List differ only in the menu mark.
+        settings.setThumbnailIconSize(96);
+
+        QTemporaryDir source, target;
+        QVERIFY(source.isValid() && target.isValid());
+        auto w = open(source.path());
+        auto* tab = w.window->currentPage();
+        const auto menuRow = [&](int expected) {
+            withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), expected); });
+        };
+        clickViewRow(w.window.get(), choiceRow);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(choicePx, choicePx));
+        const auto original = tab->path();
+        const auto generation = tab->navGeneration();
+        tab->chdir(original);
+        QTRY_VERIFY(tab->folder()->isLoaded());
+        QSignalSpy reloaded(tab->folder().get(), &Fm::Folder::finishLoading);
+        tab->reload();
+        QTRY_VERIFY(!reloaded.isEmpty());
+        QCOMPARE(tab->navGeneration(), generation);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(choicePx, choicePx));
+        menuRow(choiceRow);
+
+        const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
+        w.window->chdir(next);
+        QTRY_VERIFY(tab->path() == next);
+        QCOMPARE(w.window->currentPage(), tab);
+        QCOMPARE(tab->viewMode(), mode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(defaultPx, defaultPx));
+        menuRow(defaultRow);
+
+        tab->backward();
+        QTRY_VERIFY(tab->path() == original);
+        QCOMPARE(tab->viewMode(), mode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(defaultPx, defaultPx));
+        menuRow(defaultRow);
+    }
+
+    void visualViewChoiceResyncsAfterFolderRemoval_data() {
+        QTest::addColumn<bool>("removeFromActiveTab");
+        QTest::newRow("active-tab") << true;
+        QTest::newRow("inactive-tab") << false;
+    }
+
+    void visualViewChoiceResyncsAfterFolderRemoval() {
+        QFETCH(bool, removeFromActiveTab);
+        using Mode = Fm::FolderView::ViewMode;
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const auto oldMode = settings.viewMode();
+        const int oldSize = settings.thumbnailIconSize();
+        const bool oldClose = settings.closeOnUnmount();
+        const auto restore = qScopeGuard([&] {
+            settings.setViewMode(oldMode);
+            settings.setThumbnailIconSize(oldSize);
+            settings.setCloseOnUnmount(oldClose);
+        });
+        settings.setViewMode(Mode::ThumbnailMode);
+        settings.setThumbnailIconSize(96);
+        settings.setCloseOnUnmount(false);
+
+        const auto home = Fm::FilePath::homeDir(); // HOME is the fixture set in main().
+        QCOMPARE(home, Fm::FilePath::fromLocalPath(QDir::homePath().toUtf8().constData()));
+        QTemporaryDir removed, survivor;
+        QVERIFY(removed.isValid() && survivor.isValid());
+        auto w = open(removed.path());
+        QPointer<TabPage> removedTab = w.window->currentPage();
+        QVERIFY(removedTab && removedTab->folder());
+        QTRY_VERIFY(removedTab->folder()->isLoaded());
+        clickViewRow(w.window.get(), 0); // XL
+
+        auto* button = w.window->findChild<QToolButton*>(QStringLiteral("explorerView"));
+        QVERIFY(button && button->menu());
+        auto* menu = button->menu();
+        auto* xl = menu->actions().at(0);
+        auto* group = xl->actionGroup();
+        QVERIFY(group && group->checkedAction());
+        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("xl"));
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(256, 256));
+
+        auto* tabs = w.window->findChild<TabBar*>();
+        QVERIFY(tabs);
+        if(!removeFromActiveTab) {
+            w.window->addTab(Fm::FilePath::fromLocalPath(survivor.path().toUtf8().constData()));
+            QCOMPARE(tabs->count(), 2);
+            tabs->setCurrentIndex(1);
+            QVERIFY(w.window->currentPage() != removedTab);
+            clickViewRow(w.window.get(), 0); // Keep the other tab at XL too.
+        }
+        auto* active = w.window->currentPage();
+        QSignalSpy menuOpened(menu, &QMenu::aboutToShow);
+        QSignalSpy viewTriggered(group, &QActionGroup::triggered);
+        QSignalSpy xlToggled(xl, &QAction::toggled);
+
+        QVERIFY(removed.remove()); // Let libfm's directory monitor drive the real fallback.
+        QTRY_VERIFY(removedTab && removedTab->path() == home);
+        QCOMPARE(w.window->currentPage(), active);
+        QCOMPARE(removedTab->viewMode(), Mode::ThumbnailMode);
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(96, 96));
+        QVERIFY(group->checkedAction());
+        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray(removeFromActiveTab ? "l" : "xl"));
+        if(!removeFromActiveTab) {
+            QCOMPARE(xlToggled.size(), 0);
+            QCOMPARE(active->folderView()->childView()->iconSize(), QSize(256, 256));
+            tabs->setCurrentIndex(0);
+            QCOMPARE(w.window->currentPage(), removedTab.data());
+            QVERIFY(group->checkedAction());
+            QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("l"));
+        }
+        QCOMPARE(menuOpened.size(), 0);
+        QCOMPARE(viewTriggered.size(), 0);
+    }
+
+    void visualViewChoiceSurvivesPreferences_data() {
+        QTest::addColumn<int>("newDefault");
+        QTest::newRow("confirm-unchanged") << 96;
+        QTest::newRow("change-size-default") << 128;
+    }
+
+    void visualViewChoiceSurvivesPreferences() {
+        QFETCH(int, newDefault);
+        using Mode = Fm::FolderView::ViewMode;
+        auto* app = static_cast<Application*>(qApp);
+        auto& settings = app->settings();
+        const auto oldMode = settings.viewMode();
+        const int thumb = settings.thumbnailIconSize();
+        const auto restore = qScopeGuard([&] {
+            settings.setViewMode(oldMode);
+            settings.setThumbnailIconSize(thumb);
+            settings.save();
+        });
+        settings.setViewMode(Mode::ThumbnailMode);
+        settings.setThumbnailIconSize(96);
+
+        QTemporaryDir source, target;
+        QVERIFY(source.isValid() && target.isValid());
+        auto w = open(source.path());
+        clickViewRow(w.window.get(), 0);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
+
+        app->preferences(QStringLiteral("display"));
+        QPointer<PreferencesDialog> dialog;
+        for(auto* widget : QApplication::topLevelWidgets()) {
+            if(auto* preferences = qobject_cast<PreferencesDialog*>(widget)) dialog = preferences;
+        }
+        QVERIFY(dialog && dialog->isVisible());
+        const auto close = qScopeGuard([&] { delete dialog.data(); });
+        auto* sizes = dialog->findChild<QComboBox*>(QStringLiteral("thumbnailIconSize"));
+        QVERIFY(sizes);
+        QCOMPARE(sizes->currentData().toInt(), 96);
+        if(newDefault != 96) {
+            const int index = sizes->findData(newDefault);
+            QVERIFY(index >= 0);
+            sizes->setCurrentIndex(index);
+        }
+        auto* buttons = dialog->findChild<QDialogButtonBox*>();
+        QVERIFY(buttons && buttons->button(QDialogButtonBox::Ok));
+        QTest::mouseClick(buttons->button(QDialogButtonBox::Ok), Qt::LeftButton);
+        QVERIFY(!dialog || !dialog->isVisible());
+        QCOMPARE(settings.thumbnailIconSize(), newDefault);
+        QCOMPARE(settings.viewMode(), Mode::ThumbnailMode);
+        auto* tab = w.window->currentPage();
+        QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
+        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 0); });
+
+        const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
+        w.window->chdir(next);
+        QTRY_VERIFY(tab->path() == next);
+        QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(newDefault, newDefault));
+        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
+    }
+
+    void visualViewKeepsLegacyFolderModePersistence() {
+        using Mode = Fm::FolderView::ViewMode;
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const auto oldMode = settings.viewMode();
+        const int thumb = settings.thumbnailIconSize();
+        const auto restore = qScopeGuard([&] {
+            settings.setViewMode(oldMode);
+            settings.setThumbnailIconSize(thumb);
+        });
+        settings.setViewMode(Mode::DetailedListMode);
+        settings.setThumbnailIconSize(96);
+
+        QTemporaryDir source;
+        QVERIFY(source.isValid());
+        auto w = open(source.path());
+        auto* first = w.window->currentPage();
+        first->setCustomizedView(true);
+        clickViewRow(w.window.get(), 0);
+        QCOMPARE(settings.viewMode(), Mode::DetailedListMode);
+        QCOMPARE(settings.loadFolderSettings(first->path()).viewMode(), Mode::ThumbnailMode);
+
+        auto* tabs = w.window->findChild<TabBar*>();
+        QVERIFY(tabs);
+        w.window->addTab(first->path());
+        QCOMPARE(tabs->count(), 2);
+        tabs->setCurrentIndex(1);
+        auto* second = w.window->currentPage();
+        QVERIFY(second != first);
+        QCOMPARE(second->viewMode(), Mode::ThumbnailMode);
+        QCOMPARE(second->folderView()->childView()->iconSize(), QSize(96, 96));
+        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
+
+        tabs->setCurrentIndex(0);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
+        // Removing the legacy folder configuration changes mode on the same path.
+        first->setCustomizedView(false);
+        QCOMPARE(first->viewMode(), Mode::DetailedListMode);
+        QCOMPARE(w.view->iconSize(Mode::ThumbnailMode), QSize(96, 96));
+        first->setViewMode(Mode::ThumbnailMode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(96, 96));
+        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
+    }
+
+    void visualViewShowSubmenuKeepsTheLinuxActionsAndKeyboard() {
+        auto w = open(fixture_.path());
+        auto* page = w.window->currentPage();
+        auto* hidden = w.window->findChild<QAction*>(QStringLiteral("actionShowHidden"));
+        auto* thumbnails = w.window->findChild<QAction*>(QStringLiteral("actionShowThumbnails"));
+        QVERIFY(hidden && thumbnails);
+        const bool wasHidden = page->showHidden();
+        const bool hadThumbnails = thumbnails->isChecked();
+        withViewMenu(w.window.get(), [&](QMenu* menu) {
+            auto* show = menu->actions().last();
+            QVERIFY(show->menu());
+            auto* submenu = show->menu();
+            QCOMPARE(submenu->actions(), (QList<QAction*>{hidden, thumbnails}));
+            menu->setActiveAction(show);
+            QTest::keyClick(menu, Qt::Key_Right);
+            QTRY_VERIFY(submenu->isVisible());
+            QCOMPARE(submenu->activeAction(), hidden);
+            QTest::keyClick(submenu, Qt::Key_Return);
+            QVERIFY(!submenu->isVisible());
+        });
+        QCOMPARE(page->showHidden(), !wasHidden);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        auto* child = page->folderView()->childView();
+        child->setFocus();
+        QTRY_VERIFY(child->hasFocus());
+        QSignalSpy hiddenTrigger(hidden, &QAction::triggered);
+        QTest::keyClick(child, Qt::Key_H, Qt::ControlModifier);
+        QCOMPARE(hiddenTrigger.size(), 1);
+        QCOMPARE(page->showHidden(), wasHidden);
+        withViewMenu(w.window.get(), [&](QMenu* menu) {
+            auto* show = menu->actions().last();
+            auto* submenu = show->menu();
+            QVERIFY(submenu);
+            menu->setActiveAction(show);
+            QTest::keyClick(menu, Qt::Key_Right);
+            QTRY_VERIFY(submenu->isVisible());
+            QTest::keyClick(submenu, Qt::Key_Down);
+            QCOMPARE(submenu->activeAction(), thumbnails);
+            QTest::keyClick(submenu, Qt::Key_Return);
+        });
+        QCOMPARE(thumbnails->isChecked(), !hadThumbnails);
+        thumbnails->trigger(); // restore the global thumbnail preference for the remaining tests
+    }
+
     void viewModeTableMatchesTheMeasuredWindowsModes() {
         const auto& specs = explorerViewModeSpecs();
         QStringList ids;
