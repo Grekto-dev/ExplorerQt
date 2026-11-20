@@ -15,6 +15,7 @@
 #include <QtTest>
 #include <QTemporaryDir>
 #include <QTreeView>
+#include <QHeaderView>
 #include <QStatusBar>
 #include <QSplitter>
 #include <QToolButton>
@@ -37,11 +38,21 @@
 #include <libfm-qt6/placesmodelitem.h>
 #include <libfm-qt6/core/bookmarks.h>
 #include <gio/gio.h>
+#include <cmath>
 
 using namespace PCManFM;
 
 namespace {
 QString hex(QRgb c) { return QStringLiteral("#%1").arg(c & 0xffffff, 6, 16, QLatin1Char('0')); }
+
+double contrast(QColor a, QColor b) {
+    const auto luminance = [](QColor c) {
+        const auto linear = [](double x) { return x <= 0.04045 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
+        return 0.2126 * linear(c.redF()) + 0.7152 * linear(c.greenF()) + 0.0722 * linear(c.blueF());
+    };
+    const double x = luminance(a), y = luminance(b);
+    return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
+}
 
 // ---- fake GIO objects: devices that exist only inside the PlacesModel (no real volume, no mount, no I/O) ----
 // They record which one was asked to mount/eject/unmount, so that the tests can tell the item that was clicked from its neighbour.
@@ -1161,6 +1172,233 @@ private Q_SLOTS:
             }
         }
     }
+    void measuredDarkWindowPixels() {
+        const QPalette original = QApplication::palette();
+        const QString originalTheme = QIcon::themeName();
+        const QString originalFallback = QIcon::fallbackThemeName();
+        const auto restore = qScopeGuard([&] {
+            QApplication::setPalette(original);
+            QIcon::setThemeName(originalTheme);
+            QIcon::setFallbackThemeName(originalFallback);
+        });
+        QPalette palette = original;
+        palette.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20));
+        palette.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        palette.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b));
+        palette.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+        QApplication::setPalette(palette);
+        QVERIFY(ExplorerAnimation::darkMode());
+        // Application::init() installed the original scheme. Install again after forcing the test palette,
+        // before constructing the window/models (as in the fluent-app dark listing test).
+        ExplorerIcons::installTheme();
+
+        QTemporaryDir fixture;
+        makeFixture(fixture);
+        for(int i = 0; i < 10; ++i) {
+            QFile file(fixture.filePath(QStringLiteral("sample-%1.txt").arg(i)));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            QCOMPARE(file.write(QByteArray(1024, 'x')), 1024);
+        }
+        MainWindow w(fp(fixture.path()));
+        auto* pane = placesView(w);
+        QVERIFY(pane);
+        QVERIFY(showAndFocusPane(w, pane));
+        auto* files = qobject_cast<QTreeView*>(w.currentPage()->folderView()->childView());
+        QVERIFY(files);
+        QTRY_COMPARE(files->model()->rowCount(), 14);
+        auto* status = w.findChild<QStatusBar*>();
+        auto* details = w.findChild<QToolButton*>(QStringLiteral("explorerStatusDetails"));
+        auto* large = w.findChild<QToolButton*>(QStringLiteral("explorerStatusLargeIcons"));
+        auto* label = w.findChild<QLabel*>(QStringLiteral("explorerStatusSelection"));
+        auto* trailing = w.findChild<QWidget*>(QStringLiteral("explorerStatusTrailingDivider"));
+        auto* search = w.findChild<QWidget*>(QStringLiteral("explorerSearch"));
+        auto* cut = w.findChild<QToolButton*>(QStringLiteral("explorerCut"));
+        auto* splitter = w.findChild<QSplitter*>(QStringLiteral("splitter"));
+        QVERIFY(status && details && large && label && trailing && search && cut && splitter);
+        QVERIFY(details->isChecked() && !large->isChecked());
+        QVERIFY(!cut->isEnabled());
+        QVERIFY(!label->isVisible());
+        QVERIFY(!pane->verticalScrollBar()->isVisible());  // short fixture: do not force the reference's overflow rail
+
+        const QString evidenceDir = qEnvironmentVariable("EXPLORER_DARK_PIXEL_ARTIFACTS");
+        const QImage emptySelection = w.grab().toImage();
+        if(!evidenceDir.isEmpty()) QVERIFY(emptySelection.save(QDir(evidenceDir).filePath(QStringLiteral("details.png"))));
+
+        const QString filename = QStringLiteral("sample-1.txt");
+        const QModelIndex index = findRow(files, filename);
+        QVERIFY(index.isValid());
+        files->setFocus(Qt::TabFocusReason);
+        files->selectionModel()->setCurrentIndex(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTRY_VERIFY(files->hasFocus() && w.isActiveWindow() && files->selectionModel()->isSelected(index));
+        QTRY_VERIFY(label->isVisible() && cut->isEnabled());
+        const QImage selected = w.grab().toImage();
+        if(!evidenceDir.isEmpty()) QVERIFY(selected.save(QDir(evidenceDir).filePath(QStringLiteral("selected.png"))));
+        // The pixel geometry and stencils assume 1:1 raster grabs, with unelided LTR ASCII text.
+        QCOMPARE(emptySelection.devicePixelRatio(), 1.0);
+        QCOMPARE(selected.devicePixelRatio(), 1.0);
+        QCOMPARE(files->layoutDirection(), Qt::LeftToRight);
+        QCOMPARE(selected.size(), QSize(1104, 642));
+
+        QStringList errors;
+        const QString darkTheme = QStringLiteral("win11-fluent-dark");
+        qInfo() << "icon theme/fallback" << QIcon::themeName() << QIcon::fallbackThemeName();
+        if(QIcon::themeName() != darkTheme || QIcon::fallbackThemeName() != darkTheme)
+            errors << QStringLiteral("Fluent dark theme and fallback must be installed");
+        const auto check = [&](const char* region, const QImage& image, QPoint pt, const char* expected) {
+            const QString name = QString::fromLatin1(region);
+            if(!image.rect().contains(pt)) {
+                errors << name + QStringLiteral(": outside grab");
+                return;
+            }
+            const QString actual = hex(image.pixel(pt));
+            qInfo().noquote() << name << pt << actual;
+            if(actual != QLatin1String(expected)) errors << name + QStringLiteral(": %1 != %2").arg(actual, QLatin1String(expected));
+        };
+        // 2026-11-18 Windows reference, 1104x642 at 96 DPI. Select flat pixels, not glyph edges.
+        check("Mica strip (solid sample)", selected, QPoint(850, 18), "#000c19");
+        check("Mica strip bottom (solid sample)", selected, QPoint(850, 39), "#000b17");
+        check("active tab", selected, QPoint(150, 17), "#1a2126");
+        check("address row", selected, QPoint(850, 45), "#1a2128");
+        check("address field", selected, QPoint(550, 74), "#272d34");
+        check("search field", selected, search->mapTo(&w, QPoint(search->width() - 32, search->height() - 7)), "#272d34");
+        check("address divider", selected, QPoint(850, 88), "#3a3a3a");
+        check("command bar", selected, QPoint(850, 110), "#191919");
+        check("command divider", selected, QPoint(850, 135), "#3a3a3a");
+        check("content", selected, QPoint(600, 570), "#191919");
+        check("navigation", selected, pane->viewport()->mapTo(&w, QPoint(120, 310)), "#191919");
+        // The splitter handle's grab area extends over the panes; sample the painted line between them.
+        check("navigation splitter", selected, splitter->mapTo(&w, QPoint(splitter->widget(0)->geometry().right() + 1, 310)), "#2b2b2b");
+        check("status", selected, status->mapTo(&w, QPoint(800, 12)), "#1c1c1c");
+        check("active Details fill", selected, details->mapTo(&w, QPoint(3, 3)), "#4d4d4d");
+        check("active Details border", selected, details->mapTo(&w, QPoint(0, 12)), "#636363");
+        check("inactive mode", selected, large->mapTo(&w, QPoint(3, 3)), "#1c1c1c");
+        check("status selection divider", selected, trailing->mapTo(&w, QPoint(0, 6)), "#f7f7f7");
+
+        const QRect row = files->visualRect(index);
+        QVERIFY(row.width() > 96 && row.height() > 8);
+        const QRect rowInWindow(files->viewport()->mapTo(&w, row.topLeft()), row.size());
+        const QPoint fill(rowInWindow.right() - 12, rowInWindow.center().y());
+        const QPoint focus(rowInWindow.left(), rowInWindow.center().y());
+        check("row before selection", emptySelection, fill, "#191919");
+        check("active selected row", selected, fill, "#505050");
+        check("focused row border", selected, focus, "#c3c3c3");
+        auto* header = files->header();
+        check("header divider", selected, header->viewport()->mapTo(&w, QPoint(row.right(), 12)), "#636363");
+
+        // Only measure at the reference stencil's stroke cores. The stencil must not come from
+        // the pixels being tested: a focus border or a stray high-contrast mark isn't a glyph.
+        const auto checkInk = [&](const char* name, const QImage& image, const QImage& mask, QPoint origin, QColor bg,
+                                  double minimum, QColor expectedInk = {}, int minCores = 8, int minAlpha = 200) {
+            int cores = 0, visible = 0;
+            double strongest = 0;
+            QColor strongestInk;
+            if(!image.rect().contains(QRect(origin, mask.size()))) {
+                errors << QString::fromLatin1(name) + QStringLiteral(": mask outside grab");
+                return;
+            }
+            for(int y = 0; y < mask.height(); ++y) {
+                for(int x = 0; x < mask.width(); ++x) {
+                    if(qAlpha(mask.pixel(x, y)) < (expectedInk.isValid() ? 255 : minAlpha)) continue;
+                    ++cores;
+                    const QColor ink = image.pixelColor(origin + QPoint(x, y));
+                    const double ratio = contrast(ink, bg);
+                    if(ratio > strongest) {
+                        strongest = ratio;
+                        strongestInk = ink;
+                    }
+                    // An untinted, opaque SVG core should retain the dark text-document token.
+                    visible += ratio >= minimum && (!expectedInk.isValid() ||
+                               (qAbs(ink.red() - expectedInk.red()) <= 3 &&
+                                qAbs(ink.green() - expectedInk.green()) <= 3 &&
+                                qAbs(ink.blue() - expectedInk.blue()) <= 3));
+                }
+            }
+            qInfo().noquote() << name << "peak" << strongest << strongestInk.name()
+                              << "passing cores" << visible << '/' << cores;
+            // Require coverage of the glyphs, not just a handful of coincident pixels. Allow some
+            // rasterization differences at edges (e.g. subpixel text on the widget vs. the alpha mask).
+            if(cores < minCores || visible * 4 < cores * 3)
+                errors << QString::fromLatin1(name) + QStringLiteral(": insufficient matching strokes");
+        };
+        const auto textMask = [](QSize size, const QFont& font, int alignment, const QString& text) {
+            QImage mask(size, QImage::Format_ARGB32_Premultiplied);
+            mask.fill(Qt::transparent);
+            QPainter p(&mask);
+            p.setFont(font);
+            p.setPen(Qt::white);
+            p.drawText(mask.rect(), alignment, text);
+            return mask;
+        };
+        const QColor fillColor = selected.pixelColor(fill);
+        // Details geometry (B00): a 16 px icon box at +4, then a 4 px gap, then text at +24.
+        // Bound the filename mask by its font advance; neither the icon nor trailing whitespace can vote.
+        const QRect nameArea = rowInWindow.adjusted(24, 0, 0, 0);
+        const int textWidth = QFontMetrics(files->font()).horizontalAdvance(filename) + 2;
+        QVERIFY(nameArea.width() > textWidth);
+        checkInk("selected filename text (4.5:1)", selected, textMask(QSize(textWidth, nameArea.height()), files->font(),
+                 Qt::AlignLeft | Qt::AlignVCenter, filename), nameArea.topLeft(), fillColor, 4.5);
+        // In this fixture the digit distinguishes otherwise identical filenames. Give it its own
+        // stencil at the shaped prefix advance: the rest of the name cannot cover for missing ink.
+        // The thin digit has few fully covered pixels in the grayscale mask, so admit partial
+        // mask coverage here, but still require 4.5:1 in the actual (potentially subpixel) raster.
+        const qsizetype digitIndex = filename.indexOf(QLatin1Char('1'));
+        QVERIFY(digitIndex >= 0);
+        QImage digitMask(QSize(textWidth, nameArea.height()), QImage::Format_ARGB32_Premultiplied);
+        digitMask.fill(Qt::transparent);
+        {
+            QPainter p(&digitMask);
+            p.setFont(files->font());
+            p.setPen(Qt::white);
+            QRectF slot(digitMask.rect());
+            slot.setLeft(QFontMetricsF(files->font()).horizontalAdvance(filename, int(digitIndex)));
+            p.drawText(slot, Qt::AlignLeft | Qt::AlignVCenter, filename.mid(digitIndex, 1));
+        }
+        checkInk("selected filename digit '1' (4.5:1)", selected, digitMask, nameArea.topLeft(), fillColor, 4.5, {}, 4, 160);
+        const QSize iconSize(16, 16);
+        // Use the embedded dark artwork, not fromTheme() or the model (those are what the grab tests).
+        const QIcon textIcon(ExplorerIcons::resourcePath(QStringLiteral("text-plain"), true));
+        const QImage iconMask = textIcon.pixmap(iconSize).toImage();
+        QVERIFY(!iconMask.isNull());
+        QCOMPARE(iconMask.devicePixelRatio(), 1.0);
+        const QPoint iconOrigin = rowInWindow.topLeft() + QPoint(4, (row.height() - iconSize.height()) / 2);
+        // Qt tints the selected QIcon. Verify the actual source colour before selection, and the
+        // contrast of the composited icon (not of the untinted token) after selection.
+        checkInk("unselected txt icon (dark #c8c8c8)", emptySelection, iconMask, iconOrigin, emptySelection.pixelColor(fill), 3.0,
+                 QColor(0xc8, 0xc8, 0xc8));
+        checkInk("selected txt icon (3:1)", selected, iconMask, iconOrigin, fillColor, 3.0);
+        const int margin = label->margin();
+        const QRect labelText = label->contentsRect().adjusted(margin, margin, -margin, -margin);
+        checkInk("status selection text (4.5:1)", selected, textMask(labelText.size(), label->font(), label->alignment(), label->text()),
+                 label->mapTo(&w, labelText.topLeft()), selected.pixelColor(status->mapTo(&w, QPoint(800, 12))), 4.5);
+
+        // A14: the four 12 px Details strokes, not the frame; the measured frame is only ~2.84:1
+        // against the inactive mode fill. Preserve that sample, without claiming 3:1 for the frame.
+        QImage detailsMask(12, 10, QImage::Format_ARGB32_Premultiplied);
+        detailsMask.fill(Qt::transparent);
+        {
+            QPainter p(&detailsMask);
+            p.setPen(Qt::white);
+            for(int y : {0, 3, 6, 9}) p.drawLine(0, y, 11, y);
+        }
+        checkInk("active Details glyph (3:1)", selected, detailsMask, details->mapTo(&w, QPoint(7, 8)),
+                 selected.pixelColor(details->mapTo(&w, QPoint(3, 3))), 3.0);
+        qInfo() << "active Details border vs inactive fill (measurement only)"
+                << contrast(selected.pixelColor(details->mapTo(&w, QPoint(0, 12))),
+                            selected.pixelColor(large->mapTo(&w, QPoint(3, 3))));
+        const double focusRatio = contrast(selected.pixelColor(focus), fillColor);
+        qInfo() << "focus contrast" << focusRatio;
+        if(focusRatio < 3.0) errors << QStringLiteral("selected row focus: contrast < 3:1");
+
+        // An overflowing pane uses the shared scrollbar QSS; the normal window above does not force a rail.
+        w.resize(1104, 340);
+        pane->expandAll();
+        auto* rail = pane->verticalScrollBar();
+        QTRY_VERIFY(rail->isVisible() && rail->maximum() > 0);
+        const QImage railImage = rail->grab().toImage();
+        check("overflow scrollbar track", railImage, QPoint(1, railImage.height() / 2), "#171717");
+        QVERIFY2(errors.isEmpty(), qPrintable(errors.join(QLatin1Char('\n'))));
+    }
+
     void darkSchemeStaysLegible() {
         const QPalette original = QApplication::palette();
         const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });

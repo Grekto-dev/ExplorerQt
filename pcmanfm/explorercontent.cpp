@@ -85,23 +85,25 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.scrollThumb = QColor(0x85, 0x85, 0x85);
         t.scrollThumbHover = QColor(0x85, 0x85, 0x85);  // hover colour not measured
     }
-    else {   // UNMEASURED dark counterparts
-        t.background = QColor(0x20, 0x20, 0x20);
+    else {
+        // 2026-11-18, vm-dark-{details,selected}.png: base, active selection, current border, header divider.
+        // Ink, hover/inactive states, standalone keyboard focus and non-current selection borders are unmeasured.
+        t.background = QColor(0x19, 0x19, 0x19);
         t.text = QColor(0xff, 0xff, 0xff);
         t.secondaryText = QColor(0xa0, 0xa0, 0xa0);
-        t.selectedActive = QColor(0x3c, 0x4f, 0x66);
-        t.selectedHover = QColor(0x3c, 0x4f, 0x66);
+        t.selectedActive = QColor(0x50, 0x50, 0x50);
+        t.selectedHover = t.selectedActive;  // same fill as selected; dark hover was not captured
         t.selectedInactive = QColor(0x3a, 0x3a, 0x3a);
         t.hover = QColor(0x2e, 0x3a, 0x48);
         t.focusRect = QColor(0xff, 0xff, 0xff);
         t.selectedBorder = QColor(0x4c, 0xc2, 0xff);
-        t.selectedBorderCurrent = QColor(0xff, 0xff, 0xff);
+        t.selectedBorderCurrent = QColor(0xc3, 0xc3, 0xc3);
         t.selectedBorderInactive = QColor(0x70, 0x70, 0x70);
         t.editorBorder = QColor(0x4c, 0xc2, 0xff);
-        t.headerDivider = QColor(0x3a, 0x3a, 0x3a);
+        t.headerDivider = QColor(0x63, 0x63, 0x63);
         t.headerHover = QColor(0x33, 0x3d, 0x4a);
         t.headerArrow = QColor(0xa0, 0xa0, 0xa0);
-        t.scrollTrack = QColor(0x2b, 0x2b, 0x2b);
+        t.scrollTrack = QColor(0x17, 0x17, 0x17); // measured in the overflowing nav pane; reused for content
         t.scrollThumb = QColor(0x9a, 0x9a, 0x9a);
         t.scrollThumbHover = QColor(0xb4, 0xb4, 0xb4);
     }
