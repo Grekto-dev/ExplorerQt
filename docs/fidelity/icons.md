@@ -1,4 +1,4 @@
-# Ícones — Fluent UI System Icons (fase 5) e histórico da reconstrução estática
+# Ícones — Fluent UI System Icons e Folder11 pessoal opcional
 
 ## Estado atual (fase 5): ícones Fluent MIT de terceiros + cores nossas inspiradas nos tokens Fluent
 
@@ -67,6 +67,71 @@ legível também no tema claro; o piso fixo 40 foi removido.
 Tema de ícones no app: `Application::init()` instala `win11-fluent*` e `parseCommandLineArgs()` **não** o substitui
 mais pelo `FallbackIconThemeName` (default legado `win11-explorer-qt`); o combo de ícones das Preferências lista só o
 tema embutido e fica desabilitado, e o OK não grava tema algum. Testado pelo caminho real em `tst_fluentapp`.
+
+## Folder11: arte local de uso pessoal (opcional)
+
+O app continua usando **Fluent** por padrão. O README de `icon11-community/Folder11`
+restringe o uso a fins pessoais e alerta para possíveis marcas; a revisão auditada
+não contém `LICENSE` que autorize a redistribuição. Não incluímos seus SVGs no
+repositório, qrc, instalador ou pacote. Não há download, script de instalação de
+arte nem tema do desktop a instalar.
+
+Para optar pelo uso pessoal, obtenha e confira os arquivos por conta própria. Com
+o app fechado, coloque **cópias regulares**, não links simbólicos, diretamente em
+`${XDG_CONFIG_HOME:-$HOME/.config}/win11-explorer-qt/folder11-personal/` e abra o app
+novamente. Não coloque o repositório inteiro ali, não inclua `index.theme` e não
+use arquivos com logotipos. O app lê somente estes nomes:
+
+| Nome local (obrigatório para o papel) | Variantes locais opcionais | Nomes no tema Qt |
+|---|---|---|
+| `folder.svg` | `folder-16.svg`, `folder-24.svg`, `folder-32.svg` | `folder`, `inode-directory` |
+| `downloads.svg` | `downloads-16.svg`, `downloads-24.svg`, `downloads-32.svg` | `downloads`, `folder-download`, `folder-downloads` |
+| `music.svg` | `music-16.svg`, `music-24.svg`, `music-32.svg` | `music`, `folder-music` |
+| `pictures.svg` | `pictures-16.svg`, `pictures-24.svg`, `pictures-32.svg` | `pictures`, `folder-pictures` |
+
+As variantes são usadas nos tamanhos de raster indicados; uma variante ausente
+ou inválida usa o SVG base. Cada papel sem base válida, e todo nome fora da
+tabela, mantém o Fluent correspondente. Não se classificam pastas pelo texto do
+nome: Downloads, Música e Imagens só são substituídos onde o app ou o sistema de
+arquivos já pede aquele papel. Para desativar, mova ou remova a pasta local e
+reinicie o aplicativo. A troca claro/escuro troca o fallback Fluent, sem reler
+os SVGs nem mudar as cores da arte pessoal.
+
+No commit Folder11 `0eda4269bea53c3a4f16f47827146a254cf2c967`, estes são os
+candidatos identificados **pelos nomes na árvore**; a arte e a compatibilidade
+de cada SVG devem ser conferidas antes da cópia pessoal. Os hashes abaixo são de
+**blobs Git**, não SHA-256 do conteúdo:
+
+| Candidato upstream | Blob Git |
+|---|---|
+| `svg/downloads.svg` | `6c0d006271e24204c696514693cb67f0f1a2dc03` |
+| `svg/music.svg` | `8b1462b6064f9a43f8e71198273a788de9a83021` |
+| `svg/pictures.svg` | `336528ae64a02a09be326c8d0e0936b9cfd2eeba` |
+
+A árvore auditada não tem `svg/folder.svg` nem variantes pequenas para os três
+candidatos acima. Não mapeamos `svg/folder11.svg`: sua arte não foi confirmada
+como pasta genérica sem marca. Os modelos `template/base.ai` e
+`template/base.fig` não são SVGs aceitos. Sem uma pasta genérica sem marca e
+compatível, deixe esse papel no Fluent.
+
+**Validação:** somente arquivos regulares (máximo 128 KiB) são abertos pelos
+descritores do diretório; links simbólicos na pasta do app, na pasta do pack
+ou nos arquivos são recusados. O XML admite apenas um subconjunto vetorial:
+formas, grupos, transformações simples e gradientes locais explicitamente
+declarados (`url(#id)` no preenchimento/traço). DTD, entidades, instruções de
+processamento, CSS, script, eventos, animação, `href`, imagens e referências
+externas não passam. Também são limitadas a profundidade, a contagem de
+elementos e as coordenadas. Arte sem transparência suficiente ou sem pixels com
+contraste 3:1 sobre os fundos de seleção claro e escuro também fica no Fluent.
+
+O código rasteriza somente o XML reserializado após validação (Qt SVG). O Qt
+carrega apenas PNGs de um tema temporário privado, criado em execução e removido
+na saída normal, com herança `win11-fluent`/`win11-fluent-dark`. O tema só existe
+no processo do app, não é instalado e não se grava no perfil. Para o Sobre,
+`qApp->property("grektoFolder11PersonalActive").toBool()` indica se ao menos um
+papel está ativo; `QIcon::themeName()` passa a começar com
+`grekto-folder11-personal` nesse caso. Os testes usam exclusivamente SVGs
+sintéticos originais, inclusive ao pintar pastas selecionadas no app real.
 
 # Histórico: reconstrução estática da fase 3 (arte desenhada à mão, substituída)
 

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorericons.h"
+#include "explorericons_personal.h"
+#include <QCoreApplication>
 #include <QFile>
 #include <QHash>
 #include <QIconEngine>
@@ -11,6 +13,7 @@
 #include <QResource>
 #include <QRgb>
 #include <QStringList>
+#include <QVariant>
 #include "exploreranimation.h"
 
 static void initializeExplorerIconResources() {
@@ -108,19 +111,35 @@ QIcon ExplorerIcons::icon(const QString& name) {
     const QString light = resourcePath(name, false);
     const QString dark = resourcePath(name, true);
     if(light.isEmpty() || !QFile::exists(light) || !QFile::exists(dark)) return {};
+    if(QCoreApplication::instance() && QCoreApplication::instance()->property("grektoFolder11PersonalActive").toBool()
+       && Folder11Personal::overrides(name)) {
+        const QIcon local = QIcon::fromTheme(name);
+        if(!local.isNull()) return QIcon(new ThemedSvgEngine(local, local));
+    }
     return QIcon(new ThemedSvgEngine(QIcon(light), QIcon(dark)));
 }
 
 void ExplorerIcons::installTheme() {
     initializeExplorerIconResources();
+    const QString personalPath = Folder11Personal::themePath();
+    const bool active = !personalPath.isEmpty();
     QStringList paths = QIcon::themeSearchPaths();
-    if(!paths.contains(QStringLiteral(":/icons"))) {   // in-process only: no configuration is touched
+    if(active && !paths.contains(personalPath)) {
+        // Give the private cache and its embedded Fluent parent precedence in this process only.
+        paths.removeAll(QStringLiteral(":/icons"));
+        paths.prepend(QStringLiteral(":/icons"));
+        paths.prepend(personalPath);
+        QIcon::setThemeSearchPaths(paths);
+    } else if(!paths.contains(QStringLiteral(":/icons"))) {
         paths << QStringLiteral(":/icons");
         QIcon::setThemeSearchPaths(paths);
     }
-    const QString theme = themeName(ExplorerAnimation::darkMode());
+    const bool dark = ExplorerAnimation::darkMode();
+    const QString fluent = themeName(dark);
+    const QString theme = active ? Folder11Personal::themeName(dark) : fluent;
     if(QIcon::themeName() != theme) QIcon::setThemeName(theme);
-    if(QIcon::fallbackThemeName() != theme) QIcon::setFallbackThemeName(theme);
+    if(QIcon::fallbackThemeName() != fluent) QIcon::setFallbackThemeName(fluent);
+    if(auto* app = QCoreApplication::instance()) app->setProperty("grektoFolder11PersonalActive", active);
 }
 
 QImage ExplorerIcons::recolorForDark(const QImage& source) {

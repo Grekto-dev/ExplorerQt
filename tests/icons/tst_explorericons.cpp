@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorericons.h"
 #include "exploreranimation.h"
+#include "folder11_fixture.h"
 #include <QApplication>
 #include <QHash>
 #include <QSet>
@@ -10,11 +11,14 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QPalette>
+#include <QProcess>
 #include <QScopeGuard>
 #include <QDirIterator>
 #include <QImage>
 #include <QPainter>
 #include <QTest>
+#include <QTemporaryDir>
+#include <sys/stat.h>
 using namespace PCManFM;
 
 class ExplorerIconsTest : public QObject {
@@ -34,6 +38,10 @@ private slots:
     void scaledPixmapAppliesTheDevicePixelRatioOnce();
     void darkRecolorMapsTheFluentInkToTheDarkInk();
     void svgResourcesAreLocalAndPassive();
+    void personalFolderThemeUsesOnlyLocalFolderRoles();
+    void personalFolderThemeRejectsUnsafeOrUnreadableArtwork_data();
+    void personalFolderThemeRejectsUnsafeOrUnreadableArtwork();
+    void personalFolderThemeDoesNotFollowLinks();
 };
 
 void ExplorerIconsTest::aliasesShareResource() {
@@ -417,5 +425,178 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
     QVERIFY(count >= 28); // legacy set kept as fallback (window-close, ...)
 }
 
-QTEST_MAIN(ExplorerIconsTest)
+namespace {
+bool putFile(const QString& path, const QByteArray& data) {
+    QFile file(path);
+    return file.open(QIODevice::WriteOnly) && file.write(data) == data.size();
+}
+
+QString personalThemeProbe(bool expectActive) {
+    QIcon persistentFolder = QIcon::fromTheme(QStringLiteral("folder"));
+    for(const bool dark : {false, true}) {
+        setScheme(dark);
+        ExplorerIcons::installTheme();
+        const auto active = qApp->property("grektoFolder11PersonalActive");
+        if(!active.isValid() || active.toBool() != expectActive) return QStringLiteral("unexpected Folder11 About status");
+        if(QIcon::fallbackThemeName() != ExplorerIcons::themeName(dark)) return QStringLiteral("Fluent fallback no longer follows the palette");
+        if(expectActive != QIcon::themeName().startsWith(QStringLiteral("grekto-folder11-personal")))
+            return QStringLiteral("unexpected active Qt theme");
+        if(!expectActive && QIcon::themeName() != ExplorerIcons::themeName(dark)) return QStringLiteral("Fluent is not the default");
+
+        const auto image = [](QIcon icon) { return icon.pixmap(32, 32).toImage(); };
+        const QImage folder = image(QIcon::fromTheme(QStringLiteral("folder")));
+        if(folder.isNull() || folder != image(persistentFolder) || folder != image(QIcon::fromTheme(QStringLiteral("inode-directory"))))
+            return QStringLiteral("GIO directory aliases did not resolve together");
+        if(expectActive && (folder.pixelColor(16, 16) != QColor(0xff, 0xaf, 0x69) || folder.pixelColor(0, 0).alpha() != 0))
+            return QStringLiteral("expected personal folder pixels with transparent margins");
+        if(expectActive && image(ExplorerIcons::icon(QStringLiteral("folder"))) != folder)
+            return QStringLiteral("the app's explicit folder icon did not use the personal artwork");
+        if(expectActive) {
+            const auto icon = QIcon::fromTheme(QStringLiteral("folder"));
+            if(icon.pixmap(16, 16).toImage().pixelColor(8, 8) != QColor(0x4b, 0xbf, 0xa1))
+                return QStringLiteral("valid 16 px variant was not preferred");
+            if(icon.pixmap(24, 24).toImage().pixelColor(12, 12) != QColor(0xff, 0xaf, 0x69))
+                return QStringLiteral("invalid 24 px variant did not fall back to the role's base");
+            for(const auto& name : {QStringLiteral("downloads"), QStringLiteral("folder-download"), QStringLiteral("folder-downloads"),
+                                    QStringLiteral("pictures"), QStringLiteral("folder-pictures")}) {
+                if(image(QIcon::fromTheme(name)).pixelColor(16, 16) != QColor(0x4b, 0xbf, 0xa1))
+                    return QStringLiteral("missing personal place or same-document gradient: ") + name;
+            }
+        } else if(folder != image(QIcon(ExplorerIcons::resourcePath(QStringLiteral("folder"), dark)))) {
+            return QStringLiteral("unusable artwork replaced the Fluent folder");
+        }
+
+        for(const auto& name : {QStringLiteral("copy"), QStringLiteral("text-x-generic"), QStringLiteral("folder-music"), QStringLiteral("folder-templates")}) {
+            if(image(QIcon::fromTheme(name)) != image(QIcon(ExplorerIcons::resourcePath(name, dark))))
+                return QStringLiteral("unexpected override: ") + name;
+        }
+    }
+    return {};
+}
+
+QByteArray checkPersonalTheme(const QString& config, bool expectActive) {
+    QProcess process;
+    auto env = QProcessEnvironment::systemEnvironment();
+    env.insert(QStringLiteral("XDG_CONFIG_HOME"), config);
+    env.insert(QStringLiteral("QT_QPA_PLATFORMTHEME"), QString());
+    process.setProcessEnvironment(env);
+    process.start(QCoreApplication::applicationFilePath(),
+                  {QStringLiteral("--folder11-probe"), expectActive ? QStringLiteral("yes") : QStringLiteral("no")});
+    if(!process.waitForFinished(10000)) return process.errorString().toUtf8();
+    if(process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
+        return "Folder11 probe exited with code " + QByteArray::number(process.exitCode()) + ": " + process.readAllStandardError();
+    return {};
+}
+}
+
+void ExplorerIconsTest::personalFolderThemeUsesOnlyLocalFolderRoles() {
+    QTemporaryDir profile;
+    QVERIFY(profile.isValid());
+    const QString pack = profile.filePath(QStringLiteral("win11-explorer-qt/folder11-personal"));
+    QVERIFY(QDir().mkpath(pack));
+    const QByteArray plain(kSyntheticFolder);
+    const QByteArray gradient = QByteArray(kSyntheticFolder).replace("<rect", "<defs><linearGradient id=\"custom\"><stop offset=\"0\" stop-color=\"#4bbfa1\"/><stop offset=\"1\" stop-color=\"#4bbfa1\"/></linearGradient></defs><rect")
+        .replace("#ffaf69", "url(#custom)");
+    QVERIFY(putFile(pack + QStringLiteral("/folder.svg"), plain));
+    QVERIFY(putFile(pack + QStringLiteral("/folder-16.svg"), gradient));
+    QVERIFY(putFile(pack + QStringLiteral("/folder-24.svg"), "<svg>invalid"));
+    QVERIFY(putFile(pack + QStringLiteral("/downloads.svg"), gradient));
+    QVERIFY(putFile(pack + QStringLiteral("/pictures.svg"), gradient));
+    // Even valid SVG input cannot replace toolbar or document icons.
+    QVERIFY(putFile(pack + QStringLiteral("/copy.svg"), plain));
+    QVERIFY(putFile(pack + QStringLiteral("/text-x-generic.svg"), plain));
+    QVERIFY(putFile(pack + QStringLiteral("/folder-templates.svg"), plain));
+    const auto error = checkPersonalTheme(profile.path(), true);
+    QVERIFY2(error.isEmpty(), error.constData());
+}
+
+void ExplorerIconsTest::personalFolderThemeRejectsUnsafeOrUnreadableArtwork_data() {
+    QTest::addColumn<QByteArray>("asset");
+    const QByteArray svg(kSyntheticFolder);
+    const auto add = [&](const QByteArray& element) { return QByteArray(svg).replace("</svg>", QByteArray(element + "</svg>")); };
+    QTest::newRow("empty") << QByteArray();
+    QTest::newRow("oversize") << QByteArray(QByteArray(128 * 1024, ' ') + svg);
+    QTest::newRow("not-svg") << QByteArray("<not-svg/>" + svg);
+    QTest::newRow("doctype") << QByteArray("<!DOCTYPE svg>" + svg);
+    QTest::newRow("xml-stylesheet") << QByteArray("<?xml-stylesheet href='https://invalid.example/dark.css'?>" + svg);
+    QTest::newRow("entity") << QByteArray("<!DOCTYPE svg [<!ENTITY marker SYSTEM 'file:///not-a-fixture'>]>" + add("&marker;"));
+    QTest::newRow("script") << add("<script/>");
+    QTest::newRow("event-attribute") << QByteArray(svg).replace("<rect", "<rect onload='nope()'");
+    QTest::newRow("foreign-element") << add("<foreignObject/>");
+    QTest::newRow("image") << add("<image href='https://invalid.example/image.png'/>");
+    QTest::newRow("use-even-local") << add("<use href='#shape'/>");
+    QTest::newRow("inline-css") << QByteArray(svg).replace("<rect", "<rect style='fill:red'");
+    QTest::newRow("external-paint") << QByteArray(svg).replace("#ffaf69", "url(https://invalid.example/fill.svg#paint)");
+    QTest::newRow("missing-gradient") << QByteArray(svg).replace("#ffaf69", "url(#missing)");
+    QTest::newRow("too-deep") << add(QByteArray("<g>").repeated(16) + QByteArray("</g>").repeated(16));
+    QTest::newRow("too-many-nodes") << add(QByteArray("<rect/>").repeated(512));
+    QTest::newRow("huge-coordinate") << QByteArray(svg).replace("x=\"4\"", "x=\"1e9\"");
+    QTest::newRow("opaque-plate") << add("<rect width='32' height='32' fill='#273852'/>");
+    QTest::newRow("low-contrast") << QByteArray(svg).replace("#ffaf69", "#273852");
+}
+
+void ExplorerIconsTest::personalFolderThemeRejectsUnsafeOrUnreadableArtwork() {
+    QFETCH(QByteArray, asset);
+    QTemporaryDir profile;
+    QVERIFY(profile.isValid());
+    const QString pack = profile.filePath(QStringLiteral("win11-explorer-qt/folder11-personal"));
+    QVERIFY(QDir().mkpath(pack));
+    QVERIFY(putFile(pack + QStringLiteral("/folder.svg"), asset));
+    // Optional variants, art using non-allowlisted names and a user-supplied index cannot turn the theme on.
+    QVERIFY(putFile(pack + QStringLiteral("/folder-16.svg"), kSyntheticFolder));
+    QVERIFY(putFile(pack + QStringLiteral("/folder11.svg"), kSyntheticFolder));
+    QVERIFY(putFile(pack + QStringLiteral("/index.theme"), "[Icon Theme]\nName=Not trusted\n"));
+    const auto error = checkPersonalTheme(profile.path(), false);
+    QVERIFY2(error.isEmpty(), error.constData());
+}
+
+void ExplorerIconsTest::personalFolderThemeDoesNotFollowLinks() {
+    QTemporaryDir outside, profile;
+    QVERIFY(outside.isValid() && profile.isValid());
+    const QString pack = profile.filePath(QStringLiteral("win11-explorer-qt/folder11-personal"));
+    const auto assertFluent = [&] {
+        const auto error = checkPersonalTheme(profile.path(), false);
+        QVERIFY2(error.isEmpty(), error.constData());
+    };
+    assertFluent(); // No pack: no changes to the shipped theme.
+    QVERIFY(QDir().mkpath(pack));
+    const QString privateFile = outside.filePath(QStringLiteral("folder.svg"));
+    QVERIFY(putFile(privateFile, kSyntheticFolder));
+    const QString asset = pack + QStringLiteral("/folder.svg");
+    QVERIFY(QFile::link(privateFile, asset));
+    assertFluent();
+    QVERIFY(QFile::remove(asset));
+    QCOMPARE(::mkfifo(QFile::encodeName(asset).constData(), 0600), 0);
+    assertFluent();
+    QVERIFY(QFile::remove(asset));
+    QVERIFY(QDir().rmdir(pack));
+    QVERIFY(QFile::link(outside.path(), pack));
+    assertFluent();
+    QVERIFY(QFile::remove(pack));
+    const QString app = profile.filePath(QStringLiteral("win11-explorer-qt"));
+    QVERIFY(QDir().rmdir(app));
+    QVERIFY(QDir().mkpath(outside.filePath(QStringLiteral("folder11-personal"))));
+    QVERIFY(putFile(outside.filePath(QStringLiteral("folder11-personal/folder.svg")), kSyntheticFolder));
+    QVERIFY(QFile::link(outside.path(), app));
+    assertFluent();
+}
+
+int main(int argc, char** argv) {
+    const bool probe = argc == 3 && QByteArray(argv[1]) == "--folder11-probe";
+    QTemporaryDir config;
+    if(!probe) {
+        if(!config.isValid()) return 2;
+        qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+    }
+    QApplication app(argc, argv);
+    if(probe) {
+        ExplorerIcons::installTheme();
+        const QString error = personalThemeProbe(QByteArray(argv[2]) == "yes");
+        if(error.isEmpty()) return 0;
+        qCritical().noquote() << error;
+        return 1;
+    }
+    ExplorerIconsTest test;
+    return QTest::qExec(&test, argc, argv);
+}
 #include "tst_explorericons.moc"

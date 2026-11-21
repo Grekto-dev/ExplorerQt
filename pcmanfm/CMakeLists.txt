@@ -1,9 +1,12 @@
+find_package(Qt6Svg ${QT_MINIMUM_VERSION} REQUIRED)
+
 set(pcmanfm_CORE_SRCS
     application.cpp
     mainwindow.cpp
     explorerchrome.cpp
     explorerchrome.h
     explorericons.cpp
+    explorericons_personal.cpp
     exploreranimation.cpp
     explorerstyle_nav.cpp
     explorertransfercontroller.cpp
@@ -114,6 +117,7 @@ target_link_libraries(pcmanfm-core PUBLIC
     Qt6::Widgets
     Qt6::DBus
     fm-qt6
+    PRIVATE Qt6::Svg
 )
 
 add_executable(win11-explorer-qt pcmanfm.cpp)
