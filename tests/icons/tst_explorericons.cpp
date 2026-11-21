@@ -37,6 +37,7 @@ private slots:
     void darkRecolorMapsTheFluentInkToTheDarkInk();
     void svgResourcesAreLocalAndPassive();
     void strayPerUserIconDirectoryIsIgnored();
+    void defaultBuildIsPureFluentAndKnowsNothingOfTheCleanTheme();
 };
 
 void ExplorerIconsTest::aliasesShareResource() {
@@ -462,6 +463,23 @@ void ExplorerIconsTest::strayPerUserIconDirectoryIsIgnored() {
     // The process created no temporary icon theme for it either.
     const QStringList leftovers = QDir(QDir::tempPath()).entryList({QStringLiteral("grekto-*")}, QDir::Dirs);
     for(const QString& d : leftovers) QVERIFY2(!d.contains(strayDirectoryName()), qPrintable(d));
+}
+
+void ExplorerIconsTest::defaultBuildIsPureFluentAndKnowsNothingOfTheCleanTheme() {
+    // EXPLORER_ICON_THEME=fluent (the default): this target is compiled without EXPLORER_ICON_THEME_CLEAN.
+    const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
+    QCOMPARE(ExplorerIcons::themeName(false), QStringLiteral("win11-fluent"));
+    QCOMPARE(ExplorerIcons::themeName(true), QStringLiteral("win11-fluent-dark"));
+    QVERIFY(!QFile::exists(QStringLiteral(":/icons/win11-clean/index.theme")));
+    QVERIFY(!QFile::exists(QStringLiteral(":/icons/clean-names.json")));
+    QVERIFY(ExplorerIcons::resourcePath(QStringLiteral("synthetic-clean-test")).isEmpty());
+    for(bool dark : {false, true}) {
+        setScheme(dark);
+        ExplorerIcons::installTheme();
+        QCOMPARE(QIcon::themeName(), ExplorerIcons::themeName(dark));
+        QCOMPARE(QIcon::fallbackThemeName(), ExplorerIcons::themeName(dark));
+        QVERIFY(ExplorerIcons::resourcePath(QStringLiteral("folder"), dark).startsWith(QStringLiteral(":/icons/win11-fluent")));
+    }
 }
 
 int main(int argc, char** argv) {

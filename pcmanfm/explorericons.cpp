@@ -14,7 +14,14 @@
 #include "exploreranimation.h"
 
 static void initializeExplorerIconResources() {
-    static const bool initialized = [] { Q_INIT_RESOURCE(explorer_icons); Q_INIT_RESOURCE(fluent_icons); return true; }();
+    static const bool initialized = [] {
+        Q_INIT_RESOURCE(explorer_icons);
+        Q_INIT_RESOURCE(fluent_icons);
+#ifdef EXPLORER_ICON_THEME_CLEAN
+        Q_INIT_RESOURCE(clean_icons);   // -DEXPLORER_ICON_THEME=clean: hand-drawn clean-room theme in front of Fluent
+#endif
+        return true;
+    }();
     Q_UNUSED(initialized)
 }
 
@@ -37,6 +44,32 @@ const QHash<QString, QString>& registry() {
     }();
     return entries;
 }
+
+#ifdef EXPLORER_ICON_THEME_CLEAN
+// The clean-room theme (icons/clean, tools/icons/build_clean_theme.py) only holds the names that were redrawn; everything
+// else resolves to Fluent (Inherits=win11-fluent[-dark] for the theme lookup, registry() for resourcePath()/icon()).
+bool cleanThemeAvailable() {
+    static const bool available = [] {
+        initializeExplorerIconResources();
+        return QFile::exists(QStringLiteral(":/icons/win11-clean/index.theme")) && QFile::exists(QStringLiteral(":/icons/win11-clean-dark/index.theme"));
+    }();
+    return available;
+}
+
+// name -> "<context>/<canonical name>" of the redrawn names (generated next to the clean themes as clean-names.json).
+const QHash<QString, QString>& cleanRegistry() {
+    static const QHash<QString, QString> entries = [] {
+        QHash<QString, QString> map;
+        if(!cleanThemeAvailable()) return map;
+        QFile file(QStringLiteral(":/icons/clean-names.json"));
+        if(!file.open(QIODevice::ReadOnly)) return map;
+        const QJsonObject object = QJsonDocument::fromJson(file.readAll()).object();
+        for(auto it = object.constBegin(); it != object.constEnd(); ++it) map.insert(it.key(), it.value().toString());
+        return map;
+    }();
+    return entries;
+}
+#endif
 
 // Picks the light or dark artwork for the effective colour scheme (dark SVGs are generated with the dark palette;
 // artwork without a dark variant goes through recolorForDark). Disabled is the Normal glyph at 36 % opacity, so
@@ -91,13 +124,28 @@ private:
 }
 
 QString ExplorerIcons::themeName(bool dark) {
+#ifdef EXPLORER_ICON_THEME_CLEAN
+    if(cleanThemeAvailable()) return dark ? QStringLiteral("win11-clean-dark") : QStringLiteral("win11-clean");
+#endif
     return dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
 }
 
 QString ExplorerIcons::resourcePath(const QString& name, bool dark) {
+#ifdef EXPLORER_ICON_THEME_CLEAN
+    if(cleanThemeAvailable()) {
+        const auto redrawn = cleanRegistry().constFind(name);
+        if(redrawn != cleanRegistry().cend()) {
+            const QString path = QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg");
+            if(QFile::exists(path)) return path;
+        }
+    }
+    const QString fluentTheme = dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
+#else
+    const QString fluentTheme = themeName(dark);
+#endif
     const auto it = registry().constFind(name);
     if(it == registry().cend()) return {};
-    return QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + it.value() + QStringLiteral(".svg");
+    return QStringLiteral(":/icons/") + fluentTheme + QStringLiteral("/scalable/") + it.value() + QStringLiteral(".svg");
 }
 
 QString ExplorerIcons::resourcePath(const QString& name) {

@@ -7,6 +7,9 @@
 namespace PCManFM {
 // Icons are the Fluent UI System Icons (MIT, see icons/fluent/NOTICE) recoloured per scheme by
 // scripts/build_fluent_theme.py and embedded in the `fluent_icons` Qt resource.
+// Built with -DEXPLORER_ICON_THEME=clean (EXPLORER_ICON_THEME_CLEAN, off by default) the hand-drawn clean-room theme
+// win11-clean[-dark] (icons/clean, `clean_icons` resource) is used first: redrawn names resolve to it, every other name
+// falls back to Fluent automatically. With the default (fluent) nothing changes.
 class ExplorerIcons final {
 public:
     // Stable semantic IDs (icons/fluent/mapping.json: usage names plus freedesktop aliases).

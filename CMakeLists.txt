@@ -48,6 +48,11 @@ file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/private-libfm-runtime-$<CONFIG>.txt"
 install(FILES "${CMAKE_BINARY_DIR}/private-libfm-runtime-$<CONFIG>.txt"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt"
     RENAME private-libfm-runtime.txt)
+set(EXPLORER_ICON_THEME "fluent" CACHE STRING "Icon theme embedded and installed by the app: fluent (default, Fluent UI System Icons, MIT) or clean (hand-drawn clean-room set in icons/clean; names not redrawn fall back to Fluent). Experimental: see docs/fidelity/icons-clean.md before using or releasing it.")
+set_property(CACHE EXPLORER_ICON_THEME PROPERTY STRINGS fluent clean)
+if(NOT EXPLORER_ICON_THEME STREQUAL "fluent" AND NOT EXPLORER_ICON_THEME STREQUAL "clean")
+    message(FATAL_ERROR "EXPLORER_ICON_THEME must be fluent or clean, got '${EXPLORER_ICON_THEME}'")
+endif()
 option(BUILD_TESTING "Build tests" ON)
 include(CTest)
 include(LXQtPreventInSourceBuilds)

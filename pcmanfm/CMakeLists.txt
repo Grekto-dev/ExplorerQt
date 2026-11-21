@@ -80,6 +80,21 @@ qt6_add_resources(pcmanfm-core fluent_icons
     PREFIX "/icons"
     BASE "${CMAKE_BINARY_DIR}/fluent-theme"
     FILES ${EXPLORER_FLUENT_FILES})
+# -DEXPLORER_ICON_THEME=clean (default fluent): the hand-drawn clean-room themes generated from icons/clean by
+# tools/icons/build_clean_theme.py, embedded as `clean_icons` (:/icons/win11-clean[-dark]/..., :/icons/clean-names.json).
+# They inherit win11-fluent[-dark], so names that are not redrawn yet fall back to Fluent. Nothing changes when fluent.
+if(EXPLORER_ICON_THEME STREQUAL "clean")
+    include("${PROJECT_SOURCE_DIR}/icons/clean/CleanTheme.cmake")
+    explorer_generate_clean_theme("${CMAKE_BINARY_DIR}/clean-theme" EXPLORER_CLEAN_FILES)
+    qt6_add_resources(pcmanfm-core clean_icons
+        PREFIX "/icons"
+        BASE "${CMAKE_BINARY_DIR}/clean-theme"
+        FILES ${EXPLORER_CLEAN_FILES})
+    target_compile_definitions(pcmanfm-core PRIVATE EXPLORER_ICON_THEME_CLEAN=1)
+    message(STATUS "Icon theme: clean (experimental, Fluent fallback)")
+else()
+    message(STATUS "Icon theme: fluent")
+endif()
 # Selawik (SIL OFL 1.1, microsoft/Selawik 1.01): the three unmodified TTFs, embedded as `selawik_fonts`
 # (:/fonts/selawik/*.ttf). Verified against fonts/selawik/manifest.json by scripts/fetch_selawik.py --check.
 qt6_add_resources(pcmanfm-core selawik_fonts

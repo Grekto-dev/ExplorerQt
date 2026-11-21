@@ -21,8 +21,22 @@ target_link_libraries(tst_explorericons PRIVATE Qt6::Widgets Qt6::Test)
 add_test(NAME explorer-icons COMMAND tst_explorericons)
 set_tests_properties(explorer-icons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
+# Clean-room theme: the same explorericons.cpp compiled with EXPLORER_ICON_THEME_CLEAN (what -DEXPLORER_ICON_THEME=clean does to
+# pcmanfm-core) against a SYNTHETIC theme generated from tests/icons/fixtures/clean (no real icon, no reference image).
+include("${REPO_ROOT}/icons/clean/CleanTheme.cmake")
+explorer_generate_clean_theme("${CMAKE_CURRENT_BINARY_DIR}/clean-theme-fixture" CLEAN_FIXTURE_FILES "${CMAKE_CURRENT_LIST_DIR}/fixtures/clean")
+add_executable(tst_cleanicons tst_cleanicons.cpp ${REPO_ROOT}/pcmanfm/explorericons.cpp ${REPO_ROOT}/pcmanfm/exploreranimation.cpp)
+qt6_add_resources(tst_cleanicons fluent_icons PREFIX "/icons" BASE "${CMAKE_CURRENT_BINARY_DIR}/fluent-theme" FILES ${FLUENT_THEME_FILES})
+qt6_add_resources(tst_cleanicons clean_icons PREFIX "/icons" BASE "${CMAKE_CURRENT_BINARY_DIR}/clean-theme-fixture" FILES ${CLEAN_FIXTURE_FILES})
+qt6_add_resources(tst_cleanicons explorer_icons PREFIX "/icons/win11-explorer-qt" BASE "${REPO_ROOT}/icons/explorer" FILES ${ICON_FILES})
+target_compile_definitions(tst_cleanicons PRIVATE EXPLORER_ICON_THEME_CLEAN=1)
+target_include_directories(tst_cleanicons PRIVATE "${REPO_ROOT}/pcmanfm")
+target_link_libraries(tst_cleanicons PRIVATE Qt6::Widgets Qt6::Test)
+add_test(NAME clean-icons COMMAND tst_cleanicons)
+set_tests_properties(clean-icons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
 # Real Application::init() + MainWindow: only when the production core is part of this build.
-if(TARGET pcmanfm-core)
+if(TARGET pcmanfm-core AND NOT EXPLORER_ICON_THEME STREQUAL "clean")   # asserts the default (Fluent) theme; clean is covered by clean-icons
     add_executable(tst_fluentapp tst_fluentapp.cpp)
     target_link_libraries(tst_fluentapp PRIVATE pcmanfm-core Qt6::Test)
     target_compile_definitions(tst_fluentapp PRIVATE FLUENT_PALETTE_JSON="${REPO_ROOT}/icons/fluent/palette.json")
@@ -30,8 +44,17 @@ if(TARGET pcmanfm-core)
     set_tests_properties(fluent-app PROPERTIES TIMEOUT 90
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()
+if(TARGET pcmanfm-core AND EXPLORER_ICON_THEME STREQUAL "clean")
+    add_executable(tst_cleanapp tst_cleanapp.cpp)
+    target_link_libraries(tst_cleanapp PRIVATE pcmanfm-core Qt6::Test)
+    add_test(NAME clean-app COMMAND tst_cleanapp)
+    set_tests_properties(clean-app PROPERTIES TIMEOUT 60
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endif()
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
     add_test(NAME fluent-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_fluent_icons.py" -v)
     set_tests_properties(fluent-icons-contract PROPERTIES TIMEOUT 120)
+    add_test(NAME clean-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_icons.py" -v)
+    set_tests_properties(clean-icons-contract PROPERTIES TIMEOUT 120)
 endif()
