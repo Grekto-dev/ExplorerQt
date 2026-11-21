@@ -29,6 +29,7 @@
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QUrl>
 #include <QTimer>
 #include <functional>
 
@@ -244,6 +245,38 @@ private Q_SLOTS:
         });
         const auto& after = Fm::Bookmarks::globalInstance()->items();
         QVERIFY(!std::any_of(after.begin(), after.end(), [&](const auto& i) { return i->path() == want; }));
+    }
+
+    // Regression (root cause proved by logging Bookmarks::changed): libfm-qt saves bookmarks from a 0 ms timer and reloads the file
+    // from a GFileMonitor callback. A pin followed quickly by an unpin let the monitor event of the pin's write arrive after the in-memory
+    // removal and reload the stale file, resurrecting the bookmark (~50 % of runs). The menu must leave memory and file consistent at once.
+    // Strict version: the removal must survive the pending file events AND be what the bookmarks file holds.
+    void pinThenUnpinSurvivesPendingBookmarkFileEvents() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const auto want = path(root_->filePath(QStringLiteral("Documentos")));
+        const auto count = [&] {
+            int n = 0;
+            for(const auto& i : Fm::Bookmarks::globalInstance()->items()) if(i->path() == want) ++n;
+            return n;
+        };
+        const auto fileCount = [&] {
+            QFile f(QString::fromUtf8(Fm::Bookmarks::globalInstance()->bookmarksFile().localPath().get()));
+            if(!f.open(QIODevice::ReadOnly)) return 0;
+            return int(f.readAll().count(QUrl::fromLocalFile(root_->filePath(QStringLiteral("Documentos"))).toEncoded().constData()));
+        };
+        for(int round = 0; round < 6; ++round) {
+            rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) { find(m, QStringLiteral("Fixar no Acesso rápido"))->trigger(); });
+            QVERIFY(!QTest::currentTestFailed());
+            QCOMPARE(count(), 1);                       // exactly one entry per pin (never two)
+            if(round % 2) QTest::qWait(60);             // sometimes let the pin's save + file event land first, sometimes not
+            rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) { find(m, QStringLiteral("Desafixar do Acesso rápido"))->trigger(); });
+            QVERIFY(!QTest::currentTestFailed());
+            QTest::qWait(250);                          // every queued save and monitor event runs
+            QVERIFY2(count() == 0, qPrintable(QStringLiteral("round %1: bookmark came back").arg(round)));
+            QCOMPARE(fileCount(), 0);                   // and the file agrees
+        }
     }
 
     void classicFileMenuOmitsFolderOnlyItemsAndWindowsOnlyItems() {

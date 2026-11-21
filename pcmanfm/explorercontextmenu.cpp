@@ -561,11 +561,15 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
             auto bookmarks = Fm::Bookmarks::globalInstance();
             for(const auto& f : dirs) {
                 const auto& path = f->path();
-                std::shared_ptr<const Fm::BookmarkItem> existing;
-                for(const auto& item : bookmarks->items()) if(item->path() == path) existing = item;
-                if(existing) bookmarks->remove(existing);
+                std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;   // every duplicate goes, not just the last one
+                for(const auto& item : bookmarks->items()) if(item->path() == path) existing.push_back(item);
+                if(!existing.empty()) for(const auto& item : existing) bookmarks->remove(item);
                 else bookmarks->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
             }
+            // libfm-qt writes the file from a 0 ms timer and reloads it from a GFileMonitor callback: a file event of an earlier write
+            // that arrives between this edit and its deferred save reloads the stale file and silently undoes the edit (proved by logging
+            // Bookmarks::changed). Save synchronously so memory and file agree before any pending event is processed.
+            QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection);
         });
         pin->setObjectName(QStringLiteral("explorerClassicPin"));
     }
