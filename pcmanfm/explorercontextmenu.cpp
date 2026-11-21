@@ -27,6 +27,12 @@
 #include <QSet>
 #include <QStandardPaths>
 #include <QStorageInfo>
+#include <QGuiApplication>
+#include <QWindow>
+#include <cmath>
+#include <cstdlib>
+#include <QScreen>
+#include <xcb/xcb.h>
 #include <gio/gio.h>
 
 namespace PCManFM {
@@ -239,14 +245,23 @@ public:
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override {
         if(event->type() == QEvent::Show) {
-            // Submenu offset (measured): the child box starts kSubmenuOverlap px inside the parent's right edge. The style-sheet
-            // style ignores PM_SubMenuOverlap, so the popup is nudged here (before the first paint of a fresh map).
+            // Submenu placement (measured): the child box starts kSubmenuOverlap px inside the parent's right edge, and its top is
+            // 3 px above the parent row (5 px for option submenus such as Exibir, whose first row lines up with the parent row).
+            // The style-sheet style ignores PM_SubMenuOverlap and Qt aligns first rows, so the popup is nudged here.
             if(auto* sub = qobject_cast<QMenu*>(watched); sub && sub->isWindow() && sub->menuAction()) {
                 for(QObject* owner : sub->menuAction()->associatedObjects()) {
                     auto* parentMenu = qobject_cast<QMenu*>(owner);
                     if(!parentMenu || !parentMenu->isVisible() || parentMenu == sub) continue;
-                    const int x = parentMenu->geometry().left() + parentMenu->width() - 1 - kSubmenuOverlap;
-                    if(sub->x() > parentMenu->geometry().left() && sub->x() != x) sub->move(x, sub->y());   // not when flipped to the left side
+                    const QRect row = parentMenu->actionGeometry(sub->menuAction());
+                    const int rowTop = parentMenu->geometry().top() + row.top();
+                    bool options = false;
+                    for(QAction* a : sub->actions()) options = options || a->isCheckable();
+                    const int wantedY = rowTop - (options ? kSubmenuTopOptions : kSubmenuTopOffset);
+                    const int qtY = rowTop - (1 + kVerticalPadding);   // where Qt puts it: first row beside the parent row
+                    const bool flippedLeft = sub->x() <= parentMenu->geometry().left();
+                    const int x = flippedLeft ? sub->x() : parentMenu->geometry().left() + parentMenu->width() - 1 - kSubmenuOverlap;
+                    const int y = qAbs(sub->y() - qtY) <= 1 ? wantedY : sub->y();   // untouched when Qt moved it to fit the screen
+                    if(x != sub->x() || y != sub->y()) sub->move(x, y);
                     break;
                 }
             }
@@ -261,20 +276,138 @@ protected:
     }
 };
 
+// True when translucent top-levels really composite: always off X11; on X11 only with a compositing manager (selection _NET_WM_CM_Sn).
+// Without one, ARGB windows paint black where they should be transparent, so the corners/shadow are skipped (opaque square popup).
+bool compositingAvailable() {
+    static int cached = -1;
+    if(qEnvironmentVariableIsSet("EXPLORER_CTXMENU_FORCE_COMPOSITING")) return qEnvironmentVariableIntValue("EXPLORER_CTXMENU_FORCE_COMPOSITING") != 0;
+    if(cached >= 0) return cached != 0;
+    cached = 1;
+    if(QGuiApplication::platformName() == QLatin1String("xcb")) {
+        cached = 0;
+        if(auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>()) {
+            if(xcb_connection_t* conn = x11->connection()) {
+                const QByteArray name = "_NET_WM_CM_S" + QByteArray::number(0);
+                auto atom = xcb_intern_atom_reply(conn, xcb_intern_atom(conn, 0, name.size(), name.constData()), nullptr);
+                if(atom) {
+                    auto owner = xcb_get_selection_owner_reply(conn, xcb_get_selection_owner(conn, atom->atom), nullptr);
+                    cached = owner && owner->owner != XCB_NONE ? 1 : 0;
+                    free(owner);
+                    free(atom);
+                }
+            }
+        }
+    }
+    return cached != 0;
+}
+
+// Piecewise-linear profiles of the shadow (alpha of black), measured against window-dark.png vs dark-folder-stable.png:
+// below the box 10.1% -> 0 over 18 px; at the sides 3.2% -> 0 over ~9 px; none above.
+double profileAt(const double (*table)[2], int n, double d) {
+    if(d <= table[0][0]) return table[0][1];
+    for(int i = 1; i < n; ++i)
+        if(d <= table[i][0]) return table[i - 1][1] + (table[i][1] - table[i - 1][1]) * (d - table[i - 1][0]) / (table[i][0] - table[i - 1][0]);
+    return 0.0;
+}
+const double kBottomProfile[][2] = {{0, .101}, {2, .097}, {4, .086}, {6, .070}, {8, .054}, {10, .035}, {12, .024}, {14, .012}, {16, .004}, {18, 0}};
+const double kSideProfile[][2] = {{0, .032}, {2, .025}, {4, .011}, {6, .009}, {8, .003}, {10, 0}};
+
+// The shadow is a separate translucent window sitting behind the popup (mapped in aboutToShow, i.e. before the popup, so the X server
+// stacks it below), sized to the popup plus the margins. The popup itself keeps its geometry, so Qt's anchoring does not move.
+class MenuShadow final : public QWidget {
+public:
+    explicit MenuShadow(QMenu* owner) : QWidget(nullptr, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowTransparentForInput | Qt::NoDropShadowWindowHint), owner_(owner) {
+        setObjectName(QStringLiteral("explorerMenuShadow"));
+        setAttribute(Qt::WA_TranslucentBackground, true);
+        setAttribute(Qt::WA_ShowWithoutActivating, true);
+        setAttribute(Qt::WA_TransparentForMouseEvents, true);
+        setAttribute(Qt::WA_NoSystemBackground, true);
+        setProperty("owner", QVariant::fromValue<QObject*>(owner));
+    }
+    QMenu* owner() const { return owner_; }
+    void follow() {   // visible popup rectangle -> our geometry (menu box inside, margins around)
+        if(!owner_) return;
+        const QRect box = owner_->geometry();
+        const QRect want(box.left() - kShadowSide, box.top() - kShadowTop, box.width() + 2 * kShadowSide, box.height() + kShadowTop + kShadowBottom);
+        if(geometry() != want) setGeometry(want);
+    }
+    static QImage render(const QSize& size, const QRect& box) {
+        QImage img(size, QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::transparent);
+        for(int y = 0; y < size.height(); ++y) {
+            auto* line = reinterpret_cast<QRgb*>(img.scanLine(y));
+            for(int x = 0; x < size.width(); ++x) {
+                const int ox = qMax(qMax(box.left() - x, x - box.right()), 0);
+                const int oy = y < box.top() ? box.top() - y : (y > box.bottom() ? y - box.bottom() : 0);
+                double a;
+                if(!ox && !oy) a = kSideProfile[0][1] * 2;   // under the popup: only visible through its rounded corners
+                else if(y > box.bottom()) a = profileAt(kBottomProfile, 10, std::hypot(ox, oy));
+                else a = profileAt(kSideProfile, 6, std::hypot(ox, oy));
+                if(y > box.bottom() && ox > 0) a = qMin(a, profileAt(kSideProfile, 6, ox) + profileAt(kBottomProfile, 10, oy) * 0.5);
+                line[x] = qPremultiply(qRgba(0, 0, 0, qBound(0, int(a * 255.0 + 0.5), 255)));
+            }
+        }
+        return img;
+    }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        const QRect box(kShadowSide, kShadowTop, width() - 2 * kShadowSide, height() - kShadowTop - kShadowBottom);
+        if(cache_.size() != size()) cache_ = render(size(), box);
+        QPainter p(this);
+        p.setCompositionMode(QPainter::CompositionMode_Source);
+        p.drawImage(0, 0, cache_);
+    }
+private:
+    QPointer<QMenu> owner_;
+    QImage cache_;
+};
+
+class ShadowController final : public QObject {
+public:
+    explicit ShadowController(QMenu* menu) : QObject(menu), menu_(menu) {
+        menu->installEventFilter(this);
+        // aboutToShow runs inside popup(), before the popup window is mapped: mapping the shadow first stacks it underneath.
+        connect(menu, &QMenu::aboutToShow, this, [this] {
+            if(!shadow_) shadow_ = new MenuShadow(menu_);
+            shadow_->setGeometry(QRect(menu_->pos(), QSize(1, 1)));
+            shadow_->show();
+        });
+        connect(menu, &QObject::destroyed, this, [this] { delete shadow_; });
+    }
+    ~ShadowController() override { delete shadow_; }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(watched == menu_ && shadow_) {
+            switch(event->type()) {
+            case QEvent::Show: case QEvent::Move: case QEvent::Resize: shadow_->follow(); if(!shadow_->isVisible() && menu_->isVisible()) shadow_->show(); break;
+            case QEvent::Hide: case QEvent::Close: shadow_->hide(); break;
+            default: break;
+            }
+        }
+        return false;
+    }
+private:
+    QPointer<QMenu> menu_;
+    QPointer<MenuShadow> shadow_;
+};
+
 void applyStyle(QMenu* menu) {
     const bool dark = ExplorerAnimation::darkMode();
     menu->setObjectName(QStringLiteral("explorerClassicMenu"));
     menu->setStyleSheet(classicStyleSheet(dark));
     menu->setMinimumWidth(kMinimumWidth);
     menu->setToolTipsVisible(true);
-    // Rounded outer corners need a translucent popup (reference radius 4). The drop shadow (measured: ~5 px sides, ~18 px below)
-    // is NOT drawn: it would need a transparent margin that shifts Qt's popup placement (documented as a known gap).
-    for(QMenu* m : menu->findChildren<QMenu*>()) {
+    // Rounded outer corners and the drop shadow need real compositing (see compositingAvailable()); without it the popup is opaque and square.
+    const bool composited = compositingAvailable();
+    QList<QMenu*> targets = menu->findChildren<QMenu*>();
+    targets.prepend(menu);
+    for(QMenu* m : targets) {
         m->setWindowFlag(Qt::NoDropShadowWindowHint, true);
-        m->setAttribute(Qt::WA_TranslucentBackground, true);
+        if(composited) {
+            m->setAttribute(Qt::WA_TranslucentBackground, true);
+            if(!m->property("explorerShadow").toBool()) { m->setProperty("explorerShadow", true); new ShadowController(m); }
+        }
     }
-    menu->setWindowFlag(Qt::NoDropShadowWindowHint, true);
-    menu->setAttribute(Qt::WA_TranslucentBackground, true);
     auto* style = new MnemonicStyle;
     style->setParent(menu);
     auto* reveal = new MnemonicReveal(menu);

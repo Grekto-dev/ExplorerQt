@@ -24,6 +24,11 @@ inline constexpr int kCornerRadius = 4;     // outer corner (reference rows 299-
 inline constexpr int kSeparatorInset = 4;   // divider starts 4 px inside the 1 px border on both sides (offsets 5..300 of 306)
 inline constexpr int kHoverInset = 4;       // hover pill: x422..717 of the 417..722 box (4 px inside the border), radius 4, full 24 px height
 inline constexpr int kSubmenuOverlap = 5;   // submenu outer box starts 5 px left of the parent's right edge (sendto 717 vs 722, Exibir 934 vs 939)
+inline constexpr int kSubmenuTopOffset = 3;   // submenu box top = parent row top - 3 (Enviar para/Conceder acesso/Incluir na biblioteca/Novo: 535->532, 408->405, 456->453, 605->602)
+inline constexpr int kSubmenuTopOptions = 5;  // option submenus (Exibir): box top = parent row top - 5 (385->380): first row lines up with the parent row
+inline constexpr int kShadowSide = 10;        // shadow window margins around the popup box (measured fall-off: ~9 px at the sides, 18 px below, none above)
+inline constexpr int kShadowTop = 0;
+inline constexpr int kShadowBottom = 19;
 inline constexpr int kBulletOffset = 16;    // Exibir option mark: 7x6 px dot, left edge 16 px inside the submenu box
 inline constexpr int kMinimumWidth = 306;   // outer width incl. 1 px border
 inline constexpr int kTextOffset = 36;      // text left edge inside the border

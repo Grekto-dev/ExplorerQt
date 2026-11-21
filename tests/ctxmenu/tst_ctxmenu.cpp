@@ -656,6 +656,91 @@ private Q_SLOTS:
         QVERIFY(!QTest::currentTestFailed());
     }
 
+    // Submenu top (reference): Enviar para 535->532, Conceder acesso 408->405, Novo 605->602 (parent row top - 3); Exibir 385->380 (- 5).
+    void submenuTopMatchesTheReferenceOffsets() {
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        const auto open = [](QMenu* m, const QString& label, int expectedOffset) {
+            QAction* a = find(m, label);
+            QVERIFY2(a && a->menu(), qPrintable(label));
+            m->setActiveAction(a);
+            QTest::keyClick(m, Qt::Key_Right);
+            QTRY_VERIFY(a->menu()->isVisible());
+            const int rowTop = m->geometry().top() + m->actionGeometry(a).top();
+            QCOMPARE(rowTop - a->menu()->geometry().top(), expectedOffset);
+        };
+        rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) { open(m, QStringLiteral("Enviar para"), CM::kSubmenuTopOffset); });
+        QVERIFY(!QTest::currentTestFailed());
+        rightClick(w, QString(), [&](QMenu* m) {
+            open(m, QStringLiteral("Exibir"), CM::kSubmenuTopOptions);
+            QCOMPARE(CM::kSubmenuTopOffset, 3);
+            QCOMPARE(CM::kSubmenuTopOptions, 5);
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    static QWidget* shadowOf(QMenu* m) {
+        for(QWidget* t : QApplication::topLevelWidgets())
+            if(t->objectName() == QLatin1String("explorerMenuShadow") && t->property("owner").value<QObject*>() == m) return t;
+        return nullptr;
+    }
+
+    // Drop shadow (reference: window-dark.png vs dark-folder-stable.png: 10.1% darker right below the box, 3.5% at the sides, gone after
+    // 18 px / 10 px, none above). A translucent sibling window behind the popup; the popup keeps its own geometry (anchor unchanged).
+    // Offscreen can prove geometry + alpha of the shadow window; the real stacking/compositing is X11-only (see the doc).
+    void shadowWindowMatchesTheMeasuredFalloffAndKeepsThePopupAnchor() {
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        QRect firstGeometry;
+        for(int round = 0; round < 2; ++round) {
+            rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) {
+                QWidget* sh = shadowOf(m);
+                QVERIFY2(sh, "no shadow window while the popup is open");
+                QVERIFY(sh->isVisible());
+                QVERIFY(sh->testAttribute(Qt::WA_TranslucentBackground));
+                QVERIFY(sh->windowFlags() & Qt::WindowTransparentForInput);
+                const QRect box = m->geometry();
+                QCOMPARE(m->width(), CM::kMinimumWidth);                     // the popup was not enlarged by the shadow
+                QCOMPARE(sh->geometry(), QRect(box.left() - CM::kShadowSide, box.top() - CM::kShadowTop,
+                                               box.width() + 2 * CM::kShadowSide, box.height() + CM::kShadowTop + CM::kShadowBottom));
+                if(round == 0) firstGeometry = box; else QCOMPARE(box, firstGeometry);   // same anchor every time
+                const QImage img = sh->grab().toImage().convertToFormat(QImage::Format_ARGB32);
+                const auto alphaAt = [&](int dx, int dy) { return qAlpha(img.pixel(CM::kShadowSide + dx, CM::kShadowTop + dy)); };
+                const int mid = box.width() / 2, bottom = box.height() - 1;
+                // below the box (reference d = 0, 6, 10, 12, 18 => .101, .070, .035, .024, 0), tolerance 3/255
+                for(const auto& [d, want] : {std::pair<int, double>{1, .100}, {7, .062}, {11, .030}, {13, .016}, {19, 0.0}})
+                    QVERIFY2(qAbs(alphaAt(mid, bottom + d) - int(want * 255)) <= 3, qPrintable(QStringLiteral("below d=%1 alpha=%2").arg(d).arg(alphaAt(mid, bottom + d))));
+                // sides: 3.2% next to the box, ~1% at 5 px, none from 10 px
+                QVERIFY2(qAbs(alphaAt(-1, 200) - int(.032 * 255)) <= 3, qPrintable(QString::number(alphaAt(-1, 200))));
+                QVERIFY(qAbs(alphaAt(box.width() + 0, 200) - int(.032 * 255)) <= 3);
+                QVERIFY(alphaAt(-6, 200) <= 4);
+                QVERIFY(alphaAt(-10, 200) == 0);
+                QCOMPARE(alphaAt(mid, -1), 0);                                // nothing above (shadow starts at the popup top)
+                if(QFileInfo::exists(referencePng("window-dark.png")) && QFileInfo::exists(referencePng("dark-folder-stable.png"))) {
+                    // the same profile measured on the real captures (average over x430..700): ratio of the darkening below the box
+                    const QImage base = QImage(referencePng("window-dark.png")).convertToFormat(QImage::Format_RGB32);
+                    const QImage with = QImage(referencePng("dark-folder-stable.png")).convertToFormat(QImage::Format_RGB32);
+                    for(const int d : {0, 6, 10, 14}) {
+                        double sum = 0; int n = 0;
+                        for(int x = 430; x < 700; x += 6) {
+                            const QRgb b = base.pixel(x, 729 + d), a = with.pixel(x, 729 + d);
+                            if(qBlue(b) >= 60) { sum += double(qBlue(b) - qBlue(a)) / qBlue(b); ++n; }
+                        }
+                        QVERIFY(n > 10);
+                        QVERIFY2(qAbs(sum / n - alphaAt(mid, bottom + 1 + d) / 255.0) <= 0.03,
+                                 qPrintable(QStringLiteral("d=%1 reference %2 ours %3").arg(d).arg(sum / n).arg(alphaAt(mid, bottom + 1 + d) / 255.0)));
+                    }
+                }
+            });
+            QVERIFY(!QTest::currentTestFailed());
+        }
+        for(QWidget* t : QApplication::topLevelWidgets()) QVERIFY2(t->objectName() != QLatin1String("explorerMenuShadow") || !t->isVisible(), "shadow stays after the menu closed");
+    }
+
     void modernStaysWhenOffAndStylingIsScoped() {
         const QString appSheet = qApp->styleSheet();
         settings().setClassicContextMenu(true);
