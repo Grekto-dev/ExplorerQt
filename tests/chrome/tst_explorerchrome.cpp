@@ -23,6 +23,9 @@
 #include <QScreen>
 #include <QScopeGuard>
 #include <QMenu>
+#include <QAccessible>
+#include <QTimer>
+#include <QWindow>
 #include <QWidgetAction>
 #include <QToolTip>
 #include <QHelpEvent>
@@ -338,11 +341,362 @@ private Q_SLOTS:
         QCOMPARE(find(QStringLiteral("explorerSort"))->text(), QStringLiteral("Classificar"));
         QCOMPARE(find(QStringLiteral("explorerView"))->text(), QStringLiteral("Visualizar"));
         QCOMPARE(find(QStringLiteral("explorerDetails"))->text(), QStringLiteral("Detalhes"));
-        QVERIFY(!find(QStringLiteral("explorerDetails"))->isEnabled());    // no details pane in this app: shown disabled, documented
+        const auto* details = find(QStringLiteral("explorerDetails"));
+        QVERIFY(!details->isEnabled());
+        QVERIFY(details->defaultAction() && !details->defaultAction()->isEnabled());
+        QVERIFY(!details->defaultAction()->isCheckable());
+        QCOMPARE(details->toolTip(), QStringLiteral("Painel de detalhes (indisponível nesta versão)"));
         QVERIFY(!find(QStringLiteral("explorerShare"))->isEnabled());
         QCOMPARE(find(QStringLiteral("explorerCopy"))->toolButtonStyle(), Qt::ToolButtonIconOnly);
         // Detalhes sits at the right edge, after the spacer
         QVERIFY(find(QStringLiteral("explorerDetails"))->mapTo(cmd, QPoint()).x() > cmd->width() - 140);
+    }
+    void annotatedCommandPixmapDpr_data() {
+        QTest::addColumn<QString>("name");
+        QTest::addColumn<qreal>("dpr");
+        for(const char* name : {"explorerNew", "explorerSort", "explorerView", "explorerDetails"}) {
+            for(const qreal dpr : {1.0, 1.5, 2.0}) {
+                const QByteArray row = QByteArray(name) + '-' + QByteArray::number(dpr);
+                QTest::newRow(row.constData()) << QString::fromLatin1(name) << dpr;
+            }
+        }
+    }
+    void annotatedCommandPixmapDpr() {
+        QFETCH(QString, name);
+        QFETCH(qreal, dpr);
+        auto w = open(lightPalette());
+        auto* b = w->findChild<QToolButton*>(name);
+        QVERIFY(b);
+        const QIcon icon = b->icon(); // The production icon, including the disabled Details button.
+        const QSize logical(20, 20);
+        const QSize physical = logical * dpr;
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : lightPalette());
+            for(const auto mode : {QIcon::Normal, QIcon::Disabled}) {
+                const QPixmap pixmap = icon.pixmap(logical, dpr, mode);
+                QCOMPARE(pixmap.size(), physical);
+                QCOMPARE(pixmap.devicePixelRatio(), dpr);
+                QCOMPARE(pixmap.deviceIndependentSize(), QSizeF(logical));
+                // A 1x draw into the same physical grid is a native vector raster,
+                // not an interpolation of the 20px rendering.
+                auto actual = pixmap.toImage();
+                actual.setDevicePixelRatio(1);
+                QCOMPARE(actual, icon.pixmap(physical, 1.0, mode).toImage());
+                QVERIFY(actual.pixelColor(0, 0).alpha() == 0);
+                QVERIFY(actual != icon.pixmap(physical, 1.0, mode == QIcon::Disabled ? QIcon::Normal : QIcon::Disabled).toImage());
+            }
+        }
+    }
+    void annotatedCommandWidgetDpr_data() {
+        QTest::addColumn<QString>("name");
+        for(const char* name : {"explorerNew", "explorerSort", "explorerView", "explorerDetails"}) {
+            QTest::newRow(name) << QString::fromLatin1(name);
+        }
+    }
+    void annotatedCommandWidgetDpr() {
+        QFETCH(QString, name);
+        auto w = open(lightPalette());
+        auto* b = w->findChild<QToolButton*>(name);
+        QVERIFY(b);
+        const qreal dpr = qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble();
+        QCOMPARE(w->windowHandle()->devicePixelRatio(), dpr);
+        QCOMPARE(b->devicePixelRatioF(), dpr);
+        QCOMPARE(b->iconSize(), QSize(20, 20));
+        const QIcon icon = b->icon();
+        const bool details = name == QLatin1String("explorerDetails");
+        QCOMPARE(b->isEnabled(), !details);
+        struct State { bool dark; bool enabled; QImage actual; QImage ink; };
+        QList<State> states;
+        // Capture all transitions on the same widget before ever replacing its icon.
+        for(const bool dark : {false, true, false}) {
+            for(const bool enabled : {true, false}) {
+                if(details && enabled) continue;
+                QApplication::setPalette(dark ? darkPalette() : lightPalette());
+                QCOMPARE(ExplorerAnimation::darkMode(), dark);
+                if(!details) b->setEnabled(enabled);
+                QCOMPARE(b->isEnabled(), enabled);
+                QCOMPARE(b->icon().cacheKey(), icon.cacheKey());
+                states.append(State{dark, enabled, b->grab().toImage(), {}});
+                QCOMPARE(states.last().actual.devicePixelRatio(), dpr);
+            }
+        }
+        for(auto& state : states) {
+            QApplication::setPalette(state.dark ? darkPalette() : lightPalette());
+            if(!details) b->setEnabled(state.enabled);
+            const auto mode = state.enabled ? QIcon::Normal : QIcon::Disabled;
+            // Oracle: render into the physical grid at 1x, then tag it for
+            // the screen. This does not use the DPR>1 CommandIcon path.
+            auto px = icon.pixmap(b->iconSize() * dpr, 1.0, mode);
+            px.setDevicePixelRatio(dpr);
+            QIcon reference;
+            reference.addPixmap(px, mode);
+            b->setIcon(reference);
+            qInfo("%s dpr=%.1f dark=%d enabled=%d", qPrintable(name), dpr, state.dark, state.enabled);
+            QCOMPARE(state.actual, b->grab().toImage());
+
+            // A same-sized blank icon isolates the glyph from label and arrow.
+            px.fill(Qt::transparent);
+            QIcon blank;
+            blank.addPixmap(px, mode);
+            b->setIcon(blank);
+            const QImage bg = b->grab().toImage();
+            state.ink = QImage(bg.size(), QImage::Format_ARGB32);
+            state.ink.fill(Qt::transparent);
+            int peakDelta = 0;
+            for(int y = 0; y < bg.height(); ++y) {
+                for(int x = 0; x < bg.width(); ++x) {
+                    const auto c = state.actual.pixelColor(x, y), background = bg.pixelColor(x, y);
+                    if(c == background) continue;
+                    state.ink.setPixelColor(x, y, c);
+                    peakDelta = qMax(peakDelta, qMax(qAbs(c.red() - background.red()), qMax(qAbs(c.green() - background.green()), qAbs(c.blue() - background.blue()))));
+                }
+            }
+            QVERIFY(peakDelta >= 30);
+        }
+        if(details) {
+            QVERIFY(states[0].ink != states[1].ink);
+            QCOMPARE(states[0].ink, states[2].ink);
+        } else {
+            QVERIFY(states[0].ink != states[1].ink); // enabled -> disabled in light
+            QVERIFY(states[2].ink != states[3].ink); // enabled -> disabled in dark
+            QVERIFY(states[0].ink != states[2].ink && states[1].ink != states[3].ink);
+            QCOMPARE(states[0].ink, states[4].ink);
+            QCOMPARE(states[1].ink, states[5].ink);
+        }
+    }
+    void commandBarKeepsEveryButtonAtMinimumWidth() {
+        auto w = open(lightPalette());
+        auto* bar = w->findChild<QToolBar*>(QStringLiteral("explorerCommands"));
+        QVERIFY(bar);
+        QCOMPARE(w->minimumWidth(), 760);
+        const auto buttons = bar->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^explorer")), Qt::FindDirectChildrenOnly);
+        QCOMPARE(buttons.size(), 11);
+        QList<QRect> wide;
+        for(auto* b : buttons) wide << b->geometry();
+        const QImage before = bar->grab().toImage();
+        if(!out_.isEmpty()) {
+            QDir().mkpath(out_);
+            QVERIFY(before.save(out_ + QStringLiteral("/commands-wide-before.png")));
+        }
+
+        w->resize(760, 642);
+        QCoreApplication::processEvents();
+        QCOMPARE(w->width(), 760);
+        QStringList missing;
+        for(auto* b : buttons) {
+            if(!b->isVisible() || !bar->rect().contains(b->geometry()) || b->visibleRegion().boundingRect() != b->rect()) {
+                missing << b->objectName();
+            }
+            QVERIFY2(!b->accessibleName().isEmpty() && !b->toolTip().isEmpty(), qPrintable(b->objectName()));
+        }
+        QVERIFY2(missing.isEmpty(), qPrintable(missing.join(QStringLiteral(", "))));
+        auto* overflow = bar->findChild<QToolButton*>(QStringLiteral("qt_toolbar_ext_button"));
+        QVERIFY(!overflow || !overflow->isVisible());
+        for(auto* b : buttons) {
+            QCOMPARE(bar->childAt(b->geometry().center()), b);
+            auto* accessible = QAccessible::queryAccessibleInterface(b);
+            QVERIFY(accessible);
+            QCOMPARE(accessible->text(QAccessible::Name), b->accessibleName());
+            QVERIFY(!accessible->state().invisible);
+            QCOMPARE(accessible->state().disabled != 0, !b->isEnabled());
+            qInfo("760px: %s x=%d width=%d enabled=%d", qPrintable(b->objectName()), b->x(), b->width(), b->isEnabled());
+        }
+        shot(w.get(), QStringLiteral("commands-760"));
+
+        w->resize(1104, 642);
+        QCoreApplication::processEvents();
+        QCOMPARE(w->width(), 1104);
+        for(qsizetype i = 0; i < buttons.size(); ++i) QCOMPARE(buttons.at(i)->geometry(), wide.at(i));
+        QCOMPARE(bar->grab().toImage(), before);
+    }
+    void commandMenusOpenAndKeepTheirActionsAtMinimumWidth_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void commandMenusOpenAndKeepTheirActionsAtMinimumWidth() {
+        QFETCH(bool, dark);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        w->resize(760, 642);
+        QCoreApplication::processEvents();
+        QCOMPARE(w->width(), 760);
+        const auto clickMenu = [&](const char* name, auto exercise) {
+            auto* b = w->findChild<QToolButton*>(QString::fromLatin1(name));
+            QVERIFY(b && b->isVisible() && b->isEnabled() && b->menu());
+            auto* menu = b->menu();
+            QSignalSpy shown(menu, &QMenu::aboutToShow);
+            QTimer timer;
+            timer.setSingleShot(true);
+            bool exercised = false;
+            connect(&timer, &QTimer::timeout, menu, [&] {
+                const auto close = qScopeGuard([&] { menu->close(); });
+                QVERIFY(menu->isVisible());
+                qInfo("760px: opened %s", name);
+                exercise(menu);
+                exercised = true;
+            });
+            timer.start(0);
+            QTest::mouseClick(b, Qt::LeftButton);
+            QCOMPARE(shown.count(), 1);
+            QVERIFY(exercised);
+            QVERIFY(!menu->isVisible());
+        };
+        const auto action = [&](const char* name) { return w->findChild<QAction*>(QString::fromLatin1(name)); };
+        clickMenu("explorerNew", [&](QMenu* menu) {
+            auto* folder = action("actionNewFolder");
+            QVERIFY(folder && folder->isVisible() && folder->isEnabled());
+            QVERIFY(menu->actions().contains(folder) && !menu->actionGeometry(folder).isEmpty());
+        });
+        clickMenu("explorerSort", [&](QMenu* menu) {
+            auto* ascending = action("actionAscending");
+            auto* descending = action("actionDescending");
+            QVERIFY(ascending && descending && menu->actions().contains(ascending) && menu->actions().contains(descending));
+            auto* next = ascending->isChecked() ? descending : ascending;
+            QVERIFY(!next->isChecked());
+            auto* page = w->currentPage();
+            const auto prior = page->sortOrder();
+            const auto restore = qScopeGuard([&] { page->sort(page->sortColumn(), prior); });
+            QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(next).center());
+            QVERIFY(next->isChecked());
+            QCOMPARE(page->sortOrder(), next == ascending ? Qt::AscendingOrder : Qt::DescendingOrder);
+            QVERIFY(page->sortOrder() != prior);
+        });
+        clickMenu("explorerView", [&](QMenu* menu) {
+            auto* show = w->findChild<QMenu*>(QStringLiteral("menuViewShow"));
+            QVERIFY(show && menu->actions().contains(show->menuAction()));
+            menu->setActiveAction(show->menuAction());
+            QTest::keyClick(menu, Qt::Key_Right);
+            QTRY_VERIFY(show->isVisible());
+            auto* hidden = action("actionShowHidden");
+            auto* thumbnails = action("actionShowThumbnails");
+            QVERIFY(hidden && thumbnails && show->actions().contains(hidden) && show->actions().contains(thumbnails));
+            QVERIFY(thumbnails->isCheckable() && thumbnails->isEnabled());
+            const bool previous = w->currentPage()->showHidden();
+            QCOMPARE(hidden->isChecked(), previous);
+            const auto restore = qScopeGuard([&] {
+                if(hidden->isChecked() != previous) hidden->trigger();
+            });
+            QTest::mouseClick(show, Qt::LeftButton, {}, show->actionGeometry(hidden).center());
+            QCOMPARE(w->currentPage()->showHidden(), !previous);
+        });
+        clickMenu("explorerMore", [&](QMenu* menu) {
+            auto* tools = w->findChild<QMenu*>(QStringLiteral("menu_Tool"));
+            QVERIFY(tools && menu->actions().contains(tools->menuAction()));
+            menu->setActiveAction(tools->menuAction());
+            QTest::keyClick(menu, Qt::Key_Right);
+            QTRY_VERIFY(tools->isVisible());
+            auto* search = action("actionFindFiles");
+            QVERIFY(search && search->isEnabled() && search->isVisible() && tools->actions().contains(search));
+            QVERIFY(!tools->actionGeometry(search).isEmpty());
+            QTest::keyClick(tools, Qt::Key_Escape);
+            QVERIFY(!tools->isVisible());
+        });
+        auto* share = w->findChild<QToolButton*>(QStringLiteral("explorerShare"));
+        auto* details = w->findChild<QToolButton*>(QStringLiteral("explorerDetails"));
+        QVERIFY(share && share->defaultAction() && !share->isEnabled() && !share->defaultAction()->isEnabled());
+        QVERIFY(details && details->defaultAction() && !details->isEnabled() && !details->defaultAction()->isCheckable());
+        QCOMPARE(details->accessibleName(), QStringLiteral("Detalhes"));
+        QVERIFY(details->toolTip().contains(QStringLiteral("indisponível")));
+    }
+    void annotatedCommandInk_data() {
+        QTest::addColumn<QRect>("roi");
+        QTest::addColumn<QRect>("expected");
+        QTest::addColumn<bool>("dark");
+        for(const bool dark : {false, true}) {
+            // Client coordinates at 96 dpi; these ROIs end before the first
+            // label pixel (44, 436, 555, 1034 in the light reference).
+            QTest::newRow(dark ? "new-dark" : "new-light") << QRect(15, 100, 25, 25) << QRect(19, 105, 15, 15) << dark;
+            QTest::newRow(dark ? "sort-dark" : "sort-light") << QRect(405, 100, 27, 25) << QRect(412, 107, 16, 12) << dark;
+            QTest::newRow(dark ? "view-dark" : "view-light") << QRect(525, 100, 26, 25) << QRect(531, 108, 16, 10) << dark;
+            QTest::newRow(dark ? "details-dark" : "details-light") << QRect(1002, 100, 27, 25) << QRect(1009, 107, 16, 12) << dark;
+        }
+    }
+    void annotatedCommandInk() {
+        QFETCH(QRect, roi);
+        QFETCH(QRect, expected);
+        QFETCH(bool, dark);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        const QImage im = shot(w.get(), dark ? QStringLiteral("commands-dark-1x") : QStringLiteral("commands-light-1x"));
+        QCOMPARE(im.size(), QSize(1104, 642));
+        QCOMPARE(im.devicePixelRatio(), 1.0);
+        const QColor bg = im.pixelColor(750, 112);
+        const auto ink = [&](int x, int y) {
+            const QColor c = im.pixelColor(x, y);
+            return qMax(qAbs(c.red() - bg.red()), qMax(qAbs(c.green() - bg.green()), qAbs(c.blue() - bg.blue()))) >= 18;
+        };
+        const auto blue = [&](int x, int y) {
+            const QColor c = im.pixelColor(x, y);
+            return c.blue() - c.red() >= 40;
+        };
+        QRect bounds;
+        int count = 0;
+        for(int y = roi.top(); y <= roi.bottom(); ++y) {
+            for(int x = roi.left(); x <= roi.right(); ++x) {
+                if(ink(x, y)) {
+                    bounds |= QRect(x, y, 1, 1);
+                    ++count;
+                }
+            }
+        }
+        qInfo("command ink: x=%d y=%d w=%d h=%d pixels=%d", bounds.x(), bounds.y(), bounds.width(), bounds.height(), count);
+        QCOMPARE(bounds, expected);
+        const int x = bounds.x(), y = bounds.y();
+        switch(x) {
+        case 19:    // grey ring around the blue plus, including empty interior quadrants
+            QVERIFY(count >= 60 && count <= 102);
+            QVERIFY(ink(x + 7, y) && !blue(x + 7, y));
+            QVERIFY(blue(x + 7, y + 4) && blue(x + 4, y + 7) && blue(x + 7, y + 7));
+            QVERIFY(!ink(x + 4, y + 4) && !ink(x + 10, y + 10));
+            break;
+        case 412:   // up/down shafts, distinct tones, and crossing-free negative space
+            QVERIFY(count >= 48 && count <= 85);
+            QVERIFY(ink(x + 4, y + 10) && !blue(x + 4, y + 10));
+            QVERIFY(blue(x + 11, y + 1) && blue(x + 11, y + 10));
+            QVERIFY(!ink(x + 7, y + 5));
+            break;
+        case 531:   // exactly four 16px unbulleted rules at a 3px pitch
+            QCOMPARE(count, 64);
+            for(int dy = 0; dy < 10; ++dy)
+                for(int dx = 0; dx < 16; ++dx)
+                    QCOMPARE(ink(x + dx, y + dy), dy % 3 == 0);
+            break;
+        case 1009:  // left outline, right rail and three blue marks, not a solid rectangle
+            QVERIFY(count >= 65 && count <= 96);
+            QVERIFY(ink(x, y + 6) && !blue(x, y + 6) && !ink(x + 5, y + 6));
+            QVERIFY(blue(x + 9, y + 6) && blue(x + 15, y + 6));
+            QVERIFY(blue(x + 12, y + 4) && !ink(x + 12, y + 5) && blue(x + 12, y + 6) && blue(x + 12, y + 8));
+            break;
+        }
+    }
+    void annotatedCommandSeparatorsAreSubtleAndAligned_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void annotatedCommandSeparatorsAreSubtleAndAligned() {
+        QFETCH(bool, dark);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        const QImage im = shot(w.get(), dark ? QStringLiteral("commands-separators-dark-1x") : QStringLiteral("commands-separators-light-1x"));
+        // Three 1px dividers, all y=97..128 in the clean light and dark frames.
+        const QColor bg = im.pixelColor(750, 112);
+        const int centerGray = dark ? 44 : 240;
+        const int tipGray = dark ? 39 : 244;
+        const QColor tip(tipGray, tipGray, tipGray);
+        for(const int x : {102, 395, 636}) {
+            const QColor edge = im.pixelColor(x, 112);
+            qInfo("command divider: x=%d colour=%s", x, qPrintable(edge.name()));
+            QCOMPARE(edge, QColor(centerGray, centerGray, centerGray));
+            for(int y = 95; y <= 130; ++y) {
+                const QColor expected = y == 97 || y == 128 ? tip : y >= 98 && y <= 127 ? edge : bg;
+                QCOMPARE(im.pixelColor(x, y), expected);
+                QCOMPARE(im.pixelColor(x - 1, y), bg);
+                QCOMPARE(im.pixelColor(x + 1, y), bg);
+            }
+        }
+        if(!dark) {
+            QCOMPARE(im.pixelColor(700, 88).name(), QStringLiteral("#bfcbda"));
+            QCOMPARE(im.pixelColor(700, 135).name(), QStringLiteral("#c0cbda"));
+        }
     }
     void commandButtonHoverPaintsTheMeasuredPlate() {
         auto w = open(lightPalette());

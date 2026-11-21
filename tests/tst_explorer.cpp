@@ -2424,7 +2424,13 @@ private Q_SLOTS:
         QVERIFY(dirs.last().endsWith(QStringLiteral("/translations")));
         QVERIFY(QDir::isAbsolutePath(dirs.last()));
     }
+    void toolbarCopyPasteAndRenameOperateOnRealFiles_data() {
+        QTest::addColumn<int>("width");
+        QTest::newRow("minimum") << 760;
+        QTest::newRow("measured") << 1104;
+    }
     void toolbarCopyPasteAndRenameOperateOnRealFiles() {
+        QFETCH(int, width);
         QTemporaryDir folder;
         QVERIFY(folder.isValid());
         QDir dir(folder.path());
@@ -2434,12 +2440,20 @@ private Q_SLOTS:
         QFile source(QDir(sourceDir).filePath(QStringLiteral("original.txt")));
         QVERIFY(source.open(QIODevice::WriteOnly)); source.write("engine-roundtrip"); source.close();
         QScopedPointer<PCManFM::MainWindow> window(new PCManFM::MainWindow(Fm::FilePath::fromLocalPath(sourceDir.toUtf8().constData())));
+        window->resize(width, 642);
         window->show(); QVERIFY(QTest::qWaitForWindowExposed(window.data()));
+        QCOMPARE(window->width(), width);
+        const auto reachable = [](QToolButton* button) {
+            return button && button->isVisible() && button->parentWidget()->childAt(button->geometry().center()) == button;
+        };
         auto* view = window->currentPage()->folderView();
+        auto* copy = window->findChild<QToolButton*>(QStringLiteral("explorerCopy"));
+        QVERIFY(reachable(copy));
+        QVERIFY(!copy->isEnabled());
         QTRY_COMPARE(view->model()->rowCount(),1);
         view->childView()->setCurrentIndex(view->model()->index(0,0));
-        QTRY_VERIFY(window->findChild<QToolButton*>(QStringLiteral("explorerCopy"))->isEnabled());
-        QTest::mouseClick(window->findChild<QToolButton*>(QStringLiteral("explorerCopy")),Qt::LeftButton);
+        QTRY_VERIFY(copy->isEnabled());
+        QTest::mouseClick(copy,Qt::LeftButton);
         const auto* clipboard = QApplication::clipboard()->mimeData();
         QVERIFY(clipboard && clipboard->hasUrls());
         QCOMPARE(clipboard->urls().first().toLocalFile(),source.fileName());
@@ -2447,6 +2461,7 @@ private Q_SLOTS:
         window->chdir(destinationPath);
         QTRY_VERIFY(window->currentPage()->path() == destinationPath);
         auto* paste = window->findChild<QToolButton*>(QStringLiteral("explorerPaste"));
+        QVERIFY(reachable(paste));
         QTRY_VERIFY(paste->isEnabled());
         QTest::mouseClick(paste,Qt::LeftButton);
         QFile copied(QDir(destinationDir).filePath(QStringLiteral("original.txt")));
@@ -2457,6 +2472,7 @@ private Q_SLOTS:
         QTRY_COMPARE(view->model()->rowCount(),1);
         view->childView()->setCurrentIndex(view->model()->index(0,0));
         auto* rename = window->findChild<QToolButton*>(QStringLiteral("explorerRename"));
+        QVERIFY(reachable(rename));
         QTRY_VERIFY(rename->isEnabled()); QTest::mouseClick(rename,Qt::LeftButton);
         QLineEdit* editor = nullptr;
         QTRY_VERIFY((editor = view->childView()->findChild<QLineEdit*>()));
@@ -3242,12 +3258,13 @@ private Q_SLOTS:
         auto* commands = window->findChild<QToolBar*>(QStringLiteral("explorerCommands"));
         QVERIFY(commands);
         const QList<QPair<QString,QString>> wiredIcons{
-            {QStringLiteral("explorerNew"),QStringLiteral("new")}, {QStringLiteral("explorerCut"),QStringLiteral("cut")},
+            {QStringLiteral("explorerCut"),QStringLiteral("cut")},
             {QStringLiteral("explorerCopy"),QStringLiteral("copy")}, {QStringLiteral("explorerPaste"),QStringLiteral("paste")},
-            {QStringLiteral("explorerRename"),QStringLiteral("rename")}, {QStringLiteral("explorerDelete"),QStringLiteral("delete")},
-            {QStringLiteral("explorerSort"),QStringLiteral("sort")}, {QStringLiteral("explorerView"),QStringLiteral("view")},
+            {QStringLiteral("explorerRename"),QStringLiteral("rename")}, {QStringLiteral("explorerShare"),QStringLiteral("share")},
+            {QStringLiteral("explorerDelete"),QStringLiteral("delete")},
             {QStringLiteral("explorerMore"),QStringLiteral("more")}};
-        // Every button must carry the glyph of ITS name. Plain buttons: pixel-identical to the glyph of that name. Accent buttons
+        // Original New/Sort/View/Details vectors are verified by ChromeTest::annotatedCommandInk.
+        // The remaining buttons must carry the Fluent glyph of their name. Plain buttons: pixel-identical to that glyph. Accent buttons
         // (A11: cut/copy/rename are accent ink): identical to that name's glyph recoloured with the accent token by the one known
         // recolouring (alpha kept, colour replaced) - so a glyph swapped between buttons, or any other icon, fails.
         const auto accentOf = [](const QString& name) {
@@ -3261,8 +3278,9 @@ private Q_SLOTS:
         for(const auto& [widgetName, iconName] : wiredIcons) {
             auto* button = window->findChild<QToolButton*>(widgetName);
             QVERIFY2(button, qPrintable(widgetName));
-            const QImage actual = button->icon().pixmap(20,20).toImage().convertToFormat(QImage::Format_ARGB32);
-            const QImage plain = PCManFM::ExplorerIcons::icon(iconName).pixmap(20,20).toImage().convertToFormat(QImage::Format_ARGB32);
+            const auto mode = iconName == QLatin1String("share") ? QIcon::Disabled : QIcon::Normal;
+            const QImage actual = button->icon().pixmap(QSize(20,20), mode).toImage().convertToFormat(QImage::Format_ARGB32);
+            const QImage plain = PCManFM::ExplorerIcons::icon(iconName).pixmap(QSize(20,20), mode).toImage().convertToFormat(QImage::Format_ARGB32);
             QVERIFY2(!actual.isNull() && !plain.isNull(), qPrintable(widgetName));
             const QImage expected = accentGlyphs.contains(iconName) ? accentOf(iconName) : plain;
             QVERIFY2(actual == expected, qPrintable(QStringLiteral("%1 must show the '%2' glyph").arg(widgetName, iconName)));

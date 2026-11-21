@@ -105,5 +105,21 @@ target_include_directories(tst_explorerchrome PRIVATE ${PROJECT_SOURCE_DIR}/pcma
 target_compile_definitions(tst_explorerchrome PRIVATE SELAWIK_DIR="${PROJECT_SOURCE_DIR}/fonts/selawik")
 target_link_libraries(tst_explorerchrome PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-chrome COMMAND tst_explorerchrome)
-set_tests_properties(explorer-chrome PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+# Pin the offscreen DPI inputs so QT_SCALE_FACTOR alone controls the test DPR.
+set(_chrome_test_env
+    "QT_QPA_PLATFORM=offscreen"
+    "QT_LOGGING_RULES=qt.qpa.*=false"
+    "LIBFMQT_OVERLAY_PREFIX=${_private_fm_prefix}"
+    "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}"
+    "QT_SCREEN_SCALE_FACTORS="
+    "QT_FONT_DPI=96"
+    "QT_ENABLE_HIGHDPI_SCALING=1"
+    "QT_USE_PHYSICAL_DPI=0"
+    "QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough"
+    "QT_DPI_ADJUSTMENT_POLICY=AdjustDpi")
+set_tests_properties(explorer-chrome PROPERTIES TIMEOUT 120 ENVIRONMENT "${_chrome_test_env};QT_SCALE_FACTOR=1")
+foreach(_dpr IN ITEMS 1.5 2)
+    add_test(NAME explorer-command-dpr-${_dpr} COMMAND tst_explorerchrome annotatedCommandWidgetDpr)
+    set_tests_properties(explorer-command-dpr-${_dpr} PROPERTIES TIMEOUT 30 ENVIRONMENT "${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
+endforeach()
 add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
