@@ -2428,10 +2428,14 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
             continue;
         }
         if(hiddenChanged) {
-            const QSignalBlocker block(page);
-            page->setShowHidden(settings.showHidden());
+            {
+                const QSignalBlocker block(page);
+                page->setShowHidden(settings.showHidden());
+            }
+            page->syncShowHiddenState(); // background tabs too: snapshot + status text
         }
-        if(applyViewMode) {
+        // A tab already in the target libfm mode keeps its Explorer choice (e.g. Extra grandes).
+        if(applyViewMode && !(page->explorerViewModeId() && page->viewMode() == settings.viewMode())) {
             page->setLegacyViewMode(settings.viewMode());
             viewModeChanged(page);
         }

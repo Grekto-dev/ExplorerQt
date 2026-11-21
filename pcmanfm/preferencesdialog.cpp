@@ -462,6 +462,15 @@ void PreferencesDialog::applySettings() {
     app->updateFromSettings();
 }
 
+void PreferencesDialog::syncFolderOptions() {
+    const Settings& settings = static_cast<Application*>(qApp)->settings();
+    ui.singleClick->setChecked(settings.singleClick());
+    ui.showThumbnails->setChecked(settings.showThumbnails());
+    if(const int i = ui.viewMode->findData(int(settings.viewMode())); i >= 0) {
+        ui.viewMode->setCurrentIndex(i);
+    }
+}
+
 void PreferencesDialog::accept() {
     applySettings();
     QDialog::accept();

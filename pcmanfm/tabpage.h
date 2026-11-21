@@ -174,6 +174,8 @@ public:
     }
 
     void setShowHidden(bool showHidden);
+    // Refreshes what sortFilterChanged would have (folder snapshot + status text) after a blocked setShowHidden().
+    void syncShowHiddenState();
 
     void setShowThumbnails(bool showThumbnails);
 

@@ -3,6 +3,7 @@
 
 #include "application.h"
 #include "mainwindow.h"
+#include "preferencesdialog.h"
 #include "tabpage.h"
 
 #include <QCheckBox>
@@ -10,6 +11,7 @@
 #include <QDialogButtonBox>
 #include <QGroupBox>
 #include <QLabel>
+#include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QStyleOptionButton>
@@ -29,6 +31,11 @@ namespace {
 struct Options {
     bool ownWindow, singleClick, hidden, iconsOnly, recursive, searchHidden;
     bool operator==(const Options&) const = default;
+
+    // Factory values of the same keys as Settings::Settings(); a static struct because constructing a
+    // Settings probes GIO (trash:///) synchronously.
+    static constexpr Options defaults() { return {false, false, false, false, false, false}; }
+    static constexpr Fm::FolderView::ViewMode defaultViewMode() { return Fm::FolderView::DetailedListMode; }
 
     static Options read(const Settings& settings) {
         return {settings.openActivatedFoldersInNewWindow(), settings.singleClick(), settings.showHidden(),
@@ -197,8 +204,7 @@ protected:
     }
 
     void accept() override {
-        apply();
-        QDialog::accept();
+        if(apply()) QDialog::accept();
     }
 
 private:
@@ -279,7 +285,7 @@ private:
         auto* browse = group(layout, tr("Navegar nas pastas"), QStringLiteral(":/icons/win11-explorer-qt/scalable/places/folder.svg"));
         sameWindow_ = option<QRadioButton>(browse, tr("Abrir pastas na mesma janela"));
         ownWindow_ = option<QRadioButton>(browse, tr("Abrir pastas em nova janela"), QStringLiteral("openOwnWindow"));
-        ownWindow_->setToolTip(tr("Ao abrir um item de pasta na lista. A barra de endereço, a lateral e Abrir em nova aba continuam iguais."));
+        ownWindow_->setToolTip(tr("Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção."));
 
         auto* clicks = group(layout, tr("Clicar nos itens como a seguir"), QStringLiteral(":/icons/win11-explorer-qt/scalable/mimetypes/text-plain.svg"));
         singleClick_ = option<QRadioButton>(clicks, tr("Clicar uma vez para abrir um item"), QStringLiteral("openSingleClick"));
@@ -302,7 +308,7 @@ private:
         connect(clear_, &QPushButton::clicked, this, [this] { clearPending_ = true; updateDirty(); });
         layout->addStretch();
         restoreButton(layout, QStringLiteral("restoreGeneralDefaults"), [this] {
-            const auto defaults = Options::read(Settings{});
+            const auto defaults = Options::defaults();
             (defaults.ownWindow ? ownWindow_ : sameWindow_)->setChecked(true);
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
         });
@@ -328,7 +334,7 @@ private:
             updateDirty();
         });
         connect(resetFolders, &QPushButton::clicked, this, [this] {
-            pendingMode_ = Settings{}.viewMode();
+            pendingMode_ = Options::defaultViewMode();
             updateDirty();
         });
 
@@ -369,7 +375,7 @@ private:
         layout->addWidget(scroll);
         layout->addSpacing(7);
         restoreButton(layout, QStringLiteral("restoreViewDefaults"), [this] {
-            const auto defaults = Options::read(Settings{});
+            const auto defaults = Options::defaults();
             (defaults.hidden ? showHidden_ : hideHidden_)->setChecked(true);
             alwaysIcons_->setChecked(defaults.iconsOnly);
             pendingMode_.reset();
@@ -395,7 +401,7 @@ private:
         option<OptionsCheckBox>(search, tr("Pesquisar com Cortana e OneDrive"), {},
             tr("A busca não usa Cortana, OneDrive ou serviços de conta na nuvem."));
         restoreButton(layout, QStringLiteral("restoreSearchDefaults"), [this] {
-            const auto defaults = Options::read(Settings{});
+            const auto defaults = Options::defaults();
             recursive_->setChecked(defaults.recursive);
             searchHidden_->setChecked(defaults.searchHidden);
         });
@@ -426,8 +432,8 @@ private:
             !settings_.namePatterns().isEmpty() || !settings_.contentPatterns().isEmpty()));
     }
 
-    void apply() {
-        if(!apply_->isEnabled()) return;
+    bool apply() {
+        if(!apply_->isEnabled()) return true;
         const auto chosen = controls();
         const bool hiddenChanged = chosen.hidden != saved_.hidden;
         const bool liveSettingsChanged = chosen.singleClick != saved_.singleClick || chosen.iconsOnly != saved_.iconsOnly;
@@ -448,11 +454,28 @@ private:
                 if(hiddenChanged || pendingMode_) window->applyExplorerFolderDefaults(settings_, hiddenChanged, pendingMode_.has_value());
             }
         }
-        settings_.save();
+        if(liveSettingsChanged || pendingMode_) {
+            // Same tail as the legacy thumbnails action; a no-op while this build has no desktop manager.
+            if(liveSettingsChanged) static_cast<Application*>(qApp)->updateDesktopsFromSettings(false);
+            for(auto* widget : QApplication::topLevelWidgets()) {
+                if(auto* prefs = qobject_cast<PreferencesDialog*>(widget)) prefs->syncFolderOptions();
+            }
+        }
+        if(!settings_.save()) {
+            // The choices are live in this session but not on disk: stay dirty so Apply/OK retry.
+            auto* box = new QMessageBox(QMessageBox::Warning, tr("Opções de Pasta"),
+                tr("Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente."),
+                QMessageBox::Ok, this);
+            box->setObjectName(QStringLiteral("folderOptionsSaveError"));
+            box->setAttribute(Qt::WA_DeleteOnClose);
+            box->open();
+            return false;
+        }
         pendingMode_.reset();
         clearPending_ = false;
         saved_ = Options::read(settings_);
         loadControls(saved_);
+        return true;
     }
 
     MainWindow* const window_;

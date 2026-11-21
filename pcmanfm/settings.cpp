@@ -576,7 +576,8 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("ContentPatterns"), contentPatterns_);
     settings.endGroup();
 
-    return true;
+    settings.sync();
+    return settings.status() == QSettings::NoError;
 }
 
 void Settings::setRecentFilesNumber(int n) {

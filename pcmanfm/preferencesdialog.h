@@ -40,6 +40,9 @@ public:
     virtual void accept();
 
     void selectPage(const QString& name);
+    // Folder Options changed these keys while this non-modal window was open: refresh only them,
+    // leaving any unsaved edit on other pages alone, so accepting here cannot restore the old values.
+    void syncFolderOptions();
 
 protected Q_SLOTS:
     void lockMargins(bool lock);

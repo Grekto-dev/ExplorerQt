@@ -1030,6 +1030,15 @@ void TabPage::setShowHidden(bool showHidden) {
     }
 }
 
+void TabPage::syncShowHiddenState() {
+    if(!proxyModel_) {
+        return;
+    }
+    folderSettings_.setShowHidden(proxyModel_->showHidden());
+    statusText_[StatusTextNormal] = formatStatusText();
+    Q_EMIT statusChanged(StatusTextNormal, statusText_[StatusTextNormal]);
+}
+
 void TabPage::setShowThumbnails(bool showThumbnails) {
     Settings& settings = static_cast<Application*>(qApp)->settings();
     settings.setShowThumbnails(showThumbnails);

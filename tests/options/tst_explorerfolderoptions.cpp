@@ -23,6 +23,11 @@
 #include <QTest>
 
 #include "explorerfolderoptions.h"
+#include "explorercontent.h"
+#include <QMessageBox>
+#include <unistd.h>
+#include <QFileInfo>
+#include <QSettings>
 
 using namespace PCManFM;
 
@@ -280,6 +285,142 @@ private Q_SLOTS:
         QCOMPARE(page->viewMode(), Fm::FolderView::DetailedListMode);
         QCOMPARE(customWindow.currentPage()->viewMode(), Fm::FolderView::IconMode);
         QCOMPARE(app()->settings().loadFolderSettings(customPath).sortOrder(), Qt::DescendingOrder);
+    }
+
+    static QWidget* openPreferences() {
+        app()->preferences(QString());
+        for(auto* top : QApplication::topLevelWidgets()) {
+            if(top->inherits("PCManFM::PreferencesDialog") && top->isVisible()) return top;
+        }
+        return nullptr;
+    }
+
+    void preferencesOpenBeforeOptionsDoesNotRevertThem() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        window.currentPage()->setLegacyViewMode(Fm::FolderView::CompactMode);
+        auto* prefs = openPreferences();
+        QVERIFY(prefs);
+        QVERIFY(!prefs->findChild<QCheckBox*>(QStringLiteral("singleClick"))->isChecked());
+        QVERIFY(prefs->findChild<QCheckBox*>(QStringLiteral("showThumbnails"))->isChecked());
+
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QRadioButton*>(QStringLiteral("openSingleClick"))->setChecked(true);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        dialog->findChild<QCheckBox*>(QStringLiteral("alwaysIcons"))->setChecked(true);
+        dialog->findChild<QPushButton*>(QStringLiteral("applyFolderView"))->click();
+        button(dialog, QDialogButtonBox::Ok)->click();
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(app()->settings().singleClick() && !app()->settings().showThumbnails());
+        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::CompactMode);
+
+        // The still-open, non-modal Preferences must show the new values instead of its stale snapshot.
+        QVERIFY(prefs->findChild<QCheckBox*>(QStringLiteral("singleClick"))->isChecked());
+        QVERIFY(!prefs->findChild<QCheckBox*>(QStringLiteral("showThumbnails"))->isChecked());
+        static_cast<QDialog*>(prefs)->accept();
+        QVERIFY(app()->settings().singleClick());
+        QVERIFY(!app()->settings().showThumbnails());
+        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::CompactMode);
+        app()->settings().load(QStringLiteral("folder-options-test"));
+        QVERIFY(app()->settings().singleClick() && !app()->settings().showThumbnails());
+        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::CompactMode);
+    }
+
+    void failedSaveReportsErrorAndStaysUnsaved() {
+        if(::geteuid() == 0) QSKIP("permissions are not enforced for root");
+        const QString profile = QStringLiteral("folder-options-ro");
+        QFile::remove(app()->settings().profileDir(profile) + QStringLiteral("/settings.conf"));
+        auto& settings = app()->settings();
+        settings.load(profile);
+        QVERIFY(settings.save(profile));
+        const QString dir = settings.profileDir(profile);
+        const QString file = dir + QStringLiteral("/settings.conf");
+        QVERIFY(QFileInfo::exists(file));
+        const auto makeWritable = [&] {
+            QFile::setPermissions(dir, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            QFile::setPermissions(file, QFile::ReadOwner | QFile::WriteOwner);
+        };
+        const auto restore = qScopeGuard(makeWritable);
+        QVERIFY(QFile::setPermissions(file, QFile::ReadOwner));
+        QVERIFY(QFile::setPermissions(dir, QFile::ReadOwner | QFile::ExeOwner));
+
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QRadioButton*>(QStringLiteral("openSingleClick"))->setChecked(true);
+        auto* apply = button(dialog, QDialogButtonBox::Apply);
+        QVERIFY(apply->isEnabled());
+        const auto errorBox = [&] { return dialog->findChild<QMessageBox*>(QStringLiteral("folderOptionsSaveError")); };
+        apply->click();
+        QTRY_VERIFY(errorBox() && errorBox()->isVisible());
+        QVERIFY(!errorBox()->text().isEmpty());
+        errorBox()->close();
+        QVERIFY2(apply->isEnabled(), "a failed save must not be marked as saved");
+        button(dialog, QDialogButtonBox::Ok)->click();
+        QVERIFY2(dialog->isVisible(), "OK must not close the window when saving failed");
+        QTRY_VERIFY(errorBox() && errorBox()->isVisible());
+        errorBox()->close();
+
+        makeWritable();
+        apply->click();
+        QVERIFY(!apply->isEnabled());
+        QSettings saved(file, QSettings::IniFormat);
+        bool found = false;
+        for(const auto& key : saved.allKeys()) if(key.endsWith(QStringLiteral("SingleClick"))) found = saved.value(key).toBool();
+        QVERIFY(found);
+        dialog->reject();
+        QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
+        settings.load(QStringLiteral("folder-options-test"));
+    }
+
+    void applyToFoldersKeepsExplorerViewChoiceAndRefreshesBackgroundTabs() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        QVERIFY(QDir(root.path()).mkdir(QStringLiteral("visible")));
+        QVERIFY(QDir(root.path()).mkdir(QStringLiteral(".secret")));
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* background = window.currentPage();
+        QTRY_VERIFY(childIndex(background, QStringLiteral("visible")).isValid());
+        QVERIFY(explorerApplyViewMode(background, "xl"));
+        window.addTab(path(root.path()));
+        auto* legacy = window.currentPage();
+        QVERIFY(legacy != background);
+        QTRY_VERIFY(childIndex(legacy, QStringLiteral("visible")).isValid());
+        legacy->setLegacyViewMode(Fm::FolderView::CompactMode);
+        window.addTab(path(root.path()));
+        auto* current = window.currentPage();
+        QVERIFY(current != legacy && current != background);
+        QTRY_VERIFY(childIndex(current, QStringLiteral("visible")).isValid());
+        QVERIFY(explorerApplyViewMode(current, "xl"));
+        QVERIFY(background->statusText() == legacy->statusText());
+        const auto before = background->statusText();
+
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        dialog->findChild<QRadioButton*>(QStringLiteral("showHiddenFolders"))->setChecked(true);
+        dialog->findChild<QPushButton*>(QStringLiteral("applyFolderView"))->click();
+        button(dialog, QDialogButtonBox::Ok)->click();
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+
+        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::ThumbnailMode);
+        QVERIFY2(current->explorerViewModeId() && QByteArray(current->explorerViewModeId()) == "xl",
+                 "Aplicar às Pastas must keep the current tab's Extra grandes choice");
+        QVERIFY2(background->explorerViewModeId() && QByteArray(background->explorerViewModeId()) == "xl",
+                 "...and the background tab's choice of the same libfm mode");
+        QCOMPARE(legacy->viewMode(), Fm::FolderView::ThumbnailMode);
+        QVERIFY(!legacy->explorerViewModeId());
+        for(auto* page : {background, legacy, current}) QVERIFY(page->showHidden());
+        QVERIFY2(background->statusText() != before, "background tab status text is stale after showing hidden items");
+        QCOMPARE(background->statusText(), current->statusText());
+        QCOMPARE(legacy->statusText(), current->statusText());
     }
 
     void clearingHistoryIsLocalAndTransactional() {

@@ -5,6 +5,7 @@
 #include "application.h"
 #include "tabpage.h"
 #include "explorericons.h"
+#include "explorerfolderoptions.h"
 #include "exploreranimation.h"
 #include "explorerchrome.h"
 #include "explorertokens.h"
@@ -1463,8 +1464,7 @@ void MainWindow::setupExplorerChrome() {
         else on_actionFolderProperties_triggered();
     });
     const auto moreOptions = [this] {
-        // TODO(phase6-options-integration): replace ONLY this bridge with showExplorerFolderOptions(this).
-        on_actionPreferences_triggered();
+        showExplorerFolderOptions(this); // "Opções de Pasta"; the legacy Preferences stay in the ⌃ menu (actionPreferences)
     };
     connect(moreMenu->addAction(icon("more-options"), tr("Opções")), &QAction::triggered, this, moreOptions);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);

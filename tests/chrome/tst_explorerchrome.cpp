@@ -6,6 +6,8 @@
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "explorerchrome.h"
+#include <QDialog>
+#include <functional>
 #include "explorertokens.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
@@ -640,6 +642,42 @@ private Q_SLOTS:
         QVERIFY(details && details->defaultAction() && !details->isEnabled() && !details->defaultAction()->isCheckable());
         QCOMPARE(details->accessibleName(), QStringLiteral("Detalhes"));
         QVERIFY(details->toolTip().contains(QStringLiteral("indisponível")));
+    }
+    void moreOptionsOpensFolderOptionsAndAdvancedKeepsPreferences() {
+        auto w = open(darkPalette());
+        auto* more = w->findChild<QToolButton*>(QStringLiteral("explorerMore"));
+        auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
+        QVERIFY(more && more->menu() && advanced && advanced->menu());
+        QAction* options = nullptr;
+        for(auto* a : more->menu()->actions()) if(a->text() == QStringLiteral("Opções")) options = a;
+        QVERIFY(options);
+        const auto folderOptions = [&] { return w->findChildren<QDialog*>(QStringLiteral("explorerFolderOptions")); };
+        const auto preferences = [] {
+            QList<QWidget*> found;
+            for(auto* top : QApplication::topLevelWidgets()) if(top->inherits("PCManFM::PreferencesDialog") && top->isVisible()) found << top;
+            return found;
+        };
+        QVERIFY(folderOptions().isEmpty() && preferences().isEmpty());
+        options->trigger();
+        options->trigger();
+        QCOMPARE(folderOptions().size(), 1); // single modal instance
+        QVERIFY(folderOptions().first()->isModal());
+        QCOMPARE(folderOptions().first()->windowTitle(), QStringLiteral("Opções de Pasta"));
+        QVERIFY2(preferences().isEmpty(), "Opções no menu … não pode abrir o PreferencesDialog legado");
+        folderOptions().first()->reject();
+        QTRY_VERIFY(folderOptions().isEmpty());
+
+        // Preferences stays reachable and labelled in the advanced menu.
+        auto* prefs = w->findChild<QAction*>(QStringLiteral("actionPreferences"));
+        const std::function<bool(QMenu*)> reaches = [&](QMenu* m) {
+            for(auto* a : m->actions()) if(a == prefs || (a->menu() && reaches(a->menu()))) return true;
+            return false;
+        };
+        QVERIFY(prefs && reaches(advanced->menu()) && !prefs->text().remove(QLatin1Char('&')).isEmpty());
+        prefs->trigger();
+        QCOMPARE(preferences().size(), 1);
+        QVERIFY(folderOptions().isEmpty());
+        preferences().first()->close();
     }
     void moreAndAdvancedOpenTheirOwnMenus_data() {
         QTest::addColumn<int>("width");
