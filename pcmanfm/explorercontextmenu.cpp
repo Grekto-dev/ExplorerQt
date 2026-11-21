@@ -20,6 +20,8 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPointer>
+#include <QProxyStyle>
+#include <QKeyEvent>
 #include <QSet>
 #include <QStandardPaths>
 
@@ -42,14 +44,14 @@ bool pinnedIn(Fm::Bookmarks& bookmarks, const Fm::FilePath& path) {
 QString arrowImage(const QColor& ink) {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
     if(dir.isEmpty() || !QDir().mkpath(dir)) return {};
-    const QString file = QStringLiteral("%1/ctxmenu-arrow-%2.png").arg(dir, ink.name().mid(1));
+    const QString file = QStringLiteral("%1/ctxmenu-arrow-v2-%2.png").arg(dir, ink.name().mid(1));
     if(!QFileInfo::exists(file)) {
         QPixmap pm(9, 9);
         pm.fill(Qt::transparent);
         QPainter p(&pm);
         p.setRenderHint(QPainter::Antialiasing);
         p.setPen(QPen(ink, 1.0, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-        p.drawPolyline(QPolygonF{QPointF(2.5, 1.5), QPointF(6.0, 4.5), QPointF(2.5, 7.5)});
+        p.drawPolyline(QPolygonF{QPointF(2.5, 0.5), QPointF(6.0, 3.5), QPointF(2.5, 6.5)});
         p.end();
         pm.save(file, "PNG");
     }
@@ -132,12 +134,45 @@ void arrange(QMenu* menu, const QList<QList<QAction*>>& groups) {
     for(QAction* a : old) if(a->isSeparator()) a->deleteLater();
 }
 
+// Windows draws access-key underlines only once the keyboard drives the menu (the reference has none); until then the
+// underline hint is off. Keyboard use (any key press in the menu or its submenus) turns it on; mnemonics always work.
+class MnemonicStyle final : public QProxyStyle {
+public:
+    int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* result) const override {
+        if(hint == SH_UnderlineShortcut && !(widget && widget->property("explorerShowMnemonics").toBool())) return 0;
+        return QProxyStyle::styleHint(hint, option, widget, result);
+    }
+};
+class MnemonicReveal final : public QObject {
+public:
+    explicit MnemonicReveal(QObject* parent) : QObject(parent) {}
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(event->type() == QEvent::KeyPress) {
+            if(auto* w = qobject_cast<QWidget*>(watched); w && !w->property("explorerShowMnemonics").toBool()) {
+                w->setProperty("explorerShowMnemonics", true);
+                w->update();
+            }
+        }
+        return false;
+    }
+};
+
 void applyStyle(QMenu* menu) {
     const bool dark = ExplorerAnimation::darkMode();
     menu->setObjectName(QStringLiteral("explorerClassicMenu"));
     menu->setStyleSheet(classicStyleSheet(dark));
     menu->setMinimumWidth(kMinimumWidth);
     menu->setToolTipsVisible(true);
+    auto* style = new MnemonicStyle;
+    style->setParent(menu);
+    auto* reveal = new MnemonicReveal(menu);
+    QList<QMenu*> all = menu->findChildren<QMenu*>();
+    all.prepend(menu);
+    for(QMenu* m : all) {
+        m->setStyle(style);
+        m->installEventFilter(reveal);
+    }
 }
 
 }  // namespace
@@ -157,16 +192,16 @@ QString classicStyleSheet(bool dark) {
     const QString ink = dark ? QStringLiteral("#ffffff") : QString::fromLatin1(c.text);
     const QString arrow = arrowImage(QColor(ink));
     QString css = QStringLiteral(
-        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:0; padding:%7px 0; icon-size:16px; }"
+        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:%12px; padding:%7px 0; icon-size:16px; }"
         "QMenu::item { height:%8px; padding:0 %9px 0 %10px; margin:0; border:0; background:transparent; }"
         "QMenu::icon { padding-left:%11px; }"
         "QMenu::item:selected { background:%4; color:%2; }"
         "QMenu::item:disabled { color:%5; background:transparent; }"
-        "QMenu::separator { height:1px; background:%6; margin:3px 0 3px 0; }")
+        "QMenu::separator { height:1px; background:%6; margin:3px %13px 3px %13px; }")
         .arg(bg, ink, border, QString::fromLatin1(c.menuHover), QString::fromLatin1(c.textDisabled), sep)
-        .arg(kVerticalPadding).arg(kItemHeight).arg(14).arg(kTextOffset).arg(kIconOffset);
+        .arg(kVerticalPadding).arg(kItemHeight).arg(14).arg(kTextOffset).arg(kIconOffset).arg(kCornerRadius).arg(kSeparatorInset);
     if(!arrow.isEmpty()) {
-        css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; }").arg(arrow);
+        css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; margin-right:11px; }").arg(arrow);
     }
     return css;
 }
@@ -188,7 +223,6 @@ QString shortcutNameFor(const QString& dir, const QString& baseName) {
 void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured) {
     if(!menu || menu->property("explorerClassicStyled").toBool()) return;
     menu->setProperty("explorerClassicStyled", true);
-    applyStyle(menu);
 
     const auto files = menu->files();
     const bool trash = menu->allTrash();
@@ -234,7 +268,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         const Fm::FilePath first = files.front()->path();
         const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
         pin = makeAction(menu, pinned ? QObject::tr("&Desafixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [files] {
-            auto* bookmarks = Fm::Bookmarks::globalInstance();
+            auto bookmarks = Fm::Bookmarks::globalInstance();
             for(const auto& f : files) {
                 const auto& path = f->path();
                 std::shared_ptr<const Fm::BookmarkItem> existing;
@@ -280,12 +314,12 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         {menu->cutAction(), menu->copyAction(), menu->pasteAction()},
         {menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()},
         {menu->propertiesAction()}});
+    applyStyle(menu);   // last: the submenus (Abrir com, Enviar para, Novo) exist now and get the same style
 }
 
 void styleClassicFolderMenu(Fm::FolderMenu* menu, QAction* terminal, bool terminalConfigured) {
     if(!menu || menu->property("explorerClassicStyled").toBool()) return;
     menu->setProperty("explorerClassicStyled", true);
-    applyStyle(menu);
     const QSet<QAction*> named{menu->createAction(), menu->pasteAction(), menu->selectAllAction(), menu->sortAction(), menu->showHiddenAction(),
                                menu->propertiesAction(), terminal};
     QList<QAction*> extras;
@@ -307,6 +341,7 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, QAction* terminal, bool termin
         extras,
         {menu->createAction()},
         {menu->propertiesAction()}});
+    applyStyle(menu);
 }
 
 }  // namespace ExplorerContextMenu

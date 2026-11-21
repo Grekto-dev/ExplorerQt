@@ -17,8 +17,10 @@ namespace PCManFM {
 namespace ExplorerContextMenu {
 
 inline constexpr int kItemHeight = 24;      // row step
-inline constexpr int kSeparatorHeight = 7;  // 3 px + 1 px line + 3 px, line spans the whole width including the border
+inline constexpr int kSeparatorHeight = 7;  // 3 px + 1 px line + 3 px
 inline constexpr int kVerticalPadding = 4;  // between border and first/last row
+inline constexpr int kCornerRadius = 4;     // outer corner (reference rows 299-302: 4 px clipped)
+inline constexpr int kSeparatorInset = 4;   // divider starts 4 px inside the 1 px border on both sides (offsets 5..300 of 306)
 inline constexpr int kMinimumWidth = 306;   // outer width incl. 1 px border
 inline constexpr int kTextOffset = 36;      // text left edge inside the border
 inline constexpr int kIconOffset = 10;      // 16 px icon left edge inside the border
