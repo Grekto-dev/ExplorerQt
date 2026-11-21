@@ -1402,7 +1402,7 @@ void MainWindow::setupExplorerChrome() {
     more->setFixedWidth(42);
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
-    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", icon("chevron-up"), tr("Menu avançado"), 32);
+    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", icon("chevron-down"), tr("Menu avançado"), 32);
     advanced->setToolButtonStyle(Qt::ToolButtonIconOnly);
     advanced->setFixedWidth(32);
     advanced->setFocusPolicy(Qt::StrongFocus);
@@ -1464,7 +1464,7 @@ void MainWindow::setupExplorerChrome() {
         else on_actionFolderProperties_triggered();
     });
     const auto moreOptions = [this] {
-        showExplorerFolderOptions(this); // "Opções de Pasta"; the legacy Preferences stay in the ⌃ menu (actionPreferences)
+        showExplorerFolderOptions(this); // "Opções de Pasta"; the legacy Preferences stay in the ⌄ menu (actionPreferences)
     };
     connect(moreMenu->addAction(icon("more-options"), tr("Opções")), &QAction::triggered, this, moreOptions);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
