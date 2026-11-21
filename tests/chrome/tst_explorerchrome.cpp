@@ -48,7 +48,6 @@
 #include <QProcess>
 #include <QStandardPaths>
 #include <QTreeView>
-#include <libfm-qt6/filepropsdialog.h>
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/core/fileinfo.h>
@@ -178,8 +177,14 @@ private Q_SLOTS:
         QCOMPARE(hex(im, 30, 12), QStringLiteral("#f0f5f9"));      // active tab (x=11..246 in the reference)
         QCOMPARE(hex(im, 30, 12 + 0), im.pixelColor(30, 30).name());   // tab continues down to the address row
         auto* addr = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(addr);
-        const QColor field = im.pixelColor(addr->mapTo(w.get(), QPoint(addr->width() - 40, 16)));   // far right: never under the breadcrumb text
-        QVERIFY2(field.name() == QStringLiteral("#fbfcfd") || field.name() == QStringLiteral("#fafcfd"), qPrintable(field.name()));   // address field
+        // The breadcrumb text can reach the far right when the (random) temp path is long, so a single probe column is
+        // flaky: require the field colour on most of the far-right stretch of the row.
+        int fieldPixels = 0;
+        for(int dx = 4; dx <= 80; ++dx) {
+            const QString name = im.pixelColor(addr->mapTo(w.get(), QPoint(addr->width() - dx, 16))).name();
+            if(name == QStringLiteral("#fbfcfd") || name == QStringLiteral("#fafcfd")) ++fieldPixels;
+        }
+        QVERIFY2(fieldPixels >= 40, qPrintable(QStringLiteral("address field pixels: %1/77").arg(fieldPixels)));   // address field
     }
     void lightTabIsClearlyLighterThanTheStrip() {
         auto w = open(lightPalette());
@@ -833,13 +838,13 @@ private Q_SLOTS:
         };
         auto checkProperties = [&](const QString& name) {
             trigger(QStringLiteral("Propriedades"));
-            Fm::FilePropsDialog* dialog = nullptr;
+            QWidget* dialog = nullptr;   // the app's own Propriedades dialog (never Fm::FilePropsDialog)
             for(auto* widget : QApplication::topLevelWidgets()) {
-                if(auto* candidate = qobject_cast<Fm::FilePropsDialog*>(widget); candidate && candidate->isVisible()) dialog = candidate;
+                if(widget->objectName() == QLatin1String("explorerProperties") && widget->isVisible()) dialog = widget;
             }
             QVERIFY(dialog);
             const auto close = qScopeGuard([&] { dialog->close(); });
-            auto* field = dialog->findChild<QLineEdit*>(QStringLiteral("fileName"));
+            auto* field = dialog->findChild<QLineEdit*>(QStringLiteral("propsName"));
             QVERIFY(field);
             QCOMPARE(field->text(), name);
         };
