@@ -1017,6 +1017,15 @@ public:
         searchhHidden_ = hidden;
     }
 
+    // Windows 10 style (classic) context menus; the Windows 11 style stays the default.
+    bool classicContextMenu() const {
+        return classicContextMenu_;
+    }
+
+    void setClassicContextMenu(bool classic) {
+        classicContextMenu_ = classic;
+    }
+
     int maxSearchHistory() const {
         return maxSearchHistory_;
     }
@@ -1206,6 +1215,7 @@ private:
     bool searchContentRegexp_;
     bool searchRecursive_;
     bool searchhHidden_;
+    bool classicContextMenu_ = false;
     int maxSearchHistory_;
     QStringList namePatterns_;
     QStringList contentPatterns_;

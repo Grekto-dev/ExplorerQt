@@ -242,7 +242,7 @@ private:
     }
 
     template<class Button>
-    Button* option(QVBoxLayout* layout, const QString& text, const QString& name = {}, const QString& reason = {}) {
+    Button* option(QBoxLayout* layout, const QString& text, const QString& name = {}, const QString& reason = {}) {
         auto* control = new Button(text);
         control->setObjectName(name);
         layout->addWidget(control);
@@ -311,8 +311,33 @@ private:
             const auto defaults = Options::defaults();
             (defaults.ownWindow ? ownWindow_ : sameWindow_)->setChecked(true);
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
+            restoreContextMenuStyle();
         });
+        buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
         return page;
+    }
+
+    // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
+    // Must run right after the page's restoreButton(): that last widget moves into one row with the checkbox (two text lines).
+    void buildContextMenuStyleRow(QVBoxLayout* layout) {
+        savedClassicMenu_ = settings_.classicContextMenu();
+        auto* restoreItem = layout->takeAt(layout->count() - 1);
+        QWidget* restore = restoreItem->widget();
+        delete restoreItem;
+        auto* row = new QHBoxLayout;
+        row->setSpacing(8);
+        classicMenu_ = option<OptionsCheckBox>(row, tr("Usar menus de contexto clássicos\n(estilo Windows 10)"), QStringLiteral("classicContextMenu"));
+        row->addWidget(restore, 0, Qt::AlignBottom);
+        layout->addLayout(row);
+        classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas."));
+        classicMenu_->setChecked(savedClassicMenu_);
+    }
+    void restoreContextMenuStyle() { if(classicMenu_) classicMenu_->setChecked(false); }
+    bool contextMenuStyleDirty() const { return classicMenu_ && classicMenu_->isChecked() != savedClassicMenu_; }
+    // Menus are built at every popup, so no window needs refreshing.
+    void applyContextMenuStyle() {
+        if(!contextMenuStyleDirty()) return;
+        settings_.setClassicContextMenu(classicMenu_->isChecked());   // the saved value follows only a successful save (apply())
     }
 
     QWidget* viewPage() {
@@ -426,7 +451,7 @@ private:
 
     void updateDirty() {
         if(!apply_) return;
-        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_);
+        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         clear_->setEnabled(!clearPending_ && (!settings_.getRecentFiles().isEmpty() ||
             !settings_.namePatterns().isEmpty() || !settings_.contentPatterns().isEmpty()));
@@ -442,6 +467,7 @@ private:
         if(hiddenChanged) settings_.setShowHidden(chosen.hidden);
         if(chosen.iconsOnly != saved_.iconsOnly) settings_.setShowThumbnails(!chosen.iconsOnly);
         if(pendingMode_) settings_.setViewMode(*pendingMode_);
+        applyContextMenuStyle();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
         if(clearPending_) {
@@ -474,6 +500,7 @@ private:
         pendingMode_.reset();
         clearPending_ = false;
         saved_ = Options::read(settings_);
+        savedClassicMenu_ = settings_.classicContextMenu();
         loadControls(saved_);
         return true;
     }
@@ -483,6 +510,8 @@ private:
     Options saved_;
     std::optional<Fm::FolderView::ViewMode> pendingMode_;
     bool clearPending_ = false;
+    QCheckBox* classicMenu_ = nullptr;
+    bool savedClassicMenu_ = false;
     QWidget* title_ = nullptr;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
     QRadioButton *sameWindow_, *ownWindow_, *singleClick_, *doubleClick_, *showHidden_, *hideHidden_;

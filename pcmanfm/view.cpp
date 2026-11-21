@@ -28,6 +28,7 @@
 #include "launcher.h"
 #include "explorerchrome.h"
 #include "explorerproperties.h"
+#include "explorercontextmenu.h"
 #include <QAction>
 #include <QPainter>
 #include <QProxyStyle>
@@ -374,14 +375,17 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
         }
     }
 
+    ExplorerContextMenu::FileMenuParts classicParts;   // the actions below, handed to the Windows 10 layout when it is enabled
     if(all_directory) {
         QAction* action = new QAction(QIcon::fromTheme(QStringLiteral("tab-new")), tr("Open in New T&ab"), menu);
         connect(action, &QAction::triggered, this, &View::onNewTab);
         menu->insertAction(menu->separator1(), action);
+        classicParts.newTab = action;
 
         action = new QAction(QIcon::fromTheme(QStringLiteral("window-new")), tr("Open in New Win&dow"), menu);
         connect(action, &QAction::triggered, this, &View::onNewWindow);
         menu->insertAction(menu->separator1(), action);
+        classicParts.newWindow = action;
 
         // TODO: add search
         // action = menu->addAction(_("Search"));
@@ -390,6 +394,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             action = new QAction(QIcon::fromTheme(QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
             connect(action, &QAction::triggered, this, &View::onOpenInTerminal);
             menu->insertAction(menu->separator1(), action);
+            classicParts.terminal = action;
         }
     }
     else {
@@ -412,12 +417,19 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
         }
     }
     explorerInterceptProperties(menu, window());   // Propriedades abre o diálogo do app, não o Fm::FilePropsDialog
-    explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
+    // Read at every popup, so toggling the option in Folder Options reaches all open windows immediately.
+    if(ExplorerContextMenu::classicEnabled()) {
+        ExplorerContextMenu::styleClassicFileMenu(menu, classicParts, !app->settings().terminal().isEmpty());
+    }
+    else {
+        explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
+    }
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     auto folder = folderInfo();
     explorerInterceptProperties(menu, folder, window());
+    QAction* terminalAction = nullptr;
     if(folder && folder->isNative()) {
         QAction *action = new QAction(QIcon::fromTheme(QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
         connect(action, &QAction::triggered, this, [folder] {
@@ -426,6 +438,11 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
         });
         menu->insertAction(menu->createAction(), action);
         menu->insertSeparator(menu->createAction());
+        terminalAction = action;
+    }
+    if(ExplorerContextMenu::classicEnabled()) {
+        Application* app = static_cast<Application*>(qApp);
+        ExplorerContextMenu::styleClassicFolderMenu(menu, terminalAction, !app->settings().terminal().isEmpty());
     }
 }
 

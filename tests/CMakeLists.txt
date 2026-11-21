@@ -43,6 +43,7 @@ add_test(NAME explorer-about-folder11 COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FI
 set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "EXPLORER_TEST_FOLDER11=0;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 set_tests_properties(explorer-about-folder11 PROPERTIES TIMEOUT 30 ENVIRONMENT "EXPLORER_TEST_FOLDER11=1;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 add_subdirectory(options)
+add_subdirectory(ctxmenu)
 
 # Separate executable owns its icon qrc; production core keeps its single qrc.
 add_subdirectory(icons)
