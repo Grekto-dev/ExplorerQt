@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "icons": [
+  {
+   "id": "synthetic-clean-colored.dark",
+   "family": "F4",
+   "ref_sha256": "58e51bc9a84581b85b9b063d330da19e32de4de5c28fc7aaf7b941883283164c",
+   "method": "hand-drawn",
+   "author": "test-fixture",
+   "date": "2026-11-21",
+   "notes": "synthetic test fixture; not derived from any capture"
+  },
+  {
+   "id": "synthetic-clean-colored",
+   "family": "F4",
+   "ref_sha256": "58e51bc9a84581b85b9b063d330da19e32de4de5c28fc7aaf7b941883283164c",
+   "method": "hand-drawn",
+   "author": "test-fixture",
+   "date": "2026-11-21",
+   "notes": "synthetic test fixture; not derived from any capture"
+  },
+  {
+   "id": "synthetic-clean-colored@16",
+   "family": "F4",
+   "ref_sha256": "58e51bc9a84581b85b9b063d330da19e32de4de5c28fc7aaf7b941883283164c",
+   "method": "hand-drawn",
+   "author": "test-fixture",
+   "date": "2026-11-21",
+   "notes": "synthetic test fixture; not derived from any capture"
+  },
+  {
+   "id": "synthetic-clean-overlay",
+   "family": "F4",
+   "ref_sha256": "58e51bc9a84581b85b9b063d330da19e32de4de5c28fc7aaf7b941883283164c",
+   "method": "hand-drawn",
+   "author": "test-fixture",
+   "date": "2026-11-21",
+   "notes": "synthetic test fixture; not derived from any capture"
+  },
+  {
+   "id": "synthetic-clean-test",
+   "family": "F4",
+   "ref_sha256": "58e51bc9a84581b85b9b063d330da19e32de4de5c28fc7aaf7b941883283164c",
+   "method": "hand-drawn",
+   "author": "test-fixture",
+   "date": "2026-11-21",
+   "notes": "synthetic test fixture; not derived from any capture"
+  }
+ ]
+}
