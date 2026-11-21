@@ -1418,6 +1418,22 @@ static void applyLegacyViewMode(MainWindow* window, Fm::FolderView::ViewMode mod
     }
 }
 
+void MainWindow::fillContextViewMenu(QMenu* menu) {
+    if(!menu || !explorerViewModes_) return;
+    updateViewMenuForCurrentPage();
+    auto* group = new QActionGroup(menu);
+    group->setExclusive(true);
+    for(QAction* mode : explorerViewModes_->actions()) {
+        auto* entry = new QAction(mode->text(), menu);
+        entry->setCheckable(true);
+        entry->setChecked(mode->isChecked());
+        entry->setEnabled(mode->isEnabled());
+        group->addAction(entry);
+        connect(entry, &QAction::triggered, mode, [mode] { mode->trigger(); });
+        menu->addAction(entry);
+    }
+}
+
 void MainWindow::on_actionIconView_triggered() {
     applyLegacyViewMode(this, Fm::FolderView::IconMode);
 }

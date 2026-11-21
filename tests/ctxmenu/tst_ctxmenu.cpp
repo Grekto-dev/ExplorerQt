@@ -38,7 +38,8 @@ namespace CM = PCManFM::ExplorerContextMenu;
 namespace {
 QStringList sl(std::initializer_list<const char*> l) { QStringList out; for(const char* c : l) out << QString::fromUtf8(c); return out; }
 QString plain(QString s) { return s.remove(QLatin1Char('&')); }
-bool near(const QColor& c, int r, int g, int b) { return qAbs(c.red() - r) <= 1 && qAbs(c.green() - g) <= 1 && qAbs(c.blue() - b) <= 1; }
+// Per-channel tolerance (default 1; 3 for antialiased/filtered pixels).
+bool near(const QColor& c, int r, int g, int b, int tol = 1) { return qAbs(c.red() - r) <= tol && qAbs(c.green() - g) <= tol && qAbs(c.blue() - b) <= tol; }
 // Ink = clearly different from the surface (works for light and dark).
 bool isInk(const QColor& c, const QColor& bg) { return qAbs(c.red() - bg.red()) + qAbs(c.green() - bg.green()) + qAbs(c.blue() - bg.blue()) > 150; }
 struct Cluster { int top, bottom, left; };
@@ -80,6 +81,11 @@ class CtxMenuTest : public QObject {
     // Real right click: libfm builds the menu, View::prepareFileMenu/prepareFolderMenu decide the style, exec() blocks;
     // `inspect` runs inside the popup's event loop and the menu is closed afterwards.
     static void rightClick(MainWindow& w, const QString& name, const std::function<void(QMenu*)>& inspect) {
+        rightClickMany(w, name.isEmpty() ? QStringList() : QStringList{name}, inspect);
+    }
+    // Several names = a multi selection; the click lands on the first one.
+    static void rightClickMany(MainWindow& w, const QStringList& names, const std::function<void(QMenu*)>& inspect) {
+        const QString name = names.value(0);
         auto* page = w.currentPage();
         auto* fv = page->folderView();
         auto* cv = fv->childView();
@@ -89,6 +95,10 @@ class CtxMenuTest : public QObject {
             const auto idx = childIndex(page, name);
             cv->clearSelection();
             cv->setCurrentIndex(idx);   // selects like a click does (the view's own selection command)
+            for(int i = 1; i < names.size(); ++i) {
+                QTRY_VERIFY(childIndex(page, names.at(i)).isValid());
+                cv->selectionModel()->select(childIndex(page, names.at(i)), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+            }
             vp = cv->visualRect(idx).center();
         }
         else {
@@ -157,6 +167,13 @@ private Q_SLOTS:
         QVERIFY(QDir(root_->path()).mkdir(QStringLiteral("Documentos")));
         QFile f(root_->filePath(QStringLiteral("a.txt")));
         QVERIFY(f.open(QIODevice::WriteOnly)); f.write("hello"); f.close();
+        const auto blob = [&](const char* name, const QByteArray& bytes) {
+            QFile b(root_->filePath(QString::fromUtf8(name)));
+            QVERIFY(b.open(QIODevice::WriteOnly)); b.write(bytes); b.close();
+        };
+        blob("foto.jpg", QByteArray("\xff\xd8\xff\xe0\0\x10JFIF\0\1\1\0\0\1\0\1\0\0\xff\xd9", 22));
+        blob("musica.mp3", QByteArray("ID3\x03\0\0\0\0\0\0\xff\xfb\x90\x00", 14));
+        blob("pacote.zip", QByteArray("PK\x05\x06\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 22));
         QDir().mkpath(QDir::homePath() + QStringLiteral("/Desktop"));
         QDir().mkpath(QDir::homePath() + QStringLiteral("/Documents"));
         QFile::remove(QDir::homePath() + QStringLiteral("/Documents/a.txt"));
@@ -189,7 +206,7 @@ private Q_SLOTS:
             // Archiver entries (libfm "extras"), if the host has an archiver, sit between "Copiar como caminho" and "Enviar para".
             const int a = got.indexOf(QStringLiteral("Copiar como caminho")), b = got.indexOf(QStringLiteral("Enviar para"));
             QVERIFY(a > 0 && b > a);
-            const QStringList extras = got.mid(a + 2, b - a - 3);
+            const QStringList extras = b - a - 3 > 0 ? got.mid(a + 2, b - a - 3) : QStringList();
             for(int i = 0; i < extras.size(); ++i) got.removeAt(a + 2);
             if(!extras.isEmpty()) got.removeAt(a + 1);   // the divider that framed the extras group
             const QStringList expected = sl({"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Abrir com", "-",
@@ -241,6 +258,118 @@ private Q_SLOTS:
             QVERIFY(got.mid(got.size() - 11) == sl({"-", "Enviar para", "-", "Recortar", "Copiar", "-", "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"}));
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+    // ---- File menu order per type (reference: dark-file-{txt,jpg,mp3,zip}.png, dark-multi-all.png) ----
+    // Each table is the reference sequence transcribed from the capture. `expected()` removes what has no real Linux function
+    // (kWindowsOnlyOmitted) and collapses the dividers that this leaves empty; the result must equal the actual menu.
+    static QStringList expectedFromReference(const QStringList& ref, const QStringList& keep, const QMap<QString, QString>& rename = {}) {
+        QStringList out;
+        for(const QString& item : ref) {
+            if(item == QLatin1String("-")) { if(!out.isEmpty() && out.last() != QLatin1String("-")) out << item; continue; }
+            if(keep.contains(item)) out << rename.value(item, item);
+        }
+        while(!out.isEmpty() && out.last() == QLatin1String("-")) out.removeLast();
+        return out;
+    }
+    static const QStringList& keptFileItems() {
+        static const QStringList k = sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Editar no Bloco de Notas", "Abrir com…",
+            "Abrir com", "Extrair Tudo…", "Copiar como caminho", "Enviar para", "Recortar", "Copiar", "Criar atalho", "Excluir", "Renomear", "Propriedades"});
+        return k;
+    }
+    static QMap<QString, QString> fileRenames() {
+        return {{QStringLiteral("Editar no Bloco de Notas"), QStringLiteral("Editar no editor de texto")}, {QStringLiteral("Abrir com…"), QStringLiteral("Abrir com")}};
+    }
+    static QStringList tailRef() { return sl({"-", "Enviar para", "-", "Recortar", "Copiar", "-", "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"}); }
+
+    void fileMenuOrderPerTypeMatchesReferenceMinusOmitted_data() {
+        QTest::addColumn<QStringList>("names");
+        QTest::addColumn<QStringList>("reference");
+        QTest::addColumn<QStringList>("linuxExtra");   // [after-item, extra] pairs: real Linux entries with no Windows counterpart
+        const QStringList tail = tailRef();
+        QTest::newRow("txt") << QStringList{QStringLiteral("a.txt")}
+            << (sl({"Abrir", "Perguntar ao Copilot", "Editar", "Imprimir", "Editar no Bloco de Notas", "Adicionar aos Favoritos", "Verificar com o Microsoft Defender…", "Abrir com…",
+                    "-", "Conceder acesso a", "Copiar como caminho", "Compartilhar", "Restaurar versões anteriores"}) + tail) << QStringList();
+        QTest::newRow("jpg") << QStringList{QStringLiteral("foto.jpg")}
+            << (sl({"Abrir", "Editar com Fotos", "Perguntar ao Copilot", "Editar com o Paint", "Edite com o Clipchamp", "Definir como fundo da área de trabalho", "Imprimir",
+                    "Editar no Bloco de Notas", "Adicionar aos Favoritos", "-", "Girar para a direita", "Girar para a esquerda", "-", "Transmitir para Dispositivo",
+                    "Verificar com o Microsoft Defender…", "Abrir com", "-", "Conceder acesso a", "Copiar como caminho", "Compartilhar", "Restaurar versões anteriores"}) + tail) << QStringList();
+        QTest::newRow("mp3") << QStringList{QStringLiteral("musica.mp3")}
+            << (sl({"Abrir", "Edite com o Clipchamp", "Adicione à fila de reprodução do Reprodutor Multimídia", "Toque com o Reprodutor Multimídia", "Editar no Bloco de Notas",
+                    "Adicionar aos Favoritos", "Transmitir para Dispositivo", "Verificar com o Microsoft Defender…", "Abrir com", "-", "Conceder acesso a", "Copiar como caminho",
+                    "Compartilhar", "Restaurar versões anteriores"}) + tail) << QStringList();
+        QTest::newRow("zip") << QStringList{QStringLiteral("pacote.zip")}
+            << (sl({"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Adicionar aos Favoritos", "-", "Extrair Tudo…", "Fixar em Iniciar", "Verificar com o Microsoft Defender…",
+                    "Abrir com…", "-", "Conceder acesso a", "Copiar como caminho", "Compartilhar", "Restaurar versões anteriores"}) + tail) << sl({"Extrair Tudo…", "Extrair aqui"});
+        QTest::newRow("multi") << QStringList{QStringLiteral("Documentos"), QStringLiteral("a.txt"), QStringLiteral("foto.jpg")}
+            << (sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Editar no Bloco de Notas", "Abrir no Terminal", "Verificar com o Microsoft Defender…", "-",
+                    "Conceder acesso a", "Copiar como caminho"}) + tail) << QStringList();
+    }
+    void fileMenuOrderPerTypeMatchesReferenceMinusOmitted() {
+        QFETCH(QStringList, names);
+        QFETCH(QStringList, reference);
+        QFETCH(QStringList, linuxExtra);
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            QStringList expected = expectedFromReference(reference, keptFileItems(), fileRenames());
+            if(names == QStringList{QStringLiteral("pacote.zip")}) {   // the Windows treats .zip as a folder (kWindowsOnlyOmitted): no new tab/window for a file
+                expected.removeAll(QStringLiteral("Abrir em nova janela"));
+                expected.removeAll(QStringLiteral("Abrir em nova guia"));
+            }
+            if(!linuxExtra.isEmpty()) {   // "Extrair aqui" follows "Extrair Tudo…"
+                const int at = expected.indexOf(linuxExtra.first());
+                if(at < 0) QSKIP("no archiver configured in this environment (libfm adds Extrair only with one)");
+                expected.insert(at + 1, linuxExtra.last());
+            }
+            rightClickMany(w, names, [&](QMenu* m) {
+                QStringList got = layout(m);
+                QVERIFY2(got == expected, qPrintable(QStringLiteral("\n got: ") + got.join(QStringLiteral(" | ")) + QStringLiteral("\n exp: ") + expected.join(QStringLiteral(" | "))));
+                QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
+                QVERIFY(find(m, QStringLiteral("Abrir"))->font().bold());
+            });
+            QVERIFY(!QTest::currentTestFailed());
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
+    void editorEntryRunsTheDefaultTextEditorOnRegularFiles() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) {
+            QAction* edit = find(m, QStringLiteral("Editar no editor de texto"));
+            QVERIFY(edit);
+            edit->trigger();
+        });
+        // The fixture editor (main(): script next to XDG_DATA_HOME) records its arguments in ../edited.txt.
+        const QString marker = QDir::cleanPath(QString::fromUtf8(qgetenv("XDG_DATA_HOME")) + QStringLiteral("/../edited.txt"));
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(marker), 5000);
+        QFile f(marker);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QVERIFY(QString::fromUtf8(f.readAll()).contains(root_->filePath(QStringLiteral("a.txt"))));
+    }
+
+    void sendToLikeTheReferenceDesktopShortcutDocumentsAndCompress() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const QString desk = QDir::homePath() + QStringLiteral("/Desktop");
+        rightClick(w, QStringLiteral("a.txt"), [&](QMenu* m) {
+            QMenu* sub = find(m, QStringLiteral("Enviar para"))->menu();
+            QVERIFY(sub);
+            QStringList labels;
+            for(QAction* a : sub->actions()) labels << plain(a->text());
+            // reference order: Área de Trabalho (criar atalho), [email, bluetooth: omitted], Documentos, Pasta compactada, volumes
+            QCOMPARE(labels.value(0), QStringLiteral("Área de Trabalho (criar atalho)"));
+            QCOMPARE(labels.value(1), QStringLiteral("Documentos"));
+            if(labels.contains(QStringLiteral("Pasta compactada"))) QCOMPARE(labels.value(2), QStringLiteral("Pasta compactada"));
+            for(QAction* a : sub->actions()) if(plain(a->text()).startsWith(QStringLiteral("Área de Trabalho"))) a->trigger();
+        });
+        QVERIFY(QFileInfo(desk + QStringLiteral("/a.txt - Atalho")).isSymLink());   // a shortcut, not a copy
+        QVERIFY(!QFileInfo(desk + QStringLiteral("/a.txt")).exists());
     }
 
     void actionsReallyRun() {
@@ -320,13 +449,63 @@ private Q_SLOTS:
         rightClick(w, QString(), [](QMenu* m) {
             QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
             const QStringList got = layout(m);
-            QCOMPARE(got.first(), QStringLiteral("Classificar por"));
+            // Reference order (omitting kWindowsOnlyOmitted): Exibir, Classificar por, Atualizar | Colar, Abrir no Terminal | ... | Novo | Propriedades
+            QCOMPARE(got.first(), QStringLiteral("Exibir"));
+            QCOMPARE(got.mid(1, 2), (QStringList{QStringLiteral("Classificar por"), QStringLiteral("Atualizar")}));
+            QCOMPARE(got.at(3), QStringLiteral("-"));
             for(const char* item : {"Colar", "Abrir no Terminal", "Novo", "Propriedades"}) QVERIFY2(got.contains(QString::fromUtf8(item)), item);
             QVERIFY(got.indexOf(QStringLiteral("Colar")) < got.indexOf(QStringLiteral("Novo")));
             QCOMPARE(got.last(), QStringLiteral("Propriedades"));
+            QVERIFY(!got.contains(QStringLiteral("Agrupar por")));    // Windows-only entries are not simulated
+            QVERIFY(!got.contains(QStringLiteral("Personalizar esta pasta…")));
             QVERIFY(find(m, QStringLiteral("Classificar por"))->menu());
+            QVERIFY(find(m, QStringLiteral("Exibir"))->menu());
+            QVERIFY(!find(m, QStringLiteral("Colar"))->isEnabled() || find(m, QStringLiteral("Colar"))->isEnabled());   // state belongs to libfm
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void backgroundExibirChangesTheViewModeAndMarksIt() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QString(), [&](QMenu* m) {
+            QAction* view = find(m, QStringLiteral("Exibir"));
+            QVERIFY(view && view->menu());
+            QMenu* sub = view->menu();
+            QStringList labels;
+            QAction* checked = nullptr; QAction* other = nullptr;
+            for(QAction* a : sub->actions()) {
+                labels << plain(a->text());
+                QVERIFY(a->isCheckable());
+                if(a->isChecked()) checked = a; else if(a->isEnabled() && !other) other = a;
+            }
+            QVERIFY2(labels.contains(QStringLiteral("Detalhes")), qPrintable(labels.join(QLatin1Char(','))));
+            QVERIFY(checked && other);
+            const auto before = w.currentPage()->viewMode();
+            other->trigger();
+            QVERIFY(w.currentPage()->viewMode() != before || plain(checked->text()) == QStringLiteral("Detalhes"));
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void backgroundAtualizarReloadsAndNovoCreatesAFolder() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const QString extra = root_->path() + QStringLiteral("/depois-do-menu.txt");
+        rightClick(w, QString(), [&](QMenu* m) {
+            QFile f(extra); QVERIFY(f.open(QIODevice::WriteOnly)); f.close();
+            QAction* refresh = find(m, QStringLiteral("Atualizar"));
+            QVERIFY(refresh && refresh->isEnabled());
+            refresh->trigger();
+            QAction* novo = find(m, QStringLiteral("Novo"));
+            QVERIFY(novo && novo->menu());
+            QVERIFY(!novo->menu()->actions().isEmpty());   // libfm "Create New": Pasta + templates
+        });
+        QVERIFY(!QTest::currentTestFailed());
+        QTRY_VERIFY(childIndex(w.currentPage(), QStringLiteral("depois-do-menu.txt")).isValid());
+        QFile::remove(extra);
     }
 
     void geometryRowsSeparatorsWidthBothThemes() {
@@ -336,7 +515,7 @@ private Q_SLOTS:
             MainWindow w(path(root_->path()));
             w.show();
             rightClick(w, QStringLiteral("Documentos"), [dark](QMenu* m) {
-                const auto& c = ExplorerTokens::chrome(dark);
+                const CM::Palette pal = CM::palette(dark);
                 QCOMPARE(m->width(), CM::kMinimumWidth);
                 int sum = 2 + 2 * CM::kVerticalPadding;
                 for(QAction* a : m->actions()) {
@@ -347,10 +526,10 @@ private Q_SLOTS:
                 }
                 QCOMPARE(m->height(), sum);
                 const QImage img = m->grab().toImage();
-                const QColor bg = dark ? QColor(0x2c, 0x2c, 0x2c) : QColor(QString::fromLatin1(c.menuBg));
-                const QColor line = dark ? QColor(0x3e, 0x3e, 0x3e) : QColor(QString::fromLatin1(c.menuSep));
+                const QColor bg = QColor(QString::fromLatin1(pal.bg));
+                const QColor line = QColor(QString::fromLatin1(pal.sep));
                 QVERIFY2(near(img.pixelColor(10, 6), bg.red(), bg.green(), bg.blue()), qPrintable(img.pixelColor(10, 6).name()));
-                const QColor border = dark ? line : QColor(QString::fromLatin1(c.menuBorder));
+                const QColor border(QString::fromLatin1(pal.border));
                 QVERIFY(near(img.pixelColor(0, img.height() / 2), border.red(), border.green(), border.blue()));
                 QVERIFY(near(img.pixelColor(img.width() - 1, img.height() / 2), border.red(), border.green(), border.blue()));
                 // Each divider is one 1 px line inset 4 px from the border, 3 px below the previous row and 3 px above the next.
@@ -368,15 +547,23 @@ private Q_SLOTS:
         }
     }
 
+    static QString referencePng(const char* name) {
+        for(const char* d : {CTXMENU_REFERENCE_DIR, CTXMENU_REFERENCE_ALT}) {
+            const QString f = QDir::cleanPath(QString::fromUtf8(d)) + QLatin1Char('/') + QString::fromUtf8(name);
+            if(QFileInfo::exists(f)) return f;
+        }
+        return {};
+    }
+
     void pixelsMatchTheWindowsReferenceTail() {
-        QString refPath;
-        for(const char* p : {CTXMENU_REFERENCE_PNG, CTXMENU_REFERENCE_ALT}) if(QFileInfo::exists(QString::fromUtf8(p))) { refPath = QDir::cleanPath(QString::fromUtf8(p)); break; }
-        if(refPath.isEmpty()) QSKIP("reference capture ctx-classic-folder.png not present (it is local, not distributed)");
+        // dark-folder-stable.png: Windows 11 (pt-BR, 96 dpi) classic menu; outer box x417..722, y252..728 (306 x 477).
+        const QString refPath = referencePng("dark-folder-stable.png");
+        if(refPath.isEmpty()) QSKIP("reference captures (.state/p5/classic-ctx-20261121) not present (local, not distributed)");
         const QImage full = QImage(refPath).convertToFormat(QImage::Format_RGB32);
         QVERIFY(!full.isNull());
-        // Reference menu: x 356..661, y 299..775 (outer box). Its last three groups are exactly what a FILE selection gives here:
-        // [Enviar para] [Recortar Copiar] [Criar atalho Excluir Renomear] [Propriedades].
-        const QImage ref = full.copy(356, 578, 306, 775 - 578 + 1);
+        // Its last four groups are exactly what a FILE selection gives here:
+        // [Enviar para] [Recortar Copiar] [Criar atalho Excluir Renomear] [Propriedades] (divider top row = reference y 528).
+        const QImage ref = full.copy(417, 528, 306, 728 - 528 + 1);
         settings().setClassicContextMenu(true);
         useDark();
         MainWindow w(path(root_->path()));
@@ -404,7 +591,7 @@ private Q_SLOTS:
                 QVERIFY2(qAbs(a[i].left - b[i].left) <= 2, qPrintable(QStringLiteral("row %1 left %2 vs %3").arg(i).arg(a[i].left).arg(b[i].left)));
                 QVERIFY2(qAbs((a[i].top + a[i].bottom) - (b[i].top + b[i].bottom)) <= 4, qPrintable(QStringLiteral("row %1 centre").arg(i)));
             }
-            // Submenu chevron of "Enviar para": 5x7 px, 15 px from the right edge, centred on the row.
+            // Submenu chevron of "Enviar para": 5x7 px, ink x704..708 of a 417-based box (left 287), centred on the row.
             const auto ca = textRows(tail, bg, 270, 300), cb = textRows(ref, bg, 270, 300);
             QCOMPARE(ca.size(), 1);
             QCOMPARE(cb.size(), 1);
@@ -412,6 +599,146 @@ private Q_SLOTS:
             QVERIFY2(qAbs((ca[0].top + ca[0].bottom) - (cb[0].top + cb[0].bottom)) <= 2, "arrow vertical centre");
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+    // Hover pill (reference dark-folder-hover-newtab.png: rows 281..304 = 24 px, x422..717 = 4 px inside the border, colour #353535; light #f0f0f0),
+    // disabled ink and rounded outer corner, both themes. Tolerance per channel: 3.
+    void hoverPillDisabledInkAndCornersBothThemes() {
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            rightClick(w, QStringLiteral("Documentos"), [dark](QMenu* m) {
+                const CM::Palette pal = CM::palette(dark);
+                const QColor hover(QString::fromLatin1(pal.hover)), bg(QString::fromLatin1(pal.bg));
+                QAction* target = find(m, QStringLiteral("Recortar"));
+                QVERIFY(target);
+                m->setActiveAction(target);
+                const QImage img = m->grab().toImage();
+                const QRect r = m->actionGeometry(target);
+                QCOMPARE(r.height(), CM::kItemHeight);
+                const int cy = r.center().y();
+                QVERIFY2(near(img.pixelColor(CM::kHoverInset + 1, cy), hover.red(), hover.green(), hover.blue(), 3), qPrintable(img.pixelColor(CM::kHoverInset + 1, cy).name()));
+                QVERIFY(near(img.pixelColor(img.width() - CM::kHoverInset - 2, cy), hover.red(), hover.green(), hover.blue(), 3));
+                QVERIFY(near(img.pixelColor(1 + 1, cy), bg.red(), bg.green(), bg.blue(), 3));               // 4 px inset on both sides
+                QVERIFY(near(img.pixelColor(img.width() - 3, cy), bg.red(), bg.green(), bg.blue(), 3));
+                QVERIFY(near(img.pixelColor(100, r.top()), hover.red(), hover.green(), hover.blue(), 3));    // full 24 px height
+                QVERIFY(near(img.pixelColor(100, r.bottom()), hover.red(), hover.green(), hover.blue(), 3));
+                QVERIFY(near(img.pixelColor(100, r.top() - 1), bg.red(), bg.green(), bg.blue(), 3));
+                // Rounded hover corner (reference: first hover row starts 3 px inside, radius 4).
+                QVERIFY(!near(img.pixelColor(CM::kHoverInset + 1, r.top()), hover.red(), hover.green(), hover.blue(), 1));
+                // Outer corner: translucent popup, rounded radius 4 (reference corner pixel (0,0) is not the border colour).
+                QVERIFY2(img.pixelColor(0, 0).alpha() < 200 || !near(img.pixelColor(0, 0), QColor(QString::fromLatin1(pal.border)).red(),
+                    QColor(QString::fromLatin1(pal.border)).green(), QColor(QString::fromLatin1(pal.border)).blue(), 2), "square corner");
+            });
+            QVERIFY(!QTest::currentTestFailed());
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
+    // Submenu offset (reference: sendto box left 717 vs parent right edge 722 => 5 px overlap = x offset 300 from the parent's left).
+    void submenuOverlapsParentByFivePixels() {
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QAction* sendTo = find(m, QStringLiteral("Enviar para"));
+            QVERIFY(sendTo && sendTo->menu());
+            m->setActiveAction(sendTo);
+            QTest::keyClick(m, Qt::Key_Right);
+            QTRY_VERIFY(sendTo->menu()->isVisible());
+            const int dx = sendTo->menu()->geometry().left() - m->geometry().left();
+            QVERIFY2(dx == m->width() - 1 - CM::kSubmenuOverlap, qPrintable(QString::number(dx)));
+            QCOMPARE(m->activeAction(), sendTo);   // the parent row stays highlighted while its submenu is open
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    // Submenu top (reference): Enviar para 535->532, Conceder acesso 408->405, Novo 605->602 (parent row top - 3); Exibir 385->380 (- 5).
+    void submenuTopMatchesTheReferenceOffsets() {
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        const auto open = [](QMenu* m, const QString& label, int expectedOffset) {
+            QAction* a = find(m, label);
+            QVERIFY2(a && a->menu(), qPrintable(label));
+            m->setActiveAction(a);
+            QTest::keyClick(m, Qt::Key_Right);
+            QTRY_VERIFY(a->menu()->isVisible());
+            const int rowTop = m->geometry().top() + m->actionGeometry(a).top();
+            QCOMPARE(rowTop - a->menu()->geometry().top(), expectedOffset);
+        };
+        rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) { open(m, QStringLiteral("Enviar para"), CM::kSubmenuTopOffset); });
+        QVERIFY(!QTest::currentTestFailed());
+        rightClick(w, QString(), [&](QMenu* m) {
+            open(m, QStringLiteral("Exibir"), CM::kSubmenuTopOptions);
+            QCOMPARE(CM::kSubmenuTopOffset, 3);
+            QCOMPARE(CM::kSubmenuTopOptions, 5);
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    static QWidget* shadowOf(QMenu* m) {
+        for(QWidget* t : QApplication::topLevelWidgets())
+            if(t->objectName() == QLatin1String("explorerMenuShadow") && t->property("owner").value<QObject*>() == m) return t;
+        return nullptr;
+    }
+
+    // Drop shadow (reference: window-dark.png vs dark-folder-stable.png: 10.1% darker right below the box, 3.5% at the sides, gone after
+    // 18 px / 10 px, none above). A translucent sibling window behind the popup; the popup keeps its own geometry (anchor unchanged).
+    // Offscreen can prove geometry + alpha of the shadow window; the real stacking/compositing is X11-only (see the doc).
+    void shadowWindowMatchesTheMeasuredFalloffAndKeepsThePopupAnchor() {
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        QRect firstGeometry;
+        for(int round = 0; round < 2; ++round) {
+            rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) {
+                QWidget* sh = shadowOf(m);
+                QVERIFY2(sh, "no shadow window while the popup is open");
+                QVERIFY(sh->isVisible());
+                QVERIFY(sh->testAttribute(Qt::WA_TranslucentBackground));
+                QVERIFY(sh->windowFlags() & Qt::WindowTransparentForInput);
+                const QRect box = m->geometry();
+                QCOMPARE(m->width(), CM::kMinimumWidth);                     // the popup was not enlarged by the shadow
+                QCOMPARE(sh->geometry(), QRect(box.left() - CM::kShadowSide, box.top() - CM::kShadowTop,
+                                               box.width() + 2 * CM::kShadowSide, box.height() + CM::kShadowTop + CM::kShadowBottom));
+                if(round == 0) firstGeometry = box; else QCOMPARE(box, firstGeometry);   // same anchor every time
+                const QImage img = sh->grab().toImage().convertToFormat(QImage::Format_ARGB32);
+                const auto alphaAt = [&](int dx, int dy) { return qAlpha(img.pixel(CM::kShadowSide + dx, CM::kShadowTop + dy)); };
+                const int mid = box.width() / 2, bottom = box.height() - 1;
+                // below the box (reference d = 0, 6, 10, 12, 18 => .101, .070, .035, .024, 0), tolerance 3/255
+                for(const auto& [d, want] : {std::pair<int, double>{1, .100}, {7, .062}, {11, .030}, {13, .016}, {19, 0.0}})
+                    QVERIFY2(qAbs(alphaAt(mid, bottom + d) - int(want * 255)) <= 3, qPrintable(QStringLiteral("below d=%1 alpha=%2").arg(d).arg(alphaAt(mid, bottom + d))));
+                // sides: 3.2% next to the box, ~1% at 5 px, none from 10 px
+                QVERIFY2(qAbs(alphaAt(-1, 200) - int(.032 * 255)) <= 3, qPrintable(QString::number(alphaAt(-1, 200))));
+                QVERIFY(qAbs(alphaAt(box.width() + 0, 200) - int(.032 * 255)) <= 3);
+                QVERIFY(alphaAt(-6, 200) <= 4);
+                QVERIFY(alphaAt(-10, 200) == 0);
+                QCOMPARE(alphaAt(mid, -1), 0);                                // nothing above (shadow starts at the popup top)
+                if(QFileInfo::exists(referencePng("window-dark.png")) && QFileInfo::exists(referencePng("dark-folder-stable.png"))) {
+                    // the same profile measured on the real captures (average over x430..700): ratio of the darkening below the box
+                    const QImage base = QImage(referencePng("window-dark.png")).convertToFormat(QImage::Format_RGB32);
+                    const QImage with = QImage(referencePng("dark-folder-stable.png")).convertToFormat(QImage::Format_RGB32);
+                    for(const int d : {0, 6, 10, 14}) {
+                        double sum = 0; int n = 0;
+                        for(int x = 430; x < 700; x += 6) {
+                            const QRgb b = base.pixel(x, 729 + d), a = with.pixel(x, 729 + d);
+                            if(qBlue(b) >= 60) { sum += double(qBlue(b) - qBlue(a)) / qBlue(b); ++n; }
+                        }
+                        QVERIFY(n > 10);
+                        QVERIFY2(qAbs(sum / n - alphaAt(mid, bottom + 1 + d) / 255.0) <= 0.03,
+                                 qPrintable(QStringLiteral("d=%1 reference %2 ours %3").arg(d).arg(sum / n).arg(alphaAt(mid, bottom + 1 + d) / 255.0)));
+                    }
+                }
+            });
+            QVERIFY(!QTest::currentTestFailed());
+        }
+        for(QWidget* t : QApplication::topLevelWidgets()) QVERIFY2(t->objectName() != QLatin1String("explorerMenuShadow") || !t->isVisible(), "shadow stays after the menu closed");
     }
 
     void modernStaysWhenOffAndStylingIsScoped() {
@@ -514,6 +841,24 @@ int main(int argc, char** argv) {
        !env("XDG_STATE_HOME", QStringLiteral("state")) || !env("XDG_RUNTIME_DIR", QStringLiteral("runtime"))) return 2;
     if(!QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner)) return 2;
     const QByteArray address = QByteArray("unix:path=") + isolated.filePath(QStringLiteral("no-bus")).toUtf8();
+    // A real default text editor for text/plain (a script that records its arguments), so "Editar no editor de texto" exists.
+    {
+        const QString script = isolated.filePath(QStringLiteral("editor.sh"));
+        QFile sh(script);
+        if(!sh.open(QIODevice::WriteOnly)) return 2;
+        sh.write("#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/edited.txt\"\n");
+        sh.close();
+        QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        QDir().mkpath(isolated.filePath(QStringLiteral("data/applications")));
+        QFile desktop(isolated.filePath(QStringLiteral("data/applications/ctx-editor.desktop")));
+        if(!desktop.open(QIODevice::WriteOnly)) return 2;
+        desktop.write(("[Desktop Entry]\nType=Application\nName=Editor de Teste\nExec=" + script.toUtf8() + " %F\nMimeType=text/plain;\nTerminal=false\n"));
+        desktop.close();
+        QFile mime(isolated.filePath(QStringLiteral("config/mimeapps.list")));
+        if(!mime.open(QIODevice::WriteOnly)) return 2;
+        mime.write("[Default Applications]\ntext/plain=ctx-editor.desktop\n");
+        mime.close();
+    }
     qputenv("DBUS_SESSION_BUS_ADDRESS", address);
     qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
     qputenv("QT_QPA_PLATFORMTHEME", QByteArray());

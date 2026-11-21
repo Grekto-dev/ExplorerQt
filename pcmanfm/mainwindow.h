@@ -102,6 +102,8 @@ public:
 
     // Common tail for legacy actions and A09: restore the Details layout and sync the active tab's menu.
     void viewModeChanged(TabPage* page);
+    // Classic context menu "Exibir": one exclusive entry per available Visualizar mode (same actions as the toolbar menu).
+    void fillContextViewMenu(QMenu* menu);
 
     static MainWindow* lastActive() {
         return lastActive_;
