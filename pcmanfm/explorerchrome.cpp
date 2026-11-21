@@ -312,9 +312,8 @@ public:
 
 private:
     void resizeEvent(QResizeEvent* event) override {
-        // At the 760px client minimum the wide pitches would push Details
-        // into Qt's extension. Reclaim 6 * 4px from the icon-only buttons;
-        // their glyphs and the menu/label widths stay unchanged.
+        // Keep both menu buttons and Details visible at 760px by reclaiming
+        // width from the six icon-only buttons, without shrinking the glyphs.
         const int pitch = event->size().width() < kCompactBelow ? kCompactPitch : kWidePitch;
         for(auto* button : operationButtons_) {
             if(button->minimumWidth() != pitch) button->setFixedWidth(pitch);
@@ -322,10 +321,51 @@ private:
         QToolBar::resizeEvent(event);
     }
 
-    static constexpr int kCompactBelow = 800;
+    static constexpr int kCompactBelow = 820;
     static constexpr int kWidePitch = 48;
-    static constexpr int kCompactPitch = 44;
+    static constexpr int kCompactPitch = 38;
     QList<QToolButton*> operationButtons_;
+};
+
+class ExplorerMoreMenu final : public QMenu {
+public:
+    explicit ExplorerMoreMenu(QToolBar* bar) : QMenu(bar), bar_(bar) {
+        setObjectName(QStringLiteral("explorerMoreMenu"));
+        setMinimumWidth(190);
+        applyStyle();
+    }
+    void setAnchor(QToolButton* button) { anchor_ = button; }
+
+    void applyStyle() {
+        const bool dark = ExplorerAnimation::darkMode();
+        setStyleSheet(QStringLiteral(
+            "QMenu#explorerMoreMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:4px 0; }"
+            "QMenu#explorerMoreMenu::item { min-height:22px; padding:4px 10px 4px 10px; margin:1px 3px; border-radius:4px; }"
+            "QMenu#explorerMoreMenu::item:selected { background:%4; color:%2; }"
+            "QMenu#explorerMoreMenu::item:disabled { color:%5; }"
+            "QMenu#explorerMoreMenu::separator { height:1px; margin:4px 0; background:%6; }")
+            .arg(dark ? QStringLiteral("#2c2c2c") : QStringLiteral("#fcfcfc"),
+                 dark ? QStringLiteral("#ffffff") : QStringLiteral("#202020"),
+                 dark ? QStringLiteral("#3d3d3d") : QStringLiteral("#e9e9e9"),
+                 dark ? QStringLiteral("#383838") : QStringLiteral("#f2f2f3"),
+                 dark ? QStringLiteral("#969696") : QStringLiteral("#707070"),
+                 dark ? QStringLiteral("#3d3d3d") : QStringLiteral("#ededed")));
+    }
+
+private:
+    void showEvent(QShowEvent* event) override {
+        QMenu::showEvent(event);
+        if(!anchor_) return;
+        const QPoint buttonEnd = anchor_->mapToGlobal(anchor_->rect().bottomRight());
+        const auto bounds = anchor_->screen()->availableGeometry();
+        const int below = bar_->mapToGlobal(QPoint(0, bar_->height() + 2)).y();
+        const int above = bar_->mapToGlobal(QPoint()).y() - height() - 2;
+        const int y = below + height() - 1 <= bounds.bottom() ? below : above;
+        move(qBound(bounds.left(), buttonEnd.x() - width() + 1, qMax(bounds.left(), bounds.right() - width() + 1)),
+             qBound(bounds.top(), y, qMax(bounds.top(), bounds.bottom() - height() + 1)));
+    }
+    QToolBar* bar_;
+    QToolButton* anchor_ = nullptr;
 };
 
 class TitleBar : public QWidget {
@@ -1021,8 +1061,8 @@ QToolBar#explorerCommands QToolButton#explorerNew::menu-indicator { right:13px; 
 QToolBar#explorerCommands QToolButton#explorerSort { padding-left:11px; }
 QToolBar#explorerCommands QToolButton#explorerView { padding-left:12px; }
 QToolBar#explorerCommands QToolButton#explorerDetails { padding-left:2px; }
-QToolBar#explorerCommands QToolButton#explorerMore { padding-right:5px; }
-QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator { image:none; width:0; height:0; }
+QToolBar#explorerCommands QToolButton#explorerMore, QToolBar#explorerCommands QToolButton#explorerAdvanced { padding-right:5px; }
+QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator, QToolBar#explorerCommands QToolButton#explorerAdvanced::menu-indicator { image:none; width:0; height:0; }
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
 QToolBar#explorerNavigation::separator { background:transparent; width:0; margin:0; }
 QTabBar#explorerTabs { background:transparent; }
@@ -1101,7 +1141,8 @@ void MainWindow::applyExplorerTheme() {
         button->update();   // icons repaint with the new ink (they read the scheme when painted)
     }
     for(auto* menu : findChildren<QMenu*>()) {
-        if(!menu->styleSheet().isEmpty()) ExplorerAnimation::styleMenu(menu);
+        if(menu->objectName() == QLatin1String("explorerMoreMenu")) static_cast<ExplorerMoreMenu*>(menu)->applyStyle();
+        else if(!menu->styleSheet().isEmpty()) ExplorerAnimation::styleMenu(menu);
     }
     if(explorerSearch_) explorerSearch_->update();
     applyExplorerNavStyle(ui.sidePane, ui.statusbar, dark);   // nav front
@@ -1145,9 +1186,9 @@ void MainWindow::setupExplorerChrome() {
     ui.toolBar->addAction(ui.actionGo); ui.actionGo->setVisible(false);
     explorerSearch_ = new QLineEdit(this); explorerSearch_->setObjectName(QStringLiteral("explorerSearch"));
     // Label matches Windows ("Pesquisar em <pasta>"), behaviour stays the LOCAL name filter of the current folder (no recursive
-    // search): the tooltip says so and recursive search remains "Buscar arquivos" in the Mais menu.
+    // search): the tooltip says so and recursive search remains "Buscar arquivos" in the advanced menu.
     explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(tr("esta pasta"))); explorerSearch_->setAccessibleName(tr("Filtrar arquivos nesta pasta"));
-    explorerSearch_->setToolTip(tr("Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu Mais."));
+    explorerSearch_->setToolTip(tr("Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado."));
     explorerSearch_->setClearButtonEnabled(true); explorerSearch_->setFixedSize(253,ExplorerTokens::kFieldHeight);
     explorerSearch_->addAction(icon("search"),QLineEdit::TrailingPosition);
     auto* searchHost = new QWidget(ui.toolBar);
@@ -1177,8 +1218,8 @@ void MainWindow::setupExplorerChrome() {
         b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b);
         commands->addOperationButton(b);
     };
-    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width) {
-        ExplorerAnimation::styleMenu(menu);
+    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true) {
+        if(standardStyle) ExplorerAnimation::styleMenu(menu);
         auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(glyph);
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
@@ -1198,7 +1239,38 @@ void MainWindow::setupExplorerChrome() {
     ui.menu_View_2->addAction(ui.actionShowHidden); ui.menu_View_2->addAction(ui.actionShowThumbnails);
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
     menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117); divider();
-    auto* more = menuButton(ui.actionMenu->menu(),"explorerMore",icon("more"),tr("Mais"),42); more->setToolButtonStyle(Qt::ToolButtonIconOnly); more->setFixedWidth(42);
+    auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
+    auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Mais"), 42, false);
+    more->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    more->setFixedWidth(42);
+    more->setFocusPolicy(Qt::StrongFocus);
+    moreMenu->setAnchor(more);
+    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", icon("chevron-up"), tr("Menu avançado"), 32);
+    advanced->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    advanced->setFixedWidth(32);
+    advanced->setFocusPolicy(Qt::StrongFocus);
+
+    auto* pinAction = moreMenu->addAction(tr("Fixar no Acesso rápido"));
+    pinAction->setEnabled(false);
+    moreMenu->addSeparator();
+    // Proxies retain the original QActions (and their shortcuts) in the original menus.
+    const auto proxy = [moreMenu](const QString& text, QAction* source) {
+        auto* action = moreMenu->addAction(text);
+        QObject::connect(action, &QAction::triggered, source, &QAction::trigger);
+    };
+    proxy(tr("Selecionar tudo"), ui.actionSelectAll);
+    proxy(tr("Limpar seleção"), ui.actionDeselectAll);
+    proxy(tr("Inverter seleção"), ui.actionInvertSelection);
+    moreMenu->addSeparator();
+    connect(moreMenu->addAction(icon("properties"), tr("Propriedades")), &QAction::triggered, this, [this] {
+        if(auto* page = currentPage(); page && !page->selectedFiles().empty()) on_actionFileProperties_triggered();
+        else on_actionFolderProperties_triggered();
+    });
+    const auto moreOptions = [this] {
+        // TODO(phase6-options-integration): replace ONLY this bridge with showExplorerFolderOptions(this).
+        on_actionPreferences_triggered();
+    };
+    connect(moreMenu->addAction(tr("Opções")), &QAction::triggered, this, moreOptions);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
     // No separate "Propriedades" button (A11 has none): the QActions stay in the context menus and on Alt+Enter.
     // "Detalhes" toggles the details pane in Windows; this app has no details pane, so the button is present but disabled.

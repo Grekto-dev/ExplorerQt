@@ -472,7 +472,7 @@ private Q_SLOTS:
         QVERIFY(bar);
         QCOMPARE(w->minimumWidth(), 760);
         const auto buttons = bar->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^explorer")), Qt::FindDirectChildrenOnly);
-        QCOMPARE(buttons.size(), 11);
+        QCOMPARE(buttons.size(), 12);
         QList<QRect> wide;
         for(auto* b : buttons) wide << b->geometry();
         const QImage before = bar->grab().toImage();
@@ -581,7 +581,7 @@ private Q_SLOTS:
             QTest::mouseClick(show, Qt::LeftButton, {}, show->actionGeometry(hidden).center());
             QCOMPARE(w->currentPage()->showHidden(), !previous);
         });
-        clickMenu("explorerMore", [&](QMenu* menu) {
+        clickMenu("explorerAdvanced", [&](QMenu* menu) {
             auto* tools = w->findChild<QMenu*>(QStringLiteral("menu_Tool"));
             QVERIFY(tools && menu->actions().contains(tools->menuAction()));
             menu->setActiveAction(tools->menuAction());
@@ -599,6 +599,63 @@ private Q_SLOTS:
         QVERIFY(details && details->defaultAction() && !details->isEnabled() && !details->defaultAction()->isCheckable());
         QCOMPARE(details->accessibleName(), QStringLiteral("Detalhes"));
         QVERIFY(details->toolTip().contains(QStringLiteral("indisponível")));
+    }
+    void moreAndAdvancedOpenTheirOwnMenus_data() {
+        QTest::addColumn<int>("width");
+        QTest::newRow("min") << 760;
+        QTest::newRow("wide") << 1104;
+    }
+    void moreAndAdvancedOpenTheirOwnMenus() {
+        QFETCH(int, width);
+        auto w = open(darkPalette());
+        w->resize(width, 642);
+        QCoreApplication::processEvents();
+        auto* more = w->findChild<QToolButton*>(QStringLiteral("explorerMore"));
+        auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
+        QVERIFY(more && advanced && more->isVisible() && advanced->isVisible());
+        QCOMPARE(advanced->geometry().left(), more->geometry().right() + 1);
+        QVERIFY(!advanced->accessibleName().isEmpty() && advanced->focusPolicy() != Qt::NoFocus);
+        auto* original = w->findChild<QAction*>(QStringLiteral("actionMenu"));
+        QVERIFY(original && original->menu());
+        QCOMPARE(advanced->menu(), original->menu());
+        QCOMPARE(advanced->menu()->actions().size(), 7);
+        auto* menu = more->menu();
+        QVERIFY(menu && menu != original->menu());
+        auto* select = w->findChild<QAction*>(QStringLiteral("actionSelectAll"));
+        auto* edit = w->findChild<QMenu*>(QStringLiteral("menu_Edit"));
+        QVERIFY(select && edit && edit->actions().contains(select));
+        const auto shortcut = select->shortcut();
+        QCOMPARE(shortcut, QKeySequence(Qt::CTRL | Qt::Key_A));
+
+        bool checked = false;
+        QTimer::singleShot(0, menu, [&] {
+            const auto close = qScopeGuard([&] { menu->close(); });
+            QVERIFY(menu->isVisible());
+            QCOMPARE(QApplication::activePopupWidget(), menu);
+            QCOMPARE(menu->geometry().right(), more->mapToGlobal(more->rect().bottomRight()).x());
+            QVERIFY(menu->y() > more->mapToGlobal(more->rect().bottomRight()).y());
+            QStringList rows;
+            for(auto* a : menu->actions()) {
+                rows << (a->isSeparator() ? QStringLiteral("|") : a->text());
+                if(!a->isSeparator()) {
+                    QVERIFY(qAbs(menu->actionGeometry(a).height() - 32) <= 1);
+                    QVERIFY(a != select);
+                }
+            }
+            QCOMPARE(rows, QStringList({QStringLiteral("Fixar no Acesso rápido"), QStringLiteral("|"),
+                QStringLiteral("Selecionar tudo"), QStringLiteral("Limpar seleção"), QStringLiteral("Inverter seleção"),
+                QStringLiteral("|"), QStringLiteral("Propriedades"), QStringLiteral("Opções")}));
+            QCOMPARE(select->shortcut(), shortcut);
+            checked = true;
+        });
+        QTest::mouseClick(more, Qt::LeftButton);
+        QVERIFY(checked);
+
+        QSignalSpy shown(advanced->menu(), &QMenu::aboutToShow);
+        QTimer::singleShot(0, advanced->menu(), &QMenu::close);
+        advanced->setFocus();
+        QTest::keyClick(advanced, Qt::Key_Space);
+        QCOMPARE(shown.count(), 1);
     }
     void annotatedCommandInk_data() {
         QTest::addColumn<QRect>("roi");
