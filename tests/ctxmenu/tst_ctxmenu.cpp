@@ -81,6 +81,11 @@ class CtxMenuTest : public QObject {
     // Real right click: libfm builds the menu, View::prepareFileMenu/prepareFolderMenu decide the style, exec() blocks;
     // `inspect` runs inside the popup's event loop and the menu is closed afterwards.
     static void rightClick(MainWindow& w, const QString& name, const std::function<void(QMenu*)>& inspect) {
+        rightClickMany(w, name.isEmpty() ? QStringList() : QStringList{name}, inspect);
+    }
+    // Several names = a multi selection; the click lands on the first one.
+    static void rightClickMany(MainWindow& w, const QStringList& names, const std::function<void(QMenu*)>& inspect) {
+        const QString name = names.value(0);
         auto* page = w.currentPage();
         auto* fv = page->folderView();
         auto* cv = fv->childView();
@@ -90,6 +95,10 @@ class CtxMenuTest : public QObject {
             const auto idx = childIndex(page, name);
             cv->clearSelection();
             cv->setCurrentIndex(idx);   // selects like a click does (the view's own selection command)
+            for(int i = 1; i < names.size(); ++i) {
+                QTRY_VERIFY(childIndex(page, names.at(i)).isValid());
+                cv->selectionModel()->select(childIndex(page, names.at(i)), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+            }
             vp = cv->visualRect(idx).center();
         }
         else {
@@ -158,6 +167,13 @@ private Q_SLOTS:
         QVERIFY(QDir(root_->path()).mkdir(QStringLiteral("Documentos")));
         QFile f(root_->filePath(QStringLiteral("a.txt")));
         QVERIFY(f.open(QIODevice::WriteOnly)); f.write("hello"); f.close();
+        const auto blob = [&](const char* name, const QByteArray& bytes) {
+            QFile b(root_->filePath(QString::fromUtf8(name)));
+            QVERIFY(b.open(QIODevice::WriteOnly)); b.write(bytes); b.close();
+        };
+        blob("foto.jpg", QByteArray("\xff\xd8\xff\xe0\0\x10JFIF\0\1\1\0\0\1\0\1\0\0\xff\xd9", 22));
+        blob("musica.mp3", QByteArray("ID3\x03\0\0\0\0\0\0\xff\xfb\x90\x00", 14));
+        blob("pacote.zip", QByteArray("PK\x05\x06\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 22));
         QDir().mkpath(QDir::homePath() + QStringLiteral("/Desktop"));
         QDir().mkpath(QDir::homePath() + QStringLiteral("/Documents"));
         QFile::remove(QDir::homePath() + QStringLiteral("/Documents/a.txt"));
@@ -190,7 +206,7 @@ private Q_SLOTS:
             // Archiver entries (libfm "extras"), if the host has an archiver, sit between "Copiar como caminho" and "Enviar para".
             const int a = got.indexOf(QStringLiteral("Copiar como caminho")), b = got.indexOf(QStringLiteral("Enviar para"));
             QVERIFY(a > 0 && b > a);
-            const QStringList extras = got.mid(a + 2, b - a - 3);
+            const QStringList extras = b - a - 3 > 0 ? got.mid(a + 2, b - a - 3) : QStringList();
             for(int i = 0; i < extras.size(); ++i) got.removeAt(a + 2);
             if(!extras.isEmpty()) got.removeAt(a + 1);   // the divider that framed the extras group
             const QStringList expected = sl({"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Abrir com", "-",
@@ -242,6 +258,118 @@ private Q_SLOTS:
             QVERIFY(got.mid(got.size() - 11) == sl({"-", "Enviar para", "-", "Recortar", "Copiar", "-", "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"}));
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+    // ---- File menu order per type (reference: dark-file-{txt,jpg,mp3,zip}.png, dark-multi-all.png) ----
+    // Each table is the reference sequence transcribed from the capture. `expected()` removes what has no real Linux function
+    // (kWindowsOnlyOmitted) and collapses the dividers that this leaves empty; the result must equal the actual menu.
+    static QStringList expectedFromReference(const QStringList& ref, const QStringList& keep, const QMap<QString, QString>& rename = {}) {
+        QStringList out;
+        for(const QString& item : ref) {
+            if(item == QLatin1String("-")) { if(!out.isEmpty() && out.last() != QLatin1String("-")) out << item; continue; }
+            if(keep.contains(item)) out << rename.value(item, item);
+        }
+        while(!out.isEmpty() && out.last() == QLatin1String("-")) out.removeLast();
+        return out;
+    }
+    static const QStringList& keptFileItems() {
+        static const QStringList k = sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Editar no Bloco de Notas", "Abrir com…",
+            "Abrir com", "Extrair Tudo…", "Copiar como caminho", "Enviar para", "Recortar", "Copiar", "Criar atalho", "Excluir", "Renomear", "Propriedades"});
+        return k;
+    }
+    static QMap<QString, QString> fileRenames() {
+        return {{QStringLiteral("Editar no Bloco de Notas"), QStringLiteral("Editar no editor de texto")}, {QStringLiteral("Abrir com…"), QStringLiteral("Abrir com")}};
+    }
+    static QStringList tailRef() { return sl({"-", "Enviar para", "-", "Recortar", "Copiar", "-", "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"}); }
+
+    void fileMenuOrderPerTypeMatchesReferenceMinusOmitted_data() {
+        QTest::addColumn<QStringList>("names");
+        QTest::addColumn<QStringList>("reference");
+        QTest::addColumn<QStringList>("linuxExtra");   // [after-item, extra] pairs: real Linux entries with no Windows counterpart
+        const QStringList tail = tailRef();
+        QTest::newRow("txt") << QStringList{QStringLiteral("a.txt")}
+            << (sl({"Abrir", "Perguntar ao Copilot", "Editar", "Imprimir", "Editar no Bloco de Notas", "Adicionar aos Favoritos", "Verificar com o Microsoft Defender…", "Abrir com…",
+                    "-", "Conceder acesso a", "Copiar como caminho", "Compartilhar", "Restaurar versões anteriores"}) + tail) << QStringList();
+        QTest::newRow("jpg") << QStringList{QStringLiteral("foto.jpg")}
+            << (sl({"Abrir", "Editar com Fotos", "Perguntar ao Copilot", "Editar com o Paint", "Edite com o Clipchamp", "Definir como fundo da área de trabalho", "Imprimir",
+                    "Editar no Bloco de Notas", "Adicionar aos Favoritos", "-", "Girar para a direita", "Girar para a esquerda", "-", "Transmitir para Dispositivo",
+                    "Verificar com o Microsoft Defender…", "Abrir com", "-", "Conceder acesso a", "Copiar como caminho", "Compartilhar", "Restaurar versões anteriores"}) + tail) << QStringList();
+        QTest::newRow("mp3") << QStringList{QStringLiteral("musica.mp3")}
+            << (sl({"Abrir", "Edite com o Clipchamp", "Adicione à fila de reprodução do Reprodutor Multimídia", "Toque com o Reprodutor Multimídia", "Editar no Bloco de Notas",
+                    "Adicionar aos Favoritos", "Transmitir para Dispositivo", "Verificar com o Microsoft Defender…", "Abrir com", "-", "Conceder acesso a", "Copiar como caminho",
+                    "Compartilhar", "Restaurar versões anteriores"}) + tail) << QStringList();
+        QTest::newRow("zip") << QStringList{QStringLiteral("pacote.zip")}
+            << (sl({"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Adicionar aos Favoritos", "-", "Extrair Tudo…", "Fixar em Iniciar", "Verificar com o Microsoft Defender…",
+                    "Abrir com…", "-", "Conceder acesso a", "Copiar como caminho", "Compartilhar", "Restaurar versões anteriores"}) + tail) << sl({"Extrair Tudo…", "Extrair aqui"});
+        QTest::newRow("multi") << QStringList{QStringLiteral("Documentos"), QStringLiteral("a.txt"), QStringLiteral("foto.jpg")}
+            << (sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Editar no Bloco de Notas", "Abrir no Terminal", "Verificar com o Microsoft Defender…", "-",
+                    "Conceder acesso a", "Copiar como caminho"}) + tail) << QStringList();
+    }
+    void fileMenuOrderPerTypeMatchesReferenceMinusOmitted() {
+        QFETCH(QStringList, names);
+        QFETCH(QStringList, reference);
+        QFETCH(QStringList, linuxExtra);
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            QStringList expected = expectedFromReference(reference, keptFileItems(), fileRenames());
+            if(names == QStringList{QStringLiteral("pacote.zip")}) {   // the Windows treats .zip as a folder (kWindowsOnlyOmitted): no new tab/window for a file
+                expected.removeAll(QStringLiteral("Abrir em nova janela"));
+                expected.removeAll(QStringLiteral("Abrir em nova guia"));
+            }
+            if(!linuxExtra.isEmpty()) {   // "Extrair aqui" follows "Extrair Tudo…"
+                const int at = expected.indexOf(linuxExtra.first());
+                if(at < 0) QSKIP("no archiver configured in this environment (libfm adds Extrair only with one)");
+                expected.insert(at + 1, linuxExtra.last());
+            }
+            rightClickMany(w, names, [&](QMenu* m) {
+                QStringList got = layout(m);
+                QVERIFY2(got == expected, qPrintable(QStringLiteral("\n got: ") + got.join(QStringLiteral(" | ")) + QStringLiteral("\n exp: ") + expected.join(QStringLiteral(" | "))));
+                QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
+                QVERIFY(find(m, QStringLiteral("Abrir"))->font().bold());
+            });
+            QVERIFY(!QTest::currentTestFailed());
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
+    void editorEntryRunsTheDefaultTextEditorOnRegularFiles() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) {
+            QAction* edit = find(m, QStringLiteral("Editar no editor de texto"));
+            QVERIFY(edit);
+            edit->trigger();
+        });
+        // The fixture editor (main(): script next to XDG_DATA_HOME) records its arguments in ../edited.txt.
+        const QString marker = QDir::cleanPath(QString::fromUtf8(qgetenv("XDG_DATA_HOME")) + QStringLiteral("/../edited.txt"));
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(marker), 5000);
+        QFile f(marker);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QVERIFY(QString::fromUtf8(f.readAll()).contains(root_->filePath(QStringLiteral("a.txt"))));
+    }
+
+    void sendToLikeTheReferenceDesktopShortcutDocumentsAndCompress() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const QString desk = QDir::homePath() + QStringLiteral("/Desktop");
+        rightClick(w, QStringLiteral("a.txt"), [&](QMenu* m) {
+            QMenu* sub = find(m, QStringLiteral("Enviar para"))->menu();
+            QVERIFY(sub);
+            QStringList labels;
+            for(QAction* a : sub->actions()) labels << plain(a->text());
+            // reference order: Área de Trabalho (criar atalho), [email, bluetooth: omitted], Documentos, Pasta compactada, volumes
+            QCOMPARE(labels.value(0), QStringLiteral("Área de Trabalho (criar atalho)"));
+            QCOMPARE(labels.value(1), QStringLiteral("Documentos"));
+            if(labels.contains(QStringLiteral("Pasta compactada"))) QCOMPARE(labels.value(2), QStringLiteral("Pasta compactada"));
+            for(QAction* a : sub->actions()) if(plain(a->text()).startsWith(QStringLiteral("Área de Trabalho"))) a->trigger();
+        });
+        QVERIFY(QFileInfo(desk + QStringLiteral("/a.txt - Atalho")).isSymLink());   // a shortcut, not a copy
+        QVERIFY(!QFileInfo(desk + QStringLiteral("/a.txt")).exists());
     }
 
     void actionsReallyRun() {
@@ -628,6 +756,24 @@ int main(int argc, char** argv) {
        !env("XDG_STATE_HOME", QStringLiteral("state")) || !env("XDG_RUNTIME_DIR", QStringLiteral("runtime"))) return 2;
     if(!QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner)) return 2;
     const QByteArray address = QByteArray("unix:path=") + isolated.filePath(QStringLiteral("no-bus")).toUtf8();
+    // A real default text editor for text/plain (a script that records its arguments), so "Editar no editor de texto" exists.
+    {
+        const QString script = isolated.filePath(QStringLiteral("editor.sh"));
+        QFile sh(script);
+        if(!sh.open(QIODevice::WriteOnly)) return 2;
+        sh.write("#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/edited.txt\"\n");
+        sh.close();
+        QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        QDir().mkpath(isolated.filePath(QStringLiteral("data/applications")));
+        QFile desktop(isolated.filePath(QStringLiteral("data/applications/ctx-editor.desktop")));
+        if(!desktop.open(QIODevice::WriteOnly)) return 2;
+        desktop.write(("[Desktop Entry]\nType=Application\nName=Editor de Teste\nExec=" + script.toUtf8() + " %F\nMimeType=text/plain;\nTerminal=false\n"));
+        desktop.close();
+        QFile mime(isolated.filePath(QStringLiteral("config/mimeapps.list")));
+        if(!mime.open(QIODevice::WriteOnly)) return 2;
+        mime.write("[Default Applications]\ntext/plain=ctx-editor.desktop\n");
+        mime.close();
+    }
     qputenv("DBUS_SESSION_BUS_ADDRESS", address);
     qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
     qputenv("QT_QPA_PLATFORMTHEME", QByteArray());

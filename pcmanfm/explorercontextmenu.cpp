@@ -5,7 +5,9 @@
 #include "exploreranimation.h"
 #include "explorertokens.h"
 #include <libfm-qt6/core/bookmarks.h>
+#include <libfm-qt6/core/archiver.h>
 #include <libfm-qt6/core/filepath.h>
+#include <libfm-qt6/core/mimetype.h>
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -24,6 +26,8 @@
 #include <QKeyEvent>
 #include <QSet>
 #include <QStandardPaths>
+#include <QStorageInfo>
+#include <gio/gio.h>
 
 namespace PCManFM {
 namespace ExplorerContextMenu {
@@ -89,14 +93,16 @@ QAction* makeAction(QMenu* parent, const QString& text, QObject* context, std::f
     return a;
 }
 
-void createShortcuts(QWidget* parent, const Fm::FileInfoList& files) {
+// `destDir` empty = next to the item (Criar atalho); otherwise the shortcut goes into destDir (Enviar para > Área de Trabalho).
+void createShortcuts(QWidget* parent, const Fm::FileInfoList& files, const QString& destDir = QString()) {
     QStringList failed;
     for(const auto& file : files) {
         const QString target = nativePath(file->path());
         if(target.isEmpty()) continue;
         const QFileInfo info(target);
-        const QString linkName = shortcutNameFor(info.absolutePath(), info.fileName());
-        if(!QFile::link(target, info.absolutePath() + QLatin1Char('/') + linkName)) failed << info.fileName();
+        const QString dir = destDir.isEmpty() ? info.absolutePath() : destDir;
+        const QString linkName = shortcutNameFor(dir, info.fileName());
+        if(!QFile::link(target, dir + QLatin1Char('/') + linkName)) failed << info.fileName();
     }
     if(!failed.isEmpty() && parent) {
         auto* box = new QMessageBox(QMessageBox::Warning, QObject::tr("Criar atalho"),
@@ -106,35 +112,100 @@ void createShortcuts(QWidget* parent, const Fm::FileInfoList& files) {
     }
 }
 
-QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files) {
-    struct Target { QString label; QString dir; };
+bool archiverCanCreate() {
+    auto* archiver = Fm::Archiver::defaultArchiver();
+    return archiver && archiver->canCreateArchive();
+}
+
+// Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Área de Trabalho (criar atalho),
+// [Destinatário de email, Dispositivo Bluetooth: omitted], Documentos, Pasta compactada, unidades. Bookmarks (our addition) come last.
+QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompress) {
+    struct Target { QString label; QString dir; bool shortcut = false; };
     QList<Target> targets;
     QSet<QString> seen;
-    const auto add = [&](const QString& label, const QString& dir) {
+    const auto add = [&](const QString& label, const QString& dir, bool shortcut = false) {
         const QString clean = QDir::cleanPath(dir);
         if(clean.isEmpty() || !QFileInfo(clean).isDir() || seen.contains(clean)) return;
         seen.insert(clean);
-        targets << Target{label, clean};
+        targets << Target{label, clean, shortcut};
     };
-    add(QObject::tr("Área de Trabalho"), QStandardPaths::writableLocation(QStandardPaths::DesktopLocation));
+    add(QObject::tr("Área de Trabalho (criar atalho)"), QStandardPaths::writableLocation(QStandardPaths::DesktopLocation), true);
     add(QObject::tr("Documentos"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
-    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
-        const QString dir = nativePath(item->path());
-        if(!dir.isEmpty()) add(item->name(), dir);
-    }
-    if(targets.isEmpty()) return nullptr;   // nothing real to send to: omit the entry instead of showing an empty submenu
+    const bool compress = archiverCanCreate();
+    if(hasCompress) *hasCompress = compress;
     auto* sub = new QMenu(parent);
     sub->setObjectName(QStringLiteral("explorerSendToMenu"));
     Fm::FilePathList sources;
     for(const auto& f : files) sources.push_back(f->path());
-    for(const auto& t : targets) {
+    QPointer<QMenu> guard(parent);
+    const auto addTarget = [&](const Target& t) {
         const QString label = QString(t.label).replace(QLatin1Char('&'), QStringLiteral("&&"));
-        QPointer<QMenu> guard(parent);
-        sub->addAction(makeAction(sub, label, sub, [sources, dir = t.dir, guard] {
-            Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), guard ? guard->parentWidget() : nullptr);
-        }));
+        if(t.shortcut)
+            sub->addAction(makeAction(sub, label, sub, [files, dir = t.dir, guard] { createShortcuts(guard ? guard->parentWidget() : nullptr, files, dir); }));
+        else
+            sub->addAction(makeAction(sub, label, sub, [sources, dir = t.dir, guard] {
+                Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), guard ? guard->parentWidget() : nullptr);
+            }));
+    };
+    for(const auto& t : targets) addTarget(t);
+    // "Pasta compactada": the system archiver's own create-archive command (libfm Archiver), same as the libfm "Compress" entry.
+    if(compress) {
+        auto* a = makeAction(sub, QObject::tr("Pasta compactada"), sub, [sources] {
+            if(auto* archiver = Fm::Archiver::defaultArchiver()) archiver->createArchive(nullptr, sources);
+        });
+        a->setObjectName(QStringLiteral("explorerSendToCompress"));
+        // after Documentos (reference order), i.e. right after the XDG targets
+        QAction* before = nullptr;
+        const auto acts = sub->actions();
+        if(acts.size() > targets.size()) before = acts.at(targets.size());
+        sub->insertAction(before, a);
     }
+    // Mounted removable/network volumes (reference: "unidade de rede"/CD): real mount points under /media, /run/media, /mnt.
+    for(const QStorageInfo& v : QStorageInfo::mountedVolumes()) {
+        const QString root = v.rootPath();
+        if(!v.isValid() || !v.isReady() || v.isReadOnly()) continue;
+        if(!(root.startsWith(QStringLiteral("/media/")) || root.startsWith(QStringLiteral("/run/media/")) || root.startsWith(QStringLiteral("/mnt/")))) continue;
+        if(seen.contains(QDir::cleanPath(root))) continue;
+        seen.insert(QDir::cleanPath(root));
+        const QString name = v.displayName().isEmpty() ? QFileInfo(root).fileName() : v.displayName();
+        addTarget(Target{name, root, false});
+    }
+    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
+        const QString dir = nativePath(item->path());
+        if(!dir.isEmpty() && !seen.contains(QDir::cleanPath(dir)) && QFileInfo(dir).isDir()) { seen.insert(QDir::cleanPath(dir)); addTarget(Target{item->name(), dir, false}); }
+    }
+    if(sub->isEmpty()) { delete sub; return nullptr; }   // nothing real to send to: omit the entry instead of showing an empty submenu
     return sub;
+}
+
+// Default text editor (g_app_info default for text/plain), for "Editar no editor de texto". Null when none is configured.
+QString defaultTextEditorName() {
+    GAppInfo* app = g_app_info_get_default_for_type("text/plain", FALSE);
+    if(!app) return {};
+    const QString name = QString::fromUtf8(g_app_info_get_name(app));
+    g_object_unref(app);
+    return name.isEmpty() ? QStringLiteral("?") : name;
+}
+
+bool launchInTextEditor(const QStringList& paths) {
+    GAppInfo* app = g_app_info_get_default_for_type("text/plain", FALSE);
+    if(!app) return false;
+    GList* list = nullptr;
+    for(const auto& p : paths) list = g_list_append(list, g_file_new_for_path(p.toUtf8().constData()));
+    const bool ok = g_app_info_launch(app, list, nullptr, nullptr);
+    g_list_free_full(list, g_object_unref);
+    g_object_unref(app);
+    return ok;
+}
+
+bool isArchiveMime(const Fm::FileInfoPtr& f) {
+    auto* archiver = Fm::Archiver::defaultArchiver();
+    return archiver && f->mimeType() && archiver->isMimeTypeSupported(f->mimeType()->name());
+}
+
+// libfm adds its archiver entries with these (untranslated) labels, from tr() in Fm::FileMenu.
+QSet<QString> libfmTexts(const char* source) {
+    return {QString::fromUtf8(source), QCoreApplication::translate("Fm::FileMenu", source)};
 }
 
 // Replaces the content of `menu` with the given groups (separators between non-empty groups) and styles it.
@@ -275,15 +346,35 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     const auto files = menu->files();
     const bool trash = menu->allTrash();
     bool allDirs = !files.empty(), allNative = !files.empty();
+    Fm::FileInfoList dirs, plainFiles;   // native folders; native non-folder non-archive files (text-editor candidates)
     for(const auto& f : files) {
         if(!f->isDir()) allDirs = false;
         if(!f->path() || !f->path().isNative()) allNative = false;
+        else if(f->isDir()) dirs.push_back(f);
+        else if(!isArchiveMime(f)) plainFiles.push_back(f);
+    }
+    const bool mixed = !allDirs && !dirs.empty();
+    bool sameMime = !files.empty(), allImages = !files.empty();
+    for(const auto& f : files) {
+        const char* name = f->mimeType() ? f->mimeType()->name() : "";
+        if(!f->mimeType() || !files.front()->mimeType() || qstrcmp(name, files.front()->mimeType()->name()) != 0 || f->isDir() != files.front()->isDir()) sameMime = false;
+        if(!f->mimeType() || !g_content_type_is_a(name, "image/*")) allImages = false;
+    }
+
+    // libfm's archiver entries, recognised by their label (source or translated): moved to the "Extrair Tudo…" slot / Enviar para.
+    const QSet<QString> extractToTexts = libfmTexts("Extract to..."), extractHereTexts = libfmTexts("Extract Here"), compressTexts = libfmTexts("Compress");
+    QAction* extractTo = nullptr; QAction* extractHere = nullptr; QAction* compress = nullptr;
+    for(QAction* a : menu->actions()) {
+        if(a->isSeparator()) continue;
+        if(!extractTo && extractToTexts.contains(a->text())) extractTo = a;
+        else if(!extractHere && extractHereTexts.contains(a->text())) extractHere = a;
+        else if(!compress && compressTexts.contains(a->text())) compress = a;
     }
 
     // Everything libfm/View put in the menu that the classic layout does not name goes to the "extras" group.
     const QSet<QAction*> named{menu->openAction(), menu->openWithMenuAction(), menu->createAction(), menu->cutAction(), menu->copyAction(),
                                menu->pasteAction(), menu->deleteAction(), menu->unTrashAction(), menu->renameAction(), menu->propertiesAction(),
-                               parts.newTab, parts.newWindow, parts.terminal};
+                               parts.newTab, parts.newWindow, parts.terminal, extractTo, extractHere, compress};
     QList<QAction*> extras;
     for(QAction* a : menu->actions())
         if(!a->isSeparator() && !named.contains(a)) extras << a;
@@ -300,6 +391,8 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     relabel(parts.newWindow, QObject::tr("Abrir em nova &janela"));
     relabel(parts.terminal, QObject::tr("Abrir no &Terminal"), true);
     if(parts.terminal) parts.terminal->setVisible(terminalConfigured);
+    relabel(extractTo, QObject::tr("Extrair T&udo…"));
+    relabel(extractHere, QObject::tr("Extrair a&qui"));
     relabel(menu->cutAction(), QObject::tr("Rec&ortar"));
     relabel(menu->copyAction(), QObject::tr("Cop&iar"));
     relabel(menu->pasteAction(), QObject::tr("Co&lar"));
@@ -310,14 +403,30 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     relabel(menu->createAction(), QObject::tr("N&ovo"));
     for(QAction* a : extras) a->setIcon(QIcon());
 
-    // New entries, each bound to a real operation.
+    // New entries, each bound to a real operation. Folders inside a mixed selection act on the folders only (reference: multi.png).
+    QAction* newWindow = parts.newWindow;
+    QAction* terminal = parts.terminal;
+    if(mixed && !trash) {
+        newWindow = makeAction(menu, QObject::tr("Abrir em nova &janela"), menu, [dirs] {
+            if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) app->openFolders(dirs);
+        });
+        newWindow->setObjectName(QStringLiteral("explorerClassicNewWindow"));
+        if(terminalConfigured) {
+            terminal = makeAction(menu, QObject::tr("Abrir no &Terminal"), menu, [dirs] {
+                if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()))
+                    for(const auto& d : dirs) app->openFolderInTerminal(d->path());
+            });
+            terminal->setIcon(QIcon::fromTheme(QStringLiteral("utilities-terminal")));
+            terminal->setObjectName(QStringLiteral("explorerClassicTerminal"));
+        }
+    }
     QAction* pin = nullptr;
-    if(allDirs && allNative && !trash) {
-        const Fm::FilePath first = files.front()->path();
+    if(!dirs.empty() && !trash && (allDirs || mixed)) {
+        const Fm::FilePath first = dirs.front()->path();
         const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
-        pin = makeAction(menu, pinned ? QObject::tr("&Desafixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [files] {
+        pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("&Desafixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [dirs] {
             auto bookmarks = Fm::Bookmarks::globalInstance();
-            for(const auto& f : files) {
+            for(const auto& f : dirs) {
                 const auto& path = f->path();
                 std::shared_ptr<const Fm::BookmarkItem> existing;
                 for(const auto& item : bookmarks->items()) if(item->path() == path) existing = item;
@@ -326,7 +435,16 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
             }
         });
         pin->setObjectName(QStringLiteral("explorerClassicPin"));
-        if(files.size() != 1) pin->setText(QObject::tr("&Fixar no Acesso rápido"));
+    }
+    // "Editar no Bloco de Notas" -> the default text editor, only when one is really configured (reference: txt, jpg, mp3, multi; not zip).
+    QAction* editor = nullptr;
+    if(!trash && !plainFiles.empty() && !defaultTextEditorName().isEmpty()) {
+        QStringList paths;
+        for(const auto& f : plainFiles) paths << nativePath(f->path());
+        editor = makeAction(menu, QObject::tr("Editar no editor de &texto"), menu, [paths] { launchInTextEditor(paths); });
+        editor->setIcon(QIcon::fromTheme(QStringLiteral("accessories-text-editor")));
+        editor->setObjectName(QStringLiteral("explorerClassicEditor"));
+        editor->setToolTip(QObject::tr("Abre no editor de texto padrão: %1").arg(defaultTextEditorName()));
     }
     QAction* copyPath = nullptr;
     if(!trash && allNative) {
@@ -338,13 +456,16 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         copyPath->setObjectName(QStringLiteral("explorerClassicCopyPath"));
     }
     QAction* sendTo = nullptr;
+    bool compressMoved = false;
     if(!trash && allNative) {
-        if(QMenu* sub = buildSendTo(menu, files)) {
+        if(QMenu* sub = buildSendTo(menu, files, &compressMoved)) {
             sendTo = new QAction(QObject::tr("En&viar para"), menu);
             sendTo->setObjectName(QStringLiteral("explorerClassicSendTo"));
             sendTo->setMenu(sub);
         }
     }
+    if(compress && !compressMoved) extras << compress;   // no archiver "create" support in the submenu: keep libfm's own entry
+    else if(compress) compress->setVisible(false);       // lives in Enviar para > Pasta compactada now
     QAction* shortcut = nullptr;
     if(!trash && allNative) {
         shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), menu, [files, menu] { createShortcuts(menu->parentWidget(), files); });
@@ -354,14 +475,22 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         shortcut->setEnabled(writable);
     }
 
-    arrange(menu, {
-        {menu->openAction(), parts.newTab, parts.newWindow, pin, parts.terminal, menu->openWithMenuAction()},
-        {copyPath},
-        extras,
-        {sendTo, menu->createAction()},
-        {menu->cutAction(), menu->copyAction(), menu->pasteAction()},
-        {menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()},
-        {menu->propertiesAction()}});
+    // Reference order per type (docs/fidelity/context-menu-reference.md): [Abrir, nova guia, nova janela, Fixar, Editar, Terminal, (Abrir com)]
+    // For archives "Abrir com" moves down next to "Extrair Tudo…" (zip reference). Windows-only entries are omitted (kWindowsOnlyOmitted).
+    // Mixed types (folders + files, or several MIME types): the reference shows no "Abrir com" (multi-all.png).
+    QAction* openWith = sameMime ? menu->openWithMenuAction() : nullptr;
+    if(!sameMime && menu->openWithMenuAction()) menu->openWithMenuAction()->setVisible(false);
+    const bool archiveSlot = extractTo || extractHere;
+    QList<QAction*> top{menu->openAction(), parts.newTab, newWindow, pin, editor, terminal};
+    if(!archiveSlot && !allImages) top << openWith;
+    QList<QList<QAction*>> groups{top};
+    if(archiveSlot) groups << QList<QAction*>{extractTo, extractHere, openWith};
+    else if(allImages) groups << QList<QAction*>{openWith};   // jpg reference: Abrir com closes the [Transmitir, Defender, Abrir com] group, apart from Abrir
+    groups << QList<QAction*>{copyPath} << extras << QList<QAction*>{sendTo, menu->createAction()}
+           << QList<QAction*>{menu->cutAction(), menu->copyAction(), menu->pasteAction()}
+           << QList<QAction*>{menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()}
+           << QList<QAction*>{menu->propertiesAction()};
+    arrange(menu, groups);
     applyStyle(menu);   // last: the submenus (Abrir com, Enviar para, Novo) exist now and get the same style
 }
 

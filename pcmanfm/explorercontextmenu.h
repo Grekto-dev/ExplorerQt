@@ -50,7 +50,14 @@ inline constexpr OmittedEntry kWindowsOnlyOmitted[] = {
     {"Dispositivo Bluetooth / Destinatário de email", "Enviar para ▸", "sem equivalente"},
     {"Personalizar esta pasta…", "fundo", "propriedades de pasta do Windows"},
     {"Agrupar por ▸", "fundo", "o modelo de pasta não agrupa"},
-    {"Editar / Imprimir / Editar com Fotos|Paint|Clipchamp|Reproduzir / Adicionar à fila|Girar|Definir como fundo", "arquivos por tipo", "verbos de associação de arquivos do Windows (os verbos reais ficam em Abrir com ▸)"},
+    {"Editar (verbo edit)", "txt", "duplica \"Editar no editor de texto\"; sem verbo separado no Linux"},
+    {"Imprimir", "txt, jpg", "sem comando de impressão seguro/portável (lpr depende de fila de impressão); não simulado"},
+    {"Editar com Fotos / Editar com o Paint / Edite com o Clipchamp", "jpg, mp3", "apps do Windows; os apps reais ficam em Abrir com ▸"},
+    {"Definir como fundo da área de trabalho", "jpg", "não há comando real e seguro: depende do ambiente (gsettings do Cinnamon/GNOME, xfconf...) e mudaria o papel de parede do usuário; não ligado"},
+    {"Girar para a direita / esquerda", "jpg", "exigiria reescrever o arquivo (ImageMagick/exiftran), operação destrutiva; não ligado"},
+    {"Adicione à fila de reprodução / Toque com o Reprodutor Multimídia", "mp3", "players do Windows; o player real fica em Abrir com ▸"},
+    {"Transmitir para Dispositivo ▸", "jpg, mp3", "DLNA/Miracast do Windows"},
+    {"Abrir em nova guia / nova janela / Fixar no Acesso rápido (arquivo compactado)", "zip", "o Windows trata .zip como pasta; aqui é um arquivo (o Abrir real usa o arquivador)"},
     {"Adicionar aos Favoritos", "arquivo", "sem persistência real"},
 };
 
