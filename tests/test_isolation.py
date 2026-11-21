@@ -58,7 +58,8 @@ class IsolationContracts(unittest.TestCase):
         self.assertNotIn("LayerShellQt", root + app_cmake)
         self.assertIn("pcmanfm-core", app_cmake)
         self.assertIn("explorerchrome.cpp", app_cmake)
-        self.assertNotIn("pcmanfm-qt.1", root)
+        # The legacy man page may be rendered (version string) but must never be installed.
+        self.assertIsNone(re.search(r"install\s*\([^)]*pcmanfm-qt\.1", root, re.S))
         self.assertIn("packaging/win11-explorer-qt.desktop", app_cmake)
         self.assertNotIn("${DESKTOP_FILES}", app_cmake)
 
