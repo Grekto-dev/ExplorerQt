@@ -2,6 +2,7 @@
 // Pixel tests of the top chrome (tab strip / address row / command bar) against the Windows 11 light measurements
 // (.state/fidelity/reference/phase5/light-*/measurements.json) rendered offscreen at 1104x642, plus dark non-regression.
 #include "application.h"
+#include "bookmarkaction.h"
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "explorerchrome.h"
@@ -39,6 +40,14 @@
 #include <libfm-qt6/foldermenu.h>
 #include <QStyle>
 #include <QPointer>
+#include <QClipboard>
+#include <QItemSelectionModel>
+#include <QMessageBox>
+#include <QProcess>
+#include <QStandardPaths>
+#include <QTreeView>
+#include <libfm-qt6/filepropsdialog.h>
+#include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/pathbar.h>
@@ -66,9 +75,12 @@ class ChromeTest : public QObject {
     QString out_ = qEnvironmentVariable("CHROME_ARTIFACTS");
     using WinPtr = std::unique_ptr<PCManFM::MainWindow>;
     WinPtr open(const QPalette& pal) {
-        QApplication::setPalette(pal);
         for(const auto& n : {QStringLiteral("Documentos"), QStringLiteral("Imagens"), QStringLiteral("Músicas")}) QDir(folder_.path()).mkdir(n);
-        WinPtr w(new PCManFM::MainWindow(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData())));
+        return openAt(pal, folder_.path());
+    }
+    WinPtr openAt(const QPalette& pal, const QString& path) {
+        QApplication::setPalette(pal);
+        WinPtr w(new PCManFM::MainWindow(Fm::FilePath::fromLocalPath(path.toUtf8().constData())));
         w->resize(1104, 642); w->show();
         QTest::qWaitForWindowExposed(w.get());
         QTest::qWait(400);
@@ -79,6 +91,35 @@ class ChromeTest : public QObject {
         const QImage img = w->grab().toImage().convertToFormat(QImage::Format_RGB32);
         if(!out_.isEmpty()) { QDir().mkpath(out_); img.save(out_ + QLatin1Char('/') + name + QStringLiteral(".png")); }
         return img;
+    }
+    void withMore(PCManFM::MainWindow* w, const std::function<void(QMenu*)>& inspect) {
+        auto* button = w->findChild<QToolButton*>(QStringLiteral("explorerMore"));
+        QVERIFY(button && button->isVisible() && button->menu());
+        auto* menu = button->menu();
+        bool ran = false;
+        QTimer timer;
+        timer.setSingleShot(true);
+        connect(&timer, &QTimer::timeout, menu, [&] {
+            const auto close = qScopeGuard([&] { menu->close(); });
+            QVERIFY(menu->isVisible());
+            ran = true;
+            inspect(menu);
+        });
+        timer.start(0);
+        QTest::mouseClick(button, Qt::LeftButton);
+        if(!ran) QCoreApplication::processEvents();
+        QVERIFY(ran);
+    }
+    static QAction* moreAction(QMenu* menu, const QString& text) {
+        for(auto* action : menu->actions()) if(action->isVisible() && action->text() == text) return action;
+        return nullptr;
+    }
+    static QModelIndex fileIndex(QAbstractItemView* view, const QString& name) {
+        for(int i = 0; i < view->model()->rowCount(); ++i) {
+            auto index = view->model()->index(i, 0);
+            if(index.data().toString() == name) return index;
+        }
+        return {};
     }
 private Q_SLOTS:
     void initTestCase() { QVERIFY(folder_.isValid()); }
@@ -636,6 +677,7 @@ private Q_SLOTS:
             QVERIFY(menu->y() > more->mapToGlobal(more->rect().bottomRight()).y());
             QStringList rows;
             for(auto* a : menu->actions()) {
+                if(!a->isVisible()) continue;
                 rows << (a->isSeparator() ? QStringLiteral("|") : a->text());
                 if(!a->isSeparator()) {
                     QVERIFY(qAbs(menu->actionGeometry(a).height() - 32) <= 1);
@@ -656,6 +698,198 @@ private Q_SLOTS:
         advanced->setFocus();
         QTest::keyClick(advanced, Qt::Key_Space);
         QCOMPARE(shown.count(), 1);
+    }
+    void moreFollowsTheCurrentSelection_data() {
+        QTest::addColumn<int>("width");
+        QTest::newRow("760") << 760;
+        QTest::newRow("1104") << 1104;
+    }
+    void moreFollowsTheCurrentSelection() {
+        QFETCH(int, width);
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QDir dir(tmp.path());
+        const QString folder = QStringLiteral("Pasta fixada %1").arg(width);
+        const QString file = QStringLiteral("notas; teste.txt");
+        const QString archive = QStringLiteral("arquivo.zip");
+        QVERIFY(dir.mkdir(folder));
+        for(const auto& name : {file, archive}) {
+            QFile f(dir.filePath(name));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            QCOMPARE(f.write("fixture"), 7);
+        }
+        auto w = openAt(darkPalette(), tmp.path());
+        w->resize(width, 642);
+        QCoreApplication::processEvents();
+        auto* page = w->currentPage();
+        auto* view = page->folderView()->childView();
+        QTRY_COMPARE(view->model()->rowCount(), 3);
+        auto* selected = view->selectionModel();
+        auto select = [&](const QString& name) {
+            const auto index = fileIndex(view, name);
+            QVERIFY(index.isValid());
+            selected->select(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            QCOMPARE(page->selectedFiles().size(), 1u);
+        };
+        auto trigger = [&](const QString& text) {
+            withMore(w.get(), [&](QMenu* menu) {
+                auto* a = moreAction(menu, text);
+                QVERIFY2(a && a->isEnabled(), qPrintable(text));
+                QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(a).center());
+            });
+        };
+        auto checkRows = [&](const QString& sample, bool hasSelection, bool folderSelection) {
+            withMore(w.get(), [&](QMenu* menu) {
+                QStringList rows;
+                const auto dash = QStringLiteral("|");
+                for(auto* a : menu->actions()) if(a->isVisible()) rows << (a->isSeparator() ? dash : a->text());
+                QStringList expected;
+                if(hasSelection) expected << QStringLiteral("Compactar para arquivo ZIP");
+                expected << (folderSelection ? QStringLiteral("Fixar no Acesso rápido") : QStringLiteral("Adicionar a favoritos"));
+                if(hasSelection) expected << QStringLiteral("Copiar caminho");
+                expected << dash << QStringLiteral("Selecionar tudo") << QStringLiteral("Limpar seleção")
+                    << QStringLiteral("Inverter seleção") << dash << QStringLiteral("Propriedades") << QStringLiteral("Opções");
+                QCOMPARE(rows, expected);
+                if(!folderSelection) {
+                    auto* favorite = moreAction(menu, QStringLiteral("Adicionar a favoritos"));
+                    QVERIFY(favorite && !favorite->isEnabled() && !favorite->isCheckable());
+                }
+                QCOMPARE(menu->geometry().right(), w->findChild<QToolButton*>(QStringLiteral("explorerMore"))->mapToGlobal(
+                    w->findChild<QToolButton*>(QStringLiteral("explorerMore"))->rect().bottomRight()).x());
+                if(!out_.isEmpty()) QVERIFY(menu->grab().save(out_ + QStringLiteral("/more-%1-%2.png").arg(sample).arg(width)));
+            });
+        };
+        auto checkProperties = [&](const QString& name) {
+            trigger(QStringLiteral("Propriedades"));
+            Fm::FilePropsDialog* dialog = nullptr;
+            for(auto* widget : QApplication::topLevelWidgets()) {
+                if(auto* candidate = qobject_cast<Fm::FilePropsDialog*>(widget); candidate && candidate->isVisible()) dialog = candidate;
+            }
+            QVERIFY(dialog);
+            const auto close = qScopeGuard([&] { dialog->close(); });
+            auto* field = dialog->findChild<QLineEdit*>(QStringLiteral("fileName"));
+            QVERIFY(field);
+            QCOMPARE(field->text(), name);
+        };
+
+        checkRows(QStringLiteral("idle"), false, true);
+        checkProperties(dir.dirName());
+        trigger(QStringLiteral("Selecionar tudo"));
+        QCOMPARE(page->selectedFiles().size(), 3u);
+        trigger(QStringLiteral("Limpar seleção"));
+        QVERIFY(page->selectedFiles().empty());
+        select(folder);
+        trigger(QStringLiteral("Inverter seleção"));
+        QCOMPARE(page->selectedFiles().size(), 2u);
+        QVERIFY(!selected->isSelected(fileIndex(view, folder)));
+
+        select(folder);
+        checkRows(QStringLiteral("folder"), true, true);
+        checkProperties(folder);
+        trigger(QStringLiteral("Copiar caminho"));
+        QCOMPARE(QApplication::clipboard()->text(), dir.filePath(folder));
+        select(file);
+        checkRows(QStringLiteral("file"), true, false);
+        checkProperties(file);
+        trigger(QStringLiteral("Copiar caminho"));
+        QCOMPARE(QApplication::clipboard()->text(), dir.filePath(file));
+        select(archive);
+        checkRows(QStringLiteral("archive"), true, false);
+        trigger(QStringLiteral("Copiar caminho"));
+        QCOMPARE(QApplication::clipboard()->text(), dir.filePath(archive));
+
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto savedFile = QString::fromUtf8(bookmarks->bookmarksFile().localPath().get());
+        QVERIFY(savedFile.startsWith(QDir::homePath() + QLatin1Char('/')));
+        QSignalSpy changed(bookmarks.get(), &Fm::Bookmarks::changed);
+        select(folder);
+        trigger(QStringLiteral("Fixar no Acesso rápido"));
+        QTRY_COMPARE(changed.count(), 1);
+        const auto pinnedPath = Fm::FilePath::fromLocalPath(dir.filePath(folder).toUtf8().constData());
+        auto pinned = std::find_if(bookmarks->items().begin(), bookmarks->items().end(), [&](const auto& item) {
+            return item->path() == pinnedPath;
+        });
+        QVERIFY(pinned != bookmarks->items().end());
+        const auto pinnedItem = *pinned;
+        const auto remove = qScopeGuard([&] { bookmarks->remove(pinnedItem); QCoreApplication::processEvents(); });
+        QFile bookmarkFile(savedFile);
+        QVERIFY(bookmarkFile.open(QIODevice::ReadOnly));
+        QVERIFY(bookmarkFile.readAll().contains(pinnedPath.uri().get()));
+        auto* nav = w->findChild<QTreeView*>(QStringLiteral("explorerNavTree"));
+        QVERIFY(nav);
+        QTRY_VERIFY(fileIndex(nav, folder).isValid());
+        // Exercise the real navigable bookmark as well as its appearance in the pane.
+        auto* bookmarkMenu = w->findChild<QMenu*>(QStringLiteral("menu_Bookmarks"));
+        auto* saved = bookmarkMenu ? qobject_cast<PCManFM::BookmarkAction*>(moreAction(bookmarkMenu, folder)) : nullptr;
+        QVERIFY(saved && saved->isEnabled());
+        QVERIFY(saved->path() == pinnedPath);
+        if(width == 760) {
+            saved->trigger();
+            QTRY_COMPARE(QString::fromUtf8(w->currentPage()->path().toString().get()), dir.filePath(folder));
+        }
+    }
+    void moreCreatesZipWithoutClobberingTheSelectionOrDestination() {
+        const QString unzip = QStandardPaths::findExecutable(QStringLiteral("unzip"));
+        if(unzip.isEmpty() || QStandardPaths::findExecutable(QStringLiteral("zip")).isEmpty()) QSKIP("zip/unzip not installed");
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        QDir dir(tmp.path());
+        const QString folder = QStringLiteral("-origem com ';$");
+        const QString entry = folder + QStringLiteral("/conteúdo.txt");
+        QVERIFY(dir.mkdir(folder));
+        const QByteArray original("bytes originais\n");
+        const auto read = [](const QString& path) {
+            QFile f(path);
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray{};
+        };
+        {
+            QFile f(dir.filePath(entry));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            QCOMPARE(f.write(original), original.size());
+        }
+        auto w = openAt(darkPalette(), tmp.path());
+        auto* view = w->currentPage()->folderView()->childView();
+        const auto compress = [&](const QString& name) {
+            QTRY_VERIFY(fileIndex(view, name).isValid());
+            view->selectionModel()->select(fileIndex(view, name), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            withMore(w.get(), [&](QMenu* menu) {
+                auto* zip = moreAction(menu, QStringLiteral("Compactar para arquivo ZIP"));
+                QVERIFY(zip && zip->isEnabled());
+                QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(zip).center());
+            });
+        };
+        const auto assertEntry = [&](const QString& path, const QString& name, const QByteArray& expected) {
+            QProcess reader;
+            reader.start(unzip, {QStringLiteral("-p"), path, name});
+            QVERIFY(reader.waitForFinished());
+            QCOMPARE(reader.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(reader.exitCode(), 0);
+            QCOMPARE(reader.readAllStandardOutput(), expected);
+        };
+        const QString zipName = folder + QStringLiteral(".zip");
+        const QString path = dir.filePath(zipName);
+        compress(folder);
+        QTRY_VERIFY(QFileInfo::exists(path));
+        assertEntry(path, entry, original);
+        QCOMPARE(read(dir.filePath(entry)), original);
+        const auto archiveBytes = read(path);
+        QVERIFY(!archiveBytes.isEmpty());
+
+        compress(folder);
+        QTRY_VERIFY(w->findChild<QMessageBox*>() && w->findChild<QMessageBox*>()->isVisible());
+        auto* error = w->findChild<QMessageBox*>();
+        QCOMPARE(error->icon(), QMessageBox::Critical);
+        error->close();
+        QTRY_VERIFY(!w->findChild<QMessageBox*>());
+        QCOMPARE(read(path), archiveBytes);
+        QCOMPARE(read(dir.filePath(entry)), original);
+
+        compress(zipName);
+        const QString nested = path + QStringLiteral(".zip");
+        QTRY_VERIFY(QFileInfo::exists(nested));
+        assertEntry(nested, zipName, archiveBytes);
+        QCOMPARE(read(path), archiveBytes);
+        QTRY_VERIFY(dir.entryList({QStringLiteral(".explorer-zip-*")}, QDir::Dirs | QDir::Hidden).isEmpty());
     }
     void annotatedCommandInk_data() {
         QTest::addColumn<QRect>("roi");

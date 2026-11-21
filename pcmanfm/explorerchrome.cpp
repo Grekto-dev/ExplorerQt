@@ -10,7 +10,14 @@
 #include "explorertokens.h"
 #include <QFontDatabase>
 #include <QApplication>
+#include <QClipboard>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
+#include <QMessageBox>
+#include <QProcess>
+#include <QStandardPaths>
+#include <QTemporaryDir>
 #include "explorerstyle_nav.h"
 #include <QStyledItemDelegate>
 #include <QStyleOptionViewItem>
@@ -33,6 +40,7 @@
 #include <QGuiApplication>
 #include <libfm-qt6/pathbar.h>
 #include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/core/bookmarks.h>
 #include <QMenu>
 #include <QWidgetAction>
 #include <QScreen>
@@ -40,10 +48,15 @@
 #include <QTimer>
 #include <QKeyEvent>
 #include <QKeySequence>
+#include <QtMath>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <climits>
 #include <QPointer>
+#include <cerrno>
+#include <cstdio>
+#include <fcntl.h>
+#include <unistd.h>
 
 namespace PCManFM {
 namespace {
@@ -93,6 +106,47 @@ public:
         } else if(name_ == QLatin1String("more")) {
             p->setBrush(ink); p->setPen(Qt::NoPen);
             for(int x : {5,12,19}) p->drawEllipse(QPointF(x,12),1.2,1.2);
+        } else if(name_.startsWith(QLatin1String("more-"))) {
+            const QColor accent = mode == QIcon::Disabled ? ink : QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).iconAccent));
+
+            if(name_ == QLatin1String("more-archive")) {
+                p->drawRoundedRect(QRectF(2, 6, 20, 14), 2, 2);
+                line(3, 5, 9, 5); line(9, 5, 11, 7);
+                p->setPen(QPen(accent, 1.5));
+                for(int y : {8, 11, 14, 17}) line(15, y, 17, y);
+            } else if(name_ == QLatin1String("more-pin")) {
+                p->translate(12,12); p->rotate(42);
+                p->setPen(QPen(accent,1.5,Qt::SolidLine,Qt::RoundCap,Qt::RoundJoin));
+                p->drawPolygon(QPolygonF(QList<QPointF>{{-5,-10},{5,-10},{3,-7},{3,-2},{6,2},{-6,2},{-3,-2},{-3,-7}}));
+                line(0, 2, 0, 11);
+            } else if(name_ == QLatin1String("more-path")) {
+                p->drawRoundedRect(QRectF(2, 5, 20, 14), 2, 2);
+                p->setPen(QPen(accent, 1.5));
+                line(5,9,8,15); line(10,9,13,15); line(15,9,18,15);
+            } else if(name_ == QLatin1String("more-properties")) {
+                QPainterPath wrench; wrench.moveTo(21, 3); wrench.lineTo(17, 7); wrench.lineTo(14, 7); wrench.lineTo(14, 4); wrench.lineTo(18, 0.8);
+                wrench.cubicTo(12, 0.5, 10, 4, 10, 9); wrench.lineTo(2.5, 17.5);
+                wrench.cubicTo(0, 20.5, 3.5, 24, 6.5, 21); wrench.lineTo(15, 12.5);
+                wrench.cubicTo(20.5, 13, 24, 8.5, 21, 3); p->drawPath(wrench);
+            } else if(name_ == QLatin1String("more-options")) {
+                QPolygonF gear;
+                for(int i = 0; i < 32; ++i) {
+                    const qreal angle = i * (2 * M_PI / 32);
+                    const qreal radius = i % 4 < 2 ? 10.0 : 8.0;
+                    gear << QPointF(12 + qCos(angle) * radius, 12 + qSin(angle) * radius);
+                }
+                p->drawPolygon(gear); p->setPen(QPen(accent,1.5)); p->drawEllipse(QPointF(12,12), 3.5, 3.5);
+            } else {
+                const bool clear = name_ == QLatin1String("more-clear");
+                if(!clear) {
+                    p->setPen(QPen(ink, 1, Qt::DashLine)); p->drawRoundedRect(QRectF(1,1,22,22),2,2);
+                }
+                p->setPen(QPen(ink,1.25));
+                for(int i = 0; i < 4; ++i) {
+                    p->setBrush(!clear && (name_ == QLatin1String("more-all") || i == 1 || i == 2) ? QBrush(accent) : QBrush(Qt::NoBrush));
+                    p->drawRoundedRect(QRectF(4 + 9 * (i % 2), 4 + 9 * (i / 2), 6, 6),1,1);
+                }
+            }
         } else if(name_ == QLatin1String("search")) {
             p->drawEllipse(QRectF(4,4,11,11)); line(14,14,20,20);
         } else if(name_ == QLatin1String("folder")) {
@@ -339,7 +393,7 @@ public:
     void applyStyle() {
         const bool dark = ExplorerAnimation::darkMode();
         setStyleSheet(QStringLiteral(
-            "QMenu#explorerMoreMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:4px 0; }"
+            "QMenu#explorerMoreMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:4px 4px; }"
             "QMenu#explorerMoreMenu::item { min-height:22px; padding:4px 10px 4px 10px; margin:1px 3px; border-radius:4px; }"
             "QMenu#explorerMoreMenu::item:selected { background:%4; color:%2; }"
             "QMenu#explorerMoreMenu::item:disabled { color:%5; }"
@@ -367,6 +421,108 @@ private:
     QToolBar* bar_;
     QToolButton* anchor_ = nullptr;
 };
+
+bool allFolders(const Fm::FileInfoList& files) {
+    return std::all_of(files.begin(), files.end(), [](const auto& file) { return file->isDir(); });
+}
+
+void pinFolder(Fm::Bookmarks& bookmarks, const Fm::FilePath& path) {
+    if(!path || !path.isNative()) return;
+    const auto& items = bookmarks.items();
+    if(std::any_of(items.begin(), items.end(), [&](const auto& item) { return item->path() == path; })) return;
+    auto name = QString::fromUtf8(path.baseName().get());
+    // The existing libfm bookmark store is line-based.
+    name.replace(QLatin1Char('\n'), QLatin1Char(' ')).replace(QLatin1Char('\r'), QLatin1Char(' '));
+    bookmarks.insert(path, name, -1);
+}
+
+void showZipError(QWidget* parent, const QString& details) {
+    if(!parent) return;
+    auto* error = new QMessageBox(QMessageBox::Critical, MainWindow::tr("Não foi possível criar o arquivo ZIP"), details,
+                                  QMessageBox::Ok, parent);
+    error->setTextFormat(Qt::PlainText);
+    error->setAttribute(Qt::WA_DeleteOnClose);
+    error->open();
+}
+
+// Publish only a complete archive and never replace an existing directory entry, even if
+// another process created it while zip was running. The stage lives on the destination FS.
+bool publishZip(const QString& stage, const QString& destination) {
+    const auto source = QFile::encodeName(stage);
+    const auto target = QFile::encodeName(destination);
+#ifdef RENAME_NOREPLACE
+    if(::renameat2(AT_FDCWD, source.constData(), AT_FDCWD, target.constData(), RENAME_NOREPLACE) == 0) return true;
+    if(errno != ENOSYS && errno != EINVAL && errno != EOPNOTSUPP) return false;
+#endif
+    // POSIX no-clobber fallback where renameat2 is unavailable. QTemporaryDir removes the staging link.
+    return ::link(source.constData(), target.constData()) == 0;
+}
+
+void compressSelectionToZip(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoList& files) {
+    if(files.empty() || !folder || !folder.isNative()) return;
+    const auto zip = QStandardPaths::findExecutable(QStringLiteral("zip"));
+    if(zip.isEmpty()) {
+        showZipError(parent, MainWindow::tr("O programa zip não foi encontrado."));
+        return;
+    }
+    const QDir directory(QFile::decodeName(folder.localPath().get()));
+    QStringList inputs;
+    for(const auto& file : files) {
+        const auto path = file->path();
+        if(!path.isNative() || path.parent() != folder) {
+            showZipError(parent, MainWindow::tr("Selecione itens locais da mesma pasta."));
+            return;
+        }
+        const QByteArray basename(path.baseName().get());
+        const auto name = QFile::decodeName(basename);
+        if(name.isEmpty() || QFile::encodeName(name) != basename) {
+            showZipError(parent, MainWindow::tr("Um dos nomes selecionados não pode ser representado no processo local."));
+            return;
+        }
+        // ./ also prevents the legitimate filename '-' from being read as stdin by Info-ZIP.
+        inputs.append(QStringLiteral("./") + name);
+    }
+    const QFileInfo first(inputs.front());
+    auto stem = files.front()->isDir() ? first.fileName() : first.completeBaseName();
+    if(stem.isEmpty() || first.suffix().compare(QLatin1String("zip"), Qt::CaseInsensitive) == 0) stem = first.fileName();
+    const auto destination = directory.filePath(stem + QStringLiteral(".zip"));
+    const QFileInfo existing(destination);
+    if(existing.exists() || existing.isSymLink()) {
+        showZipError(parent, MainWindow::tr("Já existe um item em %1.").arg(destination));
+        return;
+    }
+    auto staging = std::make_shared<QTemporaryDir>(directory.filePath(QStringLiteral(".explorer-zip-XXXXXX")));
+    if(!staging->isValid()) {
+        showZipError(parent, MainWindow::tr("Não foi possível criar um arquivo temporário em %1.").arg(directory.path()));
+        return;
+    }
+    const auto archive = QDir(staging->path()).filePath(QStringLiteral("archive.zip"));
+    auto* process = new QProcess(qApp);
+    process->setWorkingDirectory(directory.path());
+    auto environment = QProcessEnvironment::systemEnvironment();
+    environment.remove(QStringLiteral("ZIPOPT"));
+    environment.remove(QStringLiteral("ZIP"));
+    process->setProcessEnvironment(environment);
+    const QPointer<QWidget> owner(parent);
+    QObject::connect(process, &QProcess::errorOccurred, process, [process, owner](QProcess::ProcessError error) {
+        if(error != QProcess::FailedToStart) return; // Crashes are handled by finished().
+        showZipError(owner, process->errorString());
+        process->deleteLater();
+    });
+    QObject::connect(process, &QProcess::finished, process, [process, owner, staging, archive, destination](int code, QProcess::ExitStatus status) {
+        if(status != QProcess::NormalExit || code != 0) {
+            const auto details = QString::fromLocal8Bit(process->readAllStandardError()).trimmed();
+            showZipError(owner, details.isEmpty() ? MainWindow::tr("O programa zip terminou sem criar o arquivo.") : details);
+        } else if(!publishZip(archive, destination)) {
+            showZipError(owner, MainWindow::tr("Não foi possível gravar %1 sem substituir um item existente.").arg(destination));
+        }
+        staging->remove();
+        process->deleteLater();
+    });
+    // No shell, no wildcard expansion, no symlink traversal, and fail on unreadable/missing input.
+    process->start(zip, QStringList{QStringLiteral("-q"), QStringLiteral("-r"), QStringLiteral("-y"), QStringLiteral("-nw"),
+                                   QStringLiteral("-MM"), archive, QStringLiteral("--")} + inputs);
+}
 
 class TitleBar : public QWidget {
 public:
@@ -1250,19 +1406,59 @@ void MainWindow::setupExplorerChrome() {
     advanced->setFixedWidth(32);
     advanced->setFocusPolicy(Qt::StrongFocus);
 
-    auto* pinAction = moreMenu->addAction(tr("Fixar no Acesso rápido"));
-    pinAction->setEnabled(false);
+    auto* zipAction = moreMenu->addAction(icon("more-archive"), tr("Compactar para arquivo ZIP"));
+    auto* pinAction = moreMenu->addAction(icon("more-pin"), tr("Fixar no Acesso rápido"));
+    auto* favoriteAction = moreMenu->addAction(icon("favorites"), tr("Adicionar a favoritos"));
+    favoriteAction->setEnabled(false); // No persistent file favorites with an opening surface yet.
+    favoriteAction->setToolTip(tr("Favoritos de arquivos ainda não estão disponíveis."));
+    auto* pathAction = moreMenu->addAction(icon("more-path"), tr("Copiar caminho"));
+    moreMenu->setToolTipsVisible(true);
+    connect(moreMenu, &QMenu::aboutToShow, this, [this, moreMenu, zipAction, pinAction, favoriteAction, pathAction] {
+        auto* page = currentPage();
+        const auto selected = page ? page->selectedFiles() : Fm::FileInfoList{};
+        const bool hasSelection = !selected.empty();
+        const bool folders = allFolders(selected);
+        const bool local = page && page->path() && page->path().isNative();
+        moreMenu->setMinimumWidth(hasSelection ? 224 : 190);
+        zipAction->setVisible(hasSelection);
+        zipAction->setEnabled(local);
+        pinAction->setVisible(folders);
+        pinAction->setEnabled(local);
+        favoriteAction->setVisible(!folders);
+        pathAction->setVisible(hasSelection);
+    });
+    connect(zipAction, &QAction::triggered, this, [this] {
+        if(auto* page = currentPage()) compressSelectionToZip(this, page->path(), page->selectedFiles());
+    });
+    connect(pinAction, &QAction::triggered, this, [this] {
+        if(auto* page = currentPage()) {
+            const auto selected = page->selectedFiles();
+            if(selected.empty()) pinFolder(*bookmarks_, page->path());
+            else if(allFolders(selected)) for(const auto& file : selected) pinFolder(*bookmarks_, file->path());
+        }
+    });
+    connect(pathAction, &QAction::triggered, this, [this] {
+        if(auto* page = currentPage()) {
+            const auto paths = page->selectedFilePaths();
+            if(paths.size() == 1) on_actionCopyFullPath_triggered();
+            else if(!paths.empty()) {
+                QStringList text;
+                for(const auto& path : paths) text.append(QString::fromUtf8(path.toString().get()));
+                QApplication::clipboard()->setText(text.join(QLatin1Char('\n')), QClipboard::Clipboard);
+            }
+        }
+    });
     moreMenu->addSeparator();
     // Proxies retain the original QActions (and their shortcuts) in the original menus.
-    const auto proxy = [moreMenu](const QString& text, QAction* source) {
-        auto* action = moreMenu->addAction(text);
+    const auto proxy = [moreMenu](const char* glyph, const QString& text, QAction* source) {
+        auto* action = moreMenu->addAction(icon(glyph), text);
         QObject::connect(action, &QAction::triggered, source, &QAction::trigger);
     };
-    proxy(tr("Selecionar tudo"), ui.actionSelectAll);
-    proxy(tr("Limpar seleção"), ui.actionDeselectAll);
-    proxy(tr("Inverter seleção"), ui.actionInvertSelection);
+    proxy("more-all", tr("Selecionar tudo"), ui.actionSelectAll);
+    proxy("more-clear", tr("Limpar seleção"), ui.actionDeselectAll);
+    proxy("more-invert", tr("Inverter seleção"), ui.actionInvertSelection);
     moreMenu->addSeparator();
-    connect(moreMenu->addAction(icon("properties"), tr("Propriedades")), &QAction::triggered, this, [this] {
+    connect(moreMenu->addAction(icon("more-properties"), tr("Propriedades")), &QAction::triggered, this, [this] {
         if(auto* page = currentPage(); page && !page->selectedFiles().empty()) on_actionFileProperties_triggered();
         else on_actionFolderProperties_triggered();
     });
@@ -1270,7 +1466,7 @@ void MainWindow::setupExplorerChrome() {
         // TODO(phase6-options-integration): replace ONLY this bridge with showExplorerFolderOptions(this).
         on_actionPreferences_triggered();
     };
-    connect(moreMenu->addAction(tr("Opções")), &QAction::triggered, this, moreOptions);
+    connect(moreMenu->addAction(icon("more-options"), tr("Opções")), &QAction::triggered, this, moreOptions);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
     // No separate "Propriedades" button (A11 has none): the QActions stay in the context menus and on Alt+Enter.
     // "Detalhes" toggles the details pane in Windows; this app has no details pane, so the button is present but disabled.
