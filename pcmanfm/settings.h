@@ -695,6 +695,14 @@ public:
     }
 
     // settings for use with libfm
+    bool openActivatedFoldersInNewWindow() const {
+        return openActivatedFoldersInNewWindow_;
+    }
+
+    void setOpenActivatedFoldersInNewWindow(bool enabled) {
+        openActivatedFoldersInNewWindow_ = enabled;
+    }
+
     bool singleClick() const {
         return singleClick_;
     }
@@ -840,7 +848,7 @@ public:
         allSticky_ = sticky;
     }
 
-    bool showThumbnails() {
+    bool showThumbnails() const {
         return showThumbnails_;
     }
 
@@ -1151,6 +1159,7 @@ private:
     bool pathBarButtons_;
 
     // settings for use with libfm
+    bool openActivatedFoldersInNewWindow_ = false;
     bool singleClick_;
     int autoSelectionDelay_;
     bool ctrlRightClick_;

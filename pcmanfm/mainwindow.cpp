@@ -18,6 +18,7 @@
 */
 
 #include "mainwindow.h"
+#include <QSignalBlocker>
 
 #include <QLabel>
 #include <QMenu>
@@ -2418,7 +2419,34 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
     }
 }
 
+// Folder Options integration; the About and More routes remain independent.
+void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChanged, bool applyViewMode) {
+    // setShowHidden emits sortFilterChanged, which otherwise writes the active tab's
+    // unrelated sort fields to Settings. Refresh the affected chrome explicitly instead.
+    for(auto* page : findChildren<TabPage*>()) {
+        if(page->hasCustomizedView() || page->hasInheritedCustomizedView()) {
+            continue;
+        }
+        if(hiddenChanged) {
+            const QSignalBlocker block(page);
+            page->setShowHidden(settings.showHidden());
+        }
+        if(applyViewMode) {
+            page->setLegacyViewMode(settings.viewMode());
+            viewModeChanged(page);
+        }
+    }
+    if(auto* page = currentPage()) {
+        if(hiddenChanged) {
+            ui.sidePane->setShowHidden(page->showHidden());
+            updateStatusBarForCurrentPage();
+        }
+        updateViewMenuForCurrentPage();
+    }
+}
+
 void MainWindow::updateFromSettings(Settings& settings) {
+    ui.actionShowThumbnails->setChecked(settings.showThumbnails());
     // apply settings
 
     // menu

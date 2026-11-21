@@ -294,7 +294,17 @@ void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fi
                             return;
                         }
                     }
-                    launchFiles(std::move(files));
+                    auto* launcher = dynamic_cast<Launcher*>(fileLauncher());
+                    const auto& settings = static_cast<Application*>(qApp)->settings();
+                    if(launcher && launcher->hasMainWindow() && settings.openActivatedFoldersInNewWindow()) {
+                        // Only item activation in an Explorer view. Explicit new-tab actions,
+                        // the location bar, sidebar, and CLI keep their existing routing.
+                        Launcher newWindowLauncher;
+                        newWindowLauncher.launchFiles(this, std::move(files));
+                    }
+                    else {
+                        launchFiles(std::move(files));
+                    }
                 }
             }
         }
