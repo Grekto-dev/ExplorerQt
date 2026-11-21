@@ -27,6 +27,7 @@
 #include "mainwindow.h"
 #include "launcher.h"
 #include "explorerchrome.h"
+#include "explorerproperties.h"
 #include <QAction>
 #include <QPainter>
 #include <QProxyStyle>
@@ -410,11 +411,13 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             menu->insertAction(menu->separator1(), action);
         }
     }
+    explorerInterceptProperties(menu, window());   // Propriedades abre o diálogo do app, não o Fm::FilePropsDialog
     explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     auto folder = folderInfo();
+    explorerInterceptProperties(menu, folder, window());
     if(folder && folder->isNative()) {
         QAction *action = new QAction(QIcon::fromTheme(QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
         connect(action, &QAction::triggered, this, [folder] {

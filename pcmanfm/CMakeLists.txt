@@ -20,6 +20,7 @@ set(pcmanfm_CORE_SRCS
     launcher.cpp
     preferencesdialog.cpp
     explorerfolderoptions.cpp
+    explorerproperties.cpp
     xdgdir.cpp
     connectserverdialog.cpp
     settings.cpp

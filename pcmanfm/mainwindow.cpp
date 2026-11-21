@@ -44,6 +44,7 @@
 #include "tabpage.h"
 #include "launcher.h"
 #include "explorerchrome.h"
+#include "explorerproperties.h"
 #include "exploreranimation.h"
 #include "explorercontent.h"
 #include "explorericons.h"
@@ -210,6 +211,7 @@ MainWindow::MainWindow(Fm::FilePath path):
     // D-02: the tree's context menu is a Fm::FileMenu too; its "Other Applications" must be guarded
     connect(ui.sidePane, &Fm::SidePane::prepareFileMenu, this, [this](Fm::FileMenu* menu) {
         Launcher::guardFileMenu(menu, this);
+        explorerInterceptProperties(menu, this);
     });
     connect(ui.sidePane, &Fm::SidePane::chdirRequested, this, &MainWindow::onSidePaneChdirRequested);
     connect(ui.sidePane, &Fm::SidePane::openFolderInNewWindowRequested, this, &MainWindow::onSidePaneOpenFolderInNewWindowRequested);
@@ -1093,7 +1095,7 @@ void MainWindow::on_actionFileProperties_triggered() {
     if(page) {
         auto files = page->selectedFiles();
         if(!files.empty()) {
-            Fm::FilePropsDialog::showForFiles(files);
+            showExplorerProperties(files, this);
         }
     }
 }
@@ -1105,7 +1107,7 @@ void MainWindow::on_actionFolderProperties_triggered() {
         if(folder) {
             auto info = folder->info();
             if(info) {
-                Fm::FilePropsDialog::showForFile(info);
+                showExplorerProperties(info, this);
             }
         }
     }

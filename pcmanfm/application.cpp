@@ -58,6 +58,7 @@
 
 #include "launcher.h"
 #include "explorericons.h"
+#include "explorerproperties.h"
 #include <QStyleHints>
 #include <QGuiApplication>
 #include "xdgdir.h"
@@ -921,9 +922,7 @@ void Application::ShowItemProperties(const QStringList& uriList, const QString& 
 void Application::onPropJobFinished() {
     auto job = static_cast<Fm::FileInfoJob*>(sender());
     for(auto file: job->files()) {
-        auto dialog = Fm::FilePropsDialog::showForFile(std::move(file));
-        dialog->raise();
-        dialog->activateWindow();
+        showExplorerProperties(file, nullptr);
     }
 }
 

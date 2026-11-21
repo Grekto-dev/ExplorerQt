@@ -1,0 +1,460 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Windows 11 Propriedades dialog: real functions + measured geometry. Env: HOME/XDG/bus private (set in main()).
+#include "application.h"
+#include "explorerproperties.h"
+#include "mainwindow.h"
+#include "tabpage.h"
+#include "view.h"
+
+#include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/filepropsdialog.h>
+
+#include <QCheckBox>
+#include <QDialog>
+#include <QDir>
+#include <QFile>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMenu>
+#include <QPushButton>
+#include <QTemporaryDir>
+#include <QListWidget>
+#include <QSignalSpy>
+#include <QAbstractItemView>
+#include <QTimer>
+#include <QContextMenuEvent>
+#include <QTest>
+#include <QTreeWidget>
+#include <gio/gio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+using namespace PCManFM;
+using namespace PCManFM::ExplorerProps;
+
+static const QLocale kBr(QLocale::Portuguese, QLocale::Brazil);
+
+static std::shared_ptr<const Fm::FileInfo> infoFor(const QString& path) {
+    GFile* gf = g_file_new_for_path(QFile::encodeName(path).constData());
+    GFileInfo* gi = g_file_query_info(gf, "*", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
+    Fm::GFileInfoPtr ptr{gi, false};
+    auto fi = std::make_shared<Fm::FileInfo>(ptr, Fm::FilePath::fromLocalPath(QFile::encodeName(path).constData()));
+    g_object_unref(gf);
+    return fi;
+}
+static bool touch(const QString& path, const QByteArray& data = {}) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly) && f.write(data) == data.size();
+}
+static QDialog* open(const QStringList& paths) {
+    Fm::FileInfoList list;
+    for(const auto& p : paths) list.push_back(infoFor(p));
+    return showExplorerProperties(list, nullptr);
+}
+template<class T> static T* child(QDialog* d, const char* name) { return d->findChild<T*>(QString::fromLatin1(name)); }
+
+class PropertiesTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir dir_;
+    QString p(const QString& rel) const { return dir_.filePath(rel); }
+    QString p(const char* rel) const { return dir_.filePath(QString::fromUtf8(rel)); }
+
+private Q_SLOTS:
+    void initTestCase() { QVERIFY(dir_.isValid()); prompts().error = [](QWidget*, const QString&) {}; }
+    void cleanup() {
+        for(auto* w : QApplication::topLevelWidgets()) if(w->objectName() == QLatin1String("explorerProperties")) delete w;
+    }
+
+    // ---- pt-BR formats
+    void formatSizePtBr() {
+        QCOMPARE(formatSize(0, kBr), QStringLiteral("0 bytes"));
+        QCOMPARE(formatSize(512, kBr), QStringLiteral("512 bytes"));
+        QCOMPARE(formatSize(65536, kBr), QStringLiteral("64,0 KB (65.536 bytes)"));
+        QCOMPARE(formatSize(1536, kBr), QStringLiteral("1,50 KB (1.536 bytes)"));
+        QCOMPARE(formatSize(2047, kBr), QStringLiteral("1,99 KB (2.047 bytes)"));   // truncated, not rounded
+        QCOMPARE(formatSize(123456789, kBr), QStringLiteral("117 MB (123.456.789 bytes)"));
+    }
+    void formatDatePtBr() {
+        QCOMPARE(formatDate(QDateTime(QDate(2026, 11, 14), QTime(16, 35, 1)), kBr), QStringLiteral("sábado, 14 de novembro de 2026, 16:35:01"));
+    }
+    void tabRowsLikeReference() {
+        // reference widths (px) of Geral, Compartilhamento, Segurança, Versões Anteriores, Personalizado in a 347px strip
+        const QList<int> w{50, 120, 100, 130, 100};
+        auto rows = layoutTabRows(w, 347, 0);
+        QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows[1], (QList<int>{0, 1, 2}));   // active tab's row sits at the bottom, over the page
+        QCOMPARE(rows[0], (QList<int>{3, 4}));
+        rows = layoutTabRows(w, 347, 3);
+        QCOMPARE(rows[1], (QList<int>{3, 4}));
+        QCOMPARE(rows[0], (QList<int>{0, 1, 2}));
+        QCOMPARE(layoutTabRows({40, 60, 70}, 347, 1).size(), 1);
+    }
+
+    // ---- geometry vs the reference (docs/fidelity/properties-reference.md)
+    void measuredGeometry() {
+        QVERIFY(touch(p("foto.jpg"), QByteArray(65536, 'x')));
+        auto* d = open({p("foto.jpg")});
+        QVERIFY(d);
+        QCOMPARE(d->size(), QSize(363, 498));
+        QCOMPARE(d->windowTitle(), QStringLiteral("Propriedades de foto.jpg"));
+        for(const char* name : {"propsOk", "propsCancel", "propsApply"}) QCOMPARE(child<QPushButton>(d, name)->size(), QSize(75, 23));
+        QCOMPARE(child<QPushButton>(d, "propsOk")->y(), 468);
+        QCOMPARE(child<QLineEdit>(d, "propsName")->size(), QSize(244, 23));
+        QVERIFY(child<QPushButton>(d, "propsOk")->isDefault());
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());   // Aplicar starts disabled like the reference
+        QCOMPARE(child<QLabel>(d, "propsSize")->text(), QStringLiteral("64,0 KB (65.536 bytes)"));
+        QCOMPARE(child<QLabel>(d, "propsDisk")->text(), QStringLiteral("64,0 KB (65.536 bytes)"));
+        QVERIFY(child<QLabel>(d, "propsModified"));
+        QVERIFY(child<QLabel>(d, "propsOpensWith"));
+        QVERIFY(child<QPushButton>(d, "propsChange"));
+        QVERIFY(!child<QCheckBox>(d, "propsHidden")->isEnabled());   // no hidden attribute on Linux
+        QVERIFY(child<QLabel>(d, "propsModified")->text().contains(QStringLiteral(" de ")));
+        // values are selectable
+        QVERIFY(child<QLabel>(d, "propsLocation")->textInteractionFlags() & Qt::TextSelectableByMouse);
+        if(const char* out = getenv("PROPS_CAPTURE_DIR")) { QDir().mkpath(QString::fromUtf8(out)); d->grab().save(QString::fromUtf8(out) + QStringLiteral("/ours-file-general.png")); }
+    }
+
+    // ---- captures for docs/fidelity/properties-reference.md (only when PROPS_CAPTURE_DIR is set)
+    void captureAll() {
+        const char* out = getenv("PROPS_CAPTURE_DIR");
+        if(!out) QSKIP("PROPS_CAPTURE_DIR not set");
+        const QString dir = QString::fromUtf8(out);
+        QVERIFY(QDir().mkpath(p("cap/Documentos")));
+        QVERIFY(touch(p("cap/foto.jpg"), QByteArray(65536, 'x')));
+        auto* folder = open({p("cap/Documentos")});
+        QTRY_VERIFY(child<QLabel>(folder, "propsContains")->text().startsWith(QStringLiteral("0 Arquivos")));
+        folder->grab().save(dir + QStringLiteral("/ours-folder-general.png"));
+        auto* strip = folder->findChild<QWidget*>(QStringLiteral("propsTabs"));
+        QTest::mouseClick(strip, Qt::LeftButton, {}, QPoint(60, 9));
+        folder->grab().save(dir + QStringLiteral("/ours-folder-security.png"));
+        auto* file = open({p("cap/foto.jpg")});
+        strip = file->findChild<QWidget*>(QStringLiteral("propsTabs"));
+        file->grab().save(dir + QStringLiteral("/ours-file-general.png"));
+        QTest::mouseClick(strip, Qt::LeftButton, {}, QPoint(60, 9));
+        file->grab().save(dir + QStringLiteral("/ours-file-security.png"));
+        QTest::mouseClick(strip, Qt::LeftButton, {}, QPoint(130, 9));
+        file->grab().save(dir + QStringLiteral("/ours-file-details.png"));
+    }
+
+    // ---- rename
+    void renameOnApplyOnly() {
+        QVERIFY(touch(p("a.txt"), "hi"));
+        auto* d = open({p("a.txt")});
+        child<QLineEdit>(d, "propsName")->setText(QStringLiteral("b.txt"));
+        QVERIFY(child<QPushButton>(d, "propsApply")->isEnabled());
+        QVERIFY(QFile::exists(p("a.txt")));                 // nothing happens before Aplicar
+        QTest::mouseClick(child<QPushButton>(d, "propsApply"), Qt::LeftButton);
+        QVERIFY(!QFile::exists(p("a.txt")));
+        QVERIFY(QFile::exists(p("b.txt")));
+        QCOMPARE(d->windowTitle(), QStringLiteral("Propriedades de b.txt"));
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());
+    }
+    void renameRefusesOverwriteAndSlash() {
+        QVERIFY(touch(p("c.txt"), "1") && touch(p("d.txt"), "2"));
+        QString err, np;
+        QVERIFY(!renameEntry(p("c.txt"), QStringLiteral("d.txt"), &np, &err));
+        QVERIFY(!renameEntry(p("c.txt"), QStringLiteral("x/y"), &np, &err));
+        QVERIFY(!renameEntry(p("c.txt"), QString(), &np, &err));
+        QFile d(p("d.txt")); QVERIFY(d.open(QIODevice::ReadOnly)); QCOMPARE(d.readAll(), QByteArray("2"));   // not clobbered
+        auto* dlg = open({p("c.txt")});
+        child<QLineEdit>(dlg, "propsName")->setText(QStringLiteral("d.txt"));
+        QTest::mouseClick(child<QPushButton>(dlg, "propsApply"), Qt::LeftButton);
+        QVERIFY(QFile::exists(p("c.txt")));
+        QVERIFY(child<QPushButton>(dlg, "propsApply")->isEnabled());   // still dirty after the refusal
+    }
+    void cancelDoesNotChange() {
+        QVERIFY(touch(p("e.txt"), "e"));
+        auto* d = open({p("e.txt")});
+        child<QLineEdit>(d, "propsName")->setText(QStringLiteral("zzz.txt"));
+        child<QCheckBox>(d, "propsReadOnly")->setChecked(true);
+        QTest::mouseClick(child<QPushButton>(d, "propsCancel"), Qt::LeftButton);
+        QVERIFY(QFile::exists(p("e.txt")));
+        QVERIFY(!QFile::exists(p("zzz.txt")));
+        QVERIFY(!isReadOnlyMode(statPath(p("e.txt")).mode));
+    }
+    void escapeCancels() {
+        QVERIFY(touch(p("f.txt")));
+        auto* d = open({p("f.txt")});
+        QPointer<QDialog> guard(d);
+        child<QLineEdit>(d, "propsName")->setText(QStringLiteral("g.txt"));
+        QTest::keyClick(d, Qt::Key_Escape);
+        QTRY_VERIFY(!guard);
+        QVERIFY(QFile::exists(p("f.txt")));
+    }
+
+    // ---- attributes
+    void readOnlyFileApplyAndRestore() {
+        QVERIFY(touch(p("ro.txt"), "r"));
+        auto* d = open({p("ro.txt")});
+        child<QCheckBox>(d, "propsReadOnly")->setChecked(true);
+        QTest::mouseClick(child<QPushButton>(d, "propsOk"), Qt::LeftButton);
+        QVERIFY(isReadOnlyMode(statPath(p("ro.txt")).mode));
+        auto* d2 = open({p("ro.txt")});
+        QCOMPARE(child<QCheckBox>(d2, "propsReadOnly")->checkState(), Qt::Checked);
+        child<QCheckBox>(d2, "propsReadOnly")->setChecked(false);
+        QTest::mouseClick(child<QPushButton>(d2, "propsApply"), Qt::LeftButton);
+        QVERIFY(statPath(p("ro.txt")).mode & S_IWUSR);
+    }
+    void readOnlyFolderIsNotRecursiveWithoutConfirmation() {
+        QVERIFY(QDir().mkpath(p("tree/sub")));
+        QVERIFY(touch(p("tree/sub/x.txt")));
+        int asked = 0;
+        prompts().recursiveChoice = [&](QWidget*) { ++asked; return 0; };   // user cancels
+        auto* d = open({p("tree")});
+        child<QCheckBox>(d, "propsReadOnly")->setChecked(true);
+        QTest::mouseClick(child<QPushButton>(d, "propsApply"), Qt::LeftButton);
+        QCOMPARE(asked, 1);
+        QVERIFY(!isReadOnlyMode(statPath(p("tree")).mode));   // canceled: untouched
+        prompts().recursiveChoice = [&](QWidget*) { ++asked; return 1; };   // only this folder
+        QTest::mouseClick(child<QPushButton>(d, "propsApply"), Qt::LeftButton);
+        QVERIFY(isReadOnlyMode(statPath(p("tree")).mode));
+        QVERIFY(!isReadOnlyMode(statPath(p("tree/sub/x.txt")).mode));   // contents untouched
+        QString err;
+        QVERIFY(setReadOnly(p("tree"), false, false, &err));
+        // recursive
+        QVERIFY(setReadOnly(p("tree"), true, true, &err));
+        QVERIFY(isReadOnlyMode(statPath(p("tree/sub/x.txt")).mode));
+        QVERIFY(isReadOnlyMode(statPath(p("tree/sub")).mode));
+        QVERIFY(setReadOnly(p("tree"), false, true, &err));
+        QVERIFY(statPath(p("tree/sub/x.txt")).mode & S_IWUSR);
+    }
+
+    // ---- recursive count
+    void countSkipsSymlinksAndHardlinks() {
+        QVERIFY(QDir().mkpath(p("cnt/a/b")));
+        QVERIFY(QDir().mkpath(p("outside")));
+        QVERIFY(touch(p("outside/big.bin"), QByteArray(100000, 'z')));
+        QVERIFY(touch(p("cnt/f1"), QByteArray(10, 'a')) && touch(p("cnt/a/f2"), QByteArray(20, 'b')) && touch(p("cnt/a/b/f3"), QByteArray(30, 'c')));
+        QVERIFY(QFile::link(p("outside"), p("cnt/linkdir")));        // symlink to a folder with a big file
+        QVERIFY(QFile::link(p("cnt/f1"), p("cnt/linkfile")));
+        QVERIFY(link(QFile::encodeName(p("cnt/f1")).constData(), QFile::encodeName(p("cnt/hard")).constData()) == 0);
+        Totals t;
+        QVERIFY(TreeCounter::count({p("cnt")}, false, &t));
+        QCOMPARE(t.dirs, 2u);                 // a, b ; the folder itself is not counted
+        QCOMPARE(t.files, 6u);                // f1 f2 f3 linkdir linkfile hard
+        QCOMPARE(t.bytes, qulonglong(10 + 20 + 30));   // symlink target (100000 B) NOT followed, hard link counted once
+        QVERIFY(t.disk > 0);
+        TreeCounter thread({p("cnt")}, false);
+        QSignalSpy spy(&thread, &TreeCounter::done);
+        thread.start();
+        QVERIFY(spy.wait(5000));
+        QCOMPARE(thread.totals(), t);
+        QVERIFY(!thread.wasCanceled());
+    }
+    void countCancel() {
+        QVERIFY(QDir().mkpath(p("many")));
+        for(int i = 0; i < 300; ++i) QVERIFY(touch(p(QStringLiteral("many/%1").arg(i))));
+        std::atomic<bool> cancel{true};
+        Totals t;
+        QVERIFY(!TreeCounter::count({p("many")}, false, &t, &cancel));
+        QVERIFY(t.files < 300);
+        TreeCounter th({p("many")}, false);
+        th.cancel();
+        QSignalSpy spy(&th, &TreeCounter::done);
+        th.start();
+        QVERIFY(spy.wait(5000));
+        QVERIFY(th.wasCanceled());
+        QVERIFY(spy.at(0).at(1).toBool());
+    }
+    void folderGeneralShowsAsyncCounts() {
+        QVERIFY(QDir().mkpath(p("dd/s1")) && QDir().mkpath(p("dd/s2")));
+        QVERIFY(touch(p("dd/one"), QByteArray(2048, 'q')) && touch(p("dd/s1/two"), QByteArray(5, 'q')));
+        auto* d = open({p("dd")});
+        QCOMPARE(child<QLabel>(d, "propsType")->text(), QStringLiteral("Pasta de arquivos"));
+        QTRY_COMPARE(child<QLabel>(d, "propsContains")->text(), QStringLiteral("2 Arquivos, 2 Pastas"));
+        QCOMPARE(child<QLabel>(d, "propsSize")->text(), QStringLiteral("2,00 KB (2.053 bytes)"));
+        QVERIFY(!child<QLabel>(d, "propsModified"));   // folders: only "Criado em" (and only with real btime)
+        QVERIFY(!child<QPushButton>(d, "propsChange"));
+        delete d;   // closing joins the counter thread
+    }
+    void closingCancelsCounter() {
+        QVERIFY(QDir().mkpath(p("big")));
+        for(int i = 0; i < 2000; ++i) touch(p(QStringLiteral("big/%1").arg(i)));
+        auto* d = open({p("big")});
+        QPointer<QDialog> guard(d);
+        QTest::mouseClick(child<QPushButton>(d, "propsCancel"), Qt::LeftButton);
+        QTRY_VERIFY(!guard);
+    }
+    void multipleItemsSum() {
+        QVERIFY(touch(p("m1.txt"), QByteArray(1000, 'a')) && touch(p("m2.txt"), QByteArray(24, 'a')));
+        auto* d = open({p("m1.txt"), p("m2.txt")});
+        QTRY_COMPARE(child<QLabel>(d, "propsSize")->text(), QStringLiteral("1,00 KB (1.024 bytes)"));
+        QTRY_COMPARE(child<QLabel>(d, "propsContains")->text(), QStringLiteral("2 Arquivos, 0 Pastas"));
+        QVERIFY(child<QLabel>(d, "propsType")->text().startsWith(QStringLiteral("Todos de tipo")));
+        QVERIFY(!child<QLineEdit>(d, "propsName")->isEnabled() || child<QLineEdit>(d, "propsName")->isReadOnly());
+    }
+
+    // ---- chmod fixture (Segurança)
+    void chmodReal() {
+        QVERIFY(touch(p("perm.sh"), "#!/bin/sh"));
+        QString err;
+        QVERIFY(changeMode(p("perm.sh"), 0640, &err));
+        QCOMPARE(statPath(p("perm.sh")).mode & 0777, mode_t(0640));
+        QVERIFY(QFile::link(p("perm.sh"), p("perm.lnk")));
+        QVERIFY(!changeMode(p("perm.lnk"), 0600, &err));     // never through a symlink
+        QCOMPARE(statPath(p("perm.sh")).mode & 0777, mode_t(0640));
+        auto* d = open({p("perm.sh")});
+        auto* strip = d->findChild<QWidget*>(QStringLiteral("propsTabs"));
+        QVERIFY(strip);
+        auto* perms = d->findChild<QWidget*>(QStringLiteral("propsPermissions"));
+        QVERIFY(perms);
+        QVERIFY(d->findChild<QPushButton*>(QStringLiteral("propsEditPermissions"))->isEnabled());
+    }
+    void securityListsOwnerGroupOthers() {
+        QVERIFY(touch(p("sec.txt")));
+        auto* d = open({p("sec.txt")});
+        auto* list = d->findChild<QListWidget*>(QStringLiteral("propsClasses"));
+        QVERIFY(list);
+        QCOMPARE(list->count(), 3);
+        QVERIFY(list->item(0)->text().endsWith(QStringLiteral("(Dono)")));
+        QVERIFY(list->item(1)->text().endsWith(QStringLiteral("(Grupo)")));
+        QCOMPARE(list->item(2)->text(), QStringLiteral("Outros"));
+    }
+
+    // ---- details
+    void detailsHasReferenceGroups() {
+        QVERIFY(touch(p("d.txt"), "x"));
+        auto* d = open({p("d.txt")});
+        auto* tree = d->findChild<QTreeWidget*>(QStringLiteral("propsDetails"));
+        QVERIFY(tree);
+        QStringList groups;
+        for(int i = 0; i < tree->topLevelItemCount(); ++i) groups << tree->topLevelItem(i)->text(0);
+        QCOMPARE(groups, (QStringList{QStringLiteral("Descrição"), QStringLiteral("Arquivo")}));
+        QCOMPARE(tree->topLevelItem(0)->child(0)->text(1), QString());   // empty when unknown, nothing invented
+    }
+    void imageDetailsFromReader() {
+        QImage img(7, 5, QImage::Format_RGB32);
+        img.fill(Qt::red);
+        QVERIFY(img.save(p("pic.png")));
+        auto* d = open({p("pic.png")});
+        auto* tree = d->findChild<QTreeWidget*>(QStringLiteral("propsDetails"));
+        QStringList groups;
+        for(int i = 0; i < tree->topLevelItemCount(); ++i) groups << tree->topLevelItem(i)->text(0);
+        QVERIFY(groups.contains(QStringLiteral("Imagem")));
+        auto* image = tree->topLevelItem(groups.indexOf(QStringLiteral("Imagem")));
+        QCOMPARE(image->child(0)->text(1), QStringLiteral("7 x 5"));
+    }
+
+    // ---- theme isolation
+    void lightThemeIsScoped() {
+        const auto saved = QApplication::palette();
+        QPalette dark;
+        dark.setColor(QPalette::Window, QColor(32, 32, 32));
+        dark.setColor(QPalette::WindowText, Qt::white);
+        QApplication::setPalette(dark);
+        QWidget outsider;
+        QVERIFY(touch(p("light.txt")));
+        auto* d = open({p("light.txt")});
+        QCOMPARE(d->palette().color(QPalette::Window), QColor(0xf0, 0xf0, 0xf0));
+        QCOMPARE(d->findChild<QLineEdit*>()->palette().color(QPalette::Base), QColor(Qt::white));
+        QCOMPARE(outsider.palette().color(QPalette::Window), QColor(32, 32, 32));
+        QVERIFY(qApp->styleSheet().isEmpty() || !qApp->styleSheet().contains(QStringLiteral("explorerProperties")));
+        QImage shot = d->grab().toImage();
+        QVERIFY(qGray(shot.pixel(200, 250)) > 200);   // page body is light
+        QApplication::setPalette(saved);
+    }
+
+    // ---- entry points really reach the new dialog (and never Fm::FilePropsDialog)
+    static int legacyDialogs() {
+        int n = 0;
+        for(auto* w : QApplication::topLevelWidgets()) if(w->inherits("Fm::FilePropsDialog")) ++n;
+        return n;
+    }
+    static QDialog* ours() {
+        for(auto* w : QApplication::topLevelWidgets()) if(w->objectName() == QLatin1String("explorerProperties") && w->isVisible()) return static_cast<QDialog*>(w);
+        return nullptr;
+    }
+    void dispatchFileMenu() {
+        QVERIFY(touch(p("menu.txt")));
+        Fm::FileInfoList list;
+        list.push_back(infoFor(p("menu.txt")));
+        Fm::FileMenu menu(list, list.front(), Fm::FilePath::fromLocalPath(QFile::encodeName(dir_.path()).constData()));
+        explorerInterceptProperties(&menu, nullptr);
+        QVERIFY(menu.propertiesAction());
+        menu.propertiesAction()->trigger();
+        QVERIFY(ours());
+        QCOMPARE(ours()->windowTitle(), QStringLiteral("Propriedades de menu.txt"));
+        QCOMPARE(legacyDialogs(), 0);
+    }
+    void dispatchMainWindowAltEnterAndMoreMenu() {
+        QVERIFY(QDir().mkpath(p("win")));
+        QVERIFY(touch(p("win/sel.txt")));
+        MainWindow window(Fm::FilePath::fromLocalPath(QFile::encodeName(p("win")).constData()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto* page = window.currentPage();
+        QVERIFY(page);
+        QTRY_VERIFY(page->folderView()->model() && page->folderView()->model()->rowCount() > 0);
+        page->selectAll();
+        QVERIFY(!page->selectedFiles().empty());
+        // Alt+Enter: the real QShortcut of the window
+        QTest::keyClick(&window, Qt::Key_Enter, Qt::AltModifier);
+        QVERIFY2(ours(), "Alt+Enter did not open the new dialog");
+        QCOMPARE(ours()->windowTitle(), QStringLiteral("Propriedades de sel.txt"));
+        cleanup();
+        // menu "…" -> Propriedades
+        QAction* found = nullptr;
+        for(auto* menu : window.findChildren<QMenu*>()) for(auto* a : menu->actions()) if(a->text() == QStringLiteral("Propriedades")) found = a;
+        QVERIFY2(found, "Propriedades missing from the … menu");
+        found->trigger();
+        QVERIFY(ours());
+        QCOMPARE(legacyDialogs(), 0);
+        cleanup();
+        // folder properties (no selection)
+        QMetaObject::invokeMethod(&window, "on_actionFolderProperties_triggered");
+        QVERIFY(ours());
+        QCOMPARE(ours()->windowTitle(), QStringLiteral("Propriedades de win"));
+        cleanup();
+        // right-click: real context-menu event on the item view; the popup is the real Fm::FileMenu built by View::prepareFileMenu
+        auto* childView = page->folderView()->childView();
+        QVERIFY(childView);
+        // menu->exec() returns at once on the offscreen platform (no popup grab), so catch the real menu when it is shown.
+        struct Catcher : QObject {
+            bool triggered = false;
+            bool eventFilter(QObject* o, QEvent* e) override {
+                if(e->type() == QEvent::Show && o->inherits("Fm::FileMenu") && !triggered) {
+                    triggered = true;
+                    static_cast<Fm::FileMenu*>(o)->propertiesAction()->trigger();
+                }
+                return false;
+            }
+        } catcher;
+        qApp->installEventFilter(&catcher);
+        const QModelIndex first = childView->model()->index(0, 0);
+        const QPoint pos = childView->visualRect(first).center();
+        const QPoint global = childView->viewport()->mapToGlobal(pos);
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, page->folderView()->mapFromGlobal(global), global);
+        QCoreApplication::sendEvent(page->folderView(), &ev);
+        qApp->removeEventFilter(&catcher);
+        QVERIFY2(catcher.triggered, "right-click did not build a Fm::FileMenu");
+        QVERIFY2(ours(), "context-menu Propriedades did not open the new dialog");
+        QCOMPARE(legacyDialogs(), 0);
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir isolated;
+    if(!isolated.isValid()) return 2;
+    for(auto [k, v] : {std::pair{"HOME", "home"}, {"XDG_CONFIG_HOME", "config"}, {"XDG_DATA_HOME", "data"}, {"XDG_CACHE_HOME", "cache"},
+                       {"XDG_STATE_HOME", "state"}, {"XDG_RUNTIME_DIR", "runtime"}}) {
+        const auto d = isolated.filePath(QString::fromLatin1(v));
+        if(!QDir().mkpath(d)) return 2;
+        qputenv(k, d.toUtf8());
+    }
+    QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    qputenv("DBUS_SESSION_BUS_ADDRESS", QByteArray("unix:path=" + isolated.filePath(QStringLiteral("no-bus")).toUtf8()));
+    qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
+    qputenv("QT_QPA_PLATFORMTHEME", QByteArray());
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    int appArgc = 1;
+    char* appArgv[] = {argv[0], nullptr};
+    Application app(appArgc, appArgv);
+    app.init();
+    app.setQuitOnLastWindowClosed(false);
+    Fm::FolderConfig::init(isolated.filePath(QStringLiteral("folders.conf")).toUtf8().constData());
+    PropertiesTest tests;
+    return QTest::qExec(&tests, argc, argv);
+}
+#include "tst_explorerproperties.moc"

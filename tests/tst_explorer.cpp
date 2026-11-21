@@ -2142,7 +2142,7 @@ private Q_SLOTS:
         auto countProps = [] {
             int n = 0;
             for(QWidget* w : QApplication::topLevelWidgets())
-                if(w->inherits("Fm::FilePropsDialog")) ++n;
+                if(w->inherits("Fm::FilePropsDialog") || w->objectName() == QLatin1String("explorerProperties")) ++n;
             return n;
         };
         const int before = countProps();
@@ -2159,7 +2159,7 @@ private Q_SLOTS:
         static_cast<PCManFM::Application*>(qApp)->ShowItemProperties({uri, local}, QString());
         QTRY_VERIFY_WITH_TIMEOUT(countProps() == before + 1, 4000);
         for(QWidget* w : QApplication::topLevelWidgets()) {
-            if(w->inherits("Fm::FilePropsDialog")) w->close();
+            if(w->inherits("Fm::FilePropsDialog") || w->objectName() == QLatin1String("explorerProperties")) w->close();
             else if(w->isVisible() && qobject_cast<QMessageBox*>(w)) w->close();
         }
     }
@@ -2229,7 +2229,7 @@ private Q_SLOTS:
         auto countProps = [] {
             int n = 0;
             for(QWidget* w : QApplication::topLevelWidgets())
-                if(w->inherits("Fm::FilePropsDialog")) ++n;
+                if(w->inherits("Fm::FilePropsDialog") || w->objectName() == QLatin1String("explorerProperties")) ++n;
             return n;
         };
         const int before = countProps();
