@@ -978,7 +978,7 @@ class DebPackage(unittest.TestCase):
                'libpng16-16t64', 'zlib1g', 'libgtk-3-0t64', 'gvfs', 'libopengl0', 'libgssapi-krb5-2',
                'libjpeg-turbo8'}
 
-    def build(self, tmp, with_docs=True, extra=None, icu_text=None, fluent_text=None):
+    def build(self, tmp, with_docs=True, extra=None, icu_text=None, fluent_text=None, *, version=None):
         prefix = fake_prefix(Path(tmp))
         (prefix / 'lib').mkdir()
         (prefix / 'lib/libmenu-cache.so.3').write_text('bundled copy hardcodes /usr/lib/menu-cache')
@@ -994,8 +994,10 @@ class DebPackage(unittest.TestCase):
             if fluent_text is not None:
                 (prefix / 'share/doc/win11-explorer-qt/LICENSE.Fluent-MIT').write_text(fluent_text)
         out = Path(tmp) / 'out'
-        res = subprocess.run(['bash', str(ROOT / 'scripts/make-deb.sh'), '--prefix', str(prefix), '--out', str(out)],
-                             env=dict(CLEAN_ENV, HOME=tmp), text=True, capture_output=True)
+        args = ['bash', str(ROOT / 'scripts/make-deb.sh'), '--prefix', str(prefix), '--out', str(out)]
+        if version is not None:
+            args.extend(['--version', version])
+        res = subprocess.run(args, env=dict(CLEAN_ENV, HOME=tmp, TMPDIR=tmp), text=True, capture_output=True)
         return res, out
 
     def deb(self, out):
@@ -1005,6 +1007,17 @@ class DebPackage(unittest.TestCase):
 
     def control(self, deb):
         return subprocess.run(['dpkg-deb', '-f', str(deb)], text=True, capture_output=True).stdout
+
+    def test_package_identity_and_explicit_preview_version(self):
+        for override, expected in ((None, '2.4.1+win11explorer1'), ('0.1.0-preview.1', '0.1.0-preview.1')):
+            with self.subTest(override=override), tempfile.TemporaryDirectory() as tmp:
+                res, out = self.build(tmp, version=override)
+                self.assertEqual(res.returncode, 0, res.stderr)
+                deb = self.deb(out)
+                self.assertEqual(deb.name, f'win11-explorer-qt_{expected}_amd64.deb')
+                control = self.control(deb).splitlines()
+                self.assertIn('Package: win11-explorer-qt', control)
+                self.assertIn(f'Version: {expected}', control)
 
     def test_every_depends_name_exists(self):
         with tempfile.TemporaryDirectory() as tmp:

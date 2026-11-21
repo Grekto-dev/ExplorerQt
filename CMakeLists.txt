@@ -6,7 +6,10 @@ cmake_minimum_required(VERSION 3.18.0 FATAL_ERROR)
 # versions.
 project(win11-explorer-qt)
 
-# PcmanFm-Qt Version
+# Fork version shown in About and --version (not the Debian package version).
+set(GREKTO_EXPLORER_VERSION "0.1.0-preview.1")
+
+# PCManFM-Qt upstream base version
 set(PCMANFM_QT_VERSION_MAJOR 2)
 set(PCMANFM_QT_VERSION_MINOR 4)
 set(PCMANFM_QT_VERSION_PATCH 1)

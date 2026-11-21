@@ -84,6 +84,10 @@ Foundation: Inc., 51 Franklin Street, 5º Andar, Boston, MA  02110-1301, EUA.</t
         <source>License</source>
         <translation>Licença</translation>
     </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Avisos de terceiros</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -1848,6 +1852,10 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <location filename="../mainwindow.cpp" line="1223"/>
         <source>Version: %1</source>
         <translation>Versão: %1</translation>
+    </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Baseado no PCManFM-Qt %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="175"/>
