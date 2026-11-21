@@ -5,7 +5,15 @@
 # license documents and a Debian copyright file. Target: Ubuntu 24.04 / Linux Mint 22.
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
-prefix="" out="$repo/.state/deb" version="2.4.1+win11explorer1" strip_debug=0
+# Single version authority: GREKTO_EXPLORER_VERSION in CMakeLists.txt (what About and --version show, e.g. 0.1.0-preview.1).
+# Debian spells a pre-release with a tilde (0.1.0~preview.1 sorts BEFORE 0.1.0; "-" would start the Debian revision).
+# DEB_EPOCH keeps the fork's package above the 2.4.1-based packages that earlier revisions of this script produced (see docs/INSTALL.md).
+DEB_EPOCH=1
+fork_version="$(sed -n 's/^set(GREKTO_EXPLORER_VERSION "\([^"]*\)").*$/\1/p' "$repo/CMakeLists.txt")"
+[[ "$fork_version" =~ ^[0-9]+(\.[0-9]+)*(-[A-Za-z0-9.]+)?$ ]] || { printf 'Cannot derive the fork version from %s/CMakeLists.txt: %q\n' "$repo" "$fork_version" >&2; exit 1; }
+tilde="~"  # a literal ~ inside ${//} would be tilde-expanded to $HOME
+version="$DEB_EPOCH:${fork_version/-/$tilde}"
+prefix="" out="$repo/.state/deb" strip_debug=0
 while (($#)); do
     case "$1" in
         --prefix) (($# >= 2)) || { echo "--prefix needs a directory" >&2; exit 2; }; prefix="$2"; shift 2 ;;
@@ -16,7 +24,7 @@ while (($#)); do
         *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
     esac
 done
-[[ "$version" =~ ^[0-9][A-Za-z0-9.+~-]*$ ]] || { printf 'Invalid Debian version: %q\n' "$version" >&2; exit 2; }
+[[ "$version" =~ ^([0-9]+:)?[0-9][A-Za-z0-9.+~-]*$ ]] || { printf 'Invalid Debian version: %q\n' "$version" >&2; exit 2; }
 [[ -x "$prefix/bin/win11-explorer-qt" && -f "$prefix/share/win11-explorer-qt/win11-explorer-qt.desktop.in" ]] || {
     printf 'Not a prefix from make-portable-prefix.sh: %s\n' "$prefix" >&2; exit 1; }
 docs="$prefix/share/doc/win11-explorer-qt"
@@ -85,5 +93,5 @@ CONTROL
 chmod -R u+rwX,go+rX,go-w,a-s,-t "$stage"
 find "$stage" -type d -exec chmod 755 {} +
 chmod 755 "$stage/DEBIAN"
-dpkg-deb --root-owner-group -Zgzip -z6 --build "$stage" "$out/win11-explorer-qt_${version}_amd64.deb" >/dev/null
-printf 'built %s\n' "$out/win11-explorer-qt_${version}_amd64.deb"
+dpkg-deb --root-owner-group -Zgzip -z6 --build "$stage" "$out/win11-explorer-qt_${version#*:}_amd64.deb" >/dev/null
+printf 'built %s\n' "$out/win11-explorer-qt_${version#*:}_amd64.deb"

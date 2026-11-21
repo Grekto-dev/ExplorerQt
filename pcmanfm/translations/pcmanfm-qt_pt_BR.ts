@@ -9,6 +9,18 @@
         <translation>Sobre</translation>
     </message>
     <message>
+        <source>Third-party notices</source>
+        <translation>Avisos de terceiros</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto e contribuidores</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/icon11-community/Folder11&quot;&gt;Folder11&lt;/a&gt; — Icon11 Community (local theme, personal use only)</source>
+        <translation>&lt;a href=&quot;https://github.com/icon11-community/Folder11&quot;&gt;Folder11&lt;/a&gt; — Icon11 Community (tema local, somente uso pessoal)</translation>
+    </message>
+    <message>
         <location filename="../about.ui" line="25"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;PCManFM-Qt&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;PCManFM-Qt&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
@@ -1856,6 +1868,14 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
     <message>
         <source>Based on PCManFM-Qt %1</source>
         <translation>Baseado no PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Folder11 personal theme loaded.</source>
+        <translation>Tema pessoal Folder11 carregado.</translation>
+    </message>
+    <message>
+        <source>Optional local theme, not included in the application.</source>
+        <translation>Tema local opcional, não incluído no aplicativo.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="175"/>

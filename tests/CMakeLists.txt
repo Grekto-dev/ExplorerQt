@@ -25,6 +25,7 @@ set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT
 add_test(NAME isolation-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_isolation.py)
 add_test(NAME packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_packaging.py)
 add_test(NAME user-packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_user_packaging.py)
+set_tests_properties(user-packaging-contract PROPERTIES ENVIRONMENT "EXPLORER_BINARY=$<TARGET_FILE:win11-explorer-qt>;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
 add_test(NAME cli-boundary COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
     "EXPLORER_BINARY=$<TARGET_FILE:win11-explorer-qt>"
@@ -32,9 +33,15 @@ add_test(NAME cli-boundary COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E en
 set_tests_properties(cli-boundary PROPERTIES TIMEOUT 60 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 
 add_executable(tst_about tst_about.cpp)
+target_include_directories(tst_about PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/icons ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_compile_definitions(tst_about PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"
+    EXPECTED_FORK_VERSION="${GREKTO_EXPLORER_VERSION}")
 target_link_libraries(tst_about PRIVATE pcmanfm-core Qt6::Test)
+# Without a Folder11 pack the About must not credit Folder11; with the synthetic pack the real provider turns it on.
 add_test(NAME explorer-about COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>)
-set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_test(NAME explorer-about-folder11 COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>)
+set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "EXPLORER_TEST_FOLDER11=0;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+set_tests_properties(explorer-about-folder11 PROPERTIES TIMEOUT 30 ENVIRONMENT "EXPLORER_TEST_FOLDER11=1;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 add_subdirectory(options)
 
 # Separate executable owns its icon qrc; production core keeps its single qrc.

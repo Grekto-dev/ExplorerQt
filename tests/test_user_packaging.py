@@ -970,6 +970,72 @@ class CompletenessGate(unittest.TestCase):
         require_inputs(self, [], environ={'CI': '1'})
 
 
+def fork_version():
+    """GREKTO_EXPLORER_VERSION, the one authority (CMakeLists.txt), read independently of make-deb.sh."""
+    m = re.search(r'(?m)^set\(GREKTO_EXPLORER_VERSION "([^"]+)"\)', (ROOT / 'CMakeLists.txt').read_text())
+    assert m, 'GREKTO_EXPLORER_VERSION not found in CMakeLists.txt'
+    return m.group(1)
+
+
+def dpkg_cmp(a, op, b):
+    return subprocess.run(['dpkg', '--compare-versions', a, op, b]).returncode == 0
+
+
+class VersionAuthority(unittest.TestCase):
+    """About == --version == man page == .deb version (modulo Debian's tilde and epoch), from one CMake variable."""
+
+    def deb_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = DebPackage.build(self, tmp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            debs = list(out.glob('win11-explorer-qt_*_amd64.deb'))
+            self.assertEqual(len(debs), 1, debs)
+            version = subprocess.run(['dpkg-deb', '-f', str(debs[0]), 'Version'], text=True, capture_output=True).stdout.strip()
+            return version, debs[0].name
+
+    def test_deb_version_is_the_fork_version_with_debian_spelling(self):
+        fork = fork_version()
+        self.assertRegex(fork, r'^\d+\.\d+\.\d+-preview\.\d+$')
+        version, filename = self.deb_version()
+        self.assertEqual(version.split(':', 1)[-1].replace('~', '-', 1), fork)
+        self.assertEqual(filename, f'win11-explorer-qt_{version.split(":", 1)[-1]}_amd64.deb')
+        self.assertNotEqual(version.split(':', 1)[-1], fork, 'a plain "-" would be read by dpkg as a Debian revision')
+
+    def test_binary_version_matches_the_package(self):
+        binary = os.environ.get('EXPLORER_BINARY')
+        if not binary or not Path(binary).exists():
+            self.skipTest('EXPLORER_BINARY not set (CTest sets it)')
+        with tempfile.TemporaryDirectory() as home:
+            env = dict(os.environ, QT_QPA_PLATFORM='offscreen', HOME=home, XDG_CONFIG_HOME=home + '/cfg',
+                       XDG_CACHE_HOME=home + '/cache', XDG_DATA_HOME=home + '/data')
+            res = subprocess.run([binary, '--version'], env=env, text=True, capture_output=True, timeout=20)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        shown = res.stdout.split()[-1]
+        self.assertEqual(shown, fork_version())
+        self.assertEqual(self.deb_version()[0].split(':', 1)[-1].replace('~', '-', 1), shown)
+
+    @unittest.skipUnless(shutil.which('dpkg'), 'dpkg not available')
+    def test_dpkg_orders_the_preview_before_the_release_and_above_the_old_build(self):
+        self.assertTrue(dpkg_cmp('0.1.0~preview.1', 'lt', '0.1.0'))
+        self.assertTrue(dpkg_cmp('0.1.0-preview.1', 'gt', '0.1.0'), 'documents why "-" is wrong for Debian')
+        version, _ = self.deb_version()
+        base = version.split('~')[0]
+        self.assertTrue(dpkg_cmp(version, 'lt', base), (version, base))
+        # upgrade from the 2.4.1+win11explorer1 packages earlier revisions of make-deb.sh produced
+        self.assertTrue(dpkg_cmp(version, 'gt', '2.4.1+win11explorer1'), version)
+        self.assertTrue(dpkg_cmp('0.1.0~preview.2', 'gt', '0.1.0~preview.1'))
+
+    def test_man_page_uses_the_fork_version(self):
+        title = (ROOT / 'pcmanfm-qt.1.in').read_text().splitlines()[0]
+        self.assertIn('@GREKTO_EXPLORER_VERSION@', title)
+        self.assertNotIn('@PCMANFM_QT_VERSION@', title)
+        rendered = title.replace('@CMAKE_PROJECT_NAME@', 'win11-explorer-qt').replace('@GREKTO_EXPLORER_VERSION@', fork_version())
+        self.assertIn(f'"win11-explorer-qt {fork_version()}"', rendered)
+
+    def test_no_other_script_pins_a_package_version(self):
+        self.assertNotIn('2.4.1+win11explorer1', (ROOT / 'scripts/make-deb.sh').read_text())
+
+
 class DebPackage(unittest.TestCase):
     ALLOWED = {'libc6', 'libstdc++6', 'libglib2.0-0t64', 'libmenu-cache3', 'libxcb-cursor0', 'libxkbcommon-x11-0',
                'libxkbcommon0', 'libgl1', 'libegl1', 'libfontconfig1', 'libfreetype6', 'libdbus-1-3', 'libx11-xcb1',
@@ -1009,12 +1075,14 @@ class DebPackage(unittest.TestCase):
         return subprocess.run(['dpkg-deb', '-f', str(deb)], text=True, capture_output=True).stdout
 
     def test_package_identity_and_explicit_preview_version(self):
-        for override, expected in ((None, '2.4.1+win11explorer1'), ('0.1.0-preview.1', '0.1.0-preview.1')):
+        fork = fork_version()
+        derived = f'1:{fork.replace("-", "~", 1)}'
+        for override, expected in ((None, derived), ('0.1.0-preview.1', '0.1.0-preview.1')):
             with self.subTest(override=override), tempfile.TemporaryDirectory() as tmp:
                 res, out = self.build(tmp, version=override)
                 self.assertEqual(res.returncode, 0, res.stderr)
                 deb = self.deb(out)
-                self.assertEqual(deb.name, f'win11-explorer-qt_{expected}_amd64.deb')
+                self.assertEqual(deb.name, f'win11-explorer-qt_{expected.split(":")[-1]}_amd64.deb')  # no epoch in file names
                 control = self.control(deb).splitlines()
                 self.assertIn('Package: win11-explorer-qt', control)
                 self.assertIn(f'Version: {expected}', control)
