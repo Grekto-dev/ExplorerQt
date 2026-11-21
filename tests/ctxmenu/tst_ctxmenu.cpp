@@ -440,7 +440,7 @@ private Q_SLOTS:
         QVERIFY(dialog);
         auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
         QVERIFY2(box, "Geral must carry the context-menu style checkbox");
-        QCOMPARE(box->text(), QStringLiteral("Usar menus de contexto clássicos (estilo Windows 10)"));
+        QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar menus de contexto clássicos (estilo Windows 10)"));   // wrapped on two lines to share the restore button's row
         QVERIFY(!box->isChecked());
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         auto* tabs = dialog->findChild<QTabWidget*>();
@@ -448,7 +448,7 @@ private Q_SLOTS:
         QVERIFY(box->isVisibleTo(tabs->currentWidget()));
         auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
         QVERIFY(restore);
-        QVERIFY2(box->geometry().bottom() < restore->geometry().top(), "the new row must not overlap the restore button");
+        QVERIFY2(box->geometry().right() < restore->geometry().left(), "the new row must not overlap the restore button");
         QVERIFY(restore->geometry().bottom() < tabs->currentWidget()->height());
 
         box->setChecked(true);   // Cancel discards

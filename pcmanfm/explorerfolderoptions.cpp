@@ -242,7 +242,7 @@ private:
     }
 
     template<class Button>
-    Button* option(QVBoxLayout* layout, const QString& text, const QString& name = {}, const QString& reason = {}) {
+    Button* option(QBoxLayout* layout, const QString& text, const QString& name = {}, const QString& reason = {}) {
         auto* control = new Button(text);
         control->setObjectName(name);
         layout->addWidget(control);
@@ -306,7 +306,6 @@ private:
         history->addWidget(clear_);
         privacy->addLayout(history);
         connect(clear_, &QPushButton::clicked, this, [this] { clearPending_ = true; updateDirty(); });
-        buildContextMenuStyleRow(layout);
         layout->addStretch();
         restoreButton(layout, QStringLiteral("restoreGeneralDefaults"), [this] {
             const auto defaults = Options::defaults();
@@ -314,13 +313,22 @@ private:
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
             restoreContextMenuStyle();
         });
+        buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
         return page;
     }
 
     // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
+    // Must run right after the page's restoreButton(): that last widget moves into one row with the checkbox (two text lines).
     void buildContextMenuStyleRow(QVBoxLayout* layout) {
         savedClassicMenu_ = settings_.classicContextMenu();
-        classicMenu_ = option<OptionsCheckBox>(layout, tr("Usar menus de contexto clássicos (estilo Windows 10)"), QStringLiteral("classicContextMenu"));
+        auto* restoreItem = layout->takeAt(layout->count() - 1);
+        QWidget* restore = restoreItem->widget();
+        delete restoreItem;
+        auto* row = new QHBoxLayout;
+        row->setSpacing(8);
+        classicMenu_ = option<OptionsCheckBox>(row, tr("Usar menus de contexto clássicos\n(estilo Windows 10)"), QStringLiteral("classicContextMenu"));
+        row->addWidget(restore, 0, Qt::AlignBottom);
+        layout->addLayout(row);
         classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas."));
         classicMenu_->setChecked(savedClassicMenu_);
     }
