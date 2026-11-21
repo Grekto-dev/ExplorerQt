@@ -2,7 +2,7 @@
 // Pixel tests of the top chrome (tab strip / address row / command bar) against the Windows 11 light measurements
 // (.state/fidelity/reference/phase5/light-*/measurements.json) rendered offscreen at 1104x642, plus dark non-regression.
 #include "application.h"
-#include "bookmarkaction.h"
+#include <libfm-qt6/bookmarkaction.h>
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "explorerchrome.h"
@@ -820,7 +820,7 @@ private Q_SLOTS:
         QTRY_VERIFY(fileIndex(nav, folder).isValid());
         // Exercise the real navigable bookmark as well as its appearance in the pane.
         auto* bookmarkMenu = w->findChild<QMenu*>(QStringLiteral("menu_Bookmarks"));
-        auto* saved = bookmarkMenu ? qobject_cast<PCManFM::BookmarkAction*>(moreAction(bookmarkMenu, folder)) : nullptr;
+        auto* saved = bookmarkMenu ? dynamic_cast<Fm::BookmarkAction*>(moreAction(bookmarkMenu, folder)) : nullptr;
         QVERIFY(saved && saved->isEnabled());
         QVERIFY(saved->path() == pinnedPath);
         if(width == 760) {

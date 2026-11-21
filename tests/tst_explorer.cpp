@@ -1157,13 +1157,13 @@ private Q_SLOTS:
         window.currentPage()->folderView()->childView()->setFocus();
         QTest::qWait(50);
     }
-    void moreMenuHasNoDuplicatesNoDoubleSeparatorsAndLabelledPreferences() {
+    void advancedMenuHasNoDuplicatesNoDoubleSeparatorsAndLabelledPreferences() {
         QTemporaryDir folder; QVERIFY(folder.isValid());
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
-        auto* more = window.findChild<QToolButton*>(QStringLiteral("explorerMore"));
+        auto* more = window.findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
         QVERIFY(more && more->menu());
         QList<QAction*> leaves; QStringList problems;
-        walkMenu(more->menu(), QStringLiteral("Mais"), leaves, problems);
+        walkMenu(more->menu(), QStringLiteral("Menu avançado"), leaves, problems);
         QSet<QAction*> seen;
         for(auto* a : leaves) { if(seen.contains(a)) problems << QStringLiteral("duplicada: ") + a->objectName(); seen.insert(a); }
         problems.removeDuplicates();
