@@ -679,6 +679,40 @@ private Q_SLOTS:
         QVERIFY(folderOptions().isEmpty());
         preferences().first()->close();
     }
+    void advancedChevronPointsDownAsTheMirrorOfTheOldUpChevron() {
+        auto w = open(lightPalette());
+        auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
+        QVERIFY(advanced);
+        QCOMPARE(advanced->iconSize(), QSize(20, 20));
+        const auto render = [](const QIcon& icon) {
+            QImage image = icon.pixmap(QSize(20, 20)).toImage().convertToFormat(QImage::Format_ARGB32);
+            return image;
+        };
+        const QImage now = render(advanced->icon());
+        const QImage up = render(PCManFM::ExplorerIcons::icon(QStringLiteral("chevron-up")));
+        QVERIFY(!now.isNull() && now.size() == up.size() && !up.isNull());
+        // Ink rows at the horizontal centre and at the arms: a "down" chevron has its vertex (lowest ink) at the
+        // centre, so the centre column's ink sits BELOW the arm columns' ink. The old ⌃ was the other way round.
+        const auto meanY = [](const QImage& im, int x0, int x1) {
+            double sum = 0, weight = 0;
+            for(int y = 0; y < im.height(); ++y) for(int x = x0; x < x1; ++x) { const int a = qAlpha(im.pixel(x, y)); sum += a * y; weight += a; }
+            return weight > 0 ? sum / weight : -1.0;
+        };
+        const int w20 = now.width();
+        const double centre = meanY(now, w20 / 2 - 1, w20 / 2 + 1), arms = meanY(now, 3, 6);
+        QVERIFY(centre > 0 && arms > 0);
+        QVERIFY2(centre > arms + 2.0, qPrintable(QStringLiteral("vértice não está abaixo: centro=%1 braço=%2").arg(centre).arg(arms)));
+        // The glyph is the vertical mirror of Fluent's chevron-up: same size and same centre of ink.
+        const QImage mirrored = up.mirrored(false, true);
+        int worst = 0;
+        for(int y = 0; y < now.height(); ++y) for(int x = 0; x < now.width(); ++x)
+            worst = qMax(worst, qAbs(qAlpha(now.pixel(x, y)) - qAlpha(mirrored.pixel(x, y))));
+        QVERIFY2(worst <= 24, qPrintable(QStringLiteral("não espelha o ⌃ antigo (diferença máxima de alfa %1)").arg(worst)));
+        QCOMPARE(advanced->accessibleName(), QStringLiteral("Menu avançado"));
+        QCOMPARE(advanced->toolTip(), QStringLiteral("Menu avançado"));
+        QVERIFY(!advanced->accessibleName().contains(QStringLiteral("cima"), Qt::CaseInsensitive)
+                && !advanced->toolTip().contains(QStringLiteral("cima"), Qt::CaseInsensitive));
+    }
     void moreAndAdvancedOpenTheirOwnMenus_data() {
         QTest::addColumn<int>("width");
         QTest::newRow("min") << 760;

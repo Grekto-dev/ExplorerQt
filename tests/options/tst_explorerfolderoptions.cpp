@@ -73,7 +73,7 @@ private Q_SLOTS:
         QVERIFY2(dialog, "Folder Options must be distinct from the legacy Preferences window");
         QCOMPARE(dialog->parentWidget(), &window);
         QVERIFY(dialog->isModal());
-        QCOMPARE(dialog->size(), QSize(380, 487));
+        QCOMPARE(dialog->size(), QSize(380, 487 + 130));
         QVERIFY(dialog->palette().color(QPalette::Window).lightness() > 200);
         QVERIFY(dialog->palette().color(QPalette::WindowText).lightness() < 100);
         const auto frame = dialog->grab().toImage();

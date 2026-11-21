@@ -73,10 +73,23 @@ tema embutido e fica desabilitado, e o OK não grava tema algum. Testado pelo ca
 O app continua usando **Fluent** por padrão. O README de `icon11-community/Folder11`
 restringe o uso a fins pessoais e alerta para possíveis marcas; a revisão auditada
 não contém `LICENSE` que autorize a redistribuição. Não incluímos seus SVGs no
-repositório, qrc, instalador ou pacote. Não há download, script de instalação de
-arte nem tema do desktop a instalar.
+repositório, qrc, instalador ou pacote. Nada de Folder11 vem junto com o app.
 
-Para optar pelo uso pessoal, use o instalador (só baixa do commit pinado, confere o SHA-256 de cada arquivo e
+Para optar pelo uso pessoal há dois caminhos equivalentes (mesmo commit, mesmos 4 SHA-256 — um teste
+`folder11-pins-match-script` compara os dois — e a mesma pasta de destino).
+
+**Pela interface:** *Opções de Pasta* (menu …) → aba *Geral* → «Ícones de pasta Folder11 (uso pessoal)». *Instalar e
+aplicar* mostra primeiro o aviso do README (uso pessoal, sem redistribuição, possíveis marcas, download direto do
+GitHub da Icon11 Community para a sua pasta de configuração) e só baixa se você aceitar; *Cancelar* interrompe o
+download; *Remover* apaga só os 4 arquivos; a linha de estado informa instalado/hashes/ativo. O download usa
+`QNetworkAccessManager` (assíncrono), somente `https://raw.githubusercontent.com/icon11-community/Folder11/<commit>/svg/…`,
+sem seguir redirecionamentos, no máximo 128 KiB por arquivo, e confere o SHA-256 de todos os arquivos **antes** de
+gravar (escrita atômica, `openat`/`O_NOFOLLOW`, 0600/0700, recusa links simbólicos). Depois de gravar, o app recarrega
+o pacote e reaplica os ícones nesta sessão (tema, cache do libfm-qt e janelas abertas); se alguma janela não mudar,
+reabra-a ou reinicie (o app não tem reinício automático). Requer o plugin TLS do Qt (OpenSSL do sistema,
+`libssl3t64`).
+
+**Pela linha de comando**, o instalador (só baixa do commit pinado, confere o SHA-256 de cada arquivo e
 recusa links simbólicos):
 
 ```

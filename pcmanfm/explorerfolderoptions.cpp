@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorerfolderoptions.h"
+#include "explorerfolder11_install.h"
 
 #include "application.h"
 #include "mainwindow.h"
@@ -89,7 +90,7 @@ public:
         setWindowModality(Qt::ApplicationModal);
         setAttribute(Qt::WA_DeleteOnClose);
         setAttribute(Qt::WA_AlwaysShowToolTips);
-        setFixedSize(380, 487);
+        setFixedSize(380, 487 + 130); // + Folder11 section on the General tab
 
         auto* lightStyle = new OptionsStyle;
         lightStyle->setParent(this);
@@ -270,6 +271,9 @@ private:
         connect(button, &QPushButton::clicked, this, restore);
     }
 
+    // "Ícones de pasta Folder11 (uso pessoal)": all logic lives in explorerfolder11_install.cpp.
+    QWidget* buildFolder11Section() { return new Folder11Install::Section; }
+
     QWidget* generalPage() {
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
@@ -306,6 +310,7 @@ private:
         history->addWidget(clear_);
         privacy->addLayout(history);
         connect(clear_, &QPushButton::clicked, this, [this] { clearPending_ = true; updateDirty(); });
+        layout->addWidget(buildFolder11Section());
         layout->addStretch();
         restoreButton(layout, QStringLiteral("restoreGeneralDefaults"), [this] {
             const auto defaults = Options::defaults();

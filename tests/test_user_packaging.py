@@ -1042,7 +1042,7 @@ class DebPackage(unittest.TestCase):
                'libxcb-icccm4', 'libxcb-image0', 'libxcb-keysyms1', 'libxcb-render-util0', 'libxcb-shape0',
                'libxcb-sync1', 'libxcb-xfixes0', 'libxcb-xinerama0', 'libxcb-randr0', 'libxcb-xkb1', 'libharfbuzz0b',
                'libpng16-16t64', 'zlib1g', 'libgtk-3-0t64', 'gvfs', 'libopengl0', 'libgssapi-krb5-2',
-               'libjpeg-turbo8'}
+               'libjpeg-turbo8', 'libssl3t64'}
 
     def build(self, tmp, with_docs=True, extra=None, icu_text=None, fluent_text=None, *, version=None):
         prefix = fake_prefix(Path(tmp))

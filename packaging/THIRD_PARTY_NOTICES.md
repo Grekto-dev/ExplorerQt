@@ -13,6 +13,11 @@ components below. The exact list for a given build is in `share/win11-explorer-q
 | Selawik (Regular, Bold, Semibold TTF, as released) | 1.01 (`microsoft/Selawik` tag 1.01 @ `b65ff9ce7c4673e75ec5c622924a6b6f61f2f876`) | SIL Open Font License 1.1, Copyright 2015 Microsoft Corporation, Reserved Font Name "Selawik" (`LICENSE.Selawik-OFL`) | embedded in `libexec/win11-explorer-qt` (Qt resource); sources in `fonts/selawik/` (sha256 in `manifest.json`, fetched by `scripts/fetch_selawik.py`) |
 | libmenu-cache | 1.1.0 | GPL-2.0-or-later / LGPL-2.1-or-later (see `copyright.libmenu-cache3`) | `lib/libmenu-cache.so.3` in the user prefix only; the `.deb` depends on the system `libmenu-cache3` instead |
 
+Qt's TLS plugin (`plugins/tls`, part of the Qt row above) loads the host's OpenSSL (`libssl3t64`, a `.deb` Depends; not
+redistributed) only for the optional Folder11 download in Folder Options. The Folder11 icons (`icon11-community/Folder11`,
+personal use only, no redistribution) are **not** part of this prefix/`.deb`: the user downloads 4 hash-pinned SVGs
+directly from GitHub into their own config directory after accepting a notice.
+
 Everything else (glibc, libstdc++, GLib, X11/xcb, GL, fontconfig, freetype, GTK3 ...) comes from the
 host distribution and is not redistributed.
 

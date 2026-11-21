@@ -19,6 +19,7 @@
 #include <cmath>
 #include <functional>
 #include <memory>
+#include <vector>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -531,11 +532,29 @@ Theme loadTheme() {
     return theme;
 }
 
-const Theme& personalTheme() {
-    // Read once per launch; switching schemes cannot reopen or reinterpret user SVGs.
-    static const Theme theme = loadTheme();
+Theme& currentTheme() {
+    // Read once per launch; switching schemes cannot reopen or reinterpret user SVGs. Only an explicit reload()
+    // (the Folder11 install/remove buttons) re-reads the pack.
+    static Theme theme = loadTheme();
     return theme;
 }
+
+std::vector<Theme>& retiredThemes() {
+    // A replaced theme's PNG directory stays on disk until exit: QIcons created from it may still be alive in views.
+    static std::vector<Theme> retired;
+    return retired;
+}
+
+const Theme& personalTheme() {
+    return currentTheme();
+}
+}
+
+void reload() {
+    Theme fresh = loadTheme();
+    Theme& current = currentTheme();
+    if(current.root) retiredThemes().push_back(std::move(current));
+    current = std::move(fresh);
 }
 
 QString themePath() {
