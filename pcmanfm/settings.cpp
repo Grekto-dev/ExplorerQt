@@ -235,6 +235,7 @@ bool Settings::loadFile(QString filePath) {
     bookmarkOpenMethod_ = bookmarkOpenMethodFromString(settings.value(QStringLiteral("BookmarkOpenMethod")).toString());
     // settings for use with libfm
     useTrash_ = settings.value(QStringLiteral("UseTrash"), true).toBool();
+    openActivatedFoldersInNewWindow_ = settings.value(QStringLiteral("OpenActivatedFoldersInNewWindow"), false).toBool();
     singleClick_ = settings.value(QStringLiteral("SingleClick"), false).toBool();
     autoSelectionDelay_ = settings.value(QStringLiteral("AutoSelectionDelay"), 600).toInt();
     ctrlRightClick_ = settings.value(QStringLiteral("CtrlRightClick"), false).toBool();
@@ -429,6 +430,7 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("BookmarkOpenMethod"), QString::fromUtf8(bookmarkOpenMethodToString(bookmarkOpenMethod_)));
     // settings for use with libfm
     settings.setValue(QStringLiteral("UseTrash"), useTrash_);
+    settings.setValue(QStringLiteral("OpenActivatedFoldersInNewWindow"), openActivatedFoldersInNewWindow_);
     settings.setValue(QStringLiteral("SingleClick"), singleClick_);
     settings.setValue(QStringLiteral("AutoSelectionDelay"), autoSelectionDelay_);
     settings.setValue(QStringLiteral("CtrlRightClick"), ctrlRightClick_);

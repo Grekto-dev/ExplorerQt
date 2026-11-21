@@ -5,6 +5,7 @@
 //  - header: 25 px tall dividers #e5e5e5, text #6d6d6d, hover fill #d9ebf9, sort chevron 8x5 at the top edge
 //  - type/date/size text #6d6d6d when unselected, black when selected; names black
 #include "explorercontent.h"
+#include "application.h"
 #include "exploreranimation.h"
 #include "tabpage.h"
 #include "mainwindow.h"
@@ -244,6 +245,17 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
     }
     painter->restore();
 }
+}
+
+int ExplorerContentStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
+                                    QStyleHintReturn* returnData) const {
+    // This local proxy has an independent base style: it never reaches Application::ProxyStyle.
+    if(hint == SH_ItemView_ActivateItemOnSingleClick) {
+        if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) {
+            return app->settings().singleClick();
+        }
+    }
+    return QProxyStyle::styleHint(hint, option, widget, returnData);
 }
 
 void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter,

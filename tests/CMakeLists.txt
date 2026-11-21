@@ -35,6 +35,7 @@ add_executable(tst_about tst_about.cpp)
 target_link_libraries(tst_about PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-about COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>)
 set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_subdirectory(options)
 
 # Separate executable owns its icon qrc; production core keeps its single qrc.
 add_subdirectory(icons)
