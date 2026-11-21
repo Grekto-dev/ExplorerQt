@@ -13,9 +13,9 @@ public:
     static QString resourcePath(const QString& name);            // light-scheme SVG, empty if unknown
     static QString resourcePath(const QString& name, bool dark);
     static QIcon icon(const QString& name);                      // follows the effective colour scheme; null if unknown
-    // Embeds/initialises the resource, makes the generated theme (win11-fluent / win11-fluent-dark) the icon
-    // theme AND fallback for this process only (no configuration is written). Cheap to call again after a
-    // colour-scheme change.
+    // Installs the in-process Qt theme and Fluent fallback. A valid personal Folder11 pack may override
+    // allowlisted folder roles only. Reports activation in the application's grektoFolder11PersonalActive
+    // property. No configuration is written; subsequent calls only switch the colour scheme.
     static void installTheme();
     static QString themeName(bool dark);
     // Dark-scheme fallback for single-colour artwork: the Fluent ink (#212121) and other dark neutrals become

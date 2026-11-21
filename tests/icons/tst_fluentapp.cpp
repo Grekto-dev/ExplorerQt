@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The real Application::init() + MainWindow must list a folder with the Fluent theme (offscreen only).
+// The real Application::init() + MainWindow must render the configured folder icons (offscreen only).
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -8,6 +8,7 @@
 #include "settings.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
+#include "folder11_fixture.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <QFile>
 #include <QJsonDocument>
@@ -21,6 +22,7 @@
 #include <QComboBox>
 #include <QDir>
 #include <QSettings>
+#include <cmath>
 
 // Application::parseCommandLineArgs() is protected: the test drives the real one (what exec() runs after init()).
 class TestApplication : public PCManFM::Application {
@@ -29,6 +31,7 @@ public:
     bool parseArgs() { return parseCommandLineArgs(); }
 };
 static TestApplication* g_app = nullptr;
+static bool g_expectPersonalFolder = false;
 
 class FluentAppTest : public QObject {
     Q_OBJECT
@@ -53,7 +56,15 @@ class FluentAppTest : public QObject {
             }
         return n;
     }
-    void listingShowsTheFluentFolder(bool dark) {
+    static double contrast(const QColor& a, const QColor& b) {
+        const auto lum = [](const QColor& colour) {
+            const auto linear = [](double c) { return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); };
+            return 0.2126 * linear(colour.redF()) + 0.7152 * linear(colour.greenF()) + 0.0722 * linear(colour.blueF());
+        };
+        const double l = lum(a), r = lum(b);
+        return (qMax(l, r) + 0.05) / (qMin(l, r) + 0.05);
+    }
+    void listingShowsTheFolder(bool dark) {
         const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
         QPalette p;
         p.setColor(QPalette::Window, dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
@@ -62,6 +73,7 @@ class FluentAppTest : public QObject {
         p.setColor(QPalette::Text, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
         QApplication::setPalette(p);
         PCManFM::ExplorerIcons::installTheme();      // what Application::init() does at start-up and on a scheme change
+        QCOMPARE(g_app->property("grektoFolder11PersonalActive").toBool(), g_expectPersonalFolder);
         QTemporaryDir root; QVERIFY(root.isValid());
         QVERIFY(QDir(root.path()).mkdir(QStringLiteral("mk-ref")));
         QDir sub(root.filePath(QStringLiteral("mk-ref")));
@@ -75,14 +87,42 @@ class FluentAppTest : public QObject {
         QTest::qWait(300);
         const QImage shot = view->childView()->viewport()->grab().toImage();
         // dark: the filled glyph in the folder colour; light: yellow fill (palette "fills") under the dark outline (category colour)
-        const QColor outline = paletteColour(QStringLiteral("folder"), dark);
-        const QColor folder = dark ? outline : paletteFillColour(QStringLiteral("folder"));
+        const QColor outline = g_expectPersonalFolder ? QColor(0x27, 0x38, 0x52) : paletteColour(QStringLiteral("folder"), dark);
+        const QColor folder = g_expectPersonalFolder ? QColor(0xff, 0xaf, 0x69) : dark ? outline : paletteFillColour(QStringLiteral("folder"));
         QVERIFY(outline.isValid() && folder.isValid());
         const int hits = countNear(shot, folder);
         if(!dark) QVERIFY2(countNear(shot, outline) >= 10, qPrintable(QStringLiteral("folder outline %1 found in %2 px").arg(outline.name()).arg(countNear(shot, outline))));
         if(qEnvironmentVariableIsSet("FLUENT_APP_SHOT_DIR"))
             QVERIFY(window.grab().save(QStringLiteral("%1/mk-ref-%2.png").arg(qEnvironmentVariable("FLUENT_APP_SHOT_DIR"), dark ? QStringLiteral("dark") : QStringLiteral("light"))));
         QVERIFY2(hits >= 40, qPrintable(QStringLiteral("folder colour %1 found in %2 px (dark=%3)").arg(folder.name()).arg(hits).arg(dark)));
+        if(g_expectPersonalFolder) {
+            auto* child = view->childView();
+            const QModelIndex first = view->model()->index(0, 0);
+            const QRect row = child->visualRect(first);
+            QVERIFY(row.isValid());
+            const QImage normalRow = shot.copy(row);
+            QVERIFY(countNear(normalRow, folder) >= 20);
+            child->setFocus();
+            child->selectionModel()->setCurrentIndex(first, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            QTRY_VERIFY(child->selectionModel()->isSelected(first));
+            const QImage selectedRow = child->viewport()->grab().toImage().copy(row);
+            if(qEnvironmentVariableIsSet("FLUENT_APP_SHOT_DIR")) {
+                const QString prefix = qEnvironmentVariable("FLUENT_APP_SHOT_DIR") + (dark ? QStringLiteral("/dark") : QStringLiteral("/light"));
+                QVERIFY(normalRow.save(prefix + QStringLiteral("-row.png")));
+                QVERIFY(selectedRow.save(prefix + QStringLiteral("-selected-row.png")));
+            }
+            const QPoint gutter(selectedRow.width() / 2, selectedRow.height() / 2);
+            const QColor selectedBackground = selectedRow.pixelColor(gutter);
+            QVERIFY(selectedBackground != normalRow.pixelColor(gutter));
+            // Qt tints Selected; measure real contrast on the independently marked icon pixels.
+            const QColor mask = dark ? folder : outline;
+            int visiblePixels = 0;
+            for(int y = 0; y < normalRow.height(); ++y)
+                for(int x = 0; x < normalRow.width(); ++x)
+                    if(normalRow.pixelColor(x, y) == mask && contrast(selectedRow.pixelColor(x, y), selectedBackground) >= 3.0)
+                        ++visiblePixels;
+            QVERIFY2(visiblePixels >= 20, qPrintable(QStringLiteral("%1 contrasting icon pixels after selection").arg(visiblePixels)));
+        }
     }
 private Q_SLOTS:
     // Hermeticity: every case starts from the same global state, whatever ran before it (or in which order),
@@ -132,8 +172,8 @@ private Q_SLOTS:
             QVERIFY(window.grab().save(QStringLiteral("%1/window-%2-%3.png").arg(out, QFileInfo(dir).fileName(), dark ? QStringLiteral("dark") : QStringLiteral("light"))));
         }
     }
-    void listingMkRefShowsTheFolderColourLight() { listingShowsTheFluentFolder(false); }
-    void listingMkRefShowsTheFolderColourDark() { listingShowsTheFluentFolder(true); }
+    void listingMkRefShowsTheFolderColourLight() { listingShowsTheFolder(false); }
+    void listingMkRefShowsTheFolderColourDark() { listingShowsTheFolder(true); }
 
     // Review finding: with an empty/hicolor system theme Settings::useFallbackIconTheme() is true and
     // parseCommandLineArgs() (run by exec() AFTER init()) replaced the Fluent theme with FallbackIconThemeName.
@@ -191,6 +231,14 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
+    g_expectPersonalFolder = qEnvironmentVariableIntValue("EXPLORER_TEST_FOLDER11") == 1;
+    if(g_expectPersonalFolder) {
+        const QString pack = config.filePath(QStringLiteral("win11-explorer-qt/folder11-personal"));
+        if(!QDir().mkpath(pack)) return 2;
+        QFile svg(pack + QStringLiteral("/folder.svg"));
+        const QByteArray bytes(kSyntheticFolder);
+        if(!svg.open(QIODevice::WriteOnly) || svg.write(bytes) != bytes.size() || !svg.flush()) return 2;
+    }
     // Own the process environment: no desktop platform theme (it would supply a system icon theme / colour scheme),
     // no GTK/style overrides, and NO session bus. With a bus, Application is only the primary instance if nobody else
     // (the installed app, another test, a second copy of this one) holds org.grekto.Win11ExplorerQt; otherwise
