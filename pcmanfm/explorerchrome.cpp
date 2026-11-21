@@ -564,7 +564,7 @@ public:
         connect(scroll, &QScrollBar::rangeChanged, this, [this] { scheduleUpdate(); });
         connect(bar, &Fm::PathBar::chdir, this, [this] {
             scheduleUpdate();
-            scheduleCurrentRtlReveal();
+            scheduleRtlLayoutReveal();
         });
         // Size the existing root before the first PathBar layout and popup.
         sync();
@@ -604,9 +604,9 @@ protected:
                 // Reposition the content using Qt's own alignment/scroll
                 // mapping even when the slider retains its old value.
                 area_->setAlignment(area_->alignment());
-                scheduleCurrentRtlReveal();
+                scheduleRtlLayoutReveal();
             }
-            else if(event->type() == QEvent::Resize || event->type() == QEvent::Show) scheduleCurrentRtlReveal();
+            else if(event->type() == QEvent::Resize || event->type() == QEvent::Show) scheduleRtlLayoutReveal();
         }
         switch(event->type()) {
         case QEvent::ChildAdded:
@@ -658,7 +658,7 @@ private:
         scroll->setValue(scroll->value() + (rtl ? -dx : dx));
     }
 
-    void scheduleCurrentRtlReveal() {
+    void scheduleRtlLayoutReveal() {
         if(rtlRevealPending_ || area_->layoutDirection() != Qt::RightToLeft) return;
         rtlRevealPending_ = true;
         // Wait beyond libfm's queued ensureWidgetVisible on setPath/resize.
@@ -666,11 +666,25 @@ private:
             QTimer::singleShot(0, this, [this] {
                 rtlRevealPending_ = false;
                 if(!area_->isVisible() || area_->layoutDirection() != Qt::RightToLeft) return;
+                // An overflow popup opened between the layout passes already
+                // reflects its viewport; don't invalidate it by scrolling now.
+                if(auto* popup = QApplication::activePopupWidget()) {
+                    auto* anchor = popup->parentWidget();
+                    if(anchor && anchor->parentWidget() == bar_) return;
+                }
+                auto* focus = QApplication::focusWidget();
+                QToolButton* checked = nullptr;
                 auto* layout = area_->widget()->layout();
                 for(int i = 0; i < layout->count(); ++i) {
                     auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
-                    if(segment && segment->isChecked()) { reveal(segment); return; }
+                    if(!segment) continue;
+                    if(focus && (segment == focus || segment->isAncestorOf(focus))) {
+                        reveal(segment);
+                        return;
+                    }
+                    if(segment->isChecked()) checked = segment;
                 }
+                if(checked) reveal(checked);
             });
         });
     }

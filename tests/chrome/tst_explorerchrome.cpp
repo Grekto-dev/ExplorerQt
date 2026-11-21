@@ -520,11 +520,14 @@ private Q_SLOTS:
     }
     void breadcrumbTabRevealsClippedTarget_data() {
         QTest::addColumn<Qt::LayoutDirection>("direction");
-        QTest::newRow("ltr") << Qt::LeftToRight;
-        QTest::newRow("rtl") << Qt::RightToLeft;
+        QTest::addColumn<bool>("resize");
+        QTest::newRow("ltr") << Qt::LeftToRight << false;
+        QTest::newRow("rtl") << Qt::RightToLeft << false;
+        QTest::newRow("rtl-resize") << Qt::RightToLeft << true;
     }
     void breadcrumbTabRevealsClippedTarget() {
         QFETCH(Qt::LayoutDirection, direction);
+        QFETCH(bool, resize);
         const auto ancestor = Fm::FilePath::fromLocalPath("/ancestral-alvo-com-nome-longo");
         auto deep = ancestor;
         for(int i = 0; i < 6; ++i) deep = deep.child("pasta-ancestral-com-nome-longo");
@@ -557,6 +560,20 @@ private Q_SLOTS:
         QTRY_VERIFY(target->hasFocus());
         QTRY_VERIFY_WITH_TIMEOUT(viewport->rect().contains(bounds(target)), 1000);
         QCOMPARE(bar.childAt(target->mapTo(&bar, target->rect().center())), target);
+        if(resize) {
+            QVERIFY(!viewport->rect().intersects(bounds(current)));
+            const int oldWidth = viewport->width();
+            QSignalSpy focusChanges(qApp, &QApplication::focusChanged);
+            bar.resize(300, bar.height());
+            QTRY_VERIFY(viewport->width() < oldWidth);
+            QVERIFY(target->width() <= viewport->width());
+            // Drain the queued layout passes without sending any new focus input.
+            QTest::qWait(50);
+            QCOMPARE(QApplication::focusWidget(), target);
+            QVERIFY(focusChanges.isEmpty());
+            QCOMPARE(bounds(target).intersected(viewport->rect()), bounds(target));
+            QVERIFY(bar.path() == deep && current->isChecked());
+        }
         QTest::keyClick(bar.windowHandle(), Qt::Key_Space);
         QTRY_VERIFY(bar.path() == ancestor && target->isChecked());
         QVERIFY(current->isVisible() && !current->isChecked()); // forward crumb retained
