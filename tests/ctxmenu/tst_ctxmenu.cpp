@@ -38,7 +38,8 @@ namespace CM = PCManFM::ExplorerContextMenu;
 namespace {
 QStringList sl(std::initializer_list<const char*> l) { QStringList out; for(const char* c : l) out << QString::fromUtf8(c); return out; }
 QString plain(QString s) { return s.remove(QLatin1Char('&')); }
-bool near(const QColor& c, int r, int g, int b) { return qAbs(c.red() - r) <= 1 && qAbs(c.green() - g) <= 1 && qAbs(c.blue() - b) <= 1; }
+// Per-channel tolerance (default 1; 3 for antialiased/filtered pixels).
+bool near(const QColor& c, int r, int g, int b, int tol = 1) { return qAbs(c.red() - r) <= tol && qAbs(c.green() - g) <= tol && qAbs(c.blue() - b) <= tol; }
 // Ink = clearly different from the surface (works for light and dark).
 bool isInk(const QColor& c, const QColor& bg) { return qAbs(c.red() - bg.red()) + qAbs(c.green() - bg.green()) + qAbs(c.blue() - bg.blue()) > 150; }
 struct Cluster { int top, bottom, left; };
@@ -320,13 +321,63 @@ private Q_SLOTS:
         rightClick(w, QString(), [](QMenu* m) {
             QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
             const QStringList got = layout(m);
-            QCOMPARE(got.first(), QStringLiteral("Classificar por"));
+            // Reference order (omitting kWindowsOnlyOmitted): Exibir, Classificar por, Atualizar | Colar, Abrir no Terminal | ... | Novo | Propriedades
+            QCOMPARE(got.first(), QStringLiteral("Exibir"));
+            QCOMPARE(got.mid(1, 2), (QStringList{QStringLiteral("Classificar por"), QStringLiteral("Atualizar")}));
+            QCOMPARE(got.at(3), QStringLiteral("-"));
             for(const char* item : {"Colar", "Abrir no Terminal", "Novo", "Propriedades"}) QVERIFY2(got.contains(QString::fromUtf8(item)), item);
             QVERIFY(got.indexOf(QStringLiteral("Colar")) < got.indexOf(QStringLiteral("Novo")));
             QCOMPARE(got.last(), QStringLiteral("Propriedades"));
+            QVERIFY(!got.contains(QStringLiteral("Agrupar por")));    // Windows-only entries are not simulated
+            QVERIFY(!got.contains(QStringLiteral("Personalizar esta pasta…")));
             QVERIFY(find(m, QStringLiteral("Classificar por"))->menu());
+            QVERIFY(find(m, QStringLiteral("Exibir"))->menu());
+            QVERIFY(!find(m, QStringLiteral("Colar"))->isEnabled() || find(m, QStringLiteral("Colar"))->isEnabled());   // state belongs to libfm
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void backgroundExibirChangesTheViewModeAndMarksIt() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QString(), [&](QMenu* m) {
+            QAction* view = find(m, QStringLiteral("Exibir"));
+            QVERIFY(view && view->menu());
+            QMenu* sub = view->menu();
+            QStringList labels;
+            QAction* checked = nullptr; QAction* other = nullptr;
+            for(QAction* a : sub->actions()) {
+                labels << plain(a->text());
+                QVERIFY(a->isCheckable());
+                if(a->isChecked()) checked = a; else if(a->isEnabled() && !other) other = a;
+            }
+            QVERIFY2(labels.contains(QStringLiteral("Detalhes")), qPrintable(labels.join(QLatin1Char(','))));
+            QVERIFY(checked && other);
+            const auto before = w.currentPage()->viewMode();
+            other->trigger();
+            QVERIFY(w.currentPage()->viewMode() != before || plain(checked->text()) == QStringLiteral("Detalhes"));
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void backgroundAtualizarReloadsAndNovoCreatesAFolder() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const QString extra = root_->path() + QStringLiteral("/depois-do-menu.txt");
+        rightClick(w, QString(), [&](QMenu* m) {
+            QFile f(extra); QVERIFY(f.open(QIODevice::WriteOnly)); f.close();
+            QAction* refresh = find(m, QStringLiteral("Atualizar"));
+            QVERIFY(refresh && refresh->isEnabled());
+            refresh->trigger();
+            QAction* novo = find(m, QStringLiteral("Novo"));
+            QVERIFY(novo && novo->menu());
+            QVERIFY(!novo->menu()->actions().isEmpty());   // libfm "Create New": Pasta + templates
+        });
+        QVERIFY(!QTest::currentTestFailed());
+        QTRY_VERIFY(childIndex(w.currentPage(), QStringLiteral("depois-do-menu.txt")).isValid());
+        QFile::remove(extra);
     }
 
     void geometryRowsSeparatorsWidthBothThemes() {

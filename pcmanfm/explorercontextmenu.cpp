@@ -167,6 +167,19 @@ public:
     explicit MnemonicReveal(QObject* parent) : QObject(parent) {}
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override {
+        if(event->type() == QEvent::Show) {
+            // Submenu offset (measured): the child box starts kSubmenuOverlap px inside the parent's right edge. The style-sheet
+            // style ignores PM_SubMenuOverlap, so the popup is nudged here (before the first paint of a fresh map).
+            if(auto* sub = qobject_cast<QMenu*>(watched); sub && sub->isWindow() && sub->menuAction()) {
+                for(QObject* owner : sub->menuAction()->associatedObjects()) {
+                    auto* parentMenu = qobject_cast<QMenu*>(owner);
+                    if(!parentMenu || !parentMenu->isVisible() || parentMenu == sub) continue;
+                    const int x = parentMenu->geometry().left() + parentMenu->width() - 1 - kSubmenuOverlap;
+                    if(sub->x() > parentMenu->geometry().left() && sub->x() != x) sub->move(x, sub->y());   // not when flipped to the left side
+                    break;
+                }
+            }
+        }
         if(event->type() == QEvent::KeyPress) {
             if(auto* w = qobject_cast<QWidget*>(watched); w && !w->property("explorerShowMnemonics").toBool()) {
                 w->setProperty("explorerShowMnemonics", true);
@@ -221,15 +234,15 @@ QString classicStyleSheet(bool dark) {
     const QString arrow = arrowImage(QColor(ink));
     const QString bullet = bulletImage(QColor(ink));
     QString css = QStringLiteral(
-        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:%12px; padding:%7px 0; icon-size:16px; submenu-overlap:%14px; }"
-        "QMenu::item { height:%8px; padding:0 %9px 0 %10px; margin:0 %15px; border:0; border-radius:%12px; background:transparent; }"
+        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:%12px; padding:%7px 0; icon-size:16px; }"
+        "QMenu::item { height:%8px; padding:0 %9px 0 %10px; margin:0 %14px; border:0; border-radius:%12px; background:transparent; }"
         "QMenu::icon { padding-left:%11px; }"
         "QMenu::item:selected { background:%4; color:%2; }"
         "QMenu::item:disabled { color:%5; background:transparent; }"
         "QMenu::separator { height:1px; background:%6; margin:3px %13px 3px %13px; }")
         .arg(QString::fromLatin1(c.bg), ink, QString::fromLatin1(c.border), QString::fromLatin1(c.hover), QString::fromLatin1(c.disabled), QString::fromLatin1(c.sep))
         .arg(kVerticalPadding).arg(kItemHeight).arg(kTextOffset - kHoverInset).arg(kTextOffset - kHoverInset).arg(kIconOffset - kHoverInset)
-        .arg(kCornerRadius).arg(kSeparatorInset).arg(kSubmenuOverlap).arg(kHoverInset);
+        .arg(kCornerRadius).arg(kSeparatorInset).arg(kHoverInset);
     if(!arrow.isEmpty()) {
         css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; margin-right:%2px; }").arg(arrow).arg(11 - kHoverInset);
     }

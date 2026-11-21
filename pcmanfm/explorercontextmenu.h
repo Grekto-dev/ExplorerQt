@@ -13,7 +13,7 @@ namespace Fm { class FileMenu; class FolderMenu; }
 namespace PCManFM {
 
 // Windows 10 style ("classic") context menus, enabled by Settings::classicContextMenu() (Folder Options > Geral).
-// Geometry measured on .state/p5/props-20261121/ctx-classic-folder.png (Windows 11 "Mostrar mais opções", dark, 96 dpi):
+// Geometry/palette measured on .state/p5/classic-ctx-20261121/*.png (Windows 11 26300, pt-BR, 96 dpi, dark+light):
 // see docs/fidelity/context-menu-reference.md.
 namespace ExplorerContextMenu {
 
