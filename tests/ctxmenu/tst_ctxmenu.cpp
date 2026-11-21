@@ -1,0 +1,518 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Classic (Windows 10) context menus: order/labels, real actions, pixels vs ctx-classic-folder.png, persistence, keyboard.
+#include "application.h"
+#include "explorercontextmenu.h"
+#include "explorerfolderoptions.h"
+#include "explorertokens.h"
+#include "mainwindow.h"
+#include "settings.h"
+#include "tabpage.h"
+#include "view.h"
+#include <libfm-qt6/core/bookmarks.h>
+#include <libfm-qt6/core/folderconfig.h>
+#include <QAbstractItemView>
+#include <QAction>
+#include <QCheckBox>
+#include <QClipboard>
+#include <QContextMenuEvent>
+#include <QDialogButtonBox>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QLineEdit>
+#include <QMenu>
+#include <QPalette>
+#include <QPushButton>
+#include <QScopeGuard>
+#include <QSettings>
+#include <QTabWidget>
+#include <QTemporaryDir>
+#include <QTest>
+#include <QTimer>
+#include <functional>
+
+using namespace PCManFM;
+namespace CM = PCManFM::ExplorerContextMenu;
+
+namespace {
+QString plain(QString s) { return s.remove(QLatin1Char('&')); }
+bool near(const QColor& c, int r, int g, int b) { return qAbs(c.red() - r) <= 1 && qAbs(c.green() - g) <= 1 && qAbs(c.blue() - b) <= 1; }
+// Ink = clearly different from the surface (works for light and dark).
+bool isInk(const QColor& c, const QColor& bg) { return qAbs(c.red() - bg.red()) + qAbs(c.green() - bg.green()) + qAbs(c.blue() - bg.blue()) > 150; }
+struct Cluster { int top, bottom, left; };
+// Vertical runs of rows holding ink in x in [x0, x1): their first ink column.
+QList<Cluster> textRows(const QImage& img, const QColor& bg, int x0, int x1) {
+    QList<Cluster> out;
+    int top = -1, left = 1 << 20;
+    for(int y = 0; y <= img.height(); ++y) {
+        int first = -1;
+        if(y < img.height())
+            for(int x = x0; x < x1 && x < img.width(); ++x) if(isInk(img.pixelColor(x, y), bg)) { first = x; break; }
+        if(first >= 0) { if(top < 0) top = y; left = qMin(left, first); }
+        else if(top >= 0) { out << Cluster{top, y - 1, left}; top = -1; left = 1 << 20; }
+    }
+    return out;
+}
+QList<int> fullRows(const QImage& img, const QColor& line, int y0, int y1) {
+    QList<int> rows;
+    for(int y = y0; y <= y1; ++y) {
+        bool all = true;
+        for(int x = 0; x < img.width() && all; ++x) all = near(img.pixelColor(x, y), line.red(), line.green(), line.blue());
+        if(all) rows << y - y0;
+    }
+    return rows;
+}
+}  // namespace
+
+class CtxMenuTest : public QObject {
+    Q_OBJECT
+    static Application* app() { return static_cast<Application*>(qApp); }
+    static Settings& settings() { return app()->settings(); }
+    static Fm::FilePath path(const QString& name) { return Fm::FilePath::fromLocalPath(name.toUtf8().constData()); }
+    static QModelIndex childIndex(TabPage* page, const QString& name) {
+        const auto* model = page->folderView()->model();
+        for(int i = 0; i < model->rowCount(); ++i)
+            if(model->index(i, 0).data().toString() == name) return model->index(i, 0);
+        return {};
+    }
+    // Real right click: libfm builds the menu, View::prepareFileMenu/prepareFolderMenu decide the style, exec() blocks;
+    // `inspect` runs inside the popup's event loop and the menu is closed afterwards.
+    static void rightClick(MainWindow& w, const QString& name, const std::function<void(QMenu*)>& inspect) {
+        auto* page = w.currentPage();
+        auto* fv = page->folderView();
+        auto* cv = fv->childView();
+        QPoint vp;
+        if(!name.isEmpty()) {
+            QTRY_VERIFY(childIndex(page, name).isValid());
+            const auto idx = childIndex(page, name);
+            cv->selectionModel()->select(idx, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            cv->setCurrentIndex(idx);
+            vp = cv->visualRect(idx).center();
+        }
+        else {
+            cv->clearSelection();
+            vp = QPoint(cv->viewport()->width() - 6, cv->viewport()->height() - 6);
+        }
+        QVERIFY(!name.isEmpty() || !cv->indexAt(vp).isValid());
+        bool got = false;
+        QTimer poll;
+        poll.setInterval(10);
+        QObject::connect(&poll, &QTimer::timeout, [&] {
+            auto* m = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if(!m || !m->isVisible()) return;
+            poll.stop();
+            got = true;
+            inspect(m);
+            if(m->isVisible()) m->close();
+        });
+        QTimer guard;
+        guard.setSingleShot(true);
+        QObject::connect(&guard, &QTimer::timeout, [&] { if(auto* m = QApplication::activePopupWidget()) m->close(); });
+        guard.start(8000);
+        poll.start();
+        const QPoint pos = cv->viewport()->mapTo(fv, vp);
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, fv->mapToGlobal(pos));
+        QApplication::sendEvent(fv, &ev);
+        QVERIFY2(got, "no popup menu appeared on right click");
+    }
+    static QStringList layout(QMenu* m) {
+        QStringList out;
+        for(QAction* a : m->actions()) {
+            if(!a->isVisible()) continue;
+            out << (a->isSeparator() ? QStringLiteral("-") : plain(a->text()));
+        }
+        return out;
+    }
+    static QAction* find(QMenu* m, const QString& text) {
+        for(QAction* a : m->actions()) if(plain(a->text()) == text) return a;
+        return nullptr;
+    }
+    static void useDark() {
+        QPalette p;
+        p.setColor(QPalette::Window, QColor(32, 32, 32)); p.setColor(QPalette::WindowText, Qt::white);
+        p.setColor(QPalette::Base, QColor(28, 28, 28)); p.setColor(QPalette::Text, Qt::white);
+        QApplication::setPalette(p);
+    }
+    static void useLight() {
+        QPalette p;
+        p.setColor(QPalette::Window, QColor(243, 243, 243)); p.setColor(QPalette::WindowText, Qt::black);
+        p.setColor(QPalette::Base, Qt::white); p.setColor(QPalette::Text, Qt::black);
+        QApplication::setPalette(p);
+    }
+    QTemporaryDir* root_ = nullptr;
+    QPalette savedPalette_;
+
+private Q_SLOTS:
+    void init() {
+        savedPalette_ = QApplication::palette();
+        QFile::remove(settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf"));
+        settings().load(QStringLiteral("ctx-test"));
+        settings().setTerminal(QStringLiteral("xterm"));
+        QApplication::clipboard()->clear();
+        root_ = new QTemporaryDir;
+        QVERIFY(root_->isValid());
+        QVERIFY(QDir(root_->path()).mkdir(QStringLiteral("Documentos")));
+        QFile f(root_->filePath(QStringLiteral("a.txt")));
+        QVERIFY(f.open(QIODevice::WriteOnly)); f.write("hello"); f.close();
+        QDir().mkpath(QDir::homePath() + QStringLiteral("/Desktop"));
+        QDir().mkpath(QDir::homePath() + QStringLiteral("/Documents"));
+        QFile::remove(QDir::homePath() + QStringLiteral("/Documents/a.txt"));
+        QFile::remove(QDir::homePath() + QStringLiteral("/Documents/b.txt"));
+    }
+    void cleanup() {
+        QApplication::setPalette(savedPalette_);
+        delete root_; root_ = nullptr;
+    }
+
+    void defaultIsOffAndKeepsTheWindows11Menu() {
+        QVERIFY(!settings().classicContextMenu());
+        QVERIFY(!CM::classicEnabled());
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
+            QVERIFY2(m->findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")), "Windows 11 icon row must remain the default");
+            QVERIFY(!m->styleSheet().contains(QLatin1String("right-arrow")));
+        });
+    }
+
+    void classicFolderOrderLabelsBoldArrowsIcons() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
+            QStringList got = layout(m);
+            // Archiver entries (libfm "extras"), if the host has an archiver, sit between "Copiar como caminho" and "Enviar para".
+            const int a = got.indexOf(QStringLiteral("Copiar como caminho")), b = got.indexOf(QStringLiteral("Enviar para"));
+            QVERIFY(a > 0 && b > a);
+            const QStringList extras = got.mid(a + 2, b - a - 3);
+            for(int i = 0; i < extras.size(); ++i) got.removeAt(a + 2);
+            if(!extras.isEmpty()) got.removeAt(a + 1);   // the divider that framed the extras group
+            const QStringList expected{"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Abrir com", "-",
+                                       "Copiar como caminho", "-", "Enviar para", "Novo", "-", "Recortar", "Copiar", "Colar", "-",
+                                       "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"};
+            QCOMPARE(got, expected);
+            QVERIFY(find(m, QStringLiteral("Abrir"))->font().bold());
+            QVERIFY(!find(m, QStringLiteral("Copiar"))->font().bold());
+            for(const char* sub : {"Abrir com", "Enviar para", "Novo"}) QVERIFY2(find(m, QString::fromUtf8(sub))->menu(), sub);
+            for(const char* plainItem : {"Abrir", "Recortar", "Copiar", "Excluir", "Renomear", "Propriedades", "Criar atalho", "Copiar como caminho"})
+                QVERIFY2(!find(m, QString::fromUtf8(plainItem))->menu(), plainItem);
+            for(QAction* act : m->actions())   // reference: icons only on Terminal
+                if(!act->isSeparator() && plain(act->text()) != QLatin1String("Abrir no Terminal")) QVERIFY2(act->icon().isNull(), qPrintable(act->text()));
+            QVERIFY(!find(m, QStringLiteral("Mover para a Lixeira")));
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void classicHidesTerminalWithoutCommandAndPinFlips() {
+        settings().setClassicContextMenu(true);
+        settings().setTerminal(QString());
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QVERIFY(!layout(m).contains(QStringLiteral("Abrir no Terminal")));
+            find(m, QStringLiteral("Fixar no Acesso rápido"))->trigger();
+        });
+        QVERIFY(!QTest::currentTestFailed());
+        const auto want = path(root_->filePath(QStringLiteral("Documentos")));
+        const auto& items = Fm::Bookmarks::globalInstance()->items();
+        QVERIFY(std::any_of(items.begin(), items.end(), [&](const auto& i) { return i->path() == want; }));
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QVERIFY(find(m, QStringLiteral("Desafixar do Acesso rápido")));
+            find(m, QStringLiteral("Desafixar do Acesso rápido"))->trigger();
+        });
+        const auto& after = Fm::Bookmarks::globalInstance()->items();
+        QVERIFY(!std::any_of(after.begin(), after.end(), [&](const auto& i) { return i->path() == want; }));
+    }
+
+    void classicFileMenuOmitsFolderOnlyItemsAndWindowsOnlyItems() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) {
+            const QStringList got = layout(m);
+            for(const char* gone : {"Abrir em nova guia", "Fixar no Acesso rápido", "Abrir no Terminal", "Colar", "Novo",
+                                    "Verificar com o Microsoft Defender…", "Conceder acesso a", "Restaurar versões anteriores", "Incluir na biblioteca", "Fixar em Iniciar"})
+                QVERIFY2(!got.contains(QString::fromUtf8(gone)), gone);
+            QVERIFY(got.mid(got.size() - 11) == QStringList({"-", "Enviar para", "-", "Recortar", "Copiar", "-", "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"}));
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void actionsReallyRun() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const QString doc = root_->filePath(QStringLiteral("Documentos"));
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) { find(m, QStringLiteral("Criar atalho"))->trigger(); });
+        QVERIFY(QFileInfo(doc + QStringLiteral(" - Atalho")).isSymLink());
+        QCOMPARE(QFileInfo(doc + QStringLiteral(" - Atalho")).symLinkTarget(), doc);
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) { find(m, QStringLiteral("Criar atalho"))->trigger(); });
+        QVERIFY(QFileInfo(doc + QStringLiteral(" - Atalho (2)")).isSymLink());   // never overwrites
+
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) { find(m, QStringLiteral("Copiar como caminho"))->trigger(); });
+        QCOMPARE(QApplication::clipboard()->text(), QLatin1Char('"') + doc + QLatin1Char('"'));
+
+        rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) {
+            auto* sub = find(m, QStringLiteral("Enviar para"))->menu();
+            QVERIFY(sub);
+            QStringList labels;
+            for(QAction* a : sub->actions()) labels << a->text();
+            QVERIFY(labels.contains(QStringLiteral("Documentos")));
+            for(QAction* a : sub->actions()) if(a->text() == QLatin1String("Documentos")) a->trigger();
+        });
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(QDir::homePath() + QStringLiteral("/Documents/a.txt")), 8000);
+        QVERIFY(QFileInfo::exists(root_->filePath(QStringLiteral("a.txt"))));   // "Enviar para" copies
+
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) { find(m, QStringLiteral("Abrir em nova guia"))->trigger(); });
+        QTRY_COMPARE(w.findChildren<TabPage*>().size(), 2);
+
+        rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) { find(m, QStringLiteral("Renomear"))->trigger(); });
+        auto* editor = w.currentPage()->folderView()->childView()->findChild<QLineEdit*>();
+        QVERIFY2(editor, "Renomear must open the inline editor");
+        editor->setText(QStringLiteral("b.txt"));
+        QTest::keyClick(editor, Qt::Key_Return);
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(root_->filePath(QStringLiteral("b.txt"))), 8000);
+        QVERIFY(!QFileInfo::exists(root_->filePath(QStringLiteral("a.txt"))));
+    }
+
+    void keyboardArrowsEscapeMnemonics() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        const QString doc = root_->filePath(QStringLiteral("Documentos"));
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QVERIFY(!m->activeAction());
+            QTest::keyClick(m, Qt::Key_Down);
+            QCOMPARE(plain(m->activeAction()->text()), QStringLiteral("Abrir"));
+            QTest::keyClick(m, Qt::Key_Down);
+            QCOMPARE(plain(m->activeAction()->text()), QStringLiteral("Abrir em nova guia"));
+            QTest::keyClick(m, Qt::Key_Up);
+            QTest::keyClick(m, Qt::Key_Up);   // wraps to the last entry
+            QCOMPARE(plain(m->activeAction()->text()), QStringLiteral("Propriedades"));
+            QTest::keyClick(m, Qt::Key_Escape);
+            QVERIFY(!m->isVisible());
+        });
+        QVERIFY(!QTest::currentTestFailed());
+        QVERIFY(!QFileInfo(doc + QStringLiteral(" - Atalho")).exists());
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QCOMPARE(find(m, QStringLiteral("Criar atalho"))->text(), QStringLiteral("Criar atal&ho"));
+            QTest::keyClick(m, Qt::Key_H);      // mnemonic of "Criar atalho"
+        });
+        QVERIFY(QFileInfo(doc + QStringLiteral(" - Atalho")).isSymLink());
+    }
+
+    void backgroundMenuUsesTheSameStyle() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QString(), [](QMenu* m) {
+            QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
+            const QStringList got = layout(m);
+            QCOMPARE(got.first(), QStringLiteral("Classificar por"));
+            for(const char* item : {"Colar", "Abrir no Terminal", "Novo", "Propriedades"}) QVERIFY2(got.contains(QString::fromUtf8(item)), item);
+            QVERIFY(got.indexOf(QStringLiteral("Colar")) < got.indexOf(QStringLiteral("Novo")));
+            QCOMPARE(got.last(), QStringLiteral("Propriedades"));
+            QVERIFY(find(m, QStringLiteral("Classificar por"))->menu());
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void geometryRowsSeparatorsWidthBothThemes() {
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            rightClick(w, QStringLiteral("Documentos"), [dark](QMenu* m) {
+                const auto& c = ExplorerTokens::chrome(dark);
+                QCOMPARE(m->width(), CM::kMinimumWidth);
+                int sum = 2 + 2 * CM::kVerticalPadding;
+                for(QAction* a : m->actions()) {
+                    if(!a->isVisible()) continue;
+                    const int h = m->actionGeometry(a).height();
+                    QCOMPARE(h, a->isSeparator() ? CM::kSeparatorHeight : CM::kItemHeight);
+                    sum += h;
+                }
+                QCOMPARE(m->height(), sum);
+                const QImage img = m->grab().toImage();
+                const QColor bg = dark ? QColor(0x2c, 0x2c, 0x2c) : QColor(QString::fromLatin1(c.menuBg));
+                const QColor line = dark ? QColor(0x3e, 0x3e, 0x3e) : QColor(QString::fromLatin1(c.menuSep));
+                QVERIFY2(near(img.pixelColor(10, 6), bg.red(), bg.green(), bg.blue()), qPrintable(img.pixelColor(10, 6).name()));
+                const QColor border = dark ? line : QColor(QString::fromLatin1(c.menuBorder));
+                QVERIFY(near(img.pixelColor(0, img.height() / 2), border.red(), border.green(), border.blue()));
+                QVERIFY(near(img.pixelColor(img.width() - 1, img.height() / 2), border.red(), border.green(), border.blue()));
+                // Each divider is one full-width line, 3 px below the previous row and 3 px above the next.
+                for(QAction* a : m->actions()) {
+                    if(!a->isSeparator() || !a->isVisible()) continue;
+                    const QRect r = m->actionGeometry(a);
+                    for(int x = 1; x < img.width() - 1; x += 7) QVERIFY(near(img.pixelColor(x, r.top() + 3), line.red(), line.green(), line.blue()));
+                    QVERIFY(near(img.pixelColor(20, r.top() + 2), bg.red(), bg.green(), bg.blue()));
+                    QVERIFY(near(img.pixelColor(20, r.top() + 4), bg.red(), bg.green(), bg.blue()));
+                }
+            });
+            QVERIFY(!QTest::currentTestFailed());
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
+    void pixelsMatchTheWindowsReferenceTail() {
+        QString refPath;
+        for(const char* p : {CTXMENU_REFERENCE_PNG, CTXMENU_REFERENCE_ALT}) if(QFileInfo::exists(QString::fromUtf8(p))) { refPath = QDir::cleanPath(QString::fromUtf8(p)); break; }
+        if(refPath.isEmpty()) QSKIP("reference capture ctx-classic-folder.png not present (it is local, not distributed)");
+        const QImage full = QImage(refPath).convertToFormat(QImage::Format_RGB32);
+        QVERIFY(!full.isNull());
+        // Reference menu: x 356..661, y 299..775 (outer box). Its last three groups are exactly what a FILE selection gives here:
+        // [Enviar para] [Recortar Copiar] [Criar atalho Excluir Renomear] [Propriedades].
+        const QImage ref = full.copy(356, 578, 306, 775 - 578 + 1);
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("a.txt"), [&](QMenu* m) {
+            const QImage mine = m->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            QCOMPARE(mine.width(), ref.width());
+            const QImage tail = mine.copy(0, mine.height() - ref.height(), ref.width(), ref.height());
+            const QColor bg(0x2c, 0x2c, 0x2c), line(0x3e, 0x3e, 0x3e);
+            QCOMPARE(fullRows(tail, line, 0, tail.height() - 1), fullRows(ref, line, 0, ref.height() - 1));   // dividers + bottom border, exact rows
+            for(int y = 0; y < ref.height(); ++y) {   // side borders + surface, row by row
+                QVERIFY2(near(tail.pixelColor(0, y), 0x3e, 0x3e, 0x3e) && near(ref.pixelColor(0, y), 0x3e, 0x3e, 0x3e), qPrintable(QString::number(y)));
+                QVERIFY(near(tail.pixelColor(tail.width() - 1, y), 0x3e, 0x3e, 0x3e));
+                if(!fullRows(ref, line, y, y).isEmpty()) continue;
+                QVERIFY2(near(tail.pixelColor(8, y), 0x2c, 0x2c, 0x2c) && near(ref.pixelColor(8, y), 0x2c, 0x2c, 0x2c), qPrintable(QString::number(y)));
+            }
+            // Text rows (labels differ in typeface, not in structure): same count, first-ink column and vertical centre within 2 px.
+            const auto a = textRows(tail, bg, 4, 250), b = textRows(ref, bg, 4, 250);
+            QCOMPARE(a.size(), b.size());
+            for(int i = 0; i < a.size(); ++i) {
+                QVERIFY2(qAbs(a[i].left - b[i].left) <= 2, qPrintable(QStringLiteral("row %1 left %2 vs %3").arg(i).arg(a[i].left).arg(b[i].left)));
+                QVERIFY2(qAbs((a[i].top + a[i].bottom) - (b[i].top + b[i].bottom)) <= 4, qPrintable(QStringLiteral("row %1 centre").arg(i)));
+            }
+            // Submenu chevron of "Enviar para": 5x7 px, 15 px from the right edge, centred on the row.
+            const auto ca = textRows(tail, bg, 270, 300), cb = textRows(ref, bg, 270, 300);
+            QCOMPARE(ca.size(), 1);
+            QCOMPARE(cb.size(), 1);
+            QVERIFY2(qAbs(ca[0].left - cb[0].left) <= 1, qPrintable(QStringLiteral("arrow x %1 vs %2").arg(ca[0].left).arg(cb[0].left)));
+            QVERIFY2(qAbs((ca[0].top + ca[0].bottom) - (cb[0].top + cb[0].bottom)) <= 2, "arrow vertical centre");
+            if(!qEnvironmentVariable("CTXMENU_ARTIFACTS").isEmpty()) {
+                mine.save(QDir(qEnvironmentVariable("CTXMENU_ARTIFACTS")).filePath(QStringLiteral("classic-file-dark.png")));
+                ref.save(QDir(qEnvironmentVariable("CTXMENU_ARTIFACTS")).filePath(QStringLiteral("reference-tail.png")));
+            }
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void modernStaysWhenOffAndStylingIsScoped() {
+        const QString appSheet = qApp->styleSheet();
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu*) {});
+        QCOMPARE(qApp->styleSheet(), appSheet);   // exclusive to the context menus: no global stylesheet change
+        settings().setClassicContextMenu(false);
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
+            QVERIFY(m->findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")));
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    void optionRowAppliesCancelsRestoresPersistsAndReachesOpenWindows() {
+        MainWindow w1(path(root_->path()));
+        MainWindow w2(path(root_->path()));
+        w1.show(); w2.show();
+        const auto open = [&]() -> QDialog* { showExplorerFolderOptions(&w1); return w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")); };
+        const auto button = [](QDialog* d, QDialogButtonBox::StandardButton b) { return d->findChild<QDialogButtonBox*>()->button(b); };
+
+        auto* dialog = open();
+        QVERIFY(dialog);
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        QVERIFY2(box, "Geral must carry the context-menu style checkbox");
+        QCOMPARE(box->text(), QStringLiteral("Usar menus de contexto clássicos (estilo Windows 10)"));
+        QVERIFY(!box->isChecked());
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        auto* tabs = dialog->findChild<QTabWidget*>();
+        QCOMPARE(tabs->currentIndex(), 0);
+        QVERIFY(box->isVisibleTo(tabs->currentWidget()));
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        QVERIFY(restore);
+        QVERIFY2(box->geometry().bottom() < restore->geometry().top(), "the new row must not overlap the restore button");
+        QVERIFY(restore->geometry().bottom() < tabs->currentWidget()->height());
+
+        box->setChecked(true);   // Cancel discards
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!settings().classicContextMenu());
+
+        dialog = open();
+        box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        QVERIFY(!box->isChecked());
+        box->setChecked(true);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Aplicar: live, dialog stays
+        QVERIFY(settings().classicContextMenu());
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
+        QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/ClassicContextMenu")).toBool(), true);
+
+        // Propagation: both already-open windows, no restart.
+        for(MainWindow* win : {&w1, &w2})
+            rightClick(*win, QStringLiteral("Documentos"), [](QMenu* m) { QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu")); });
+        QVERIFY(!QTest::currentTestFailed());
+
+        QTest::mouseClick(restore, Qt::LeftButton);   // Restaurar Padrões
+        QVERIFY(!box->isChecked());
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QVERIFY(settings().classicContextMenu());      // not applied until Aplicar/OK
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!settings().classicContextMenu());
+        rightClick(w2, QStringLiteral("Documentos"), [](QMenu* m) { QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu")); });
+        QVERIFY(!QTest::currentTestFailed());
+
+        // Persistence: a reload from disk keeps the user's last choice.
+        dialog = open();
+        dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"))->setChecked(true);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        settings().setClassicContextMenu(false);
+        settings().load(QStringLiteral("ctx-test"));
+        QVERIFY(settings().classicContextMenu());
+    }
+
+    void pureHelpers() {
+        QCOMPARE(CM::windowsQuotedPaths({QStringLiteral("/a b"), QStringLiteral("/c")}), QStringLiteral("\"/a b\"\n\"/c\""));
+        QTemporaryDir d;
+        QCOMPARE(CM::shortcutNameFor(d.path(), QStringLiteral("x")), QStringLiteral("x - Atalho"));
+        QVERIFY(QFile::link(QStringLiteral("/nonexistent-target"), d.filePath(QStringLiteral("x - Atalho"))));   // dangling link still counts as taken
+        QCOMPARE(CM::shortcutNameFor(d.path(), QStringLiteral("x")), QStringLiteral("x - Atalho (2)"));
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir isolated;
+    if(!isolated.isValid()) return 2;
+    const auto env = [&](const char* key, const QString& suffix) {
+        const auto dir = isolated.filePath(suffix);
+        if(!QDir().mkpath(dir)) return false;
+        return qputenv(key, dir.toUtf8());
+    };
+    if(!env("HOME", QStringLiteral("home")) || !env("XDG_CONFIG_HOME", QStringLiteral("config")) ||
+       !env("XDG_DATA_HOME", QStringLiteral("data")) || !env("XDG_CACHE_HOME", QStringLiteral("cache")) ||
+       !env("XDG_STATE_HOME", QStringLiteral("state")) || !env("XDG_RUNTIME_DIR", QStringLiteral("runtime"))) return 2;
+    if(!QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner)) return 2;
+    qputenv("DBUS_SESSION_BUS_ADDRESS", QByteArray("unix:path=") + isolated.filePath(QStringLiteral("no-bus")).toUtf8());
+    qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
+    qputenv("QT_QPA_PLATFORMTHEME", QByteArray());
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    int appArgc = 1;
+    char* appArgv[] = {argv[0], nullptr};
+    Application app(appArgc, appArgv);
+    app.init();
+    app.setQuitOnLastWindowClosed(false);
+    Fm::FolderConfig::init(isolated.filePath(QStringLiteral("folders.conf")).toUtf8().constData());
+    CtxMenuTest tests;
+    return QTest::qExec(&tests, argc, argv);
+}
+#include "tst_ctxmenu.moc"

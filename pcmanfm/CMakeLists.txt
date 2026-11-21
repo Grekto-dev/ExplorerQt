@@ -5,6 +5,8 @@ set(pcmanfm_CORE_SRCS
     mainwindow.cpp
     explorerchrome.cpp
     explorerchrome.h
+    explorercontextmenu.cpp
+    explorercontextmenu.h
     explorericons.cpp
     explorericons_personal.cpp
     exploreranimation.cpp

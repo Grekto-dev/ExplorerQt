@@ -1,0 +1,313 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorercontextmenu.h"
+#include "application.h"
+#include "exploreranimation.h"
+#include "explorertokens.h"
+#include <libfm-qt6/core/bookmarks.h>
+#include <libfm-qt6/core/filepath.h>
+#include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/foldermenu.h>
+#include <QAction>
+#include <QApplication>
+#include <QClipboard>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QMenu>
+#include <QMessageBox>
+#include <QPainter>
+#include <QPixmap>
+#include <QPointer>
+#include <QSet>
+#include <QStandardPaths>
+
+namespace PCManFM {
+namespace ExplorerContextMenu {
+namespace {
+
+QString nativePath(const Fm::FilePath& path) {
+    if(!path || !path.isNative()) return {};
+    return QString::fromUtf8(path.localPath().get());
+}
+
+bool pinnedIn(Fm::Bookmarks& bookmarks, const Fm::FilePath& path) {
+    const auto& items = bookmarks.items();
+    return std::any_of(items.begin(), items.end(), [&](const auto& item) { return item->path() == path; });
+}
+
+// Chevron arrow for the submenu rows, 5x7 px of ink, drawn once per colour into the cache directory
+// (a QSS `image:` needs a file; the colour follows the effective scheme).
+QString arrowImage(const QColor& ink) {
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    if(dir.isEmpty() || !QDir().mkpath(dir)) return {};
+    const QString file = QStringLiteral("%1/ctxmenu-arrow-%2.png").arg(dir, ink.name().mid(1));
+    if(!QFileInfo::exists(file)) {
+        QPixmap pm(9, 9);
+        pm.fill(Qt::transparent);
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(QPen(ink, 1.0, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        p.drawPolyline(QPolygonF{QPointF(2.5, 1.5), QPointF(6.0, 4.5), QPointF(2.5, 7.5)});
+        p.end();
+        pm.save(file, "PNG");
+    }
+    return file;
+}
+
+void relabel(QAction* a, const QString& text, bool keepIcon = false) {
+    if(!a) return;
+    a->setText(text);
+    if(!keepIcon) a->setIcon(QIcon());   // the reference only shows icons on Terminal (and Defender, which does not exist here)
+}
+
+QAction* makeAction(QMenu* parent, const QString& text, QObject* context, std::function<void()> fn) {
+    auto* a = new QAction(text, parent);
+    QObject::connect(a, &QAction::triggered, context ? context : parent, std::move(fn));
+    return a;
+}
+
+void createShortcuts(QWidget* parent, const Fm::FileInfoList& files) {
+    QStringList failed;
+    for(const auto& file : files) {
+        const QString target = nativePath(file->path());
+        if(target.isEmpty()) continue;
+        const QFileInfo info(target);
+        const QString linkName = shortcutNameFor(info.absolutePath(), info.fileName());
+        if(!QFile::link(target, info.absolutePath() + QLatin1Char('/') + linkName)) failed << info.fileName();
+    }
+    if(!failed.isEmpty() && parent) {
+        auto* box = new QMessageBox(QMessageBox::Warning, QObject::tr("Criar atalho"),
+            QObject::tr("Não foi possível criar o atalho para: %1").arg(failed.join(QStringLiteral(", "))), QMessageBox::Ok, parent);
+        box->setAttribute(Qt::WA_DeleteOnClose);
+        box->open();
+    }
+}
+
+QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files) {
+    struct Target { QString label; QString dir; };
+    QList<Target> targets;
+    QSet<QString> seen;
+    const auto add = [&](const QString& label, const QString& dir) {
+        const QString clean = QDir::cleanPath(dir);
+        if(clean.isEmpty() || !QFileInfo(clean).isDir() || seen.contains(clean)) return;
+        seen.insert(clean);
+        targets << Target{label, clean};
+    };
+    add(QObject::tr("Área de Trabalho"), QStandardPaths::writableLocation(QStandardPaths::DesktopLocation));
+    add(QObject::tr("Documentos"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
+        const QString dir = nativePath(item->path());
+        if(!dir.isEmpty()) add(item->name(), dir);
+    }
+    if(targets.isEmpty()) return nullptr;   // nothing real to send to: omit the entry instead of showing an empty submenu
+    auto* sub = new QMenu(parent);
+    sub->setObjectName(QStringLiteral("explorerSendToMenu"));
+    Fm::FilePathList sources;
+    for(const auto& f : files) sources.push_back(f->path());
+    for(const auto& t : targets) {
+        const QString label = QString(t.label).replace(QLatin1Char('&'), QStringLiteral("&&"));
+        QPointer<QMenu> guard(parent);
+        sub->addAction(makeAction(sub, label, sub, [sources, dir = t.dir, guard] {
+            Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), guard ? guard->parentWidget() : nullptr);
+        }));
+    }
+    return sub;
+}
+
+// Replaces the content of `menu` with the given groups (separators between non-empty groups) and styles it.
+void arrange(QMenu* menu, const QList<QList<QAction*>>& groups) {
+    const QList<QAction*> old = menu->actions();
+    for(QAction* a : old) menu->removeAction(a);
+    bool first = true;
+    for(const auto& group : groups) {
+        QList<QAction*> visible;
+        for(QAction* a : group) if(a && !a->isSeparator() && a->isVisible()) visible << a;
+        if(visible.isEmpty()) continue;
+        if(!first) menu->addSeparator();
+        first = false;
+        for(QAction* a : visible) menu->addAction(a);
+    }
+    for(QAction* a : old) if(a->isSeparator()) a->deleteLater();
+}
+
+void applyStyle(QMenu* menu) {
+    const bool dark = ExplorerAnimation::darkMode();
+    menu->setObjectName(QStringLiteral("explorerClassicMenu"));
+    menu->setStyleSheet(classicStyleSheet(dark));
+    menu->setMinimumWidth(kMinimumWidth);
+    menu->setToolTipsVisible(true);
+}
+
+}  // namespace
+
+bool classicEnabled() {
+    auto* app = qobject_cast<Application*>(QCoreApplication::instance());
+    return app && app->settings().classicContextMenu();
+}
+
+QString classicStyleSheet(bool dark) {
+    const auto& c = ExplorerTokens::chrome(dark);
+    // Dark values are measured (ctx-classic-folder.png): surface #2c2c2c, border and dividers #3e3e3e, ink #ffffff.
+    // Light has no reference capture: the existing light tokens, same geometry.
+    const QString bg = dark ? QStringLiteral("#2c2c2c") : QString::fromLatin1(c.menuBg);
+    const QString border = dark ? QStringLiteral("#3e3e3e") : QString::fromLatin1(c.menuBorder);
+    const QString sep = dark ? QStringLiteral("#3e3e3e") : QString::fromLatin1(c.menuSep);
+    const QString ink = dark ? QStringLiteral("#ffffff") : QString::fromLatin1(c.text);
+    const QString arrow = arrowImage(QColor(ink));
+    QString css = QStringLiteral(
+        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:0; padding:%7px 0; icon-size:16px; }"
+        "QMenu::item { height:%8px; padding:0 %9px 0 %10px; margin:0; border:0; background:transparent; }"
+        "QMenu::icon { padding-left:%11px; }"
+        "QMenu::item:selected { background:%4; color:%2; }"
+        "QMenu::item:disabled { color:%5; background:transparent; }"
+        "QMenu::separator { height:1px; background:%6; margin:3px 0 3px 0; }")
+        .arg(bg, ink, border, QString::fromLatin1(c.menuHover), QString::fromLatin1(c.textDisabled), sep)
+        .arg(kVerticalPadding).arg(kItemHeight).arg(14).arg(kTextOffset).arg(kIconOffset);
+    if(!arrow.isEmpty()) {
+        css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; }").arg(arrow);
+    }
+    return css;
+}
+
+QString windowsQuotedPaths(const QStringList& paths) {
+    QStringList quoted;
+    for(const auto& p : paths) quoted << QLatin1Char('"') + p + QLatin1Char('"');
+    return quoted.join(QLatin1Char('\n'));
+}
+
+QString shortcutNameFor(const QString& dir, const QString& baseName) {
+    const QString first = QObject::tr("%1 - Atalho").arg(baseName);
+    QString name = first;
+    for(int n = 2; QFileInfo::exists(dir + QLatin1Char('/') + name) || QFileInfo(dir + QLatin1Char('/') + name).isSymLink(); ++n)
+        name = QObject::tr("%1 (%2)").arg(first).arg(n);
+    return name;
+}
+
+void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured) {
+    if(!menu || menu->property("explorerClassicStyled").toBool()) return;
+    menu->setProperty("explorerClassicStyled", true);
+    applyStyle(menu);
+
+    const auto files = menu->files();
+    const bool trash = menu->allTrash();
+    bool allDirs = !files.empty(), allNative = !files.empty();
+    for(const auto& f : files) {
+        if(!f->isDir()) allDirs = false;
+        if(!f->path() || !f->path().isNative()) allNative = false;
+    }
+
+    // Everything libfm/View put in the menu that the classic layout does not name goes to the "extras" group.
+    const QSet<QAction*> named{menu->openAction(), menu->openWithMenuAction(), menu->createAction(), menu->cutAction(), menu->copyAction(),
+                               menu->pasteAction(), menu->deleteAction(), menu->unTrashAction(), menu->renameAction(), menu->propertiesAction(),
+                               parts.newTab, parts.newWindow, parts.terminal};
+    QList<QAction*> extras;
+    for(QAction* a : menu->actions())
+        if(!a->isSeparator() && !named.contains(a)) extras << a;
+
+    // Labels: Windows pt-BR wording, mnemonics chosen so the common ones are unique.
+    if(auto* open = menu->openAction()) {
+        relabel(open, QObject::tr("&Abrir"));
+        QFont bold = open->font();
+        bold.setBold(true);
+        open->setFont(bold);
+    }
+    relabel(menu->openWithMenuAction(), QObject::tr("Abrir co&m"));
+    relabel(parts.newTab, QObject::tr("Abrir em nova &guia"));
+    relabel(parts.newWindow, QObject::tr("Abrir em nova &janela"));
+    relabel(parts.terminal, QObject::tr("Abrir no &Terminal"), true);
+    if(parts.terminal) parts.terminal->setVisible(terminalConfigured);
+    relabel(menu->cutAction(), QObject::tr("Rec&ortar"));
+    relabel(menu->copyAction(), QObject::tr("Cop&iar"));
+    relabel(menu->pasteAction(), QObject::tr("Co&lar"));
+    relabel(menu->deleteAction(), QObject::tr("E&xcluir"));
+    relabel(menu->unTrashAction(), QObject::tr("&Restaurar"));
+    relabel(menu->renameAction(), QObject::tr("Re&nomear"));
+    relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"));
+    relabel(menu->createAction(), QObject::tr("N&ovo"));
+    for(QAction* a : extras) a->setIcon(QIcon());
+
+    // New entries, each bound to a real operation.
+    QAction* pin = nullptr;
+    if(allDirs && allNative && !trash) {
+        const Fm::FilePath first = files.front()->path();
+        const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
+        pin = makeAction(menu, pinned ? QObject::tr("&Desafixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [files] {
+            auto* bookmarks = Fm::Bookmarks::globalInstance();
+            for(const auto& f : files) {
+                const auto& path = f->path();
+                std::shared_ptr<const Fm::BookmarkItem> existing;
+                for(const auto& item : bookmarks->items()) if(item->path() == path) existing = item;
+                if(existing) bookmarks->remove(existing);
+                else bookmarks->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
+            }
+        });
+        pin->setObjectName(QStringLiteral("explorerClassicPin"));
+        if(files.size() != 1) pin->setText(QObject::tr("&Fixar no Acesso rápido"));
+    }
+    QAction* copyPath = nullptr;
+    if(!trash && allNative) {
+        copyPath = makeAction(menu, QObject::tr("Copiar como &caminho"), menu, [files] {
+            QStringList paths;
+            for(const auto& f : files) paths << nativePath(f->path());
+            QApplication::clipboard()->setText(windowsQuotedPaths(paths), QClipboard::Clipboard);
+        });
+        copyPath->setObjectName(QStringLiteral("explorerClassicCopyPath"));
+    }
+    QAction* sendTo = nullptr;
+    if(!trash && allNative) {
+        if(QMenu* sub = buildSendTo(menu, files)) {
+            sendTo = new QAction(QObject::tr("En&viar para"), menu);
+            sendTo->setObjectName(QStringLiteral("explorerClassicSendTo"));
+            sendTo->setMenu(sub);
+        }
+    }
+    QAction* shortcut = nullptr;
+    if(!trash && allNative) {
+        shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), menu, [files, menu] { createShortcuts(menu->parentWidget(), files); });
+        shortcut->setObjectName(QStringLiteral("explorerClassicShortcut"));
+        bool writable = true;
+        for(const auto& f : files) writable = writable && QFileInfo(QFileInfo(nativePath(f->path())).absolutePath()).isWritable();
+        shortcut->setEnabled(writable);
+    }
+
+    arrange(menu, {
+        {menu->openAction(), parts.newTab, parts.newWindow, pin, parts.terminal, menu->openWithMenuAction()},
+        {copyPath},
+        extras,
+        {sendTo, menu->createAction()},
+        {menu->cutAction(), menu->copyAction(), menu->pasteAction()},
+        {menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()},
+        {menu->propertiesAction()}});
+}
+
+void styleClassicFolderMenu(Fm::FolderMenu* menu, QAction* terminal, bool terminalConfigured) {
+    if(!menu || menu->property("explorerClassicStyled").toBool()) return;
+    menu->setProperty("explorerClassicStyled", true);
+    applyStyle(menu);
+    const QSet<QAction*> named{menu->createAction(), menu->pasteAction(), menu->selectAllAction(), menu->sortAction(), menu->showHiddenAction(),
+                               menu->propertiesAction(), terminal};
+    QList<QAction*> extras;
+    for(QAction* a : menu->actions())
+        if(!a->isSeparator() && !named.contains(a)) extras << a;
+    relabel(menu->sortAction(), QObject::tr("Classificar &por"));
+    relabel(menu->showHiddenAction(), QObject::tr("Mostrar arquivos o&cultos"));
+    relabel(menu->selectAllAction(), QObject::tr("Selecionar &tudo"));
+    relabel(menu->pasteAction(), QObject::tr("Co&lar"));
+    relabel(terminal, QObject::tr("Abrir no &Terminal"), true);
+    if(terminal) terminal->setVisible(terminalConfigured);
+    relabel(menu->createAction(), QObject::tr("N&ovo"));
+    relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"));
+    for(QAction* a : extras) a->setIcon(QIcon());
+    arrange(menu, {
+        {menu->sortAction(), menu->showHiddenAction(), menu->selectAllAction()},
+        {menu->pasteAction()},
+        {terminal},
+        extras,
+        {menu->createAction()},
+        {menu->propertiesAction()}});
+}
+
+}  // namespace ExplorerContextMenu
+}  // namespace PCManFM
