@@ -1337,7 +1337,11 @@ void MainWindow::on_actionAbout_triggered() {
     // the local personal-use assets; clear it on fallback. A theme name is not proof.
     const QVariant folder11 = qApp->property("grektoFolder11PersonalActive");
     const bool folder11Loaded = folder11.metaType() == QMetaType::fromType<bool>() && folder11.toBool();
-    ui.folder11Status->setText(folder11Loaded ? tr("Carregado") : tr("Tema local opcional, não incluído no aplicativo."));
+    // The credit is shown only while the personal theme is really in use; otherwise only the discreet
+    // optional-theme note remains and it does not claim usage.
+    ui.folder11Credit->setVisible(folder11Loaded);
+    ui.folder11Status->setText(folder11Loaded ? tr("Folder11 personal theme loaded.")
+                                              : tr("Optional local theme, not included in the application."));
     dialog.exec();
 }
 

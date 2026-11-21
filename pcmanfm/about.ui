@@ -46,7 +46,7 @@
    <item>
     <widget class="QLabel" name="forkAuthors">
      <property name="text">
-      <string>Grekto e contribuidores</string>
+      <string>Grekto and contributors</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -207,8 +207,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
        </item>
        <item>
         <widget class="QLabel" name="folder11Credit">
+         <property name="visible">
+          <bool>false</bool>
+         </property>
          <property name="text">
-          <string>&lt;a href=&quot;https://github.com/icon11-community/Folder11&quot;&gt;Folder11&lt;/a&gt; — Icon11 Community (tema local, somente uso pessoal)</string>
+          <string>&lt;a href=&quot;https://github.com/icon11-community/Folder11&quot;&gt;Folder11&lt;/a&gt; — Icon11 Community (local theme, personal use only)</string>
          </property>
          <property name="textFormat">
           <enum>Qt::RichText</enum>
