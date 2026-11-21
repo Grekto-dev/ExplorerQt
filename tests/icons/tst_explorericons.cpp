@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorericons.h"
+#include "explorericons_personal.h"
 #include "exploreranimation.h"
 #include "folder11_fixture.h"
 #include <QApplication>
 #include <QHash>
 #include <QSet>
+#include <array>
 #include <cmath>
 #include <QFile>
 #include <QJsonArray>
@@ -12,6 +14,8 @@
 #include <QJsonObject>
 #include <QPalette>
 #include <QProcess>
+#include <QStandardPaths>
+#include <QSvgRenderer>
 #include <QScopeGuard>
 #include <QDirIterator>
 #include <QImage>
@@ -42,6 +46,12 @@ private slots:
     void personalFolderThemeRejectsUnsafeOrUnreadableArtwork_data();
     void personalFolderThemeRejectsUnsafeOrUnreadableArtwork();
     void personalFolderThemeDoesNotFollowLinks();
+    void validatorAcceptsSyntheticFilterMaskClipArt_data();
+    void validatorAcceptsSyntheticFilterMaskClipArt();
+    void validatorRejectsMaliciousOrUnfaithfulArt_data();
+    void validatorRejectsMaliciousOrUnfaithfulArt();
+    void qtHonoursAcceptedFilterAndMask();
+    void qtMatchesReferenceRendererWithinDocumentedError();
 };
 
 void ExplorerIconsTest::aliasesShareResource() {
@@ -458,7 +468,7 @@ QString personalThemeProbe(bool expectActive) {
             if(icon.pixmap(24, 24).toImage().pixelColor(12, 12) != QColor(0xff, 0xaf, 0x69))
                 return QStringLiteral("invalid 24 px variant did not fall back to the role's base");
             for(const auto& name : {QStringLiteral("downloads"), QStringLiteral("folder-download"), QStringLiteral("folder-downloads"),
-                                    QStringLiteral("pictures"), QStringLiteral("folder-pictures")}) {
+                                    QStringLiteral("pictures"), QStringLiteral("folder-pictures"), QStringLiteral("videos"), QStringLiteral("folder-videos")}) {
                 if(image(QIcon::fromTheme(name)).pixelColor(16, 16) != QColor(0x4b, 0xbf, 0xa1))
                     return QStringLiteral("missing personal place or same-document gradient: ") + name;
             }
@@ -502,6 +512,7 @@ void ExplorerIconsTest::personalFolderThemeUsesOnlyLocalFolderRoles() {
     QVERIFY(putFile(pack + QStringLiteral("/folder-24.svg"), "<svg>invalid"));
     QVERIFY(putFile(pack + QStringLiteral("/downloads.svg"), gradient));
     QVERIFY(putFile(pack + QStringLiteral("/pictures.svg"), gradient));
+    QVERIFY(putFile(pack + QStringLiteral("/videos.svg"), gradient));
     // Even valid SVG input cannot replace toolbar or document icons.
     QVERIFY(putFile(pack + QStringLiteral("/copy.svg"), plain));
     QVERIFY(putFile(pack + QStringLiteral("/text-x-generic.svg"), plain));
@@ -529,7 +540,7 @@ void ExplorerIconsTest::personalFolderThemeRejectsUnsafeOrUnreadableArtwork_data
     QTest::newRow("external-paint") << QByteArray(svg).replace("#ffaf69", "url(https://invalid.example/fill.svg#paint)");
     QTest::newRow("missing-gradient") << QByteArray(svg).replace("#ffaf69", "url(#missing)");
     QTest::newRow("too-deep") << add(QByteArray("<g>").repeated(16) + QByteArray("</g>").repeated(16));
-    QTest::newRow("too-many-nodes") << add(QByteArray("<rect/>").repeated(512));
+    QTest::newRow("too-many-nodes") << add(QByteArray("<rect/>").repeated(1536));
     QTest::newRow("huge-coordinate") << QByteArray(svg).replace("x=\"4\"", "x=\"1e9\"");
     QTest::newRow("opaque-plate") << add("<rect width='32' height='32' fill='#273852'/>");
     QTest::newRow("low-contrast") << QByteArray(svg).replace("#ffaf69", "#273852");
@@ -579,6 +590,159 @@ void ExplorerIconsTest::personalFolderThemeDoesNotFollowLinks() {
     QVERIFY(putFile(outside.filePath(QStringLiteral("folder11-personal/folder.svg")), kSyntheticFolder));
     QVERIFY(QFile::link(outside.path(), app));
     assertFluent();
+}
+
+namespace {
+QImage renderSvg(const QByteArray& svg, int side) {
+    QSvgRenderer renderer(svg);
+    QImage image(side, side, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    QPainter painter(&image);
+    renderer.render(&painter);
+    return image;
+}
+QByteArray svgWith(const QByteArray& body) {
+    return QByteArray(R"(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">)") + body + "</svg>";
+}
+}
+
+void ExplorerIconsTest::validatorAcceptsSyntheticFilterMaskClipArt_data() {
+    QTest::addColumn<QByteArray>("svg");
+    QTest::newRow("feOffset") << QByteArray(kSynthFilterOffset);
+    QTest::newRow("feGaussianBlur") << QByteArray(kSynthFilterBlur);
+    QTest::newRow("filter-chain-flood-blend-matrix-composite-merge") << QByteArray(kSynthFilterChain);
+    QTest::newRow("mask-with-gradient") << QByteArray(kSynthMask);
+    QTest::newRow("mask-type-alpha-and-multiply") << QByteArray(kSynthMaskAlphaMultiply);
+    QTest::newRow("redundant-clipPath") << QByteArray(kSynthRedundantClip);
+}
+
+void ExplorerIconsTest::validatorAcceptsSyntheticFilterMaskClipArt() {
+    QFETCH(QByteArray, svg);
+    QString why;
+    const QByteArray out = Folder11Personal::validatedSvg(svg, &why);
+    QVERIFY2(!out.isEmpty(), qPrintable(why));
+    QVERIFY(!out.contains("http://") || out.contains("www.w3.org/2000/svg"));
+    QVERIFY(!out.contains("href") && !out.contains("@import") && !out.contains("data:") && !out.contains("file:"));
+    QSvgRenderer renderer(out);
+    QVERIFY(renderer.isValid());
+}
+
+void ExplorerIconsTest::validatorRejectsMaliciousOrUnfaithfulArt_data() {
+    QTest::addColumn<QByteArray>("svg");
+    QTest::addColumn<QString>("reasonPart");
+    const auto filter = [](const QByteArray& primitives, const QByteArray& attrs = {}) {
+        return svgWith("<defs><filter id=\"f\"" + attrs + ">" + primitives + "</filter></defs><rect width=\"8\" height=\"8\" filter=\"url(#f)\"/>");
+    };
+    QTest::newRow("feImage-external-href") << filter("<feImage href=\"https://invalid.example/x.png\"/>") << QStringLiteral("feImage");
+    // Qt 6.8.3 ignores feMorphology (measured: 55 % of the pixels off vs rsvg), so accepting it would show degraded art.
+    QTest::newRow("feMorphology-qt-ignores") << filter("<feMorphology operator=\"dilate\" radius=\"2\"/>") << QStringLiteral("feMorphology");
+    QTest::newRow("xlink-href-on-gradient") << QByteArray(R"x(<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32"><defs><linearGradient id="g" xlink:href="https://invalid.example/g.svg#a"/></defs><rect width="8" height="8" fill="url(#g)"/></svg>)x") << QStringLiteral("namespace");
+    QTest::newRow("filter-url-external") << svgWith("<rect width=\"8\" height=\"8\" filter=\"url(https://invalid.example/f.svg#f)\"/>") << QStringLiteral("atributo");
+    QTest::newRow("filter-url-file") << svgWith("<rect width=\"8\" height=\"8\" filter=\"url(file:///etc/passwd#f)\"/>") << QStringLiteral("atributo");
+    QTest::newRow("mask-url-data") << svgWith("<rect width=\"8\" height=\"8\" mask=\"url(data:image/svg+xml;base64,AAAA)\"/>") << QStringLiteral("atributo");
+    QTest::newRow("clip-url-external") << svgWith("<rect width=\"8\" height=\"8\" clip-path=\"url(http://invalid.example/c#c)\"/>") << QStringLiteral("atributo");
+    QTest::newRow("style-element-import") << svgWith("<style>@import url(https://invalid.example/a.css);</style>") << QStringLiteral("não permitido");
+    QTest::newRow("style-attr-external-url") << svgWith("<rect width=\"8\" height=\"8\" style=\"fill:url(https://invalid.example/p#p)\"/>") << QStringLiteral("style");
+    QTest::newRow("style-attr-mask-type-plus-url") << svgWith("<mask id=\"m\" style=\"mask-type:alpha;background:url(x)\"><rect width=\"8\" height=\"8\"/></mask><rect width=\"8\" height=\"8\" mask=\"url(#m)\"/>") << QStringLiteral("style");
+    QTest::newRow("style-attr-import") << svgWith("<g style=\"@import url(x)\"><rect width=\"8\" height=\"8\"/></g>") << QStringLiteral("style");
+    QTest::newRow("mask-cycle-self") << svgWith("<mask id=\"a\"><rect width=\"8\" height=\"8\" mask=\"url(#a)\"/></mask><rect width=\"8\" height=\"8\" mask=\"url(#a)\"/>") << QStringLiteral("ciclo");
+    QTest::newRow("mask-cycle-two") << svgWith("<mask id=\"a\"><rect width=\"8\" height=\"8\" mask=\"url(#b)\"/></mask><mask id=\"b\"><rect width=\"8\" height=\"8\" mask=\"url(#a)\"/></mask><rect width=\"8\" height=\"8\" mask=\"url(#a)\"/>") << QStringLiteral("ciclo");
+    {
+        // Each level references the next one 8 times: 8^8 = 16M instances from ~70 elements.
+        QByteArray bomb;
+        for(int level = 0; level < 8; ++level) {
+            bomb += QByteArray("<mask id=\"m") + QByteArray::number(level) + "\">";
+            for(int i = 0; i < 8; ++i) bomb += level < 7 ? QByteArray("<rect width=\"8\" height=\"8\" mask=\"url(#m") + QByteArray::number(level + 1) + ")\"/>" : QByteArray("<rect width=\"8\" height=\"8\"/>");
+            bomb += "</mask>";
+        }
+        QTest::newRow("exponential-mask-expansion") << svgWith(bomb + "<rect width=\"8\" height=\"8\" mask=\"url(#m0)\"/>") << QStringLiteral("expansão");
+    }
+    QTest::newRow("filter-in-BackgroundImage") << filter("<feBlend in=\"BackgroundImage\" in2=\"SourceGraphic\"/>") << QStringLiteral("entrada");
+    QTest::newRow("filter-in-forward-result") << filter("<feOffset in=\"later\" dx=\"1\"/><feOffset result=\"later\" dx=\"1\"/>") << QStringLiteral("entrada");
+    QTest::newRow("filter-id-type-confusion") << svgWith("<defs><linearGradient id=\"g\"><stop offset=\"0\" stop-color=\"#fff\"/></linearGradient></defs><rect width=\"8\" height=\"8\" filter=\"url(#g)\"/>") << QStringLiteral("tipo");
+    QTest::newRow("missing-filter") << svgWith("<rect width=\"8\" height=\"8\" filter=\"url(#nope)\"/>") << QStringLiteral("inexistente");
+    QTest::newRow("duplicate-id") << svgWith("<defs><filter id=\"f\"><feOffset/></filter><filter id=\"f\"><feOffset/></filter></defs>") << QStringLiteral("duplicado");
+    QTest::newRow("huge-stdDeviation") << filter("<feGaussianBlur stdDeviation=\"1e6\"/>") << QStringLiteral("atributo");
+    QTest::newRow("nan-offset") << filter("<feOffset dx=\"nan\"/>") << QStringLiteral("atributo");
+    QTest::newRow("composite-k-out-of-range") << filter("<feComposite operator=\"arithmetic\" k1=\"1e9\"/>") << QStringLiteral("atributo");
+    QTest::newRow("unknown-blend-mode") << filter("<feBlend mode=\"url(x)\"/>") << QStringLiteral("atributo");
+    QTest::newRow("matrix-too-many-values") << filter("<feColorMatrix type=\"matrix\" values=\"" + QByteArray("1 ").repeated(40) + "\"/>") << QStringLiteral("atributo");
+    QTest::newRow("too-many-primitives") << filter(QByteArray("<feOffset/>").repeated(33)) << QStringLiteral("primitivas");
+    QTest::newRow("script-in-filter") << filter("<script/>") << QStringLiteral("não permitido");
+    QTest::newRow("hostile-id") << svgWith("<defs><filter id=\"a)b\"><feOffset/></filter></defs>") << QStringLiteral("id");
+    // Qt 6.8.3 ignores clip-path; a clip that really clips would render degraded, so it is rejected with that reason.
+    QTest::newRow("effective-clip-path-qt-ignores") << QByteArray(kSynthEffectiveClip) << QStringLiteral("ignora clip-path");
+    QTest::newRow("clip-with-transform") << svgWith("<defs><clipPath id=\"c\"><rect width=\"32\" height=\"32\" transform=\"translate(9 9)\"/></clipPath></defs><rect width=\"32\" height=\"32\" clip-path=\"url(#c)\"/>") << QStringLiteral("ignora clip-path");
+}
+
+void ExplorerIconsTest::validatorRejectsMaliciousOrUnfaithfulArt() {
+    QFETCH(QByteArray, svg);
+    QFETCH(QString, reasonPart);
+    QString why;
+    const QByteArray out = Folder11Personal::validatedSvg(svg, &why);
+    QVERIFY2(out.isEmpty(), "must be rejected");
+    QVERIFY2(why.contains(reasonPart), qPrintable(why));
+}
+
+void ExplorerIconsTest::qtHonoursAcceptedFilterAndMask() {
+    // Qt 6.8.3 really applies these primitives (feOffset moves the rect, blur softens it, mask hides the right half).
+    const auto alphaAt = [](const QImage& i, int x, int y) { return qAlpha(i.pixel(x, y)); };
+    const QImage moved = renderSvg(Folder11Personal::validatedSvg(kSynthFilterOffset), 32);
+    QCOMPARE(alphaAt(moved, 5, 5), 0);
+    QVERIFY(alphaAt(moved, 12, 12) > 250);
+    QCOMPARE(alphaAt(moved, 24, 24), 0);
+    const QImage blurred = renderSvg(Folder11Personal::validatedSvg(kSynthFilterBlur), 32);
+    QVERIFY(alphaAt(blurred, 16, 16) > 150);
+    QVERIFY(alphaAt(blurred, 10, 16) > 20 && alphaAt(blurred, 10, 16) < 235);  // soft edge, not a hard rect
+    QCOMPARE(alphaAt(blurred, 2, 2), 0);
+    const QImage masked = renderSvg(Folder11Personal::validatedSvg(kSynthMask), 32);
+    QVERIFY(alphaAt(masked, 4, 16) > 250);
+    QCOMPARE(alphaAt(masked, 28, 16), 0);
+    // Redundant clip does not change the art.
+    const QImage clipped = renderSvg(Folder11Personal::validatedSvg(kSynthRedundantClip), 32);
+    QVERIFY(alphaAt(clipped, 16, 16) > 250);
+    QCOMPARE(alphaAt(clipped, 1, 1), 0);
+}
+
+// Documented metric: over white, per pixel mean of |dR|,|dG|,|dB| (MAE, 0..255) and the share of pixels with any channel off by >32.
+// Gate (docs/fidelity/icons.md): MAE <= 4 and bad32 <= 8 % at 128 px. rsvg-convert is the reference; skipped when absent.
+void ExplorerIconsTest::qtMatchesReferenceRendererWithinDocumentedError() {
+    const QString rsvg = QStandardPaths::findExecutable(QStringLiteral("rsvg-convert"));
+    if(rsvg.isEmpty()) QSKIP("rsvg-convert ausente");
+    const struct { const char* name; const char* svg; double maxMae, maxBad; } cases[] = {
+        {"offset", kSynthFilterOffset, 0.5, 0.5}, {"blur", kSynthFilterBlur, 1.5, 1.0},
+        {"filter-chain", kSynthFilterChain, 4.0, 8.0}, {"mask", kSynthMask, 0.5, 0.5},
+        {"redundant-clip", kSynthRedundantClip, 0.5, 0.5},
+    };
+    for(const auto& c : cases) {
+        const QByteArray accepted = Folder11Personal::validatedSvg(c.svg);
+        QVERIFY2(!accepted.isEmpty(), c.name);
+        QProcess process;
+        process.start(rsvg, {QStringLiteral("-w"), QStringLiteral("128"), QStringLiteral("-h"), QStringLiteral("128")});
+        QVERIFY(process.waitForStarted());
+        process.write(accepted);
+        process.closeWriteChannel();
+        QVERIFY(process.waitForFinished(20000));
+        QImage ref = QImage::fromData(process.readAllStandardOutput(), "PNG").convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        QVERIFY2(!ref.isNull() && ref.size() == QSize(128, 128), c.name);
+        const QImage qt = renderSvg(accepted, 128);
+        double sum = 0;
+        long bad = 0;
+        for(int y = 0; y < 128; ++y) for(int x = 0; x < 128; ++x) {
+            const auto over = [](QRgb p) { const double a = qAlpha(p) / 255.0; return std::array<double, 3>{qRed(p) / (a ? a : 1) * a + 255 * (1 - a), qGreen(p) / (a ? a : 1) * a + 255 * (1 - a), qBlue(p) / (a ? a : 1) * a + 255 * (1 - a)}; };
+            const QRgb pq = qt.pixel(x, y), pr = ref.pixel(x, y);
+            // pixel() un-premultiplies; recompute over white from straight colour.
+            const auto a = over(pq), b = over(pr);
+            double worst = 0, mean = 0;
+            for(int k = 0; k < 3; ++k) { worst = std::max(worst, std::abs(a[k] - b[k])); mean += std::abs(a[k] - b[k]) / 3; }
+            sum += mean;
+            if(worst > 32) ++bad;
+        }
+        const double mae = sum / (128 * 128), badPct = 100.0 * bad / (128 * 128);
+        qInfo().noquote() << QStringLiteral("fidelidade %1: MAE=%2 bad32=%3%").arg(QLatin1String(c.name)).arg(mae, 0, 'f', 3).arg(badPct, 0, 'f', 3);
+        QVERIFY2(mae <= c.maxMae, c.name);
+        QVERIFY2(badPct <= c.maxBad, c.name);
+    }
 }
 
 int main(int argc, char** argv) {
