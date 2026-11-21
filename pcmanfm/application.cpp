@@ -107,7 +107,7 @@ Application::Application(int& argc, char** argv):
     argc_ = argc;
     argv_ = argv;
 
-    setApplicationVersion(QStringLiteral(PCMANFM_QT_VERSION));
+    setApplicationVersion(QStringLiteral(GREKTO_EXPLORER_VERSION));
     setDesktopFileName(QStringLiteral("win11-explorer-qt"));
     setApplicationName(QStringLiteral("win11-explorer-qt"));
     setApplicationDisplayName(QStringLiteral("Win11 Explorer Qt"));

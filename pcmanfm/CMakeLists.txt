@@ -101,6 +101,7 @@ endif()
 target_compile_definitions(pcmanfm-core
     PRIVATE
         PCMANFM_DATA_DIR="${CMAKE_INSTALL_PREFIX}/share/win11-explorer-qt"
+        GREKTO_EXPLORER_VERSION="${GREKTO_EXPLORER_VERSION}"
         PCMANFM_QT_VERSION="${PCMANFM_QT_VERSION}"
         LIBFM_DATA_DIR="${PKG_FM_PREFIX}/share/libfm"
 )

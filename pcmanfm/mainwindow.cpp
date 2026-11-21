@@ -1326,17 +1326,17 @@ void MainWindow::on_actionEditBookmarks_triggered() {
 }
 
 void MainWindow::on_actionAbout_triggered() {
-    // the about dialog
-    class AboutDialog : public QDialog {
-    public:
-        explicit AboutDialog(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags()) : QDialog(parent, f) {
-            ui.setupUi(this);
-            ui.version->setText(tr("Version: %1").arg(QStringLiteral(PCMANFM_QT_VERSION)));
-        }
-    private:
-        Ui::AboutDialog ui;
-    };
-    AboutDialog dialog(this);
+    QDialog dialog(this);
+    Ui::AboutDialog ui;
+    ui.setupUi(&dialog);
+    ui.version->setText(tr("Version: %1").arg(QCoreApplication::applicationVersion()));
+    ui.upstreamVersion->setText(tr("Based on PCManFM-Qt %1").arg(QStringLiteral(PCMANFM_QT_VERSION)));
+
+    // Provider contract: set this boolean only after validating and loading
+    // the local personal-use assets; clear it on fallback. A theme name is not proof.
+    const QVariant folder11 = qApp->property("grektoFolder11PersonalActive");
+    const bool folder11Loaded = folder11.metaType() == QMetaType::fromType<bool>() && folder11.toBool();
+    ui.folder11Status->setText(folder11Loaded ? tr("Carregado") : tr("Tema local opcional, não incluído no aplicativo."));
     dialog.exec();
 }
 
