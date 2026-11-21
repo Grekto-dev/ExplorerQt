@@ -25,6 +25,7 @@
 #include "settings.h"
 #include "application.h"
 #include "mainwindow.h"
+#include "tabpage.h"
 #include "launcher.h"
 #include "explorerchrome.h"
 #include "explorerproperties.h"
@@ -442,7 +443,13 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     }
     if(ExplorerContextMenu::classicEnabled()) {
         Application* app = static_cast<Application*>(qApp);
-        ExplorerContextMenu::styleClassicFolderMenu(menu, terminalAction, !app->settings().terminal().isEmpty());
+        ExplorerContextMenu::FolderMenuParts parts;
+        parts.terminal = terminalAction;
+        if(auto* win = qobject_cast<MainWindow*>(window())) {
+            parts.fillViewMenu = [win](QMenu* sub) { win->fillContextViewMenu(sub); };
+            parts.refresh = [win] { if(auto* page = win->currentPage()) page->reload(); };
+        }
+        ExplorerContextMenu::styleClassicFolderMenu(menu, parts, !app->settings().terminal().isEmpty());
     }
 }
 

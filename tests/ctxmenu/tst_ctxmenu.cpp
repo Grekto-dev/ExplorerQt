@@ -336,7 +336,7 @@ private Q_SLOTS:
             MainWindow w(path(root_->path()));
             w.show();
             rightClick(w, QStringLiteral("Documentos"), [dark](QMenu* m) {
-                const auto& c = ExplorerTokens::chrome(dark);
+                const CM::Palette pal = CM::palette(dark);
                 QCOMPARE(m->width(), CM::kMinimumWidth);
                 int sum = 2 + 2 * CM::kVerticalPadding;
                 for(QAction* a : m->actions()) {
@@ -347,10 +347,10 @@ private Q_SLOTS:
                 }
                 QCOMPARE(m->height(), sum);
                 const QImage img = m->grab().toImage();
-                const QColor bg = dark ? QColor(0x2c, 0x2c, 0x2c) : QColor(QString::fromLatin1(c.menuBg));
-                const QColor line = dark ? QColor(0x3e, 0x3e, 0x3e) : QColor(QString::fromLatin1(c.menuSep));
+                const QColor bg = QColor(QString::fromLatin1(pal.bg));
+                const QColor line = QColor(QString::fromLatin1(pal.sep));
                 QVERIFY2(near(img.pixelColor(10, 6), bg.red(), bg.green(), bg.blue()), qPrintable(img.pixelColor(10, 6).name()));
-                const QColor border = dark ? line : QColor(QString::fromLatin1(c.menuBorder));
+                const QColor border(QString::fromLatin1(pal.border));
                 QVERIFY(near(img.pixelColor(0, img.height() / 2), border.red(), border.green(), border.blue()));
                 QVERIFY(near(img.pixelColor(img.width() - 1, img.height() / 2), border.red(), border.green(), border.blue()));
                 // Each divider is one 1 px line inset 4 px from the border, 3 px below the previous row and 3 px above the next.
@@ -368,15 +368,23 @@ private Q_SLOTS:
         }
     }
 
+    static QString referencePng(const char* name) {
+        for(const char* d : {CTXMENU_REFERENCE_DIR, CTXMENU_REFERENCE_ALT}) {
+            const QString f = QDir::cleanPath(QString::fromUtf8(d)) + QLatin1Char('/') + QString::fromUtf8(name);
+            if(QFileInfo::exists(f)) return f;
+        }
+        return {};
+    }
+
     void pixelsMatchTheWindowsReferenceTail() {
-        QString refPath;
-        for(const char* p : {CTXMENU_REFERENCE_PNG, CTXMENU_REFERENCE_ALT}) if(QFileInfo::exists(QString::fromUtf8(p))) { refPath = QDir::cleanPath(QString::fromUtf8(p)); break; }
-        if(refPath.isEmpty()) QSKIP("reference capture ctx-classic-folder.png not present (it is local, not distributed)");
+        // dark-folder-stable.png: Windows 11 (pt-BR, 96 dpi) classic menu; outer box x417..722, y252..728 (306 x 477).
+        const QString refPath = referencePng("dark-folder-stable.png");
+        if(refPath.isEmpty()) QSKIP("reference captures (.state/p5/classic-ctx-20261121) not present (local, not distributed)");
         const QImage full = QImage(refPath).convertToFormat(QImage::Format_RGB32);
         QVERIFY(!full.isNull());
-        // Reference menu: x 356..661, y 299..775 (outer box). Its last three groups are exactly what a FILE selection gives here:
-        // [Enviar para] [Recortar Copiar] [Criar atalho Excluir Renomear] [Propriedades].
-        const QImage ref = full.copy(356, 578, 306, 775 - 578 + 1);
+        // Its last four groups are exactly what a FILE selection gives here:
+        // [Enviar para] [Recortar Copiar] [Criar atalho Excluir Renomear] [Propriedades] (divider top row = reference y 528).
+        const QImage ref = full.copy(417, 528, 306, 728 - 528 + 1);
         settings().setClassicContextMenu(true);
         useDark();
         MainWindow w(path(root_->path()));
@@ -404,12 +412,67 @@ private Q_SLOTS:
                 QVERIFY2(qAbs(a[i].left - b[i].left) <= 2, qPrintable(QStringLiteral("row %1 left %2 vs %3").arg(i).arg(a[i].left).arg(b[i].left)));
                 QVERIFY2(qAbs((a[i].top + a[i].bottom) - (b[i].top + b[i].bottom)) <= 4, qPrintable(QStringLiteral("row %1 centre").arg(i)));
             }
-            // Submenu chevron of "Enviar para": 5x7 px, 15 px from the right edge, centred on the row.
+            // Submenu chevron of "Enviar para": 5x7 px, ink x704..708 of a 417-based box (left 287), centred on the row.
             const auto ca = textRows(tail, bg, 270, 300), cb = textRows(ref, bg, 270, 300);
             QCOMPARE(ca.size(), 1);
             QCOMPARE(cb.size(), 1);
             QVERIFY2(qAbs(ca[0].left - cb[0].left) <= 1, qPrintable(QStringLiteral("arrow x %1 vs %2").arg(ca[0].left).arg(cb[0].left)));
             QVERIFY2(qAbs((ca[0].top + ca[0].bottom) - (cb[0].top + cb[0].bottom)) <= 2, "arrow vertical centre");
+        });
+        QVERIFY(!QTest::currentTestFailed());
+    }
+
+    // Hover pill (reference dark-folder-hover-newtab.png: rows 281..304 = 24 px, x422..717 = 4 px inside the border, colour #353535; light #f0f0f0),
+    // disabled ink and rounded outer corner, both themes. Tolerance per channel: 3.
+    void hoverPillDisabledInkAndCornersBothThemes() {
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            rightClick(w, QStringLiteral("Documentos"), [dark](QMenu* m) {
+                const CM::Palette pal = CM::palette(dark);
+                const QColor hover(QString::fromLatin1(pal.hover)), bg(QString::fromLatin1(pal.bg));
+                QAction* target = find(m, QStringLiteral("Recortar"));
+                QVERIFY(target);
+                m->setActiveAction(target);
+                const QImage img = m->grab().toImage();
+                const QRect r = m->actionGeometry(target);
+                QCOMPARE(r.height(), CM::kItemHeight);
+                const int cy = r.center().y();
+                QVERIFY2(near(img.pixelColor(CM::kHoverInset + 1, cy), hover.red(), hover.green(), hover.blue(), 3), qPrintable(img.pixelColor(CM::kHoverInset + 1, cy).name()));
+                QVERIFY(near(img.pixelColor(img.width() - CM::kHoverInset - 2, cy), hover.red(), hover.green(), hover.blue(), 3));
+                QVERIFY(near(img.pixelColor(1 + 1, cy), bg.red(), bg.green(), bg.blue(), 3));               // 4 px inset on both sides
+                QVERIFY(near(img.pixelColor(img.width() - 3, cy), bg.red(), bg.green(), bg.blue(), 3));
+                QVERIFY(near(img.pixelColor(100, r.top()), hover.red(), hover.green(), hover.blue(), 3));    // full 24 px height
+                QVERIFY(near(img.pixelColor(100, r.bottom()), hover.red(), hover.green(), hover.blue(), 3));
+                QVERIFY(near(img.pixelColor(100, r.top() - 1), bg.red(), bg.green(), bg.blue(), 3));
+                // Rounded hover corner (reference: first hover row starts 3 px inside, radius 4).
+                QVERIFY(!near(img.pixelColor(CM::kHoverInset + 1, r.top()), hover.red(), hover.green(), hover.blue(), 1));
+                // Outer corner: translucent popup, rounded radius 4 (reference corner pixel (0,0) is not the border colour).
+                QVERIFY2(img.pixelColor(0, 0).alpha() < 200 || !near(img.pixelColor(0, 0), QColor(QString::fromLatin1(pal.border)).red(),
+                    QColor(QString::fromLatin1(pal.border)).green(), QColor(QString::fromLatin1(pal.border)).blue(), 2), "square corner");
+            });
+            QVERIFY(!QTest::currentTestFailed());
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
+    // Submenu offset (reference: sendto box left 717 vs parent right edge 722 => 5 px overlap = x offset 300 from the parent's left).
+    void submenuOverlapsParentByFivePixels() {
+        settings().setClassicContextMenu(true);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
+            QAction* sendTo = find(m, QStringLiteral("Enviar para"));
+            QVERIFY(sendTo && sendTo->menu());
+            m->setActiveAction(sendTo);
+            QTest::keyClick(m, Qt::Key_Right);
+            QTRY_VERIFY(sendTo->menu()->isVisible());
+            const int dx = sendTo->menu()->geometry().left() - m->geometry().left();
+            QVERIFY2(dx == m->width() - 1 - CM::kSubmenuOverlap, qPrintable(QString::number(dx)));
+            QCOMPARE(m->activeAction(), sendTo);   // the parent row stays highlighted while its submenu is open
         });
         QVERIFY(!QTest::currentTestFailed());
     }

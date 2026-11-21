@@ -58,6 +58,25 @@ QString arrowImage(const QColor& ink) {
     return file;
 }
 
+// Option mark of Exibir: filled dot ~7x6 px (reference rows 514-519, x950-956).
+QString bulletImage(const QColor& ink) {
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    if(dir.isEmpty() || !QDir().mkpath(dir)) return {};
+    const QString file = QStringLiteral("%1/ctxmenu-bullet-v1-%2.png").arg(dir, ink.name().mid(1));
+    if(!QFileInfo::exists(file)) {
+        QPixmap pm(8, 8);
+        pm.fill(Qt::transparent);
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(ink);
+        p.drawEllipse(QRectF(0.5, 1.0, 7.0, 6.0));
+        p.end();
+        pm.save(file, "PNG");
+    }
+    return file;
+}
+
 void relabel(QAction* a, const QString& text, bool keepIcon = false) {
     if(!a) return;
     a->setText(text);
@@ -164,6 +183,14 @@ void applyStyle(QMenu* menu) {
     menu->setStyleSheet(classicStyleSheet(dark));
     menu->setMinimumWidth(kMinimumWidth);
     menu->setToolTipsVisible(true);
+    // Rounded outer corners need a translucent popup (reference radius 4). The drop shadow (measured: ~5 px sides, ~18 px below)
+    // is NOT drawn: it would need a transparent margin that shifts Qt's popup placement (documented as a known gap).
+    for(QMenu* m : menu->findChildren<QMenu*>()) {
+        m->setWindowFlag(Qt::NoDropShadowWindowHint, true);
+        m->setAttribute(Qt::WA_TranslucentBackground, true);
+    }
+    menu->setWindowFlag(Qt::NoDropShadowWindowHint, true);
+    menu->setAttribute(Qt::WA_TranslucentBackground, true);
     auto* style = new MnemonicStyle;
     style->setParent(menu);
     auto* reveal = new MnemonicReveal(menu);
@@ -182,26 +209,34 @@ bool classicEnabled() {
     return app && app->settings().classicContextMenu();
 }
 
+Palette palette(bool dark) {
+    // Measured on .state/p5/classic-ctx-20261121 (Windows 11 26300, 96 dpi): see docs/fidelity/context-menu-reference.md.
+    if(dark) return {"#2c2c2c", "#3e3e3e", "#3e3e3e", "#353535", "#ffffff", "#797979"};
+    return {"#f9f9f9", "#e5e5e5", "#e5e5e5", "#f0f0f0", "#000000", "#9f9f9f"};
+}
+
 QString classicStyleSheet(bool dark) {
-    const auto& c = ExplorerTokens::chrome(dark);
-    // Dark values are measured (ctx-classic-folder.png): surface #2c2c2c, border and dividers #3e3e3e, ink #ffffff.
-    // Light has no reference capture: the existing light tokens, same geometry.
-    const QString bg = dark ? QStringLiteral("#2c2c2c") : QString::fromLatin1(c.menuBg);
-    const QString border = dark ? QStringLiteral("#3e3e3e") : QString::fromLatin1(c.menuBorder);
-    const QString sep = dark ? QStringLiteral("#3e3e3e") : QString::fromLatin1(c.menuSep);
-    const QString ink = dark ? QStringLiteral("#ffffff") : QString::fromLatin1(c.text);
+    const Palette c = palette(dark);
+    const QString ink = QString::fromLatin1(c.ink);
     const QString arrow = arrowImage(QColor(ink));
+    const QString bullet = bulletImage(QColor(ink));
     QString css = QStringLiteral(
-        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:%12px; padding:%7px 0; icon-size:16px; }"
-        "QMenu::item { height:%8px; padding:0 %9px 0 %10px; margin:0; border:0; background:transparent; }"
+        "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:%12px; padding:%7px 0; icon-size:16px; submenu-overlap:%14px; }"
+        "QMenu::item { height:%8px; padding:0 %9px 0 %10px; margin:0 %15px; border:0; border-radius:%12px; background:transparent; }"
         "QMenu::icon { padding-left:%11px; }"
         "QMenu::item:selected { background:%4; color:%2; }"
         "QMenu::item:disabled { color:%5; background:transparent; }"
         "QMenu::separator { height:1px; background:%6; margin:3px %13px 3px %13px; }")
-        .arg(bg, ink, border, QString::fromLatin1(c.menuHover), QString::fromLatin1(c.textDisabled), sep)
-        .arg(kVerticalPadding).arg(kItemHeight).arg(14).arg(kTextOffset).arg(kIconOffset).arg(kCornerRadius).arg(kSeparatorInset);
+        .arg(QString::fromLatin1(c.bg), ink, QString::fromLatin1(c.border), QString::fromLatin1(c.hover), QString::fromLatin1(c.disabled), QString::fromLatin1(c.sep))
+        .arg(kVerticalPadding).arg(kItemHeight).arg(kTextOffset - kHoverInset).arg(kTextOffset - kHoverInset).arg(kIconOffset - kHoverInset)
+        .arg(kCornerRadius).arg(kSeparatorInset).arg(kSubmenuOverlap).arg(kHoverInset);
     if(!arrow.isEmpty()) {
-        css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; margin-right:11px; }").arg(arrow);
+        css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; margin-right:%2px; }").arg(arrow).arg(11 - kHoverInset);
+    }
+    if(!bullet.isEmpty()) {
+        css += QStringLiteral("QMenu::indicator { width:8px; height:8px; left:%2px; }"
+                              "QMenu::indicator:non-exclusive:checked, QMenu::indicator:exclusive:checked { image:url(%1); }"
+                              "QMenu::indicator:exclusive:unchecked { image:none; }").arg(bullet).arg(kBulletOffset - 1 - kHoverInset);
     }
     return css;
 }
@@ -317,15 +352,16 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     applyStyle(menu);   // last: the submenus (Abrir com, Enviar para, Novo) exist now and get the same style
 }
 
-void styleClassicFolderMenu(Fm::FolderMenu* menu, QAction* terminal, bool terminalConfigured) {
+void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured) {
     if(!menu || menu->property("explorerClassicStyled").toBool()) return;
     menu->setProperty("explorerClassicStyled", true);
+    QAction* terminal = parts.terminal;
     const QSet<QAction*> named{menu->createAction(), menu->pasteAction(), menu->selectAllAction(), menu->sortAction(), menu->showHiddenAction(),
                                menu->propertiesAction(), terminal};
     QList<QAction*> extras;
     for(QAction* a : menu->actions())
         if(!a->isSeparator() && !named.contains(a)) extras << a;
-    relabel(menu->sortAction(), QObject::tr("Classificar &por"));
+    relabel(menu->sortAction(), QObject::tr("&Classificar por"));
     relabel(menu->showHiddenAction(), QObject::tr("Mostrar arquivos o&cultos"));
     relabel(menu->selectAllAction(), QObject::tr("Selecionar &tudo"));
     relabel(menu->pasteAction(), QObject::tr("Co&lar"));
@@ -334,10 +370,32 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, QAction* terminal, bool termin
     relabel(menu->createAction(), QObject::tr("N&ovo"));
     relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"));
     for(QAction* a : extras) a->setIcon(QIcon());
+
+    // Exibir ▸ (real Visualizar modes) and Atualizar: new entries bound to the existing window actions.
+    QAction* view = nullptr;
+    if(parts.fillViewMenu) {
+        auto* sub = new QMenu(menu);
+        sub->setObjectName(QStringLiteral("explorerViewMenu"));
+        parts.fillViewMenu(sub);
+        if(sub->isEmpty()) delete sub;
+        else {
+            view = new QAction(QObject::tr("E&xibir"), menu);
+            view->setObjectName(QStringLiteral("explorerClassicView"));
+            view->setMenu(sub);
+        }
+    }
+    QAction* refresh = nullptr;
+    if(parts.refresh) {
+        refresh = makeAction(menu, QObject::tr("&Atualizar"), menu, parts.refresh);
+        refresh->setObjectName(QStringLiteral("explorerClassicRefresh"));
+    }
+    // Reference order: Exibir, Classificar por, [Agrupar por*], Atualizar | [Personalizar*] | Colar, Abrir no Terminal | [Conceder acesso*] |
+    // Novo | Propriedades. (*) omitted: kWindowsOnlyOmitted. Selecionar tudo / Mostrar ocultos / libfm extras keep a group of their own
+    // where "Conceder acesso a" sits in the reference, so no real function is lost.
     arrange(menu, {
-        {menu->sortAction(), menu->showHiddenAction(), menu->selectAllAction()},
-        {menu->pasteAction()},
-        {terminal},
+        {view, menu->sortAction(), refresh},
+        {menu->pasteAction(), terminal},
+        {menu->selectAllAction(), menu->showHiddenAction()},
         extras,
         {menu->createAction()},
         {menu->propertiesAction()}});
