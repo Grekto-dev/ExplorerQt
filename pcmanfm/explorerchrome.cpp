@@ -21,6 +21,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QStyleOptionToolButton>
 #include <QIconEngine>
 #include <QWindow>
 #include <QComboBox>
@@ -69,14 +70,6 @@ public:
             p->drawArc(QRectF(5,5,14,14),40*16,300*16); line(19,4,19,9); line(19,9,14,9);
         } else if(name_ == QLatin1String("plus")) {
             line(12,5,12,19); line(5,12,19,12);
-        } else if(name_ == QLatin1String("minimize")) {
-            line(7,12,17,12);
-        } else if(name_ == QLatin1String("maximize")) {
-            p->drawRect(QRectF(7,7,10,10));
-        } else if(name_ == QLatin1String("restore")) {
-            p->drawRect(QRectF(6,9,9,9)); line(9,9,9,6); line(9,6,18,6); line(18,6,18,15); line(18,15,15,15);
-        } else if(name_ == QLatin1String("close")) {
-            line(7,7,17,17); line(17,7,7,17);
         } else if(name_ == QLatin1String("cut")) {
             p->drawEllipse(QRectF(4,14,5,5)); p->drawEllipse(QRectF(15,14,5,5)); line(8,15,17,4); line(16,15,7,4);
         } else if(name_ == QLatin1String("copy")) {
@@ -141,59 +134,132 @@ QIcon icon(const char* name) {
     return svg.isNull() ? QIcon(new LineIcon(id)) : svg;
 }
 
+// Measured at 96 dpi: 10x1/10x10 logical px of ink in the existing 46x30 button.
+// Paint only the vector here; QToolButton still handles its plate, focus and input.
+class CaptionButton : public QToolButton {
+public:
+    enum Glyph { Minimize, Maximize, Close };
+    CaptionButton(Glyph glyph, QWidget* parent) : QToolButton(parent), glyph_(glyph) {
+        setFocusPolicy(Qt::TabFocus);
+    }
+
+protected:
+    void paintEvent(QPaintEvent* event) override {
+        QToolButton::paintEvent(event);
+        QStyleOptionToolButton option;
+        initStyleOption(&option);
+        const bool dark = ExplorerAnimation::darkMode();
+        const auto& colors = ExplorerTokens::chrome(dark);
+        const bool onRed = glyph_ == Close && isEnabled()
+            && (option.state & (QStyle::State_MouseOver | QStyle::State_Sunken));
+        const QColor ink = onRed ? QColor(Qt::white)
+            : QColor(QLatin1String(isEnabled() ? (dark ? colors.text : "#000000") : colors.textDisabled));
+        QPainter p(this);
+        // QToolButton's complex-control paint does not draw the QSS focus outline here.
+        if(option.state.testFlag(QStyle::State_HasFocus)) {
+            p.setPen(QColor(QLatin1String(colors.accent)));
+            p.setBrush(Qt::NoBrush);
+            p.drawRect(QRect(2, 2, width() - 5, height() - 5));
+        }
+        const int x = (width() - 10) / 2;
+        const int y = (height() - 10) / 2 - 1;
+        if(glyph_ == Minimize) {
+            p.fillRect(QRect(x + 1, y + 5, 10, 1), ink);
+            return;
+        }
+
+        p.translate(x, y);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(QPen(ink, 1, Qt::SolidLine, Qt::FlatCap, Qt::RoundJoin));
+        if(glyph_ == Close) {
+            p.setClipRect(QRect(0, 0, 10, 10));
+            p.setPen(QPen(ink, 1.15, Qt::SolidLine, Qt::SquareCap));
+            p.drawLine(QPointF(0.5, 0.5), QPointF(9.5, 9.5));
+            p.drawLine(QPointF(9.5, 0.5), QPointF(0.5, 9.5));
+        } else if(window()->isMaximized()) {
+            // Draw just the visible portion of the back square; no strokes through the front.
+            QPainterPath back;
+            back.moveTo(2.5, 2.5);
+            back.lineTo(2.5, 0.5);
+            back.lineTo(9.5, 0.5);
+            back.lineTo(9.5, 7.5);
+            back.lineTo(7.5, 7.5);
+            p.drawPath(back);
+            p.drawRect(QRectF(0.5, 2.5, 7, 7));
+        } else {
+            p.drawRoundedRect(QRectF(0.5, 0.5, 9, 9), 0.6, 0.6);
+        }
+    }
+
+private:
+    const Glyph glyph_;
+};
+
 class TitleBar : public QWidget {
 public:
-    TitleBar(QWidget* parent, TabBar* tabs, QAction* newTab) : QWidget(parent) {
+    TitleBar(QWidget* parent, TabBar* tabs, QAction* newTab) : QWidget(parent), tabs_(tabs) {
         setObjectName(QStringLiteral("explorerTitleBar")); setFixedHeight(ExplorerTokens::kStripHeight + 1);   // 38 + 1px divider (painted below)
         setAttribute(Qt::WA_StyledBackground, false);
         auto* row = new QHBoxLayout(this); row->setContentsMargins(8,0,0,0); row->setSpacing(0);
-        tabs->setProperty("explorerTabs",true); tabs->setObjectName(QStringLiteral("explorerTabs"));
+        tabs->setObjectName(QStringLiteral("explorerTabs"));
         tabs->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Preferred);
-        tabs->setAutoHide(false); tabs->setTabsClosable(true); tabs->setIconSize(QSize(0,0));   // icon+title are painted by TabBar (paintEvent and the floating drag tab; left-aligned, A13)
+        tabs->setAutoHide(false); tabs->setIconSize(QSize(0,0));   // icon+title are painted by TabBar (paintEvent and the floating drag tab; left-aligned, A13)
         tabs->setExpanding(false); tabs->setDrawBase(false);
         row->addWidget(tabs,0,Qt::AlignBottom);
+        tabs->enableExplorerTabs();
+        tabs->installEventFilter(this);
+        connect(tabs, &TabBar::activeCardGeometryChanged, this, &TitleBar::updateJoin);
+        connect(tabs, &QTabBar::tabMoved, this, &TitleBar::updateJoin);
         auto* addHost = new QWidget(this); addHost->setFixedSize(40,ExplorerTokens::kStripHeight);   // "+" centred at y=20 like the reference
         auto* addRow = new QHBoxLayout(addHost); addRow->setContentsMargins(4,4,0,2); addRow->setSpacing(0);
         auto* add = new QToolButton(addHost); add->setObjectName(QStringLiteral("explorerNewTab"));
         newTab->setIcon(icon("plus")); add->setDefaultAction(newTab); ExplorerAnimation::styleButton(add); add->setAccessibleName(tr("Nova guia")); add->setFixedSize(36,32);
         addRow->addWidget(add);
         row->addWidget(addHost,0,Qt::AlignBottom); row->addStretch(1);
-        auto button = [this,row](const char* name,const char* glyph,const QString& label) {
-            auto* b = new QToolButton(this); b->setObjectName(QString::fromLatin1(name));
-            b->setIcon(icon(glyph)); b->setIconSize(QSize(20,20)); b->setToolTip(label); b->setAccessibleName(label); ExplorerAnimation::styleButton(b); b->setFixedSize(46,30);
-            b->installEventFilter(this); row->addWidget(b,0,Qt::AlignTop); return b;
+        auto button = [this,row](const char* name, CaptionButton::Glyph glyph, const QString& label) {
+            auto* b = new CaptionButton(glyph, this); b->setObjectName(QString::fromLatin1(name));
+            b->setToolTip(label); b->setAccessibleName(label); ExplorerAnimation::styleButton(b); b->setFixedSize(46,30);
+            row->addWidget(b,0,Qt::AlignTop); return b;
         };
-        auto* minimize = button("explorerMinimize","minimize",tr("Minimizar"));
+        auto* minimize = button("explorerMinimize", CaptionButton::Minimize, tr("Minimizar"));
         connect(minimize,&QToolButton::clicked,this,[this] { window()->showMinimized(); });
-        maximize_ = button("explorerMaximize","maximize",tr("Maximizar"));
+        maximize_ = button("explorerMaximize", CaptionButton::Maximize, tr("Maximizar"));
         connect(maximize_,&QToolButton::clicked,this,[this] { toggleMaximized(); });
-        auto* close = button("explorerClose","close",tr("Fechar"));
+        auto* close = button("explorerClose", CaptionButton::Close, tr("Fechar"));
         connect(close,&QToolButton::clicked,this,[this] { window()->close(); });
         window()->installEventFilter(this);
+        syncMaximizeButton();
     }
 protected:
     void paintEvent(QPaintEvent*) override {
-        // Strip colour plus the 1px divider (#c2d0df); the divider is interrupted under the active tab, which
-        // continues into the address row exactly as in the reference (A03 x=100: tab colour from y=9 to y=87).
         const auto& c = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
         QPainter p(this); p.fillRect(rect(),QColor(QLatin1String(c.stripBg)));
-        const int y = height()-1;
+        const int y = height() - 1;
         p.fillRect(QRect(0,y,width(),1),QColor(QLatin1String(c.stripDivider)));
+        if(tabs_->isHidden()) return;
+        const QRect card = tabs_->activeCardRect();
+        if(card.isEmpty()) return;
+
+        // Paint behind the real tab, where the feet can spread beyond the QTabBar's clip.
+        const int l = tabs_->x() + card.left(), r = l + card.width();
+        QPainterPath foot;
+        foot.moveTo(l, y - 4);
+        foot.lineTo(r, y - 4);
+        foot.cubicTo(r, y - 1, r + 1, y, r + joinFoot, y + 1);
+        foot.lineTo(l - joinFoot, y + 1);
+        foot.cubicTo(l - 1, y, l, y - 1, l, y - 4);
+        foot.closeSubpath();
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setClipRegion(QRegion(QRect(l - joinFoot, y - 4, card.width() + 2 * joinFoot, 5))
+                        - tabs_->scrollButtonRegion().translated(tabs_->pos()));
+        p.fillPath(foot, QColor(QLatin1String(c.tabActive)));
     }
     bool eventFilter(QObject* watched,QEvent* event) override {
-        // Close button: white glyph on the red hover/pressed fill (#c42b1c / #c43e30).
-        if(auto* b = qobject_cast<QToolButton*>(watched); b && b->objectName() == QLatin1String("explorerClose")) {
-            if(event->type() == QEvent::Enter || event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonRelease) {
-                QPixmap px = ExplorerIcons::icon(QStringLiteral("close")).pixmap(QSize(20,20)); QPainter q(&px);
-                q.setCompositionMode(QPainter::CompositionMode_SourceIn); q.fillRect(px.rect(),Qt::white); q.end();
-                b->setIcon(QIcon(px));
-            } else if(event->type() == QEvent::Leave) b->setIcon(icon("close"));
+        if(watched == tabs_) {
+            const auto type = event->type();
+            if(type == QEvent::Move || type == QEvent::Resize || type == QEvent::Show || type == QEvent::Hide) updateJoin();
         }
-        if(watched == window() && event->type() == QEvent::WindowStateChange) {
-            const bool maximized = window()->isMaximized();
-            maximize_->setIcon(icon(maximized ? "restore" : "maximize"));
-            maximize_->setToolTip(maximized ? tr("Restaurar") : tr("Maximizar")); maximize_->setAccessibleName(maximize_->toolTip());
-        }
+        if(watched == window() && event->type() == QEvent::WindowStateChange) syncMaximizeButton();
         return QWidget::eventFilter(watched,event);
     }
     void mousePressEvent(QMouseEvent* event) override {
@@ -205,7 +271,16 @@ protected:
         else QWidget::mouseDoubleClickEvent(event);
     }
 private:
+    static constexpr int joinFoot = 4;
+    void updateJoin() { update(0, height() - 5, width(), 5); }
+    void syncMaximizeButton() {
+        const auto label = window()->isMaximized() ? tr("Restaurar") : tr("Maximizar");
+        maximize_->setToolTip(label);
+        maximize_->setAccessibleName(label);
+        maximize_->update();
+    }
     void toggleMaximized() { if(window()->isMaximized()) window()->showNormal(); else window()->showMaximized(); }
+    TabBar* tabs_;
     QToolButton* maximize_;
 };
 
