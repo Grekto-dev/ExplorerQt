@@ -90,3 +90,12 @@ O primeiro ensaio com restrição ingênua `buttons()==LeftButton` falhou no DND
 Não há aprovação independente nesta entrega. Não foram exercitados autoscroll, Escape/cancelamento de seleção, acessibilidade, modos adicionais ou novos gestos Windows, nem medida paridade temporal/geométrica. A inspeção visual independente das novas capturas ainda cabe à integração; os resultados aqui são verificações programáticas e capturas produzidas, não aprovação visual.
 
 A baseline histórica principal de isolamento apresentou diferenças em applets, `mimeapps.list` e metadados de desktop Nemo na consulta após os ensaios. Não foi regravada nem "corrigida"; não houve snapshot anterior desta rodada que permita atribuir essas diferenças. Esta worktree não modifica esses arquivos/configurações. O pai deve reconciliar a baseline antes de declarar isolamento global aprovado. Nenhum input foi enviado ao host: Xephyr usa o display herdado apenas para hospedar sua janela, e todos os eventos injetados desta rodada usaram o servidor próprio `:18`.
+
+## Banda sobre linhas selecionadas na lista Detalhes (2026-11-21, `phase6/bandfix`)
+
+- Sintoma (print do usuário, X11 real, tema escuro): durante o arrasto o retângulo saía `#113355` (alfa 85 sobre `#191919`) também sobre as linhas selecionadas (`#505050`), que perdiam o preenchimento sob a banda. O esperado sobre `#505050` é ≈ `#355779`.
+- Causa: o *pill* da linha era pintado só pela célula da primeira coluna e `QTreeView::drawRow` pula as células fora do retângulo envolvente da região suja. A banda (libfm `FolderViewTreeView::paintEvent`, depois de `QTreeView::paintEvent`) só atualiza a própria região; com o ponteiro andando alguns pixels por evento a seleção não muda, a região suja não alcança a coluna Nome, o preenchimento da linha não é repintado e o fundo aparece sob a banda. Registro de `QPaintEvent` durante o arrasto: `rect (291,184 431x221)`, com a coluna Nome em x<258.
+- Correção local (`paintRowPill`): toda célula pinta a sua fatia do pill (clip no retângulo da célula); sem alterar o patch do libfm.
+- Teste: `ContentTest::rubberBandOverSelectedRowsKeepsTheirFill` (claro/escuro; lê o backing store real via `QScreen::grabWindow`, pois `QWidget::grab()` repinta tudo e esconde o defeito).
+- Tratamento da seleção escura: preenchimento `#505050` medido em `vm-dark-selected.png`; a borda azul `#4cc2ff` das linhas selecionadas não correntes é suposição documentada no código (a VM mostra só a linha corrente, borda clara) — não alterada.
+

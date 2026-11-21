@@ -60,6 +60,20 @@ int pixelsOfColor(const QImage& img, const QRect& r, const QColor& c) {
     return n;
 }
 
+
+// SourceOver of the rubber-band colour (0,102,204,85) over an opaque destination, per channel, rounded
+QColor overBand(const QColor& dst) {
+    const double a = 85.0 / 255.0;
+    const double src[3] = {0, 102, 204};
+    const double d[3] = {double(dst.red()), double(dst.green()), double(dst.blue())};
+    int o[3];
+    for(int i = 0; i < 3; ++i) o[i] = int(src[i] * a + d[i] * (1.0 - a) + 0.5);
+    return QColor(o[0], o[1], o[2]);
+}
+bool closeTo(const QColor& a, const QColor& b, int tol = 2) {
+    return qAbs(a.red() - b.red()) <= tol && qAbs(a.green() - b.green()) <= tol && qAbs(a.blue() - b.blue()) <= tol;
+}
+
 bool writeFile(const QString& path, qint64 bytes) {
     QFile f(path);
     if(!f.open(QIODevice::WriteOnly)) return false;
@@ -313,7 +327,7 @@ private Q_SLOTS:
             QImage canvas(vp->size(), QImage::Format_ARGB32);
             canvas.fill(Qt::white);
             QPainter p(&canvas);
-            w.tree->style()->drawControl(QStyle::CE_ItemViewItem, &opt, &p, w.tree);
+            paintRowCells(w.tree, w.view->model(), 1, opt, &p);
             p.end();
             QCOMPARE(hex(canvas.pixelColor(xDate, y)), QStringLiteral("#d9d9d9"));
         }
@@ -334,6 +348,18 @@ private Q_SLOTS:
     // Draws one CE_ItemViewItem of row 1 through the view's real style with the given state flags and returns
     // the canvas plus the pill geometry (x0 = left edge of the pill, top = first pill row).
 private:
+    // QTreeView paints one CE_ItemViewItem per visible cell and each cell draws its own slice of the row pill:
+    // reproduce that (the cells in visual order, with the state/option of the first one) onto `p`.
+    static void paintRowCells(QTreeView* tree, QAbstractItemModel* model, int row, QStyleOptionViewItem opt, QPainter* p) {
+        auto* h = tree->header();
+        for(int v = 0; v < h->count(); ++v) {
+            const int logical = h->logicalIndex(v);
+            if(h->isSectionHidden(logical)) continue;
+            opt.index = model->index(row, logical);
+            opt.rect = tree->visualRect(opt.index);
+            tree->style()->drawControl(QStyle::CE_ItemViewItem, &opt, p, tree);
+        }
+    }
     struct Pill { QImage img; int x0 = 0; int top = 0; int w = 0; };
     Pill drawPill(Win& w, QStyle::State state, int row = 1) {
         Pill r;
@@ -356,7 +382,7 @@ private:
         r.img = QImage(w.tree->viewport()->size(), QImage::Format_ARGB32);
         r.img.fill(Qt::white);
         QPainter p(&r.img);
-        w.tree->style()->drawControl(QStyle::CE_ItemViewItem, &opt, &p, w.tree);
+        paintRowCells(w.tree, w.view->model(), row, opt, &p);
         p.end();
         r.x0 = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName);
         r.top = opt.rect.top() + 2;
@@ -427,6 +453,155 @@ private Q_SLOTS:
         QCOMPARE(hex(img2.pixelColor(x, t3)), QStringLiteral("#ffffff"));
         QCOMPARE(hex(img2.pixelColor(x, t3 + 12)), QStringLiteral("#ffffff"));
     }
+
+private:
+    // ---- rubber band (selection rectangle) over selected rows ---------------------------------------------------
+    // The band is drawn by libfm's FolderViewTreeView::paintEvent AFTER QTreeView::paintEvent, only inside the dirty
+    // region. The row pill is painted by the cell of the FIRST column alone, and QTreeView skips cells that do not
+    // intersect the dirty region: a band that stays right of the name column therefore never repainted the pill, the
+    // background was cleared and the band came out opaque over the selected rows (user report 2026-11-21).
+    // QWidget::grab() always repaints the WHOLE widget, which hides the bug: the window's real backing store is
+    // read through QScreen::grabWindow instead, so the incremental repaints of a drag are what is measured.
+    QImage backingStoreOf(QWidget* viewport) {
+        QCoreApplication::processEvents();
+        QTest::qWait(60);
+        QCoreApplication::processEvents();
+        QWidget* top = viewport->window();
+        const QImage full = top->screen()->grabWindow(top->winId()).toImage();
+        const qreal dpr = full.devicePixelRatio() > 0 ? full.devicePixelRatio() : 1.0;
+        const QPoint origin = viewport->mapTo(top, QPoint(0, 0));
+        return full.copy(QRect(origin * dpr, viewport->size() * dpr));
+    }
+    // checks every sampled pixel of the visible rows against the expected composition. `bandVp` is the band in viewport
+    // coordinates (null when no band). Returns a failure text, empty when everything matches; counts what it checked.
+    struct BandCounts { int selectedInBand = 0, gapInBand = 0, selectedOutside = 0, background = 0; };
+    QString checkBandPixels(QTreeView* tree, const QRect& bandVp, const QSet<int>& selectedRows, bool dark, BandCounts& n) {
+        const ExplorerContentTokens t = explorerContentTokens(dark);
+        const QImage img = backingStoreOf(tree->viewport());
+        const int pillRight = tree->header()->length() - 6;
+        const QRect inner = bandVp.isValid() ? bandVp.adjusted(3, 3, -3, -3) : QRect();
+        const QRect outer = bandVp.isValid() ? bandVp.adjusted(-3, -3, 3, 3) : QRect();
+        auto* m = tree->model();
+        for(int row = 0; row < 24; ++row) {
+            const int top = tree->visualRect(m->index(row, 0)).top();
+            if(top < 0 || top + 28 > img.height()) continue;
+            const bool selected = selectedRows.contains(row);
+            for(int x = 60; x < pillRight && x < img.width(); x += 5) {
+                if(x < 100) continue;   // icon column of the name cell
+                for(const int dy : {0, 4}) {   // 0: the 2 px gap above the pill (always background), 4: pill fill below the border
+                    const int y = top + dy;
+                    const QPoint pt(x, y);
+                    if(outer.isValid() && outer.contains(pt) && !inner.contains(pt)) continue;   // band outline / AA edge
+                    const bool inBand = inner.isValid() && inner.contains(pt);
+                    const QColor base = (dy == 4 && selected) ? t.selectedActive : t.background;
+                    const QColor want = inBand ? overBand(base) : base;
+                    const QColor got = img.pixelColor(pt);
+                    if(!closeTo(got, want))
+                        return QStringLiteral("row %1 x=%2 y=%3 (%4): got %5 want %6 (selected=%7 inBand=%8)").arg(row).arg(x).arg(y)
+                            .arg(dy == 4 ? QStringLiteral("pill") : QStringLiteral("gap"), hex(got), hex(want)).arg(selected).arg(inBand);
+                    if(dy == 4 && selected && inBand) ++n.selectedInBand;
+                    else if(dy == 0 && inBand) ++n.gapInBand;
+                    else if(dy == 4 && selected) ++n.selectedOutside;
+                    else ++n.background;
+                }
+            }
+        }
+        return QString();
+    }
+    QSet<int> selectedRowsOf(QTreeView* tree) {
+        QSet<int> rows;
+        for(const auto& idx : tree->selectionModel()->selectedRows()) rows.insert(idx.row());
+        return rows;
+    }
+    // press, then drag in small (4 px) event-loop-processed steps, WITHOUT releasing. A real pointer reports every few
+    // pixels: most moves change the band but NOT the selection, so the only dirty region is the band's own.
+    void dragTo(QTreeView* tree, const QPoint& from, const QPoint& to) {
+        auto* vp = tree->viewport();
+        const int steps = qMax(1, qMax(qAbs(to.x() - from.x()), qAbs(to.y() - from.y())) / 4);
+        for(int i = 1; i <= steps; ++i) {
+            const QPoint p = from + (to - from) * i / steps;
+            QTest::mouseEvent(QTest::MouseMove, vp, Qt::LeftButton, Qt::NoModifier, p);
+            QCoreApplication::processEvents();
+            QTest::qWait(3);
+        }
+    }
+
+private Q_SLOTS:
+    void rubberBandOverSelectedRowsKeepsTheirFill_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("dark") << true;
+        QTest::newRow("light") << false;
+    }
+    void rubberBandOverSelectedRowsKeepsTheirFill() {
+        QFETCH(bool, dark);
+        auto w = open(many_.path(), dark);
+        QTRY_COMPARE(w.view->model()->rowCount(), 60);
+        w.window->resize(1104, 960);   // room for >= 20 rows of 28 px
+        QTRY_VERIFY(w.tree->viewport()->height() >= 640);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        w.tree->setFocus();
+        QTest::qWait(250);
+        auto* tree = w.tree;
+        auto* vp = tree->viewport();
+        auto* h = tree->header();
+        auto* m = w.view->model();
+        // columns: Name | Date modified | Type | Size, then blank viewport; typeX = left edge of the first column AFTER the name
+        const int typeX = h->sectionViewportPosition(Fm::FolderModel::ColumnFileMTime);
+        const int dateRight = h->length() + 120;   // blank area right of the columns
+        QVERIFY(typeX > 150 && dateRight < vp->width() - 20);
+        const auto rowMid = [&](int r) { return tree->visualRect(m->index(r, 0)).center().y(); };
+        QVERIFY(rowMid(20) + 14 < vp->height());
+        // the pointer must sit in the viewport: move it away from any row first (no hover fill)
+        BandCounts n;
+        const auto bandOf = [&](QPoint a, QPoint b) { return QRect(a, b).normalized(); };
+
+        // cycle 1 ------------------------------------------------------------------------------------------------
+        const QPoint press1(dateRight, rowMid(14));
+        QTest::mouseMove(vp, press1);
+        QTest::mousePress(vp, Qt::LeftButton, Qt::NoModifier, press1);
+        // (a) up and left over rows 6..14, band stays right of the name column
+        QPoint cur(typeX + 12, rowMid(6) - 8);
+        dragTo(tree, press1, cur);
+        QSet<int> sel = selectedRowsOf(tree);
+        QVERIFY2(sel.size() >= 8, qPrintable(QStringLiteral("selected rows: %1").arg(sel.size())));
+        QCOMPARE(QString(checkBandPixels(tree, bandOf(press1, cur), sel, dark, n)), QString());
+        // (b) shrink the band back towards the press point (rows 10..14), the old area must repaint clean
+        QPoint shrink(typeX + 90, rowMid(10) - 8);
+        dragTo(tree, cur, shrink);
+        sel = selectedRowsOf(tree);
+        QVERIFY2(sel.size() >= 4 && sel.size() < 8, qPrintable(QStringLiteral("selected rows after shrinking: %1").arg(sel.size())));
+        QCOMPARE(QString(checkBandPixels(tree, bandOf(press1, shrink), sel, dark, n)), QString());
+        // (c) up and left past the press point, into the name column (rows 2..14, band covers the first column too)
+        cur = QPoint(typeX - 140, rowMid(2) - 8);
+        dragTo(tree, shrink, cur);
+        sel = selectedRowsOf(tree);
+        QVERIFY2(sel.size() >= 12, qPrintable(QStringLiteral("selected rows: %1").arg(sel.size())));
+        QCOMPARE(QString(checkBandPixels(tree, bandOf(press1, cur), sel, dark, n)), QString());
+        QTest::mouseRelease(vp, Qt::LeftButton, Qt::NoModifier, cur);
+        QCOMPARE(QString(checkBandPixels(tree, QRect(), selectedRowsOf(tree), dark, n)), QString());
+
+        // cycle 2: a fresh press elsewhere, down and right, band right of the name column again -----------------------
+        const QPoint press2(typeX + 20, rowMid(5));
+        QTest::mouseMove(vp, press2);
+        QTest::mousePress(vp, Qt::LeftButton, Qt::NoModifier, press2);
+        QPoint cur2(dateRight, rowMid(13) + 8);
+        dragTo(tree, press2, cur2);
+        sel = selectedRowsOf(tree);
+        QVERIFY2(sel.size() >= 8, qPrintable(QStringLiteral("selected rows: %1").arg(sel.size())));
+        QCOMPARE(QString(checkBandPixels(tree, bandOf(press2, cur2), sel, dark, n)), QString());
+        QPoint shrink2(typeX + 120, rowMid(9) + 8);
+        dragTo(tree, cur2, shrink2);
+        sel = selectedRowsOf(tree);
+        QCOMPARE(QString(checkBandPixels(tree, bandOf(press2, shrink2), sel, dark, n)), QString());
+        QTest::mouseRelease(vp, Qt::LeftButton, Qt::NoModifier, shrink2);
+        QCOMPARE(QString(checkBandPixels(tree, QRect(), selectedRowsOf(tree), dark, n)), QString());
+        // positive controls: the loop really compared selected rows under the band, band-only gaps and untouched rows
+        QVERIFY2(n.selectedInBand > 150 && n.gapInBand > 150 && n.selectedOutside > 50 && n.background > 150,
+                 qPrintable(QStringLiteral("sampled in band/selected %1, in band/gap %2, selected outside %3, background %4")
+                                .arg(n.selectedInBand).arg(n.gapInBand).arg(n.selectedOutside).arg(n.background)));
+    }
+
     void hoverNeedsThePointerInsideTheViewport() {
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);

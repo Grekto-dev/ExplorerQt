@@ -197,14 +197,19 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
         const bool dark = ExplorerAnimation::darkMode();
     const ExplorerContentTokens t = explorerContentTokens(dark);
     QRect rect = vo->rect;
+    bool sliceToCell = false;
     const auto* tree = qobject_cast<const QTreeView*>(view);
     if(tree) {
-        // The first visible column paints one pill across the whole row; the others paint nothing.
-        // PE_PanelItemViewRow arrives per cell; identify the first one by its rect (the index may be invalid).
+        // One pill spans the whole row, but EVERY cell paints its own slice of it (clipped to the cell rectangle).
+        // QTreeView::drawRow skips the cells that lie outside the bounding rectangle of the dirty region, so a pill
+        // painted by the first column alone vanished whenever only the columns to its right were repainted -- e.g.
+        // by the rubber band moving over them (libfm draws the band after QTreeView::paintEvent, inside the dirty
+        // region only): the row fill was cleared to the background and the band came out opaque over selected rows.
+        // The slices do not overlap, so translucent fills are blended exactly once per pixel.
         const int first = firstVisibleLogical(tree->header());
-        if(vo->index.column() != first) return;
         const int left = tree->header()->sectionViewportPosition(first);
         rect = QRect(left, vo->rect.top(), qMax(0, tree->header()->length() - kPillShortRight), vo->rect.height());
+        sliceToCell = true;
     }
     else {
         rect = vo->rect;
@@ -226,6 +231,7 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
     }
     else if(hover) fill = t.hover;
     painter->save();
+    if(sliceToCell) painter->setClipRect(vo->rect, Qt::IntersectClip);
     painter->setRenderHint(QPainter::Antialiasing, true);
     if(fill.isValid()) {
         painter->setPen(Qt::NoPen);
