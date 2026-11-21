@@ -75,8 +75,6 @@ size_kb="$(du -sk "$stage/opt" | cut -f1)"
 # tests/test_user_packaging.py (test_depends_cover_every_system_library...) derives the required set from the
 # shipped ELFs (NEEDED -> ldconfig -> dpkg -S -> apt-cache depends --recurse); libOpenGL.so.0 (libfm-qt6) and
 # libgssapi_krb5.so.2 (Qt6Network) are NOT pulled in by libgl1/libegl1 etc., hence libopengl0 and libgssapi-krb5-2.
-# libssl3t64 is dlopen()ed by Qt's bundled TLS plugin (plugins/tls/libqopensslbackend.so) for the optional Folder11
-# download in Folder Options; it is not an ELF NEEDED entry, so no derived check sees it and it is listed by hand.
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: win11-explorer-qt
 Version: $version
@@ -85,7 +83,7 @@ Maintainer: Grekto-dev <noreply@invalid>
 Section: utils
 Priority: optional
 Installed-Size: $size_kb
-Depends: $libc_dep, $cxx_dep, libglib2.0-0t64 (>= 2.80), libmenu-cache3, libxcb-cursor0, libxkbcommon-x11-0, libxkbcommon0, libx11-xcb1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-shape0, libxcb-sync1, libxcb-xfixes0, libxcb-xinerama0, libxcb-randr0, libxcb-xkb1, libgl1, libegl1, libopengl0, libgssapi-krb5-2, libfontconfig1, libfreetype6, libharfbuzz0b, libpng16-16t64, zlib1g, libdbus-1-3, libssl3t64
+Depends: $libc_dep, $cxx_dep, libglib2.0-0t64 (>= 2.80), libmenu-cache3, libxcb-cursor0, libxkbcommon-x11-0, libxkbcommon0, libx11-xcb1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-shape0, libxcb-sync1, libxcb-xfixes0, libxcb-xinerama0, libxcb-randr0, libxcb-xkb1, libgl1, libegl1, libopengl0, libgssapi-krb5-2, libfontconfig1, libfreetype6, libharfbuzz0b, libpng16-16t64, zlib1g, libdbus-1-3
 Recommends: libgtk-3-0t64, libjpeg-turbo8, gvfs
 Description: Windows 11-inspired file manager (fork of PCManFM-Qt)
  Bundles Qt 6.8 and a patched libfm-qt under /opt/win11-explorer-qt.

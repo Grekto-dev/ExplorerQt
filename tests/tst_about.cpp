@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "application.h"
-#include "explorericons.h"
 #include "mainwindow.h"
-#include "folder11_fixture.h"
 
 #include <QAction>
 #include <QDBusConnection>
@@ -43,7 +41,7 @@ namespace {
         QVERIFY(inspected);
     }
 
-    void checkFolder11(QDialog* dialog, bool loaded) {
+    void checkThirdPartyCredits(QDialog* dialog) {
         auto* tabs = dialog->findChild<QTabWidget*>();
         auto* notices = dialog->findChild<QWidget*>(QStringLiteral("thirdPartyTab"));
         QVERIFY(tabs);
@@ -55,21 +53,9 @@ namespace {
         QVERIFY(thirdParty.contains(QStringLiteral("libfm-qt (LXQt) — LGPL-2.1-or-later")));
         QVERIFY(thirdParty.contains(QStringLiteral("Fluent UI System Icons — MIT")));
         QVERIFY(thirdParty.contains(QStringLiteral("Selawik — SIL OFL 1.1")));
-        auto* credit = dialog->findChild<QLabel*>(QStringLiteral("folder11Credit"));
-        QVERIFY(credit);
-        auto* status = dialog->findChild<QLabel*>(QStringLiteral("folder11Status"));
-        QVERIFY(status && status->isVisible());
-        // Nothing of Folder11 may be shown or claimed unless the provider really loaded it.
-        QCOMPARE(credit->isVisible(), loaded);
-        if(loaded) {
-            QCOMPARE(renderedText(*credit), QStringLiteral("Folder11 — Icon11 Community (local theme, personal use only)"));
-            QVERIFY(credit->openExternalLinks());
-            QVERIFY(credit->text().contains(QStringLiteral("href=\"https://github.com/icon11-community/Folder11\"")));
-            QCOMPARE(status->text(), QStringLiteral("Folder11 personal theme loaded."));
-        } else {
-            QCOMPARE(status->text(), QStringLiteral("Optional local theme, not included in the application."));
-            QVERIFY(!thirdParty.contains(QStringLiteral("Folder11")));
-        }
+        // Exactly the three shipped third-party components: no other credit line, no per-run status label.
+        QCOMPARE(thirdParty.split(QLatin1Char('\n'), Qt::SkipEmptyParts).size(), 3);
+        QCOMPARE(notices->findChildren<QLabel*>().size(), 1);
     }
 
     QString renderedText(const QLabel& label) {
@@ -112,52 +98,15 @@ private Q_SLOTS:
         });
     }
 
-    void folder11CreditReflectsOnlyTheProviderBoolean_data() {
-        QTest::addColumn<QVariant>("token");
-        QTest::addColumn<bool>("loaded");
-        QTest::newRow("ausente") << QVariant() << false;
-        QTest::newRow("inativo") << QVariant(false) << false;
-        QTest::newRow("string-nao-e-token") << QVariant(QStringLiteral("true")) << false;
-        QTest::newRow("inteiro-nao-e-token") << QVariant(1) << false;
-        QTest::newRow("carregado") << QVariant(true) << true;
-    }
-
-    void folder11CreditReflectsOnlyTheProviderBoolean() {
-        QFETCH(QVariant, token);
-        QFETCH(bool, loaded);
-        constexpr auto name = "grektoFolder11PersonalActive";
-        const auto old = qApp->property(name);
-        const auto restore = qScopeGuard([&] { qApp->setProperty(name, old); });
-        qApp->setProperty(name, token);
+    void thirdPartyTabListsOnlyTheShippedComponents() {
+        const QString artifacts = qEnvironmentVariable("EXPLORER_ABOUT_ARTIFACTS");   // optional screenshots of both tabs
         inspectAbout([&](QDialog* dialog) {
             auto* tabs = dialog->findChild<QTabWidget*>();
-            auto* notices = dialog->findChild<QWidget*>(QStringLiteral("thirdPartyTab"));
             QVERIFY(tabs);
-            QVERIFY(notices);
-            tabs->setCurrentWidget(notices);
-            auto* credits = notices->findChild<QLabel*>(QStringLiteral("thirdPartyCredits"));
-            QVERIFY(credits && credits->isVisible());
-            const QString thirdParty = renderedText(*credits);
-            QVERIFY(thirdParty.contains(QStringLiteral("libfm-qt (LXQt) — LGPL-2.1-or-later")));
-            QVERIFY(thirdParty.contains(QStringLiteral("Fluent UI System Icons — MIT")));
-            QVERIFY(thirdParty.contains(QStringLiteral("Selawik — SIL OFL 1.1")));
-            checkFolder11(dialog, loaded);
+            if(!artifacts.isEmpty()) QVERIFY(dialog->grab().save(QDir(artifacts).filePath(QStringLiteral("about-%1.png").arg(tabs->currentIndex()))));
+            checkThirdPartyCredits(dialog);
+            if(!artifacts.isEmpty()) QVERIFY(dialog->grab().save(QDir(artifacts).filePath(QStringLiteral("about-%1.png").arg(tabs->currentIndex()))));
         });
-    }
-
-    // Real provider (ExplorerIcons::installTheme + Folder11Personal) on a synthetic pack; the CTest entry
-    // explorer-about-folder11 runs it with EXPLORER_TEST_FOLDER11=1, explorer-about with 0 (no pack).
-    void realProviderDrivesTheCredit() {
-        const bool packPresent = qEnvironmentVariableIntValue("EXPLORER_TEST_FOLDER11") == 1;
-        constexpr auto name = "grektoFolder11PersonalActive";
-        const auto old = qApp->property(name);
-        const auto restore = qScopeGuard([&] { qApp->setProperty(name, old); });
-        qApp->setProperty(name, QVariant());
-        PCManFM::ExplorerIcons::installTheme();
-        const QVariant token = qApp->property(name);
-        QVERIFY(token.metaType() == QMetaType::fromType<bool>());
-        QCOMPARE(token.toBool(), packPresent);
-        inspectAbout([&](QDialog* dialog) { checkFolder11(dialog, packPresent); });
     }
 
     void portugueseComesFromTheTranslationFile() {
@@ -166,23 +115,10 @@ private Q_SLOTS:
                  "pcmanfm-qt_pt_BR.qm is missing from the build tree");
         QVERIFY(QCoreApplication::installTranslator(&translator));
         const auto remove = qScopeGuard([&] { QCoreApplication::removeTranslator(&translator); });
-        constexpr auto name = "grektoFolder11PersonalActive";
-        const auto old = qApp->property(name);
-        const auto restore = qScopeGuard([&] { qApp->setProperty(name, old); });
-        for(const bool loaded : {false, true}) {
-            qApp->setProperty(name, loaded);
-            inspectAbout([&](QDialog* dialog) {
-                auto* tabs = dialog->findChild<QTabWidget*>();
-                tabs->setCurrentWidget(dialog->findChild<QWidget*>(QStringLiteral("thirdPartyTab")));
-                const auto status = dialog->findChild<QLabel*>(QStringLiteral("folder11Status"))->text();
-                QCOMPARE(status, loaded ? QStringLiteral("Tema pessoal Folder11 carregado.")
-                                        : QStringLiteral("Tema local opcional, não incluído no aplicativo."));
-                auto* credit = dialog->findChild<QLabel*>(QStringLiteral("folder11Credit"));
-                QCOMPARE(credit->isVisible(), loaded);
-                QVERIFY(renderedText(*credit).contains(QStringLiteral("tema local, somente uso pessoal")));
-                QCOMPARE(dialog->findChild<QLabel*>(QStringLiteral("forkAuthors"))->text(), QStringLiteral("Grekto e contribuidores"));
-            });
-        }
+        inspectAbout([&](QDialog* dialog) {
+            checkThirdPartyCredits(dialog);
+            QCOMPARE(dialog->findChild<QLabel*>(QStringLiteral("forkAuthors"))->text(), QStringLiteral("Grekto e contribuidores"));
+        });
     }
 
     void runtimeIdentitiesDoNotFollowTheAboutBrand() {
@@ -208,12 +144,6 @@ int main(int argc, char** argv) {
     }
     const QString runtime = home.filePath(QStringLiteral("runtime"));
     if(!QFile::setPermissions(runtime, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner)) return 2;
-    if(qEnvironmentVariableIntValue("EXPLORER_TEST_FOLDER11") == 1) {
-        const QString pack = home.filePath(QStringLiteral("cfg/win11-explorer-qt/folder11-personal"));
-        QFile svg(pack + QStringLiteral("/folder.svg"));
-        const QByteArray bytes(kSyntheticFolder);
-        if(!QDir().mkpath(pack) || !svg.open(QIODevice::WriteOnly) || svg.write(bytes) != bytes.size() || !svg.flush()) return 2;
-    }
     qputenv("HOME", home.path().toUtf8());
     qputenv("XDG_CONFIG_HOME", home.filePath(QStringLiteral("cfg")).toUtf8());
     qputenv("XDG_CACHE_HOME", home.filePath(QStringLiteral("cache")).toUtf8());

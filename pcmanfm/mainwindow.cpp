@@ -1335,15 +1335,6 @@ void MainWindow::on_actionAbout_triggered() {
     ui.version->setText(tr("Version: %1").arg(QCoreApplication::applicationVersion()));
     ui.upstreamVersion->setText(tr("Based on PCManFM-Qt %1").arg(QStringLiteral(PCMANFM_QT_VERSION)));
 
-    // Provider contract: set this boolean only after validating and loading
-    // the local personal-use assets; clear it on fallback. A theme name is not proof.
-    const QVariant folder11 = qApp->property("grektoFolder11PersonalActive");
-    const bool folder11Loaded = folder11.metaType() == QMetaType::fromType<bool>() && folder11.toBool();
-    // The credit is shown only while the personal theme is really in use; otherwise only the discreet
-    // optional-theme note remains and it does not claim usage.
-    ui.folder11Credit->setVisible(folder11Loaded);
-    ui.folder11Status->setText(folder11Loaded ? tr("Folder11 personal theme loaded.")
-                                              : tr("Optional local theme, not included in the application."));
     dialog.exec();
 }
 

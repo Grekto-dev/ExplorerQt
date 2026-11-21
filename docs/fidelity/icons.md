@@ -1,4 +1,4 @@
-# Ícones — Fluent UI System Icons e Folder11 pessoal opcional
+# Ícones — Fluent UI System Icons (fase 5) e histórico da reconstrução estática
 
 ## Estado atual (fase 5): ícones Fluent MIT de terceiros + cores nossas inspiradas nos tokens Fluent
 
@@ -67,113 +67,6 @@ legível também no tema claro; o piso fixo 40 foi removido.
 Tema de ícones no app: `Application::init()` instala `win11-fluent*` e `parseCommandLineArgs()` **não** o substitui
 mais pelo `FallbackIconThemeName` (default legado `win11-explorer-qt`); o combo de ícones das Preferências lista só o
 tema embutido e fica desabilitado, e o OK não grava tema algum. Testado pelo caminho real em `tst_fluentapp`.
-
-## Folder11: arte local de uso pessoal (opcional)
-
-O app continua usando **Fluent** por padrão. O README de `icon11-community/Folder11`
-restringe o uso a fins pessoais e alerta para possíveis marcas; a revisão auditada
-não contém `LICENSE` que autorize a redistribuição. Não incluímos seus SVGs no
-repositório, qrc, instalador ou pacote. Nada de Folder11 vem junto com o app.
-
-Para optar pelo uso pessoal há dois caminhos equivalentes (mesmo commit, mesmos 4 SHA-256 — um teste
-`folder11-pins-match-script` compara os dois — e a mesma pasta de destino).
-
-**Pela interface:** *Opções de Pasta* (menu …) → aba *Geral* → «Ícones de pasta Folder11 (uso pessoal)». *Instalar e
-aplicar* mostra primeiro o aviso do README (uso pessoal, sem redistribuição, possíveis marcas, download direto do
-GitHub da Icon11 Community para a sua pasta de configuração) e só baixa se você aceitar; *Cancelar* interrompe o
-download; *Remover* apaga só os 4 arquivos; a linha de estado informa instalado/hashes/ativo. O download usa
-`QNetworkAccessManager` (assíncrono), somente `https://raw.githubusercontent.com/icon11-community/Folder11/<commit>/svg/…`,
-sem seguir redirecionamentos, no máximo 128 KiB por arquivo, e confere o SHA-256 de todos os arquivos **antes** de
-gravar (escrita atômica, `openat`/`O_NOFOLLOW`, 0600/0700, recusa links simbólicos). Depois de gravar, o app recarrega
-o pacote e reaplica os ícones nesta sessão (tema, cache do libfm-qt e janelas abertas); se alguma janela não mudar,
-reabra-a ou reinicie (o app não tem reinício automático). Requer o plugin TLS do Qt (OpenSSL do sistema,
-`libssl3t64`).
-
-**Pela linha de comando**, o instalador (só baixa do commit pinado, confere o SHA-256 de cada arquivo e
-recusa links simbólicos):
-
-```
-python3 scripts/folder11-install-personal.py --dry-run   # só mostra o plano (sem rede, sem escrita)
-python3 scripts/folder11-install-personal.py             # instala em ${XDG_CONFIG_HOME:-$HOME/.config}/win11-explorer-qt/folder11-personal/ (0600)
-python3 scripts/folder11-install-personal.py --remove    # remove somente os 4 arquivos que ele instalou
-```
-
-Ou, manualmente com o app fechado, coloque **cópias regulares**, não links simbólicos, diretamente nessa pasta e
-abra o app novamente. Não coloque o repositório inteiro ali, não inclua `index.theme` e não use arquivos com
-logotipos. O app lê somente estes nomes:
-
-| Nome local (obrigatório para o papel) | Variantes locais opcionais | Nomes no tema Qt |
-|---|---|---|
-| `folder.svg` | `folder-16.svg`, `folder-24.svg`, `folder-32.svg` | `folder`, `inode-directory` |
-| `downloads.svg` | `downloads-16.svg`, `downloads-24.svg`, `downloads-32.svg` | `downloads`, `folder-download`, `folder-downloads` |
-| `music.svg` | `music-16.svg`, `music-24.svg`, `music-32.svg` | `music`, `folder-music` |
-| `pictures.svg` | `pictures-16.svg`, `pictures-24.svg`, `pictures-32.svg` | `pictures`, `folder-pictures` |
-| `videos.svg` | `videos-16.svg`, `videos-24.svg`, `videos-32.svg` | `videos`, `folder-videos` |
-
-Uma variante ausente ou inválida usa o SVG base; cada papel sem base válida, e todo nome fora da tabela, mantém o
-Fluent. Não se classificam pastas pelo texto do nome. Para desativar: `--remove` (ou mova/remova a pasta) e
-reinicie. A troca claro/escuro troca o fallback Fluent sem reler os SVGs.
-
-### Análise do Folder11 `0eda4269bea53c3a4f16f47827146a254cf2c967` (feita em diretório de scratch fora do Git)
-
-Download por URL raw no commit fixo; o SHA-1 de blob Git de cada arquivo foi conferido contra a árvore da API.
-Nenhum SVG do Folder11 está neste repositório; as colunas abaixo são só registro.
-
-| Arquivo upstream | Papel | sha256 | Validador | Fidelidade Qt vs rsvg (128 px: MAE / %px>32; 32 px) | Decisão |
-|---|---|---|---|---|---|
-| `svg/downloads.svg` | downloads | `b8ef83f934e856d3cc6be92713f4e2c793a393c218e1f491df4f54add388a80d` | aceito (filter+mask+clipPath redundante) | 2,12 / 1,92 %; 4,08 / 4,49 % | **instalado** |
-| `svg/music.svg` | music | `90a27137a1f682f6f9eae572323be1abd4a9d734866fbf241eea98fa351d622b` | aceito (filter+mask) | 3,12 / 5,01 %; 9,08 / 6,15 % | **instalado** |
-| `svg/pictures.svg` | pictures | `6cad43e7b7ad8d0c712e8be4f14cecc5e3fb1351675d78df506b7a1a43d787c8` | aceito | 2,92 / 5,16 %; 8,66 / 6,15 % | **instalado** |
-| `svg/movie-1.svg` | videos (pasta com ▶) | `353002a43776b4f7eda1745b02e6aa3c47df4cad7e7b6c8e53a148f4e5f20a4a` | aceito | 2,95 / 4,49 %; 8,82 / 5,76 % | **instalado** |
-| `svg/folder11.svg` | — (não é pasta genérica) | `d2d6959d078d4ac45ac136c21c7fef68dfd445cfd1175e9919c226993ea71b43` | aceito | 1,67 / 3,37 % | **não mapeado**: pasta azul com “tinta amarela” escorrendo, identidade visual do projeto, não a pasta amarela genérica do Windows 11 |
-| `svg/music-1.svg`, `svg/pictures-1.svg`, `svg/pictures-2.svg`, `svg/pictures_folder-3.svg`, `svg/Movie-2.svg` | variantes alternativas | ver `scratch` | aceitos | 2,7–3,9 / 4,1–6,4 % | não instalados (alternativas de cor; um arquivo por papel) |
-| `svg/movie.svg` | — | `d86530cc…` | aceito | — | claquete, não é pasta |
-| `svg/mac_desktop.svg` | desktop? | `b4b45c1c…` | aceito | 2,20 / 3,32 % | **recusado**: logotipo da Apple |
-| `svg/Directory_Homer_Simpsons.svg`, `svg/amiga_folder_09.svg` | — | — | aceitos | — | **recusados**: personagem / marca (Simpsons, Amiga) |
-| `svg/apps.svg`, `svg/books.svg` | — | — | **recusados** (`xlink:href`, `data-name`) | — | fora do escopo |
-| `small/audio.svg` | — | `653195a2…` | aceito | 0,82 / 0,00 % | círculo, não é variante de pasta; sem `small/` aplicável |
-| `template/base.ai`, `template/base.fig` | — | — | não são SVG | — | ignorados |
-
-Não existe `svg/folder.svg`, nem arte para `documents` e `desktop` sem marca (a única “desktop” é um iMac com a
-maçã), nem variantes `small/` de pasta: `folder`, `documents` e `desktop` ficam no Fluent. Papéis reais do app (vide
-`icons/fluent/mapping.json`): `folder`/`inode-directory`, `downloads`, `documents`, `pictures`, `music`, `videos`,
-`user-desktop`; o loader cobre `folder`, `downloads`, `music`, `pictures` e `videos`.
-
-### Validador (allowlist) e política de fidelidade
-
-Aceita só XML SVG sem DTD/entidade/instrução de processamento, sem texto, sem atributo com namespace
-(`xlink:href`, `xml:`), sem `<use>`, `<image>`, `<style>`, `<script>`, `<feImage>`, `<foreignObject>`, animação.
-Elementos: formas, `g`, `defs`, gradientes, e agora `filter` (`feGaussianBlur`, `feOffset`, `feColorMatrix`, `feFlood`,
-`feComposite`, `feMerge`/`feMergeNode`, `feBlend`), `mask` e `clipPath`. Referências somente `url(#id)` (id
-`[A-Za-z_][A-Za-z0-9_./-]{0,63}`) no atributo certo e para o tipo certo (`fill`/`stroke`→gradiente, `filter`→filter,
-`mask`→mask, `clip-path`→clipPath); `url(` com `http:`, `file:`, `data:` ou id inexistente é recusado. `style` nunca é
-repassado: só `mask-type:{alpha,luminance}` e `mix-blend-mode:{normal,multiply,soft-light,passthrough}` sobrevivem,
-reserializados; qualquer outra declaração (`url()`, `@import`) recusa a arte. Em filtros, `in`/`in2` só citam
-`SourceGraphic`, `SourceAlpha` ou um `result` anterior do mesmo filtro (sem `BackgroundImage`/`FillPaint`/futuro);
-`stdDeviation` ≤ 64; `k1..k4` em [−64, 64] só com `arithmetic`; `values` ≤ 24 números; `mode`, `type`, `operator`
-em listas fechadas.
-
-Limites: 128 KiB, 1536 elementos, profundidade 16, 128 definições por tipo, 32 primitivas por filtro, 512 pontos de
-referência, coordenadas ≤ 32768. Ciclos (mask/clipPath que se referenciam direta ou indiretamente) recusam. Expansão
-exponencial: custo(c) = elementos do contêiner + Σ custo(alvo) **por ponto de referência** (duplicatas contam),
-teto 20 000 (um “bomb” 8⁸ é recusado).
-
-**Fidelidade (Qt 6.8.3, offscreen).** Medida contra `rsvg-convert` (referência), sobre branco: MAE = média de
-|ΔR|,|ΔG|,|ΔB| (0..255) e % de pixels com algum canal >32. Qt aplica `feOffset`, `feGaussianBlur`, `feFlood`,
-`feColorMatrix`, `feComposite`, `feBlend`(normal), `feMerge` e `mask` (luminância) — sintéticos: offset 0,000, blur
-0,56, cadeia de sombra interna 1,17 (3,9 %), máscara 0,000. Qt **ignora**: `clip-path` (qualquer),
-`feMorphology` (55 % dos pixels errados), `mix-blend-mode`, `mask-type:alpha` e modos `soft-light`.
-Por isso: (1) `feMorphology` e as demais primitivas sem equivalência são recusadas com motivo; (2) `clip-path` só
-passa se for **comprovadamente redundante** (um único `rect` sem transform cobrindo todo o `viewBox`); (3) os
-efeitos que o Qt ignora nas artes reais aceitas afetam só realces/sombras de borda de ~1–2 px (silhueta e cores
-idênticas), medidos em **MAE ≤ 4,0 e ≤ 8 % de pixels >32 a 128 px** (≤ 12 e ≤ 10 % a 32 px). Esse é o critério de
-aceitação das artes instaladas; a degradação aceita é “perde a sombra/realce de borda”. O teste
-`qtMatchesReferenceRendererWithinDocumentedError` aplica o mesmo critério (pula se não houver `rsvg-convert`).
-
-Logs: o carregador registra (`qInfo`) o motivo da recusa de cada papel (`Folder11 pessoal: music.svg recusado: …`).
-O resto (raster, tema temporário privado, 3:1 de contraste, Sobre) segue como antes. Os testes usam exclusivamente
-SVGs sintéticos originais (`tests/icons/folder11_fixture.h`); `tests/icons/test_folder11_installer.py` testa o
-instalador com servidor HTTP em 127.0.0.1 e conteúdo sintético (HOME temporário).
 
 # Histórico: reconstrução estática da fase 3 (arte desenhada à mão, substituída)
 

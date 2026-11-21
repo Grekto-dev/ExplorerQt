@@ -1,6 +1,3 @@
-find_package(Qt6Svg ${QT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt6Network ${QT_MINIMUM_VERSION} REQUIRED)
-
 set(pcmanfm_CORE_SRCS
     application.cpp
     mainwindow.cpp
@@ -9,7 +6,6 @@ set(pcmanfm_CORE_SRCS
     explorercontextmenu.cpp
     explorercontextmenu.h
     explorericons.cpp
-    explorericons_personal.cpp
     exploreranimation.cpp
     explorerstyle_nav.cpp
     explorertransfercontroller.cpp
@@ -24,8 +20,6 @@ set(pcmanfm_CORE_SRCS
     preferencesdialog.cpp
     explorerfolderoptions.cpp
     explorerproperties.cpp
-    explorerfolder11_install.cpp
-    explorerfolder11_install.h
     xdgdir.cpp
     connectserverdialog.cpp
     settings.cpp
@@ -125,7 +119,6 @@ target_link_libraries(pcmanfm-core PUBLIC
     Qt6::Widgets
     Qt6::DBus
     fm-qt6
-    PRIVATE Qt6::Svg Qt6::Network
 )
 
 add_executable(win11-explorer-qt pcmanfm.cpp)

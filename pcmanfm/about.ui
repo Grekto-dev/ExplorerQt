@@ -205,35 +205,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
          </property>
         </widget>
        </item>
-       <item>
-        <widget class="QLabel" name="folder11Credit">
-         <property name="visible">
-          <bool>false</bool>
-         </property>
-         <property name="text">
-          <string>&lt;a href=&quot;https://github.com/icon11-community/Folder11&quot;&gt;Folder11&lt;/a&gt; — Icon11 Community (local theme, personal use only)</string>
-         </property>
-         <property name="textFormat">
-          <enum>Qt::RichText</enum>
-         </property>
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-         <property name="openExternalLinks">
-          <bool>true</bool>
-         </property>
-         <property name="textInteractionFlags">
-          <set>Qt::TextBrowserInteraction</set>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="folder11Status">
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
       </layout>
      </widget>
     </widget>

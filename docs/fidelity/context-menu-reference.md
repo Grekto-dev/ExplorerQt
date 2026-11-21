@@ -56,5 +56,5 @@ Mesma estética e geometria. Ordem: Classificar por ▸ · Mostrar arquivos ocul
 - Sem captura de referência no tema claro nem de menu de arquivo (só de pasta) nem do fundo.
 - Testes não exercitam Excluir (iria à Lixeira) nem o editor inline de Renomear: sob QPA offscreen nenhum editor abre nem com o menu moderno (sonda feita durante o desenvolvimento); o teste verifica que "Renomear" é a `QAction` do libfm e está habilitada.
 - Fonte do texto no teste de pixels: Selawik/fallback do ambiente, não Segoe UI; por isso o texto é comparado por estrutura (linhas, primeira coluna com tinta, centro vertical), não por pixel.
-- A linha da opção divide a linha do botão "Restaurar Padrões" (checkbox em duas linhas) porque a página Geral tem altura fixa de 487 px; ela espreme levemente o grupo Privacidade. A seção Folder11 (outro agente) pode exigir rever esse espaço.
+- A linha da opção divide a linha do botão "Restaurar Padrões" (checkbox em duas linhas) porque a página Geral tem altura fixa de 487 px; ela espreme levemente o grupo Privacidade.
 - Não há item marcável no menu ⌄ (`explorerAdvanced`): opcional, e o chevron é de outro agente.
