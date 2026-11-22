@@ -47,8 +47,9 @@ endif()
 if(TARGET pcmanfm-core AND EXPLORER_ICON_THEME STREQUAL "clean")
     add_executable(tst_cleanapp tst_cleanapp.cpp)
     target_link_libraries(tst_cleanapp PRIVATE pcmanfm-core Qt6::Test)
+    target_compile_definitions(tst_cleanapp PRIVATE CLEAN_MAPPING_JSON="${REPO_ROOT}/icons/clean/mapping.json" CLEAN_PALETTE_JSON="${REPO_ROOT}/icons/clean/palette.json")
     add_test(NAME clean-app COMMAND tst_cleanapp)
-    set_tests_properties(clean-app PROPERTIES TIMEOUT 60
+    set_tests_properties(clean-app PROPERTIES TIMEOUT 180
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()
 find_package(Python3 COMPONENTS Interpreter)

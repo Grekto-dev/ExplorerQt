@@ -7,6 +7,8 @@ Output: <out>/<theme>/index.theme
         <out>/<theme>/scalable/{actions,places,mimetypes,status}/<name>.svg           (one copy per alias)
         <out>/<theme>/<N>x<N>/<context>/<name>.svg    for every `sizes` entry that has a <name>@N.svg
         <out>/clean-names.json   (name -> "<context>/<canonical name>" for the redrawn names only)
+        <out>/clean-aliases.json (alias -> canonical name, for the aliases of names that are NOT redrawn: the app resolves the
+                                  alias through the Fluent glyph of its canonical name)
 
 Only names whose mapping `file` is set are generated; every other name falls through to the Fluent theme because
 the generated index.theme says Inherits=win11-fluent (light) / win11-fluent-dark.
@@ -169,6 +171,7 @@ def build(out, root=DEFAULT_ROOT, check_clean=True):
         raise BuildError('\n'.join(problems))
     out.mkdir(parents=True, exist_ok=True)
     names = {}
+    fallback_aliases = {}   # alias of a name that is NOT redrawn -> its canonical name (lets the app reach the Fluent glyph of that name)
     for scheme, (theme, parent) in THEMES.items():
         troot = out / theme
         if troot.exists():
@@ -180,6 +183,8 @@ def build(out, root=DEFAULT_ROOT, check_clean=True):
         used = {}   # relative dir -> (size, type, context)
         for e in mapping['icons']:
             if not e.get('file'):
+                for n in e['aliases']:
+                    fallback_aliases[n] = e['name']
                 continue
             name = e['name']
             for size, suffix in [(None, '')] + [(s, f'@{s}') for s in sorted(e.get('sizes', []))]:
@@ -197,6 +202,7 @@ def build(out, root=DEFAULT_ROOT, check_clean=True):
         dirs = sorted(((rel, s, t, c) for rel, (s, t, c) in used.items()), key=lambda d: (d[2] == 'Scalable', d[1], d[0]))
         (troot / 'index.theme').write_bytes(index_theme(scheme, theme, parent, dirs).encode('ascii'))
     (out / 'clean-names.json').write_bytes((json.dumps(dict(sorted(names.items())), indent=1) + '\n').encode('ascii'))
+    (out / 'clean-aliases.json').write_bytes((json.dumps(dict(sorted(fallback_aliases.items())), indent=1) + '\n').encode('ascii'))
     return out
 
 

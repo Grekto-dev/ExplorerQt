@@ -276,6 +276,7 @@ bool Application::parseCommandLineArgs() {
 
         // The bundled Fluent theme (installed by init()) stays the icon theme: the FallbackIconThemeName preference
         // (default: the legacy "win11-explorer-qt") must not replace it, or views/places would lose the Fluent glyphs.
+        ExplorerIcons::setCleanSetPreferred(settings_.cleanIconSet());   // Appearance/IconSet (EXPLORER_ICON_SET still wins)
         ExplorerIcons::installTheme();
 
         // desktop icon management
@@ -930,6 +931,21 @@ DesktopWindow* Application::createDesktopWindow(int screenNum, const QString& sc
     Q_UNUSED(screenNum);
     Q_UNUSED(screenName);
     return nullptr;
+}
+
+void Application::setCleanIconSet(bool clean) {
+    settings_.setCleanIconSet(clean);
+    ExplorerIcons::setCleanSetPreferred(clean);
+    ExplorerIcons::installTheme();
+    Fm::IconInfo::updateQIcons();   // libfm keeps QIcons made from theme names: forget them so they resolve through the new theme
+    // The same mechanism as a light/dark change: windows rebuild their stylesheet (chevron/close/search resources), nav panes
+    // and command bar, and repaint.
+    for(QWidget* widget : topLevelWidgets()) {
+        QEvent event(QEvent::ThemeChange);
+        QCoreApplication::sendEvent(widget, &event);
+        for(QWidget* child : widget->findChildren<QWidget*>()) child->update();
+        widget->update();
+    }
 }
 
 // called when Settings is changed to update UI

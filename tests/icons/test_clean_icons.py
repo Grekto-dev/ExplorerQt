@@ -476,6 +476,9 @@ class CleanThemeTests(Tmp):
         expected = {n for e in drawn for n in [e['name']] + e['aliases']}
         names = json.loads((out / 'clean-names.json').read_text())
         self.assertEqual(set(names), expected)
+        aliases = json.loads((out / 'clean-aliases.json').read_text())
+        self.assertEqual(aliases, {a: e['name'] for e in mapping['icons'] if not e['file'] for a in e['aliases']})
+        self.assertFalse(set(aliases) & set(names), 'an alias is either redrawn (clean-names.json) or a fallback alias, never both')
         for theme, parent in (('win11-clean', 'win11-fluent'), ('win11-clean-dark', 'win11-fluent-dark')):
             text = (out / theme / 'index.theme').read_text()
             self.assertIn(f'Inherits={parent}\n', text)

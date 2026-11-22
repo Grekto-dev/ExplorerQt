@@ -71,6 +71,21 @@ const QHash<QString, QString>& cleanRegistry() {
     }();
     return entries;
 }
+
+// alias of a name that is not redrawn -> its canonical name (clean-aliases.json): window-close, drive-removable... have no Fluent
+// entry of their own but their canonical name (close, usb) does.
+const QHash<QString, QString>& cleanFallbackAliases() {
+    static const QHash<QString, QString> entries = [] {
+        QHash<QString, QString> map;
+        if(!cleanThemeAvailable()) return map;
+        QFile file(QStringLiteral(":/icons/clean-aliases.json"));
+        if(!file.open(QIODevice::ReadOnly)) return map;
+        const QJsonObject object = QJsonDocument::fromJson(file.readAll()).object();
+        for(auto it = object.constBegin(); it != object.constEnd(); ++it) map.insert(it.key(), it.value().toString());
+        return map;
+    }();
+    return entries;
+}
 #else
 bool cleanThemeAvailable() { return false; }
 #endif
@@ -177,7 +192,13 @@ QString ExplorerIcons::resourcePath(const QString& name, bool dark, int pixelSiz
     }
 #endif
     const QString fluentTheme = dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
-    const auto it = registry().constFind(name);
+    auto it = registry().constFind(name);
+#ifdef EXPLORER_ICON_THEME_CLEAN
+    if(it == registry().cend() && cleanSetInUse()) {   // an alias the Fluent set does not know: go through its canonical name
+        const auto canonical = cleanFallbackAliases().constFind(name);
+        if(canonical != cleanFallbackAliases().cend()) it = registry().constFind(canonical.value());
+    }
+#endif
     if(it == registry().cend()) return {};
     return QStringLiteral(":/icons/") + fluentTheme + QStringLiteral("/scalable/") + it.value() + QStringLiteral(".svg");
 }
