@@ -656,14 +656,14 @@
  {
   "id": "home@16",
   "family": "F1",
-  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+  "ref_sha256": "30bdec34a0dddcd9d8d201441420a1f82ef15b9ab250ba67534c4e7f971ccfc7",
   "refs": [
-   "chrome/navpane-strip"
+   "navpane/inicio/icone"
   ],
   "method": "hand-drawn",
   "author": "p7-d1",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"navpane/inicio/icone dark/100\", \"text\": \"House measured against the P2 nav-pane icon at 16 px, dark and light at 100 % (normal-recolhido). Orange roof #EE8308->#D44700, grey body and 4 px doorway; the roof tips meet the viewBox sides without being clipped.\"}"
  },
  {
   "id": "library-documents",
@@ -683,17 +683,14 @@
  {
   "id": "library-documents@48",
   "family": "F1",
-  "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",
+  "ref_sha256": "97266252d873235f2a1c3d56a5dcd7e1c6cf575781fd4073139fc206ca5d8cc0",
   "refs": [
-   "shell/libraries/documentos@16",
-   "shell/libraries/documentos@256",
-   "shell/libraries/documentos@48",
-   "shell/libraries/documentos@96"
+   "shell/libraries/documentos@48"
   ],
   "method": "hand-drawn",
   "author": "p7-d1",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop. [@48 variant: simplified art]\"}"
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
  },
  {
   "id": "library-pictures",
@@ -713,17 +710,14 @@
  {
   "id": "library-pictures@48",
   "family": "F1",
-  "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
+  "ref_sha256": "0d81d0047b2ef97d3fe923c67f929e601b51dff1fdce4330b1db55349d65bb8d",
   "refs": [
-   "shell/libraries/imagens@16",
-   "shell/libraries/imagens@256",
-   "shell/libraries/imagens@48",
-   "shell/libraries/imagens@96"
+   "shell/libraries/imagens@48"
   ],
   "method": "hand-drawn",
   "author": "p7-d1",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop). [@48 variant: simplified art]\"}"
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
  },
  {
   "id": "library-music",
@@ -743,17 +737,14 @@
  {
   "id": "library-music@48",
   "family": "F1",
-  "ref_sha256": "e45a1c2656cb68bb3bb9e635b1980849e9b256ccf5fadedda11c5614b79909f4",
+  "ref_sha256": "4642bdcd7da9530a4f96158b25939b6888cfe2f1c915bf8ed0bf7ea24cd1d051",
   "refs": [
-   "shell/libraries/musicas@16",
-   "shell/libraries/musicas@256",
-   "shell/libraries/musicas@48",
-   "shell/libraries/musicas@96"
+   "shell/libraries/musicas@48"
   ],
   "method": "hand-drawn",
   "author": "p7-d1",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
  },
  {
   "id": "library-videos",
@@ -773,16 +764,13 @@
  {
   "id": "library-videos@48",
   "family": "F1",
-  "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
+  "ref_sha256": "ffb934ec80d00aba3ae4bad7bae26a94f248fb79ac5e44090edca4158614d4d2",
   "refs": [
-   "shell/libraries/videos@16",
-   "shell/libraries/videos@256",
-   "shell/libraries/videos@48",
-   "shell/libraries/videos@96"
+   "shell/libraries/videos@48"
   ],
   "method": "hand-drawn",
   "author": "p7-d1",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
  }
 ]

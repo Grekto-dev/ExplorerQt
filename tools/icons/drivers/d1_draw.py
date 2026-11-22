@@ -406,12 +406,14 @@ def l48_videos():
 
 
 # ------------------------------------------------------------------------------------------------ home (16 px based)
-def home_art():
+def home_art(scalable=False):
     """house of the navigation pane (16 px; ink 16 x 15): grey wall with a 4 px door opening, orange roof band 2 px thick."""
     d = [lin('rf', 0, 0, 0, 9, [(0, '#EE8308', None), (0.5, '#E56B05', None), (1, '#D44700', None)]), lin('bd', 1, 3, 15, 15, [(0, '#CCCCCC', None), (1, '#A4A4A4', None)])]
+    # Keep the scalable (unmeasured) art unchanged; its inset already contains the roof.
+    left, right = ('-0.1', '16.1') if scalable else ('0', '16')
     b = ['<path fill="url(#bd)" fill-rule="evenodd" d="M8,2.4 L15,9.4 V15 H10 V9.2 H6 V15 H1 V9.4 Z"/>',
-         '<path d="M-0.1,8.3 L8,0.1 L16.1,8.3 L14.2,9.1 L8,2.9 L1.8,9.1 Z" fill="url(#rf)"/>']
-    return svg16(d, b, 'translate(0 0.5)')
+         f'<path d="M{left},8.3 L8,0.1 L{right},8.3 L14.2,9.1 L8,2.9 L1.8,9.1 Z" fill="url(#rf)"/>']
+    return svg16(d, b, 'translate(1 1.5) scale(0.875)' if scalable else 'translate(0 0.5)')
 
 
 # ------------------------------------------------------------------------------------------------ files
@@ -480,8 +482,7 @@ def main():
         d, b = f()
         write(n + '@48.svg', w48(d, b))
     write('home@16.svg', home_art())
-    # scalable versions: the same vector with a small margin (the 16 px art fills its cell)
-    write('home.svg', home_art().replace('translate(0 0.5)', 'translate(1 1.5) scale(0.875)'))
+    write('home.svg', home_art(scalable=True))
 
 
 if __name__ == '__main__':

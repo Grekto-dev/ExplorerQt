@@ -5,6 +5,9 @@
 Does not use (or need) the reference captures: measured metrics live in docs/fidelity/icons-clean-d1.md.
 Run:  /usr/bin/python3 -m unittest tests/icons/test_clean_d1.py -v
 """
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from importlib import import_module
 import json
 import re
 import shutil
@@ -13,6 +16,9 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
 
 REPO = Path(__file__).resolve().parents[2]
 TOOLS = REPO / 'tools' / 'icons'
@@ -20,6 +26,7 @@ sys.path.insert(0, str(TOOLS))
 
 import cleanroom_check as cc  # noqa: E402
 import render  # noqa: E402
+d1_compare = import_module('drivers.d1_compare')
 
 SVG = REPO / 'icons' / 'clean' / 'svg'
 FRAG = REPO / 'icons' / 'clean' / 'fragments'
@@ -113,6 +120,29 @@ class D1Family(unittest.TestCase):
                 self.assertEqual(max(ring), 0, '%s touches the viewBox edge' % p.name)
             self.assertGreater(bbox[2] - bbox[0], size * 0.5, p.name)
 
+    def test_home_16_roof_touches_but_does_not_exceed_viewbox(self):
+        ns = {'svg': 'http://www.w3.org/2000/svg'}
+        root = ET.parse(SVG / 'home@16.svg').getroot()
+        x0, y0, w, h = map(float, root.attrib['viewBox'].split())
+        group = root.find('svg:g', ns)
+        assert group is not None
+        roof = group.find("svg:path[@fill='url(#rf)']", ns)
+        assert roof is not None
+        self.assertNotIn('transform', roof.attrib)
+        self.assertNotIn('stroke', roof.attrib)
+        shift = re.fullmatch(r'translate\(([-\d.]+) ([-\d.]+)\)', group.attrib['transform'])
+        assert shift is not None
+        dx, dy = map(float, shift.groups())
+        # Straight, unstroked segments: the uncut extrema are exactly the extrema of the vertices.
+        number = r'-?\d+(?:\.\d+)?'
+        pair = rf'{number},{number}'
+        self.assertRegex(roof.attrib['d'], rf'^M{pair}(?: L{pair})+ Z$')
+        vertices = [tuple(map(float, p.split(','))) for p in re.findall(pair, roof.attrib['d'])]
+        xs, ys = zip(*[(x + dx, y + dy) for x, y in vertices])
+        self.assertEqual((min(xs), max(xs)), (x0, x0 + w), 'roof tips must touch, not cross, the sides')
+        self.assertGreaterEqual(min(ys), y0)
+        self.assertLessEqual(max(ys), y0 + h)
+
     def test_folder_ink_proportions(self):
         # measured on the captures: 256 px art = 224 x 176 ink units, i.e. 87.5 % x 68.75 % of the box
         im = render.render_svg(str(SVG / 'folder.svg'), 256)
@@ -190,12 +220,72 @@ class D1Family(unittest.TestCase):
             self.assertRegex(e['ref_sha256'], SHA_RE)
             self.assertIsInstance(e['notes'], str)
             self.assertTrue(e['refs'])
-        unmeasured = {e['id'].split('@')[0] for e in self.frag_prov if json.loads(e['notes']).get('unmeasured')}
-        self.assertEqual(unmeasured, {'shared-folder', 'home', 'folder-open'})
+        unmeasured = {e['id'] for e in self.frag_prov if json.loads(e['notes']).get('unmeasured')}
+        self.assertEqual(unmeasured, {'shared-folder', 'shared-folder@16', 'home', 'folder-open', 'folder-open@16', 'folder-open@32'})
+
+    def test_variant_primary_refs_match_the_measured_size(self):
+        entries = {e['id']: e for e in self.frag_prov}
+        expected = {'home@16': 'navpane/inicio/icone'}
+        for name, item in zip(LIBS, ('documentos', 'imagens', 'musicas', 'videos')):
+            expected[f'{name}@48'] = f'shell/libraries/{item}@48'
+        for stem, ref in expected.items():
+            with self.subTest(stem=stem):
+                entry = entries[stem]
+                self.assertEqual(json.loads(entry['notes'])['main_ref'], f'{ref} dark/100')
+                self.assertIn(ref, entry['refs'])
 
     def test_no_reference_image_in_repository_for_this_family(self):
         for p in mine() + list(FRAG.glob('d1.*')):
             self.assertNotIn(p.suffix.lower(), ('.png', '.jpg', '.jpeg', '.bmp', '.ico', '.gif', '.webp'), str(p))
+
+
+class D1Compare(unittest.TestCase):
+    def setUp(self):
+        tmp = self.enterContext(tempfile.TemporaryDirectory(prefix='d1-compare-'))
+        self.ref = Path(tmp) / 'ref'
+        self.f1 = self.ref / 'F1-pastas'
+        self.p2 = self.ref / 'P2-crops' / 'F5'
+        out = Path(tmp) / 'out'
+        self.enterContext(patch.multiple(d1_compare, REF=self.ref, F1=self.f1, P2=self.p2, OUT=out))
+
+    def compare(self, *argv):
+        output = StringIO()
+        with redirect_stdout(output), redirect_stderr(output):
+            status = d1_compare.main(list(argv))
+        return status, output.getvalue()
+
+    def test_compare_rejects_empty_p2(self):
+        self.p2.mkdir(parents=True)
+        d1_compare.OUT.mkdir()  # reproduce a P2 run after the output directory already exists
+        status, output = self.compare('--navpane')
+        self.assertEqual(status, 1, output)
+        self.assertIn('P2', output)
+
+    def test_compare_rejects_no_comparisons(self):
+        self.f1.mkdir(parents=True)
+        status, output = self.compare('folder')
+        self.assertEqual(status, 1, output)
+        self.assertIn('folder', output)
+
+    def test_compare_rejects_error_only_results(self):
+        self.write_folder_crop(30)  # >40 summed contrast in ref_bbox, but below compare's per-channel threshold
+        status, output = self.compare('folder')
+        self.assertEqual(status, 1, output)
+        self.assertIn('0 comparisons; 1 errors', output)
+
+    def test_compare_rejects_unmeasured_requested_icon_even_with_a_success(self):
+        self.write_folder_crop(255)
+        status, output = self.compare('folder', 'folder-zip')
+        self.assertEqual(status, 1, output)
+        self.assertIn('1 comparisons; 0 errors', output)
+        self.assertIn('folder-zip', output)
+
+    def write_folder_crop(self, value):
+        root = self.f1 / 'folders-dark-100-small'
+        root.mkdir(parents=True)
+        img = Image.new('RGB', (16, 16))
+        img.paste((value,) * 3, (2, 2, 14, 14))
+        img.save(root / 'shell_folder_empty_at_16.png')
 
 
 if __name__ == '__main__':

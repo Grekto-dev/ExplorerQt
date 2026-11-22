@@ -78,9 +78,9 @@ def run(only=None, sheets=True):
                 f = d / ('shell_%s_%s_at_%d.png' % (KIND[group], item, N))
                 if not f.exists():
                     continue
-                im = Image.open(f)
-                if max(im.size) < MIN_DIM[N] and scale == 100:
-                    continue
+                with Image.open(f) as im:
+                    if max(im.size) < MIN_DIM[N] and scale == 100:
+                        continue
                 if view in ('tiles', 'details', 'list'):   # same art as medium/small; keep the table short
                     continue
                 bb, bg = ref_bbox(f)
@@ -145,16 +145,28 @@ def run_navpane(only=None):
             rows.append({'icon': name, 'svg': svg.name, 'theme': th, 'scale': 100, 'view': 'navpane16', 'logical': 16, 'ref': str(f.relative_to(REF)),
                          'ref_ink_px': [bb[2] - bb[0], bb[3] - bb[1]], 'svg_native_ink_px': native_ink(svg, 16), 'ssim': m['ssim'], 'iou': m['iou'],
                          'mae': m['mae_mean'], 'dE_ink': m['delta_e_ink'], 'dE_pixel': m['delta_e_pixel_mean'], 'ink_offset_px': r['ink_offset_px']})
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'results_navpane.json').write_text(json.dumps(rows, indent=1))
     return rows
 
 
-if __name__ == '__main__':
-    if sys.argv[1:2] == ['--navpane']:
-        for r in run_navpane():
+def require_comparisons(rows, requested, mode):
+    missing = sorted(set(requested) - {r['icon'] for r in rows})
+    if missing:
+        print(f"ERR {mode}: no successful comparisons for {', '.join(missing)}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ['--navpane']:
+        only = argv[1:] or None
+        rows = run_navpane(only)
+        for r in rows:
             print(r['icon'], r['theme'], r['ssim'], r['iou'], r['mae'], r['dE_ink'], r['ref_ink_px'], r['svg_native_ink_px'])
-        sys.exit(0)
-    only = sys.argv[1:] or None
+        return require_comparisons(rows, only or NAV, 'P2 navpane')
+    only = argv or None
     rows = run(only)
     summarize(rows)
     ok = [r for r in rows if 'error' not in r]
@@ -162,3 +174,8 @@ if __name__ == '__main__':
     for r in rows:
         if 'error' in r:
             print('ERR', r)
+    return require_comparisons(ok, only or ICONS, 'F1')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

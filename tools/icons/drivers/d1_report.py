@@ -68,7 +68,7 @@ def nav_table():
         for th in ('dark', 'light'):
             r = [x for x in NAVROWS if x['icon'] == ic and x['theme'] == th]
             cs.append(cell(r[0]) if r else '-')
-        out.append('| `%s` | %s | %s |' % (ic, cs[0], cs[1]))
+        out.append('| `%s` | %s | %s |' % ('home@16' if ic == 'home' else ic, cs[0], cs[1]))
     out.append('')
     return out
 
