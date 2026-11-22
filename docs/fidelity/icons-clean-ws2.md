@@ -1,6 +1,6 @@
 # Ícones Clean ligados à UI: barra de status, cabeçalho, árvore e menu Visualizar (WS2)
 
-Complementa a tabela "D5/D6: recurso no tema não é ligação com a UI" de [icons-clean.md](icons-clean.md). Regra de todas as
+Complementa a seção "D5/D6: o que está ligado à UI e o que não está" de [icons-clean.md](icons-clean.md). Regra de todas as
 superfícies abaixo: o SVG só é usado se `ExplorerIcons::cleanSetActive()` **e** `ExplorerIcons::resourcePath(nome, false)` contém
 `win11-clean`; caso contrário o pintor/ícone anterior continua (o conjunto Fluent e os nomes sem arte não mudam). A troca
 Clean↔Fluent ao vivo (`Application::setCleanIconSet`) repinta sem recriar widgets.

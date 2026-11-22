@@ -1,6 +1,6 @@
 # Ícones clean room (fase 7): ferramental e tema `win11-clean`
 
-Estado da candidata isolada `phase7/full-candidate` (D1–D6 + app): 151 de 162 nomes têm desenho
+Estado do merge `phase7/wired` (D1–D6 + app + ligação da UI nas três frentes: moldura/comandos, superfícies, diálogos): 151 de 162 nomes têm desenho
 (284 SVG em `icons/clean/svg/`, incluindo variantes de tamanho e `.dark`). Dos 11 nomes sem desenho,
 seis têm fallback Fluent e cinco não têm arte nos dois conjuntos. O app compila **os dois** conjuntos no mesmo binário e escolhe em execução (secção
 "Como funciona"). **Risco legal: ver o fim deste arquivo. Não publicar (release/.deb) com `clean` sem decisão do dono.**
@@ -39,19 +39,60 @@ rótulo com quebra de linha cortado).
 - **Sem desenho clean:** `open`, `filter`, `new-folder`, `link`, `usb` e `onedrive` herdam Fluent;
   `unpin`, `stop`, `history`, `send-to` e `give-access-to` não têm desenho nos dois conjuntos. O alias
   `drive-removable` resolve no wrapper `ExplorerIcons::icon()`, mas não por `QIcon::fromTheme()`; os aliases
-  `window-*` agora têm arquivos no tema clean, ainda que a moldura não os pinte.
+  `window-*` têm arquivos no tema clean e a moldura os pinta (ver a seção D5/D6 abaixo).
 
-### D5/D6: recurso no tema não é ligação com a UI
+### D5/D6: o que está ligado à UI e o que não está (merge `phase7/wired`)
 
-| Superfície | Caminho atual e limitação |
+Regra comum às superfícies ligadas: o SVG Clean só é usado se o conjunto Clean está ativo **e** o nome tem arte Clean
+(`ExplorerIcons::hasCleanArt` / `cleanSetActive()` + `resourcePath(nome)` contendo `win11-clean`), decidido a cada pintura; senão
+vale o pintor/ícone anterior (Fluent, nomes sem arte). A troca Clean↔Fluent ao vivo repinta sem recriar widgets. Detalhes de
+status/cabeçalho/árvore/Visualizar em [icons-clean-ws2.md](icons-clean-ws2.md). "Ligado" quer dizer que o pintor consome o SVG e
+que há teste (pixel, contraste, troca ao vivo) nas três frentes; **não** quer dizer paridade com o Windows, que só existe onde
+houver medida citada. Esta tabela não traz medida nova da VM; os números de contraste abaixo são do raster do app.
+
+**Ligado**
+
+| Superfície | Nomes | Onde | Observação |
+|---|---|---|---|
+| Moldura (D5) | `minimize`, `maximize`, `restore`, `close` | `CaptionButton::paintEvent` (`explorerchrome.cpp`) | Mesmo botão 46×30; `restore` vem de `isMaximized()`; fechar em hover é branco sobre vermelho; desabilitado na cor de texto desabilitado; alinhado a pixel em qualquer DPR. |
+| Busca / limpar (D5) | `search`, `search-clear` | `setupExplorerChrome` (`explorerchrome.cpp`) | **Só no Clean**: o limpar nativo do `QLineEdit` é desligado e entra uma `QAction` trailing `search-clear`, visível só com texto. No Fluent segue o limpar nativo. |
+| Barra de comandos (D5) | `cut`, `copy`, `rename`, `share` (duotônico) | `AccentIcon` (`explorerchrome.cpp`) | O Clean devolve o SVG duotônico (tinta + acento, `.dark`); o `SourceIn` na cor de acento fica só no Fluent. Colar, Excluir e Novo seguem os `LineIcon` anteriores. |
+| Menu Mais (D6) | `compress-to-zip`, `pin-to-quick-access`, `add-to-favorites` (continua desabilitada), `copy-as-path`, `select-all`, `select-none`, `invert-selection`, `properties`, `settings` | `setupExplorerChrome` | `LineIcon` atual como fallback por item. O botão "•••" e o chevron do botão não mudaram. |
+| Botão Detalhes (D5/D6) | `panel-details` | `setupExplorerChrome` | Continua desabilitado (sem painel). |
+| QSS: seta de submenu | `menu-chevron-right` | `QMenu::right-arrow` na folha da janela | Só no Clean. |
+| QSS: chevron dos botões | `chevron-down` | `QToolButton::menu-indicator` (`@chevronDown@`) | Já vinha do conjunto antes desta frente; usa a arte do conjunto ativo. |
+| Barra de status | `view-details`, `view-large-icons` | `ModeButton::paintEvent` (`statusbar.cpp`) | Ver ws2. |
+| Cabeçalho da lista | `header-sort-asc`, `header-sort-desc` | `PE_IndicatorHeaderArrow` (`explorercontent.cpp`) | Ver ws2. |
+| Árvore do painel lateral | `tree-expand` (recolhido; girado e na tinta do texto quando expandido), `pin-nav` | `NavDelegate::paint` (`explorerstyle_nav.cpp`) | Ver ws2. |
+| Menu Visualizar | `view-extra-large-icons`, `menu-view-large-icons`, `view-medium-icons`, `view-small-icons`, `view-list`, `menu-view-details`, `view-tiles`, `view-content` (Blocos e Conteúdo **continuam desabilitados**), `show-hidden-items` (ação real Ctrl+H de Mostrar) | `MainWindow::setupExplorerViewMenu` (`mainwindow.cpp`) | Reaplicado a cada abertura do menu. |
+| Opções de Pasta e Propriedades (D5) | `checkbox-unchecked`, `checkbox-checked` (13×13) | `OptionsCheckBox` (`explorerfolderoptions.cpp`) e `ClassicCheck` (`explorerproperties.cpp`) | Só caixa marcada/desmarcada e habilitada. |
+| Aviso de Propriedades (D6) | `dialog-warning` | `QMessageBox::setIconPixmap` com o DPR da caixa (`explorerproperties.cpp`) | Só o ícone de **aviso**. |
+| Menus de contexto modernos (D6) | `open-in-new-tab`, `open-in-new-window`, `terminal` | `view.cpp` (menu moderno); `terminal` também no clássico (`explorercontextmenu.cpp`) | Cada um com fallback ao `QIcon::fromTheme`. |
+
+**Continua não ligado (arte no tema que nenhum widget consome, ou sem arte)**
+
+| Superfície | Estado |
 |---|---|
-| Moldura (D5) | `CaptionButton::paintEvent` em `pcmanfm/explorerchrome.cpp` pinta com `QPainter`: não consome `minimize`, `maximize`, `restore`, `close`. `maximize` é reutilizado no menu Visualizar em `MainWindow::setupExplorerViewMenu`, não na moldura; `window-close` existe também na ação de fechar janela do `.ui`. |
-| Busca (D5) | `setupExplorerChrome` liga a lupa a `icon("search")`; limpar vem de `QLineEdit::setClearButtonEnabled`, não usa `search-clear`. |
-| Caixas (D5) | `OptionsCheckBox::paintEvent` em `pcmanfm/explorerfolderoptions.cpp` desenha sua própria caixa e marca; o conteúdo não exibe as caixas de seleção D5 (`check`, `checkbox-*`). |
-| Status / cabeçalho (D5) | `ModeButton::paintEvent` em `pcmanfm/statusbar.cpp` desenha os dois botões, sem `view-details`/`view-large-icons`. `ExplorerContentStyle::drawPrimitive(PE_IndicatorHeaderArrow)` em `pcmanfm/explorercontent.cpp` desenha o chevron, sem `header-sort-*`. |
-| Navegação (D5 e `collapse` compartilhado com D4) | `NavDelegate::paint` em `pcmanfm/explorerstyle_nav.cpp` usa `chevron-down`/`chevron-right` e `drawPin`; não `collapse`, `tree-expand`, `pin-nav`. Os itens de pasta/unidade continuam seguindo os nomes semânticos do tema. |
-| Mais / Visualizar (D6) | `setupExplorerChrome` usa `more-archive`, `more-pin`, `favorites`, `more-path`, `more-all/clear/invert/properties/options`, não `compress-to-zip`, `pin-to-quick-access`, `add-to-favorites`, `copy-as-path`, `select-*`, `invert-selection`, `properties`, `settings`. `setupExplorerViewMenu` usa `maximize`, `view`, a ação antiga de ícones pequenos e entradas vazias; não usa `menu-view-*` nem as demais variantes `view-*`. `Mostrar` mantém os QAction/submenus Qt, sem `panel-*`, `show-item-checkboxes`, `show-file-extensions`, `show-hidden-items`, `radio-bullet`, `menu-check` ou `menu-chevron-right`. |
-| Contexto, Lixeira e diálogos (D6) | `pcmanfm/view.cpp` mantém `Fm::FileMenu`; `pcmanfm/explorercontextmenu.cpp` reaproveita ações e o menu clássico remove ícones salvo exceções (Terminal pede `utilities-terminal`, não `terminal`). Não há ligação explícita com os desenhos D6 `open-in-new-*`, `show-more-options`, `open-with`, `send-to-phone`, `open-file-location`, `extract-all`, `ai-actions`, `set-as-wallpaper`, `rotate-*`, `group-by`, `recycle-*`, `eject` ou `dialog-*`. No painel lateral, ações de volume também passam pela `Fm::PlacesView`. Disponibilidade no tema não prova consumo por um widget de Qt/libfm. |
+| Filtro legado do `TabPage` (`FilterBar`, `tabpage.cpp`) | `QLineEdit::setClearButtonEnabled(true)` com o limpar **nativo**; `search-clear` vale só na busca do cabeçalho (`explorerSearch`). |
+| Caixas tri-state e desabilitadas | `OptionsCheckBox`/`ClassicCheck` mantêm o pintor próprio nesses estados; `checkbox-indeterminate` e as variantes desabilitadas não são consumidos. |
+| Menu de contexto **clássico** | Continua sem ícones, exceto Terminal (`terminal`). |
+| Diálogos de pergunta e erro | `QMessageBox` Question e Critical (e `dialog-question`/`dialog-error`) inalterados: só o Warning de Propriedades foi ligado. |
+| Itens do menu moderno sem operação no app | `show-more-options`, `open-with`, `send-to-phone`, `open-file-location`, `extract-all`, `ai-actions`, `set-as-wallpaper`, `rotate-*`, `group-by`, `recycle-*`, `eject`: nenhuma ação os usa. |
+| Menu Mostrar | `show-item-checkboxes`, `show-file-extensions`, `view-compact`, `panel-nav`, `panel-preview`, `radio-bullet`, `menu-check`: sem operação no app; os `QAction` do Qt (marca nativa) são mantidos. Só `show-hidden-items` ganhou ícone. |
+| Menu Classificar | `sort-asc`/`sort-desc` chegam por `view-sort-ascending/descending` do `.ui` via tema, não por ligação nova. |
+| Nomes sem arte | Sem desenho Clean (herdam Fluent): `open`, `filter`, `new-folder`, `link`, `usb`, `onedrive`. Sem desenho em nenhum conjunto: `unpin`, `stop`, `history`, `send-to`, `give-access-to` (lista completa em `icons/clean/INVENTORY_TARGETS.md`). |
+| Itens sem captura | O que o passe 2 não capturou (por exemplo 200/300 % de D5, ver `icons-clean-d5.md`) segue sem arte medida; nada foi inventado. |
+
+**Divergências vistas na integração** (capturas em Xephyr privado com o binário do merge, claro/escuro × Clean/Fluent; as
+imagens ficam em `.state/shots-wired/`, ignorado pelo Git; os contrastes são razões WCAG do raster capturado, não medida da VM):
+
+- Chevron de menu dos botões Classificar/Visualizar/Novo (`QToolButton::menu-indicator`, `chevron-down` em 8×8): no Clean a tinta ocupa 3×2 px e o pico de contraste é 1,78:1 (claro) e 2,47:1 (escuro) contra o fundo da barra; no Fluent são 2,17 e 3,60. O chevron do botão Mais (`explorerAdvanced`) ocupa 6×4 px no Clean e 14×7 no Fluent (pico 4,00 / 6,64 contra 6,29 / 10,62). O Clean fica abaixo de 3:1 nos indicadores dos botões nos dois esquemas; o Fluent também no claro.
+- Setas de ordenação do cabeçalho (Clean): pico 3,95 (cresc.) e 3,41 (decresc.) no claro, 5,03 e 4,58 no escuro, iguais às da doc ws2. São cinza médio de 1 px e encostam na linha superior do cabeçalho; a decrescente clara é a de menor margem.
+- Pasta Clean em ícones grandes no tema escuro: corpo `#765313` sobre `#191919`, 2,53:1 (a 16 px o conjunto usa `#E5AA3F`, 8,50:1); o Fluent escuro faz 12,51:1. A arte é da D1, não desta ligação.
+- Menu Classificar, Clean: "Ascending" e "Descending" têm o mesmo desenho de linhas e não indicam direção.
+- Busca com texto: no Clean a ordem é lupa e depois X trailing, ambos finos; no Fluent o X redondo nativo vem antes da lupa.
+- Menu de contexto de pasta: no Clean os três itens "Abrir em nova guia/janela/terminal" têm ícone na coluna esquerda e o texto alinha com os demais; no Fluent só "Abrir em nova guia" tem ícone (o "+" do tema). Os rótulos em inglês ("Open", "Create New", "Show Thumbnails") vêm do libfm/upstream.
+- Árvore: os chevrons só aparecem com o ponteiro sobre o painel; em linha selecionada o recolhido e o expandido ficam visíveis nos dois esquemas, sem corte.
 
 ## Ferramentas (`tools/icons/`, Python 3 + PIL; `rsvg-convert` do host; numpy é opcional)
 
@@ -195,7 +236,7 @@ Outros achados de qualidade da arte (relatados, não corrigidos aqui): `pin` usa
 
 ## Lacunas / próximos passos
 
-- Desenhar os nomes sem arte, decidir o contraste de `pin-nav` e integrar os pontos de consumo D5/D6 sem confundir presença no tema com uso no app.
+- Desenhar os nomes sem arte, decidir o contraste de `pin-nav` e ligar o que a seção D5/D6 lista como não ligado (sem confundir presença no tema com uso no app).
 - Decidir os cinzas medidos abaixo de 3:1 (`pin`, `expand`, chevrons) × regra do projeto, e a legibilidade de `text-document` em fundo claro.
 - O alias `drive-removable` continua só em `ExplorerIcons::icon()`; se for necessário via `QIcon::fromTheme`, desenhar o nome canônico ou gerar o alias no tema.
 - O padrão `EXPLORER_ICON_THEME=clean` e `Appearance/IconSet=clean` valem só para esta branch de desenvolvimento.
