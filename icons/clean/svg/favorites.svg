@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+<linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#FFDC79"/><stop offset="1" stop-color="#FFC931"/></linearGradient>
+<linearGradient id="ft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFBF17"/><stop offset="1" stop-color="#F9BA1B"/></linearGradient>
+<linearGradient id="fs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C08A02"/><stop offset="1" stop-color="#B07A00"/></linearGradient>
+</defs>
+<g transform="translate(12 38)">
+<path d="M12 4H70Q80 4 88 12L97 22Q100 26 108 26H219Q227 26 227 34V171Q227 179 219 179H12Q4 179 4 171V12Q4 4 12 4Z" fill="url(#ft)"/>
+<path d="M4 44Q4 34 14 34H217Q227 34 227 44V171Q227 179 219 179H12Q4 179 4 171Z" fill="url(#fb)"/>
+<path d="M4 34H227" stroke="#FFEFC0" stroke-width="3" opacity=".8"/>
+<path d="M12 176.500H219" stroke="#E6A927" stroke-width="5"/>
+<polygon points="115.5,57.0 127.4,91.2 163.5,91.9 134.7,113.7 145.2,148.4 115.5,127.7 85.8,148.4 96.3,113.7 67.5,91.9 103.6,91.2" fill="url(#fs)" stroke="#B9830A" stroke-width="5" stroke-linejoin="round"/>
+</g>
+</svg>
