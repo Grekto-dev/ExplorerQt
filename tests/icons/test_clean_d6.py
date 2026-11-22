@@ -6,6 +6,9 @@ Does not depend on the reference captures (they are not in the repository); the 
 written down in docs/fidelity/icons-clean-d6.md.  Metrics (SSIM/IoU/dE) live only in that report.
 Works on the d6 branch and on the merged tree (the mapping is rebuilt in a temporary directory from the fragment).
 """
+import contextlib
+import hashlib
+import io
 import json
 import re
 import shutil
@@ -13,6 +16,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[2]
 TOOLS = REPO / 'tools' / 'icons'
@@ -21,6 +27,9 @@ sys.path.insert(0, str(TOOLS))
 import build_clean_theme as bct  # noqa: E402
 import cleanroom_check as cc  # noqa: E402
 import render  # noqa: E402
+sys.path.insert(0, str(TOOLS / 'drivers'))
+import d6_compare as d6  # noqa: E402
+import d6_fragments as fragments  # noqa: E402
 
 CLEAN = REPO / 'icons' / 'clean'
 FRAG_MAP = CLEAN / 'fragments' / 'd6.mapping.json'
@@ -146,6 +155,28 @@ class D6Tests(unittest.TestCase):
         notes = {p['id']: json.loads(p['notes']) for p in self.prov}
         self.assertIn('trademark_omitted', notes['terminal'])
 
+    def test_terminal_has_no_segmented_title_bar(self):
+        im = render.render_svg(self.root / 'svg' / 'terminal.svg', 160)
+        row = [im.getpixel((x, 27)) for x in (35, 80, 125)]
+        self.assertEqual(len(set(row)), 1, row)
+        self.assertEqual(row[0][3], 255, 'the prompt still has a visible window')
+
+    def test_variant_provenance_declares_its_primary_reference(self):
+        by_id = {p['id']: p for p in self.prov}
+        for name in sorted(TWO_TONE | PHONE):
+            for theme, suffix in [('light', ''), ('dark', '.dark')]:
+                with self.subTest(icon=name, theme=theme):
+                    entry = by_id[name + suffix]
+                    notes = json.loads(entry['notes'])
+                    source = 'dark' if theme == 'light' and name in {
+                        'eject', 'recycle-restore-all', 'recycle-restore-selected',
+                    } else theme
+                    self.assertEqual(notes['variant_theme'], theme)
+                    self.assertEqual(notes['reference_theme'], source)
+                    self.assertEqual(notes['primary_ref_uid'], entry['refs'][0])
+                    self.assertEqual(entry['refs'][0].split('|')[2], source)
+                    self.assertEqual(notes.get('derived_from_theme'), source if source != theme else None)
+
     def test_cleanroom_check_on_merged_tmp(self):
         self.assertEqual(cc.check_tree(self.root), [])
 
@@ -233,6 +264,140 @@ class D6Tests(unittest.TestCase):
         for p in (self.root / 'svg').glob('*.svg'):
             im = render.render_svg(p.read_text(encoding='ascii'), 64, ink='#000000')
             self.assertGreater(sum(1 for v in im.getchannel('A').getdata() if v > 40), 20, p.name)
+
+
+class D6DriverTests(unittest.TestCase):
+    def setUp(self):
+        base = tempfile.TemporaryDirectory(prefix='d6-driver-')
+        self.addCleanup(base.cleanup)
+        self.root = Path(base.name)
+        self.svg = self.root / 'svg'
+        self.svg.mkdir()
+        for name in ('open-in-new-tab', 'open-in-new-window', 'group-by'):
+            for filename in svg_files(name):
+                shutil.copy(CLEAN / 'svg' / filename, self.svg / filename)
+        self.specs = {
+            'open-in-new-tab': [('tab', 'dark'), ('tab', 'light')],
+            'open-in-new-window': [('window', 'dark')],
+            'group-by': [('group', 'dark'), ('group', 'light')],
+        }
+        self.refs = [self.crop('tab', theme) for theme in ('dark', 'light')]
+        self.refs += [self.crop('window', 'dark'), self.crop('group', 'dark'), self.crop('group', 'light')]
+
+    def crop(self, rid, theme):
+        file = f'{rid}-{theme}.png'
+        path = self.root / file
+        image = Image.new('RGB', (24, 24), '#222222' if theme == 'dark' else '#ffffff')
+        ImageDraw.Draw(image).rectangle((5, 5, 18, 18), outline='#aaaaaa' if theme == 'dark' else '#555555')
+        image.save(path)
+        return dict(id=rid, uid=f'{rid}|{theme}', theme=theme, file=file, scale=100,
+                    sha256=hashlib.sha256(path.read_bytes()).hexdigest(), crop_box_in_full=[0, 0, 24, 24])
+
+    def run_driver(self, selection, specs=None, *flags):
+        (self.root / 'inventory.pass2.json').write_text(json.dumps(self.refs))
+        out = self.root / 'out'
+        log = io.StringIO()
+        with patch.multiple(d6, REF=self.root, SVG_DIR=self.svg, _inv=None,
+                            SPECS=self.specs if specs is None else specs):
+            with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+                try:
+                    status = d6.main(['--only', selection, '--out', str(out), *flags]) or 0
+                except SystemExit as e:
+                    status = e.code
+        result = out / 'd6_results.json'
+        rows = json.loads(result.read_text()) if result.exists() else []
+        return status, log.getvalue(), rows
+
+    def assert_failed(self, selection, token, specs=None):
+        status, log, rows = self.run_driver(selection, specs)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn(token, log)
+        return rows
+
+    def test_rejects_typo_even_with_a_valid_name(self):
+        self.assert_failed('open-in-new-tab,open-in-new-tba', 'open-in-new-tba')
+
+    def test_rejects_missing_required_dark_svg_instead_of_using_light(self):
+        (self.svg / 'open-in-new-tab.dark.svg').unlink()
+        rows = self.assert_failed('open-in-new-tab', 'open-in-new-tab.dark.svg')
+        self.assertTrue(any(r['theme'] == 'dark' and 'error' in r for r in rows))
+
+    def test_rejects_empty_inventory(self):
+        self.refs = []
+        self.assert_failed('open-in-new-tab', 'inventory')
+
+    def test_rejects_zero_comparisons(self):
+        self.assert_failed('open-in-new-tab', 'open-in-new-tab', {'open-in-new-tab': []})
+
+    def test_rejects_all_failed_comparisons(self):
+        (self.root / 'tab-dark.png').unlink()
+        (self.root / 'tab-light.png').unlink()
+        rows = self.assert_failed('open-in-new-tab', 'ERROR')
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all('error' in r for r in rows))
+
+    def test_rejects_partial_target_coverage(self):
+        (self.root / 'group-dark.png').unlink()
+        (self.root / 'group-light.png').unlink()
+        rows = self.assert_failed('open-in-new-tab,group-by', 'group-by')
+        self.assertTrue(any(r['icon'] == 'open-in-new-tab' and 'aligned' in r for r in rows))
+
+    def test_rejects_partial_theme_coverage(self):
+        self.refs = [r for r in self.refs if r['uid'] != 'tab|light']
+        rows = self.assert_failed('open-in-new-tab', 'light')
+        self.assertTrue(any(r['theme'] == 'dark' and 'aligned' in r for r in rows))
+
+    def test_rejects_undeclared_missing_theme_in_specs(self):
+        self.assert_failed('open-in-new-window', 'light')
+
+    def test_rejects_partial_reference_coverage_within_theme(self):
+        self.specs['open-in-new-tab'].append(('tab-alternate', 'dark'))
+        rows = self.assert_failed('open-in-new-tab', 'tab-alternate')
+        self.assertEqual(sum('aligned' in r for r in rows), 2)
+
+    def test_explicitly_derived_theme_without_capture_is_not_an_error(self):
+        # Ejetar não foi capturado no claro; a variante existe por derivação.
+        shutil.copy(CLEAN / 'svg' / 'eject.svg', self.svg / 'eject.svg')
+        shutil.copy(CLEAN / 'svg' / 'eject.dark.svg', self.svg / 'eject.dark.svg')
+        status, log, rows = self.run_driver('eject', {'eject': [('window', 'dark')]})
+        self.assertEqual(status, 0, log)
+        self.assertEqual([(r['theme'], 'aligned' in r) for r in rows], [('dark', True)])
+
+    def test_rejects_missing_base_svg_even_for_derived_light_theme(self):
+        shutil.copy(CLEAN / 'svg' / 'eject.dark.svg', self.svg / 'eject.dark.svg')
+        self.assert_failed('eject', 'eject.svg', {'eject': [('window', 'dark')]})
+
+    def test_rejects_ref_hash_from_a_different_crop(self):
+        self.refs[1]['sha256'] = self.refs[0]['sha256']  # valid hash, wrong UID and bytes
+        self.assert_failed('open-in-new-tab', 'SHA-256 mismatch')
+
+    def test_no_sheets_still_measures_both_modes(self):
+        status, log, rows = self.run_driver('open-in-new-tab', None, '--no-sheets')
+        self.assertEqual(status, 0, log)
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all({'aligned', 'placed'} <= row.keys() for row in rows))
+        self.assertFalse((self.root / 'out' / 'sheets').exists())
+
+    def provenance_for(self, name, refs):
+        (self.root / 'inventory.pass2.json').write_text(json.dumps(self.refs))
+        with (patch.multiple(d6, REF=self.root, _inv=None, SPECS={name: refs}),
+              patch.object(fragments, 'FRAG', self.root),
+              patch.object(fragments.B, 'G', {name: fragments.B.G[name]}),
+              contextlib.redirect_stdout(io.StringIO())):
+            fragments.main()
+        return json.loads((self.root / 'd6.provenance.json').read_text())
+
+    def test_provenance_hash_and_uid_are_selected_together(self):
+        name = 'open-in-new-tab'
+        entries = self.provenance_for(name, self.specs[name])
+        for entry, theme in zip(entries, ('light', 'dark'), strict=True):
+            self.assertEqual(entry['ref_sha256'], hashlib.sha256((self.root / f'tab-{theme}.png').read_bytes()).hexdigest())
+            self.assertEqual(entry['refs'][0], f'tab|{theme}')
+
+    def test_provenance_prefers_light_capture_over_derivation(self):
+        light, _ = self.provenance_for('eject', [('tab', 'dark'), ('tab', 'light')])
+        self.assertEqual(light['refs'][0], 'tab|light')
+        self.assertNotIn('derived_from_theme', json.loads(light['notes']))
 
 
 if __name__ == '__main__':

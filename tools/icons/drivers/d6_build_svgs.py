@@ -26,11 +26,11 @@ def f(v):
     return s if s != '-0' else '0'
 
 
-def st(color, w=1, extra=''):
+def st(color, w: float = 1, extra=''):
     return 'fill="none" stroke="%s" stroke-width="%s"%s' % (color, f(w), extra)
 
 
-def path(d, color=INK, w=1, extra=''):
+def path(d, color=INK, w: float = 1, extra=''):
     return '<path d="%s" %s/>' % (d, st(color, w, extra))
 
 
@@ -253,12 +253,11 @@ reg('recycle-empty', 16, 16,
     path('M1.5 3L3.2 13.3A2.2 2.2 0 0 0 5.4 15.5H10.6A2.2 2.2 0 0 0 12.8 13.3L14.5 3') +
     path('M6.5 6.5V11.5M9.5 6.5V11.5'), 'mono')
 
-# Terminal (generic prompt in a window; no vendor logo): fixed greys, same in light and dark
+# Generic console: one continuous rim, no title strip or segmented brand detail.
 reg('terminal', 16, 12,
-    '<rect x="0" y="0" width="16" height="12" rx="1.5" fill="#404040"/>'
-    '<path d="M1.5 0H5V2H0V1.5A1.5 1.5 0 0 1 1.5 0Z" fill="#CCCCCC"/><rect x="5" y="0" width="6" height="2" fill="#999999"/>'
-    '<path d="M11 0H14.5A1.5 1.5 0 0 1 16 1.5V2H11Z" fill="#666666"/>' +
-    path('M2.7 4.4L5.3 6.9L2.7 9.4', '#E6E6E6', 1.5, ' stroke-linejoin="round"') + '<rect x="8" y="8.2" width="4" height="1.8" fill="#E6E6E6"/>', 'fixed')
+    '<rect x="0.5" y="0.5" width="15" height="11" rx="2.5" fill="#252F36" stroke="#AAB6BF"/>' +
+    path('M3.5 3.5L6 6L3.5 8.5', '#F5F3EA', 1.4, ' stroke-linecap="round" stroke-linejoin="round"') +
+    path('M8.5 8.5H12.5', '#8DE1B8', 1.4, ' stroke-linecap="round"'), 'fixed')
 # Diálogos (32 px)
 reg('dialog-warning', 28, 28,
     '<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCA00"/><stop offset="1" stop-color="#FFB900"/></linearGradient></defs>'

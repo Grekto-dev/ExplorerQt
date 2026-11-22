@@ -27,14 +27,12 @@ NEW = {'open-in-new-tab', 'show-more-options', 'pin-to-quick-access', 'terminal'
 ALIASES = {'pin-to-quick-access': ['pin-to-start']}
 STATUS = {'dialog-warning', 'dialog-file-delete'}
 TRADEMARK = {
-    'terminal': 'the VM shows the Windows Terminal logo; a generic prompt (>_) in a three-segment window is drawn instead',
-    'ai-actions': 'generic sparkles; no vendor mark',
-    'open-with': 'no vendor mark in the glyph itself',
+    'terminal': 'Windows Terminal mark omitted, including its three-segment title strip; original console with a continuous rim and generic >_ prompt',
 }
 EXTRA = {
     'send-to-phone': 'light theme outline #636363, dark theme #8BD3E4 (cyan, not the accent)',
-    'pin-to-quick-access': 'identical art for Fixar no Acesso rápido and Fixar em Iniciar (same ref pixels); head accent, needle ink',
-    'terminal': 'fixed greys, same in light and dark: title bar #CCCCCC/#999999/#666666, body #404040, prompt #E6E6E6',
+    'pin-to-quick-access': 'pin-to-start is an alias for the same drawn art, not an action alias or a claim of pixel-identical captures',
+    'terminal': 'original fixed palette: face #252F36, continuous rim #AAB6BF, prompt #F5F3EA, cursor #8DE1B8',
     'dialog-warning': 'triangle gradient #FFCA00..#FFB900, mark #000000; 28x28 ink on a 32 viewBox; mask-free',
     'dialog-file-delete': 'sheet #FAFAFA, shadow edge #686764, outline #C8C7C6, fold #EAE9E9, cross #E0572B; 32x36 ink on a 36 viewBox',
     'menu-chevron-right': 'menu chevron is 6x10 px (the breadcrumb chevron of d4 is 4.7x8): different art per context',
@@ -45,19 +43,13 @@ EXTRA = {
 }
 
 
-def sha_and_refs(name):
-    refs = C.SPECS.get(name)
-    if not refs:
-        return None, []
-    uids, sha = [], None
-    for rid, theme in refs:
-        try:
-            i = C.find(rid, theme)
-        except KeyError:
-            continue
-        uids.append(i['uid'])
-        sha = sha or i['sha256']
-    return sha, uids
+def verified_refs(name):
+    refs = []
+    for rid, theme in C.SPECS[name]:
+        inv = C.find(rid, theme)
+        _, box = C.read_capture(name, inv)
+        refs.append((inv, box))
+    return refs
 
 
 def main():
@@ -74,20 +66,37 @@ def main():
                 e['context'] = 'status'
         e['aliases'] = ALIASES.get(name, [])
         maps.append(e)
-        sha, uids = sha_and_refs(name)
+        refs = verified_refs(name)
+        by_theme = {theme: [(inv, box) for inv, box in refs if inv['theme'] == theme] for theme in ('light', 'dark')}
         notes = {'viewBox': '0 0 %d %d' % (size, size), 'ink_box_px': '%gx%g' % (w, h), 'stroke_px': 1 if kind != 'fixed' else 'n/a',
                  'kind': {'two': 'ink + accent', 'mono': 'ink only', 'phone': 'two-theme single colour', 'fixed': 'fixed colours'}[kind]}
         if kind in ('mono', 'two'):
-            notes['measured_ink_light'], notes['measured_ink_dark'] = fl, fd
+            notes['measured_ink_dark'] = fd
+            notes['measured_ink_light' if by_theme['light'] else 'ink_light'] = fl
         if two and kind == 'two':
             notes['accent_light'], notes['accent_dark'] = B.ACC_L, B.ACC_D
         if name in TRADEMARK:
             notes['trademark_omitted'] = TRADEMARK[name]
         if name in EXTRA:
             notes['note'] = EXTRA[name]
-        for sid in ([name, name + '.dark'] if two else [name]):
-            provs.append({'id': sid, 'family': 'F6', 'ref_sha256': sha, 'refs': uids, 'method': 'hand-drawn', 'author': 'p7-d6',
-                          'date': DATE, 'notes': json.dumps(notes, sort_keys=True)})
+        variants = [(name, 'light'), (name + '.dark', 'dark')] if two else [(name, 'dark')]
+        for sid, theme in variants:
+            derived = theme == 'light' and not by_theme[theme] and name in C.DERIVED_LIGHT
+            source = 'dark' if derived else theme
+            if not by_theme[source]:
+                raise ValueError(f'{sid}: no {source} primary reference')
+            primary, box = by_theme[source][0]
+            uids = list(dict.fromkeys([primary['uid'], *(inv['uid'] for inv, _ in refs)]))
+            info = dict(notes, primary_ref_uid=primary['uid'], reference_theme=source)
+            if box is not None:
+                info['primary_ref_box_in_crop'] = box
+            if two:
+                info['variant_theme'] = theme
+            if derived:
+                info['derived_from_theme'] = source
+            provs.append({'id': sid, 'family': 'F6', 'ref_sha256': primary['sha256'], 'refs': uids,
+                          'method': 'hand-drawn', 'author': 'p7-d6', 'date': DATE,
+                          'notes': json.dumps(info, sort_keys=True)})
     (FRAG / 'd6.mapping.json').write_text(json.dumps(maps, indent=1) + '\n')
     (FRAG / 'd6.provenance.json').write_text(json.dumps(provs, indent=1) + '\n')
     print(len(maps), 'mapping entries,', len(provs), 'provenance entries')
