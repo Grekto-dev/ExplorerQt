@@ -48,10 +48,10 @@ constexpr int kHeaderDrawHeight = 25;
 bool cleanArt(const QString& name) {
     return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
 }
-// Ink box of the art on its canvas in logical px (alpha >= 48 of the rasterised icon at this DPR), cached per set and DPR:
-// the arrow is placed by its ink, not by the canvas, so a redrawn SVG moves with it.
-QRectF inkBoxOnCanvas(const QString& name, const QIcon& icon, qreal dpr) {
-    static QHash<QString, QRectF> cache;
+// Ink box of the art on its canvas in DEVICE pixels (alpha >= 48 of the icon rasterised at this DPR), cached per set and DPR: the arrow
+// is placed by its ink, not by the canvas, so a redrawn SVG moves with it.
+QRect inkBoxOnCanvas(const QString& name, const QIcon& icon, qreal dpr) {
+    static QHash<QString, QRect> cache;
     const QString key = ExplorerIcons::iconSetName() + QLatin1Char('/') + name + QLatin1Char('@') + QString::number(dpr, 'f', 3);
     const auto hit = cache.constFind(key);
     if(hit != cache.cend()) return hit.value();
@@ -60,13 +60,14 @@ QRectF inkBoxOnCanvas(const QString& name, const QIcon& icon, qreal dpr) {
     for(int y = 0; y < img.height(); ++y)
         for(int x = 0; x < img.width(); ++x)
             if(qAlpha(img.pixel(x, y)) >= 48) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); }
-    const QRectF box = x1 < 0 ? QRectF() : QRectF(x0 / dpr, y0 / dpr, (x1 - x0 + 1) / dpr, (y1 - y0 + 1) / dpr);
+    const QRect box = x1 < 0 ? QRect() : QRect(QPoint(x0, y0), QPoint(x1, y1));
     cache.insert(key, box);
     return box;
 }
 // Paints header-sort-asc/-desc around `slot` (the section's arrow rect: centred horizontally, touching its top edge like the Windows
 // A08 chevron, apex y=136 / feet y=140). Both arrows share ONE canvas offset taken from the ascending ink box (ink top on the slot's
-// top row, ink centred on the slot), so their relative placement is the artist's. False when there is nothing to paint.
+// top row, ink centred on the slot), so their relative placement is the artist's. The offset is a whole number of DEVICE pixels (a
+// logical-pixel offset clipped the top row of the arrow at 2x). False when there is nothing to paint.
 bool paintCleanSortArrow(QPainter* painter, const QRect& slot, bool ascending) {
     const QString name = ascending ? QStringLiteral("header-sort-asc") : QStringLiteral("header-sort-desc");
     const QString anchor = QStringLiteral("header-sort-asc");
@@ -74,11 +75,15 @@ bool paintCleanSortArrow(QPainter* painter, const QRect& slot, bool ascending) {
     const QIcon icon = ExplorerIcons::icon(name), anchorIcon = ExplorerIcons::icon(anchor);
     if(icon.isNull() || anchorIcon.isNull()) return false;
     const qreal dpr = painter->device()->devicePixelRatioF();
-    const QRectF ink = inkBoxOnCanvas(anchor, anchorIcon, dpr);
+    const QRect ink = inkBoxOnCanvas(anchor, anchorIcon, dpr);
     if(ink.isEmpty()) return false;
-    const int dx = qRound(slot.center().x() + 0.5 - (ink.x() + ink.width() / 2.0));
-    const int dy = slot.top() - qRound(ink.y());
-    icon.paint(painter, QRect(dx, dy, 16, 16), Qt::AlignCenter, QIcon::Normal);
+    const int dx = int(std::floor(((slot.center().x() + 0.5) * dpr) - (ink.x() + ink.width() / 2.0) + 0.5));   // device px
+    const int dy = int(std::lround(slot.top() * dpr)) - ink.y();
+    const QPixmap pm = icon.pixmap(QSize(16, 16), dpr, QIcon::Normal, QIcon::Off);
+    painter->save();
+    painter->translate(QPointF(dx / dpr, dy / dpr));
+    painter->drawPixmap(QPointF(0, 0), pm);
+    painter->restore();
     return true;
 }
 }
