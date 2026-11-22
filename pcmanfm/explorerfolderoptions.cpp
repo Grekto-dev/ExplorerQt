@@ -353,7 +353,8 @@ private:
             unavailable(cleanIcons_, tr("Esta compilação não inclui os ícones redesenhados."));
             return;
         }
-        if(qEnvironmentVariableIsSet("EXPLORER_ICON_SET"))
+        const QString iconSetOverride = qEnvironmentVariable("EXPLORER_ICON_SET").trimmed().toLower();
+        if(iconSetOverride == QLatin1String("clean") || iconSetOverride == QLatin1String("fluent"))
             cleanIcons_->setToolTip(cleanIcons_->toolTip() + QLatin1Char('\n') + tr("A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção."));
         cleanIcons_->setChecked(savedCleanIcons_);
     }

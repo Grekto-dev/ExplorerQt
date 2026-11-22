@@ -14,14 +14,17 @@
 #include <QLineEdit>
 #include <QScopeGuard>
 #include <QDialogButtonBox>
+#include <QDBusConnection>
 #include <QDir>
 #include <QFile>
 #include <QPalette>
+#include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QUuid>
 
 #include "explorerfolderoptions.h"
 #include "explorericons.h"
@@ -35,6 +38,7 @@ using namespace PCManFM;
 
 class FolderOptionsTest : public QObject {
     Q_OBJECT
+    static constexpr bool compiledWithClean = EXPECT_CLEAN_ICONS;
     static Application* app() { return static_cast<Application*>(qApp); }
     static Fm::FilePath path(const QString& name) { return Fm::FilePath::fromLocalPath(name.toUtf8().constData()); }
     static QDialog* open(MainWindow& window) {
@@ -54,6 +58,12 @@ class FolderOptionsTest : public QObject {
     }
 
 private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(!qEnvironmentVariableIsSet("EXPLORER_ICON_SET"));
+        QVERIFY(QDBusConnection::sessionBus().isConnected());
+        QVERIFY(app()->isPrimary());
+    }
+
     void init() {
         QFile::remove(app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf"));
         app()->settings().load(QStringLiteral("folder-options-test"));
@@ -208,7 +218,8 @@ private Q_SLOTS:
         auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
         QVERIFY2(box, "Geral must carry the icon set checkbox");
         QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar ícones estilo Windows (redesenhados)"));
-        QVERIFY(box->isChecked());                                   // clean is the default of this branch
+        QCOMPARE(box->isEnabled(), compiledWithClean);
+        QCOMPARE(box->isChecked(), compiledWithClean);
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         // Nothing may be clipped or overlap on the fixed-height page: every control inside the page, wide enough for its text,
         // and the classic-menu row (two text lines + Restaurar Padrões) is still whole.
@@ -237,6 +248,15 @@ private Q_SLOTS:
         QVERIFY2(!boxRect.intersects(classicRect), "the icon set checkbox overlaps the classic menu row");
         const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
         if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-general-iconset.png"))));
+
+        if(!compiledWithClean) {
+            box->click();
+            QTest::mouseClick(restore, Qt::LeftButton);
+            QVERIFY(!box->isEnabled());
+            QVERIFY(!box->isChecked());
+            QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+            return;
+        }
 
         box->setChecked(false);                                       // Cancel discards
         QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
@@ -267,6 +287,110 @@ private Q_SLOTS:
         QVERIFY(app()->settings().cleanIconSet());
         QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-clean")));
         QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("clean"));
+    }
+
+    void iconSetOverride_data() {
+        QTest::addColumn<QByteArray>("overrideValue");
+        QTest::addColumn<bool>("prefersClean");
+        QTest::addColumn<bool>("requestsClean");
+        QTest::addColumn<bool>("validOverride");
+        QTest::newRow("unset") << QByteArray{} << true << true << false;
+        QTest::newRow("clean-over-fluent") << QByteArray("  ClEaN  ") << false << true << true;
+        QTest::newRow("fluent-over-clean") << QByteArray("fluent") << true << false << true;
+        QTest::newRow("invalid-prefers-clean") << QByteArray("bogus") << true << true << false;
+        QTest::newRow("invalid-prefers-fluent") << QByteArray("bogus") << false << false << false;
+        QTest::newRow("blank-prefers-clean") << QByteArray("  ") << true << true << false;
+    }
+
+    void iconSetOverride() {
+        QFETCH(QByteArray, overrideValue);
+        QFETCH(bool, prefersClean);
+        QFETCH(bool, requestsClean);
+        QFETCH(bool, validOverride);
+        const auto restoreSet = qScopeGuard([] {
+            qunsetenv("EXPLORER_ICON_SET");
+            app()->setCleanIconSet(true);
+        });
+        if(!overrideValue.isNull()) QVERIFY(qputenv("EXPLORER_ICON_SET", overrideValue));
+        app()->setCleanIconSet(prefersClean);
+
+        QCOMPARE(ExplorerIcons::cleanSetAvailable(), compiledWithClean);
+        QCOMPARE(ExplorerIcons::cleanSetActive(), compiledWithClean && requestsClean);
+        const QString prefix = compiledWithClean && requestsClean ? QStringLiteral("win11-clean") : QStringLiteral("win11-fluent");
+        QVERIFY(QIcon::themeName().startsWith(prefix));
+        const auto folder = QStringLiteral("folder");
+        for(const bool dark : {false, true}) {
+            const QString cleanDir = dark ? QStringLiteral(":/icons/win11-clean-dark") : QStringLiteral(":/icons/win11-clean");
+            QCOMPARE(QDir(cleanDir).exists(), compiledWithClean);
+            QCOMPARE(QFile::exists(cleanDir + QStringLiteral("/index.theme")), compiledWithClean);
+            QCOMPARE(QFile::exists(cleanDir + QStringLiteral("/scalable/places/folder.svg")), compiledWithClean);
+            const QString resource = ExplorerIcons::resourcePath(folder, dark);
+            QVERIFY(resource.startsWith(QStringLiteral(":/icons/") + prefix + (dark ? QStringLiteral("-dark/") : QStringLiteral("/"))));
+            QVERIFY(QFile::exists(resource));
+        }
+        QCOMPARE(QFile::exists(QStringLiteral(":/icons/clean-names.json")), compiledWithClean);
+        QCOMPARE(QFile::exists(QStringLiteral(":/icons/clean-aliases.json")), compiledWithClean);
+        QVERIFY(!QIcon::fromTheme(folder).pixmap(32, 32).isNull());
+
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        const auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
+        QVERIFY(box);
+        QCOMPARE(box->isChecked(), compiledWithClean && prefersClean);
+        QCOMPARE(box->isEnabled(), compiledWithClean);
+        QCOMPARE(box->toolTip().contains(QStringLiteral("EXPLORER_ICON_SET")), compiledWithClean && validOverride);
+        if(compiledWithClean) {
+            QVERIFY(box->toolTip().contains(QStringLiteral("Desmarcado, usa os ícones Fluent.")));
+        } else {
+            QCOMPARE(box->toolTip(), QStringLiteral("Esta compilação não inclui os ícones redesenhados."));
+            QCOMPARE(box->accessibleDescription(), box->toolTip());
+        }
+    }
+
+    void secondaryOverrideDoesNotReachPrimary() {
+        const auto restoreSet = qScopeGuard([] {
+            qunsetenv("EXPLORER_ICON_SET");
+            app()->setCleanIconSet(true);
+        });
+        QVERIFY(qputenv("EXPLORER_ICON_SET", "fluent"));
+        app()->setCleanIconSet(true);
+        const QString primaryTheme = QIcon::themeName();
+        QVERIFY(primaryTheme.startsWith(QStringLiteral("win11-fluent")));
+
+        const auto visiblePreferences = []() -> PreferencesDialog* {
+            for(auto* widget : QApplication::topLevelWidgets()) {
+                auto* preferences = qobject_cast<PreferencesDialog*>(widget);
+                if(preferences && preferences->isVisible()) return preferences;
+            }
+            return nullptr;
+        };
+        QVERIFY(!visiblePreferences());
+        const auto closePreferences = qScopeGuard([&] { delete visiblePreferences(); });
+        QProcess secondary;
+        auto childEnv = QProcessEnvironment::systemEnvironment();
+        childEnv.insert(QStringLiteral("EXPLORER_ICON_SET"), QStringLiteral("clean"));
+        secondary.setProcessEnvironment(childEnv);
+        secondary.start(QStringLiteral(OPTIONS_APP_BINARY), {QStringLiteral("--show-pref"), QStringLiteral("behavior")});
+        const auto stopSecondary = qScopeGuard([&] {
+            if(secondary.state() != QProcess::NotRunning) {
+                secondary.kill();
+                secondary.waitForFinished(3000);
+            }
+        });
+        QVERIFY2(secondary.waitForStarted(3000), qPrintable(secondary.errorString()));
+        // Let the primary dispatch D-Bus while the real secondary forwards its request and exits.
+        QTRY_COMPARE_WITH_TIMEOUT(secondary.state(), QProcess::NotRunning, 5000);
+        const QByteArray stderrOutput = secondary.readAllStandardError();
+        QCOMPARE(secondary.exitStatus(), QProcess::NormalExit);
+        QVERIFY2(secondary.exitCode() == 0, stderrOutput.constData());
+        QTRY_VERIFY(visiblePreferences());
+        QCOMPARE(qgetenv("EXPLORER_ICON_SET"), QByteArray("fluent"));
+        QCOMPARE(QIcon::themeName(), primaryTheme);
+        QVERIFY(!ExplorerIcons::cleanSetActive());
+        QVERIFY(app()->settings().cleanIconSet());
     }
 
     void viewAndSearchApplyOnlyTheirRealSettings() {
@@ -547,12 +671,36 @@ int main(int argc, char** argv) {
        !env("XDG_STATE_HOME", QStringLiteral("state")) || !env("XDG_RUNTIME_DIR", QStringLiteral("runtime"))) return 2;
     if(!QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")),
                               QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner)) return 2;
-    const QByteArray address = QByteArray("unix:path=") + isolated.filePath(QStringLiteral("no-bus")).toUtf8();
-    qputenv("DBUS_SESSION_BUS_ADDRESS", address);
+    // Always own the bus, even for a direct invocation. No service activation or host-session access.
+    QFile busConfig(isolated.filePath(QStringLiteral("bus.conf")));
+    const QByteArray config = QByteArray("<busconfig><type>session</type><listen>unix:abstract=win11-options-")
+        + QUuid::createUuid().toByteArray(QUuid::WithoutBraces)
+        + "</listen><auth>EXTERNAL</auth><policy context='default'><allow send_destination='*'/>"
+          "<allow receive_sender='*'/><allow own='*'/></policy></busconfig>";
+    if(!busConfig.open(QIODevice::WriteOnly) || busConfig.write(config) != config.size() || !busConfig.flush()) return 2;
+    busConfig.close();
+    QProcess bus;
+    bus.start(QStringLiteral(OPTIONS_DBUS_DAEMON), {QStringLiteral("--nofork"), QStringLiteral("--print-address=1"),
+                                                  QStringLiteral("--config-file=") + busConfig.fileName()});
+    const auto stopBus = qScopeGuard([&] {
+        if(bus.state() != QProcess::NotRunning) {
+            bus.terminate();
+            if(!bus.waitForFinished(3000)) {
+                bus.kill();
+                bus.waitForFinished(3000);
+            }
+        }
+    });
+    if(!bus.waitForStarted(3000) || (!bus.canReadLine() && !bus.waitForReadyRead(3000)) || !bus.canReadLine()) {
+        qCritical() << "Failed to start private D-Bus:" << bus.errorString() << bus.readAllStandardError();
+        return 2;
+    }
+    if(!qputenv("DBUS_SESSION_BUS_ADDRESS", bus.readLine().trimmed())) return 2;
     qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
     qputenv("QT_QPA_PLATFORMTHEME", QByteArray());
     qunsetenv("GTK_THEME");
     qunsetenv("QT_STYLE_OVERRIDE");
+    qunsetenv("EXPLORER_ICON_SET");
     int appArgc = 1;
     char* appArgv[] = {argv[0], nullptr};
     Application app(appArgc, appArgv);
