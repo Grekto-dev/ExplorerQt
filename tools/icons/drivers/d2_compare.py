@@ -9,8 +9,10 @@ are classified by their *ink box* into the size class they really show (256/48/3
 is unreliable for several views because some crops include neighbours - those are rejected by aspect ratio) and the
 matching SVG (`name.svg` for 256/48, `name@32.svg`, `name@16.svg`) is run through tools/icons/compare.py.
 Writes metrics.json + side-by-side sheets (reference | svg | diff) + summary.md into --out.
+For fit_only rows, all scores refer to the fitted tile, not to a native-scale render.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -20,6 +22,8 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+REF_DIR = Path('/home/pedro/win11-explorer-qt/.state/p7/ref')
+OUT_DIR = REF_DIR.parent / 'out' / 'd2'
 sys.path.insert(0, str(HERE.parent))
 import compare as cmp  # noqa: E402
 
@@ -41,6 +45,13 @@ THRESH = {'light': 3, 'dark': 12}
 BG = {'light': '#FFFFFF', 'dark': '#191919'}
 # size class -> (min ink height, max ink height)
 CLASSES = {256: (100, 260), 48: (36, 60), 32: (20, 35), 16: (11, 20)}
+
+
+def read_inventories(ref_dir):
+    return tuple([
+        x for x in json.loads((ref_dir / filename).read_text())
+        if x['family'] == family and x['state'] == 'normal' and x['scale'] == 100
+    ] for filename, family in (('inventory.json', 'F2 arquivos'), ('inventory.pass2.json', 'F1/F2 16 px')))
 
 
 def crop_class(path, bg):
@@ -90,22 +101,21 @@ def hexrgb(h):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ref-dir', default=str(ROOT.parents[2] / '.state' / 'p7' / 'ref') if False else
-                    '/home/pedro/win11-explorer-qt/.state/p7/ref')
-    ap.add_argument('--out', default='/home/pedro/win11-explorer-qt/.state/p7/out/d2')
-    ap.add_argument('--only', default='')
+    ap.add_argument('--ref-dir', type=Path, default=REF_DIR)
+    ap.add_argument('--out', type=Path, default=OUT_DIR)
+    ap.add_argument('--only', metavar='NAME[,NAME...]')
     args = ap.parse_args()
-    ref = Path(args.ref_dir)
-    out = Path(args.out)
+    only = set(args.only.split(',')) if args.only is not None else set(TARGETS)
+    unknown = only - TARGETS.keys()
+    if unknown:
+        ap.error('unknown --only name(s): ' + ', '.join(map(repr, sorted(unknown))))
+    ref, out = args.ref_dir, args.out
     out.mkdir(parents=True, exist_ok=True)
-    inv = json.loads((ref / 'inventory.json').read_text())
-    inv2 = json.loads((ref / 'inventory.pass2.json').read_text())
-    items = [x for x in inv if x['family'] == 'F2 arquivos' and x['state'] == 'normal' and x['scale'] == 100]
+    items, inv2 = read_inventories(ref)
     svgdir = ROOT / 'icons' / 'clean' / 'svg'
-    only = set(filter(None, args.only.split(',')))
     results = []
     for name, ext in TARGETS.items():
-        if only and name not in only:
+        if name not in only:
             continue
         found = {}
         for x in items:
@@ -116,33 +126,35 @@ def main():
             cls = crop_class(p, hexrgb(BG[th]))
             if cls is None:
                 continue
-            found.setdefault((cls, th), (p, x['view'], x['id']))
+            found.setdefault((cls, th), (x, x['view'], None))
         for x in inv2:      # pass-2: real 16-px list captures (override the first-pass 16-px crop when present)
-            if name in LIST16 and x['family'] == 'F1/F2 16 px' and x['id'] == 'list16/details/%s' % LIST16[name] \
-                    and x['state'] == 'normal':
-                found[(16, x['theme'])] = (ref / x['file'], 'list16', x['id'])
+            if name in LIST16 and x['id'] == 'list16/details/%s' % LIST16[name]:
+                found[(16, x['theme'])] = (x, 'list16', None)
         if name == 'file-lnk-overlay':       # ref = the tile cut out of the shortcut crops (fit-only comparison)
             found = {}
             for x in items:
                 if x['id'] == 'shell/file/lnk-file@256' and x['theme'] == 'dark' and x['view'] == 'xl':
-                    im = Image.open(ref / x['file']).convert('RGB')
-                    tp = out / '_ov256.png'
-                    im.crop((0, 199, 46, im.height)).save(tp)
-                    found[(256, 'dark')] = (tp, 'tile-of-lnk', x['id'])
+                    found[(256, 'dark')] = (x, 'tile-of-lnk', (0, 199, 46, None))
             for x in inv2:
-                if x['id'] == 'list16/details/atalho-doc' and x['state'] == 'normal':
-                    im = Image.open(ref / x['file']).convert('RGB')
-                    tp = out / ('_ov16_%s.png' % x['theme'])
-                    im.crop((2, 10, 13, 22)).save(tp)
-                    found[(16, x['theme'])] = (tp, 'tile-of-list16', x['id'])
-        for (cls, th), (p, view, rid) in sorted(found.items()):
+                if x['id'] == 'list16/details/atalho-doc':
+                    found[(16, x['theme'])] = (x, 'tile-of-list16', (2, 10, 13, 22))
+        for (cls, th), (source, view, box) in sorted(found.items()):
             svg = svgdir / (name + ('' if cls in (256, 48) else '@%d' % cls) + '.svg')
             if not svg.exists():
                 continue
             sheet = out / ('%s_%d_%s.png' % (name, cls, th))
-            fit_only = name == 'file-lnk-overlay'
+            p = ref / source['file']
+            fit_only = box is not None
             try:
+                digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                if digest != source['sha256']:
+                    raise ValueError(f'reference SHA-256 differs from inventory: {source["file"]}')
                 if fit_only:
+                    with Image.open(p) as im:
+                        if box[3] is None:
+                            box = (*box[:3], im.height)
+                        p = out / f'_ov{cls}_{th}.png'
+                        im.convert('RGB').crop(box).save(p)
                     r = ra_ = cmp.compare(svg, p, bg=BG[th], ref_scale=1.0, threshold=THRESH[th], sheet=str(sheet), zoom=3 if cls < 100 else 1)
                 else:
                     natural = framed_svg(svg, p, hexrgb(BG[th]), cls, 256 if cls in (256, 48) else cls, THRESH[th])
@@ -151,24 +163,38 @@ def main():
                     r = cmp.compare(tmp, p, bg=BG[th], ref_scale=1.0, align=False, threshold=THRESH[th], sheet=str(sheet), zoom=3 if cls < 100 else 1)
                     ra_ = cmp.compare(svg, p, bg=BG[th], ref_scale=1.0, threshold=THRESH[th])       # box-fitted (shape only)
             except Exception as e:      # noqa: BLE001
-                results.append({'name': name, 'size': cls, 'theme': th, 'error': str(e)})
+                results.append({'name': name, 'size': cls, 'theme': th, 'fit_only': fit_only, 'error': str(e)})
                 continue
             m = r['metrics']
-            results.append({'name': name, 'size': cls, 'theme': th, 'ref_id': rid, 'view': view, 'fit_only': fit_only,
+            results.append({'name': name, 'size': cls, 'theme': th, 'ref_id': source['id'], 'view': view,
+                            'ref_file': source['file'], 'ref_sha256': digest, 'ref_crop_box': box, 'fit_only': fit_only,
                             'ssim': m['ssim'], 'iou': m['iou'], 'ssim_fit': ra_['metrics']['ssim'], 'iou_fit': ra_['metrics']['iou'], 'mae': m['mae_mean'], 'dE_ink': m['delta_e_ink'],
                             'dE_px': m['delta_e_pixel_mean'], 'size_ratio': r['ink_size_ratio'],
                             'offset_px': r['ink_offset_px'], 'ref_ink_rgb': m['ref_ink_rgb'], 'svg_ink_rgb': m['svg_ink_rgb']})
     (out / 'metrics.json').write_text(json.dumps(results, indent=1))
-    lines = ['| icone | tam | tema | SSIM | IoU | SSIM fit | IoU fit | MAE | dE tinta | dE pixel | razao w,h |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    native = ['## Escala nativa (centralizada)', '',
+              '| icone | tam | tema | SSIM | IoU | SSIM fit | IoU fit | MAE | dE tinta | dE pixel | razao w,h |',
+              '|---|---|---|---|---|---|---|---|---|---|---|']
+    fitted = ['## Fit-only (sem medição nativa)', '',
+              '| icone | classe da captura | tema | SSIM fit | IoU fit | MAE fit | dE tinta fit | dE pixel fit | razao w,h pré-fit |',
+              '|---|---|---|---|---|---|---|---|---|']
     for r in results:
+        lines = fitted if r['fit_only'] else native
+        label = '| {name} | {size} | {theme} |'.format(**r)
         if 'error' in r:
-            lines.append('| %s | %s | %s | erro: %s |||||' % (r['name'], r['size'], r['theme'], r['error'][:40]))
+            lines.append(label + ' erro: ' + r['error'][:40] + ' |' + ('|' * (5 if r['fit_only'] else 7)))
         else:
-            lines.append('| %s | %d | %s | %.3f | %.3f | %.3f | %.3f | %.1f | %s | %s | %s |' % (
-                r['name'], r['size'], r['theme'], r['ssim'], r['iou'], r['ssim_fit'], r['iou_fit'], r['mae'], r['dE_ink'], r['dE_px'], r['size_ratio']))
-    (out / 'summary.md').write_text('\n'.join(lines) + '\n')
-    print('\n'.join(lines))
+            if not r['fit_only']:
+                label += ' {ssim:.3f} | {iou:.3f} |'.format(**r)
+            lines.append(label + ' {ssim_fit:.3f} | {iou_fit:.3f} | {mae:.1f} | {dE_ink} | {dE_px} | {size_ratio} |'.format(**r))
+    summary = '\n'.join(native + ([''] + fitted if len(fitted) > 4 else []))
+    (out / 'summary.md').write_text(summary + '\n')
+    print(summary)
+    if not any('error' not in r for r in results):
+        print('d2_compare: no successful measurements', file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

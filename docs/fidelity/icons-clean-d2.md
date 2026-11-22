@@ -36,12 +36,21 @@ linhas "48" abaixo medem a arte de 256 reduzida (limitação conhecida; `text-do
   sem marca do fabricante (`trademark_omitted`).
 - **Selo de atalho** corrigido (tile 37×37 com 2 px de borda `#E4E8EE`, seta de 5 px `#1B9DE2`→`#0984D9`): a referência
   `list96/lg/atalho-doc` está recortada pelo retângulo da lista (a folha aparece cortada), então só serviu como conferência
-  visual do selo; a medição do selo isolado usa o recorte do tile dentro de `lnk-file@256` e `list16/atalho-doc`.
+  visual do selo; a medição do selo isolado usa o recorte do tile dentro de `lnk-file@256` e `list16/details/atalho-doc`.
 
-## Antes/depois (SSIM, escuro salvo indicação; 16 = claro/real)
+## Antes/depois — medição em escala nativa, tema indicado em cada linha
 
-Obs.: o "antes" (leva 2, `metrics_leva2.json`) usou o limiar de tinta antigo (32) e o @16 de 16 px da 1ª passada; nas linhas
-claras o "depois" usa a máscara por diferença de fundo (limiar 3): comparação indicativa, não idêntica.
+**Comparação indicativa nos dois temas: as diferenças antes→depois não isolam o efeito do redesenho.** Mudaram três
+aspectos do protocolo em relação à leva 2 (`metrics_leva2.json`):
+
+- O limiar de diferença de tinta ao fundo (comparação e enquadramento) passou de **32→12 no escuro** e de **32→3 no claro**.
+- No enquadramento do SVG, o limiar do alfa passou de **40→20 nos dois temas**.
+- Houve **três trocas de referência entre pares comparáveis**: as linhas de 16 px claras de `archive`, `shortcut` e
+  `text-document` passaram de `small` (P1) para `list16/details/{arch-zip,atalho-doc,doc-txt}` (P2, respectivamente).
+  As três linhas escuras de 16 px desses ícones também usam P2, mas são novas: não têm valor anterior.
+
+`–` = sem medição anterior. Escala nativa aqui significa que a arte não é reescalada para a caixa de tinta da referência;
+os centros das caixas são alinhados. Nas linhas de 48 px, a arte base de 256 é renderizada a 48 px, sem desenho `@48`.
 
 | ícone | tam/tema | SSIM antes | SSIM depois | IoU depois |
 |---|---|---|---|---|
@@ -50,9 +59,6 @@ claras o "depois" usa a máscara por diferença de fundo (limiar 3): comparaçã
 | shortcut | 32 dark | 0.52 | 0.62 | 0.92 |
 | shortcut | 48 dark | 0.49 | 0.49 | 0.88 |
 | shortcut | 256 dark | 0.31 | 0.84 | 0.98 |
-| file-lnk-overlay | 16 dark | – | 0.69 | 0.96 |
-| file-lnk-overlay | 16 light | – | 0.43 | 0.72 |
-| file-lnk-overlay | 256 dark | – | 0.79 | 0.99 |
 | pdf | 16 light | 0.43 | 0.66 | 0.64 |
 | pdf | 48 dark | 0.52 | 0.59 | 0.94 |
 | pdf | 256 dark | 0.43 | 0.88 | 0.99 |
@@ -103,7 +109,7 @@ claras o "depois" usa a máscara por diferença de fundo (limiar 3): comparaçã
 | file-msi | 48 dark | – | 0.64 | 0.93 |
 | file-msi | 256 dark | – | 0.80 | 0.97 |
 
-### Resumo (médias das linhas medidas)
+### Resumo (médias das 145 linhas em escala nativa; não inclui o selo)
 
 | tam | tema | n | SSIM | IoU | MAE |
 |---|---|---|---|---|---|
@@ -115,15 +121,24 @@ claras o "depois" usa a máscara por diferença de fundo (limiar 3): comparaçã
 | 16 | dark | 3 | 0.856 | 0.922 | 8.5 |
 | 16 | light | 29 | 0.646 | 0.683 | 11.2 |
 
-### Tabela completa
+### Selo isolado (`file-lnk-overlay`) — apenas *fit*, sem medição em escala nativa
 
-`ref` = visualização da captura usada (`list16` = pass2). `file-lnk-overlay` é fit-only (referência = recorte do tile).
+Os escores são da forma depois do ajuste à caixa de tinta do recorte do selo. A classe é a da **captura do atalho**,
+não a dimensão do selo; a razão de largura e altura é a observada antes do ajuste. Não há série histórica do selo.
+
+| classe da captura | tema | ref | SSIM fit | IoU fit | MAE fit | ΔE tinta fit | ΔE px fit | razão w×h pré-fit |
+|---|---|---|---|---|---|---|---|---|
+| 16 | dark | tile-of-list16 | 0.689 | 0.956 | 20.8 | 3.039 | 16.526 | 0.67×0.60 |
+| 16 | light | tile-of-list16 | 0.425 | 0.723 | 16.9 | 2.981 | 15.816 | 0.67×0.60 |
+| 256 | dark | tile-of-lnk | 0.788 | 0.987 | 13.8 | 1.66 | 7.495 | 1.01×1.01 |
+
+### Tabela completa em escala nativa
+
+`ref` = visualização da captura usada (`list16` = P2). SSIM/IoU e erros sem `fit` são da medição nativa; `SSIM fit` é uma
+segunda medição, feita após redimensionar a arte para a caixa de tinta da referência.
 
 | ícone | tam | tema | ref | SSIM | IoU | SSIM fit | MAE | ΔE tinta | ΔE px | razão w×h |
 |---|---|---|---|---|---|---|---|---|---|---|
-| file-lnk-overlay | 16 | dark | tile-of-list16 | 0.689 | 0.956 | 0.689 | 20.8 | 3.039 | 16.526 | 0.67×0.60 |
-| file-lnk-overlay | 16 | light | tile-of-list16 | 0.425 | 0.723 | 0.425 | 16.9 | 2.981 | 15.816 | 0.67×0.60 |
-| file-lnk-overlay | 256 | dark | tile-of-lnk | 0.788 | 0.987 | 0.788 | 13.8 | 1.66 | 7.495 | 1.01×1.01 |
 | document-generic | 16 | light | small | 0.771 | 0.692 | 0.960 | 8.6 | 7.002 | 7.963 | 1.00×1.00 |
 | document-generic | 32 | dark | content | 0.908 | 0.957 | 0.874 | 6.2 | 1.675 | 4.348 | 1.00×1.00 |
 | document-generic | 48 | dark | tiles | 0.741 | 0.901 | 0.974 | 13.1 | 0.182 | 5.811 | 0.93×0.95 |
@@ -270,6 +285,20 @@ claras o "depois" usa a máscara por diferença de fundo (limiar 3): comparaçã
 | file-msi | 48 | light | xl | 0.659 | 0.921 | 0.630 | 14.3 | 1.938 | 10.336 | 0.98×0.96 |
 | file-msi | 256 | dark | xl | 0.803 | 0.974 | 0.814 | 13.7 | 0.565 | 7.767 | 1.00×1.00 |
 
+## Proveniência e reprodução
+
+- `metrics.json` liga cada medição ao ID, tema, caminho e SHA-256 do PNG original em `inventory.json` (P1) ou
+  `inventory.pass2.json` (P2). Para o selo, o hash é do PNG original inventariado; `ref_crop_box` delimita o sub-recorte
+  medido, em pixels relativos a esse PNG.
+- `d2.provenance.json` guarda esses pares em `references`, por tema e classe medida, com `crop_box` para o selo. O primeiro
+  par (maior classe, escuro primeiro quando ambos existem) também preenche `ref_sha256` e o primeiro ID de `refs`.
+  `reference_fallback: true` identifica variante sem medição própria: cita a maior classe medida do mesmo ícone,
+  sem atribuir ao tamanho ausente o ID ou as métricas de outro recorte.
+- Para reproduzir sem tocar nos JSON compartilhados, rode `d2_compare.py --ref-dir "$ref" --out "$scratch/d2"` e
+  `d2_fragments.py --ref-dir "$ref" --metrics "$scratch/d2/metrics.json" --out "$scratch/fragments"` com `/usr/bin/python3 -B`.
+  O comparador retorna 2 se `--only` contiver um nome desconhecido, e 1 se não houver nenhuma medição bem-sucedida
+  (zero linhas ou só erros). Nesses últimos casos, preserva `metrics.json` e `summary.md` para diagnóstico.
+
 ## Limitações / honestidade
 
 - Paridade **não** declarada. Ainda fracos: `file-url`/`file-web` (globo genérico de propósito: a referência é o logo do
@@ -282,5 +311,5 @@ claras o "depois" usa a máscara por diferença de fundo (limiar 3): comparaçã
 - Referências `list96` (pass2) são recortadas pela borda do retângulo da lista (folha cortada, zip sem tab inteiro,
   `img-a/b.png` são miniaturas de gradiente): **não** usadas em métricas de 96 px; não há `@96`.
 - Sobreposição de nuvem/cadeado: UNCAPTURED. Selecionado (fundo de destaque) e 200 %/300 %: não medidos.
-- `file-hidden`, `video`, `database`, `code`, `csv`… compartilham arte com `text-document`/`audio`/`file-dll`/folha genérica
-  (a VM mostra o mesmo ícone), então herdam as mesmas métricas.
+- `file-hidden`, `video`, `database`, `code`, `csv`… reutilizam formas de `text-document`/`audio`/`file-dll`/folha genérica.
+  Mesmo quando o SVG é idêntico, cada linha relata a medição feita contra a sua própria captura.
