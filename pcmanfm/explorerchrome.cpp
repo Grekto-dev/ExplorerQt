@@ -1289,9 +1289,11 @@ void MainWindow::updateExplorerDeleteLabel() {
 
 void MainWindow::applyExplorerTheme() {
     const bool dark = ExplorerAnimation::darkMode();
-    if(dark == explorerDark_) return;
+    const QString iconSet = ExplorerIcons::iconSetName();   // clean <-> fluent (Application::setCleanIconSet sends ThemeChange)
+    if(dark == explorerDark_ && iconSet == explorerIconSet_) return;
     explorerDark_ = dark;
-    ExplorerIcons::installTheme();   // views/places follow with the matching generated Fluent theme
+    explorerIconSet_ = iconSet;
+    ExplorerIcons::installTheme();   // views/places follow with the matching generated icon theme (the stylesheet below embeds icon files)
     setStyleSheet(explorerStyleSheet());
     for(auto* button : findChildren<QToolButton*>()) {
         if(!button->styleSheet().isEmpty()) ExplorerAnimation::styleButton(button);
@@ -1310,6 +1312,7 @@ void MainWindow::setupExplorerChrome() {
     if(!explorerInstallFonts()) setFont(QFont(QStringLiteral("Noto Sans"),ExplorerTokens::kFontPointSize));   // Selawik 9 pt = application font when embedded
     setWindowIcon(icon("folder"));
     explorerDark_ = ExplorerAnimation::darkMode();
+    explorerIconSet_ = ExplorerIcons::iconSetName();
     // QToolBar caches style-derived layout metrics at polish time.
     ui.toolBar->setObjectName(QStringLiteral("explorerNavigation"));
     auto* commands = new CommandToolBar(this);

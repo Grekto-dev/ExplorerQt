@@ -287,6 +287,7 @@ private:
     QAction* explorerDetails_ = nullptr;
     QActionGroup* explorerViewModes_ = nullptr;
     bool explorerDark_ = false; // scheme the chrome stylesheet was last generated for
+    QString explorerIconSet_;   // icon set (ExplorerIcons::iconSetName()) it was last generated for
     QWidget* explorerTitle_ = nullptr;
     Ui::MainWindow ui;
     Fm::PathEdit* pathEntry_;

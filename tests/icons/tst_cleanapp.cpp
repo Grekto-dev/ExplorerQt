@@ -438,6 +438,41 @@ private Q_SLOTS:
             QCOMPARE(window.grab().toImage(), cleanShot);
         }
     }
+
+    // Evidence only (CLEAN_APP_LIST_DIR=<folder> CLEAN_APP_SHOT_DIR=<out>): the real window listing that folder in the clean and in
+    // the Fluent set, light and dark, in the details list and in the large-icon view, plus a side-by-side composite.
+    void savesCleanVersusFluentScreenshots() {
+        const QString dir = qEnvironmentVariable("CLEAN_APP_LIST_DIR"), out = qEnvironmentVariable("CLEAN_APP_SHOT_DIR");
+        if(dir.isEmpty() || out.isEmpty()) QSKIP("evidence run only");
+        for(bool dark : {false, true}) {
+            for(int mode = 0; mode < 2; ++mode) {
+                QImage shots[2];
+                for(int set = 0; set < 2; ++set) {
+                    setScheme(dark);
+                    g_app->setCleanIconSet(set == 0);
+                    MainWindow window(Fm::FilePath::fromLocalPath(dir.toUtf8().constData()));
+                    window.resize(1104, 642);
+                    window.show();
+                    QVERIFY(QTest::qWaitForWindowExposed(&window));
+                    auto* view = window.currentPage()->folderView();
+                    QTRY_VERIFY(view->model()->rowCount() > 0);
+                    if(mode == 1) view->setViewMode(Fm::FolderView::IconMode);
+                    QTest::qWait(700);
+                    shots[set] = window.grab().toImage();
+                    const QString base = QStringLiteral("%1/%2-%3-%4").arg(out, set == 0 ? QStringLiteral("clean") : QStringLiteral("fluent"), dark ? QStringLiteral("dark") : QStringLiteral("light"), mode == 0 ? QStringLiteral("list") : QStringLiteral("icons"));
+                    QVERIFY(shots[set].save(base + QStringLiteral(".png")));
+                }
+                QImage both(shots[0].width() + shots[1].width(), qMax(shots[0].height(), shots[1].height()), QImage::Format_ARGB32);
+                both.fill(Qt::gray);
+                QPainter painter(&both);
+                painter.drawImage(0, 0, shots[0]);
+                painter.drawImage(shots[0].width(), 0, shots[1]);
+                painter.end();
+                QVERIFY(both.save(QStringLiteral("%1/side-by-side-%2-%3.png").arg(out, dark ? QStringLiteral("dark") : QStringLiteral("light"), mode == 0 ? QStringLiteral("list") : QStringLiteral("icons"))));
+            }
+        }
+        g_app->setCleanIconSet(true);
+    }
 };
 
 int main(int argc, char** argv) {

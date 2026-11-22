@@ -78,10 +78,11 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
         // ExplorerIcons::installTheme()). It is not user-selectable: listing installed themes here made OK swap it for
         // a random installed theme and persist FallbackIconThemeName. Show the embedded theme, disabled.
         ui.iconTheme->clear();
-        ui.iconTheme->addItem(tr("Fluent (built-in, follows the light/dark scheme)"), ExplorerIcons::themeName(false));
+        ui.iconTheme->addItem(ExplorerIcons::cleanSetActive() ? tr("Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)")
+                                                               : tr("Fluent (built-in, follows the light/dark scheme)"), ExplorerIcons::themeName(false));
         ui.iconTheme->setCurrentIndex(0);
         ui.iconTheme->setEnabled(false);
-        ui.iconTheme->setToolTip(tr("The built-in Fluent icon theme is always used and cannot be changed here."));
+        ui.iconTheme->setToolTip(tr("The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options > General."));
     }
     else { // auto-detection of icon theme works, hide the fallback icon theme combo box.
         ui.iconThemeLabel->hide();
