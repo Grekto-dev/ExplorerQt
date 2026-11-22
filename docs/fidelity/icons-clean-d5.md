@@ -217,3 +217,26 @@ diagnósticas anotadas, não equivalência da arte.
   **284 SVGs, 0 problemas**.
 - Sugestões de aliases (sem colisão com a d4): `expand`→usar `tree-expand` na árvore; `pin`→`pin-nav` nos itens fixos do painel
   de navegação; `sort-asc/sort-desc`→`header-sort-asc/desc` no cabeçalho do detalhe.
+
+## Contraste da seta de ordenação (medição do coordenador sobre a saída de `d5_sort_contrast.py`)
+
+Medido a 1× (recortes P2 `header/sort-up|sort-down`, claro e escuro, contra o fundo do cabeçalho) com o rasterizador do
+Qt 6.8.3 (`QIcon → pixmap`, mesmo caminho do app) para o SVG. Gate do app: ≥ 3 px conectados com razão ≥ 3:1 e extensão ≥
+metade da tinta. Os números vêm de `.state/p7/out/d5/d5_sort_contrast.json` (fora do Git); reproduzir com
+`/usr/bin/python3 tools/icons/drivers/d5_sort_contrast.py`.
+
+| Seta | Tema | Pico na REFERÊNCIA | Grupo conectado ≥ 3:1 (ref) | Pico no nosso SVG (Qt) | Grupo conectado (nosso) | Passa o gate? |
+|---|---|---|---|---|---|---|
+| crescente | claro | 7,01 | 7 px | 3,95 | 6 px | ref sim / nosso sim |
+| crescente | escuro | 7,66 | 8 px | 5,03 | 8 px | ref sim / nosso sim |
+| decrescente | claro | 3,69 | 3 px | 3,41 | 2 px | **ref não** / nosso não |
+| decrescente | escuro | 4,70 | 3 px | 4,58 | 3 px | **ref não** / nosso não |
+
+Leitura: a seta decrescente do próprio Explorer, medida na captura da VM, já não passa o gate do projeto (pico 3,69:1 no claro,
+3 px conectados). O nosso desenho, com traço 0,58, fica 0,28 abaixo no claro e praticamente igual no escuro. A baixa
+legibilidade a 1× é portanto **fiel à referência**, e não um erro de desenho. As variantes de traço (0,65 a 1,0) aumentam o MAE
+nativo contra a referência (0,58: 2,3; 0,75: 4,8; 1,0: 8,5 no claro, arte rasterizada por rsvg) e pioram o SSIM do app; por
+isso a recomendação é **manter 0,58** e tratar o `QEXPECT_FAIL` do teste do app como limite herdado da referência (a 1,5× e 2×
+passa). Ressalvas: a cor da tinta do Windows não é observável (cinza ajustado de d5); o tamanho medido na referência é 7×4 e o
+raster do app dá 8×4 (meio pixel de diferença de posição, `x-0,5` dá 7×4 mas com contraste menor); a medição usa os mesmos
+recortes em que o traço foi ajustado.
