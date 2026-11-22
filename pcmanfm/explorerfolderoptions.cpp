@@ -16,6 +16,8 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QStyleOptionButton>
+#include <QStyleOptionFocusRect>
+#include <QStylePainter>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
@@ -54,12 +56,38 @@ public:
     }
 };
 
+// D5 `checkbox-unchecked` / `checkbox-checked` (13x13, coloured, the same artwork in both schemes): used only while the clean set
+// is active and has the art. PartiallyChecked and disabled boxes have no captured art and keep the painter below.
+QString cleanCheckboxArt(const QCheckBox* box) {
+    if(!box->isEnabled() || box->checkState() == Qt::PartiallyChecked || !ExplorerIcons::cleanSetActive()) return {};
+    const QString name = box->isChecked() ? QStringLiteral("checkbox-checked") : QStringLiteral("checkbox-unchecked");
+    return ExplorerIcons::resourcePath(name, false).contains(QStringLiteral("win11-clean")) ? name : QString();
+}
+
 // Keep the indicator on the light surface even if a platform style draws a dark one.
 class OptionsCheckBox final : public QCheckBox {
 public:
     using QCheckBox::QCheckBox;
 protected:
     void paintEvent(QPaintEvent* event) override {
+        if(const QString art = cleanCheckboxArt(this); !art.isEmpty()) {
+            // Same pieces as QCommonStyle's CE_CheckBox, minus the style's own indicator (the SVG replaces it).
+            QStylePainter p(this);
+            QStyleOptionButton button;
+            initStyleOption(&button);
+            QStyleOptionButton contents = button;
+            contents.rect = style()->subElementRect(QStyle::SE_CheckBoxContents, &button, this);
+            p.drawControl(QStyle::CE_CheckBoxLabel, contents);
+            if(button.state & QStyle::State_HasFocus) {
+                QStyleOptionFocusRect focus;
+                focus.QStyleOption::operator=(button);
+                focus.rect = style()->subElementRect(QStyle::SE_CheckBoxFocusRect, &button, this);
+                p.drawPrimitive(QStyle::PE_FrameFocusRect, focus);
+            }
+            const QRect r = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &button, this);
+            ExplorerIcons::icon(art).paint(&p, QRect(r.topLeft() + QPoint((r.width() - 13) / 2, (r.height() - 13) / 2), QSize(13, 13)));
+            return;
+        }
         QCheckBox::paintEvent(event);
         QStyleOptionButton button;
         initStyleOption(&button);

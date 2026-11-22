@@ -3,6 +3,7 @@
 #include "explorercontextmenu.h"
 #include "application.h"
 #include "exploreranimation.h"
+#include "explorericons.h"
 #include "explorertokens.h"
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/archiver.h>
@@ -549,7 +550,9 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
                 if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()))
                     for(const auto& d : dirs) app->openFolderInTerminal(d->path());
             });
-            terminal->setIcon(QIcon::fromTheme(QStringLiteral("utilities-terminal")));
+            // D6: the Terminal is the one icon the classic menu keeps; it takes the clean `terminal` art when that set is active.
+            terminal->setIcon(ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(QStringLiteral("terminal"), false).contains(QStringLiteral("win11-clean"))
+                              ? ExplorerIcons::icon(QStringLiteral("terminal")) : QIcon::fromTheme(QStringLiteral("utilities-terminal")));
             terminal->setObjectName(QStringLiteral("explorerClassicTerminal"));
         }
     }

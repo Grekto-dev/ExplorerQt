@@ -167,3 +167,18 @@ if(EXPLORER_ICON_THEME STREQUAL "clean")
         set_tests_properties(explorer-chrome-clean-dpr-${_dpr} PROPERTIES TIMEOUT 60 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
     endforeach()
 endif()
+
+# WS3 (D5/D6): caixas Clean, aviso Clean e ícones dos menus modernos, com o conjunto Clean pedido explicitamente. Cada teste troca
+# também a variável por conta própria para provar o fallback Fluent; o segundo de Propriedades roda a 2x (DPR real do widget).
+add_test(NAME explorer-folder-options-clean COMMAND tst_explorerfolderoptions optionsCheckBoxesUseTheCleanCheckboxArtAndKeepTheFluentPainter iconSetCheckboxIsComplete_appliesCancelsRestoresAndSwitchesLive)
+set_tests_properties(explorer-folder-options-clean PROPERTIES TIMEOUT 45
+    ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_test(NAME explorer-properties-clean COMMAND tst_explorerproperties classicCheckUsesTheCleanCheckboxArtAndFallsBackToFluentPainter errorPromptUsesTheCleanWarningIconAndFallsBack readOnlyFileApplyAndRestore)
+set_tests_properties(explorer-properties-clean PROPERTIES TIMEOUT 60
+    ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_test(NAME explorer-properties-dpr2-clean COMMAND tst_explorerproperties classicCheckUsesTheCleanCheckboxArtAndFallsBackToFluentPainter errorPromptUsesTheCleanWarningIconAndFallsBack)
+set_tests_properties(explorer-properties-dpr2-clean PROPERTIES TIMEOUT 60
+    ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH};QT_SCREEN_SCALE_FACTORS=;QT_FONT_DPI=96;QT_ENABLE_HIGHDPI_SCALING=1;QT_USE_PHYSICAL_DPI=0;QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough;QT_DPI_ADJUSTMENT_POLICY=AdjustDpi;QT_SCALE_FACTOR=2")
+add_test(NAME explorer-ctxmenu-clean COMMAND tst_ctxmenu modernMenuIconsFollowTheCleanSetAndFallBack classicMenuKeepsIconsClearedExceptTheCleanTerminal classicFolderOrderLabelsBoldArrowsIcons)
+set_tests_properties(explorer-ctxmenu-clean PROPERTIES TIMEOUT 60
+    ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

@@ -29,6 +29,7 @@
 #include "launcher.h"
 #include "explorerchrome.h"
 #include "explorerproperties.h"
+#include "explorericons.h"
 #include "explorercontextmenu.h"
 #include <QAction>
 #include <QPainter>
@@ -55,6 +56,16 @@
 
 namespace PCManFM {
 namespace {
+
+// D6 modern context menu: the clean art (`open-in-new-tab`, `open-in-new-window`, `terminal`) only while the clean set is active and has
+// the name; otherwise the previous freedesktop name resolves through the icon theme exactly as before.
+QIcon menuIcon(const QString& cleanName, const QString& themeName) {
+    if(ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(cleanName, false).contains(QStringLiteral("win11-clean"))) {
+        const QIcon art = ExplorerIcons::icon(cleanName);
+        if(!art.isNull()) return art;
+    }
+    return QIcon::fromTheme(themeName);
+}
 
 } // namespace
 
@@ -378,12 +389,12 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 
     ExplorerContextMenu::FileMenuParts classicParts;   // the actions below, handed to the Windows 10 layout when it is enabled
     if(all_directory) {
-        QAction* action = new QAction(QIcon::fromTheme(QStringLiteral("tab-new")), tr("Open in New T&ab"), menu);
+        QAction* action = new QAction(menuIcon(QStringLiteral("open-in-new-tab"), QStringLiteral("tab-new")), tr("Open in New T&ab"), menu);
         connect(action, &QAction::triggered, this, &View::onNewTab);
         menu->insertAction(menu->separator1(), action);
         classicParts.newTab = action;
 
-        action = new QAction(QIcon::fromTheme(QStringLiteral("window-new")), tr("Open in New Win&dow"), menu);
+        action = new QAction(menuIcon(QStringLiteral("open-in-new-window"), QStringLiteral("window-new")), tr("Open in New Win&dow"), menu);
         connect(action, &QAction::triggered, this, &View::onNewWindow);
         menu->insertAction(menu->separator1(), action);
         classicParts.newWindow = action;
@@ -392,7 +403,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
         // action = menu->addAction(_("Search"));
 
         if(all_native) {
-            action = new QAction(QIcon::fromTheme(QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
+            action = new QAction(menuIcon(QStringLiteral("terminal"), QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
             connect(action, &QAction::triggered, this, &View::onOpenInTerminal);
             menu->insertAction(menu->separator1(), action);
             classicParts.terminal = action;
@@ -408,11 +419,11 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 
         if(folder() && folder()->path().hasUriScheme("search")
            && files.size() == 1 && !files.front()->isDir()) {
-            QAction* action = new QAction(QIcon::fromTheme(QStringLiteral("tab-new")), tr("Show in New T&ab"), menu);
+            QAction* action = new QAction(menuIcon(QStringLiteral("open-in-new-tab"), QStringLiteral("tab-new")), tr("Show in New T&ab"), menu);
             connect(action, &QAction::triggered, this, &View::onNewTab);
             menu->insertAction(menu->separator1(), action);
 
-            action = new QAction(QIcon::fromTheme(QStringLiteral("window-new")), tr("Show in New Win&dow"), menu);
+            action = new QAction(menuIcon(QStringLiteral("open-in-new-window"), QStringLiteral("window-new")), tr("Show in New Win&dow"), menu);
             connect(action, &QAction::triggered, this, &View::onNewWindow);
             menu->insertAction(menu->separator1(), action);
         }
@@ -432,7 +443,7 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     explorerInterceptProperties(menu, folder, window());
     QAction* terminalAction = nullptr;
     if(folder && folder->isNative()) {
-        QAction *action = new QAction(QIcon::fromTheme(QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
+        QAction *action = new QAction(menuIcon(QStringLiteral("terminal"), QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
         connect(action, &QAction::triggered, this, [folder] {
             Application* app = static_cast<Application*>(qApp);
             app->openFolderInTerminal(folder->path());

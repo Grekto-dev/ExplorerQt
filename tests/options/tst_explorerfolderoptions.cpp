@@ -33,6 +33,10 @@
 #include <unistd.h>
 #include <QFileInfo>
 #include <QSettings>
+#include <cmath>
+#include <QPainter>
+#include <QStyle>
+#include <QStyleOptionButton>
 
 using namespace PCManFM;
 
@@ -56,6 +60,52 @@ class FolderOptionsTest : public QObject {
         }
         return {};
     }
+
+
+    // ---- Caixas D5: `checkbox-unchecked`/`checkbox-checked` (13x13, iguais nos dois temas) ----
+    static double luminance(const QColor& c) {
+        const auto lin = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * lin(c.redF()) + 0.7152 * lin(c.greenF()) + 0.0722 * lin(c.blueF());
+    }
+    static double contrast(const QColor& a, const QColor& b) {
+        const double la = luminance(a), lb = luminance(b);
+        return (qMax(la, lb) + 0.05) / (qMin(la, lb) + 0.05);
+    }
+    // Indicador do widget real (grab de verdade, com o DPR da janela); `rect` em coordenadas lógicas do checkbox.
+    static QRect indicatorRect(QCheckBox* box) {
+        QStyleOptionButton option;
+        option.initFrom(box);
+        option.rect = box->rect();
+        return box->style()->subElementRect(QStyle::SE_CheckBoxIndicator, &option, box);
+    }
+    // Recorte do grab() da JANELA real (o que o usuário vê, com o fundo e o DPR dela), em coordenadas lógicas do widget.
+    static QImage grabRect(QWidget* widget, const QRect& logical) {
+        QWidget* top = widget->window();
+        const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        const qreal dpr = image.devicePixelRatio();
+        const QPoint origin = widget->mapTo(top, logical.topLeft());
+        return image.copy(QRect(origin * dpr, logical.size() * dpr));
+    }
+    static int countRgb(const QImage& image, QRgb rgb) {
+        int n = 0;
+        for(int y = 0; y < image.height(); ++y)
+            for(int x = 0; x < image.width(); ++x) n += (image.pixel(x, y) & 0xffffff) == (rgb & 0xffffff);
+        return n;
+    }
+    static QColor surroundOf(QCheckBox* box) {   // fundo real ao lado da caixa, lido da janela já pintada
+        return grabRect(box, QRect(-2, box->height() / 2, 1, 1)).pixelColor(0, 0);
+    }
+    // Troca o conjunto também pela variável (ela vence a preferência); devolve o valor anterior ao restaurar.
+    struct SetOverride {
+        QByteArray previous;
+        bool had = qEnvironmentVariableIsSet("EXPLORER_ICON_SET");
+        SetOverride() : previous(qgetenv("EXPLORER_ICON_SET")) {}
+        void set(bool clean) { qputenv("EXPLORER_ICON_SET", clean ? "clean" : "fluent"); app()->setCleanIconSet(clean); }
+        ~SetOverride() {
+            if(had) qputenv("EXPLORER_ICON_SET", previous); else qunsetenv("EXPLORER_ICON_SET");
+            app()->setCleanIconSet(true);
+        }
+    };
 
 private Q_SLOTS:
     void initTestCase() {
@@ -248,6 +298,10 @@ private Q_SLOTS:
         QVERIFY2(!boxRect.intersects(classicRect), "the icon set checkbox overlaps the classic menu row");
         const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
         if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-general-iconset.png"))));
+        if(compiledWithClean) {   // D5: a caixa marcada (#005FB8) e a desmarcada (#626262) são o SVG Clean no indicador real
+            QVERIFY(countRgb(grabRect(box, indicatorRect(box)), 0x005FB8) > 0);
+            QVERIFY(countRgb(grabRect(classic, indicatorRect(classic)), 0x626262) > 0);
+        }
 
         if(!compiledWithClean) {
             box->click();
@@ -274,6 +328,10 @@ private Q_SLOTS:
         QVERIFY(!ExplorerIcons::cleanSetActive());
         QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-fluent")));
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        {   // troca ao vivo: o diálogo aberto volta ao painter Fluent (sem #626262)
+            auto* liveClassic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+            QCOMPARE(countRgb(grabRect(liveClassic, indicatorRect(liveClassic)), 0x626262), 0);
+        }
         const QString file = app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
         QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("fluent"));
 
@@ -287,6 +345,100 @@ private Q_SLOTS:
         QVERIFY(app()->settings().cleanIconSet());
         QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-clean")));
         QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("clean"));
+    }
+
+
+    void optionsCheckBoxesUseTheCleanCheckboxArtAndKeepTheFluentPainter() {
+        if(!compiledWithClean) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        auto* off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));   // OptionsCheckBox, desmarcada
+        auto* on = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));          // OptionsCheckBox, marcada
+        QVERIFY(off && on && on->isChecked() && !off->isChecked());
+        QVERIFY(off->isEnabled() && on->isEnabled());
+        const qreal dpr = off->devicePixelRatioF();
+        const auto art = [&](const char* name, QCheckBox* box, const QColor& surround) {
+            const QRect r = indicatorRect(box);
+            QImage expected(r.size() * dpr, QImage::Format_ARGB32_Premultiplied);
+            expected.setDevicePixelRatio(dpr);
+            expected.fill(surround);
+            QPainter painter(&expected);
+            const QPoint at((r.width() - 13) / 2, (r.height() - 13) / 2);
+            ExplorerIcons::icon(QString::fromLatin1(name)).paint(&painter, QRect(at, QSize(13, 13)));
+            painter.end();
+            return expected;
+        };
+        const QRect rOff = indicatorRect(off), rOn = indicatorRect(on);
+        const QColor surroundOff = surroundOf(off), surroundOn = surroundOf(on);
+
+        // 1) Arte Clean: pixels exatos do SVG, sem resto do indicador do Fusion, e #626262 / #005FB8 no indicador.
+        const QImage gotOff = grabRect(off, rOff), gotOn = grabRect(on, rOn);
+        QVERIFY2(ExplorerIcons::resourcePath(QStringLiteral("checkbox-unchecked"), false).contains(QStringLiteral("win11-clean")), "precisa da arte Clean");
+        QVERIFY2(countRgb(gotOff, 0x626262) >= int(16 * dpr * dpr), qPrintable(QStringLiteral("borda #626262: %1").arg(countRgb(gotOff, 0x626262))));
+        QVERIFY2(countRgb(gotOn, 0x005FB8) >= int(100 * dpr * dpr), qPrintable(QStringLiteral("preenchimento #005FB8: %1").arg(countRgb(gotOn, 0x005FB8))));
+        QCOMPARE(countRgb(gotOff, 0x6b6b6b), 0);   // a borda do painter antigo
+        QCOMPARE(countRgb(gotOn, 0x0067b9), 0);
+        QCOMPARE(gotOff, art("checkbox-unchecked", off, surroundOff));
+        QCOMPARE(gotOn, art("checkbox-checked", on, surroundOn));
+        // Contraste no fundo real do painel (sempre claro): relatado e acima de 3:1.
+        const double cBorder = contrast(QColor(0x626262), surroundOff), cFill = contrast(QColor(0x005FB8), surroundOn);
+        qInfo().noquote() << QStringLiteral("contraste Opções: borda #626262 sobre %1 = %2:1; marcada #005FB8 sobre %3 = %4:1")
+                             .arg(surroundOff.name()).arg(cBorder, 0, 'f', 2).arg(surroundOn.name()).arg(cFill, 0, 'f', 2);
+        QVERIFY(cBorder >= 3.0 && cFill >= 3.0);
+        const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
+        if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-checkbox-clean.png"))));
+
+        // 2) PartiallyChecked não tem SVG: painter atual nos dois conjuntos (sem a arte Clean).
+        off->setTristate(true);
+        off->setCheckState(Qt::PartiallyChecked);
+        const QImage partialClean = grabRect(off, rOff);
+        QCOMPARE(countRgb(partialClean, 0x626262), 0);
+        QCOMPARE(countRgb(partialClean, 0x005FB8), 0);
+        off->setCheckState(Qt::Unchecked);
+        off->setTristate(false);
+
+        // 3) Troca ao vivo para o Fluent: o painter anterior, com o diálogo aberto.
+        set.set(false);
+        QVERIFY(!ExplorerIcons::cleanSetActive());
+        const QImage fluentOff = grabRect(off, rOff), fluentOn = grabRect(on, rOn);
+        QCOMPARE(countRgb(fluentOff, 0x626262), 0);
+        QCOMPARE(countRgb(fluentOn, 0x005FB8), 0);
+        QVERIFY(countRgb(fluentOff, 0x6b6b6b) > 0);
+        QVERIFY(countRgb(fluentOn, 0x0067b9) > 0);
+        off->setTristate(true);
+        off->setCheckState(Qt::PartiallyChecked);
+        QCOMPARE(grabRect(off, rOff), partialClean);   // o tri-state é igual nos dois conjuntos
+        off->setCheckState(Qt::Unchecked);
+        off->setTristate(false);
+
+        // 4) E de volta ao Clean, também ao vivo.
+        set.set(true);
+        QCOMPARE(grabRect(off, rOff), gotOff);
+        QCOMPARE(grabRect(on, rOn), gotOn);
+
+        // 5) Sob o shell escuro o painel continua claro e a arte é a mesma (sem `.dark`): pixels idênticos, mesmo contraste.
+        const QPalette savedPalette = QApplication::palette();
+        const auto restorePalette = qScopeGuard([&] { QApplication::setPalette(savedPalette); });
+        QPalette dark;
+        dark.setColor(QPalette::Window, QColor(32, 32, 32)); dark.setColor(QPalette::WindowText, Qt::white);
+        dark.setColor(QPalette::Base, QColor(28, 28, 28)); dark.setColor(QPalette::Text, Qt::white);
+        QApplication::setPalette(dark);
+        dialog->close();
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        dialog = open(window);
+        QVERIFY(dialog);
+        off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        on = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
+        QVERIFY(off && on);
+        QCOMPARE(grabRect(off, indicatorRect(off)), gotOff);
+        QCOMPARE(grabRect(on, indicatorRect(on)), gotOn);
+        QVERIFY(contrast(QColor(0x626262), surroundOf(off)) >= 3.0 && contrast(QColor(0x005FB8), surroundOf(on)) >= 3.0);
     }
 
     void iconSetOverride_data() {

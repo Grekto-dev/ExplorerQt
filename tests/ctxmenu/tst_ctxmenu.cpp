@@ -2,6 +2,7 @@
 // Classic (Windows 10) context menus: order/labels, real actions, pixels vs ctx-classic-folder.png, persistence, keyboard.
 #include "application.h"
 #include "explorercontextmenu.h"
+#include "explorericons.h"
 #include "explorerfolderoptions.h"
 #include "explorertokens.h"
 #include "mainwindow.h"
@@ -66,6 +67,24 @@ QList<int> fullRows(const QImage& img, const QColor& line, int y0, int y1) {
     }
     return rows;
 }
+// D6: icon of an action as the menu resolves it (16 px logical, the engine/theme decides the artwork).
+QImage iconImage(const QIcon& icon) { return icon.pixmap(QSize(16, 16)).toImage(); }
+// Text of the modern libfm/app items is untranslated English in the tests; the classic menu is pt-BR.
+QAction* findAny(QMenu* m, std::initializer_list<const char*> texts) {
+    for(QAction* a : m->actions())
+        for(const char* t : texts) if(plain(a->text()) == QString::fromUtf8(t)) return a;
+    return nullptr;
+}
+// The environment wins over the preference: switch both and restore the original value.
+struct SetOverride {
+    QByteArray previous = qgetenv("EXPLORER_ICON_SET");
+    bool had = qEnvironmentVariableIsSet("EXPLORER_ICON_SET");
+    void set(bool clean) { qputenv("EXPLORER_ICON_SET", clean ? "clean" : "fluent"); static_cast<Application*>(qApp)->setCleanIconSet(clean); }
+    ~SetOverride() {
+        if(had) qputenv("EXPLORER_ICON_SET", previous); else qunsetenv("EXPLORER_ICON_SET");
+        static_cast<Application*>(qApp)->setCleanIconSet(true);
+    }
+};
 }  // namespace
 
 class CtxMenuTest : public QObject {
@@ -224,6 +243,73 @@ private Q_SLOTS:
             QVERIFY(!find(m, QStringLiteral("Mover para a Lixeira")));
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+
+    // D6: open-in-new-tab / open-in-new-window / terminal reach the modern menu when the clean set is active and has the art;
+    // otherwise (Fluent) the previous QIcon::fromTheme names stay.
+    void modernMenuIconsFollowTheCleanSetAndFallBack() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        struct Item { std::initializer_list<const char*> texts; const char* cleanName; const char* themeName; };
+        const Item items[] = {
+            {{"Open in New Tab", "Abrir em nova guia"}, "open-in-new-tab", "tab-new"},
+            {{"Open in New Window", "Abrir em nova janela"}, "open-in-new-window", "window-new"},
+            {{"Open in Terminal", "Abrir no Terminal"}, "terminal", "utilities-terminal"},
+        };
+        for(const bool clean : {true, false}) {
+            set.set(clean);
+            QCOMPARE(ExplorerIcons::cleanSetActive(), clean);
+            MainWindow w(path(root_->path()));
+            w.show();
+            const auto verify = [&](QMenu* m, bool folderClick) {
+                QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
+                for(const Item& item : items) {
+                    QAction* act = findAny(m, item.texts);
+                    if(!folderClick && std::string(item.cleanName) != "terminal") { QVERIFY2(!act, item.cleanName); continue; }   // folder background: only Terminal
+                    QVERIFY2(act, item.cleanName);
+                    const QImage got = iconImage(act->icon());
+                    if(clean) {
+                        QVERIFY(ExplorerIcons::resourcePath(QString::fromLatin1(item.cleanName), false).contains(QStringLiteral("win11-clean")));
+                        const QImage art = iconImage(ExplorerIcons::icon(QString::fromLatin1(item.cleanName)));
+                        QVERIFY2(!art.isNull(), item.cleanName);
+                        QVERIFY2(got == art, qPrintable(QStringLiteral("%1 não usa a arte Clean").arg(QString::fromLatin1(item.cleanName))));
+                    } else {
+                        QVERIFY2(got == iconImage(QIcon::fromTheme(QString::fromLatin1(item.themeName))), item.cleanName);
+                    }
+                }
+            };
+            rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) { verify(m, true); });
+            QVERIFY(!QTest::currentTestFailed());
+            rightClick(w, QString(), [&](QMenu* m) { verify(m, false); });
+            QVERIFY(!QTest::currentTestFailed());
+        }
+    }
+
+    // D6 no menu clássico: só o Terminal ganha a arte Clean; os demais itens continuam sem ícone, em um ou vários itens.
+    void classicMenuKeepsIconsClearedExceptTheCleanTerminal() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        settings().setClassicContextMenu(true);
+        for(const bool clean : {true, false}) {
+            set.set(clean);
+            MainWindow w(path(root_->path()));
+            w.show();
+            const auto verify = [&](QMenu* m) {
+                QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
+                QAction* terminal = find(m, QStringLiteral("Abrir no Terminal"));
+                QVERIFY(terminal);
+                if(clean) QVERIFY(iconImage(terminal->icon()) == iconImage(ExplorerIcons::icon(QStringLiteral("terminal"))));
+                else QVERIFY(iconImage(terminal->icon()) == iconImage(QIcon::fromTheme(QStringLiteral("utilities-terminal"))));
+                if(clean) QVERIFY(!iconImage(terminal->icon()).isNull());
+                for(QAction* act : m->actions())
+                    if(!act->isSeparator() && act != terminal) QVERIFY2(act->icon().isNull(), qPrintable(act->text()));
+            };
+            rightClick(w, QStringLiteral("Documentos"), verify);                                        // só pastas
+            QVERIFY(!QTest::currentTestFailed());
+            rightClickMany(w, {QStringLiteral("Documentos"), QStringLiteral("a.txt")}, verify);   // pasta + arquivo (monta o Terminal em explorercontextmenu.cpp)
+            QVERIFY(!QTest::currentTestFailed());
+        }
     }
 
     void classicHidesTerminalWithoutCommandAndPinFlips() {
