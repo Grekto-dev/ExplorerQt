@@ -30,13 +30,18 @@ PLAIN = ['folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-h
          'folder-saved-games', 'folder-links', 'folder-searches', 'shared-folder']
 EMBLEM_ONLY_16 = ['desktop', 'downloads', 'documents', 'pictures', 'music', 'videos']      # bare emblem at 16 px (Windows)
 LIBS = ['library-documents', 'library-pictures', 'library-music', 'library-videos']
-ALL = PLAIN + EMBLEM_ONLY_16 + LIBS + ['home', 'network']
-SIZES = {n: [16] for n in PLAIN + EMBLEM_ONLY_16 + ['home', 'network']}
+ALL = PLAIN + EMBLEM_ONLY_16 + LIBS + ['home']      # `network` belongs to d3 (OWNERS in merge_fragments.py)
+SIZES = {n: [16] for n in PLAIN + EMBLEM_ONLY_16 + ['home']}
 for _n in ('folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-hidden', 'folder-zip'):
     SIZES[_n] = [16, 32]
 for _n in LIBS:
     SIZES[_n] = [48]
 NEW = {'folder-hidden', 'folder-contacts', 'folder-saved-games', 'folder-links', 'folder-searches'} | set(LIBS)
+
+
+def mine():
+    """paths of this family's files (the merged tree also holds the other agents' files: never look at those)"""
+    return [SVG / (s + '.svg') for n in ALL for s in stems(n)]
 
 
 def stems(name):
@@ -62,19 +67,17 @@ class D1Family(unittest.TestCase):
             for s in stems(n):
                 self.assertTrue((SVG / (s + '.svg')).is_file(), s)
 
-    def test_no_unexpected_files_for_this_family(self):
-        have = {p.stem for p in SVG.glob('*.svg')}
-        want = {s for n in ALL for s in stems(n)}
-        self.assertEqual(have - want, set(), 'files not declared in the test (other families live in other worktrees)')
-
     def test_colours_identical_in_dark_so_no_dark_variants(self):
         # measured: the folder art is pixel-identical in the light and dark captures; hidden folders use opacity 0.5
-        self.assertEqual([p.name for p in SVG.glob('*.dark.svg')], [])
+        self.assertEqual([p.name for p in mine() if p.name.endswith('.dark.svg')], [])
+        self.assertEqual([p.name for p in SVG.glob('*.dark.svg') if p.stem.split('@')[0].split('.')[0] in ALL], [])
 
     # ------------------------------------------------------------------------------------------------ cleanroom_check
     def test_cleanroom_check_with_merged_fragments(self):
         root = self.tmp / 'merged'
-        shutil.copytree(SVG, root / 'svg')
+        (root / 'svg').mkdir(parents=True)
+        for p in mine():
+            shutil.copy(p, root / 'svg' / p.name)
         (root / 'provenance.json').write_text(json.dumps({'schema': 1, 'icons': self.frag_prov}))
         problems = cc.check_tree(root) if hasattr(cc, 'check_tree') else None
         if problems is None:       # fall back to the CLI contract (exit status)
@@ -85,7 +88,7 @@ class D1Family(unittest.TestCase):
             self.assertEqual(problems, [])
 
     def test_no_image_and_only_internal_references(self):
-        for p in SVG.glob('*.svg'):
+        for p in mine():
             t = p.read_text()
             for bad in ('<image', 'href', '<text', '<style', '<script', '<use', 'xlink', 'data:'):
                 self.assertNotIn(bad, t, '%s: %s' % (p.name, bad))
@@ -96,7 +99,7 @@ class D1Family(unittest.TestCase):
     # ------------------------------------------------------------------------------------------------ geometry
     def test_bounding_box_inside_viewbox(self):
         # rendered at 4x the pixel grid, the outermost pixel ring must be empty (art not clipped by the viewBox) and ink must exist
-        for p in sorted(SVG.glob('*.svg')):
+        for p in sorted(mine()):
             vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', p.read_text()).group(1).split()]
             self.assertEqual(vb[:2], [0.0, 0.0], p.name)
             size = 128 if vb[2] > 16 else 64
@@ -130,7 +133,7 @@ class D1Family(unittest.TestCase):
 
     # ------------------------------------------------------------------------------------------------ colour budget / contrast
     def test_colour_budget_and_visible_on_both_backgrounds(self):
-        for p in sorted(SVG.glob('*.svg')):
+        for p in sorted(mine()):
             t = p.read_text()
             colours = set(c.upper() for c in HEX_RE.findall(t))
             self.assertLessEqual(len(colours), 40, p.name)
@@ -151,8 +154,12 @@ class D1Family(unittest.TestCase):
     def test_mapping_fragment(self):
         names = [e['name'] for e in self.frag_map]
         self.assertEqual(sorted(names), sorted(ALL))
-        mapping = json.loads((REPO / 'icons' / 'clean' / 'mapping.json').read_text())
+        # names known BEFORE the fragments: mapping.base.json when present; otherwise mapping.json minus this fragment's `new` names
+        base = REPO / 'icons' / 'clean' / 'mapping.base.json'
+        mapping = json.loads((base if base.exists() else REPO / 'icons' / 'clean' / 'mapping.json').read_text())
         known = {e['name'] for e in mapping['icons']}
+        if not base.exists():
+            known -= {e['name'] for e in self.frag_map if e.get('new')}
         for e in self.frag_map:
             self.assertTrue((SVG / e['file']).is_file(), e['file'])
             self.assertEqual(sorted(e['sizes']), sorted(SIZES[e['name']]), e['name'])
@@ -170,6 +177,7 @@ class D1Family(unittest.TestCase):
             for a in e.get('aliases', []):
                 if e.get('new'):
                     self.assertNotIn(a, taken, a)
+        self.assertNotIn('network', names, 'network is owned by d3')
 
     def test_provenance_fragment(self):
         ids = [e['id'] for e in self.frag_prov]
@@ -183,10 +191,10 @@ class D1Family(unittest.TestCase):
             self.assertIsInstance(e['notes'], str)
             self.assertTrue(e['refs'])
         unmeasured = {e['id'].split('@')[0] for e in self.frag_prov if json.loads(e['notes']).get('unmeasured')}
-        self.assertEqual(unmeasured, {'shared-folder', 'home', 'network', 'folder-open'})
+        self.assertEqual(unmeasured, {'shared-folder', 'home', 'folder-open'})
 
     def test_no_reference_image_in_repository_for_this_family(self):
-        for p in (REPO / 'icons' / 'clean').rglob('*'):
+        for p in mine() + list(FRAG.glob('d1.*')):
             self.assertNotIn(p.suffix.lower(), ('.png', '.jpg', '.jpeg', '.bmp', '.ico', '.gif', '.webp'), str(p))
 
 

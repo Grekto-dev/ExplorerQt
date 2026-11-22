@@ -15,7 +15,7 @@ DATE = '2026-11-21'
 
 NAMES = ['folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-zip', 'folder-hidden', 'desktop', 'downloads', 'documents',
          'pictures', 'music', 'videos', 'favorites', 'folder-contacts', 'folder-saved-games', 'folder-links', 'folder-searches',
-         'shared-folder', 'home', 'network', 'library-documents', 'library-pictures', 'library-music', 'library-videos']
+         'shared-folder', 'home', 'library-documents', 'library-pictures', 'library-music', 'library-videos']
 NEW = {'folder-hidden', 'folder-contacts', 'folder-saved-games', 'folder-links', 'folder-searches', 'library-documents', 'library-pictures',
        'library-music', 'library-videos'}
 ALIASES = {'folder-hidden': [], 'folder-contacts': ['folder-contact'], 'folder-saved-games': ['folder-games'], 'folder-links': [],
@@ -52,7 +52,6 @@ NOTES = {
     'folder-searches': 'yellow folder + brown magnifier.',
     'shared-folder': 'APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue "people" badge; the captured desktop shortcut shows a plain folder. Unmeasured.',
     'home': 'APPROXIMATE: house of the nav-pane item "Inicio", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured.',
-    'network': 'APPROXIMATE: nav-pane item "Rede", measured only at 16 px (monitor #2EBEDA->#0C78C2 + globe); larger sizes are the same vector scaled, unmeasured.',
     'library-documents': 'library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop.',
     'library-pictures': 'library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop).',
     'library-music': 'library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop.',
@@ -70,7 +69,7 @@ def pick(iid, size, theme='dark', scale=None):
 def entry_for(stem):
     base = stem.split('@')[0]
     size = stem.split('@')[1] if '@' in stem else None
-    if base in ('home', 'network'):
+    if base in ('home',):
         e = [x for x in INV if x['id'] == 'chrome/navpane-strip' and x['theme'] == 'dark' and x['scale'] == 100][0]
         return e, ['chrome/navpane-strip']
     if base == 'shared-folder':
@@ -115,7 +114,7 @@ def main():
             if n in ST:
                 notes['measured_colours'] = {k: v for k, v in ST[n].items() if k in ('tab_left', 'rim', 'shade', 'band', 'hi_left', 'hi_right')}
                 notes['measured_colours']['front_gradient'] = '%s -> %s' % (ST[n]['grad']['c0'], ST[n]['grad']['c1'])
-            if n in ('shared-folder', 'home', 'network', 'folder-open'):
+            if n in ('shared-folder', 'home', 'folder-open'):
                 notes['unmeasured'] = True
             prov.append({'id': stem, 'family': 'F1', 'ref_sha256': e['sha256'], 'refs': refs, 'method': 'hand-drawn', 'author': 'p7-d1',
                          'date': DATE, 'notes': json.dumps(notes, sort_keys=True)})

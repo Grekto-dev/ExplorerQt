@@ -666,30 +666,6 @@
   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
  },
  {
-  "id": "network",
-  "family": "F1",
-  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
-  "refs": [
-   "chrome/navpane-strip"
-  ],
-  "method": "hand-drawn",
-  "author": "p7-d1",
-  "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: nav-pane item \\\"Rede\\\", measured only at 16 px (monitor #2EBEDA->#0C78C2 + globe); larger sizes are the same vector scaled, unmeasured.\", \"unmeasured\": true}"
- },
- {
-  "id": "network@16",
-  "family": "F1",
-  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
-  "refs": [
-   "chrome/navpane-strip"
-  ],
-  "method": "hand-drawn",
-  "author": "p7-d1",
-  "date": "2026-11-21",
-  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: nav-pane item \\\"Rede\\\", measured only at 16 px (monitor #2EBEDA->#0C78C2 + globe); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
- },
- {
   "id": "library-documents",
   "family": "F1",
   "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",

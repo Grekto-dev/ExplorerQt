@@ -179,14 +179,6 @@
   "colored": true
  },
  {
-  "name": "network",
-  "file": "network.svg",
-  "sizes": [
-   16
-  ],
-  "colored": true
- },
- {
   "name": "library-documents",
   "file": "library-documents.svg",
   "sizes": [

@@ -168,24 +168,35 @@ def em_desktop():
 
 # ------------------------------------------------------------------------------------------------ zip emblem
 def em_zip_defs():
-    return [lin('zr', 0, 98, 0, 119, [(0, '#B07A12', None), (1, '#8A5A08', None)]),
-            lin('zt', 0, 100, 0, 117, [(0, '#F4F4F4', None), (1, '#C4C4C4', None)]),
-            lin('zs', 0, 93, 0, 166, [(0, '#E2E2E2', None), (1, '#A8A8A8', None)])]
+    return [lin('zt', 0, 100, 0, 112, [(0, '#FBFBFB', None), (1, '#A8A8A8', None)]),
+            lin('zu', 0, 106, 0, 118, [(0, '#FBFBFB', None), (1, '#ACACAC', None)]),
+            lin('zb', 17, 99, 40, 167, [(0, '#D4D4D4', None), (0.5, '#BEBEBE', None), (1, '#9C9C9C', None)]),
+            lin('zh', 0, 93, 36, 126, [(0, '#D8D8D8', None), (1, '#A9A9A9', None)]),
+            lin('zr', 0, 105, 0, 113, [(0, '#C8C8C8', None), (1, '#A0A0A0', None)]),
+            lin('zc', 208, 0, 221, 0, [(0, '#D3D3D3', None), (1, '#AAAAAA', None)]),
+            lin('zk', 0, 97, 0, 121, [(0, '#D6D6D6', None), (1, '#A3A3A3', None)]),
+            '<linearGradient id="zs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#70500D"/><stop offset="0.35" stop-color="#70500D"/>'
+            '<stop offset="0.8" stop-color="#966A11"/><stop offset="1" stop-color="#966A11"/></linearGradient>']
 
 
-def em_zip():
-    top = ''.join('M%.2f,100 h6.2 l-0.7,12 h-4.8 Z ' % (40 + 12.5 * k) for k in range(13))
-    bot = ''.join('M%.2f,117 h6.2 l-0.7,-11 h-4.8 Z ' % (46.25 + 12.5 * k) for k in range(13))
-    return ['<rect x="38.5" y="98.5" width="170" height="20" fill="url(#zr)"/>',
-            '<path d="%s" fill="url(#zt)"/>' % top, '<path d="%s" fill="url(#zt)"/>' % bot,
-            '<path d="M208,97 H221 Q226,97 226,102 V115 Q226,120 221,120 H208 Z" fill="#D2D2D2"/>',
-            '<path d="M208,108.5 H226" stroke="#A8A8A8" stroke-width="1.5" fill="none"/>',
-            '<path d="M8,99 Q0.5,98 0.5,110 V118 Q10,122 36,120 V99 Z" fill="url(#zs)"/>',
-            '<rect x="7" y="106" width="29" height="7" rx="1.5" fill="#CFCFCF"/>',
-            '<rect x="17" y="99.5" width="23" height="67" rx="5" fill="url(#zs)"/>',
-            '<rect x="22" y="152" width="13.5" height="13" fill="#F7D470"/>',
-            '<rect x="22" y="104" width="13.5" height="10" fill="#8A8A8A"/>',
-            '<rect x="23.5" y="105.5" width="10.5" height="7" fill="#C9C9C9"/>']
+def em_zip(pitch=12.4, x0=39.8, tw=5.8):
+    """zipper at 256 px: rail 99-119.4, teeth pitch 12.4 (top row 100-112, bottom row 106-118), slider on the left, end cap on the right.
+    Coordinates measured in the 300 % crop (ink units)."""
+    k = range(14)
+    n = int(170 / pitch)
+    shade = ''.join('M%.1f,99.2 h%.1f v20.2 h-%.1f Z ' % (x0 + tw - 0.5 + pitch * i, pitch * 0.55, pitch * 0.55) for i in range(n))
+    top = ''.join('M%.1f,100 h%.1f v11.8 h-%.1f Z ' % (x0 + pitch * i, tw, tw) for i in range(n))
+    bot = ''.join('M%.1f,106 h%.1f v11.8 h-%.1f Z ' % (x0 + pitch / 2 + pitch * i, tw, tw) for i in range(n - 1))
+    return ['<rect x="17" y="99.2" width="192" height="20.2" fill="#966A11"/>',
+            '<path d="%s" fill="url(#zs)"/>' % shade,
+            '<path d="%s" fill="url(#zt)"/>' % top, '<path d="%s" fill="url(#zu)"/>' % bot,
+            '<path d="M208,98 H221 V119.8 H208 Z" fill="url(#zc)"/><path d="M208,109 H221" stroke="#F0F0F0" stroke-width="1.2" fill="none"/>',
+            '<path d="M221,97 H226 Q227,97 227,98 V120 Q227,121 226,121 H221 Z" fill="url(#zk)"/>',
+            '<path d="M7,93.5 L36,96.3 V125.7 H5 Q0.7,125.7 0.7,121 V98 Q0.7,93.5 7,93.5 Z" fill="url(#zh)"/>',
+            '<path fill="url(#zb)" fill-rule="evenodd" d="M22,99 H35 Q40,99 40,104 V162 Q40,167 35,167 H22 Q17,167 17,162 V104 Q17,99 22,99 Z '
+            'M22.5,150 H35.2 V161.5 H22.5 Z"/>',
+            '<rect x="22" y="104.7" width="13.6" height="11" fill="#7E7E7E"/>',
+            '<rect x="6.8" y="105.7" width="24.4" height="7" fill="url(#zr)"/>']
 
 
 # ------------------------------------------------------------------------------------------------ 16 px art
@@ -206,10 +217,29 @@ def folder16_parts():
 
 
 def zip16():
-    teeth = ''.join('M%d,6 h1 v1 h-1 Z ' % x for x in range(3, 15, 2)) + ''.join('M%d,5 h1 v1 h-1 Z M%d,7 h1 v1 h-1 Z ' % (x, x) for x in range(4, 15, 2))
-    return ['<rect x="0" y="5" width="15" height="3" fill="#CFCFCF"/>', '<path d="%s" fill="#8F6B16"/>' % teeth,
-            '<rect x="0" y="4.4" width="3.2" height="4" rx="0.6" fill="#D9D9D9"/>', '<rect x="0.8" y="8" width="2.2" height="4" rx="0.5" fill="#BDBDBD"/>',
-            '<rect x="1.4" y="9.6" width="1" height="1.2" fill="#8F6B16"/>']
+    """16 px: band rows 7-9 (x 4-14) with 1 px gold/white teeth in a checker, slider x 1-3 rows 7-13 with a hole pixel."""
+    gold = ''.join('M%d,7 h1 v1 h-1 Z ' % x for x in (4, 6, 8, 10, 12)) + ''.join('M%d,9 h1 v1 h-1 Z ' % x for x in (5, 7, 9, 11, 13))
+    return [lin('sl', 0, 7, 0, 14, [(0, '#F8F8F8', None), (0.35, '#DDDDDD', None), (1, '#A5A5A5', None)]),
+            '<rect x="4" y="7" width="11" height="1" fill="#E6E6E6"/><rect x="4" y="8" width="11" height="1" fill="#CECECE"/>'
+            '<rect x="4" y="9" width="11" height="1" fill="#CCCCCC"/>', '<path d="%s" fill="#9B8340"/>' % gold,
+            '<rect x="14" y="7" width="1" height="3" fill="#C8C8C8"/>',
+            '<rect x="0" y="7" width="1" height="3" fill="#B0B0B0"/><rect x="1" y="7" width="3" height="7" fill="url(#sl)"/>',
+            '<rect x="2" y="8" width="1" height="1" fill="#747474"/><rect x="2" y="12" width="1" height="1" fill="#74550E"/>']
+
+
+def zip32():
+    """32 px art in px units: 3 px band (rows 12-14) with 2 px teeth, slider x 0-5 rows 11-20 with a 2x2 hole, 3 px end cap."""
+    a = ''.join('M%d,13 h2 v1 h-2 Z ' % x for x in range(7, 25, 4))      # AD teeth (row 13)
+    b = ''.join('M%d,13 h2 v1 h-2 Z ' % x for x in range(5, 26, 4))      # 99 teeth (row 13)
+    c = ''.join('M%d,14 h2 v1 h-2 Z ' % x for x in range(7, 25, 4))      # gold (row 14)
+    d = ''.join('M%d,14 h2 v1 h-2 Z ' % x for x in range(5, 26, 4))      # CC (row 14)
+    return ['<g transform="scale(8)">',
+            lin('s2', 0, 11, 0, 21, [(0, '#D8D8D8', None), (1, '#B2B2B2', None)]).replace('userSpaceOnUse', 'userSpaceOnUse'),
+            '<rect x="6" y="12" width="20" height="1" fill="#C2A44D"/><rect x="6" y="13" width="20" height="2" fill="#999999"/>',
+            '<path d="%s" fill="#ADADAD"/><path d="%s" fill="#999999"/><path d="%s" fill="#85712F"/><path d="%s" fill="#CCCCCC"/>' % (a, b, c, d),
+            '<rect x="26" y="12" width="3" height="3" fill="#B2B2B2"/>',
+            '<rect x="0" y="11" width="6" height="5" fill="#C2C2C2"/><rect x="2" y="11" width="4" height="10" fill="url(#s2)"/>',
+            '<rect x="3" y="19" width="2" height="2" fill="#D4B35A"/>', '</g>']
 
 
 def shared_badge(scale=1.0):
@@ -322,21 +352,12 @@ def lib_videos():
     return d, b + pb
 
 
-# ------------------------------------------------------------------------------------------------ home / network (16 px based)
+# ------------------------------------------------------------------------------------------------ home (16 px based)
 def home_art():
     d = [lin('rf', 0, 0, 16, 8, [(0, '#F08A0B', None), (1, '#D44700', None)]), lin('bd', 2, 3, 15, 15, [(0, '#CBCBCB', None), (1, '#A8A8A8', None)])]
     b = ['<path d="M8,3 L14.6,9.6 V14.8 H9.9 V10 H6.1 V14.8 H1.4 V9.6 Z" fill="url(#bd)"/>',
          '<path d="M0.9,8.6 L8,1.4 L15.1,8.6" fill="none" stroke="url(#rf)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>']
     return svg16(d, b, 'translate(0 0.5)')
-
-
-def network_art():
-    d = [lin('sc', 0, 3, 14, 13, [(0, '#2EBEDA', None), (1, '#0C78C2', None)]), lin('gl', 0, 0, 9, 9, [(0, '#D8F2F8', None), (0.5, '#5CB7E5', None), (1, '#3D81A1', None)])]
-    b = ['<rect x="2" y="3" width="14" height="10" rx="0.8" fill="url(#sc)"/>', '<rect x="2" y="12" width="14" height="1" fill="#0A4F86"/>',
-         '<rect x="8" y="13" width="2" height="2" fill="#A1AAB3"/>', '<rect x="5" y="15" width="8" height="1" fill="#A6AFB7"/>',
-         '<circle cx="4.7" cy="4.7" r="4.5" fill="url(#gl)"/>',
-         '<path d="M1.5,3.2 Q4,4 5.5,2 M0.8,5.6 Q4.5,6 7.5,4.6" fill="none" stroke="#C6E6EB" stroke-width="0.7"/>']
-    return svg16(d, b, 'translate(-0.5 -0.5)')
 
 
 # ------------------------------------------------------------------------------------------------ files
@@ -378,7 +399,8 @@ def main():
     d, b = folder_body('folder')
     write('folder-zip.svg', wrap(d + em_zip_defs(), b + em_zip()))
     d, b = folder_body('folder', band_h=8, hi_h=8)
-    write('folder-zip@32.svg', wrap(d + em_zip_defs(), b + em_zip()))
+    z = zip32()
+    write('folder-zip@32.svg', wrap(d + [z[1]], b + [z[0]] + z[2:]))
     # 16 px: plain folder family
     d, b = folder16_parts()
     plain16 = svg16(d, b)
@@ -404,10 +426,8 @@ def main():
         d, b = f()
         write(n + '@48.svg', wrap(d, b, vb='0 0 256 256', tr='translate(16 %.1f) scale(1 %s)' % (20 - 0.5 * 215 * (k - 1), k)))
     write('home@16.svg', home_art())
-    write('network@16.svg', network_art())
     # scalable versions: the same vector with a small margin (the 16 px art fills its cell)
     write('home.svg', home_art().replace('translate(0 0.5)', 'translate(1 1.5) scale(0.875)'))
-    write('network.svg', network_art().replace('translate(-0.5 -0.5)', 'translate(0.8 0.8) scale(0.875)'))
 
 
 if __name__ == '__main__':
