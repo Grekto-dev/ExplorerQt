@@ -7,8 +7,9 @@
 <g clip-path="url(#cf)"><path transform="translate(0 4)" d="M0,51 A11,11 0 0 1 11,40 H76 C86,40 98,28 102,28 H212 A12,12 0 0 1 224,40 V167 A9,9 0 0 1 215,176 H9 A9,9 0 0 1 0,167 Z" fill="url(#mn)"/></g>
 <g clip-path="url(#cf)"><path transform="translate(0 4)" d="M0,51 A11,11 0 0 1 11,40 H76 C86,40 98,28 102,28 H212 A12,12 0 0 1 224,40 V167 A9,9 0 0 1 215,176 H9 A9,9 0 0 1 0,167 Z" fill="url(#ov)"/></g>
 <path d="M0,51 A11,11 0 0 1 11,40 H76 C86,40 98,28 102,28 H212 A12,12 0 0 1 224,40 V167 A9,9 0 0 1 215,176 H9 A9,9 0 0 1 0,167 Z" fill="url(#bd)" clip-path="url(#cb)"/>
-<g fill="#000000" opacity="0.08" transform="translate(0 3)"><circle cx="97.5" cy="137" r="20.5"/><rect x="111.5" y="48" width="8.5" height="90"/><path d="M111.5,48 L148,55.5 Q155,57 155,64 V74 Q155,79 149,77.5 L120,70 V58 Z"/></g>
-<g fill="#000000" opacity="0.06" transform="translate(0 6)"><circle cx="97.5" cy="137" r="20.5"/><rect x="111.5" y="48" width="8.5" height="90"/><path d="M111.5,48 L148,55.5 Q155,57 155,64 V74 Q155,79 149,77.5 L120,70 V58 Z"/></g>
-<g fill="#FAFAFA"><circle cx="97.5" cy="137" r="20.5"/><rect x="111.5" y="48" width="8.5" height="90"/><path d="M111.5,48 L148,55.5 Q155,57 155,64 V74 Q155,79 149,77.5 L120,70 V58 Z"/></g>
+<g fill="#000000" opacity="0.07" transform="translate(0 3)"><circle cx="98" cy="137" r="21"/><rect x="112" y="48" width="7" height="92"/><path d="M112,47.5 L146,55.5 Q153.5,57.5 153.5,65 V84 Q153.5,87.5 149.5,86.3 L118,76.5 V60 Z"/></g>
+<g fill="#000000" opacity="0.07" transform="translate(0 7)"><circle cx="98" cy="137" r="21"/><rect x="112" y="48" width="7" height="92"/><path d="M112,47.5 L146,55.5 Q153.5,57.5 153.5,65 V84 Q153.5,87.5 149.5,86.3 L118,76.5 V60 Z"/></g>
+<g fill="#000000" opacity="0.07" transform="translate(0 11)"><circle cx="98" cy="137" r="21"/><rect x="112" y="48" width="7" height="92"/><path d="M112,47.5 L146,55.5 Q153.5,57.5 153.5,65 V84 Q153.5,87.5 149.5,86.3 L118,76.5 V60 Z"/></g>
+<g fill="#FAFAFA"><circle cx="98" cy="137" r="21"/><rect x="112" y="48" width="7" height="92"/><path d="M112,47.5 L146,55.5 Q153.5,57.5 153.5,65 V84 Q153.5,87.5 149.5,86.3 L118,76.5 V60 Z"/></g>
 </g>
 </svg>

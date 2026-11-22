@@ -4,9 +4,9 @@
 <rect x="0" y="0" width="14" height="16" rx="1" fill="url(#g)"/>
 <rect x="0.5" y="0" width="13" height="1" fill="#D0A9F8"/>
 <rect x="0" y="15" width="14" height="1" fill="#653C9D"/>
-<rect x="1" y="2.2" width="2" height="2" rx="0.4" fill="#4E377A"/><rect x="11" y="2.2" width="2" height="2" rx="0.4" fill="#4E377A"/>
-<rect x="1" y="7" width="2" height="2" rx="0.4" fill="#4E377A"/><rect x="11" y="7" width="2" height="2" rx="0.4" fill="#4E377A"/>
-<rect x="1" y="11.8" width="2" height="2" rx="0.4" fill="#4E377A"/><rect x="11" y="11.8" width="2" height="2" rx="0.4" fill="#4E377A"/>
-<path d="M5.1,4.8 L10.3,8 L5.1,11.2 Z" fill="#F6F2FF" stroke="#F6F2FF" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="1" y="3" width="2" height="2" rx="0.4" fill="#4A3474"/><rect x="11" y="3" width="2" height="2" rx="0.4" fill="#4A3474"/>
+<rect x="1" y="7" width="2" height="2" rx="0.4" fill="#4A3474"/><rect x="11" y="7" width="2" height="2" rx="0.4" fill="#4A3474"/>
+<rect x="1" y="11" width="2" height="2" rx="0.4" fill="#4A3474"/><rect x="11" y="11" width="2" height="2" rx="0.4" fill="#4A3474"/>
+<path d="M5.2,5.3 L9.5,8 L5.2,10.7 Z" fill="#F3F3F4" stroke="#F3F3F4" stroke-width="0.5" stroke-linejoin="round"/>
 </g>
 </svg>

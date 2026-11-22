@@ -116,11 +116,10 @@ def em_downloads():
     return ['<path %s d="M112,57.5 V133 M82,106 L112,136 L142,106"/>' % k, '<path %s d="M80,151 H144"/>' % k]
 
 
-def shadow(items, fill):
-    """soft drop shadow (two offset low-opacity copies) + the shapes themselves in `fill`."""
-    return ['<g fill="#000000" opacity="0.08" transform="translate(0 3)">%s</g>' % ''.join(items),
-            '<g fill="#000000" opacity="0.06" transform="translate(0 6)">%s</g>' % ''.join(items),
-            '<g fill="%s">%s</g>' % (fill, ''.join(items))]
+def shadow(items, fill, offs=(2, 4, 6), op=0.05):
+    """soft drop shadow: stacked low-opacity black copies at growing offsets (cumulative opacity falls off with distance), then the shapes."""
+    return ['<g fill="#000000" opacity="%s" transform="translate(0 %s)">%s</g>' % (op, o, ''.join(items)) for o in offs] + \
+           ['<g fill="%s">%s</g>' % (fill, ''.join(items))]
 
 
 def em_documents():
@@ -141,8 +140,8 @@ def em_pictures():
 
 
 def em_music():
-    return shadow(['<circle cx="97.5" cy="137" r="20.5"/>', '<rect x="111.5" y="48" width="8.5" height="90"/>',
-                   '<path d="M111.5,48 L148,55.5 Q155,57 155,64 V74 Q155,79 149,77.5 L120,70 V58 Z"/>'], '#FAFAFA')
+    return shadow(['<circle cx="98" cy="137" r="21"/>', '<rect x="112" y="48" width="7" height="92"/>',
+                   '<path d="M112,47.5 L146,55.5 Q153.5,57.5 153.5,65 V84 Q153.5,87.5 149.5,86.3 L118,76.5 V60 Z"/>'], '#FAFAFA', (3, 7, 11), 0.07)
 
 
 def em_videos_defs():
@@ -168,24 +167,35 @@ def em_desktop():
 
 # ------------------------------------------------------------------------------------------------ zip emblem
 def em_zip_defs():
-    return [lin('zr', 0, 98, 0, 119, [(0, '#B07A12', None), (1, '#8A5A08', None)]),
-            lin('zt', 0, 100, 0, 117, [(0, '#F4F4F4', None), (1, '#C4C4C4', None)]),
-            lin('zs', 0, 93, 0, 166, [(0, '#E2E2E2', None), (1, '#A8A8A8', None)])]
+    return [lin('zt', 0, 100, 0, 112, [(0, '#FBFBFB', None), (1, '#A8A8A8', None)]),
+            lin('zu', 0, 106, 0, 118, [(0, '#FBFBFB', None), (1, '#ACACAC', None)]),
+            lin('zb', 17, 99, 40, 167, [(0, '#D4D4D4', None), (0.5, '#BEBEBE', None), (1, '#9C9C9C', None)]),
+            lin('zh', 0, 93, 36, 126, [(0, '#D8D8D8', None), (1, '#A9A9A9', None)]),
+            lin('zr', 0, 105, 0, 113, [(0, '#C8C8C8', None), (1, '#A0A0A0', None)]),
+            lin('zc', 208, 0, 221, 0, [(0, '#D3D3D3', None), (1, '#AAAAAA', None)]),
+            lin('zk', 0, 97, 0, 121, [(0, '#D6D6D6', None), (1, '#A3A3A3', None)]),
+            '<linearGradient id="zs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#70500D"/><stop offset="0.35" stop-color="#70500D"/>'
+            '<stop offset="0.8" stop-color="#966A11"/><stop offset="1" stop-color="#966A11"/></linearGradient>']
 
 
-def em_zip():
-    top = ''.join('M%.2f,100 h6.2 l-0.7,12 h-4.8 Z ' % (40 + 12.5 * k) for k in range(13))
-    bot = ''.join('M%.2f,117 h6.2 l-0.7,-11 h-4.8 Z ' % (46.25 + 12.5 * k) for k in range(13))
-    return ['<rect x="38.5" y="98.5" width="170" height="20" fill="url(#zr)"/>',
-            '<path d="%s" fill="url(#zt)"/>' % top, '<path d="%s" fill="url(#zt)"/>' % bot,
-            '<path d="M208,97 H221 Q226,97 226,102 V115 Q226,120 221,120 H208 Z" fill="#D2D2D2"/>',
-            '<path d="M208,108.5 H226" stroke="#A8A8A8" stroke-width="1.5" fill="none"/>',
-            '<path d="M8,99 Q0.5,98 0.5,110 V118 Q10,122 36,120 V99 Z" fill="url(#zs)"/>',
-            '<rect x="7" y="106" width="29" height="7" rx="1.5" fill="#CFCFCF"/>',
-            '<rect x="17" y="99.5" width="23" height="67" rx="5" fill="url(#zs)"/>',
-            '<rect x="22" y="152" width="13.5" height="13" fill="#F7D470"/>',
-            '<rect x="22" y="104" width="13.5" height="10" fill="#8A8A8A"/>',
-            '<rect x="23.5" y="105.5" width="10.5" height="7" fill="#C9C9C9"/>']
+def em_zip(pitch=12.4, x0=39.8, tw=5.8):
+    """zipper at 256 px: rail 99-119.4, teeth pitch 12.4 (top row 100-112, bottom row 106-118), slider on the left, end cap on the right.
+    Coordinates measured in the 300 % crop (ink units)."""
+    k = range(14)
+    n = int(170 / pitch)
+    shade = ''.join('M%.1f,99.2 h%.1f v20.2 h-%.1f Z ' % (x0 + tw - 0.5 + pitch * i, pitch * 0.55, pitch * 0.55) for i in range(n))
+    top = ''.join('M%.1f,100 h%.1f v11.8 h-%.1f Z ' % (x0 + pitch * i, tw, tw) for i in range(n))
+    bot = ''.join('M%.1f,106 h%.1f v11.8 h-%.1f Z ' % (x0 + pitch / 2 + pitch * i, tw, tw) for i in range(n - 1))
+    return ['<rect x="17" y="99.2" width="192" height="20.2" fill="#966A11"/>',
+            '<path d="%s" fill="url(#zs)"/>' % shade,
+            '<path d="%s" fill="url(#zt)"/>' % top, '<path d="%s" fill="url(#zu)"/>' % bot,
+            '<path d="M208,98 H221 V119.8 H208 Z" fill="url(#zc)"/><path d="M208,109 H221" stroke="#F0F0F0" stroke-width="1.2" fill="none"/>',
+            '<path d="M221,97 H226 Q227,97 227,98 V120 Q227,121 226,121 H221 Z" fill="url(#zk)"/>',
+            '<path d="M7,93.5 L36,96.3 V125.7 H5 Q0.7,125.7 0.7,121 V98 Q0.7,93.5 7,93.5 Z" fill="url(#zh)"/>',
+            '<path fill="url(#zb)" fill-rule="evenodd" d="M22,99 H35 Q40,99 40,104 V162 Q40,167 35,167 H22 Q17,167 17,162 V104 Q17,99 22,99 Z '
+            'M22.5,150 H35.2 V161.5 H22.5 Z"/>',
+            '<rect x="22" y="104.7" width="13.6" height="11" fill="#7E7E7E"/>',
+            '<rect x="6.8" y="105.7" width="24.4" height="7" fill="url(#zr)"/>']
 
 
 # ------------------------------------------------------------------------------------------------ 16 px art
@@ -206,10 +216,29 @@ def folder16_parts():
 
 
 def zip16():
-    teeth = ''.join('M%d,6 h1 v1 h-1 Z ' % x for x in range(3, 15, 2)) + ''.join('M%d,5 h1 v1 h-1 Z M%d,7 h1 v1 h-1 Z ' % (x, x) for x in range(4, 15, 2))
-    return ['<rect x="0" y="5" width="15" height="3" fill="#CFCFCF"/>', '<path d="%s" fill="#8F6B16"/>' % teeth,
-            '<rect x="0" y="4.4" width="3.2" height="4" rx="0.6" fill="#D9D9D9"/>', '<rect x="0.8" y="8" width="2.2" height="4" rx="0.5" fill="#BDBDBD"/>',
-            '<rect x="1.4" y="9.6" width="1" height="1.2" fill="#8F6B16"/>']
+    """16 px: band rows 7-9 (x 4-14) with 1 px gold/white teeth in a checker, slider x 1-3 rows 7-13 with a hole pixel."""
+    gold = ''.join('M%d,7 h1 v1 h-1 Z ' % x for x in (4, 6, 8, 10, 12)) + ''.join('M%d,9 h1 v1 h-1 Z ' % x for x in (5, 7, 9, 11, 13))
+    return [lin('sl', 0, 7, 0, 14, [(0, '#F8F8F8', None), (0.35, '#DDDDDD', None), (1, '#A5A5A5', None)]),
+            '<rect x="4" y="7" width="11" height="1" fill="#E6E6E6"/><rect x="4" y="8" width="11" height="1" fill="#CECECE"/>'
+            '<rect x="4" y="9" width="11" height="1" fill="#CCCCCC"/>', '<path d="%s" fill="#9B8340"/>' % gold,
+            '<rect x="14" y="7" width="1" height="3" fill="#C8C8C8"/>',
+            '<rect x="0" y="7" width="1" height="3" fill="#B0B0B0"/><rect x="1" y="7" width="3" height="7" fill="url(#sl)"/>',
+            '<rect x="2" y="8" width="1" height="1" fill="#747474"/><rect x="2" y="12" width="1" height="1" fill="#74550E"/>']
+
+
+def zip32():
+    """32 px art in px units: 3 px band (rows 12-14) with 2 px teeth, slider x 0-5 rows 11-20 with a 2x2 hole, 3 px end cap."""
+    a = ''.join('M%d,13 h2 v1 h-2 Z ' % x for x in range(7, 25, 4))      # AD teeth (row 13)
+    b = ''.join('M%d,13 h2 v1 h-2 Z ' % x for x in range(5, 26, 4))      # 99 teeth (row 13)
+    c = ''.join('M%d,14 h2 v1 h-2 Z ' % x for x in range(7, 25, 4))      # gold (row 14)
+    d = ''.join('M%d,14 h2 v1 h-2 Z ' % x for x in range(5, 26, 4))      # CC (row 14)
+    return ['<g transform="scale(8)">',
+            lin('s2', 0, 11, 0, 21, [(0, '#D8D8D8', None), (1, '#B2B2B2', None)]).replace('userSpaceOnUse', 'userSpaceOnUse'),
+            '<rect x="6" y="12" width="20" height="1" fill="#C2A44D"/><rect x="6" y="13" width="20" height="2" fill="#999999"/>',
+            '<path d="%s" fill="#ADADAD"/><path d="%s" fill="#999999"/><path d="%s" fill="#85712F"/><path d="%s" fill="#CCCCCC"/>' % (a, b, c, d),
+            '<rect x="26" y="12" width="3" height="3" fill="#B2B2B2"/>',
+            '<rect x="0" y="11" width="6" height="5" fill="#C2C2C2"/><rect x="2" y="11" width="4" height="10" fill="url(#s2)"/>',
+            '<rect x="3" y="19" width="2" height="2" fill="#D4B35A"/>', '</g>']
 
 
 def shared_badge(scale=1.0):
@@ -224,44 +253,46 @@ def svg16(defs, body, tr='translate(0 2)', opacity=None):
 
 
 def e16_desktop():
-    d = [lin('g', 0, 1, 15, 10, [(0, '#3BDBE4', None), (1, '#0D78C1', None)])]
+    d = [lin('g', 0, 1, 15, 10, [(0, '#3FDDE5', None), (1, '#0E7BC2', None)])]
     b = ['<rect x="0" y="0" width="15" height="12" rx="1" fill="url(#g)"/>', '<rect x="0.6" y="0" width="13.8" height="1" fill="#8CE5EF"/>',
          '<rect x="0" y="11" width="15" height="1" fill="#094363"/>',
-         '<rect x="11.6" y="11" width="1.2" height="1" fill="#A7B9C7"/><rect x="13.6" y="11" width="1.2" height="1" fill="#A7B9C7"/>',
-         '<rect x="2" y="1.4" width="2" height="2" rx="0.4" fill="#F4FBFF"/><rect x="2" y="4.4" width="2" height="2" rx="0.4" fill="#F4FBFF"/>']
+         '<rect x="11" y="11" width="1" height="1" fill="#A8BAC7"/><rect x="13" y="11" width="1" height="1" fill="#A8BAC7"/>',
+         '<rect x="2" y="4" width="2" height="1" fill="#1F7F9C" opacity="0.85"/><rect x="2" y="7" width="2" height="1" fill="#1F7F9C" opacity="0.85"/>',
+         '<rect x="2" y="2" width="2" height="2" fill="#FFFFFF"/><rect x="2" y="5" width="2" height="2" fill="#FFFFFF"/>']
     return svg16(d, b, 'translate(0 2)')
 
 
 def e16_downloads():
-    d = [lin('g', 0, 0, 0, 12, [(0, '#39CF8E', None), (1, '#058B92', None)])]
+    d = [lin('g', 0, 0, 12, 16, [(0, '#3BD08E', None), (1, '#05898F', None)])]
     k = 'fill="none" stroke="url(#g)" stroke-width="2" stroke-linejoin="round"'
-    b = ['<path %s d="M6,0.5 V10.6 M1.1,6.1 L6,11 L10.9,6.1"/>' % k,
-         '<rect x="0" y="14" width="12" height="1" fill="#37CD90"/><rect x="0" y="15" width="12" height="1" fill="#1CB09B"/>']
+    b = ['<rect x="5" y="0" width="2" height="9" fill="url(#g)"/>', '<path %s d="M1.7,7.7 L6,12 L10.3,7.7"/>' % k,
+         '<rect x="0" y="14" width="12" height="1" fill="#37CD90"/><rect x="0" y="15" width="12" height="1" fill="#14AB9D"/>']
     return svg16(d, b, 'translate(2 0)')
 
 
 def e16_documents():
-    d = [lin('g', 0, 1, 12, 15, [(0, '#B7C8DA', None), (1, '#6987A4', None)])]
-    b = ['<rect x="0" y="0" width="12" height="16" rx="1" fill="url(#g)"/>', '<rect x="0.5" y="0" width="11" height="1" fill="#CAD6E2"/>',
-         '<rect x="0.5" y="15" width="11" height="1" fill="#586A7D"/>',
-         '<rect x="2.5" y="3.6" width="4" height="1.3" fill="#FFFFFF"/><rect x="2.5" y="5.8" width="4" height="1.1" fill="#FFFFFF"/>',
-         '<rect x="7.6" y="3.4" width="2.4" height="2.6" rx="0.5" fill="#FFFFFF"/>',
-         '<rect x="2.5" y="8" width="7.5" height="1.2" fill="#FFFFFF"/><rect x="2.5" y="10.3" width="7.5" height="1.2" fill="#FFFFFF"/>']
+    d = [lin('g', 0, 0, 12, 16, [(0, '#BCCCDC', None), (1, '#6A86A4', None)])]
+    ln = '<rect x="2" y="4" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/><rect x="7" y="4" width="3" height="3"/>' \
+         '<rect x="2" y="8" width="8" height="1"/><rect x="2" y="10" width="8" height="1"/>'
+    b = ['<rect x="0" y="0" width="12" height="16" rx="1" fill="url(#g)"/>', '<rect x="1" y="0" width="10" height="1" fill="#CBD7E3" opacity="0.8"/>',
+         '<rect x="1" y="15" width="10" height="1" fill="#4F6174" opacity="0.8"/>',
+         '<g fill="#000000" opacity="0.14" transform="translate(0 1)">%s</g>' % ln, '<g fill="#FFFFFF">%s</g>' % ln]
     return svg16(d, b, 'translate(2 0)')
 
 
 def e16_pictures():
-    d = [lin('g', 0, 1, 0, 13, [(0, '#1896DD', None), (1, '#0567B8', None)]), lin('m', 0, 7, 0, 13, [(0, '#FFFFFF', None), (1, '#E6F1FF', None)])]
+    d = [lin('g', 0, 1, 0, 13, [(0, '#1896DD', None), (1, '#0567B8', None)]), lin('m', 0, 7, 0, 13, [(0, '#F8FBFF', None), (1, '#E8F5FF', None)])]
     b = ['<rect x="0" y="0" width="14" height="14" rx="1" fill="url(#g)"/>', '<rect x="0.5" y="0" width="13" height="1" fill="#69BCEA"/>',
          '<rect x="0" y="13" width="14" height="1" fill="#134A72"/>',
-         '<path d="M1.5,13 L6.5,7 L11.5,13 Z" fill="url(#m)"/>', '<circle cx="10.6" cy="3.6" r="1.1" fill="#D8ECFB"/>']
+         '<path d="M0.6,13 L6.85,7 L13.1,13 Z" fill="url(#m)"/>', '<circle cx="10" cy="3" r="1.4" fill="#F4F9FF"/>']
     return svg16(d, b, 'translate(1 1)')
 
 
 def e16_music():
-    d = [lin('g', 0, 0, 15, 15, [(0, '#F58C5C', None), (0.65, '#D2776F', None), (1, '#A868A8', None)])]
-    b = ['<ellipse cx="7.5" cy="8" rx="7.5" ry="8" fill="url(#g)"/>', '<circle cx="5.2" cy="11.9" r="2.1" fill="#FAFAFA"/>',
-         '<rect x="7" y="3.4" width="1.5" height="8.9" fill="#FAFAFA"/>', '<path d="M7,3.4 L11,4.6 V7.4 L7,6.2 Z" fill="#FAFAFA"/>']
+    d = [lin('g', 0, 0, 15, 16, [(0, '#F8935F', None), (0.55, '#D8786F', None), (1, '#A868A8', None)])]
+    note = ('<circle cx="6.7" cy="10.9" r="2.1"/><rect x="8" y="3.6" width="1.1" height="7.8"/><path d="M8,3.3 L11,4.2 V6 L8,5.2 Z"/>')
+    b = ['<ellipse cx="7.5" cy="8" rx="7.5" ry="8" fill="url(#g)"/>', '<g fill="#6A2A5A" opacity="0.16" transform="translate(1 1)">%s</g>' % note,
+         '<g fill="#FAFAFA">%s</g>' % note]
     return svg16(d, b, 'translate(0 0)')
 
 
@@ -269,9 +300,9 @@ def e16_videos():
     d = [lin('g', 0, 1, 0, 15, [(0, '#B97CF7', None), (1, '#8E4BEB', None)])]
     b = ['<rect x="0" y="0" width="14" height="16" rx="1" fill="url(#g)"/>', '<rect x="0.5" y="0" width="13" height="1" fill="#D0A9F8"/>',
          '<rect x="0" y="15" width="14" height="1" fill="#653C9D"/>']
-    for y in (2.2, 7, 11.8):
-        b.append('<rect x="1" y="%s" width="2" height="2" rx="0.4" fill="#4E377A"/><rect x="11" y="%s" width="2" height="2" rx="0.4" fill="#4E377A"/>' % (y, y))
-    b.append('<path d="M5.1,4.8 L10.3,8 L5.1,11.2 Z" fill="#F6F2FF" stroke="#F6F2FF" stroke-width="0.6" stroke-linejoin="round"/>')
+    for y in (3, 7, 11):
+        b.append('<rect x="1" y="%s" width="2" height="2" rx="0.4" fill="#4A3474"/><rect x="11" y="%s" width="2" height="2" rx="0.4" fill="#4A3474"/>' % (y, y))
+    b.append('<path d="M5.2,5.3 L9.5,8 L5.2,10.7 Z" fill="#F3F3F4" stroke="#F3F3F4" stroke-width="0.5" stroke-linejoin="round"/>')
     return svg16(d, b, 'translate(1 0)')
 
 
@@ -289,7 +320,7 @@ def lib_documents():
     b = ['<rect x="40" y="0" width="144" height="192" rx="13" fill="url(#sg)"/>'] + pb
     b += shadow(['<rect x="64" y="52" width="48" height="12" rx="6"/>', '<rect x="64" y="76" width="48" height="12" rx="6"/>',
                  '<rect x="124" y="52" width="36" height="36" rx="8"/>', '<rect x="64" y="100" width="96" height="12" rx="6"/>',
-                 '<rect x="64" y="124" width="96" height="12" rx="6"/>'], '#FFFFFF')[2:]
+                 '<rect x="64" y="124" width="96" height="12" rx="6"/>'], '#FFFFFF')[-1:]
     return d, b
 
 
@@ -322,21 +353,67 @@ def lib_videos():
     return d, b + pb
 
 
-# ------------------------------------------------------------------------------------------------ home / network (16 px based)
-def home_art():
-    d = [lin('rf', 0, 0, 16, 8, [(0, '#F08A0B', None), (1, '#D44700', None)]), lin('bd', 2, 3, 15, 15, [(0, '#CBCBCB', None), (1, '#A8A8A8', None)])]
-    b = ['<path d="M8,3 L14.6,9.6 V14.8 H9.9 V10 H6.1 V14.8 H1.4 V9.6 Z" fill="url(#bd)"/>',
-         '<path d="M0.9,8.6 L8,1.4 L15.1,8.6" fill="none" stroke="url(#rf)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>']
-    return svg16(d, b, 'translate(0 0.5)')
+# ------------------------------------------------------------------------------------------------ libraries @48 (px units)
+def lib48(content_defs, content, dy=0):
+    """48 px library art in pixel units (ink 42 x 44 at translate(3 2)); plate: top face y 38.4-41, front 41-44 (dy shifts it up for Pictures).
+    Content is drawn over the plate's top face and clipped at the front face (measured on the 48 px crops)."""
+    t, f = 38.4 + dy, 41 + dy
+    defs = [lin('pt', 0, t, 0, f, [(0, '#35B8EB', None), (1, '#2EB0E6', None)]),
+            lin('pf', 0, f, 0, f + 3, [(0, '#0173CC', None), (0.5, '#0569BD', None), (1, '#0B5AA0', None)]),
+            '<clipPath id="cc"><rect x="-1" y="-1" width="50" height="%s"/></clipPath>' % (f - dy + 0.0 - 0.0)] + content_defs
+    body = ['<path d="M2.2,%s H39.8 L42,%s H0 Z" fill="url(#pt)"/>' % (t, f),
+            '<path d="M0,%s H42 V%s Q42,%s 41.2,%s H0.8 Q0,%s 0,%s Z" fill="url(#pf)"/>' % (f, f + 2.2, f + 3, f + 3, f + 3, f + 2.2),
+            '<g clip-path="url(#cc)">'] + content + ['</g>']
+    return defs, body
 
 
-def network_art():
-    d = [lin('sc', 0, 3, 14, 13, [(0, '#2EBEDA', None), (1, '#0C78C2', None)]), lin('gl', 0, 0, 9, 9, [(0, '#D8F2F8', None), (0.5, '#5CB7E5', None), (1, '#3D81A1', None)])]
-    b = ['<rect x="2" y="3" width="14" height="10" rx="0.8" fill="url(#sc)"/>', '<rect x="2" y="12" width="14" height="1" fill="#0A4F86"/>',
-         '<rect x="8" y="13" width="2" height="2" fill="#A1AAB3"/>', '<rect x="5" y="15" width="8" height="1" fill="#A6AFB7"/>',
-         '<circle cx="4.7" cy="4.7" r="4.5" fill="url(#gl)"/>',
-         '<path d="M1.5,3.2 Q4,4 5.5,2 M0.8,5.6 Q4.5,6 7.5,4.6" fill="none" stroke="#C6E6EB" stroke-width="0.7"/>']
-    return svg16(d, b, 'translate(-0.5 -0.5)')
+def w48(defs, body):
+    return head('0 0 48 48') + '<defs>' + ''.join(defs) + '</defs>\n<g transform="translate(3 2)">\n' + '\n'.join(body) + '\n</g>\n</svg>\n'
+
+
+def l48_documents():
+    c = [lin('sg', 6, 3, 35, 37, [(0, '#B3C4D6', None), (1, '#6986A3', None)]),
+         '<rect x="6" y="0" width="30" height="41" rx="3" fill="url(#sg)"/>',
+         '<g fill="#FFFFFF"><rect x="11" y="12" width="10" height="2"/><rect x="11" y="17" width="10" height="2"/><rect x="24" y="12" width="7" height="7" rx="1.5"/>'
+         '<rect x="11" y="22" width="20" height="2"/><rect x="11" y="27" width="20" height="2"/></g>']
+    return lib48([], c)
+
+
+def l48_pictures():
+    d = [lin('rg', 3, 2, 36, 32, [(0, '#1C9EE3', None), (1, '#0568BB', None)]), lin('mt', 0, 19, 0, 36, [(0, '#F8FBFF', None), (1, '#E5F3FF', None)])]
+    c = ['<rect x="3" y="0" width="36" height="35.2" rx="3" fill="url(#rg)"/>', '<circle cx="30" cy="9" r="3.1" fill="#F2F2F2"/>',
+         '<path d="M21.5,19.3 Q22,19 22.5,19.5 L37.4,35.6 H5.6 Z" fill="url(#mt)"/>']
+    return lib48(d, c, dy=-3)
+
+
+def l48_music():
+    d = [lin('dg', 3, 3, 36, 36, [(0, '#F58B55', None), (0.5, '#D4776E', None), (1, '#A868A8', None)])]
+    c = ['<circle cx="20.5" cy="20" r="20" fill="url(#dg)"/>',
+         '<g fill="#FAFAFA"><circle cx="14.5" cy="28.4" r="3.7"/><circle cx="25.4" cy="24.5" r="3.7"/><rect x="16" y="12" width="2" height="16"/>'
+         '<rect x="27" y="8" width="2" height="17"/><path d="M16,11.7 L29,6.8 V13.4 L16,18 Z"/></g>']
+    return lib48(d, c)
+
+
+def l48_videos():
+    d = [lin('vg', 0, 0, 0, 38, [(0, '#BD81F8', None), (1, '#8E4BEA', None)]), lin('hg', 0, 3, 0, 36, [(0, '#5B418B', None), (1, '#3C2B63', None)]),
+         lin('pg', 0, 13, 0, 27, [(0, '#FBFBFB', None), (1, '#E8E8E8', None)])]
+    c = ['<rect x="4" y="0" width="34" height="41" rx="2.6" fill="url(#vg)"/>']
+    for x in (6, 31):
+        for y in (3, 10, 17, 24, 31):
+            c.append('<rect x="%d" y="%d" width="5" height="5" rx="0.6" fill="url(#hg)"/>' % (x, y))
+    c.append('<path d="M16.4,13.3 L28.3,20 L16.4,26.7 Z" fill="url(#pg)" stroke="url(#pg)" stroke-width="1" stroke-linejoin="round"/>')
+    return lib48(d, c)
+
+
+# ------------------------------------------------------------------------------------------------ home (16 px based)
+def home_art(scalable=False):
+    """house of the navigation pane (16 px; ink 16 x 15): grey wall with a 4 px door opening, orange roof band 2 px thick."""
+    d = [lin('rf', 0, 0, 0, 9, [(0, '#EE8308', None), (0.5, '#E56B05', None), (1, '#D44700', None)]), lin('bd', 1, 3, 15, 15, [(0, '#CCCCCC', None), (1, '#A4A4A4', None)])]
+    # Keep the scalable (unmeasured) art unchanged; its inset already contains the roof.
+    left, right = ('-0.1', '16.1') if scalable else ('0', '16')
+    b = ['<path fill="url(#bd)" fill-rule="evenodd" d="M8,2.4 L15,9.4 V15 H10 V9.2 H6 V15 H1 V9.4 Z"/>',
+         f'<path d="M{left},8.3 L8,0.1 L{right},8.3 L14.2,9.1 L8,2.9 L1.8,9.1 Z" fill="url(#rf)"/>']
+    return svg16(d, b, 'translate(1 1.5) scale(0.875)' if scalable else 'translate(0 0.5)')
 
 
 # ------------------------------------------------------------------------------------------------ files
@@ -378,7 +455,8 @@ def main():
     d, b = folder_body('folder')
     write('folder-zip.svg', wrap(d + em_zip_defs(), b + em_zip()))
     d, b = folder_body('folder', band_h=8, hi_h=8)
-    write('folder-zip@32.svg', wrap(d + em_zip_defs(), b + em_zip()))
+    z = zip32()
+    write('folder-zip@32.svg', wrap(d + [z[1]], b + [z[0]] + z[2:]))
     # 16 px: plain folder family
     d, b = folder16_parts()
     plain16 = svg16(d, b)
@@ -399,15 +477,12 @@ def main():
     for n, f in (('library-documents', lib_documents), ('library-pictures', lib_pictures), ('library-music', lib_music), ('library-videos', lib_videos)):
         d, b = f()
         write(n + '.svg', wrap(d, b, vb='0 0 256 256', tr='translate(16 20)'))
-    for n, f, k in (('library-documents', lib_documents, 1.07), ('library-pictures', lib_pictures, 1.1), ('library-music', lib_music, 1.07),
-                    ('library-videos', lib_videos, 1.07)):
+    for n, f in (('library-documents', l48_documents), ('library-pictures', l48_pictures), ('library-music', l48_music),
+                 ('library-videos', l48_videos)):
         d, b = f()
-        write(n + '@48.svg', wrap(d, b, vb='0 0 256 256', tr='translate(16 %.1f) scale(1 %s)' % (20 - 0.5 * 215 * (k - 1), k)))
+        write(n + '@48.svg', w48(d, b))
     write('home@16.svg', home_art())
-    write('network@16.svg', network_art())
-    # scalable versions: the same vector with a small margin (the 16 px art fills its cell)
-    write('home.svg', home_art().replace('translate(0 0.5)', 'translate(1 1.5) scale(0.875)'))
-    write('network.svg', network_art().replace('translate(-0.5 -0.5)', 'translate(0.8 0.8) scale(0.875)'))
+    write('home.svg', home_art(scalable=True))
 
 
 if __name__ == '__main__':
