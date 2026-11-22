@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerproperties.h"
+#include "explorericons.h"
 
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -201,6 +202,12 @@ Prompts& prompts() {
         };
         d.error = [](QWidget* parent, const QString& text) {
             QMessageBox box(QMessageBox::Warning, QStringLiteral("Propriedades"), text, QMessageBox::Ok, parent);
+            // D6 `dialog-warning`: Clean art only while that set is active and has it; otherwise the style's Warning icon stays.
+            // Question/Critical have no captured art. The pixmap takes the box's own device pixel ratio (physical 32 x DPR).
+            if(ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(QStringLiteral("dialog-warning"), false).contains(QStringLiteral("win11-clean"))) {
+                const QPixmap art = ExplorerIcons::icon(QStringLiteral("dialog-warning")).pixmap(QSize(32, 32), box.devicePixelRatioF());
+                if(!art.isNull()) box.setIconPixmap(art);
+            }
             box.exec();
         };
         return d;
@@ -315,20 +322,32 @@ public:
     using QCheckBox::QCheckBox;
     QSize sizeHint() const override { return {19 + fontMetrics().horizontalAdvance(text()) + 2, 16}; }
 protected:
+    QString cleanCheckboxArt() const {
+        if(!isEnabled() || checkState() == Qt::PartiallyChecked || !ExplorerIcons::cleanSetActive()) return {};
+        const QString name = isChecked() ? QStringLiteral("checkbox-checked") : QStringLiteral("checkbox-unchecked");
+        return ExplorerIcons::resourcePath(name, false).contains(QStringLiteral("win11-clean")) ? name : QString();
+    }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
         const QRectF box(0.5, (height() - 13) / 2 + 0.5, 12, 12);
-        const bool on = checkState() != Qt::Unchecked;
-        const QColor accent(0x00, 0x67, 0xc0);
-        p.setPen(QPen(on ? accent : QColor(isEnabled() ? 0x333333 : 0xbbbbbb), 1));
-        p.setBrush(on ? accent : (isEnabled() ? QColor(0xfdfdfd) : QColor(0xf0f0f0)));
-        p.drawRoundedRect(box, 2.5, 2.5);
-        p.setPen(QPen(Qt::white, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-        if(checkState() == Qt::Checked) {
-            p.drawPolyline(QPolygonF({box.center() + QPointF(-3.2, 0.2), box.center() + QPointF(-1, 2.6), box.center() + QPointF(3.4, -2.6)}));
-        } else if(checkState() == Qt::PartiallyChecked) {
-            p.drawLine(box.center() + QPointF(-3, 0), box.center() + QPointF(3, 0));
+        // D5 `checkbox-unchecked` / `checkbox-checked` (13x13, same art in both schemes) while the clean set is active and has them.
+        // PartiallyChecked and disabled boxes have no captured art: they keep the painter.
+        const QString art = cleanCheckboxArt();
+        if(!art.isEmpty()) {
+            ExplorerIcons::icon(art).paint(&p, QRect(0, (height() - 13) / 2, 13, 13));
+        } else {
+            const bool on = checkState() != Qt::Unchecked;
+            const QColor accent(0x00, 0x67, 0xc0);
+            p.setPen(QPen(on ? accent : QColor(isEnabled() ? 0x333333 : 0xbbbbbb), 1));
+            p.setBrush(on ? accent : (isEnabled() ? QColor(0xfdfdfd) : QColor(0xf0f0f0)));
+            p.drawRoundedRect(box, 2.5, 2.5);
+            p.setPen(QPen(Qt::white, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            if(checkState() == Qt::Checked) {
+                p.drawPolyline(QPolygonF({box.center() + QPointF(-3.2, 0.2), box.center() + QPointF(-1, 2.6), box.center() + QPointF(3.4, -2.6)}));
+            } else if(checkState() == Qt::PartiallyChecked) {
+                p.drawLine(box.center() + QPointF(-3, 0), box.center() + QPointF(3, 0));
+            }
         }
         p.setPen(isEnabled() ? QColor(0x1b1b1b) : QColor(0x8a8a8a));
         p.drawText(QRect(19, 0, width() - 19, height()), Qt::AlignVCenter | Qt::AlignLeft, text());

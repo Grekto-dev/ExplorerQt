@@ -16,6 +16,8 @@
 #include <QDir>
 #include <QFile>
 #include <QLabel>
+#include <QMessageBox>
+#include <QPainter>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
@@ -33,6 +35,7 @@
 #include <QWindow>
 #include <gio/gio.h>
 #include <array>
+#include <cmath>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -66,6 +69,66 @@ static QImage paintedRegion(QWidget* widget, const QRect& region) {
     auto* top = widget->window();
     const QPoint origin = widget->mapTo(top, region.topLeft());
     return top->screen()->grabWindow(top->winId(), origin.x(), origin.y(), region.width(), region.height()).toImage();
+}
+
+// ---- Caixas D5 (checkbox-unchecked/checkbox-checked) e aviso D6 (dialog-warning) ----
+static const std::function<void(QWidget*, const QString&)> kDefaultError = prompts().error;   // antes de initTestCase() trocá-lo
+static double luminance(const QColor& c) {
+    const auto lin = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.redF()) + 0.7152 * lin(c.greenF()) + 0.0722 * lin(c.blueF());
+}
+static double contrast(const QColor& a, const QColor& b) {
+    const double la = luminance(a), lb = luminance(b);
+    return (qMax(la, lb) + 0.05) / (qMin(la, lb) + 0.05);
+}
+static int countRgb(const QImage& image, QRgb rgb) {
+    int n = 0;
+    for(int y = 0; y < image.height(); ++y)
+        for(int x = 0; x < image.width(); ++x) n += (image.pixel(x, y) & 0xffffff) == (rgb & 0xffffff);
+    return n;
+}
+// The 13x13 box ClassicCheck owns, in the check box's logical coordinates.
+static QRect boxRect(QCheckBox* check) { return QRect(0, (check->height() - 13) / 2, 13, 13); }
+// Crop of the real window grab() (what the user sees: the page behind the box, the window's own DPR), in the check box's logical coordinates.
+static QImage grabRegion(QWidget* widget, const QRect& logical) {
+    QWidget* top = widget->window();
+    const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    const qreal dpr = image.devicePixelRatio();
+    const QPoint origin = widget->mapTo(top, logical.topLeft());
+    return image.copy(QRect(origin * dpr, logical.size() * dpr));
+}
+static QImage grabBox(QCheckBox* check) { return grabRegion(check, boxRect(check)); }
+static QColor surroundOf(QCheckBox* check) { return grabRegion(check, QRect(-2, check->height() / 2, 1, 1)).pixelColor(0, 0); }
+// The environment wins over the preference, so tests switch both and restore the original value.
+struct SetOverride {
+    QByteArray previous = qgetenv("EXPLORER_ICON_SET");
+    bool had = qEnvironmentVariableIsSet("EXPLORER_ICON_SET");
+    void set(bool clean) { qputenv("EXPLORER_ICON_SET", clean ? "clean" : "fluent"); static_cast<Application*>(qApp)->setCleanIconSet(clean); }
+    ~SetOverride() {
+        if(had) qputenv("EXPLORER_ICON_SET", previous); else qunsetenv("EXPLORER_ICON_SET");
+        static_cast<Application*>(qApp)->setCleanIconSet(true);
+    }
+};
+// Opens the real default error prompt and hands the QMessageBox to `inspect` inside its event loop.
+static void withErrorBox(const std::function<void(QMessageBox*)>& inspect) {
+    bool seen = false;
+    QTimer poll;
+    poll.setInterval(10);
+    QObject::connect(&poll, &QTimer::timeout, [&] {
+        auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+        if(!box || !box->isVisible()) return;
+        poll.stop();
+        seen = true;
+        inspect(box);
+        box->accept();
+    });
+    QTimer guard;
+    guard.setSingleShot(true);
+    QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = QApplication::activeModalWidget()) m->close(); });
+    guard.start(8000);
+    poll.start();
+    kDefaultError(nullptr, QStringLiteral("Não foi possível aplicar."));
+    QVERIFY2(seen, "o aviso padrão não apareceu");
 }
 
 class PropertiesTest : public QObject {
@@ -198,14 +261,104 @@ private Q_SLOTS:
     }
 
     // ---- attributes
+    void classicCheckUsesTheCleanCheckboxArtAndFallsBackToFluentPainter() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        QVERIFY(touch(p("art.txt"), "r"));
+        auto* d = open({p("art.txt")});
+        d->show();
+        auto* ro = child<QCheckBox>(d, "propsReadOnly");
+        QVERIFY(ro && ro->isEnabled());
+        const qreal dpr = ro->devicePixelRatioF();
+        const double area = dpr * dpr;
+        const QColor surround = surroundOf(ro);   // fundo real da página, onde o contraste é medido
+        const auto expectedArt = [&](const char* name) {
+            QImage expected(QSize(13, 13) * dpr, QImage::Format_ARGB32_Premultiplied);
+            expected.setDevicePixelRatio(dpr);
+            expected.fill(surround);
+            QPainter painter(&expected);
+            ExplorerIcons::icon(QString::fromLatin1(name)).paint(&painter, QRect(0, 0, 13, 13));
+            return expected;
+        };
+        QVERIFY(!ro->isChecked());
+        const QImage off = grabBox(ro);
+        QVERIFY2(countRgb(off, 0x626262) >= int(16 * area), qPrintable(QString::number(countRgb(off, 0x626262))));
+        QCOMPARE(countRgb(off, 0x333333), 0);   // a borda do painter antigo
+        QCOMPARE(off, expectedArt("checkbox-unchecked"));
+        ro->setChecked(true);
+        const QImage on = grabBox(ro);
+        QVERIFY2(countRgb(on, 0x005FB8) >= int(100 * area), qPrintable(QString::number(countRgb(on, 0x005FB8))));
+        QCOMPARE(countRgb(on, 0x0067c0), 0);
+        QCOMPARE(on, expectedArt("checkbox-checked"));
+        const double cBorder = contrast(QColor(0x626262), surround), cFill = contrast(QColor(0x005FB8), surround);
+        qInfo().noquote() << QStringLiteral("contraste Propriedades (DPR %4): borda #626262 sobre %1 = %2:1; marcada #005FB8 = %3:1")
+                             .arg(surround.name()).arg(cBorder, 0, 'f', 2).arg(cFill, 0, 'f', 2).arg(dpr);
+        QVERIFY(cBorder >= 3.0 && cFill >= 3.0);
+        // O tri-state não tem SVG: o painter atual (traço branco sobre #0067c0), nos dois conjuntos.
+        ro->setTristate(true);
+        ro->setCheckState(Qt::PartiallyChecked);
+        const QImage partialClean = grabBox(ro);
+        QCOMPARE(countRgb(partialClean, 0x005FB8), 0);
+        QVERIFY(countRgb(partialClean, 0x0067c0) > 0);
+        ro->setTristate(false);
+        ro->setChecked(false);
+        // Troca ao vivo com o diálogo aberto.
+        set.set(false);
+        const QImage fluentOff = grabBox(ro);
+        QCOMPARE(countRgb(fluentOff, 0x626262), 0);
+        QVERIFY(countRgb(fluentOff, 0x333333) > 0);
+        ro->setChecked(true);
+        QCOMPARE(countRgb(grabBox(ro), 0x005FB8), 0);
+        QVERIFY(countRgb(grabBox(ro), 0x0067c0) > 0);
+        ro->setChecked(false);
+        set.set(true);
+        QCOMPARE(grabBox(ro), off);
+        // A caixa desabilitada (Oculto não existe no Linux) continua com o painter: não há arte capturada para ela.
+        auto* hidden = child<QCheckBox>(d, "propsHidden");
+        QVERIFY(hidden && !hidden->isEnabled());
+        QCOMPARE(countRgb(grabBox(hidden), 0x626262), 0);
+        // DPR 2 de verdade: o widget desenhado num alvo 2x tem a arte nítida (26 px, linhas de 2 px) sem reescala borrada.
+        QImage target(ro->size() * 2, QImage::Format_ARGB32_Premultiplied);
+        target.setDevicePixelRatio(2);
+        target.fill(surround);
+        ro->render(&target);
+        const QImage region = target.copy(QRect(0, (ro->height() - 13) / 2 * 2, 26, 26));
+        QVERIFY2(countRgb(region, 0x626262) >= 80, qPrintable(QString::number(countRgb(region, 0x626262))));
+    }
+
+    void errorPromptUsesTheCleanWarningIconAndFallsBack() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        withErrorBox([](QMessageBox* box) {
+            const qreal dpr = box->devicePixelRatioF();
+            qInfo().noquote() << QStringLiteral("aviso Clean (DPR %1): pixmap %2").arg(dpr).arg(box->iconPixmap().width());
+            const QPixmap expected = ExplorerIcons::icon(QStringLiteral("dialog-warning")).pixmap(QSize(32, 32), dpr);
+            QVERIFY(!expected.isNull());
+            QCOMPARE(box->icon(), QMessageBox::NoIcon);   // setIconPixmap: arte Clean no lugar do ícone do estilo
+            const QPixmap got = box->iconPixmap();
+            QCOMPARE(got.size(), QSize(qRound(32 * dpr), qRound(32 * dpr)));
+            QCOMPARE(got.devicePixelRatio(), dpr);
+            QCOMPARE(got.toImage(), expected.toImage());
+        });
+        QVERIFY(!QTest::currentTestFailed());
+        set.set(false);   // sem arte Clean ativa: o QMessageBox::Warning padrão do estilo
+        withErrorBox([](QMessageBox* box) { QCOMPARE(box->icon(), QMessageBox::Warning); });
+    }
+
     void readOnlyFileApplyAndRestore() {
         QVERIFY(touch(p("ro.txt"), "r"));
         auto* d = open({p("ro.txt")});
+        const bool cleanArt = ExplorerIcons::cleanSetActive();   // grab() do widget real: a caixa D5 acompanha o estado real
+        if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d, "propsReadOnly")), 0x626262) > 0);
         child<QCheckBox>(d, "propsReadOnly")->setChecked(true);
+        if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d, "propsReadOnly")), 0x005FB8) > 0);
         QTest::mouseClick(child<QPushButton>(d, "propsOk"), Qt::LeftButton);
         QVERIFY(isReadOnlyMode(statPath(p("ro.txt")).mode));
         auto* d2 = open({p("ro.txt")});
         QCOMPARE(child<QCheckBox>(d2, "propsReadOnly")->checkState(), Qt::Checked);
+        if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d2, "propsReadOnly")), 0x005FB8) > 0);   // reaberto: lê o arquivo
         child<QCheckBox>(d2, "propsReadOnly")->setChecked(false);
         QTest::mouseClick(child<QPushButton>(d2, "propsApply"), Qt::LeftButton);
         QVERIFY(statPath(p("ro.txt")).mode & S_IWUSR);
