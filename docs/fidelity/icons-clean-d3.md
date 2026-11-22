@@ -17,13 +17,13 @@ referência | svg | diff). Teste: `tests/icons/test_clean_d3.py` (não usa as ca
 | `drive-network` (novo) | `.svg`, `@16` | **aproximado / unmeasured**: a unidade de rede conectada não foi capturada; derivada do corpo medido de Z: sem o X e com o LED verde |
 | `computer` | `.svg`, `@16` | pronto na arte de 16 px; arte escalável é extrapolação (ver limitações) |
 | `network` | `.svg`, `@16` | idem; globo aproximado |
-| `recycle-bin-empty` (novo), `trash` | `.svg`, `@16` | pronto (48 px medido; translúcido); `trash` = mesma arte |
-| `recycle-bin-full` (novo) | `.svg`, `@16` | 48 px medido, pilha de papel aproximada; **@16 unmeasured** (cheia a 16 px não capturada) |
+| `recycle-bin-empty` (novo), `trash` | `.svg`, `@16` | comparação medida com a Área de Trabalho (48 px) e a aba (16 px); opacidade é ajuste do SVG; `trash` = mesma arte |
+| `recycle-bin-full` (novo) | `.svg`, `@16` | comparação medida com a Área de Trabalho (48 px), pilha de papel aproximada; **@16 UNMEASURED** (derivada da vazia; cheia a 16 px não capturada) |
 | `usb` / `drive-removable` | — | **NÃO FEITO**: removível não capturado (UNCAPTURED); não inventado, cai no Fluent |
 
 Claro/escuro: as capturas de C:, D:, Z: no tema claro e escuro têm a mesma arte (diferença média < 0,5/255, só
-antialias): não há `.dark.svg`. Lixeira: translúcida; só o Desktop escuro foi capturado (claro UNMEASURED).
-Cores medidas (hex) por ícone estão em `provenance.json` (`notes`); resumo: face `#E1E3E6`, aro `#5C5C5C→#B3B3B3`,
+antialias): não há `.dark.svg`. Para a Lixeira as referências são só do tema escuro (Área de Trabalho e aba); claro **UNMEASURED**.
+As `notes` de `d3.provenance.json` distinguem cores amostradas de escolhas do SVG; resumo: face `#E1E3E6`, aro `#5C5C5C→#B3B3B3`,
 painel `#2C2C2C→#666666`, LED `#00FF00/#00B300`, Z: face `#C1C1C1` e X `#E8601F→#D03904`, tela do computador
 `#3CDDE5→#27B0D5→#0F7CC3`, símbolo da lixeira `#0091E6`, pasta Favoritos `#FFE9A8→#FFC931` e estrela `#C08A02→#B07A00`.
 
@@ -32,6 +32,7 @@ painel `#2C2C2C→#666666`, LED `#00FF00/#00B300`, Z: face `#C1C1C1` e X `#E8601
 Alinhamento por caixa de tinta (como `compare.py`); `razão` = tinta do SVG ÷ tinta da referência (célula nominal, após
 o alinhamento: ≈1 significa tamanho certo). Na linha `drive-system` a região do logotipo do Windows é apagada nas duas
 imagens antes de medir. As células `xl` a 100 % de D: e Z: contêm arte de 48 px (o Explorer não a ampliou): medidas como 48 px.
+Em `navpane-xl300` (`computer` e `network`), 48 px é a célula nominal **física** da medição a 300 %, correspondente a 16 px **lógicos**.
 
 | SVG | tema/escala | visão | SSIM | IoU | ΔE (tinta) | MAE | razão | nota |
 |---|---|---|---|---|---|---|---|---|
@@ -62,19 +63,19 @@ imagens antes de medir. As células `xl` a 100 % de D: e Z: contêm arte de 48 p
 | drive-network-disconnected | light 100% | medium | 0.812 | 0.974 | 2.75 | 11.7 | 0.997×0.979 |  |
 | drive-network-disconnected@16 | light 100% | small | 0.877 | 0.957 | 12.05 | 13.8 | 1.053×0.995 |  |
 | drive-network-disconnected | dark 300% | xl | 0.887 | 0.957 | 3.29 | 6.3 | 0.998×0.999 |  |
-| computer | dark 3% | navpane-xl300 | 0.955 | 0.944 | 3.87 | 5.9 | 1.006×1.007 |  |
-| network | dark 3% | navpane-xl300 | 0.879 | 0.998 | 2.47 | 9.1 | 0.939×0.934 |  |
-| recycle-bin-empty | dark 1% | desktop-selected | 0.892 | 0.868 | 4.74 | 6.1 | 1.000×0.994 |  |
-| recycle-bin-full | dark 1% | desktop-selected | 0.761 | 0.919 | 7.29 | 10.2 | 1.000×0.997 |  |
-| favorites | dark 3% | xl | 0.979 | 0.998 | 0.65 | 1.7 | 1.000×1.000 |  |
-| computer@16 | dark 1% | navpane-16 | 0.944 | 1.000 | 5.87 | 5.6 | 1.000×1.000 |  |
-| network@16 | dark 1% | navpane-16 | 0.875 | 0.984 | 4.61 | 9.1 | 1.000×1.000 |  |
-| recycle-bin-empty@16 | dark 1% | tab-16 (bg #1A2126) | 0.841 | 0.934 | 4.89 | 14.1 | 1.000×1.016 |  |
-| recycle-bin-empty@16 | dark 1% | tab-16 p2 (bg #261D1A) | 0.838 | 0.899 | 11.8 | 20.7 | 1.000×0.948 |  |
-| computer@16 | dark 1% | p2-navpane-16 | 0.955 | 1.000 | 5.58 | 5.7 | 1.000×1.000 |  |
-| computer@16 | light 1% | p2-navpane-16 | 0.950 | 1.000 | 5.4 | 6.0 | 1.000×1.000 |  |
-| network@16 | dark 1% | p2-navpane-16 | 0.875 | 0.984 | 4.69 | 8.6 | 1.000×1.000 |  |
-| network@16 | light 1% | p2-navpane-16 | 0.867 | 1.000 | 3.72 | 8.7 | 1.000×1.000 |  |
+| computer | dark 300% | navpane-xl300 | 0.955 | 0.944 | 3.87 | 5.9 | 1.006×1.007 |  |
+| network | dark 300% | navpane-xl300 | 0.879 | 0.998 | 2.47 | 9.1 | 0.939×0.934 |  |
+| recycle-bin-empty | dark 100% | desktop-selected | 0.892 | 0.868 | 4.74 | 6.1 | 1.000×0.994 |  |
+| recycle-bin-full | dark 100% | desktop-selected | 0.761 | 0.919 | 7.29 | 10.2 | 1.000×0.997 |  |
+| favorites | dark 300% | xl | 0.979 | 0.998 | 0.65 | 1.7 | 1.000×1.000 |  |
+| computer@16 | dark 100% | navpane-16 | 0.944 | 1.000 | 5.87 | 5.6 | 1.000×1.000 |  |
+| network@16 | dark 100% | navpane-16 | 0.875 | 0.984 | 4.61 | 9.1 | 1.000×1.000 |  |
+| recycle-bin-empty@16 | dark 100% | tab-16 (bg #1A2126) | 0.841 | 0.934 | 4.89 | 14.1 | 1.000×1.016 |  |
+| recycle-bin-empty@16 | dark 100% | tab-16 p2 (bg #261D1A) | 0.838 | 0.899 | 11.8 | 20.7 | 1.000×0.948 |  |
+| computer@16 | dark 100% | p2-navpane-16 | 0.955 | 1.000 | 5.58 | 5.7 | 1.000×1.000 |  |
+| computer@16 | light 100% | p2-navpane-16 | 0.950 | 1.000 | 5.4 | 6.0 | 1.000×1.000 |  |
+| network@16 | dark 100% | p2-navpane-16 | 0.875 | 0.984 | 4.69 | 8.6 | 1.000×1.000 |  |
+| network@16 | light 100% | p2-navpane-16 | 0.867 | 1.000 | 3.72 | 8.7 | 1.000×1.000 |  |
 
 Leitura: corpo do disco (C:/D:) ≈ SSIM 0,92–0,99; computador 0,94–0,96; globo/rede 0,84–0,88; lixeira vazia 48 px 0,89, cheia 0,76.
 Pior: lixeira cheia (pilha de papel amassado só aproximada) e unidade Z: 16 px/48 px (0,70–0,85: desenho do cabo/X por pixel). Os números de tema claro
@@ -86,14 +87,15 @@ claro de 16 px ficam pouco confiáveis. Usar as métricas para acompanhar varian
 - **Barra de uso do disco**: não faz parte do ícone (o Explorer a desenha como controle de progresso ao lado do ícone, UI/d4);
   não foi desenhada nem medida.
 - **Logotipo do Windows** sobre C: não foi desenhado (`trademark_omitted`); `drive-system` = `drive`.
-- **Este Computador / Rede**: não existe referência ≥ 48 px (janelas Rede/Lixeira vazias; Este Computador só como ícone
-  do painel de navegação e glifo do endereço). A referência mais fina é o ícone de 16 px lógicos a 300 % (≈ 42×36 px) e a 100 %;
-  a arte escalável é essa referência ampliada (geometria idêntica, detalhes como a haste ou o globo são extrapolação).
-  Claro a 300 % foi rejeitado (UNCAPTURED); o ícone de 16 px do painel claro tem as mesmas cores (não medido numericamente).
+- **Este Computador / Rede**: não há referência de arte maior que 16 px lógicos (janelas Rede/Lixeira vazias; Este Computador só como ícone
+  do painel de navegação e glifo do endereço). A referência de maior resolução é a do painel a 300 %: 48 px físicos nominais para os mesmos
+  16 px lógicos. A arte escalável extrapola dessa referência (por exemplo, a haste e o globo).
+  Claro a 300 % foi rejeitado (UNCAPTURED); o painel no tema claro a 100 % foi comparado na passada 2 (ver tabela).
 - **Glifo contorno do monitor** (breadcrumb/aba, monocromático) existe nas capturas (`chrome/este-computador/glyph`); fica
   para a família F5 (d4), não foi desenhado aqui.
-- **Lixeira**: vidro translúcido medido sobre o realce `#83ACC8` do Desktop; tema claro UNMEASURED; `recycle-bin-full@16`
-  e a pilha de papel aproximados. O símbolo de reciclagem é desenho próprio (setas genéricas), sem arte da Microsoft.
+- **Lixeira**: as métricas avaliam a aparência composta sobre os fundos das capturas; a opacidade do ícone de referência não foi
+  determinada. Tema claro e `recycle-bin-full@16` **UNMEASURED**; pilha de papel aproximada. O símbolo de reciclagem é desenho próprio
+  (setas genéricas), sem arte da Microsoft.
 - **Unidade de rede conectada** (`drive-network`), **removível** (`usb`) e **atalho de pasta compartilhada**: o atalho
   capturado no Desktop é pasta + seta de atalho (F1/F2: d1 + `file-lnk-overlay`), não overlay de rede; não desenhado aqui.
 - **Acesso rápido / `favorites`**: decisão do coordenador — `favorites` é de d1; removido do fragmento d3 e do teste. O ícone `favorites.svg` da árvore é o de d1.
@@ -108,24 +110,34 @@ fallback do tema); não foram tocados.
 
 | Ícone | Antes (SSIM/IoU) | Depois | O que mudou |
 |---|---|---|---|
-| `recycle-bin-empty` 48 px | 0,544 → 0,635 (leva 2 já em 0,64) | **0,892** / 0,868, ΔE 4,7 | setas de reciclagem redesenhadas (3 setas dobradas, dobra mais escura `#0068BA`), vidro com gradiente medido (`#FEFDFC`→`#BBCBD5`), α 0,85, aro/borda sombreada, base `#B3BAC0→#9CA1A6` |
+| `recycle-bin-empty` 48 px | 0,544 → 0,635 (leva 2 já em 0,64) | **0,892** / 0,868, ΔE 4,7 | setas de reciclagem redesenhadas (3 setas dobradas, dobra mais escura `#0068BA`), gradiente do vidro no SVG (`#FEFDFC`→`#BBCBD5`), α=0,85 por escolha de desenho, aro/borda sombreada, base `#B3BAC0→#9CA1A6` |
 | `recycle-bin-full` 48 px | 0,537 → 0,611 | **0,761** / 0,919 | mesmo vidro/símbolo; pilha de papel amassado ainda aproximada |
-| `recycle-bin-empty@16` | 0,832 (1 fundo) | 0,841 (fundo `#1A2126`) e 0,838 (fundo `#261D1A`) | corpo translúcido α≈0,8, medido com 2 fundos distintos (Lixeira em duas capturas) |
-| `recycle-bin-full@16` | derivado | derivado, **ainda unmeasured** | só a pilha de papel; sem captura da Lixeira cheia a 16 px |
+| `recycle-bin-empty@16` | 0,832 (1 fundo) | 0,841 (fundo `#1A2126`) e 0,838 (fundo `#261D1A`) | corpo translúcido com α≈0,8 por ajuste visual (`fill-opacity=".82"` no SVG); os dois fundos servem para comparar a aparência, não para medir alfa |
+| `recycle-bin-full@16` | derivado | derivado, **UNMEASURED** | usa a arte da vazia, deslocada 1 px para baixo, com papel aproximado; sem captura da Lixeira cheia a 16 px |
 | `computer@16` | 0,944 | 0,955 escuro / **0,950 claro** | referência nova do painel (passada 2), claro medido na captura inteira: mesma arte |
 | `network@16` | 0,875 | 0,876 escuro / **0,867 claro** | idem |
 
-**Vidro da Lixeira — fundo-dependência medida:** o ícone de 16 px da aba da Lixeira aparece sobre dois fundos (`#1A2126` e `#261D1A`);
-a diferença pixel a pixel dá α≈0,8 no corpo (1−α ≈ 0,12–0,3), ≈0,5 na linha superior do aro e ≈0 nas bordas laterais. A 48 px só há
-um fundo (realce `#83ACC8` da Área de Trabalho), então α=0,85 é suposição (SSIM insensível entre 0,7 e 1,0); o tema claro da Lixeira
-continua UNMEASURED (S7/Lixeira só no escuro, ver `PROVENANCE.pass2.md`).
+**Vidro da Lixeira — aparência medida, opacidade não medida.** Na aba de 16 px, o pixel `(30,19)` nas duas capturas inteiras muda de
+`(195,200,203)` para `(240,243,244)` quando o fundo muda de `#1A2126` para `#261D1A`. Com a mesma cor de origem e o mesmo alfa, a
+diferença esperada seria `Δpixel = (1−α)·Δfundo`: a observada é `(+45,+43,+41)`, mas a do fundo é `(+12,−4,−12)`. Além de maior,
+a diferença vai no sentido oposto em verde e azul. Portanto, esse par não permite inferir alfa fixo do corpo, do aro ou das bordas.
+O α≈0,8 em 16 px é ajuste visual do corpo do SVG. A 48 px só há um fundo de referência (realce da Área de Trabalho, `#83ACC8` usado na
+comparação); `fill-opacity=".85"` é apenas uma opção de desenho para o vidro, não uma medida nem uma propriedade inferida do Windows.
+
+**Referências da Lixeira.** Para 48 px, os IDs `shell/special/recycle-bin-empty@desktop` (vazia e `trash`) e
+`shell/special/recycle-bin-full@desktop` (cheia) apontam, no `inventory.json`, para `F1-pastas/desktop/bin-empty.png` e
+`F1-pastas/desktop/bin-full.png`. A 16 px, a vazia e `trash@16` usam o recorte `[24,15,40,33]` da aba da Lixeira vazia em
+`full/recycle-dark-100-v1-p0.png` e `full/p2-S9-d1-bin-none.png`. A cheia de 16 px herda essas referências da vazia, sem captura própria.
+Quando o recorte é feito pelo driver a partir de uma captura inteira, `refs` usa as chaves de `full_captures` dos manifestos
+(`manifest.json` e `manifest.pass2.json`), e `ref_sha256` identifica a captura principal, não o recorte.
 
 **Unidade de rede conectada:** nas novas capturas (painel de navegação e `Este Computador` expandido) o Z: continua mostrado
 desconectado (cinza + X laranja). `drive-network`/`@16` continuam **unmeasured**.
 
 **Arte escalável de `computer`/`network`:** nenhuma captura nova tem arte maior que 16 px lógicos (conferido nos painéis de navegação,
 nas barras de comando, no diálogo "Esvaziar Lixeira" — este mostra um ícone de documento com X, não a lixeira — e na página Este
-Computador, que mostra só as unidades). Continuam extrapolados do 16 px a 300 % (UNMEASURED > 48 px).
+Computador, que mostra só as unidades). A arte escalável continua extrapolada do painel de 16 px lógicos a 300 % (48 px físicos nominais);
+arte acima de 16 px lógicos permanece **UNMEASURED**.
 
 **Barra de uso do disco:** nas visões de ícones grandes e médios de Este Computador (`thispc-dark-100-v1/v3`) não há barra; nenhuma
 captura a mostra isolada. Registrado: é controle separado (progress), fora do ícone; não desenhado.

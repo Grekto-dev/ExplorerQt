@@ -135,19 +135,21 @@
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"monitor 42x38 units of the 3x reference (14x12.7 logical px), bezel ~1 unit; scalable art is the 3x reference scaled to 224 px: NO >=48 px reference of Este Computador/Rede exists (UNCAPTURED), the 16 px logical art measured at 300 % (48 px) is the largest available\", \"measured_colours\": {\"base\": \"#AEB6BE / #3C3F45\", \"bezel\": \"#4B5054\", \"bezel_top\": \"#B8C2CC\", \"neck\": \"#7F868C..#9EA6AF\", \"screen\": \"#3CDDE5 -> #27B0D5 -> #0F7CC3 diagonal\"}}"
+  "notes": "{\"geometry\": \"monitor 42x38 units of the 3x reference (14x12.7 logical px), bezel ~1 unit; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED)\", \"measured_colours\": {\"base\": \"#AEB6BE / #3C3F45\", \"bezel\": \"#4B5054\", \"bezel_top\": \"#B8C2CC\", \"neck\": \"#7F868C..#9EA6AF\", \"screen\": \"#3CDDE5 -> #27B0D5 -> #0F7CC3 diagonal\"}}"
  },
  {
   "id": "computer@16",
   "family": "F3",
   "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
   "refs": [
-   "chrome/navpane-strip"
+   "full/thispc-dark-100-v7-p0.png",
+   "full/p2-S3-d1-thispc-exp.png",
+   "full/p2-S3-l1-thispc-exp.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"16x12 screen + 2x2 neck + 8x1 base; reference = navigation-pane icon cut from the full capture thispc-dark-100-v7-p0.png (box 42..58, 631..646)\", \"measured_colours\": {\"base\": \"#A3ABB5..#858C92\", \"neck\": \"#A1AAB3\", \"screen\": \"#3AD9E3 -> #0A5687\"}}"
+  "notes": "{\"geometry\": \"16x12 screen + 2x2 neck + 8x1 base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,629,60,648]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"base\": \"#A3ABB5..#858C92\", \"neck\": \"#A1AAB3\", \"screen\": \"#3AD9E3 -> #0A5687\"}}"
  },
  {
   "id": "network",
@@ -159,19 +161,21 @@
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 48 px reference (UNMEASURED beyond that); only the dark navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
+  "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED); only the dark 300% navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
  },
  {
   "id": "network@16",
   "family": "F3",
   "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
   "refs": [
-   "chrome/navpane-strip"
+   "full/thispc-dark-100-v7-p0.png",
+   "full/p2-S3-d1-thispc-exp.png",
+   "full/p2-S3-l1-base.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base; reference = navigation-pane icon (full capture thispc-dark-100-v7-p0.png box 42..58, 694..710)\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
+  "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,692,60,712]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
  },
  {
   "id": "recycle-bin-empty",
@@ -183,7 +187,7 @@
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}}"
+  "notes": "{\"reference\": \"36x42 px empty bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
  },
  {
   "id": "recycle-bin-full",
@@ -195,7 +199,7 @@
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}, \"paper\": \"#F7FAFC pile + #C3D0DA creases; drawn approximation of the crumpled paper\"}"
+  "notes": "{\"reference\": \"36x44 px full bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\", \"paper\": \"hand-drawn approximation with gradient #FAFBFB -> #E4EAED\"}}"
  },
  {
   "id": "trash",
@@ -207,42 +211,45 @@
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}, \"notes\": \"same art as recycle-bin-empty\"}"
+  "notes": "{\"reference\": \"same dark Desktop crop and identical SVG as recycle-bin-empty; comparison background #83ACC8\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
  },
  {
   "id": "recycle-bin-empty@16",
   "family": "F3",
   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
   "refs": [
-   "shell/special/recycle-bin-empty@desktop"
+   "full/recycle-dark-100-v1-p0.png",
+   "full/p2-S9-d1-bin-none.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"12x14 px; reference = Lixeira tab icon (full capture recycle-dark-100-v1-p0.png, box 24..40,15..33)\", \"measured_colours\": {\"glass\": \"#E3E6E7 -> #9FA7AC (on dark tab)\", \"symbol\": \"#0091E6\"}}"
+  "notes": "{\"reference\": \"empty Recycle Bin tab icon at 100%, crop [24,15,40,33] in both full captures; first capture is primary (#1A2126), pass 2 is the second comparison (#261D1A)\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"glass\": \"#FFFFFF -> #C0C8CD; fill-opacity 0.82 (about 0.8) is a visual adjustment, not a measurement: the two composites are incompatible with a common source colour and alpha\", \"base\": \"#ADB2B6\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
  },
  {
   "id": "recycle-bin-full@16",
   "family": "F3",
   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
   "refs": [
-   "shell/special/recycle-bin-full@desktop"
+   "full/recycle-dark-100-v1-p0.png",
+   "full/p2-S9-d1-bin-none.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"notes\": \"full-bin 16 px art was NOT captured; derived from the empty 16 px with a paper pile\", \"unmeasured\": true}"
+  "notes": "{\"reference\": \"references inherited from recycle-bin-empty@16 (empty tab only); no full-bin 16 px art was captured or measured (UNMEASURED)\", \"derived_from\": \"recycle-bin-empty@16\", \"notes\": \"empty-bin group moved down 1 px with an approximate paper pile (#F3F6F7); glass fill-opacity 0.82 inherits the visual adjustment, not a measurement\", \"unmeasured\": true}"
  },
  {
   "id": "trash@16",
   "family": "F3",
   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
   "refs": [
-   "shell/special/recycle-bin-empty@desktop"
+   "full/recycle-dark-100-v1-p0.png",
+   "full/p2-S9-d1-bin-none.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d3",
   "date": "2026-11-21",
-  "notes": "{\"notes\": \"same art as recycle-bin-empty@16\"}"
+  "notes": "{\"reference\": \"same empty Recycle Bin tab crops and identical SVG as recycle-bin-empty@16\", \"light_theme\": \"UNMEASURED\", \"notes\": \"glass fill-opacity 0.82 is a visual adjustment, not a measurement\"}"
  }
 ]
