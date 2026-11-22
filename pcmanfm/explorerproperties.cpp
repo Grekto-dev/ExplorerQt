@@ -9,6 +9,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QDialog>
+#include <QEvent>
 #include <QFontMetrics>
 #include <QHeaderView>
 #include <QImageReader>
@@ -532,11 +533,16 @@ public:
         buildTabs();
         buildFooter();
         loadGeneral();
+        refreshFileIcons();
         if(!files_.empty()) move(QCursor::pos() - QPoint(width() / 2, 40));
     }
     ~PropertiesDialog() override { stopCounter(); }
 
 protected:
+    bool event(QEvent* event) override {
+        if(event->type() == QEvent::ThemeChange) refreshFileIcons();
+        return QDialog::event(event);
+    }
     void paintEvent(QPaintEvent* e) override {
         QDialog::paintEvent(e);
         QPainter p(this);
@@ -578,7 +584,14 @@ private:
         close->setObjectName(QStringLiteral("propsClose"));
         close->setToolTip(QStringLiteral("Fechar"));
         connect(close, &QAbstractButton::clicked, this, &QDialog::reject);
-        updateTitle();
+    }
+
+    void refreshFileIcons() {
+        if(!icon_ || !iconLabel_ || files_.empty()) return;
+        const auto& info = files_.front()->icon();
+        const QIcon icon = info ? info->qicon() : QIcon();
+        icon_->setPixmap(icon.pixmap(16, 16));
+        iconLabel_->setPixmap(icon.pixmap(32, 32));
     }
 
     void updateTitle() {
@@ -588,7 +601,6 @@ private:
         const QString text = QStringLiteral("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name);
         setWindowTitle(text);
         titleText_->setText(QFontMetrics(font()).elidedText(text, Qt::ElideMiddle, titleText_->width()));
-        if(!files_.empty() && files_.front()->icon()) icon_->setPixmap(files_.front()->icon()->qicon().pixmap(16, 16));
     }
 
     QWidget* addPage(const QString& label) {
@@ -751,7 +763,6 @@ private:
             currentName_ = fi->displayName();
             nameEdit_->setText(currentName_);
             nameEdit_->setReadOnly(!local_);
-            iconLabel_->setPixmap(fi->icon() ? fi->icon()->qicon().pixmap(32, 32) : QPixmap());
             type_->setText(kindText(*fi));
             const QString parent = local_ ? QFileInfo(paths_.front()).absolutePath() : QString::fromUtf8(fi->dirPath().displayName().get());
             location_->setText(parent);
@@ -775,7 +786,6 @@ private:
             }
             type_->setText(same ? QStringLiteral("Todos de tipo %1").arg(kindText(*files_.front())) : QStringLiteral("Vários tipos"));
             location_->setText(local_ ? (sameDir ? QStringLiteral("Todos em %1").arg(firstParent) : QStringLiteral("Vários locais")) : QString());
-            iconLabel_->setPixmap(files_.front()->icon() ? files_.front()->icon()->qicon().pixmap(32, 32) : QPixmap());
         }
         // sizes
         if(single_ && !isDir) {

@@ -1305,6 +1305,8 @@ void MainWindow::applyExplorerTheme() {
     }
     if(explorerSearch_) explorerSearch_->update();
     applyExplorerNavStyle(ui.sidePane, ui.statusbar, dark);   // nav front
+    // The QIcon resolves lazily, but the window may have already published its old pixmaps.
+    setWindowIcon(icon("folder"));
 }
 
 void MainWindow::setupExplorerChrome() {

@@ -31,6 +31,7 @@
 #include <QLibraryInfo>
 #include <QFile>
 #include <QMessageBox>
+#include <QPointer>
 #include <QCommandLineParser>
 #include <QSocketNotifier>
 #include <QScreen>
@@ -938,11 +939,15 @@ void Application::setCleanIconSet(bool clean) {
     ExplorerIcons::setCleanSetPreferred(clean);
     ExplorerIcons::installTheme();
     Fm::IconInfo::updateQIcons();   // libfm keeps QIcons made from theme names: forget them so they resolve through the new theme
-    // The same mechanism as a light/dark change: windows rebuild their stylesheet (chevron/close/search resources), nav panes
-    // and command bar, and repaint.
-    for(QWidget* widget : topLevelWidgets()) {
+    // Notify after switching the theme and dropping the libfm cache, so open dialogs can
+    // resolve their label pixmaps again. Theme and window-icon notifications are synchronous.
+    QList<QPointer<QWidget>> windows;
+    for(auto* widget : topLevelWidgets()) windows.append(widget);
+    for(const auto& widget : windows) {
+        if(!widget) continue;
         QEvent event(QEvent::ThemeChange);
         QCoreApplication::sendEvent(widget, &event);
+        if(!widget) continue;
         for(QWidget* child : widget->findChildren<QWidget*>()) child->update();
         widget->update();
     }
