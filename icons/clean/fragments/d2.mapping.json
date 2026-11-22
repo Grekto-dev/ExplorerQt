@@ -1,0 +1,294 @@
+[
+ {
+  "name": "archive",
+  "file": "archive.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "audio",
+  "file": "audio.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "code",
+  "file": "code.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "csv",
+  "file": "csv.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "database",
+  "file": "database.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "disk-image",
+  "file": "disk-image.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "document-generic",
+  "file": "document-generic.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "document-word",
+  "file": "document-word.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "executable",
+  "file": "executable.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "file-bat",
+  "file": "file-bat.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "executable",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-config",
+  "file": "file-config.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "document",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-css",
+  "file": "file-css.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "code",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-dll",
+  "file": "file-dll.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "executable",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-hidden",
+  "file": "file-hidden.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "document",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-lnk-overlay",
+  "file": "file-lnk-overlay.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "file-unknown",
+  "file": "file-unknown.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "file-url",
+  "file": "file-url.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "link",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-web",
+  "file": "file-web.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "web",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-zero",
+  "file": "file-zero.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "document",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "font",
+  "file": "font.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "image",
+  "file": "image.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "pdf",
+  "file": "pdf.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "presentation",
+  "file": "presentation.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "shortcut",
+  "file": "shortcut.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "spreadsheet",
+  "file": "spreadsheet.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "text-document",
+  "file": "text-document.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "unknown",
+  "file": "unknown.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ },
+ {
+  "name": "video",
+  "file": "video.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true
+ }
+]

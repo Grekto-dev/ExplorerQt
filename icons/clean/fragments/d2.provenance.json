@@ -1,0 +1,1010 @@
+[
+ {
+  "id": "archive",
+  "family": "F2",
+  "ref_sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
+  "refs": [
+   "shell/file/zip@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: folder #FFE494 to #FFD55F, back #F6BA1E, zipper #8E8E86"
+ },
+ {
+  "id": "archive@16",
+  "family": "F2",
+  "ref_sha256": "d46a2c1d207518fe80994bc6436348acbed12777a4df629edd58f246e012bc87",
+  "refs": [
+   "shell/file/zip@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: folder #FFE494 to #FFD55F, back #F6BA1E, zipper #8E8E86"
+ },
+ {
+  "id": "archive@32",
+  "family": "F2",
+  "ref_sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
+  "refs": [
+   "shell/file/zip@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: folder #FFE494 to #FFD55F, back #F6BA1E, zipper #8E8E86"
+ },
+ {
+  "id": "audio",
+  "family": "F2",
+  "ref_sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
+  "refs": [
+   "shell/file/mp3@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: media-player logo simplified: plain play button on a gradient ring (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "audio@16",
+  "family": "F2",
+  "ref_sha256": "56df50e07cea845695834fdf403283ffb4ad91cdfe18c1560b1e610b67839a53",
+  "refs": [
+   "shell/file/mp3@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: media-player logo simplified: plain play button on a gradient ring (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "audio@32",
+  "family": "F2",
+  "ref_sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
+  "refs": [
+   "shell/file/mp3@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: media-player logo simplified: plain play button on a gradient ring (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "code",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/py@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+ },
+ {
+  "id": "code@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/py@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+ },
+ {
+  "id": "code@32",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/py@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+ },
+ {
+  "id": "csv",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/csv@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: no spreadsheet app in the VM: generic blank sheet"
+ },
+ {
+  "id": "csv@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/csv@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: no spreadsheet app in the VM: generic blank sheet"
+ },
+ {
+  "id": "csv@32",
+  "family": "F2",
+  "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+  "refs": [
+   "shell/file/csv@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: no spreadsheet app in the VM: generic blank sheet"
+ },
+ {
+  "id": "database",
+  "family": "F2",
+  "ref_sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
+  "refs": [
+   "shell/file/db@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558; detail: shares the gear sheet of .dll (.db in the VM); .sqlite shows the blank sheet"
+ },
+ {
+  "id": "database@16",
+  "family": "F2",
+  "ref_sha256": "b084e813d3655e4751a533200fc73fd707dc40e25e59d0278e832d213567f976",
+  "refs": [
+   "shell/file/db@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558; detail: shares the gear sheet of .dll (.db in the VM); .sqlite shows the blank sheet"
+ },
+ {
+  "id": "database@32",
+  "family": "F2",
+  "ref_sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
+  "refs": [
+   "shell/file/db@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558; detail: shares the gear sheet of .dll (.db in the VM); .sqlite shows the blank sheet"
+ },
+ {
+  "id": "disk-image",
+  "family": "F2",
+  "ref_sha256": "180b8df9cbf861c773ac62e39029182413816030fbf71446210606d94f36bd61",
+  "refs": [
+   "shell/file/iso@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: disc #FAFAFA/#E4EAEA/#C3C6C6/#ABADAD"
+ },
+ {
+  "id": "disk-image@16",
+  "family": "F2",
+  "ref_sha256": "ee4ccfe5043f8b981d58ed87e1acabc8bfe90766a85d79f12e25768e16dd921c",
+  "refs": [
+   "shell/file/iso@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: disc #FAFAFA/#E4EAEA/#C3C6C6/#ABADAD"
+ },
+ {
+  "id": "disk-image@32",
+  "family": "F2",
+  "ref_sha256": "6bf687006c2191d9fec941e48f29f952f86998df168fe090325c6b850d8cd8ce",
+  "refs": [
+   "shell/file/iso@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: disc #FAFAFA/#E4EAEA/#C3C6C6/#ABADAD"
+ },
+ {
+  "id": "document-generic",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/apk@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "document-generic@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/apk@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "document-generic@32",
+  "family": "F2",
+  "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+  "refs": [
+   "shell/file/apk@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "document-word",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/docx@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "document-word@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/docx@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "document-word@32",
+  "family": "F2",
+  "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+  "refs": [
+   "shell/file/docx@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "executable",
+  "family": "F2",
+  "ref_sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
+  "refs": [
+   "shell/file/exe@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, client #FAFAFA, panel #128DDA to #086EC0, lines #969696"
+ },
+ {
+  "id": "executable@16",
+  "family": "F2",
+  "ref_sha256": "1e2623b37ab08f731b0c30ae053e0b1e64394aa6d32ef18eee969e4ddb6db795",
+  "refs": [
+   "shell/file/exe@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, client #FAFAFA, panel #128DDA to #086EC0, lines #969696"
+ },
+ {
+  "id": "executable@32",
+  "family": "F2",
+  "ref_sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
+  "refs": [
+   "shell/file/exe@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, client #FAFAFA, panel #128DDA to #086EC0, lines #969696"
+ },
+ {
+  "id": "file-bat",
+  "family": "F2",
+  "ref_sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
+  "refs": [
+   "shell/file/bat@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, gears #A8B2BB/#5A6165"
+ },
+ {
+  "id": "file-bat@16",
+  "family": "F2",
+  "ref_sha256": "d2597a6689c4cd4ea3b75ee40cee29fd9a7690c1b22fd6c1d48b8699e7038098",
+  "refs": [
+   "shell/file/bat@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, gears #A8B2BB/#5A6165"
+ },
+ {
+  "id": "file-bat@32",
+  "family": "F2",
+  "ref_sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
+  "refs": [
+   "shell/file/bat@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, gears #A8B2BB/#5A6165"
+ },
+ {
+  "id": "file-config",
+  "family": "F2",
+  "ref_sha256": "e4111162f27b716585f2a15ab1928385e4fb230f5b2b9736f7405ef172329c0d",
+  "refs": [
+   "shell/file/ini@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-config@16",
+  "family": "F2",
+  "ref_sha256": "f55b8d9ee3c69dd618483fc5bebafa1d286dd3952a2251df48d7acd9ad8eef1f",
+  "refs": [
+   "shell/file/ini@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-config@32",
+  "family": "F2",
+  "ref_sha256": "05a3b880064a37cc238e3462d6dbb9b1c418b9056f60d5b62135f0f24f2b08ba",
+  "refs": [
+   "shell/file/ini@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-css",
+  "family": "F2",
+  "ref_sha256": "4e294653f9108eca4391c813467630988958b005feeb67d47a610772a1979be7",
+  "refs": [
+   "shell/file/css@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A8B1BA to #9BA4AC"
+ },
+ {
+  "id": "file-css@16",
+  "family": "F2",
+  "ref_sha256": "3e50d83c3df269ebe674cb0fc149ac003af190b76d456a750d557382bdcb4e9a",
+  "refs": [
+   "shell/file/css@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A8B1BA to #9BA4AC"
+ },
+ {
+  "id": "file-css@32",
+  "family": "F2",
+  "ref_sha256": "40099e07231afc79065a610aacc53163266aa078281da10f3bbec38bea74952c",
+  "refs": [
+   "shell/file/css@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A8B1BA to #9BA4AC"
+ },
+ {
+  "id": "file-dll",
+  "family": "F2",
+  "ref_sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
+  "refs": [
+   "shell/file/dll@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558"
+ },
+ {
+  "id": "file-dll@16",
+  "family": "F2",
+  "ref_sha256": "b084e813d3655e4751a533200fc73fd707dc40e25e59d0278e832d213567f976",
+  "refs": [
+   "shell/file/dll@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558"
+ },
+ {
+  "id": "file-dll@32",
+  "family": "F2",
+  "ref_sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
+  "refs": [
+   "shell/file/dll@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558"
+ },
+ {
+  "id": "file-hidden",
+  "family": "F2",
+  "ref_sha256": "3b1bbd1c12d3737ae1f365602253577c26788fb9e92050cb91c2dc3b6e5ccfa0",
+  "refs": [
+   "shell/file/hidden.txt@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: text sheet at opacity 0.5"
+ },
+ {
+  "id": "file-hidden@16",
+  "family": "F2",
+  "ref_sha256": "535a24a5e9c206bf87571a78b687ba181e48760d25fc88f42af1e39fd007be8f",
+  "refs": [
+   "shell/file/hidden.txt@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: text sheet at opacity 0.5"
+ },
+ {
+  "id": "file-hidden@32",
+  "family": "F2",
+  "ref_sha256": "a48f10cb369caece3421c5f60b3284fb4c49cf0edc5432000560df89d68eb06e",
+  "refs": [
+   "shell/file/hidden.txt@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: text sheet at opacity 0.5"
+ },
+ {
+  "id": "file-lnk-overlay",
+  "family": "F2",
+  "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+  "refs": [
+   "shell/file/lnk-file@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+ },
+ {
+  "id": "file-lnk-overlay@16",
+  "family": "F2",
+  "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+  "refs": [
+   "shell/file/lnk-file@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+ },
+ {
+  "id": "file-lnk-overlay@32",
+  "family": "F2",
+  "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+  "refs": [
+   "shell/file/lnk-file@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+ },
+ {
+  "id": "file-unknown",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/noext@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-unknown@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/noext@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-unknown@32",
+  "family": "F2",
+  "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+  "refs": [
+   "shell/file/noext@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-url",
+  "family": "F2",
+  "ref_sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
+  "refs": [
+   "shell/file/url@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "file-url@16",
+  "family": "F2",
+  "ref_sha256": "264e74c77cf7b09f6b03f68293fcf7f41a97e1db6965f8d1f67fff88c34f2dcc",
+  "refs": [
+   "shell/file/url@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "file-url@32",
+  "family": "F2",
+  "ref_sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
+  "refs": [
+   "shell/file/url@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "file-web",
+  "family": "F2",
+  "ref_sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
+  "refs": [
+   "shell/file/html@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "file-web@16",
+  "family": "F2",
+  "ref_sha256": "a129abc4315b3849ab32a3570201c3abf17f29ce20db1367316ff09a5235b962",
+  "refs": [
+   "shell/file/html@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "file-web@32",
+  "family": "F2",
+  "ref_sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
+  "refs": [
+   "shell/file/html@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "file-zero",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/zero.qzx9@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-zero@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/zero.qzx9@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "file-zero@32",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/zero.qzx9@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "font",
+  "family": "F2",
+  "ref_sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
+  "refs": [
+   "shell/file/ttf@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: letter #4C6CC8 to #1E42BA"
+ },
+ {
+  "id": "font@16",
+  "family": "F2",
+  "ref_sha256": "e698c0b64ed7b726147da761919479da39a61703672d6d22d8ba9b7c3ab0eb25",
+  "refs": [
+   "shell/file/ttf@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: letter #4C6CC8 to #1E42BA"
+ },
+ {
+  "id": "font@32",
+  "family": "F2",
+  "ref_sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
+  "refs": [
+   "shell/file/ttf@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: letter #4C6CC8 to #1E42BA"
+ },
+ {
+  "id": "image",
+  "family": "F2",
+  "ref_sha256": "e4cccf2e5f19ca6db0ba72560cec503473cfc40f8c1737fd11352e2011015a91",
+  "refs": [
+   "shell/file/jpg@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6; detail: photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "image@16",
+  "family": "F2",
+  "ref_sha256": "94df28322670f669500905fffe098eafc67cbea6234fc7d968ab4f1124f100af",
+  "refs": [
+   "shell/file/jpg@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6; detail: photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "image@32",
+  "family": "F2",
+  "ref_sha256": "a84e5e5dc92218cd8da646691fd5bd14e66e38d7e892f37ba5593c5ddb64cd71",
+  "refs": [
+   "shell/file/jpg@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6; detail: photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "pdf",
+  "family": "F2",
+  "ref_sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
+  "refs": [
+   "shell/file/pdf@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: band #EA0612 to #DE0612, letters #FFFFFF, lines #ADADAD; detail: red PDF band; letters drawn as strokes, no vendor logo (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "pdf@16",
+  "family": "F2",
+  "ref_sha256": "7690519450765891c5c03a6fb74cdf6f5611d24db58c796c218e4f264dff70c2",
+  "refs": [
+   "shell/file/pdf@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: band #EA0612 to #DE0612, letters #FFFFFF, lines #ADADAD; detail: red PDF band; letters drawn as strokes, no vendor logo (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "pdf@32",
+  "family": "F2",
+  "ref_sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
+  "refs": [
+   "shell/file/pdf@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: band #EA0612 to #DE0612, letters #FFFFFF, lines #ADADAD; detail: red PDF band; letters drawn as strokes, no vendor logo (trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "presentation",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/pptx@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "presentation@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/pptx@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "presentation@32",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/pptx@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "shortcut",
+  "family": "F2",
+  "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+  "refs": [
+   "shell/file/lnk-file@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #8E9091 (#9B9C9C..#888A8A), fill #F8F9FA, overlay arrow #0178D4"
+ },
+ {
+  "id": "shortcut@16",
+  "family": "F2",
+  "ref_sha256": "f972aa5e2c7bbea4ed2aa83174541db4c94c63f7e2a06e24ae27ae8ed1620eb5",
+  "refs": [
+   "shell/file/lnk-file@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #8E9091 (#9B9C9C..#888A8A), fill #F8F9FA, overlay arrow #0178D4"
+ },
+ {
+  "id": "shortcut@32",
+  "family": "F2",
+  "ref_sha256": "75e1e862ac201cfbb5530b6b508f7f4896e380dcdf4993213c0930a988514d87",
+  "refs": [
+   "shell/file/lnk-file@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #8E9091 (#9B9C9C..#888A8A), fill #F8F9FA, overlay arrow #0178D4"
+ },
+ {
+  "id": "spreadsheet",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/xlsx@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "spreadsheet@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/xlsx@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "spreadsheet@32",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/xlsx@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+ },
+ {
+  "id": "text-document",
+  "family": "F2",
+  "ref_sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
+  "refs": [
+   "shell/file/txt@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #9B9C9C..#888A8A, fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3, lines #ADADAD"
+ },
+ {
+  "id": "text-document@16",
+  "family": "F2",
+  "ref_sha256": "c8b7e19b9ea08bd26327e752cce2c6b61f27bb9552487bc8307f1bcd3fc5d4c1",
+  "refs": [
+   "shell/file/txt@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #9B9C9C..#888A8A, fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3, lines #ADADAD"
+ },
+ {
+  "id": "text-document@32",
+  "family": "F2",
+  "ref_sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
+  "refs": [
+   "shell/file/txt@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #9B9C9C..#888A8A, fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3, lines #ADADAD"
+ },
+ {
+  "id": "unknown",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/qzx9@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "unknown@16",
+  "family": "F2",
+  "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+  "refs": [
+   "shell/file/qzx9@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "unknown@32",
+  "family": "F2",
+  "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+  "refs": [
+   "shell/file/qzx9@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+ },
+ {
+  "id": "video",
+  "family": "F2",
+  "ref_sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
+  "refs": [
+   "shell/file/mp4@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: identical to audio (the VM shows the same media glyph; trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "video@16",
+  "family": "F2",
+  "ref_sha256": "56df50e07cea845695834fdf403283ffb4ad91cdfe18c1560b1e610b67839a53",
+  "refs": [
+   "shell/file/mp4@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: identical to audio (the VM shows the same media glyph; trademark_omitted); trademark_omitted: True"
+ },
+ {
+  "id": "video@32",
+  "family": "F2",
+  "ref_sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
+  "refs": [
+   "shell/file/mp4@32"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d2",
+  "date": "2026-11-21",
+  "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: identical to audio (the VM shows the same media glyph; trademark_omitted); trademark_omitted: True"
+ }
+]
