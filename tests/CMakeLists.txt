@@ -139,3 +139,23 @@ foreach(_dpr IN ITEMS 1.5 2)
 endforeach()
 add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
 add_subdirectory(properties)
+
+# WS1 (clean chrome wiring): the same pixel-test binary with the clean set forced from the first line (environment wins over
+# Appearance/IconSet). Only the dual build embeds the clean resources. explorer-chrome above keeps pinning Fluent; the WS1 tests
+# switch sets themselves (IconSetScope), so they also run there. The list is the clean-specific subset plus the pre-existing
+# caption ink test, which must hold with the clean art too (10x10 / 10x1 ink in the unchanged 46x30 button).
+if(EXPLORER_ICON_THEME STREQUAL "clean")
+    add_test(NAME explorer-chrome-clean COMMAND tst_explorerchrome
+        cleanArtSeamFollowsTheActiveSetAndTheMapping captionGlyphsHaveMeasuredInkWithoutShrinkingTheirHitAreas
+        cleanCaptionButtonsPaintTheD5SvgsInEveryState cleanSearchSwapsTheNativeClearButtonForTheSearchClearAction
+        searchClearFollowsTheIconSetLiveAndKeepsTheText cleanCommandGlyphsKeepBothColoursInEveryDprAndScheme
+        cleanCommandAndMenuGlyphsAreLegibleOnTheirRealBackgrounds cleanMoreMenuUsesTheD6IconsAndKeepsItsActions
+        cleanDetailsButtonUsesPanelDetailsAndStaysDisabled modernMenusDrawTheCleanChevronOnlyInTheCleanSet
+        modernMenuChevronFollowsTheIconSetLive fileContextMenuInheritsTheCleanChevronFromTheWindow
+        wiredControlsRepaintLiveWhenTheIconSetChanges annotatedCommandPixmapDpr fluentIconsOfTheWiredControlsAreUnchanged)
+    set_tests_properties(explorer-chrome-clean PROPERTIES TIMEOUT 120 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=1")
+    foreach(_dpr IN ITEMS 1.5 2)
+        add_test(NAME explorer-chrome-clean-dpr-${_dpr} COMMAND tst_explorerchrome cleanCaptionButtonsPaintTheD5SvgsInEveryState annotatedCommandWidgetDpr)
+        set_tests_properties(explorer-chrome-clean-dpr-${_dpr} PROPERTIES TIMEOUT 60 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
+    endforeach()
+endif()

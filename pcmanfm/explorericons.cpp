@@ -193,6 +193,21 @@ private:
 bool ExplorerIcons::cleanSetAvailable() { return cleanThemeAvailable(); }
 bool ExplorerIcons::cleanSetActive() { return cleanSetInUse(); }
 void ExplorerIcons::setCleanSetPreferred(bool clean) { g_preferClean = clean; }
+bool ExplorerIcons::hasCleanArt(const QString& name) {
+#ifdef EXPLORER_ICON_THEME_CLEAN
+    if(name.isEmpty() || !cleanSetInUse()) return false;
+    const auto redrawn = cleanRegistry().constFind(name);
+    if(redrawn == cleanRegistry().cend()) return false;
+    for(const bool dark : {false, true}) {
+        const QString path = QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg");
+        if(!QFile::exists(path)) return false;
+    }
+    return true;
+#else
+    Q_UNUSED(name)
+    return false;
+#endif
+}
 QString ExplorerIcons::iconSetName() { return cleanSetInUse() ? QStringLiteral("clean") : QStringLiteral("fluent"); }
 
 QString ExplorerIcons::themeName(bool dark) {

@@ -31,6 +31,10 @@ public:
     static bool cleanSetActive();
     static void setCleanSetPreferred(bool clean);
     static QString iconSetName();   // "clean" or "fluent": the set in effect
+    // Seam of the controls that keep a legacy painter: true only while the clean set is active AND `name` has clean artwork
+    // (a mapping entry with a file, in the light and the dark scheme). Names Fluent knows but the clean set did not redraw, ids
+    // that exist in no mapping and the empty name are false. The caller decides again at every paint, so a live switch is followed.
+    static bool hasCleanArt(const QString& name);
     static QString themeName(bool dark);
     // Dark-scheme fallback for single-colour artwork: the Fluent ink (#212121) and other dark neutrals become
     // the dark ink, dark accents are lightened. Alpha is preserved.
