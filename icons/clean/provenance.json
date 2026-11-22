@@ -1,4 +1,2517 @@
 {
  "schema": 1,
- "icons": []
+ "icons": [
+  {
+   "id": "archive",
+   "family": "F2",
+   "ref_sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
+   "refs": [
+    "shell/file/zip@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: folder #FFE494 to #FFD55F, back #F6BA1E, zipper #8E8E86"
+  },
+  {
+   "id": "archive@16",
+   "family": "F2",
+   "ref_sha256": "d46a2c1d207518fe80994bc6436348acbed12777a4df629edd58f246e012bc87",
+   "refs": [
+    "shell/file/zip@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: folder #FFE494 to #FFD55F, back #F6BA1E, zipper #8E8E86"
+  },
+  {
+   "id": "archive@32",
+   "family": "F2",
+   "ref_sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
+   "refs": [
+    "shell/file/zip@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: folder #FFE494 to #FFD55F, back #F6BA1E, zipper #8E8E86"
+  },
+  {
+   "id": "audio",
+   "family": "F2",
+   "ref_sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
+   "refs": [
+    "shell/file/mp3@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: media-player logo simplified: plain play button on a gradient ring (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "audio@16",
+   "family": "F2",
+   "ref_sha256": "56df50e07cea845695834fdf403283ffb4ad91cdfe18c1560b1e610b67839a53",
+   "refs": [
+    "shell/file/mp3@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: media-player logo simplified: plain play button on a gradient ring (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "audio@32",
+   "family": "F2",
+   "ref_sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
+   "refs": [
+    "shell/file/mp3@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: media-player logo simplified: plain play button on a gradient ring (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "back",
+   "family": "F5",
+   "ref_sha256": "bcf16ebdf7cfed25d3a678523481512f01a9ad994da930ebd25ad09b90dd3b3c",
+   "refs": [
+    "chrome/voltar/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/voltar_control-tight_enabled.png",
+    "chrome/voltar/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/voltar_control-tight_enabled.png",
+    "chrome/voltar/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/voltar_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"arrow stroke 0.8; ink 12x11.3\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "chevron-down",
+   "family": "F5",
+   "ref_sha256": "02b279cd265a3b33b5dd165e64445a29ab19a3c24c0deb6b8c7a7205d9091b7f",
+   "refs": [
+    "chrome/novo/control|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_control_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"dropdown chevron 5.3x3 stroke 0.75 (measured on Novo/Classificar/Visualizar dropdown; dark colour UNMEASURED)\", \"measured_ink_dark\": \"#C8C8C8\", \"measured_ink_light\": \"#616161\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "chevron-left",
+   "family": "F5",
+   "ref_sha256": "d2511737468c9d63140a5ff928aac4f12ab7abf1a2777323e8befe17fb408702",
+   "refs": [
+    "chrome/files-2/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/files-2_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"derived_from\": \"chevron-right\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of chevron-right (derived, UNMEASURED)\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "chevron-right",
+   "family": "F5",
+   "ref_sha256": "d2511737468c9d63140a5ff928aac4f12ab7abf1a2777323e8befe17fb408702",
+   "refs": [
+    "chrome/files-2/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/files-2_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"breadcrumb chevron 4.7x8 stroke 0.85 (measured)\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "chevron-up",
+   "family": "F5",
+   "ref_sha256": "02b279cd265a3b33b5dd165e64445a29ab19a3c24c0deb6b8c7a7205d9091b7f",
+   "refs": [
+    "chrome/novo/control|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_control_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"derived_from\": \"chevron-down\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of chevron-down (derived, UNMEASURED)\", \"measured_ink_dark\": \"#C8C8C8\", \"measured_ink_light\": \"#616161\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "code",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/py@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+  },
+  {
+   "id": "code@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/py@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+  },
+  {
+   "id": "code@32",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/py@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+  },
+  {
+   "id": "computer",
+   "family": "F3",
+   "ref_sha256": "c2b278853f16d55f66d4737a3d930973370d5a6f5b4f7dcaefe8871d7e728d48",
+   "refs": [
+    "chrome/navpane-strip"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"monitor 42x38 units of the 3x reference (14x12.7 logical px), bezel ~1 unit; scalable art is the 3x reference scaled to 224 px: NO >=48 px reference of Este Computador/Rede exists (UNCAPTURED), the 16 px logical art measured at 300 % (48 px) is the largest available\", \"measured_colours\": {\"base\": \"#AEB6BE / #3C3F45\", \"bezel\": \"#4B5054\", \"bezel_top\": \"#B8C2CC\", \"neck\": \"#7F868C..#9EA6AF\", \"screen\": \"#3CDDE5 -> #27B0D5 -> #0F7CC3 diagonal\"}}"
+  },
+  {
+   "id": "computer@16",
+   "family": "F3",
+   "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
+   "refs": [
+    "chrome/navpane-strip"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"16x12 screen + 2x2 neck + 8x1 base; reference = navigation-pane icon cut from the full capture thispc-dark-100-v7-p0.png (box 42..58, 631..646)\", \"measured_colours\": {\"base\": \"#A3ABB5..#858C92\", \"neck\": \"#A1AAB3\", \"screen\": \"#3AD9E3 -> #0A5687\"}}"
+  },
+  {
+   "id": "copy",
+   "family": "F4",
+   "ref_sha256": "16976654bdb7da4c2e5c2ea19c93af9dac5d7a835930d30192d958d06dd8feab",
+   "refs": [
+    "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
+    "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
+    "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "copy.dark",
+   "family": "F4",
+   "ref_sha256": "16976654bdb7da4c2e5c2ea19c93af9dac5d7a835930d30192d958d06dd8feab",
+   "refs": [
+    "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
+    "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
+    "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "csv",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/csv@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: no spreadsheet app in the VM: generic blank sheet"
+  },
+  {
+   "id": "csv@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/csv@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: no spreadsheet app in the VM: generic blank sheet"
+  },
+  {
+   "id": "csv@32",
+   "family": "F2",
+   "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+   "refs": [
+    "shell/file/csv@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: no spreadsheet app in the VM: generic blank sheet"
+  },
+  {
+   "id": "cut",
+   "family": "F4",
+   "ref_sha256": "b6259f03e0c693f83a2e05432f79cf0a7004c2166c715efc44ee3e1fb87d5a07",
+   "refs": [
+    "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
+    "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
+    "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "cut.dark",
+   "family": "F4",
+   "ref_sha256": "b6259f03e0c693f83a2e05432f79cf0a7004c2166c715efc44ee3e1fb87d5a07",
+   "refs": [
+    "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
+    "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
+    "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "database",
+   "family": "F2",
+   "ref_sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
+   "refs": [
+    "shell/file/db@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558; detail: shares the gear sheet of .dll (.db in the VM); .sqlite shows the blank sheet"
+  },
+  {
+   "id": "database@16",
+   "family": "F2",
+   "ref_sha256": "b084e813d3655e4751a533200fc73fd707dc40e25e59d0278e832d213567f976",
+   "refs": [
+    "shell/file/db@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558; detail: shares the gear sheet of .dll (.db in the VM); .sqlite shows the blank sheet"
+  },
+  {
+   "id": "database@32",
+   "family": "F2",
+   "ref_sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
+   "refs": [
+    "shell/file/db@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558; detail: shares the gear sheet of .dll (.db in the VM); .sqlite shows the blank sheet"
+  },
+  {
+   "id": "delete",
+   "family": "F4",
+   "ref_sha256": "837a1e91bf8c591f3b755c6deced8a5bc033fce51a9dbaa11c5a1489cf6a1feb",
+   "refs": [
+    "chrome/excluir/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/excluir_glyph_enabled.png",
+    "chrome/excluir/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/excluir_glyph_enabled.png",
+    "chrome/excluir/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/excluir_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"bin: lid, handle, tapered body, two bars; stroke 1; ink 15.3x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "desktop",
+   "family": "F1",
+   "ref_sha256": "1e2473f08eb5fc989b534d3ace5c5b1d3c52117cf897b26d6ae4177f800fe4fb",
+   "refs": [
+    "shell/home/area-de-trabalho@16",
+    "shell/home/area-de-trabalho@256",
+    "shell/home/area-de-trabalho@48",
+    "shell/home/area-de-trabalho@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/area-de-trabalho@256 dark/300\", \"measured_colours\": {\"band\": \"#0D5297\", \"front_gradient\": \"#41E8E9 -> #0363BA\", \"hi_left\": \"#71E6EC\", \"hi_right\": \"#51D3E3\", \"rim\": \"#056BC0\", \"shade\": \"#036EC5\", \"tab_left\": \"#0076D1\"}, \"text\": \"folder with cyan/blue gradient #41E8E9->#0363BA, dark taskbar band #0A4464, two white squares and two dots; @16 is the bare screen (Windows shows no folder at 16 px).\"}"
+  },
+  {
+   "id": "desktop@16",
+   "family": "F1",
+   "ref_sha256": "db599120f445cf3003cab30ef1e15c4be228c7064d3b5bc4098cf4ce52042f21",
+   "refs": [
+    "shell/home/area-de-trabalho@16",
+    "shell/home/area-de-trabalho@256",
+    "shell/home/area-de-trabalho@48",
+    "shell/home/area-de-trabalho@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/area-de-trabalho@16 dark/100\", \"measured_colours\": {\"band\": \"#0D5297\", \"front_gradient\": \"#41E8E9 -> #0363BA\", \"hi_left\": \"#71E6EC\", \"hi_right\": \"#51D3E3\", \"rim\": \"#056BC0\", \"shade\": \"#036EC5\", \"tab_left\": \"#0076D1\"}, \"text\": \"folder with cyan/blue gradient #41E8E9->#0363BA, dark taskbar band #0A4464, two white squares and two dots; @16 is the bare screen (Windows shows no folder at 16 px). [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "disk-image",
+   "family": "F2",
+   "ref_sha256": "180b8df9cbf861c773ac62e39029182413816030fbf71446210606d94f36bd61",
+   "refs": [
+    "shell/file/iso@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: disc #FAFAFA/#E4EAEA/#C3C6C6/#ABADAD"
+  },
+  {
+   "id": "disk-image@16",
+   "family": "F2",
+   "ref_sha256": "ee4ccfe5043f8b981d58ed87e1acabc8bfe90766a85d79f12e25768e16dd921c",
+   "refs": [
+    "shell/file/iso@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: disc #FAFAFA/#E4EAEA/#C3C6C6/#ABADAD"
+  },
+  {
+   "id": "disk-image@32",
+   "family": "F2",
+   "ref_sha256": "6bf687006c2191d9fec941e48f29f952f86998df168fe090325c6b850d8cd8ce",
+   "refs": [
+    "shell/file/iso@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: disc #FAFAFA/#E4EAEA/#C3C6C6/#ABADAD"
+  },
+  {
+   "id": "document-generic",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/apk@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "document-generic@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/apk@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "document-generic@32",
+   "family": "F2",
+   "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+   "refs": [
+    "shell/file/apk@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "document-word",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/docx@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "document-word@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/docx@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "document-word@32",
+   "family": "F2",
+   "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+   "refs": [
+    "shell/file/docx@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "documents",
+   "family": "F1",
+   "ref_sha256": "e746ecb0c4e33c1d01581311ccbb88d3d85f3c844ca914bffb235ea9eff3bc1d",
+   "refs": [
+    "shell/home/documentos@16",
+    "shell/home/documentos@256",
+    "shell/home/documentos@48",
+    "shell/home/documentos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/documentos@256 dark/300\", \"measured_colours\": {\"band\": \"#384856\", \"front_gradient\": \"#B3C4D6 -> #6986A4\", \"hi_left\": \"#C7D4E0\", \"hi_right\": \"#B4C6D8\", \"rim\": \"#58707E\", \"shade\": \"#5F7886\", \"tab_left\": \"#698594\"}, \"text\": \"blue-grey folder #B3C4D6->#6986A4 (hand-set from samples) + white text/image lines with soft shadow; @16 = bare sheet.\"}"
+  },
+  {
+   "id": "documents@16",
+   "family": "F1",
+   "ref_sha256": "8b4da400f51e57bd8bc4a1a72598d5f8022cf55f7314945c1bdcda6497b3c32d",
+   "refs": [
+    "shell/home/documentos@16",
+    "shell/home/documentos@256",
+    "shell/home/documentos@48",
+    "shell/home/documentos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/documentos@16 dark/100\", \"measured_colours\": {\"band\": \"#384856\", \"front_gradient\": \"#B3C4D6 -> #6986A4\", \"hi_left\": \"#C7D4E0\", \"hi_right\": \"#B4C6D8\", \"rim\": \"#58707E\", \"shade\": \"#5F7886\", \"tab_left\": \"#698594\"}, \"text\": \"blue-grey folder #B3C4D6->#6986A4 (hand-set from samples) + white text/image lines with soft shadow; @16 = bare sheet. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "downloads",
+   "family": "F1",
+   "ref_sha256": "ca71603b523728c881549be6064acaa62627fe383a644ee5817e6c53280133ef",
+   "refs": [
+    "shell/home/downloads@16",
+    "shell/home/downloads@256",
+    "shell/home/downloads@48",
+    "shell/home/downloads@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/downloads@256 dark/300\", \"measured_colours\": {\"band\": \"#0B575E\", \"front_gradient\": \"#38CE8E -> #008DA9\", \"hi_left\": \"#6AD8AE\", \"hi_right\": \"#48C9A4\", \"rim\": \"#07775D\", \"shade\": \"#06795D\", \"tab_left\": \"#04815C\"}, \"text\": \"green folder #38CE8E->#008DA9 + white arrow/bar #F8FFFF; @16 = bare arrow.\"}"
+  },
+  {
+   "id": "downloads@16",
+   "family": "F1",
+   "ref_sha256": "e65674e155ddd2cdcdf83b72650bf6fe1805f6ea5e736e7678715b87c1db5fff",
+   "refs": [
+    "shell/home/downloads@16",
+    "shell/home/downloads@256",
+    "shell/home/downloads@48",
+    "shell/home/downloads@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/downloads@16 dark/100\", \"measured_colours\": {\"band\": \"#0B575E\", \"front_gradient\": \"#38CE8E -> #008DA9\", \"hi_left\": \"#6AD8AE\", \"hi_right\": \"#48C9A4\", \"rim\": \"#07775D\", \"shade\": \"#06795D\", \"tab_left\": \"#04815C\"}, \"text\": \"green folder #38CE8E->#008DA9 + white arrow/bar #F8FFFF; @16 = bare arrow. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "drive",
+   "family": "F3",
+   "ref_sha256": "2ae8ae2071e502862343278bdcea40d7c6101684d602ce6af1757e7d245b40b2",
+   "refs": [
+    "shell/thispc/windows-(c-)@256",
+    "shell/thispc/windows-(c-)@96",
+    "shell/thispc/windows-(c-)@48"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"body 224x69 px at 256 (outer r~7, inner panel r~8), face trapezoid 127 px wide at top slope 1:1, LED centre (50,144) r 9.5; viewBox 256 with ink centred\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_art_theme\": \"dark and light crops are identical to <1 LSB except antialias; no .dark.svg\", \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\", \"usage_bar\": \"not part of the icon (Explorer draws it as a separate progress control: UI/d4)\"}"
+  },
+  {
+   "id": "drive-network",
+   "family": "F3",
+   "ref_sha256": "3e18726a2c9f27c8b20651ab3389403a6b1cecc64b570ce3669658e8aba397bb",
+   "refs": [
+    "shell/thispc/data-(-host.lan)-(z-)@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"measured_colours\": {\"body\": \"as drive-network-disconnected\", \"led\": \"#00FF00/#00B300 (from C: LED)\"}, \"notes\": \"CONNECTED network drive was NOT captured (only Z: disconnected). Derived from the measured Z: body without the X and with the fixed-disk green LED; state colours are unmeasured.\", \"unmeasured\": true}"
+  },
+  {
+   "id": "drive-network-disconnected",
+   "family": "F3",
+   "ref_sha256": "3e18726a2c9f27c8b20651ab3389403a6b1cecc64b570ce3669658e8aba397bb",
+   "refs": [
+    "shell/thispc/data-(-host.lan)-(z-)@256",
+    "shell/thispc/data-(-host.lan)-(z-)@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"Z: (Data \\\\\\\\host.lan) is captured in the DISCONNECTED state (grey body + red X); barrel 166x50 under the panel, flanges 4..227\", \"measured_colours\": {\"barrel\": \"#989898..#A1A1A1..#4A4A4A\", \"face\": \"#C1C1C1\", \"flange\": \"#A4A4A4..#C2C2C2..#858585\", \"led\": \"#AAAAAA lens\", \"panel\": \"#262626->#575757\", \"rim\": \"#707070..#8A8A8A\", \"x_halo\": \"#CBCBCB\", \"x_orange\": \"#E8601F->#D03904 (core #E25113)\"}}"
+  },
+  {
+   "id": "drive-network-disconnected@16",
+   "family": "F3",
+   "ref_sha256": "6395ff3a781f26f841b0d62cb0e86dfaee4dcf33a3ca801b3c762f43a28020a7",
+   "refs": [
+    "shell/thispc/data-(-host.lan)-(z-)@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"pixel grid 14x10; X approximated with 2 strokes\", \"measured_colours\": {\"cable_rows\": \"#9C9C9C,#8A8A8A,#5E5E5E\", \"face\": \"#C1C1C1\", \"panel\": \"#2D2D2D..#545454\", \"x\": \"#E04F13 + #C8C8C8 halo\"}}"
+  },
+  {
+   "id": "drive-network@16",
+   "family": "F3",
+   "ref_sha256": "6395ff3a781f26f841b0d62cb0e86dfaee4dcf33a3ca801b3c762f43a28020a7",
+   "refs": [
+    "shell/thispc/data-(-host.lan)-(z-)@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"notes\": \"derived from drive-network-disconnected@16 without the X; green LED pixel #45F645 from the C: @16 art\", \"unmeasured\": true}"
+  },
+  {
+   "id": "drive-system",
+   "family": "F3",
+   "ref_sha256": "2ae8ae2071e502862343278bdcea40d7c6101684d602ce6af1757e7d245b40b2",
+   "refs": [
+    "shell/thispc/windows-(c-)@256",
+    "shell/thispc/windows-(c-)@96",
+    "shell/thispc/windows-(c-)@48"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"body 224x69 px at 256 (outer r~7, inner panel r~8), face trapezoid 127 px wide at top slope 1:1, LED centre (50,144) r 9.5; viewBox 256 with ink centred\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_art_theme\": \"dark and light crops are identical to <1 LSB except antialias; no .dark.svg\", \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\", \"usage_bar\": \"not part of the icon (Explorer draws it as a separate progress control: UI/d4)\"}"
+  },
+  {
+   "id": "drive-system@16",
+   "family": "F3",
+   "ref_sha256": "99e563a61613a41828b3848c8e90d6ba8bda314d2938ff966bb6c5fad2dbcbaf",
+   "refs": [
+    "shell/thispc/windows-(c-)@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"pixel grid 14x7 (face 3 rows 8/10/12 px wide + 4 body rows), measured from the 16 px small view; logo area excluded\", \"measured_colours\": {\"body_rows\": \"#333333,#454545,#5A5A5A,#A8A8A8\", \"face\": \"#E1E3E6\", \"led\": \"#45F645\"}, \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\"}"
+  },
+  {
+   "id": "drive@16",
+   "family": "F3",
+   "ref_sha256": "99e563a61613a41828b3848c8e90d6ba8bda314d2938ff966bb6c5fad2dbcbaf",
+   "refs": [
+    "shell/thispc/windows-(c-)@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"pixel grid 14x7 (face 3 rows 8/10/12 px wide + 4 body rows), measured from the 16 px small view; logo area excluded\", \"measured_colours\": {\"body_rows\": \"#333333,#454545,#5A5A5A,#A8A8A8\", \"face\": \"#E1E3E6\", \"led\": \"#45F645\"}, \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\"}"
+  },
+  {
+   "id": "executable",
+   "family": "F2",
+   "ref_sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
+   "refs": [
+    "shell/file/exe@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, client #FAFAFA, panel #128DDA to #086EC0, lines #969696"
+  },
+  {
+   "id": "executable@16",
+   "family": "F2",
+   "ref_sha256": "1e2623b37ab08f731b0c30ae053e0b1e64394aa6d32ef18eee969e4ddb6db795",
+   "refs": [
+    "shell/file/exe@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, client #FAFAFA, panel #128DDA to #086EC0, lines #969696"
+  },
+  {
+   "id": "executable@32",
+   "family": "F2",
+   "ref_sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
+   "refs": [
+    "shell/file/exe@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, client #FAFAFA, panel #128DDA to #086EC0, lines #969696"
+  },
+  {
+   "id": "expand",
+   "family": "F5",
+   "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+   "refs": [
+    "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane tree chevron 5x8.3 stroke 1.2 (light measured; dark colour UNMEASURED)\", \"measured_ink_dark\": \"#9D9D9D\", \"measured_ink_light\": \"#8B8B8B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "favorites",
+   "family": "F1",
+   "ref_sha256": "384d352ae8d6f1da2c9e9ddf285d50628e9eaf3caaa36bb792838c5d5877587e",
+   "refs": [
+    "shell/home/favorites@16",
+    "shell/home/favorites@256",
+    "shell/home/favorites@48",
+    "shell/home/favorites@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@256 dark/300\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon.\"}"
+  },
+  {
+   "id": "favorites@16",
+   "family": "F1",
+   "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+   "refs": [
+    "shell/home/favorites@16",
+    "shell/home/favorites@256",
+    "shell/home/favorites@48",
+    "shell/home/favorites@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@16 dark/100\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "file-bat",
+   "family": "F2",
+   "ref_sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
+   "refs": [
+    "shell/file/bat@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, gears #A8B2BB/#5A6165"
+  },
+  {
+   "id": "file-bat@16",
+   "family": "F2",
+   "ref_sha256": "d2597a6689c4cd4ea3b75ee40cee29fd9a7690c1b22fd6c1d48b8699e7038098",
+   "refs": [
+    "shell/file/bat@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, gears #A8B2BB/#5A6165"
+  },
+  {
+   "id": "file-bat@32",
+   "family": "F2",
+   "ref_sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
+   "refs": [
+    "shell/file/bat@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: frame #797774, gears #A8B2BB/#5A6165"
+  },
+  {
+   "id": "file-config",
+   "family": "F2",
+   "ref_sha256": "e4111162f27b716585f2a15ab1928385e4fb230f5b2b9736f7405ef172329c0d",
+   "refs": [
+    "shell/file/ini@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-config@16",
+   "family": "F2",
+   "ref_sha256": "f55b8d9ee3c69dd618483fc5bebafa1d286dd3952a2251df48d7acd9ad8eef1f",
+   "refs": [
+    "shell/file/ini@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-config@32",
+   "family": "F2",
+   "ref_sha256": "05a3b880064a37cc238e3462d6dbb9b1c418b9056f60d5b62135f0f24f2b08ba",
+   "refs": [
+    "shell/file/ini@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-css",
+   "family": "F2",
+   "ref_sha256": "4e294653f9108eca4391c813467630988958b005feeb67d47a610772a1979be7",
+   "refs": [
+    "shell/file/css@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A8B1BA to #9BA4AC"
+  },
+  {
+   "id": "file-css@16",
+   "family": "F2",
+   "ref_sha256": "3e50d83c3df269ebe674cb0fc149ac003af190b76d456a750d557382bdcb4e9a",
+   "refs": [
+    "shell/file/css@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A8B1BA to #9BA4AC"
+  },
+  {
+   "id": "file-css@32",
+   "family": "F2",
+   "ref_sha256": "40099e07231afc79065a610aacc53163266aa078281da10f3bbec38bea74952c",
+   "refs": [
+    "shell/file/css@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A8B1BA to #9BA4AC"
+  },
+  {
+   "id": "file-dll",
+   "family": "F2",
+   "ref_sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
+   "refs": [
+    "shell/file/dll@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558"
+  },
+  {
+   "id": "file-dll@16",
+   "family": "F2",
+   "ref_sha256": "b084e813d3655e4751a533200fc73fd707dc40e25e59d0278e832d213567f976",
+   "refs": [
+    "shell/file/dll@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558"
+  },
+  {
+   "id": "file-dll@32",
+   "family": "F2",
+   "ref_sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
+   "refs": [
+    "shell/file/dll@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: gear #A6AFB8 to #99A2A9, small gear #4F5558"
+  },
+  {
+   "id": "file-hidden",
+   "family": "F2",
+   "ref_sha256": "3b1bbd1c12d3737ae1f365602253577c26788fb9e92050cb91c2dc3b6e5ccfa0",
+   "refs": [
+    "shell/file/hidden.txt@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: text sheet at opacity 0.5"
+  },
+  {
+   "id": "file-hidden@16",
+   "family": "F2",
+   "ref_sha256": "535a24a5e9c206bf87571a78b687ba181e48760d25fc88f42af1e39fd007be8f",
+   "refs": [
+    "shell/file/hidden.txt@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: text sheet at opacity 0.5"
+  },
+  {
+   "id": "file-hidden@32",
+   "family": "F2",
+   "ref_sha256": "a48f10cb369caece3421c5f60b3284fb4c49cf0edc5432000560df89d68eb06e",
+   "refs": [
+    "shell/file/hidden.txt@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: text sheet at opacity 0.5"
+  },
+  {
+   "id": "file-lnk-overlay",
+   "family": "F2",
+   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+   "refs": [
+    "shell/file/lnk-file@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+  },
+  {
+   "id": "file-lnk-overlay@16",
+   "family": "F2",
+   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+   "refs": [
+    "shell/file/lnk-file@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+  },
+  {
+   "id": "file-lnk-overlay@32",
+   "family": "F2",
+   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+   "refs": [
+    "shell/file/lnk-file@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+  },
+  {
+   "id": "file-unknown",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/noext@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-unknown@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/noext@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-unknown@32",
+   "family": "F2",
+   "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+   "refs": [
+    "shell/file/noext@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-url",
+   "family": "F2",
+   "ref_sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
+   "refs": [
+    "shell/file/url@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-url@16",
+   "family": "F2",
+   "ref_sha256": "264e74c77cf7b09f6b03f68293fcf7f41a97e1db6965f8d1f67fff88c34f2dcc",
+   "refs": [
+    "shell/file/url@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-url@32",
+   "family": "F2",
+   "ref_sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
+   "refs": [
+    "shell/file/url@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-web",
+   "family": "F2",
+   "ref_sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
+   "refs": [
+    "shell/file/html@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-web@16",
+   "family": "F2",
+   "ref_sha256": "a129abc4315b3849ab32a3570201c3abf17f29ce20db1367316ff09a5235b962",
+   "refs": [
+    "shell/file/html@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-web@32",
+   "family": "F2",
+   "ref_sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
+   "refs": [
+    "shell/file/html@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: globe #4FC3F7/#1F86DA/#1C4FA8 (generic, not measured); detail: browser logo replaced by a generic globe (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-zero",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/zero.qzx9@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-zero@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/zero.qzx9@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "file-zero@32",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/zero.qzx9@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "folder",
+   "family": "F1",
+   "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points.\"}"
+  },
+  {
+   "id": "folder-contacts",
+   "family": "F1",
+   "ref_sha256": "94eeb10ec8f05400d01d7cc39eeeebc8bc69b1597b9c6aee5854634f53bbabcb",
+   "refs": [
+    "shell/home/contatos@16",
+    "shell/home/contatos@256",
+    "shell/home/contatos@48",
+    "shell/home/contatos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@256 dark/300\", \"text\": \"yellow folder + brown disc with person cut-outs.\"}"
+  },
+  {
+   "id": "folder-contacts@16",
+   "family": "F1",
+   "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+   "refs": [
+    "shell/home/contatos@16",
+    "shell/home/contatos@256",
+    "shell/home/contatos@48",
+    "shell/home/contatos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@16 dark/100\", \"text\": \"yellow folder + brown disc with person cut-outs. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-empty",
+   "family": "F1",
+   "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256).\"}"
+  },
+  {
+   "id": "folder-empty@16",
+   "family": "F1",
+   "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256). [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-empty@32",
+   "family": "F1",
+   "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256). [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-hidden",
+   "family": "F1",
+   "ref_sha256": "80873c97637731a25b4ec28fcdc49f5460af4360a8b78dc012cb600aef7e764c",
+   "refs": [
+    "shell/folder/hidden-folder@16",
+    "shell/folder/hidden-folder@256",
+    "shell/folder/hidden-folder@32",
+    "shell/folder/hidden-folder@48",
+    "shell/folder/hidden-folder@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@256 dark/300\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel).\"}"
+  },
+  {
+   "id": "folder-hidden@16",
+   "family": "F1",
+   "ref_sha256": "180d8c219c0870a06ae35ecf8325fa8dbdb33c9ca880a06bc6f481f3d448598d",
+   "refs": [
+    "shell/folder/hidden-folder@16",
+    "shell/folder/hidden-folder@256",
+    "shell/folder/hidden-folder@32",
+    "shell/folder/hidden-folder@48",
+    "shell/folder/hidden-folder@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@16 dark/100\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel). [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-hidden@32",
+   "family": "F1",
+   "ref_sha256": "1d4292fdf3173bc1715c9609d6eb6da18698ad8276c233b180387e0adee6e75f",
+   "refs": [
+    "shell/folder/hidden-folder@16",
+    "shell/folder/hidden-folder@256",
+    "shell/folder/hidden-folder@32",
+    "shell/folder/hidden-folder@48",
+    "shell/folder/hidden-folder@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@32 dark/100\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel). [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-links",
+   "family": "F1",
+   "ref_sha256": "6435cdd323103d8772524cc400fc902731cc23b9d74b90eb6dab0073dabca5d6",
+   "refs": [
+    "shell/home/links@16",
+    "shell/home/links@256",
+    "shell/home/links@48",
+    "shell/home/links@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@256 dark/300\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar).\"}"
+  },
+  {
+   "id": "folder-links@16",
+   "family": "F1",
+   "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+   "refs": [
+    "shell/home/links@16",
+    "shell/home/links@256",
+    "shell/home/links@48",
+    "shell/home/links@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@16 dark/100\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar). [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-open",
+   "family": "F1",
+   "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured.\", \"unmeasured\": true}"
+  },
+  {
+   "id": "folder-open@16",
+   "family": "F1",
+   "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+  },
+  {
+   "id": "folder-open@32",
+   "family": "F1",
+   "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured. [@32 variant: simplified art]\", \"unmeasured\": true}"
+  },
+  {
+   "id": "folder-saved-games",
+   "family": "F1",
+   "ref_sha256": "37257b3d9e8848394b1269bf382fc1137e5524e85dbcc3e7bd6d4aaae72515b8",
+   "refs": [
+    "shell/home/jogos-salvos@16",
+    "shell/home/jogos-salvos@256",
+    "shell/home/jogos-salvos@48",
+    "shell/home/jogos-salvos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@256 dark/300\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots).\"}"
+  },
+  {
+   "id": "folder-saved-games@16",
+   "family": "F1",
+   "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+   "refs": [
+    "shell/home/jogos-salvos@16",
+    "shell/home/jogos-salvos@256",
+    "shell/home/jogos-salvos@48",
+    "shell/home/jogos-salvos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@16 dark/100\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots). [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-searches",
+   "family": "F1",
+   "ref_sha256": "0ccd51f15c87336a9a5abe98a3f16c2a02c986ca46ef1d02b3337c0581d8f6be",
+   "refs": [
+    "shell/home/pesquisas@16",
+    "shell/home/pesquisas@256",
+    "shell/home/pesquisas@48",
+    "shell/home/pesquisas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@256 dark/300\", \"text\": \"yellow folder + brown magnifier.\"}"
+  },
+  {
+   "id": "folder-searches@16",
+   "family": "F1",
+   "ref_sha256": "e0042bf601bc823f7726230a921517a633ce7c22ababd60f33e29665fbcc78af",
+   "refs": [
+    "shell/home/pesquisas@16",
+    "shell/home/pesquisas@256",
+    "shell/home/pesquisas@48",
+    "shell/home/pesquisas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@16 dark/100\", \"text\": \"yellow folder + brown magnifier. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-with-items",
+   "family": "F1",
+   "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+   "refs": [
+    "shell/folder/many@16",
+    "shell/folder/many@256",
+    "shell/folder/many@32",
+    "shell/folder/many@48",
+    "shell/folder/many@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@256 dark/300\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art.\"}"
+  },
+  {
+   "id": "folder-with-items@16",
+   "family": "F1",
+   "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+   "refs": [
+    "shell/folder/many@16",
+    "shell/folder/many@256",
+    "shell/folder/many@32",
+    "shell/folder/many@48",
+    "shell/folder/many@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@16 dark/100\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-with-items@32",
+   "family": "F1",
+   "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+   "refs": [
+    "shell/folder/many@16",
+    "shell/folder/many@256",
+    "shell/folder/many@32",
+    "shell/folder/many@48",
+    "shell/folder/many@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@32 dark/100\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art. [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-zip",
+   "family": "F1",
+   "ref_sha256": "a6eb6dfa573ca1a8f8555483540010e704d489e62651468c99286f79cf2d6ecf",
+   "refs": [
+    "shell/folder/folder-zip.zip@16",
+    "shell/folder/folder-zip.zip@256",
+    "shell/folder/folder-zip.zip@32",
+    "shell/folder/folder-zip.zip@48",
+    "shell/folder/folder-zip.zip@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@256 dark/300\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop.\"}"
+  },
+  {
+   "id": "folder-zip@16",
+   "family": "F1",
+   "ref_sha256": "3666bba5a58e8a5bf3f204a2a50eedf4460b22307e61761f36b979735f6fe31b",
+   "refs": [
+    "shell/folder/folder-zip.zip@16",
+    "shell/folder/folder-zip.zip@256",
+    "shell/folder/folder-zip.zip@32",
+    "shell/folder/folder-zip.zip@48",
+    "shell/folder/folder-zip.zip@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@16 dark/100\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-zip@32",
+   "family": "F1",
+   "ref_sha256": "ff0dc5e096d9245ad47c9160166414181fbda77bdd662a3dc6001d1a0ac8a992",
+   "refs": [
+    "shell/folder/folder-zip.zip@16",
+    "shell/folder/folder-zip.zip@256",
+    "shell/folder/folder-zip.zip@32",
+    "shell/folder/folder-zip.zip@48",
+    "shell/folder/folder-zip.zip@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@32 dark/100\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop. [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder@16",
+   "family": "F1",
+   "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder@32",
+   "family": "F1",
+   "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "font",
+   "family": "F2",
+   "ref_sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
+   "refs": [
+    "shell/file/ttf@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: letter #4C6CC8 to #1E42BA"
+  },
+  {
+   "id": "font@16",
+   "family": "F2",
+   "ref_sha256": "e698c0b64ed7b726147da761919479da39a61703672d6d22d8ba9b7c3ab0eb25",
+   "refs": [
+    "shell/file/ttf@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: letter #4C6CC8 to #1E42BA"
+  },
+  {
+   "id": "font@32",
+   "family": "F2",
+   "ref_sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
+   "refs": [
+    "shell/file/ttf@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: letter #4C6CC8 to #1E42BA"
+  },
+  {
+   "id": "forward",
+   "family": "F5",
+   "ref_sha256": "4ad6fac89d7a2a2b38a32ac2da22fc77cdbaabdd186301028549478eb9996c62",
+   "refs": [
+    "chrome/avan-ar/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/avan-ar_control-tight_enabled.png",
+    "chrome/avancar/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/avancar_control-tight_enabled.png",
+    "chrome/avancar/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/avancar_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"derived_from\": \"forward\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of back (measured on avancar); ink 12x11.3\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "home",
+   "family": "F1",
+   "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+   "refs": [
+    "chrome/navpane-strip"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured.\", \"unmeasured\": true}"
+  },
+  {
+   "id": "home@16",
+   "family": "F1",
+   "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+   "refs": [
+    "chrome/navpane-strip"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+  },
+  {
+   "id": "image",
+   "family": "F2",
+   "ref_sha256": "e4cccf2e5f19ca6db0ba72560cec503473cfc40f8c1737fd11352e2011015a91",
+   "refs": [
+    "shell/file/jpg@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6; detail: photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "image@16",
+   "family": "F2",
+   "ref_sha256": "94df28322670f669500905fffe098eafc67cbea6234fc7d968ab4f1124f100af",
+   "refs": [
+    "shell/file/jpg@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6; detail: photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "image@32",
+   "family": "F2",
+   "ref_sha256": "a84e5e5dc92218cd8da646691fd5bd14e66e38d7e892f37ba5593c5ddb64cd71",
+   "refs": [
+    "shell/file/jpg@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6; detail: photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "library-documents",
+   "family": "F1",
+   "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",
+   "refs": [
+    "shell/libraries/documentos@16",
+    "shell/libraries/documentos@256",
+    "shell/libraries/documentos@48",
+    "shell/libraries/documentos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop.\"}"
+  },
+  {
+   "id": "library-documents@48",
+   "family": "F1",
+   "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",
+   "refs": [
+    "shell/libraries/documentos@16",
+    "shell/libraries/documentos@256",
+    "shell/libraries/documentos@48",
+    "shell/libraries/documentos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop. [@48 variant: simplified art]\"}"
+  },
+  {
+   "id": "library-music",
+   "family": "F1",
+   "ref_sha256": "e45a1c2656cb68bb3bb9e635b1980849e9b256ccf5fadedda11c5614b79909f4",
+   "refs": [
+    "shell/libraries/musicas@16",
+    "shell/libraries/musicas@256",
+    "shell/libraries/musicas@48",
+    "shell/libraries/musicas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop.\"}"
+  },
+  {
+   "id": "library-music@48",
+   "family": "F1",
+   "ref_sha256": "e45a1c2656cb68bb3bb9e635b1980849e9b256ccf5fadedda11c5614b79909f4",
+   "refs": [
+    "shell/libraries/musicas@16",
+    "shell/libraries/musicas@256",
+    "shell/libraries/musicas@48",
+    "shell/libraries/musicas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+  },
+  {
+   "id": "library-pictures",
+   "family": "F1",
+   "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
+   "refs": [
+    "shell/libraries/imagens@16",
+    "shell/libraries/imagens@256",
+    "shell/libraries/imagens@48",
+    "shell/libraries/imagens@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop).\"}"
+  },
+  {
+   "id": "library-pictures@48",
+   "family": "F1",
+   "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
+   "refs": [
+    "shell/libraries/imagens@16",
+    "shell/libraries/imagens@256",
+    "shell/libraries/imagens@48",
+    "shell/libraries/imagens@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop). [@48 variant: simplified art]\"}"
+  },
+  {
+   "id": "library-videos",
+   "family": "F1",
+   "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
+   "refs": [
+    "shell/libraries/videos@16",
+    "shell/libraries/videos@256",
+    "shell/libraries/videos@48",
+    "shell/libraries/videos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop.\"}"
+  },
+  {
+   "id": "library-videos@48",
+   "family": "F1",
+   "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
+   "refs": [
+    "shell/libraries/videos@16",
+    "shell/libraries/videos@256",
+    "shell/libraries/videos@48",
+    "shell/libraries/videos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+  },
+  {
+   "id": "more",
+   "family": "F5",
+   "ref_sha256": "b2a700d083030bd756560015a6ac50918c32d591ef8674ced9d14265c8e55948",
+   "refs": [
+    "chrome/mais-op-es/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/mais-op-es_control-tight_enabled.png",
+    "chrome/mais-opcoes/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/mais-opcoes_control-tight_enabled.png",
+    "chrome/mais-opcoes/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/mais-opcoes_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"three dots r1.5 pitch 6.5; ink 16x3\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "music",
+   "family": "F1",
+   "ref_sha256": "c5858061f898a53b77ae11b5961b2e75ab3dc7360466a9cc5468e24319881915",
+   "refs": [
+    "shell/home/musicas@16",
+    "shell/home/musicas@256",
+    "shell/home/musicas@48",
+    "shell/home/musicas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/musicas@256 dark/300\", \"measured_colours\": {\"band\": \"#633F5F\", \"front_gradient\": \"#F99050 -> #C97086\", \"hi_left\": \"#FAA878\", \"hi_right\": \"#EC9476\", \"rim\": \"#A75A28\", \"shade\": \"#B45F1C\", \"tab_left\": \"#CB6809\"}, \"text\": \"orange->pink folder (#F99050->#C97086) + radial purple overlay (#A568AA) + white note with soft shadow; @16 = round disc with note.\"}"
+  },
+  {
+   "id": "music@16",
+   "family": "F1",
+   "ref_sha256": "99e2f58f747cb25a01666431524999679b3738dacec4406e2d5a61d306bbd042",
+   "refs": [
+    "shell/home/musicas@16",
+    "shell/home/musicas@256",
+    "shell/home/musicas@48",
+    "shell/home/musicas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/musicas@16 dark/100\", \"measured_colours\": {\"band\": \"#633F5F\", \"front_gradient\": \"#F99050 -> #C97086\", \"hi_left\": \"#FAA878\", \"hi_right\": \"#EC9476\", \"rim\": \"#A75A28\", \"shade\": \"#B45F1C\", \"tab_left\": \"#CB6809\"}, \"text\": \"orange->pink folder (#F99050->#C97086) + radial purple overlay (#A568AA) + white note with soft shadow; @16 = round disc with note. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "network",
+   "family": "F3",
+   "ref_sha256": "c2b278853f16d55f66d4737a3d930973370d5a6f5b4f7dcaefe8871d7e728d48",
+   "refs": [
+    "chrome/navpane-strip"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 48 px reference (UNMEASURED beyond that); only the dark navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
+  },
+  {
+   "id": "network@16",
+   "family": "F3",
+   "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
+   "refs": [
+    "chrome/navpane-strip"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base; reference = navigation-pane icon (full capture thispc-dark-100-v7-p0.png box 42..58, 694..710)\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
+  },
+  {
+   "id": "new",
+   "family": "F4",
+   "ref_sha256": "832b60985d70e2b17951941e960610a9eca2620880611bc9596750fe101f1870",
+   "refs": [
+    "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
+    "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
+    "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "new.dark",
+   "family": "F4",
+   "ref_sha256": "832b60985d70e2b17951941e960610a9eca2620880611bc9596750fe101f1870",
+   "refs": [
+    "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
+    "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
+    "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "optical-drive",
+   "family": "F3",
+   "ref_sha256": "85d3def53c32522fd34104bb9bb5dc56b16475278c521492e1bf1f176f74b128",
+   "refs": [
+    "shell/thispc/unidade-de-cd-(d-)-virtio-win-0.1.302@256",
+    "shell/thispc/unidade-de-cd-(d-)-virtio-win-0.1.302@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"disc centre (185.5,59.5) R 55.5 in the 246x198 crop; hole r~6; wedges are drawn approximations of the specular pattern (pink/green streaks)\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"disc_edge\": \"#BABABA\", \"disc_lower_left\": \"#B7BDBD..#AAABAB\", \"disc_mid\": \"#D5DBDB\", \"disc_top\": \"#E3ECEC\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"hub\": \"#555858/#5E6666->#3A4546\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_body_as\": \"drive\"}"
+  },
+  {
+   "id": "optical-drive@16",
+   "family": "F3",
+   "ref_sha256": "f954965a0cfb02c9e9a1ccc6f8fe2a33b33577898e73504eed38ba99180027a0",
+   "refs": [
+    "shell/thispc/unidade-de-cd-(d-)-virtio-win-0.1.302@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"drive pixel grid shifted 1 px left of C:, disc r~3.9 at (10.8,4)\", \"measured_colours\": {\"disc\": \"#D0DADE..#B5BEC5\", \"hub\": \"#4C5252\"}}"
+  },
+  {
+   "id": "panel-details",
+   "family": "F4",
+   "ref_sha256": "3245381faef921235ff852a3d0dde77a080c5a9cfcd68d800d218a36ac034d32",
+   "refs": [
+    "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
+    "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
+    "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "panel-details.dark",
+   "family": "F4",
+   "ref_sha256": "3245381faef921235ff852a3d0dde77a080c5a9cfcd68d800d218a36ac034d32",
+   "refs": [
+    "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
+    "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
+    "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "paste",
+   "family": "F4",
+   "ref_sha256": "222ae897d4e501d891c9ebd6214741081696dc76041e24712dcb2afde3942d6d",
+   "refs": [
+    "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
+    "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
+    "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "paste.dark",
+   "family": "F4",
+   "ref_sha256": "222ae897d4e501d891c9ebd6214741081696dc76041e24712dcb2afde3942d6d",
+   "refs": [
+    "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
+    "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
+    "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "pdf",
+   "family": "F2",
+   "ref_sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
+   "refs": [
+    "shell/file/pdf@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: band #EA0612 to #DE0612, letters #FFFFFF, lines #ADADAD; detail: red PDF band; letters drawn as strokes, no vendor logo (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "pdf@16",
+   "family": "F2",
+   "ref_sha256": "7690519450765891c5c03a6fb74cdf6f5611d24db58c796c218e4f264dff70c2",
+   "refs": [
+    "shell/file/pdf@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: band #EA0612 to #DE0612, letters #FFFFFF, lines #ADADAD; detail: red PDF band; letters drawn as strokes, no vendor logo (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "pdf@32",
+   "family": "F2",
+   "ref_sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
+   "refs": [
+    "shell/file/pdf@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: band #EA0612 to #DE0612, letters #FFFFFF, lines #ADADAD; detail: red PDF band; letters drawn as strokes, no vendor logo (trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "pictures",
+   "family": "F1",
+   "ref_sha256": "d65d5445a827e5ccf0f3b4aecf9cc6016b94da50093046caa5497b49c6cfbffe",
+   "refs": [
+    "shell/home/imagens@16",
+    "shell/home/imagens@256",
+    "shell/home/imagens@48",
+    "shell/home/imagens@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/imagens@256 dark/300\", \"measured_colours\": {\"band\": \"#0D5299\", \"front_gradient\": \"#2EBBF2 -> #005AB2\", \"hi_left\": \"#62C5F0\", \"hi_right\": \"#45B5EA\", \"rim\": \"#056BBF\", \"shade\": \"#036FC6\", \"tab_left\": \"#0077D2\"}, \"text\": \"blue folder #2EBBF2->#005AB2 + white sun and mountain (#F8FAFF->#D4E2FF); @16 = bare picture.\"}"
+  },
+  {
+   "id": "pictures@16",
+   "family": "F1",
+   "ref_sha256": "57485cf521f284aca036ac5169fbeb6c936b14eda7f68a0f3335bcd3785a393d",
+   "refs": [
+    "shell/home/imagens@16",
+    "shell/home/imagens@256",
+    "shell/home/imagens@48",
+    "shell/home/imagens@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/imagens@16 dark/100\", \"measured_colours\": {\"band\": \"#0D5299\", \"front_gradient\": \"#2EBBF2 -> #005AB2\", \"hi_left\": \"#62C5F0\", \"hi_right\": \"#45B5EA\", \"rim\": \"#056BBF\", \"shade\": \"#036FC6\", \"tab_left\": \"#0077D2\"}, \"text\": \"blue folder #2EBBF2->#005AB2 + white sun and mountain (#F8FAFF->#D4E2FF); @16 = bare picture. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "pin",
+   "family": "F5",
+   "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+   "refs": [
+    "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane pin, filled slanted pin 10.3x10.3 (approximate; light measured, dark colour UNMEASURED)\", \"measured_ink_dark\": \"#959FA6\", \"measured_ink_light\": \"#959FA6\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "plus",
+   "family": "F5",
+   "ref_sha256": "53e5d9ac7be20544fba9c84125e4f5594a09fb584c6f942a7e88cc827e60a351",
+   "refs": [
+    "chrome/adicionar-nova-guia/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/adicionar-nova-guia_control-tight_enabled.png",
+    "chrome/adicionar-nova-guia/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/adicionar-nova-guia_control-tight_enabled.png",
+    "chrome/adicionar-nova-guia/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/adicionar-nova-guia_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"derived_from\": \"tab-new\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"same drawing as tab-new (generic plus; only the tab-bar plus was captured)\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "presentation",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/pptx@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "presentation@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/pptx@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "presentation@32",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/pptx@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "recycle-bin-empty",
+   "family": "F3",
+   "ref_sha256": "e78aeb201d9d0f212f3de575c9d3bb30b8c4b7710df6eecedb6a22d1493b335d",
+   "refs": [
+    "shell/special/recycle-bin-empty@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}}"
+  },
+  {
+   "id": "recycle-bin-empty@16",
+   "family": "F3",
+   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
+   "refs": [
+    "shell/special/recycle-bin-empty@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"12x14 px; reference = Lixeira tab icon (full capture recycle-dark-100-v1-p0.png, box 24..40,15..33)\", \"measured_colours\": {\"glass\": \"#E3E6E7 -> #9FA7AC (on dark tab)\", \"symbol\": \"#0091E6\"}}"
+  },
+  {
+   "id": "recycle-bin-full",
+   "family": "F3",
+   "ref_sha256": "4470965f6aa062bae967f9dd7180624044bfc6317bc524901baf8af96aa20258",
+   "refs": [
+    "shell/special/recycle-bin-full@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}, \"paper\": \"#F7FAFC pile + #C3D0DA creases; drawn approximation of the crumpled paper\"}"
+  },
+  {
+   "id": "recycle-bin-full@16",
+   "family": "F3",
+   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
+   "refs": [
+    "shell/special/recycle-bin-full@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"notes\": \"full-bin 16 px art was NOT captured; derived from the empty 16 px with a paper pile\", \"unmeasured\": true}"
+  },
+  {
+   "id": "refresh",
+   "family": "F5",
+   "ref_sha256": "c827778cbce52c5226833c7cbc91be9e1a3b9bdf2d7c492bdcd7cafd7a4032c4",
+   "refs": [
+    "chrome/atualizar-files-f5/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/atualizar-files-f5_control-tight_enabled.png",
+    "chrome/atualizar-files-f5/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/atualizar-files-f5_control-tight_enabled.png",
+    "chrome/atualizar-files-f5/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/atualizar-files-f5_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"open ring r5.6 + right-angle arrowhead; stroke 0.8; ink 12x12\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "rename",
+   "family": "F4",
+   "ref_sha256": "40307b2b9616b9a08c151b2ca8e372420c5c2a06168acdcd8357ad4418e65e04",
+   "refs": [
+    "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
+    "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
+    "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "rename.dark",
+   "family": "F4",
+   "ref_sha256": "40307b2b9616b9a08c151b2ca8e372420c5c2a06168acdcd8357ad4418e65e04",
+   "refs": [
+    "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
+    "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
+    "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "see-more",
+   "family": "F5",
+   "ref_sha256": "07e0518dac7f3ad00f30a854cc3c27bdc7a45df1288c25260eb8179b17aa97be",
+   "refs": [
+    "chrome/mais/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/mais_control-tight_enabled.png",
+    "chrome/mais/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/mais_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"breadcrumb ellipsis: three dots r1.33 pitch 4.33; ink 11.3x2.7\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "share",
+   "family": "F4",
+   "ref_sha256": "a38c6094ffabe13058e445b76c44bb8e9ec591e84591f8755f1a6cbe543f2a60",
+   "refs": [
+    "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
+    "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
+    "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "share.dark",
+   "family": "F4",
+   "ref_sha256": "a38c6094ffabe13058e445b76c44bb8e9ec591e84591f8755f1a6cbe543f2a60",
+   "refs": [
+    "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
+    "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
+    "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "shared-folder",
+   "family": "F1",
+   "ref_sha256": "dca3fdfb6db090a52734d331a20c31433eef94bb0bfd81edd9ba442e083ac362",
+   "refs": [
+    "shell/desktop/shared-folder-shortcut@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured.\", \"unmeasured\": true}"
+  },
+  {
+   "id": "shared-folder@16",
+   "family": "F1",
+   "ref_sha256": "dca3fdfb6db090a52734d331a20c31433eef94bb0bfd81edd9ba442e083ac362",
+   "refs": [
+    "shell/desktop/shared-folder-shortcut@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+  },
+  {
+   "id": "shortcut",
+   "family": "F2",
+   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+   "refs": [
+    "shell/file/lnk-file@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #8E9091 (#9B9C9C..#888A8A), fill #F8F9FA, overlay arrow #0178D4"
+  },
+  {
+   "id": "shortcut@16",
+   "family": "F2",
+   "ref_sha256": "f972aa5e2c7bbea4ed2aa83174541db4c94c63f7e2a06e24ae27ae8ed1620eb5",
+   "refs": [
+    "shell/file/lnk-file@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #8E9091 (#9B9C9C..#888A8A), fill #F8F9FA, overlay arrow #0178D4"
+  },
+  {
+   "id": "shortcut@32",
+   "family": "F2",
+   "ref_sha256": "75e1e862ac201cfbb5530b6b508f7f4896e380dcdf4993213c0930a988514d87",
+   "refs": [
+    "shell/file/lnk-file@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #8E9091 (#9B9C9C..#888A8A), fill #F8F9FA, overlay arrow #0178D4"
+  },
+  {
+   "id": "sort",
+   "family": "F4",
+   "ref_sha256": "8c793061574c93fba51601ecef73b4ba1227b653fd1d09c40c86fd14e8583b0e",
+   "refs": [
+    "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
+    "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
+    "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "sort-asc",
+   "family": "F4",
+   "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+   "refs": [
+    "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron 7x4.2 stroke 0.8 (dark 100 measured; light colour UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "sort-desc",
+   "family": "F4",
+   "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+   "refs": [
+    "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"derived_from\": \"sort-asc\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of sort-asc (derived, UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "sort.dark",
+   "family": "F4",
+   "ref_sha256": "8c793061574c93fba51601ecef73b4ba1227b653fd1d09c40c86fd14e8583b0e",
+   "refs": [
+    "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
+    "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
+    "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "spreadsheet",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/xlsx@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "spreadsheet@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/xlsx@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "spreadsheet@32",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/xlsx@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: VM has no office suite: the generic blank sheet is what Windows shows (no vendor logo)"
+  },
+  {
+   "id": "tab-close",
+   "family": "F5",
+   "ref_sha256": "5a43aa2f2353dcb6e2188d5a517582c866c928d9d63f9f2cdff86c18b360d20d",
+   "refs": [
+    "chrome/fechar-guia/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/fechar-guia_control-tight_enabled.png",
+    "chrome/fechar-guia/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/fechar-guia_control-tight_enabled.png",
+    "chrome/fechar-guia/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/fechar-guia_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"cross 8.7x8.7 stroke 0.75\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "tab-new",
+   "family": "F5",
+   "ref_sha256": "53e5d9ac7be20544fba9c84125e4f5594a09fb584c6f942a7e88cc827e60a351",
+   "refs": [
+    "chrome/adicionar-nova-guia/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/adicionar-nova-guia_control-tight_enabled.png",
+    "chrome/adicionar-nova-guia/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/adicionar-nova-guia_control-tight_enabled.png",
+    "chrome/adicionar-nova-guia/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/adicionar-nova-guia_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"plus 10x10 stroke 0.75\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "text-document",
+   "family": "F2",
+   "ref_sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
+   "refs": [
+    "shell/file/txt@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #9B9C9C..#888A8A, fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3, lines #ADADAD"
+  },
+  {
+   "id": "text-document@16",
+   "family": "F2",
+   "ref_sha256": "c8b7e19b9ea08bd26327e752cce2c6b61f27bb9552487bc8307f1bcd3fc5d4c1",
+   "refs": [
+    "shell/file/txt@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #9B9C9C..#888A8A, fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3, lines #ADADAD"
+  },
+  {
+   "id": "text-document@32",
+   "family": "F2",
+   "ref_sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
+   "refs": [
+    "shell/file/txt@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: outline #9B9C9C..#888A8A, fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3, lines #ADADAD"
+  },
+  {
+   "id": "trash",
+   "family": "F3",
+   "ref_sha256": "e78aeb201d9d0f212f3de575c9d3bb30b8c4b7710df6eecedb6a22d1493b335d",
+   "refs": [
+    "shell/special/recycle-bin-empty@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}, \"notes\": \"same art as recycle-bin-empty\"}"
+  },
+  {
+   "id": "trash@16",
+   "family": "F3",
+   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
+   "refs": [
+    "shell/special/recycle-bin-empty@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d3",
+   "date": "2026-11-21",
+   "notes": "{\"notes\": \"same art as recycle-bin-empty@16\"}"
+  },
+  {
+   "id": "unknown",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/qzx9@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "unknown@16",
+   "family": "F2",
+   "ref_sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+   "refs": [
+    "shell/file/qzx9@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "unknown@32",
+   "family": "F2",
+   "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+   "refs": [
+    "shell/file/qzx9@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
+  },
+  {
+   "id": "up",
+   "family": "F5",
+   "ref_sha256": "70b9caf461f43699a7fff5da15e4c786b181adf27f2203e27ad4cac5ac4257fd",
+   "refs": [
+    "chrome/at-icons-ref-alt-seta-para-cima/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/at-icons-ref-alt-seta-para-cima_control-tight_enabled.png",
+    "chrome/ate-icons-ref-alt-seta-para-cima/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/ate-icons-ref-alt-seta-para-cima_control-tight_enabled.png",
+    "chrome/ate-icons-ref-alt-seta-para-cima/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/ate-icons-ref-alt-seta-para-cima_control-tight_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"arrow up stroke 0.8; ink 11.3x12\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "video",
+   "family": "F2",
+   "ref_sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
+   "refs": [
+    "shell/file/mp4@256"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: identical to audio (the VM shows the same media glyph; trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "video@16",
+   "family": "F2",
+   "ref_sha256": "56df50e07cea845695834fdf403283ffb4ad91cdfe18c1560b1e610b67839a53",
+   "refs": [
+    "shell/file/mp4@16"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: identical to audio (the VM shows the same media glyph; trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "video@32",
+   "family": "F2",
+   "ref_sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
+   "refs": [
+    "shell/file/mp4@32"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7; detail: identical to audio (the VM shows the same media glyph; trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "videos",
+   "family": "F1",
+   "ref_sha256": "6a739dc1104ed719e8f657eef63940443928f86b2774bb3c32a8172b947495b2",
+   "refs": [
+    "shell/home/videos@16",
+    "shell/home/videos@256",
+    "shell/home/videos@48",
+    "shell/home/videos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/videos@256 dark/300\", \"measured_colours\": {\"band\": \"#654899\", \"front_gradient\": \"#BF84FE -> #843FD9\", \"hi_left\": \"#CDA1F9\", \"hi_right\": \"#C390F8\", \"rim\": \"#7A58B5\", \"shade\": \"#7E5BBA\", \"tab_left\": \"#8560C4\"}, \"text\": \"purple folder #BF84FE->#843FD9 + 6 dark film perforations + white play triangle; @16 = bare film clip.\"}"
+  },
+  {
+   "id": "videos@16",
+   "family": "F1",
+   "ref_sha256": "033dd0c48170905d782f25c64c988114e8c48c63f310446bf5c529aecf4283e4",
+   "refs": [
+    "shell/home/videos@16",
+    "shell/home/videos@256",
+    "shell/home/videos@48",
+    "shell/home/videos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/videos@16 dark/100\", \"measured_colours\": {\"band\": \"#654899\", \"front_gradient\": \"#BF84FE -> #843FD9\", \"hi_left\": \"#CDA1F9\", \"hi_right\": \"#C390F8\", \"rim\": \"#7A58B5\", \"shade\": \"#7E5BBA\", \"tab_left\": \"#8560C4\"}, \"text\": \"purple folder #BF84FE->#843FD9 + 6 dark film perforations + white play triangle; @16 = bare film clip. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "view",
+   "family": "F4",
+   "ref_sha256": "f29227550feb854fbe3e581a79acb46db4d4c0391b8476baa9905493b7ba5d00",
+   "refs": [
+    "chrome/visualizar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/visualizar_glyph_enabled.png",
+    "chrome/visualizar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/visualizar_glyph_enabled.png"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-21",
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"four horizontal lines stroke 1 pitch 3; ink 16x10\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  }
+ ]
 }
