@@ -244,17 +244,5 @@
   "author": "p7-d3",
   "date": "2026-11-21",
   "notes": "{\"notes\": \"same art as recycle-bin-empty@16\"}"
- },
- {
-  "id": "favorites",
-  "family": "F5",
-  "ref_sha256": "384d352ae8d6f1da2c9e9ddf285d50628e9eaf3caaa36bb792838c5d5877587e",
-  "refs": [
-   "shell/home/favorites@256"
-  ],
-  "method": "hand-drawn",
-  "author": "p7-d3",
-  "date": "2026-11-21",
-  "notes": "{\"geometry\": \"the Favoritos folder (folder with star) at 256 (300 % capture): body 224x153, tab 93 wide, star R 50.5 centred (115.5,107.5); the 16 px small view shows a plain folder (no star): no @16 provided\", \"measured_colours\": {\"folder_body\": \"#FFE9A8 -> #FFDC79 -> #FFC931 diagonal\", \"lip\": \"#E6A927\", \"star\": \"#C08A02 -> #B07A00\", \"tab\": \"#FFBF17 -> #F9BA1B\"}, \"note\": \"OVERLAP: the folder base belongs to d1; this entry is the star-folder `favorites` target only. Quick access (star glyph) itself has no capture: Home page UNCAPTURED.\"}"
  }
 ]
