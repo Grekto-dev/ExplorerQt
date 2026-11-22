@@ -160,6 +160,34 @@
   "colored": true
  },
  {
+  "name": "file-msi",
+  "file": "file-msi.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "executable",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
+  "name": "file-ps1",
+  "file": "file-ps1.svg",
+  "sizes": [
+   16,
+   32
+  ],
+  "colored": true,
+  "category": "executable",
+  "context": "mimetypes",
+  "family": "F2",
+  "new": true,
+  "aliases": []
+ },
+ {
   "name": "file-unknown",
   "file": "file-unknown.svg",
   "sizes": [
