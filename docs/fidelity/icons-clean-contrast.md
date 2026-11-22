@@ -39,6 +39,8 @@ No GREEN a matriz tem **9.146 medições**, 151 desenhos canônicos e três ilus
 
 ## Evidência nativa
 
+As duas tiras **não** são capturas de janela do aplicativo: são o plugin SVG do Qt 6.8.3 rasterizando os SVGs gerados pelo próprio build (tema `win11-clean`/`win11-clean-dark`), cada glifo no tamanho nativo. As geradas de novo a partir do tema do build integrado e do tema do `c9e095e` são idênticas byte a byte às versionadas. O recorte de **Opções** é diferente: os quatro painéis são recortes pixel a pixel de `QDialog::grab()` do diálogo real (antes: binário do `c9e095e`; depois: build integrado), localizados por correspondência exata.
+
 Nas duas tiras, a primeira linha é `c9e095e`, e a segunda é a geração corrigida. Cada glifo foi rasterizado pelo plugin SVG do Qt 6.8.3 e mantido no tamanho indicado, sem ampliação. Colunas: `pin-nav`, `expand`, `tree-expand`, `pin`, `folder` (todos 16 px), `text-document` (16/32/27 px). Os quatro primeiros usam a seleção da lateral; pasta e texto usam fundos da página e a última coluna usa o fundo de Opções.
 
 ![Antes e depois no claro, em pixels nativos](icons-clean-contrast/raster-claro.png)
@@ -51,4 +53,4 @@ Recortes do diálogo **Opções de Pasta**, sem escala: antes à esquerda, depoi
 
 ## Validação
 
-Build Debug, Qt 6.8.3 e overlay libfm-qt conferido pela fonte patchada, pelos 99 headers instalados e pelo caminho físico do SONAME no app e no `tst_cleanapp`. O RED reproduziu o contraste insuficiente de tinta, raster e Opções em `c9e095e`; o GREEN passou nos quatro testes direcionados. CTest serial completou **39/39** com `ENABLE_HEAVY_TRANSFER_TESTS=OFF`. Execução offline em HOME, XDG, TMPDIR e sessão D-Bus privados; render offscreen. A checagem determinística gerou 1.172 arquivos, SHA-256 `409bfe725a6bbde988b2aff7a25ba6ee3357e45146180142735ff00bf1fda941`. Logs e capturas completas da verificação local ficam em `.state/contrast/` (não versionados).
+Build Debug, Qt 6.8.3 e overlay libfm-qt conferido pela fonte patchada, pelos 99 headers instalados e pelo caminho físico do SONAME no app e no `tst_cleanapp`. O RED reproduziu o contraste insuficiente de tinta, raster e Opções em `c9e095e`; o GREEN passou nos quatro testes direcionados. CTest serial completou **39/39** com `ENABLE_HEAVY_TRANSFER_TESTS=OFF`. Execução offline em HOME, XDG, TMPDIR e sessão D-Bus privados; render offscreen. A checagem determinística gerou 1.172 arquivos, SHA-256 `409bfe725a6bbde988b2aff7a25ba6ee3357e45146180142735ff00bf1fda941`. Esses números são da worktree de correção. Na candidata integrada, que também recebe o ajuste de `terminal.svg` do D6, a mesma checagem gera 1.172 arquivos com SHA-256 `61e1eb47561ba1d44b9b3aa898360bf52cc18108902e6b4eaf7ecca06aa1b39b`; o `clean-app` passa com o gate de contraste nessa árvore. Logs e capturas completas da verificação local ficam em `.state/contrast/` (não versionados).

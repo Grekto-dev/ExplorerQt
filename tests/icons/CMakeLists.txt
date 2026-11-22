@@ -51,6 +51,12 @@ if(TARGET pcmanfm-core AND EXPLORER_ICON_THEME STREQUAL "clean")
     add_test(NAME clean-app COMMAND tst_cleanapp)
     set_tests_properties(clean-app PROPERTIES TIMEOUT 180
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+    # Physical-box fit, un-quantised DPR cache key and resolver parity at integer DPR; needs the Clean resources, so dual build only.
+    add_executable(tst_cleandpr tst_cleandpr.cpp)
+    target_link_libraries(tst_cleandpr PRIVATE pcmanfm-core Qt6::Test)
+    add_test(NAME clean-dpr COMMAND tst_cleandpr)
+    set_tests_properties(clean-dpr PROPERTIES TIMEOUT 90
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORMTHEME=;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)

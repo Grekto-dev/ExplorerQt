@@ -29,7 +29,9 @@ não houve build nem execução com Qt 6.6/6.7.
 A tabela compara pixels com os SVGs específicos embutidos no build,
 sem usar `ExplorerIcons::resourcePath` como oráculo. O caminho libfm é
 `Fm::IconInfo::fromName(...)->qicon()` com a biblioteca real do overlay.
-Os resultados de libfm e `QIcon::fromTheme` coincidiram na matriz abaixo.
+Entre si, libfm e `QIcon::fromTheme` coincidiram em todas as linhas da matriz abaixo. Isso **não** significa que o
+resolvedor do Qt/libfm equivale ao motor próprio: com DPR fracionário (1,5) o `pixmap` do Qt/libfm escolhe a
+variante escalável, onde o motor próprio usa `@N`. Em `paint` os dois coincidem na matriz.
 
 | Nome | Lado lógico × DPR | Lado físico | Motor próprio (`pixmap` / `paint`) | Qt/libfm `pixmap` | Qt/libfm `paint` |
 | --- | ---: | ---: | --- | --- | --- |
@@ -70,8 +72,7 @@ compara dimensões, DPR e/ou pixels, não só a presença de um ícone. As
 expectativas específicas de seleção fracionária do loader são limitadas
 ao Qt 6.8.3.
 
-Registro de integração: alvo `tst_cleandpr` ligado a `pcmanfm-core` e
-`Qt6::Test` na configuração Clean, teste CTest sugerido `clean-dpr`, com
-`QT_QPA_PLATFORM=offscreen`, `QT_QPA_PLATFORMTHEME=` e `LD_LIBRARY_PATH`
-com o prefixo validado do overlay em primeiro lugar. Na worktree de
-correção o alvo foi construído com um hook CMake local, fora do Git.
+Registro de integração: o alvo `tst_cleandpr` (ligado a `pcmanfm-core` e `Qt6::Test`) e o teste CTest `clean-dpr` são
+registrados em `tests/icons/CMakeLists.txt` **somente** na configuração com os recursos Clean (`EXPLORER_ICON_THEME=clean`,
+build duplo); o build só-Fluent não contém o alvo. O teste roda com `QT_QPA_PLATFORM=offscreen`, `QT_QPA_PLATFORMTHEME=`
+e `LD_LIBRARY_PATH` com o prefixo validado do overlay em primeiro lugar.
