@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+<linearGradient id="nrim" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="119"><stop offset="0" stop-color="#707070"/><stop offset="1" stop-color="#8A8A8A"/></linearGradient>
+<linearGradient id="npan" gradientUnits="userSpaceOnUse" x1="0" y1="51" x2="0" y2="113"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#575757"/></linearGradient>
+<linearGradient id="nbar" gradientUnits="userSpaceOnUse" x1="0" y1="119" x2="0" y2="169"><stop offset="0" stop-color="#989898"/><stop offset=".3" stop-color="#A1A1A1"/><stop offset=".33" stop-color="#9B9B9B"/><stop offset="1" stop-color="#4A4A4A"/></linearGradient>
+<linearGradient id="nfl" gradientUnits="userSpaceOnUse" x1="0" y1="126" x2="0" y2="162"><stop offset="0" stop-color="#A4A4A4"/><stop offset=".28" stop-color="#C2C2C2"/><stop offset=".6" stop-color="#A7A7A7"/><stop offset="1" stop-color="#858585"/></linearGradient>
+<radialGradient id="nled" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#D0D0D0"/><stop offset=".6" stop-color="#9A9A9A"/><stop offset="1" stop-color="#6A6A6A"/></radialGradient>
+<linearGradient id="nx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8601F"/><stop offset="1" stop-color="#D03904"/></linearGradient>
+</defs>
+<g transform="translate(9 41)">
+<path d="M64 4H168Q171 4 173 6L226 50V56H5V50L53 6Q55 4 58 4Z" fill="#C1C1C1"/>
+<path d="M5 119V57Q5 50 12 50H220Q227 50 227 57V119Z" fill="url(#nrim)"/>
+<rect x="11" y="51" width="210" height="62" rx="7" fill="url(#npan)"/>
+<rect x="33" y="119" width="166" height="50" rx="7" fill="url(#nbar)"/>
+<path d="M44.5 121V167M187.5 121V167" stroke="#7E7E7E" stroke-width="1.2" opacity=".6"/>
+<path d="M4 133Q4 126 11 126H34V162H11Q4 162 4 155Z" fill="url(#nfl)"/>
+<path d="M198 126H220Q227 126 227 133V155Q227 162 220 162H198Z" fill="url(#nfl)"/>
+<circle cx="44" cy="83" r="9" fill="#7A7A7A" opacity=".6"/>
+<circle cx="44" cy="83" r="6.5" fill="url(#nled)"/>
+<path d="M129 69L230 170M230 69L129 170" fill="none" stroke="#CBCBCB" stroke-width="15" stroke-linecap="round"/>
+<path d="M129 69L230 170M230 69L129 170" fill="none" stroke="url(#nx)" stroke-width="11" stroke-linecap="round"/>
+</g>
+</svg>
