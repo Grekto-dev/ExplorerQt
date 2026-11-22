@@ -1,0 +1,212 @@
+[
+ {
+  "id": "minimize",
+  "family": "F5",
+  "ref_sha256": "ea084e26e602a42ad16487dec258e7375eed1ebd7e4fde1a30b37942fe81473b",
+  "refs": [
+   "caption/minimizar/glyph|normal|light|100|cap-l1-max-normal",
+   "caption/minimizar/glyph|normal|dark|100|cap-d1-norm-normal"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"rect 10x1 at the cell (3,8); caption glyph 10x10 px cell, 100 %, hard edges (no antialias)\", \"hover_pressed_bg\": \"light: normal over mica (224,212,237) -> hover (215,204,228) pressed (219,207,231) = black overlay ~4 % / ~2 %; dark: (0,13,22) -> hover (15,27,36) pressed (11,23,32) = white overlay ~6 % / ~4.3 %\", \"measured_ink\": \"pure #000000 (light) / #FFFFFF (dark)\", \"note\": \"hover/pressed backgrounds belong to the app theme, only the glyph is drawn\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "maximize",
+  "family": "F5",
+  "ref_sha256": "e564f473a8ccb3565d431573667598ffe8671bfe35c47fe46ce0c8564fc0ee48",
+  "refs": [
+   "caption/maximizar/glyph|normal|light|100|cap-l1-max-normal",
+   "caption/maximizar/glyph|normal|dark|100|cap-d1-norm-normal"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"rounded square 10x10, stroke 1.06 (outer edge on the pixel grid), corner radius 0.9 on the centre line\", \"measured_ink\": \"#000000 / #FFFFFF\", \"note\": \"light-capture file names -max-/-norm- are swapped; extra.mode used\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "restore",
+  "family": "F5",
+  "ref_sha256": "f4c36dcf1350d6ac4b42bdc648e0badf99616627833fb1e45153e556e77827a9",
+  "refs": [
+   "caption/restaurar/glyph|normal|light|100|cap-l1-norm-normal",
+   "caption/restaurar/glyph|normal|dark|100|cap-d1-max-normal"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"front rounded square 8x8 + back square 8x8 offset (+2,-2) clipped by the front square grown by 0.94 px (evenodd clipPath); stroke 1.06, r 0.88\", \"measured_ink\": \"#000000 / #FFFFFF\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "close",
+  "family": "F5",
+  "ref_sha256": "f267de2533a858ac652b273ad13d91fb9c511c8f714530effcad285588463465",
+  "refs": [
+   "caption/fechar/glyph|normal|light|100|cap-l1-max-normal",
+   "caption/fechar/glyph|normal|dark|100|cap-d1-norm-normal"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"two diagonals corner to corner of the 10x10 cell (3.18..12.82), stroke 1.0, butt caps\", \"hover_pressed_bg\": \"close: hover #C42B1C (196,43,28) light and dark, glyph (250,238,237); pressed light #C63D30 (198,61,48), dark #AF281A (175,40,26), glyph (248,238,237)\", \"measured_ink\": \"#000000 / #FFFFFF (peak coverage 0.9 on the diagonal: pixels 22,22,24 on mica light)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "search",
+  "family": "F5",
+  "ref_sha256": "e3b64f5c890d94e7bfe85024207b5eeb9e939c762db8efa321b22112339c798f",
+  "refs": [
+   "search/lupa|normal|light|100|S2-l1-base",
+   "search/lupa|normal|dark|100|S2-d1-base"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"lens circle r 3.76 (stroke 0.8) + handle 45 deg to (13.2,13.2); ink box 12x12 at 100 %\", \"measured_ink\": \"fitted: #2A2A2A light (stroke 0.77), #FBFBFB dark (fitted stroke 1.03: light-on-dark gamma thickening, not reproduced: single currentColor svg uses 0.8)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "search-clear",
+  "family": "F5",
+  "ref_sha256": "99bbcdecdb677124b38a00f0a3b7ab49dd443073e36ca5312e7e34e51e43efa7",
+  "refs": [
+   "search/limpar|foco-texto|light|100|S2-l1-typed",
+   "search/limpar|foco-texto|dark|100|S2-d1-typed"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"x of 9x9 px ink box, stroke 0.8, half-extent 3.95\", \"measured_ink\": \"fitted: #585858 light (stroke 0.8), #C9C9C9 dark (fitted stroke 1.16)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "check",
+  "family": "F5",
+  "ref_sha256": "f474daabbf7f54dce56f3d910035fc63159318c02dd424a0f09415101354b188",
+  "refs": [
+   "checkbox/cabecalho|marcada|light|100|S4-l1-hdr-checked",
+   "checkbox/detalhes|marcada|light|100|S4-l1-det-checked",
+   "checkbox/cabecalho|marcada|dark|100|S4-d1-hdr-checked",
+   "checkbox/detalhes|marcada|dark|100|S4-d1-det-checked"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"two-segment tick (6.9 x 5.2 px) centred on the 16 cell; same polyline as checkbox-checked shifted by (+1.4,+1.4); stroke 0.71\", \"measured_ink\": \"white #FFFFFF on #005FB8 inside the box; standalone colour is the theme ink (no measured standalone use)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "checkbox-unchecked",
+  "family": "F5",
+  "ref_sha256": "9d114ab7d08aef0c079d260ba5c9dcf304424510e7276327b355b6e234e0dacc",
+  "refs": [
+   "checkbox/cabecalho|nenhuma-marcada|light|100|S4-l1-det-base",
+   "checkbox/cabecalho|nenhuma-marcada|dark|100|S4-d1-det-base"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"13x13 box, border 1 centred (r 2.53), viewBox 0 0 13 13 (native size of the control)\", \"measured_colours\": \"border #626262, fill #F3F3F3 (identical in light and dark captures, Explorer list checkboxes); row/hover backgrounds are not part of the glyph\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 13 13\"}"
+ },
+ {
+  "id": "checkbox-checked",
+  "family": "F5",
+  "ref_sha256": "f474daabbf7f54dce56f3d910035fc63159318c02dd424a0f09415101354b188",
+  "refs": [
+   "checkbox/cabecalho|marcada|light|100|S4-l1-hdr-checked",
+   "checkbox/detalhes|marcada|light|100|S4-l1-det-checked",
+   "checkbox/cabecalho|marcada|dark|100|S4-d1-hdr-checked",
+   "checkbox/detalhes|marcada|dark|100|S4-d1-det-checked"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"13x13 rounded square r 3.03 filled #005FB8 + white tick (3.3,6.68)-(5.51,8.83)-(9.88,4.5) stroke 0.71, viewBox 0 0 13 13\", \"measured_colours\": \"fill #005FB8, tick #FFFFFF (light and dark identical)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 13 13\"}"
+ },
+ {
+  "id": "header-sort-asc",
+  "family": "F5",
+  "ref_sha256": "016da182315e1a9b5d017928ec9bc5796ac55287b5f123f46d291886fa89cfa3",
+  "refs": [
+   "header/sort-up|crescente|light|100|S1-l1-hdr-name-1",
+   "header/sort-up|crescente|dark|100|S1-d1-hdr-name-1"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"chevron up, 7.4 wide x 3.7 tall (stroke 0.71); fitted at 100 %\", \"measured_ink\": \"fitted #252525 light / ~#D3D3D3 dark (peak coverage assumed)\", \"note\": \"the Explorer asc and desc chevrons are NOT mirror images (asc 8x5 ink box, desc 7x4); d4 sort-asc/sort-desc kept untouched\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "header-sort-desc",
+  "family": "F5",
+  "ref_sha256": "b42d1c49affa16b7b089fc847f272070ddc2d1dc086404d9775c9fef2e2de098",
+  "refs": [
+   "header/sort-down|decrescente|light|100|S1-l1-hdr-name-2",
+   "header/sort-down|decrescente|dark|100|S1-d1-hdr-name-2"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"chevron down, 5.2 wide x 2.6 tall (stroke 0.58, round caps); fitted at 100 %\", \"measured_ink\": \"fitted #323232 light / #C7C7C7 dark\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "view-details",
+  "family": "F4",
+  "ref_sha256": "ec513681c4c6d24e79859e6889c28eee878e3c89c688332a636c20b5a96a7900",
+  "refs": [
+   "statusbar/detalhes|selecionado|light|100|S1-l1-base"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"4 lines 11.76 x 1 at 3 px pitch (ink box 12x10)\", \"measured_ink\": \"#555555 (light capture); dark capture is a light plate with a black glyph (renderer artefact): fill_dark is the d4 command-bar dark ink, UNMEASURED here\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "view-large-icons",
+  "family": "F4",
+  "ref_sha256": "b92f3eb255a90bf2454c4d87a746fe6e0450fb74e9f7655bd341fd07c9e9b2b2",
+  "refs": [
+   "statusbar/icones-grandes|normal|light|100|S1-l1-base"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"frame 12x10 outline 1 (r 0.23) + base line 12x1 two px below (ink box 12x12)\", \"measured_ink\": \"#555555 (light capture); dark UNMEASURED (same plate artefact as view-details)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "collapse",
+  "family": "F5",
+  "ref_sha256": "6cfda45425752644e3b5d5219d28d5db9cadfdf3bd8cce5980a9d3dfd699fb7f",
+  "refs": [
+   "navpane/este-computador-expandido/chevron|este-computador-expandido|light|100|S3-l1-thispc-exp",
+   "navpane/este-computador-expandido/chevron|este-computador-expandido|dark|100|S3-d1-thispc-exp"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"tree chevron pointing down: legs 4 x 4 px, stroke 1.55 (miter), ink box 9x6\", \"measured_ink\": \"#1B1B1B light / #FFFFFF dark (expanded node)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "tree-expand",
+  "family": "F5",
+  "ref_sha256": "d9f4bfa255973a6ee4641fc1358a8d90e89c5e6eb93a90e663eb2dd303704c68",
+  "refs": [
+   "navpane/onedrive/chevron|normal-recolhido|light|100|S3-l1-base",
+   "navpane/onedrive/chevron|normal-recolhido|dark|100|S3-d1-base"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"tree chevron pointing right: legs 4 x 4 px, stroke 1.55 (miter), ink box 6x9; collapsed node\", \"measured_ink\": \"#8B8B8B light / #D9D9D9 dark (collapsed, not hovered); d4 expand kept untouched (stroke 1.2, 8.3 tall)\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "pin-nav",
+  "family": "F5",
+  "ref_sha256": "2b6e9266bcad8a1db4f0e3810dc80c4764da9f90de4338135938eef07ac18199",
+  "refs": [
+   "navpane/documentos/alfinete|normal-recolhido|light|100|S3-l1-base",
+   "navpane/documentos/alfinete|normal-recolhido|dark|100|S3-d1-base"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d5",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"tilted (45 deg) thumbtack: head 5.65 x 6.2, flange 7 x 1.4, needle 1.9 wide; ink box 11x11\", \"measured_ink\": \"#95A0A6 in both themes; d4 pin kept untouched\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+ }
+]
