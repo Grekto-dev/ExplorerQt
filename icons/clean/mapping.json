@@ -322,7 +322,7 @@
    "sizes": [],
    "fluent_fallback": false,
    "fill_light": "#8B8B8B",
-   "fill_dark": "#9D9D9D"
+   "fill_dark": "#D9D9D9"
   },
   {
    "name": "collapse",
@@ -330,10 +330,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "collapse.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#1B1B1B",
+   "fill_dark": "#FFFFFF"
   },
   {
    "name": "minimize",
@@ -432,7 +434,7 @@
    "colored": false,
    "sizes": [],
    "fluent_fallback": false,
-   "fill_light": "#1B1B1B",
+   "fill_light": "#595959",
    "fill_dark": "#ABABAB"
   },
   {
@@ -445,7 +447,7 @@
    "colored": false,
    "sizes": [],
    "fluent_fallback": false,
-   "fill_light": "#1B1B1B",
+   "fill_light": "#595959",
    "fill_dark": "#ABABAB"
   },
   {
@@ -1423,8 +1425,8 @@
    "colored": false,
    "sizes": [],
    "fluent_fallback": false,
-   "fill_light": "#959FA6",
-   "fill_dark": "#959FA6"
+   "fill_light": "#95A0A6",
+   "fill_dark": "#95A0A6"
   },
   {
    "name": "unpin",
@@ -1728,6 +1730,34 @@
     32
    ],
    "file": "file-hidden.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F2",
+   "category": "executable",
+   "context": "mimetypes",
+   "aliases": [],
+   "colored": true,
+   "name": "file-msi",
+   "sizes": [
+    16,
+    32
+   ],
+   "file": "file-msi.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F2",
+   "category": "executable",
+   "context": "mimetypes",
+   "aliases": [],
+   "colored": true,
+   "name": "file-ps1",
+   "sizes": [
+    16,
+    32
+   ],
+   "file": "file-ps1.svg",
    "fluent_fallback": false
   },
   {

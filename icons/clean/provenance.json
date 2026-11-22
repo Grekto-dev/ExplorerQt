@@ -6,7 +6,38 @@
    "family": "F2",
    "ref_sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
    "refs": [
-    "shell/file/zip@256"
+    "shell/file/zip@256",
+    "shell/file/zip@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/zip@256",
+     "sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_zip_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/zip@48",
+     "sha256": "00b1dd621c8a02f4de8169742e605a9832f42bd942a0e4290f5c38410ac6e8e0",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_zip_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/zip@256",
+     "sha256": "2644decca1877c373202904ef6da8a536006ae9a59e107a6712a7fe437d7e327",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_zip_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -16,9 +47,30 @@
   {
    "id": "archive@16",
    "family": "F2",
-   "ref_sha256": "d46a2c1d207518fe80994bc6436348acbed12777a4df629edd58f246e012bc87",
+   "ref_sha256": "e1bc673d3e5f491c5ff924ad35c3199f86d6dc41d6d5ced939005f17af10ef52",
    "refs": [
-    "shell/file/zip@16"
+    "list16/details/arch-zip"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "list16/details/arch-zip",
+     "sha256": "e1bc673d3e5f491c5ff924ad35c3199f86d6dc41d6d5ced939005f17af10ef52",
+     "file": "P2-crops/F1/F2/list16__details__arch-zip__normal__d100__S1-d1-base.png",
+     "size": 16,
+     "theme": "dark",
+     "view": "list16",
+     "fit_only": false
+    },
+    {
+     "id": "list16/details/arch-zip",
+     "sha256": "9443fffeb136b4e952170fd42a26a5760909c6137e218117450339d488a3b3f4",
+     "file": "P2-crops/F1/F2/list16__details__arch-zip__normal__l100__S1-l1-base.png",
+     "size": 16,
+     "theme": "light",
+     "view": "list16",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -32,6 +84,18 @@
    "refs": [
     "shell/file/zip@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/zip@256",
+     "sha256": "839866318640d83b94f9ae73196e983b311c3602eed1cd23ef7f4815191bb941",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_zip_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -42,7 +106,38 @@
    "family": "F2",
    "ref_sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
    "refs": [
-    "shell/file/mp3@256"
+    "shell/file/mp3@256",
+    "shell/file/mp3@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/mp3@256",
+     "sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_mp3_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/mp3@48",
+     "sha256": "3bb533d41457265f676bfd3b3dd8d3eaf7a81268d63ac6e6a3717602a5ba21fa",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_mp3_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/mp3@256",
+     "sha256": "928797d48bc56a834855522fe5da2512bfa702571f79cf4c333d16df41515250",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_mp3_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -56,6 +151,18 @@
    "refs": [
     "shell/file/mp3@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/mp3@16",
+     "sha256": "56df50e07cea845695834fdf403283ffb4ad91cdfe18c1560b1e610b67839a53",
+     "file": "F2-arquivos/files-light-100-small/shell_file_mp3_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -67,6 +174,18 @@
    "ref_sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
    "refs": [
     "shell/file/mp3@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/mp3@32",
+     "sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_mp3_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -140,7 +259,47 @@
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/py@256"
+    "shell/file/py@256",
+    "shell/file/py@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/py@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_py_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/py@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_py_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/py@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_py_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/py@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_py_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -154,6 +313,18 @@
    "refs": [
     "shell/file/py@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/py@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_py_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -166,10 +337,44 @@
    "refs": [
     "shell/file/py@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/py@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_py_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/py@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_py_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
    "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); detail: py/json/sh/yml show the blank sheet in the VM"
+  },
+  {
+   "id": "collapse",
+   "family": "F5",
+   "ref_sha256": "6cfda45425752644e3b5d5219d28d5db9cadfdf3bd8cce5980a9d3dfd699fb7f",
+   "refs": [
+    "navpane/este-computador-expandido/chevron|este-computador-expandido|light|100|S3-l1-thispc-exp",
+    "navpane/este-computador-expandido/chevron|este-computador-expandido|dark|100|S3-d1-thispc-exp"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d4",
+   "date": "2026-11-22",
+   "notes": "{\"geometry\": \"nav-pane tree chevron, expanded node (real capture); 9x6 box, stroke 1.5 tuned by sweep on 100% crops\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "computer",
@@ -181,19 +386,21 @@
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"monitor 42x38 units of the 3x reference (14x12.7 logical px), bezel ~1 unit; scalable art is the 3x reference scaled to 224 px: NO >=48 px reference of Este Computador/Rede exists (UNCAPTURED), the 16 px logical art measured at 300 % (48 px) is the largest available\", \"measured_colours\": {\"base\": \"#AEB6BE / #3C3F45\", \"bezel\": \"#4B5054\", \"bezel_top\": \"#B8C2CC\", \"neck\": \"#7F868C..#9EA6AF\", \"screen\": \"#3CDDE5 -> #27B0D5 -> #0F7CC3 diagonal\"}}"
+   "notes": "{\"geometry\": \"monitor 42x38 units of the 3x reference (14x12.7 logical px), bezel ~1 unit; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED)\", \"measured_colours\": {\"base\": \"#AEB6BE / #3C3F45\", \"bezel\": \"#4B5054\", \"bezel_top\": \"#B8C2CC\", \"neck\": \"#7F868C..#9EA6AF\", \"screen\": \"#3CDDE5 -> #27B0D5 -> #0F7CC3 diagonal\"}}"
   },
   {
    "id": "computer@16",
    "family": "F3",
    "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
    "refs": [
-    "chrome/navpane-strip"
+    "full/thispc-dark-100-v7-p0.png",
+    "full/p2-S3-d1-thispc-exp.png",
+    "full/p2-S3-l1-thispc-exp.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"16x12 screen + 2x2 neck + 8x1 base; reference = navigation-pane icon cut from the full capture thispc-dark-100-v7-p0.png (box 42..58, 631..646)\", \"measured_colours\": {\"base\": \"#A3ABB5..#858C92\", \"neck\": \"#A1AAB3\", \"screen\": \"#3AD9E3 -> #0A5687\"}}"
+   "notes": "{\"geometry\": \"16x12 screen + 2x2 neck + 8x1 base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,629,60,648]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"base\": \"#A3ABB5..#858C92\", \"neck\": \"#A1AAB3\", \"screen\": \"#3AD9E3 -> #0A5687\"}}"
   },
   {
    "id": "copy",
@@ -202,12 +409,14 @@
    "refs": [
     "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
     "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
-    "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+    "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png",
+    "cmdbar/S7/copiar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/copiar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "copy.dark",
@@ -216,19 +425,61 @@
    "refs": [
     "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
     "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
-    "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+    "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png",
+    "cmdbar/S7/copiar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/copiar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "csv",
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/csv@256"
+    "shell/file/csv@256",
+    "shell/file/csv@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/csv@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_csv_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/csv@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_csv_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/csv@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_csv_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/csv@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_csv_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -242,6 +493,18 @@
    "refs": [
     "shell/file/csv@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/csv@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_csv_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -253,6 +516,18 @@
    "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
    "refs": [
     "shell/file/csv@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/csv@32",
+     "sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_csv_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -266,12 +541,14 @@
    "refs": [
     "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
     "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
-    "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+    "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png",
+    "cmdbar/S7/recortar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/recortar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.5 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "cut.dark",
@@ -280,19 +557,52 @@
    "refs": [
     "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
     "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
-    "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+    "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png",
+    "cmdbar/S7/recortar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/recortar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.5 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "database",
    "family": "F2",
    "ref_sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
    "refs": [
-    "shell/file/db@256"
+    "shell/file/db@256",
+    "shell/file/db@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/db@256",
+     "sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_db_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/db@48",
+     "sha256": "cdc95840da32b8f53077edf8af03a91c129ee313d85c1d9e96162c778a30f169",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_db_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/db@256",
+     "sha256": "c6ee193de02605f8299f06a7a6538323bbd77b7c07d297e7d4a7f041801f6d99",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_db_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -306,6 +616,18 @@
    "refs": [
     "shell/file/db@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/db@16",
+     "sha256": "b084e813d3655e4751a533200fc73fd707dc40e25e59d0278e832d213567f976",
+     "file": "F2-arquivos/files-light-100-small/shell_file_db_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -317,6 +639,18 @@
    "ref_sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
    "refs": [
     "shell/file/db@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/db@32",
+     "sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_db_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -330,12 +664,14 @@
    "refs": [
     "chrome/excluir/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/excluir_glyph_enabled.png",
     "chrome/excluir/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/excluir_glyph_enabled.png",
-    "chrome/excluir/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/excluir_glyph_enabled.png"
+    "chrome/excluir/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/excluir_glyph_enabled.png",
+    "cmdbar/S7/excluir|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/excluir|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"bin: lid, handle, tapered body, two bars; stroke 1; ink 15.3x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"bin: lid, handle, tapered body, two bars; stroke 1; ink 15.3x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "desktop",
@@ -372,7 +708,38 @@
    "family": "F2",
    "ref_sha256": "180b8df9cbf861c773ac62e39029182413816030fbf71446210606d94f36bd61",
    "refs": [
-    "shell/file/iso@256"
+    "shell/file/iso@256",
+    "shell/file/iso@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/iso@256",
+     "sha256": "180b8df9cbf861c773ac62e39029182413816030fbf71446210606d94f36bd61",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_iso_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/iso@48",
+     "sha256": "7dd7922692a5104834f62997a206521eb444c7860b52687aaddf57947b2fdd74",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_iso_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/iso@256",
+     "sha256": "ba829c46200f1b20f39266e27ad7d3b9d729b3773c3312d957921eff6a75299d",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_iso_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -386,6 +753,18 @@
    "refs": [
     "shell/file/iso@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/iso@16",
+     "sha256": "ee4ccfe5043f8b981d58ed87e1acabc8bfe90766a85d79f12e25768e16dd921c",
+     "file": "F2-arquivos/files-light-100-small/shell_file_iso_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -398,6 +777,18 @@
    "refs": [
     "shell/file/iso@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/iso@32",
+     "sha256": "6bf687006c2191d9fec941e48f29f952f86998df168fe090325c6b850d8cd8ce",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_iso_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -408,7 +799,47 @@
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/apk@256"
+    "shell/file/apk@256",
+    "shell/file/apk@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/apk@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_apk_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/apk@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_apk_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/apk@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_apk_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/apk@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_apk_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -422,6 +853,18 @@
    "refs": [
     "shell/file/apk@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/apk@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_apk_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -434,6 +877,18 @@
    "refs": [
     "shell/file/apk@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/apk@32",
+     "sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_apk_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -444,7 +899,47 @@
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/docx@256"
+    "shell/file/docx@256",
+    "shell/file/docx@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/docx@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_docx_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/docx@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_docx_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/docx@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_docx_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/docx@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_docx_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -458,6 +953,18 @@
    "refs": [
     "shell/file/docx@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/docx@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_docx_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -469,6 +976,18 @@
    "ref_sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
    "refs": [
     "shell/file/docx@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/docx@32",
+     "sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_docx_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -641,7 +1160,38 @@
    "family": "F2",
    "ref_sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
    "refs": [
-    "shell/file/exe@256"
+    "shell/file/exe@256",
+    "shell/file/exe@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/exe@256",
+     "sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_exe_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/exe@48",
+     "sha256": "0b15c57e5e6ff35cdb80c475b9f228ecadeb925c81ef155e19e47d99a18fef5e",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_exe_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/exe@256",
+     "sha256": "e476b215e886a010ac271868f3f187d63c66625b49ac5413df656ceba4453ef1",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_exe_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -655,6 +1205,18 @@
    "refs": [
     "shell/file/exe@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/exe@16",
+     "sha256": "1e2623b37ab08f731b0c30ae053e0b1e64394aa6d32ef18eee969e4ddb6db795",
+     "file": "F2-arquivos/files-light-100-small/shell_file_exe_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -667,6 +1229,18 @@
    "refs": [
     "shell/file/exe@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/exe@256",
+     "sha256": "f518787b48361aae11116e9664d668980546f7a02bb70b01e4905ad7fe6e6208",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_exe_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -675,14 +1249,16 @@
   {
    "id": "expand",
    "family": "F5",
-   "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+   "ref_sha256": "d9f4bfa255973a6ee4641fc1358a8d90e89c5e6eb93a90e663eb2dd303704c68",
    "refs": [
+    "navpane/onedrive/chevron|normal-recolhido|light|100|S3-l1-base",
+    "navpane/onedrive/chevron|normal-recolhido|dark|100|S3-d1-base",
     "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane tree chevron 5x8.3 stroke 1.2 (light measured; dark colour UNMEASURED)\", \"measured_ink_dark\": \"#9D9D9D\", \"measured_ink_light\": \"#8B8B8B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane chevron, collapsed node; stroke 1.5 (sweep on 100% crops light+dark); colour #8B8B8B/#D9D9D9 measured peaks\", \"measured_ink_dark\": \"#D9D9D9\", \"measured_ink_light\": \"#8B8B8B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "favorites",
@@ -719,7 +1295,38 @@
    "family": "F2",
    "ref_sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
    "refs": [
-    "shell/file/bat@256"
+    "shell/file/bat@256",
+    "shell/file/bat@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/bat@256",
+     "sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_bat_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/bat@48",
+     "sha256": "f8e0cef2cd736d57573ae269055bb0f9760e3ee085cb954adde257fba09c82ea",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_bat_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/bat@256",
+     "sha256": "d148d90560d6275b3ad0265223d4375c8e0a8f329be73987a716869d445d03a6",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_bat_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -733,6 +1340,18 @@
    "refs": [
     "shell/file/bat@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/bat@16",
+     "sha256": "d2597a6689c4cd4ea3b75ee40cee29fd9a7690c1b22fd6c1d48b8699e7038098",
+     "file": "F2-arquivos/files-light-100-small/shell_file_bat_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -745,6 +1364,18 @@
    "refs": [
     "shell/file/bat@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/bat@256",
+     "sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_bat_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -755,7 +1386,38 @@
    "family": "F2",
    "ref_sha256": "e4111162f27b716585f2a15ab1928385e4fb230f5b2b9736f7405ef172329c0d",
    "refs": [
-    "shell/file/ini@256"
+    "shell/file/ini@256",
+    "shell/file/ini@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ini@256",
+     "sha256": "e4111162f27b716585f2a15ab1928385e4fb230f5b2b9736f7405ef172329c0d",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_ini_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/ini@48",
+     "sha256": "99fe85dc914ffd5f1b6830eea3e8bc63a37197f05faf9ea7fd82c3c3e939db48",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_ini_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/ini@256",
+     "sha256": "861626ae1b0317fb77e15191356f718d6eff4d08c2e3c0f2c4e99352f4c959d1",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_ini_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -769,6 +1431,18 @@
    "refs": [
     "shell/file/ini@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ini@16",
+     "sha256": "f55b8d9ee3c69dd618483fc5bebafa1d286dd3952a2251df48d7acd9ad8eef1f",
+     "file": "F2-arquivos/files-light-100-small/shell_file_ini_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -781,6 +1455,18 @@
    "refs": [
     "shell/file/ini@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ini@32",
+     "sha256": "05a3b880064a37cc238e3462d6dbb9b1c418b9056f60d5b62135f0f24f2b08ba",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_ini_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -791,7 +1477,38 @@
    "family": "F2",
    "ref_sha256": "4e294653f9108eca4391c813467630988958b005feeb67d47a610772a1979be7",
    "refs": [
-    "shell/file/css@256"
+    "shell/file/css@256",
+    "shell/file/css@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/css@256",
+     "sha256": "4e294653f9108eca4391c813467630988958b005feeb67d47a610772a1979be7",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_css_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/css@48",
+     "sha256": "8d97c27e18bdd2ccd66405ddb96c2af03c9a04e9b2e5d5026e457886ea4b9576",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_css_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/css@256",
+     "sha256": "46ff011002c82eb0446039085410f4d78f2eb226f7a0984cde02609766b43ef9",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_css_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -805,6 +1522,18 @@
    "refs": [
     "shell/file/css@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/css@16",
+     "sha256": "3e50d83c3df269ebe674cb0fc149ac003af190b76d456a750d557382bdcb4e9a",
+     "file": "F2-arquivos/files-light-100-small/shell_file_css_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -817,6 +1546,18 @@
    "refs": [
     "shell/file/css@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/css@32",
+     "sha256": "40099e07231afc79065a610aacc53163266aa078281da10f3bbec38bea74952c",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_css_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -827,7 +1568,38 @@
    "family": "F2",
    "ref_sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
    "refs": [
-    "shell/file/dll@256"
+    "shell/file/dll@256",
+    "shell/file/dll@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/dll@256",
+     "sha256": "0c6d7c9ccf6473986a132dea5a657bc19694d2e4d60cf907b6688cc1bde68b43",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_dll_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/dll@48",
+     "sha256": "cdc95840da32b8f53077edf8af03a91c129ee313d85c1d9e96162c778a30f169",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_dll_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/dll@256",
+     "sha256": "c6ee193de02605f8299f06a7a6538323bbd77b7c07d297e7d4a7f041801f6d99",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_dll_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -841,6 +1613,18 @@
    "refs": [
     "shell/file/dll@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/dll@16",
+     "sha256": "b084e813d3655e4751a533200fc73fd707dc40e25e59d0278e832d213567f976",
+     "file": "F2-arquivos/files-light-100-small/shell_file_dll_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -853,6 +1637,18 @@
    "refs": [
     "shell/file/dll@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/dll@32",
+     "sha256": "cd47d24b29b98be532c4f1781a64377c07ae8641a823d39a71ad374d407971ce",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_dll_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -863,7 +1659,38 @@
    "family": "F2",
    "ref_sha256": "3b1bbd1c12d3737ae1f365602253577c26788fb9e92050cb91c2dc3b6e5ccfa0",
    "refs": [
-    "shell/file/hidden.txt@256"
+    "shell/file/hidden.txt@256",
+    "shell/file/hidden.txt@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/hidden.txt@256",
+     "sha256": "3b1bbd1c12d3737ae1f365602253577c26788fb9e92050cb91c2dc3b6e5ccfa0",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_hidden.txt_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/hidden.txt@48",
+     "sha256": "2e16fd69f038a152760cc0839a2465d7ecd68b17ebbbee35e890db0d2c431658",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_hidden.txt_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/hidden.txt@256",
+     "sha256": "da350e7225fb430f349261b6bbe743c0a18353b98f020f7d4d7c8393599b2077",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_hidden.txt_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -877,6 +1704,18 @@
    "refs": [
     "shell/file/hidden.txt@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/hidden.txt@16",
+     "sha256": "535a24a5e9c206bf87571a78b687ba181e48760d25fc88f42af1e39fd007be8f",
+     "file": "F2-arquivos/files-light-100-small/shell_file_hidden.txt_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -888,6 +1727,18 @@
    "ref_sha256": "a48f10cb369caece3421c5f60b3284fb4c49cf0edc5432000560df89d68eb06e",
    "refs": [
     "shell/file/hidden.txt@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/hidden.txt@32",
+     "sha256": "a48f10cb369caece3421c5f60b3284fb4c49cf0edc5432000560df89d68eb06e",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_hidden.txt_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -901,22 +1752,73 @@
    "refs": [
     "shell/file/lnk-file@256"
    ],
-   "method": "hand-drawn",
-   "author": "p7-d2",
-   "date": "2026-11-21",
-   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
-  },
-  {
-   "id": "file-lnk-overlay@16",
-   "family": "F2",
-   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
-   "refs": [
-    "shell/file/lnk-file@256"
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/lnk-file@256",
+     "sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_lnk-file_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "tile-of-lnk",
+     "fit_only": true,
+     "crop_box": [
+      0,
+      199,
+      46,
+      247
+     ]
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
-   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile; detail: shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)"
+  },
+  {
+   "id": "file-lnk-overlay@16",
+   "family": "F2",
+   "ref_sha256": "24e82d54125910b1de4e7f45d1b865b990f84f1f7497cfbf9a432d930ac5864b",
+   "refs": [
+    "list16/details/atalho-doc"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "list16/details/atalho-doc",
+     "sha256": "24e82d54125910b1de4e7f45d1b865b990f84f1f7497cfbf9a432d930ac5864b",
+     "file": "P2-crops/F1/F2/list16__details__atalho-doc__normal__d100__S1-d1-base.png",
+     "size": 16,
+     "theme": "dark",
+     "view": "tile-of-list16",
+     "fit_only": true,
+     "crop_box": [
+      2,
+      10,
+      13,
+      22
+     ]
+    },
+    {
+     "id": "list16/details/atalho-doc",
+     "sha256": "a28e855c987a56a75983034f139a5ff9ff1b0f1062a5ef433900136f5dda67f8",
+     "file": "P2-crops/F1/F2/list16__details__atalho-doc__normal__l100__S1-l1-base.png",
+     "size": 16,
+     "theme": "light",
+     "view": "tile-of-list16",
+     "fit_only": true,
+     "crop_box": [
+      2,
+      10,
+      13,
+      22
+     ]
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile; detail: shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)"
   },
   {
    "id": "file-lnk-overlay@32",
@@ -925,17 +1827,257 @@
    "refs": [
     "shell/file/lnk-file@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/lnk-file@256",
+     "sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_lnk-file_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "tile-of-lnk",
+     "fit_only": true,
+     "crop_box": [
+      0,
+      199,
+      46,
+      247
+     ]
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
-   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile"
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile; detail: shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)"
+  },
+  {
+   "id": "file-msi",
+   "family": "F2",
+   "ref_sha256": "5349cf96c05e7b4501e19cc319364209495986c1605dd71c082e7c2cf7ec5596",
+   "refs": [
+    "shell/file/msi@256",
+    "shell/file/msi@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/msi@256",
+     "sha256": "5349cf96c05e7b4501e19cc319364209495986c1605dd71c082e7c2cf7ec5596",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_msi_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/msi@48",
+     "sha256": "a56780491b72a1739657b1b02de8d7c01d6f179b798862948005abb583cf6553",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_msi_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/msi@256",
+     "sha256": "a2df0315cd5d11ee4d97f34f8075f676963938ef28e3424f8f0eb1f9b2531bb8",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_msi_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: screen #3EE2E7 to #0B75C0, bezel #4F5558, disc #FFFFFF/#E5EBEB/#B7BEBE; detail: generic monitor + disc (no vendor logo)"
+  },
+  {
+   "id": "file-msi@16",
+   "family": "F2",
+   "ref_sha256": "b30b24bc85b6a9c0c7f60aabf464b557d8af81a4f2d48aa94157db1800d70312",
+   "refs": [
+    "shell/file/msi@16"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/msi@16",
+     "sha256": "b30b24bc85b6a9c0c7f60aabf464b557d8af81a4f2d48aa94157db1800d70312",
+     "file": "F2-arquivos/files-light-100-small/shell_file_msi_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: screen #3EE2E7 to #0B75C0, bezel #4F5558, disc #FFFFFF/#E5EBEB/#B7BEBE; detail: generic monitor + disc (no vendor logo)"
+  },
+  {
+   "id": "file-msi@32",
+   "family": "F2",
+   "ref_sha256": "16ba5c30fccad1dfb075ea294d87e5d57b669cb09afa99674b7f1eff32d5f2cd",
+   "refs": [
+    "shell/file/msi@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/msi@32",
+     "sha256": "16ba5c30fccad1dfb075ea294d87e5d57b669cb09afa99674b7f1eff32d5f2cd",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_msi_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: screen #3EE2E7 to #0B75C0, bezel #4F5558, disc #FFFFFF/#E5EBEB/#B7BEBE; detail: generic monitor + disc (no vendor logo)"
+  },
+  {
+   "id": "file-ps1",
+   "family": "F2",
+   "ref_sha256": "0b52fdb94dea37ac1759c0240db4f5c9711d2719cfd6810df7c815711664b849",
+   "refs": [
+    "shell/file/ps1@256",
+    "shell/file/ps1@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ps1@256",
+     "sha256": "0b52fdb94dea37ac1759c0240db4f5c9711d2719cfd6810df7c815711664b849",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_ps1_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/ps1@48",
+     "sha256": "8517bb49ac3640a542db2684695697b87ed43aa098a8f0e4188d9a5bea2d1018",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_ps1_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/ps1@256",
+     "sha256": "013278c145e9a02e5401ef21d0e244ea09d479ad4417abf730653ff9ea56a39d",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_ps1_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: window #C6F0FC to #009ACF, bar #EEEEEF to #BBBBBB, prompt #EAFBFF; detail: generic console window with prompt (no vendor logo; trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-ps1@16",
+   "family": "F2",
+   "ref_sha256": "22c0d06f915623a440f57cbf28fb568ecc75097c70e6805cdd78d5d4f933f3bb",
+   "refs": [
+    "shell/file/ps1@16"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ps1@16",
+     "sha256": "22c0d06f915623a440f57cbf28fb568ecc75097c70e6805cdd78d5d4f933f3bb",
+     "file": "F2-arquivos/files-light-100-small/shell_file_ps1_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: window #C6F0FC to #009ACF, bar #EEEEEF to #BBBBBB, prompt #EAFBFF; detail: generic console window with prompt (no vendor logo; trademark_omitted); trademark_omitted: True"
+  },
+  {
+   "id": "file-ps1@32",
+   "family": "F2",
+   "ref_sha256": "0b52fdb94dea37ac1759c0240db4f5c9711d2719cfd6810df7c815711664b849",
+   "refs": [
+    "shell/file/ps1@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/ps1@256",
+     "sha256": "0b52fdb94dea37ac1759c0240db4f5c9711d2719cfd6810df7c815711664b849",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_ps1_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d2",
+   "date": "2026-11-21",
+   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: window #C6F0FC to #009ACF, bar #EEEEEF to #BBBBBB, prompt #EAFBFF; detail: generic console window with prompt (no vendor logo; trademark_omitted); trademark_omitted: True"
   },
   {
    "id": "file-unknown",
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/noext@256"
+    "shell/file/noext@256",
+    "shell/file/noext@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/noext@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_noext_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/noext@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_noext_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/noext@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_noext_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/noext@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_noext_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -949,6 +2091,18 @@
    "refs": [
     "shell/file/noext@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/noext@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_noext_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -961,6 +2115,18 @@
    "refs": [
     "shell/file/noext@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/noext@32",
+     "sha256": "f73015a39bca65f833820d81be9f6ccccead3b349044d7a4c2e26861009595cb",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_noext_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -971,7 +2137,47 @@
    "family": "F2",
    "ref_sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
    "refs": [
-    "shell/file/url@256"
+    "shell/file/url@256",
+    "shell/file/url@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/url@256",
+     "sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_url_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/url@256",
+     "sha256": "e2b86aee9791740b5c884af522ff0c2205798ade8de7fe5820e19e404ba1533a",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_url_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/url@48",
+     "sha256": "51cb5a5ca18df893dbc0335cfbb4d247dcb2c9caffb6b84f148acf8cb46a26fa",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_url_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/url@48",
+     "sha256": "5eb3971a6bc347585de0fe75e28ae38ab68b9abe640a806bf46b131ace80f6d1",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_url_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -985,6 +2191,18 @@
    "refs": [
     "shell/file/url@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/url@16",
+     "sha256": "264e74c77cf7b09f6b03f68293fcf7f41a97e1db6965f8d1f67fff88c34f2dcc",
+     "file": "F2-arquivos/files-light-100-small/shell_file_url_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -997,6 +2215,27 @@
    "refs": [
     "shell/file/url@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/url@256",
+     "sha256": "4d5edb609e8504c5131703fb6e573cca6b7cbf8a59b868532ad8c218cd37423d",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_url_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/url@256",
+     "sha256": "e2b86aee9791740b5c884af522ff0c2205798ade8de7fe5820e19e404ba1533a",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_url_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1007,7 +2246,38 @@
    "family": "F2",
    "ref_sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
    "refs": [
-    "shell/file/html@256"
+    "shell/file/html@256",
+    "shell/file/html@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/html@256",
+     "sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_html_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/html@48",
+     "sha256": "c15e4c4a511b33a21b3c73586a5298b36727c515f8eccd5f2ae567a64939aeab",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_html_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/html@256",
+     "sha256": "5348dfa93d1241632d6a56945d5e69432fb40abc7218c3bbcddd3e6bfd3af823",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_html_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1021,6 +2291,18 @@
    "refs": [
     "shell/file/html@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/html@16",
+     "sha256": "a129abc4315b3849ab32a3570201c3abf17f29ce20db1367316ff09a5235b962",
+     "file": "F2-arquivos/files-light-100-small/shell_file_html_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1033,6 +2315,18 @@
    "refs": [
     "shell/file/html@256"
    ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/html@256",
+     "sha256": "c3c8a50a64f79217ca985c93706a18cef629b02dfe96626a7b9b901e209f20bb",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_html_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1043,7 +2337,47 @@
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/zero.qzx9@256"
+    "shell/file/zero.qzx9@256",
+    "shell/file/zero.qzx9@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/zero.qzx9@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_zero.qzx9_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/zero.qzx9@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_zero.qzx9_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/zero.qzx9@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_zero.qzx9_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/zero.qzx9@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_zero.qzx9_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1057,6 +2391,18 @@
    "refs": [
     "shell/file/zero.qzx9@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/zero.qzx9@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_zero.qzx9_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1068,6 +2414,27 @@
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
     "shell/file/zero.qzx9@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/zero.qzx9@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_zero.qzx9_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/zero.qzx9@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_zero.qzx9_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1487,7 +2854,38 @@
    "family": "F2",
    "ref_sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
    "refs": [
-    "shell/file/ttf@256"
+    "shell/file/ttf@256",
+    "shell/file/ttf@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ttf@256",
+     "sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_ttf_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/ttf@48",
+     "sha256": "a714fc5c18110df1850df6d7b9827e776ff28556677998e281f2d082ac11a100",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_ttf_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/ttf@256",
+     "sha256": "5b3e9717db5b1b28be050387a3c1342802fdc786967dba60b464ac8965633238",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_ttf_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1501,6 +2899,18 @@
    "refs": [
     "shell/file/ttf@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/ttf@16",
+     "sha256": "e698c0b64ed7b726147da761919479da39a61703672d6d22d8ba9b7c3ab0eb25",
+     "file": "F2-arquivos/files-light-100-small/shell_file_ttf_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1512,6 +2922,18 @@
    "ref_sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
    "refs": [
     "shell/file/ttf@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/ttf@256",
+     "sha256": "04525bcee019eb9c4ca62fe53e78d3c72c23e36c7fec22f01e415625368bf6e6",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_ttf_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1547,21 +2969,52 @@
   {
    "id": "home@16",
    "family": "F1",
-   "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+   "ref_sha256": "30bdec34a0dddcd9d8d201441420a1f82ef15b9ab250ba67534c4e7f971ccfc7",
    "refs": [
-    "chrome/navpane-strip"
+    "navpane/inicio/icone"
    ],
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"navpane/inicio/icone dark/100\", \"text\": \"House measured against the P2 nav-pane icon at 16 px, dark and light at 100 % (normal-recolhido). Orange roof #EE8308->#D44700, grey body and 4 px doorway; the roof tips meet the viewBox sides without being clipped.\"}"
   },
   {
    "id": "image",
    "family": "F2",
    "ref_sha256": "e4cccf2e5f19ca6db0ba72560cec503473cfc40f8c1737fd11352e2011015a91",
    "refs": [
-    "shell/file/jpg@256"
+    "shell/file/jpg@256",
+    "shell/file/jpg@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/jpg@256",
+     "sha256": "e4cccf2e5f19ca6db0ba72560cec503473cfc40f8c1737fd11352e2011015a91",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_jpg_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/jpg@48",
+     "sha256": "1c4d7028f9812fffc46ba722ef5d7a4608d4360721c9cf030c0474d863a63638",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_jpg_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/jpg@256",
+     "sha256": "deb35f7ef7341bfcd0554c115f3dd456106767eba1535ecc4977f004833d4876",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_jpg_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1575,6 +3028,18 @@
    "refs": [
     "shell/file/jpg@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/jpg@16",
+     "sha256": "94df28322670f669500905fffe098eafc67cbea6234fc7d968ab4f1124f100af",
+     "file": "F2-arquivos/files-light-100-small/shell_file_jpg_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1586,6 +3051,18 @@
    "ref_sha256": "a84e5e5dc92218cd8da646691fd5bd14e66e38d7e892f37ba5593c5ddb64cd71",
    "refs": [
     "shell/file/jpg@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/jpg@32",
+     "sha256": "a84e5e5dc92218cd8da646691fd5bd14e66e38d7e892f37ba5593c5ddb64cd71",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_jpg_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1610,17 +3087,14 @@
   {
    "id": "library-documents@48",
    "family": "F1",
-   "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",
+   "ref_sha256": "97266252d873235f2a1c3d56a5dcd7e1c6cf575781fd4073139fc206ca5d8cc0",
    "refs": [
-    "shell/libraries/documentos@16",
-    "shell/libraries/documentos@256",
-    "shell/libraries/documentos@48",
-    "shell/libraries/documentos@96"
+    "shell/libraries/documentos@48"
    ],
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop. [@48 variant: simplified art]\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
   },
   {
    "id": "library-music",
@@ -1640,17 +3114,14 @@
   {
    "id": "library-music@48",
    "family": "F1",
-   "ref_sha256": "e45a1c2656cb68bb3bb9e635b1980849e9b256ccf5fadedda11c5614b79909f4",
+   "ref_sha256": "4642bdcd7da9530a4f96158b25939b6888cfe2f1c915bf8ed0bf7ea24cd1d051",
    "refs": [
-    "shell/libraries/musicas@16",
-    "shell/libraries/musicas@256",
-    "shell/libraries/musicas@48",
-    "shell/libraries/musicas@96"
+    "shell/libraries/musicas@48"
    ],
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
   },
   {
    "id": "library-pictures",
@@ -1670,17 +3141,14 @@
   {
    "id": "library-pictures@48",
    "family": "F1",
-   "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
+   "ref_sha256": "0d81d0047b2ef97d3fe923c67f929e601b51dff1fdce4330b1db55349d65bb8d",
    "refs": [
-    "shell/libraries/imagens@16",
-    "shell/libraries/imagens@256",
-    "shell/libraries/imagens@48",
-    "shell/libraries/imagens@96"
+    "shell/libraries/imagens@48"
    ],
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop). [@48 variant: simplified art]\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
   },
   {
    "id": "library-videos",
@@ -1700,17 +3168,14 @@
   {
    "id": "library-videos@48",
    "family": "F1",
-   "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
+   "ref_sha256": "ffb934ec80d00aba3ae4bad7bae26a94f248fb79ac5e44090edca4158614d4d2",
    "refs": [
-    "shell/libraries/videos@16",
-    "shell/libraries/videos@256",
-    "shell/libraries/videos@48",
-    "shell/libraries/videos@96"
+    "shell/libraries/videos@48"
    ],
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@48 dark/100\", \"text\": \"48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.\"}"
   },
   {
    "id": "more",
@@ -1766,19 +3231,21 @@
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 48 px reference (UNMEASURED beyond that); only the dark navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
+   "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED); only the dark 300% navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
   },
   {
    "id": "network@16",
    "family": "F3",
    "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
    "refs": [
-    "chrome/navpane-strip"
+    "full/thispc-dark-100-v7-p0.png",
+    "full/p2-S3-d1-thispc-exp.png",
+    "full/p2-S3-l1-base.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base; reference = navigation-pane icon (full capture thispc-dark-100-v7-p0.png box 42..58, 694..710)\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
+   "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,692,60,712]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
   },
   {
    "id": "new",
@@ -1787,12 +3254,14 @@
    "refs": [
     "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
     "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
-    "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+    "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png",
+    "cmdbar/S7/novo|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/novo|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "new.dark",
@@ -1801,12 +3270,14 @@
    "refs": [
     "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
     "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
-    "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+    "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png",
+    "cmdbar/S7/novo|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/novo|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "optical-drive",
@@ -1840,12 +3311,14 @@
    "refs": [
     "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
     "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
-    "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+    "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png",
+    "cmdbar/S7/detalhes|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/detalhes|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "panel-details.dark",
@@ -1854,12 +3327,14 @@
    "refs": [
     "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
     "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
-    "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+    "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png",
+    "cmdbar/S7/detalhes|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/detalhes|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "paste",
@@ -1868,12 +3343,14 @@
    "refs": [
     "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
     "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
-    "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+    "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png",
+    "cmdbar/S7/colar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/colar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "paste.dark",
@@ -1882,19 +3359,52 @@
    "refs": [
     "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
     "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
-    "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+    "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png",
+    "cmdbar/S7/colar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/colar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "pdf",
    "family": "F2",
    "ref_sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
    "refs": [
-    "shell/file/pdf@256"
+    "shell/file/pdf@256",
+    "shell/file/pdf@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/pdf@256",
+     "sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_pdf_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/pdf@48",
+     "sha256": "18d074492093daf9354ab341737b7cbeddc48aa796999b1d4ad4f9b0cf591bd8",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_pdf_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/pdf@256",
+     "sha256": "a0ed595bb16cd916c6413eb9b2c9ef87d4cdd00c0713da456cbec66f88815e4e",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_pdf_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1908,6 +3418,18 @@
    "refs": [
     "shell/file/pdf@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/pdf@16",
+     "sha256": "7690519450765891c5c03a6fb74cdf6f5611d24db58c796c218e4f264dff70c2",
+     "file": "F2-arquivos/files-light-100-small/shell_file_pdf_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -1919,6 +3441,18 @@
    "ref_sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
    "refs": [
     "shell/file/pdf@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/pdf@256",
+     "sha256": "d07cb2c1c9f81c77e9331781438f7f0ddf0095cf039bed956189d117e4cad35c",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_pdf_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -1958,14 +3492,16 @@
   {
    "id": "pin",
    "family": "F5",
-   "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+   "ref_sha256": "2b6e9266bcad8a1db4f0e3810dc80c4764da9f90de4338135938eef07ac18199",
    "refs": [
+    "navpane/downloads/alfinete|normal-recolhido|light|100|S3-l1-base",
+    "navpane/downloads/alfinete|normal-recolhido|dark|100|S3-d1-base",
     "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane pin, filled slanted pin 10.3x10.3 (approximate; light measured, dark colour UNMEASURED)\", \"measured_ink_dark\": \"#959FA6\", \"measured_ink_light\": \"#959FA6\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane pin glyph, filled silhouette of 11x11 box drawn by hand from the 300% grid; theme-invariant #95A0A6\", \"measured_ink_dark\": \"#95A0A6\", \"measured_ink_light\": \"#95A0A6\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "plus",
@@ -1986,7 +3522,47 @@
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/pptx@256"
+    "shell/file/pptx@256",
+    "shell/file/pptx@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/pptx@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_pptx_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/pptx@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_pptx_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/pptx@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_pptx_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/pptx@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_pptx_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2000,6 +3576,18 @@
    "refs": [
     "shell/file/pptx@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/pptx@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_pptx_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -2011,6 +3599,27 @@
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
     "shell/file/pptx@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/pptx@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_pptx_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/pptx@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_pptx_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2027,19 +3636,20 @@
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}}"
+   "notes": "{\"reference\": \"36x42 px empty bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
   },
   {
    "id": "recycle-bin-empty@16",
    "family": "F3",
    "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
    "refs": [
-    "shell/special/recycle-bin-empty@desktop"
+    "full/recycle-dark-100-v1-p0.png",
+    "full/p2-S9-d1-bin-none.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"12x14 px; reference = Lixeira tab icon (full capture recycle-dark-100-v1-p0.png, box 24..40,15..33)\", \"measured_colours\": {\"glass\": \"#E3E6E7 -> #9FA7AC (on dark tab)\", \"symbol\": \"#0091E6\"}}"
+   "notes": "{\"reference\": \"empty Recycle Bin tab icon at 100%, crop [24,15,40,33] in both full captures; first capture is primary (#1A2126), pass 2 is the second comparison (#261D1A)\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"glass\": \"#FFFFFF -> #C0C8CD; fill-opacity 0.82 (about 0.8) is a visual adjustment, not a measurement: the two composites are incompatible with a common source colour and alpha\", \"base\": \"#ADB2B6\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
   },
   {
    "id": "recycle-bin-full",
@@ -2051,19 +3661,20 @@
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}, \"paper\": \"#F7FAFC pile + #C3D0DA creases; drawn approximation of the crumpled paper\"}"
+   "notes": "{\"reference\": \"36x44 px full bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\", \"paper\": \"hand-drawn approximation with gradient #FAFBFB -> #E4EAED\"}}"
   },
   {
    "id": "recycle-bin-full@16",
    "family": "F3",
    "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
    "refs": [
-    "shell/special/recycle-bin-full@desktop"
+    "full/recycle-dark-100-v1-p0.png",
+    "full/p2-S9-d1-bin-none.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"notes\": \"full-bin 16 px art was NOT captured; derived from the empty 16 px with a paper pile\", \"unmeasured\": true}"
+   "notes": "{\"reference\": \"references inherited from recycle-bin-empty@16 (empty tab only); no full-bin 16 px art was captured or measured (UNMEASURED)\", \"derived_from\": \"recycle-bin-empty@16\", \"notes\": \"empty-bin group moved down 1 px with an approximate paper pile (#F3F6F7); glass fill-opacity 0.82 inherits the visual adjustment, not a measurement\", \"unmeasured\": true}"
   },
   {
    "id": "refresh",
@@ -2086,12 +3697,14 @@
    "refs": [
     "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
     "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
-    "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+    "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png",
+    "cmdbar/S7/renomear|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/renomear|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "rename.dark",
@@ -2100,12 +3713,14 @@
    "refs": [
     "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
     "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
-    "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+    "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png",
+    "cmdbar/S7/renomear|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/renomear|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "see-more",
@@ -2127,12 +3742,14 @@
    "refs": [
     "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
     "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
-    "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+    "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png",
+    "cmdbar/S7/compartilhar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/compartilhar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "share.dark",
@@ -2141,12 +3758,14 @@
    "refs": [
     "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
     "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
-    "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+    "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png",
+    "cmdbar/S7/compartilhar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/compartilhar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "shared-folder",
@@ -2177,7 +3796,47 @@
    "family": "F2",
    "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
    "refs": [
-    "shell/file/lnk-file@256"
+    "shell/file/lnk-file@256",
+    "shell/file/lnk-file@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/lnk-file@256",
+     "sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_lnk-file_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/lnk-file@256",
+     "sha256": "75f2bc7cec6236a07da4677a3db3f72263cd4d6db9aedea8c779289a624bcc9f",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_lnk-file_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/lnk-file@48",
+     "sha256": "efe17358bdc7561fc44d8faa41f27c30692f10630dada351f7b55860a7f78c36",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_lnk-file_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/lnk-file@48",
+     "sha256": "e8482b9d313255efa66f8a81f3814ee24c7099d92fb315713b437e21d989bc5a",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_lnk-file_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2187,9 +3846,30 @@
   {
    "id": "shortcut@16",
    "family": "F2",
-   "ref_sha256": "f972aa5e2c7bbea4ed2aa83174541db4c94c63f7e2a06e24ae27ae8ed1620eb5",
+   "ref_sha256": "24e82d54125910b1de4e7f45d1b865b990f84f1f7497cfbf9a432d930ac5864b",
    "refs": [
-    "shell/file/lnk-file@16"
+    "list16/details/atalho-doc"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "list16/details/atalho-doc",
+     "sha256": "24e82d54125910b1de4e7f45d1b865b990f84f1f7497cfbf9a432d930ac5864b",
+     "file": "P2-crops/F1/F2/list16__details__atalho-doc__normal__d100__S1-d1-base.png",
+     "size": 16,
+     "theme": "dark",
+     "view": "list16",
+     "fit_only": false
+    },
+    {
+     "id": "list16/details/atalho-doc",
+     "sha256": "a28e855c987a56a75983034f139a5ff9ff1b0f1062a5ef433900136f5dda67f8",
+     "file": "P2-crops/F1/F2/list16__details__atalho-doc__normal__l100__S1-l1-base.png",
+     "size": 16,
+     "theme": "light",
+     "view": "list16",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2203,6 +3883,18 @@
    "refs": [
     "shell/file/lnk-file@32"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/lnk-file@32",
+     "sha256": "75e1e862ac201cfbb5530b6b508f7f4896e380dcdf4993213c0930a988514d87",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_lnk-file_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -2215,36 +3907,42 @@
    "refs": [
     "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
     "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
-    "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+    "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png",
+    "cmdbar/S7/classificar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/classificar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "sort-asc",
    "family": "F4",
-   "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+   "ref_sha256": "016da182315e1a9b5d017928ec9bc5796ac55287b5f123f46d291886fa89cfa3",
    "refs": [
+    "header/sort-up|crescente|light|100|S1-l1-base",
+    "header/sort-up|crescente|dark|100|S1-d1-base",
     "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron 7x4.2 stroke 0.8 (dark 100 measured; light colour UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron, real light+dark 100% captures, stroke 1.0, 45deg, 7x4 centreline; colour = peak pixel #595959/#ABABAB\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#595959\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "sort-desc",
    "family": "F4",
-   "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+   "ref_sha256": "6c1b31fcae5f8b1c2770fe7de3841cc00ce841de5841d84e36ba8ffeb72b2514",
    "refs": [
+    "header/sort-down|decrescente|light|100|S1-l1-hdr-size-1",
+    "header/sort-down|decrescente|dark|100|S1-d1-hdr-size-1",
     "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"derived_from\": \"sort-asc\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of sort-asc (derived, UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"derived_from\": \"sort-asc\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron down, real light+dark 100% captures, stroke 0.9\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#595959\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "sort.dark",
@@ -2253,19 +3951,61 @@
    "refs": [
     "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
     "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
-    "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+    "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png",
+    "cmdbar/S7/classificar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/classificar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "spreadsheet",
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/xlsx@256"
+    "shell/file/xlsx@256",
+    "shell/file/xlsx@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/xlsx@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_xlsx_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/xlsx@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_xlsx_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/xlsx@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_xlsx_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/xlsx@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_xlsx_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2279,6 +4019,18 @@
    "refs": [
     "shell/file/xlsx@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/xlsx@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_xlsx_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -2290,6 +4042,27 @@
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
     "shell/file/xlsx@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/xlsx@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_xlsx_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/xlsx@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_xlsx_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2329,7 +4102,38 @@
    "family": "F2",
    "ref_sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
    "refs": [
-    "shell/file/txt@256"
+    "shell/file/txt@256",
+    "shell/file/txt@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/txt@256",
+     "sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_txt_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/txt@48",
+     "sha256": "d169b614af74ef690b7146b290f52293e2d6c955645c015937feb7b964df1a75",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_txt_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/txt@256",
+     "sha256": "b805a457d3e1683257920dc69f0c9271bc220decd62156d11389d6efb0360fdb",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_txt_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2339,9 +4143,30 @@
   {
    "id": "text-document@16",
    "family": "F2",
-   "ref_sha256": "c8b7e19b9ea08bd26327e752cce2c6b61f27bb9552487bc8307f1bcd3fc5d4c1",
+   "ref_sha256": "86f67a576118409c5e968247f63b4af5369a2afcc37271820823fa769536a525",
    "refs": [
-    "shell/file/txt@16"
+    "list16/details/doc-txt"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "list16/details/doc-txt",
+     "sha256": "86f67a576118409c5e968247f63b4af5369a2afcc37271820823fa769536a525",
+     "file": "P2-crops/F1/F2/list16__details__doc-txt__normal__d100__S1-d1-base.png",
+     "size": 16,
+     "theme": "dark",
+     "view": "list16",
+     "fit_only": false
+    },
+    {
+     "id": "list16/details/doc-txt",
+     "sha256": "da0cc9a505f2f89469d4960add7d7f3e51f82be0ab36d1a89fa78102c5a13e37",
+     "file": "P2-crops/F1/F2/list16__details__doc-txt__normal__l100__S1-l1-base.png",
+     "size": 16,
+     "theme": "light",
+     "view": "list16",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2354,6 +4179,18 @@
    "ref_sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
    "refs": [
     "shell/file/txt@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/txt@256",
+     "sha256": "a8ec2543181eaa877b0b5513b9cbed3d0ff6c928787a889486e8458450352e0d",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_txt_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2370,26 +4207,67 @@
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"36x42 px bin at 100 %, translucent: composited on the Desktop selection colour #83ACC8; recycling symbol is the generic universal recycling arrows drawn by us (no Microsoft artwork), ~20x20 px\", \"light_theme\": \"UNMEASURED: only the dark Desktop was captured\", \"measured_colours\": {\"base\": \"#A6ACB1\", \"glass\": \"white ~57% alpha over #83ACC8 -> #CADAE5\", \"rim\": \"#B0BFCB\", \"symbol\": \"#0091E6 / #0068BA\"}, \"notes\": \"same art as recycle-bin-empty\"}"
+   "notes": "{\"reference\": \"same dark Desktop crop and identical SVG as recycle-bin-empty; comparison background #83ACC8\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
   },
   {
    "id": "trash@16",
    "family": "F3",
    "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
    "refs": [
-    "shell/special/recycle-bin-empty@desktop"
+    "full/recycle-dark-100-v1-p0.png",
+    "full/p2-S9-d1-bin-none.png"
    ],
    "method": "hand-drawn",
    "author": "p7-d3",
    "date": "2026-11-21",
-   "notes": "{\"notes\": \"same art as recycle-bin-empty@16\"}"
+   "notes": "{\"reference\": \"same empty Recycle Bin tab crops and identical SVG as recycle-bin-empty@16\", \"light_theme\": \"UNMEASURED\", \"notes\": \"glass fill-opacity 0.82 is a visual adjustment, not a measurement\"}"
   },
   {
    "id": "unknown",
    "family": "F2",
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
-    "shell/file/qzx9@256"
+    "shell/file/qzx9@256",
+    "shell/file/qzx9@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/qzx9@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_qzx9_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/qzx9@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_qzx9_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/qzx9@48",
+     "sha256": "a15cc1d8bf65c35e029eee8bacaca3c1beabe8a1509dec81ab79352358a8e9e5",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_qzx9_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/qzx9@48",
+     "sha256": "3379efc3e59f079aca6b44ff961798f0809e14e021aadac11bffb05d505aaeaf",
+     "file": "F2-arquivos/files-light-100-medium/shell_file_qzx9_at_48.png",
+     "size": 48,
+     "theme": "light",
+     "view": "medium",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2403,6 +4281,18 @@
    "refs": [
     "shell/file/qzx9@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/qzx9@16",
+     "sha256": "f1e03291cf1428a1c1f60bd81edaf24e033bbbfb9afe15904d164491b0f70ffd",
+     "file": "F2-arquivos/files-light-100-small/shell_file_qzx9_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -2414,6 +4304,27 @@
    "ref_sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
    "refs": [
     "shell/file/qzx9@256"
+   ],
+   "reference_fallback": true,
+   "references": [
+    {
+     "id": "shell/file/qzx9@256",
+     "sha256": "27594779a48aa67d9bf34c8eccb033828aeb55a77b371adaa4f5b7e9e2b79b7f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_qzx9_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/qzx9@256",
+     "sha256": "e2af49412b637a7e52a5fe113e013bb18c0f1b4a1d89b7c9a09573af6a5474ae",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_qzx9_at_256.png",
+     "size": 256,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2439,7 +4350,38 @@
    "family": "F2",
    "ref_sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
    "refs": [
-    "shell/file/mp4@256"
+    "shell/file/mp4@256",
+    "shell/file/mp4@48"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/mp4@256",
+     "sha256": "05081631db1e279313b59b280767e397c8f2c6253061c7caee72ade0d1c0a95f",
+     "file": "F2-arquivos/files-dark-100-xl/shell_file_mp4_at_256.png",
+     "size": 256,
+     "theme": "dark",
+     "view": "xl",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/mp4@48",
+     "sha256": "3bb533d41457265f676bfd3b3dd8d3eaf7a81268d63ac6e6a3717602a5ba21fa",
+     "file": "F2-arquivos/files-dark-100-tiles/shell_file_mp4_at_48.png",
+     "size": 48,
+     "theme": "dark",
+     "view": "tiles",
+     "fit_only": false
+    },
+    {
+     "id": "shell/file/mp4@256",
+     "sha256": "928797d48bc56a834855522fe5da2512bfa702571f79cf4c333d16df41515250",
+     "file": "F2-arquivos/files-light-100-xl/shell_file_mp4_at_256.png",
+     "size": 48,
+     "theme": "light",
+     "view": "xl",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2453,6 +4395,18 @@
    "refs": [
     "shell/file/mp4@16"
    ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/mp4@16",
+     "sha256": "56df50e07cea845695834fdf403283ffb4ad91cdfe18c1560b1e610b67839a53",
+     "file": "F2-arquivos/files-light-100-small/shell_file_mp4_at_16.png",
+     "size": 16,
+     "theme": "light",
+     "view": "small",
+     "fit_only": false
+    }
+   ],
    "method": "hand-drawn",
    "author": "p7-d2",
    "date": "2026-11-21",
@@ -2464,6 +4418,18 @@
    "ref_sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
    "refs": [
     "shell/file/mp4@32"
+   ],
+   "reference_fallback": false,
+   "references": [
+    {
+     "id": "shell/file/mp4@32",
+     "sha256": "dcc9ec69b0806b882b2504d3712874f37a0c1f851803fbde6ac01facdc28a0d4",
+     "file": "F2-arquivos/files-dark-100-content/shell_file_mp4_at_32.png",
+     "size": 32,
+     "theme": "dark",
+     "view": "content",
+     "fit_only": false
+    }
    ],
    "method": "hand-drawn",
    "author": "p7-d2",
@@ -2506,12 +4472,14 @@
    "ref_sha256": "f29227550feb854fbe3e581a79acb46db4d4c0391b8476baa9905493b7ba5d00",
    "refs": [
     "chrome/visualizar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/visualizar_glyph_enabled.png",
-    "chrome/visualizar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/visualizar_glyph_enabled.png"
+    "chrome/visualizar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/visualizar_glyph_enabled.png",
+    "cmdbar/S7/visualizar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+    "cmdbar/S7/visualizar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
    ],
    "method": "hand-drawn",
    "author": "p7-d4",
    "date": "2026-11-21",
-   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"four horizontal lines stroke 1 pitch 3; ink 16x10\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"four horizontal lines stroke 1 pitch 3; ink 16x10\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
   }
  ]
 }
