@@ -7,6 +7,7 @@
 #include "explorericons.h"
 #include "exploreranimation.h"
 #include "mainwindow.h"
+#include "preferencesdialog.h"
 #include "settings.h"
 #include "tabpage.h"
 #include "view.h"
@@ -21,6 +22,7 @@
 #include <QJsonObject>
 #include <QPainter>
 #include <QPalette>
+#include <QPointer>
 #include <QSet>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -31,6 +33,7 @@ using namespace PCManFM;
 class TestApplication : public Application {
 public:
     using Application::Application;
+    bool parseArgs() { return parseCommandLineArgs(); }   // what exec() runs after init(): loads the profile, applies the icon set
 };
 static TestApplication* g_app = nullptr;
 
@@ -109,6 +112,10 @@ private Q_SLOTS:
         qunsetenv("EXPLORER_ICON_SET");
         ExplorerIcons::setCleanSetPreferred(true);
         QApplication::setPalette(QPalette());
+        QList<QPointer<PreferencesDialog>> dialogs;   // the --show-pref dialog parseArgs() leaves behind
+        for(QWidget* w : QApplication::topLevelWidgets())
+            if(auto* d = qobject_cast<PreferencesDialog*>(w)) dialogs << d;
+        for(const auto& d : dialogs) delete d.data();
     }
 
     void bothSetsAreInTheBinaryAndCleanIsTheDefault() {
@@ -404,6 +411,34 @@ private Q_SLOTS:
         QVERIFY2(loaded.cleanIconSet(), "a missing key means clean");
     }
 
+    void startupAppliesTheSavedPreferenceAndTheEnvironmentStillWins() {
+        const QString profile = QStringLiteral("clean-ui-test");
+        const QString file = g_app->settings().profileDir(profile) + QStringLiteral("/settings.conf");
+        QVERIFY(QDir().mkpath(g_app->settings().profileDir(profile)));
+        for(bool dark : {false, true}) {
+            setScheme(dark);
+            { QSettings conf(file, QSettings::IniFormat); conf.setValue(QStringLiteral("Appearance/IconSet"), QStringLiteral("fluent")); }
+            g_app->parseArgs();                                           // Appearance/IconSet=fluent in the saved profile
+            QVERIFY(!g_app->settings().cleanIconSet());
+            QCOMPARE(QIcon::themeName(), dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent"));
+            qputenv("EXPLORER_ICON_SET", "clean");                        // the environment wins over the saved preference
+            QVERIFY(ExplorerIcons::cleanSetActive());
+            qunsetenv("EXPLORER_ICON_SET");
+            { QSettings conf(file, QSettings::IniFormat); conf.remove(QStringLiteral("Appearance/IconSet")); }
+            g_app->parseArgs();                                           // no key: the default of this branch, clean
+            QVERIFY(g_app->settings().cleanIconSet());
+            QCOMPARE(QIcon::themeName(), dark ? QStringLiteral("win11-clean-dark") : QStringLiteral("win11-clean"));
+            { QSettings conf(file, QSettings::IniFormat); conf.setValue(QStringLiteral("Appearance/IconSet"), QStringLiteral("fluent")); }
+            qputenv("EXPLORER_ICON_SET", "clean");
+            g_app->parseArgs();
+            QCOMPARE(QIcon::themeName(), dark ? QStringLiteral("win11-clean-dark") : QStringLiteral("win11-clean"));
+            qunsetenv("EXPLORER_ICON_SET");
+        }
+        QFile::remove(file);
+        g_app->settings().load(profile);
+        g_app->setCleanIconSet(true);
+    }
+
     void applyingTheSetChangesARunningWindowLive() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
@@ -489,9 +524,9 @@ int main(int argc, char** argv) {
     qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
     qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
-    QByteArray a0 = argv[0], a1 = "-p", a2 = "clean-ui-test";
-    char* appArgv[] = {a0.data(), a1.data(), a2.data(), nullptr};
-    int appArgc = 3;
+    QByteArray a0 = argv[0], a1 = "-p", a2 = "clean-ui-test", a3 = "--show-pref", a4 = "display";   // no file window: the preferences dialog
+    char* appArgv[] = {a0.data(), a1.data(), a2.data(), a3.data(), a4.data(), nullptr};
+    int appArgc = 5;
     TestApplication app(appArgc, appArgv);
     g_app = &app;
     app.init();
