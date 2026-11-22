@@ -12,6 +12,7 @@
 #include "tabpage.h"
 #include "view.h"
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/core/mimetype.h>
 #include <QDir>
 #include <QFile>
 #include <QHash>
@@ -20,6 +21,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QMenu>
 #include <QPainter>
 #include <QPalette>
 #include <QPointer>
@@ -27,7 +29,9 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QToolButton>
 #include <cmath>
+#include <utility>
 using namespace PCManFM;
 
 class TestApplication : public Application {
@@ -243,6 +247,69 @@ private Q_SLOTS:
         QCOMPARE(render(folder, 48), renderFile(QStringLiteral(":/icons/win11-clean/scalable/places/folder.svg"), 48));
     }
 
+    void library48UsesHintedArtworkAtOneX() {
+        for(bool dark : {false, true}) {
+            setScheme(dark);
+            int count = 0;
+            for(const Entry& e : cleanEntries()) {
+                if(!e.name.startsWith(QLatin1String("library-"))) continue;
+                ++count;
+                const QString path = ExplorerIcons::resourcePath(e.name, dark, 48);
+                const QImage want = renderFile(path, 48);
+                QVERIFY2(path.contains(QLatin1String("/48x48/")) && !want.isNull(), qPrintable(e.name + path));
+                QVERIFY2(want != renderFile(ExplorerIcons::resourcePath(e.name, dark), 48), qPrintable(e.name));
+                const auto atOneX = [](const QIcon& icon) {
+                    return icon.pixmap(QSize(48, 48), 1.0);
+                };
+                const auto direct = atOneX(ExplorerIcons::icon(e.name));
+                const auto themed = atOneX(QIcon::fromTheme(e.name));
+                QCOMPARE(direct.devicePixelRatio(), 1.0);
+                QCOMPARE(themed.devicePixelRatio(), 1.0);
+                QVERIFY2(direct.toImage().convertToFormat(QImage::Format_ARGB32) == want, qPrintable(e.name));
+                QVERIFY2(themed.toImage().convertToFormat(QImage::Format_ARGB32) == want, qPrintable(e.name));
+            }
+            QCOMPARE(count, 4);
+        }
+    }
+
+    void mimeNamesAndFluentFallbackAliasesResolveToTheExpectedPixels() {
+        for(bool dark : {false, true}) {
+            setScheme(dark);
+            for(const auto& [alias, canonical] : {
+                    std::pair{QStringLiteral("application-pdf"), QStringLiteral("pdf")},
+                    std::pair{QStringLiteral("application-zip"), QStringLiteral("archive")},
+                    std::pair{QStringLiteral("application-octet-stream"), QStringLiteral("unknown")},
+                    std::pair{QStringLiteral("image-x-generic"), QStringLiteral("image")}}) {
+                const QString path = ExplorerIcons::resourcePath(canonical, dark, 32);
+                QVERIFY2(path.startsWith(QLatin1String(":/icons/win11-clean")), qPrintable(canonical + path));
+                const auto want = renderFile(path, 32);
+                QVERIFY(!want.isNull());
+                QCOMPARE(render(ExplorerIcons::icon(alias), 32), want);
+                QCOMPARE(render(QIcon::fromTheme(alias), 32), want);
+            }
+            for(const auto& [mime, canonical] : {
+                    std::pair{"application/pdf", "pdf"}, std::pair{"application/zip", "archive"},
+                    std::pair{"application/octet-stream", "unknown"}, std::pair{"image/png", "image"}}) {
+                const auto type = Fm::MimeType::fromName(mime);
+                QVERIFY2(type && type->icon(), mime);
+                const auto want = renderFile(ExplorerIcons::resourcePath(QString::fromLatin1(canonical), dark, 32), 32);
+                const auto got = render(type->icon()->qicon(), 32);
+                QVERIFY2(!want.isNull() && got == want, mime);
+            }
+            const QString open = QStringLiteral("open"), usb = QStringLiteral("usb");
+            const auto inherited = ExplorerIcons::resourcePath(open, dark, 32);
+            QVERIFY2(inherited.contains(QLatin1String("/win11-fluent")), qPrintable(inherited));
+            QVERIFY(QIcon::hasThemeIcon(open));
+            QCOMPARE(render(QIcon::fromTheme(open), 32), renderFile(inherited, 32));
+            const auto usbPath = ExplorerIcons::resourcePath(usb, dark, 32);
+            QVERIFY2(usbPath.contains(QLatin1String("/win11-fluent")), qPrintable(usbPath));
+            const auto usbPixels = renderFile(usbPath, 32);
+            QVERIFY(!usbPixels.isNull());
+            for(const auto& alias : {QStringLiteral("drive-removable-media"), QStringLiteral("drive-removable"), QStringLiteral("media-removable")})
+                QCOMPARE(render(ExplorerIcons::icon(alias), 32), usbPixels);
+        }
+    }
+
     void sizeVariantsFollowTheDevicePixelRatio() {
         setScheme(false);
         const QIcon folder = ExplorerIcons::icon(QStringLiteral("folder"));
@@ -281,6 +348,7 @@ private Q_SLOTS:
         const QJsonObject palette = readJson(CLEAN_PALETTE_JSON);
         int mono = 0;
         QSet<QString> weak, knownLow;
+        QStringList belowMinimum;
         for(bool dark : {false, true}) {
             setScheme(dark);
             const QString scheme = dark ? QStringLiteral("dark") : QStringLiteral("light");
@@ -309,7 +377,8 @@ private Q_SLOTS:
                             QVERIFY2(onPage < minContrast || dark, qPrintable(QStringLiteral("%1 now passes %2:1 (%3): remove it from kKnownLowContrast").arg(e.name).arg(minContrast).arg(onPage)));
                             knownLow << QStringLiteral("%1(%2 %3px: %4)").arg(e.name, scheme).arg(size).arg(onPage, 0, 'f', 2);
                         } else {
-                            QVERIFY2(onPage >= minContrast, qPrintable(QStringLiteral("%1 %2 %3px on %4: %5").arg(e.name, scheme).arg(size).arg(page).arg(onPage)));
+                            if(onPage < minContrast)
+                                belowMinimum << QStringLiteral("%1 %2 %3px on %4: %5").arg(e.name, scheme).arg(size).arg(page).arg(onPage);
                         }
                         for(const QString& surface : dark ? kDarkSurfaces : kLightSurfaces)
                             if(contrast(ink, QColor(surface).rgb()) < minContrast) weak << QStringLiteral("%1(%2 on %3: %4)").arg(e.name, scheme, surface).arg(contrast(ink, QColor(surface).rgb()), 0, 'f', 2);
@@ -324,7 +393,8 @@ private Q_SLOTS:
                             const QRgb over = qRgb((qRed(px) * a + bg.red() * (255 - a)) / 255, (qGreen(px) * a + bg.green() * (255 - a)) / 255, (qBlue(px) * a + bg.blue() * (255 - a)) / 255);
                             best = qMax(best, contrast(over, bg.rgb()));
                         }
-                        QVERIFY2(best >= 1.2, qPrintable(QStringLiteral("%1 %2 %3px: best contrast %4").arg(e.name, scheme).arg(size).arg(best)));
+                        if(best < 1.2)
+                            belowMinimum << QStringLiteral("%1 %2 %3px: best contrast %4 (<1.2)").arg(e.name, scheme).arg(size).arg(best);
                     }
                 }
             }
@@ -332,6 +402,7 @@ private Q_SLOTS:
         QVERIFY2(mono > 5, qPrintable(QString::number(mono)));
         if(!knownLow.isEmpty()) qInfo().noquote() << "KNOWN below 3:1 on the page background (measured grey kept by the icon author, to be decided):" << QStringList(knownLow.begin(), knownLow.end()).join(QLatin1Char(' '));
         if(!weak.isEmpty()) qInfo().noquote() << "monochrome glyphs under 3:1 on a secondary surface:" << QStringList(weak.begin(), weak.end()).join(QLatin1Char(' '));
+        QVERIFY2(belowMinimum.isEmpty(), qPrintable(belowMinimum.join(QStringLiteral("; "))));
     }
 
     void colouredArtWithoutADarkFileIsTheSameInTheDarkScheme() {
@@ -479,6 +550,7 @@ private Q_SLOTS:
     void savesCleanVersusFluentScreenshots() {
         const QString dir = qEnvironmentVariable("CLEAN_APP_LIST_DIR"), out = qEnvironmentVariable("CLEAN_APP_SHOT_DIR");
         if(dir.isEmpty() || out.isEmpty()) QSKIP("evidence run only");
+        g_app->settings().setShowThumbnails(false);
         for(bool dark : {false, true}) {
             for(int mode = 0; mode < 2; ++mode) {
                 QImage shots[2];
@@ -496,6 +568,32 @@ private Q_SLOTS:
                     shots[set] = window.grab().toImage();
                     const QString base = QStringLiteral("%1/%2-%3-%4").arg(out, set == 0 ? QStringLiteral("clean") : QStringLiteral("fluent"), dark ? QStringLiteral("dark") : QStringLiteral("light"), mode == 0 ? QStringLiteral("list") : QStringLiteral("icons"));
                     QVERIFY(shots[set].save(base + QStringLiteral(".png")));
+                    if(mode != 0) continue;
+                    const auto shotMenu = [&](const QString& buttonName, const QString& suffix) -> QMenu* {
+                        auto* button = window.findChild<QToolButton*>(buttonName);
+                        if(!button || !button->menu()) return nullptr;
+                        auto* menu = button->menu();
+                        menu->popup(button->mapToGlobal(QPoint(0, button->height())));
+                        QTest::qWait(100);
+                        if(!menu->isVisible() || !menu->grab().save(base + suffix)) return nullptr;
+                        menu->hide();
+                        return menu;
+                    };
+                    QVERIFY(shotMenu(QStringLiteral("explorerView"), QStringLiteral("-view-menu.png")));
+                    auto* more = shotMenu(QStringLiteral("explorerMore"), QStringLiteral("-more-menu.png"));
+                    QVERIFY(more);
+                    QAction* options = nullptr;
+                    for(QAction* action : more->actions()) {
+                        if(action->text() == QStringLiteral("Opções")) options = action;
+                    }
+                    QVERIFY(options);
+                    options->trigger();
+                    auto* dialog = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+                    QVERIFY(dialog);
+                    QVERIFY(QTest::qWaitForWindowExposed(dialog));
+                    QVERIFY(dialog->grab().save(base + QStringLiteral("-options.png")));
+                    dialog->close();
+
                 }
                 QImage both(shots[0].width() + shots[1].width(), qMax(shots[0].height(), shots[1].height()), QImage::Format_ARGB32);
                 both.fill(Qt::gray);

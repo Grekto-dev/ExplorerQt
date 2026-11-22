@@ -60,10 +60,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "search.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#2A2A2A",
+   "fill_dark": "#FBFBFB"
   },
   {
    "name": "plus",
@@ -214,10 +216,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "properties.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "open",
@@ -345,10 +349,12 @@
    "aliases": [
     "window-minimize"
    ],
-   "file": "",
+   "file": "minimize.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#000000",
+   "fill_dark": "#FFFFFF"
   },
   {
    "name": "maximize",
@@ -358,10 +364,12 @@
    "aliases": [
     "window-maximize"
    ],
-   "file": "",
+   "file": "maximize.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#000000",
+   "fill_dark": "#FFFFFF"
   },
   {
    "name": "restore",
@@ -371,10 +379,12 @@
    "aliases": [
     "window-restore"
    ],
-   "file": "",
+   "file": "restore.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#000000",
+   "fill_dark": "#FFFFFF"
   },
   {
    "name": "close",
@@ -384,10 +394,12 @@
    "aliases": [
     "window-close"
    ],
-   "file": "",
+   "file": "close.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#000000",
+   "fill_dark": "#FFFFFF"
   },
   {
    "name": "panel-nav",
@@ -395,10 +407,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "panel-nav.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "panel-details",
@@ -419,10 +433,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "panel-preview.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": true
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "sort-asc",
@@ -1278,10 +1294,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "select-all.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "select-none",
@@ -1289,10 +1307,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "select-none.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "invert-selection",
@@ -1300,10 +1320,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "invert-selection.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-details",
@@ -1311,10 +1333,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-details.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-list",
@@ -1322,10 +1346,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-list.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-tiles",
@@ -1333,10 +1359,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-tiles.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-content",
@@ -1344,10 +1372,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-content.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-large-icons",
@@ -1355,10 +1385,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-large-icons.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-medium-icons",
@@ -1366,10 +1398,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-medium-icons.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "view-small-icons",
@@ -1377,10 +1411,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "view-small-icons.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "compress-to-zip",
@@ -1388,10 +1424,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "compress-to-zip.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "extract-all",
@@ -1399,10 +1437,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "extract-all.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "check",
@@ -1410,7 +1450,7 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "check.svg",
    "colored": false,
    "sizes": [],
    "fluent_fallback": false
@@ -1445,10 +1485,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "search-clear.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#585858",
+   "fill_dark": "#C9C9C9"
   },
   {
    "name": "stop",
@@ -1478,10 +1520,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
+   "file": "radio-bullet.svg",
    "colored": false,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#606060",
+   "fill_dark": "#CFCFCF"
   },
   {
    "name": "open-with",
@@ -1489,10 +1533,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "open-with.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "send-to",
@@ -1511,10 +1557,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "open-in-new-window.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "copy-as-path",
@@ -1522,10 +1570,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "copy-as-path.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "give-access-to",
@@ -1800,6 +1850,440 @@
     32
    ],
    "file": "file-zero.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "checkbox-unchecked",
+   "sizes": [],
+   "file": "checkbox-unchecked.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "checkbox-checked",
+   "sizes": [],
+   "file": "checkbox-checked.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "header-sort-asc",
+   "sizes": [],
+   "file": "header-sort-asc.svg",
+   "fluent_fallback": false,
+   "fill_light": "#303030",
+   "fill_dark": "#D0D0D0"
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "header-sort-desc",
+   "sizes": [],
+   "file": "header-sort-desc.svg",
+   "fluent_fallback": false,
+   "fill_light": "#303030",
+   "fill_dark": "#D0D0D0"
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "tree-expand",
+   "sizes": [],
+   "file": "tree-expand.svg",
+   "fluent_fallback": false,
+   "fill_light": "#8B8B8B",
+   "fill_dark": "#D9D9D9"
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "pin-nav",
+   "sizes": [],
+   "file": "pin-nav.svg",
+   "fluent_fallback": false,
+   "fill_light": "#95A0A6",
+   "fill_dark": "#95A0A6"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "open-in-new-tab",
+   "sizes": [],
+   "file": "open-in-new-tab.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "show-more-options",
+   "sizes": [],
+   "file": "show-more-options.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [
+    "pin-to-start"
+   ],
+   "colored": true,
+   "name": "pin-to-quick-access",
+   "sizes": [],
+   "file": "pin-to-quick-access.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "send-to-phone",
+   "sizes": [],
+   "file": "send-to-phone.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "open-file-location",
+   "sizes": [],
+   "file": "open-file-location.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "add-to-favorites",
+   "sizes": [],
+   "file": "add-to-favorites.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "ai-actions",
+   "sizes": [],
+   "file": "ai-actions.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "set-as-wallpaper",
+   "sizes": [],
+   "file": "set-as-wallpaper.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "rotate-right",
+   "sizes": [],
+   "file": "rotate-right.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "rotate-left",
+   "sizes": [],
+   "file": "rotate-left.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "group-by",
+   "sizes": [],
+   "file": "group-by.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "view-extra-large-icons",
+   "sizes": [],
+   "file": "view-extra-large-icons.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "menu-view-large-icons",
+   "sizes": [],
+   "file": "menu-view-large-icons.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "menu-view-details",
+   "sizes": [],
+   "file": "menu-view-details.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "view-compact",
+   "sizes": [],
+   "file": "view-compact.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "show-item-checkboxes",
+   "sizes": [],
+   "file": "show-item-checkboxes.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "show-file-extensions",
+   "sizes": [],
+   "file": "show-file-extensions.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "show-hidden-items",
+   "sizes": [],
+   "file": "show-hidden-items.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "settings",
+   "sizes": [],
+   "file": "settings.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "menu-check",
+   "sizes": [],
+   "file": "menu-check.svg",
+   "fluent_fallback": false,
+   "fill_light": "#606060",
+   "fill_dark": "#ABABAB"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "menu-chevron-right",
+   "sizes": [],
+   "file": "menu-chevron-right.svg",
+   "fluent_fallback": false,
+   "fill_light": "#7F7F7F",
+   "fill_dark": "#BCBCBC"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "recycle-restore-all",
+   "sizes": [],
+   "file": "recycle-restore-all.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "recycle-restore-selected",
+   "sizes": [],
+   "file": "recycle-restore-selected.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "eject",
+   "sizes": [],
+   "file": "eject.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "recycle-empty",
+   "sizes": [],
+   "file": "recycle-empty.svg",
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
+  },
+  {
+   "family": "F6",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": true,
+   "name": "terminal",
+   "sizes": [],
+   "file": "terminal.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F6",
+   "category": "status",
+   "context": "status",
+   "aliases": [],
+   "colored": true,
+   "name": "dialog-warning",
+   "sizes": [],
+   "file": "dialog-warning.svg",
+   "fluent_fallback": false
+  },
+  {
+   "family": "F6",
+   "category": "status",
+   "context": "status",
+   "aliases": [],
+   "colored": true,
+   "name": "dialog-file-delete",
+   "sizes": [],
+   "file": "dialog-file-delete.svg",
    "fluent_fallback": false
   }
  ]

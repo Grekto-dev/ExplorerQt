@@ -83,6 +83,7 @@ o SVG integrado; as métricas da versão D5 descartada não se aplicam a ele.
 
 | glifo d4 | t | MAE | SSIM | IoU | shift | decisão |
 |---|---|---|---|---|---|---|
+| collapse | l / d | 0.61 / 1.52 | 0.999 / 0.988 | 1.00 / 1.00 | 0 | SVG D4 integrado, sem ajustar parâmetros do desenho |
 | tab-new | l / d | 0.34 / 1.54 | 0.997 / 0.987 | 1.00 / 1.00 | 0 | **confirmado** (traço 0,75; alvo medido 0,74 claro / 0,85 escuro; o `+` do Windows está centrado no pixel, o da d4 no cruzamento de pixels, sem custo medido) |
 | tab-close | l / d | 2.93 / 6.38 | 0.971 / 0.897 | 0.54 / 0.85 | 0 / (0, 0.25) | **ajuste sugerido** (não aplicado, arquivo da d4): traço 0,86 e meia-extensão 3,96 (d4: 0,75 e 4,1) leva o claro a MAE 0,16; no escuro o Windows usa ~1,19 |
 | expand | l / d | 2.58 / 4.90 | 0.905 / 0.881 | 0.58 / 0.84 | (0.25,0) | **variante nova `tree-expand`** (traço 1,55, pernas 4×4, ink 6×9; d4: 1,2 e 8,3 de altura): MAE 0,23 / 1,04 |

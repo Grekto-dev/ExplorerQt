@@ -62,14 +62,13 @@ if(Python3_Interpreter_FOUND)
     # theme build, no duplicate alias, files <-> mapping <-> provenance). Names nothing: stays valid as d5/d6/refinements merge in.
     add_test(NAME clean-merged COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_merged.py" -v)
     set_tests_properties(clean-merged PROPERTIES TIMEOUT 120)
-    # Per-family tests (test_clean_d1..d6.py) that pass on the merged tree. A family test written for its own isolated
-    # worktree (it lists "its" files, rebuilds only its own fragment...) fails here and must be fixed by its author before it is
-    # added to this list (see docs/fidelity/icons-clean.md, "Testes"): d1, d2 and d4 are such tests as of this merge.
-    set(CLEAN_FAMILY_TESTS_MERGED d3)
-    foreach(_family ${CLEAN_FAMILY_TESTS_MERGED})
-        if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/test_clean_${_family}.py")
-            add_test(NAME clean-${_family} COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_${_family}.py" -v)
-            set_tests_properties(clean-${_family} PROPERTIES TIMEOUT 120)
+    # All six family contracts run on the merged tree; a missing suite is a configure error.
+    foreach(_family d1 d2 d3 d4 d5 d6)
+        set(_family_test "${CMAKE_CURRENT_LIST_DIR}/test_clean_${_family}.py")
+        if(NOT EXISTS "${_family_test}")
+            message(FATAL_ERROR "Missing clean icon family contract: ${_family_test}")
         endif()
+        add_test(NAME clean-${_family} COMMAND ${Python3_EXECUTABLE} "${_family_test}")
+        set_tests_properties(clean-${_family} PROPERTIES TIMEOUT 120)
     endforeach()
 endif()

@@ -59,6 +59,8 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `file-css` — mimetypes, colorido, novo, arte limpa @16 @32
 - `file-dll` — mimetypes, colorido, novo, arte limpa @16 @32
 - `file-hidden` — mimetypes, colorido, novo, arte limpa @16 @32
+- `file-msi` — mimetypes, colorido, novo, arte limpa @16 @32
+- `file-ps1` — mimetypes, colorido, novo, arte limpa @16 @32
 - `file-url` — mimetypes, colorido, novo, arte limpa @16 @32
 - `file-web` — mimetypes, colorido, novo, arte limpa @16 @32
 - `file-zero` — mimetypes, colorido, novo, arte limpa @16 @32
@@ -88,7 +90,7 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `delete` — actions, monocromático, arte limpa
 - `sort` — actions, colorido, arte limpa
 - `view` — actions, monocromático, arte limpa
-- `properties` — actions, monocromático, sem arte
+- `properties` — actions, monocromático, arte limpa
 - `open` — actions, monocromático, sem arte
 - `panel-details` — actions, colorido, arte limpa
 - `sort-asc` — actions, monocromático, arte limpa
@@ -96,18 +98,18 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `filter` — actions, monocromático, sem arte
 - `new-folder` — actions, monocromático, sem arte
 - `link` — actions, monocromático, sem arte
-- `select-all` — actions, monocromático, novo, sem arte
-- `select-none` — actions, monocromático, novo, sem arte
-- `invert-selection` — actions, monocromático, novo, sem arte
-- `view-details` — actions, monocromático, novo, sem arte
-- `view-list` — actions, monocromático, novo, sem arte
-- `view-tiles` — actions, monocromático, novo, sem arte
-- `view-content` — actions, monocromático, novo, sem arte
-- `view-large-icons` — actions, monocromático, novo, sem arte
-- `view-medium-icons` — actions, monocromático, novo, sem arte
-- `view-small-icons` — actions, monocromático, novo, sem arte
-- `compress-to-zip` — actions, monocromático, novo, sem arte
-- `extract-all` — actions, monocromático, novo, sem arte
+- `select-all` — actions, colorido, novo, arte limpa
+- `select-none` — actions, monocromático, novo, arte limpa
+- `invert-selection` — actions, colorido, novo, arte limpa
+- `view-details` — actions, monocromático, novo, arte limpa
+- `view-list` — actions, monocromático, novo, arte limpa
+- `view-tiles` — actions, monocromático, novo, arte limpa
+- `view-content` — actions, monocromático, novo, arte limpa
+- `view-large-icons` — actions, monocromático, novo, arte limpa
+- `view-medium-icons` — actions, monocromático, novo, arte limpa
+- `view-small-icons` — actions, monocromático, novo, arte limpa
+- `compress-to-zip` — actions, colorido, novo, arte limpa
+- `extract-all` — actions, colorido, novo, arte limpa
 
 ## F5 — Navegação e moldura da janela
 
@@ -115,7 +117,7 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `forward` — actions, monocromático, arte limpa
 - `up` — actions, monocromático, arte limpa
 - `refresh` — actions, monocromático, arte limpa
-- `search` — actions, monocromático, sem arte
+- `search` — actions, monocromático, arte limpa
 - `plus` — actions, monocromático, arte limpa
 - `more` — actions, monocromático, arte limpa
 - `tab-close` — actions, monocromático, arte limpa
@@ -125,27 +127,61 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `chevron-down` — actions, monocromático, arte limpa
 - `chevron-up` — actions, monocromático, arte limpa
 - `expand` — actions, monocromático, arte limpa
-- `collapse` — actions, monocromático, sem arte
-- `minimize` — actions, monocromático, sem arte (alias: window-minimize)
-- `maximize` — actions, monocromático, sem arte (alias: window-maximize)
-- `restore` — actions, monocromático, sem arte (alias: window-restore)
-- `close` — actions, monocromático, sem arte (alias: window-close)
-- `panel-nav` — actions, monocromático, sem arte
-- `panel-preview` — actions, monocromático, sem arte
+- `collapse` — actions, monocromático, arte limpa
+- `minimize` — actions, monocromático, arte limpa (alias: window-minimize)
+- `maximize` — actions, monocromático, arte limpa (alias: window-maximize)
+- `restore` — actions, monocromático, arte limpa (alias: window-restore)
+- `close` — actions, monocromático, arte limpa (alias: window-close)
+- `panel-nav` — actions, colorido, arte limpa
+- `panel-preview` — actions, colorido, arte limpa
 - `see-more` — actions, monocromático, arte limpa
 - `favorites` — places, colorido, arte limpa @16 (alias: bookmark-new, emblem-favorite, starred)
-- `check` — actions, monocromático, novo, sem arte
+- `check` — actions, monocromático, novo, arte limpa
 - `pin` — actions, monocromático, novo, arte limpa
 - `unpin` — actions, monocromático, novo, sem arte
-- `search-clear` — actions, monocromático, novo, sem arte
+- `search-clear` — actions, monocromático, novo, arte limpa
 - `stop` — actions, monocromático, novo, sem arte
 - `history` — actions, monocromático, novo, sem arte
+- `checkbox-unchecked` — actions, colorido, novo, arte limpa
+- `checkbox-checked` — actions, colorido, novo, arte limpa
+- `header-sort-asc` — actions, monocromático, novo, arte limpa
+- `header-sort-desc` — actions, monocromático, novo, arte limpa
+- `tree-expand` — actions, monocromático, novo, arte limpa
+- `pin-nav` — actions, monocromático, novo, arte limpa
 
 ## F6 — Menus de contexto
 
-- `radio-bullet` — actions, monocromático, novo, sem arte
-- `open-with` — actions, monocromático, novo, sem arte
+- `radio-bullet` — actions, monocromático, novo, arte limpa
+- `open-with` — actions, colorido, novo, arte limpa
 - `send-to` — actions, monocromático, novo, sem arte
-- `open-in-new-window` — actions, monocromático, novo, sem arte
-- `copy-as-path` — actions, monocromático, novo, sem arte
+- `open-in-new-window` — actions, colorido, novo, arte limpa
+- `copy-as-path` — actions, colorido, novo, arte limpa
 - `give-access-to` — actions, monocromático, novo, sem arte
+- `open-in-new-tab` — actions, colorido, novo, arte limpa
+- `show-more-options` — actions, colorido, novo, arte limpa
+- `pin-to-quick-access` — actions, colorido, novo, arte limpa (alias: pin-to-start)
+- `send-to-phone` — actions, colorido, novo, arte limpa
+- `open-file-location` — actions, monocromático, novo, arte limpa
+- `add-to-favorites` — actions, colorido, novo, arte limpa
+- `ai-actions` — actions, colorido, novo, arte limpa
+- `set-as-wallpaper` — actions, colorido, novo, arte limpa
+- `rotate-right` — actions, colorido, novo, arte limpa
+- `rotate-left` — actions, colorido, novo, arte limpa
+- `group-by` — actions, colorido, novo, arte limpa
+- `view-extra-large-icons` — actions, monocromático, novo, arte limpa
+- `menu-view-large-icons` — actions, monocromático, novo, arte limpa
+- `menu-view-details` — actions, monocromático, novo, arte limpa
+- `view-compact` — actions, colorido, novo, arte limpa
+- `show-item-checkboxes` — actions, colorido, novo, arte limpa
+- `show-file-extensions` — actions, colorido, novo, arte limpa
+- `show-hidden-items` — actions, monocromático, novo, arte limpa
+- `settings` — actions, colorido, novo, arte limpa
+- `menu-check` — actions, monocromático, novo, arte limpa
+- `menu-chevron-right` — actions, monocromático, novo, arte limpa
+- `recycle-restore-all` — actions, colorido, novo, arte limpa
+- `recycle-restore-selected` — actions, colorido, novo, arte limpa
+- `eject` — actions, colorido, novo, arte limpa
+- `recycle-empty` — actions, monocromático, novo, arte limpa
+- `terminal` — actions, colorido, novo, arte limpa
+- `dialog-warning` — status, colorido, novo, arte limpa
+- `dialog-file-delete` — status, colorido, novo, arte limpa

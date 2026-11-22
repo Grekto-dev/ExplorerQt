@@ -1,8 +1,8 @@
 # Ícones clean room (fase 7): ferramental e tema `win11-clean`
 
-Estado (branch `phase7/app`, base `phase7/int` = d1–d4 mesclados): o tema `win11-clean` é **real**: 88 de 126 nomes têm arte
-desenhada (191 SVG em `icons/clean/svg/`, variantes `@16/@32` e `.dark`), os outros caem no Fluent
-(`docs/fidelity/icons.md`). O app compila **os dois** conjuntos no mesmo binário e escolhe em execução (secção
+Estado da candidata isolada `phase7/full-candidate` (D1–D6 + app): 151 de 162 nomes têm desenho
+(284 SVG em `icons/clean/svg/`, incluindo variantes de tamanho e `.dark`). Dos 11 nomes sem desenho,
+seis têm fallback Fluent e cinco não têm arte nos dois conjuntos. O app compila **os dois** conjuntos no mesmo binário e escolhe em execução (secção
 "Como funciona"). **Risco legal: ver o fim deste arquivo. Não publicar (release/.deb) com `clean` sem decisão do dono.**
 As regras do processo (fonte = só a tela da VM, sem traçado automático, capturas fora do repositório, SVG limpo) estão em
 `docs/fidelity/icon-cleanroom-process.md` e são validadas por código, não só por convenção.
@@ -15,8 +15,8 @@ As regras do processo (fonte = só a tela da VM, sem traçado automático, captu
 | Escolha em execução | `EXPLORER_ICON_SET=clean\|fluent` (ambiente, vence tudo; valor desconhecido é ignorado) > `Appearance/IconSet` em `settings.conf` (`clean` \| `fluent`; ausente ou inválido = `clean`) > `clean`. Sem o qrc clean (`=fluent`) é sempre Fluent. |
 | Interface | Opções de Pasta ▸ Geral: caixa **"Usar ícones estilo Windows (redesenhados)"** (`cleanIconSet`). Aplicar/OK troca **ao vivo** em todas as janelas abertas; Cancelar descarta; **Restaurar Padrões** marca a caixa (padrão = clean) e só vale ao aplicar. Se `EXPLORER_ICON_SET` estiver definida a caixa avisa no tooltip que o ambiente tem precedência. |
 | Troca ao vivo | `Application::setCleanIconSet(bool)` (mesmo mecanismo da troca claro/escuro): guarda a preferência, `ExplorerIcons::installTheme()` (tema e fallback do Qt = `win11-clean[-dark]` ou `win11-fluent[-dark]`), `Fm::IconInfo::updateQIcons()` (ícones do libfm), `QEvent::ThemeChange` em cada janela → `MainWindow::applyExplorerTheme()` refaz a folha de estilo (chevron/fechar aba/lupa são arquivos de ícone), a barra lateral e a barra de comandos. |
-| Fallback Fluent | Um nome só tem arte clean se o mapeamento tem `file`. Senão: a busca por tema do Qt cai no Fluent pelo `Inherits=win11-fluent[-dark]`; `ExplorerIcons::resourcePath()/icon()` consultam o registro Fluent e, para aliases novos que o Fluent não conhece (`window-close`, `drive-removable`…), o `clean-aliases.json` (alias de nome não redesenhado → nome canônico → Fluent). |
-| Variantes por tamanho | `ExplorerIcons::icon()` virou um motor (`ThemedSvgEngine`) que guarda só o **nome** e resolve o arquivo na hora de pintar: tamanho pedido em **pixels de dispositivo** (tamanho lógico × DPR); se existir `<nome>@N.svg` com N = esse tamanho exato, usa-o (`NxN/<contexto>/`), senão o `scalable`. 16 px → arte `@16`, 32 → `@32`, 48/24/20 → base. Com DPR 2 um ícone de 16 lógicos usa o `@32`. O cache do motor inclui tamanho, DPR, modo, estado, esquema **e conjunto**; por isso um ícone criado antes (barra de comandos) segue a troca de conjunto/claro-escuro sem ser recriado. A busca por tema do Qt (`QIcon::fromTheme`, usada pelo libfm) escolhe `16x16`/`32x32`/`scalable` pelo mesmo critério. |
+| Fallback Fluent | Um nome só tem arte clean se o mapeamento tem `file`. Senão: a busca por tema do Qt cai no Fluent pelo `Inherits=win11-fluent[-dark]`; `ExplorerIcons::resourcePath()/icon()` consultam o registro Fluent e, para aliases novos que o Fluent não conhece (`drive-removable`, por exemplo), o `clean-aliases.json` (alias de nome não redesenhado → nome canônico → Fluent). |
+| Variantes por tamanho | `ExplorerIcons::icon()` virou um motor (`ThemedSvgEngine`) que guarda só o **nome** e resolve o arquivo na hora de pintar: tamanho pedido em **pixels de dispositivo** (tamanho lógico × DPR); se existir `<nome>@N.svg` com N = esse tamanho exato, usa-o (`NxN/<contexto>/`), senão o `scalable`. 16 px → arte `@16`, 32 → `@32`, 48 → `@48` onde existe (as quatro `library-*`), outros → base. Com DPR 2 um ícone de 16 lógicos usa o `@32`. O cache do motor inclui tamanho, DPR, modo, estado, esquema **e conjunto**; por isso um ícone criado antes (barra de comandos) segue a troca de conjunto/claro-escuro sem ser recriado. A busca por tema do Qt (`QIcon::fromTheme`, usada pelo libfm) prefere a variante exata no tema (comprovado a 1× para `@16`, `@32` e `@48`). |
 | Claro/escuro | Colorido sem `.dark.svg`: o mesmo arquivo nos dois esquemas (sem recolorir arte desenhada). Monocromático: `currentColor`/`{{ink}}` viram a cor da paleta (`palette.json`, `fill_light/fill_dark`) em cada tema gerado. Fluent sem arquivo dark continua passando por `recolorForDark`. |
 | Estados | Disabled = Normal a 0,36 de opacidade, como no Fluent. |
 
@@ -36,16 +36,22 @@ rótulo com quebra de linha cortado).
 - **Ilustrações das Opções de Pasta** (pasta, documento, Privacidade): agora `ExplorerIcons::icon("folder"/"text-document"/"documents")`
   (antes arquivos do tema legado `icons/explorer`) e são atualizadas ao aplicar a troca. O ícone do app (`win11-explorer-qt`) continua
   o legado de `icons/explorer` (é o ícone instalado, não parte do tema).
-- **Continuam em Fluent por falta de arte limpa** (`file` vazio no mapeamento, 38 nomes): `search`, `properties`, `open`, `collapse`,
-  `minimize/maximize/restore/close`, `panel-nav`, `panel-preview`, `filter`, `new-folder`, `link`, `usb`, `onedrive` (têm Fluent), e,
-  **sem Fluent também** (nada aparece nos dois conjuntos até alguém desenhar): `select-*`, `invert-selection`, `view-details/list/tiles/content/*-icons`,
-  `compress-to-zip`, `extract-all`, `check`, `unpin`, `search-clear`, `stop`, `history`, `radio-bullet`, `open-with`, `send-to`,
-  `open-in-new-window`, `copy-as-path`, `give-access-to` (a lista vem de `INVENTORY_TARGETS.md`, gerado).
-- **Nomes de tema do app que nenhum conjunto tem** (ficam sem ícone em ambos, como já era no Fluent): `go-next/previous/up`, `edit-*`,
-  `view-*`, `utilities-terminal`, `accessories-text-editor`, `system-users`, `window-new`, etc. (ações do menu clássico oculto / itens do menu de contexto
-  que a referência mostra sem ícone). Não é regressão do clean.
-- **Aliases só acessíveis por `ExplorerIcons::icon()`** (a busca por tema do Qt não os acha porque o Fluent não os lista e o nome canônico não foi
-  desenhado): `window-minimize/maximize/restore/close`, `drive-removable`.
+- **Sem desenho clean:** `open`, `filter`, `new-folder`, `link`, `usb` e `onedrive` herdam Fluent;
+  `unpin`, `stop`, `history`, `send-to` e `give-access-to` não têm desenho nos dois conjuntos. O alias
+  `drive-removable` resolve no wrapper `ExplorerIcons::icon()`, mas não por `QIcon::fromTheme()`; os aliases
+  `window-*` agora têm arquivos no tema clean, ainda que a moldura não os pinte.
+
+### D5/D6: recurso no tema não é ligação com a UI
+
+| Superfície | Caminho atual e limitação |
+|---|---|
+| Moldura (D5) | `CaptionButton::paintEvent` em `pcmanfm/explorerchrome.cpp` pinta com `QPainter`: não consome `minimize`, `maximize`, `restore`, `close`. `maximize` é reutilizado no menu Visualizar em `MainWindow::setupExplorerViewMenu`, não na moldura; `window-close` existe também na ação de fechar janela do `.ui`. |
+| Busca (D5) | `setupExplorerChrome` liga a lupa a `icon("search")`; limpar vem de `QLineEdit::setClearButtonEnabled`, não usa `search-clear`. |
+| Caixas (D5) | `OptionsCheckBox::paintEvent` em `pcmanfm/explorerfolderoptions.cpp` desenha sua própria caixa e marca; o conteúdo não exibe as caixas de seleção D5 (`check`, `checkbox-*`). |
+| Status / cabeçalho (D5) | `ModeButton::paintEvent` em `pcmanfm/statusbar.cpp` desenha os dois botões, sem `view-details`/`view-large-icons`. `ExplorerContentStyle::drawPrimitive(PE_IndicatorHeaderArrow)` em `pcmanfm/explorercontent.cpp` desenha o chevron, sem `header-sort-*`. |
+| Navegação (D5 e `collapse` compartilhado com D4) | `NavDelegate::paint` em `pcmanfm/explorerstyle_nav.cpp` usa `chevron-down`/`chevron-right` e `drawPin`; não `collapse`, `tree-expand`, `pin-nav`. Os itens de pasta/unidade continuam seguindo os nomes semânticos do tema. |
+| Mais / Visualizar (D6) | `setupExplorerChrome` usa `more-archive`, `more-pin`, `favorites`, `more-path`, `more-all/clear/invert/properties/options`, não `compress-to-zip`, `pin-to-quick-access`, `add-to-favorites`, `copy-as-path`, `select-*`, `invert-selection`, `properties`, `settings`. `setupExplorerViewMenu` usa `maximize`, `view`, a ação antiga de ícones pequenos e entradas vazias; não usa `menu-view-*` nem as demais variantes `view-*`. `Mostrar` mantém os QAction/submenus Qt, sem `panel-*`, `show-item-checkboxes`, `show-file-extensions`, `show-hidden-items`, `radio-bullet`, `menu-check` ou `menu-chevron-right`. |
+| Contexto, Lixeira e diálogos (D6) | `pcmanfm/view.cpp` mantém `Fm::FileMenu`; `pcmanfm/explorercontextmenu.cpp` reaproveita ações e o menu clássico remove ícones salvo exceções (Terminal pede `utilities-terminal`, não `terminal`). Não há ligação explícita com os desenhos D6 `open-in-new-*`, `show-more-options`, `open-with`, `send-to-phone`, `open-file-location`, `extract-all`, `ai-actions`, `set-as-wallpaper`, `rotate-*`, `group-by`, `recycle-*`, `eject` ou `dialog-*`. No painel lateral, ações de volume também passam pela `Fm::PlacesView`. Disponibilidade no tema não prova consumo por um widget de Qt/libfm. |
 
 ## Ferramentas (`tools/icons/`, Python 3 + PIL; `rsvg-convert` do host; numpy é opcional)
 
@@ -149,7 +155,7 @@ cmake -S . -B .state/build-fluent -DEXPLORER_ICON_THEME=fluent ...   # sem o con
 ## Testes
 
 Python (`/usr/bin/python3`, CTest): `clean-icons-contract` (`test_clean_icons.py`: validador, `compare`, build determinístico, mapeamento real no **estado mesclado**),
-`clean-merged` (`test_clean_merged.py`: ver abaixo) e `clean-d3` (`test_clean_d3.py`).
+`clean-merged` (`test_clean_merged.py`: ver abaixo) e as seis suítes `clean-d1` a `clean-d6`.
 
 - `test_clean_icons.py` no estado mesclado: cobertura = nomes com `file`; todo nome Fluent do app ou tem arte limpa ou `fluent_fallback`; `clean-names.json`
   tem exatamente os nomes (e aliases) desenhados e `clean-aliases.json` os aliases dos não desenhados; todo alias do Fluent resolve para uma só entrada
@@ -158,20 +164,19 @@ Python (`/usr/bin/python3`, CTest): `clean-icons-contract` (`test_clean_icons.py
 - `test_clean_merged.py` (`clean-merged`, não cita nomes: vale para d5/d6 e refinamentos): `merge_fragments.py --check`, `inventory_targets.py --check`,
   `cleanroom_check` sem problemas, `build_clean_theme --check` determinístico, nenhum alias duplicado, toda entrada com `file` tem `svg/` (+`@N`, `.dark`) e
   proveniência, todo `svg` tem entrada no mapeamento, toda proveniência tem arquivo.
-- Testes por família (`test_clean_d1..d6.py`) escritos para o worktree isolado do autor **falham na árvore mesclada** por assumirem isolamento
-  (arquivos "da família", fragmento único, limiares sobre todos os SVG). Só os que passam entram no CTest (`CLEAN_FAMILY_TESTS_MERGED` em
-  `tests/icons/CMakeLists.txt`, hoje `d3`); `d1`, `d2` e `d4` precisam ser corrigidos pelos autores (ver o relatório do merge) antes de entrar na lista.
+- `test_clean_d1..d6.py`: as seis famílias rodam na árvore mesclada. D5 verifica que `collapse` tem uma única
+  proveniência, da D4; a comparação D5 usa o desenho D4 sem assumir sua propriedade.
 
 C++ (QtTest, offscreen):
 
 - `tst_cleanicons.cpp` (`clean-icons`): `explorericons.cpp` com `EXPLORER_ICON_THEME_CLEAN` contra o tema **sintético** de `tests/icons/fixtures/clean`
   (instalação do tema, cor da paleta por esquema, alias, `16x16` pela busca por tema, fallback, Disabled 0,36).
 - `tst_cleanapp.cpp` (`clean-app`, só com `EXPLORER_ICON_THEME=clean`): `pcmanfm-core` de produção com o conjunto **real**: os dois conjuntos no binário e clean como padrão;
-  escolha por preferência e por ambiente; todo nome do mapeamento tem arte ou fallback em claro/escuro; **pixels por tamanho** (16 → `@16`, 32 → `@32`, 48 → base, DPR 2,
-  `paint()`, busca por tema); tinta do esquema nos monocromáticos e contraste mínimo (3:1 no fundo da página da paleta, lista explícita e auto-expirável
+  escolha por preferência e por ambiente; todo nome do mapeamento tem arte ou fallback em claro/escuro; **pixels por tamanho** (16 → `@16`, 32 → `@32`, 48 → variante para as quatro bibliotecas / base quando não há variante, 1× e 2×,
+  `paint()`, busca por tema e fallback MIME/aliases com Qt e libfm); tinta do esquema nos monocromáticos e contraste mínimo (3:1 no fundo da página da paleta, lista explícita e auto-expirável
   `kKnownLowContrast` para `pin`; secundários só relatados); colorido sem `.dark` igual no escuro; Disabled 0,36; ícone criado antes segue a troca de conjunto/esquema;
   chave `Appearance/IconSet` (padrão, ida e volta, valor inválido, ausente); inicialização lê a preferência e o ambiente vence; **troca ao vivo** de uma
-  `MainWindow` real (barra e lista mudam, voltam aos mesmos pixels). `CLEAN_APP_LIST_DIR=<pasta> CLEAN_APP_SHOT_DIR=<saída>` salva capturas clean × fluent × claro/escuro × lista/ícones (evidência, não gate).
+  `MainWindow` real (barra e lista mudam, voltam aos mesmos pixels). `CLEAN_APP_LIST_DIR=<pasta> CLEAN_APP_SHOT_DIR=<saída>` salva capturas clean × fluent × claro/escuro × lista/ícones, Opções e menus Visualizar/Mais (evidência, não gate).
 - `tst_explorerfolderoptions.cpp` (`explorer-folder-options`): a caixa (texto, padrão marcado, Cancelar descarta, Aplicar troca ao vivo e grava `Appearance/IconSet`,
   Restaurar Padrões, nada cortado/sobreposto, a linha do menu clássico inteira, rótulos com quebra completos).
 - `tst_fluentapp.cpp` (`fluent-app`) e as suítes `explorer-ui`, `nav-ui`, `explorer-chrome`, que medem pixels/nomes do **Fluent**, rodam com `EXPLORER_ICON_SET=fluent`
@@ -180,16 +185,19 @@ C++ (QtTest, offscreen):
   `advancedChevronPointsDownAsTheMirrorOfTheOldUpChevron` (o chevron clean não tem o padrão medido). São decisões de fidelidade para os autores, não afrouxadas aqui.
 - Nenhuma imagem de referência do Windows está no repositório; `tests/icons/fixtures/clean` só tem formas geométricas próprias.
 
-Achados de qualidade da arte (relatados, não corrigidos aqui): `pin` usa o cinza medido `#959FA6` (2,70:1 no branco; `expand` 2,73:1 sobre `#e6e6e6`);
+Na candidata, a checagem de contraste de `clean-app` fica **vermelha**: `pin-nav` dá 2,673:1 no branco a 16 e 48 px.
+O limiar global de 3:1 não mudou, nem a exceção preexistente para `pin`. O smoke de preferência/troca ao vivo e a prova de resolução
+Qt/libfm são independentes da expectativa visual Fluent.
+
+Outros achados de qualidade da arte (relatados, não corrigidos aqui): `pin` usa o cinza medido `#959FA6` (2,70:1 no branco; `expand` 2,73:1 sobre `#e6e6e6`);
 `text-document`/`nota.txt` é uma página branca de linhas cinza claras e quase some sobre `#f7f7f7` (ilustração das Opções de Pasta) e em ícones grandes sobre branco;
 `document-word`, `csv`, `code`, `spreadsheet`… são páginas lisas (o Windows sem Office mostra a página genérica).
 
 ## Lacunas / próximos passos
 
-- Desenhar os 38 nomes sem arte (lista acima) e os que d5/d6 trouxerem; medir as cores (`palette.json` ainda tem os valores do Fluent para categorias sem `fill_*`).
-- Autores de d1, d2 e d4 corrigirem os testes por família para a árvore mesclada.
+- Desenhar os nomes sem arte, decidir o contraste de `pin-nav` e integrar os pontos de consumo D5/D6 sem confundir presença no tema com uso no app.
 - Decidir os cinzas medidos abaixo de 3:1 (`pin`, `expand`, chevrons) × regra do projeto, e a legibilidade de `text-document` em fundo claro.
-- Aliases `window-*`/`drive-removable` não existem na busca por tema do Qt (só em `ExplorerIcons::icon()`); se alguém precisar via `QIcon::fromTheme`, desenhar o nome canônico ou gerar cópias.
+- O alias `drive-removable` continua só em `ExplorerIcons::icon()`; se for necessário via `QIcon::fromTheme`, desenhar o nome canônico ou gerar o alias no tema.
 - O padrão `EXPLORER_ICON_THEME=clean` e `Appearance/IconSet=clean` valem só para esta branch de desenvolvimento.
 
 ## Risco legal (leia antes de publicar)

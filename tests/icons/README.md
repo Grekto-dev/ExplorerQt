@@ -20,8 +20,7 @@ claro/escuro (evidência, não gate). `EXPLORER_ICONS_CONTACT_SHEET=<png>` salva
 
 ## Ícones clean room (`icons/clean`)
 
-Cobertos por `clean-icons-contract`, `clean-merged`, `clean-d3` (Python), `clean-icons` (tema sintético) e `clean-app` (binário real, conjunto
-real, pixels por tamanho, troca ao vivo); detalhes e limites em `docs/fidelity/icons-clean.md`. Com os dois conjuntos no binário, `tst_fluentapp` e as
+Cobertos por `clean-icons-contract`, `clean-merged`, `clean-d1` a `clean-d6` (Python), `clean-icons` (tema sintético) e `clean-app` (core real, pixels a 1× de `library-*` @48, fallback MIME/aliases, troca ao vivo e contraste); detalhes e limites em `docs/fidelity/icons-clean.md`. Com os dois conjuntos no binário, `tst_fluentapp` e as
 suítes `explorer-ui`/`nav-ui`/`explorer-chrome` rodam com `EXPLORER_ICON_SET=fluent`.
 
 ## Execução reproduzível
