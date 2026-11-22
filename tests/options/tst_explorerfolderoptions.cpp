@@ -28,12 +28,14 @@
 
 #include "explorerfolderoptions.h"
 #include "explorericons.h"
+#include "explorercleanicon.h"
 #include "explorercontent.h"
 #include <QMessageBox>
 #include <unistd.h>
 #include <QFileInfo>
 #include <QSettings>
 #include <cmath>
+#include <QtMath>
 #include <QPainter>
 #include <QStyle>
 #include <QStyleOptionButton>
@@ -84,8 +86,36 @@ class FolderOptionsTest : public QObject {
         const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
         const qreal dpr = image.devicePixelRatio();
         const QPoint origin = widget->mapTo(top, logical.topLeft());
-        return image.copy(QRect(origin * dpr, logical.size() * dpr));
+        return image.copy(QRect(QPoint(qFloor(origin.x() * dpr), qFloor(origin.y() * dpr)), QSize(qRound(logical.width() * dpr), qRound(logical.height() * dpr))));
     }
+    // `expected` (a arte pintada sobre o fundo) está em algum ponto de `logical` da janela real, pixel a pixel. A posição física de um
+    // widget a DPR fracionário é arredondada pelo Qt; procura-se ±3 px em torno da prevista, em vez de supor o arredondamento.
+    static bool windowContains(QWidget* widget, const QRect& logical, const QImage& expected) {
+        QWidget* top = widget->window();
+        const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        const qreal dpr = image.devicePixelRatio();
+        const QPoint origin = widget->mapTo(top, logical.topLeft());
+        const QImage want = expected.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        for(int dy = -3; dy <= 3; ++dy)
+            for(int dx = -3; dx <= 3; ++dx) {
+                const QPoint at(qFloor(origin.x() * dpr) + dx, qFloor(origin.y() * dpr) + dy);
+                if(at.x() < 0 || at.y() < 0 || at.x() + want.width() > image.width() || at.y() + want.height() > image.height()) continue;
+                bool same = true;
+                for(int y = 0; same && y < want.height(); ++y)
+                    for(int x = 0; x < want.width(); ++x)
+                        if(image.pixel(at.x() + x, at.y() + y) != want.pixel(x, y)) { same = false; break; }
+                if(same) return true;
+            }
+        return false;
+    }
+// A widget at a fractional DPR sits at a fractional physical position (logical x DPR); the art is painted from there, so the expected
+// raster must be painted with the same sub-pixel phase (in logical units for a painter whose device has this DPR).
+static QPointF subPixelPhase(QWidget* widget, const QRect& logical) {
+    QWidget* top = widget->window();
+    const qreal dpr = top->devicePixelRatioF();
+    const QPoint origin = widget->mapTo(top, logical.topLeft());
+    return QPointF((origin.x() * dpr - qFloor(origin.x() * dpr)) / dpr, (origin.y() * dpr - qFloor(origin.y() * dpr)) / dpr);
+}
     static int countRgb(const QImage& image, QRgb rgb) {
         int n = 0;
         for(int y = 0; y < image.height(); ++y)
@@ -363,12 +393,19 @@ private Q_SLOTS:
         QVERIFY(off && on && on->isChecked() && !off->isChecked());
         QVERIFY(off->isEnabled() && on->isEnabled());
         const qreal dpr = off->devicePixelRatioF();
+        if(qEnvironmentVariableIsSet("QT_SCALE_FACTOR")) QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR").toDouble());   // qreal, não int
+        {   // o raster do motor sai na caixa física (13 x DPR, arredondado para cima) com o DPR pedido: não é 1x ampliado
+            const QPixmap pm = ExplorerIcons::icon(QStringLiteral("checkbox-checked")).pixmap(QSize(13, 13), dpr);
+            QCOMPARE(pm.size(), QSize(qCeil(13 * dpr), qCeil(13 * dpr)));
+            QCOMPARE(pm.devicePixelRatio(), dpr);
+        }
         const auto art = [&](const char* name, QCheckBox* box, const QColor& surround) {
             const QRect r = indicatorRect(box);
-            QImage expected(r.size() * dpr, QImage::Format_ARGB32_Premultiplied);
+            QImage expected(QSize(r.width() + 1, r.height() + 1) * dpr, QImage::Format_ARGB32_Premultiplied);   // 1 px de fundo (fase subpixel)
             expected.setDevicePixelRatio(dpr);
             expected.fill(surround);
             QPainter painter(&expected);
+            painter.translate(subPixelPhase(box, r));
             const QPoint at((r.width() - 13) / 2, (r.height() - 13) / 2);
             ExplorerIcons::icon(QString::fromLatin1(name)).paint(&painter, QRect(at, QSize(13, 13)));
             painter.end();
@@ -384,12 +421,12 @@ private Q_SLOTS:
         QVERIFY2(countRgb(gotOn, 0x005FB8) >= int(100 * dpr * dpr), qPrintable(QStringLiteral("preenchimento #005FB8: %1").arg(countRgb(gotOn, 0x005FB8))));
         QCOMPARE(countRgb(gotOff, 0x6b6b6b), 0);   // a borda do painter antigo
         QCOMPARE(countRgb(gotOn, 0x0067b9), 0);
-        QCOMPARE(gotOff, art("checkbox-unchecked", off, surroundOff));
-        QCOMPARE(gotOn, art("checkbox-checked", on, surroundOn));
+        QVERIFY2(windowContains(off, rOff, art("checkbox-unchecked", off, surroundOff)), "a arte desmarcada não aparece pixel a pixel na janela real");
+        QVERIFY2(windowContains(on, rOn, art("checkbox-checked", on, surroundOn)), "a arte marcada não aparece pixel a pixel na janela real");
         // Contraste no fundo real do painel (sempre claro): relatado e acima de 3:1.
         const double cBorder = contrast(QColor(0x626262), surroundOff), cFill = contrast(QColor(0x005FB8), surroundOn);
-        qInfo().noquote() << QStringLiteral("contraste Opções: borda #626262 sobre %1 = %2:1; marcada #005FB8 sobre %3 = %4:1")
-                             .arg(surroundOff.name()).arg(cBorder, 0, 'f', 2).arg(surroundOn.name()).arg(cFill, 0, 'f', 2);
+        qInfo().noquote() << QStringLiteral("contraste Opções (DPR %5, fundo medido no grab da janela): borda #626262 sobre %1 = %2:1; marcada #005FB8 sobre %3 = %4:1")
+                             .arg(surroundOff.name()).arg(cBorder, 0, 'f', 2).arg(surroundOn.name()).arg(cFill, 0, 'f', 2).arg(dpr);
         QVERIFY(cBorder >= 3.0 && cFill >= 3.0);
         const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
         if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-checkbox-clean.png"))));
@@ -439,6 +476,82 @@ private Q_SLOTS:
         QCOMPARE(grabRect(off, indicatorRect(off)), gotOff);
         QCOMPARE(grabRect(on, indicatorRect(on)), gotOn);
         QVERIFY(contrast(QColor(0x626262), surroundOf(off)) >= 3.0 && contrast(QColor(0x005FB8), surroundOf(on)) >= 3.0);
+    }
+
+
+    // O motor devolver ícone nulo (SVG claro/escuro ausente) não pode deixar a caixa sem indicador: o painter antigo desenha.
+    void optionsCheckBoxKeepsThePainterWhenTheEngineYieldsNoIcon() {
+        if(!compiledWithClean) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        const auto restore = qScopeGuard([old = ExplorerCleanIcon::resolver()] { ExplorerCleanIcon::resolver() = old; });
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        auto* off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        auto* on = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
+        QVERIFY(off && on && on->isChecked());
+        QVERIFY(countRgb(grabRect(off, indicatorRect(off)), 0x626262) > 0);   // com o motor: arte Clean
+        ExplorerCleanIcon::resolver() = [](const QString&) { return QIcon(); };
+        QVERIFY(ExplorerIcons::cleanSetActive());
+        QVERIFY(ExplorerCleanIcon::checkboxArt(off).isNull());
+        const QImage plainOff = grabRect(off, indicatorRect(off)), plainOn = grabRect(on, indicatorRect(on));
+        QCOMPARE(countRgb(plainOff, 0x626262), 0);
+        QCOMPARE(countRgb(plainOn, 0x005FB8), 0);
+        QVERIFY2(countRgb(plainOff, 0x6b6b6b) > 0, "sem ícone o painter antigo precisa desenhar a borda (#6b6b6b)");
+        QVERIFY2(countRgb(plainOn, 0x0067b9) > 0, "sem ícone o painter antigo precisa preencher a caixa marcada (#0067b9)");
+    }
+
+    // Rótulo, mnemônico e foco do caminho Clean do OptionsCheckBox são os mesmos do caminho Fluent (QCheckBox::paintEvent):
+    // recorte à direita do indicador, sem e com foco, com e sem '&'.
+    void optionsCheckBoxLabelMnemonicAndFocusMatchTheFluentPath() {
+        if(!compiledWithClean) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->setAttribute(Qt::WA_KeyboardFocusChange);   // Fusion só desenha o retângulo de foco após navegação por teclado
+        dialog->activateWindow();
+        auto* off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        QVERIFY(off);
+        const QRect indicator = indicatorRect(off);
+        const QRect labelArea(indicator.right() + 3, 0, off->width() - indicator.right() - 3, off->height());   // folga: a 1,5x o indicador Fluent (14 lógicos) ocupa 21 px e a arte 20
+        QVERIFY(labelArea.width() > 40);
+        const QString original = off->text();
+        const auto restoreText = qScopeGuard([&] { off->setText(original); });
+        struct Shot { QImage plain, focused, mnemonic, mnemonicFocused; };
+        const auto shoot = [&](Shot& shot) {
+            off->clearFocus();
+            shot.plain = grabRect(off, labelArea);
+            off->setFocus(Qt::TabFocusReason);
+            QTRY_VERIFY(off->hasFocus());
+            shot.focused = grabRect(off, labelArea);
+            off->setText(QStringLiteral("Usar menus de contexto &clássicos"));
+            shot.mnemonicFocused = grabRect(off, labelArea);
+            off->clearFocus();
+            shot.mnemonic = grabRect(off, labelArea);
+            off->setText(original);
+        };
+        Shot clean, fluent;
+        shoot(clean);
+        QVERIFY(!QTest::currentTestFailed());
+        set.set(false);
+        QVERIFY(!ExplorerIcons::cleanSetActive());
+        shoot(fluent);
+        QVERIFY(!QTest::currentTestFailed());
+        QVERIFY2(fluent.focused != fluent.plain, "o foco precisa alterar o recorte do rótulo (senão o teste seria vazio)");
+        QVERIFY2(fluent.mnemonic != fluent.plain, "o texto com & precisa alterar o recorte (senão o teste seria vazio)");
+        QVERIFY2(clean.plain == fluent.plain, "rótulo sem foco difere do caminho Fluent");
+        QVERIFY2(clean.focused == fluent.focused, "foco difere do caminho Fluent");
+        QVERIFY2(clean.mnemonic == fluent.mnemonic, "mnemônico difere do caminho Fluent");
+        QVERIFY2(clean.mnemonicFocused == fluent.mnemonicFocused, "mnemônico com foco difere do caminho Fluent");
     }
 
     void iconSetOverride_data() {
