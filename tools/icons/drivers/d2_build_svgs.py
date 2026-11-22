@@ -44,13 +44,13 @@ def page(level, w=None, h=None, fill=PAGE, stroke=BORDER):
     """Sheet with folded corner.  level 0: 256 art (3 px stroke), 1: 32 px art, 2: 16 px art.
     Returns (svg-snippet, (left, top, width, height)) in the viewBox coordinates."""
     if level == 0:
-        l, t, w, h, sw, fold = 44.5, 17, 167, 222, 3, 49
+        l, t, w, h, sw, fold = 44, 17, 167, 222, 3, 49
     elif level == 1:
         w, h = w or 23, h or 30
-        l, t, sw, fold = (32 - w) / 2, (32 - h) / 2, 1, 6
+        l, t, sw, fold = (32 - w) // 2, (32 - h) // 2, 1, 6
     else:
         w, h = w or 12, h or 16
-        l, t, sw, fold = (16 - w) / 2, (16 - h) / 2, 1, 3
+        l, t, sw, fold = (16 - w) // 2, (16 - h) // 2, 1, 3
     i = sw / 2
     x0, y0, x1, y1 = l + i, t + i, l + w - i, t + h - i
     d = 'M%s,%s H%s L%s,%s V%s H%s Z' % (f(x0), f(y0), f(x1 - fold), f(x1), f(y0 + fold), f(y1), f(x0))
@@ -73,23 +73,28 @@ def page_soft(level, l=None, t=None, w=None, h=None):
     """Text / shortcut sheet: 1 px grey outline, near-white fill, shaded fold (measured: outline #9B9C9C..#888A8A,
     fill #F8F9FA..#F6F7F8, fold #F1F1F1..#E3E3E3).  Returns (svg, (l, t, w, h))."""
     if level == 0:
-        l, t, w, h, fold = 44.5 if l is None else l, 16 if t is None else t, 167, 224, 49
+        l, t, w, h, fold = 44 if l is None else l, 16 if t is None else t, 167, 224, 49
     elif level == 1:
         w, h = w or 21, h or 28
-        l = (32 - w) / 2 if l is None else l
-        t = (32 - h) / 2 if t is None else t
+        l = (32 - w) // 2 if l is None else l
+        t = (32 - h) // 2 if t is None else t
         fold = 6
     else:
         w, h = w or 12, h or 16
-        l = (16 - w) / 2 if l is None else l
-        t = (16 - h) / 2 if t is None else t
+        l = (16 - w) // 2 if l is None else l
+        t = (16 - h) // 2 if t is None else t
         fold = 3
+    if level == 0:
+        fold = 48
     x0, y0, x1, y1 = l + 0.5, t + 0.5, l + w - 0.5, t + h - 0.5
     d = 'M%s,%s H%s L%s,%s V%s H%s Z' % (f(x0), f(y0), f(x1 - fold), f(x1), f(y0 + fold), f(y1), f(x0))
     fd = 'M%s,%s V%s H%s Z' % (f(x1 - fold), f(y0), f(y0 + fold), f(x1))
-    defs = lin('sp%d' % level, '#F9FAFB', '#F5F6F7') + lin('sf%d' % level, '#F4F4F4', '#E0E0E0', 0, 0, 1, 1)
-    sv = ('<path d="%s" fill="url(#sp%d)" stroke="#8E9091" stroke-width="1" stroke-linejoin="miter"/>'
-          '<path d="%s" fill="url(#sf%d)" stroke="#8E9091" stroke-width="1" stroke-linejoin="miter"/>' % (d, level, fd, level))
+    defs = (lin('sp%d' % level, '#F9FAFB', '#F5F6F7') + lin('sf%d' % level, '#F4F4F4', '#E0E0E0', 0, 0, 1, 1) +
+            lin('so%d' % level, '#A4A4A4', '#868888'))
+    sv = ('<path d="%s" fill="url(#sp%d)" stroke="url(#so%d)" stroke-width="1" stroke-linejoin="miter"/>'
+          '<path d="%s" fill="url(#sf%d)" stroke="url(#so%d)" stroke-width="1" stroke-linejoin="miter"/>' % (d, level, level, fd, level, level))
+    if level == 0:      # inner highlight along the left/top edge (measured #FCFCFD)
+        sv += '<path d="M%s,%s V%s H%s" fill="none" stroke="#FCFCFD" stroke-width="1"/>' % (f(x0 + 1), f(y1 - 1), f(y0 + 1), f(x1 - fold - 1))
     return sv, (l, t, w, h), defs
 
 
@@ -111,7 +116,7 @@ def gear(cx, cy, R, r, hole, fill, teeth=6, rot=-90.0, at=0.30, ar=0.40, stroke_
 
 def text_lines(level):
     if level == 0:
-        d = ' '.join('M16,%d.5 H%d' % (20 + 8 * k, 112 if k < 4 else 150) for k in range(24))
+        d = ' '.join('M16,%d.5 H%d' % (20 + 8 * k, 119 if k < 4 else 151) for k in range(24))
         return '<path d="%s" fill="none" stroke="%s" stroke-width="1"/>' % (d, LINE)
     if level == 1:
         d = ' '.join('M16,%d H151' % (30 + 24 * k) for k in range(8))

@@ -26,10 +26,11 @@ SVG_DIR = REPO / 'icons' / 'clean' / 'svg'
 FRAG = REPO / 'icons' / 'clean' / 'fragments'
 NAMES = ('document-generic text-document document-word spreadsheet presentation pdf image audio video archive code '
          'executable csv shortcut font database disk-image unknown file-lnk-overlay file-unknown file-zero file-dll '
-         'file-css file-config file-url file-web file-hidden file-bat').split()
+         'file-css file-config file-url file-web file-hidden file-bat file-ps1 file-msi').split()
 # icons that have 16/32 px variants (all of them)
 SMALL = (16, 32)
-NEW = {'file-zero', 'file-hidden', 'file-dll', 'file-css', 'file-config', 'file-bat', 'file-url', 'file-web'}
+NEW = {'file-zero', 'file-hidden', 'file-dll', 'file-css', 'file-config', 'file-bat', 'file-url', 'file-web', 'file-ps1', 'file-msi'}
+OWN = re.compile(r'^(%s)(@\d+)?\.svg$' % '|'.join(map(re.escape, NAMES)))   # only d2 files: the merged tree holds d1/d3/d4 too
 
 
 def read_frag():
@@ -51,7 +52,7 @@ class CleanD2Test(unittest.TestCase):
             root = Path(tmp)
             (root / 'svg').mkdir()
             for p in SVG_DIR.glob('*.svg'):
-                if re.match(r'^(%s)(@\d+)?\.svg$' % '|'.join(map(re.escape, NAMES)), p.name):
+                if OWN.match(p.name):
                     shutil.copy(p, root / 'svg' / p.name)
             (root / 'provenance.json').write_text(json.dumps({'schema': 1, 'icons': prov}))
             errors = cc.check_tree(root)
@@ -80,7 +81,7 @@ class CleanD2Test(unittest.TestCase):
             self.assertIn(n, omitted)
 
     def test_no_raster_no_text_and_viewbox_square(self):
-        for p in SVG_DIR.glob('*.svg'):
+        for p in sorted(q for q in SVG_DIR.glob('*.svg') if OWN.match(q.name)):
             txt = p.read_text()
             self.assertNotIn('<image', txt)
             self.assertNotIn('<text', txt)

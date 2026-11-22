@@ -22,9 +22,14 @@ NEW = {   # names not in mapping.json: category, notes
     'file-config': ('document', 'sheet with a large gear in front (.ini)'),
     'file-bat': ('executable', 'window with two gears (.bat/.cmd)'),
     'file-url': ('link', 'globe with the shortcut overlay (.url)'),
+    'file-ps1': ('executable', 'sheet with a slanted blue console window (.ps1)'),
+    'file-msi': ('executable', 'monitor with a disc (.msi)'),
     'file-web': ('web', 'globe for .html/.svg/.xml (VM shows the default browser logo; generic globe drawn)'),
 }
 NOTES = {
+    'file-ps1': 'generic console window with prompt (no vendor logo; trademark_omitted)',
+    'file-msi': 'generic monitor + disc (no vendor logo)',
+    'file-lnk-overlay': 'shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)',
     'audio': 'media-player logo simplified: plain play button on a gradient ring (trademark_omitted)',
     'video': 'identical to audio (the VM shows the same media glyph; trademark_omitted)',
     'image': 'photo-viewer logo simplified: blue tile with mountain and sun (trademark_omitted)',
@@ -40,6 +45,7 @@ NOTES = {
 
 
 EMBLEM = {
+    'file-ps1': 'window #C6F0FC to #009ACF, bar #EEEEEF to #BBBBBB, prompt #EAFBFF', 'file-msi': 'screen #3EE2E7 to #0B75C0, bezel #4F5558, disc #FFFFFF/#E5EBEB/#B7BEBE',
     'audio': 'ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7',
     'video': 'ring #F28B58 to #9465B8, disc #444444 to #292929, triangle #F7F7F7',
     'image': 'tile #2F6FC1 to #1A8BD8, mountain #48DBFB to #1493DF, sun #D7DFE6',
@@ -65,7 +71,8 @@ def main():
         if 'ref_id' in m:
             best.setdefault((m['name'], m['size']), m)
     sha = {(x['id'], x['theme'], x['view']): x for x in items}
-    svgs = sorted(p.name[:-4] for p in (ROOT / 'icons' / 'clean' / 'svg').glob('*.svg'))
+    own = set(TARGETS)      # the merged tree also holds d1/d3/d4 files: only d2 names here
+    svgs = sorted(p.name[:-4] for p in (ROOT / 'icons' / 'clean' / 'svg').glob('*.svg') if p.name[:-4].split('@')[0] in own)
     mapping, prov = [], []
     names = sorted({s.split('@')[0] for s in svgs})
     for name in names:
