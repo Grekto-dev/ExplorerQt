@@ -230,6 +230,11 @@ bool Settings::loadFile(QString filePath) {
 
     settings.endGroup();
 
+    settings.beginGroup(QStringLiteral("Appearance"));
+    // Anything but an explicit "fluent" keeps the default (clean); the build may not even contain the clean set.
+    cleanIconSet_ = settings.value(QStringLiteral("IconSet"), QStringLiteral("clean")).toString().trimmed().compare(QStringLiteral("fluent"), Qt::CaseInsensitive) != 0;
+    settings.endGroup();
+
     settings.beginGroup(QStringLiteral("Behavior"));
     classicContextMenu_ = settings.value(QStringLiteral("ClassicContextMenu"), false).toBool();
     singleWindowMode_ = settings.value(QStringLiteral("SingleWindowMode"), false).toBool();
@@ -424,6 +429,10 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("TemplateTypeOnce"), templateTypeOnce_);
     settings.setValue(QStringLiteral("TemplateRunApp"), templateRunApp_);
 
+    settings.endGroup();
+
+    settings.beginGroup(QStringLiteral("Appearance"));
+    settings.setValue(QStringLiteral("IconSet"), cleanIconSet_ ? QStringLiteral("clean") : QStringLiteral("fluent"));
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("Behavior"));

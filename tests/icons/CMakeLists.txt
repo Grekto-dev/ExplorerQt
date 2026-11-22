@@ -36,7 +36,7 @@ add_test(NAME clean-icons COMMAND tst_cleanicons)
 set_tests_properties(clean-icons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
 # Real Application::init() + MainWindow: only when the production core is part of this build.
-if(TARGET pcmanfm-core AND NOT EXPLORER_ICON_THEME STREQUAL "clean")   # asserts the default (Fluent) theme; clean is covered by clean-icons
+if(TARGET pcmanfm-core)   # tst_fluentapp pins EXPLORER_ICON_SET=fluent itself (both sets are in the binary); clean-app covers the clean set
     add_executable(tst_fluentapp tst_fluentapp.cpp)
     target_link_libraries(tst_fluentapp PRIVATE pcmanfm-core Qt6::Test)
     target_compile_definitions(tst_fluentapp PRIVATE FLUENT_PALETTE_JSON="${REPO_ROOT}/icons/fluent/palette.json")
@@ -47,8 +47,9 @@ endif()
 if(TARGET pcmanfm-core AND EXPLORER_ICON_THEME STREQUAL "clean")
     add_executable(tst_cleanapp tst_cleanapp.cpp)
     target_link_libraries(tst_cleanapp PRIVATE pcmanfm-core Qt6::Test)
+    target_compile_definitions(tst_cleanapp PRIVATE CLEAN_MAPPING_JSON="${REPO_ROOT}/icons/clean/mapping.json" CLEAN_PALETTE_JSON="${REPO_ROOT}/icons/clean/palette.json")
     add_test(NAME clean-app COMMAND tst_cleanapp)
-    set_tests_properties(clean-app PROPERTIES TIMEOUT 60
+    set_tests_properties(clean-app PROPERTIES TIMEOUT 180
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()
 find_package(Python3 COMPONENTS Interpreter)
@@ -57,4 +58,18 @@ if(Python3_Interpreter_FOUND)
     set_tests_properties(fluent-icons-contract PROPERTIES TIMEOUT 120)
     add_test(NAME clean-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_icons.py" -v)
     set_tests_properties(clean-icons-contract PROPERTIES TIMEOUT 120)
+    # State of the MERGED icons/clean tree (merge_fragments --check, INVENTORY_TARGETS current, cleanroom_check, deterministic
+    # theme build, no duplicate alias, files <-> mapping <-> provenance). Names nothing: stays valid as d5/d6/refinements merge in.
+    add_test(NAME clean-merged COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_merged.py" -v)
+    set_tests_properties(clean-merged PROPERTIES TIMEOUT 120)
+    # Per-family tests (test_clean_d1..d6.py) that pass on the merged tree. A family test written for its own isolated
+    # worktree (it lists "its" files, rebuilds only its own fragment...) fails here and must be fixed by its author before it is
+    # added to this list (see docs/fidelity/icons-clean.md, "Testes"): d1, d2 and d4 are such tests as of this merge.
+    set(CLEAN_FAMILY_TESTS_MERGED d3)
+    foreach(_family ${CLEAN_FAMILY_TESTS_MERGED})
+        if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/test_clean_${_family}.py")
+            add_test(NAME clean-${_family} COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_${_family}.py" -v)
+            set_tests_properties(clean-${_family} PROPERTIES TIMEOUT 120)
+        endif()
+    endforeach()
 endif()

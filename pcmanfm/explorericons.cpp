@@ -45,6 +45,8 @@ const QHash<QString, QString>& registry() {
     return entries;
 }
 
+bool g_preferClean = true;   // Settings Appearance/IconSet (default clean); EXPLORER_ICON_SET overrides it
+
 #ifdef EXPLORER_ICON_THEME_CLEAN
 // The clean-room theme (icons/clean, tools/icons/build_clean_theme.py) only holds the names that were redrawn; everything
 // else resolves to Fluent (Inherits=win11-fluent[-dark] for the theme lookup, registry() for resourcePath()/icon()).
@@ -69,32 +71,67 @@ const QHash<QString, QString>& cleanRegistry() {
     }();
     return entries;
 }
+
+// alias of a name that is not redrawn -> its canonical name (clean-aliases.json): window-close, drive-removable... have no Fluent
+// entry of their own but their canonical name (close, usb) does.
+const QHash<QString, QString>& cleanFallbackAliases() {
+    static const QHash<QString, QString> entries = [] {
+        QHash<QString, QString> map;
+        if(!cleanThemeAvailable()) return map;
+        QFile file(QStringLiteral(":/icons/clean-aliases.json"));
+        if(!file.open(QIODevice::ReadOnly)) return map;
+        const QJsonObject object = QJsonDocument::fromJson(file.readAll()).object();
+        for(auto it = object.constBegin(); it != object.constEnd(); ++it) map.insert(it.key(), it.value().toString());
+        return map;
+    }();
+    return entries;
+}
+#else
+bool cleanThemeAvailable() { return false; }
 #endif
 
-// Picks the light or dark artwork for the effective colour scheme (dark SVGs are generated with the dark palette;
-// artwork without a dark variant goes through recolorForDark). Disabled is the Normal glyph at 36 % opacity, so
-// icons without a Disabled file never look enabled. The device pixel ratio is applied exactly once, by the inner
-// QIcon, and passed through scaledPixmap().
+// EXPLORER_ICON_SET=clean|fluent wins over the preference (tests, screenshots); anything else is ignored.
+bool cleanSetInUse() {
+    if(!cleanThemeAvailable()) return false;
+    const QString env = qEnvironmentVariable("EXPLORER_ICON_SET").trimmed().toLower();
+    if(env == QLatin1String("fluent")) return false;
+    if(env == QLatin1String("clean")) return true;
+    return g_preferClean;
+}
+
+// Picks the light or dark artwork of one icon NAME for the effective colour scheme and icon set, per requested pixel size
+// (a hand-hinted <name>@N.svg is used when N matches the device pixel size exactly, otherwise the scalable file). Dark SVGs
+// are generated with the dark palette; artwork without a dark variant goes through recolorForDark. Disabled is the Normal
+// glyph at 36 % opacity, so icons without a Disabled file never look enabled. Files are resolved at paint time, so an icon
+// created before a light/dark or clean/fluent switch follows it. The device pixel ratio is applied exactly once, by the
+// inner QIcon, and passed through scaledPixmap().
 class ThemedSvgEngine final : public QIconEngine {
 public:
-    ThemedSvgEngine(QIcon plain, QIcon dark) : plain_(std::move(plain)), dark_(std::move(dark)) {}
-    QIconEngine* clone() const override { return new ThemedSvgEngine(plain_, dark_); }
+    explicit ThemedSvgEngine(QString name) : name_(std::move(name)) {}
+    QIconEngine* clone() const override { return new ThemedSvgEngine(name_); }
     QString key() const override { return QStringLiteral("explorer-themed-svg"); }
-    QString iconName() override { return plain_.name(); }
-    bool isNull() override { return plain_.isNull(); }
-    QSize actualSize(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return plain_.actualSize(size, mode, state); }
-    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return plain_.availableSizes(mode, state); }
+    QString iconName() override { return {}; }   // not a theme icon: Qt must not re-resolve it by name
+    bool isNull() override { return false; }     // ExplorerIcons::icon() only creates it for resolvable names
+    QSize actualSize(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return fileIcon(ExplorerIcons::resourcePath(name_, false)).actualSize(size, mode, state); }
+    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return fileIcon(ExplorerIcons::resourcePath(name_, false)).availableSizes(mode, state); }
     QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return scaledPixmap(size, mode, state, 1.0); }
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
         const bool dark = ExplorerAnimation::darkMode();
-        const quint64 key = (quint64(quint32(size.width())) << 40) | (quint64(quint32(size.height())) << 16)
-                          | (quint64(quint32(qRound(scale * 100)) & 0xfff) << 4) | (quint64(mode) << 2) | (quint64(state) << 1) | quint64(dark);
+        const bool clean = ExplorerIcons::cleanSetActive();
+        const int pixels = qRound(qMax(size.width(), size.height()) * scale);
+        const quint64 key = (quint64(quint32(size.width()) & 0xffff) << 48) | (quint64(quint32(size.height()) & 0xffff) << 32)
+                          | (quint64(quint32(qRound(scale * 100)) & 0xfff) << 20) | (quint64(mode) << 8) | (quint64(state) << 4)
+                          | (quint64(dark) << 1) | quint64(clean);
         const auto hit = cache_.constFind(key);
         if(hit != cache_.cend()) return hit.value();
-        const QIcon& source = (dark && !dark_.isNull()) ? dark_ : plain_;
+        const QString darkPath = ExplorerIcons::resourcePath(name_, true, pixels);
+        const QString lightPath = ExplorerIcons::resourcePath(name_, false, pixels);
+        const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
+        const QString path = dark ? darkPath : lightPath;
         // The inner icon is asked for `size` at `scale` (it multiplies once); Disabled is made here, not by Qt.
-        QPixmap base = source.pixmap(size, scale, mode == QIcon::Disabled ? QIcon::Normal : mode, state);
-        if(dark && dark_.isNull()) {
+        QPixmap base = path.isEmpty() ? QPixmap() : fileIcon(path).pixmap(size, scale, mode == QIcon::Disabled ? QIcon::Normal : mode, state);
+        if(dark && !darkArt && !lightPath.isEmpty()) {   // no dark file: recolour the light artwork
+            base = fileIcon(lightPath).pixmap(size, scale, mode == QIcon::Disabled ? QIcon::Normal : mode, state);
             const qreal dpr = base.devicePixelRatio();
             base = QPixmap::fromImage(ExplorerIcons::recolorForDark(base.toImage()));
             base.setDevicePixelRatio(dpr);
@@ -109,6 +146,7 @@ public:
             painter.end();
             base = faded;
         }
+        if(cache_.size() > 512) cache_.clear();
         cache_.insert(key, base);
         return base;
     }
@@ -117,46 +155,67 @@ public:
         painter->drawPixmap(rect, scaledPixmap(rect.size(), mode, state, dpr));
     }
 private:
-    QIcon plain_;
-    QIcon dark_;
+    const QIcon& fileIcon(const QString& path) const {
+        auto it = files_.find(path);
+        if(it == files_.end()) it = files_.insert(path, QIcon(path));
+        return it.value();
+    }
+    QString name_;
+    mutable QHash<QString, QIcon> files_;
     mutable QHash<quint64, QPixmap> cache_;
 };
 }
 
+bool ExplorerIcons::cleanSetAvailable() { return cleanThemeAvailable(); }
+bool ExplorerIcons::cleanSetActive() { return cleanSetInUse(); }
+void ExplorerIcons::setCleanSetPreferred(bool clean) { g_preferClean = clean; }
+QString ExplorerIcons::iconSetName() { return cleanSetInUse() ? QStringLiteral("clean") : QStringLiteral("fluent"); }
+
 QString ExplorerIcons::themeName(bool dark) {
-#ifdef EXPLORER_ICON_THEME_CLEAN
-    if(cleanThemeAvailable()) return dark ? QStringLiteral("win11-clean-dark") : QStringLiteral("win11-clean");
-#endif
+    if(cleanSetInUse()) return dark ? QStringLiteral("win11-clean-dark") : QStringLiteral("win11-clean");
     return dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
 }
 
-QString ExplorerIcons::resourcePath(const QString& name, bool dark) {
+QString ExplorerIcons::resourcePath(const QString& name, bool dark, int pixelSize) {
 #ifdef EXPLORER_ICON_THEME_CLEAN
-    if(cleanThemeAvailable()) {
+    if(cleanSetInUse()) {
         const auto redrawn = cleanRegistry().constFind(name);
         if(redrawn != cleanRegistry().cend()) {
-            const QString path = QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg");
+            const QString base = QStringLiteral(":/icons/") + themeName(dark) + QLatin1Char('/');
+            if(pixelSize > 0) {   // hand-hinted variant for exactly this size (NxN/<ctx>/<canonical>.svg), else scalable
+                const QString sized = base + QString::number(pixelSize) + QLatin1Char('x') + QString::number(pixelSize) + QLatin1Char('/') + redrawn.value() + QStringLiteral(".svg");
+                if(QFile::exists(sized)) return sized;
+            }
+            const QString path = base + QStringLiteral("scalable/") + redrawn.value() + QStringLiteral(".svg");
             if(QFile::exists(path)) return path;
         }
     }
-    const QString fluentTheme = dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
-#else
-    const QString fluentTheme = themeName(dark);
 #endif
-    const auto it = registry().constFind(name);
+    const QString fluentTheme = dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
+    auto it = registry().constFind(name);
+#ifdef EXPLORER_ICON_THEME_CLEAN
+    if(it == registry().cend() && cleanSetInUse()) {   // an alias the Fluent set does not know: go through its canonical name
+        const auto canonical = cleanFallbackAliases().constFind(name);
+        if(canonical != cleanFallbackAliases().cend()) it = registry().constFind(canonical.value());
+    }
+#endif
     if(it == registry().cend()) return {};
     return QStringLiteral(":/icons/") + fluentTheme + QStringLiteral("/scalable/") + it.value() + QStringLiteral(".svg");
 }
 
+QString ExplorerIcons::resourcePath(const QString& name, bool dark) {
+    return resourcePath(name, dark, 0);
+}
+
 QString ExplorerIcons::resourcePath(const QString& name) {
-    return resourcePath(name, false);
+    return resourcePath(name, false, 0);
 }
 
 QIcon ExplorerIcons::icon(const QString& name) {
     const QString light = resourcePath(name, false);
     const QString dark = resourcePath(name, true);
     if(light.isEmpty() || !QFile::exists(light) || !QFile::exists(dark)) return {};
-    return QIcon(new ThemedSvgEngine(QIcon(light), QIcon(dark)));
+    return QIcon(new ThemedSvgEngine(name));
 }
 
 void ExplorerIcons::installTheme() {

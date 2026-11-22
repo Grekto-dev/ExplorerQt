@@ -130,6 +130,10 @@ public:
     }
 
     void updateFromSettings();
+    // Icon set (Settings Appearance/IconSet; EXPLORER_ICON_SET overrides it): true = hand-drawn clean set with Fluent fallback,
+    // false = Fluent. Updates the setting in memory (saving is the caller's job), reinstalls the icon theme, drops the libfm
+    // icon caches and sends QEvent::ThemeChange to every top-level window, so running windows redraw with the new set.
+    void setCleanIconSet(bool clean);
     void updateDesktopsFromSettings(bool changeSlide = true, bool allowShortcutRemoval = false);
 
     void openFolderInTerminal(Fm::FilePath path);

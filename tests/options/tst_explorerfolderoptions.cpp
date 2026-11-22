@@ -9,6 +9,7 @@
 #include <libfm-qt6/proxyfoldermodel.h>
 #include <QAbstractItemView>
 #include <QCheckBox>
+#include <QLabel>
 #include <QComboBox>
 #include <QLineEdit>
 #include <QScopeGuard>
@@ -23,6 +24,7 @@
 #include <QTest>
 
 #include "explorerfolderoptions.h"
+#include "explorericons.h"
 #include "explorercontent.h"
 #include <QMessageBox>
 #include <unistd.h>
@@ -188,6 +190,83 @@ private Q_SLOTS:
         QCOMPARE(window.currentPage()->path(), path(root.path()));
         QTest::mouseDClick(viewportView->viewport(), Qt::LeftButton, {}, secondItem);
         QTRY_COMPARE(window.currentPage()->path(), childPath);
+    }
+
+    void iconSetCheckboxIsComplete_appliesCancelsRestoresAndSwitchesLive() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        const auto restoreSet = qScopeGuard([] { app()->setCleanIconSet(true); });
+        app()->setCleanIconSet(true);
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        QCOMPARE(dialog->size(), QSize(380, 487));
+        auto* tabs = dialog->findChild<QTabWidget*>();
+        QCOMPARE(tabs->currentIndex(), 0);
+        QWidget* page = tabs->currentWidget();
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
+        QVERIFY2(box, "Geral must carry the icon set checkbox");
+        QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar ícones estilo Windows (redesenhados)"));
+        QVERIFY(box->isChecked());                                   // clean is the default of this branch
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        // Nothing may be clipped or overlap on the fixed-height page: every control inside the page, wide enough for its text,
+        // and the classic-menu row (two text lines + Restaurar Padrões) is still whole.
+        QVERIFY(box->isVisibleTo(page));
+        const QRect pageRect = page->rect();
+        for(auto* control : page->findChildren<QAbstractButton*>()) {
+            if(!control->isVisibleTo(page)) continue;
+            const QRect r(control->mapTo(page, QPoint(0, 0)), control->size());
+            QVERIFY2(pageRect.contains(r), qPrintable(QStringLiteral("%1 %2 sticks out of the page %3").arg(control->objectName(), QString::number(r.bottom()), QString::number(pageRect.bottom()))));
+            QVERIFY2(control->width() >= control->minimumSizeHint().width(),   // no control is narrower than its text
+                     qPrintable(QStringLiteral("'%1' is clipped: %2 < %3 wide").arg(control->text()).arg(control->width()).arg(control->minimumSizeHint().width())));
+            if(control == box || control->objectName() == QLatin1String("classicContextMenu"))   // the two new/shared rows show every text line
+                QVERIFY2(control->height() >= control->fontMetrics().height() * (control->text().count(QLatin1Char('\n')) + 1), qPrintable(QStringLiteral("'%1' height %2").arg(control->text()).arg(control->height())));
+        }
+        for(auto* label : page->findChildren<QLabel*>()) {   // wrapped text must have the height of all its lines (the Privacidade notes)
+            if(!label->isVisibleTo(page) || !label->wordWrap() || label->text().isEmpty()) continue;
+            QVERIFY2(label->height() >= label->heightForWidth(label->width()), qPrintable(QStringLiteral("'%1' is cut: %2 < %3").arg(label->text()).arg(label->height()).arg(label->heightForWidth(label->width()))));
+        }
+        auto* classic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        QVERIFY(classic && restore);
+        QVERIFY(classic->height() >= classic->sizeHint().height());
+        QVERIFY(classic->geometry().right() < restore->geometry().left());
+        QVERIFY(restore->geometry().bottom() < page->height());
+        const QRect boxRect(box->mapTo(page, QPoint(0, 0)), box->size()), classicRect(classic->mapTo(page, QPoint(0, 0)), classic->size());
+        QVERIFY2(!boxRect.intersects(classicRect), "the icon set checkbox overlaps the classic menu row");
+        const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
+        if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-general-iconset.png"))));
+
+        box->setChecked(false);                                       // Cancel discards
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(app()->settings().cleanIconSet());
+        QVERIFY(ExplorerIcons::cleanSetActive());
+
+        dialog = open(window);
+        box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
+        QVERIFY(box->isChecked());
+        box->setChecked(false);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Aplicar: live, the dialog stays
+        QVERIFY(!app()->settings().cleanIconSet());
+        QVERIFY(!ExplorerIcons::cleanSetActive());
+        QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-fluent")));
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        const QString file = app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
+        QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("fluent"));
+
+        restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        QTest::mouseClick(restore, Qt::LeftButton);                  // Restaurar Padrões: back to clean, applied only on Aplicar/OK
+        QVERIFY(box->isChecked());
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QVERIFY(!app()->settings().cleanIconSet());
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(app()->settings().cleanIconSet());
+        QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-clean")));
+        QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("clean"));
     }
 
     void viewAndSearchApplyOnlyTheirRealSettings() {

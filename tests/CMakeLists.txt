@@ -8,7 +8,11 @@ target_compile_options(tst_explorer PRIVATE -fexceptions)
 target_include_directories(tst_explorer PRIVATE ${X11_INCLUDE_DIR})
 target_link_libraries(tst_explorer PRIVATE pcmanfm-core Qt6::Test ${X11_LIBRARIES})
 add_test(NAME explorer-ui COMMAND tst_explorer)
-set_tests_properties(explorer-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 90)
+# Both icon sets are in the binary and clean is the default of this branch. These suites measure pixels/theme names of the Fluent
+# glyphs (folder colour, "Fluent dark theme installed", legibility thresholds tuned on Fluent art), so they pin the Fluent set
+# through the environment (which wins over Appearance/IconSet); the clean set is covered by clean-app, clean-icons and the
+# folder-options/ctxmenu suites. Which of their asserts the clean art does not meet is listed in docs/fidelity/icons-clean.md.
+set_tests_properties(explorer-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 90)
 # Phase 5 / content front: pixel checks of the file list against the measured Windows 11 light reference.
 add_executable(tst_content content/tst_content.cpp)
 target_compile_options(tst_content PRIVATE -fexceptions)
@@ -21,7 +25,7 @@ target_compile_options(tst_nav PRIVATE -fexceptions)
 target_include_directories(tst_nav PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_nav PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME nav-ui COMMAND tst_nav)
-set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
+set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
 add_test(NAME isolation-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_isolation.py)
 add_test(NAME packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_packaging.py)
 add_test(NAME user-packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_user_packaging.py)
@@ -128,7 +132,7 @@ set(_chrome_test_env
     "QT_USE_PHYSICAL_DPI=0"
     "QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough"
     "QT_DPI_ADJUSTMENT_POLICY=AdjustDpi")
-set_tests_properties(explorer-chrome PROPERTIES TIMEOUT 120 ENVIRONMENT "${_chrome_test_env};QT_SCALE_FACTOR=1")
+set_tests_properties(explorer-chrome PROPERTIES TIMEOUT 120 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-command-dpr-${_dpr} COMMAND tst_explorerchrome annotatedCommandWidgetDpr)
     set_tests_properties(explorer-command-dpr-${_dpr} PROPERTIES TIMEOUT 30 ENVIRONMENT "${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")

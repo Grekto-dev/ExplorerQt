@@ -207,6 +207,7 @@ int main(int argc, char** argv) {
     // parseCommandLineArgs() forwards over D-Bus and nothing below is exercised. An unreachable address makes the
     // Application run standalone as primary (its documented no-bus path).
     qputenv("QT_QPA_PLATFORMTHEME", "");
+    qputenv("EXPLORER_ICON_SET", "fluent");   // both sets are in the binary and clean is the default: this test is about the Fluent set (the env wins)
     qunsetenv("GTK_THEME");
     qunsetenv("QT_STYLE_OVERRIDE");
     const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());

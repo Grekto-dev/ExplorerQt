@@ -18,6 +18,12 @@ Atribuição completa: `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`
 `FLUENT_APP_LIST_DIR=<pasta> FLUENT_APP_SHOT_DIR=<saida>` faz o `tst_fluentapp` salvar capturas da janela real em
 claro/escuro (evidência, não gate). `EXPLORER_ICONS_CONTACT_SHEET=<png>` salva uma folha de contato.
 
+## Ícones clean room (`icons/clean`)
+
+Cobertos por `clean-icons-contract`, `clean-merged`, `clean-d3` (Python), `clean-icons` (tema sintético) e `clean-app` (binário real, conjunto
+real, pixels por tamanho, troca ao vivo); detalhes e limites em `docs/fidelity/icons-clean.md`. Com os dois conjuntos no binário, `tst_fluentapp` e as
+suítes `explorer-ui`/`nav-ui`/`explorer-chrome` rodam com `EXPLORER_ICON_SET=fluent`.
+
 ## Execução reproduzível
 
 Na raiz do worktree, com o SDK somente leitura e build privado:

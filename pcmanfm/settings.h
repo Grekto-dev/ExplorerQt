@@ -1017,6 +1017,15 @@ public:
         searchhHidden_ = hidden;
     }
 
+    // Appearance/IconSet: "clean" (hand-drawn win11-clean set, Fluent fallback; default on this branch) or "fluent".
+    bool cleanIconSet() const {
+        return cleanIconSet_;
+    }
+
+    void setCleanIconSet(bool clean) {
+        cleanIconSet_ = clean;
+    }
+
     // Windows 10 style (classic) context menus; the Windows 11 style stays the default.
     bool classicContextMenu() const {
         return classicContextMenu_;
@@ -1216,6 +1225,7 @@ private:
     bool searchRecursive_;
     bool searchhHidden_;
     bool classicContextMenu_ = false;
+    bool cleanIconSet_ = true;
     int maxSearchHistory_;
     QStringList namePatterns_;
     QStringList contentPatterns_;
