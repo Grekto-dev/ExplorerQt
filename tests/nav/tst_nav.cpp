@@ -29,6 +29,7 @@
 #include <QDialog>
 #include <QMimeData>
 #include <QDirIterator>
+#include <QRegularExpression>
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 #include <QUrl>
@@ -1240,10 +1241,10 @@ private Q_SLOTS:
         QCOMPARE(selected.size(), QSize(1104, 642));
 
         QStringList errors;
-        const QString darkTheme = QStringLiteral("win11-fluent-dark");
+        const QString darkTheme = ExplorerIcons::themeName(true);   // the set in effect: Fluent or clean
         qInfo() << "icon theme/fallback" << QIcon::themeName() << QIcon::fallbackThemeName();
         if(QIcon::themeName() != darkTheme || QIcon::fallbackThemeName() != darkTheme)
-            errors << QStringLiteral("Fluent dark theme and fallback must be installed");
+            errors << QStringLiteral("dark icon theme and fallback of the active set must be installed");
         const auto check = [&](const char* region, const QImage& image, QPoint pt, const char* expected) {
             const QString name = QString::fromLatin1(region);
             if(!image.rect().contains(pt)) {
@@ -1363,9 +1364,13 @@ private Q_SLOTS:
         const QPoint iconOrigin = rowInWindow.topLeft() + QPoint(4, (row.height() - iconSize.height()) / 2);
         // Qt tints the selected QIcon. Verify the actual source colour before selection, and the
         // contrast of the composited icon (not of the untinted token) after selection.
-        checkInk("unselected txt icon (dark #c8c8c8)", emptySelection, iconMask, iconOrigin, emptySelection.pixelColor(fill), 3.0,
-                 QColor(0xc8, 0xc8, 0xc8));
-        checkInk("selected txt icon (3:1)", selected, iconMask, iconOrigin, fillColor, 3.0);
+        // Fluent stencil/ink only: the clean text-document is a different, multi-colour drawing whose legibility on the real row
+        // fills is gated by clean-app (tst_cleanapp); this suite's surfaces (status bar, tree) are asserted by their own clean tests.
+        if(!ExplorerIcons::cleanSetActive()) {
+            checkInk("unselected txt icon (dark #c8c8c8)", emptySelection, iconMask, iconOrigin, emptySelection.pixelColor(fill), 3.0,
+                     QColor(0xc8, 0xc8, 0xc8));
+            checkInk("selected txt icon (3:1)", selected, iconMask, iconOrigin, fillColor, 3.0);
+        }
         const int margin = label->margin();
         const QRect labelText = label->contentsRect().adjusted(margin, margin, -margin, -margin);
         checkInk("status selection text (4.5:1)", selected, textMask(labelText.size(), label->font(), label->alignment(), label->text()),
@@ -1683,6 +1688,186 @@ private Q_SLOTS:
         const QRect dr = tree->visualRect(findRow(tree, QStringLiteral("Imagens"))); int maxText = 0, maxIcon = 0;
         for(int y = dr.top(); y <= dr.bottom(); ++y) { for(int x = 55; x < 110; ++x) maxText = qMax(maxText, QColor(img.pixel(x, y)).lightness()); for(int x = 36; x < 52; ++x) maxIcon = qMax(maxIcon, QColor(img.pixel(x, y)).lightness()); }
         QVERIFY2(maxText > 180 && maxIcon > 120, qPrintable(QStringLiteral("%1 %2").arg(maxText).arg(maxIcon)));
+    }
+
+    // ---- WS2: clean D5 art on the status-bar mode buttons and the tree (the Fluent set keeps the painters; both are run) ----
+    static bool cleanArt(const QString& name) {
+        return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
+    }
+    // first #rrggbb the SVG of `name` carries for this scheme (its ink); invalid when the file has none
+    static QColor svgInk(const QString& name, bool dark) {
+        QFile f(ExplorerIcons::resourcePath(name, dark));
+        if(!f.open(QIODevice::ReadOnly)) return {};
+        const auto m = QRegularExpression(QStringLiteral("(?:fill|stroke)=\"(#[0-9A-Fa-f]{6})\"")).match(QString::fromUtf8(f.readAll()));
+        return m.hasMatch() ? QColor(m.captured(1)) : QColor();
+    }
+    static QPalette darkPalette() {
+        QPalette dark;
+        dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        dark.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); dark.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+        return dark;
+    }
+    // bounding box of the pixels of `area` that differ visibly from `bg`
+    static QRect inkBox(const QImage& img, const QRect& area, const QColor& bg, int minDiff = 40) {
+        int x0 = 99999, x1 = -1, y0 = 99999, y1 = -1;
+        for(int y = area.top(); y <= area.bottom(); ++y)
+            for(int x = area.left(); x <= area.right(); ++x)
+                if(qAbs(QColor(img.pixel(x, y)).lightness() - bg.lightness()) >= minDiff) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); }
+        return x1 < 0 ? QRect() : QRect(QPoint(x0, y0), QPoint(x1, y1));
+    }
+    static bool hasPixelNear(const QImage& img, const QRect& area, const QColor& c, int tol = 6) {
+        for(int y = area.top(); y <= area.bottom(); ++y)
+            for(int x = area.left(); x <= area.right(); ++x) {
+                const QColor p(img.pixel(x, y));
+                if(qAbs(p.red() - c.red()) <= tol && qAbs(p.green() - c.green()) <= tol && qAbs(p.blue() - c.blue()) <= tol) return true;
+            }
+        return false;
+    }
+    static bool sizeNear(const QRect& r, int w, int h, int tol = 1) { return !r.isNull() && qAbs(r.width() - w) <= tol && qAbs(r.height() - h) <= tol; }
+    // empty when the glyph in `area` is legible over `fill`: pixels reaching 3:1 exist and span at least half of the glyph's longest axis
+    static QString legibleOver(const QImage& img, const QRect& area, const QColor& fill, double* peak = nullptr) {
+        int ix0 = 99999, ix1 = -1, iy0 = 99999, iy1 = -1, sx0 = 99999, sx1 = -1, sy0 = 99999, sy1 = -1; double best = 0;
+        for(int y = area.top(); y <= area.bottom(); ++y)
+            for(int x = area.left(); x <= area.right(); ++x) {
+                const QColor p(img.pixel(x, y)); const double c = contrast(p, fill);
+                if(c >= 1.3) { ix0 = qMin(ix0, x); ix1 = qMax(ix1, x); iy0 = qMin(iy0, y); iy1 = qMax(iy1, y); best = qMax(best, c); }
+                if(c >= 3.0) { sx0 = qMin(sx0, x); sx1 = qMax(sx1, x); sy0 = qMin(sy0, y); sy1 = qMax(sy1, y); }
+            }
+        if(peak) *peak = best;
+        if(ix1 < 0) return QStringLiteral("no ink");
+        if(sx1 < 0) return QStringLiteral("peak contrast %1:1 over %2").arg(best, 0, 'f', 2).arg(fill.name());
+        const int inkLong = qMax(ix1 - ix0, iy1 - iy0) + 1, strongLong = qMax(sx1 - sx0, sy1 - sy0) + 1;
+        if(strongLong * 2 < inkLong) return QStringLiteral("only %1 of %2 px of the glyph reach 3:1 over %3 (peak %4:1)").arg(strongLong).arg(inkLong).arg(fill.name()).arg(best, 0, 'f', 2);
+        return {};
+    }
+
+    void statusModeGlyphsKeepTheMeasuredInkInBothSchemes() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : original);
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+            auto* details = w.findChild<QToolButton*>(QStringLiteral("explorerStatusDetails")); QVERIFY(details);
+            auto* large = w.findChild<QToolButton*>(QStringLiteral("explorerStatusLargeIcons")); QVERIFY(large);
+            QTest::mouseClick(details, Qt::LeftButton);
+            QTRY_VERIFY(details->property("explorerActive").toBool());
+            const ExplorerNavTokens& t = explorerNavTokens(dark);
+            const bool art = cleanArt(QStringLiteral("view-details")) && cleanArt(QStringLiteral("view-large-icons"));
+            const QColor detailsInk = art ? svgInk(QStringLiteral("view-details"), dark) : t.glyph;
+            const QColor largeInk = art ? svgInk(QStringLiteral("view-large-icons"), dark) : t.glyph;
+            QVERIFY(detailsInk.isValid() && largeInk.isValid());
+            const QImage d = details->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            const QImage l = large->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            // the active plate stays (border + fill), the inactive button has neither
+            QCOMPARE(hex(d.pixel(0, 12)), hex(t.modeActiveBorder.rgb()));
+            QCOMPARE(hex(d.pixel(3, 12)), hex(t.modeActiveFill.rgb()));
+            QCOMPARE(hex(l.pixel(0, 12)), hex(t.background.rgb()));
+            // measured ink (A14): details lines x 7..18, y 8..17; large icons frame x 6..17, y 6..15 + base line y 17; +-1 px accepted
+            const QRect dBox = inkBox(d, QRect(2, 2, 20, 20), t.modeActiveFill), lBox = inkBox(l, QRect(2, 2, 20, 20), t.background);
+            QVERIFY2(QRect(6, 7, 14, 12).contains(dBox) && sizeNear(dBox, 12, 10), qPrintable(QStringLiteral("details ink %1,%2 %3x%4").arg(dBox.x()).arg(dBox.y()).arg(dBox.width()).arg(dBox.height())));
+            QVERIFY2(QRect(5, 5, 14, 14).contains(lBox) && sizeNear(lBox, 12, 12), qPrintable(QStringLiteral("large ink %1,%2 %3x%4").arg(lBox.x()).arg(lBox.y()).arg(lBox.width()).arg(lBox.height())));
+            if(qEnvironmentVariableIsSet("EXPLORER_WS2_SHOTS")) {
+                QImage both(48, 24, QImage::Format_RGB32); QPainter bp(&both); bp.drawImage(0, 0, d); bp.drawImage(24, 0, l); bp.end();
+                both.scaled(both.width() * 8, both.height() * 8, Qt::KeepAspectRatio, Qt::FastTransformation)
+                    .save(qEnvironmentVariable("EXPLORER_WS2_SHOTS") + QStringLiteral("/status-%1.png").arg(QLatin1String(dark ? "dark" : "light")));
+            }
+            QCOMPARE(hex(d.pixel(10, 8)), hex(detailsInk.rgb()));
+            QCOMPARE(hex(l.pixel(6, 9)), hex(largeInk.rgb()));
+            QVERIFY(contrast(detailsInk, t.modeActiveFill) >= 3.0 && contrast(largeInk, t.background) >= 3.0);
+        }
+    }
+    void statusAndTreeGlyphsRepaintWhenTheIconSetIsSwitchedLive() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not part of this binary");
+        const QByteArray envSet = qgetenv("EXPLORER_ICON_SET");
+        qunsetenv("EXPLORER_ICON_SET");     // the environment wins over Appearance/IconSet: the live switch needs the setting
+        auto* app = static_cast<Application*>(qApp);
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] {
+            if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet);
+            QApplication::setPalette(original);
+            app->setCleanIconSet(true);
+        });
+        app->setCleanIconSet(true);
+        QApplication::setPalette(darkPalette());
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree && showAndFocusPane(w, tree));
+        auto* details = w.findChild<QToolButton*>(QStringLiteral("explorerStatusDetails")); QVERIFY(details);
+        const ExplorerNavTokens& t = explorerNavTokens(true);
+        const QColor cleanInk = svgInk(QStringLiteral("view-details"), true);
+        const QModelIndex dl = findRow(tree, QStringLiteral("Downloads")); QVERIFY(dl.isValid());
+        const QRect pinBox(tree->viewport()->width() - 22, dl.isValid() ? tree->visualRect(dl).center().y() - 8 : 0, 22, 17);
+        const auto ink = [&] { return hex(details->grab().toImage().convertToFormat(QImage::Format_RGB32).pixel(10, 8)); };
+        const auto pin = [&] { return grabView(tree).copy(pinBox); };
+        QTRY_COMPARE(ink(), hex(cleanInk.rgb()));
+        const QImage pinClean = pin();
+        app->setCleanIconSet(false);
+        QTRY_COMPARE(ink(), hex(t.glyph.rgb()));            // back to the Fluent painter, without recreating the widget
+        QVERIFY(pin() != pinClean);
+        app->setCleanIconSet(true);
+        QTRY_COMPARE(ink(), hex(cleanInk.rgb()));
+        QCOMPARE(pin(), pinClean);
+    }
+    void treeChevronAndPinAreTheCleanArtAndLegibleOnEveryRowFill() {
+        if(!cleanArt(QStringLiteral("tree-expand")) || !cleanArt(QStringLiteral("pin-nav"))) QSKIP("the clean set is not active");
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : original);
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+            QVERIFY(showAndFocusPane(w, tree));
+            const ExplorerNavTokens& t = explorerNavTokens(dark);
+            const QModelIndex start = findRow(tree, QStringLiteral("Início")), pc = findRow(tree, QStringLiteral("Este Computador")), dl = findRow(tree, QStringLiteral("Downloads"));
+            QVERIFY(start.isValid() && pc.isValid() && dl.isValid());
+            const auto cy = [&](const QModelIndex& i) { return tree->visualRect(i).bottom() + 1 - kExplorerNavItemHeight / 2; };
+            const auto chevronBox = [&](const QModelIndex& i) { return QRect(kExplorerNavChevronX - 8, cy(i) - 8, 16, 16); };
+            const auto pinBox = [&](const QModelIndex& i) { return QRect(tree->viewport()->width() - 22, cy(i) - 8, 22, 17); };
+            const QColor chevronInk = svgInk(QStringLiteral("tree-expand"), dark), pinInk = svgInk(QStringLiteral("pin-nav"), dark);
+            QVERIFY(chevronInk.isValid() && pinInk.isValid());
+            struct State { const char* name; QColor fill; };
+            const State states[] = {{"plain", t.paneBackground}, {"hover", t.hover}, {"selected, focused", t.selectedFocus}, {"selected, unfocused", t.selectedBlur}};
+            for(int s = 0; s < 4; ++s) {
+                for(const QModelIndex& target : {pc, dl}) {
+                    tree->clearSelection(); tree->setFocus();
+                    const QModelIndex away = target == start ? pc : start;
+                    QTest::mouseMove(tree->viewport(), QPoint(100, cy(s == 1 ? target : away)));
+                    if(s >= 2) { tree->setCurrentIndex(target); if(s == 3) w.currentPage()->folderView()->childView()->setFocus(); }
+                    QTest::qWait(80);
+                    const QImage img = grabView(tree);
+                    const QColor fill(img.pixel(12, cy(target)));
+                    const QString where = QStringLiteral("%1 %2 / %3").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"), QString::fromLatin1(states[s].name), target == pc ? QStringLiteral("chevron") : QStringLiteral("pin"));
+                    QVERIFY2(fill == states[s].fill, qPrintable(where + QStringLiteral(": fill ") + fill.name() + QStringLiteral(" != ") + states[s].fill.name()));
+                    if(target == pc) {
+                        QVERIFY2(hasPixelNear(img, chevronBox(pc), chevronInk), qPrintable(where + QStringLiteral(": tree-expand ink missing")));
+                        double peak = 0; const QString why = legibleOver(img, chevronBox(pc), fill, &peak);
+                        qInfo().noquote() << "contrast" << where << fill.name() << QString::number(peak, 'f', 2);
+                        QVERIFY2(why.isEmpty(), qPrintable(where + QStringLiteral(": ") + why));
+                    } else {
+                        QVERIFY2(hasPixelNear(img, pinBox(dl), pinInk), qPrintable(where + QStringLiteral(": pin-nav ink missing")));
+                        double peak = 0; const QString why = legibleOver(img, pinBox(dl), fill, &peak);
+                        qInfo().noquote() << "contrast" << where << fill.name() << QString::number(peak, 'f', 2);
+                        QVERIFY2(why.isEmpty(), qPrintable(where + QStringLiteral(": ") + why));
+                    }
+                }
+            }
+            if(qEnvironmentVariableIsSet("EXPLORER_WS2_SHOTS")) grabView(tree).copy(0, 0, tree->viewport()->width(), 300)
+                .scaled(tree->viewport()->width() * 3, 900, Qt::KeepAspectRatio, Qt::FastTransformation)
+                .save(qEnvironmentVariable("EXPLORER_WS2_SHOTS") + QStringLiteral("/tree-%1.png").arg(QLatin1String(dark ? "dark" : "light")));
+            // geometry (A10): collapsed "›" 5x9 ink, expanded rotated 10x6, in the expanded tint (text ink)
+            tree->clearSelection(); QTest::mouseMove(tree->viewport(), QPoint(100, cy(start))); QTest::qWait(60);
+            const QRect collapsed = inkBox(grabView(tree), chevronBox(pc), t.paneBackground);
+            QVERIFY2(sizeNear(collapsed, 5, 9), qPrintable(QStringLiteral("collapsed %1x%2").arg(collapsed.width()).arg(collapsed.height())));
+            tree->setExpanded(pc, true); QTest::qWait(60);
+            const QImage open = grabView(tree);
+            const QRect expanded = inkBox(open, chevronBox(pc), t.paneBackground);
+            QVERIFY2(sizeNear(expanded, 10, 6), qPrintable(QStringLiteral("expanded %1x%2").arg(expanded.width()).arg(expanded.height())));
+            QVERIFY(hasPixelNear(open, chevronBox(pc), t.text));
+            QVERIFY2(legibleOver(open, chevronBox(pc), t.paneBackground).isEmpty(), "expanded chevron legible");
+            // the pin glyph is the 11x11 tilted pin of the clean set
+            const QRect pinInkBox = inkBox(open, pinBox(dl), t.paneBackground, 24);
+            QVERIFY2(sizeNear(pinInkBox, 11, 11), qPrintable(QStringLiteral("pin %1x%2").arg(pinInkBox.width()).arg(pinInkBox.height())));
+        }
     }
 };
 
