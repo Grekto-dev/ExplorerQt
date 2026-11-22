@@ -2,6 +2,7 @@
 // Windows 11 Propriedades dialog: real functions + measured geometry. Env: HOME/XDG/bus private (set in main()).
 #include "application.h"
 #include "explorericons.h"
+#include "explorercleanicon.h"
 #include "explorerproperties.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -36,6 +37,7 @@
 #include <gio/gio.h>
 #include <array>
 #include <cmath>
+#include <QtMath>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -95,7 +97,35 @@ static QImage grabRegion(QWidget* widget, const QRect& logical) {
     const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
     const qreal dpr = image.devicePixelRatio();
     const QPoint origin = widget->mapTo(top, logical.topLeft());
-    return image.copy(QRect(origin * dpr, logical.size() * dpr));
+    return image.copy(QRect(QPoint(qFloor(origin.x() * dpr), qFloor(origin.y() * dpr)), QSize(qRound(logical.width() * dpr), qRound(logical.height() * dpr))));
+}
+// `expected` (the art over the page) is somewhere in `logical` of the real window grab, pixel for pixel. A widget's physical position at a
+// fractional DPR is rounded by Qt, so ±3 px around the predicted one are searched instead of assuming the rounding.
+static bool windowContains(QWidget* widget, const QRect& logical, const QImage& expected) {
+    QWidget* top = widget->window();
+    const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    const qreal dpr = image.devicePixelRatio();
+    const QPoint origin = widget->mapTo(top, logical.topLeft());
+    const QImage want = expected.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    for(int dy = -3; dy <= 3; ++dy)
+        for(int dx = -3; dx <= 3; ++dx) {
+            const QPoint at(qFloor(origin.x() * dpr) + dx, qFloor(origin.y() * dpr) + dy);
+            if(at.x() < 0 || at.y() < 0 || at.x() + want.width() > image.width() || at.y() + want.height() > image.height()) continue;
+            bool same = true;
+            for(int y = 0; same && y < want.height(); ++y)
+                for(int x = 0; x < want.width(); ++x)
+                    if(image.pixel(at.x() + x, at.y() + y) != want.pixel(x, y)) { same = false; break; }
+            if(same) return true;
+        }
+    return false;
+}
+// A widget at a fractional DPR sits at a fractional physical position (logical x DPR); the art is painted from there, so the expected
+// raster must be painted with the same sub-pixel phase (in logical units for a painter whose device has this DPR).
+static QPointF subPixelPhase(QWidget* widget, const QRect& logical) {
+    QWidget* top = widget->window();
+    const qreal dpr = top->devicePixelRatioF();
+    const QPoint origin = widget->mapTo(top, logical.topLeft());
+    return QPointF((origin.x() * dpr - qFloor(origin.x() * dpr)) / dpr, (origin.y() * dpr - qFloor(origin.y() * dpr)) / dpr);
 }
 static QImage grabBox(QCheckBox* check) { return grabRegion(check, boxRect(check)); }
 static QColor surroundOf(QCheckBox* check) { return grabRegion(check, QRect(-2, check->height() / 2, 1, 1)).pixelColor(0, 0); }
@@ -271,13 +301,21 @@ private Q_SLOTS:
         auto* ro = child<QCheckBox>(d, "propsReadOnly");
         QVERIFY(ro && ro->isEnabled());
         const qreal dpr = ro->devicePixelRatioF();
+        if(qEnvironmentVariableIsSet("QT_SCALE_FACTOR")) QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR").toDouble());   // qreal, não int
+        {   // o raster do motor sai na caixa física (13 x DPR, arredondado para cima) com o DPR pedido: não é 1x ampliado
+            const QPixmap pm = ExplorerIcons::icon(QStringLiteral("checkbox-checked")).pixmap(QSize(13, 13), dpr);
+            QCOMPARE(pm.size(), QSize(qCeil(13 * dpr), qCeil(13 * dpr)));
+            QCOMPARE(pm.devicePixelRatio(), dpr);
+        }
         const double area = dpr * dpr;
         const QColor surround = surroundOf(ro);   // fundo real da página, onde o contraste é medido
         const auto expectedArt = [&](const char* name) {
-            QImage expected(QSize(13, 13) * dpr, QImage::Format_ARGB32_Premultiplied);
+            QImage expected(QSize(15, 15) * dpr, QImage::Format_ARGB32_Premultiplied);   // 1 px de fundo além da arte (fase subpixel)
             expected.setDevicePixelRatio(dpr);
             expected.fill(surround);
             QPainter painter(&expected);
+            painter.setRenderHint(QPainter::Antialiasing);   // as ClassicCheck::paintEvent
+            painter.translate(subPixelPhase(ro, boxRect(ro)));
             ExplorerIcons::icon(QString::fromLatin1(name)).paint(&painter, QRect(0, 0, 13, 13));
             return expected;
         };
@@ -285,14 +323,14 @@ private Q_SLOTS:
         const QImage off = grabBox(ro);
         QVERIFY2(countRgb(off, 0x626262) >= int(16 * area), qPrintable(QString::number(countRgb(off, 0x626262))));
         QCOMPARE(countRgb(off, 0x333333), 0);   // a borda do painter antigo
-        QCOMPARE(off, expectedArt("checkbox-unchecked"));
+        QVERIFY2(windowContains(ro, boxRect(ro), expectedArt("checkbox-unchecked")), "a arte desmarcada não aparece pixel a pixel na janela real");
         ro->setChecked(true);
         const QImage on = grabBox(ro);
         QVERIFY2(countRgb(on, 0x005FB8) >= int(100 * area), qPrintable(QString::number(countRgb(on, 0x005FB8))));
         QCOMPARE(countRgb(on, 0x0067c0), 0);
-        QCOMPARE(on, expectedArt("checkbox-checked"));
+        QVERIFY2(windowContains(ro, boxRect(ro), expectedArt("checkbox-checked")), "a arte marcada não aparece pixel a pixel na janela real");
         const double cBorder = contrast(QColor(0x626262), surround), cFill = contrast(QColor(0x005FB8), surround);
-        qInfo().noquote() << QStringLiteral("contraste Propriedades (DPR %4): borda #626262 sobre %1 = %2:1; marcada #005FB8 = %3:1")
+        qInfo().noquote() << QStringLiteral("contraste Propriedades (DPR %4, fundo medido no grab da janela): borda #626262 sobre %1 = %2:1; marcada #005FB8 = %3:1")
                              .arg(surround.name()).arg(cBorder, 0, 'f', 2).arg(cFill, 0, 'f', 2).arg(dpr);
         QVERIFY(cBorder >= 3.0 && cFill >= 3.0);
         // O tri-state não tem SVG: o painter atual (traço branco sobre #0067c0), nos dois conjuntos.
@@ -318,13 +356,49 @@ private Q_SLOTS:
         auto* hidden = child<QCheckBox>(d, "propsHidden");
         QVERIFY(hidden && !hidden->isEnabled());
         QCOMPARE(countRgb(grabBox(hidden), 0x626262), 0);
-        // DPR 2 de verdade: o widget desenhado num alvo 2x tem a arte nítida (26 px, linhas de 2 px) sem reescala borrada.
+        // Alvo 2x explícito (só com DPR da janela inteiro: a 1,5 o fator do alvo não casa com o do widget e a checagem pixel a pixel acima cobre):
+        // o widget desenhado nele tem a arte nítida (26 px, linhas de 2 px) sem reescala borrada.
+        if(qFuzzyCompare(dpr, 1.0) || qFuzzyCompare(dpr, 2.0)) {
         QImage target(ro->size() * 2, QImage::Format_ARGB32_Premultiplied);
         target.setDevicePixelRatio(2);
         target.fill(surround);
         ro->render(&target);
         const QImage region = target.copy(QRect(0, (ro->height() - 13) / 2 * 2, 26, 26));
         QVERIFY2(countRgb(region, 0x626262) >= 80, qPrintable(QString::number(countRgb(region, 0x626262))));
+        }
+    }
+
+    void classicCheckKeepsThePainterWhenTheEngineYieldsNoIcon() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        const auto restore = qScopeGuard([old = ExplorerCleanIcon::resolver()] { ExplorerCleanIcon::resolver() = old; });
+        QVERIFY(touch(p("noart.txt"), "r"));
+        auto* d = open({p("noart.txt")});
+        d->show();
+        auto* ro = child<QCheckBox>(d, "propsReadOnly");
+        QVERIFY(ro);
+        QVERIFY(countRgb(grabBox(ro), 0x626262) > 0);   // com o motor: arte Clean
+        ExplorerCleanIcon::resolver() = [](const QString&) { return QIcon(); };
+        QVERIFY(ExplorerIcons::cleanSetActive());
+        QVERIFY(ExplorerCleanIcon::checkboxArt(ro).isNull());
+        const QImage off = grabBox(ro);
+        QCOMPARE(countRgb(off, 0x626262), 0);
+        QVERIFY2(countRgb(off, 0x333333) > 0, "sem ícone o painter antigo precisa desenhar a borda");
+        ro->setChecked(true);
+        const QImage on = grabBox(ro);
+        QCOMPARE(countRgb(on, 0x005FB8), 0);
+        QVERIFY2(countRgb(on, 0x0067c0) > 0, "sem ícone o painter antigo precisa preencher a caixa marcada");
+        ro->setChecked(false);
+    }
+
+    void errorPromptKeepsTheStyleWarningWhenTheEngineYieldsNoIcon() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
+        SetOverride set;
+        set.set(true);
+        const auto restore = qScopeGuard([old = ExplorerCleanIcon::resolver()] { ExplorerCleanIcon::resolver() = old; });
+        ExplorerCleanIcon::resolver() = [](const QString&) { return QIcon(); };
+        withErrorBox([](QMessageBox* box) { QCOMPARE(box->icon(), QMessageBox::Warning); });
     }
 
     void errorPromptUsesTheCleanWarningIconAndFallsBack() {

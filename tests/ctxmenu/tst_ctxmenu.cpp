@@ -302,8 +302,16 @@ private Q_SLOTS:
                 if(clean) QVERIFY(iconImage(terminal->icon()) == iconImage(ExplorerIcons::icon(QStringLiteral("terminal"))));
                 else QVERIFY(iconImage(terminal->icon()) == iconImage(QIcon::fromTheme(QStringLiteral("utilities-terminal"))));
                 if(clean) QVERIFY(!iconImage(terminal->icon()).isNull());
-                for(QAction* act : m->actions())
-                    if(!act->isSeparator() && act != terminal) QVERIFY2(act->icon().isNull(), qPrintable(act->text()));
+                for(QAction* act : m->actions()) {
+                    if(act->isSeparator() || act == terminal) continue;
+                    // "Editar no editor de texto" mantém o ícone de tema do editor (comportamento existente, depende do tema do host):
+                    // fica fora da asserção isNull, mas não pode trazer arte Clean.
+                    if(act->objectName() == QLatin1String("explorerClassicEditor")) {
+                        QVERIFY(iconImage(act->icon()) == iconImage(QIcon::fromTheme(QStringLiteral("accessories-text-editor"))));
+                        continue;
+                    }
+                    QVERIFY2(act->icon().isNull(), qPrintable(act->text()));
+                }
             };
             rightClick(w, QStringLiteral("Documentos"), verify);                                        // só pastas
             QVERIFY(!QTest::currentTestFailed());

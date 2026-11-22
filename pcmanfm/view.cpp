@@ -30,6 +30,7 @@
 #include "explorerchrome.h"
 #include "explorerproperties.h"
 #include "explorericons.h"
+#include "explorercleanicon.h"
 #include "explorercontextmenu.h"
 #include <QAction>
 #include <QPainter>
@@ -60,10 +61,7 @@ namespace {
 // D6 modern context menu: the clean art (`open-in-new-tab`, `open-in-new-window`, `terminal`) only while the clean set is active and has
 // the name; otherwise the previous freedesktop name resolves through the icon theme exactly as before.
 QIcon menuIcon(const QString& cleanName, const QString& themeName) {
-    if(ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(cleanName, false).contains(QStringLiteral("win11-clean"))) {
-        const QIcon art = ExplorerIcons::icon(cleanName);
-        if(!art.isNull()) return art;
-    }
+    if(const QIcon art = ExplorerCleanIcon::cleanArt(cleanName); !art.isNull()) return art;
     return QIcon::fromTheme(themeName);
 }
 

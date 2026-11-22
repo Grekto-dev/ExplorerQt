@@ -3,6 +3,7 @@
 
 #include "application.h"
 #include "explorericons.h"
+#include "explorercleanicon.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "tabpage.h"
@@ -16,8 +17,6 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QStyleOptionButton>
-#include <QStyleOptionFocusRect>
-#include <QStylePainter>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
@@ -46,9 +45,13 @@ struct Options {
     }
 };
 
+class OptionsCheckBox;
+
 class OptionsStyle final : public QProxyStyle {
 public:
     OptionsStyle() : QProxyStyle(QStyleFactory::create(QStringLiteral("Fusion"))) {}
+    // Defined after OptionsCheckBox: skips the style's own indicator of a check box that is about to paint the clean SVG.
+    void drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override;
     int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
                   QStyleHintReturn* result) const override {
         if(hint == SH_DialogButtonLayout) return QDialogButtonBox::WinLayout;
@@ -56,36 +59,26 @@ public:
     }
 };
 
-// D5 `checkbox-unchecked` / `checkbox-checked` (13x13, coloured, the same artwork in both schemes): used only while the clean set
-// is active and has the art. PartiallyChecked and disabled boxes have no captured art and keep the painter below.
-QString cleanCheckboxArt(const QCheckBox* box) {
-    if(!box->isEnabled() || box->checkState() == Qt::PartiallyChecked || !ExplorerIcons::cleanSetActive()) return {};
-    const QString name = box->isChecked() ? QStringLiteral("checkbox-checked") : QStringLiteral("checkbox-unchecked");
-    return ExplorerIcons::resourcePath(name, false).contains(QStringLiteral("win11-clean")) ? name : QString();
-}
-
 // Keep the indicator on the light surface even if a platform style draws a dark one.
 class OptionsCheckBox final : public QCheckBox {
 public:
     using QCheckBox::QCheckBox;
+    bool paintsArtIndicator() const { return artIndicator_; }
+private:
+    bool artIndicator_ = false;
 protected:
     void paintEvent(QPaintEvent* event) override {
-        if(const QString art = cleanCheckboxArt(this); !art.isEmpty()) {
-            // Same pieces as QCommonStyle's CE_CheckBox, minus the style's own indicator (the SVG replaces it).
-            QStylePainter p(this);
+        if(const QIcon art = ExplorerCleanIcon::checkboxArt(this); !art.isNull()) {
+            // Label, mnemonic and focus are the style's own (QCheckBox::paintEvent, identical to the Fluent path); only the
+            // indicator is withheld (OptionsStyle::drawPrimitive) and replaced by the SVG, over the real page background.
+            artIndicator_ = true;
+            QCheckBox::paintEvent(event);
+            artIndicator_ = false;
             QStyleOptionButton button;
             initStyleOption(&button);
-            QStyleOptionButton contents = button;
-            contents.rect = style()->subElementRect(QStyle::SE_CheckBoxContents, &button, this);
-            p.drawControl(QStyle::CE_CheckBoxLabel, contents);
-            if(button.state & QStyle::State_HasFocus) {
-                QStyleOptionFocusRect focus;
-                focus.QStyleOption::operator=(button);
-                focus.rect = style()->subElementRect(QStyle::SE_CheckBoxFocusRect, &button, this);
-                p.drawPrimitive(QStyle::PE_FrameFocusRect, focus);
-            }
             const QRect r = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &button, this);
-            ExplorerIcons::icon(art).paint(&p, QRect(r.topLeft() + QPoint((r.width() - 13) / 2, (r.height() - 13) / 2), QSize(13, 13)));
+            QPainter p(this);
+            art.paint(&p, QRect(r.topLeft() + QPoint((r.width() - 13) / 2, (r.height() - 13) / 2), QSize(13, 13)));
             return;
         }
         QCheckBox::paintEvent(event);
@@ -106,6 +99,13 @@ protected:
         }
     }
 };
+
+void OptionsStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const {
+    if(element == PE_IndicatorCheckBox) {
+        if(const auto* box = dynamic_cast<const OptionsCheckBox*>(widget); box && box->paintsArtIndicator()) return;
+    }
+    QProxyStyle::drawPrimitive(element, option, painter, widget);
+}
 
 class ExplorerFolderOptions final : public QDialog {
     Q_DECLARE_TR_FUNCTIONS(ExplorerFolderOptions)
