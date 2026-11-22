@@ -99,12 +99,26 @@ bool cleanSetInUse() {
     return g_preferClean;
 }
 
-// Picks the light or dark artwork of one icon NAME for the effective colour scheme and icon set, per requested pixel size
-// (a hand-hinted <name>@N.svg is used when N matches the device pixel size exactly, otherwise the scalable file). Dark SVGs
-// are generated with the dark palette; artwork without a dark variant goes through recolorForDark. Disabled is the Normal
-// glyph at 36 % opacity, so icons without a Disabled file never look enabled. Files are resolved at paint time, so an icon
-// created before a light/dark or clean/fluent switch follows it. The device pixel ratio is applied exactly once, by the
-// inner QIcon, and passed through scaledPixmap().
+struct RasterKey {
+    QSize pixelBox;
+    qreal dpr;
+    QIcon::Mode mode;
+    QIcon::State state;
+    bool dark;
+    bool clean;
+
+    friend bool operator==(const RasterKey& a, const RasterKey& b) noexcept {
+        return a.pixelBox == b.pixelBox && a.dpr == b.dpr && a.mode == b.mode && a.state == b.state
+            && a.dark == b.dark && a.clean == b.clean;
+    }
+    friend size_t qHash(const RasterKey& key, size_t seed) noexcept {
+        return qHashMulti(seed, key.pixelBox.width(), key.pixelBox.height(), key.dpr,
+                          int(key.mode), int(key.state), key.dark, key.clean);
+    }
+};
+
+// Re-resolve the artwork for the current scheme/set, even on an existing QIcon.
+// Disabled is still the Normal artwork at 36 % opacity.
 class ThemedSvgEngine final : public QIconEngine {
 public:
     explicit ThemedSvgEngine(QString name) : name_(std::move(name)) {}
@@ -114,31 +128,44 @@ public:
     bool isNull() override { return false; }     // ExplorerIcons::icon() only creates it for resolvable names
     QSize actualSize(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return fileIcon(ExplorerIcons::resourcePath(name_, false)).actualSize(size, mode, state); }
     QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return fileIcon(ExplorerIcons::resourcePath(name_, false)).availableSizes(mode, state); }
-    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return scaledPixmap(size, mode, state, 1.0); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return rasterize(size, mode, state, 1.0); }
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        // QIcon passed a device-pixel size to this virtual before Qt 6.8.
+        return rasterize(size, mode, state, scale);
+#else
+        return rasterize(size * scale, mode, state, scale);
+#endif
+    }
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const qreal dpr = painter->device() ? painter->device()->devicePixelRatio() : 1.0;
+        painter->drawPixmap(rect, rasterize(rect.size() * dpr, mode, state, dpr));
+    }
+private:
+    QPixmap rasterize(const QSize& pixelBox, QIcon::Mode mode, QIcon::State state, qreal dpr) {
+        if(pixelBox.isEmpty()) return {};
         const bool dark = ExplorerAnimation::darkMode();
         const bool clean = ExplorerIcons::cleanSetActive();
-        const int pixels = qRound(qMax(size.width(), size.height()) * scale);
-        const quint64 key = (quint64(quint32(size.width()) & 0xffff) << 48) | (quint64(quint32(size.height()) & 0xffff) << 32)
-                          | (quint64(quint32(qRound(scale * 100)) & 0xfff) << 20) | (quint64(mode) << 8) | (quint64(state) << 4)
-                          | (quint64(dark) << 1) | quint64(clean);
+        // The resource variant is a function of name_ (per engine), the scheme/set and the fitted physical size.
+        // The cached pixmap also carries DPR metadata, so keep the exact value even for identical physical boxes.
+        const RasterKey key{pixelBox, dpr, mode, state, dark, clean};
         const auto hit = cache_.constFind(key);
         if(hit != cache_.cend()) return hit.value();
+        // The bundled canvases are square; match the variant to the edge that actually limits the raster.
+        const int pixels = qMin(pixelBox.width(), pixelBox.height());
         const QString darkPath = ExplorerIcons::resourcePath(name_, true, pixels);
         const QString lightPath = ExplorerIcons::resourcePath(name_, false, pixels);
         const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
         const QString path = dark ? darkPath : lightPath;
-        // The inner icon is asked for `size` at `scale` (it multiplies once); Disabled is made here, not by Qt.
-        QPixmap base = path.isEmpty() ? QPixmap() : fileIcon(path).pixmap(size, scale, mode == QIcon::Disabled ? QIcon::Normal : mode, state);
-        if(dark && !darkArt && !lightPath.isEmpty()) {   // no dark file: recolour the light artwork
-            base = fileIcon(lightPath).pixmap(size, scale, mode == QIcon::Disabled ? QIcon::Normal : mode, state);
-            const qreal dpr = base.devicePixelRatio();
-            base = QPixmap::fromImage(ExplorerIcons::recolorForDark(base.toImage()));
-            base.setDevicePixelRatio(dpr);
-        }
-        if(mode == QIcon::Disabled && !base.isNull()) {
+        const bool recolor = dark && !darkArt && !lightPath.isEmpty();
+        const QString& source = recolor ? lightPath : path;
+        // Render at 1× into the already physical box; never let the inner engine apply DPR again.
+        const auto baseMode = mode == QIcon::Disabled ? QIcon::Normal : mode;
+        QPixmap base = source.isEmpty() ? QPixmap() : fileIcon(source).pixmap(pixelBox, 1.0, baseMode, state);
+        if(base.isNull()) return base;
+        if(recolor) base = QPixmap::fromImage(ExplorerIcons::recolorForDark(base.toImage()));
+        if(mode == QIcon::Disabled) {
             QPixmap faded(base.size());
-            faded.setDevicePixelRatio(base.devicePixelRatio());
             faded.fill(Qt::transparent);
             QPainter painter(&faded);
             painter.setOpacity(kDisabledOpacity);
@@ -146,15 +173,12 @@ public:
             painter.end();
             base = faded;
         }
+        base.setDevicePixelRatio(dpr);
         if(cache_.size() > 512) cache_.clear();
         cache_.insert(key, base);
         return base;
     }
-    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
-        const qreal dpr = painter->device() ? painter->device()->devicePixelRatio() : 1.0;
-        painter->drawPixmap(rect, scaledPixmap(rect.size(), mode, state, dpr));
-    }
-private:
+
     const QIcon& fileIcon(const QString& path) const {
         auto it = files_.find(path);
         if(it == files_.end()) it = files_.insert(path, QIcon(path));
@@ -162,7 +186,7 @@ private:
     }
     QString name_;
     mutable QHash<QString, QIcon> files_;
-    mutable QHash<quint64, QPixmap> cache_;
+    QHash<RasterKey, QPixmap> cache_;
 };
 }
 
