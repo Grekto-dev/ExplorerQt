@@ -45,7 +45,7 @@ Aproximados (SSIM < 0,8 ou forma simplificada): `cut`, `paste`, `share` (seta/ar
   direito acento). No mapeamento são `colored:true` com `fill_light/fill_dark` = tinta medida (o acento fica em hex nos
   `.svg`/`.dark.svg`).
 
-## Comparação medida (resumo)
+## Comparação medida (resultados históricos da leva 1)
 
 Driver: `tools/icons/drivers/d4_compare.py` (usa `tools/icons/compare.py`; reescala a `viewBox` para que o recorte e o SVG
 estejam na mesma escala lógica, aplica opacidade 0,36 quando a captura mostra o estado desabilitado). Duas leituras:
@@ -143,4 +143,94 @@ mas a segmentação é heurística e não foi tratada nesta leva), claro 100 %/2
 ```sh
 /usr/bin/python3 tools/icons/drivers/d4_compare.py        # precisa de .state/p7/ref (fora do Git)
 /usr/bin/python3 tests/icons/test_clean_d4.py              # sem capturas
+```
+
+
+## Leva 3 — refinamento com as capturas a 100 % (claro e escuro), grade nativa
+
+Novas referências: `.state/p7/ref/inventory.pass2.json` (recortes `cmdbar/S7`, `tab/*`, `header/sort-*`, `navpane/*`, `menu/*`).
+Driver novo `tools/icons/drivers/d4_native.py`: renderiza o SVG (`viewBox 0 0 16 16`) **1:1 sobre a célula UIA de 16×16**
+(`extra.uia_rect` dos recortes da barra de comandos) com supersampling 8× e filtro de caixa, **sem alinhar por caixa de tinta**
+— então mede forma, espessura **e posição**. Para recortes sem retângulo UIA (aba, cabeçalho, painel de navegação, chevron de
+menu) a célula é centrada na caixa de tinta (deslocamento **UNMEASURED**). SSIM 7×7 em luma; `iou` = máscara de tinta
+(limiar 24/255); `mae` = erro absoluto médio RGB 0–255. `ctx-pass2-txt` identifica o contexto de captura, não o estado do
+comando. Os dois recortes de **Colar** (claro e escuro) mostram o comando desabilitado; o driver aplica opacidade 0,36
+ao SVG de Colar, tanto no “antes” quanto no “depois”. Os demais renders usam opacidade 1, inclusive Recortar habilitado.
+
+### Antes → depois (SSIM nativo 100 %, claro | escuro; "antes" = SVG da leva 1 medido pelo mesmo driver)
+
+| ícone | claro | escuro | IoU médio (depois) | MAE médio (depois) |
+|---|---|---|---|---|
+| new | 0.659 → 0.986 | 0.662 → 0.988 | 0.84 | 4.0 |
+| cut | 0.8352 → 0.9198 | 0.8269 → 0.9152 | 0.736 | 4.341 |
+| copy | 0.891 → 0.891 | 0.872 → 0.872 | 0.79 | 4.6 |
+| paste (desabilitado, opac. 0,36) | 0.8274 → 0.9940 | 0.8059 → 0.9941 | 0.919 | 1.069 |
+| rename | 0.958 → 0.958 | 0.963 → 0.963 | 0.79 | 4.9 |
+| share | 0.554 → 0.931 | 0.565 → 0.941 | 0.87 | 4.2 |
+| delete | 0.909 → 0.909 | 0.907 → 0.907 | 0.78 | 8.4 |
+| sort | 0.984 → 0.984 | 0.983 → 0.983 | 0.94 | 2.1 |
+| view | 0.995 → 0.995 | 0.995 → 0.995 | 1.00 | 0.9 |
+| panel-details | 0.930 → 0.930 | 0.931 → 0.931 | 0.80 | 4.7 |
+| tab-close | 0.971 → 0.971 | 0.898 → 0.898 | 0.93 | 4.7 |
+| tab-new | 0.997 → 0.997 | 0.987 → 0.987 | 1.00 | 0.9 |
+| sort-asc | 0.781 → 0.982 | 0.779 → 0.982 | 0.93 | 2.6 |
+| sort-desc | 0.838 → 0.977 | 0.838 → 0.972 | 0.93 | 2.8 |
+| expand | 0.933 → 0.990 | 0.882 → 0.993 | 1.00 | 1.2 |
+| collapse | — → 0.999 | — → 0.988 | 1.00 | 1.1 |
+| pin | 0.821 → 0.946 | 0.810 → 0.940 | 0.83 | 3.0 |
+| chevron-right | 0.945 → 0.945 | 0.927 → 0.927 | 0.73 | 2.8 |
+
+O “antes” e o “depois” da tabela usam o mesmo driver nativo, os mesmos recortes e as mesmas opacidades: só o SVG muda.
+Os resultados históricos a 300 %, com alinhamento por caixa de tinta, não são comparáveis aos da grade nativa a 100 %.
+A inclusão dos SVG no tema `win11-clean` comprova sua disponibilidade nesse tema, não que o aplicativo os selecione
+ou exiba em execução. Resumo do que mudou:
+
+- **Novo**: anel e "+" voltaram à caixa 15×15 (centro 7,5; antes 16×16): 0,66 → 0,99.
+- **Colar**: medi no recorte 300 % a prancheta (x 0,2–12, y 0–15,7, raio ≈1,7), o clipe (retângulo 4,6×2, r 1) e a folha da frente
+  (x 6,5–14, y 5–15,7, r ≈1,2), traço 1,0. O SSIM nativo de ≈0,994 vale só para o estado desabilitado; não mede o estado habilitado.
+- **Compartilhar**: moldura com cantos r 1,7 e abertura de 7 a 13,5 no topo/direita; seta **contornada** (cabeça 4,5 px, cauda curva
+  saindo de (5,7;10,3)); 0,56 → 0,93–0,94.
+- **Recortar**: argolas centradas em (4;13) e (12;13), r 2,5 (antes 2,3), lâminas cruzando em ≈(8;7,7) e começando em
+  y 0,5 para a ponta não sair do `viewBox`. Na grade nativa, o SSIM sobe e o MAE cai em ambos os temas em relação à
+  leva 1, mas o IoU cai: 0,7864 → 0,7347 no claro e 0,8019 → 0,7374 no escuro.
+- **Alfinete**: silhueta preenchida em caixa 11×11, tinta #95A0A6 **igual no claro e no escuro**: 0,82 → 0,94–0,95.
+- **Expandir (›)**: traço 1,5 (antes 1,2), caixa 6×9 do recorte 100 %: 0,93/0,88 → 0,99. Cores medidas: #8B8B8B claro,
+  #D9D9D9 escuro.
+- **Recolher (v, novo)**: chevron para baixo do nó expandido, **captura real** (`navpane/este-computador-expandido`), caixa 9×6,
+  traço 1,5; cor medida #1B1B1B/#FFFFFF (o nó expandido usa a tinta do texto, o recolhido a cinza): 0,999 / 0,988.
+- **Sort-asc / sort-desc**: agora há capturas reais **claro e escuro** em `header/sort-up|down` (antes só escuro 100 %). Traço
+  ≈1,0 a 45°, caixas 8×5 e 7×4, cores medidas no pixel mais forte (#595959 claro, #ABABAB escuro): 0,78/0,84 → 0,97–0,98.
+  `sort-desc` deixou de ser espelho de `sort-asc` (tem captura própria).
+- **Sem alteração**: copy 0,87–0,89, rename 0,96, delete 0,91, sort 0,98, view 0,995, panel-details 0,93, tab-new 0,99–1,0,
+  tab-close 0,90–0,97 (o × escuro tem 1 px de antialiasing a mais no recorte), chevron-right 0,93–0,95 (comparado ao chevron
+  de submenu `menu/classificar/agrupar-por`, ainda com cor #767676/#C3C3C3 UNMEASURED no tema do app).
+
+### Posição do glifo na célula de 16 px (medida)
+
+- **Barra de comandos**: a célula UIA é 16×16 e as caixas de tinta ficam em: Novo 0–15×0–15, Recortar 1–15×0–16, Copiar 1–15×1–15,
+  Colar 1–15×0–16, Renomear 0–16×0–16, Compartilhar 1–16×1–15, Excluir 0–16×0–16 (≈15,3 largura), Classificar 0–16×2–14,
+  Visualizar 0–16×3–13, Detalhes 0–16×2–14. Os SVG foram desenhados **nessas coordenadas**; a coluna `svg_ink_box_in_cell` do
+  JSON confere (iguais às do recorte, ±0,5 px de antialiasing).
+- **Controles `control-tight` (32×32 lógicos)**: deslocamento do centro da tinta ao centro do controle a 300 %: Voltar/Avançar
+  (0; −0,33), Subir (−0,33; 0), Atualizar (0; 0), nova aba/fechar aba (−0,33; −0,33), alternar ícones grandes (−0,17; −0,17).
+  Ou seja, **≤ 1 px físico a 300 % e não representável a 100 %**: os glifos ficam centrados em (8; 8) e o deslocamento fica só
+  registrado aqui (aplicá-lo piorou a comparação nativa: tab-close 0,97 → 0,71).
+- Mais opções (`more`, controle de 48×46 a 300 %) e "…" do caminho (`see-more`) estão em controles de largura variável:
+  deslocamento −2,0/+1,17 e +0,5/−1,0 em relação ao controle, **não** usado (dependente do layout).
+
+### Espelhos — procurei capturas reais
+
+- `collapse`, `sort-desc`, `expand`: **captura real** agora.
+- `chevron-left`: nenhuma captura mostra uma seta esquerda isolada (nem voltar é chevron). Continua **espelho de `chevron-right`**
+  (que é real); UNMEASURED como forma independente.
+- `chevron-up`: não há chevron para cima fora do cabeçalho de ordenação (já coberto por `sort-asc`, 8×5). Continua **espelho de
+  `chevron-down`** (dropdown da barra de comandos, 5,3×3, real); UNMEASURED.
+- `back`/`forward`: `forward` continua espelho de `back` (as duas capturas medidas coincidem na caixa 12×11,3).
+
+### Reprodução
+
+```sh
+/usr/bin/python3 tools/icons/drivers/d4_native.py   # grade 1:1 a 100 %, JSON em .state/p7/out/d4/d4_native.json
+/usr/bin/python3 tools/icons/drivers/d4_compare.py  # comparação 300 % da leva 1 (alinhada + posicionada)
+/usr/bin/python3 tests/icons/test_clean_d4.py       # só os arquivos do d4; passa com ou sem a árvore mesclada
 ```

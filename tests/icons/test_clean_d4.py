@@ -31,8 +31,8 @@ EXPECTED_INK = {
     'delete': (15.33, 16), 'sort': (16, 12), 'view': (16, 10), 'panel-details': (16, 12), 'more': (16, 3),
     'see-more': (11.33, 2.67), 'back': (12, 11.33), 'forward': (12, 11.33), 'up': (11.33, 12), 'refresh': (12, 12),
     'tab-new': (10, 10), 'plus': (10, 10), 'tab-close': (8.67, 8.67), 'chevron-right': (4.67, 8),
-    'chevron-left': (4.67, 8), 'chevron-down': (5.33, 3), 'chevron-up': (5.33, 3), 'expand': (5, 8.33),
-    'sort-asc': (7, 4.67), 'sort-desc': (7, 4.67), 'pin': (10.33, 10.33),
+    'chevron-left': (4.67, 8), 'chevron-down': (5.33, 3), 'chevron-up': (5.33, 3), 'expand': (6, 9),
+    'sort-asc': (8, 5), 'sort-desc': (7, 4), 'pin': (11, 11), 'collapse': (9, 6),
 }
 INK_TOL = 0.8
 TWO_TONE = {'new', 'cut', 'copy', 'paste', 'rename', 'share', 'sort', 'panel-details'}
@@ -66,11 +66,20 @@ class D4Tests(unittest.TestCase):
                 if p.is_file():
                     shutil.copy(p, cls.root / 'svg' / p.name)
         (cls.root / 'provenance.json').write_text(json.dumps({'schema': 1, 'icons': cls.prov}))
+        # isolated mapping: whatever the real mapping.json looks like (base or merged with d1-d6), only the d4 names
+        # keep a file here; every other entry is emptied so that the tmp tree contains d4 files alone
         base = json.loads((CLEAN / 'mapping.json').read_text())
-        by = {e['name']: e for e in base['icons']}
+        by = {}
+        for e in base['icons']:
+            e = dict(e)
+            e['file'] = ''
+            e['sizes'] = []
+            by[e['name']] = e
+        defaults = {'family': 'F5', 'category': 'action', 'context': 'actions', 'aliases': [], 'fluent_fallback': False}
         for e in cls.mapping:
-            merged = dict(by[e['name']])
+            merged = dict(by.get(e['name']) or dict(defaults, name=e['name']))
             merged.update({k: v for k, v in e.items() if k in ('file', 'sizes', 'colored', 'fill_light', 'fill_dark')})
+            merged['fluent_fallback'] = merged.get('fluent_fallback', False)
             by[e['name']] = merged
         base['icons'] = list(by.values())
         (cls.root / 'mapping.json').write_text(json.dumps(base))
@@ -83,8 +92,6 @@ class D4Tests(unittest.TestCase):
     def test_files_and_fragments(self):
         names = [e['name'] for e in self.mapping]
         self.assertEqual(sorted(names), sorted(EXPECTED_INK))
-        base_names = {e['name'] for e in json.loads((CLEAN / 'mapping.json').read_text())['icons']}
-        self.assertLessEqual(set(names), base_names, 'd4 must only use existing mapping names (no new ones)')
         for e in self.mapping:
             n = e['name']
             self.assertEqual(e['file'], n + '.svg')
@@ -119,6 +126,8 @@ class D4Tests(unittest.TestCase):
             self.assertIn(e['name'], names)
         digest, count = bct.check(self.root)
         self.assertGreater(count, 20)
+        # the files are listed by their stems inside the built theme
+        self.assertTrue(any((out / 'win11-clean').rglob('collapse*')))
 
     def test_dark_variant_differs_only_in_accent(self):
         for n in TWO_TONE:

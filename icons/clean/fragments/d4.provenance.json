@@ -6,12 +6,14 @@
   "refs": [
    "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
    "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
-   "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+   "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png",
+   "cmdbar/S7/novo|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/novo|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "new.dark",
@@ -20,12 +22,14 @@
   "refs": [
    "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
    "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
-   "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+   "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png",
+   "cmdbar/S7/novo|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/novo|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "cut",
@@ -34,12 +38,14 @@
   "refs": [
    "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
    "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
-   "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+   "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png",
+   "cmdbar/S7/recortar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/recortar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.5 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "cut.dark",
@@ -48,12 +54,14 @@
   "refs": [
    "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
    "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
-   "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+   "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png",
+   "cmdbar/S7/recortar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/recortar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.5 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "copy",
@@ -62,12 +70,14 @@
   "refs": [
    "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
    "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
-   "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+   "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png",
+   "cmdbar/S7/copiar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/copiar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "copy.dark",
@@ -76,12 +86,14 @@
   "refs": [
    "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
    "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
-   "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+   "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png",
+   "cmdbar/S7/copiar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/copiar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "paste",
@@ -90,12 +102,14 @@
   "refs": [
    "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
    "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
-   "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+   "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png",
+   "cmdbar/S7/colar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/colar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "paste.dark",
@@ -104,12 +118,14 @@
   "refs": [
    "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
    "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
-   "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+   "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png",
+   "cmdbar/S7/colar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/colar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "rename",
@@ -118,12 +134,14 @@
   "refs": [
    "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
    "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
-   "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+   "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png",
+   "cmdbar/S7/renomear|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/renomear|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "rename.dark",
@@ -132,12 +150,14 @@
   "refs": [
    "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
    "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
-   "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+   "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png",
+   "cmdbar/S7/renomear|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/renomear|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "share",
@@ -146,12 +166,14 @@
   "refs": [
    "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
    "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
-   "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+   "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png",
+   "cmdbar/S7/compartilhar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/compartilhar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "share.dark",
@@ -160,12 +182,14 @@
   "refs": [
    "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
    "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
-   "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+   "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png",
+   "cmdbar/S7/compartilhar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/compartilhar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "delete",
@@ -174,12 +198,14 @@
   "refs": [
    "chrome/excluir/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/excluir_glyph_enabled.png",
    "chrome/excluir/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/excluir_glyph_enabled.png",
-   "chrome/excluir/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/excluir_glyph_enabled.png"
+   "chrome/excluir/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/excluir_glyph_enabled.png",
+   "cmdbar/S7/excluir|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/excluir|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"bin: lid, handle, tapered body, two bars; stroke 1; ink 15.3x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"bin: lid, handle, tapered body, two bars; stroke 1; ink 15.3x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "sort",
@@ -188,12 +214,14 @@
   "refs": [
    "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
    "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
-   "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+   "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png",
+   "cmdbar/S7/classificar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/classificar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "sort.dark",
@@ -202,12 +230,14 @@
   "refs": [
    "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
    "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
-   "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+   "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png",
+   "cmdbar/S7/classificar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/classificar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "view",
@@ -215,12 +245,14 @@
   "ref_sha256": "f29227550feb854fbe3e581a79acb46db4d4c0391b8476baa9905493b7ba5d00",
   "refs": [
    "chrome/visualizar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/visualizar_glyph_enabled.png",
-   "chrome/visualizar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/visualizar_glyph_enabled.png"
+   "chrome/visualizar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/visualizar_glyph_enabled.png",
+   "cmdbar/S7/visualizar|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/visualizar|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"four horizontal lines stroke 1 pitch 3; ink 16x10\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"four horizontal lines stroke 1 pitch 3; ink 16x10\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "panel-details",
@@ -229,12 +261,14 @@
   "refs": [
    "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
    "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
-   "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+   "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png",
+   "cmdbar/S7/detalhes|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/detalhes|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "panel-details.dark",
@@ -243,12 +277,14 @@
   "refs": [
    "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
    "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
-   "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+   "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png",
+   "cmdbar/S7/detalhes|ctx-pass2-txt|light|100|S7-l1-pass2-txt",
+   "cmdbar/S7/detalhes|ctx-pass2-txt|dark|100|S7-d1-pass2-txt"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "more",
@@ -426,49 +462,70 @@
  {
   "id": "expand",
   "family": "F5",
-  "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+  "ref_sha256": "d9f4bfa255973a6ee4641fc1358a8d90e89c5e6eb93a90e663eb2dd303704c68",
   "refs": [
+   "navpane/onedrive/chevron|normal-recolhido|light|100|S3-l1-base",
+   "navpane/onedrive/chevron|normal-recolhido|dark|100|S3-d1-base",
    "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane tree chevron 5x8.3 stroke 1.2 (light measured; dark colour UNMEASURED)\", \"measured_ink_dark\": \"#9D9D9D\", \"measured_ink_light\": \"#8B8B8B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane chevron, collapsed node; stroke 1.5 (sweep on 100% crops light+dark); colour #8B8B8B/#D9D9D9 measured peaks\", \"measured_ink_dark\": \"#D9D9D9\", \"measured_ink_light\": \"#8B8B8B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "sort-asc",
   "family": "F4",
-  "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+  "ref_sha256": "016da182315e1a9b5d017928ec9bc5796ac55287b5f123f46d291886fa89cfa3",
   "refs": [
+   "header/sort-up|crescente|light|100|S1-l1-base",
+   "header/sort-up|crescente|dark|100|S1-d1-base",
    "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron 7x4.2 stroke 0.8 (dark 100 measured; light colour UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron, real light+dark 100% captures, stroke 1.0, 45deg, 7x4 centreline; colour = peak pixel #595959/#ABABAB\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#595959\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "sort-desc",
   "family": "F4",
-  "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+  "ref_sha256": "6c1b31fcae5f8b1c2770fe7de3841cc00ce841de5841d84e36ba8ffeb72b2514",
   "refs": [
+   "header/sort-down|decrescente|light|100|S1-l1-hdr-size-1",
+   "header/sort-down|decrescente|dark|100|S1-d1-hdr-size-1",
    "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"derived_from\": \"sort-asc\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of sort-asc (derived, UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"derived_from\": \"sort-asc\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron down, real light+dark 100% captures, stroke 0.9\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#595959\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "pin",
   "family": "F5",
-  "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+  "ref_sha256": "2b6e9266bcad8a1db4f0e3810dc80c4764da9f90de4338135938eef07ac18199",
   "refs": [
+   "navpane/downloads/alfinete|normal-recolhido|light|100|S3-l1-base",
+   "navpane/downloads/alfinete|normal-recolhido|dark|100|S3-d1-base",
    "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
   ],
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane pin, filled slanted pin 10.3x10.3 (approximate; light measured, dark colour UNMEASURED)\", \"measured_ink_dark\": \"#959FA6\", \"measured_ink_light\": \"#959FA6\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane pin glyph, filled silhouette of 11x11 box drawn by hand from the 300% grid; theme-invariant #95A0A6\", \"measured_ink_dark\": \"#95A0A6\", \"measured_ink_light\": \"#95A0A6\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "collapse",
+  "family": "F5",
+  "ref_sha256": "6cfda45425752644e3b5d5219d28d5db9cadfdf3bd8cce5980a9d3dfd699fb7f",
+  "refs": [
+   "navpane/este-computador-expandido/chevron|este-computador-expandido|light|100|S3-l1-thispc-exp",
+   "navpane/este-computador-expandido/chevron|este-computador-expandido|dark|100|S3-d1-thispc-exp"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-22",
+  "notes": "{\"geometry\": \"nav-pane tree chevron, expanded node (real capture); 9x6 box, stroke 1.5 tuned by sweep on 100% crops\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"viewBox\": \"0 0 16 16\"}"
  }
 ]
