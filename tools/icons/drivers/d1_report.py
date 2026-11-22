@@ -25,6 +25,11 @@ def pick(icon, theme, scale, view):
     return None
 
 
+LIGHT_NO_EMBLEM = {'favorites', 'folder-contacts', 'folder-saved-games', 'folder-links', 'folder-searches'}
+BASE = json.loads((HERE / 'd1_baseline_leva2.json').read_text())
+NAVROWS = json.loads((OUTDIR / 'results_navpane.json').read_text())
+
+
 def table(theme, scale, views, title):
     out = ['### %s' % title, '', 'Each cell: SSIM / IoU / MAE (0-255) / dE76 of the ink core. `-` = no usable reference crop.', '',
            '| icon | ' + ' | '.join('%s (%s px)' % (v, n) for v, n in views) + ' |', '|---|' + '---|' * len(views)]
@@ -32,8 +37,38 @@ def table(theme, scale, views, title):
         cs = []
         for v, n in views:
             r = pick(ic, theme, scale, v)
-            cs.append(cell(r) if r else '-')
+            cs.append('excl.*' if (theme == 'light' and ic in LIGHT_NO_EMBLEM and r) else (cell(r) if r else '-'))
         out.append('| `%s` | ' % ic + ' | '.join(cs) + ' |')
+    out.append('')
+    return out
+
+
+def before_after():
+    cols = [('small', 'Escuro 100 % 16 px', 'Escuro, 100 %', 0), ('content', '32 px', 'Escuro, 100 %', 1), ('medium', '48 px', 'Escuro, 100 %', 2),
+            ('large', '96 px', 'Escuro, 100 %', 3), ('xl', '256 px (300 %)', 'Escuro, 300 % (recorte de 256 px físicos, a melhor referência de detalhe)', 0)]
+    out = ['### Antes → depois da leva 3 (SSIM, escuro; antes = relatório da leva 2)', '', '| icon | ' + ' | '.join(c[1] for c in cols) + ' |', '|---|' + '---|' * len(cols)]
+    for ic in ORDER:
+        cs = []
+        for v, _, sec, k in cols:
+            r = pick(ic, 'dark', 300 if v == 'xl' else 100, v)
+            old = BASE.get(sec, {}).get(ic, ['-'] * 5)[k]
+            o = old.split(' / ')[0] if old not in ('-', '') else '-'
+            cs.append('%s → %s' % (o, ('%.3f' % r['ssim']) if r else '-'))
+        out.append('| `%s` | ' % ic + ' | '.join(cs) + ' |')
+    out.append('')
+    return out
+
+
+def nav_table():
+    out = ['### P2 — ícones de 16 px do painel de navegação (100 %, `P2-crops/F5/navpane__*__icone__normal-recolhido`)', '',
+           'SSIM / IoU / MAE / dE76 do núcleo. Os recortes escuros repetem os de 16 px da passada 1; os claros são novos.', '',
+           '| icon | escuro | claro |', '|---|---|---|']
+    for ic in ('home', 'desktop', 'downloads', 'documents', 'pictures', 'music', 'videos'):
+        cs = []
+        for th in ('dark', 'light'):
+            r = [x for x in NAVROWS if x['icon'] == ic and x['theme'] == th]
+            cs.append(cell(r[0]) if r else '-')
+        out.append('| `%s` | %s | %s |' % (ic, cs[0], cs[1]))
     out.append('')
     return out
 
@@ -75,7 +110,7 @@ L += ['# Ícones clean room F1 (pastas e pastas especiais): relatório de mediç
       '- Geometria da aba/degrau: pontos de borda medidos nas linhas do recorte 256 e curvas ajustadas por busca de pequenos parâmetros '
       '(erro máximo ≈ 1,3 px na aba e 0,7 px no degrau, em unidades de 224×176).',
       '- Variantes: `@16` (pasta 15×13 com borda inferior de 1 px; Documentos/Downloads/Imagens/Músicas/Vídeos/Área de Trabalho são **só o emblema** '
-      'a 16 px, como o Windows mostra na lista) e `@32` (barras de 1 px) para a família da pasta; bibliotecas têm `@48` com proporção mais alta. '
+      'a 16 px, como o Windows mostra na lista) e `@32` (barras de 1 px) para a família da pasta; bibliotecas têm `@48` redesenhado em unidades de pixel (leva 3). '
       'Não há `@24` (o Explorer não oferece 24 px).',
       '- Métricas: `compare.py` alinha pelas caixas de tinta (esconde erro de tamanho/posição; por isso a tabela de tamanho nativo abaixo), '
       'SSIM em luma (janela 7×7), IoU das máscaras, MAE por canal, ΔE76 do núcleo da tinta. Não há limiar de aceitação: servem para comparar '
@@ -84,42 +119,9 @@ L += table('dark', 100, [('small', 16), ('content', 32), ('medium', 48), ('large
 L += table('dark', 300, [('xl', 256)], 'Escuro, 300 % (recorte de 256 px físicos, a melhor referência de detalhe)')
 L += table('light', 100, [('small', 16), ('medium', 48), ('xl', 256)], 'Claro, 100 %')
 L += table('light', 200, [('small', 16), ('medium', 48), ('large', 96), ('xl', 256)], 'Claro, 200 %')
+L += before_after()
+L += nav_table()
 L += native_table()
-L += ['## Leitura', '',
-      '- Pasta amarela lisa (`folder`, `folder-empty`, `folder-with-items`, `folder-hidden`): SSIM ≈ 0,99 a 256 px e ≈ 0,96–0,99 a 96 px; '
-      'ΔE do núcleo < 0,5; diferença visível só nos cantos/aba (≤ ~1 px). A 32 e 48 px o SSIM cai para ≈ 0,93–0,95 por causa de bordas de '
-      '1 px antialiasadas de forma diferente do rasterizador do Windows (o desenho em 16 px é pixel a pixel, mas não é *pixel perfect*).',
-      '- Pastas com emblema amarelo (`favorites`, `folder-contacts`, `folder-saved-games`, `folder-links`, `folder-searches`): SSIM 0,92–0,98 a 256 px; '
-      'diferenças nas bordas do emblema e no degradê marrom (dois pontos), ΔE do núcleo ≈ 0,6–1,0.',
-      '- Coloridas (`desktop`, `downloads`, `documents`, `pictures`, `music`, `videos`): SSIM 0,94–0,98 a 256 px. `music` (ΔE ≈ 3,8) e `documents` '
-      'têm gradientes não planares aproximados à mão e sombra suave do emblema feita com duas cópias opacas (sem desfoque).',
-      '- `folder-zip`: zíper desenhado à mão; SSIM 0,86 a 256/96 px e 0,6–0,8 a 16–48 px (os dentes de 1–2 px são o ponto fraco).',
-      '- Bibliotecas: 256 px só existe para Documentos (SSIM 0,93); as outras vêm de recortes de 96 px (geometria escalada). A 48 px o Windows usa '
-      'linhas mais grossas/placa mais alta que o desenho escalado (SSIM 0,55–0,67): **não replicado**.',
-      '- `@16` dos emblemas isolados: SSIM 0,73–0,92 (IoU ≈ 0,69–1,0); `downloads@16` ainda é o pior (IoU 0,69: ponta da seta/espessura).', '',
-      '## Não medido / aproximado (UNMEASURED)', '',
-      '- `folder-open`: **UNCAPTURED** (pasta aberta nunca foi exercitada). Mesma arte da pasta fechada (é o que o painel de navegação do Win11 usa); '
-      'não há métrica específica.',
-      '- `shared-folder`: **UNCAPTURED** (nenhuma pasta compartilhada local). Pasta + crachá genérico azul de pessoas, invenção nossa; o atalho da '
-      'Área de Trabalho capturado mostra uma pasta comum. Sem métrica.',
-      '- `home` (Início, casa laranja/cinza) e `network` (Rede, monitor + globo): referência só a **16 px** (faixa do painel de navegação a 100 %); '
-      'tamanhos maiores são o mesmo vetor ampliado, sem medida; sem recorte isolado, não entram nas tabelas.',
-      '- `favorites` = pasta de usuário “Favoritos” com estrela; a estrela do “Acesso rápido” do painel de navegação não foi capturada como ícone.',
-      '- OneDrive (`onedrive`): **não desenhado** (marca; registrar `trademark_omitted`). Também não desenhados: Lixeira, Este Computador e unidades (d3).',
-      '- Estado selecionado/hover: a arte não muda (só o fundo da célula); sem arquivos próprios. 200 %/300 %: os recortes “Extra grandes” continuam em 256 px; '
-      'claro a 300 % é UNCAPTURED (`rejected/badview300`).',
-      '- `@16` de `folder-zip` e dos demais emblemas foram só conferidos por SSIM/IoU acima, sem comparação em 2×/3× físico.',
-      '- Recortes XL a 100 % dos itens de “home” são miniaturas de 20–50 px (ícone ainda não carregado na captura): inutilizáveis, descartados; o '
-      'recorte de 300 % foi usado como referência 256 px.',
-      '- **Cuidado com as tabelas “Claro, 100 %”** para `favorites`, `folder-contacts`, `folder-saved-games`, `folder-links`, `folder-searches`: '
-      'nessa captura clara o Explorer mostrou essas pastas como pasta amarela lisa (sem emblema) a 48 px, então o SSIM baixo (0,5–0,65) mede '
-      'o emblema contra uma referência sem emblema, não um erro de desenho; as capturas escuras (100 % e 300 %) mostram os emblemas e são a referência. '
-      'O SSIM de 16 px dessas linhas no claro (0,65, MAE 8) também destoa do escuro (0,99) sem causa investigada (recortes de 16 px do claro têm '
-      'caixa/antialias diferentes): tratar como não conclusivo.',
-      '- Drop-shadow do emblema (Música/Documentos) e halos suaves não têm filtros (SVG limpo, sem `filter`).', '',
-      '## Arquivos', '',
-      '`icons/clean/svg/*.svg` (54), `icons/clean/fragments/d1.mapping.json`, `d1.provenance.json`, `tools/icons/drivers/d1_*.py`, '
-      '`tests/icons/test_clean_d1.py`. Nomes novos propostos (marcados `new:true`): `folder-hidden`, `folder-contacts`, `folder-saved-games`, '
-      '`folder-links`, `folder-searches`, `library-documents`, `library-pictures`, `library-music`, `library-videos`.', '']
+L += (HERE / 'd1_report_text.md').read_text().split('\n')
 DOC.write_text('\n'.join(L))
 print(DOC, len(L), 'lines;', 'xl/large ssim min %.3f median %.3f' % (lo, med))

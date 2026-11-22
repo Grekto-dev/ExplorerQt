@@ -45,9 +45,9 @@ ICONS = {
 MIN_DIM = {16: 10, 32: 20, 48: 30, 96: 60, 256: 150}
 
 
-def variant(name, ink_w):
+def variant(name, ink_w, N=None):
     for n, lim in ((16, 20), (32, 34), (48, 46)):
-        if ink_w <= lim and (SVG / ('%s@%d.svg' % (name, n))).exists():
+        if (N is None or N == n) and ink_w <= lim and (SVG / ('%s@%d.svg' % (name, n))).exists():
             return SVG / ('%s@%d.svg' % (name, n)), n
     return SVG / ('%s.svg' % name), 0
 
@@ -85,7 +85,7 @@ def run(only=None, sheets=True):
                     continue
                 bb, bg = ref_bbox(f)
                 w, h = bb[2] - bb[0], bb[3] - bb[1]
-                svg, vn = variant(name, w)
+                svg, vn = variant(name, w, N if scale == 100 else None)
                 if not svg.exists():
                     continue
                 P = round(N * scale / 100)
@@ -123,7 +123,37 @@ def summarize(rows):
     return out
 
 
+# P2 (second capture pass): 16 px navigation-pane icons, dark and light, 100 %
+P2 = REF / 'P2-crops' / 'F5'
+NAV = {'home': 'inicio', 'desktop': 'area-de-trabalho', 'downloads': 'downloads', 'documents': 'documentos', 'pictures': 'imagens',
+       'music': 'musicas', 'videos': 'videos'}
+
+
+def run_navpane(only=None):
+    rows = []
+    for name, item in NAV.items():
+        if only and name not in only:
+            continue
+        for th, t in (('dark', 'd'), ('light', 'l')):
+            f = P2 / ('navpane__%s__icone__normal-recolhido__%s100__S3-%s1-base.png' % (item, t, t))
+            if not f.exists():
+                continue
+            bb, bg = ref_bbox(f)
+            svg = SVG / ('%s@16.svg' % name)
+            r = compare.compare(str(svg), str(f), bg=bg, ref_scale=1.0)
+            m = r['metrics']
+            rows.append({'icon': name, 'svg': svg.name, 'theme': th, 'scale': 100, 'view': 'navpane16', 'logical': 16, 'ref': str(f.relative_to(REF)),
+                         'ref_ink_px': [bb[2] - bb[0], bb[3] - bb[1]], 'svg_native_ink_px': native_ink(svg, 16), 'ssim': m['ssim'], 'iou': m['iou'],
+                         'mae': m['mae_mean'], 'dE_ink': m['delta_e_ink'], 'dE_pixel': m['delta_e_pixel_mean'], 'ink_offset_px': r['ink_offset_px']})
+    (OUT / 'results_navpane.json').write_text(json.dumps(rows, indent=1))
+    return rows
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--navpane']:
+        for r in run_navpane():
+            print(r['icon'], r['theme'], r['ssim'], r['iou'], r['mae'], r['dE_ink'], r['ref_ink_px'], r['svg_native_ink_px'])
+        sys.exit(0)
     only = sys.argv[1:] or None
     rows = run(only)
     summarize(rows)

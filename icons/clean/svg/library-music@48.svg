@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-<defs><linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="200"><stop offset="0" stop-color="#35B8EB"/><stop offset="1" stop-color="#2EB0E6"/></linearGradient><linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="215"><stop offset="0" stop-color="#0175D0"/><stop offset="1" stop-color="#095FAF"/></linearGradient><linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="30" y1="10" x2="190" y2="190"><stop offset="0" stop-color="#F58C5A"/><stop offset="0.6" stop-color="#D4776E"/><stop offset="1" stop-color="#A868A8"/></linearGradient></defs>
-<g transform="translate(16 12.5) scale(1 1.07)">
-<circle cx="112" cy="96" r="96" fill="url(#dg)"/>
-<path d="M15,185 H208 L223,200 H0 Z" fill="url(#pt)"/>
-<path d="M0,200 H223 V211 Q223,215 219,215 H4 Q0,215 0,211 Z" fill="url(#pf)"/>
-<g fill="#FAFAFA"><circle cx="79" cy="143" r="19"/><circle cx="135" cy="120" r="19"/>
-<path d="M94,139 V70 L150,54 V116 H132 V82 L112,88 V139 Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<defs><linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="0" y1="38.4" x2="0" y2="41"><stop offset="0" stop-color="#35B8EB"/><stop offset="1" stop-color="#2EB0E6"/></linearGradient><linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="0" y1="41" x2="0" y2="44"><stop offset="0" stop-color="#0173CC"/><stop offset="0.5" stop-color="#0569BD"/><stop offset="1" stop-color="#0B5AA0"/></linearGradient><clipPath id="cc"><rect x="-1" y="-1" width="50" height="41.0"/></clipPath><linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="36" y2="36"><stop offset="0" stop-color="#F58B55"/><stop offset="0.5" stop-color="#D4776E"/><stop offset="1" stop-color="#A868A8"/></linearGradient></defs>
+<g transform="translate(3 2)">
+<path d="M2.2,38.4 H39.8 L42,41 H0 Z" fill="url(#pt)"/>
+<path d="M0,41 H42 V43.2 Q42,44 41.2,44 H0.8 Q0,44 0,43.2 Z" fill="url(#pf)"/>
+<g clip-path="url(#cc)">
+<circle cx="20.5" cy="20" r="20" fill="url(#dg)"/>
+<g fill="#FAFAFA"><circle cx="14.5" cy="28.4" r="3.7"/><circle cx="25.4" cy="24.5" r="3.7"/><rect x="16" y="12" width="2" height="16"/><rect x="27" y="8" width="2" height="17"/><path d="M16,11.7 L29,6.8 V13.4 L16,18 Z"/></g>
+</g>
 </g>
 </svg>
