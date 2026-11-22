@@ -160,11 +160,14 @@ if(EXPLORER_ICON_THEME STREQUAL "clean")
         cleanCommandAndMenuGlyphsAreLegibleOnTheirRealBackgrounds cleanMoreMenuUsesTheD6IconsAndKeepsItsActions
         cleanDetailsButtonUsesPanelDetailsAndStaysDisabled modernMenusDrawTheCleanChevronOnlyInTheCleanSet
         modernMenuChevronFollowsTheIconSetLive fileContextMenuInheritsTheCleanChevronFromTheWindow
-        wiredControlsRepaintLiveWhenTheIconSetChanges annotatedCommandPixmapDpr fluentIconsOfTheWiredControlsAreUnchanged)
+        wiredControlsRepaintLiveWhenTheIconSetChanges annotatedCommandPixmapDpr fluentIconsOfTheWiredControlsAreUnchanged
+        searchClearVisibilityFollowsTheTextWhateverSetsIt searchClearActionReproducesTheNativeButtonSemantics classicMenuKeepsItsOwnArrowWhateverTheIconSet
+        cleanDropdownChevronsHaveTheMeasuredSizeAndContrast)
     set_tests_properties(explorer-chrome-clean PROPERTIES TIMEOUT 120 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=1")
     foreach(_dpr IN ITEMS 1.5 2)
-        add_test(NAME explorer-chrome-clean-dpr-${_dpr} COMMAND tst_explorerchrome cleanCaptionButtonsPaintTheD5SvgsInEveryState annotatedCommandWidgetDpr)
-        set_tests_properties(explorer-chrome-clean-dpr-${_dpr} PROPERTIES TIMEOUT 60 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
+        add_test(NAME explorer-chrome-clean-dpr-${_dpr} COMMAND tst_explorerchrome cleanCaptionButtonsPaintTheD5SvgsInEveryState annotatedCommandWidgetDpr
+            cleanDropdownChevronsHaveTheMeasuredSizeAndContrast modernMenusDrawTheCleanChevronOnlyInTheCleanSet fileContextMenuInheritsTheCleanChevronFromTheWindow)
+        set_tests_properties(explorer-chrome-clean-dpr-${_dpr} PROPERTIES TIMEOUT 90 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
     endforeach()
 endif()
 
