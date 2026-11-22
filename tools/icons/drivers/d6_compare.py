@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""d6 driver: measured comparison of the hand-drawn F6 / special command-bar / dialog glyphs against VM crops.
+
+Does NOT trace anything: renders our SVGs and compares them (SSIM/IoU/MAE/dE via tools/icons/compare.py) with
+reference crops that live outside the repository (.state/p7/ref, inventory.pass2.json).  Writes JSON + side-by-side
+sheets to .state/p7/out/d6/ (outside Git).
+
+  /usr/bin/python3 tools/icons/drivers/d6_compare.py [--only name,name] [--out DIR]
+"""
+import argparse
+import collections
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / 'tools' / 'icons'))
+import compare  # noqa: E402
+
+REF = Path('/home/pedro/win11-explorer-qt/.state/p7/ref')
+OUT = Path('/home/pedro/win11-explorer-qt/.state/p7/out/d6')
+SVG_DIR = REPO / 'icons' / 'clean' / 'svg'
+INK = {'light': '#555555', 'dark': '#E0DFDF'}   # measured ink of the menu / command-bar glyphs (currentColor)
+# the menu marks (bullet, check, chevron) are dimmer than the glyph ink (measured peak colours)
+INK_OVERRIDE = {'radio-bullet': {'light': '#606060', 'dark': '#CFCFCF'}, 'check': {'light': '#606060', 'dark': '#ABABAB'},
+                'menu-chevron-right': {'light': '#7F7F7F', 'dark': '#BCBCBC'}}
+
+CM = 'ctxmenu-moderno/'
+# icon -> list of (reference id, theme); the first inventory record of each (id, theme) is used
+SPECS = {
+    'open-in-new-tab': [(CM + 'folder/row03/icone', 'dark'), (CM + 'zip/row04/icone', 'dark'), (CM + 'zip/row04/icone', 'light')],
+    'open-in-new-window': [(CM + 'folder/row04/icone', 'dark'), (CM + 'zip/row05/icone', 'dark'), (CM + 'zip/row05/icone', 'light')],
+    'show-more-options': [(CM + 'folder/row11/icone', 'dark'), (CM + 'folder/row11/icone', 'light'), (CM + 'png/row19/icone', 'dark')],
+    'pin-to-quick-access': [(CM + 'folder/row05/icone', 'dark'), (CM + 'folder/row05/icone', 'light'), (CM + 'folder/row06/icone', 'dark')],
+    'compress-to-zip': [(CM + 'folder/row07/icone', 'dark'), (CM + 'folder/row07/icone', 'light'), (CM + 'zip/row11/icone', 'dark')],
+    'copy-as-path': [(CM + 'folder/row08/icone', 'dark'), (CM + 'folder/row08/icone', 'light'), (CM + 'png/row12/icone', 'dark')],
+    'properties': [(CM + 'folder/row09/icone', 'dark'), (CM + 'folder/row09/icone', 'light'), (CM + 'fundo/row04/icone', 'dark')],
+    'terminal': [(CM + 'folder/row10/icone', 'dark'), (CM + 'folder/row10/icone', 'light'), (CM + 'fundo/row05/icone', 'dark')],
+    'open-with': [(CM + 'png/row03/icone', 'dark'), (CM + 'png/row03/icone', 'light'), (CM + 'lnk/row03/icone', 'dark')],
+    'send-to-phone': [(CM + 'zip/row06/marcador', 'dark'), (CM + 'zip/row06/marcador', 'light'), (CM + 'lnk/row04/marcador', 'dark')],
+    'open-file-location': [(CM + 'lnk/row06/icone', 'dark'), (CM + 'lnk/row06/icone', 'light')],
+    'add-to-favorites': [(CM + 'zip/row10/icone', 'dark'), (CM + 'zip/row10/icone', 'light'), (CM + 'png/row10/icone', 'dark')],
+    'extract-all': [(CM + 'zip/row08/icone', 'dark'), (CM + 'zip/row08/icone', 'light'), ('cmdbar/S7/extrair-tudo', 'dark'), ('cmdbar/S7/extrair-tudo', 'light')],
+    'ai-actions': [(CM + 'png/row04/icone', 'dark'), (CM + 'png/row04/icone', 'light')],
+    'set-as-wallpaper': [(CM + 'png/row07/icone', 'dark'), (CM + 'png/row07/icone', 'light'), ('cmdbar/S7/definir-como-fundo-de-tela', 'dark')],
+    'rotate-right': [(CM + 'png/row08/icone', 'dark'), (CM + 'png/row08/icone', 'light'), ('cmdbar/S7/girar-para-a-direita', 'dark')],
+    'rotate-left': [(CM + 'png/row09/icone', 'dark'), (CM + 'png/row09/icone', 'light'), ('cmdbar/S7/girar-para-a-esquerda', 'dark')],
+    'group-by': [(CM + 'fundo/row02/icone', 'dark'), (CM + 'fundo/row02/icone', 'light')],
+    'recycle-empty': [('cmdbar/S9/esvaziar-lixeira', 'dark'), (CM + 'zip/row00/icone4', 'dark'), (CM + 'zip/row00/icone4', 'light')],
+    'view-extra-large-icons': [('menu/visualizar/icones-extra-grandes/icone', 'dark')],
+    'view-large-icons': [('menu/visualizar/icones-grandes/icone', 'dark')],
+    'view-medium-icons': [('menu/visualizar/icones-medios/icone', 'dark')],
+    'view-small-icons': [('menu/visualizar/icones-pequenos/icone', 'dark')],
+    'view-list': [('menu/visualizar/lista/icone', 'dark')],
+    'view-details': [('menu/visualizar/detalhes/icone', 'dark')],
+    'view-tiles': [('menu/visualizar/blocos/icone', 'dark')],
+    'view-content': [('menu/visualizar/conteudo/icone', 'dark')],
+    'panel-details': [('menu/visualizar/painel-detalhes/icone', 'dark')],
+    'panel-preview': [('menu/visualizar/painel-visualizacao/icone', 'dark')],
+    'panel-nav': [('menu/visualizar/mostrar/painel-navegacao/icone', 'dark')],
+    'view-compact': [('menu/visualizar/mostrar/exibicao-compacta/icone', 'dark')],
+    'show-item-checkboxes': [('menu/visualizar/mostrar/caixas-selecao/icone', 'dark')],
+    'show-file-extensions': [('menu/visualizar/mostrar/extensoes-nomes/icone', 'dark')],
+    'show-hidden-items': [('menu/visualizar/mostrar/itens-ocultos/icone', 'dark')],
+    'select-all': [('menu/mais-opcoes/selecionar-tudo/icone', 'dark')],
+    'select-none': [('menu/mais-opcoes/limpar-selecao/icone', 'dark')],
+    'invert-selection': [('menu/mais-opcoes/inverter-selecao/icone', 'dark')],
+    'settings': [('menu/mais-opcoes/opcoes/icone', 'dark')],
+    'radio-bullet': [('menu/classificar/nome/marcador', 'dark'), ('menu/classificar/nome/marcador', 'light')],
+    'check': [('menu/visualizar/mostrar/painel-navegacao/marcador', 'dark')],
+    'menu-chevron-right': [(CM + 'zip/row03/chevron', 'dark'), (CM + 'zip/row03/chevron', 'light'), ('menu/classificar/mais/chevron', 'dark')],
+    'restore-all': [('cmdbar/S9/restaurar-todos-os-itens', 'dark')],
+    'restore': [('cmdbar/S9/restaurar-os-itens-selecionados', 'dark')],
+    'eject': [('cmdbar/S9/ejetar', 'dark')],
+    'dialog-warning': [('dialog/rename-ext/icone0', 'dark')],
+    'dialog-file-delete': [('dialog/delperm/icone0', 'dark'), ('dialog/empty-confirm/icone0', 'dark')],
+    # glyphs drawn by d4 (names reused); compared against the same art in the menus / special bars
+    'cut': [(CM + 'zip/row00/icone0', 'dark'), (CM + 'zip/row00/icone0', 'light')],
+    'copy': [(CM + 'zip/row00/icone1', 'dark'), (CM + 'zip/row00/icone1', 'light')],
+    'rename': [(CM + 'zip/row00/icone2', 'dark'), (CM + 'zip/row00/icone2', 'light')],
+    'share': [(CM + 'zip/row00/icone3', 'dark'), (CM + 'zip/row00/icone3', 'light'), (CM + 'zip/row07/icone', 'dark'), (CM + 'png/row06/icone', 'dark')],
+    'delete': [(CM + 'zip/row00/icone4', 'dark'), (CM + 'zip/row00/icone4', 'light'), ('cmdbar/S9/esvaziar-lixeira', 'dark')],
+    'new': [(CM + 'fundo/row03/icone', 'dark'), (CM + 'fundo/row03/icone', 'light')],
+    'view': [('cmdbar/S9/visualizar', 'dark')],
+    'sort': [(CM + 'fundo/row01/icone', 'dark'), (CM + 'fundo/row01/icone', 'light')],
+}
+
+_inv = None
+
+
+def inventory():
+    global _inv
+    if _inv is None:
+        _inv = json.load(open(REF / 'inventory.pass2.json'))
+    return _inv
+
+
+def find(iid, theme):
+    for i in inventory():
+        if i['id'] == iid and i['theme'] == theme:
+            return i
+    raise KeyError((iid, theme))
+
+
+def border_bg(im):
+    px = im.load()
+    w, h = im.size
+    cnt = collections.Counter()
+    for x in range(w):
+        cnt[px[x, 0]] += 1
+        cnt[px[x, h - 1]] += 1
+    for y in range(h):
+        cnt[px[0, y]] += 1
+        cnt[px[w - 1, y]] += 1
+    c = cnt.most_common(1)[0][0]
+    return '#%02X%02X%02X' % c[:3]
+
+
+def make_svg(src, side):
+    """copy of the svg whose viewBox is re-centred so that the canvas side == the crop side (1 logical px = 1 px)"""
+    t = src.read_text(encoding='ascii')
+    m = re.search(r'viewBox="0 0 (\d+) (\d+)"', t)
+    S = int(m.group(1))
+    lo = S / 2 - side / 2
+    return t.replace(m.group(0), 'viewBox="%.4f %.4f %.4f %.4f"' % (lo, lo, side, side), 1)
+
+
+def svg_for(icon, theme):
+    dark = SVG_DIR / f'{icon}.dark.svg'
+    return dark if theme == 'dark' and dark.is_file() else SVG_DIR / f'{icon}.svg'
+
+
+def run_one(icon, rid, theme, outdir, tmp):
+    inv = find(rid, theme)
+    src = Image.open(REF / inv['file']).convert('RGB')
+    bg = border_bg(src)
+    side = max(src.size)
+    rp = tmp / 'ref.png'
+    src.save(rp)
+    sp = tmp / 'icon.svg'
+    sp.write_text(make_svg(svg_for(icon, theme), side), encoding='ascii')
+    ink = INK_OVERRIDE.get(icon, INK)[theme]
+    tag = f"{icon}__{rid.replace('/', '_')}__{theme[0]}"
+    res = {}
+    for mode, align in (('aligned', True), ('placed', False)):
+        sheet = outdir / 'sheets' / f'{tag}_{mode}.png'
+        r = compare.compare(sp, rp, bg=bg, ref_scale=1.0, align=align, ink=ink, sheet=sheet)
+        for k in ('ref', 'svg'):
+            r.pop(k, None)
+        res[mode] = r
+    return dict(icon=icon, theme=theme, ref_id=rid, ref_uid=inv['uid'], ref_sha256=inv['sha256'], crop=list(src.size), bg=bg, ink=ink, **res)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--only', default='')
+    ap.add_argument('--out', default=str(OUT))
+    a = ap.parse_args(argv)
+    outdir = Path(a.out)
+    (outdir / 'sheets').mkdir(parents=True, exist_ok=True)
+    only = set(filter(None, a.only.split(',')))
+    results = []
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        for icon, refs in SPECS.items():
+            if only and icon not in only:
+                continue
+            for rid, theme in refs:
+                if not svg_for(icon, theme).is_file():
+                    continue
+                try:
+                    results.append(run_one(icon, rid, theme, outdir, tmp))
+                except Exception as e:   # keep going, report
+                    results.append(dict(icon=icon, theme=theme, ref_id=rid, error=str(e)))
+    (outdir / 'd6_results.json').write_text(json.dumps(results, indent=1))
+    print(f"{'icon':22s} {'ref':40s} | aligned ssim iou dE | placed ssim iou | size_ratio offset")
+    for r in results:
+        if 'error' in r:
+            print(r['icon'], r['theme'], r['ref_id'], 'ERROR', r['error'])
+            continue
+        A, P = r['aligned'], r['placed']
+        f = lambda m: '%.3f %.3f %5.1f' % (m['metrics']['ssim'], m['metrics']['iou'], m['metrics']['delta_e_ink'] if m['metrics']['delta_e_ink'] is not None else -1)
+        print(f"{r['icon']:22s} {r['ref_id'][-38:]:38s}{r['theme'][0]} | {f(A)} | {P['metrics']['ssim']:.3f} {P['metrics']['iou']:.3f} | {A['ink_size_ratio']} {A['ink_offset_px']}")
+
+
+if __name__ == '__main__':
+    main()
