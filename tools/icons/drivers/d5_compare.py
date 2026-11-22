@@ -6,21 +6,23 @@ Does NOT trace anything: it renders our SVGs and compares them with reference cr
 repository (.state/p7/ref, inventory.pass2.json; every crop is 100 % scale = 1 logical px = 1 physical px).
 For every icon x theme it reports
 
-  exact    our SVG rasterised (8x supersampling, area-averaged) at the position given by the spec (`ox`,`oy`: crop pixel
-           where the SVG origin lies) and compared pixel by pixel: MAE (0-255), SSIM (tools/icons/compare.ssim), IoU of
-           the ink masks; plus the best result of a +-1.5 px search of the placement (`best`, with the shift needed);
-  aligned  tools/icons/compare.compare (ink boxes aligned, Lanczos) -> SSIM, IoU, MAE, dE, ink_size_ratio;
+  exact    pixel-by-pixel at an assumed crop origin (ox, oy), or with the SVG cell centered on the reference ink box
+           for D4 glyphs; 8x supersampling with area averaging -> MAE (0-255), SSIM and ink-mask IoU;
+  best     minimum MAE over a +-1.5 px shift search from that origin, in 0.25 px steps;
+  aligned  tools/icons/compare.compare (ink boxes aligned and resized, Lanczos) compares shape, not placement.
 
 and writes JSON + side-by-side sheets to .state/p7/out/d5/ (outside Git).
 
-  /usr/bin/python3 tools/icons/drivers/d5_compare.py [--only name,name] [--out DIR] [--no-sheets]
+  /usr/bin/python3 tools/icons/drivers/d5_compare.py [--navpane] [--only name,name] [--out DIR] [--no-sheets]
 """
 import argparse
 import json
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 from PIL import Image
@@ -38,8 +40,8 @@ SS = 8
 
 # ---------------------------------------------------------------------------------------------------------------
 # Specs.  ref = (inventory id, state, file-name substring or None, extra.mode or None).
-# ox, oy: crop pixel at which the SVG origin (0,0) lies (None = centre the SVG cell on the ink box, used for the
-# glyphs drawn by d4 so that the placement is a measurement and not a design choice).
+# ox, oy: assumed crop coordinates for the SVG origin (0,0); None centres the SVG cell on the crop's ink box
+# for D4 glyphs. Neither defines a measured origin in the actual control.
 # ink: colour that currentColor takes (measured / fitted; see the report).
 # ---------------------------------------------------------------------------------------------------------------
 SPECS = []
@@ -86,23 +88,19 @@ add('pin', 'dark', ('navpane/documentos/alfinete', 'normal-recolhido', None, Non
 add('sort-asc', 'light', ('header/sort-up', 'crescente', 'hdr-name-1', None), '#303030', note='d4 glyph vs pass-2 reference')
 add('sort-desc', 'light', ('header/sort-down', 'decrescente', 'hdr-name-2', None), '#303030', note='d4 glyph vs pass-2 reference')
 
-_inv = None
-
 
 def inventory():
-    global _inv
-    if _inv is None:
-        _inv = json.load(open(REF / 'inventory.pass2.json'))
-    return _inv
+    return json.loads((REF / 'inventory.pass2.json').read_text(encoding='utf-8'))
 
 
-def find(theme, ref):
+def find(theme, ref, entries=None):
     iid, state, sub, mode = ref
-    for i in inventory():
-        if (i['id'] == iid and i['theme'] == theme and i['state'] == state and (sub is None or sub in i['file'])
+    for i in inventory() if entries is None else entries:
+        if (i['id'] == iid and i['theme'] == theme and i['scale'] == 100
+                and (state is None or i['state'] == state) and (sub is None or sub in i['file'])
                 and (mode is None or (i.get('extra') or {}).get('mode') == mode)):
             return i
-    raise KeyError((theme, ref))
+    raise ValueError('no matching 100% reference')
 
 
 def vb_side(text):
@@ -138,24 +136,33 @@ def metrics(ref, out, bg):
 def ink_center(ref, bg):
     m = np.abs(ref - np.array(bg, float)).max(axis=2) > 32
     ys, xs = np.where(m)
+    if not xs.size:
+        raise ValueError('reference crop has no ink')
     return (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
 
 
-def run_one(spec, outdir, tmp, sheets=True):
-    inv = find(spec['theme'], spec['ref'])
-    ref = np.array(Image.open(REF / inv['file']).convert('RGB')).astype(float)
+def reference_record(inv):
+    return dict(ref_id=inv['id'], ref_state=inv['state'], ref_sha256=inv['sha256'], ref_uid=inv['uid'])
+
+
+def sheet_tag(icon, inv):
+    # Percent-encode separators without collapsing distinct UIDs into the same name.
+    return f"{icon}__{quote(inv['uid'], safe='')}"
+
+
+def run_one(spec, inv, src, text, tmp, sheets):
+    ref = np.array(src).astype(float)
     h, w, _ = ref.shape
     bg = tuple(int(v) for v in ref[0, 0])
-    svg_path = SVG_DIR / (spec['svg'] + '.svg')
-    text = svg_path.read_text(encoding='ascii')
     side = vb_side(text)
-    nominal = spec['ox'] is not None
-    if nominal:
+    assumed = spec['ox'] is not None
+    if assumed:
         ox, oy = spec['ox'], spec['oy']
     else:
         cx, cy = ink_center(ref, bg)
         ox, oy = cx - side / 2, cy - side / 2
-    exact = metrics(ref, raster(text, w, h, ox, oy, spec['ink'], bg), bg)
+    placed = raster(text, w, h, ox, oy, spec['ink'], bg)
+    exact = metrics(ref, placed, bg)
     best, bshift = None, (0, 0)
     for dx in np.arange(-1.5, 1.51, .25):
         for dy in np.arange(-1.5, 1.51, .25):
@@ -168,26 +175,23 @@ def run_one(spec, outdir, tmp, sheets=True):
     sp, rp = tmp / 'icon.svg', tmp / 'ref.png'
     sp.write_text(t2, encoding='ascii')
     Image.fromarray(ref.astype(np.uint8)).save(rp)
-    tag = f"{spec['icon']}__{spec['theme'][0]}100"
+    tag = sheet_tag(spec['icon'], inv)
     bgh = '#%02X%02X%02X' % bg
     al = compare.compare(sp, rp, bg=bgh, ref_scale=1.0, align=True, ink=spec['ink'],
-                         sheet=(outdir / 'sheets' / f'{tag}_aligned.png') if sheets else None)
-    for k in ('ref', 'svg'):
-        al.pop(k, None)
-    res = dict(icon=spec['icon'], theme=spec['theme'], scale=100, ref_id=inv['id'], ref_state=inv['state'],
-               ref_sha256=inv['sha256'], bg=bgh, ink=spec['ink'], svg=spec['svg'] + '.svg', note=spec['note'],
-               origin_in_crop=[ox, oy], nominal_placement=nominal, exact=exact,
+                         sheet=(sheets / f'{tag}_aligned.png') if sheets else None)
+    res = dict(icon=spec['icon'], theme=spec['theme'], scale=100, **reference_record(inv),
+               bg=bgh, ink=spec['ink'], svg=spec['svg'] + '.svg', note=spec['note'],
+               origin_in_crop=[ox, oy], nominal_placement=assumed,
+               origin_method='assumed-crop-origin' if assumed else 'reference-ink-box-center', exact=exact,
                best=dict(best, shift_px=[round(bshift[0], 2), round(bshift[1], 2)]),
                aligned=dict(ssim=al['metrics']['ssim'], iou=al['metrics']['iou'], mae=al['metrics']['mae_mean'],
                             delta_e_ink=al['metrics']['delta_e_ink'], ink_size_ratio=al['ink_size_ratio'],
                             ref_ink_size=al['ref_ink_size_logical'], svg_ink_size=al['svg_ink_size_logical']))
-    if sheets:   # exact-placement sheet: ref | ours | |diff|x3, 10x
-        out = raster(text, w, h, ox, oy, spec['ink'], bg)
-        d = np.clip(np.abs(ref - out) * 3, 0, 255)
-        row = np.concatenate([ref, out, 255 - d], axis=1)
+    if sheets:   # unshifted comparison: ref | ours | |diff|x3, 10x
+        d = np.clip(np.abs(ref - placed) * 3, 0, 255)
+        row = np.concatenate([ref, placed, 255 - d], axis=1)
         im = Image.fromarray(np.clip(row + .5, 0, 255).astype(np.uint8)).resize((row.shape[1] * 10, row.shape[0] * 10), Image.NEAREST)
-        (outdir / 'sheets').mkdir(parents=True, exist_ok=True)
-        im.save(outdir / 'sheets' / f'{tag}_exact.png')
+        im.save(sheets / f'{tag}_exact.png')
     return res
 
 
@@ -203,9 +207,12 @@ NAV16 = {
 }
 
 
-# crops that do not show the art they are named after (checked by eye on the sheets) -> skipped / annotated
-NAV16_SKIP = {('navpane/este-computador-expandido/icone', 'light'): 'light crop shows the C: drive row (Windows logo), not This PC',
-              ('navpane/filho-data-z/icone', 'light'): 'crop shows a yellow folder'}
+# Known gaps in pass 2, not silently inferred from an incomplete inventory.
+NAV16_UNMEASURED = {
+    ('navpane/este-computador-expandido/icone', 'light'): 'crop shows the C: drive row (Windows logo), not This PC',
+    ('navpane/windows-c-expandido/icone', 'light'): 'no 100% light crop of the expanded C: drive',
+    ('navpane/perflogs/icone', 'light'): 'no 100% light crop of Perflogs',
+}
 NAV16_NOTE = {('navpane/rede/icone', 'light'): 'light crop shows the offline network (red cross), ours is the connected one',
               ('navpane/windows-c-expandido/icone', 'dark'): 'reference carries the 4-pane OS logo on the drive (trademark_omitted in d3)'}
 
@@ -219,73 +226,92 @@ def border_bg(im):
     return '#%02X%02X%02X' % cnt.most_common(1)[0][0][:3]
 
 
-def nav16(outdir, tmp):
-    out = []
-    for iid, name in NAV16.items():
-        for th in ('light', 'dark'):
-            cand = [i for i in inventory() if i['id'] == iid and i['theme'] == th]
-            if not cand or not (SVG_DIR / (name + '.svg')).is_file() or (iid, th) in NAV16_SKIP:
-                continue
-            inv = cand[0]
-            src = Image.open(REF / inv['file']).convert('RGB')
-            bg = border_bg(src)
-            text = (SVG_DIR / (name + '.svg')).read_text(encoding='ascii')
-            side = max(src.size)
-            lo = 8 - side / 2
-            sp, rp = tmp / 'n.svg', tmp / 'n.png'
-            sp.write_text(re.sub(r'viewBox="[^"]*"', 'viewBox="%.3f %.3f %d %d"' % (lo, lo, side, side), text, 1), encoding='ascii')
-            src.save(rp)
-            try:
-                r = compare.compare(sp, rp, bg=bg, ref_scale=1.0, align=True, ink='#202020',
-                                    sheet=outdir / 'sheets' / f"nav16__{name.split('@')[0]}__{th[0]}.png")
-            except Exception as e:   # noqa: BLE001
-                out.append(dict(ref_id=iid, theme=th, svg=name, error=repr(e)))
-                continue
-            m = r['metrics']
-            out.append(dict(ref_id=iid, theme=th, note=NAV16_NOTE.get((iid, th), ''), svg=name + '.svg', ssim=m['ssim'], iou=m['iou'], mae=m['mae_mean'],
-                            delta_e_ink=m['delta_e_ink'], ink_size_ratio=r['ink_size_ratio'],
-                            ref_ink_size=r['ref_ink_size_logical'], svg_ink_size=r['svg_ink_size_logical']))
-    return out
+def nav_specs() -> list[dict]:
+    return [dict(icon=name, svg=name, theme=th, ref=(iid, None, None, None), note=NAV16_NOTE.get((iid, th), ''),
+                 unmeasured=NAV16_UNMEASURED.get((iid, th)))
+            for iid, name in NAV16.items() for th in ('light', 'dark')]
+
+
+def nav_one(spec, inv, src, text, tmp, sheets):
+    bg = border_bg(src)
+    side = max(src.size)
+    lo = 8 - side / 2
+    sp, rp = tmp / 'n.svg', tmp / 'n.png'
+    sp.write_text(re.sub(r'viewBox="[^"]*"', 'viewBox="%.3f %.3f %d %d"' % (lo, lo, side, side), text, 1),
+                  encoding='ascii')
+    src.save(rp)
+    tag = sheet_tag(spec['icon'], inv)
+    r = compare.compare(sp, rp, bg=bg, ref_scale=1.0, align=True, ink='#202020',
+                        sheet=(sheets / f'nav16__{tag}_aligned.png') if sheets else None)
+    m = r['metrics']
+    return dict(**reference_record(inv), theme=spec['theme'], note=spec['note'], svg=spec['svg'] + '.svg',
+                ssim=m['ssim'], iou=m['iou'], mae=m['mae_mean'], delta_e_ink=m['delta_e_ink'],
+                ink_size_ratio=r['ink_size_ratio'], ref_ink_size=r['ref_ink_size_logical'],
+                svg_ink_size=r['svg_ink_size_logical'])
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--only', default='')
+    ap.add_argument('--only', help='comma-separated icon names (including @16 for --navpane)')
     ap.add_argument('--out', default=str(OUT))
     ap.add_argument('--no-sheets', action='store_true')
     ap.add_argument('--navpane', action='store_true', help='only check the d1/d3 16 px icons against the navpane crops')
     a = ap.parse_args(argv)
     outdir = Path(a.out)
-    (outdir / 'sheets').mkdir(parents=True, exist_ok=True)
-    only = set(filter(None, a.only.split(',')))
-    results = []
+    specs = nav_specs() if a.navpane else SPECS
+    if a.only is not None:
+        only = {name.strip() for name in a.only.split(',')}
+        unknown = only - {spec['icon'] for spec in specs}
+        if unknown:
+            ap.error('unknown --only target(s): ' + ', '.join(map(repr, sorted(unknown))))
+        specs = [spec for spec in specs if spec['icon'] in only]
+    try:
+        entries = inventory()
+        if not isinstance(entries, list) or not entries:
+            raise ValueError('empty inventory or inventory is not a list')
+    except (OSError, ValueError) as exc:
+        ap.error(str(exc))
+
+    results, errors = [], []
+    filename = 'd5_navpane16.json' if a.navpane else 'd5_results.json'
+    run = nav_one if a.navpane else run_one
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        if a.navpane:
-            nav = nav16(outdir, tmp)
-            (outdir / 'd5_navpane16.json').write_text(json.dumps(nav, indent=1))
-            for r in nav:
-                print(r)
-            return
-        for spec in SPECS:
-            if only and spec['icon'] not in only:
-                continue
-            if not (SVG_DIR / (spec['svg'] + '.svg')).is_file():
+        sheets = None if a.no_sheets else tmp / 'sheets'
+        for spec in specs:
+            case = f"{spec['icon']} {spec['theme']} ({spec['ref'][0]})"
+            if spec.get('unmeasured'):
+                print(f"{case}: UNMEASURED: {spec['unmeasured']}")
                 continue
             try:
-                results.append(run_one(spec, outdir, tmp, not a.no_sheets))
-            except Exception as e:   # keep going, report
-                results.append(dict(icon=spec['icon'], theme=spec['theme'], error=repr(e)))
-    (outdir / 'd5_results.json').write_text(json.dumps(results, indent=1))
+                text = (SVG_DIR / (spec['svg'] + '.svg')).read_text(encoding='ascii')
+                inv = find(spec['theme'], spec['ref'], entries)
+                with Image.open(REF / inv['file']) as image:
+                    src = image.convert('RGB')
+                results.append(run(spec, inv, src, text, tmp, sheets))
+            except (OSError, ValueError, LookupError, render.RenderError) as exc:
+                errors.append(f'{case}: {exc}')
+        if errors or not results:
+            for error in errors or ['no comparable cases selected']:
+                print(f'd5_compare: {error}', file=sys.stderr)
+            return 1
+        # Publish only once every expected case has a valid measurement.
+        outdir.mkdir(parents=True, exist_ok=True)
+        if sheets is not None:
+            shutil.copytree(sheets, outdir / 'sheets', dirs_exist_ok=True)
+        (outdir / filename).write_text(json.dumps(results, indent=1) + '\n', encoding='utf-8')
+
+    if a.navpane:
+        for r in results:
+            print(r)
+        return 0
     print(f"{'icon':20s} th  | exact mae ssim iou | best mae ssim shift | aligned ssim iou dE ratio")
     for r in results:
-        if 'error' in r:
-            print(r['icon'], r['theme'], 'ERROR', r['error'])
-            continue
         e, b, al = r['exact'], r['best'], r['aligned']
         print(f"{r['icon']:20s} {r['theme'][0]}   | {e['mae']:6.2f} {e['ssim']:.3f} {e['iou']} | {b['mae']:6.2f} {b['ssim']:.3f} {b['shift_px']} |"
               f" {al['ssim']:.3f} {al['iou']:.3f} {al['delta_e_ink']} {al['ink_size_ratio']}")
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

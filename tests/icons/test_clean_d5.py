@@ -10,10 +10,14 @@ Runs on this branch and on the merged tree (it only assumes its own files plus t
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from hashlib import sha256
 from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[2]
 TOOLS = REPO / 'tools' / 'icons'
@@ -184,6 +188,132 @@ class D5Tests(unittest.TestCase):
         for p in (self.root / 'svg').glob('*.svg'):
             im = render.render_svg(p.read_text(encoding='ascii'), 64, ink='#000000')
             self.assertGreater(sum(1 for v in im.getchannel('A').getdata() if v > 40), 8, p.name)
+
+
+class D5CompareCLI(unittest.TestCase):
+    def setUp(self):
+        self.work = Path(self.enterContext(tempfile.TemporaryDirectory(prefix='d5-cli-')))
+        self.refs = self.work / 'ref'
+        self.svg = self.work / 'svg'
+        self.out = self.work / 'out'
+        for directory in (self.refs, self.svg, self.out):
+            directory.mkdir()
+        self.inventory = []
+
+    def crop(self, iid, theme, state='marcada', box=(4, 4, 12, 12), mode=None):
+        path = self.refs / f'{len(self.inventory)}.png'
+        im = Image.new('RGB', (21, 21), 'white' if theme == 'light' else '#191919')
+        if box:
+            ImageDraw.Draw(im).rectangle(box, fill='black' if theme == 'light' else 'white')
+        im.save(path)
+        uid = f'{iid}|{state}|{theme}|100|fixture-{path.stem}'
+        self.inventory.append(dict(id=iid, uid=uid, theme=theme, state=state, scale=100,
+                                   file=path.name, sha256=sha256(path.read_bytes()).hexdigest(),
+                                   extra={'mode': mode}))
+        return uid
+
+    def art(self, *names):
+        for name in names:
+            filename = name + '.svg'
+            shutil.copyfile(CLEAN / 'svg' / filename, self.svg / filename)
+
+    def invoke(self, *args):
+        (self.refs / 'inventory.pass2.json').write_text(json.dumps(self.inventory))
+        # Isolate only the input paths; use the CLI parser, real rasterizer and on-disk outputs.
+        program = ('import sys; from pathlib import Path; from drivers import d5_compare as d; '
+                   'd.REF, d.SVG_DIR = map(Path, sys.argv[1:3]); sys.exit(d.main(sys.argv[3:]))')
+        return subprocess.run([sys.executable, '-c', program, str(self.refs), str(self.svg),
+                               '--out', str(self.out), *args], cwd=TOOLS, capture_output=True,
+                              text=True, timeout=60, check=False)
+
+    def assert_failed(self, result, message):
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(message, result.stderr)
+        self.assertEqual(list(self.out.iterdir()), [], 'unexpected evidence')
+
+    def test_unknown_filter_fails(self):
+        self.assert_failed(self.invoke('--only', 'bogus'), 'bogus')
+
+    def test_nav_unknown_filter_fails(self):
+        self.assert_failed(self.invoke('--navpane', '--only', 'bogus'), 'bogus')
+
+    def test_empty_inventory_fails(self):
+        self.assert_failed(self.invoke('--only', 'minimize'), 'empty inventory')
+
+    def test_nav_empty_inventory_fails(self):
+        self.assert_failed(self.invoke('--navpane'), 'empty inventory')
+
+    def test_selected_target_without_reference_fails(self):
+        self.crop('unrelated', 'light')
+        self.art('close')
+        self.assert_failed(self.invoke('--only', 'close'), 'close')
+
+    def test_missing_svg_fails(self):
+        self.crop('caption/fechar/glyph', 'light', 'normal', mode='norm')
+        self.crop('caption/fechar/glyph', 'dark', 'normal', mode='norm')
+        self.assert_failed(self.invoke('--only', 'close'), 'close.svg')
+
+    def test_partially_measured_target_fails(self):
+        self.crop('caption/fechar/glyph', 'light', 'normal', mode='norm')
+        self.crop('caption/fechar/glyph', 'dark', 'normal', box=None, mode='norm')
+        self.art('close')
+        self.assert_failed(self.invoke('--only', 'close'), 'dark')
+
+    def test_nav_missing_svg_fails(self):
+        for theme in ('light', 'dark'):
+            self.crop('navpane/downloads/icone', theme)
+        self.assert_failed(self.invoke('--navpane', '--only', 'downloads@16'), 'downloads@16.svg')
+
+    def test_partially_measured_nav_target_fails(self):
+        self.art('downloads@16')
+        self.crop('navpane/downloads/icone', 'light')
+        self.crop('navpane/downloads/icone', 'dark', box=None)
+        self.assert_failed(self.invoke('--navpane', '--only', 'downloads@16'), 'dark')
+
+    def test_nav_missing_expected_theme_fails(self):
+        self.art('downloads@16')
+        self.crop('navpane/downloads/icone', 'light')
+        self.assert_failed(self.invoke('--navpane', '--only', 'downloads@16'), 'dark')
+
+    def check_output(self, result, json_name, uids, *, sheets_per_case):
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        records = json.loads((self.out / json_name).read_text())
+        self.assertEqual(len(records), len(uids))
+        self.assertEqual(len(list((self.out / 'sheets').glob('*.png'))), len(uids) * sheets_per_case)
+        expected = {json_name, 'sheets'} if sheets_per_case else {json_name}
+        self.assertEqual({p.name for p in self.out.iterdir()}, expected)
+        self.assertCountEqual([r.get('ref_uid') for r in records], uids)
+
+    def checkbox_cases(self):
+        self.art('checkbox-checked')
+        return [self.crop(f'checkbox/{case}', theme) for case in ('cabecalho', 'detalhes')
+                for theme in ('light', 'dark')]
+
+    def test_checkbox_sheets_keep_header_and_row(self):
+        uids = self.checkbox_cases()
+        self.check_output(self.invoke('--only', 'checkbox-checked'), 'd5_results.json', uids,
+                          sheets_per_case=2)
+
+    def test_glyph_no_sheets(self):
+        uids = self.checkbox_cases()
+        self.check_output(self.invoke('--only', 'checkbox-checked', '--no-sheets'), 'd5_results.json', uids,
+                          sheets_per_case=0)
+
+    def test_nav_folder_sheets_keep_each_case(self):
+        self.art('folder@16')
+        # Perflogs light is a known gap, not an expected measurement.
+        uids = [self.crop(f'navpane/{case}/icone', theme)
+                for case in ('capturas-de-tela', 'source', 'publico', 'perflogs')
+                for theme in ('light', 'dark') if (case, theme) != ('perflogs', 'light')]
+        self.check_output(self.invoke('--navpane', '--only', 'folder@16'), 'd5_navpane16.json', uids,
+                          sheets_per_case=1)
+
+    def test_nav_no_sheets_filters_real_cases(self):
+        self.art('downloads@16', 'desktop@16')
+        uids = [self.crop('navpane/downloads/icone', theme) for theme in ('light', 'dark')]
+        self.crop('navpane/area-de-trabalho/icone', 'light')
+        self.check_output(self.invoke('--navpane', '--only', 'downloads@16', '--no-sheets'),
+                          'd5_navpane16.json', uids, sheets_per_case=0)
 
 
 if __name__ == '__main__':
