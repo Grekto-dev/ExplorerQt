@@ -1783,10 +1783,11 @@ private Q_SLOTS:
         qunsetenv("EXPLORER_ICON_SET");     // the environment wins over Appearance/IconSet: the live switch needs the setting
         auto* app = static_cast<Application*>(qApp);
         const QPalette original = QApplication::palette();
+        const bool preferredBefore = app->settings().cleanIconSet();
         const auto restore = qScopeGuard([&] {
             if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet);
             QApplication::setPalette(original);
-            app->setCleanIconSet(true);
+            app->setCleanIconSet(preferredBefore);   // the preference the run started with, not a forced "clean"
         });
         app->setCleanIconSet(true);
         QApplication::setPalette(darkPalette());
@@ -1858,15 +1859,104 @@ private Q_SLOTS:
             tree->clearSelection(); QTest::mouseMove(tree->viewport(), QPoint(100, cy(start))); QTest::qWait(60);
             const QRect collapsed = inkBox(grabView(tree), chevronBox(pc), t.paneBackground);
             QVERIFY2(sizeNear(collapsed, 5, 9), qPrintable(QStringLiteral("collapsed %1x%2").arg(collapsed.width()).arg(collapsed.height())));
+            const auto centreY = [&](const QRect& ink) { return chevronBox(pc).y() + ink.y() - chevronBox(pc).y() + (ink.height()) / 2.0; };   // edge coordinates
+            QVERIFY2(qAbs(centreY(collapsed) - cy(pc)) <= 1.0, qPrintable(QStringLiteral("collapsed chevron centre y %1, row centre %2").arg(centreY(collapsed)).arg(cy(pc))));
+            QVERIFY2(qAbs(collapsed.x() + collapsed.width() / 2.0 - (kExplorerNavChevronX + 0.5)) <= 1.5, "collapsed chevron off the chevron column");
             tree->setExpanded(pc, true); QTest::qWait(60);
             const QImage open = grabView(tree);
             const QRect expanded = inkBox(open, chevronBox(pc), t.paneBackground);
             QVERIFY2(sizeNear(expanded, 10, 6), qPrintable(QStringLiteral("expanded %1x%2").arg(expanded.width()).arg(expanded.height())));
             QVERIFY(hasPixelNear(open, chevronBox(pc), t.text));
             QVERIFY2(legibleOver(open, chevronBox(pc), t.paneBackground).isEmpty(), "expanded chevron legible");
+            QVERIFY2(qAbs(centreY(expanded) - cy(pc)) <= 1.0, qPrintable(QStringLiteral("expanded chevron centre y %1, row centre %2").arg(centreY(expanded)).arg(cy(pc))));
+            // the expanded node on every row fill (plain, hover, selected focused / unfocused): size, text ink, vertical position, 3:1
+            for(int s = 0; s < 4; ++s) {
+                tree->clearSelection(); tree->setFocus();
+                QTest::mouseMove(tree->viewport(), QPoint(100, cy(s == 1 ? pc : start)));
+                if(s >= 2) { tree->setCurrentIndex(pc); if(s == 3) w.currentPage()->folderView()->childView()->setFocus(); }
+                QTest::qWait(80);
+                const QImage img = grabView(tree);
+                const QColor fill(img.pixel(12, cy(pc)));
+                const QString where = QStringLiteral("%1 %2 / expanded").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"), QString::fromLatin1(states[s].name));
+                QVERIFY2(fill == states[s].fill, qPrintable(where + QStringLiteral(": fill ") + fill.name()));
+                const QRect ink = inkBox(img, chevronBox(pc), fill);
+                QVERIFY2(sizeNear(ink, 10, 6), qPrintable(where + QStringLiteral(": ink %1x%2").arg(ink.width()).arg(ink.height())));
+                QVERIFY2(qAbs(centreY(ink) - cy(pc)) <= 1.0, qPrintable(where + QStringLiteral(": centre y %1 vs %2").arg(centreY(ink)).arg(cy(pc))));
+                QVERIFY2(hasPixelNear(img, chevronBox(pc), t.text), qPrintable(where + QStringLiteral(": not in the text ink")));
+                double peak = 0; const QString why = legibleOver(img, chevronBox(pc), fill, &peak);
+                qInfo().noquote() << "contrast" << where << fill.name() << QString::number(peak, 'f', 2);
+                QVERIFY2(why.isEmpty(), qPrintable(where + QStringLiteral(": ") + why));
+            }
             // the pin glyph is the 11x11 tilted pin of the clean set
             const QRect pinInkBox = inkBox(open, pinBox(dl), t.paneBackground, 24);
             QVERIFY2(sizeNear(pinInkBox, 11, 11), qPrintable(QStringLiteral("pin %1x%2").arg(pinInkBox.width()).arg(pinInkBox.height())));
+        }
+    }
+    // The same surfaces at the window's device pixel ratio (CTests run this at QT_SCALE_FACTOR 1, 1.5 and 2): the glyphs go through
+    // icon.paint, so the ink must be the one of the SVG rasterised at that DPR, in the same place (logical box x DPR, +-1 physical px).
+    void statusAndTreeGlyphsFollowTheDevicePixelRatio() {
+        if(!cleanArt(QStringLiteral("view-details")) || !cleanArt(QStringLiteral("tree-expand")) || !cleanArt(QStringLiteral("pin-nav"))) QSKIP("the clean set is not active");
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        const auto rasterInk = [](const QString& name, qreal dpr) {   // alpha >= 48 box of the 16 px canvas rendered at dpr, in logical px
+            const QImage im = ExplorerIcons::icon(name).pixmap(QSize(16, 16), dpr, QIcon::Normal, QIcon::Off).toImage().convertToFormat(QImage::Format_ARGB32);
+            int x0 = im.width(), x1 = -1, y0 = im.height(), y1 = -1;
+            for(int y = 0; y < im.height(); ++y) for(int x = 0; x < im.width(); ++x)
+                if(qAlpha(im.pixel(x, y)) >= 48) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); }
+            return QRectF(x0 / dpr, y0 / dpr, (x1 - x0 + 1) / dpr, (y1 - y0 + 1) / dpr);
+        };
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : original);
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree && showAndFocusPane(w, tree));
+            const qreal dpr = tree->devicePixelRatioF();
+            QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble());
+            const ExplorerNavTokens& t = explorerNavTokens(dark);
+            const double tol = 1.0 / dpr + 0.01 + 0.5 / dpr;   // logical px: one physical px of rounding + the antialiasing edge
+            const auto inkLogical = [&](const QImage& img, const QRectF& areaLogical, const QColor& bg, int minDiff) {
+                const QRect area(int(std::floor(areaLogical.x() * dpr)), int(std::floor(areaLogical.y() * dpr)), int(std::ceil(areaLogical.width() * dpr)), int(std::ceil(areaLogical.height() * dpr)));
+                const QRect box = inkBox(img, area.intersected(img.rect()), bg, minDiff);
+                return box.isNull() ? QRectF() : QRectF(box.x() / dpr, box.y() / dpr, box.width() / dpr, box.height() / dpr);
+            };
+            const auto near = [&](const QRectF& got, const QRectF& want, const QString& what) {
+                const bool ok = !got.isNull() && qAbs(got.width() - want.width()) <= tol && qAbs(got.height() - want.height()) <= tol
+                                && qAbs(got.center().x() - want.center().x()) <= tol && qAbs(got.center().y() - want.center().y()) <= tol;
+                if(!ok) qWarning().noquote() << what << "dpr" << dpr << "got" << got << "want" << want;
+                return ok;
+            };
+            const QString mode = QStringLiteral("%1 dpr %2").arg(QLatin1String(dark ? "dark" : "light")).arg(dpr);
+            // ---- status-bar buttons: canvas offset 5 (details) / 4 (large icons) inside the 24x24 button
+            for(const bool details : {true, false}) {
+                auto* button = w.findChild<QToolButton*>(details ? QStringLiteral("explorerStatusDetails") : QStringLiteral("explorerStatusLargeIcons")); QVERIFY(button);
+                const QImage img = button->grab().toImage().convertToFormat(QImage::Format_RGB32);
+                QCOMPARE(img.devicePixelRatio(), dpr);
+                const QRectF art = rasterInk(details ? QStringLiteral("view-details") : QStringLiteral("view-large-icons"), dpr).translated(details ? 5 : 4, details ? 5 : 4);
+                const bool active = button->property("explorerActive").toBool();
+                const QColor bg = active ? t.modeActiveFill : t.background;
+                const QRectF got = inkLogical(img, QRectF(3, 3, 18, 18), bg, 40);
+                QVERIFY2(near(got, art, mode), qPrintable(mode + QLatin1String(details ? ": details glyph" : ": large-icons glyph") + QStringLiteral(" ink off the art's box")));
+            }
+            // ---- tree: collapsed chevron, expanded chevron (rotated, in the text ink) and the pin
+            const QModelIndex start = findRow(tree, QStringLiteral("Início")), pc = findRow(tree, QStringLiteral("Este Computador")), dl = findRow(tree, QStringLiteral("Downloads"));
+            QVERIFY(start.isValid() && pc.isValid() && dl.isValid());
+            const auto cy = [&](const QModelIndex& i) { return tree->visualRect(i).bottom() + 1 - kExplorerNavItemHeight / 2; };
+            const QRectF chev = rasterInk(QStringLiteral("tree-expand"), dpr);
+            const QPointF cc(kExplorerNavChevronX, 0);   // chevron canvas centre (x column, row centre)
+            tree->clearSelection(); QTest::mouseMove(tree->viewport(), QPoint(100, cy(start))); QTest::qWait(80);
+            const QRectF wantCollapsed = QRectF(cc.x() - 8 + chev.x(), cy(pc) - 8 + chev.y(), chev.width(), chev.height());
+            QImage img = grabView(tree);
+            QCOMPARE(img.devicePixelRatio(), dpr);
+            QVERIFY2(near(inkLogical(img, QRectF(kExplorerNavChevronX - 8, cy(pc) - 8, 16, 16), t.paneBackground, 40), wantCollapsed, mode), qPrintable(mode + QStringLiteral(": collapsed chevron ink off the art's box")));
+            // rotated 90 degrees clockwise about the canvas centre: (x, y) -> (-y, x) around (8, 8)
+            const QPointF rc(-(chev.center().y() - 8), chev.center().x() - 8);   // centre offset of the rotated ink from the canvas centre
+            const QRectF wantExpanded(cc.x() + rc.x() - chev.height() / 2.0, cy(pc) + rc.y() - chev.width() / 2.0, chev.height(), chev.width());
+            tree->setExpanded(pc, true); QTest::qWait(80);
+            img = grabView(tree);
+            QVERIFY2(near(inkLogical(img, QRectF(kExplorerNavChevronX - 8, cy(pc) - 8, 16, 16), t.paneBackground, 40), wantExpanded, mode), qPrintable(mode + QStringLiteral(": expanded chevron ink off the rotated art's box")));
+            const QRectF pin = rasterInk(QStringLiteral("pin-nav"), dpr);
+            const double right = tree->viewport()->width();
+            const QRectF wantPin(right - 1 - 10 - 8 + pin.x()   /* row.right() is the last column: width - 1 */, cy(dl) - 8 + pin.y(), pin.width(), pin.height());
+            QVERIFY2(near(inkLogical(img, QRectF(right - 22, cy(dl) - 8, 22, 17), t.paneBackground, 24), wantPin, mode), qPrintable(mode + QStringLiteral(": pin ink off the art's box")));
         }
     }
 };
