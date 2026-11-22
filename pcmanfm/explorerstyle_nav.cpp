@@ -55,6 +55,12 @@ constexpr int kPinWidth = 18;
 
 QString trNav(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerNav", s); }
 
+// True when the clean set is in effect AND has its own drawing of `name` (other names fall back to Fluent in
+// ExplorerIcons::icon(); this surface keeps its painter for them).
+bool cleanArt(const QString& name) {
+    return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
+}
+
 // Windows 11 light values measured on the reference (A10/A14).
 const ExplorerNavTokens kLight{
     QColor(0xff, 0xff, 0xff), QColor(0xff, 0xff, 0xff),
@@ -155,13 +161,25 @@ public:
         p->setPen(t.text);
         p->setFont(option.font);
         p->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, option.fontMetrics.elidedText(index.data(Qt::DisplayRole).toString(), Qt::ElideRight, textRect.width()));
-        if(pinned) drawPin(p, QPoint(row.right() - 10, row.top() + kExplorerNavItemHeight / 2), t.glyph);
-        // expander: 16 px Fluent chevron, only while the pointer is over the pane (A10-hover-seta); right = collapsed, down = expanded
+        if(pinned) {
+            const QPoint c(row.right() - 10, row.top() + kExplorerNavItemHeight / 2);
+            // clean set: the 11x11 tilted pin of the set (pin-nav, ink centred on its 16 px canvas); Fluent keeps drawPin
+            const QIcon pin = cleanArt(QStringLiteral("pin-nav")) ? ExplorerIcons::icon(QStringLiteral("pin-nav")) : QIcon();
+            if(!pin.isNull()) pin.paint(p, QRect(c.x() - 8, c.y() - 8, 16, 16), Qt::AlignCenter, QIcon::Normal);
+            else drawPin(p, c, t.glyph);
+        }
+        // expander, only while the pointer is over the pane (A10-hover-seta); right = collapsed, down = expanded
         if(tree_ && index.model()->hasChildren(index) && w) {
             const auto* view = qobject_cast<const QTreeView*>(w);
             if(view && view->viewport()->underMouse()) {
-                const QIcon chev = ExplorerIcons::icon(view->isExpanded(index) ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right"));
-                chev.paint(p, QRect(kExplorerNavChevronX + off - 8, row.top() + (kExplorerNavItemHeight - 16) / 2, 16, 16), Qt::AlignCenter, QIcon::Normal);
+                const QRect box(kExplorerNavChevronX + off - 8, row.top() + (kExplorerNavItemHeight - 16) / 2, 16, 16);
+                const bool expanded = view->isExpanded(index);
+                const QIcon expand = cleanArt(QStringLiteral("tree-expand")) ? ExplorerIcons::icon(QStringLiteral("tree-expand")) : QIcon();
+                if(!expand.isNull()) paintTreeExpander(p, expand, box, expanded, t.text);
+                else {
+                    const QIcon chev = ExplorerIcons::icon(expanded ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right"));
+                    chev.paint(p, box, Qt::AlignCenter, QIcon::Normal);
+                }
             }
         }
         p->restore();
@@ -182,6 +200,26 @@ public:
 
 private:
     bool tree_;
+    // Clean `tree-expand` is the collapsed chevron (right), drawn as is: its ink is the set's own (#555555 / #D9D9D9, already
+    // darker/lighter than the measured #8B8B8B / #D9D9D9 for 3:1 on the row fills). Expanded = the same art turned 90 degrees
+    // clockwise about the canvas centre (the Windows nodes are one glyph, 5x9 ink -> 10x6) in the TEXT ink: the measured expanded
+    // chevron is #1B1B1B / #FFFFFF, i.e. the label colour, and this state is also the more legible one. The tint is applied to the
+    // device-resolution pixmap (alpha kept), so DPR, scheme and set changes are followed on every paint.
+    static void paintTreeExpander(QPainter* p, const QIcon& icon, const QRect& box, bool expanded, const QColor& expandedInk) {
+        if(!expanded) { icon.paint(p, box, Qt::AlignCenter, QIcon::Normal); return; }
+        const qreal dpr = p->device()->devicePixelRatioF();
+        QPixmap pm = icon.pixmap(box.size(), dpr, QIcon::Normal, QIcon::Off);
+        {
+            QPainter tint(&pm);
+            tint.setCompositionMode(QPainter::CompositionMode_SourceIn);
+            tint.fillRect(pm.rect(), expandedInk);
+        }
+        p->save();
+        p->translate(QPointF(box.x() + box.width() / 2.0, box.y() + box.height() / 2.0));
+        p->rotate(90);
+        p->drawPixmap(QRectF(-box.width() / 2.0, -box.height() / 2.0, box.width(), box.height()), pm, QRectF(pm.rect()));
+        p->restore();
+    }
     // Small pin glyph (UNMEASURED shape: the Windows one is a pushpin tilted 45 degrees).
     static void drawPin(QPainter* p, QPoint c, const QColor& colour) {
         p->save(); p->setRenderHint(QPainter::Antialiasing, true);

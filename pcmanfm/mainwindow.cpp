@@ -1364,27 +1364,32 @@ void MainWindow::setupExplorerViewMenu() {
     explorerViewModes_ = new QActionGroup(menu);
     explorerViewModes_->setExclusive(true);
 
+    // Each row keeps its legacy icon (Fluent set, or no clean art) and, when the clean set is in effect and draws it, the art of its mode.
+    // The window frame (`maximize`) used to stand in for xl/l/m; tiles/content have no Fluent icon and stay disabled either way.
     const auto frame = ExplorerIcons::icon(QStringLiteral("maximize"));
     const auto list = ExplorerIcons::icon(QStringLiteral("view"));
     const struct {
         const char* id;
         QString label;
         QIcon icon;
+        const char* cleanName;
     } rows[] = {
-        {"xl", tr("Ícones extra grandes"), frame},
-        {"l", tr("Ícones grandes"), frame},
-        {"m", tr("Ícones médios"), frame},
-        {"s", tr("Ícones pequenos"), ui.actionIconView->icon()},
-        {"list", tr("Lista"), list},
-        {"details", tr("Detalhes"), list},
-        {"tiles", tr("Blocos"), {}},
-        {"content", tr("Conteúdo"), {}},
+        {"xl", tr("Ícones extra grandes"), frame, "view-extra-large-icons"},
+        {"l", tr("Ícones grandes"), frame, "menu-view-large-icons"},
+        {"m", tr("Ícones médios"), frame, "view-medium-icons"},
+        {"s", tr("Ícones pequenos"), ui.actionIconView->icon(), "view-small-icons"},
+        {"list", tr("Lista"), list, "view-list"},
+        {"details", tr("Detalhes"), list, "menu-view-details"},
+        {"tiles", tr("Blocos"), {}, "view-tiles"},
+        {"content", tr("Conteúdo"), {}, "view-content"},
     };
     auto* show = ui.menuViewShow->menuAction();
+    QList<QPair<QAction*, QPair<QIcon, QString>>> iconRows;   // action, legacy icon, clean name
     for(const auto& row : rows) {
         const auto* spec = explorerViewModeSpec(row.id);
         auto* action = new QAction(row.icon, row.label, menu);
         menu->insertAction(show, action);
+        iconRows.append({action, {row.icon, QString::fromLatin1(row.cleanName)}});
         if(spec && spec->available) {
             action->setCheckable(true);
             action->setData(QByteArray(spec->id));
@@ -1397,8 +1402,25 @@ void MainWindow::setupExplorerViewMenu() {
             action->setEnabled(false);
         }
     }
+    // The icons follow the set that is in effect NOW: applied here and every time the menu opens, because a live Clean <-> Fluent
+    // switch does not rebuild QActions. Show hidden (the real Ctrl+H action of "Mostrar") gets its clean icon the same way; nothing
+    // without an operation in the app (checkboxes, extensions, compact view, panes) is wired. The classic context menu's own
+    // "Visualizar" entries (fillContextViewMenu) stay icon-free, like the reference.
+    QAction* hiddenAction = ui.actionShowHidden;
+    const auto applyIcons = [iconRows, hiddenAction] {
+        const auto clean = [](const QString& name) {
+            return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
+        };
+        for(const auto& row : iconRows) {
+            const QIcon art = clean(row.second.second) ? ExplorerIcons::icon(row.second.second) : QIcon();
+            row.first->setIcon(art.isNull() ? row.second.first : art);
+        }
+        const QString hidden = QStringLiteral("show-hidden-items");
+        hiddenAction->setIcon(clean(hidden) ? ExplorerIcons::icon(hidden) : QIcon());
+    };
+    applyIcons();
     menu->insertSeparator(show);
-    connect(menu, &QMenu::aboutToShow, this, [this, menu] {
+    connect(menu, &QMenu::aboutToShow, this, [this, menu, applyIcons] {
         // Add a visible current-row cue even when Qt uses the indicator
         // column for the action icon. The ordinary hover keeps priority.
         const auto& colors = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
@@ -1406,6 +1428,7 @@ void MainWindow::setupExplorerViewMenu() {
             "QMenu#menu_View_2::item:checked:!selected { background-color: %1; }")
             .arg(QLatin1String(colors.menuBorder));
         if(menu->styleSheet() != css) menu->setStyleSheet(css);
+        applyIcons();
         updateViewMenuForCurrentPage();
     });
     updateViewMenuForCurrentPage();

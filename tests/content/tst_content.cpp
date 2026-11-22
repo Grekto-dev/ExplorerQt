@@ -7,6 +7,7 @@
 #include "tabpage.h"
 #include "view.h"
 #include "explorercontent.h"
+#include "explorericons.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
@@ -32,6 +33,7 @@
 #include <QTimer>
 #include <QToolButton>
 #include <functional>
+#include <cmath>
 #include "settings.h"
 
 using namespace PCManFM;
@@ -72,6 +74,26 @@ QColor overBand(const QColor& dst) {
 }
 bool closeTo(const QColor& a, const QColor& b, int tol = 2) {
     return qAbs(a.red() - b.red()) <= tol && qAbs(a.green() - b.green()) <= tol && qAbs(a.blue() - b.blue()) <= tol;
+}
+
+// ---- WS2: the clean set draws the sort arrows and the View menu icons; Fluent keeps the painters/legacy icons ----
+bool cleanArt(const QString& name) {
+    return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
+}
+double luminanceOf(const QColor& c) {
+    const auto linear = [](double x) { return x <= 0.04045 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * linear(c.redF()) + 0.7152 * linear(c.greenF()) + 0.0722 * linear(c.blueF());
+}
+double contrastOf(const QColor& a, const QColor& b) {
+    const double x = luminanceOf(a), y = luminanceOf(b);
+    return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
+}
+QImage iconImage(const QIcon& icon) { return icon.pixmap(QSize(16, 16)).toImage().convertToFormat(QImage::Format_ARGB32); }
+// View-menu row -> clean icon name (rows: xl, l, m, s, list, details, tiles, content)
+QString viewMenuIconName(int row) {
+    static const char* names[] = {"view-extra-large-icons", "menu-view-large-icons", "view-medium-icons", "view-small-icons",
+                                  "view-list", "menu-view-details", "view-tiles", "view-content"};
+    return QString::fromLatin1(names[row]);
 }
 
 bool writeFile(const QString& path, qint64 bytes) {
@@ -940,6 +962,11 @@ private Q_SLOTS:
                 QCOMPARE(actions[i]->isCheckable(), i < 6);
                 QVERIFY(actions[i]->shortcut().isEmpty());
                 if(i < 6) QVERIFY(!actions[i]->icon().isNull());
+                if(cleanArt(viewMenuIconName(i))) {   // clean: every row carries its own mode art, tiles/content too (still disabled)
+                    QVERIFY2(!actions[i]->icon().isNull(), qPrintable(labels[i]));
+                    QCOMPARE(iconImage(actions[i]->icon()), iconImage(ExplorerIcons::icon(viewMenuIconName(i))));
+                    QVERIFY(iconImage(actions[i]->icon()) != iconImage(ExplorerIcons::icon(QStringLiteral("maximize"))));   // no more window frame
+                }
                 if(i > 0) {
                     const int step = menu->actionGeometry(actions[i]).top() - menu->actionGeometry(actions[i-1]).top();
                     QVERIFY2(qAbs(step - 32) <= 2, qPrintable(QStringLiteral("item step: %1 px").arg(step)));
@@ -996,7 +1023,14 @@ private Q_SLOTS:
         auto* tabs = w.window->findChild<TabBar*>();
         QVERIFY(tabs);
         const auto verifyChecked = [&](int row) {
-            withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), row); });
+            withViewMenu(w.window.get(), [&](QMenu* menu) {
+                QCOMPARE(checkedViewRow(menu), row);
+                const auto actions = menu->actions();
+                for(int i = 0; i < 8; ++i) {   // icons never change which rows can be used
+                    QCOMPARE(actions[i]->isEnabled(), i < 6);
+                    if(i < 6 || cleanArt(viewMenuIconName(i))) QVERIFY2(!actions[i]->icon().isNull(), qPrintable(actions[i]->text()));
+                }
+            });
         };
         clickViewRow(w.window.get(), 3); // Small and List share mode and size, but not the selected row.
         w.window->addTab(Fm::FilePath::fromLocalPath(empty_.path().toUtf8().constData()));
@@ -1322,6 +1356,12 @@ private Q_SLOTS:
             QVERIFY(show->menu());
             auto* submenu = show->menu();
             QCOMPARE(submenu->actions(), (QList<QAction*>{hidden, thumbnails}));
+            if(cleanArt(QStringLiteral("show-hidden-items"))) {   // the real Ctrl+H action carries the clean art; nothing else was added
+                QVERIFY(!hidden->icon().isNull());
+                QCOMPARE(iconImage(hidden->icon()), iconImage(ExplorerIcons::icon(QStringLiteral("show-hidden-items"))));
+                QCOMPARE(hidden->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_H));
+                QVERIFY(hidden->isEnabled() && hidden->isCheckable());
+            }
             menu->setActiveAction(show);
             QTest::keyClick(menu, Qt::Key_Right);
             QTRY_VERIFY(submenu->isVisible());
@@ -1678,6 +1718,134 @@ private Q_SLOTS:
         QCOMPARE(stray, 0);
         QVERIFY(qAbs((minX + maxX) / 2 - cx) <= 4);
         QVERIFY(minY <= 1 && maxY <= 8);
+    }
+
+    // Qt: SortDown == ascending. Windows: ascending "^" is 8x5, descending "v" is 7x4 (NOT mirror images; clean set).
+    void sortArrowsPointTheRightWayAndStayLegibleInBothSchemes_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<bool>("ascending");
+        QTest::newRow("light ascending") << false << true;
+        QTest::newRow("light descending") << false << false;
+        QTest::newRow("dark ascending") << true << true;
+        QTest::newRow("dark descending") << true << false;
+    }
+    void sortArrowsPointTheRightWayAndStayLegibleInBothSchemes() {
+        QFETCH(bool, dark);
+        QFETCH(bool, ascending);
+        auto w = open(fixture_.path(), dark);
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* h = w.tree->header();
+        h->setSortIndicatorShown(true);
+        h->setSortIndicator(Fm::FolderModel::ColumnFileName, ascending ? Qt::AscendingOrder : Qt::DescendingOrder);
+        const QImage img = grabSettled(h->viewport()).toImage().convertToFormat(QImage::Format_RGB32);
+        const int cx = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2;
+        const QColor bg(img.pixel(cx + 25, 1));
+        QCOMPARE(hex(bg), hex(explorerContentTokens(dark).background));
+        // ink box of the arrow (pixels visibly different from the header background) and its extent row by row
+        int x0 = 9999, x1 = -1, y0 = 9999, y1 = -1;
+        for(int y = 0; y < 9; ++y)
+            for(int x = cx - 12; x <= cx + 12; ++x)
+                if(qAbs(img.pixelColor(x, y).lightness() - bg.lightness()) >= 24) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); }
+        QVERIFY2(x1 >= 0, "no arrow ink");
+        if(qEnvironmentVariableIsSet("EXPLORER_DEBUG_ARROW")) for(int y = 0; y < 9; ++y) { QString row; for(int x = cx - 12; x <= cx + 12; ++x) row += QString::number(img.pixelColor(x, y).lightness() / 26); qInfo().noquote() << "arrow" << y << row; }
+        // horizontal spread (weighted by ink strength) of the two top and the two bottom rows of the arrow
+        const auto weight = [&](int x, int y) { return double(qAbs(img.pixelColor(x, y).lightness() - bg.lightness())); };
+        double sum = 0, mean = 0;
+        for(int y = y0; y <= y1; ++y) for(int x = x0; x <= x1; ++x) { sum += weight(x, y); mean += weight(x, y) * x; }
+        mean /= sum;
+        const auto spread = [&](int ya, int yb) { double n = 0, v = 0; for(int y = ya; y <= yb; ++y) for(int x = x0; x <= x1; ++x) { n += weight(x, y); v += weight(x, y) * (x - mean) * (x - mean); } return std::sqrt(v / n); };
+        const double top = spread(y0, y0 + 1), bottom = spread(y1 - 1, y1);
+        // "^" narrows to the apex at the top, "v" at the bottom: this is the direction, independent of the art
+        if(ascending) QVERIFY2(top < bottom, qPrintable(QStringLiteral("ascending: top rows spread %1, bottom rows %2").arg(top).arg(bottom)));
+        else QVERIFY2(top > bottom, qPrintable(QStringLiteral("descending: top rows spread %1, bottom rows %2").arg(top).arg(bottom)));
+        const int bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        if(cleanArt(QStringLiteral("header-sort-asc")) && cleanArt(QStringLiteral("header-sort-desc"))) {
+            const int ew = ascending ? 8 : 7, eh = ascending ? 5 : 4;
+            QVERIFY2(qAbs(bw - ew) <= 1 && qAbs(bh - eh) <= 1, qPrintable(QStringLiteral("ink %1x%2, expected %3x%4").arg(bw).arg(bh).arg(ew).arg(eh)));
+            QVERIFY2(y0 <= 1, qPrintable(QStringLiteral("arrow top at row %1").arg(y0)));
+        }
+        // legibility of the composited raster against the header background (>= 3:1; half of the longest axis reaches it)
+        double best = 0; int sx0 = 9999, sx1 = -1, sy0 = 9999, sy1 = -1;
+        for(int y = y0; y <= y1; ++y)
+            for(int x = x0; x <= x1; ++x) {
+                const double c = contrastOf(img.pixelColor(x, y), bg);
+                best = qMax(best, c);
+                if(c >= 3.0) { sx0 = qMin(sx0, x); sx1 = qMax(sx1, x); sy0 = qMin(sy0, y); sy1 = qMax(sy1, y); }
+            }
+        qInfo().noquote() << "sort arrow" << (dark ? "dark" : "light") << (ascending ? "asc" : "desc") << QStringLiteral("ink %1x%2 at y%3").arg(bw).arg(bh).arg(y0)
+                          << QStringLiteral("peak %1:1 over %2").arg(best, 0, 'f', 2).arg(bg.name());
+        if(qEnvironmentVariableIsSet("EXPLORER_WS2_SHOTS"))
+            img.copy(cx - 40, 0, 80, h->height()).scaled(640, h->height() * 8, Qt::KeepAspectRatio, Qt::FastTransformation)
+                .save(qEnvironmentVariable("EXPLORER_WS2_SHOTS") + QStringLiteral("/header-%1-%2.png").arg(QLatin1String(dark ? "dark" : "light"), QLatin1String(ascending ? "asc" : "desc")));
+        QVERIFY2(sx1 >= 0, qPrintable(QStringLiteral("peak contrast %1:1 over %2").arg(best, 0, 'f', 2).arg(bg.name())));
+        const int strong = qMax(sx1 - sx0, sy1 - sy0) + 1, whole = qMax(bw, bh);
+        // the thin Fluent painter (#7f7f7f, 1 px antialiased) only has to reach 3:1 at its peak; the clean art must hold it along the stroke
+        QVERIFY2(strong * 2 >= whole || !cleanArt(QStringLiteral("header-sort-asc")), qPrintable(QStringLiteral("only %1 of %2 px reach 3:1 (peak %3:1)").arg(strong).arg(whole).arg(best, 0, 'f', 2)));
+    }
+    void sortArrowsAscendingAndDescendingAreNotMirrorsInTheCleanSet() {
+        if(!cleanArt(QStringLiteral("header-sort-asc")) || !cleanArt(QStringLiteral("header-sort-desc"))) QSKIP("the clean set is not active");
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* h = w.tree->header();
+        h->setSortIndicatorShown(true);
+        const int cx = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2;
+        const auto arrow = [&](Qt::SortOrder order) {
+            h->setSortIndicator(Fm::FolderModel::ColumnFileName, order);
+            return grabSettled(h->viewport()).toImage().convertToFormat(QImage::Format_RGB32).copy(cx - 12, 0, 25, 9);
+        };
+        const QImage asc = arrow(Qt::AscendingOrder), desc = arrow(Qt::DescendingOrder);
+        QVERIFY(asc != desc);
+        QVERIFY(asc != desc.mirrored(false, true));   // 8x5 vs 7x4: flipping the descending one does not give the ascending one
+    }
+    void sortArrowsRepaintWhenTheIconSetIsSwitchedLive() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not part of this binary");
+        const QByteArray envSet = qgetenv("EXPLORER_ICON_SET");
+        qunsetenv("EXPLORER_ICON_SET");
+        auto* app = static_cast<Application*>(qApp);
+        const auto restore = qScopeGuard([&] { if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet); app->setCleanIconSet(true); });
+        app->setCleanIconSet(true);
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* h = w.tree->header();
+        h->setSortIndicatorShown(true);
+        h->setSortIndicator(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
+        const int cx = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2;
+        const auto arrow = [&] { return grabSettled(h->viewport()).toImage().copy(cx - 12, 0, 25, 9); };
+        const QImage clean = arrow();
+        app->setCleanIconSet(false);
+        const QImage fluent = arrow();
+        QVERIFY(clean != fluent);
+        app->setCleanIconSet(true);
+        QCOMPARE(arrow(), clean);
+    }
+    void viewMenuIconsFollowTheIconSetWithoutChangingWhatCanBeUsed() {
+        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not part of this binary");
+        const QByteArray envSet = qgetenv("EXPLORER_ICON_SET");
+        qunsetenv("EXPLORER_ICON_SET");
+        auto* app = static_cast<Application*>(qApp);
+        const auto restore = qScopeGuard([&] { if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet); app->setCleanIconSet(true); });
+        app->setCleanIconSet(true);
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        const auto check = [&](bool clean) {
+            withViewMenu(w.window.get(), [&](QMenu* menu) {
+                const auto actions = menu->actions();
+                for(int i = 0; i < 8; ++i) {
+                    QCOMPARE(actions[i]->isEnabled(), i < 6);
+                    if(clean) QCOMPARE(iconImage(actions[i]->icon()), iconImage(ExplorerIcons::icon(viewMenuIconName(i))));
+                    else if(i < 6) QVERIFY2(!actions[i]->icon().isNull(), "Fluent keeps a legacy icon on the usable rows");
+                    else QVERIFY2(actions[i]->icon().isNull(), "Fluent has no art for tiles/content");
+                }
+                auto* hidden = w.window->findChild<QAction*>(QStringLiteral("actionShowHidden"));
+                QVERIFY(hidden);
+                QCOMPARE(hidden->icon().isNull(), !clean);
+            });
+        };
+        check(true);
+        app->setCleanIconSet(false);
+        check(false);
+        app->setCleanIconSet(true);
+        check(true);
     }
 
     void scrollbarMatchesExplorer() {

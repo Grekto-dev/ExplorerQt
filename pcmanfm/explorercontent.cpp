@@ -7,6 +7,7 @@
 #include "explorercontent.h"
 #include "application.h"
 #include "exploreranimation.h"
+#include "explorericons.h"
 #include "tabpage.h"
 #include "mainwindow.h"
 #include <libfm-qt6/foldermodel.h>
@@ -15,6 +16,7 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QFileInfo>
+#include <QHash>
 #include <QHeaderView>
 #include <QLayout>
 #include <QPainter>
@@ -39,6 +41,46 @@ constexpr int kTextOriginLeft = 24; // B00: text ink starts at +25 (368-343); gl
 constexpr int kTextPad = 8;         // measured: 14/11/2026 starts 8 px after the divider
 constexpr int kHeaderHeight = 29;   // 25 px of header (136..160) + 4 px gap before the first row (165)
 constexpr int kHeaderDrawHeight = 25;
+
+// ---- clean set: header sort arrows ------------------------------------------------------------------------------------
+// header-sort-asc (8x5 "^", stroke 0.71, butt) and header-sort-desc (7x4 "v", stroke 0.58, round) are two different drawings on one
+// 16x16 canvas (Windows: the descending chevron is NOT the mirror image). True when the clean set is in effect and draws `name`.
+bool cleanArt(const QString& name) {
+    return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
+}
+// Ink box of the art on its canvas in logical px (alpha >= 48 of the rasterised icon at this DPR), cached per set and DPR:
+// the arrow is placed by its ink, not by the canvas, so a redrawn SVG moves with it.
+QRectF inkBoxOnCanvas(const QString& name, const QIcon& icon, qreal dpr) {
+    static QHash<QString, QRectF> cache;
+    const QString key = ExplorerIcons::iconSetName() + QLatin1Char('/') + name + QLatin1Char('@') + QString::number(dpr, 'f', 3);
+    const auto hit = cache.constFind(key);
+    if(hit != cache.cend()) return hit.value();
+    const QImage img = icon.pixmap(QSize(16, 16), dpr, QIcon::Normal, QIcon::Off).toImage().convertToFormat(QImage::Format_ARGB32);
+    int x0 = img.width(), x1 = -1, y0 = img.height(), y1 = -1;
+    for(int y = 0; y < img.height(); ++y)
+        for(int x = 0; x < img.width(); ++x)
+            if(qAlpha(img.pixel(x, y)) >= 48) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); }
+    const QRectF box = x1 < 0 ? QRectF() : QRectF(x0 / dpr, y0 / dpr, (x1 - x0 + 1) / dpr, (y1 - y0 + 1) / dpr);
+    cache.insert(key, box);
+    return box;
+}
+// Paints header-sort-asc/-desc around `slot` (the section's arrow rect: centred horizontally, touching its top edge like the Windows
+// A08 chevron, apex y=136 / feet y=140). Both arrows share ONE canvas offset taken from the ascending ink box (ink top on the slot's
+// top row, ink centred on the slot), so their relative placement is the artist's. False when there is nothing to paint.
+bool paintCleanSortArrow(QPainter* painter, const QRect& slot, bool ascending) {
+    const QString name = ascending ? QStringLiteral("header-sort-asc") : QStringLiteral("header-sort-desc");
+    const QString anchor = QStringLiteral("header-sort-asc");
+    if(!cleanArt(name) || !cleanArt(anchor)) return false;
+    const QIcon icon = ExplorerIcons::icon(name), anchorIcon = ExplorerIcons::icon(anchor);
+    if(icon.isNull() || anchorIcon.isNull()) return false;
+    const qreal dpr = painter->device()->devicePixelRatioF();
+    const QRectF ink = inkBoxOnCanvas(anchor, anchorIcon, dpr);
+    if(ink.isEmpty()) return false;
+    const int dx = qRound(slot.center().x() + 0.5 - (ink.x() + ink.width() / 2.0));
+    const int dy = slot.top() - qRound(ink.y());
+    icon.paint(painter, QRect(dx, dy, 16, 16), Qt::AlignCenter, QIcon::Normal);
+    return true;
+}
 }
 
 QString explorerSizeText(quint64 bytes, const QLocale& locale) {
@@ -290,6 +332,9 @@ void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleO
         // QStyleSheetStyle also paints the sort arrow itself (right-aligned in the section) through this primitive;
         // only the chevron requested from our own CE_HeaderSection (centred, Windows A08) is drawn.
         if(!drawingOwnHeaderArrow_) return;
+        // Qt: SortDown == ascending order. Clean set: the redrawn art in its own ink (see paintCleanSortArrow); Fluent keeps the
+        // painter below with the headerArrow token.
+        if(paintCleanSortArrow(painter, option->rect, ho->sortIndicator == QStyleOptionHeader::SortDown)) return;
         const QColor c = explorerContentTokens(ExplorerAnimation::darkMode()).headerArrow;
         // 8 px wide, 5 px tall chevron touching the top edge (A08: apex y=136, feet y=140)
         const qreal cx = option->rect.center().x() + 0.5;
