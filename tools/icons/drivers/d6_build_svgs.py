@@ -69,7 +69,7 @@ FOLDER_TAB = ('M0.5 3.5V2.5A2 2 0 0 1 2.5 0.5H5L7 2.5H13.5A2 2 0 0 1 15.5 4.5V11
               'M0.5 3.5H7.5')
 # open folder (back panel + slanted front panel): Abrir local do arquivo / Extrair tudo
 FOLDER_BACK = 'M0.5 11.5V2.5A2 2 0 0 1 2.5 0.5H5.5L7.5 2.5H12.5A1.7 1.7 0 0 1 14.2 4.2'
-FOLDER_FRONT = 'M1.2 13.5H12.7A1.8 1.8 0 0 0 14.5 11.9L15.3 6.2A1.5 1.5 0 0 0 13.8 4.5H3.8A1.6 1.6 0 0 0 2.4 5.5L0.8 11.7A0.9 0.9 0 0 0 1.2 13.5Z'
+FOLDER_FRONT = 'M1.5 13.5H12.7A1.8 1.8 0 0 0 14.5 11.9L15.3 6.2A1.5 1.5 0 0 0 13.8 4.5H3.8A1.6 1.6 0 0 0 2.4 5.5L0.5 11.8V12.5A1 1 0 0 0 1.5 13.5Z'
 
 
 # Abrir em nova guia: two stacked rounded squares (front one upper right) + NE arrow
@@ -139,7 +139,7 @@ def _star():
 reg('add-to-favorites', 16, 16, _star(), 'two')
 # Extrair tudo: folder outline + accent disc with a right arrow cut out
 reg('extract-all', 16, 15,
-    path(FOLDER_BACK) + path('M3.8 4.5H13.8A1.5 1.5 0 0 1 15.3 6V7M2.4 5.5L0.8 11.7A0.9 0.9 0 0 0 1.2 13.5H6.5') +
+    path(FOLDER_BACK) + path('M3.8 4.5H13.8A1.5 1.5 0 0 1 15.3 6V7M2.4 5.5L0.5 11.8V12.5A1 1 0 0 0 1.5 13.5H6.5') +
     '<mask id="m"><rect width="16" height="15" fill="#fff"/><path d="M9.2 10.5H13.8M11.8 8.6L13.8 10.5L11.8 12.4" fill="none" stroke="#000" stroke-width="1.2"/></mask>'
     '<circle cx="11" cy="10.4" r="4.5" fill="{A}" mask="url(#m)"/>', 'two')
 # Ações de IA: large four-point sparkle + small sparkle + three ink dashes
@@ -176,15 +176,15 @@ reg('group-by', 14, 14,
 # View mode glyphs (Visualizar menu): monitor-like cells, all ink
 reg('view-extra-large-icons', 14, 14,
     path(rr(0.5, 0.5, 13, 11, 2)) + path('M3 13.5H11'), 'mono')
-reg('view-large-icons', 12, 12,
+reg('menu-view-large-icons', 12, 12,
     path(rr(0.5, 0.5, 11, 9, 2)) + path('M0.5 11.5H11.5'), 'mono')
 reg('view-medium-icons', 10, 12,
     path(rr(0.5, 0.5, 9, 7, 2)) + path('M1.5 9.5H8.5M1.5 11.5H8.5'), 'mono')
 reg('view-small-icons', 14, 14,
     path(rr(0.5, 0.5, 5, 5, 1.8)) + path(rr(8.5, 0.5, 5, 5, 1.8)) + path(rr(0.5, 8.5, 5, 5, 1.8)) + path(rr(8.5, 8.5, 5, 5, 1.8)), 'mono')
 reg('view-list', 16, 10,
-    path('M0.5 0.5H6.5M9.5 0.5H15.5M0.5 3.5H6.5M9.5 3.5H15.5M0.5 6.5H6.5M9.5 6.5H15.5M0.5 9.5H6.5M9.5 9.5H15.5'), 'mono')
-reg('view-details', 16, 10, path('M0 0.5H16M0 3.5H16M0 6.5H16M0 9.5H16'), 'mono')
+    path('M0 0.5H7M9 0.5H16M0 3.5H7M9 3.5H16M0 6.5H7M9 6.5H16M0 9.5H7M9 9.5H16'), 'mono')
+reg('menu-view-details', 16, 10, path('M0 0.5H16M0 3.5H16M0 6.5H16M0 9.5H16'), 'mono')
 reg('view-tiles', 16, 12,
     path(rr(0.5, 0.5, 5, 4, 1.5)) + path(rr(0.5, 7.5, 5, 4, 1.5)) + path('M8 1.5H15.5M8 8.5H15.5'), 'mono')
 reg('view-content', 14, 14,
@@ -197,7 +197,7 @@ reg('panel-nav', 16, 12,
     path('M6.5 0.5H13A2.5 2.5 0 0 1 15.5 3V9A2.5 2.5 0 0 1 13 11.5H6.5') +
     path('M6.5 0.5H3A2.5 2.5 0 0 0 0.5 3V9A2.5 2.5 0 0 0 3 11.5H6.5Z', '{A}'), 'two')
 reg('view-compact', 16, 16,
-    path('M3.5 0.5V6.5M3.5 15.5V9.5M0.5 3.5L3.5 6.5L6.5 3.5M0.5 12.5L3.5 9.5L6.5 12.5', '{A}') +
+    path('M3.5 0V6.5M3.5 16V9.5M0.4 3.3L3.5 6.5L6.6 3.3M0.4 12.7L3.5 9.5L6.6 12.7', '{A}') +
     path('M9.5 3.5H15.5M9.5 6.5H15.5M9.5 9.5H15.5M9.5 12.5H15.5'), 'two')
 reg('show-item-checkboxes', 16, 15,
     path(FOLDER_TAB) +
@@ -214,9 +214,11 @@ reg('select-all', 16, 16,
 reg('select-none', 14, 14,
     path(rr(0.5, 0.5, 5, 5, 1.8)) + path(rr(8.5, 0.5, 5, 5, 1.8)) + path(rr(0.5, 8.5, 5, 5, 1.8)) + path(rr(8.5, 8.5, 5, 5, 1.8)), 'mono')
 reg('invert-selection', 16, 16,
-    path(rr(1.5, 1.5, 4.5, 3.6, 1.3)) + path(rr(10.5, 10.5, 4.5, 3.6, 1.3)) +
+    path(rr(1.5, 1.5, 4.4, 4, 1.6)) + path(rr(10.5, 10.5, 4.4, 4, 1.6)) +
     fillp(rr(9, 2, 5, 5, 1.2), '{A}') + fillp(rr(2, 9, 5, 5, 1.2), '{A}') +
-    path(rr(8.5, 0.5, 7, 7, 1.6), INK, 1, ' stroke-dasharray="2 1"') + path(rr(0.5, 8.5, 7, 7, 1.6), INK, 1, ' stroke-dasharray="2 1"'), 'two')
+    path(rr(8.5, 0.5, 7, 7, 1.6), INK, 1, ' stroke-dasharray="3 1"') + path(rr(0.5, 8.5, 7, 7, 1.6), INK, 1, ' stroke-dasharray="3 1"'), 'two')
+
+
 # Opções: 8-tooth gear (parametric, outline) with an accent ring
 def _gear():
     cx = cy = 8.0
@@ -233,15 +235,15 @@ def _gear():
 
 reg('settings', 16, 16, _gear(), 'two')
 reg('radio-bullet', 6, 6, '<circle cx="3" cy="3" r="3" fill="currentColor"/>', 'mono')
-reg('check', 10, 7, path('M0.6 3.1L3.3 5.8L9.4 0.6'), 'mono')
+reg('menu-check', 10, 7, path('M0.4 3L3.2 5.9L9.6 0.4'), 'mono')
 reg('menu-chevron-right', 6, 10, path('M0.5 0.5L5.5 5L0.5 9.5', INK, 0.85), 'mono')
 
 # Barra de comandos especial: Lixeira / unidades
-reg('restore-all', 14, 16,
+reg('recycle-restore-all', 14, 16,
     path('M3.5 0.5H9.5A2 2 0 0 1 11.5 2.5V11.5A2 2 0 0 1 9.5 13.5H4.5A2 2 0 0 1 2.5 11.5') +
     path('M13.5 3.5V12.5A3 3 0 0 1 10.5 15.5H4.5') +
     path('M0.5 3.5H4.5A3.6 3.6 0 1 1 0.9 6.9M2 1.5L0.5 3.5L2 5.5', '{A}'), 'two')
-reg('restore', 15, 16,
+reg('recycle-restore-selected', 15, 16,
     path('M0.5 3.5H8A6 6 0 1 1 2 9.5M3 0.5L0.5 3.5L3 6.5', '{A}'), 'two')
 reg('eject', 14, 14,
     path('M7 0.5L13.5 9.5V10.5H0.5V9.5Z', '{A}', 1, ' stroke-linejoin="round"') + path('M0 13.5H14', '{A}'), 'two')
@@ -253,22 +255,22 @@ reg('recycle-empty', 16, 16,
 
 # Terminal (generic prompt in a window; no vendor logo): fixed greys, same in light and dark
 reg('terminal', 16, 12,
-    '<rect x="0" y="0" width="16" height="12" rx="1.5" fill="#3B3B3B"/>'
+    '<rect x="0" y="0" width="16" height="12" rx="1.5" fill="#404040"/>'
     '<path d="M1.5 0H5V2H0V1.5A1.5 1.5 0 0 1 1.5 0Z" fill="#CCCCCC"/><rect x="5" y="0" width="6" height="2" fill="#999999"/>'
     '<path d="M11 0H14.5A1.5 1.5 0 0 1 16 1.5V2H11Z" fill="#666666"/>' +
-    path('M2.5 4.5L5 6.5L2.5 8.5', '#E6E6E6', 1) + path('M6.5 9H10', '#E6E6E6', 1.2), 'fixed')
-
+    path('M2.7 4.4L5.3 6.9L2.7 9.4', '#E6E6E6', 1.5, ' stroke-linejoin="round"') + '<rect x="8" y="8.2" width="4" height="1.8" fill="#E6E6E6"/>', 'fixed')
 # Diálogos (32 px)
 reg('dialog-warning', 28, 28,
     '<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCA00"/><stop offset="1" stop-color="#FFB900"/></linearGradient></defs>'
-    '<path d="M14 1.2C14.9 1.2 15.5 1.7 16 2.5L27.1 22.8C27.9 24.3 26.9 26 25.2 26H2.8C1.1 26 0.1 24.3 0.9 22.8L12 2.5C12.5 1.7 13.1 1.2 14 1.2Z" fill="url(#w)"/>'
-    '<path d="M12.8 9.5H15.2L14.8 18H13.2Z" fill="#000000"/><circle cx="14" cy="21.5" r="1.4" fill="#000000"/>', 'fixed', 32)
+    '<g transform="translate(14 0) scale(1.02 1.12) translate(-14 -1.2)">'
+    '<path d="M14 1.2C14.9 1.2 15.5 1.7 16 2.5L27.1 22.8C27.9 24.3 26.9 26 25.2 26H2.8C1.1 26 0.1 24.3 0.9 22.8L12 2.5C12.5 1.7 13.1 1.2 14 1.2Z" fill="url(#w)"/></g>'
+    '<path d="M12.8 8.6H15.2L14.8 18H13.2Z" fill="#000000"/><circle cx="14" cy="21.4" r="1.4" fill="#000000"/>', 'fixed', 32)
 reg('dialog-file-delete', 32, 36,
-    '<path d="M2 0.5H20L27.5 8V34A1.5 1.5 0 0 1 26 35.5H2A1.5 1.5 0 0 1 0.5 34V2A1.5 1.5 0 0 1 2 0.5Z" fill="#FAFAFA" stroke="#C8C7C6" stroke-width="1"/>'
+    '<path d="M2 0.5H20L27.5 8V34A1.5 1.5 0 0 1 26 35.5H2A1.5 1.5 0 0 1 0.5 34V2A1.5 1.5 0 0 1 2 0.5Z" fill="#FAFAFA"/>'
+    '<path d="M27.5 8V34A1.5 1.5 0 0 1 26 35.5H2A1.5 1.5 0 0 1 0.5 34" fill="none" stroke="#686764" stroke-width="1"/>'
+    '<path d="M0.5 34V2A1.5 1.5 0 0 1 2 0.5H20L27.5 8" fill="none" stroke="#C8C7C6" stroke-width="1"/>'
     '<path d="M20 0.5V8H27.5" fill="#EAE9E9" stroke="#C8C7C6" stroke-width="1"/>'
-    '<path d="M17 18L30 31M30 18L17 31" fill="none" stroke="#E0572B" stroke-width="3"/>', 'fixed', 36)
-
-
+    '<path d="M17 19L31 33M31 19L17 33" fill="none" stroke="#E0572B" stroke-width="3.2"/>', 'fixed', 36)
 def render_all():
     SVG.mkdir(parents=True, exist_ok=True)
     out = []

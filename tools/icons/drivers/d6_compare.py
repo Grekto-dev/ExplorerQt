@@ -28,7 +28,7 @@ OUT = Path('/home/pedro/win11-explorer-qt/.state/p7/out/d6')
 SVG_DIR = REPO / 'icons' / 'clean' / 'svg'
 INK = {'light': '#555555', 'dark': '#E0DFDF'}   # measured ink of the menu / command-bar glyphs (currentColor)
 # the menu marks (bullet, check, chevron) are dimmer than the glyph ink (measured peak colours)
-INK_OVERRIDE = {'radio-bullet': {'light': '#606060', 'dark': '#CFCFCF'}, 'check': {'light': '#606060', 'dark': '#ABABAB'},
+INK_OVERRIDE = {'radio-bullet': {'light': '#606060', 'dark': '#CFCFCF'}, 'menu-check': {'light': '#606060', 'dark': '#ABABAB'},
                 'menu-chevron-right': {'light': '#7F7F7F', 'dark': '#BCBCBC'}}
 
 CM = 'ctxmenu-moderno/'
@@ -54,11 +54,11 @@ SPECS = {
     'group-by': [(CM + 'fundo/row02/icone', 'dark'), (CM + 'fundo/row02/icone', 'light')],
     'recycle-empty': [('cmdbar/S9/esvaziar-lixeira', 'dark'), (CM + 'zip/row00/icone4', 'dark'), (CM + 'zip/row00/icone4', 'light')],
     'view-extra-large-icons': [('menu/visualizar/icones-extra-grandes/icone', 'dark')],
-    'view-large-icons': [('menu/visualizar/icones-grandes/icone', 'dark')],
+    'menu-view-large-icons': [('menu/visualizar/icones-grandes/icone', 'dark')],
     'view-medium-icons': [('menu/visualizar/icones-medios/icone', 'dark')],
     'view-small-icons': [('menu/visualizar/icones-pequenos/icone', 'dark')],
     'view-list': [('menu/visualizar/lista/icone', 'dark')],
-    'view-details': [('menu/visualizar/detalhes/icone', 'dark')],
+    'menu-view-details': [('menu/visualizar/detalhes/icone', 'dark')],
     'view-tiles': [('menu/visualizar/blocos/icone', 'dark')],
     'view-content': [('menu/visualizar/conteudo/icone', 'dark')],
     'panel-details': [('menu/visualizar/painel-detalhes/icone', 'dark')],
@@ -73,10 +73,10 @@ SPECS = {
     'invert-selection': [('menu/mais-opcoes/inverter-selecao/icone', 'dark')],
     'settings': [('menu/mais-opcoes/opcoes/icone', 'dark')],
     'radio-bullet': [('menu/classificar/nome/marcador', 'dark'), ('menu/classificar/nome/marcador', 'light')],
-    'check': [('menu/visualizar/mostrar/painel-navegacao/marcador', 'dark')],
+    'menu-check': [('menu/visualizar/mostrar/painel-navegacao/marcador', 'dark')],
     'menu-chevron-right': [(CM + 'zip/row03/chevron', 'dark'), (CM + 'zip/row03/chevron', 'light'), ('menu/classificar/mais/chevron', 'dark')],
-    'restore-all': [('cmdbar/S9/restaurar-todos-os-itens', 'dark')],
-    'restore': [('cmdbar/S9/restaurar-os-itens-selecionados', 'dark')],
+    'recycle-restore-all': [('cmdbar/S9/restaurar-todos-os-itens', 'dark')],
+    'recycle-restore-selected': [('cmdbar/S9/restaurar-os-itens-selecionados', 'dark')],
     'eject': [('cmdbar/S9/ejetar', 'dark')],
     'dialog-warning': [('dialog/rename-ext/icone0', 'dark')],
     'dialog-file-delete': [('dialog/delperm/icone0', 'dark'), ('dialog/empty-confirm/icone0', 'dark')],
