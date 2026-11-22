@@ -45,7 +45,7 @@
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.5 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "cut.dark",
@@ -61,7 +61,7 @@
   "method": "hand-drawn",
   "author": "p7-d4",
   "date": "2026-11-21",
-  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.5 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"native_100_cell\": \"UIA 16x16 cell measured (cmdbar/S7); glyph drawn in that cell\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "copy",

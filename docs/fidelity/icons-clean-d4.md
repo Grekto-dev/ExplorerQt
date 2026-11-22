@@ -45,7 +45,7 @@ Aproximados (SSIM < 0,8 ou forma simplificada): `cut`, `paste`, `share` (seta/ar
   direito acento). No mapeamento são `colored:true` com `fill_light/fill_dark` = tinta medida (o acento fica em hex nos
   `.svg`/`.dark.svg`).
 
-## Comparação medida (resumo)
+## Comparação medida (resultados históricos da leva 1)
 
 Driver: `tools/icons/drivers/d4_compare.py` (usa `tools/icons/compare.py`; reescala a `viewBox` para que o recorte e o SVG
 estejam na mesma escala lógica, aplica opacidade 0,36 quando a captura mostra o estado desabilitado). Duas leituras:
@@ -153,16 +153,18 @@ Driver novo `tools/icons/drivers/d4_native.py`: renderiza o SVG (`viewBox 0 0 16
 (`extra.uia_rect` dos recortes da barra de comandos) com supersampling 8× e filtro de caixa, **sem alinhar por caixa de tinta**
 — então mede forma, espessura **e posição**. Para recortes sem retângulo UIA (aba, cabeçalho, painel de navegação, chevron de
 menu) a célula é centrada na caixa de tinta (deslocamento **UNMEASURED**). SSIM 7×7 em luma; `iou` = máscara de tinta
-(limiar 24/255); `mae` = erro absoluto médio RGB 0–255. Todos os recortes usados estão no estado habilitado (`ctx-pass2-txt`), então não se aplica opacidade 0,36.
+(limiar 24/255); `mae` = erro absoluto médio RGB 0–255. `ctx-pass2-txt` identifica o contexto de captura, não o estado do
+comando. Os dois recortes de **Colar** (claro e escuro) mostram o comando desabilitado; o driver aplica opacidade 0,36
+ao SVG de Colar, tanto no “antes” quanto no “depois”. Os demais renders usam opacidade 1, inclusive Recortar habilitado.
 
 ### Antes → depois (SSIM nativo 100 %, claro | escuro; "antes" = SVG da leva 1 medido pelo mesmo driver)
 
 | ícone | claro | escuro | IoU médio (depois) | MAE médio (depois) |
 |---|---|---|---|---|
 | new | 0.659 → 0.986 | 0.662 → 0.988 | 0.84 | 4.0 |
-| cut | 0.835 → 0.935 | 0.827 → 0.931 | 0.74 | 4.2 |
+| cut | 0.8352 → 0.9198 | 0.8269 → 0.9152 | 0.736 | 4.341 |
 | copy | 0.891 → 0.891 | 0.872 → 0.872 | 0.79 | 4.6 |
-| paste | 0.827 → 0.994 | 0.806 → 0.994 | 0.92 | 1.1 |
+| paste (desabilitado, opac. 0,36) | 0.8274 → 0.9940 | 0.8059 → 0.9941 | 0.919 | 1.069 |
 | rename | 0.958 → 0.958 | 0.963 → 0.963 | 0.79 | 4.9 |
 | share | 0.554 → 0.931 | 0.565 → 0.941 | 0.87 | 4.2 |
 | delete | 0.909 → 0.909 | 0.907 → 0.907 | 0.78 | 8.4 |
@@ -178,17 +180,19 @@ menu) a célula é centrada na caixa de tinta (deslocamento **UNMEASURED**). SSI
 | pin | 0.821 → 0.946 | 0.810 → 0.940 | 0.83 | 3.0 |
 | chevron-right | 0.945 → 0.945 | 0.927 → 0.927 | 0.73 | 2.8 |
 
-Os números de leva 1 (SSIM 300 % com alinhamento por caixa de tinta) eram: Recortar 0,74, Colar 0,76, Compartilhar 0,53,
-Alfinete 0,68, Expandir 0,85, Sort-asc 0,84. **Métodos diferentes não são comparáveis diretamente**; a tabela acima é a
-comparação justa (mesmo driver, mesmos recortes, só o SVG muda). Resumo do que mudou:
+O “antes” e o “depois” da tabela usam o mesmo driver nativo, os mesmos recortes e as mesmas opacidades: só o SVG muda.
+Os resultados históricos a 300 %, com alinhamento por caixa de tinta, não são comparáveis aos da grade nativa a 100 %.
+A inclusão dos SVG no tema `win11-clean` comprova sua disponibilidade nesse tema, não que o aplicativo os selecione
+ou exiba em execução. Resumo do que mudou:
 
 - **Novo**: anel e "+" voltaram à caixa 15×15 (centro 7,5; antes 16×16): 0,66 → 0,99.
 - **Colar**: medi no recorte 300 % a prancheta (x 0,2–12, y 0–15,7, raio ≈1,7), o clipe (retângulo 4,6×2, r 1) e a folha da frente
-  (x 6,5–14, y 5–15,7, r ≈1,2), traço 1,0: 0,83 → 0,99.
+  (x 6,5–14, y 5–15,7, r ≈1,2), traço 1,0. O SSIM nativo de ≈0,994 vale só para o estado desabilitado; não mede o estado habilitado.
 - **Compartilhar**: moldura com cantos r 1,7 e abertura de 7 a 13,5 no topo/direita; seta **contornada** (cabeça 4,5 px, cauda curva
   saindo de (5,7;10,3)); 0,56 → 0,93–0,94.
-- **Recortar**: argolas centradas em (4;13) e (12;13), r 2,5 (antes 2,3), lâminas cruzando em ≈(8;7,7): 0,83 → 0,92–0,94
-  (lâminas começam em y 0,5 para a ponta cega não sair do `viewBox`; custa ≈0,015 de SSIM).
+- **Recortar**: argolas centradas em (4;13) e (12;13), r 2,5 (antes 2,3), lâminas cruzando em ≈(8;7,7) e começando em
+  y 0,5 para a ponta não sair do `viewBox`. Na grade nativa, o SSIM sobe e o MAE cai em ambos os temas em relação à
+  leva 1, mas o IoU cai: 0,7864 → 0,7347 no claro e 0,8019 → 0,7374 no escuro.
 - **Alfinete**: silhueta preenchida em caixa 11×11, tinta #95A0A6 **igual no claro e no escuro**: 0,82 → 0,94–0,95.
 - **Expandir (›)**: traço 1,5 (antes 1,2), caixa 6×9 do recorte 100 %: 0,93/0,88 → 0,99. Cores medidas: #8B8B8B claro,
   #D9D9D9 escuro.
