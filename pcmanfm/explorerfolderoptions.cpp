@@ -2,6 +2,7 @@
 #include "explorerfolderoptions.h"
 
 #include "application.h"
+#include "explorericons.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "tabpage.h"
@@ -215,13 +216,21 @@ private:
         return layout;
     }
 
+    // Group illustrations follow the active icon set (ExplorerIcons name); a legacy resource path still works.
+    static QPixmap groupGlyph(const QString& nameOrPath) {
+        const QIcon icon = nameOrPath.startsWith(QLatin1Char(':')) ? QIcon(nameOrPath) : ExplorerIcons::icon(nameOrPath);
+        return icon.pixmap(27, 27);
+    }
+
     static QVBoxLayout* group(QVBoxLayout* parent, const QString& caption, const QString& glyph = {}) {
         auto* box = new QGroupBox(caption);
         auto* layout = new QVBoxLayout(box);
         layout->setContentsMargins(glyph.isEmpty() ? 8 : 43, 5, 7, 7);
         if(!glyph.isEmpty()) {
             auto* illustration = new QLabel(box);
-            illustration->setPixmap(QIcon(glyph).pixmap(27, 27));
+            illustration->setObjectName(QStringLiteral("folderOptionsGlyph"));
+            illustration->setProperty("iconName", glyph);
+            illustration->setPixmap(groupGlyph(glyph));
             illustration->setGeometry(8, 16, 28, 28);
         }
         layout->setSpacing(2);
@@ -273,6 +282,11 @@ private:
     QWidget* generalPage() {
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
+        // The icon set checkbox (buildIconSetRow) needs ~20 px more than the fixed 487 px page had spare: the vertical rhythm of the
+        // lower half is tightened (spacing 8 -> 3, bottom margin 7 -> 2, Privacidade padding 5/7 -> 4/4 and row spacing 2 -> 1); the top row keeps its
+        // measured position and the first group moves up 5 px.
+        layout->setSpacing(3);
+        layout->setContentsMargins(13, 9, 14, 2);
         auto* startup = new QHBoxLayout;
         startup->addWidget(note(tr("Abrir Explorador de Arquivos para:")), 1);
         auto* startValue = new QComboBox;
@@ -282,12 +296,12 @@ private:
         startup->addWidget(startValue, 1);
         layout->addLayout(startup);
 
-        auto* browse = group(layout, tr("Navegar nas pastas"), QStringLiteral(":/icons/win11-explorer-qt/scalable/places/folder.svg"));
+        auto* browse = group(layout, tr("Navegar nas pastas"), QStringLiteral("folder"));
         sameWindow_ = option<QRadioButton>(browse, tr("Abrir pastas na mesma janela"));
         ownWindow_ = option<QRadioButton>(browse, tr("Abrir pastas em nova janela"), QStringLiteral("openOwnWindow"));
         ownWindow_->setToolTip(tr("Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção."));
 
-        auto* clicks = group(layout, tr("Clicar nos itens como a seguir"), QStringLiteral(":/icons/win11-explorer-qt/scalable/mimetypes/text-plain.svg"));
+        auto* clicks = group(layout, tr("Clicar nos itens como a seguir"), QStringLiteral("text-document"));
         singleClick_ = option<QRadioButton>(clicks, tr("Clicar uma vez para abrir um item"), QStringLiteral("openSingleClick"));
         singleClick_->setToolTip(tr("O atraso para selecionar ao apontar é definido em Preferências."));
         auto* underlines = option<OptionsCheckBox>(clicks, tr("Sublinhar títulos de ícones ao apontar"), {},
@@ -295,7 +309,9 @@ private:
         underlines->setContentsMargins(16, 0, 0, 0);
         doubleClick_ = option<QRadioButton>(clicks, tr("Clicar duas vezes para abrir um item"));
 
-        auto* privacy = group(layout, tr("Privacidade"), QStringLiteral(":/icons/win11-explorer-qt/scalable/places/documents.svg"));
+        auto* privacy = group(layout, tr("Privacidade"), QStringLiteral("documents"));
+        privacy->setContentsMargins(43, 4, 7, 4);
+        privacy->setSpacing(1);
         privacy->addWidget(note(tr("A lista de arquivos recentes é configurada nas Preferências deste aplicativo.")));
         option<OptionsCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
         option<OptionsCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("OneDrive e recomendações da conta Microsoft não estão disponíveis."));
@@ -312,9 +328,45 @@ private:
             (defaults.ownWindow ? ownWindow_ : sameWindow_)->setChecked(true);
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
             restoreContextMenuStyle();
+            restoreIconSet();
         });
         buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
+        buildIconSetRow(layout);            // must run right after it: stacks above that row (takes the row just added)
         return page;
+    }
+
+    // Icon set row (Appearance/IconSet): "Usar ícones estilo Windows (redesenhados)". Self-contained: own control, own saved value,
+    // own apply step (live: Application::setCleanIconSet re-themes every open window). The page is a fixed 487 px tall with ~22 px
+    // spare, so it takes one single-line row of its own stacked (1 px apart) right above the classic-menu row. Must run right after
+    // buildContextMenuStyleRow(): it wraps that row, the page's last item.
+    void buildIconSetRow(QVBoxLayout* layout) {
+        savedCleanIcons_ = settings_.cleanIconSet();
+        auto* classicRow = layout->takeAt(layout->count() - 1);
+        auto* bottom = new QVBoxLayout;
+        bottom->setSpacing(1);
+        cleanIcons_ = option<OptionsCheckBox>(bottom, tr("Usar ícones estilo Windows (redesenhados)"), QStringLiteral("cleanIconSet"));
+        bottom->addItem(classicRow);
+        layout->addLayout(bottom);
+        cleanIcons_->setToolTip(tr("Liga os ícones desenhados à mão no estilo do Windows 11. Desmarcado, usa os ícones Fluent. Ícones ainda sem desenho usam o Fluent automaticamente. Vale para todas as janelas abertas."));
+        if(!ExplorerIcons::cleanSetAvailable()) {
+            cleanIcons_->setChecked(false);
+            unavailable(cleanIcons_, tr("Esta compilação não inclui os ícones redesenhados."));
+            return;
+        }
+        if(qEnvironmentVariableIsSet("EXPLORER_ICON_SET"))
+            cleanIcons_->setToolTip(cleanIcons_->toolTip() + QLatin1Char('\n') + tr("A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção."));
+        cleanIcons_->setChecked(savedCleanIcons_);
+    }
+    void restoreIconSet() { if(cleanIcons_ && cleanIcons_->isEnabled()) cleanIcons_->setChecked(true); }   // default: clean
+    bool iconSetDirty() const { return cleanIcons_ && cleanIcons_->isEnabled() && cleanIcons_->isChecked() != savedCleanIcons_; }
+    void applyIconSet() {
+        if(!iconSetDirty()) return;
+        static_cast<Application*>(qApp)->setCleanIconSet(cleanIcons_->isChecked());   // live in every window; saved with settings_.save() in apply()
+        refreshGroupGlyphs();
+    }
+    void refreshGroupGlyphs() {
+        for(auto* glyph : findChildren<QLabel*>(QStringLiteral("folderOptionsGlyph")))
+            glyph->setPixmap(groupGlyph(glyph->property("iconName").toString()));
     }
 
     // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
@@ -344,7 +396,7 @@ private:
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
         layout->setContentsMargins(17, 12, 16, 7);
-        auto* mode = group(layout, tr("Modos de exibição de pasta"), QStringLiteral(":/icons/win11-explorer-qt/scalable/places/folder.svg"));
+        auto* mode = group(layout, tr("Modos de exibição de pasta"), QStringLiteral("folder"));
         mode->addWidget(note(tr("Use o modo atual nas pastas sem exibição personalizada. Não apaga a classificação nem as colunas salvas.")));
         auto* modeButtons = new QHBoxLayout;
         modeButtons->addStretch();
@@ -451,7 +503,7 @@ private:
 
     void updateDirty() {
         if(!apply_) return;
-        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty());
+        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty() || iconSetDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         clear_->setEnabled(!clearPending_ && (!settings_.getRecentFiles().isEmpty() ||
             !settings_.namePatterns().isEmpty() || !settings_.contentPatterns().isEmpty()));
@@ -468,6 +520,7 @@ private:
         if(chosen.iconsOnly != saved_.iconsOnly) settings_.setShowThumbnails(!chosen.iconsOnly);
         if(pendingMode_) settings_.setViewMode(*pendingMode_);
         applyContextMenuStyle();
+        applyIconSet();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
         if(clearPending_) {
@@ -501,6 +554,7 @@ private:
         clearPending_ = false;
         saved_ = Options::read(settings_);
         savedClassicMenu_ = settings_.classicContextMenu();
+        savedCleanIcons_ = settings_.cleanIconSet();
         loadControls(saved_);
         return true;
     }
@@ -512,6 +566,8 @@ private:
     bool clearPending_ = false;
     QCheckBox* classicMenu_ = nullptr;
     bool savedClassicMenu_ = false;
+    QCheckBox* cleanIcons_ = nullptr;
+    bool savedCleanIcons_ = true;
     QWidget* title_ = nullptr;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
     QRadioButton *sameWindow_, *ownWindow_, *singleClick_, *doubleClick_, *showHidden_, *hideHidden_;
