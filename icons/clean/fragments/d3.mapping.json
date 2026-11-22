@@ -140,19 +140,5 @@
   "category": "place",
   "context": "places",
   "family": "F3"
- },
- {
-  "name": "favorites",
-  "file": "favorites.svg",
-  "sizes": [],
-  "colored": true,
-  "aliases": [
-   "bookmark-new",
-   "starred",
-   "emblem-favorite"
-  ],
-  "category": "place",
-  "context": "places",
-  "family": "F5"
  }
 ]

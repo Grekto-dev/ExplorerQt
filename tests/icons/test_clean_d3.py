@@ -24,7 +24,7 @@ from PIL import Image  # noqa: E402
 SVG = REPO / 'icons' / 'clean' / 'svg'
 FRAG = REPO / 'icons' / 'clean' / 'fragments'
 BASE = ['drive', 'drive-system', 'optical-drive', 'drive-network', 'drive-network-disconnected', 'computer',
-        'network', 'recycle-bin-empty', 'recycle-bin-full', 'trash', 'favorites']
+        'network', 'recycle-bin-empty', 'recycle-bin-full', 'trash']
 SMALL = ['drive', 'drive-system', 'optical-drive', 'drive-network', 'drive-network-disconnected', 'computer',
          'network', 'recycle-bin-empty', 'recycle-bin-full', 'trash']      # have an @16 variant
 NOT_DONE = ['usb']                                                          # no capture of a removable drive

@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
-<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E6E7"/><stop offset=".5" stop-color="#B3BABE"/><stop offset="1" stop-color="#9FA7AC"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="14"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#F2F5F6"/><stop offset=".7" stop-color="#CBD3D8"/><stop offset="1" stop-color="#C0C8CD"/></linearGradient></defs>
 <g transform="translate(2 0)">
-<path d="M0 3H11L10 13H1Z" fill="url(#b)" stroke="#8A9298" stroke-width=".5"/>
-<rect x="1" y="13" width="9" height="2" fill="#ADB2B6"/>
-<g transform="translate(2.4 5.3) scale(.33)" fill="#0091E6"><g><path d="M5 .5H13.5L17 4V6.5H11.3V4H5Z"/><path d="M10 6.2H18.4L14.2 10.4Z"/></g><g transform="rotate(120 10 10.6)"><path d="M5 .5H13.5L17 4V6.5H11.3V4H5Z"/><path d="M10 6.2H18.4L14.2 10.4Z"/></g><g transform="rotate(240 10 10.6)"><path d="M5 .5H13.5L17 4V6.5H11.3V4H5Z"/><path d="M10 6.2H18.4L14.2 10.4Z"/></g></g>
+<rect x="1" y="0" width="10" height="1" fill="#FFFFFF" fill-opacity=".14"/>
+<path d="M0 1H12V2H0Z" fill="#E2E6E9" fill-opacity=".6"/>
+<path d="M0 2H12L11.5 9L11 14H1L.5 9Z" fill="url(#g)" fill-opacity=".82"/>
+<path d="M.5 2L.5 9L1 14M11.5 2L11.5 9L11 14" fill="none" stroke="#7E8184" stroke-width="1" stroke-opacity=".55"/>
+<path d="M1 14H11V15H1Z" fill="#ADB2B6"/>
+
+<g transform="translate(3 5.6) scale(.3)"><path fill="#0091E6" d="M6 0H15L16 1.5L17 3V6L15.5 8L14 7.5L11 7V3H9V5H6.5L5 3.5V1Z"/><path fill="#0068BA" d="M5.5 .5L9 0V3H9.4V5H6.5L5 3.5V1Z"/><path fill="#0091E6" d="M2.2 7H6V10L7 11V12H5V14H7V18H2L1.5 16L1 14L0 13V11L1 9.5Z"/><path fill="#0068BA" d="M3.5 14H7V18H3Z"/><path fill="#0091E6" d="M18 9L19.5 10L20 11V14L19 15L18 18H14.5L14 19L13.5 20L13 19L12 18L10.5 17L10 15L11 14H15L15.5 11L16 10Z"/><path fill="#0068BA" d="M16 10L19.5 10L20 11V14H16Z"/></g>
 </g>
 </svg>
