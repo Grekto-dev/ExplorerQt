@@ -1346,6 +1346,30 @@ private Q_SLOTS:
         for(auto* button : edit->findChildren<QToolButton*>()) if(button->defaultAction() == action) return button;
         return nullptr;
     }
+    // Shape oracle of the two search glyphs, from the coordinates of their SVGs (16-unit box): search-clear is an X between (4.05,4.05) and
+    // (11.95,11.95); search is a ring of radius 3.76 around (6.87,6.87) with a handle toward (13.2,13.2). `ink(x,y)` looks at the pixel and
+    // its neighbours at the requested DPR, so a wrong glyph (e.g. the magnifier on the clear action) fails.
+    static void verifySearchGlyphShapes(const QIcon& clearIcon, const QIcon& glyphIcon) {
+        for(const qreal dpr : {1.0, 2.0}) {
+            const auto render = [&](const QIcon& icon) { return icon.pixmap(QSize(16, 16), dpr, QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32); };
+            const auto ink = [&](const QImage& im, double x, double y) {
+                int best = 0; const int cx = qRound(x * dpr), cy = qRound(y * dpr);
+                for(int dy = -1; dy <= 1; ++dy) for(int dx = -1; dx <= 1; ++dx) if(im.rect().contains(cx + dx, cy + dy)) best = qMax(best, im.pixelColor(cx + dx, cy + dy).alpha());
+                return best;
+            };
+            const QImage clearImage = render(clearIcon), glyphImage = render(glyphIcon);
+            QCOMPARE(clearImage.size(), QSize(qRound(16 * dpr), qRound(16 * dpr)));
+            for(const QPointF& on : {QPointF(5, 5), QPointF(11, 11), QPointF(11, 5), QPointF(5, 11), QPointF(8, 8)})
+                QVERIFY2(ink(clearImage, on.x(), on.y()) >= 80, qPrintable(QStringLiteral("search-clear: no stroke at %1,%2 (dpr %3)").arg(on.x()).arg(on.y()).arg(dpr)));
+            for(const QPointF& off : {QPointF(8, 3), QPointF(3, 8), QPointF(8, 13), QPointF(13, 8)})
+                QVERIFY2(ink(clearImage, off.x(), off.y()) <= 40, qPrintable(QStringLiteral("search-clear: stray ink at %1,%2 (dpr %3)").arg(off.x()).arg(off.y()).arg(dpr)));
+            for(const QPointF& on : {QPointF(6.87, 3.11), QPointF(3.11, 6.87), QPointF(10.63, 6.87), QPointF(6.87, 10.63), QPointF(11.4, 11.4)})
+                QVERIFY2(ink(glyphImage, on.x(), on.y()) >= 80, qPrintable(QStringLiteral("search: no ring/handle at %1,%2 (dpr %3)").arg(on.x()).arg(on.y()).arg(dpr)));
+            for(const QPointF& off : {QPointF(6.87, 6.87), QPointF(13, 3), QPointF(3, 13)})
+                QVERIFY2(ink(glyphImage, off.x(), off.y()) <= 40, qPrintable(QStringLiteral("search: ink where the lens is hollow or outside at %1,%2 (dpr %3)").arg(off.x()).arg(off.y()).arg(dpr)));
+            QVERIFY(clearImage != glyphImage);
+        }
+    }
     void cleanSearchSwapsTheNativeClearButtonForTheSearchClearAction() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
         for(const bool dark : {false, true}) {
@@ -1364,7 +1388,7 @@ private Q_SLOTS:
             auto* glyphButton = sideButton(s, glyph);
             QVERIFY(clearButton && glyphButton);
             QVERIFY(!clearButton->isVisible() && glyphButton->isVisible());
-            QVERIFY(clear->icon().cacheKey() != glyph->icon().cacheKey());
+            verifySearchGlyphShapes(clear->icon(), glyph->icon());
             const int rows = w->currentPage()->folderView()->model()->rowCount();
             QVERIFY(rows >= 3);
             s->setFocus();
@@ -1392,6 +1416,172 @@ private Q_SLOTS:
             QTRY_COMPARE(w->currentPage()->folderView()->model()->rowCount(), rows);
             QTRY_VERIFY(!clear->isVisible() && !clearButton->isVisible());
         }
+    }
+    // Review fix: the clear action's visibility must follow the text however it was set. MainWindow::updateExplorerSearch sets the text
+    // under a QSignalBlocker (Esc, tab switch, folder change), where textChanged never fires.
+    void searchClearVisibilityFollowsTheTextWhateverSetsIt() {
+        if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
+        IconSetScope clean(true);
+        auto w = open(lightPalette());
+        auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
+        QVERIFY(s);
+        auto* clear = s->findChild<QAction*>(QStringLiteral("explorerSearchClear"));
+        QVERIFY(clear);
+        auto* button = sideButton(s, clear);
+        QVERIFY(button);
+        const auto shows = [&](const QString& text) {
+            QCOMPARE(s->text(), text);
+            QCOMPARE(clear->isVisible(), !text.isEmpty());
+            QTRY_COMPARE(button->isVisible(), !text.isEmpty());
+        };
+        shows(QString());
+        // 1) typing then Esc (the window shortcut clears through updateExplorerSearch)
+        s->setFocus();
+        QTest::keyClicks(s, QStringLiteral("abc"));
+        shows(QStringLiteral("abc"));
+        QTest::keyClick(s, Qt::Key_Escape);
+        QCOMPARE(w->currentPage()->getFilterStr(), QString());
+        shows(QString());
+        // 2) tab switch in both directions
+        w->addTab(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
+        auto* tabs = w->findChild<QTabBar*>(QStringLiteral("explorerTabs"));
+        QVERIFY(tabs && tabs->count() == 2);
+        QTRY_COMPARE(tabs->currentIndex(), 1);
+        tabs->setCurrentIndex(0);
+        s->setFocus();
+        QTest::keyClicks(s, QStringLiteral("aba"));
+        shows(QStringLiteral("aba"));
+        tabs->setCurrentIndex(1);                       // filtered tab -> empty tab: no stale cross over an empty field
+        QTRY_COMPARE(w->currentPage()->getFilterStr(), QString());
+        shows(QString());
+        tabs->setCurrentIndex(0);                       // empty -> filtered: the text comes back with its cross
+        shows(QStringLiteral("aba"));
+        tabs->setCurrentIndex(1);
+        s->setFocus();
+        QTest::keyClicks(s, QStringLiteral("xyz"));
+        shows(QStringLiteral("xyz"));
+        tabs->setCurrentIndex(0);                       // filtered -> filtered
+        shows(QStringLiteral("aba"));
+        QTest::keyClick(s, Qt::Key_Escape);
+        shows(QString());
+        tabs->setCurrentIndex(1);                       // empty tab-0 -> tab with a filter: the text must come with its cross
+        shows(QStringLiteral("xyz"));
+        // 3) the filter changed by the page itself (sort/filter signal)
+        w->currentPage()->setFilterStr(QString());
+        w->currentPage()->applyFilter();
+        shows(QString());
+    }
+    // What the native clear button does, measured on Qt 6.8.3 (Fluent set) and required of the clean action: the text goes, the local filter
+    // goes, and textEdited(QString()) is emitted exactly once (user-edit semantics); an empty field does nothing.
+    void searchClearActionReproducesTheNativeButtonSemantics_data() { QTest::addColumn<bool>("clean"); QTest::newRow("native (Fluent)") << false; QTest::newRow("action (clean)") << true; }
+    void searchClearActionReproducesTheNativeButtonSemantics() {
+        QFETCH(bool, clean);
+        if(clean && !PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
+        IconSetScope set(clean);
+        auto w = open(lightPalette());
+        auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
+        QVERIFY(s);
+        s->setFocus();
+        QTest::keyClicks(s, QStringLiteral("rel"));
+        QToolButton* button = nullptr;
+        if(clean) {
+            auto* clear = s->findChild<QAction*>(QStringLiteral("explorerSearchClear"));
+            QVERIFY(clear);
+            QVERIFY2(!clear->text().isEmpty() && clear->text() == clear->toolTip().left(clear->text().size()), "the action needs a visible name and tooltip");
+            button = sideButton(s, clear);
+            QVERIFY(button);
+            QCOMPARE(button->toolTip(), clear->toolTip());
+            QCOMPARE(button->accessibleName().isEmpty() ? clear->text() : button->accessibleName(), clear->text());
+        } else {
+            auto* magnifier = sideButton(s, s->findChild<QAction*>(QStringLiteral("explorerSearchGlyph")));
+            QVERIFY(magnifier);
+            for(auto* b : s->findChildren<QToolButton*>()) if(b->isVisible() && b != magnifier) button = b;   // the other visible side button is the native clear
+            QVERIFY(button);
+            QTest::qWait(300);
+        }
+        QSignalSpy edited(s, &QLineEdit::textEdited), changed(s, &QLineEdit::textChanged);
+        QTest::mouseClick(button, Qt::LeftButton);
+        QVERIFY(s->text().isEmpty());
+        QVERIFY(w->currentPage()->getFilterStr().isEmpty());
+        qInfo("%s: textEdited x%d %s, textChanged x%d", clean ? "action" : "native", int(edited.size()), edited.isEmpty() ? "" : qPrintable(edited.first().first().toString().isNull() ? QStringLiteral("(null)") : QStringLiteral("(empty)")), int(changed.size()));
+        QCOMPARE(edited.size(), 1);
+        QVERIFY(edited.first().first().toString().isEmpty());
+        QCOMPARE(changed.size(), 1);
+        // nothing to clear: neither emits anything
+        QSignalSpy again(s, &QLineEdit::textEdited);
+        if(clean) { auto* clear = s->findChild<QAction*>(QStringLiteral("explorerSearchClear")); clear->trigger(); }
+        QCOMPARE(again.size(), 0);
+    }
+    // The classic context menu draws its own arrow (a measured PNG in its own sheet, which wins over the window's rule): the clean chevron the
+    // window carries must never replace it, in either set. Guard with a stand-in arrow of an unmistakable colour and the classic object name.
+    void classicMenuKeepsItsOwnArrowWhateverTheIconSet() {
+        if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        QPixmap arrow(9, 9); arrow.fill(Qt::transparent);
+        { QPainter p(&arrow); p.setPen(QPen(QColor(255, 0, 0), 2)); p.drawLine(2, 1, 6, 4); p.drawLine(6, 4, 2, 7); }
+        const QString arrowFile = dir.filePath(QStringLiteral("arrow.png")); QVERIFY(arrow.save(arrowFile));
+        QImage shots[2];
+        for(const bool useClean : {true, false}) {
+            IconSetScope set(useClean);
+            auto w = open(lightPalette());
+            QCOMPARE(w->styleSheet().contains(QStringLiteral("menu-chevron-right")), useClean);
+            QMenu menu(w->currentPage()->folderView());
+            menu.setObjectName(QStringLiteral("explorerClassicMenu"));
+            menu.setStyleSheet(QStringLiteral("QMenu { background:#f9f9f9; } QMenu::right-arrow { image:url(%1); width:9px; height:9px; margin-right:6px; }").arg(arrowFile));
+            menu.addAction(QStringLiteral("Abrir"));
+            auto* sub = menu.addMenu(QStringLiteral("Enviar para"));
+            sub->addAction(QStringLiteral("Área de trabalho"));
+            menu.popup(w->mapToGlobal(QPoint(100, 150)));
+            QVERIFY(QTest::qWaitForWindowExposed(&menu)); QTest::qWait(80);
+            QTest::mouseMove(&menu, QPoint(menu.width() - 2, 2));
+            const QRect row = menu.actionGeometry(sub->menuAction());
+            shots[useClean ? 0 : 1] = menu.grab().toImage().copy(row);
+            int red = 0, grey = 0;
+            for(int y = 0; y < shots[useClean ? 0 : 1].height(); ++y) for(int x = shots[useClean ? 0 : 1].width() - 24; x < shots[useClean ? 0 : 1].width(); ++x) {
+                const QColor c = shots[useClean ? 0 : 1].pixelColor(x, y);
+                red += c.red() > 200 && c.green() < 90; grey += qAbs(c.red() - c.blue()) < 12 && c.red() < 160;
+            }
+            QVERIFY2(red >= 6, "the classic menu's own arrow is not drawn");
+            QCOMPARE(grey, 0);   // no grey chevron (clean or Fluent) next to it
+            menu.close();
+        }
+        QCOMPARE(shots[0], shots[1]);   // identical in both sets
+    }
+    // Integrated-capture finding: in the clean set the dropdown chevron of Novo/Classificar/Visualizar (QSS menu-indicator) and of the
+    // advanced-menu button measured 3x2 px / 6x4 px at ~1.8:1, because chevron-down's ink (4.6x2.3 units) lives in a 16-unit box that the
+    // stylesheet asked for at 8 px. The indicator is now drawn from a 24 px box (same centre): ~8x5 px at >= 3:1 on the real command bar.
+    void cleanDropdownChevronsHaveTheMeasuredSizeAndContrast_data() {
+        QTest::addColumn<QByteArray>("control"); QTest::addColumn<bool>("dark");   // the DPR is the process's (explorer-chrome-clean-dpr-* run 1.5 and 2)
+        for(const char* name : {"explorerNew", "explorerSort", "explorerView", "explorerAdvanced"}) for(const bool dark : {false, true})
+            QTest::newRow(qPrintable(QStringLiteral("%1-%2").arg(QLatin1String(name), dark ? QStringLiteral("dark") : QStringLiteral("light")))) << QByteArray(name) << dark;
+    }
+    void cleanDropdownChevronsHaveTheMeasuredSizeAndContrast() {
+        if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
+        QFETCH(QByteArray, control); QFETCH(bool, dark);
+        IconSetScope clean(true);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        parkMouse(w.get());
+        auto* b = w->findChild<QToolButton*>(QString::fromLatin1(control));
+        QVERIFY(b);
+        const qreal ratio = b->devicePixelRatioF();
+        const QImage full = w->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QColor bg(QLatin1String(PCManFM::ExplorerTokens::chrome(dark).commandBg));
+        // The chevron sits on the right of the button (QSS indicator, 18 px from the edge) or is the whole icon (advanced).
+        const QRect button(b->mapTo(w.get(), QPoint()) * ratio, b->size() * ratio);
+        const QRect region = control == "explorerAdvanced" ? button : QRect(button.right() - int(24 * ratio), button.top(), int(14 * ratio), button.height());
+        const Legibility seen = legibility(full, region, bg);
+        qInfo("chevron %s %s dpr %.1f: ink box %dx%d (px) logical %.1fx%.1f, strong %d strongest8 %.2f:1", control.constData(), dark ? "dark" : "light", ratio,
+              seen.inkBox.width(), seen.inkBox.height(), seen.inkBox.width() / ratio, seen.inkBox.height() / ratio, seen.strong, seen.strongest8);
+        QVERIFY2(seen.inkBox.width() / ratio >= 5.0 && seen.inkBox.height() / ratio >= 3.0, "the chevron is smaller than the measured 5.3x3 px drawing");
+        QVERIFY2(seen.inkBox.width() / ratio <= 9.0, "the chevron is larger than the drawing");
+        // Same centre as before the fix (indicator: 18 px from the right edge, centre of the 8 px box the Fluent drawing is asked for).
+        if(control != "explorerAdvanced") QVERIFY2(qAbs((seen.inkBox.center().x() + 0.5) / ratio - (button.right() + 1) / ratio + 18.0) <= 1.5, "the chevron moved");
+        QVERIFY2(seen.strongest8 >= 3.0, "the chevron is below 3:1 on the real command bar");
+        QVERIFY2(seen.ok(), "the chevron is not a legible shape");
+        // The Fluent set must keep its own drawing: the stylesheet and the advanced button's icon are byte-for-byte the old ones there.
+        clean.apply(false);
+        QVERIFY(w->styleSheet().contains(QStringLiteral("width:8px; height:8px; subcontrol-origin:padding; subcontrol-position:right center; right:14px;")));
+        QVERIFY(w->styleSheet().contains(QStringLiteral("QToolButton#explorerNew::menu-indicator { right:13px; }")));
     }
     void fluentSearchKeepsTheNativeClearButton() {
         IconSetScope fluent(false);
@@ -1664,85 +1854,113 @@ private Q_SLOTS:
         }
         QApplication::setPalette(lightPalette());
     }
+    // The colour the engine paints a clean glyph with where the stroke has full coverage (a 160 px render: no antialiasing left in the core).
+    static QColor fullCoverageInk(const QString& name, bool dark) {
+        const QPalette saved = QApplication::palette();
+        QApplication::setPalette(dark ? darkPalette() : lightPalette());
+        const QImage big = PCManFM::ExplorerIcons::icon(name).pixmap(QSize(160, 160), 1.0, QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32);
+        QColor best; int alpha = 0;
+        for(int y = 0; y < big.height(); ++y) for(int x = 0; x < big.width(); ++x) if(big.pixelColor(x, y).alpha() > alpha) { alpha = big.pixelColor(x, y).alpha(); best = big.pixelColor(x, y); }
+        QApplication::setPalette(saved);
+        return QColor(best.red(), best.green(), best.blue());
+    }
+    // Shape oracle of menu-chevron-right (its SVG: path M0.5 0.5 L5.5 5 L0.5 9.5 inside translate(5 3), stroke 0.85 in a 16-unit box drawn at 16 px):
+    // ink spans ~5.5 x 9 px, the apex is the rightmost ink at mid height, the two arms reach the left edge at the top and at the bottom,
+    // and the left edge is empty at mid height. Independent of the engine: only the geometry is taken from the SVG.
+    static void verifyChevronShape(const QImage& im, const QRect& region, const QColor& bg, qreal ratio, const QString& where) {
+        QRect box; QList<QPoint> ink;
+        for(int y = region.top(); y <= region.bottom(); ++y) for(int x = region.left(); x <= region.right(); ++x)
+            if(maxChannelDelta(im.pixelColor(x, y), bg) >= 24) { box |= QRect(x, y, 1, 1); ink << QPoint(x, y); }
+        QVERIFY2(!box.isNull(), qPrintable(where + QStringLiteral(": no ink")));
+        const double w = box.width() / ratio, h = box.height() / ratio;
+        QVERIFY2(w >= 4.5 && w <= 8.0 && h >= 8.0 && h <= 11.0, qPrintable(where + QStringLiteral(": ink %1x%2 logical px, expected ~5.5x9").arg(w).arg(h)));
+        const double midY = box.center().y() + 0.5;
+        double apexY = 0; int apexN = 0, topLeft = 0, bottomLeft = 0, midLeft = 0;
+        for(const QPoint& pt : ink) {
+            if(pt.x() >= box.right() - int(ratio)) { apexY += pt.y() + 0.5; ++apexN; }
+            if(pt.x() <= box.left() + int(ratio)) { if(pt.y() < box.top() + box.height() / 4) ++topLeft; else if(pt.y() > box.bottom() - box.height() / 4) ++bottomLeft; else ++midLeft; }
+        }
+        QVERIFY2(apexN > 0 && qAbs(apexY / apexN - midY) <= 1.5 * ratio, qPrintable(where + QStringLiteral(": the apex is not at mid height")));
+        QVERIFY2(topLeft > 0 && bottomLeft > 0 && midLeft == 0, qPrintable(where + QStringLiteral(": the arms do not open to the left (top %1 bottom %2 mid %3)").arg(topLeft).arg(bottomLeft).arg(midLeft)));
+    }
+    // One submenu row of a modern menu in the clean set, on its real surfaces: shape, the SVG's own colour against the background, and the
+    // legibility of the antialiased result (unchanged 3:1 gate) on the resting and on the selected row.
+    void verifyCleanChevronRow(QMenu* menu, QAction* submenu, bool dark, const QString& label) {
+        const qreal ratio = menu->devicePixelRatioF();
+        QTest::mouseMove(menu, QPoint(menu->width() - 2, 2));   // keep the row unselected
+        const QImage im = menu->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        if(!out_.isEmpty()) { QDir().mkpath(out_); im.save(out_ + QStringLiteral("/submenu-%1-%2.png").arg(label, dark ? QStringLiteral("dark") : QStringLiteral("light"))); }
+        const QRect row = menu->actionGeometry(submenu);
+        const QRect region(QPoint(qRound((row.right() - 32) * ratio), qRound((row.top() + 4) * ratio)), QSize(qRound(26 * ratio), qRound((row.height() - 8) * ratio)));   // inside the row plate
+        const QColor bg = im.pixelColor(region.topLeft());
+        QCOMPARE(bg.name(), QString::fromLatin1(PCManFM::ExplorerTokens::chrome(dark).menuBg));
+        verifyChevronShape(im, region, bg, ratio, label);
+        const QColor svg = fullCoverageInk(QStringLiteral("menu-chevron-right"), dark);
+        const double svgContrast = contrast(svg, bg);
+        const Legibility seen = legibility(im, region, bg);
+        qInfo("submenu arrow %s %s dpr %.1f: SVG ink %s on %s = %.2f:1; rendered ink %d strong %d strongest8 %.2f:1", qPrintable(label), dark ? "dark" : "light", ratio,
+              qPrintable(svg.name()), qPrintable(bg.name()), svgContrast, seen.ink, seen.strong, seen.strongest8);
+        QVERIFY2(svgContrast >= 3.0, qPrintable(label + QStringLiteral(": the SVG colour %1 on %2 is %3:1").arg(svg.name(), bg.name()).arg(svgContrast)));
+        QVERIFY2(seen.ok(), qPrintable(label + QStringLiteral(": menu-chevron-right is not legible on the menu surface")));
+        menu->setActiveAction(submenu);                          // the same row selected: the hover plate is a different background
+        QTest::qWait(30);
+        const QImage selected = menu->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QColor plate(QLatin1String(PCManFM::ExplorerTokens::chrome(dark).menuHover));
+        QCOMPARE(selected.pixelColor(region.topLeft()).name(), plate.name());
+        QVERIFY2(contrast(svg, plate) >= 3.0, qPrintable(label + QStringLiteral(": the SVG colour on the selected row")));
+        const Legibility onPlate = legibility(selected, region, plate);
+        qInfo("submenu arrow %s %s dpr %.1f selected: SVG ink on %s = %.2f:1; rendered strong %d strongest8 %.2f:1", qPrintable(label), dark ? "dark" : "light", ratio, qPrintable(plate.name()), contrast(svg, plate), onPlate.strong, onPlate.strongest8);
+        QVERIFY2(onPlate.ok(), qPrintable(label + QStringLiteral(": menu-chevron-right is not legible on the selected row")));
+    }
     // D6: submenu rows of the modern menus draw menu-chevron-right (QSS, like @chevronDown@); Fluent keeps Qt's arrow.
     void modernMenusDrawTheCleanChevronOnlyInTheCleanSet() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
-        for(const bool dark : {false, true}) {
-            QImage arrows[2];
-            for(const bool useClean : {true, false}) {
-                IconSetScope set(useClean);
-                auto w = open(dark ? darkPalette() : lightPalette());
-                auto* button = w->findChild<QToolButton*>(QStringLiteral("explorerView"));
-                QVERIFY(button && button->menu());
-                auto* menu = button->menu();
-                menu->popup(button->mapToGlobal(QPoint(0, button->height())));
-                QVERIFY(QTest::qWaitForWindowExposed(menu));
-                QTest::qWait(100);
-                QCOMPARE(w->styleSheet().contains(QStringLiteral("menu-chevron-right")), useClean);
-                QVERIFY(!menu->styleSheet().contains(QStringLiteral("right-arrow")));   // the arrow is inherited from the window, never in a menu's own sheet
-                QAction* submenu = nullptr;
-                for(auto* a : menu->actions()) if(a->isVisible() && a->menu()) submenu = a;
-                QVERIFY2(submenu, "the Visualizar menu must have a submenu row (Mostrar)");
-                QTest::mouseMove(menu, QPoint(menu->width() - 2, 2));   // keep the row unselected
+        for(const bool dark : {false, true}) for(const bool useClean : {true, false}) {
+            IconSetScope set(useClean);
+            auto w = open(dark ? darkPalette() : lightPalette());
+            auto* button = w->findChild<QToolButton*>(QStringLiteral("explorerView"));
+            QVERIFY(button && button->menu());
+            auto* menu = button->menu();
+            menu->popup(button->mapToGlobal(QPoint(0, button->height())));
+            QVERIFY(QTest::qWaitForWindowExposed(menu));
+            QTest::qWait(100);
+            QCOMPARE(w->styleSheet().contains(QStringLiteral("menu-chevron-right")), useClean);
+            QVERIFY(!menu->styleSheet().contains(QStringLiteral("right-arrow")));   // the arrow is inherited from the window, never in a menu's own sheet
+            QAction* submenu = nullptr;
+            for(auto* a : menu->actions()) if(a->isVisible() && a->menu()) submenu = a;
+            QVERIFY2(submenu, "the Visualizar menu must have a submenu row (Mostrar)");
+            if(useClean) {
+                verifyCleanChevronRow(menu, submenu, dark, QStringLiteral("view-menu"));
+            } else {
+                // Fluent keeps Qt's own arrow: it is NOT the clean shape (a filled/other glyph), and the sheet has no rule for it.
+                QTest::mouseMove(menu, QPoint(menu->width() - 2, 2));
                 const QImage im = menu->grab().toImage().convertToFormat(QImage::Format_RGB32);
-                if(!out_.isEmpty()) { QDir().mkpath(out_); im.save(out_ + QStringLiteral("/submenu-%1-%2.png").arg(useClean ? QStringLiteral("clean") : QStringLiteral("fluent"), dark ? QStringLiteral("dark") : QStringLiteral("light"))); }
+                const qreal ratio = menu->devicePixelRatioF();
                 const QRect row = menu->actionGeometry(submenu);
-                const QRect region(QPoint(row.right() - 32, row.top() + 4), QSize(26, row.height() - 8));   // inside the row plate (margin 2 + corner radius)
-                const QColor bg = im.pixelColor(region.topLeft());
-                QCOMPARE(bg.name(), QString::fromLatin1(PCManFM::ExplorerTokens::chrome(dark).menuBg));
-                arrows[useClean ? 0 : 1] = im.copy(region);
-                const Legibility seen = legibility(im, region, bg);
-                qInfo("submenu arrow %s %s on %s: ink %d strong %d strongest8 %.2f:1", useClean ? "clean" : "fluent", dark ? "dark" : "light", qPrintable(bg.name()), seen.ink, seen.strong, seen.strongest8);
-                if(useClean) {
-                    QVERIFY2(seen.ok(), "menu-chevron-right is not legible on the menu surface");
-                    // exactly the SVG, centred vertically, inside the row's right padding
-                    QVERIFY(seen.inkBox.width() >= 4 && seen.inkBox.height() >= 7);
-                }
-                if(useClean) {
-                    // The same row selected (hover plate): the chevron must stay legible on that real background too.
-                    menu->setActiveAction(submenu);
-                    QTest::qWait(30);
-                    const QImage selectedRow = menu->grab().toImage().convertToFormat(QImage::Format_RGB32);
-                    const QColor plate(QLatin1String(PCManFM::ExplorerTokens::chrome(dark).menuHover));
-                    QCOMPARE(selectedRow.pixelColor(region.topLeft()).name(), plate.name());
-                    const Legibility onPlate = legibility(selectedRow, region, plate);
-                    qInfo("submenu arrow clean %s selected on %s: ink %d strong %d strongest8 %.2f:1", dark ? "dark" : "light", qPrintable(plate.name()), onPlate.ink, onPlate.strong, onPlate.strongest8);
-                    QVERIFY2(onPlate.ok(), "menu-chevron-right is not legible on the selected row");
-                }
-                menu->close();
+                const QRect region(QPoint(qRound((row.right() - 32) * ratio), qRound((row.top() + 4) * ratio)), QSize(qRound(26 * ratio), qRound((row.height() - 8) * ratio)));
+                QRect box; for(int y = region.top(); y <= region.bottom(); ++y) for(int x = region.left(); x <= region.right(); ++x) if(maxChannelDelta(im.pixelColor(x, y), im.pixelColor(region.topLeft())) >= 24) box |= QRect(x, y, 1, 1);
+                QVERIFY2(!box.isNull(), "Fluent must keep an arrow on the submenu row");
+                qInfo("submenu arrow fluent %s dpr %.1f: ink %.1fx%.1f logical", dark ? "dark" : "light", ratio, box.width() / ratio, box.height() / ratio);
             }
-            QVERIFY2(arrows[0] != arrows[1], "the clean chevron must differ from the Fluent/Qt arrow");
+            menu->close();
         }
     }
     // The Windows 11 file context menu is a child of the view (the window), so it inherits the chevron; its own sheet stays arrow-free
     // (tests/ctxmenu asserts that the default menu never carries a `right-arrow` rule of its own).
     void fileContextMenuInheritsTheCleanChevronFromTheWindow() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
-        QImage arrows[2];
-        for(const bool useClean : {true, false}) {
-            IconSetScope set(useClean);
-            auto w = open(lightPalette());
-            Fm::FilePath parent; const auto infos = oneFile(QStringLiteral("menu-seta.csv"), &parent);
-            Fm::FileMenu menu(infos, infos.front(), parent, true, QString(), w->currentPage()->folderView());
-            auto* sub = menu.addMenu(QStringLiteral("Enviar para"));
-            sub->addAction(QStringLiteral("Área de trabalho"));
-            PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
-            QVERIFY(!menu.styleSheet().contains(QStringLiteral("right-arrow")));
-            menu.popup(w->mapToGlobal(QPoint(100, 150)));
-            QVERIFY(QTest::qWaitForWindowExposed(&menu)); QTest::qWait(100);
-            QTest::mouseMove(&menu, QPoint(menu.width() - 2, 2));
-            const QRect row = menu.actionGeometry(sub->menuAction());
-            const QImage im = menu.grab().toImage().convertToFormat(QImage::Format_RGB32);
-            const QRect region(QPoint(row.right() - 32, row.top() + 4), QSize(26, row.height() - 8));
-            arrows[useClean ? 0 : 1] = im.copy(region);
-            if(useClean) {
-                const Legibility seen = legibility(im, region, im.pixelColor(region.topLeft()));
-                qInfo("file menu arrow clean light: ink %d strong %d strongest8 %.2f:1", seen.ink, seen.strong, seen.strongest8);
-                QVERIFY(seen.ok());
-            }
-            menu.close();
-        }
-        QVERIFY(arrows[0] != arrows[1]);
+        IconSetScope set(true);
+        auto w = open(lightPalette());
+        Fm::FilePath parent; const auto infos = oneFile(QStringLiteral("menu-seta.csv"), &parent);
+        Fm::FileMenu menu(infos, infos.front(), parent, true, QString(), w->currentPage()->folderView());
+        auto* sub = menu.addMenu(QStringLiteral("Enviar para"));
+        sub->addAction(QStringLiteral("Área de trabalho"));
+        PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
+        QVERIFY(!menu.styleSheet().contains(QStringLiteral("right-arrow")));
+        menu.popup(w->mapToGlobal(QPoint(100, 150)));
+        QVERIFY(QTest::qWaitForWindowExposed(&menu)); QTest::qWait(100);
+        verifyCleanChevronRow(&menu, sub->menuAction(), false, QStringLiteral("file-menu"));
+        menu.close();
     }
     void modernMenuChevronFollowsTheIconSetLive() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
@@ -1810,31 +2028,48 @@ private Q_SLOTS:
     // Live Clean <-> Fluent <-> Clean on one running window: every wired control repaints, and clean comes back pixel for pixel.
     void wiredControlsRepaintLiveWhenTheIconSetChanges() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
+        // Oracle: a window OPENED in each set. The window switched live must show exactly those pixels, region by region, in both directions.
+        const QStringList controls = {QStringLiteral("explorerMinimize"), QStringLiteral("explorerMaximize"), QStringLiteral("explorerClose"), QStringLiteral("explorerSearch"),
+            QStringLiteral("explorerNew"), QStringLiteral("explorerCut"), QStringLiteral("explorerCopy"), QStringLiteral("explorerRename"), QStringLiteral("explorerSort"),
+            QStringLiteral("explorerView"), QStringLiteral("explorerDetails"), QStringLiteral("explorerMore"), QStringLiteral("explorerAdvanced")};
+        struct Shots { QMap<QString, QImage> regions; QImage zip; };
         for(const bool dark : {false, true}) {
             IconSetScope set(true);
-            auto w = open(dark ? darkPalette() : lightPalette());
-            parkMouse(w.get());
-            const auto rectOf = [&](const char* name) { auto* b = w->findChild<QWidget*>(QString::fromLatin1(name)); return QRect(b->mapTo(w.get(), QPoint()), b->size()); };
-            const QList<QPair<QString, QRect>> regions = {
-                {QStringLiteral("minimize"), rectOf("explorerMinimize")}, {QStringLiteral("maximize"), rectOf("explorerMaximize")}, {QStringLiteral("close"), rectOf("explorerClose")},
-                {QStringLiteral("search"), rectOf("explorerSearch")}, {QStringLiteral("cut"), rectOf("explorerCut")}, {QStringLiteral("rename"), rectOf("explorerRename")},
-                {QStringLiteral("details"), rectOf("explorerDetails")}};
-            const auto capture = [&] { QCoreApplication::processEvents(); const QImage im = w->grab().toImage(); QMap<QString, QImage> out; for(const auto& [name, r] : regions) out.insert(name, im.copy(r)); return out; };
-            const auto cleanShots = capture();
-            auto* more = w->findChild<QToolButton*>(QStringLiteral("explorerMore"))->menu();
-            const QImage cleanZip = moreAction(more, QStringLiteral("Compactar para arquivo ZIP"))->icon().pixmap(QSize(16, 16), 1.0).toImage();
-            set.apply(false);
-            const auto fluentShots = capture();
-            for(const auto& [name, r] : regions) {
-                Q_UNUSED(r)
-                if(name == QLatin1String("minimize")) continue;   // the 10x1 bar is the same pixels in both sets by measurement
-                QVERIFY2(cleanShots.value(name) != fluentShots.value(name), qPrintable(name + QStringLiteral(" did not repaint in Fluent")));
-            }
-            QVERIFY(moreAction(more, QStringLiteral("Compactar para arquivo ZIP"))->icon().pixmap(QSize(16, 16), 1.0).toImage() != cleanZip);
+            const auto capture = [&](PCManFM::MainWindow* w) {
+                auto* search = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
+                search->setText(QStringLiteral("abc"));        // shows the clear action (clean) / native button (Fluent)
+                parkMouse(w);
+                QTest::qWait(400);                              // the native clear button fades in
+                Shots out; const QImage im = w->grab().toImage();
+                const qreal ratio = w->devicePixelRatioF();
+                for(const QString& name : controls) {
+                    auto* b = w->findChild<QWidget*>(name); Q_ASSERT(b);
+                    out.regions.insert(name, im.copy(QRect(b->mapTo(w, QPoint()) * ratio, b->size() * ratio)));
+                }
+                auto* more = w->findChild<QToolButton*>(QStringLiteral("explorerMore"))->menu();
+                out.zip = moreAction(more, QStringLiteral("Compactar para arquivo ZIP"))->icon().pixmap(QSize(16, 16), 1.0).toImage();
+                return out;
+            };
+            const auto fresh = [&](bool clean) { set.apply(clean); auto w = open(dark ? darkPalette() : lightPalette()); return capture(w.get()); };
+            const Shots freshClean = fresh(true), freshFluent = fresh(false);
             set.apply(true);
-            const auto backShots = capture();
-            for(const auto& [name, r] : regions) { Q_UNUSED(r) QVERIFY2(backShots.value(name) == cleanShots.value(name), qPrintable(name + QStringLiteral(" did not return to the clean pixels"))); }
-            QCOMPARE(moreAction(more, QStringLiteral("Compactar para arquivo ZIP"))->icon().pixmap(QSize(16, 16), 1.0).toImage(), cleanZip);
+            auto w = open(dark ? darkPalette() : lightPalette());
+            const Shots liveClean = capture(w.get());
+            set.apply(false);
+            const Shots liveFluent = capture(w.get());
+            set.apply(true);
+            const Shots back = capture(w.get());
+            int differing = 0;
+            for(const QString& name : controls) {
+                QVERIFY2(liveClean.regions.value(name) == freshClean.regions.value(name), qPrintable(name + QStringLiteral(": the window opened clean differs from a fresh clean window (test self-check)")));
+                QVERIFY2(liveFluent.regions.value(name) == freshFluent.regions.value(name), qPrintable(name + QStringLiteral(": did not repaint to the Fluent pixels of a window opened in Fluent")));
+                QVERIFY2(back.regions.value(name) == freshClean.regions.value(name), qPrintable(name + QStringLiteral(": did not return to the clean pixels")));
+                if(freshClean.regions.value(name) != freshFluent.regions.value(name)) ++differing; else qInfo("live switch: %s is pixel-identical in both sets by measurement", qPrintable(name));
+            }
+            QVERIFY2(differing >= controls.size() - 2, "the two sets must really differ on the wired controls");   // minimize is the same 10x1 bar; allow one more
+            QCOMPARE(liveFluent.zip, freshFluent.zip);
+            QCOMPARE(back.zip, freshClean.zip);
+            QVERIFY(freshClean.zip != freshFluent.zip);
         }
     }
     void searchBoxSaysPesquisarEmAndStaysALocalFilter() {
