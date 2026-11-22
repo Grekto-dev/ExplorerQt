@@ -23,6 +23,7 @@ sys.path.insert(0, str(TOOLS))
 import build_clean_theme as bct  # noqa: E402
 import cleanroom_check as cc  # noqa: E402
 import compare  # noqa: E402
+import inventory_targets  # noqa: E402,F401
 import render  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -465,13 +466,27 @@ class CleanThemeTests(Tmp):
         r = subprocess.run([sys.executable, str(TOOLS / 'build_clean_theme.py')], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
 
-    def test_real_empty_set_builds_a_fallback_only_theme(self):
+    def test_real_set_builds_the_theme_for_exactly_the_names_with_artwork(self):
+        # Merged state: coverage = the entries whose `file` is set. Their names and aliases are in clean-names.json and have
+        # a scalable file in both themes; every other name is left to the Fluent parent (Inherits).
+        mapping = json.loads((REPO / 'icons' / 'clean' / 'mapping.json').read_text())
         out = self.build(REPO / 'icons' / 'clean')
+        drawn = [e for e in mapping['icons'] if e['file']]
+        self.assertTrue(drawn, 'no artwork at all: the merged mapping should have names with a file')
+        expected = {n for e in drawn for n in [e['name']] + e['aliases']}
+        names = json.loads((out / 'clean-names.json').read_text())
+        self.assertEqual(set(names), expected)
         for theme, parent in (('win11-clean', 'win11-fluent'), ('win11-clean-dark', 'win11-fluent-dark')):
             text = (out / theme / 'index.theme').read_text()
             self.assertIn(f'Inherits={parent}\n', text)
-            self.assertFalse([p for p in (out / theme).rglob('*.svg')])
-        self.assertEqual(json.loads((out / 'clean-names.json').read_text()), {})
+            missing = [f'{n} -> {names[n]}' for n in sorted(expected) if not (out / theme / 'scalable' / f'{names[n]}.svg').is_file()]
+            self.assertEqual(missing[:5], [], f'{len(missing)} names without a scalable file in {theme}')
+            not_redrawn = {e['name'] for e in mapping['icons'] if not e['file']}
+            leaked = sorted(n for n in not_redrawn if n in names)
+            self.assertEqual(leaked[:5], [], f'names without artwork must not be in clean-names.json ({theme})')
+            for e in drawn:   # one @N file per declared size, in a Fixed NxN directory of the same context
+                for size in e['sizes']:
+                    self.assertTrue((out / theme / f'{size}x{size}' / e['context'] / f"{e['name']}.svg").is_file(), f"{e['name']}@{size} ({theme})")
 
     def test_refuses_to_delete_a_foreign_directory(self):
         (self.tmp / 'out' / 'win11-clean').mkdir(parents=True)
@@ -525,15 +540,20 @@ class RealMappingTests(unittest.TestCase):
         self.assertEqual(bct.validate_mapping(self.clean, palette, REPO / 'icons' / 'clean' / 'svg'), [])
 
     def test_all_76_fluent_names_and_aliases_are_kept(self):
+        # Every Fluent name of the app is still present with its aliases and has either clean artwork (`file`) or the Fluent
+        # fallback; nothing may lose its icon.
         self.assertEqual(len(self.fluent['icons']), 76)
         for f in self.fluent['icons']:
             c = self.by_name.get(f['name'])
             self.assertIsNotNone(c, f['name'])
             self.assertEqual((c['category'], c['context']), (f['category'], f['context']), f['name'])
-            self.assertTrue(set(f['aliases']) <= set(c['aliases']), f['name'])
-            self.assertTrue(c['fluent_fallback'], f['name'])
-            for a in f['aliases']:   # an alias must still resolve to the same canonical entry
-                self.assertEqual(self.by_name[f['name']]['aliases'].count(a), 1)
+            # every Fluent alias still resolves to exactly one clean entry: the same one, or (merge_fragments.ALIAS_OWNERS) the
+            # entry the merge decided should keep it because the redrawn set distinguishes it (user-trash-full -> recycle-bin-full)
+            import merge_fragments as mf
+            for a in f['aliases']:
+                owners = [e['name'] for e in self.clean['icons'] if a in e['aliases'] or e['name'] == a]
+                self.assertEqual(len(owners), 1, f'{f["name"]}: alias {a} resolves to {owners}')
+                self.assertIn(owners[0], {f['name'], mf.ALIAS_OWNERS.get(a, f['name'])}, f'{f["name"]}: alias {a} moved to {owners[0]}')
 
     def test_new_names_the_windows_shell_distinguishes(self):
         all_names = {n for e in self.clean['icons'] for n in [e['name']] + e['aliases']}
@@ -544,13 +564,32 @@ class RealMappingTests(unittest.TestCase):
             self.assertIn(want, all_names)
         fluent_names = {n for e in self.fluent['icons'] for n in [e['name']] + e['aliases']}
         for e in self.clean['icons']:
-            self.assertEqual(e['fluent_fallback'], e['name'] in fluent_names, e['name'])
+            if not e['file']:   # not redrawn: it falls back to Fluent exactly when Fluent has the name
+                self.assertEqual(e['fluent_fallback'], e['name'] in fluent_names, e['name'])
 
-    def test_nothing_is_redrawn_yet(self):
-        self.assertTrue(all(e['file'] == '' and e['sizes'] == [] for e in self.clean['icons']))
-        self.assertEqual(list((REPO / 'icons' / 'clean' / 'svg').glob('*.svg')), [])
+    def test_coverage_is_the_names_with_a_file(self):
+        svg = REPO / 'icons' / 'clean' / 'svg'
+        drawn = [e for e in self.clean['icons'] if e['file']]
+        self.assertEqual(len(self.clean['icons']), len(self.by_name))
+        for e in drawn:
+            self.assertEqual(e['file'], f"{e['name']}.svg")
+            self.assertTrue((svg / e['file']).is_file(), e['name'])
+            for s in e['sizes']:
+                self.assertTrue((svg / f"{e['name']}@{s}.svg").is_file(), f"{e['name']}@{s}")
+        for e in self.clean['icons']:
+            if not e['file']:
+                self.assertEqual(e['sizes'], [], f"{e['name']}: sizes without a file")
+        # every svg belongs to a drawn name (validate_mapping reports orphans too)
+        stems = {p.name.split('@')[0].split('.')[0] for p in svg.glob('*.svg')}
+        self.assertEqual(stems, {e['name'] for e in drawn})
+        # each Fluent name of the app: clean artwork or Fluent fallback
+        for f in self.fluent['icons']:
+            c = self.by_name[f['name']]
+            self.assertTrue(c['file'] or c['fluent_fallback'], f['name'])
 
-    def test_inventory_targets_lists_every_name_under_its_family(self):
+    def test_inventory_targets_is_generated_from_the_mapping_and_current(self):
+        import inventory_targets as it
+        self.assertEqual(it.main(['--check']), 0, 'INVENTORY_TARGETS.md is stale: run tools/icons/inventory_targets.py')
         text = (REPO / 'icons' / 'clean' / 'INVENTORY_TARGETS.md').read_text(encoding='utf-8')
         sections = {}
         for part in re.split(r'^## ', text, flags=re.M)[1:]:
@@ -560,6 +599,16 @@ class RealMappingTests(unittest.TestCase):
         for e in self.clean['icons']:
             self.assertIn(e['name'], sections[e['family']], e['name'])
         self.assertEqual(sum(len(v) for v in sections.values()), len(self.clean['icons']))
+
+    def test_inventory_targets_check_detects_a_stale_file(self):
+        import inventory_targets as it
+        mapping = json.loads(json.dumps(self.clean))
+        mapping['icons'][0]['aliases'] = mapping['icons'][0]['aliases'] + ['zz-new-alias']
+        self.assertNotEqual(it.render(mapping), (REPO / 'icons' / 'clean' / 'INVENTORY_TARGETS.md').read_text(encoding='utf-8'))
+        marks = it.render({'schema': 1, 'icons': [dict(name='x', family='F4', context='actions', colored=False, aliases=[], file='', sizes=[])]}, set())
+        self.assertIn('- `x` — actions, monocromático, novo, sem arte', marks)
+        marks = it.render({'schema': 1, 'icons': [dict(name='y', family='F2', context='mimetypes', colored=True, aliases=['y2'], file='y.svg', sizes=[16, 32])]}, {'y'})
+        self.assertIn('- `y` — mimetypes, colorido, arte limpa @16 @32 (alias: y2)', marks)
 
     def test_cleanroom_prerequisites_stay_out_of_the_repository(self):
         tracked = subprocess.run(['git', '-C', str(REPO), 'ls-files'], capture_output=True, text=True).stdout.split('\n')
