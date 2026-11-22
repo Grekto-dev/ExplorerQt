@@ -1,6 +1,6 @@
 # Ícones clean room (fase 7): ferramental e tema `win11-clean`
 
-Estado do merge `phase7/wired` (D1–D6 + app + ligação da UI nas três frentes: moldura/comandos, superfícies, diálogos): 151 de 162 nomes têm desenho
+Estado de `phase7/wired2` (D1–D6 + app + ligação da UI nas três frentes: moldura/comandos, superfícies, diálogos): 151 de 162 nomes têm desenho
 (284 SVG em `icons/clean/svg/`, incluindo variantes de tamanho e `.dark`). Dos 11 nomes sem desenho,
 seis têm fallback Fluent e cinco não têm arte nos dois conjuntos. O app compila **os dois** conjuntos no mesmo binário e escolhe em execução (secção
 "Como funciona"). **Risco legal: ver o fim deste arquivo. Não publicar (release/.deb) com `clean` sem decisão do dono.**
@@ -41,58 +41,89 @@ rótulo com quebra de linha cortado).
   `drive-removable` resolve no wrapper `ExplorerIcons::icon()`, mas não por `QIcon::fromTheme()`; os aliases
   `window-*` têm arquivos no tema clean e a moldura os pinta (ver a seção D5/D6 abaixo).
 
-### D5/D6: o que está ligado à UI e o que não está (merge `phase7/wired`)
+### D5/D6: o que está ligado à UI e o que não está (`phase7/wired2`, código 78428a5)
 
-Regra comum às superfícies ligadas: o SVG Clean só é usado se o conjunto Clean está ativo **e** o nome tem arte Clean
-(`ExplorerIcons::hasCleanArt` / `cleanSetActive()` + `resourcePath(nome)` contendo `win11-clean`), decidido a cada pintura; senão
-vale o pintor/ícone anterior (Fluent, nomes sem arte). A troca Clean↔Fluent ao vivo repinta sem recriar widgets. Detalhes de
-status/cabeçalho/árvore/Visualizar em [icons-clean-ws2.md](icons-clean-ws2.md). "Ligado" quer dizer que o pintor consome o SVG e
-que há teste (pixel, contraste, troca ao vivo) nas três frentes; **não** quer dizer paridade com o Windows, que só existe onde
-houver medida citada. Esta tabela não traz medida nova da VM; os números de contraste abaixo são do raster do app.
+Esta seção descreve a matriz **real** da branch `phase7/wired2` (frentes de moldura/comandos, superfícies e diálogos, mais as
+correções das revisões: ✕ da busca, chevrons, realce de Mostrar, helper de ícone dos diálogos). Substitui o texto da base `962d191`.
+
+Regra comum às superfícies ligadas: o SVG Clean só é usado se o conjunto Clean está ativo **e** o nome tem arte Clean nos dois
+esquemas (`ExplorerIcons::hasCleanArt`, ou `cleanSetActive()` + `resourcePath(nome)` contendo `win11-clean`, ou o helper
+`ExplorerCleanIcon::cleanArt()`, que ainda exige que o motor devolva um ícone não nulo), decidido **a cada pintura/abertura**;
+senão vale o pintor/ícone anterior (Fluent, nomes sem arte). A troca Clean↔Fluent ao vivo repinta sem recriar widgets
+(`SeamIcon` na moldura; reaplicação a cada abertura nos menus). Detalhes de status/cabeçalho/árvore/Visualizar em
+[icons-clean-ws2.md](icons-clean-ws2.md). "Ligado" quer dizer que o pintor consome o SVG e que há teste (pixel, contraste,
+troca ao vivo); **não** quer dizer paridade com o Windows, que só existe onde houver medida citada. Esta tabela não traz medida
+nova da VM; contrastes citados são razões WCAG do raster do app.
 
 **Ligado**
 
 | Superfície | Nomes | Onde | Observação |
 |---|---|---|---|
-| Moldura (D5) | `minimize`, `maximize`, `restore`, `close` | `CaptionButton::paintEvent` (`explorerchrome.cpp`) | Mesmo botão 46×30; `restore` vem de `isMaximized()`; fechar em hover é branco sobre vermelho; desabilitado na cor de texto desabilitado; alinhado a pixel em qualquer DPR. |
-| Busca / limpar (D5) | `search`, `search-clear` | `setupExplorerChrome` (`explorerchrome.cpp`) | **Só no Clean**: o limpar nativo do `QLineEdit` é desligado e entra uma `QAction` trailing `search-clear`, visível só com texto. No Fluent segue o limpar nativo. |
-| Barra de comandos (D5) | `cut`, `copy`, `rename`, `share` (duotônico) | `AccentIcon` (`explorerchrome.cpp`) | O Clean devolve o SVG duotônico (tinta + acento, `.dark`); o `SourceIn` na cor de acento fica só no Fluent. Colar, Excluir e Novo seguem os `LineIcon` anteriores. |
-| Menu Mais (D6) | `compress-to-zip`, `pin-to-quick-access`, `add-to-favorites` (continua desabilitada), `copy-as-path`, `select-all`, `select-none`, `invert-selection`, `properties`, `settings` | `setupExplorerChrome` | `LineIcon` atual como fallback por item. O botão "•••" e o chevron do botão não mudaram. |
-| Botão Detalhes (D5/D6) | `panel-details` | `setupExplorerChrome` | Continua desabilitado (sem painel). |
-| QSS: seta de submenu | `menu-chevron-right` | `QMenu::right-arrow` na folha da janela | Só no Clean. |
-| QSS: chevron dos botões | `chevron-down` | `QToolButton::menu-indicator` (`@chevronDown@`) | Já vinha do conjunto antes desta frente; usa a arte do conjunto ativo. |
+| Moldura (D5) | `minimize`, `maximize`, `restore`, `close` | `CaptionButton::paintEvent` (`explorerchrome.cpp`) | Mesmo botão 46×30; `restore` vem de `isMaximized()`; o SVG (canvas 16 px) é rasterizado no DPR do dispositivo, recolorido com a tinta do estado (desabilitado = cor de texto desabilitado, não o fade de 36 %; fechar em hover = branco sobre vermelho) e alinhado a pixel físico em qualquer DPR. |
+| Busca / limpar (D5) | `search`, `search-clear` | `syncSearchActions`/`syncSearchClearVisibility` (`explorerchrome.cpp`) | **Só no Clean**: o limpar nativo do `QLineEdit` é desligado e entra uma `QAction` trailing `search-clear`, visível só com texto; a lupa (`search`) é sempre re-adicionada por último. O ✕ é sincronizado com o texto também quando o campo é alterado com sinais bloqueados (`updateExplorerSearch`: Esc, troca de aba, mudança de pasta). Mesma semântica do botão nativo (`clear()` + `textEdited("")` uma vez; nada em campo vazio). No Fluent segue o limpar nativo. |
+| Barra de comandos (D5) | `cut`, `copy`, `rename`, `share` | `accentIcon` → `SeamIcon` + `AccentIcon` (`explorerchrome.cpp`) | O Clean devolve o SVG **duotônico** (tinta + acento, com gêmeo `.dark`); o `SourceIn` na cor de acento fica só no Fluent. Colar, Excluir e Novo seguem os `LineIcon` anteriores. |
+| Menu Mais (D6) | `compress-to-zip`, `pin-to-quick-access`, `add-to-favorites` (continua desabilitada), `copy-as-path`, `select-all`, `select-none`, `invert-selection`, `properties`, `settings` | `moreIcon`/`SeamIcon` em `setupExplorerChrome` | Cada linha cai, por item, no `LineIcon`/ícone Fluent antigo quando não há arte Clean. |
+| Botão Detalhes (D5/D6) | `panel-details` | `SeamIcon` em `setupExplorerChrome` | Continua desabilitado (sem painel). |
+| Chevron do botão ⌄ (menu avançado) | `chevron-down` | `SeamIcon` com `kCleanChevronScale` = 1,5 (`explorerchrome.cpp`) | A arte Clean tem pouca tinta na caixa de 16 unidades; é desenhada 1,5× maior (recorte central) e a `QToolButton` de 20 px usa 16/20 disso para casar com o indicador QSS. O Fluent não é escalado. |
+| QSS: chevrons dos botões Novo/Classificar/Visualizar | `chevron-down` | `QToolButton::menu-indicator` (`@chevronDown@`, `@chevronBox@`, `@chevronRight@`, `@chevronRightNew@`) | Clean: caixa do indicador 24 px (16 × 1,5) com o `right:` compensado para manter o mesmo centro; Fluent: 8×8 e `right:14/13px` inalterados (o teste confere o texto da folha de estilo). O indicador do botão Mais/⌄ é `image:none` (o ícone do botão é o chevron). O app exige no raster ≥ 5×3 px lógicos de tinta, ≤ 9 px de largura e ≥ 3:1 sobre a barra (`cleanDropdownChevronsHaveTheMeasuredSizeAndContrast`, 1×, 1,5× e 2×). |
+| QSS: seta de submenu dos menus modernos | `menu-chevron-right` | `QMenu::right-arrow` na folha da janela (`explorerchrome.cpp`) | Só no Clean. O menu de contexto clássico tem a sua regra própria, mais específica (PNG medido), e não vê esta. Limite declarado abaixo. |
 | Barra de status | `view-details`, `view-large-icons` | `ModeButton::paintEvent` (`statusbar.cpp`) | Ver ws2. |
-| Cabeçalho da lista | `header-sort-asc`, `header-sort-desc` | `PE_IndicatorHeaderArrow` (`explorercontent.cpp`) | Ver ws2. |
-| Árvore do painel lateral | `tree-expand` (recolhido; girado e na tinta do texto quando expandido), `pin-nav` | `NavDelegate::paint` (`explorerstyle_nav.cpp`) | Ver ws2. |
-| Menu Visualizar | `view-extra-large-icons`, `menu-view-large-icons`, `view-medium-icons`, `view-small-icons`, `view-list`, `menu-view-details`, `view-tiles`, `view-content` (Blocos e Conteúdo **continuam desabilitados**), `show-hidden-items` (ação real Ctrl+H de Mostrar) | `MainWindow::setupExplorerViewMenu` (`mainwindow.cpp`) | Reaplicado a cada abertura do menu. |
-| Opções de Pasta e Propriedades (D5) | `checkbox-unchecked`, `checkbox-checked` (13×13) | `OptionsCheckBox` (`explorerfolderoptions.cpp`) e `ClassicCheck` (`explorerproperties.cpp`) | Só caixa marcada/desmarcada e habilitada. |
-| Aviso de Propriedades (D6) | `dialog-warning` | `QMessageBox::setIconPixmap` com o DPR da caixa (`explorerproperties.cpp`) | Só o ícone de **aviso**. |
-| Menus de contexto modernos (D6) | `open-in-new-tab`, `open-in-new-window`, `terminal` | `view.cpp` (menu moderno); `terminal` também no clássico (`explorercontextmenu.cpp`) | Cada um com fallback ao `QIcon::fromTheme`. |
+| Cabeçalho da lista | `header-sort-asc`, `header-sort-desc` | `PE_IndicatorHeaderArrow` (`explorercontent.cpp`) | Duas artes distintas (não é espelho); posição pela tinta da crescente, deslocamento em pixels de dispositivo. Ver ws2 e o limite de contraste abaixo. |
+| Árvore do painel lateral | `tree-expand` (recolhido; girado 90° e na tinta do texto quando expandido), `pin-nav` | `NavDelegate::paint` (`explorerstyle_nav.cpp`) | Ver ws2. Os chevrons só aparecem com o ponteiro sobre o painel. |
+| Menu Visualizar | `view-extra-large-icons`, `menu-view-large-icons`, `view-medium-icons`, `view-small-icons`, `view-list`, `menu-view-details`, `view-tiles`, `view-content` (Blocos e Conteúdo **continuam desabilitados**), `show-hidden-items` (ação real Ctrl+H de Mostrar) | `MainWindow::setupExplorerViewMenu` (`mainwindow.cpp`) | Reaplicado a cada abertura. Como o ícone de `show-hidden-items` substitui a marca de seleção sob QSS, o submenu Mostrar (`menuViewShow`) recebe o realce `::item:checked:!selected` das linhas de modo: antes, marcado e desmarcado eram idênticos (0 px de diferença nos testes). O menu de contexto clássico (`fillContextViewMenu`) não leva ícones. |
+| Opções de Pasta (D5) | `checkbox-unchecked`, `checkbox-checked` (13×13) | `OptionsCheckBox` + `OptionsStyle::drawPrimitive` (`explorerfolderoptions.cpp`), `ExplorerCleanIcon::checkboxArt` | A arte só substitui o **indicador**; rótulo, mnemônico e foco são os do estilo (`QCheckBox::paintEvent`), idênticos ao caminho Fluent. Se o motor devolve ícone nulo, volta ao pintor anterior. |
+| Propriedades (D5) | `checkbox-unchecked`, `checkbox-checked` | `ClassicCheck` (`explorerproperties.cpp`) | Mesma regra, com o mesmo fallback do ícone nulo para o pintor. |
+| Aviso de Propriedades (D6) | `dialog-warning` | `QMessageBox::setIconPixmap` no DPR da caixa (`explorerproperties.cpp`) | Só o ícone de **aviso**; sem arte/ícone nulo mantém o ícone Warning do estilo. |
+| Menus de contexto modernos (D6) | `open-in-new-tab`, `open-in-new-window`, `terminal` | `menuIcon()` em `view.cpp`; `terminal` também no clássico (`explorercontextmenu.cpp`) | Cada um com fallback ao `QIcon::fromTheme`. |
 
-**Continua não ligado (arte no tema que nenhum widget consome, ou sem arte)**
+**Lacunas declaradas (não ligado, ou ligado com limite)**
 
-| Superfície | Estado |
+| Item | Estado |
 |---|---|
 | Filtro legado do `TabPage` (`FilterBar`, `tabpage.cpp`) | `QLineEdit::setClearButtonEnabled(true)` com o limpar **nativo**; `search-clear` vale só na busca do cabeçalho (`explorerSearch`). |
+| Chevron de submenu do menu **clássico** | O menu clássico tem `QMenu::right-arrow` próprio só se `arrowImage()` (`explorercontextmenu.cpp`) consegue gravar o PNG no cache. Com o cache **não gravável** (`arrowImage()` vazio) ele não tem regra própria e herdaria a seta clean da folha da janela. Só há um comentário no código (`explorerchrome.cpp`, ~1402); **o comentário erra a justificativa**: diz que "QSS cannot unset an inherited image", mas o mesmo arquivo usa `image:none` (~1364) para o indicador dos botões Mais/⌄, então um `QMenu::right-arrow { image:none }` na folha do menu clássico seria possível. Não foi feito nem corrigido o comentário nesta rodada (o código compilado e testado é o 78428a5). Sem teste para o cenário. |
+| Seta de ordenação **decrescente** a 1× | Abaixo do gate de 3:1 (2–3 px conectados; `QEXPECT_FAIL` só nesse caso em `sortArrowsStayLegibleInBothSchemes`, claro e escuro), mas **fiel à referência**: a própria referência da VM mede 3,69:1 (claro) e 4,70:1 (escuro) e 3 px conectados (ver [icons-clean-d5.md](icons-clean-d5.md), "Contraste da seta de ordenação"). Nosso SVG: 3,41 e 4,58. A 1,5× e 2× passa. Engrossar o traço piora a similaridade medida. |
+| Menu Classificar | `sort-asc`/`sort-desc` chegam por `view-sort-ascending/descending` do `.ui` via tema, sem ligação nova: "Ascending" e "Descending" **não têm ícones distintos** (mesmo desenho de linhas, não indicam direção). |
 | Caixas tri-state e desabilitadas | `OptionsCheckBox`/`ClassicCheck` mantêm o pintor próprio nesses estados; `checkbox-indeterminate` e as variantes desabilitadas não são consumidos. |
+| Submenu Mostrar | A placa `:checked` (`QMenu#menuViewShow::item:checked:!selected`) está na folha do menu sem condição de conjunto: **também aparece no Fluent**. Os demais itens de Mostrar (`show-item-checkboxes`, `show-file-extensions`, `view-compact`, `panel-nav`, `panel-preview`, `radio-bullet`, `menu-check`) não têm operação no app; só `show-hidden-items` ganhou ícone. |
 | Menu de contexto **clássico** | Continua sem ícones, exceto Terminal (`terminal`). |
 | Diálogos de pergunta e erro | `QMessageBox` Question e Critical (e `dialog-question`/`dialog-error`) inalterados: só o Warning de Propriedades foi ligado. |
 | Itens do menu moderno sem operação no app | `show-more-options`, `open-with`, `send-to-phone`, `open-file-location`, `extract-all`, `ai-actions`, `set-as-wallpaper`, `rotate-*`, `group-by`, `recycle-*`, `eject`: nenhuma ação os usa. |
-| Menu Mostrar | `show-item-checkboxes`, `show-file-extensions`, `view-compact`, `panel-nav`, `panel-preview`, `radio-bullet`, `menu-check`: sem operação no app; os `QAction` do Qt (marca nativa) são mantidos. Só `show-hidden-items` ganhou ícone. |
-| Menu Classificar | `sort-asc`/`sort-desc` chegam por `view-sort-ascending/descending` do `.ui` via tema, não por ligação nova. |
-| Nomes sem arte | Sem desenho Clean (herdam Fluent): `open`, `filter`, `new-folder`, `link`, `usb`, `onedrive`. Sem desenho em nenhum conjunto: `unpin`, `stop`, `history`, `send-to`, `give-access-to` (lista completa em `icons/clean/INVENTORY_TARGETS.md`). |
+| Nomes sem arte | Sem desenho Clean (herdam Fluent): `open`, `filter`, `new-folder`, `link`, `usb`, `onedrive`. Sem desenho em nenhum conjunto: `unpin`, `stop`, `history`, `send-to`, `give-access-to` (lista em `icons/clean/INVENTORY_TARGETS.md`). |
 | Itens sem captura | O que o passe 2 não capturou (por exemplo 200/300 % de D5, ver `icons-clean-d5.md`) segue sem arte medida; nada foi inventado. |
+| Pasta Clean escura em ícones grandes | Corpo `#765313` sobre `#191919`: **2,53:1** (a 16 px o conjunto usa `#E5AA3F`, 8,50:1; Fluent escuro 12,51:1). Arte da D1 (ver [icons-clean-d1.md](icons-clean-d1.md)), não desta ligação; não se afirma paridade. |
+| Qt 6.6/6.7 | **Não executados.** Só Qt 6.8.3 (build e testes). O ramo `< 6.8` de `SeamIcon::scaledPixmap` não foi exercitado. |
+| Ícone de janela no X11 | Verificado só como `QWindow` offscreen; a propriedade nativa `_NET_WM_ICON` não é provada por teste. |
+| Paridade com o Windows | Só onde há medida citada nos relatórios D1–D6/ws2; chevrons de menu, ✕ da busca e realce de Mostrar não têm medida da VM nesta rodada. |
 
-**Divergências vistas na integração** (capturas em Xephyr privado com o binário do merge, claro/escuro × Clean/Fluent; as
-imagens ficam em `.state/shots-wired/`, ignorado pelo Git; os contrastes são razões WCAG do raster capturado, não medida da VM):
+**QSKIPs que contam como sucesso** (de `.state/ctest-clean.log` e `.state/ctest-fluent.log`, via `.state/parse.py`; ambos 100 % verdes,
+56/56 no build duplo e 38/38 no só-Fluent, serial; um QSKIP **não** é execução):
 
-- Chevron de menu dos botões Classificar/Visualizar/Novo (`QToolButton::menu-indicator`, `chevron-down` em 8×8): no Clean a tinta ocupa 3×2 px e o pico de contraste é 1,78:1 (claro) e 2,47:1 (escuro) contra o fundo da barra; no Fluent são 2,17 e 3,60. O chevron do botão Mais (`explorerAdvanced`) ocupa 6×4 px no Clean e 14×7 no Fluent (pico 4,00 / 6,64 contra 6,29 / 10,62). O Clean fica abaixo de 3:1 nos indicadores dos botões nos dois esquemas; o Fluent também no claro.
-- Setas de ordenação do cabeçalho (Clean): pico 3,95 (cresc.) e 3,41 (decresc.) no claro, 5,03 e 4,58 no escuro, iguais às da doc ws2. São cinza médio de 1 px e encostam na linha superior do cabeçalho; a decrescente clara é a de menor margem.
-- Pasta Clean em ícones grandes no tema escuro: corpo `#765313` sobre `#191919`, 2,53:1 (a 16 px o conjunto usa `#E5AA3F`, 8,50:1); o Fluent escuro faz 12,51:1. A arte é da D1, não desta ligação.
-- Menu Classificar, Clean: "Ascending" e "Descending" têm o mesmo desenho de linhas e não indicam direção.
-- Busca com texto: no Clean a ordem é lupa e depois X trailing, ambos finos; no Fluent o X redondo nativo vem antes da lupa.
-- Menu de contexto de pasta: no Clean os três itens "Abrir em nova guia/janela/terminal" têm ícone na coluna esquerda e o texto alinha com os demais; no Fluent só "Abrir em nova guia" tem ícone (o "+" do tema). Os rótulos em inglês ("Open", "Create New", "Show Thumbnails") vêm do libfm/upstream.
-- Árvore: os chevrons só aparecem com o ponteiro sobre o painel; em linha selecionada o recolhido e o expandido ficam visíveis nos dois esquemas, sem corte.
+| Teste CTest (build duplo) | QSKIPs |
+|---|---|
+| `explorer-ui` | 6: `paletteLuminanceDecidesDarkModeBeforeTheColourScheme` (plataforma offscreen ignora `setColorScheme`), `nativeQtRoutingRejectsOverrides`, `nativeOwnershipRejectsMismatches`, `nativeInputFailureCleanup` (exigem Xephyr próprio), `nativeXTestSelectionGestures`, `nativeExplorerGesturesMatchWindows` (exigem `EXPLORER_ENABLE_XTEST=1`) |
+| `explorer-content` (roda com `EXPLORER_ICON_SET=fluent`) | 6: `sortArrowsMatchTheCleanArtPixelForPixelInBothSchemes` (4 linhas) e `sortArrowsAscendingAndDescendingAreNotMirrorsInTheCleanSet` (conjunto clean inativo; cobertos por `explorer-content-clean`), `saveEvidence` |
+| `nav-ui` (Fluent) | 3: `saveScreenshots`, `treeChevronAndPinAreTheCleanArtAndLegibleOnEveryRowFill`, `statusAndTreeGlyphsFollowTheDevicePixelRatio` (clean inativo; cobertos por `nav-ui-clean`) |
+| `explorer-content-clean`, `nav-ui-clean` | 1 cada: `saveEvidence` / `saveScreenshots` (evidência, não gate) |
+| `explorer-chrome` (Fluent) | 1: `evidenceGrabsOfARealFixtureFolder` |
+| `fluent-app`, `clean-app` | 1 cada: `savesWindowScreenshotsOfTheRequestedFolder` / `savesCleanVersusFluentScreenshots` (evidência) |
+| `explorer-properties` | 1: `captureAll` |
+
+No build só-Fluent (38/38): `explorer-ui` 6 (os mesmos), `explorer-content` 8 e `nav-ui` 4 (os do build duplo mais os de troca ao vivo, "o conjunto clean não faz parte deste binário"),
+`explorer-chrome` **33** (todo o bloco Clean: botões da moldura, ✕ da busca, chevrons, menu Mais, Detalhes, chevrons dos menus modernos, troca ao vivo, legibilidade),
+`explorer-folder-options` 3, `explorer-ctxmenu` 2, `explorer-properties` 9 (caixas, aviso, ícones dos rótulos) e `fluent-app` 1. Nesse build a cobertura do Clean é **nula por construção**: só
+prova que o Fluent continua intacto e que o app compila sem o qrc Clean.
+
+Os testes das superfícies Clean (`explorer-chrome-clean*`, `explorer-folder-options-clean-dpr*`, `explorer-properties-clean-dpr*`,
+`explorer-ctxmenu-clean`, `explorer-content-clean*`, `nav-ui-clean*`) rodam sem nenhum QSKIP além dos de evidência; `explorer-content-clean` registra 2 XFAIL esperados (seta decrescente, ver acima), nenhum XPASS.
+
+**Divergências vistas na integração** (capturas em Xephyr privado, claro/escuro × Clean/Fluent; as imagens ficam em `.state/`, ignorado pelo Git):
+
+- Os chevrons de menu dos botões Classificar/Visualizar/Novo e do botão ⌄ eram 3×2 px a 1,78:1 (claro) no merge `phase7/wired`; foram corrigidos
+  (escala 1,5 do glifo Clean, ver acima). A nota de 1,78/2,47 daquela versão **não vale mais**; o gate atual é o do teste de chevron (≥ 3:1).
+- Setas de ordenação (Clean): pico 3,95 (cresc.) e 3,41 (decresc.) no claro, 5,03 e 4,58 no escuro; ver a lacuna acima.
+- Busca com texto: no Clean a ordem é lupa e depois ✕ trailing, ambos finos; no Fluent o ✕ redondo nativo vem antes da lupa.
+- Menu de contexto de pasta: no Clean os três itens "Abrir em nova guia/janela/terminal" têm ícone; no Fluent só "Abrir em nova guia" tem ícone (o "+" do tema). Os rótulos em inglês ("Open", "Create New", "Show Thumbnails") vêm do libfm/upstream.
 
 ## Ferramentas (`tools/icons/`, Python 3 + PIL; `rsvg-convert` do host; numpy é opcional)
 
