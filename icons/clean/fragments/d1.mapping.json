@@ -189,7 +189,9 @@
  {
   "name": "library-documents",
   "file": "library-documents.svg",
-  "sizes": [],
+  "sizes": [
+   48
+  ],
   "colored": true,
   "aliases": [],
   "new": true,
@@ -198,7 +200,9 @@
  {
   "name": "library-pictures",
   "file": "library-pictures.svg",
-  "sizes": [],
+  "sizes": [
+   48
+  ],
   "colored": true,
   "aliases": [],
   "new": true,
@@ -207,7 +211,9 @@
  {
   "name": "library-music",
   "file": "library-music.svg",
-  "sizes": [],
+  "sizes": [
+   48
+  ],
   "colored": true,
   "aliases": [],
   "new": true,
@@ -216,7 +222,9 @@
  {
   "name": "library-videos",
   "file": "library-videos.svg",
-  "sizes": [],
+  "sizes": [
+   48
+  ],
   "colored": true,
   "aliases": [],
   "new": true,

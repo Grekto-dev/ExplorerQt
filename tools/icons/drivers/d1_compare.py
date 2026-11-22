@@ -46,7 +46,7 @@ MIN_DIM = {16: 10, 32: 20, 48: 30, 96: 60, 256: 150}
 
 
 def variant(name, ink_w):
-    for n, lim in ((16, 20), (32, 34)):
+    for n, lim in ((16, 20), (32, 34), (48, 46)):
         if ink_w <= lim and (SVG / ('%s@%d.svg' % (name, n))).exists():
             return SVG / ('%s@%d.svg' % (name, n)), n
     return SVG / ('%s.svg' % name), 0

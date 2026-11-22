@@ -705,6 +705,21 @@
   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop.\"}"
  },
  {
+  "id": "library-documents@48",
+  "family": "F1",
+  "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",
+  "refs": [
+   "shell/libraries/documentos@16",
+   "shell/libraries/documentos@256",
+   "shell/libraries/documentos@48",
+   "shell/libraries/documentos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop. [@48 variant: simplified art]\"}"
+ },
+ {
   "id": "library-pictures",
   "family": "F1",
   "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
@@ -718,6 +733,21 @@
   "author": "p7-d1",
   "date": "2026-11-21",
   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop).\"}"
+ },
+ {
+  "id": "library-pictures@48",
+  "family": "F1",
+  "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
+  "refs": [
+   "shell/libraries/imagens@16",
+   "shell/libraries/imagens@256",
+   "shell/libraries/imagens@48",
+   "shell/libraries/imagens@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop). [@48 variant: simplified art]\"}"
  },
  {
   "id": "library-music",
@@ -735,6 +765,21 @@
   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop.\"}"
  },
  {
+  "id": "library-music@48",
+  "family": "F1",
+  "ref_sha256": "e45a1c2656cb68bb3bb9e635b1980849e9b256ccf5fadedda11c5614b79909f4",
+  "refs": [
+   "shell/libraries/musicas@16",
+   "shell/libraries/musicas@256",
+   "shell/libraries/musicas@48",
+   "shell/libraries/musicas@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
+ },
+ {
   "id": "library-videos",
   "family": "F1",
   "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
@@ -748,5 +793,20 @@
   "author": "p7-d1",
   "date": "2026-11-21",
   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop.\"}"
+ },
+ {
+  "id": "library-videos@48",
+  "family": "F1",
+  "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
+  "refs": [
+   "shell/libraries/videos@16",
+   "shell/libraries/videos@256",
+   "shell/libraries/videos@48",
+   "shell/libraries/videos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop. [@48 variant: simplified art]\"}"
  }
 ]

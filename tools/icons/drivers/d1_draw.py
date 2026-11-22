@@ -206,10 +206,10 @@ def folder16_parts():
 
 
 def zip16():
-    return ['<rect x="3" y="5" width="12" height="3" fill="#9C6B0F"/>',
-            '<path d="M4,5 h1 v1 h-1 Z M7,5 h1 v1 h-1 Z M10,5 h1 v1 h-1 Z M13,5 h1 v1 h-1 Z M5.5,7 h1 v1 h-1 Z M8.5,7 h1 v1 h-1 Z M11.5,7 h1 v1 h-1 Z" fill="#F2F2F2"/>',
-            '<rect x="0.5" y="4" width="3" height="3.5" rx="0.6" fill="#D6D6D6"/>',
-            '<rect x="1.2" y="7" width="1.8" height="4.2" rx="0.5" fill="#BDBDBD"/>']
+    teeth = ''.join('M%d,6 h1 v1 h-1 Z ' % x for x in range(3, 15, 2)) + ''.join('M%d,5 h1 v1 h-1 Z M%d,7 h1 v1 h-1 Z ' % (x, x) for x in range(4, 15, 2))
+    return ['<rect x="0" y="5" width="15" height="3" fill="#CFCFCF"/>', '<path d="%s" fill="#8F6B16"/>' % teeth,
+            '<rect x="0" y="4.4" width="3.2" height="4" rx="0.6" fill="#D9D9D9"/>', '<rect x="0.8" y="8" width="2.2" height="4" rx="0.5" fill="#BDBDBD"/>',
+            '<rect x="1.4" y="9.6" width="1" height="1.2" fill="#8F6B16"/>']
 
 
 def shared_badge(scale=1.0):
@@ -235,7 +235,7 @@ def e16_desktop():
 def e16_downloads():
     d = [lin('g', 0, 0, 0, 12, [(0, '#39CF8E', None), (1, '#058B92', None)])]
     k = 'fill="none" stroke="url(#g)" stroke-width="2" stroke-linejoin="round"'
-    b = ['<path %s d="M6,0.5 V9.5 M1.6,5.4 L6,9.8 L10.4,5.4"/>' % k,
+    b = ['<path %s d="M6,0.5 V10.6 M1.1,6.1 L6,11 L10.9,6.1"/>' % k,
          '<rect x="0" y="14" width="12" height="1" fill="#37CD90"/><rect x="0" y="15" width="12" height="1" fill="#1CB09B"/>']
     return svg16(d, b, 'translate(2 0)')
 
@@ -260,8 +260,8 @@ def e16_pictures():
 
 def e16_music():
     d = [lin('g', 0, 0, 15, 15, [(0, '#F58C5C', None), (0.65, '#D2776F', None), (1, '#A868A8', None)])]
-    b = ['<circle cx="7.5" cy="7.8" r="7.5" fill="url(#g)"/>', '<circle cx="5.4" cy="11.2" r="1.9" fill="#FAFAFA"/>',
-         '<rect x="7" y="3.8" width="1.4" height="7.6" fill="#FAFAFA"/>', '<path d="M7,3.8 L10.6,4.9 V7 L7,6 Z" fill="#FAFAFA"/>']
+    b = ['<ellipse cx="7.5" cy="8" rx="7.5" ry="8" fill="url(#g)"/>', '<circle cx="5.2" cy="11.9" r="2.1" fill="#FAFAFA"/>',
+         '<rect x="7" y="3.4" width="1.5" height="8.9" fill="#FAFAFA"/>', '<path d="M7,3.4 L11,4.6 V7.4 L7,6.2 Z" fill="#FAFAFA"/>']
     return svg16(d, b, 'translate(0 0)')
 
 
@@ -399,10 +399,15 @@ def main():
     for n, f in (('library-documents', lib_documents), ('library-pictures', lib_pictures), ('library-music', lib_music), ('library-videos', lib_videos)):
         d, b = f()
         write(n + '.svg', wrap(d, b, vb='0 0 256 256', tr='translate(16 20)'))
-    write('home.svg', home_art())
+    for n, f, k in (('library-documents', lib_documents, 1.07), ('library-pictures', lib_pictures, 1.1), ('library-music', lib_music, 1.07),
+                    ('library-videos', lib_videos, 1.07)):
+        d, b = f()
+        write(n + '@48.svg', wrap(d, b, vb='0 0 256 256', tr='translate(16 %.1f) scale(1 %s)' % (20 - 0.5 * 215 * (k - 1), k)))
     write('home@16.svg', home_art())
-    write('network.svg', network_art())
     write('network@16.svg', network_art())
+    # scalable versions: the same vector with a small margin (the 16 px art fills its cell)
+    write('home.svg', home_art().replace('translate(0 0.5)', 'translate(1 1.5) scale(0.875)'))
+    write('network.svg', network_art().replace('translate(-0.5 -0.5)', 'translate(0.8 0.8) scale(0.875)'))
 
 
 if __name__ == '__main__':
