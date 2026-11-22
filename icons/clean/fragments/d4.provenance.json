@@ -1,0 +1,474 @@
+[
+ {
+  "id": "new",
+  "family": "F4",
+  "ref_sha256": "832b60985d70e2b17951941e960610a9eca2620880611bc9596750fe101f1870",
+  "refs": [
+   "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
+   "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
+   "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "new.dark",
+  "family": "F4",
+  "ref_sha256": "832b60985d70e2b17951941e960610a9eca2620880611bc9596750fe101f1870",
+  "refs": [
+   "chrome/novo/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_glyph_enabled.png",
+   "chrome/novo/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/novo_glyph_enabled.png",
+   "chrome/novo/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/novo_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"ring r7 stroke 1 ink + plus 7x7 accent; ink 15x15 centred\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "cut",
+  "family": "F4",
+  "ref_sha256": "b6259f03e0c693f83a2e05432f79cf0a7004c2166c715efc44ee3e1fb87d5a07",
+  "refs": [
+   "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
+   "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
+   "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "cut.dark",
+  "family": "F4",
+  "ref_sha256": "b6259f03e0c693f83a2e05432f79cf0a7004c2166c715efc44ee3e1fb87d5a07",
+  "refs": [
+   "chrome/recortar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/recortar_glyph_enabled.png",
+   "chrome/recortar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/recortar_glyph_enabled.png",
+   "chrome/recortar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/recortar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"blades stroke 1 ink, two rings r2.3 stroke 1 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "copy",
+  "family": "F4",
+  "ref_sha256": "16976654bdb7da4c2e5c2ea19c93af9dac5d7a835930d30192d958d06dd8feab",
+  "refs": [
+   "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
+   "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
+   "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "copy.dark",
+  "family": "F4",
+  "ref_sha256": "16976654bdb7da4c2e5c2ea19c93af9dac5d7a835930d30192d958d06dd8feab",
+  "refs": [
+   "chrome/copiar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/copiar_glyph_enabled.png",
+   "chrome/copiar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/copiar_glyph_enabled.png",
+   "chrome/copiar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/copiar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"back sheet L-shaped ink, front rounded rect 8x10 rx2 accent; ink 14x14\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "paste",
+  "family": "F4",
+  "ref_sha256": "222ae897d4e501d891c9ebd6214741081696dc76041e24712dcb2afde3942d6d",
+  "refs": [
+   "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
+   "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
+   "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "paste.dark",
+  "family": "F4",
+  "ref_sha256": "222ae897d4e501d891c9ebd6214741081696dc76041e24712dcb2afde3942d6d",
+  "refs": [
+   "chrome/colar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/colar_glyph_enabled.png",
+   "chrome/colar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/colar_glyph_enabled.png",
+   "chrome/colar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/colar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"board + clip ink, front sheet 7x10 accent; ink 14x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "rename",
+  "family": "F4",
+  "ref_sha256": "40307b2b9616b9a08c151b2ca8e372420c5c2a06168acdcd8357ad4418e65e04",
+  "refs": [
+   "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
+   "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
+   "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "rename.dark",
+  "family": "F4",
+  "ref_sha256": "40307b2b9616b9a08c151b2ca8e372420c5c2a06168acdcd8357ad4418e65e04",
+  "refs": [
+   "chrome/renomear/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/renomear_glyph_enabled.png",
+   "chrome/renomear/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/renomear_glyph_enabled.png",
+   "chrome/renomear/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/renomear_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"text-box frame split around I-beam; A + I-beam accent; ink 16x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "share",
+  "family": "F4",
+  "ref_sha256": "a38c6094ffabe13058e445b76c44bb8e9ec591e84591f8755f1a6cbe543f2a60",
+  "refs": [
+   "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
+   "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
+   "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "share.dark",
+  "family": "F4",
+  "ref_sha256": "a38c6094ffabe13058e445b76c44bb8e9ec591e84591f8755f1a6cbe543f2a60",
+  "refs": [
+   "chrome/compartilhar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/compartilhar_glyph_enabled.png",
+   "chrome/compartilhar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/compartilhar_glyph_enabled.png",
+   "chrome/compartilhar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/compartilhar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"open frame ink + outlined curved arrow accent; ink 14.7x14 (approximate)\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "delete",
+  "family": "F4",
+  "ref_sha256": "837a1e91bf8c591f3b755c6deced8a5bc033fce51a9dbaa11c5a1489cf6a1feb",
+  "refs": [
+   "chrome/excluir/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/excluir_glyph_enabled.png",
+   "chrome/excluir/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/excluir_glyph_enabled.png",
+   "chrome/excluir/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/excluir_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"bin: lid, handle, tapered body, two bars; stroke 1; ink 15.3x16\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "sort",
+  "family": "F4",
+  "ref_sha256": "8c793061574c93fba51601ecef73b4ba1227b653fd1d09c40c86fd14e8583b0e",
+  "refs": [
+   "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
+   "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
+   "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "sort.dark",
+  "family": "F4",
+  "ref_sha256": "8c793061574c93fba51601ecef73b4ba1227b653fd1d09c40c86fd14e8583b0e",
+  "refs": [
+   "chrome/classificar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/classificar_glyph_enabled.png",
+   "chrome/classificar/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/classificar_glyph_enabled.png",
+   "chrome/classificar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/classificar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"up arrow ink (left) + down arrow accent (right); ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "view",
+  "family": "F4",
+  "ref_sha256": "f29227550feb854fbe3e581a79acb46db4d4c0391b8476baa9905493b7ba5d00",
+  "refs": [
+   "chrome/visualizar/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/visualizar_glyph_enabled.png",
+   "chrome/visualizar/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/visualizar_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"four horizontal lines stroke 1 pitch 3; ink 16x10\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "panel-details",
+  "family": "F4",
+  "ref_sha256": "3245381faef921235ff852a3d0dde77a080c5a9cfcd68d800d218a36ac034d32",
+  "refs": [
+   "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
+   "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
+   "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "panel-details.dark",
+  "family": "F4",
+  "ref_sha256": "3245381faef921235ff852a3d0dde77a080c5a9cfcd68d800d218a36ac034d32",
+  "refs": [
+   "chrome/detalhes-2/glyph|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/detalhes-2_glyph_enabled.png",
+   "chrome/detalhes-2/glyph|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/detalhes-2_glyph_enabled.png",
+   "chrome/detalhes-2/glyph|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/detalhes-2_glyph_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"rounded rect outline: left ink, right pane outline accent with 3 bars; ink 16x12\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": true, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "more",
+  "family": "F5",
+  "ref_sha256": "b2a700d083030bd756560015a6ac50918c32d591ef8674ced9d14265c8e55948",
+  "refs": [
+   "chrome/mais-op-es/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/mais-op-es_control-tight_enabled.png",
+   "chrome/mais-opcoes/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/mais-opcoes_control-tight_enabled.png",
+   "chrome/mais-opcoes/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/mais-opcoes_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"three dots r1.5 pitch 6.5; ink 16x3\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "see-more",
+  "family": "F5",
+  "ref_sha256": "07e0518dac7f3ad00f30a854cc3c27bdc7a45df1288c25260eb8179b17aa97be",
+  "refs": [
+   "chrome/mais/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/mais_control-tight_enabled.png",
+   "chrome/mais/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/mais_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"breadcrumb ellipsis: three dots r1.33 pitch 4.33; ink 11.3x2.7\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "back",
+  "family": "F5",
+  "ref_sha256": "bcf16ebdf7cfed25d3a678523481512f01a9ad994da930ebd25ad09b90dd3b3c",
+  "refs": [
+   "chrome/voltar/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/voltar_control-tight_enabled.png",
+   "chrome/voltar/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/voltar_control-tight_enabled.png",
+   "chrome/voltar/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/voltar_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"arrow stroke 0.8; ink 12x11.3\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "forward",
+  "family": "F5",
+  "ref_sha256": "4ad6fac89d7a2a2b38a32ac2da22fc77cdbaabdd186301028549478eb9996c62",
+  "refs": [
+   "chrome/avan-ar/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/avan-ar_control-tight_enabled.png",
+   "chrome/avancar/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/avancar_control-tight_enabled.png",
+   "chrome/avancar/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/avancar_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"derived_from\": \"forward\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of back (measured on avancar); ink 12x11.3\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "up",
+  "family": "F5",
+  "ref_sha256": "70b9caf461f43699a7fff5da15e4c786b181adf27f2203e27ad4cac5ac4257fd",
+  "refs": [
+   "chrome/at-icons-ref-alt-seta-para-cima/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/at-icons-ref-alt-seta-para-cima_control-tight_enabled.png",
+   "chrome/ate-icons-ref-alt-seta-para-cima/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/ate-icons-ref-alt-seta-para-cima_control-tight_enabled.png",
+   "chrome/ate-icons-ref-alt-seta-para-cima/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/ate-icons-ref-alt-seta-para-cima_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"arrow up stroke 0.8; ink 11.3x12\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "refresh",
+  "family": "F5",
+  "ref_sha256": "c827778cbce52c5226833c7cbc91be9e1a3b9bdf2d7c492bdcd7cafd7a4032c4",
+  "refs": [
+   "chrome/atualizar-files-f5/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/atualizar-files-f5_control-tight_enabled.png",
+   "chrome/atualizar-files-f5/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/atualizar-files-f5_control-tight_enabled.png",
+   "chrome/atualizar-files-f5/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/atualizar-files-f5_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"open ring r5.6 + right-angle arrowhead; stroke 0.8; ink 12x12\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "tab-new",
+  "family": "F5",
+  "ref_sha256": "53e5d9ac7be20544fba9c84125e4f5594a09fb584c6f942a7e88cc827e60a351",
+  "refs": [
+   "chrome/adicionar-nova-guia/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/adicionar-nova-guia_control-tight_enabled.png",
+   "chrome/adicionar-nova-guia/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/adicionar-nova-guia_control-tight_enabled.png",
+   "chrome/adicionar-nova-guia/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/adicionar-nova-guia_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"plus 10x10 stroke 0.75\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "plus",
+  "family": "F5",
+  "ref_sha256": "53e5d9ac7be20544fba9c84125e4f5594a09fb584c6f942a7e88cc827e60a351",
+  "refs": [
+   "chrome/adicionar-nova-guia/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/adicionar-nova-guia_control-tight_enabled.png",
+   "chrome/adicionar-nova-guia/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/adicionar-nova-guia_control-tight_enabled.png",
+   "chrome/adicionar-nova-guia/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/adicionar-nova-guia_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"derived_from\": \"tab-new\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"same drawing as tab-new (generic plus; only the tab-bar plus was captured)\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "tab-close",
+  "family": "F5",
+  "ref_sha256": "5a43aa2f2353dcb6e2188d5a517582c866c928d9d63f9f2cdff86c18b360d20d",
+  "refs": [
+   "chrome/fechar-guia/control-tight|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/fechar-guia_control-tight_enabled.png",
+   "chrome/fechar-guia/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/fechar-guia_control-tight_enabled.png",
+   "chrome/fechar-guia/control-tight|enabled|dark|100|chrome|F5-navegacao-moldura/chrome-d100/fechar-guia_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"cross 8.7x8.7 stroke 0.75\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "chevron-right",
+  "family": "F5",
+  "ref_sha256": "d2511737468c9d63140a5ff928aac4f12ab7abf1a2777323e8befe17fb408702",
+  "refs": [
+   "chrome/files-2/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/files-2_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"breadcrumb chevron 4.7x8 stroke 0.85 (measured)\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "chevron-left",
+  "family": "F5",
+  "ref_sha256": "d2511737468c9d63140a5ff928aac4f12ab7abf1a2777323e8befe17fb408702",
+  "refs": [
+   "chrome/files-2/control-tight|enabled|dark|300|chrome|F5-navegacao-moldura/chrome-d300/files-2_control-tight_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"derived_from\": \"chevron-right\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of chevron-right (derived, UNMEASURED)\", \"measured_ink_dark\": \"#FFFFFF\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "chevron-down",
+  "family": "F5",
+  "ref_sha256": "02b279cd265a3b33b5dd165e64445a29ab19a3c24c0deb6b8c7a7205d9091b7f",
+  "refs": [
+   "chrome/novo/control|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_control_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"dropdown chevron 5.3x3 stroke 0.75 (measured on Novo/Classificar/Visualizar dropdown; dark colour UNMEASURED)\", \"measured_ink_dark\": \"#C8C8C8\", \"measured_ink_light\": \"#616161\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "chevron-up",
+  "family": "F5",
+  "ref_sha256": "02b279cd265a3b33b5dd165e64445a29ab19a3c24c0deb6b8c7a7205d9091b7f",
+  "refs": [
+   "chrome/novo/control|enabled|light|300|chrome|F5-navegacao-moldura/chrome-l300/novo_control_enabled.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"derived_from\": \"chevron-down\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of chevron-down (derived, UNMEASURED)\", \"measured_ink_dark\": \"#C8C8C8\", \"measured_ink_light\": \"#616161\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "expand",
+  "family": "F5",
+  "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+  "refs": [
+   "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane tree chevron 5x8.3 stroke 1.2 (light measured; dark colour UNMEASURED)\", \"measured_ink_dark\": \"#9D9D9D\", \"measured_ink_light\": \"#8B8B8B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "sort-asc",
+  "family": "F4",
+  "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+  "refs": [
+   "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"header sort chevron 7x4.2 stroke 0.8 (dark 100 measured; light colour UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "sort-desc",
+  "family": "F4",
+  "ref_sha256": "7b1d3abd86f619d141d2bdf8bd2af8605479cdc64902fe2320538ddefc7abd91",
+  "refs": [
+   "chrome/header-sort-chevron-row|normal|dark|100|chrome|F5-navegacao-moldura/groups-d100/header-sort-chevron-row_normal_d100.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"derived_from\": \"sort-asc\", \"disabled_opacity_measured\": 0.36, \"geometry\": \"mirror of sort-asc (derived, UNMEASURED)\", \"measured_ink_dark\": \"#ABABAB\", \"measured_ink_light\": \"#1B1B1B\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ },
+ {
+  "id": "pin",
+  "family": "F5",
+  "ref_sha256": "1cfa447ce9ef73f13da1650604249a7e83299c1b53efefd0474883199555f5ea",
+  "refs": [
+   "chrome/navpane-strip|normal|light|300|chrome|F5-navegacao-moldura/groups-l300/navpane-strip_normal_l300.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d4",
+  "date": "2026-11-21",
+  "notes": "{\"disabled_opacity_measured\": 0.36, \"geometry\": \"nav-pane pin, filled slanted pin 10.3x10.3 (approximate; light measured, dark colour UNMEASURED)\", \"measured_ink_dark\": \"#959FA6\", \"measured_ink_light\": \"#959FA6\", \"stroke_logical_px\": \"see geometry\", \"two_tone\": false, \"viewBox\": \"0 0 16 16\"}"
+ }
+]
