@@ -13,9 +13,9 @@ Output: <out>/<theme>/index.theme
 Only names whose mapping `file` is set are generated; every other name falls through to the Fluent theme because
 the generated index.theme says Inherits=win11-fluent (light) / win11-fluent-dark.
 
-Colours: monochrome icons have `currentColor` / the {{ink}} token replaced by fill_light/fill_dark or by the palette
-colour of the name/category; colored icons keep their colours (a <name>.dark.svg replaces the file in the dark theme;
-without it the same file is used) and only the two tokens are replaced, by fill_* or the palette `ink`.
+Colours: `currentColor` / {{ink}} take a product override, the measured fill_light/fill_dark or the palette
+category/ink. A <name>.dark.svg, when present, supplies the dark artwork. The named product_paint rules can
+also adapt literal paints / stroke styles in generated files without editing the measured SVGs.
 
 Output is byte-for-byte deterministic.  The tree is validated with cleanroom_check first (elements, provenance).
 `--check` is offline and read-only: validates, builds twice in temporary directories and compares the sha256 of
@@ -120,20 +120,76 @@ def validate_mapping(mapping, palette, svg_dir):
                     errors.append(f'palette {key}.{k}.{scheme}: bad colour')
         if not HEX6.match(str(palette.get('ink', {}).get(scheme, ''))):
             errors.append(f'palette ink.{scheme}: bad colour')
+    errors += validate_product_paint(palette.get('product_paint', []))
+    return errors
+
+
+def validate_product_paint(rules):
+    if not isinstance(rules, list):
+        return ['palette product_paint: expected a list']
+    errors = []
+    decimal = re.compile(r'[0-9]+(?:\.[0-9]+)?')
+
+    def number(s, maximum):
+        return isinstance(s, str) and bool(decimal.fullmatch(s)) and 0 < float(s) <= maximum
+
+    for i, rule in enumerate(rules):
+        where = f'palette product_paint[{i}]'
+        if not isinstance(rule, dict) or rule.keys() - {'names', 'both', 'light', 'dark', 'opacity', 'strokes'}:
+            errors.append(f'{where}: invalid rule keys')
+            continue
+        names = rule.get('names')
+        if not isinstance(names, list) or not names or not all(isinstance(n, str) and NAME_RE.fullmatch(n) for n in names):
+            errors.append(f'{where}: expected canonical icon names')
+        for scheme in ('both', 'light', 'dark'):
+            colors = rule.get(scheme, {})
+            if not isinstance(colors, dict) or not all(k == k.upper() and HEX6.fullmatch(k) and isinstance(v, str) and HEX6.fullmatch(v)
+                                                       for k, v in colors.items()):
+                errors.append(f'{where}.{scheme}: expected #RRGGBB source and target paints')
+        opacity = rule.get('opacity')
+        if 'opacity' in rule and not (isinstance(opacity, list) and len(opacity) == 2 and all(number(v, 1) for v in opacity)):
+            errors.append(f'{where}.opacity: expected two decimal strings in (0, 1]')
+        strokes = rule.get('strokes', [])
+        paint_ref = re.compile(r'currentColor|#[0-9a-fA-F]{6}|url\(#[a-zA-Z0-9_-]+\)')
+        if not isinstance(strokes, list) or not all(
+            isinstance(s, dict) and not (s.keys() - {'viewbox', 'paints', 'from', 'to'})
+            and ('viewbox' not in s or s['viewbox'] == '0 0 256 256')
+            and isinstance(s.get('paints'), list) and s['paints']
+            and all(isinstance(p, str) and paint_ref.fullmatch(p) for p in s['paints'])
+            and isinstance(s.get('from'), list) and s['from'] and all(number(w, 256) for w in s['from'])
+            and number(s.get('to'), 256) for s in strokes
+        ):
+            errors.append(f'{where}.strokes: expected scoped SVG paint and widths')
     return errors
 
 
 def ink_for(entry, palette, scheme):
-    if entry.get('colored'):
-        return (entry.get(f'fill_{scheme}') or palette['ink'][scheme]).upper()
+    override = palette.get('overrides', {}).get(entry['name'], {}).get(scheme)
     explicit = entry.get(f'fill_{scheme}')
-    if explicit:
-        return explicit.upper()
-    chosen = palette.get('overrides', {}).get(entry['name']) or palette['categories'][entry['category']]
-    return chosen[scheme].upper()
+    category = palette['ink'] if entry['colored'] else palette['categories'].get(entry['category'], {})
+    return (override or explicit or category[scheme]).upper()
 
 
-def paint(svg_text, ink):
+PAINT_HEX = re.compile(r'\b(fill|stroke|stop-color)="(#[0-9A-Fa-f]{6})"')
+
+
+def paint(svg_text, ink, rules=(), scheme='light'):
+    """Adapt the shipped paints, never the measured source SVG or its provenance."""
+    colors = {}
+    for rule in rules:
+        colors.update(rule.get('both', {}))
+        colors.update(rule.get(scheme, {}))
+        for stroke in rule.get('strokes', []):
+            if stroke.get('viewbox') and f'viewBox="{stroke["viewbox"]}"' not in svg_text:
+                continue
+            paints = '|'.join(re.escape(p) for p in stroke['paints'])
+            original = '|'.join(re.escape(w) for w in stroke['from'])
+            svg_text = re.sub(r'(stroke="(?:' + paints + r')" stroke-width=")(?:' + original + r')(")',
+                              lambda m: f'{m[1]}{stroke["to"]}{m[2]}', svg_text)
+        if 'opacity' in rule:
+            before, after = rule['opacity']
+            svg_text = re.sub(r'(?<![-\w])opacity="' + re.escape(before) + r'"', f'opacity="{after}"', svg_text)
+    svg_text = PAINT_HEX.sub(lambda m: f'{m[1]}="{colors.get(m[2].upper(), m[2])}"', svg_text)
     return svg_text.replace('currentColor', ink).replace('{{ink}}', ink)
 
 
@@ -187,11 +243,12 @@ def build(out, root=DEFAULT_ROOT, check_clean=True):
                     fallback_aliases[n] = e['name']
                 continue
             name = e['name']
+            rules = [rule for rule in palette.get('product_paint', []) if name in rule['names']]
             for size, suffix in [(None, '')] + [(s, f'@{s}') for s in sorted(e.get('sizes', []))]:
                 light = svg_dir / f'{name}{suffix}.svg'
                 dark = svg_dir / f'{name}{suffix}.dark.svg'
                 src = dark if scheme == 'dark' and e['colored'] and dark.is_file() else light
-                data = paint(src.read_text(encoding='ascii'), ink_for(e, palette, scheme)).encode('ascii')
+                data = paint(src.read_text(encoding='ascii'), ink_for(e, palette, scheme), rules, scheme).encode('ascii')
                 rel = f'scalable/{e["context"]}' if size is None else f'{size}x{size}/{e["context"]}'
                 used[rel] = (size or 0, 'Scalable' if size is None else 'Fixed', e['context'])
                 (troot / rel).mkdir(parents=True, exist_ok=True)

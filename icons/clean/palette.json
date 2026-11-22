@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "note": "Colour tokens of the clean-room theme. Initial values are the Fluent-theme ones (project tokens, not extracted from Windows) until measured from reference captures (docs/fidelity/icon-cleanroom-process.md rule 6). `ink` replaces currentColor/{{ink}} in colored icons.",
+ "note": "Clean-room source paints remain measured. Product overrides and product_paint adapt only generated assets for 3:1 against Explorer surfaces; see docs/fidelity/icons-clean-contrast.md.",
  "backgrounds": {
   "light": "#FFFFFF",
   "dark": "#202020"
@@ -149,6 +149,66 @@
   "shared-folder": {
    "light": "#9A6B00",
    "dark": "#FFD561"
+  },
+  "pin": {
+   "light": "#49565D",
+   "dark": "#BCC8CE"
+  },
+  "pin-nav": {
+   "light": "#49565D",
+   "dark": "#BCC8CE"
+  },
+  "expand": {
+   "light": "#555555",
+   "dark": "#D9D9D9"
+  },
+  "tree-expand": {
+   "light": "#555555",
+   "dark": "#D9D9D9"
+  },
+  "back": {
+   "light": "#000000",
+   "dark": "#FFFFFF"
+  },
+  "up": {
+   "light": "#000000",
+   "dark": "#FFFFFF"
+  },
+  "plus": {
+   "light": "#000000",
+   "dark": "#FFFFFF"
+  },
+  "tab-new": {
+   "light": "#000000",
+   "dark": "#FFFFFF"
+  },
+  "chevron-down": {
+   "light": "#242424",
+   "dark": "#FFFFFF"
+  },
+  "chevron-up": {
+   "light": "#242424",
+   "dark": "#FFFFFF"
+  },
+  "check": {
+   "light": "#242424",
+   "dark": "#EDEDED"
+  },
+  "menu-chevron-right": {
+   "light": "#242424",
+   "dark": "#EDEDED"
+  },
+  "sort-asc": {
+   "light": "#383838",
+   "dark": "#F2F2F2"
+  },
+  "sort-desc": {
+   "light": "#383838",
+   "dark": "#F2F2F2"
+  },
+  "header-sort-desc": {
+   "light": "#000000",
+   "dark": "#FFFFFF"
   }
  },
  "surfaces": {
@@ -164,5 +224,298 @@
    "#2B2B2B",
    "#323232"
   ]
- }
+ },
+ "product_paint": [
+  {
+   "names": ["cut", "pin-to-quick-access", "recycle-restore-selected"],
+   "light": {
+    "#0078D4": "#00528F"
+   }
+  },
+  {
+   "names": ["home"],
+   "light": {
+    "#EE8308": "#A64F02",
+    "#E56B05": "#A44602",
+    "#D44700": "#993401"
+   }
+  },
+  {
+   "names": ["downloads"],
+   "light": {
+    "#37CD90": "#057758",
+    "#14AB9D": "#006864",
+    "#3BD08E": "#086C57",
+    "#05898F": "#066465",
+    "#38CE8E": "#087B54",
+    "#6AD8AE": "#118154",
+    "#48C9A4": "#0D7E66",
+    "#22B69C": "#0E7E71",
+    "#008DA9": "#066B83"
+   },
+   "dark": {
+    "#04815C": "#499D7A",
+    "#057C5C": "#56B78E",
+    "#06795D": "#64CBA2",
+    "#07705D": "#67CBAC",
+    "#07775D": "#68CBAA",
+    "#0B575E": "#58B6BC",
+    "#0B5E5E": "#60C0BD",
+    "#0C575F": "#53B1BB",
+    "#05898F": "#46CAD0"
+   }
+  },
+  {
+   "names": ["music"],
+   "light": {
+    "#A868A8": "#814882",
+    "#D8786F": "#A24456",
+    "#F8935F": "#B35B31"
+   }
+  },
+  {
+   "names": ["desktop"],
+   "dark": {
+    "#0076D1": "#52B5FD",
+    "#0270C8": "#2695EF",
+    "#0363BA": "#55ABED",
+    "#036EC5": "#2C9AED",
+    "#056BC0": "#58B1F2",
+    "#0764B5": "#50B0F0",
+    "#0A4464": "#1E6484",
+    "#0B59A3": "#55ACEF",
+    "#0D5297": "#529DE3",
+    "#104C8D": "#449BDA",
+    "#2EB6D7": "#75DFFA"
+   }
+  },
+  {
+   "names": ["documents"],
+   "dark": {
+    "#2D3B48": "#607A91",
+    "#384856": "#71899D",
+    "#445865": "#819AAC",
+    "#4C626F": "#89A3B4",
+    "#58707E": "#98B0BC",
+    "#5F7886": "#A0B7C3",
+    "#607A88": "#A1B8C5",
+    "#698594": "#A1BCCB"
+   }
+  },
+  {
+   "names": ["videos"],
+   "dark": {
+    "#3A2A60": "#9E7CF1",
+    "#5E438F": "#A88AF3",
+    "#5F4490": "#A88AF3",
+    "#654899": "#AB8BEF",
+    "#6D4EA4": "#AB8BEF",
+    "#7353AB": "#B395F0",
+    "#7A58B5": "#B395F0",
+    "#7E5BBA": "#B797EF",
+    "#805CBC": "#B797EF",
+    "#843FD9": "#A97DF0",
+    "#8560C4": "#B797EF"
+   }
+  },
+  {
+   "names": ["trash", "recycle-bin-empty", "recycle-bin-full"],
+   "light": {
+    "#9CA1A6": "#596873",
+    "#A5ABB0": "#61717C",
+    "#B3BAC0": "#687985",
+    "#BBCBD5": "#697F8E",
+    "#C4CFD8": "#75848E",
+    "#ADB2B6": "#607481",
+    "#C0C8CD": "#647986",
+    "#CBD3D8": "#677A87",
+    "#7E8184": "#4D6371"
+   }
+  },
+  {
+   "names": [
+   "folder", "folder-open", "folder-empty", "folder-with-items", "folder-zip", "folder-hidden",
+   "folder-contacts", "folder-saved-games", "folder-links", "folder-searches", "favorites",
+   "shared-folder"
+  ],
+   "both": {
+    "#D9A318": "#8A5D12",
+    "#FEBE17": "#714A13",
+    "#F8B91A": "#765018",
+    "#F6B71E": "#775214",
+    "#F0B221": "#795511",
+    "#F5B205": "#715016",
+    "#EDAD13": "#725014",
+    "#EBAE24": "#775413",
+    "#E4A728": "#765313",
+    "#E0A42C": "#735115",
+    "#E0A42B": "#735115",
+    "#E7A91D": "#775415"
+   },
+   "dark": {
+    "#FFC834": "#FFF0A1",
+    "#FFC72E": "#FFEF9A",
+    "#FFEAAA": "#FFF2C9",
+    "#FFE7A1": "#FFF1C0"
+   }
+  },
+  {
+   "names": ["folder", "folder-open", "folder-empty", "folder-with-items", "folder-zip", "favorites", "shared-folder"],
+   "light": {
+    "#EBAE24": "#986514",
+    "#E4A728": "#956414",
+    "#E0A42C": "#926311",
+    "#E7A91D": "#986514",
+    "#E0A42B": "#926311"
+   },
+   "dark": {
+    "#E7A91D": "#EDAE43",
+    "#E0A42B": "#DDA63B"
+   }
+  },
+  {
+   "names": ["folder-hidden", "folder-contacts", "folder-saved-games", "folder-links", "folder-searches", "favorites", "shared-folder"],
+   "dark": {
+    "#FEBE17": "#FFE082",
+    "#F8B91A": "#FFDA72",
+    "#F6B71E": "#FFDA72",
+    "#F0B221": "#FFD769",
+    "#F5B205": "#FFE082",
+    "#EDAD13": "#FFDA72",
+    "#D9A318": "#E7B348",
+    "#CF9600": "#ECAF45",
+    "#9F6A00": "#C58A2D"
+   }
+  },
+  {
+   "names": ["folder-hidden"],
+   "light": {
+    "#FFEAAA": "#72510F",
+    "#FFC834": "#825310",
+    "#FFE7A1": "#72510F",
+    "#FFC72E": "#825310"
+   },
+   "opacity": ["0.5", "0.75"]
+  },
+  {
+   "names": ["library-documents", "library-music"],
+   "light": {
+    "#0175D0": "#005DAB",
+    "#0173CC": "#005DAB",
+    "#35B8EB": "#158ABB",
+    "#2EB0E6": "#1081B1",
+    "#095FAF": "#004E85"
+   }
+  },
+  {
+   "names": [
+   "document-generic", "text-document", "file-hidden", "document-word", "spreadsheet", "presentation",
+   "image", "audio", "video", "code", "csv", "shortcut", "database", "disk-image", "unknown",
+   "file-unknown", "file-config", "file-css", "file-dll", "file-ps1", "file-url", "file-web",
+   "file-zero", "font"
+  ],
+   "both": {
+    "#797774": "#263647",
+    "#868888": "#192B3D",
+    "#A4A4A4": "#24374C",
+    "#898A8B": "#23364A",
+    "#A0A1A1": "#314456",
+    "#ADADAD": "#334A61",
+    "#B5B5B5": "#334A61",
+    "#B9B9BA": "#263647",
+    "#BFBFBF": "#263647"
+   },
+   "strokes": [
+    {
+     "viewbox": "0 0 256 256",
+     "paints": ["#797774", "url(#so0)", "#B9B9BA", "url(#po)"],
+     "from": ["1", "3"],
+     "to": "12"
+    }
+   ]
+  },
+  {
+   "names": ["file-hidden"],
+   "light": {
+    "#F9FAFB": "#CAD6E0",
+    "#F5F6F7": "#EBF0F5"
+   },
+   "opacity": ["0.5", "0.75"]
+  },
+  {
+   "names": ["archive"],
+   "light": {
+    "#E9B02C": "#896019",
+    "#F5C03A": "#92651B",
+    "#F7BA14": "#805611",
+    "#F6B71C": "#7B5612",
+    "#FDBD18": "#875D17",
+    "#8D8D8A": "#4F4C44",
+    "#FFCB3C": "#95651A",
+    "#FFD55F": "#986D21",
+    "#FFE494": "#B28436",
+    "#FFF2C0": "#D7AC56"
+   }
+  },
+  {
+   "names": ["file-lnk-overlay", "shortcut"],
+   "light": {
+    "#0984D9": "#005993",
+    "#1B9DE2": "#006299",
+    "#0E8BDB": "#005286"
+   }
+  },
+  {
+   "names": ["dialog-warning"],
+   "light": {
+    "#FFCA00": "#B27600",
+    "#FFB900": "#996900"
+   }
+  },
+  {
+   "names": ["dialog-file-delete"],
+   "light": {
+    "#C8C7C6": "#737779",
+    "#E0572B": "#B83318",
+    "#EAE9E9": "#69717A",
+    "#FAFAFA": "#C7CDD3"
+   }
+  },
+  {
+   "names": ["file-url", "file-web"],
+   "light": {
+    "#36C6F0": "#1476B0",
+    "#1F86DA": "#16599C",
+    "#1B58AE": "#0A4989",
+    "#6BE070": "#2B9352"
+   }
+  },
+  {
+   "names": ["library-videos"],
+   "dark": {
+    "#843FD9": "#AA85F3",
+    "#BF84FE": "#D1ACFF"
+   }
+  },
+  {
+   "names": ["font"],
+   "strokes": [
+    {
+     "paints": ["#B9B9BA"],
+     "from": ["1"],
+     "to": "10"
+    }
+   ]
+  },
+  {
+   "names": ["plus", "tab-new", "chevron-up"],
+   "strokes": [
+    {
+     "paints": ["currentColor"],
+     "from": ["0.75"],
+     "to": "1.25"
+    }
+   ]
+  }
+ ]
 }

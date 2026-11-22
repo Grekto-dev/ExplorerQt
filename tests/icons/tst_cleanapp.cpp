@@ -6,6 +6,9 @@
 #include "application.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
+#include "explorercontent.h"
+#include "explorerstyle_nav.h"
+#include "explorertokens.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "settings.h"
@@ -21,6 +24,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLabel>
 #include <QMenu>
 #include <QPainter>
 #include <QPalette>
@@ -30,6 +34,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QToolButton>
+#include <array>
 #include <cmath>
 #include <utility>
 using namespace PCManFM;
@@ -52,8 +57,15 @@ void setScheme(bool dark) {
     ExplorerIcons::installTheme();
 }
 double luminance(QRgb c) {
-    auto lin = [](int v) { const double x = v / 255.0; return x <= 0.03928 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
-    return 0.2126 * lin(qRed(c)) + 0.7152 * lin(qGreen(c)) + 0.0722 * lin(qBlue(c));
+    static const auto linear = [] {
+        std::array<double, 256> values{};
+        for(int v = 0; v < int(values.size()); ++v) {
+            const double x = v / 255.0;
+            values[v] = x <= 0.04045 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4);
+        }
+        return values;
+    }();
+    return 0.2126 * linear[qRed(c)] + 0.7152 * linear[qGreen(c)] + 0.0722 * linear[qBlue(c)];
 }
 double contrast(QRgb a, QRgb b) {
     const double la = luminance(a), lb = luminance(b);
@@ -73,7 +85,7 @@ QRgb inkColour(const QImage& img) {
     return n ? best : 0;
 }
 QImage render(const QIcon& icon, int size, QIcon::Mode mode = QIcon::Normal) {
-    return icon.pixmap(QSize(size, size), mode).toImage().convertToFormat(QImage::Format_ARGB32);
+    return icon.pixmap(QSize(size, size), 1.0, mode).toImage().convertToFormat(QImage::Format_ARGB32);
 }
 QImage renderFile(const QString& path, int size) {
     return QIcon(path).pixmap(QSize(size, size)).toImage().convertToFormat(QImage::Format_ARGB32);
@@ -97,11 +109,113 @@ QList<Entry> cleanEntries() {
     }
     return list;
 }
-// Monochrome clean glyphs known to sit under the 3:1 rule on the light page: `pin` keeps the measured grey #959FA6 (2.70:1 on white).
-// The test fails when one of them starts passing (remove it here) and when a new one fails (fix the artwork or decide here, explicitly).
-const QSet<QString> kKnownLowContrast{QStringLiteral("pin")};
-const QStringList kLightSurfaces{QStringLiteral("#ffffff"), QStringLiteral("#f9f9f9"), QStringLiteral("#f3f3f3"), QStringLiteral("#e6e6e6")};
-const QStringList kDarkSurfaces{QStringLiteral("#202020"), QStringLiteral("#272727"), QStringLiteral("#2b2b2b"), QStringLiteral("#323232")};
+using Surface = std::pair<QString, QColor>;
+constexpr double kMinimumContrast = 3.0;
+
+QList<Surface> navigationSurfaces(bool dark) {
+    const auto& nav = explorerNavTokens(dark);
+    return {{QStringLiteral("nav"), nav.paneBackground}, {QStringLiteral("nav hover"), nav.hover},
+            {QStringLiteral("nav selected (focus)"), nav.selectedFocus},
+            {QStringLiteral("nav selected (blur)"), nav.selectedBlur}};
+}
+
+QList<Surface> actionSurfaces(bool dark) {
+    const auto& chrome = ExplorerTokens::chrome(dark);
+    // Retain the project's documented colour envelope; add current chrome paints.
+    QList<Surface> result;
+    for(const char* bg : dark ? std::array{"#202020", "#272727", "#2b2b2b", "#323232"}
+                              : std::array{"#ffffff", "#f9f9f9", "#f3f3f3", "#e6e6e6"})
+        result.append({QStringLiteral("documented"), QColor(QLatin1String(bg))});
+    for(const auto& [name, bg] : {std::pair{"address", chrome.rowBg}, {"address hover", chrome.navHover},
+                                  {"address pressed", chrome.navPressed}, {"commands", chrome.commandBg},
+                                  {"commands hover", chrome.cmdHover}, {"commands pressed", chrome.cmdPressed}, {"menu", chrome.menuBg}, {"menu hover", chrome.menuHover}})
+        result.append({QString::fromLatin1(name), QColor(QLatin1String(bg))});
+    return result;
+}
+
+QImage composite(const QImage& icon, QColor background) {
+    QImage pixels(icon.size(), QImage::Format_RGB32);
+    pixels.fill(background);
+    QPainter painter(&pixels);
+    painter.drawImage(0, 0, icon);
+    return pixels;
+}
+
+QList<Surface> itemSurfaces(bool dark) {
+    const auto t = explorerContentTokens(dark);
+    return {{QStringLiteral("page"), t.background}, {QStringLiteral("page hover"), t.hover},
+            {QStringLiteral("page selected (focus)"), t.selectedActive},
+            {QStringLiteral("page selected+hover"), t.selectedHover},
+            {QStringLiteral("page selected (blur)"), t.selectedInactive}};
+}
+
+bool navAction(const QString& name) {
+    return QStringList{QStringLiteral("chevron-right"), QStringLiteral("chevron-down"),
+                       QStringLiteral("expand"), QStringLiteral("tree-expand"), QStringLiteral("collapse"),
+                       QStringLiteral("pin"), QStringLiteral("pin-nav")}.contains(name);
+}
+
+// An opaque dot (or a patch of antialiasing) does not make a glyph legible. Require a
+// visible feature covering half the long dimension of the glyph. Disconnected
+// designs (lists, ellipses and grid cells) can use distributed pixels: in coloured
+// art an isolated pixel never counts. A text sheet needs one connected silhouette
+// on both axes; an individual line or a fold is not the page.
+struct RasterContrast {
+    const QRect visible;
+    const int minPixels;
+    const bool bothAxes;
+    const bool colored;
+
+    bool readable(const QImage& pixels, QColor bg, double ratio) const {
+        const int w = pixels.width(), h = pixels.height();
+        QList<bool> remaining(w * h, false);
+        for(int y = 0; y < h; ++y) for(int x = 0; x < w; ++x)
+            remaining[y * w + x] = contrast(pixels.pixel(x, y), bg.rgb()) >= ratio;
+        QRect supported;
+        qsizetype count = 0;
+        for(int i = 0; i < remaining.size(); ++i) {
+            if(!remaining[i]) continue;
+            QList<int> component{i};
+            QRect bounds;
+            remaining[i] = false;
+            for(qsizetype j = 0; j < component.size(); ++j) {
+                const int at = component[j], x = at % w, y = at / w;
+                bounds |= QRect(x, y, 1, 1);
+                for(int yy = qMax(0, y - 1); yy <= qMin(h - 1, y + 1); ++yy)
+                    for(int xx = qMax(0, x - 1); xx <= qMin(w - 1, x + 1); ++xx) {
+                        const int next = yy * w + xx;
+                        if(!remaining[next]) continue;
+                        remaining[next] = false;
+                        component.append(next);
+                    }
+            }
+            if(bothAxes && component.size() >= minPixels && 2 * bounds.width() >= visible.width() && 2 * bounds.height() >= visible.height())
+                return true;
+            if(!bothAxes && (!colored || component.size() >= 2)) {
+                supported |= bounds;
+                count += component.size();
+            }
+        }
+        return !bothAxes && count >= minPixels && 2 * qMax(supported.width(), supported.height()) >= qMax(visible.width(), visible.height());
+    }
+
+    double measure(const QImage& pixels, QColor bg) const {
+        double lo = 1.0, hi = 21.0;
+        for(int i = 0; i < 14; ++i) {
+            const double mid = (lo + hi) / 2;
+            if(readable(pixels, bg, mid)) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+};
+
+QRect visibleBounds(const QImage& icon) {
+    QRect bounds;
+    for(int y = 0; y < icon.height(); ++y) for(int x = 0; x < icon.width(); ++x)
+        if(qAlpha(icon.pixel(x, y)) >= 32) bounds |= QRect(x, y, 1, 1);
+    return bounds;
+}
+
 }
 
 class CleanAppTest : public QObject {
@@ -346,63 +460,156 @@ private Q_SLOTS:
 
     void monochromeGlyphsTakeTheSchemeInkAndKeepTheContrast() {
         const QJsonObject palette = readJson(CLEAN_PALETTE_JSON);
+        QCOMPARE(palette.value(QStringLiteral("min_contrast")).toDouble(), kMinimumContrast);
         int mono = 0;
-        QSet<QString> weak, knownLow;
         QStringList belowMinimum;
         for(bool dark : {false, true}) {
             setScheme(dark);
             const QString scheme = dark ? QStringLiteral("dark") : QStringLiteral("light");
             for(const Entry& e : cleanEntries()) {
-                if(!e.drawn) continue;
+                if(!e.drawn || e.colored) continue;
+                ++mono;
+                const auto overrides = palette.value(QStringLiteral("overrides")).toObject();
+                QString want = overrides.value(e.name).toObject().value(scheme).toString();
+                if(want.isEmpty()) want = dark ? e.fillDark : e.fillLight;
+                if(want.isEmpty()) want = palette.value(QStringLiteral("categories")).toObject().value(e.category).toObject().value(scheme).toString();
+                QVERIFY2(!want.isEmpty(), qPrintable(e.name));
                 for(int size : {16, 48}) {
-                    const QImage img = render(ExplorerIcons::icon(e.name), size);
-                    const QRgb ink = inkColour(img);
-                    QVERIFY2(ink != 0, qPrintable(QStringLiteral("%1 %2 %3px: no ink").arg(e.name, scheme).arg(size)));
-                    if(!e.colored) {
-                        QString want = dark ? e.fillDark : e.fillLight;
-                        if(want.isEmpty()) want = palette.value(QStringLiteral("overrides")).toObject().value(e.name).toObject().value(scheme).toString();
-                        if(want.isEmpty()) want = palette.value(QStringLiteral("categories")).toObject().value(e.category).toObject().value(scheme).toString();
-                        QVERIFY2(!want.isEmpty(), qPrintable(e.name));
-                        const QColor got = QColor::fromRgb(ink), expect(want);                        // currentColor -> the scheme's ink (±2: premultiplied alpha rounding)
-                        QVERIFY2(qAbs(got.red() - expect.red()) <= 2 && qAbs(got.green() - expect.green()) <= 2 && qAbs(got.blue() - expect.blue()) <= 2,
-                                 qPrintable(QStringLiteral("%1 %2 %3px: ink %4, palette %5").arg(e.name, scheme).arg(size).arg(got.name(), expect.name())));
-                        if(size == 16 && !dark) ++mono;
-                        // Hard rule (icons/clean/palette.json: backgrounds + min_contrast): 3:1 on the scheme's page background. The other
-                        // real surfaces are reported, not asserted: measured reference greys (expand, chevrons, pin) sit below 3:1 on the
-                        // darker panels, which is a fidelity-vs-project-rule decision for the icon authors.
-                        const QString page = palette.value(QStringLiteral("backgrounds")).toObject().value(scheme).toString();
-                        const double minContrast = palette.value(QStringLiteral("min_contrast")).toDouble(3.0);
-                        const double onPage = contrast(ink, QColor(page).rgb());
-                        if(kKnownLowContrast.contains(e.name)) {   // listed, visible and self-expiring: it must still be under the rule, else drop it from the list
-                            QVERIFY2(onPage < minContrast || dark, qPrintable(QStringLiteral("%1 now passes %2:1 (%3): remove it from kKnownLowContrast").arg(e.name).arg(minContrast).arg(onPage)));
-                            knownLow << QStringLiteral("%1(%2 %3px: %4)").arg(e.name, scheme).arg(size).arg(onPage, 0, 'f', 2);
-                        } else {
-                            if(onPage < minContrast)
-                                belowMinimum << QStringLiteral("%1 %2 %3px on %4: %5").arg(e.name, scheme).arg(size).arg(page).arg(onPage);
-                        }
-                        for(const QString& surface : dark ? kDarkSurfaces : kLightSurfaces)
-                            if(contrast(ink, QColor(surface).rgb()) < minContrast) weak << QStringLiteral("%1(%2 on %3: %4)").arg(e.name, scheme, surface).arg(contrast(ink, QColor(surface).rgb()), 0, 'f', 2);
-                    } else {
-                        // coloured art keeps its own colours: it only has to be visible on the scheme's surface (composited over it)
-                        double best = 0;
-                        const QColor bg = dark ? QColor(0x20, 0x20, 0x20) : QColor(Qt::white);
-                        for(int y = 0; y < img.height(); ++y) for(int x = 0; x < img.width(); ++x) {
-                            const QRgb px = img.pixel(x, y);
-                            const int a = qAlpha(px);
-                            if(a < 32) continue;   // hidden-item art (folder-hidden) is deliberately translucent
-                            const QRgb over = qRgb((qRed(px) * a + bg.red() * (255 - a)) / 255, (qGreen(px) * a + bg.green() * (255 - a)) / 255, (qBlue(px) * a + bg.blue() * (255 - a)) / 255);
-                            best = qMax(best, contrast(over, bg.rgb()));
-                        }
-                        if(best < 1.2)
-                            belowMinimum << QStringLiteral("%1 %2 %3px: best contrast %4 (<1.2)").arg(e.name, scheme).arg(size).arg(best);
+                    const QColor got = QColor::fromRgb(inkColour(render(ExplorerIcons::icon(e.name), size))), expect(want);
+                    QVERIFY2(qAbs(got.red() - expect.red()) <= 2 && qAbs(got.green() - expect.green()) <= 2 && qAbs(got.blue() - expect.blue()) <= 2,
+                             qPrintable(QStringLiteral("%1 %2 %3px: ink %4, palette %5").arg(e.name, scheme).arg(size).arg(got.name(), expect.name())));
+                    auto surfaces = actionSurfaces(dark);
+                    if(navAction(e.name)) surfaces += navigationSurfaces(dark);
+                    for(const auto& [surface, bg] : surfaces) {
+                        const double ratio = contrast(got.rgb(), bg.rgb());
+                        if(ratio < kMinimumContrast)
+                            belowMinimum << QStringLiteral("%1 %2 %3px %4 %5: %6").arg(e.name, scheme).arg(size).arg(surface, bg.name()).arg(ratio, 0, 'f', 3);
                     }
                 }
             }
         }
-        QVERIFY2(mono > 5, qPrintable(QString::number(mono)));
-        if(!knownLow.isEmpty()) qInfo().noquote() << "KNOWN below 3:1 on the page background (measured grey kept by the icon author, to be decided):" << QStringList(knownLow.begin(), knownLow.end()).join(QLatin1Char(' '));
-        if(!weak.isEmpty()) qInfo().noquote() << "monochrome glyphs under 3:1 on a secondary surface:" << QStringList(weak.begin(), weak.end()).join(QLatin1Char(' '));
-        QVERIFY2(belowMinimum.isEmpty(), qPrintable(belowMinimum.join(QStringLiteral("; "))));
+        QVERIFY(mono > 5);
+        QVERIFY2(belowMinimum.isEmpty(), qPrintable(belowMinimum.join(QStringLiteral("\n"))));
+    }
+
+    void cleanArtworkKeepsAReadableShapeOnItsSurfaces() {
+        QStringList failures;
+        const bool report = qEnvironmentVariableIsSet("CLEAN_CONTRAST_REPORT");
+        for(bool dark : {false, true}) {
+            setScheme(dark);
+            const char* scheme = dark ? "dark" : "light";
+            for(const Entry& e : cleanEntries()) {
+                if(!e.drawn) continue;
+                const bool place = e.context == QLatin1String("places") || e.category == QLatin1String("place") || e.category == QLatin1String("folder");
+                const bool item = place || e.context == QLatin1String("mimetypes");
+                const bool text = e.name == QLatin1String("text-document");
+                QList<Surface> surfaces = item ? itemSurfaces(dark) : actionSurfaces(dark);
+                if(place || navAction(e.name)) surfaces += navigationSurfaces(dark);
+                if(place && e.context == QLatin1String("actions")) surfaces += actionSurfaces(dark);
+                QList<int> sizes = item ? QList<int>{16, 32, 48} : QList<int>{16, 18, 20, 48};
+                for(int size : e.sizes) if(!sizes.contains(size)) sizes << size;
+                const QIcon icon = ExplorerIcons::icon(e.name);
+                for(int size : sizes) {
+                    const QImage img = render(icon, size);
+                    const QRect bounds = visibleBounds(img);
+                    QVERIFY2(!bounds.isEmpty(), qPrintable(e.name));
+                    const RasterContrast rule{bounds, e.colored ? 4 : 3, text, e.colored};
+                    QSet<QRgb> tested;
+                    for(const auto& [surface, bg] : surfaces) {
+                        if(tested.contains(bg.rgb())) continue;
+                        tested.insert(bg.rgb());
+                        const QImage pixels = composite(img, bg);
+                        const bool readable = rule.readable(pixels, bg, kMinimumContrast);
+                        if(!readable || report) {
+                            const QString row = QStringLiteral("%1,%2,%3,%4,%5,%6").arg(e.name, QString::fromLatin1(scheme)).arg(size)
+                                .arg(surface, bg.name()).arg(rule.measure(pixels, bg), 0, 'f', 3);
+                            if(report) qInfo().noquote() << "CONTRAST" << row;
+                            if(!readable) failures << row;
+                        }
+                    }
+                }
+            }
+        }
+        QVERIFY2(failures.isEmpty(), qPrintable(failures.join(QStringLiteral("\n"))));
+    }
+
+    void textDocumentKeepsMultipleInkLinesAtHintedSizes() {
+        for(bool dark : {false, true}) {
+            setScheme(dark);
+            const auto mime = Fm::MimeType::fromName("text/plain");
+            QVERIFY(mime && mime->icon());
+            for(int size : {16, 32}) {
+                const QImage paper = render(mime->icon()->qicon(), size);
+                QCOMPARE(paper, render(ExplorerIcons::icon(QStringLiteral("text-document")), size));
+                const int blank = size == 16 ? 3 : 5;
+                int lines = 0;
+                bool previous = false;
+                // Compare the central horizontal text stems to blank paper on the
+                // same scanline, not to the desktop or to the contrasting outline.
+                for(int y = size / 4; y < size - 3; ++y) {
+                    const QRgb face = paper.pixel(blank, y);
+                    int run = 0;
+                    bool stem = false;
+                    for(int x = size / 3; x < size * 5 / 8; ++x) {
+                        const QRgb ink = paper.pixel(x, y);
+                        run = qAlpha(ink) == 255 && contrast(ink, face) >= kMinimumContrast ? run + 1 : 0;
+                        stem |= run >= 3;
+                    }
+                    if(stem && !previous) ++lines;
+                    previous = stem;
+                }
+                QVERIFY2(lines >= 2, qPrintable(QStringLiteral("text/plain %1 %2px: %3 distinct lines at 3:1")
+                                        .arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(size).arg(lines)));
+            }
+        }
+    }
+
+    void folderOptionsIllustrationsAreReadableOnTheRealLightPane() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        QStringList failures;
+        for(bool dark : {false, true}) {
+            setScheme(dark);
+            g_app->setCleanIconSet(true);
+            MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            auto* more = window.findChild<QToolButton*>(QStringLiteral("explorerMore"));
+            QVERIFY(more && more->menu());
+            QAction* options = nullptr;
+            for(auto* action : more->menu()->actions())
+                if(action->text() == QStringLiteral("Opções")) options = action;
+            QVERIFY(options && options->isEnabled());
+            options->trigger();
+            auto* dialog = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+            QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
+            const auto shot = dialog->grab().toImage();
+            QSet<QString> seen;
+            for(auto* glyph : dialog->findChildren<QLabel*>(QStringLiteral("folderOptionsGlyph"))) {
+                if(!glyph->isVisible()) continue;
+                const QString name = glyph->property("iconName").toString();
+                seen.insert(name);
+                QCOMPARE(glyph->pixmap().size(), QSize(27, 27));
+                const QImage art = glyph->pixmap().toImage().convertToFormat(QImage::Format_ARGB32);
+                QCOMPARE(art, render(ExplorerIcons::icon(name), 27));
+                const QRect region(glyph->mapTo(dialog, QPoint()), glyph->size());
+                const QImage pixels = shot.copy(region);
+                const QColor bg(QStringLiteral("#f7f7f7"));
+                QCOMPARE(pixels.pixelColor(0, 0), bg);
+                const RasterContrast rule{visibleBounds(art), 4, name == QLatin1String("text-document"), true};
+                const bool readable = rule.readable(pixels, bg, kMinimumContrast);
+                const bool report = qEnvironmentVariableIsSet("CLEAN_CONTRAST_REPORT");
+                if(!readable || report) {
+                    const QString row = QStringLiteral("%1,%2,27,Options,%3,%4").arg(name, dark ? QStringLiteral("dark") : QStringLiteral("light"), bg.name())
+                        .arg(rule.measure(pixels, bg), 0, 'f', 3);
+                    if(report) qInfo().noquote() << "CONTRAST" << row;
+                    if(!readable) failures << row;
+                }
+            }
+            QCOMPARE(seen, (QSet<QString>{QStringLiteral("folder"), QStringLiteral("text-document"), QStringLiteral("documents")}));
+            dialog->close();
+        }
+        QVERIFY2(failures.isEmpty(), qPrintable(failures.join(QStringLiteral("\n"))));
     }
 
     void colouredArtWithoutADarkFileIsTheSameInTheDarkScheme() {
