@@ -235,8 +235,9 @@ metade da tinta. Os números vêm de `.state/p7/out/d5/d5_sort_contrast.json` (f
 Leitura: a seta decrescente do próprio Explorer, medida na captura da VM, já não passa o gate do projeto (pico 3,69:1 no claro,
 3 px conectados). O nosso desenho, com traço 0,58, fica 0,28 abaixo no claro e praticamente igual no escuro. A baixa
 legibilidade a 1× é portanto **fiel à referência**, e não um erro de desenho. As variantes de traço (0,65 a 1,0) aumentam o MAE
-nativo contra a referência (0,58: 2,3; 0,75: 4,8; 1,0: 8,5 no claro, arte rasterizada por rsvg) e pioram o SSIM do app; por
-isso a recomendação é **manter 0,58** e tratar o `QEXPECT_FAIL` do teste do app como limite herdado da referência (a 1,5× e 2×
+contra a referência no claro (rsvg 8×: 0,58 → 2,3; 0,75 → 4,8; 1,0 → 8,5; rasterizador do Qt: 4,3 → 7,4 → 12,0), enquanto o
+SSIM do Qt fica praticamente igual até 0,75 (0,895 a 0,897) e só cai a partir de 0,9 (0,865; 1,0: 0,839); engrossar não
+melhora a similaridade medida. A recomendação é **manter 0,58** e tratar o `QEXPECT_FAIL` do teste do app como limite herdado da referência (a 1,5× e 2×
 passa). Ressalvas: a cor da tinta do Windows não é observável (cinza ajustado de d5); o tamanho medido na referência é 7×4 e o
 raster do app dá 8×4 (meio pixel de diferença de posição, `x-0,5` dá 7×4 mas com contraste menor); a medição usa os mesmos
 recortes em que o traço foi ajustado.
