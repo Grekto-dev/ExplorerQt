@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs><linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="200"><stop offset="0" stop-color="#35B8EB"/><stop offset="1" stop-color="#2EB0E6"/></linearGradient><linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="215"><stop offset="0" stop-color="#0175D0"/><stop offset="1" stop-color="#095FAF"/></linearGradient><linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="30" y1="10" x2="190" y2="190"><stop offset="0" stop-color="#F58C5A"/><stop offset="0.6" stop-color="#D4776E"/><stop offset="1" stop-color="#A868A8"/></linearGradient></defs>
+<g transform="translate(16 20)">
+<circle cx="112" cy="96" r="96" fill="url(#dg)"/>
+<path d="M15,185 H208 L223,200 H0 Z" fill="url(#pt)"/>
+<path d="M0,200 H223 V211 Q223,215 219,215 H4 Q0,215 0,211 Z" fill="url(#pf)"/>
+<g fill="#FAFAFA"><circle cx="79" cy="143" r="19"/><circle cx="135" cy="120" r="19"/>
+<path d="M94,139 V70 L150,54 V116 H132 V82 L112,88 V139 Z"/></g>
+</g>
+</svg>

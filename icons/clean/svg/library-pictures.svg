@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs><linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="0" y1="162" x2="0" y2="177"><stop offset="0" stop-color="#35B8EB"/><stop offset="1" stop-color="#2EB0E6"/></linearGradient><linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="0" y1="177" x2="0" y2="192"><stop offset="0" stop-color="#0175D0"/><stop offset="1" stop-color="#095FAF"/></linearGradient><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="165"><stop offset="0" stop-color="#1B9BE2"/><stop offset="1" stop-color="#0567B8"/></linearGradient><linearGradient id="mt" gradientUnits="userSpaceOnUse" x1="0" y1="89" x2="0" y2="165"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EEFF"/></linearGradient></defs>
+<g transform="translate(16 20)">
+<rect x="27" y="0" width="170" height="165" rx="14" fill="url(#rg)"/>
+<circle cx="153" cy="41" r="15" fill="#F2F2F2"/>
+<path d="M32,165 L104,92 Q113,84 122,92 L189,165 Z" fill="url(#mt)"/>
+<path d="M15,162 H208 L223,177 H0 Z" fill="url(#pt)"/>
+<path d="M0,177 H223 V188 Q223,192 219,192 H4 Q0,192 0,188 Z" fill="url(#pf)"/>
+</g>
+</svg>

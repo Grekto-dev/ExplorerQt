@@ -1,0 +1,752 @@
+[
+ {
+  "id": "folder",
+  "family": "F1",
+  "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points.\"}"
+ },
+ {
+  "id": "folder@16",
+  "family": "F1",
+  "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder@32",
+  "family": "F1",
+  "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@32 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-open",
+  "family": "F1",
+  "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured.\", \"unmeasured\": true}"
+ },
+ {
+  "id": "folder-open@16",
+  "family": "F1",
+  "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+ },
+ {
+  "id": "folder-open@32",
+  "family": "F1",
+  "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured. [@32 variant: simplified art]\", \"unmeasured\": true}"
+ },
+ {
+  "id": "folder-empty",
+  "family": "F1",
+  "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256).\"}"
+ },
+ {
+  "id": "folder-empty@16",
+  "family": "F1",
+  "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256). [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-empty@32",
+  "family": "F1",
+  "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+  "refs": [
+   "shell/folder/empty@16",
+   "shell/folder/empty@256",
+   "shell/folder/empty@32",
+   "shell/folder/empty@48",
+   "shell/folder/empty@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256). [@32 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-with-items",
+  "family": "F1",
+  "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
+  "refs": [
+   "shell/folder/many@16",
+   "shell/folder/many@256",
+   "shell/folder/many@32",
+   "shell/folder/many@48",
+   "shell/folder/many@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@256 dark/300\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art.\"}"
+ },
+ {
+  "id": "folder-with-items@16",
+  "family": "F1",
+  "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
+  "refs": [
+   "shell/folder/many@16",
+   "shell/folder/many@256",
+   "shell/folder/many@32",
+   "shell/folder/many@48",
+   "shell/folder/many@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@16 dark/100\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-with-items@32",
+  "family": "F1",
+  "ref_sha256": "d2cc0e09036572e49a17a07ddbbd8f9363b6e0c54c52c827bf2226fcc41db5eb",
+  "refs": [
+   "shell/folder/many@16",
+   "shell/folder/many@256",
+   "shell/folder/many@32",
+   "shell/folder/many@48",
+   "shell/folder/many@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@32 dark/100\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art. [@32 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-zip",
+  "family": "F1",
+  "ref_sha256": "a6eb6dfa573ca1a8f8555483540010e704d489e62651468c99286f79cf2d6ecf",
+  "refs": [
+   "shell/folder/folder-zip.zip@16",
+   "shell/folder/folder-zip.zip@256",
+   "shell/folder/folder-zip.zip@32",
+   "shell/folder/folder-zip.zip@48",
+   "shell/folder/folder-zip.zip@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@256 dark/300\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop.\"}"
+ },
+ {
+  "id": "folder-zip@16",
+  "family": "F1",
+  "ref_sha256": "3666bba5a58e8a5bf3f204a2a50eedf4460b22307e61761f36b979735f6fe31b",
+  "refs": [
+   "shell/folder/folder-zip.zip@16",
+   "shell/folder/folder-zip.zip@256",
+   "shell/folder/folder-zip.zip@32",
+   "shell/folder/folder-zip.zip@48",
+   "shell/folder/folder-zip.zip@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@16 dark/100\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-zip@32",
+  "family": "F1",
+  "ref_sha256": "ff0dc5e096d9245ad47c9160166414181fbda77bdd662a3dc6001d1a0ac8a992",
+  "refs": [
+   "shell/folder/folder-zip.zip@16",
+   "shell/folder/folder-zip.zip@256",
+   "shell/folder/folder-zip.zip@32",
+   "shell/folder/folder-zip.zip@48",
+   "shell/folder/folder-zip.zip@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@32 dark/100\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop. [@32 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-hidden",
+  "family": "F1",
+  "ref_sha256": "80873c97637731a25b4ec28fcdc49f5460af4360a8b78dc012cb600aef7e764c",
+  "refs": [
+   "shell/folder/hidden-folder@16",
+   "shell/folder/hidden-folder@256",
+   "shell/folder/hidden-folder@32",
+   "shell/folder/hidden-folder@48",
+   "shell/folder/hidden-folder@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@256 dark/300\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel).\"}"
+ },
+ {
+  "id": "folder-hidden@16",
+  "family": "F1",
+  "ref_sha256": "180d8c219c0870a06ae35ecf8325fa8dbdb33c9ca880a06bc6f481f3d448598d",
+  "refs": [
+   "shell/folder/hidden-folder@16",
+   "shell/folder/hidden-folder@256",
+   "shell/folder/hidden-folder@32",
+   "shell/folder/hidden-folder@48",
+   "shell/folder/hidden-folder@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@16 dark/100\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel). [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-hidden@32",
+  "family": "F1",
+  "ref_sha256": "1d4292fdf3173bc1715c9609d6eb6da18698ad8276c233b180387e0adee6e75f",
+  "refs": [
+   "shell/folder/hidden-folder@16",
+   "shell/folder/hidden-folder@256",
+   "shell/folder/hidden-folder@32",
+   "shell/folder/hidden-folder@48",
+   "shell/folder/hidden-folder@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@32 dark/100\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel). [@32 variant: simplified art]\"}"
+ },
+ {
+  "id": "desktop",
+  "family": "F1",
+  "ref_sha256": "1e2473f08eb5fc989b534d3ace5c5b1d3c52117cf897b26d6ae4177f800fe4fb",
+  "refs": [
+   "shell/home/area-de-trabalho@16",
+   "shell/home/area-de-trabalho@256",
+   "shell/home/area-de-trabalho@48",
+   "shell/home/area-de-trabalho@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/area-de-trabalho@256 dark/300\", \"measured_colours\": {\"band\": \"#0D5297\", \"front_gradient\": \"#41E8E9 -> #0363BA\", \"hi_left\": \"#71E6EC\", \"hi_right\": \"#51D3E3\", \"rim\": \"#056BC0\", \"shade\": \"#036EC5\", \"tab_left\": \"#0076D1\"}, \"text\": \"folder with cyan/blue gradient #41E8E9->#0363BA, dark taskbar band #0A4464, two white squares and two dots; @16 is the bare screen (Windows shows no folder at 16 px).\"}"
+ },
+ {
+  "id": "desktop@16",
+  "family": "F1",
+  "ref_sha256": "db599120f445cf3003cab30ef1e15c4be228c7064d3b5bc4098cf4ce52042f21",
+  "refs": [
+   "shell/home/area-de-trabalho@16",
+   "shell/home/area-de-trabalho@256",
+   "shell/home/area-de-trabalho@48",
+   "shell/home/area-de-trabalho@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/area-de-trabalho@16 dark/100\", \"measured_colours\": {\"band\": \"#0D5297\", \"front_gradient\": \"#41E8E9 -> #0363BA\", \"hi_left\": \"#71E6EC\", \"hi_right\": \"#51D3E3\", \"rim\": \"#056BC0\", \"shade\": \"#036EC5\", \"tab_left\": \"#0076D1\"}, \"text\": \"folder with cyan/blue gradient #41E8E9->#0363BA, dark taskbar band #0A4464, two white squares and two dots; @16 is the bare screen (Windows shows no folder at 16 px). [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "downloads",
+  "family": "F1",
+  "ref_sha256": "ca71603b523728c881549be6064acaa62627fe383a644ee5817e6c53280133ef",
+  "refs": [
+   "shell/home/downloads@16",
+   "shell/home/downloads@256",
+   "shell/home/downloads@48",
+   "shell/home/downloads@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/downloads@256 dark/300\", \"measured_colours\": {\"band\": \"#0B575E\", \"front_gradient\": \"#38CE8E -> #008DA9\", \"hi_left\": \"#6AD8AE\", \"hi_right\": \"#48C9A4\", \"rim\": \"#07775D\", \"shade\": \"#06795D\", \"tab_left\": \"#04815C\"}, \"text\": \"green folder #38CE8E->#008DA9 + white arrow/bar #F8FFFF; @16 = bare arrow.\"}"
+ },
+ {
+  "id": "downloads@16",
+  "family": "F1",
+  "ref_sha256": "e65674e155ddd2cdcdf83b72650bf6fe1805f6ea5e736e7678715b87c1db5fff",
+  "refs": [
+   "shell/home/downloads@16",
+   "shell/home/downloads@256",
+   "shell/home/downloads@48",
+   "shell/home/downloads@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/downloads@16 dark/100\", \"measured_colours\": {\"band\": \"#0B575E\", \"front_gradient\": \"#38CE8E -> #008DA9\", \"hi_left\": \"#6AD8AE\", \"hi_right\": \"#48C9A4\", \"rim\": \"#07775D\", \"shade\": \"#06795D\", \"tab_left\": \"#04815C\"}, \"text\": \"green folder #38CE8E->#008DA9 + white arrow/bar #F8FFFF; @16 = bare arrow. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "documents",
+  "family": "F1",
+  "ref_sha256": "e746ecb0c4e33c1d01581311ccbb88d3d85f3c844ca914bffb235ea9eff3bc1d",
+  "refs": [
+   "shell/home/documentos@16",
+   "shell/home/documentos@256",
+   "shell/home/documentos@48",
+   "shell/home/documentos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/documentos@256 dark/300\", \"measured_colours\": {\"band\": \"#384856\", \"front_gradient\": \"#B3C4D6 -> #6986A4\", \"hi_left\": \"#C7D4E0\", \"hi_right\": \"#B4C6D8\", \"rim\": \"#58707E\", \"shade\": \"#5F7886\", \"tab_left\": \"#698594\"}, \"text\": \"blue-grey folder #B3C4D6->#6986A4 (hand-set from samples) + white text/image lines with soft shadow; @16 = bare sheet.\"}"
+ },
+ {
+  "id": "documents@16",
+  "family": "F1",
+  "ref_sha256": "8b4da400f51e57bd8bc4a1a72598d5f8022cf55f7314945c1bdcda6497b3c32d",
+  "refs": [
+   "shell/home/documentos@16",
+   "shell/home/documentos@256",
+   "shell/home/documentos@48",
+   "shell/home/documentos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/documentos@16 dark/100\", \"measured_colours\": {\"band\": \"#384856\", \"front_gradient\": \"#B3C4D6 -> #6986A4\", \"hi_left\": \"#C7D4E0\", \"hi_right\": \"#B4C6D8\", \"rim\": \"#58707E\", \"shade\": \"#5F7886\", \"tab_left\": \"#698594\"}, \"text\": \"blue-grey folder #B3C4D6->#6986A4 (hand-set from samples) + white text/image lines with soft shadow; @16 = bare sheet. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "pictures",
+  "family": "F1",
+  "ref_sha256": "d65d5445a827e5ccf0f3b4aecf9cc6016b94da50093046caa5497b49c6cfbffe",
+  "refs": [
+   "shell/home/imagens@16",
+   "shell/home/imagens@256",
+   "shell/home/imagens@48",
+   "shell/home/imagens@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/imagens@256 dark/300\", \"measured_colours\": {\"band\": \"#0D5299\", \"front_gradient\": \"#2EBBF2 -> #005AB2\", \"hi_left\": \"#62C5F0\", \"hi_right\": \"#45B5EA\", \"rim\": \"#056BBF\", \"shade\": \"#036FC6\", \"tab_left\": \"#0077D2\"}, \"text\": \"blue folder #2EBBF2->#005AB2 + white sun and mountain (#F8FAFF->#D4E2FF); @16 = bare picture.\"}"
+ },
+ {
+  "id": "pictures@16",
+  "family": "F1",
+  "ref_sha256": "57485cf521f284aca036ac5169fbeb6c936b14eda7f68a0f3335bcd3785a393d",
+  "refs": [
+   "shell/home/imagens@16",
+   "shell/home/imagens@256",
+   "shell/home/imagens@48",
+   "shell/home/imagens@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/imagens@16 dark/100\", \"measured_colours\": {\"band\": \"#0D5299\", \"front_gradient\": \"#2EBBF2 -> #005AB2\", \"hi_left\": \"#62C5F0\", \"hi_right\": \"#45B5EA\", \"rim\": \"#056BBF\", \"shade\": \"#036FC6\", \"tab_left\": \"#0077D2\"}, \"text\": \"blue folder #2EBBF2->#005AB2 + white sun and mountain (#F8FAFF->#D4E2FF); @16 = bare picture. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "music",
+  "family": "F1",
+  "ref_sha256": "c5858061f898a53b77ae11b5961b2e75ab3dc7360466a9cc5468e24319881915",
+  "refs": [
+   "shell/home/musicas@16",
+   "shell/home/musicas@256",
+   "shell/home/musicas@48",
+   "shell/home/musicas@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/musicas@256 dark/300\", \"measured_colours\": {\"band\": \"#633F5F\", \"front_gradient\": \"#F99050 -> #C97086\", \"hi_left\": \"#FAA878\", \"hi_right\": \"#EC9476\", \"rim\": \"#A75A28\", \"shade\": \"#B45F1C\", \"tab_left\": \"#CB6809\"}, \"text\": \"orange->pink folder (#F99050->#C97086) + radial purple overlay (#A568AA) + white note with soft shadow; @16 = round disc with note.\"}"
+ },
+ {
+  "id": "music@16",
+  "family": "F1",
+  "ref_sha256": "99e2f58f747cb25a01666431524999679b3738dacec4406e2d5a61d306bbd042",
+  "refs": [
+   "shell/home/musicas@16",
+   "shell/home/musicas@256",
+   "shell/home/musicas@48",
+   "shell/home/musicas@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/musicas@16 dark/100\", \"measured_colours\": {\"band\": \"#633F5F\", \"front_gradient\": \"#F99050 -> #C97086\", \"hi_left\": \"#FAA878\", \"hi_right\": \"#EC9476\", \"rim\": \"#A75A28\", \"shade\": \"#B45F1C\", \"tab_left\": \"#CB6809\"}, \"text\": \"orange->pink folder (#F99050->#C97086) + radial purple overlay (#A568AA) + white note with soft shadow; @16 = round disc with note. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "videos",
+  "family": "F1",
+  "ref_sha256": "6a739dc1104ed719e8f657eef63940443928f86b2774bb3c32a8172b947495b2",
+  "refs": [
+   "shell/home/videos@16",
+   "shell/home/videos@256",
+   "shell/home/videos@48",
+   "shell/home/videos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/videos@256 dark/300\", \"measured_colours\": {\"band\": \"#654899\", \"front_gradient\": \"#BF84FE -> #843FD9\", \"hi_left\": \"#CDA1F9\", \"hi_right\": \"#C390F8\", \"rim\": \"#7A58B5\", \"shade\": \"#7E5BBA\", \"tab_left\": \"#8560C4\"}, \"text\": \"purple folder #BF84FE->#843FD9 + 6 dark film perforations + white play triangle; @16 = bare film clip.\"}"
+ },
+ {
+  "id": "videos@16",
+  "family": "F1",
+  "ref_sha256": "033dd0c48170905d782f25c64c988114e8c48c63f310446bf5c529aecf4283e4",
+  "refs": [
+   "shell/home/videos@16",
+   "shell/home/videos@256",
+   "shell/home/videos@48",
+   "shell/home/videos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/videos@16 dark/100\", \"measured_colours\": {\"band\": \"#654899\", \"front_gradient\": \"#BF84FE -> #843FD9\", \"hi_left\": \"#CDA1F9\", \"hi_right\": \"#C390F8\", \"rim\": \"#7A58B5\", \"shade\": \"#7E5BBA\", \"tab_left\": \"#8560C4\"}, \"text\": \"purple folder #BF84FE->#843FD9 + 6 dark film perforations + white play triangle; @16 = bare film clip. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "favorites",
+  "family": "F1",
+  "ref_sha256": "384d352ae8d6f1da2c9e9ddf285d50628e9eaf3caaa36bb792838c5d5877587e",
+  "refs": [
+   "shell/home/favorites@16",
+   "shell/home/favorites@256",
+   "shell/home/favorites@48",
+   "shell/home/favorites@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@256 dark/300\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon.\"}"
+ },
+ {
+  "id": "favorites@16",
+  "family": "F1",
+  "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+  "refs": [
+   "shell/home/favorites@16",
+   "shell/home/favorites@256",
+   "shell/home/favorites@48",
+   "shell/home/favorites@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@16 dark/100\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-contacts",
+  "family": "F1",
+  "ref_sha256": "94eeb10ec8f05400d01d7cc39eeeebc8bc69b1597b9c6aee5854634f53bbabcb",
+  "refs": [
+   "shell/home/contatos@16",
+   "shell/home/contatos@256",
+   "shell/home/contatos@48",
+   "shell/home/contatos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@256 dark/300\", \"text\": \"yellow folder + brown disc with person cut-outs.\"}"
+ },
+ {
+  "id": "folder-contacts@16",
+  "family": "F1",
+  "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+  "refs": [
+   "shell/home/contatos@16",
+   "shell/home/contatos@256",
+   "shell/home/contatos@48",
+   "shell/home/contatos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@16 dark/100\", \"text\": \"yellow folder + brown disc with person cut-outs. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-saved-games",
+  "family": "F1",
+  "ref_sha256": "37257b3d9e8848394b1269bf382fc1137e5524e85dbcc3e7bd6d4aaae72515b8",
+  "refs": [
+   "shell/home/jogos-salvos@16",
+   "shell/home/jogos-salvos@256",
+   "shell/home/jogos-salvos@48",
+   "shell/home/jogos-salvos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@256 dark/300\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots).\"}"
+ },
+ {
+  "id": "folder-saved-games@16",
+  "family": "F1",
+  "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+  "refs": [
+   "shell/home/jogos-salvos@16",
+   "shell/home/jogos-salvos@256",
+   "shell/home/jogos-salvos@48",
+   "shell/home/jogos-salvos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@16 dark/100\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots). [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-links",
+  "family": "F1",
+  "ref_sha256": "6435cdd323103d8772524cc400fc902731cc23b9d74b90eb6dab0073dabca5d6",
+  "refs": [
+   "shell/home/links@16",
+   "shell/home/links@256",
+   "shell/home/links@48",
+   "shell/home/links@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@256 dark/300\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar).\"}"
+ },
+ {
+  "id": "folder-links@16",
+  "family": "F1",
+  "ref_sha256": "e94eaa99eb3144d9b3c7704166f036f21edeb8d362a72ffb1108e204d89f29ce",
+  "refs": [
+   "shell/home/links@16",
+   "shell/home/links@256",
+   "shell/home/links@48",
+   "shell/home/links@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@16 dark/100\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar). [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "folder-searches",
+  "family": "F1",
+  "ref_sha256": "0ccd51f15c87336a9a5abe98a3f16c2a02c986ca46ef1d02b3337c0581d8f6be",
+  "refs": [
+   "shell/home/pesquisas@16",
+   "shell/home/pesquisas@256",
+   "shell/home/pesquisas@48",
+   "shell/home/pesquisas@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@256 dark/300\", \"text\": \"yellow folder + brown magnifier.\"}"
+ },
+ {
+  "id": "folder-searches@16",
+  "family": "F1",
+  "ref_sha256": "e0042bf601bc823f7726230a921517a633ce7c22ababd60f33e29665fbcc78af",
+  "refs": [
+   "shell/home/pesquisas@16",
+   "shell/home/pesquisas@256",
+   "shell/home/pesquisas@48",
+   "shell/home/pesquisas@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@16 dark/100\", \"text\": \"yellow folder + brown magnifier. [@16 variant: simplified art]\"}"
+ },
+ {
+  "id": "shared-folder",
+  "family": "F1",
+  "ref_sha256": "dca3fdfb6db090a52734d331a20c31433eef94bb0bfd81edd9ba442e083ac362",
+  "refs": [
+   "shell/desktop/shared-folder-shortcut@desktop"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured.\", \"unmeasured\": true}"
+ },
+ {
+  "id": "shared-folder@16",
+  "family": "F1",
+  "ref_sha256": "dca3fdfb6db090a52734d331a20c31433eef94bb0bfd81edd9ba442e083ac362",
+  "refs": [
+   "shell/desktop/shared-folder-shortcut@desktop"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+ },
+ {
+  "id": "home",
+  "family": "F1",
+  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+  "refs": [
+   "chrome/navpane-strip"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured.\", \"unmeasured\": true}"
+ },
+ {
+  "id": "home@16",
+  "family": "F1",
+  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+  "refs": [
+   "chrome/navpane-strip"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: house of the nav-pane item \\\"Inicio\\\", measured only at 16 px (100 % strip: orange roof #EE8308->#D44700, grey body #CBCBCB->#A8A8A8); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+ },
+ {
+  "id": "network",
+  "family": "F1",
+  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+  "refs": [
+   "chrome/navpane-strip"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: nav-pane item \\\"Rede\\\", measured only at 16 px (monitor #2EBEDA->#0C78C2 + globe); larger sizes are the same vector scaled, unmeasured.\", \"unmeasured\": true}"
+ },
+ {
+  "id": "network@16",
+  "family": "F1",
+  "ref_sha256": "b451548159705a33dec665899c845d9fceb82d891888d60d49a6802fb5ee8524",
+  "refs": [
+   "chrome/navpane-strip"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"chrome/navpane-strip dark/100\", \"text\": \"APPROXIMATE: nav-pane item \\\"Rede\\\", measured only at 16 px (monitor #2EBEDA->#0C78C2 + globe); larger sizes are the same vector scaled, unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+ },
+ {
+  "id": "library-documents",
+  "family": "F1",
+  "ref_sha256": "5c85e35ee5e8b397bc4a514333947ffaee0c0ed6c69cff97be685c9b9e33150d",
+  "refs": [
+   "shell/libraries/documentos@16",
+   "shell/libraries/documentos@256",
+   "shell/libraries/documentos@48",
+   "shell/libraries/documentos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/documentos@256 dark/100\", \"text\": \"library: grey-blue sheet #B2C4D5->#6A87A5 with white lines on a blue platform (#35B8EB top face, #0175D0->#095FAF front); measured on the 256 crop.\"}"
+ },
+ {
+  "id": "library-pictures",
+  "family": "F1",
+  "ref_sha256": "b5b9511c887e5701998147446022cacc79ee0fb40901a527b03aa21862c79ae6",
+  "refs": [
+   "shell/libraries/imagens@16",
+   "shell/libraries/imagens@256",
+   "shell/libraries/imagens@48",
+   "shell/libraries/imagens@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/imagens@96 dark/100\", \"text\": \"library: blue picture tile + platform; geometry scaled from the 96 px crop (no usable 256 crop).\"}"
+ },
+ {
+  "id": "library-music",
+  "family": "F1",
+  "ref_sha256": "e45a1c2656cb68bb3bb9e635b1980849e9b256ccf5fadedda11c5614b79909f4",
+  "refs": [
+   "shell/libraries/musicas@16",
+   "shell/libraries/musicas@256",
+   "shell/libraries/musicas@48",
+   "shell/libraries/musicas@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/musicas@96 dark/100\", \"text\": \"library: orange->purple disc with note on the platform; geometry scaled from the 96 px crop.\"}"
+ },
+ {
+  "id": "library-videos",
+  "family": "F1",
+  "ref_sha256": "64ca410f005aa377dfc5d48a1c7006675518f4986821c3107aa9cfca56500410",
+  "refs": [
+   "shell/libraries/videos@16",
+   "shell/libraries/videos@256",
+   "shell/libraries/videos@48",
+   "shell/libraries/videos@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d1",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/libraries/videos@96 dark/100\", \"text\": \"library: purple film tile on the platform; geometry scaled from the 96 px crop.\"}"
+ }
+]
