@@ -8,6 +8,7 @@
 #include "explorerfolderoptions.h"
 #include "exploreranimation.h"
 #include "explorerchrome.h"
+#include "explorerbreadcrumb.h"
 #include "explorertokens.h"
 #include <QFontDatabase>
 #include <QApplication>
@@ -1107,6 +1108,8 @@ public:
             scheduleUpdate();
             scheduleRtlLayoutReveal();
         });
+        // Hover/press/flyout/cursor behaviour of the segments (docs/fidelity/address-bar-behavior.md).
+        behavior_ = new BreadcrumbBehavior(bar, area, this);
         // Size the existing root before the first PathBar layout and popup.
         sync();
         show();
@@ -1167,16 +1170,13 @@ protected:
 
     void paintEvent(QPaintEvent*) override {
         QPainter painter(this);
-        const bool rtl = layoutDirection() == Qt::RightToLeft;
         auto* layout = area_->widget()->layout();
         for(int i = 0; i < layout->count(); ++i) {
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
             if(!segment || !segment->isVisible()) continue;
             const QRect bounds(segment->mapTo(parentWidget(), QPoint()), segment->size());
             if(!bounds.intersects(rect())) continue;
-            constexpr int trailing = 16; // within the trailing padding of #explorerAddress
-            const QRect box(rtl ? bounds.x() : bounds.right() + 1 - trailing, bounds.y(), trailing, bounds.height());
-            paintBreadcrumbChevron(painter, box, segment->palette().color(QPalette::ButtonText), rtl);
+            behavior_->paintSegment(painter, segment, bounds);   // state fills, outline and the (turning) chevron
         }
     }
 
@@ -1251,6 +1251,7 @@ private:
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
             if(!segment) continue;
             segment->installEventFilter(this);
+            behavior_->adopt(segment);
             if(i == 0 && bar_->path().isValid() && bar_->path().isNative() &&
                !segment->property("explorerComputer").toBool()) {
                 // Only the real local '/' is represented by the computer.
@@ -1264,10 +1265,12 @@ private:
                 segment->setToolButtonStyle(Qt::ToolButtonIconOnly);
             }
         }
+        behavior_->refresh();
         update();
     }
 
     Fm::PathBar* bar_;
+    BreadcrumbBehavior* behavior_ = nullptr;
     QScrollArea* area_;
     QPointer<QWidget> endSlot_;
     QPointer<QToolButton> end_;
@@ -1371,12 +1374,14 @@ QTabBar::tab:!selected:hover { background:@tabHover@; }
 QTabBar::close-button { image:url(@tabClose@); width:16px; height:16px; border-radius:4px; subcontrol-position:right; }
 QTabBar::close-button:hover { background:@navHover@; }
 QWidget#explorerAddress { background:@field@; border:0; border-radius:4px; }
-QWidget#explorerAddress:hover { background:@fieldHover@; }
-QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 20px 0 8px; margin:2px 0; min-height:28px; color:@text@; }
-QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"] { padding:0 8px 0 20px; }
-QWidget#explorerAddress QToolButton#explorerPathMore, QWidget#explorerAddress QToolButton#explorerPathEnd { padding:0; }
-QWidget#explorerAddress QToolButton:hover { background-color:@segHover@; }
-QWidget#explorerAddress QToolButton:pressed { background-color:@navPressed@; }
+QWidget#explorerAddress[explorerBarHot="true"] { background:@fieldHover@; }
+QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 33px 0 9px; margin:0; min-height:32px; max-height:32px; color:@text@; }
+QWidget#explorerAddress QToolButton[explorerChevron="false"] { padding-right:9px; }
+QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"] { padding:0 9px 0 33px; }
+QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:9px; }
+QWidget#explorerAddress QToolButton#explorerPathMore, QWidget#explorerAddress QToolButton#explorerPathEnd { padding:0; margin:2px 0; min-height:28px; max-height:28px; }
+QWidget#explorerAddress QToolButton#explorerPathMore:hover, QWidget#explorerAddress QToolButton#explorerPathEnd:hover { background-color:@segHover@; }
+QWidget#explorerAddress QToolButton#explorerPathMore:pressed, QWidget#explorerAddress QToolButton#explorerPathEnd:pressed { background-color:@navPressed@; }
 QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; border-radius:4px; padding:0 8px; min-height:29px; max-height:29px; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch { background:@field@; border:1px solid @field@; border-radius:4px; padding:0 6px 0 10px; color:@text@; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch:hover { background:@fieldHover@; border-color:@fieldHover@; }

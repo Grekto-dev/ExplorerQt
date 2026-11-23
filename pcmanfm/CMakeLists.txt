@@ -1,6 +1,8 @@
 set(pcmanfm_CORE_SRCS
     application.cpp
     mainwindow.cpp
+    explorerbreadcrumb.cpp
+    explorerbreadcrumb.h
     explorerchrome.cpp
     explorerchrome.h
     explorercontextmenu.cpp
