@@ -1,0 +1,100 @@
+{
+ "note": "product_paint rules for the yellow folder family as shipped in phase7/wired2 36a0bf7 (removed by the colour correction of 2026-11-23); kept only so tests can prove the colour audit rejects them",
+ "rules": [
+  {
+   "names": [
+    "folder",
+    "folder-open",
+    "folder-empty",
+    "folder-with-items",
+    "folder-zip",
+    "folder-hidden",
+    "folder-contacts",
+    "folder-saved-games",
+    "folder-links",
+    "folder-searches",
+    "favorites",
+    "shared-folder"
+   ],
+   "both": {
+    "#D9A318": "#8A5D12",
+    "#FEBE17": "#714A13",
+    "#F8B91A": "#765018",
+    "#F6B71E": "#775214",
+    "#F0B221": "#795511",
+    "#F5B205": "#715016",
+    "#EDAD13": "#725014",
+    "#EBAE24": "#775413",
+    "#E4A728": "#765313",
+    "#E0A42C": "#735115",
+    "#E0A42B": "#735115",
+    "#E7A91D": "#775415"
+   },
+   "dark": {
+    "#FFC834": "#FFF0A1",
+    "#FFC72E": "#FFEF9A",
+    "#FFEAAA": "#FFF2C9",
+    "#FFE7A1": "#FFF1C0"
+   }
+  },
+  {
+   "names": [
+    "folder",
+    "folder-open",
+    "folder-empty",
+    "folder-with-items",
+    "folder-zip",
+    "favorites",
+    "shared-folder"
+   ],
+   "light": {
+    "#EBAE24": "#986514",
+    "#E4A728": "#956414",
+    "#E0A42C": "#926311",
+    "#E7A91D": "#986514",
+    "#E0A42B": "#926311"
+   },
+   "dark": {
+    "#E7A91D": "#EDAE43",
+    "#E0A42B": "#DDA63B"
+   }
+  },
+  {
+   "names": [
+    "folder-hidden",
+    "folder-contacts",
+    "folder-saved-games",
+    "folder-links",
+    "folder-searches",
+    "favorites",
+    "shared-folder"
+   ],
+   "dark": {
+    "#FEBE17": "#FFE082",
+    "#F8B91A": "#FFDA72",
+    "#F6B71E": "#FFDA72",
+    "#F0B221": "#FFD769",
+    "#F5B205": "#FFE082",
+    "#EDAD13": "#FFDA72",
+    "#D9A318": "#E7B348",
+    "#CF9600": "#ECAF45",
+    "#9F6A00": "#C58A2D"
+   }
+  },
+  {
+   "names": [
+    "folder-hidden"
+   ],
+   "light": {
+    "#FFEAAA": "#72510F",
+    "#FFC834": "#825310",
+    "#FFE7A1": "#72510F",
+    "#FFC72E": "#825310"
+   },
+   "opacity": [
+    "0.5",
+    "0.75"
+   ]
+  }
+ ]
+}
