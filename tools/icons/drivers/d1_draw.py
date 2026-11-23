@@ -36,13 +36,19 @@ def lin(i, x1, y1, x2, y2, stops):
         i, x1, y1, x2, y2, s)
 
 
-def folder_body(key, band_h=4, hi_h=4, tab_shade=True):
-    """-> (defs, body) of the coloured folder, in ink units, using style `key`."""
+def folder_body(key, band_h=4, hi_h=4, tab_shade=True, vm_band=False):
+    """-> (defs, body) of the coloured folder, in ink units, using style `key`.
+
+    vm_band: use the lip colours measured on the VM crops (`band_vm*`) instead of `band*` (the @32 art: its only evidence)."""
     s = ST[key]
+    if vm_band:
+        s = {**s, 'band_left': s['band_vm_left'], 'band': s['band_vm'], 'band_far': s['band_vm_far']}
     g = s['grad']
     defs = [
         lin('bk', 0, 0, 205, 0, [(0, s['tab_left'], None), (0.39, s['tab_mid'], None), (0.57, s['rim'], None), (1, s['rim_right'], None)]),
-        lin('sh', 0, 24, 0, 40, [(0, s['shade'], 0), (1, s['shade'], 1)]),
+        # shadow of the front panel on the tab: [offset 0..1 over y 24..40, opacity]; the yellow folder has a measured non-linear ramp
+        # (d1_styles_hand.json), the coloured ones keep the straight ramp that already fit their crops
+        lin('sh', 0, 24, 0, 40, [(o, s['shade'], a) for o, a in s.get('shade_ramp', [[0, 0], [1, 1]])]),
         lin('hi', 20, 0, 205, 0, [(0, s['hi_left'], None), (0.5, s['hi_right'], None), (1, s['hi_far'], None)]),
         lin('mn', g['x1'], g['y1'], g['x2'], g['y2'], [(0, g['c0'], None), (1, g['c1'], None)]),
         lin('bd', 20, 0, 205, 0, [(0, s['band_left'], None), (0.52, s['band'], None), (1, s['band_far'], None)]),
@@ -428,7 +434,7 @@ def main():
     base = wrap(d, b)
     for n in ('folder', 'folder-empty', 'folder-with-items', 'folder-open'):
         write(n + '.svg', base)
-    d32, b32 = folder_body('folder', band_h=8, hi_h=8)
+    d32, b32 = folder_body('folder', band_h=8, hi_h=8, vm_band=True)
     s32 = wrap(d32, b32)
     for n in ('folder', 'folder-empty', 'folder-with-items', 'folder-open'):
         write(n + '@32.svg', s32)
@@ -454,7 +460,7 @@ def main():
     # zip
     d, b = folder_body('folder')
     write('folder-zip.svg', wrap(d + em_zip_defs(), b + em_zip()))
-    d, b = folder_body('folder', band_h=8, hi_h=8)
+    d, b = folder_body('folder', band_h=8, hi_h=8, vm_band=True)
     z = zip32()
     write('folder-zip@32.svg', wrap(d + [z[1]], b + [z[0]] + z[2:]))
     # 16 px: plain folder family
