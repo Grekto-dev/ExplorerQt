@@ -10,8 +10,8 @@ Fonte: `.state/p5/classic-ctx-20261121/` (raiz do repo; 1440×900, 1×, 96 dpi, 
 
 | Medida | Referência (Windows) | Nossa (QSS/QStyle local à instância) |
 |---|---|---|
-| Caixa externa, pasta (escuro) | x417–722, y252–728 → **306 × 477** | largura mínima 306; altura = soma das linhas (teste `geometryRowsSeparatorsWidthBothThemes`) |
-| Caixa, fundo da pasta | 240 × ~285 (largura ditada pelo item mais largo) | largura pelo conteúdo (Selawik ≠ Segoe UI) |
+| Caixa externa, pasta (escuro) | x417–722, y252–728 → **306 × 477** | largura pela fórmula abaixo (sem mínimo; 306 só com o texto mais largo do Windows); altura = soma das linhas (teste `geometryRowsSeparatorsWidthBothThemes`) |
+| Caixa, fundo da pasta | **240** × ~285 (largura ditada pelo item mais largo: "Personalizar esta pasta…") | pela fórmula abaixo (243 com o nosso item mais largo, "Mostrar arquivos ocultos") |
 | Submenu "Enviar para" / "Exibir" | 270 × 154 / 220 × 202 (conteúdo) | idem, pelo conteúdo |
 | Superfície / borda 1 px / divisor — **escuro** | `#2c2c2c` / `#3e3e3e` / `#3e3e3e` | idem (`CM::palette(true)`) |
 | Superfície / borda / divisor — **claro** | `#f9f9f9` / `#e5e5e5` / `#e5e5e5` | idem (`CM::palette(false)`) |
@@ -22,8 +22,8 @@ Fonte: `.state/p5/classic-ctx-20261121/` (raiz do repo; 1440×900, 1×, 96 dpi, 
 | Passo de linha | 24 px | 24 px |
 | Divisor | 7 px = 3 + linha 1 px + 3; linha 4 px dentro da borda (x422–717) | idem |
 | Cantos externos | raio ≈ 4 px (borda reta começa a 4 px do canto; arco antialiased) | `border-radius:4px` + popup translúcido (`WA_TranslucentBackground`) |
-| Texto: origem | ink do 1º glifo em x454 = caixa+37 (origem ≈ +36) | `kTextOffset = 36` |
-| Ícone | 16 px, ink x428–443 = caixa+11 (10 dentro da borda), centrado na linha | `QMenu::icon { padding-left }` idem (ícones Fluent/tema do app, nunca os do Windows) |
+| Texto: origem | ink do 1º glifo em x454 = caixa+37 (origem ≈ +36), **igual em todas as linhas e menus**, com ou sem ícone/marca | `kTextOffset = 36`, mantido por `textColumnShift` (ver "Largura") |
+| Ícone | 16 px, ink x428–443 = caixa+11 (10 dentro da borda), centrado na linha | `QMenu::icon { padding-left }` + `kIconInkCorrection` (o QSS desenhava o ícone em x8, 3 px à esquerda; agora x11 ±1, teste `textOriginAndIconColumnStayAtTheWindowsPositions`); ícones Fluent/tema do app, nunca os do Windows |
 | Seta de submenu | chevron 1 px, 5 × 7 px (ink x704–708 de 417–722 → 14 px da borda; y543–549 na linha 535–558, 1 px acima do centro) | chevron 5 × 7 PNG gerado; teste compara x (±1) e centro vertical (±2) |
 | Marca de opção (Exibir ▸ Detalhes) | ● 7 × 6 px, x16–22 dentro da caixa do submenu, centro na linha; texto do submenu em +38 | `QMenu::indicator` com ● 7 × 6 (`kBulletOffset`) |
 | Negrito | só "Abrir" | idem |
@@ -32,6 +32,56 @@ Fonte: `.state/p5/classic-ctx-20261121/` (raiz do repo; 1440×900, 1×, 96 dpi, 
 | Alinhamento vertical do submenu | topo da caixa = topo da linha-pai **−3 px** (Enviar para 535→532, Conceder acesso 408→405, Incluir na biblioteca 456→453, Novo 605→602) e **−5 px** em Exibir (385→380: 1ª linha alinhada à linha-pai) | `kSubmenuTopOffset = 3`, `kSubmenuTopOptions = 5` (submenu com itens marcáveis), aplicados no `Show` do submenu só se o Qt não moveu a janela para caber na tela; teste `submenuTopMatchesTheReferenceOffsets`. Classificar por (também marcável) usa −5 por analogia: **UNMEASURED** (sem captura) |
 | Menus abrem para cima por falta de espaço | sim (arquivos: `dark-file-*.png`) | lógica padrão do `QMenu::popup` (vira para cima/esquerda quando não cabe) |
 | Teclas, Esc, mnemônicos | — | setas, Esc, mnemônicos (sublinhado só após a 1ª tecla) |
+
+## Largura do menu (fase 8, item 3 do usuário)
+
+Queixa (`.state/p8/user/3-context-width.png`): o menu do app era ~37 % mais largo que o do Windows (359 × 262 px na imagem reduzida; mesma fonte → razão ≈ 1,29 após corrigir a escala da imagem pela razão das larguras de texto), com recuo de texto e folga à direita maiores.
+
+### Medição no Windows (px físicos a 100 %, `.state/p5/classic-ctx-20261121/`, escuro e claro)
+Medida em todas as caixas completas (bordas por colunas de runs ≥ 100 px; tinta do texto por linha, excluindo seta/ícone): **largura = x da tinta mais à direita da linha mais larga + 77**, sem largura mínima observada (menor caixa medida: 181):
+
+| Caixa | Linha mais larga (tinta, x desde a borda esq.) | Largura |
+|---|---|---|
+| fundo da pasta (claro e escuro) | "Personalizar esta pasta…" 37–163 | **240** |
+| pasta / txt / zip | "Restaurar versões anteriores" 37–229 | **306** |
+| jpg | 37–244 | **321** |
+| submenu Enviar para | 37–193 | **270** |
+| submenu Exibir (com ●) | 37–143 | **220** |
+| submenu Novo | 37–146 | **223** |
+| submenu Incluir na biblioteca | 37–104 | **181** |
+
+Decomposição (todas as linhas, qualquer tipo — simples, com seta, com ícone, com marca ●): margem esquerda até a origem do texto **36**; avanço do texto; **76** da ponta do texto até a borda direita (coluna da seta/atalho + margem + borda 1 px). A seta fica a 14 px da borda (tinta x−14…−9) e não aumenta a largura nas capturas (a linha mais larga nunca tem seta). Coluna do ícone: tinta 11–26; marca ●: 16–22. Atalhos (acelerador): o menu clássico do Windows não os mostra — **UNMEASURED** a distância texto→atalho; aqui o popup apenas cresce o necessário (nunca elide).
+
+Fórmula: `largura = 36 + avanço(texto mais largo) + 76` (±1 px), `ExplorerContextMenu::classicMenuWidthFor/classicMenuWidth`. Teste `widthFormulaReproducesTheWindowsCaptures` lê as 5 caixas completas dos PNGs e confere a fórmula nas 7 larguras acima.
+
+### Causa raiz (nossa)
+1. `kMinimumWidth = 306` era imposto a **todo** menu clássico: 306 é a largura do menu de *pasta* do Windows, ditada por "Restaurar versões anteriores" (entrada que omitimos). Fundo (Windows 240), arquivos e submenus herdavam 306/natural maior.
+2. O estilo QSS do Qt reserva uma coluna antes do texto de **todas** as linhas assim que uma linha tem ícone (+20 px = icon-size 16 + 4) ou marca (+8 px = largura do indicador): o texto ficava em x57–58 (ícone) / x46 (marca) em vez de 37, e o ícone em x8 em vez de 11. O Windows mantém a margem de 36 px constante. Não é `SH_Menu…`/`QProxyStyle`: a coluna é calculada dentro do `QStyleSheetStyle` (um `QProxyStyle` que zera `maxIconWidth` em `drawControl/sizeFromContents` foi tentado e **não** tem efeito); por isso `textColumnShift` tira a coluna do `padding-left` do item (por menu, em `aboutToShow`).
+3. A cauda direita natural do Qt (padding 32 + 4 + borda + coluna da seta) era ~75 px nas linhas simples e variava com ícone/seta/marca, e não coincidia com 76.
+
+### Correção
+`applyClassicStyle`: em cada `aboutToShow` (depois do preenchimento lazy do libfm, ex.: Novo) recalcula `textColumnShift` (reaplica o QSS com `padding-left = 32 − shift`) e `setMinimumWidth(classicMenuWidth)`. Sem mínimo fixo. O texto não é cortado nem elidido (o piso é o tamanho natural do Qt; teste com texto de 100 caracteres, ± ícone/seta/marca/negrito/desabilitado, claro e escuro).
+
+### Resultado (px lógicos; físicos = × DPR, 1/1,5/2 testados offscreen: `explorer-ctxmenu-dpr15/dpr2`)
+Fonte Selawik 9 pt (≠ Segoe UI, avanços ±3 px). Antes → depois, nosso menu real:
+
+| Menu | Antes | Depois | Windows (mesma estrutura) |
+|---|---|---|---|
+| fundo da pasta | 306 | **243** | 240 (item mais largo dele: "Personalizar…" 127 px de tinta; o nosso: "Mostrar arquivos ocultos" 131) |
+| pasta | 306 | **231** | 306 (só com "Restaurar versões anteriores"; sem ele o Windows daria ≈ 36 + 119 + 76 = 231) |
+| arquivo txt | 306 | **241** | 306 (idem) |
+| Exibir ▸ | 196 | **221** | 220 |
+| Classificar por ▸ | 210 | **224** | não capturado |
+| Novo ▸ | 144 | **162** | 223 (itens do Windows mais largos) |
+| Enviar para ▸ | 235 | **272** | 270 |
+| Abrir com ▸ | 205 | **219** | — |
+| texto: 1ª tinta (com ícone/marca) | 57–58 / 46 | **37–38** | 37 |
+| ícone Terminal: tinta esq. | 8 | **11** | 11 |
+
+Menu ⋯ (Mais), não alterado: 190 (nada selecionado) / 224 (seleção) × Windows 190 / 223 (`more-folder*.png`, superfície #2c2c2c); teste `moreMenuWidthMatchesTheWindowsCaptures` fixa ±1. Atenção: a fonte das linhas do ⋯ é menor que a da captura (tinta "Fixar no Acesso rápido" 118 × 138 px) e o ícone fica 4 px à esquerda do Windows (x8 × x12); a largura só coincide por causa do mínimo 190. Menu moderno padrão (lista do libfm + linha de ícones): 170 (fundo) / 339 (pasta e arquivo, fixada pela linha de ícones de 309 px) × Windows moderno 323 / 355–372; conteúdo diferente (atalhos, ícones), não igualado aqui.
+
+### Diferenças de itens do menu do fundo (vistas na imagem; **não implementadas**)
+Referência da VM (`dark-background-hover-view.png`): Exibir ▸, Classificar por ▸, **Agrupar por ▸**, Atualizar ‖ **Personalizar esta pasta…** ‖ Colar (desabilitado sem área de transferência) · Abrir no Terminal ‖ **Conceder acesso a ▸** ‖ Novo ▸ ‖ Propriedades. Todas constam na referência e em `kWindowsOnlyOmitted`/"Menu de fundo" acima: Agrupar por (modelo não agrupa), Personalizar esta pasta… (propriedades de pasta do Windows), Conceder acesso a (compartilhamento do Windows) ficam omitidos; **Colar** existe e segue o estado do libfm (habilitado só com algo copiado); o nosso tem a mais **Selecionar tudo** e **Mostrar arquivos ocultos** (funções do Linux sem posição na referência), que fazem o menu do fundo nosso ter 9 linhas × 10 do Windows.
 
 ### Sombra (medida e implementada, com ressalvas)
 Medida por diff `window-dark.png` × `dark-folder-stable.png` (razão de escurecimento do fundo, média de 45 colunas): **abaixo** da caixa 10,1 % → 9,7 % (2 px) → 8,6 % (4) → 7,0 % (6) → 5,4 % (8) → 3,5 % (10) → 2,4 % (12) → 1,2 % (14) → 0,4 % (16) → 0 (18+); **laterais** 3,2 % junto à borda → 2,5 % (2) → 1,1 % (4) → 0,9 % (6) → 0,3 % (8) → 0 (10); **acima**: não mensurável nas capturas (conteúdo da janela difere), assumido 0.

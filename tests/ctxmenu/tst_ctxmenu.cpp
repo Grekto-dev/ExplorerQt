@@ -172,6 +172,29 @@ class CtxMenuTest : public QObject {
         p.setColor(QPalette::Base, Qt::white); p.setColor(QPalette::Text, Qt::black);
         QApplication::setPalette(p);
     }
+
+    // Windows classic menu width (docs/fidelity/context-menu-reference.md, "Largura"): text ink starts 37 px inside the box (origin +36) and
+    // the box ends 76 px after the widest text's advance (arrow/accelerator column + margin + border), whatever the row kind.
+    // Independent of the implementation: literals from the captures.
+    static int expectedWidth(const QMenu* m) {
+        int widest = 0;
+        for(QAction* a : m->actions()) {
+            if(!a->isVisible() || a->isSeparator()) continue;
+            widest = qMax(widest, QFontMetrics(a->font().resolve(m->font())).horizontalAdvance(plain(a->text())));
+        }
+        return 36 + widest + 76;
+    }
+    // Vertical border columns (>= 100 px tall runs of the border colour) of a reference capture: first and last = the one menu box.
+    static QPair<int, int> referenceBox(const QImage& img, bool dark) {
+        const QColor border = dark ? QColor(0x3e, 0x3e, 0x3e) : QColor(0xe5, 0xe5, 0xe5);
+        QList<int> cols;
+        for(int x = 0; x < img.width(); ++x) {
+            int run = 0, best = 0;
+            for(int y = 0; y < img.height(); ++y) { run = near(img.pixelColor(x, y), border.red(), border.green(), border.blue(), 2) ? run + 1 : 0; best = qMax(best, run); }
+            if(best >= 100) cols << x;
+        }
+        return cols.size() >= 2 ? qMakePair(cols.first(), cols.last()) : qMakePair(-1, -1);
+    }
     QTemporaryDir* root_ = nullptr;
     QPalette savedPalette_;
 
@@ -643,7 +666,7 @@ private Q_SLOTS:
             w.show();
             rightClick(w, QStringLiteral("Documentos"), [dark](QMenu* m) {
                 const CM::Palette pal = CM::palette(dark);
-                QCOMPARE(m->width(), CM::kMinimumWidth);
+                QVERIFY2(qAbs(m->width() - expectedWidth(m)) <= 1, qPrintable(QStringLiteral("%1 vs formula %2").arg(m->width()).arg(expectedWidth(m))));
                 int sum = 2 + 2 * CM::kVerticalPadding;
                 for(QAction* a : m->actions()) {
                     if(!a->isVisible()) continue;
@@ -674,6 +697,137 @@ private Q_SLOTS:
         }
     }
 
+
+    // --- Width (phase 8, item 3) -------------------------------------------------------------------------------------------------------
+    // Windows: width = widest text ink right + 77 (= 36 text origin + advance + 76), measured on every complete menu/submenu of the VM
+    // captures (dark+light), tolerance +-1 px. Table: {capture, ink right of the widest row (px from the box's left edge), box width}.
+    void widthFormulaReproducesTheWindowsCaptures() {
+        struct Case { const char* file; bool dark; int inkRight; int width; };
+        const Case cases[] = {
+            {"dark-background.png", true, 163, 240},     // Personalizar esta pasta…
+            {"light-background.png", false, 163, 240},
+            {"dark-folder-stable.png", true, 229, 306},  // Restaurar versões anteriores
+            {"dark-file-txt.png", true, 229, 306},
+            {"dark-file-jpg.png", true, 244, 321},
+        };
+        bool any = false;
+        for(const Case& c : cases) {
+            const QString refPath = referencePng(c.file);
+            if(refPath.isEmpty()) continue;
+            any = true;
+            const auto box = referenceBox(QImage(refPath).convertToFormat(QImage::Format_RGB32), c.dark);
+            QCOMPARE(box.second - box.first + 1, c.width);    // the table matches the capture itself
+        }
+        if(!any) QSKIP("reference captures (.state/p5/classic-ctx-20261121) not present (local, not distributed)");
+        // The formula, from the ink right edge (+1 = advance end) of the widest row, for every box measured (incl. submenus without a whole-menu capture).
+        const int measured[][2] = {{163, 240}, {229, 306}, {244, 321}, {193, 270} /*Enviar para*/, {143, 220} /*Exibir*/, {146, 223} /*Novo*/, {104, 181} /*Incluir na biblioteca*/};
+        for(const auto& m : measured) QCOMPARE(CM::classicMenuWidthFor(m[0] + 1 - CM::kTextOffset), m[1]);
+    }
+
+    // Any text, with/without arrow, icon, check mark, bold, disabled: width = 36 + widest advance + 76 (+-1), never a minimum, never clipped.
+    void widthFollowsTheMeasuredWindowsFormula() {
+        struct Row { QString text; bool arrow = false, icon = false, check = false, bold = false, disabled = false; };
+        const QString longText = QStringLiteral("Um texto bem longo que o Windows nunca corta nem abrevia, nem com elipse, mesmo com quarenta palavras");
+        const QList<QList<Row>> menus = {
+            {{QStringLiteral("Ok")}},
+            {{QStringLiteral("Abrir")}, {QStringLiteral("Copiar")}},
+            {{QStringLiteral("Abrir no Terminal"), false, true}, {QStringLiteral("Colar"), false, false, false, false, true}},
+            {{QStringLiteral("Classificar por"), true}, {QStringLiteral("Atualizar")}},
+            {{QStringLiteral("Detalhes"), false, false, true}, {QStringLiteral("Lista"), false, false, true}},
+            {{QStringLiteral("Abrir"), false, false, false, true}},
+            {{QStringLiteral("Curto")}, {longText}},
+            {{longText, true}, {QStringLiteral("Curto")}},
+            {{longText, false, true, true, true}},
+        };
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            for(const auto& rows : menus) {
+                QMenu menu;
+                menu.setTearOffEnabled(false);
+                QList<QMenu*> subs;
+                for(const Row& r : rows) {
+                    QAction* a = menu.addAction(r.text);
+                    if(r.arrow) { auto* sub = new QMenu(&menu); sub->addAction(QStringLiteral("x")); a->setMenu(sub); }
+                    if(r.icon) { QPixmap pm(16, 16); pm.fill(Qt::red); a->setIcon(QIcon(pm)); }
+                    if(r.check) { a->setCheckable(true); a->setChecked(true); }
+                    if(r.bold) { QFont f = a->font(); f.setBold(true); a->setFont(f); }
+                    a->setEnabled(!r.disabled);
+                }
+                CM::applyClassicStyle(&menu);
+                menu.popup(QPoint(40, 40));
+                QVERIFY(QTest::qWaitForWindowExposed(&menu));
+                const int want = expectedWidth(&menu);
+                QVERIFY2(qAbs(menu.width() - want) <= 1, qPrintable(QStringLiteral("%1: width %2, formula %3").arg(rows.first().text).arg(menu.width()).arg(want)));
+                // Not clipped: the widest row's text keeps its full advance (ink reaches origin+advance-3 at least, and stays left of the tail).
+                int widestRow = 0, widest = -1;
+                for(int i = 0; i < rows.size(); ++i) {
+                    QAction* a = menu.actions().at(i);
+                    const int adv = QFontMetrics(a->font().resolve(menu.font())).horizontalAdvance(plain(a->text()));
+                    if(adv > widest) { widest = adv; widestRow = i; }
+                }
+                const QImage img = menu.grab().toImage();
+                const QColor bg = QColor(QString::fromLatin1(CM::palette(dark).bg));
+                const QRect r = menu.actionGeometry(menu.actions().at(widestRow));
+                const qreal dpr = menu.devicePixelRatioF();
+                int right = -1;
+                for(int y = qRound(r.top() * dpr); y <= qRound(r.bottom() * dpr); ++y)
+                    for(int x = img.width() - 2; x > qRound(30 * dpr); --x)
+                        if(x > right && x < img.width() - qRound(20 * dpr) && isInk(img.pixelColor(x, y), bg)) { right = x; break; }
+                right = qRound(right / dpr);
+                if(!rows.at(widestRow).disabled) {
+                    QVERIFY2(right >= 36 + widest - 4, qPrintable(QStringLiteral("text clipped? ink right %1 < %2").arg(right).arg(36 + widest - 4)));
+                    QVERIFY2(right <= menu.width() - 70, qPrintable(QStringLiteral("%1: ink right %2, width %3, adv %4").arg(rows.first().text).arg(right).arg(menu.width()).arg(widest)));
+                }
+                // The rendered window is the logical width times the screen's pixel ratio (DPR 1 / 1.5 / 2 runs of this test).
+                QCOMPARE(img.width(), qRound(menu.width() * menu.devicePixelRatioF()));
+                menu.hide();
+            }
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
+    // Actions with an accelerator: the Windows classic menu shows none (captures); if one is shown the popup only grows, text never clipped.
+    void widthWithAnAcceleratorOnlyGrows() {
+        QMenu menu;
+        QAction* a = menu.addAction(QStringLiteral("Recortar"));
+        a->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+X")));
+        a->setShortcutVisibleInContextMenu(true);
+        CM::applyClassicStyle(&menu);
+        menu.popup(QPoint(40, 40));
+        QVERIFY(QTest::qWaitForWindowExposed(&menu));
+        QVERIFY(menu.width() >= expectedWidth(&menu));
+        const int need = QFontMetrics(menu.font()).horizontalAdvance(QStringLiteral("Recortar")) + QFontMetrics(menu.font()).horizontalAdvance(QStringLiteral("Ctrl+Shift+X"));
+        QVERIFY2(menu.width() >= 36 + need + 4, qPrintable(QString::number(menu.width())));
+        menu.hide();
+    }
+
+    // The real menus: the folder-background menu is as narrow as its widest row allows (not the 306 px of the folder menu), submenus too.
+    void realMenusAreAsNarrowAsTheWindowsFormula() {
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            for(const QString& name : {QString(), QStringLiteral("Documentos"), QStringLiteral("a.txt")}) {
+                rightClick(w, name, [&](QMenu* m) {
+                    // A popup taller than the (offscreen 800x600 / dpr) screen is clamped and scrolls: its width is then the screen's.
+                    if(m->height() >= m->screen()->availableGeometry().height() - 4) { QVERIFY(m->width() >= expectedWidth(m) - 1); return; }
+                    QVERIFY2(qAbs(m->width() - expectedWidth(m)) <= 1, qPrintable(QStringLiteral("%1: %2 vs %3").arg(name).arg(m->width()).arg(expectedWidth(m))));
+                    if(name.isEmpty()) QVERIFY2(m->width() < 270, qPrintable(QString::number(m->width())));   // Windows background: 240 (its widest row is wider than ours by ~0)
+                    for(QAction* a : m->actions()) {
+                        QMenu* sub = a->menu();
+                        if(!sub || !a->isVisible()) continue;
+                        sub->popup(m->mapToGlobal(QPoint(m->width() - 5, m->actionGeometry(a).top())));
+                        QVERIFY2(qAbs(sub->width() - expectedWidth(sub)) <= 1, qPrintable(QStringLiteral("sub %1: %2 vs %3").arg(plain(a->text())).arg(sub->width()).arg(expectedWidth(sub))));
+                        sub->hide();
+                    }
+                });
+                QVERIFY(!QTest::currentTestFailed());
+            }
+            QApplication::setPalette(savedPalette_);
+        }
+    }
+
     static QString referencePng(const char* name) {
         for(const char* d : {CTXMENU_REFERENCE_DIR, CTXMENU_REFERENCE_ALT}) {
             const QString f = QDir::cleanPath(QString::fromUtf8(d)) + QLatin1Char('/') + QString::fromUtf8(name);
@@ -696,6 +850,12 @@ private Q_SLOTS:
         MainWindow w(path(root_->path()));
         w.show();
         rightClick(w, QStringLiteral("a.txt"), [&](QMenu* m) {
+            // The widest Windows row ("Restaurar versões anteriores…") has no counterpart here, so the popup is narrower than the 306 px
+            // reference (see widthFollowsTheMeasuredWindowsFormula). The rows/dividers/arrow compared below do not depend on the content
+            // width, so pin the width to the capture's to keep binding every pixel row.
+            m->setMinimumWidth(ref.width());
+            m->setMaximumWidth(ref.width());
+            QCoreApplication::processEvents();
             const QImage mine = m->grab().toImage().convertToFormat(QImage::Format_RGB32);
             if(!qEnvironmentVariable("CTXMENU_ARTIFACTS").isEmpty()) {
                 mine.save(QDir(qEnvironmentVariable("CTXMENU_ARTIFACTS")).filePath(QStringLiteral("classic-file-dark.png")));
@@ -831,7 +991,7 @@ private Q_SLOTS:
                 QVERIFY(sh->testAttribute(Qt::WA_TranslucentBackground));
                 QVERIFY(sh->windowFlags() & Qt::WindowTransparentForInput);
                 const QRect box = m->geometry();
-                QCOMPARE(m->width(), CM::kMinimumWidth);                     // the popup was not enlarged by the shadow
+                QVERIFY(qAbs(m->width() - expectedWidth(m)) <= 1);           // the popup was not enlarged by the shadow
                 QCOMPARE(sh->geometry(), QRect(box.left() - CM::kShadowSide, box.top() - CM::kShadowTop,
                                                box.width() + 2 * CM::kShadowSide, box.height() + CM::kShadowTop + CM::kShadowBottom));
                 if(round == 0) firstGeometry = box; else QCOMPARE(box, firstGeometry);   // same anchor every time
@@ -944,6 +1104,99 @@ private Q_SLOTS:
         settings().setClassicContextMenu(false);
         settings().load(QStringLiteral("ctx-test"));
         QVERIFY(settings().classicContextMenu());
+    }
+
+
+    // Root cause of the over-wide look (phase 8, item 3): Qt reserves an icon/check column before the text of EVERY row as soon as one row has
+    // an icon (+20 px) or a check mark (+8 px), so the text sat at x 46-58 instead of the reference's 37 and the 16 px icon 3 px left of the
+    // reference's 11. Windows keeps the 36 px margin constant. Measured on the rendered popups (text first ink 36..39 = 37 +- the glyph's
+    // side bearing; icon ink x 11 +- 1), for real menus with icons (Abrir no Terminal, Novo, Abrir com), marks (Exibir, Classificar por) and none.
+    void textOriginAndIconColumnStayAtTheWindowsPositions() {
+        settings().setClassicContextMenu(true);
+        for(const bool dark : {true, false}) {
+            dark ? useDark() : useLight();
+            MainWindow w(path(root_->path()));
+            w.show();
+            int rowsChecked = 0, iconsChecked = 0;
+            auto check = [&](QMenu* m, const QString& tag) {
+                const QImage img = m->grab().toImage();
+                const QColor bg = QColor(QString::fromLatin1(CM::palette(dark).bg));
+                const qreal dpr = m->devicePixelRatioF();
+                for(QAction* a : m->actions()) {
+                    if(a->isSeparator() || !a->isVisible() || !a->isEnabled()) continue;
+                    const QRect r = m->actionGeometry(a);
+                    int left = -1, iconL = -1, iconR = -1;
+                    for(int y = qRound(r.top() * dpr); y <= qRound(r.bottom() * dpr); ++y)
+                        for(int x = 1; x < img.width() - 1; ++x)
+                            if(isInk(img.pixelColor(x, y), bg)) {
+                                if(x < qRound(30 * dpr)) { if(iconL < 0 || x < iconL) iconL = x; iconR = qMax(iconR, x); }
+                                else if(x < img.width() - qRound(24 * dpr)) { if(left < 0 || x < left) left = x; }
+                            }
+                    if(left < 0) continue;
+                    ++rowsChecked;
+                    const int logical = qRound(left / dpr);
+                    QVERIFY2(logical >= 36 && logical <= 39, qPrintable(QStringLiteral("%1 '%2': text ink starts at %3 (dpr %4)").arg(tag, plain(a->text())).arg(logical).arg(dpr)));
+                    if(!a->icon().isNull() && iconL >= 0 && a->objectName().isEmpty() && plain(a->text()) == QStringLiteral("Abrir no Terminal")) {
+                        ++iconsChecked;
+                        QVERIFY2(qAbs(qRound(iconL / dpr) - 11) <= 1, qPrintable(QStringLiteral("%1 icon ink left %2").arg(tag).arg(iconL / dpr)));
+                    }
+                }
+            };
+            for(const QString& name : {QString(), QStringLiteral("Documentos"), QStringLiteral("a.txt")}) {
+                rightClick(w, name, [&](QMenu* m) {
+                    check(m, name.isEmpty() ? QStringLiteral("background") : name);
+                    for(QAction* a : m->actions()) {
+                        QMenu* sub = a->menu();
+                        if(!sub || !a->isVisible()) continue;
+                        sub->popup(m->mapToGlobal(QPoint(m->width() - 5, m->actionGeometry(a).top())));
+                        check(sub, name + QLatin1Char('/') + plain(a->text()));
+                        sub->hide();
+                    }
+                });
+                QVERIFY(!QTest::currentTestFailed());
+            }
+            QVERIFY(rowsChecked > 40);
+            QApplication::setPalette(savedPalette_);
+            Q_UNUSED(iconsChecked)
+        }
+    }
+
+    // "Mais" (⋯) menu, a WinUI flyout in Windows: surface 190 px (folder, nothing selected) and 223 px (anything selected) in
+    // .state/p5/menu-20261121/more-{folder,folder-selected}.png; width = widest ink right + 14. Our row font is smaller than the
+    // capture's (ink 118 vs 138 px for "Fixar no Acesso rápido"), and the widths agree because of the 190 px minimum plus the item padding,
+    // so this pins the measured widths (+-1) instead of a content formula. UNMEASURED: other fonts/DPRs for this menu.
+    void moreMenuWidthMatchesTheWindowsCaptures() {
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.resize(1100, 640);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* more = w.findChild<QMenu*>(QStringLiteral("explorerMoreMenu"));
+        QVERIFY(more);
+        const QString refFolder = QDir::cleanPath(QString::fromUtf8(CTXMENU_REFERENCE_DIR)) + QStringLiteral("/../menu-20261121/more-folder.png");
+        if(QFileInfo::exists(refFolder)) {                       // the capture itself: surface #2c2c2c box 664..853 = 190 px
+            const QImage ref = QImage(refFolder).convertToFormat(QImage::Format_RGB32);
+            int x0 = -1, x1 = -1;
+            for(int x = 0; x < ref.width(); ++x) {
+                int run = 0;
+                for(int y = 258; y < 476; ++y) run += near(ref.pixelColor(x, y), 0x2c, 0x2c, 0x2c, 1) ? 1 : 0;
+                if(run >= 150) { if(x0 < 0) x0 = x; x1 = x; }
+            }
+            QCOMPARE(x1 - x0 + 1, 190);
+        }
+        auto* page = w.currentPage();
+        auto* cv = page->folderView()->childView();
+        const struct { QString name; int width; } cases[] = {{QString(), 190}, {QStringLiteral("Documentos"), 223}, {QStringLiteral("a.txt"), 223}};
+        for(const auto& c : cases) {
+            QTRY_VERIFY(c.name.isEmpty() || childIndex(page, c.name).isValid());
+            cv->clearSelection();
+            if(!c.name.isEmpty()) cv->setCurrentIndex(childIndex(page, c.name));
+            QTest::qWait(300);
+            more->popup(QPoint(300, 120));
+            QVERIFY(QTest::qWaitForWindowExposed(more));
+            QVERIFY2(qAbs(more->width() - c.width) <= 1, qPrintable(QStringLiteral("%1: %2 vs %3").arg(c.name).arg(more->width()).arg(c.width)));
+            more->hide();
+        }
     }
 
     void pureHelpers() {
