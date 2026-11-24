@@ -1,0 +1,200 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "exploreraddressicon.h"
+#include "explorericons.h"
+#include <QBuffer>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QHash>
+#include <QIconEngine>
+#include <QImageReader>
+#include <QPaintDevice>
+#include <QPainter>
+#include <QPixmap>
+#include <QPointer>
+#include <QToolButton>
+#include <QtGlobal>
+
+static void initializeAddressGlyphResources() {
+    static const bool initialized = [] {
+        Q_INIT_RESOURCE(address_glyphs);   // icons/clean/svg/addressbar-*.svg, embedded in every build (also Fluent-only)
+        return true;
+    }();
+    Q_UNUSED(initialized)
+}
+
+namespace PCManFM {
+namespace ExplorerAddressIcon {
+namespace {
+
+struct RasterKey {
+    int kind;
+    QRgb ink;
+    int alpha;
+    QSize physical;
+    int dprMilli;
+    bool operator==(const RasterKey& o) const { return kind == o.kind && ink == o.ink && alpha == o.alpha && physical == o.physical && dprMilli == o.dprMilli; }
+};
+size_t qHash(const RasterKey& k, size_t seed = 0) noexcept {
+    return qHashMulti(seed, k.kind, k.ink, k.alpha, k.physical.width(), k.physical.height(), k.dprMilli);
+}
+
+const QByteArray& source(Kind kind) {
+    static QHash<int, QByteArray> sources;
+    auto it = sources.find(int(kind));
+    if(it == sources.end()) {
+        initializeAddressGlyphResources();
+        QFile file(resourcePath(kind));
+        it = sources.insert(int(kind), file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray());
+    }
+    return it.value();
+}
+
+class AddressGlyphEngine final : public QIconEngine {
+public:
+    AddressGlyphEngine(QToolButton* owner, Kind kind) : owner_(owner), kind_(kind) {}
+    QIconEngine* clone() const override { return new AddressGlyphEngine(owner_, kind_); }
+    QString key() const override { return QStringLiteral("explorer-address-glyph"); }
+    QString iconName() override { return {}; }
+    bool isNull() override { return false; }
+    QSize actualSize(const QSize& size, QIcon::Mode, QIcon::State) override { return size; }
+    QList<QSize> availableSizes(QIcon::Mode, QIcon::State) override { return {}; }
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const qreal dpr = painter->device() ? painter->device()->devicePixelRatioF() : 1.0;
+        painter->drawPixmap(rect.topLeft(), scaledPixmap(rect.size(), mode, state, dpr));
+    }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return scaledPixmap(size, mode, state, 1.0); }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+        if(size.isEmpty()) return {};
+        if(!silhouetteActive()) {
+            // kSilhouetteInFluent == false and the Fluent set is in use: the previous coloured computer icon
+            return ExplorerIcons::icon(QStringLiteral("computer")).pixmap(size, scale, mode, state);
+        }
+        const auto group = mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active;
+        const QColor ink = owner_ ? owner_->palette().color(group, QPalette::ButtonText) : QColor(0x20, 0x20, 0x20);
+        // The glyph is a fixed 16 logical px cell (as in Explorer) centred in the box the style asks for: QToolButton draws the
+        // pixmap of iconSize (24 after Fm::PathButton's PM_ToolBarIconSize), it does not call paint().
+        const QSize cell(qMin(16, size.width()), qMin(16, size.height()));
+        QImage glyph = render(kind_, cell, scale, ink);
+        if(glyph.isNull()) return {};
+        glyph.setDevicePixelRatio(1.0);   // composed in physical pixels below: a dpr-tagged image would be drawn at its logical size
+        QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
+        canvas.fill(Qt::transparent);
+        QPainter p(&canvas);
+        p.drawImage((canvas.width() - glyph.width()) / 2, (canvas.height() - glyph.height()) / 2, glyph);
+        p.end();
+        canvas.setDevicePixelRatio(scale);
+        return QPixmap::fromImage(canvas);
+    }
+private:
+    QPointer<QToolButton> owner_;
+    Kind kind_;
+};
+
+}  // namespace
+
+bool silhouetteActive() {
+    return kSilhouetteInFluent || ExplorerIcons::cleanSetActive();
+}
+
+QString kindName(Kind kind) {
+    switch(kind) {
+    case Kind::Home: return QStringLiteral("addressbar-home");
+    case Kind::Gallery: return QStringLiteral("addressbar-gallery");
+    case Kind::Network: return QStringLiteral("addressbar-network");
+    case Kind::Computer: break;
+    }
+    return QStringLiteral("addressbar-computer");
+}
+
+QString resourcePath(Kind kind) {
+    return QStringLiteral(":/address-glyphs/") + kindName(kind) + QStringLiteral(".svg");
+}
+
+Kind kindFor(const Fm::FilePath& current, const QString& homePath) {
+    if(!current.isValid()) return Kind::Computer;
+    if(current.isNative()) {
+        const QString local = QDir::cleanPath(QString::fromUtf8(current.localPath().get()));
+        const QString home = QDir::cleanPath(homePath);
+        if(!home.isEmpty() && (local == home || (QFileInfo::exists(local) && QFileInfo(local).canonicalFilePath() == QFileInfo(home).canonicalFilePath()))) {
+            return Kind::Home;
+        }
+        return Kind::Computer;
+    }
+    for(const char* scheme : {"trash", "computer", "menu", "recent", "search"}) {
+        if(current.hasUriScheme(scheme)) return Kind::Computer;
+    }
+    if(current.hasUriScheme("gallery")) return Kind::Gallery;
+    return Kind::Network;   // network://, smb://, sftp://, ftp://, dav://... (no mapped network drive was measured: UNMEASURED in the reference)
+}
+
+Kind kindFor(const Fm::FilePath& current) {
+    return kindFor(current, QDir::homePath());
+}
+
+QImage render(Kind kind, const QSize& logical, qreal dpr, const QColor& ink) {
+    if(logical.isEmpty() || dpr <= 0) return {};
+    static QHash<RasterKey, QImage> cache;
+    const QSize physical(qRound(logical.width() * dpr), qRound(logical.height() * dpr));
+    const RasterKey key{int(kind), ink.rgb(), ink.alpha(), physical, qRound(dpr * 1000)};
+    const auto hit = cache.constFind(key);
+    if(hit != cache.cend()) return hit.value();
+    QByteArray svg = source(kind);
+    if(svg.isEmpty()) return {};
+    svg.replace("currentColor", ink.name(QColor::HexRgb).toLatin1());
+    // The art is a square 16-unit cell: fit the box's shorter side, centred.
+    const int side = qMin(physical.width(), physical.height());
+    QBuffer buffer(&svg);
+    buffer.open(QIODevice::ReadOnly);
+    QImageReader reader(&buffer, "svg");
+    reader.setScaledSize(QSize(side, side));
+    const QImage art = reader.read();
+    if(art.isNull()) return {};
+    QImage out(physical, QImage::Format_ARGB32_Premultiplied);
+    out.fill(Qt::transparent);
+    QPainter painter(&out);
+    painter.drawImage((physical.width() - side) / 2, (physical.height() - side) / 2, art);
+    if(ink.alpha() < 255) {
+        painter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+        painter.fillRect(out.rect(), QColor(0, 0, 0, ink.alpha()));
+    }
+    painter.end();
+    out.setDevicePixelRatio(dpr);
+    if(cache.size() > 256) cache.clear();
+    cache.insert(key, out);
+    return out;
+}
+
+QIcon icon(QToolButton* owner, Kind kind) {
+    return QIcon(new AddressGlyphEngine(owner, kind));
+}
+
+void apply(QToolButton* segment, const Fm::FilePath& current) {
+    if(!segment || !current.isValid()) return;
+    const Kind kind = kindFor(current);
+    const QVariant applied = segment->property("explorerAddressKind");
+    if(!applied.isValid() || applied.toInt() != int(kind)) {
+        segment->setProperty("explorerAddressKind", int(kind));
+        segment->setIcon(icon(segment, kind));
+        // Fm::PathButton re-applies PM_ToolBarIconSize (24) on a style change; the glyph is painted as a fixed 16 px cell anyway
+        // (AddressGlyphEngine::paint), so this is NOT repeated on every refresh: a geometry change would close the overflow popup.
+        segment->setIconSize(QSize(16, 16));
+    }
+    if(current.isNative()) {
+        if(!segment->property("explorerComputer").toBool()) {
+            // Only the real local '/' is represented by the glyph. Don't invent a new location or substitute this icon on SMB.
+            segment->setProperty("explorerComputer", true);
+            segment->setToolTip(segment->text());
+            segment->setAccessibleName(QObject::tr("Raiz do sistema de arquivos"));
+            segment->setText(QString());
+            segment->setToolButtonStyle(Qt::ToolButtonIconOnly);
+        }
+    }
+    else if(segment->toolButtonStyle() != Qt::ToolButtonTextBesideIcon) {
+        segment->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    }
+}
+
+}  // namespace ExplorerAddressIcon
+}  // namespace PCManFM

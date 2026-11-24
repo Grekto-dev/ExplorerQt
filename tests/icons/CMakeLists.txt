@@ -68,8 +68,8 @@ if(Python3_Interpreter_FOUND)
     # theme build, no duplicate alias, files <-> mapping <-> provenance). Names nothing: stays valid as d5/d6/refinements merge in.
     add_test(NAME clean-merged COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_merged.py" -v)
     set_tests_properties(clean-merged PROPERTIES TIMEOUT 120)
-    # All six family contracts run on the merged tree; a missing suite is a configure error.
-    foreach(_family d1 d2 d3 d4 d5 d6)
+    # All seven family contracts (d7 = addressbar) run on the merged tree; a missing suite is a configure error.
+    foreach(_family d1 d2 d3 d4 d5 d6 d7)
         set(_family_test "${CMAKE_CURRENT_LIST_DIR}/test_clean_${_family}.py")
         if(NOT EXISTS "${_family_test}")
             message(FATAL_ERROR "Missing clean icon family contract: ${_family_test}")
