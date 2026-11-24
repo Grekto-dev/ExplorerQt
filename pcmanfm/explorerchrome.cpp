@@ -1365,11 +1365,11 @@ QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator, QToolBar#exp
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
 QToolBar#explorerNavigation::separator { background:transparent; width:0; margin:0; }
 QTabBar#explorerTabs { background:transparent; }
-QTabBar::tab { background:transparent; border:0; border-top-left-radius:8px; border-top-right-radius:8px; padding:0; height:31px; margin:0; min-width:176px; max-width:238px; color:transparent; }
-QTabBar::tab:selected { background:@tabActive@; }
-QTabBar::tab:!selected:hover { background:@tabHover@; }
-QTabBar::close-button { image:url(@tabClose@); width:16px; height:16px; border-radius:4px; subcontrol-position:right; }
-QTabBar::close-button:hover { background:@navHover@; }
+QTabBar#explorerTabs::tab { background:transparent; border:0; border-top-left-radius:8px; border-top-right-radius:8px; padding:0; height:31px; margin:0; min-width:176px; max-width:238px; color:transparent; }
+QTabBar#explorerTabs::tab:selected { background:@tabActive@; }
+QTabBar#explorerTabs::tab:!selected:hover { background:@tabHover@; }
+QTabBar#explorerTabs::close-button { image:url(@tabClose@); width:16px; height:16px; border-radius:4px; subcontrol-position:right; }
+QTabBar#explorerTabs::close-button:hover { background:@navHover@; }
 QWidget#explorerAddress { background:@field@; border:0; border-radius:4px; }
 QWidget#explorerAddress:hover { background:@fieldHover@; }
 QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 20px 0 8px; margin:2px 0; min-height:28px; color:@text@; }

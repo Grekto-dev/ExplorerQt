@@ -18,6 +18,7 @@
 */
 
 #include "mainwindow.h"
+#include <cmath>
 #include <QSignalBlocker>
 
 #include <QLabel>
@@ -1344,10 +1345,26 @@ void MainWindow::on_actionHiddenShortcuts_triggered() {
         explicit HiddenShortcutsDialog(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags()) : QDialog(parent, f) {
             ui.setupUi(this);
             ui.treeWidget->setRootIsDecorated(false);
-            ui.treeWidget->header()->setSectionResizeMode(QHeaderView::Stretch);
+            // the keys take what they need (a fixed width)...
+            ui.treeWidget->header()->setSectionResizeMode(0, QHeaderView::Interactive);
+            ui.treeWidget->resizeColumnToContents(0);
+            ui.treeWidget->setColumnWidth(0, ui.treeWidget->columnWidth(0) + 8);
+            ui.treeWidget->header()->setSectionResizeMode(1, QHeaderView::Stretch);   // ...the description gets the rest
             ui.treeWidget->header()->setSectionsClickable(true);
             ui.treeWidget->sortByColumn(0, Qt::AscendingOrder);
             ui.treeWidget->setSortingEnabled(true);
+            // The descriptions are translated and can be long (Russian, German): make the window wide enough for the longest one
+            // (bounded by the screen; a tree cannot wrap rows) instead of cutting it with an ellipsis.
+            const QFontMetricsF fm(ui.treeWidget->font(), ui.treeWidget);   // measured on the device it is painted on (DPR)
+            int longest = 0;
+            for(int i = 0; i < ui.treeWidget->topLevelItemCount(); ++i) {
+                longest = qMax(longest, int(std::ceil(fm.horizontalAdvance(ui.treeWidget->topLevelItem(i)->text(1)))));
+            }
+            const int margins = 2 * (ui.treeWidget->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, nullptr, ui.treeWidget) + 1);
+            const int chrome = width() - ui.treeWidget->width() + 2 * ui.treeWidget->frameWidth() + ui.treeWidget->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, ui.treeWidget);
+            int wanted = ui.treeWidget->columnWidth(0) + longest + margins + chrome + 4;
+            if(const QScreen* screen = parent ? parent->screen() : QGuiApplication::primaryScreen()) wanted = qMin(wanted, screen->availableGeometry().width());
+            resize(qMax(width(), wanted), height());
         }
     private:
         Ui::HiddenShortcutsDialog ui;

@@ -19,6 +19,8 @@
 
 
 #include "preferencesdialog.h"
+#include <QScreen>
+#include <QGuiApplication>
 #include "explorericons.h"
 #include "application.h"
 #include "settings.h"
@@ -58,8 +60,20 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
 
     initFromSettings();
 
+    // The choices are translated and can be longer than the width the layout gave the box ("Открывать в текущей вкладке"):
+    // let each non-editable combo be as wide as its longest item instead of cutting the text.
+    const auto combos = findChildren<QComboBox*>();
+    for(auto* combo : combos) {
+        if(!combo->isEditable()) combo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    }
+
     selectPage(activePage);
     adjustSize();
+    {   // adjustSize() stops at 2/3 of the screen; a translated page can need more than that, so use the layout's own hint (bounded by the screen)
+        QSize wanted = sizeHint();
+        if(const QScreen* screen = parent ? parent->screen() : QGuiApplication::primaryScreen()) wanted = wanted.boundedTo(screen->availableGeometry().size());
+        resize(size().expandedTo(wanted));
+    }
 
     connect(ui.buttonBox->button(QDialogButtonBox::Apply), &QPushButton::clicked, this, &PreferencesDialog::applySettings);
 
