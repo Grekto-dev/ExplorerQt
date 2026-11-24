@@ -799,6 +799,21 @@ int MainWindow::addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath
     connect(page, &TabPage::folderRemovalFallbackFinished, this, [this, page] {
         viewModeChanged(page); // Only the active page updates the shared view actions.
     });
+    // Este Computador (explorercomputerpage.*): the page asks the window to navigate / refreshes the shared view menu
+    connect(page, &TabPage::computerOpenRequested, this, [this, page](const Fm::FilePath& target, int how) {
+        if(how == 1) {
+            addTab(target);
+        }
+        else if(how == 2) {
+            (new MainWindow(target))->show();
+        }
+        else if(page == currentPage()) {
+            chdir(target);
+        }
+    });
+    connect(page, &TabPage::computerViewChanged, this, [this, page] { viewModeChanged(page); });
+    connect(page, &TabPage::computerViewMenuRequested, this, [this](QMenu* menu) { fillContextViewMenu(menu); });
+    connect(page, &TabPage::computerAddNetworkRequested, this, [this] { on_actionConnectToServer_triggered(); });
     connect(page, &TabPage::previousFolderRestored, this, [this, page] {
         // C05: a failed navigation was rolled back; resync the address bar and icon
         if(page == currentPage()) {
@@ -1417,6 +1432,12 @@ void MainWindow::setupExplorerViewMenu() {
         }
         else {
             action->setEnabled(false);
+            if(spec) {
+                // Blocos / Conteúdo exist only on the Este Computador page (explorercomputerpage.*): enabled by updateViewMenuForCurrentPage
+                // there; no libfm layout on folders. Not part of explorerViewModes_ (the folder menus keep their six rows).
+                action->setData(QByteArray(spec->id));
+                connect(action, &QAction::triggered, this, [this, spec] { explorerApplyViewMode(currentPage(), spec->id); });
+            }
         }
     }
     // The icons follow the set that is in effect NOW: applied here and every time the menu opens, because a live Clean <-> Fluent
@@ -1464,7 +1485,15 @@ void MainWindow::fillContextViewMenu(QMenu* menu) {
     updateViewMenuForCurrentPage();
     auto* group = new QActionGroup(menu);
     group->setExclusive(true);
-    for(QAction* mode : explorerViewModes_->actions()) {
+    QList<QAction*> modes = explorerViewModes_->actions();
+    for(QAction* action : ui.menu_View_2->actions()) {   // Blocos/Conteúdo only while their rows are enabled (Este Computador)
+        if(!modes.contains(action) && !action->data().toByteArray().isEmpty() && action->isEnabled()) modes << action;
+    }
+    std::sort(modes.begin(), modes.end(), [this](QAction* a, QAction* b) {
+        const auto acts = ui.menu_View_2->actions();
+        return acts.indexOf(a) < acts.indexOf(b);
+    });
+    for(QAction* mode : modes) {
         auto* entry = new QAction(mode->text(), menu);
         entry->setCheckable(true);
         entry->setChecked(mode->isChecked());
@@ -1747,6 +1776,25 @@ void MainWindow::updateViewMenuForCurrentPage() {
                     action->setChecked(true);
                     break;
                 }
+            }
+        }
+        // Este Computador: every mode is a real layout of its own page; Blocos/Conteúdo (no libfm layout) are only enabled there
+        for(QAction* action : ui.menu_View_2->actions()) {
+            const QByteArray id = action->data().toByteArray();
+            const auto* spec = id.isEmpty() ? nullptr : explorerViewModeSpec(id.constData());
+            if(!spec) continue;
+            const bool ownRow = explorerViewModes_ && explorerViewModes_->actions().contains(action);
+            if(tabPage->isComputerPage()) {
+                action->setEnabled(true);
+                if(!ownRow) {
+                    action->setCheckable(true);
+                    action->setChecked(id == explorerMode);
+                }
+            }
+            else if(!spec->available) {
+                action->setChecked(false);
+                action->setEnabled(false);
+                action->setCheckable(false);
             }
         }
 
@@ -2450,6 +2498,12 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
     bool isCustomized = tabPage->hasCustomizedView() || tabPage->hasInheritedCustomizedView();
     int index = viewFrame->getStackedWidget()->indexOf(tabPage);
     auto tabBar = viewFrame->getTabBar();
+
+    if(tabPage->isComputerPage()) {   // Este Computador: the computer glyph of the tab (the Windows tab shows the monitor)
+        const QIcon computer = ExplorerIcons::icon(QStringLiteral("computer"));
+        tabBar->setTabIcon(index, computer.isNull() ? QIcon::fromTheme(QStringLiteral("computer")) : computer);
+        return;
+    }
 
     if(!isCustomized) {
         tabBar->setTabIcon(index, QIcon::fromTheme(QStringLiteral("folder")));
