@@ -13,7 +13,15 @@
 
 #include <QAction>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDialog>
+#include <QGroupBox>
+#include <QHeaderView>
+#include <QRadioButton>
+#include <QStandardItemModel>
+#include <QTableView>
+#include <QTabBar>
+#include <QTreeView>
 #include <QDir>
 #include <QFile>
 #include <QImage>
@@ -103,6 +111,105 @@ void withModal(const std::function<void(QWidget*)>& inspect, const std::function
     QVERIFY2(seen, "o diálogo modal não apareceu");
 }
 
+// Text-fit failures that are accepted ONLY because the window already fills the virtual screen. The sweep runs on a 1920x1080 (logical)
+// screen (tests/textfit/CMakeLists.txt), where nothing may be screen-limited: the list is empty and the ceiling is 0. A real case must be
+// added here by name ("Widget#objectName|text") with a reason, and counts against the ceiling; anything else fails the test.
+QStringList screenLimitNamed() { return {}; }
+int screenLimitCap() { return 0; }
+
+// A widget that paints its own text and publishes it (the contract of pcmanfm/explorertextfit.h), for the synthetic cases.
+class SyntheticCells : public QWidget, public TextFitProvider {
+public:
+    explicit SyntheticCells(QList<TextFitCell> cells, QWidget* parent) : QWidget(parent), cells_(std::move(cells)) {}
+    QList<TextFitCell> textFitCells() const override { return cells_; }
+private:
+    QList<TextFitCell> cells_;
+};
+
+struct Family { const char* cls; std::function<QWidget*(QWidget*, bool)> make; };   // (host, broken) -> widget
+static QList<Family> families() {
+    return {
+        {"QComboBox", [](QWidget* h, bool broken) -> QWidget* {
+            auto* c = new QComboBox(h);
+            c->addItem(QStringLiteral("Uma opção de texto bastante comprida"));
+            c->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+            c->setMinimumContentsLength(2);
+            if(broken) c->setFixedWidth(70); else c->setFixedWidth(260);
+            c->move(10, 10);
+            return c; }},
+        {"QCheckBox", [](QWidget* h, bool broken) -> QWidget* {
+            auto* c = new QCheckBox(QStringLiteral("Uma caixa de seleção com legenda longa"), h);
+            c->setFixedWidth(broken ? 60 : c->sizeHint().width() + 4);
+            c->move(10, 40);
+            return c; }},
+        {"QRadioButton", [](QWidget* h, bool broken) -> QWidget* {
+            auto* c = new QRadioButton(QStringLiteral("Um botão de opção com legenda longa"), h);
+            c->setFixedWidth(broken ? 60 : c->sizeHint().width() + 4);
+            c->move(10, 70);
+            return c; }},
+        {"QTabBar", [](QWidget* h, bool broken) -> QWidget* {
+            auto* b = new QTabBar(h);
+            b->addTab(QStringLiteral("Propriedades avançadas do sistema"));
+            b->setUsesScrollButtons(false);
+            b->setElideMode(Qt::ElideNone);
+            b->setFixedWidth(broken ? 90 : 400);
+            b->move(10, 100);
+            return b; }},
+        {"QGroupBox", [](QWidget* h, bool broken) -> QWidget* {
+            auto* g = new QGroupBox(QStringLiteral("Um título de grupo bem comprido"), h);
+            g->setGeometry(10, 140, broken ? 70 : 280, 40);
+            return g; }},
+        {"QHeaderView", [](QWidget* h, bool broken) -> QWidget* {
+            auto* m = new QStandardItemModel(1, 1, h);
+            m->setHorizontalHeaderLabels({QStringLiteral("Data de modificação")});
+            auto* v = new QHeaderView(Qt::Horizontal, h);
+            v->setModel(m);
+            v->setGeometry(10, 190, 280, 24);
+            v->setSectionResizeMode(QHeaderView::Fixed);
+            v->resizeSection(0, broken ? 40 : 200);
+            return v; }},
+        {"QLineEdit", [](QWidget* h, bool broken) -> QWidget* {
+            auto* e = new QLineEdit(QStringLiteral("um texto somente leitura bem longo"), h);
+            e->setReadOnly(true);
+            e->setGeometry(10, 220, broken ? 60 : 280, 24);
+            return e; }},
+        {"QTableView", [](QWidget* h, bool broken) -> QWidget* {
+            auto* m = new QStandardItemModel(1, 1, h);
+            m->setItem(0, 0, new QStandardItem(QStringLiteral("Uma célula de tabela com texto comprido")));
+            auto* v = new QTableView(h);   // (a QListView never cuts: its items grow to their text and the view scrolls)
+            v->setModel(m);
+            v->horizontalHeader()->hide();
+            v->horizontalHeader()->setStretchLastSection(false);
+            v->setGeometry(10, 250, 280, 40);
+            v->setColumnWidth(0, broken ? 70 : 275);
+            return v; }},
+        {"QTreeView", [](QWidget* h, bool broken) -> QWidget* {
+            auto* m = new QStandardItemModel(1, 1, h);
+            m->setItem(0, 0, new QStandardItem(QStringLiteral("Um item de árvore com texto comprido")));
+            auto* v = new QTreeView(h);
+            v->setModel(m);
+            v->setHeaderHidden(true);
+            v->header()->setStretchLastSection(false);
+            v->setGeometry(10, 300, 280, 40);
+            v->setColumnWidth(0, broken ? 60 : 270);
+            return v; }},
+        {"TextFitProvider", [](QWidget* h, bool broken) -> QWidget* {
+            QList<TextFitCell> cells;
+            TextFitCell a; a.text = QStringLiteral("Texto pintado pelo próprio widget"); a.rect = QRectF(4, 4, broken ? 50 : 270, 20);
+            cells << a;
+            auto* w = new SyntheticCells(cells, h);
+            w->setGeometry(10, 350, 280, 28);
+            return w; }},
+        {"TextFitProvider (elisão sem tooltip)", [](QWidget* h, bool broken) -> QWidget* {
+            TextFitCell a; a.text = QStringLiteral("/home/ab…yz/arquivo"); a.fullText = QStringLiteral("/home/abcdefghijklmnopqrstuvwxyz/arquivo");
+            a.rect = QRectF(4, 4, 270, 20);
+            auto* w = new SyntheticCells({a}, h);
+            w->setGeometry(10, 380, 280, 28);
+            if(!broken) w->setToolTip(a.fullText);   // declared elision must carry the whole text as its tooltip
+            return w; }},
+    };
+}
+
 }   // namespace
 
 class TextFitTest : public QObject {
@@ -149,6 +256,7 @@ class TextFitTest : public QObject {
             TextFit::Audit a(label + tag);
             a.run(w);
             for(const auto& i : a.issues()) out << i.str();
+            out += TextFit::screenLimitProblems(a.limited(), screenLimitNamed(), screenLimitCap());   // never dropped: named, capped, or a failure
             if(count) *count += a.checked();
             screenLimited_ += a.screenLimited();
         };
@@ -218,7 +326,11 @@ private Q_SLOTS:
         QVERIFY(touch(p(QStringLiteral("Pasta Com Nome Longo/a.txt")), "a") && touch(p(QStringLiteral("Pasta Com Nome Longo/sub/b.bin")), "bb"));
     }
     void cleanup() { closeAll(); }
-    void cleanupTestCase() { qInfo("screen-limited buttons (800x600 offscreen screen): %d", screenLimited_); }
+    void cleanupTestCase() {
+        const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();
+        qInfo("casos limitados pela tela (%dx%d lógicos): %d (teto %d)", screen.width(), screen.height(), screenLimited_, screenLimitCap());
+        QVERIFY2(screenLimited_ <= screenLimitCap(), "mais casos limitados pela tela que o teto declarado");
+    }
 
     // ---- the audit itself must see what it is for (otherwise a green sweep means nothing)
     void auditSeesClippedText() {
@@ -268,6 +380,71 @@ private Q_SLOTS:
         for(const auto& i : audit.issues()) text << i.str();
         QVERIFY2(audit.issues().isEmpty(), qPrintable(text.join(QLatin1Char('\n'))));
         QCOMPARE(audit.checked(), 2);
+    }
+
+
+    // ---- one defect per widget family the audit claims to cover (each must be reported, and the same widget made to fit must not be)
+    void auditSeesAClippedTextInEveryWidgetFamily_data() {
+        QTest::addColumn<int>("family");
+        const auto fams = families();
+        for(int i = 0; i < fams.size(); ++i) QTest::newRow(fams[i].cls) << i;
+    }
+    void auditSeesAClippedTextInEveryWidgetFamily() {
+        QFETCH(int, family);
+        const Family f = families()[family];
+        for(const bool broken : {true, false}) {
+            QWidget host;
+            host.setFont(syntheticFont());
+            host.resize(320, 420);
+            f.make(&host, broken);
+            host.show();
+            QTest::qWaitForWindowExposed(&host);
+            QCoreApplication::processEvents();
+            TextFit::Audit audit(QStringLiteral("sintético"));
+            audit.run(&host);
+            QStringList text;
+            for(const auto& i : audit.issues()) text << i.str();
+            const QString all = text.join(QLatin1Char('\n'));
+            QVERIFY2(audit.checked() >= 1, f.cls);   // the audit looked at it at all
+            if(broken) QVERIFY2(!audit.issues().isEmpty() && audit.limited().isEmpty(), qPrintable(QStringLiteral("%1 defeituoso passou sem aviso").arg(QLatin1String(f.cls))));
+            else QVERIFY2(audit.issues().isEmpty() && audit.limited().isEmpty(), qPrintable(QStringLiteral("%1 que cabe foi reprovado:\n%2").arg(QLatin1String(f.cls), all)));
+        }
+    }
+    // A case limited by the screen is never waved through: it is reported with its problem, it must be named, and the named ones are capped.
+    void auditReportsAScreenLimitedCaseAndFailsUnlessItIsNamed() {
+        QWidget host;
+        host.setFont(syntheticFont());
+        const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();
+        host.resize(screen.width(), 100);
+        auto* button = new QPushButton(QStringLiteral("Uma legenda de botão bem comprida"), &host);
+        button->setMinimumWidth(10);
+        button->setMaximumWidth(60);   // not "fixed": the window could have grown it were it not as wide as the screen
+        button->setGeometry(10, 10, 60, 23);
+        host.show();
+        QTest::qWaitForWindowExposed(&host);
+        if(host.width() + 8 < screen.width()) QSKIP("o servidor de janelas não deu a largura da tela à janela sintética");
+        TextFit::Audit audit(QStringLiteral("sintético"));
+        audit.run(&host);
+        QCOMPARE(audit.limited().size(), 1);
+        QVERIFY(audit.issues().isEmpty());
+        QVERIFY2(audit.limited().first().problem.contains(QStringLiteral("legenda")), qPrintable(audit.limited().first().problem));
+        // 1. not named: a failure carrying the whole problem
+        const QStringList unnamed = TextFit::screenLimitProblems(audit.limited(), {}, 5);
+        QCOMPARE(unnamed.size(), 1);
+        QVERIFY(unnamed.first().contains(QStringLiteral("limitado pela tela e não declarado")));
+        // 2. named, but over the ceiling: still a failure
+        const QStringList named = {audit.limited().first().key()};
+        QVERIFY(TextFit::screenLimitProblems(audit.limited(), named, 1).isEmpty());
+        const QStringList over = TextFit::screenLimitProblems(audit.limited(), named, 0);
+        QCOMPARE(over.size(), 1);
+        QVERIFY2(over.first().contains(QStringLiteral("teto")), qPrintable(over.first()));
+        // the sweep's own list is empty and its ceiling zero on the virtual screen: nothing is screen-limited there
+        QVERIFY(screenLimitNamed().isEmpty());
+        QCOMPARE(screenLimitCap(), 0);
+    }
+    void theSweepScreenIsAsBigAsARealOne() {
+        const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();   // logical px
+        QVERIFY2(screen.width() >= 1366 && screen.height() >= 700, qPrintable(QStringLiteral("a tela virtual da varredura é %1x%2").arg(screen.width()).arg(screen.height())));
     }
 
     // ---- Propriedades
@@ -441,7 +618,8 @@ int main(int argc, char** argv) {
     touch(apps + QStringLiteral("/mimeinfo.cache"), "[MIME Cache]\ntext/plain=textfit-fake.desktop;\n");
     qputenv("XDG_DATA_DIRS", isolated.filePath(QStringLiteral("data")).toUtf8());
     qputenv("DBUS_SESSION_BUS_ADDRESS", QByteArray("unix:path=" + isolated.filePath(QStringLiteral("no-bus")).toUtf8()));
-    qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
+    // CTest passes "offscreen:configfile=..." (the virtual 1920x1080 screen); a bare run still gets the plain offscreen plugin.
+    if(!qEnvironmentVariable("QT_QPA_PLATFORM").startsWith(QLatin1String("offscreen"))) qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
     qputenv("QT_QPA_PLATFORMTHEME", QByteArray());
     qunsetenv("EXPLORER_ICON_SET");
     qunsetenv("GTK_THEME");

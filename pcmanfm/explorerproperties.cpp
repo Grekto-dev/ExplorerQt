@@ -20,6 +20,8 @@
 #include <QMenu>
 #include <QPainterPath>
 #include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QShortcut>
 #include <QEvent>
 #include <QFontMetrics>
@@ -39,6 +41,7 @@
 #include <QFileInfo>
 #include <QElapsedTimer>
 #include <QDir>
+#include <climits>
 
 #include <gio/gio.h>
 #include <xcb/xcb.h>
@@ -383,7 +386,7 @@ protected:
 // ---- window chrome ------------------------------------------------------------------------------------------------------------
 // Properties is an independent top-level window (not a child of the file manager) drawn without the window manager's frame, so the
 // Windows 11 look (30 px title bar, radius 8) is ours. How the rounded corners are produced depends on what the display can do:
-//  * Translucent: a compositor is running (or the platform always composes: Wayland, offscreen) -> ARGB window, anti-aliased corners.
+//  * Translucent: a compositor is PROVEN (_NET_WM_CM_S0 has an owner; the platform always composes: Wayland, offscreen) -> ARGB window, anti-aliased corners.
 //  * Mask:        X11 without a compositor -> opaque window shaped with a region (jagged, but no black corners).
 //  * Plain:       EXPLORER_PROPS_CHROME=plain (square corners, for comparison/diagnosis).
 enum class Chrome { Plain, Mask, Translucent };
@@ -397,35 +400,25 @@ xcb_atom_t atomOf(xcb_connection_t* c, const char* name) {
 }
 #endif
 
-// `_NET_WM_CM_Sn` has an owner when a compositing manager runs. Muffin/Mutter/KWin compose without announcing it in every setup, so
-// those window managers are recognised by name as a second signal; any other WM is treated as NOT composing (the safe fallback is the mask).
+// Proof that a compositing manager runs: the ICCCM selection `_NET_WM_CM_S0` has an owner (Muffin, Mutter, KWin and picom all take it).
+// A window manager's NAME proves nothing (Mutter/KWin can run with compositing off, and an ARGB visual is offered by the X server with or
+// without a compositor: without one an ARGB window shows black corners), so without the selection there is no compositor as far as we can
+// tell and the window is opaque and shaped by a mask (never black). Wayland / offscreen always compose.
 bool compositorPresent() {
     if(QGuiApplication::platformName() != QLatin1String("xcb")) return true;
 #ifndef EXPLORER_NO_XCB
     auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>();
     xcb_connection_t* c = x11 ? x11->connection() : nullptr;
     if(!c) return false;
-    if(const xcb_atom_t cm = atomOf(c, "_NET_WM_CM_S0"); cm != XCB_ATOM_NONE) {
-        xcb_get_selection_owner_reply_t* o = xcb_get_selection_owner_reply(c, xcb_get_selection_owner(c, cm), nullptr);
-        const bool owned = o && o->owner != XCB_NONE;
-        free(o);
-        if(owned) return true;
-    }
-    const xcb_window_t root = xcb_setup_roots_iterator(xcb_get_setup(c)).data->root;
-    const xcb_atom_t check = atomOf(c, "_NET_SUPPORTING_WM_CHECK"), name = atomOf(c, "_NET_WM_NAME"), utf8 = atomOf(c, "UTF8_STRING");
-    xcb_get_property_reply_t* r = xcb_get_property_reply(c, xcb_get_property(c, 0, root, check, XCB_ATOM_WINDOW, 0, 1), nullptr);
-    xcb_window_t wm = XCB_NONE;
-    if(r && xcb_get_property_value_length(r) >= 4) wm = *static_cast<xcb_window_t*>(xcb_get_property_value(r));
-    free(r);
-    if(wm == XCB_NONE) return false;
-    r = xcb_get_property_reply(c, xcb_get_property(c, 0, wm, name, utf8, 0, 64), nullptr);
-    const QString wmName = r ? QString::fromUtf8(static_cast<const char*>(xcb_get_property_value(r)), xcb_get_property_value_length(r)) : QString();
-    free(r);
-    for(const char* known : {"Mutter", "Muffin", "GNOME Shell", "KWin", "Cinnamon"}) {
-        if(wmName.startsWith(QLatin1String(known), Qt::CaseInsensitive)) return true;
-    }
-#endif
+    const xcb_atom_t cm = atomOf(c, "_NET_WM_CM_S0");
+    if(cm == XCB_ATOM_NONE) return false;
+    xcb_get_selection_owner_reply_t* o = xcb_get_selection_owner_reply(c, xcb_get_selection_owner(c, cm), nullptr);
+    const bool owned = o && o->owner != XCB_NONE;
+    free(o);
+    return owned;
+#else
     return false;
+#endif
 }
 
 Chrome chromeMode() {
@@ -720,10 +713,10 @@ public:
         }
         single_ = files_.size() == 1;
         local_ = !paths_.contains(QString());
-        measureColumns();
         // With a compositor the window manager draws no shadow for an ARGB window: the margin around the visible frame is ours.
         m_ = shadowMargin();
-        fh_ = S(kRefHeight);
+        measureColumns();
+        fh_ = qMin(S(kRefHeight), maxFrameHeight());   // a big system font must not make the window taller than the screen (the page scrolls instead)
         setFixedSize(w_ + 2 * m_, fh_ + 2 * m_);
         frame_ = new QWidget(this);   // the visible window; everything below is positioned inside it
         frame_->setObjectName(QStringLiteral("propsFrame"));
@@ -864,7 +857,23 @@ private:
             const double need = valueX_ + widest + S(31);
             w_ = qMax(w_, qMin(int(std::ceil(need)) + 1, S(kRefWidth) * 14 / 10));
         }
+        w_ = qMin(w_, maxFrameWidth());   // never wider than the usable screen: values wrap/elide (declared) instead
     }
+    // The usable area of the screen the window opens on (the same screen placeInitially() uses). Invalid when there is no screen at all.
+    QRect usableArea() const {
+        // EXPLORER_PROPS_SCREEN=WxH pretends the usable area is that big (diagnostics and tests, like EXPLORER_PROPS_CHROME).
+        const QByteArray forced = qgetenv("EXPLORER_PROPS_SCREEN");
+        if(const int x = forced.indexOf('x'); x > 0) {
+            const int w = forced.left(x).toInt(), h = forced.mid(x + 1).toInt();
+            if(w > 0 && h > 0) return QRect(0, 0, w, h);
+        }
+        const QScreen* screen = QGuiApplication::screenAt(QCursor::pos());
+        if(!screen && owner_) screen = owner_->screen();
+        if(!screen) screen = QGuiApplication::primaryScreen();
+        return screen ? screen->availableGeometry() : QRect();
+    }
+    int maxFrameWidth() const { const QRect a = usableArea(); return a.isValid() ? qMax(S(240), a.width() - 2 * m_) : INT_MAX; }
+    int maxFrameHeight() const { const QRect a = usableArea(); return a.isValid() ? qMax(S(260), a.height() - 2 * m_) : INT_MAX; }
     int pageW() const { return w_ - S(16); }          // tab strip / page frame width (reference 347)
     int rightEdge() const { return w_ - S(31); }       // right edge of values/separators inside the page (reference 332)
     int bodyRight() const { return pageW() - 2 - S(13); }   // same edge, in page-body coordinates (reference 332)
@@ -908,12 +917,23 @@ private:
         static_cast<ElidedLabel*>(titleText_)->setValue(text);
     }
 
+    // Each page is a body inside a scroll area: the body is as tall as its content needs, the area as tall as the window leaves room for.
+    // When the window is not capped by the screen both are the same size and nothing scrolls.
     QWidget* addPage(const QString& label) {
-        auto* body = new QWidget(pageFrame_);
+        auto* area = new QScrollArea(pageFrame_);
+        area->setObjectName(QStringLiteral("propsPageScroll"));
+        area->setFrameShape(QFrame::NoFrame);
+        area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        area->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        area->viewport()->setAutoFillBackground(false);
+        auto* body = new QWidget;
         body->setObjectName(QStringLiteral("propsPageBody"));
-        body->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
-        body->setVisible(strip_->rowCount() == 0 || pages_.isEmpty());
+        body->resize(pageFrame_->width() - 2, pageFrame_->height() - 2);
+        area->setWidget(body);
+        area->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
+        area->setVisible(strip_->rowCount() == 0 || pages_.isEmpty());
         pages_ << body;
+        scrolls_ << area;
         strip_->addTab(label);
         return body;
     }
@@ -939,7 +959,7 @@ private:
         layoutPageFrame();
         strip_->raise();
         strip_->changed = [this](int index) {
-            for(int i = 0; i < pages_.size(); ++i) pages_[i]->setVisible(i == index);
+            for(int i = 0; i < scrolls_.size(); ++i) scrolls_[i]->setVisible(i == index);
         };
         strip_->setFocusPolicy(Qt::StrongFocus);
         strip_->setFocus();
@@ -950,12 +970,26 @@ private:
         strip_->setGeometry(S(7), S(40), pageW(), strip_->height());
         const int top = S(40) + strip_->height() - 1;
         pageFrame_->setGeometry(S(7), top, pageW(), footerTop() - S(7) - top);
-        for(auto* page : pages_) page->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
+        for(auto* area : scrolls_) area->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
+        sizeBodies();
         if(details_) {
             if(auto* tree = details_->findChild<QTreeWidget*>(QStringLiteral("propsDetails"))) tree->setGeometry(S(8), S(8), pageW() - 2 - S(15), details_->height() - S(16));
         }
     }
     int footerTop() const { return fh_ - S(kRefHeight - 468); }
+    // Body height = what its content needs (General/Security know theirs), never less than the area: the excess scrolls.
+    void sizeBodies() {
+        const int w = pageFrame_->width() - 2, h = pageFrame_->height() - 2;
+        for(QWidget* body : pages_) {
+            const int need = body == general_ ? generalBottom_ : body == security_ ? securityBottom_ : 0;
+            body->resize(w, qMax(h, need));
+        }
+    }
+    // True when the window was kept inside the screen and a page therefore scrolls (tests, diagnostics).
+    bool pageScrolls() const {
+        for(auto* area : scrolls_) if(area->verticalScrollBar()->maximum() > 0) return true;
+        return false;
+    }
 
     QPushButton* footerButton(const QString& text, int x, const QString& name) {
         auto* b = new QPushButton(text, frame_);
@@ -983,12 +1017,17 @@ private:
         const int innerNeeded = qMax(generalBottom_, securityBottom_);
         const int available = pageFrame_->height() - 2;
         if(innerNeeded > available) {
-            fh_ += innerNeeded - available;
-            setFixedSize(w_ + 2 * m_, fh_ + 2 * m_);
-            frame_->resize(w_, fh_);
-            for(auto* b : footer_) b->move(b->x(), footerTop());
+            // Grow downwards, but never past the usable screen: beyond that the page scrolls (declared reduction, nothing is cut).
+            const int next = qMax(fh_, qMin(fh_ + innerNeeded - available, maxFrameHeight()));
+            if(next != fh_) {
+                fh_ = next;
+                setFixedSize(w_ + 2 * m_, fh_ + 2 * m_);
+                frame_->resize(w_, fh_);
+                for(auto* b : footer_) b->move(b->x(), footerTop());
+            }
             layoutPageFrame();
         }
+        else sizeBodies();
     }
 
     void placeInitially() {
@@ -1625,7 +1664,8 @@ private:
     QPushButton *ok_ = nullptr, *apply_ = nullptr, *change_ = nullptr, *edit_ = nullptr;
     TabStrip* strip_ = nullptr;
     QFrame* pageFrame_ = nullptr;
-    QList<QWidget*> pages_;
+    QList<QWidget*> pages_;          // the page bodies (what buildGeneral/buildSecurity/buildDetails fill)
+    QList<QScrollArea*> scrolls_;    // their scroll areas, parallel to pages_
     QListWidget* classes_ = nullptr;
     PermissionView* perms_ = nullptr;
     TreeCounter* counter_ = nullptr;

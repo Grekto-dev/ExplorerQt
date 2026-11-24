@@ -29,6 +29,8 @@
 #include <QPushButton>
 #include <QScopeGuard>
 #include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QTemporaryDir>
 #include <QListWidget>
 #include <QSignalSpy>
@@ -278,6 +280,53 @@ private Q_SLOTS:
         QVERIFY(d && d->isVisible());
         main.close();
         QVERIFY2(d && d->isVisible(), "closing the file manager window does not take Propriedades down with it");
+        delete d;
+    }
+    // A big system font made the fixed-size window taller than the screen (747 px at 150 %): the window is now capped to the usable area
+    // (declared reduction) and its page scrolls, so nothing is cut or unreachable.
+    void windowIsCappedToTheScreenAndThePageScrolls() {
+        QVERIFY(touch(p("cap.txt"), "x"));
+        struct Restore { QFont font = QApplication::font(); ~Restore() { QApplication::setFont(font); qunsetenv("EXPLORER_PROPS_SCREEN"); } } restore;
+        QFont big = QApplication::font();
+        big.setPixelSize(18);   // scale 1.5: the reference window is 545 x 747
+        QApplication::setFont(big);
+        // no screen limit: the natural size, nothing scrolls
+        qputenv("EXPLORER_PROPS_SCREEN", "3000x2000");
+        auto* natural = open({p("cap.txt")});
+        QVERIFY(natural);
+        natural->show();
+        const QSize free = natural->size();
+        QVERIFY2(free.height() > 600, qPrintable(QString::number(free.height())));
+        for(auto* a : natural->findChildren<QScrollArea*>(QStringLiteral("propsPageScroll")))   // (a page that was never shown has no layout yet)
+            QVERIFY2(!a->isVisible() || a->verticalScrollBar()->maximum() == 0, qPrintable(QStringLiteral("area %1 visible %2 viewport %3 body %4 max %5").arg(a->geometry().height()).arg(a->isVisible()).arg(a->viewport()->height()).arg(a->widget()->height()).arg(a->verticalScrollBar()->maximum())));
+        delete natural;
+        // a 700 x 520 usable area
+        qputenv("EXPLORER_PROPS_SCREEN", "700x520");
+        auto* d = open({p("cap.txt")});
+        QVERIFY(d);
+        d->show();
+        QVERIFY2(d->height() <= 520 && d->width() <= 700, qPrintable(QStringLiteral("window %1x%2 in a 700x520 area").arg(d->width()).arg(d->height())));
+        QVERIFY(d->height() < free.height());
+        QScrollArea* general = nullptr;
+        for(auto* a : d->findChildren<QScrollArea*>(QStringLiteral("propsPageScroll"))) if(a->isVisible()) general = a;
+        QVERIFY(general);
+        QVERIFY2(general->verticalScrollBar()->maximum() > 0, "the General page needs more room than the capped window leaves: it must scroll");
+        QWidget* body = general->widget();
+        QCOMPARE(body->height() - general->viewport()->height(), general->verticalScrollBar()->maximum());
+        // everything stays reachable: all children lie inside the body, and scrolled to the end the last one is inside the viewport
+        QVERIFY(body->childrenRect().bottom() < body->height());
+        general->verticalScrollBar()->setValue(general->verticalScrollBar()->maximum());
+        QCoreApplication::processEvents();
+        int lowest = 0;
+        for(auto* child : body->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly)) {
+            if(child->isVisibleTo(body)) lowest = qMax(lowest, child->mapTo(general->viewport(), QPoint(0, child->height() - 1)).y());
+        }
+        QVERIFY2(lowest < general->viewport()->height(), qPrintable(QStringLiteral("last row at %1, viewport %2").arg(lowest).arg(general->viewport()->height())));
+        // the footer buttons stay inside the window
+        for(auto* b : d->findChildren<QPushButton*>()) {
+            if(b->objectName() == QStringLiteral("propsOk") || b->objectName() == QStringLiteral("propsCancel") || b->objectName() == QStringLiteral("propsApply"))
+                QVERIFY2(b->mapTo(d, QPoint(0, b->height() - 1)).y() < d->height(), qPrintable(b->objectName()));
+        }
         delete d;
     }
     void roundedCornersTranslucent() {
