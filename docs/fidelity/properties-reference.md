@@ -19,11 +19,39 @@ Capturas offscreen nossas (Qt 6.8.3, `QT_FONT_DPI=96`): `docs/fidelity/propertie
 `Fm::FilePropsDialog` não é mais instanciado por nenhum ponto do app (teste `legacyDialogs()==0`).
 Se o agente de `explorercontextmenu` criar ações próprias, elas devem chamar `showExplorerProperties`.
 
+## Janela avulsa e cantos arredondados (fase 8, item 8)
+
+### Diagnóstico do que existia (Xephyr privado + metacity e Muffin, `tests/props_window_x11.py`, app real com HOME privado)
+`QDialog(parent = MainWindow, Qt::Dialog | Qt::FramelessWindowHint)`, sem translucidez, borda de 1 px quadrada, título desenhado por dentro. O gerenciador via:
+`WM_TRANSIENT_FOR` = janela do app, `_NET_WM_STATE_SKIP_TASKBAR`, `_NET_WM_WINDOW_TYPE_DIALOG`, visual de 24 bits (opaco), cantos quadrados.
+Ou seja: uma janela "filha" colada ao app, fora da lista de janelas, sem canto arredondado.
+
+### Decisão e evidência
+| Pergunta | Decisão | Evidência |
+|---|---|---|
+| Quem é o pai? | **nenhum** (`QDialog(nullptr, Qt::Window \| Qt::FramelessWindowHint)`); o app só guarda um `QPointer` do dono para posicionar | X11: sem `WM_TRANSIENT_FOR`, tipo `_NET_WM_WINDOW_TYPE_NORMAL`, sem `SKIP_TASKBAR`, `wm_lists_separately`; teste `standaloneTopLevelWindow` (`parentWidget()==nullptr`, `transientParent()==nullptr`) |
+| Decoração do WM ou própria? | **própria** (frameless + barra de título de 30 px desenhada pelo app, arrastada por `startSystemMove`): a referência do Windows é o desenho, não a moldura do Cinnamon; o WM continua dono de mover, Alt+Espaço, Alt+F4 e foco | arrastar pela barra move a janela para fora da área do app (`moved_by_title_drag`, `outside_main_after_drag`); Alt+F4 fecha só a janela de propriedades e não o app (Muffin) |
+| Raio | **8 px** a 96 dpi | medido em `.state/p5/props-20261121/props-folder-general.png`: o arco da borda vai de (404,304) a (412,297); teste `roundedCornersTranslucent` (corrida de pixels transparentes → 6…9 px) |
+| Cantos com compositor | janela ARGB (`WA_TranslucentBackground`), cantos com antialias, 1 px `#4a4a4a`, sombra própria de 12 px (anéis de 1 px que somem) e `_GTK_FRAME_EXTENTS` = 12 | Muffin em Xephyr com GL (`depth 32`, `_GTK_FRAME_EXTENTS 12,12,12,12`), capturas; testes `roundedCornersTranslucent`, `shadowMarginSurroundsTheFrame` |
+| Cantos sem compositor | janela **opaca** com `setMask` de retângulo arredondado (serrilhado, mas sem canto preto); a máscara só existe nesse caso | metacity sem composição (`depth 24`), captura; teste `roundedCornersMaskWithoutCompositor` |
+| Como saber se há compositor | `_NET_WM_CM_S0` com dono; senão o nome do WM (`Mutter (Muffin)`, Mutter, GNOME Shell, KWin, Cinnamon). Qualquer outro WM → máscara (modo seguro). Wayland/offscreen: sempre composto. `EXPLORER_PROPS_CHROME=translucent\|mask\|plain` força o modo (diagnóstico/testes) | Muffin não publica `_NET_WM_CM_S0` neste ambiente: o nome do WM é o que o identifica |
+| Modal? | **não modal**, várias janelas ao mesmo tempo, cada uma independente; fechar a janela do Explorer não derruba as de Propriedades | `windows_open_after_second_alt_enter = 2`; teste `standaloneTopLevelWindow` |
+| Título/ícone | título "Propriedades de X" (`_NET_WM_NAME`) e o ícone do arquivo como ícone da janela (`_NET_WM_ICON`) | `windowTitle`, `windowIconChanged` (teste existente), `_NET_WM_ICON_present` |
+| Teclado/acessibilidade | Esc cancela, Enter = OK, setas na faixa de abas, ✕ com `accessibleName` "Fechar", papel `QAccessible::Dialog` com o título como nome | `windowAccessibilityAndKeys`, `escapeCancels` |
+| Posição inicial | perto do cursor (como antes), limitada à área disponível da tela onde está o cursor; **a posição do Windows não foi medida** | — |
+
+Consequência de ser avulsa: o processo continua vivo enquanto houver uma janela de Propriedades aberta, mesmo depois de fechar a última janela do Explorer (antes, a janela filha morria junto com o app; SIGTERM ainda fecha tudo).
+
+Não resolvido/declarado: sem sombra em Wayland (o app só desenha a margem em X11 composto); cliques na margem de sombra são engolidos pela janela
+transparente (sem região de entrada); a sombra é uma aproximação visual (a do DWM não foi medida); em Alt+F4 sob metacity sem composição, depois de clicar na
+barra de título de uma janela em segundo plano o foco não passou para ela (não reproduzido no Muffin); o Windows traz para a frente a janela já aberta do mesmo
+item em vez de abrir outra: não implementado (não medido).
+
 ## Medidas (px, 96 dpi) — referência × nossa captura
 
 | Elemento | Referência (medida nos PNGs) | Nossa (teste `measuredGeometry`) |
 |---|---|---|
-| Janela (pasta, 2–5 abas em 2 fileiras) | 363×498 (x 404..766, y 297..794, borda 1 px #3b3b3b/#4a4a4a) | 363×498 |
+| Janela (pasta, 2–5 abas em 2 fileiras) | 363×498 (x 404..766, y 297..794, borda 1 px #3b3b3b/#4a4a4a), raio 8 | 363×498 mínimo, raio 8; cresce para os lados (até +40 %) se a data longa da localidade não couber, e para baixo se as legendas precisarem de mais linhas; com compositor em X11 a janela tem 12 px de margem de sombra em volta desse quadro |
 | Janela (arquivo, 5 abas em 1 fileira) | ≈405×508 (x 402..806) — mais larga só para caber as 5 abas | 363×498 (3 abas cabem; ver diferenças) |
 | Barra de título | 30 px (#f0f4f9), ícone 16, X de 46 px | 30 px, ícone 16, X 46×30 (hover #c42b1c) |
 | Faixa de abas | fileira 18 px (borda #e5e5e5, inativa #f3f3f3); x 7..353 | fileira 18 px, mesmas cores, x 7..353 |
@@ -32,8 +60,8 @@ Se o agente de `explorercontextmenu` criar ações próprias, elas devem chamar 
 | Posição dos botões | y 469..489; x 119/200/281 (passo 81) | y 468 (+margem 1); x 119/200/281 |
 | Campo de nome | 244×23, x 88, borda inferior mais escura (#838383) | 244×23, mesma borda |
 | Separadores | filete 1 px #d5d5d5, x 15..330 | idem |
-| Rótulos / valores | rótulo x 15 (largura ~70, “Tamanho em disco:” quebra em 2 linhas), valor x 87 | idem (QLabel com quebra) |
-| Fonte | Segoe UI 9 pt (12 px) | fonte do app (Selawik 9 pt) forçada a 12 px |
+| Rótulos / valores | rótulo x 15 (largura ~70, “Tamanho em disco:” quebra em 2 linhas), valor x 87 | idem, mas a coluna cresce até a maior palavra das legendas, as legendas e os valores quebram em quantas linhas precisarem (“Acessado em:” = 2 linhas em Selawik 12 px) e as linhas de baixo descem; valores longos (caminho) elidem no meio com tooltip |
+| Fonte | Segoe UI 9 pt (12 px) | fonte do app, no mínimo 12 px; toda medida do diálogo é multiplicada por `s = pixel da fonte / 12` (fonte do sistema 120/150 % escala a janela inteira) |
 | Aplicar | desabilitado até haver alteração | idem (testado) |
 
 Valores 1× adicionais (pt-BR): `64,0 KB (65.536 bytes)`, `0 bytes`, `sábado, 14 de novembro de 2026, 16:35:01`
@@ -80,11 +108,11 @@ página, não à janela. Essa é a diferença principal de pixel entre as captur
 
 ## Diferenças conhecidas / lacunas
 
-* Sombra e sombra/blur da janela dependem do compositor (Qt sem decoração própria; borda 1 px desenhada). Não verificado em X11 real com compositor.
-* Janela de arquivo é 363×498 (referência 405×508 por causa das 5 abas em uma fileira).
+* Cantos e sombra: ver a seção "Janela avulsa e cantos arredondados". Verificado em Muffin (GL) e metacity (sem composição) dentro do Xephyr; **não** verificado no Cinnamon real (sessão pessoal intocada).
+* Janela de arquivo é 363×498 no mínimo e alarga para a data longa (referência 405×508 por causa das 5 abas em uma fileira).
 * “Pasta: Somente leitura (arquivos da pasta)” tri-state da referência é semântica NTFS; aqui o rótulo é “Somente leitura” e mostra o bit real da pasta.
 * Segurança: sem “Avançadas…”, sem lista dinâmica de ACL; **chown não implementado** (só root poderia, fora do escopo seguro). Colunas Permitir/Negar refletem bits ausentes como “Negar”.
-* Detalhes: sem filetes sob os títulos de grupo; duração/áudio/vídeo não há lib empacotada ⇒ não exibidos; imagem lê pixels (resolução/profundidade) só até 20 MB, na thread da UI.
+* Detalhes: datas em formato curto (`ShortFormat`, como o Explorer usa nessa aba; formato **não medido** na referência); sem filetes sob os títulos de grupo; duração/áudio/vídeo não há lib empacotada ⇒ não exibidos; imagem lê pixels (resolução/profundidade) só até 20 MB, na thread da UI.
 * `QMessageBox` de confirmação/erro herda o tema claro do diálogo, mas é o estilo padrão do Qt (não replicado pixel a pixel).
-* Dimensões e cores medidas apenas do tema claro/96 dpi; nenhuma medição em outros dpi.
+* Dimensões e cores medidas apenas do tema claro/96 dpi; em outros dpi/fontes a janela escala (`s`) e o texto é verificado por `tests/textfit` (docs/fidelity/text-fit.md), não comparado com o Windows.
 * Não foi feita comparação numérica de pixel (SSIM); só medidas e comparação visual lado a lado.
