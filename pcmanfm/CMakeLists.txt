@@ -12,6 +12,8 @@ set(pcmanfm_CORE_SRCS
     explorericons.cpp
     exploreranimation.cpp
     explorerstyle_nav.cpp
+    explorercomputerpage.cpp
+    explorercomputersource.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp
     tabpage.cpp

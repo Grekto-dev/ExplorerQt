@@ -61,6 +61,7 @@ set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "LD_LIBRAR
 add_subdirectory(options)
 add_subdirectory(ctxmenu)
 add_subdirectory(navmenu)
+add_subdirectory(computer)
 
 # Separate executable owns its icon qrc; production core keeps its single qrc.
 add_subdirectory(icons)

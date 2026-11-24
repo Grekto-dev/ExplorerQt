@@ -24,6 +24,7 @@
 #include <QWidget>
 #include <QVBoxLayout>
 #include <QLineEdit>
+class QMenu;
 #include <optional>
 #include <libfm-qt6/browsehistory.h>
 #include "view.h"
@@ -43,6 +44,7 @@ class CachedFolderModel;
 namespace PCManFM {
 
 class Launcher;
+class ExplorerComputerPage;
 struct ExplorerViewModeSpec;
 
 class ProxyFilter : public Fm::ProxyFolderModelFilter {
@@ -146,11 +148,11 @@ public:
     void sort(int col, Qt::SortOrder order = Qt::AscendingOrder);
 
     int sortColumn() {
-        return folderSettings_.sortColumn();
+        return computerActive_ ? computerSortColumn() : folderSettings_.sortColumn();
     }
 
     Qt::SortOrder sortOrder() {
-        return folderSettings_.sortOrder();
+        return computerActive_ ? computerSortOrder() : folderSettings_.sortOrder();
     }
 
     bool sortFolderFirst() {
@@ -181,8 +183,16 @@ public:
 
     void saveFolderSorting();
 
+    // computer:/// is not a Fm::Folder: the own ExplorerComputerPage replaces the folder view there (docs/fidelity/this-computer-page.md)
     Fm::FilePath path() const {
-        return folder_ ? folder_->path() : Fm::FilePath();
+        return folder_ ? folder_->path() : (computerActive_ ? computerPath_ : Fm::FilePath());
+    }
+
+    bool isComputerPage() const {
+        return computerActive_;
+    }
+    ExplorerComputerPage* computerPage() const {
+        return computerPage_;
     }
 
     QString pathName();
@@ -313,6 +323,11 @@ Q_SIGNALS:
     void backspacePressed();
     // emitted after a failed navigation put the tab back on the previous folder
     void previousFolderRestored();
+    // Este Computador (computer:///): the page asks the window to navigate (target: 0 here, 1 new tab, 2 new window)
+    void computerOpenRequested(const Fm::FilePath& path, int target);
+    void computerViewChanged();                       // mode/sort/group changed: refresh the shared view menu
+    void computerViewMenuRequested(QMenu* menu);      // fill "Exibir" of the page's context menu
+    void computerAddNetworkRequested();
 
 protected:
     virtual bool eventFilter(QObject* watched, QEvent* event);
@@ -346,6 +361,13 @@ private:
 
     bool canOpenAdmin();
 
+    void enterComputer(const Fm::FilePath& path);
+    void leaveComputer();
+    void updateComputerStatus();
+    int computerSortColumn() const;
+    Qt::SortOrder computerSortOrder() const;
+    int scrollValue() const;
+
 private:
     View* folderView_;
     Fm::CachedFolderModel* folderModel_;
@@ -375,6 +397,10 @@ private:
     QStringList filesToTrust_;
     Fm::FilePathList filesToSelect_; // files to select
     bool changingDir_; // chdir is in progress
+    ExplorerComputerPage* computerPage_ = nullptr;
+    Fm::FolderModel* emptyModel_ = nullptr; // source of the proxy while Este Computador is shown (View::folder() dereferences it)
+    bool computerActive_ = false;
+    Fm::FilePath computerPath_;
 };
 
 }

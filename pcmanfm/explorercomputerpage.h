@@ -1,0 +1,298 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// "Este Computador" page (computer:///): own Qt widget that replaces the Fm::FolderView for that location.
+// Tiles view grouped by type ("Dispositivos e unidades", "Locais de rede"), drive tiles with a usage bar, measured on the
+// Windows 11 reference (.state/p8/ref/REPORT.md item 4, frames full/pc-page-*.png). See docs/fidelity/this-computer-page.md for
+// what was measured and what was not.
+//
+// Data comes from an ExplorerComputerSource (replaceable: the tests use a fixture, production uses GIO's GVolumeMonitor).
+// Nothing here mounts or ejects by itself: only open()/eject() after an explicit user action.
+#ifndef EXPLORERCOMPUTERPAGE_H
+#define EXPLORERCOMPUTERPAGE_H
+
+#include <QAbstractScrollArea>
+#include <QColor>
+#include <QList>
+#include <QPointer>
+#include <QSet>
+#include <QString>
+#include <QStringList>
+#include <QTimer>
+#include <functional>
+
+class QMenu;
+namespace Fm { class FilePath; }
+
+namespace PCManFM {
+
+// One drive/location shown on the page.
+struct ExplorerDriveEntry {
+    enum Kind { Fixed, Removable, Optical, Network };
+    QString id;                 // unique and stable (volume/mount identifier)
+    QString name;               // first line ("Windows (C:)" / "Unidade de CD")
+    QString label;              // optional second line (disc label), shown instead of the usage bar for optical drives
+    Kind kind = Fixed;
+    bool system = false;        // the system volume (sorted first, drive-system icon)
+    bool mounted = false;
+    bool connected = true;      // network only: false = known but not connected (no bar, no space text)
+    qint64 total = -1;          // bytes; -1 = unknown (no space text, no bar)
+    qint64 free = -1;
+    QString fsType;             // "NTFS" in the Content mode
+    QString uri;                // root of the mounted filesystem, empty while unmounted
+    bool native = true;         // the root has a local path (pin to Quick access is possible)
+    bool canEject = false;      // optical/removable media: "Ejetar"
+    bool canDisconnect = false; // network mount: "Desconectar-se"
+    QString typeText() const;   // "Disco Local", "Unidade de CD", ... (Details mode)
+    bool inNetworkGroup() const { return kind == Network; }
+};
+
+// Windows (StrFormatByteSize) style: "0 bytes", "836 MB", "10,3 GB", 3 significant digits TRUNCATED, binary units, pt-BR separators.
+QString explorerComputerSizeText(qint64 bytes);
+// "10,3 GB livre(s) de 62,8 GB"; empty when the capacity is unknown.
+QString explorerComputerSpaceText(qint64 freeBytes, qint64 totalBytes);
+
+// Geometry in logical px (= physical px at 100 %), from .state/p8/ref (frames full/pc-page-dark-*.png, measured by pixel).
+namespace ExplorerComputerMetrics {
+inline constexpr int kTopMargin = 6;       // content top (y136) -> first group header (y142)
+inline constexpr int kHeaderHeight = 27;   // hover fill y142..168
+inline constexpr int kHeaderToItems = 1;   // 1 px between the header and the first tile row (header 168, tile 170)
+inline constexpr int kGroupGap = 3;        // last tile row bottom -> next group header (tile y221, header y225)
+inline constexpr int kLeftMargin = 14;     // tile x182 with the content starting at x168
+inline constexpr int kTileW = 250;         // x182..431 (hover fill / selection border)
+inline constexpr int kTileH = 52;          // y170..221
+inline constexpr int kPitchX = 254;        // CD tile at x436
+inline constexpr int kPitchY = 56;         // A09 fixture (Tiles 254x56); with one row per group the page cannot show it
+inline constexpr int kIconBox = 48;        // icon box; the measured ink is 43x34 inside it
+inline constexpr int kIconX = 3;           // ink starts 6 px from the tile edge, 3 px of bearing inside the box
+inline constexpr int kIconY = 2;
+inline constexpr int kTextX = 56;          // text/bar origin from the tile edge (x238)
+inline constexpr int kTextRight = 5;       // bar/text end 5 px before the tile edge (bar x238..426, tile ..431)
+inline constexpr int kBarY = 19;           // bar top from the tile top (y189)
+inline constexpr int kBarW = 189;          // x238..426 (border included)
+inline constexpr int kBarH = 13;           // y189..201 (border included), no rounded corners
+inline constexpr int kChevronX = 6;        // chevron x174 (content x168)
+inline constexpr int kChevronW = 11;
+inline constexpr int kChevronH = 6;
+inline constexpr int kChevronY = 10;       // y152 with the header at y142
+inline constexpr int kHeaderTextX = 22;    // x190
+inline constexpr int kHeaderBaseline = 18; // header baseline: y160 (edge) for the header at y142
+inline constexpr int kHeaderPx = 15;       // "Dispositivos e unidades" = 155 px wide at 15 px Selawik (measured 155)
+inline constexpr int kTextPx = 12;         // 9 pt
+// baselines from the tile top: name 14, label 29, space text 45 (3 lines); a tile with only the name: 21
+inline constexpr int kBaseName3 = 14, kBaseMid3 = 29, kBaseLast3 = 45, kBaseSingle = 21;
+}
+
+class ExplorerComputerSource : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    ~ExplorerComputerSource() override = default;
+    virtual QList<ExplorerDriveEntry> entries() const = 0;
+    // Rescans (Atualizar). Never mounts anything.
+    virtual void refresh() = 0;
+    // User action: mounts the entry when needed and reports the root URI (empty + message on failure). The callback runs once.
+    virtual void open(const QString& id, std::function<void(const QString& uri, const QString& error)> done) = 0;
+    // User action: eject / unmount / disconnect the entry.
+    virtual void eject(const QString& id) = 0;
+Q_SIGNALS:
+    void changed();
+};
+
+// GIO implementation (GVolumeMonitor); never mounts by itself.
+class ExplorerGioComputerSource final : public ExplorerComputerSource {
+    Q_OBJECT
+public:
+    explicit ExplorerGioComputerSource(QObject* parent = nullptr);
+    ~ExplorerGioComputerSource() override;
+    QList<ExplorerDriveEntry> entries() const override;
+    void refresh() override;
+    void open(const QString& id, std::function<void(const QString&, const QString&)> done) override;
+    void eject(const QString& id) override;
+    struct Private;
+private:
+    Private* d;
+};
+
+// The source a TabPage uses: GIO by default; tests install a fixture factory (never touches the host's volumes).
+ExplorerComputerSource* explorerCreateComputerSource(QObject* parent);
+void explorerSetComputerSourceFactory(std::function<ExplorerComputerSource*(QObject*)> factory);
+
+class ExplorerComputerPage : public QAbstractScrollArea {
+    Q_OBJECT
+public:
+    enum class Mode { ExtraLarge, Large, Medium, Small, List, Details, Tiles, Content };
+    enum class Sort { Name, Type, TotalSize, FreeSpace };
+    enum class OpenTarget { Here, NewTab, NewWindow };
+    enum class HitKind { None, Tile, Header };
+
+    explicit ExplorerComputerPage(ExplorerComputerSource* source, QWidget* parent = nullptr);
+    // computer:/// (the root of the "computer" scheme)
+    static bool isComputerPath(const Fm::FilePath& path);
+    ~ExplorerComputerPage() override;
+
+    // ids used by the "Visualizar" menu (xl, l, m, s, list, details, tiles, content)
+    static const char* modeId(Mode mode);
+    static bool modeFromId(const QByteArray& id, Mode* out);
+    Mode mode() const { return mode_; }
+    const char* currentModeId() const { return modeId(mode_); }
+    void setMode(Mode mode);
+    bool setModeId(const QByteArray& id);
+
+    void setSort(Sort sort, Qt::SortOrder order);
+    Sort sortKey() const { return sort_; }
+    Qt::SortOrder sortOrder() const { return order_; }
+    void setGrouped(bool grouped);
+    bool grouped() const { return grouped_; }
+
+    void setDark(bool dark);
+    bool dark() const;
+    // "Pesquisar em Este Computador": filters the tiles by name (case/diacritics insensitive substring)
+    void setFilter(const QString& text);
+    QString filter() const { return filter_; }
+    void refresh();
+    ExplorerComputerSource* source() const { return source_; }
+
+    // ---- state (also used by the tests) ----
+    int itemCount() const { return visible_.size(); }                 // tiles after the filter
+    int selectedCount() const { return selection_.size(); }
+    QStringList selectedIds() const;
+    QStringList visibleIds() const;                                    // in display order
+    QString currentId() const;
+    QString hoveredId() const { return hoverId_; }
+    void setCurrentId(const QString& id, bool select = true);
+    void clearSelection();
+    void selectAll();
+    bool isGroupCollapsed(int group) const;
+    void setGroupCollapsed(int group, bool collapsed);
+    int groupCount() const { return groups_.size(); }
+    QString groupTitle(int group) const;
+    // Rectangles in viewport coordinates (scrolled).
+    QRect tileRect(const QString& id) const;
+    QRect groupHeaderRect(int group) const;
+    QRect barRect(const QString& id) const;   // empty when the tile has no usage bar
+    QRect textRect(const QString& id) const;  // first-line text rectangle
+    QString tileToolTip(const QString& id) const;   // full name when the tile elides it, else empty
+    QString statusText() const;                     // "3 itens"
+    QString selectionStatusText() const;            // "1 item selecionado"
+    QString lastOpenError() const { return lastError_; }
+    QMenu* buildContextMenu(const QString& id);     // id empty = background menu; caller owns it
+    // Opens the entry (mounting through the source only now, on user action).
+    void openEntry(const QString& id, OpenTarget target = OpenTarget::Here);
+    // Test seam: do not exec() menus
+    void setMenuExecutor(std::function<void(QMenu*, const QPoint&)> exec) { menuExec_ = std::move(exec); }
+    // Hooks the host (MainWindow) wires: view menu rows and actions of the background menu
+    std::function<void(QMenu*)> fillViewMenu;
+    std::function<void()> addNetworkLocation;
+    std::function<bool(const QString& uri)> isPinned;
+    std::function<void(const QString& uri)> togglePin;
+    std::function<void(const QString& uri)> showProperties;   // native mounted entries only
+
+    HitKind hit(const QPoint& viewportPos, QString* id, int* group) const;
+    QSize sizeHint() const override { return QSize(900, 480); }
+
+Q_SIGNALS:
+    void openRequested(const QString& uri, int target);   // OpenTarget; the host navigates
+    void statusChanged();                                   // item count / selection changed
+    void modeChanged();
+    void sortChanged();
+    void backRequested();
+    void forwardRequested();
+    void errorOccurred(const QString& message);             // mount failure (also kept in lastOpenError())
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+    void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    void leaveEvent(QEvent* event) override;
+    void contextMenuEvent(QContextMenuEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;
+    void focusInEvent(QFocusEvent* event) override;
+    void focusOutEvent(QFocusEvent* event) override;
+    bool viewportEvent(QEvent* event) override;
+    void changeEvent(QEvent* event) override;
+
+private:
+    struct Item {
+        int entry = -1;       // index into entries_
+        QRect rect;           // content coordinates (unscrolled)
+        QRect icon, text, bar, label, space;
+        int baseName = 0, baseLabel = 0, baseSpace = 0;
+        bool hasBar = false;
+        double fraction = 0;
+        bool elided = false;
+    };
+    struct Group {
+        QString title;
+        QRect header;         // content coordinates
+        QList<int> items;     // indexes into items_
+        bool collapsed = false;
+        bool shown = true;    // header drawn (grouping on)
+        int key = 0;          // 0 devices, 1 network
+    };
+    struct Tokens;
+
+    void reload();                      // takes the entries from the source
+    void rebuild();                     // order, groups, layout, scroll range
+    void layoutTiles(int top, int width);
+    void layoutIconCells(int top, int width);
+    void layoutSingleLine(int top, int width);
+    void layoutList(int top, int width);
+    void layoutDetails(int top, int width);
+    void layoutContent(int top, int width);
+    int itemAt(const QPoint& contentPos) const;
+    int groupAt(const QPoint& contentPos) const;
+    QPoint toContent(const QPoint& vp) const;
+    QRect toViewport(const QRect& r) const;
+    void ensureVisible(int itemIndex);
+    void moveCurrent(int dx, int dy);
+    void select(int itemIndex, Qt::KeyboardModifiers mods);
+    void notifyStatus();
+    void showMenuFor(int itemIndex, const QPoint& globalPos);
+    QString nameLine(const ExplorerDriveEntry& e) const;
+    QFont textFont() const;
+    QFont headerFont() const;
+    void paintTile(QPainter& p, const Item& it, const QRect& r, const Tokens& t);
+    void paintIconCell(QPainter& p, const Item& it, const QRect& r, const Tokens& t);
+    void paintSingleLine(QPainter& p, const Item& it, const QRect& r, const Tokens& t);
+    void paintContentRow(QPainter& p, const Item& it, const QRect& r, const Tokens& t);
+    void paintDetailsRow(QPainter& p, const Item& it, const QRect& r, const Tokens& t);
+    void paintHeader(QPainter& p, const Group& g, const QRect& r, const Tokens& t, bool hovered);
+    void paintColumnHeader(QPainter& p, const QRect& r, const Tokens& t);
+    void drawIcon(QPainter& p, const ExplorerDriveEntry& e, const QRect& box);
+    void drawBar(QPainter& p, const QRect& r, double fraction, bool critical, const Tokens& t);
+    void drawStateBackground(QPainter& p, const Item& it, const QRect& r, const Tokens& t, bool ring);
+
+    QPointer<ExplorerComputerSource> source_;
+    QList<ExplorerDriveEntry> entries_;
+    QList<int> visible_;           // entry indexes in display order
+    QList<Item> items_;            // parallel to visible_
+    QList<Group> groups_;
+    QSet<int> collapsedKeys_;      // group keys collapsed by the user (survive rebuilds)
+    QSet<QString> selection_;
+    QString currentId_;
+    QString anchorId_;
+    QString hoverId_;
+    int hoverHeader_ = -1;
+    QString filter_;
+    Mode mode_ = Mode::Tiles;
+    Sort sort_ = Sort::Name;
+    Qt::SortOrder order_ = Qt::AscendingOrder;
+    bool grouped_ = true;
+    bool dark_ = true;
+    bool darkForced_ = false;   // setDark() (tests); otherwise the application palette decides at every paint
+    int contentHeight_ = 0;
+    int contentWidth_ = 0;
+    QString lastError_;
+    int pressedItem_ = -1;
+    QString typeAhead_;
+    QTimer typeAheadTimer_;
+    std::function<void(QMenu*, const QPoint&)> menuExec_;
+    QSet<QString> opening_;        // ids with a mount in flight (a second double click does nothing)
+};
+
+}  // namespace PCManFM
+
+#endif

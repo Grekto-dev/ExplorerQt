@@ -1,0 +1,321 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// GIO source of the "Este Computador" page: GVolumeMonitor volumes, network mounts and the root filesystem.
+// Never mounts, unmounts or ejects on its own: open()/eject() are only called after a user click.
+#include "explorercomputerpage.h"
+#include "explorerstyle_nav.h"
+
+#include <libfm-qt6/mountoperation.h>
+
+#include <gio/gio.h>
+
+#include <QCoreApplication>
+#include <QFile>
+#include <QHash>
+#include <QLocale>
+#include <QPointer>
+#include <QTimer>
+#include <memory>
+
+namespace PCManFM {
+
+namespace {
+QString fromC(const char* s) { return s ? QString::fromUtf8(s) : QString(); }
+
+struct SpaceInfo { qint64 total = -1, free = -1; QString fs; };
+
+QString idOfVolume(GVolume* v) {
+    QString key;
+    if(char* uuid = g_volume_get_uuid(v)) { key = fromC(uuid); g_free(uuid); }
+    if(key.isEmpty())
+        if(char* dev = g_volume_get_identifier(v, G_VOLUME_IDENTIFIER_KIND_UNIX_DEVICE)) { key = fromC(dev); g_free(dev); }
+    if(key.isEmpty())
+        if(char* n = g_volume_get_name(v)) { key = fromC(n); g_free(n); }
+    return QStringLiteral("vol:") + key;
+}
+QString uriOfMount(GMount* m) {
+    QString uri;
+    if(GFile* root = g_mount_get_root(m)) {
+        if(char* u = g_file_get_uri(root)) { uri = fromC(u); g_free(u); }
+        g_object_unref(root);
+    }
+    return uri;
+}
+QString idOfMount(GMount* m) { return QStringLiteral("mnt:") + uriOfMount(m); }
+
+bool iconIsOptical(GIcon* icon) {
+    if(!icon || !G_IS_THEMED_ICON(icon)) return false;
+    for(const char* const* n = g_themed_icon_get_names(G_THEMED_ICON(icon)); n && *n; ++n) {
+        const QString s = fromC(*n);
+        if(s.contains(QLatin1String("optical")) || s.contains(QLatin1String("cdrom")) || s.contains(QLatin1String("dvd"))) return true;
+    }
+    return false;
+}
+}  // namespace
+
+struct ExplorerGioComputerSource::Private {
+    ExplorerGioComputerSource* q = nullptr;
+    GVolumeMonitor* monitor = nullptr;
+    GCancellable* cancel = nullptr;
+    QList<ExplorerDriveEntry> entries;
+    QHash<QString, SpaceInfo> space;       // by entry id; filled asynchronously
+    QHash<QString, QString> spaceUri;      // uri the cached space belongs to
+    QTimer debounce;
+    QList<gulong> handlers;
+    quint64 generation = 0;
+
+    static void onMonitorEvent(GVolumeMonitor*, gpointer, gpointer user) {
+        static_cast<Private*>(user)->debounce.start();
+    }
+
+    struct Query { QPointer<ExplorerGioComputerSource> src; QString id, uri; quint64 gen; };
+    static void onSpace(GObject* obj, GAsyncResult* res, gpointer user) {
+        std::unique_ptr<Query> q(static_cast<Query*>(user));
+        GFileInfo* info = g_file_query_filesystem_info_finish(G_FILE(obj), res, nullptr);
+        if(info && q->src && q->gen == q->src->d->generation) {
+            SpaceInfo s;
+            if(g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE)) s.total = qint64(g_file_info_get_attribute_uint64(info, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE));
+            if(g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_FILESYSTEM_FREE)) s.free = qint64(g_file_info_get_attribute_uint64(info, G_FILE_ATTRIBUTE_FILESYSTEM_FREE));
+            if(const char* t = g_file_info_get_attribute_string(info, G_FILE_ATTRIBUTE_FILESYSTEM_TYPE)) s.fs = fromC(t).toUpper();
+            q->src->d->space.insert(q->id, s);
+            q->src->d->spaceUri.insert(q->id, q->uri);
+            q->src->d->debounce.start();
+        }
+        if(info) g_object_unref(info);
+    }
+    void queryTotals(const ExplorerDriveEntry& e) {
+        if(e.uri.isEmpty() || (spaceUri.value(e.id) == e.uri && space.contains(e.id))) return;
+        GFile* f = g_file_new_for_uri(e.uri.toUtf8().constData());
+        g_file_query_filesystem_info_async(f, "filesystem::size,filesystem::free,filesystem::type", G_PRIORITY_LOW, cancel, onSpace,
+                                           new Query{q, e.id, e.uri, generation});
+        g_object_unref(f);
+    }
+
+    void scan() {
+        QList<ExplorerDriveEntry> list;
+        QHash<QByteArray, ExplorerMountEntry> mounts;
+        {
+            QFile f(QStringLiteral("/proc/self/mountinfo"));
+            if(f.open(QIODevice::ReadOnly))
+                for(const ExplorerMountEntry& m : explorerParseMountInfo(f.readAll())) mounts.insert(m.mountPoint, m);
+        }
+        const auto isNetworkRoot = [&](GFile* root) {
+            if(!root) return false;
+            if(!g_file_is_native(root)) return true;
+            bool net = false;
+            if(char* local = g_file_get_path(root)) {
+                const auto found = mounts.constFind(QByteArray(local));
+                if(found != mounts.cend()) net = explorerIsNetworkFilesystem(found->fsType, found->source);
+                g_free(local);
+            }
+            return net;
+        };
+        const auto fill = [&](ExplorerDriveEntry& e, GMount* mount) {
+            if(!mount) return;
+            e.mounted = true;
+            if(GFile* root = g_mount_get_root(mount)) {
+                if(char* u = g_file_get_uri(root)) { e.uri = fromC(u); g_free(u); }
+                e.native = g_file_is_native(root);
+                g_object_unref(root);
+            }
+        };
+
+        // root filesystem: always there, always mounted ("Sistema de arquivos"; the system volume of this machine)
+        {
+            ExplorerDriveEntry e;
+            e.id = QStringLiteral("root");
+            e.name = QCoreApplication::translate("ExplorerComputer", "Sistema de arquivos");
+            e.kind = ExplorerDriveEntry::Fixed;
+            e.system = true;
+            e.mounted = true;
+            e.uri = QStringLiteral("file:///");
+            list << e;
+        }
+        QSet<QString> seenMounts;
+        GList* volumes = g_volume_monitor_get_volumes(monitor);
+        for(GList* l = volumes; l; l = l->next) {
+            GVolume* v = G_VOLUME(l->data);
+            ExplorerDriveEntry e;
+            e.id = idOfVolume(v);
+            char* name = g_volume_get_name(v);
+            e.name = fromC(name);
+            g_free(name);
+            GIcon* icon = g_volume_get_icon(v);
+            const bool optical = iconIsOptical(icon);
+            if(icon) g_object_unref(icon);
+            bool removable = g_volume_can_eject(v);
+            if(GDrive* d = g_volume_get_drive(v)) {
+                removable = removable || g_drive_is_removable(d) || g_drive_is_media_removable(d);
+                g_object_unref(d);
+            }
+            e.canEject = g_volume_can_eject(v);
+            GMount* mount = g_volume_get_mount(v);
+            fill(e, mount);
+            if(mount) {
+                seenMounts.insert(idOfMount(mount));
+                if(GFile* root = g_mount_get_root(mount)) {
+                    if(isNetworkRoot(root)) { e.kind = ExplorerDriveEntry::Network; e.canDisconnect = true; e.canEject = false; }
+                    g_object_unref(root);
+                }
+                g_object_unref(mount);
+            }
+            if(e.kind != ExplorerDriveEntry::Network) e.kind = optical ? ExplorerDriveEntry::Optical : (removable ? ExplorerDriveEntry::Removable : ExplorerDriveEntry::Fixed);
+            if(e.kind == ExplorerDriveEntry::Optical) {
+                // Windows: "Unidade de CD (D:)" is the first line and the disc label the second one.
+                e.label = e.name;
+                e.name = QCoreApplication::translate("ExplorerComputer", "Unidade de CD");
+            }
+            list << e;
+        }
+        g_list_free_full(volumes, g_object_unref);
+        // optical drives without a disc have no GVolume: the Windows page still shows "Unidade de CD" (name only, no bar)
+        GList* drives = g_volume_monitor_get_connected_drives(monitor);
+        for(GList* l = drives; l; l = l->next) {
+            GDrive* d = G_DRIVE(l->data);
+            if(g_drive_has_volumes(d) || g_drive_has_media(d)) continue;
+            GIcon* icon = g_drive_get_icon(d);
+            const bool optical = iconIsOptical(icon);
+            if(icon) g_object_unref(icon);
+            if(!optical) continue;
+            ExplorerDriveEntry e;
+            char* dn = g_drive_get_name(d);
+            e.id = QStringLiteral("drv:") + fromC(dn);
+            g_free(dn);
+            e.name = QCoreApplication::translate("ExplorerComputer", "Unidade de CD");
+            e.kind = ExplorerDriveEntry::Optical;
+            list << e;
+        }
+        g_list_free_full(drives, g_object_unref);
+        // mounts without a volume: network shares (smb://, sftp://, ...) and other virtual mounts the user opened
+        GList* mountList = g_volume_monitor_get_mounts(monitor);
+        for(GList* l = mountList; l; l = l->next) {
+            GMount* m = G_MOUNT(l->data);
+            if(g_mount_is_shadowed(m)) continue;
+            if(GVolume* vol = g_mount_get_volume(m)) { g_object_unref(vol); continue; }
+            ExplorerDriveEntry e;
+            e.id = idOfMount(m);
+            if(seenMounts.contains(e.id)) continue;
+            char* name = g_mount_get_name(m);
+            e.name = fromC(name);
+            g_free(name);
+            fill(e, m);
+            bool net = false;
+            if(GFile* root = g_mount_get_root(m)) { net = isNetworkRoot(root); g_object_unref(root); }
+            e.kind = net ? ExplorerDriveEntry::Network : ExplorerDriveEntry::Fixed;
+            e.canDisconnect = net;
+            e.canEject = !net && g_mount_can_eject(m);
+            if(!net && e.uri.isEmpty()) continue;
+            list << e;
+        }
+        g_list_free_full(mountList, g_object_unref);
+
+        for(ExplorerDriveEntry& e : list) {
+            queryTotals(e);
+            const auto s = space.constFind(e.id);
+            if(s != space.cend() && spaceUri.value(e.id) == e.uri) { e.total = s->total; e.free = s->free; e.fsType = s->fs; }
+        }
+        entries = list;
+    }
+};
+
+ExplorerGioComputerSource::ExplorerGioComputerSource(QObject* parent) : ExplorerComputerSource(parent), d(new Private) {
+    d->q = this;
+    d->monitor = g_volume_monitor_get();
+    d->cancel = g_cancellable_new();
+    d->debounce.setSingleShot(true);
+    d->debounce.setInterval(150);
+    connect(&d->debounce, &QTimer::timeout, this, [this] { d->scan(); Q_EMIT changed(); });
+    for(const char* sig : {"volume-added", "volume-removed", "volume-changed", "mount-added", "mount-removed", "mount-changed", "drive-connected",
+                           "drive-disconnected", "drive-changed"})
+        d->handlers << g_signal_connect(d->monitor, sig, G_CALLBACK(Private::onMonitorEvent), d);
+    d->scan();
+}
+
+ExplorerGioComputerSource::~ExplorerGioComputerSource() {
+    ++d->generation;
+    g_cancellable_cancel(d->cancel);
+    for(gulong h : std::as_const(d->handlers)) g_signal_handler_disconnect(d->monitor, h);
+    g_object_unref(d->cancel);
+    g_object_unref(d->monitor);
+    delete d;
+}
+
+QList<ExplorerDriveEntry> ExplorerGioComputerSource::entries() const { return d->entries; }
+
+void ExplorerGioComputerSource::refresh() {
+    // Atualizar: forget the cached capacities, rescan (no mount, no unmount)
+    ++d->generation;
+    d->space.clear();
+    d->spaceUri.clear();
+    d->scan();
+    Q_EMIT changed();
+}
+
+void ExplorerGioComputerSource::open(const QString& id, std::function<void(const QString&, const QString&)> done) {
+    if(id == QLatin1String("root")) { done(QStringLiteral("file:///"), QString()); return; }
+    for(const ExplorerDriveEntry& e : std::as_const(d->entries))
+        if(e.id == id && e.mounted && !e.uri.isEmpty()) { done(e.uri, QString()); return; }
+    // not mounted: the one place where this page mounts, because the user asked for it (double click / Enter / Abrir)
+    GList* volumes = g_volume_monitor_get_volumes(d->monitor);
+    GVolume* target = nullptr;
+    for(GList* l = volumes; l && !target; l = l->next)
+        if(idOfVolume(G_VOLUME(l->data)) == id) target = G_VOLUME(g_object_ref(l->data));
+    g_list_free_full(volumes, g_object_unref);
+    if(!target) { done(QString(), QCoreApplication::translate("ExplorerComputer", "A unidade não está mais disponível.")); return; }
+    auto* op = new Fm::MountOperation(true);
+    QPointer<ExplorerGioComputerSource> self(this);
+    connect(op, &Fm::MountOperation::finished, this, [self, op, target, done](GError* error) {
+        QString uri, message;
+        if(error) message = fromC(error->message);
+        else if(GMount* m = g_volume_get_mount(target)) { uri = uriOfMount(m); g_object_unref(m); }
+        g_object_unref(target);
+        Q_UNUSED(op);
+        if(self) { self->d->debounce.start(); }
+        done(uri, uri.isEmpty() && message.isEmpty() ? QCoreApplication::translate("ExplorerComputer", "Não foi possível montar a unidade.") : message);
+    });
+    op->mount(target);
+}
+
+void ExplorerGioComputerSource::eject(const QString& id) {
+    GList* volumes = g_volume_monitor_get_volumes(d->monitor);
+    GVolume* vol = nullptr;
+    for(GList* l = volumes; l && !vol; l = l->next)
+        if(idOfVolume(G_VOLUME(l->data)) == id) vol = G_VOLUME(g_object_ref(l->data));
+    g_list_free_full(volumes, g_object_unref);
+    auto* op = new Fm::MountOperation(true);
+    if(vol) {
+        GMount* m = g_volume_get_mount(vol);
+        bool network = false;
+        if(m) { for(const ExplorerDriveEntry& e : std::as_const(d->entries)) if(e.id == id) network = e.canDisconnect; }
+        if(m) g_object_unref(m);
+        if(network) op->unmount(vol); else op->eject(vol);
+        g_object_unref(vol);
+        return;
+    }
+    GList* mountList = g_volume_monitor_get_mounts(d->monitor);
+    for(GList* l = mountList; l; l = l->next) {
+        GMount* m = G_MOUNT(l->data);
+        if(idOfMount(m) != id) continue;
+        if(g_mount_can_eject(m)) op->eject(m); else op->unmount(m);
+        g_list_free_full(mountList, g_object_unref);
+        return;
+    }
+    g_list_free_full(mountList, g_object_unref);
+    delete op;
+}
+
+namespace {
+std::function<ExplorerComputerSource*(QObject*)>& sourceFactory() {
+    static std::function<ExplorerComputerSource*(QObject*)> f;
+    return f;
+}
+}  // namespace
+
+ExplorerComputerSource* explorerCreateComputerSource(QObject* parent) {
+    if(sourceFactory()) return sourceFactory()(parent);
+    return new ExplorerGioComputerSource(parent);
+}
+
+void explorerSetComputerSourceFactory(std::function<ExplorerComputerSource*(QObject*)> factory) { sourceFactory() = std::move(factory); }
+
+}  // namespace PCManFM

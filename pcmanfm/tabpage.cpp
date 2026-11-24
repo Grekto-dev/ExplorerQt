@@ -21,11 +21,15 @@
 #include "tabpage.h"
 #include "explorercontent.h"
 #include "launcher.h"
+#include "explorercomputerpage.h"
+#include "explorerproperties.h"
+#include <libfm-qt6/core/bookmarks.h>
 #include "explorerstyle_nav.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/mountoperation.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 #include <libfm-qt6/cachedfoldermodel.h>
+#include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/utilities.h>
 #include <QApplication>
@@ -182,6 +186,7 @@ TabPage::~TabPage() {
     if(proxyModel_) {
         delete proxyModel_;
     }
+    delete emptyModel_;
     if(folderModel_) {
         disconnect(folderModel_, &Fm::FolderModel::fileSizeChanged, this, &TabPage::onFileSizeChanged);
         disconnect(folderModel_, &Fm::FolderModel::filesAdded, this, &TabPage::onFilesAdded);
@@ -697,6 +702,10 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     if(filterBar_){
         filterBar_->clear();
     }
+    const bool toComputer = ExplorerComputerPage::isComputerPath(newPath);
+    if(computerActive_ && toComputer) {
+        return; // already on Este Computador
+    }
     if(folder_) {
         // we're already in the specified dir
         if(newPath == folder_->path()) {
@@ -711,6 +720,20 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     restorePending_ = false;
     ++navGeneration_;
     clearExplorerViewMode();
+    if(computerActive_) {
+        // leaving Este Computador: same bookkeeping as leaving a folder (the scroll position goes to the history item)
+        statusText_[StatusTextSelectedFiles] = QString();
+        lastFolderPath_ = computerPath_;
+        restorePending_ = addHistory;
+        if(restorePending_) {
+            restorePath_ = computerPath_;
+            restoreHistory_ = history_;
+        }
+        if(addHistory) {
+            history_.currentItem().setScrollPos(scrollValue());
+        }
+        leaveComputer();
+    }
     if(folder_) {
 
         // reset the status selected text
@@ -729,8 +752,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         if(addHistory) {
             // store current scroll pos in the browse history
             BrowseHistoryItem& item = history_.currentItem();
-            QAbstractItemView* childView = folderView_->childView();
-            item.setScrollPos(childView->verticalScrollBar()->value());
+            item.setScrollPos(scrollValue());
         }
 
         // free the previous model
@@ -743,6 +765,27 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         }
 
         freeFolder();
+    }
+
+    if(toComputer) {
+        // Este Computador: no Fm::Folder, no libfm model; the page reads the volumes through GIO
+        restorePending_ = false;
+        computerPath_ = newPath;
+        title_ = tr("Este Computador");
+        if(addHistory) {
+            history_.add(newPath);
+        }
+        enterComputer(newPath);
+        Q_EMIT titleChanged();
+        // a new tab chdirs from its constructor, before the window connects titleChanged: repeat it once the event loop runs
+        QTimer::singleShot(0, this, [this] { if(computerActive_) Q_EMIT titleChanged(); });
+        if(!addHistory && history_.size() > 0) {
+            const int pos = history_.currentItem().scrollPos();
+            QTimer::singleShot(0, computerPage_, [page = QPointer<ExplorerComputerPage>(computerPage_), pos] {
+                if(page) page->verticalScrollBar()->setValue(pos);
+            });
+        }
+        return;
     }
 
     changingDir_ = true;
@@ -809,25 +852,39 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
 }
 
 void TabPage::selectAll() {
+    if(computerActive_) {
+        computerPage_->selectAll();
+        return;
+    }
     folderView_->selectAll();
 }
 
 void TabPage::deselectAll() {
+    if(computerActive_) {
+        computerPage_->clearSelection();
+        return;
+    }
     folderView_->selectionModel()->clearSelection();
 }
 
 void TabPage::invertSelection() {
+    if(computerActive_) {
+        return;
+    }
     folderView_->invertSelection();
 }
 
 void TabPage::reload() {
+    if(computerActive_) {
+        computerPage_->refresh();   // rescans the volumes; never mounts anything
+        return;
+    }
     if(folder_) {
         // don't select or scroll to the previous folder after reload
         lastFolderPath_ = Fm::FilePath();
         // but remember the current scroll position
         BrowseHistoryItem& item = history_.currentItem();
-        QAbstractItemView* childView = folderView_->childView();
-        item.setScrollPos(childView->verticalScrollBar()->value());
+        item.setScrollPos(scrollValue());
 
         folder_->reload();
     }
@@ -859,8 +916,7 @@ void TabPage::onSelChanged() {
 void TabPage::backward() {
     // remember current scroll position
     BrowseHistoryItem& item = history_.currentItem();
-    QAbstractItemView* childView = folderView_->childView();
-    item.setScrollPos(childView->verticalScrollBar()->value());
+    item.setScrollPos(scrollValue());
 
     history_.backward();
     chdir(history_.currentPath(), false);
@@ -869,8 +925,7 @@ void TabPage::backward() {
 void TabPage::forward() {
     // remember current scroll position
     BrowseHistoryItem& item = history_.currentItem();
-    QAbstractItemView* childView = folderView_->childView();
-    item.setScrollPos(childView->verticalScrollBar()->value());
+    item.setScrollPos(scrollValue());
 
     history_.forward();
     chdir(history_.currentPath(), false);
@@ -880,8 +935,7 @@ void TabPage::jumpToHistory(int index) {
     if(index >= 0 && static_cast<size_t>(index) < history_.size()) {
         // remember current scroll position
         BrowseHistoryItem& item = history_.currentItem();
-        QAbstractItemView* childView = folderView_->childView();
-        item.setScrollPos(childView->verticalScrollBar()->value());
+        item.setScrollPos(scrollValue());
 
         history_.setCurrentIndex(index);
         chdir(history_.currentPath(), false);
@@ -926,6 +980,9 @@ const ExplorerViewModeSpec* TabPage::explorerViewModeFor(Fm::FolderView::ViewMod
 }
 
 const char* TabPage::explorerViewModeId() const {
+    if(computerActive_) {
+        return computerPage_->currentModeId();
+    }
     const auto* spec = explorerViewModeFor(folderView_->viewMode());
     return spec ? spec->id : nullptr;
 }
@@ -950,7 +1007,16 @@ void TabPage::clearExplorerViewMode() {
     }
 }
 
+static QByteArray sComputerMode = "tiles";   // session-wide choice of the Este Computador mode (Windows default: Blocos)
+
 bool TabPage::setExplorerViewMode(const char* id) {
+    if(computerActive_) {
+        const bool ok = computerPage_->setModeId(id);
+        if(ok) {
+            sComputerMode = id;
+        }
+        return ok;
+    }
     const auto* spec = explorerViewModeSpec(id);
     const auto currentPath = path();
     if(!spec || !spec->available || !currentPath) {
@@ -971,6 +1037,13 @@ void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode) {
 }
 
 void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
+    if(computerActive_) {
+        // status-bar buttons / legacy actions: closest Este Computador modes (mapping NOT measured)
+        const char* id = mode == Fm::FolderView::DetailedListMode ? "details" : mode == Fm::FolderView::CompactMode ? "list"
+                       : mode == Fm::FolderView::IconMode ? "m" : "l";
+        setExplorerViewMode(id);
+        return;
+    }
     Settings& settings = static_cast<Application*>(qApp)->settings();
     if(!explorerViewModeFor(mode)) {
         clearExplorerViewMode();
@@ -1001,6 +1074,13 @@ void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
 }
 
 void TabPage::sort(int col, Qt::SortOrder order) {
+    if(computerActive_) {
+        using S = ExplorerComputerPage::Sort;
+        const S s = col == Fm::FolderModel::ColumnFileType ? S::Type : col == Fm::FolderModel::ColumnFileSize ? S::TotalSize
+                  : col == Fm::FolderModel::ColumnFileDTime ? S::FreeSpace : S::Name;
+        computerPage_->setSort(s, order);
+        return;
+    }
     if(proxyModel_) {
         proxyModel_->sort(col, order);
     }
@@ -1068,6 +1148,11 @@ void TabPage::saveFolderSorting() {
 
 void TabPage::applyFilter() {
     if(proxyModel_ == nullptr) {
+        return;
+    }
+    if(computerActive_) {
+        computerPage_->setFilter(proxyFilter_->getFilterStr());   // "Pesquisar em Este Computador" filters the tiles by name
+        updateComputerStatus();
         return;
     }
 
@@ -1229,6 +1314,118 @@ bool TabPage::canOpenAdmin() {
         QMessageBox::critical(parentWidget()->window(), QObject::tr("Error"), QObject::tr("Cannot open as Admin."));
     }
     return false;
+}
+// ---- Este Computador ------------------------------------------------------------------------------------------------
+
+int TabPage::scrollValue() const {
+    if(computerActive_ && computerPage_) {
+        return computerPage_->verticalScrollBar()->value();
+    }
+    return folderView_->childView()->verticalScrollBar()->value();
+}
+
+int TabPage::computerSortColumn() const {
+    using S = ExplorerComputerPage::Sort;
+    switch(computerPage_->sortKey()) {
+    case S::Type: return Fm::FolderModel::ColumnFileType;
+    case S::TotalSize: return Fm::FolderModel::ColumnFileSize;
+    case S::FreeSpace: return Fm::FolderModel::ColumnFileDTime;   // the toolbar menu has no "Espaço livre"; the hidden DTime row stands in
+    default: return Fm::FolderModel::ColumnFileName;
+    }
+}
+
+Qt::SortOrder TabPage::computerSortOrder() const {
+    return computerPage_->sortOrder();
+}
+
+void TabPage::enterComputer(const Fm::FilePath& path) {
+    Q_UNUSED(path);
+    if(!computerPage_) {
+        auto* source = explorerCreateComputerSource(this);
+        computerPage_ = new ExplorerComputerPage(source, this);
+        verticalLayout->insertWidget(0, computerPage_);
+        connect(computerPage_, &ExplorerComputerPage::openRequested, this, [this](const QString& uri, int target) {
+            Q_EMIT computerOpenRequested(Fm::FilePath::fromUri(uri.toUtf8().constData()), target);
+        });
+        connect(computerPage_, &ExplorerComputerPage::statusChanged, this, &TabPage::updateComputerStatus);
+        connect(computerPage_, &ExplorerComputerPage::modeChanged, this, &TabPage::computerViewChanged);
+        connect(computerPage_, &ExplorerComputerPage::sortChanged, this, &TabPage::computerViewChanged);
+        connect(computerPage_, &ExplorerComputerPage::backRequested, this, &TabPage::backwardRequested);
+        connect(computerPage_, &ExplorerComputerPage::forwardRequested, this, &TabPage::forwardRequested);
+        connect(computerPage_, &ExplorerComputerPage::errorOccurred, this, [this](const QString& message) {
+            QMessageBox::warning(window(), tr("Este Computador"), message);
+        });
+        computerPage_->fillViewMenu = [this](QMenu* menu) { Q_EMIT computerViewMenuRequested(menu); };
+        computerPage_->addNetworkLocation = [this] { Q_EMIT computerAddNetworkRequested(); };
+        computerPage_->isPinned = [](const QString& uri) {
+            const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
+            for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
+                if(item->path() == p) return true;
+            }
+            return false;
+        };
+        computerPage_->showProperties = [this](const QString& uri) {
+            // the mount root of a local volume (a sync query of a native root cannot stall); network roots offer no Propriedades
+            const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
+            GFileInfo* gi = g_file_query_info(p.gfile().get(), "standard::*,filesystem::*,time::*,access::*,unix::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+            if(gi) {
+                auto info = std::make_shared<const Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, p);
+                showExplorerProperties(info, window());
+            }
+        };
+        computerPage_->togglePin = [](const QString& uri) {
+            const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
+            auto bookmarks = Fm::Bookmarks::globalInstance();
+            std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;
+            for(const auto& item : bookmarks->items()) {
+                if(item->path() == p) existing.push_back(item);
+            }
+            if(!existing.empty()) {
+                for(const auto& item : existing) bookmarks->remove(item);
+            }
+            else {
+                QString name = QString::fromUtf8(p.baseName().get());
+                name.replace(QLatin1Char('\n'), QLatin1Char(' '));
+                bookmarks->insert(p, name, -1);
+            }
+            QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection);
+        };
+    }
+    if(!emptyModel_) {
+        emptyModel_ = new Fm::FolderModel();
+    }
+    proxyModel_->setSourceModel(emptyModel_);   // no rows, no folder: the libfm view stays alive but hidden
+    computerActive_ = true;
+    folderView_->hide();
+    folderView_->childView()->setFocusProxy(computerPage_);   // MainWindow focuses folderView()->childView(): the page gets it
+    computerPage_->setFilter(QString());
+    computerPage_->setModeId(sComputerMode);
+    computerPage_->show();
+    statusText_[StatusTextFSInfo].clear();
+    Q_EMIT statusChanged(StatusTextFSInfo, QString());
+    updateComputerStatus();
+}
+
+void TabPage::leaveComputer() {
+    if(!computerActive_) {
+        return;
+    }
+    computerActive_ = false;
+    if(computerPage_) {
+        computerPage_->hide();
+    }
+    folderView_->childView()->setFocusProxy(nullptr);
+    folderView_->show();
+}
+
+void TabPage::updateComputerStatus() {
+    if(!computerActive_ || !computerPage_) {
+        return;
+    }
+    statusText_[StatusTextNormal] = computerPage_->statusText();
+    statusText_[StatusTextSelectedFiles] = computerPage_->selectionStatusText();
+    Q_EMIT statusChanged(StatusTextNormal, statusText_[StatusTextNormal]);
+    Q_EMIT statusChanged(StatusTextSelectedFiles, statusText_[StatusTextSelectedFiles]);
 }
 
 } // namespace PCManFM
