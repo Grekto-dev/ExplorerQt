@@ -181,6 +181,7 @@ add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DI
 add_subdirectory(properties)
 add_subdirectory(textfit)
 add_subdirectory(details)
+add_subdirectory(integration)
 
 # WS1 (clean chrome wiring): the same pixel-test binary with the clean set forced from the first line (environment wins over
 # Appearance/IconSet). Only the dual build embeds the clean resources. explorer-chrome above keeps pinning Fluent; the WS1 tests
