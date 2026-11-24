@@ -78,6 +78,10 @@ QString ExplorerAnimation::buttonStyleSheet() {
         "QToolButton:hover { background:%1; }"
         "QToolButton:pressed { background:%2; }"
         "QToolButton:checked { background:%2; }"
+        // a button flagged plainChecked keeps its normal look while checked (the Details button: the open pane changes nothing on it)
+        "QToolButton[plainChecked=\"true\"]:checked { background:transparent; }"
+        "QToolButton[plainChecked=\"true\"]:checked:hover { background:%1; }"
+        "QToolButton[plainChecked=\"true\"]:checked:pressed { background:%2; }"
         "QToolButton:focus { outline:1px solid %3; outline-offset:-2px; }"
         "QToolButton:disabled { color:%4; }")
         .arg(QLatin1String(c.cmdHover), QLatin1String(c.cmdPressed), QLatin1String(c.accent), QLatin1String(c.textDisabled));

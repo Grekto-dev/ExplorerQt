@@ -285,6 +285,8 @@ private:
     QLineEdit* explorerSearch_ = nullptr;
     QAction* explorerShare_ = nullptr;
     QAction* explorerDetails_ = nullptr;
+    class ExplorerDetailsPane* detailsPane_ = nullptr;   // Alt+Shift+P pane (explorerdetailspane.cpp)
+    void setupExplorerDetails();
     QActionGroup* explorerViewModes_ = nullptr;
     bool explorerDark_ = false; // scheme the chrome stylesheet was last generated for
     QString explorerIconSet_;   // icon set (ExplorerIcons::iconSetName()) it was last generated for

@@ -18,6 +18,7 @@
 */
 
 #include "mainwindow.h"
+#include "explorerdetailspane.h"
 #include <cmath>
 #include <QSignalBlocker>
 
@@ -1831,6 +1832,7 @@ void MainWindow::updateSelectedActions() {
 void MainWindow::updateUIForCurrentPage(bool setFocus) {
     TabPage* tabPage = currentPage();
     updateExplorerSearch();
+    if(detailsPane_) detailsPane_->setPage(tabPage);
 
     if(tabPage) {
         setWindowTitle(tabPage->title());
@@ -1971,6 +1973,7 @@ void MainWindow::onTabPageTitleChanged() {
 void MainWindow::onTabPageStatusChanged(int type, QString statusText) {
     TabPage* tabPage = static_cast<TabPage*>(sender());
     if(tabPage == currentPage()) {
+        if(detailsPane_) detailsPane_->setPage(tabPage);   // new folder/selection: the details pane follows
         switch(type) {
         case TabPage::StatusTextNormal:
         case TabPage::StatusTextSelectedFiles: {

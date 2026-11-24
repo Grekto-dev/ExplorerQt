@@ -134,7 +134,7 @@ private:
             if(!c.fullText.isEmpty() && c.fullText != c.text) {   // declared elision
                 if(w->toolTip() != c.fullText) fail(w, c.fullText, QStringLiteral("elisão declarada sem tooltip com o texto completo"));
                 const int dots = c.text.indexOf(QChar(0x2026));
-                if(dots <= 0 || dots >= c.text.size() - 1) fail(w, c.text, QStringLiteral("elisão que não é do meio"));
+                if(c.elideAtEnd ? (dots <= 0 || dots != c.text.size() - 1) : (dots <= 0 || dots >= c.text.size() - 1)) fail(w, c.text, c.elideAtEnd ? QStringLiteral("elisão declarada no fim, mas o … não está no fim") : QStringLiteral("elisão que não é do meio"));
                 if(const QString p = fitProblem(fm, c.text, c.rect.size(), false); !p.isEmpty()) fail(w, c.text, p);
                 continue;
             }

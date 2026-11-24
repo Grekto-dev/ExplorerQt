@@ -25,6 +25,8 @@ struct TextFitCell {
     // Deliberate elision (long paths): `text` is the elided form, `fullText` the real one; the widget must then offer the
     // full text as tooltip and copy it. Left empty for text that must be shown whole.
     QString fullText;
+    // The elision is at the END ("C:\Usuários\Público\p8d-fixt…", as the Windows details pane does) instead of the middle.
+    bool elideAtEnd = false;
 };
 
 class TextFitProvider {

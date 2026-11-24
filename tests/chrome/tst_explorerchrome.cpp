@@ -650,10 +650,9 @@ private Q_SLOTS:
         QCOMPARE(find(QStringLiteral("explorerView"))->text(), QStringLiteral("Visualizar"));
         QCOMPARE(find(QStringLiteral("explorerDetails"))->text(), QStringLiteral("Detalhes"));
         const auto* details = find(QStringLiteral("explorerDetails"));
-        QVERIFY(!details->isEnabled());
-        QVERIFY(details->defaultAction() && !details->defaultAction()->isEnabled());
-        QVERIFY(!details->defaultAction()->isCheckable());
-        QCOMPARE(details->toolTip(), QStringLiteral("Painel de detalhes (indisponível nesta versão)"));
+        QVERIFY(details->isEnabled());   // fase 8, item 10: the button now toggles the details pane (tests/details)
+        QVERIFY(details->defaultAction() && details->defaultAction()->isEnabled() && details->defaultAction()->isCheckable());
+        QCOMPARE(details->toolTip(), QStringLiteral("Mostrar ou ocultar o painel de detalhes."));
         QVERIFY(!find(QStringLiteral("explorerShare"))->isEnabled());
         QCOMPARE(find(QStringLiteral("explorerCopy"))->toolButtonStyle(), Qt::ToolButtonIconOnly);
         // Detalhes sits at the right edge, after the spacer
@@ -711,17 +710,15 @@ private Q_SLOTS:
         QCOMPARE(b->devicePixelRatioF(), dpr);
         QCOMPARE(b->iconSize(), QSize(20, 20));
         const QIcon icon = b->icon();
-        const bool details = name == QLatin1String("explorerDetails");
-        QCOMPARE(b->isEnabled(), !details);
+        QVERIFY(b->isEnabled());   // Detalhes is enabled too since item 10: it goes through the same enabled/disabled states
         struct State { bool dark; bool enabled; QImage actual; QImage ink; };
         QList<State> states;
         // Capture all transitions on the same widget before ever replacing its icon.
         for(const bool dark : {false, true, false}) {
             for(const bool enabled : {true, false}) {
-                if(details && enabled) continue;
                 QApplication::setPalette(dark ? darkPalette() : lightPalette());
                 QCOMPARE(ExplorerAnimation::darkMode(), dark);
-                if(!details) b->setEnabled(enabled);
+                b->setEnabled(enabled);
                 QCOMPARE(b->isEnabled(), enabled);
                 QCOMPARE(b->icon().cacheKey(), icon.cacheKey());
                 states.append(State{dark, enabled, b->grab().toImage(), {}});
@@ -730,7 +727,7 @@ private Q_SLOTS:
         }
         for(auto& state : states) {
             QApplication::setPalette(state.dark ? darkPalette() : lightPalette());
-            if(!details) b->setEnabled(state.enabled);
+            b->setEnabled(state.enabled);
             const auto mode = state.enabled ? QIcon::Normal : QIcon::Disabled;
             // Oracle: render into the physical grid at 1x, then tag it for
             // the screen. This does not use the DPR>1 CommandIcon path.
@@ -761,16 +758,11 @@ private Q_SLOTS:
             }
             QVERIFY(peakDelta >= 30);
         }
-        if(details) {
-            QVERIFY(states[0].ink != states[1].ink);
-            QCOMPARE(states[0].ink, states[2].ink);
-        } else {
-            QVERIFY(states[0].ink != states[1].ink); // enabled -> disabled in light
-            QVERIFY(states[2].ink != states[3].ink); // enabled -> disabled in dark
-            QVERIFY(states[0].ink != states[2].ink && states[1].ink != states[3].ink);
-            QCOMPARE(states[0].ink, states[4].ink);
-            QCOMPARE(states[1].ink, states[5].ink);
-        }
+        QVERIFY(states[0].ink != states[1].ink); // enabled -> disabled in light
+        QVERIFY(states[2].ink != states[3].ink); // enabled -> disabled in dark
+        QVERIFY(states[0].ink != states[2].ink && states[1].ink != states[3].ink);
+        QCOMPARE(states[0].ink, states[4].ink);
+        QCOMPARE(states[1].ink, states[5].ink);
     }
     void commandBarKeepsEveryButtonAtMinimumWidth() {
         auto w = open(lightPalette());
@@ -902,9 +894,9 @@ private Q_SLOTS:
         auto* share = w->findChild<QToolButton*>(QStringLiteral("explorerShare"));
         auto* details = w->findChild<QToolButton*>(QStringLiteral("explorerDetails"));
         QVERIFY(share && share->defaultAction() && !share->isEnabled() && !share->defaultAction()->isEnabled());
-        QVERIFY(details && details->defaultAction() && !details->isEnabled() && !details->defaultAction()->isCheckable());
+        QVERIFY(details && details->defaultAction() && details->isEnabled() && details->defaultAction()->isCheckable());
         QCOMPARE(details->accessibleName(), QStringLiteral("Detalhes"));
-        QVERIFY(details->toolTip().contains(QStringLiteral("indisponível")));
+        QVERIFY(details->toolTip().contains(QStringLiteral("painel de detalhes")));
     }
     void moreOptionsOpensFolderOptionsAndAdvancedKeepsPreferences() {
         auto w = open(darkPalette());
@@ -1834,15 +1826,15 @@ private Q_SLOTS:
             });
         }
     }
-    // D6: Detalhes keeps its disabled state and tooltip, and takes panel-details in the clean set.
+    // D6: Detalhes takes panel-details in the clean set (it is enabled since item 10: it toggles the details pane).
     void cleanDetailsButtonUsesPanelDetailsAndStaysDisabled() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
         IconSetScope clean(true);
         auto w = open(lightPalette());
         auto* b = w->findChild<QToolButton*>(QStringLiteral("explorerDetails"));
         QVERIFY(b);
-        QVERIFY(!b->isEnabled());
-        QCOMPARE(b->toolTip(), QStringLiteral("Painel de detalhes (indisponível nesta versão)"));
+        QVERIFY(b->isEnabled());
+        QCOMPARE(b->toolTip(), QStringLiteral("Mostrar ou ocultar o painel de detalhes."));
         QCOMPARE(b->iconSize(), QSize(20, 20));
         for(const bool dark : {false, true}) {
             QApplication::setPalette(dark ? darkPalette() : lightPalette());
