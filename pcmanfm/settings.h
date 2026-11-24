@@ -569,6 +569,12 @@ public:
         lastWindowMaximized_ = lastWindowMaximized;
     }
 
+    // Explorer details pane (Alt+Shift+P): shown or not, and its width in logical px (kept across sessions).
+    bool detailsPaneVisible() const { return detailsPaneVisible_; }
+    void setDetailsPaneVisible(bool visible) { detailsPaneVisible_ = visible; }
+    int detailsPaneWidth() const { return detailsPaneWidth_; }
+    void setDetailsPaneWidth(int width) { detailsPaneWidth_ = width; }
+
     int splitterPos() const {
         return splitterPos_;
     }
@@ -1161,6 +1167,8 @@ private:
     int lastWindowHeight_;
     bool lastWindowMaximized_;
     int splitterPos_;
+    bool detailsPaneVisible_ = false;
+    int detailsPaneWidth_ = 302;
     bool sidePaneVisible_;
     Fm::SidePane::Mode sidePaneMode_;
     bool showMenuBar_;

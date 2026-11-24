@@ -480,7 +480,7 @@ private:
 class CommandDivider final : public QWidget {
 public:
     explicit CommandDivider(QWidget* parent) : QWidget(parent) {
-        setFixedSize(5, 34);
+        setFixedSize(5, 36);   // the 36 px height of the buttons: the 32 px line sits at +2, as the plates did before the bar moved (item 12)
     }
 private:
     void paintEvent(QPaintEvent*) override {
@@ -488,8 +488,8 @@ private:
         const int body = dark ? 44 : 240;
         const int end = dark ? 39 : 244;
         QPainter p(this);
-        p.fillRect(3, 0, 1, 32, QColor(end, end, end));
-        p.fillRect(3, 1, 1, 30, QColor(body, body, body));
+        p.fillRect(3, 2, 1, 32, QColor(end, end, end));
+        p.fillRect(3, 3, 1, 30, QColor(body, body, body));
     }
 };
 
@@ -1355,14 +1355,14 @@ QToolButton { border:0; background:transparent; border-radius:4px; padding:5px; 
 QToolButton:hover { background:@cmdHover@; }
 QToolButton:pressed, QToolButton:checked { background:@cmdPressed@; }
 QToolButton:disabled { color:@textDisabled@; }
-QToolBar#explorerCommands QToolButton { padding:0 5px; }
+QToolBar#explorerCommands QToolButton { padding:4px 5px 0 5px; }   /* the plate moved 2 px up (item 12); this keeps glyph and label where the VM measured them */
 QToolBar#explorerCommands QToolButton::menu-indicator { image:url(@chevronDown@); width:@chevronBox@px; height:@chevronBox@px; subcontrol-origin:padding; subcontrol-position:right center; right:@chevronRight@px; }
 QToolBar#explorerCommands QToolButton[popupMode="2"] { padding-right:20px; }
 QToolBar#explorerCommands QToolButton#explorerNew { padding-left:7px; }
 QToolBar#explorerCommands QToolButton#explorerNew::menu-indicator { right:@chevronRightNew@px; }
 QToolBar#explorerCommands QToolButton#explorerSort { padding-left:11px; }
 QToolBar#explorerCommands QToolButton#explorerView { padding-left:12px; }
-QToolBar#explorerCommands QToolButton#explorerDetails { padding-left:2px; }
+QToolBar#explorerCommands QToolButton#explorerDetails { padding-left:7px; padding-right:0; }
 QToolBar#explorerCommands QToolButton#explorerMore, QToolBar#explorerCommands QToolButton#explorerAdvanced { padding-right:5px; }
 QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator, QToolBar#explorerCommands QToolButton#explorerAdvanced::menu-indicator { image:none; width:0; height:0; }
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
@@ -1629,15 +1629,15 @@ void MainWindow::setupExplorerChrome() {
     connect(moreMenu->addAction(moreIcon("settings", "more-options"), tr("Opções")), &QAction::triggered, this, moreOptions);
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
     // No separate "Propriedades" button (A11 has none): the QActions stay in the context menus and on Alt+Enter.
-    // "Detalhes" toggles the details pane in Windows; this app has no details pane, so the button is present but disabled.
-    explorerDetails_ = new QAction(seamIcon("panel-details", QIcon(new CommandIcon(CommandGlyph::Details))),tr("Detalhes"),this); explorerDetails_->setEnabled(false);
-    explorerDetails_->setToolTip(tr("Painel de detalhes (indisponível nesta versão)"));
+    // "Detalhes" shows/hides the details pane (explorerdetailspane.cpp makes the action checkable, adds Alt+Shift+P and the tooltip).
+    explorerDetails_ = new QAction(seamIcon("panel-details", QIcon(new CommandIcon(CommandGlyph::Details))),tr("Detalhes"),this);
     explorerCommands_->addAction(explorerDetails_);
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerDetails_))) {
-        b->setObjectName(QStringLiteral("explorerDetails")); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        b->setIconSize(QSize(20,20)); b->setMinimumWidth(91); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
+        b->setObjectName(QStringLiteral("explorerDetails")); b->setProperty("plainChecked", true); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        b->setIconSize(QSize(20,20)); b->setMinimumWidth(92); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
     }
     addToolBarBreak(Qt::TopToolBarArea); addToolBar(Qt::TopToolBarArea,explorerCommands_);
+    setupExplorerDetails();
     ui.statusbar->setSizeGripEnabled(false); ui.splitter->setHandleWidth(1); ui.splitter->setSizes({180,924}); ui.sidePane->setIconSize(QSize(16,16));
     if(auto* combo = ui.sidePane->findChild<QComboBox*>()) combo->hide();
     if(auto* layout = ui.sidePane->layout()) layout->setContentsMargins(0,0,0,0);
