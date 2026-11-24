@@ -13,6 +13,11 @@ REF = Path('/home/pedro/win11-explorer-qt/.state/p7/ref')
 INV = json.loads((REF / 'inventory.json').read_text())
 ST = json.loads((HERE / 'd1_styles.json').read_text())
 DATE = '2026-11-21'
+USER_REF = Path('/home/pedro/win11-explorer-qt/.state/p8/user/1-folder-reference.png')
+# yellow-folder family: the bottom lip of the SCALABLE art follows the user's reference picture (2026-11-23); the VM crops show a darker
+# gold lip (#E4A728, dE 13-22 away). The @16/@32 art keeps the VM lip (their only evidence).
+YELLOW = {'folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-zip', 'folder-hidden', 'favorites', 'folder-contacts',
+          'folder-saved-games', 'folder-links', 'folder-searches', 'shared-folder'}
 
 NAMES = ['folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-zip', 'folder-hidden', 'desktop', 'downloads', 'documents',
          'pictures', 'music', 'videos', 'favorites', 'folder-contacts', 'folder-saved-games', 'folder-links', 'folder-searches',
@@ -33,7 +38,7 @@ REFID = {
 NOTES = {
     'folder': 'folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) '
               '#FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient '
-              '#FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; '
+              '#FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728 on the VM crops (scalable art: #FCBD18 as in the user reference picture, see lip_reference); '
               'same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points.',
     'folder-open': 'NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured.',
     'folder-empty': 'pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256).',
@@ -129,6 +134,12 @@ def main():
             if n in ST:
                 notes['measured_colours'] = {k: v for k, v in ST[n].items() if k in ('tab_left', 'rim', 'shade', 'band', 'hi_left', 'hi_right')}
                 notes['measured_colours']['front_gradient'] = '%s -> %s' % (ST[n]['grad']['c0'], ST[n]['grad']['c1'])
+            if n in YELLOW and '@' not in stem and USER_REF.is_file():
+                import hashlib
+                notes['lip_reference'] = {'colour': ST['folder']['band'], 'source': 'user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)',
+                                          'sha256': hashlib.sha256(USER_REF.read_bytes()).hexdigest(),
+                                          'vm_colour_disagrees': ST['folder']['band_vm'], 'revised': '2026-11-23',
+                                          'tab_shadow_ramp': 'non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)'}
             if n in ('shared-folder', 'folder-open') or stem == 'home':
                 notes['unmeasured'] = True
             prov.append({'id': stem, 'family': 'F1', 'ref_sha256': e['sha256'], 'refs': refs, 'method': 'hand-drawn', 'author': 'p7-d1',

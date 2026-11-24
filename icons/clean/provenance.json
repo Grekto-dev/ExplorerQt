@@ -1518,7 +1518,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@256 dark/300\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon.\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/home/favorites@256 dark/300\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon.\"}"
   },
   {
    "id": "favorites@16",
@@ -2700,7 +2700,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points.\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/folder/empty@256 dark/300\", \"measured_colours\": {\"band\": \"#FCBD18\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728 on the VM crops (scalable art: #FCBD18 as in the user reference picture, see lip_reference); same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points.\"}"
   },
   {
    "id": "folder-contacts",
@@ -2715,7 +2715,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@256 dark/300\", \"text\": \"yellow folder + brown disc with person cut-outs.\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/home/contatos@256 dark/300\", \"text\": \"yellow folder + brown disc with person cut-outs.\"}"
   },
   {
    "id": "folder-contacts@16",
@@ -2746,7 +2746,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256).\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256).\"}"
   },
   {
    "id": "folder-empty@16",
@@ -2794,7 +2794,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@256 dark/300\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel).\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/folder/hidden-folder@256 dark/300\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel).\"}"
   },
   {
    "id": "folder-hidden@16",
@@ -2841,7 +2841,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@256 dark/300\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar).\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/home/links@256 dark/300\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar).\"}"
   },
   {
    "id": "folder-links@16",
@@ -2872,7 +2872,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured.\", \"unmeasured\": true}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/folder/empty@256 dark/300\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured.\", \"unmeasured\": true}"
   },
   {
    "id": "folder-open@16",
@@ -2919,7 +2919,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@256 dark/300\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots).\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/home/jogos-salvos@256 dark/300\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots).\"}"
   },
   {
    "id": "folder-saved-games@16",
@@ -2949,7 +2949,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@256 dark/300\", \"text\": \"yellow folder + brown magnifier.\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/home/pesquisas@256 dark/300\", \"text\": \"yellow folder + brown magnifier.\"}"
   },
   {
    "id": "folder-searches@16",
@@ -2980,7 +2980,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@256 dark/300\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art.\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/folder/many@256 dark/300\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art.\"}"
   },
   {
    "id": "folder-with-items@16",
@@ -3028,7 +3028,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@256 dark/300\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop.\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/folder/folder-zip.zip@256 dark/300\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop.\"}"
   },
   {
    "id": "folder-zip@16",
@@ -3076,7 +3076,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@16 variant: simplified art]\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@16 dark/100\", \"measured_colours\": {\"band\": \"#FCBD18\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728 on the VM crops (scalable art: #FCBD18 as in the user reference picture, see lip_reference); same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@16 variant: simplified art]\"}"
   },
   {
    "id": "folder@32",
@@ -3092,7 +3092,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"measured_colours\": {\"band\": \"#E4A728\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728; same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@32 variant: simplified art]\"}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"measured_colours\": {\"band\": \"#FCBD18\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728 on the VM crops (scalable art: #FCBD18 as in the user reference picture, see lip_reference); same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@32 variant: simplified art]\"}"
   },
   {
    "id": "font",
@@ -4674,7 +4674,7 @@
    "method": "hand-drawn",
    "author": "p7-d1",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured.\", \"unmeasured\": true}"
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"lip_reference\": {\"colour\": \"#FCBD18\", \"revised\": \"2026-11-23\", \"sha256\": \"57bb3e3f35522e1816e3a00d1c5780792a4a5b78f8e8a9cd42dcfaaffb44d4ab\", \"source\": \"user picture 1-folder-reference.png (rows 280-283 of 401x347, identical along x)\", \"tab_shadow_ramp\": \"non-linear opacity ramp read off the VM 256 crop column (d1_styles_hand.json shade_ramp)\", \"vm_colour_disagrees\": \"#E4A728\"}, \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured.\", \"unmeasured\": true}"
   },
   {
    "id": "shared-folder@16",

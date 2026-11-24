@@ -77,4 +77,8 @@ if(Python3_Interpreter_FOUND)
         add_test(NAME clean-${_family} COMMAND ${Python3_EXECUTABLE} "${_family_test}")
         set_tests_properties(clean-${_family} PROPERTIES TIMEOUT 120)
     endforeach()
+    # Colour accuracy of the SHIPPED folder family (generated theme) against the measured numbers of the VM crops and the user's
+    # reference picture (tolerances declared in the file); also rejects the 36a0bf7 product paints.
+    add_test(NAME clean-d1-colors COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_d1_colors.py" -v)
+    set_tests_properties(clean-d1-colors PROPERTIES TIMEOUT 120)
 endif()

@@ -211,3 +211,212 @@ SSIM / IoU / MAE / dE76 do núcleo. Os recortes escuros repetem os de 16 px da p
 ## Arquivos
 
 `icons/clean/svg/*.svg` (d1), `icons/clean/fragments/d1.mapping.json` e `d1.provenance.json`, `tools/icons/drivers/d1_*.py` (`d1_baseline_leva2.json` guarda os números de antes), `tests/icons/test_clean_d1.py` (valida só os arquivos do d1, na branch ou na árvore mesclada). Nomes novos (`new:true`): `folder-hidden`, `folder-contacts`, `folder-saved-games`, `folder-links`, `folder-searches`, `library-documents`, `library-pictures`, `library-music`, `library-videos`.
+
+## Correção de cores 2026-11-23
+
+Relato do usuário: «as imagens de pasta recriadas ficaram com as cores erradas» (imagem de referência: `.state/p8/user/1-folder-reference.png`, 401×347, pasta amarela sobre `#282828`, fora do Git; SHA-256 nas notas de proveniência). Todos os números abaixo foram amostrados dos pixels (mediana por região), não estimados.
+
+### Causa
+
+O SVG autorado já estava certo (ΔE76 ≤ 1,5 contra as capturas da VM em todas as regiões). Quem errava era o **tema gerado**: `icons/clean/palette.json` tinha quatro regras `product_paint` para a família amarela (adicionadas no gate de contraste da fase 7) que recoloriam a pasta nos **dois** esquemas: aba/lábio para marrons `#714A13…#795511` (`both`), frente do escuro para `#FFF0A1/#FFF2C9` (lavada) e a pasta oculta do claro para marrom. O `d1_compare.py` pontua o SVG autorado, não o tema gerado, então a fase 7 não viu isso (a revisão só notou o «âmbar fosco» `#765313` a 2,53:1 sobre `#191919`: era o marrom do produto, não a referência). Erro medido do tema gerado antes da correção: aba **ΔE 60**, frente 12–40.
+
+### Referência medida (região = fração da caixa de tinta 224×176; mediana)
+
+| região | imagem do usuário (344 px) | VM 256 px (escuro 100 %/300 %, claro 100 %/200 %: idênticos) | VM 48 px | VM 16 px |
+|---|---|---|---|---|
+| aba (`tab`) | `#FCBD1A` (plana) | `#FBBC19` | `#FBBC19` | `#F4B206` |
+| sombra sob a aba | `#F8B819` | `#F3B51A` | – | – |
+| frente, topo-esq. (`front_tl`) | `#FFE7A4` | `#FFE496` | `#FFE496` | `#F9CC55` |
+| frente, topo-dir. | `#FFD970` | `#FFD86B` | `#FFD86B` | `#FFDB76` |
+| frente, centro | `#FEDB75` | `#FFDA72` | `#FFDA72` | `#FFDC77` |
+| frente, base-dir. (`front_br`) | `#FFC938` | `#FFCD43` | `#FFCD42` | `#FFCD44` |
+| lábio inferior (`edge`) | **`#FCBD18`** (= cor da aba) | **`#E6A929`** | `#E6A828` | `#E4A623` |
+
+Gradiente da frente: diagonal topo-esq. → base-dir., `#FFEAAA → #FFC834` (ajuste de plano, rms < 1 nível). Claro e escuro são idênticos pixel a pixel (3 corridas), logo não há `*.dark.svg`.
+
+**Discordância entre referências:** só o lábio inferior difere (ΔE 13–22): a imagem do usuário o mostra âmbar vivo igual à aba; as capturas da VM (3 corridas, 5 tamanhos) mostram ouro escuro. A arte **escalável** (≥ 48 px) segue a imagem do usuário (pedido explícito); as variantes `@16`/`@32` mantêm o lábio da VM (única evidência nesses tamanhos). Lacuna: não sei se o Windows do usuário também desenha o lábio vivo a 16/32 px.
+
+### O que mudou
+
+- `d1_styles_hand.json`/`d1_styles.json`/`d1_draw.py`: lábio escalável `#FCBD18` (3 paradas iguais); `band_vm_*` guarda o ouro da VM para o `@32`; rampa de sombra da aba não linear só para a pasta amarela (`shade_ramp`: 0,06 @y28, 0,24 @y32, 0,45 @y35, 0,70 @y37, 1,0 @y39), lida da coluna da captura (reta 24→40 era escura demais; ΔE da sombra 3,9 → 0,9). Desenho à mão, coordenadas próprias, sem imagem embutida; formas inalteradas (IoU abaixo).
+- `palette.json` (`product_paint`): removidas as quatro regras antigas da família amarela. Ficam **só** desvios declarados para o gate 3:1 (limiar mantido em 3,0):
+  1. claro, todos os tamanhos: o lábio inferior escurece para `#986514/#956414/#926311` (a referência chega a 1,5–2,3:1 sobre os fundos claros);
+  2. escuro, só arte escalável: o lábio vira `#B8801C` porque o painel de Opções é sempre claro (`#F7F7F7`) e recebe a arte escura; sem isso a pasta de 27 px fica a 1,58:1 (com `#C89022` ficou 2,62:1; `#B8801C` dá 3,19:1);
+  3. pasta oculta: opacidade 0,75 (medido 0,50) e lábio `#5E4010` no claro (0,5 e 0,75 com lábio comum davam 2,5–2,9:1). Continua um desvio de produto, já presente antes.
+- Pastas coloridas especiais (`desktop`, `downloads`, `documents`, `music`, `videos`, bibliotecas): regras `product_paint` **inalteradas**. Varredura (interpolação entre o original e a regra, gate real do Qt): sem as regras, o gate falha em `desktop`/`documents`/`downloads`/`videos` no escuro e `downloads`/`music`/bibliotecas no claro; com 75 % da regra só `desktop` e `videos` escuros ainda falham. A referência delas não passa 3:1 nesses fundos; deixar a recoloração completa foi o menor passo seguro. Seu erro de aba no tema gerado continua ΔE 17–23 no escuro (`desktop`, `downloads`, `documents`, `videos`): **lacuna aberta**, ver adiante.
+- Proveniência: `d1.provenance.json` (via `d1_fragments.py`) registra `lip_reference` (SHA-256 da imagem do usuário, cor e a cor da VM que discorda) nas 12 pastas amarelas escaláveis; `merge_fragments.py` regenerou `provenance.json` (`--check` ok, `cleanroom_check --ref-dir ../../p7/ref --require-refs`: 284 SVG, 0 problemas).
+
+### Erro de cor por região (tema gerado, ΔE76 contra a referência; antes (36a0bf7) → depois)
+
+Alinhamento = caixa de tinta (prova cor e proporção, não posição no controle). `-` = sem amostra (região fina demais naquele tamanho). `edge` em claro (todos os tamanhos) e em escuro escalável é desvio declarado do gate 3:1 e não entra na tolerância; contra as capturas da VM a 96–256 px a coluna `edge` mede a discordância descrita acima.
+
+### Pasta lisa (`folder`): ΔE76 por região, tema gerado antes → depois
+
+| referência | px | arte | tab | tab_shadow | front_tl | front_tr | front_c | front_bl | front_br | edge |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| user picture | 344 | gerado dark | 60.8 → 0.9 | 52.8 → 2.0 | 11.9 → 4.7 | 26.1 → 2.0 | 25.0 → 1.4 | 26.7 → 0.9 | 40.2 → 4.0 | 57.4 → 31.4 |
+| VM escuro | 16 | gerado dark | 57.8 → 0.6 | - | 36.5 → 3.4 | 16.1 → 1.1 | 23.1 → 0.7 | 24.3 → 1.0 | 34.8 → 1.1 | 8.7 → 0.6 |
+| VM escuro | 32 | gerado dark | 60.6 → 0.3 | - | 17.7 → 1.5 | 27.7 → 0.5 | 26.5 → 0.5 | 25.9 → 0.8 | 37.3 → 1.7 | 45.1 → 0.6 |
+| VM escuro | 48 | gerado dark | 60.5 → 0.0 | - | 17.7 → 1.2 | 28.1 → 0.2 | 26.3 → 0.0 | 25.7 → 0.2 | 37.0 → 0.8 | 36.6 → 13.5 |
+| VM escuro | 96 | gerado dark | 60.5 → 0.6 | 53.1 → 1.6 | 17.7 → 1.2 | 27.7 → 0.2 | 26.3 → 0.0 | 25.9 → 0.3 | 37.2 → 1.5 | 26.6 → 2.5 |
+| VM escuro | 256 | gerado dark | 60.5 → 0.6 | 50.6 → 0.5 | 17.7 → 1.4 | 28.1 → 0.0 | 26.3 → 0.0 | 25.9 → 0.0 | 36.9 → 1.1 | 45.4 → 19.2 |
+| VM claro | 16 | gerado light | 57.9 → 0.4 | - | 36.2 → 3.8 | 1.1 → 1.1 | 0.7 → 0.7 | 0.3 → 0.3 | 1.1 → 1.1 | 32.9 → 32.9 |
+| VM claro | 48 | gerado light | 60.4 → 0.6 | - | 1.2 → 1.2 | 0.2 → 0.2 | 0.0 → 0.0 | 0.2 → 0.2 | 0.8 → 0.8 | 21.5 → 18.0 |
+| VM claro | 256 | gerado light | 60.4 → 0.6 | 50.5 → 0.7 | 1.4 → 1.4 | 0.0 → 0.0 | 0.0 → 0.0 | 0.0 → 0.0 | 1.1 → 1.1 | 33.4 → 32.5 |
+| VM claro 200% | 32 | gerado light | 60.6 → 0.3 | - | 1.5 → 1.5 | 0.5 → 0.5 | 0.5 → 0.5 | 0.8 → 0.8 | 1.7 → 1.7 | 33.2 → 33.2 |
+| VM claro 200% | 96 | gerado light | 60.5 → 0.6 | 53.1 → 1.6 | 1.2 → 1.2 | 0.2 → 0.2 | 0.0 → 0.0 | 0.3 → 0.3 | 1.5 → 1.5 | 22.3 → 22.1 |
+| VM claro 200% | 192 | gerado light | 60.6 → 0.5 | 50.7 → 0.9 | 1.2 → 1.2 | 0.0 → 0.0 | 0.0 → 0.0 | 0.5 → 0.5 | 1.5 → 1.5 | 34.0 → 33.3 |
+| VM claro 200% | 256 | gerado light | 60.5 → 0.4 | 50.8 → 0.5 | 1.4 → 1.4 | 0.0 → 0.0 | 0.0 → 0.0 | 0.0 → 0.0 | 1.1 → 1.1 | 33.4 → 32.5 |
+| VM escuro 300% | 256 | gerado dark | 60.5 → 0.6 | 50.6 → 0.5 | 17.7 → 1.4 | 28.1 → 0.0 | 26.3 → 0.0 | 25.9 → 0.0 | 36.9 → 1.1 | 45.0 → 18.7 |
+| VM escuro 300% | 256 | gerado dark | 60.5 → 0.6 | 50.6 → 0.5 | 17.7 → 1.4 | 28.1 → 0.0 | 26.3 → 0.0 | 25.9 → 0.0 | 36.9 → 1.1 | 45.0 → 18.7 |
+| VM escuro 300% | 256 | gerado dark | 60.5 → 0.6 | 50.6 → 0.5 | 17.7 → 1.4 | 28.1 → 0.0 | 26.3 → 0.0 | 25.9 → 0.0 | 36.9 → 1.1 | 45.0 → 18.7 |
+
+### Todas as variantes: pior ΔE76 por região sobre todos os tamanhos de referência, gerado antes → depois
+
+| ícone | tema | tab | tab_shadow | front_tl | front_tr | front_c | front_bl | front_br | edge |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `folder` | dark | 60.8 → 0.9 | 53.1 → 2.0 | 36.5 → 4.7 | 28.1 → 2.0 | 26.5 → 1.4 | 26.7 → 1.0 | 40.2 → 4.0 | 57.4 → 31.4 |
+| `folder` | light | 60.6 → 0.6 | 53.1 → 1.6 | 36.2 → 3.8 | 1.1 → 1.1 | 0.7 → 0.7 | 0.8 → 0.8 | 1.7 → 1.7 | 34.0 → 33.3 |
+| `folder-empty` | dark | 60.8 → 0.9 | 53.1 → 2.0 | 36.5 → 4.7 | 28.1 → 2.0 | 26.5 → 1.4 | 26.7 → 1.0 | 40.2 → 4.0 | 57.4 → 31.4 |
+| `folder-empty` | light | 60.6 → 0.6 | 53.1 → 1.6 | 36.2 → 3.8 | 1.1 → 1.1 | 0.7 → 0.7 | 0.8 → 0.8 | 1.7 → 1.7 | 34.0 → 33.3 |
+| `folder-open` | dark | 60.8 → 0.9 | 53.1 → 2.0 | 36.5 → 4.7 | 28.1 → 2.0 | 26.5 → 1.4 | 26.7 → 1.0 | 40.2 → 4.0 | 57.4 → 31.4 |
+| `folder-open` | light | 60.6 → 0.6 | 53.1 → 1.6 | 36.2 → 3.8 | 1.1 → 1.1 | 0.7 → 0.7 | 0.8 → 0.8 | 1.7 → 1.7 | 34.0 → 33.3 |
+| `folder-with-items` | dark | 60.6 → 0.6 | 53.1 → 1.6 | 36.5 → 3.4 | 28.1 → 1.1 | 26.5 → 0.7 | 25.9 → 1.0 | 37.3 → 1.7 | 45.4 → 19.2 |
+| `folder-with-items` | light | 60.6 → 0.6 | 53.1 → 1.6 | 36.2 → 3.8 | 1.1 → 1.1 | 0.7 → 0.7 | 0.8 → 0.8 | 1.7 → 1.7 | 34.0 → 33.3 |
+| `folder-hidden` | dark | 28.4 → 24.3 | 20.7 → 24.0 | 24.2 → 25.0 | 26.4 → 23.0 | 25.8 → 22.9 | 25.7 → 22.8 | 29.2 → 24.2 | 15.3 → 21.4 |
+| `folder-hidden` | light | 40.6 → 22.5 | 34.7 → 22.1 | 43.2 → 19.7 | 39.8 → 15.2 | 40.7 → 14.3 | 40.4 → 14.2 | 38.1 → 18.0 | 34.1 → 40.0 |
+| `folder-zip` | dark | 61.0 → 0.6 | 53.1 → 1.6 | 17.5 → 1.2 | 28.1 → 0.9 | 31.6 → 20.0 | 34.5 → 16.9 | 36.9 → 1.0 | 45.0 → 21.1 |
+| `folder-zip` | light | 60.6 → 0.5 | 53.1 → 1.6 | 0.8 → 1.0 | 0.5 → 0.5 | 22.7 → 22.7 | 37.2 → 37.2 | 2.2 → 2.2 | 74.0 → 74.0 |
+| `favorites` | dark | 33.7 → 0.6 | 22.4 → 3.0 | 22.4 → 3.4 | 28.1 → 1.1 | 23.1 → 0.7 | 25.9 → 1.0 | 37.2 → 1.5 | 45.4 → 20.6 |
+| `folder-contacts` | dark | 33.7 → 0.6 | 22.4 → 3.0 | 22.4 → 3.4 | 28.1 → 1.1 | 26.7 → 15.7 | 25.9 → 1.0 | 37.2 → 1.5 | 45.8 → 20.6 |
+| `folder-saved-games` | dark | 33.7 → 0.6 | 22.4 → 3.0 | 22.4 → 3.4 | 28.1 → 1.1 | 23.1 → 0.7 | 25.9 → 1.0 | 37.2 → 1.5 | 45.8 → 20.6 |
+| `folder-links` | dark | 33.7 → 0.6 | 22.4 → 3.0 | 22.4 → 3.4 | 28.1 → 1.1 | 23.1 → 24.2 | 25.9 → 1.0 | 37.2 → 1.5 | 45.8 → 20.6 |
+| `folder-searches` | dark | 33.5 → 0.6 | 22.4 → 3.0 | 22.4 → 3.4 | 28.1 → 1.1 | 26.3 → 0.8 | 25.9 → 1.0 | 36.9 → 1.1 | 45.6 → 21.1 |
+| `shared-folder` | dark | 33.5 → 0.9 | 22.4 → 3.5 | - | - | - | - | - | - |
+| `shared-folder` | light | 60.8 → 0.6 | 52.1 → 2.4 | - | - | - | - | - | - |
+| `desktop` | dark | 21.2 → 21.2 | 19.3 → 19.3 | 5.9 → 5.9 | 15.1 → 15.1 | 14.1 → 14.1 | 15.1 → 15.1 | 27.9 → 27.9 | 27.7 → 27.7 |
+| `desktop` | light | 0.6 → 0.6 | - | 0.7 → 0.7 | 1.8 → 1.8 | 0.5 → 0.5 | 0.7 → 0.7 | 0.8 → 0.8 | 18.2 → 18.2 |
+| `downloads` | dark | 17.0 → 17.0 | 24.7 → 24.7 | 1.1 → 1.1 | 0.9 → 0.9 | 3.7 → 3.7 | 1.2 → 1.2 | 1.9 → 1.9 | 35.9 → 35.9 |
+| `downloads` | light | 0.1 → 0.1 | - | 29.9 → 29.9 | 22.7 → 22.7 | 21.9 → 21.9 | 23.9 → 23.9 | 17.9 → 17.9 | 8.6 → 8.6 |
+| `documents` | dark | 22.8 → 22.8 | 24.1 → 24.1 | 1.5 → 1.5 | 3.5 → 3.5 | 3.2 → 3.2 | 2.7 → 2.7 | 1.4 → 1.4 | 28.0 → 28.0 |
+| `documents` | light | 0.6 → 0.6 | - | 1.0 → 1.0 | 3.1 → 3.1 | 3.2 → 3.2 | 2.4 → 2.4 | 0.6 → 0.6 | 17.9 → 17.9 |
+| `pictures` | dark | 0.6 → 0.6 | 0.7 → 0.7 | 0.7 → 0.7 | 0.7 → 0.7 | 15.2 → 15.2 | 1.6 → 1.6 | 1.0 → 1.0 | 55.3 → 55.3 |
+| `pictures` | light | 0.6 → 0.6 | - | 1.0 → 1.0 | 0.8 → 0.8 | 33.6 → 33.6 | 1.0 → 1.0 | 0.2 → 0.2 | 11.5 → 11.5 |
+| `music` | dark | 1.2 → 1.2 | 2.0 → 2.0 | 2.2 → 2.2 | 2.5 → 2.5 | 10.8 → 10.8 | 3.7 → 3.7 | 1.5 → 1.5 | 17.0 → 17.0 |
+| `music` | light | 1.0 → 1.0 | - | 3.1 → 3.1 | 1.6 → 1.6 | 9.3 → 9.3 | 3.2 → 3.2 | 1.5 → 1.5 | 20.5 → 20.5 |
+| `videos` | dark | 22.9 → 22.9 | 23.1 → 23.1 | 32.9 → 32.9 | 35.9 → 35.9 | 7.1 → 7.1 | 46.4 → 46.4 | 51.0 → 51.0 | 38.0 → 38.0 |
+| `videos` | light | 0.6 → 0.6 | - | 26.0 → 26.0 | 28.4 → 28.4 | 8.6 → 8.6 | 54.0 → 54.0 | 54.8 → 54.8 | 13.1 → 13.1 |
+
+### Gate 3:1 (Qt, menor razão sobre todos os fundos), antes → depois
+
+| ícone | tema | 16 px | 32 px | 48 px | pior fundo (depois, 48 px) |
+|---|---|---:|---:|---:|---|
+| `folder` | dark | 6.96 → 5.48 | 7.03 → 5.53 | 3.42 → 4.17 | page selected (focus) #505050 |
+| `folder` | light | 5.20 → 3.71 | 3.71 → 3.71 | 3.71 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-empty` | dark | 6.96 → 5.48 | 7.03 → 5.53 | 3.42 → 4.17 | page selected (focus) #505050 |
+| `folder-empty` | light | 5.20 → 3.71 | 3.71 → 3.71 | 3.71 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-open` | dark | 6.96 → 5.48 | 7.03 → 5.53 | 3.42 → 4.17 | page selected (focus) #505050 |
+| `folder-open` | light | 5.20 → 3.71 | 3.71 → 3.71 | 3.71 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-with-items` | dark | 6.96 → 5.48 | 7.03 → 5.53 | 3.42 → 4.17 | page selected (focus) #505050 |
+| `folder-with-items` | light | 5.20 → 3.71 | 3.71 → 3.71 | 3.71 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-hidden` | dark | 4.73 → 3.84 | 4.78 → 3.88 | 3.15 → 3.04 | page selected (focus) #505050 |
+| `folder-hidden` | light | 3.24 → 3.88 | 3.19 → 3.88 | 3.19 → 3.88 | page selected (blur) #d9d9d9 |
+| `folder-zip` | dark | 6.96 → 5.48 | 7.02 → 5.52 | 5.17 → 5.17 | page selected (focus) #505050 |
+| `folder-zip` | light | 5.20 → 3.71 | 3.71 → 3.71 | 3.71 → 3.54 | page selected (blur) #d9d9d9 |
+| `favorites` | dark | 6.96 → 5.48 | 3.51 → 3.66 | 4.33 → 4.17 | page selected (focus) #505050 |
+| `favorites` | light | 5.20 → 3.71 | 3.71 → 3.54 | 3.71 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-contacts` | dark | 6.96 → 5.48 | 3.64 → 3.66 | 4.33 → 4.17 | page selected (focus) #505050 |
+| `folder-contacts` | light | 5.20 → 3.71 | 5.10 → 3.54 | 5.10 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-saved-games` | dark | 6.96 → 5.48 | 3.64 → 3.66 | 4.33 → 4.17 | page selected (focus) #505050 |
+| `folder-saved-games` | light | 5.20 → 3.71 | 5.10 → 3.54 | 5.10 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-links` | dark | 6.96 → 5.48 | 3.71 → 3.66 | 4.33 → 4.17 | page selected (focus) #505050 |
+| `folder-links` | light | 5.20 → 3.71 | 5.10 → 3.54 | 5.10 → 3.54 | page selected (blur) #d9d9d9 |
+| `folder-searches` | dark | 6.96 → 5.48 | 3.53 → 3.66 | 4.33 → 4.17 | page selected (focus) #505050 |
+| `folder-searches` | light | 5.20 → 3.71 | 5.10 → 3.54 | 5.10 → 3.54 | page selected (blur) #d9d9d9 |
+| `shared-folder` | dark | 7.03 → 5.74 | 4.34 → 4.34 | 6.23 → 4.83 | page selected (focus) #505050 |
+| `shared-folder` | light | 5.20 → 3.71 | 3.78 → 3.54 | 3.77 → 3.54 | page selected (blur) #d9d9d9 |
+| `desktop` | dark | 5.59 → 5.59 | 3.38 → 3.38 | 3.50 → 3.50 | page selected (focus) #505050 |
+| `desktop` | light | 7.46 → 7.46 | 7.35 → 7.35 | 7.35 → 7.35 | page selected (blur) #d9d9d9 |
+| `downloads` | dark | 4.06 → 4.06 | 3.98 → 3.98 | 3.90 → 3.90 | page selected (focus) #505050 |
+| `downloads` | light | 4.70 → 4.70 | 5.86 → 5.86 | 5.86 → 5.86 | page selected (blur) #d9d9d9 |
+| `documents` | dark | 8.06 → 8.06 | 4.95 → 4.95 | 4.06 → 4.06 | page selected (focus) #505050 |
+| `documents` | light | 3.83 → 3.83 | 8.12 → 8.12 | 8.12 → 8.12 | page selected (blur) #d9d9d9 |
+| `pictures` | dark | 7.62 → 7.62 | 6.48 → 6.48 | 6.50 → 6.50 | page selected (focus) #505050 |
+| `pictures` | light | 6.61 → 6.61 | 6.16 → 6.16 | 6.16 → 6.16 | page selected (blur) #d9d9d9 |
+| `music` | dark | 7.72 → 7.72 | 4.42 → 4.42 | 4.67 → 4.67 | page selected (focus) #505050 |
+| `music` | light | 4.58 → 4.58 | 7.22 → 7.22 | 7.22 → 7.22 | page selected (blur) #d9d9d9 |
+| `videos` | dark | 4.11 → 4.11 | 3.33 → 3.33 | 3.33 → 3.33 | page selected (focus) #505050 |
+| `videos` | light | 7.11 → 7.11 | 8.66 → 8.66 | 8.59 → 8.59 | page selected (blur) #d9d9d9 |
+
+
+Leitura: o erro da aba cai de ~60 para ≤ 0,9 e o da frente de 12–40 para ≤ 4,7 (pior caso: `front_tl` contra a imagem do usuário, `#FFE599` contra `#FFE7A4`). `folder-hidden` continua ≈ 22–25 contra a referência porque o produto usa 0,75 de opacidade e a captura mede 0,50 (a cor-base bate com a pasta lisa a 0,75 em ΔE ≤ 4, ver teste). Nos emblemas (`front_c/bl/br` de `folder-zip`, `favorites`, `folder-links`, `desktop`, `pictures`, `videos`…) a coluna mede a forma do emblema, não cor da pasta; o teste só compara aba, sombra e cantos superiores nessas.
+
+### Forma (IoU das máscaras de tinta, caixa de tinta alinhada) e ΔE médio do núcleo
+
+| referência | px | IoU | ΔE médio do núcleo, antes → depois |
+|---|---:|---:|---|
+| imagem do usuário | 344 | 0,985 | 29,5 → 3,3 |
+| VM escuro 100 % | 16 | 1,000 | 28,1 → 1,5 |
+| VM escuro 100 % | 32 | 0,997 | 30,3 → 2,4 |
+| VM escuro 100 % | 48 | 0,965 | 29,2 → 1,9 |
+| VM escuro 100 % | 96 | 0,998 | 29,6 → 1,4 |
+| VM escuro 100 % | 256 | 0,999 | 30,1 → 1,0 |
+| VM claro 100 % | 16 | 1,000 | 11,9 → 2,6 |
+| VM claro 100 % | 48 | 0,967 | 5,6 → 2,0 |
+| VM claro 100 % | 256 | 0,999 | 7,3 → 1,2 |
+
+Caixas de tinta nativas: 15×13, 28×22, 42×34 (ref. 42×33), 84×66 (ref. 84×67), 224×176; na imagem do usuário 302×238 contra 301×235 (proporção 1,269 contra 1,281). O IoU de 48 px cai por 1 px de altura (já conhecido) e a forma não mudou nesta correção.
+
+### Gate 3:1: a referência também falha onde o produto desvia
+
+Gate de produto (`tst_cleanapp`, menor razão entre todos os fundos da lista/seleção/hover, 16/32/48 px, antes → depois). **Referência** pontuada pelo mesmo critério (port Python do `RasterContrast`, `d1_color_audit.py`; alfa e cor da referência resolvidos de captura escura × clara):
+
+```
+ref 16 dark page #191919=13.85 | selected (focus) #505050=6.35 | selected (blur) #3A3A3A=8.96 | nav selected (focus) #1D4E7A=6.83 | hover #2E3A48=9.11
+ref 16 light page #FFFFFF=2.12 | selected (blur) #D9D9D9=1.52 | selected (focus) #CCE8FF=1.69 | hover #D9EEFF=1.79
+32 pair shapes differ
+ref 48 dark page #191919=14.29 | selected (focus) #505050=6.55 | selected (blur) #3A3A3A=9.24 | nav selected (focus) #1D4E7A=7.04 | hover #2E3A48=9.40
+ref 48 light page #FFFFFF=2.09 | selected (blur) #D9D9D9=1.48 | selected (focus) #CCE8FF=1.64 | hover #D9EEFF=1.75
+ref 256 dark page #191919=14.29 | selected (focus) #505050=6.55 | selected (blur) #3A3A3A=9.24 | nav selected (focus) #1D4E7A=7.04 | hover #2E3A48=9.40
+ref 256 light page #FFFFFF=2.25 | selected (blur) #D9D9D9=1.60 | selected (focus) #CCE8FF=1.78 | hover #D9EEFF=1.89
+tab #FBBC19 vs #191919 10.31 vs #FFFFFF 1.71 vs #D9D9D9 1.21
+front-tl #FFE496 vs #191919 14.06 vs #FFFFFF 1.25 vs #D9D9D9 1.13
+front-br #FFCD43 vs #191919 11.78 vs #FFFFFF 1.49 vs #D9D9D9 1.06
+lip VM #E4A728 vs #191919 8.25 vs #FFFFFF 2.13 vs #D9D9D9 1.51
+lip user #FCBD18 vs #191919 10.41 vs #FFFFFF 1.69 vs #D9D9D9 1.20
+old tab #714A13 vs #191919 2.25 vs #FFFFFF 7.80 vs #D9D9D9 5.53
+old body #765313 vs #191919 2.53 vs #FFFFFF 6.96 vs #D9D9D9 4.93
+```
+
+- Escuro: a **referência passa com folga** (6,3–14,3:1; fundo da lista `#191919`: aba `#FBBC19` 10,3:1). O «2,53:1» registrado na fase 7 era o corpo marrom `#765313` do produto (2,25–2,53:1), não a referência; ele deixa de existir. Antes: pasta escura 16/32/48 px mín. 6,96 / 7,03 / 3,42; depois 5,48 / 5,53 / 4,17 (fundo pior `#505050`).
+- Claro: a referência chega a **1,5–2,3:1** (aba 1,71:1 sobre branco, lábio da VM 2,13:1): falha 3:1 e portanto o lábio escurecido é um desvio de produto. Pasta clara 16/32/48 px mín. 5,20 / 3,71 / 3,71 → 3,71 / 3,71 / 3,54.
+- Opções (27 px, painel `#F7F7F7`): pasta clara 4,88 → 4,66; escura 6,72 → 3,19.
+
+### Teste RED/GREEN
+
+`tests/icons/test_clean_d1_colors.py` (`clean-d1-colors` no CTest) compara as cores do tema **gerado** com `tools/icons/drivers/d1_color_reference.json` (123 linhas de números medidos, cada uma ligada ao SHA-256 do recorte; com as capturas presentes ele também remede e confere o JSON). Tolerâncias (ΔE76; pior caso observado entre colchetes): aba ≤ 2,5 [1,2]; sombra ≤ 4,0 (≥ 96 px) [3,0]; frente ≤ 5,0 [4,7]; lábio ≤ 3,0 [0,6 na VM 16/32, 0,4 na imagem do usuário]; no claro e no escuro escalável o lábio só precisa chegar a 3:1 e o resto igualar a arte autorada (ΔE ≤ 1); oculta = pasta lisa a 0,75 (≤ 4); pastas especiais: aba da arte autorada ≤ 2,5 e teto do erro de aba do produto (não pode piorar). Um teste mutante reconstrói o tema com as regras de `36a0bf7` (`tests/icons/fixtures/d1_folder_product_paint_36a0bf7.json`) e exige ΔE > 20 na aba.
+
+- RED (árvore de `36a0bf7` + teste, execução real): 6 falhas em 12 (`plain_folders…`, `yellow_folders_with_an_emblem…`, `scalable_edge…`, `light_scheme_only_darkens…`, `dark_scheme_lip…`, `hidden_folder…`), p. ex. aba `#744D16` contra `#FCBC19` (ΔE 60,6) e lábio ΔE 57,4.
+- GREEN (esta árvore): 12 testes OK; CTest `clean|icons` 30/30 (inclui `clean-app`, `clean-dpr`, `explorer-*-clean*`, `nav-ui-clean*`); `cleanroom_check --ref-dir ../../p7/ref --require-refs` 284 SVG / 0 problemas; `build_clean_theme --check` determinístico (1172 arquivos); `merge_fragments --check` e `inventory_targets --check` ok.
+
+### Lacunas
+
+- **Pastas coloridas especiais no escuro** (`desktop`, `downloads`, `documents`, `videos`): o tema gerado continua com a aba ΔE 17–23 (recoloração para o gate 3:1 sobre `#505050`, a referência não passa). Reduzir exige regras por tamanho/região e novo ciclo do gate; fica para decisão.
+- Lábio a 16/32 px: sem evidência da imagem do usuário nesses tamanhos; mantida a VM.
+- `folder-hidden`: 0,75 em vez de 0,50 (gate); `folder-open` e `shared-folder` **não têm captura** (`UNCAPTURED`): comparados com a pasta lisa (o crachá de `shared-folder` desloca a caixa de tinta: só a aba é comparada); bibliotecas não entraram nesta tabela.
+- Se o painel de Opções passar a usar a arte do esquema claro (C++, fora desta tarefa), o lábio escuro do escuro escalável (`#B8801C`) pode voltar a `#FCBD18`.
+- Seleção/hover não mudam a arte; 16 px de `desktop/downloads/documents/pictures/music/videos` é só emblema (sem corpo): fora das regiões de pasta.
+
+### Reproduzir
+
+```
+/usr/bin/python3 tools/icons/drivers/d1_styles.py && /usr/bin/python3 tools/icons/drivers/d1_draw.py
+/usr/bin/python3 tools/icons/drivers/d1_fragments.py && /usr/bin/python3 tools/icons/merge_fragments.py
+/usr/bin/python3 tools/icons/drivers/d1_color_audit.py --measure tools/icons/drivers/d1_color_reference.json   # recria os números
+/usr/bin/python3 tools/icons/drivers/d1_color_audit.py --audit /tmp/audit.json --shape /tmp/shape.json
+/usr/bin/python3 tools/icons/drivers/d1_color_report.py --before-root <git archive de 36a0bf7> --gate-before a.csv --gate-after b.csv
+/usr/bin/python3 tools/icons/drivers/d1_color_sheets.py .state/p8/shots-folders --before-root <git archive de 36a0bf7>
+/usr/bin/python3 -m unittest tests/icons/test_clean_d1_colors.py -v          # D1_REQUIRE_REFS=1 exige as capturas
+```
+
+Folhas lado a lado referência × antes × depois (16/32/48/256, claro e escuro; imagem do usuário; família completa): `.state/p8/shots-folders/` (fora do Git, são recortes de captura): `folder-dark-16-32-48-256.png`, `folder-light-16-32-48-256.png`, `folder-user-reference.png`, `family-dark.png`, `family-light.png`.

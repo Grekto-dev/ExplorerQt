@@ -75,9 +75,12 @@
   "tab_mid": "#057C5C"
  },
  "folder": {
-  "band": "#E4A728",
-  "band_far": "#E0A42C",
-  "band_left": "#EBAE24",
+  "band": "#FCBD18",
+  "band_far": "#FCBD18",
+  "band_left": "#FCBD18",
+  "band_vm": "#E4A728",
+  "band_vm_far": "#E0A42C",
+  "band_vm_left": "#EBAE24",
   "grad": {
    "c0": "#FFEAAA",
    "c1": "#FFC834",
@@ -95,6 +98,36 @@
   "rim": "#F6B71E",
   "rim_right": "#F0B221",
   "shade": "#D9A318",
+  "shade_ramp": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    0.06
+   ],
+   [
+    0.5,
+    0.24
+   ],
+   [
+    0.6875,
+    0.45
+   ],
+   [
+    0.8125,
+    0.7
+   ],
+   [
+    0.9375,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
   "shade_top": "#FBBB1A",
   "tab_left": "#FEBE17",
   "tab_mid": "#F8B91A"
