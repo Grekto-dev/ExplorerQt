@@ -73,7 +73,18 @@ public:
         }
         const auto group = mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active;
         const QColor ink = owner_ ? owner_->palette().color(group, QPalette::ButtonText) : QColor(0x20, 0x20, 0x20);
-        return QPixmap::fromImage(render(kind_, size, scale, ink));
+        // The glyph is a fixed 16 logical px cell (as in Explorer) centred in the box the style asks for: QToolButton draws the
+        // pixmap of iconSize (24 after Fm::PathButton's PM_ToolBarIconSize), it does not call paint().
+        const QSize cell(qMin(16, size.width()), qMin(16, size.height()));
+        const QImage glyph = render(kind_, cell, scale, ink);
+        if(glyph.isNull()) return {};
+        QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
+        canvas.fill(Qt::transparent);
+        QPainter p(&canvas);
+        p.drawImage((canvas.width() - glyph.width()) / 2, (canvas.height() - glyph.height()) / 2, glyph);
+        p.end();
+        canvas.setDevicePixelRatio(scale);
+        return QPixmap::fromImage(canvas);
     }
 private:
     QPointer<QToolButton> owner_;
@@ -165,6 +176,8 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
     if(!applied.isValid() || applied.toInt() != int(kind)) {
         segment->setProperty("explorerAddressKind", int(kind));
         segment->setIcon(icon(segment, kind));
+        // Fm::PathButton re-applies PM_ToolBarIconSize (24) on a style change; the glyph is painted as a fixed 16 px cell anyway
+        // (AddressGlyphEngine::paint), so this is NOT repeated on every refresh: a geometry change would close the overflow popup.
         segment->setIconSize(QSize(16, 16));
     }
     if(current.isNative()) {
