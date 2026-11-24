@@ -10,7 +10,17 @@
 #include <QAction>
 #include <QApplication>
 #include <QCheckBox>
+#include "explorertextfit.h"
+
+#include <QBitmap>
+#include <QClipboard>
 #include <QDialog>
+#include <QDialogButtonBox>
+#include <QGuiApplication>
+#include <QMenu>
+#include <QPainterPath>
+#include <QScreen>
+#include <QShortcut>
 #include <QEvent>
 #include <QFontMetrics>
 #include <QHeaderView>
@@ -31,6 +41,8 @@
 #include <QDir>
 
 #include <gio/gio.h>
+#include <xcb/xcb.h>
+#include <cmath>
 #include <dirent.h>
 #include <fcntl.h>
 #include <grp.h>
@@ -45,7 +57,7 @@ namespace ExplorerProps {
 
 // =================================================================== pure helpers ===================================
 QLocale defaultLocale() {
-    const QLocale sys = QLocale::system();
+    const QLocale sys = QLocale();   // the application's default locale (the system one unless the app/test changed it)
     if(sys.language() == QLocale::C || sys.language() == QLocale::English) {
         return QLocale(QLocale::Portuguese, QLocale::Brazil);
     }
@@ -198,6 +210,8 @@ Prompts& prompts() {
             auto* only = box.addButton(QStringLiteral("Aplicar alterações somente a esta pasta"), QMessageBox::AcceptRole);
             auto* all = box.addButton(QStringLiteral("Aplicar alterações a esta pasta, subpastas e arquivos"), QMessageBox::AcceptRole);
             box.addButton(QStringLiteral("Cancelar"), QMessageBox::RejectRole);
+            // two long command-style choices: stacked, so the box is as wide as the longest one instead of the sum of all three
+            if(auto* buttons = box.findChild<QDialogButtonBox*>()) buttons->setOrientation(Qt::Vertical);
             box.exec();
             return box.clickedButton() == only ? 1 : (box.clickedButton() == all ? 2 : 0);
         };
@@ -306,7 +320,8 @@ void TreeCounter::run() {
 namespace {
 using namespace ExplorerProps;
 
-constexpr int kWidth = 363, kHeight = 498, kTitleH = 31;
+// Reference (96 dpi) measurements; every one of them is multiplied by the dialog's scale `s_` (font pixel size / 12).
+constexpr int kRefWidth = 363, kRefHeight = 498, kRefTitleH = 31, kRefRadius = 8;
 
 QString ownerName(uid_t uid) {
     if(const passwd* pw = getpwuid(uid)) return QString::fromLocal8Bit(pw->pw_name);
@@ -317,79 +332,220 @@ QString groupName(gid_t gid) {
     return QString::number(gid);
 }
 
-// Win32-style check box: 13x13 box, tri-state square, text at x=19. Painted by hand so no platform style (dark) leaks in.
+// The property sheet is laid out in Windows' 96 dpi pixels; a larger system font scales it the way Win32 dialog units do.
+double fontScale() { return qMax(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0); }
+
+// Lines a text needs in a column of `width` px (word wrap), measured with the metrics the label paints with.
+int linesFor(const QFontMetricsF& fm, const QString& text, double width) {
+    if(text.isEmpty()) return 1;
+    int lines = 0;
+    for(const QString& part : text.split(QLatin1Char('\n'))) {
+        const QRectF r = fm.boundingRect(QRectF(0, 0, qMax(1.0, width), 1e6), Qt::TextWordWrap | Qt::AlignLeft, part.isEmpty() ? QStringLiteral(" ") : part);
+        lines += qMax(1, qRound(r.height() / fm.lineSpacing()));
+    }
+    return lines;
+}
+
+// A one-line value that may be longer than its column (paths, application names). It is painted with a middle ellipsis; the full
+// text is the label's text(), its tooltip, and what "Copiar" (context menu, Ctrl+C) puts on the clipboard.
+class ElidedLabel final : public QLabel, public TextFitProvider {
+public:
+    explicit ElidedLabel(QWidget* parent) : QLabel(parent) {
+        setFocusPolicy(Qt::ClickFocus);
+        setContextMenuPolicy(Qt::CustomContextMenu);
+        connect(this, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
+            QMenu menu(this);
+            menu.addAction(QStringLiteral("Copiar"), this, [this] { copyFull(); });
+            menu.exec(mapToGlobal(pos));
+        });
+    }
+    void setValue(const QString& text) {
+        setText(text);
+        setToolTip(text);
+        update();
+    }
+    void copyFull() const { QGuiApplication::clipboard()->setText(text()); }
+    QString elided() const { return fontMetrics().elidedText(text(), Qt::ElideMiddle, contentsRect().width()); }
+    QList<TextFitCell> textFitCells() const override {
+        const QString shown = elided();
+        return {{shown, QRectF(contentsRect()), false, shown != text() ? text() : QString()}};
+    }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        style()->drawItemText(&p, contentsRect(), int(alignment()), palette(), isEnabled(), elided(), foregroundRole());
+    }
+    void keyPressEvent(QKeyEvent* e) override {
+        if(e->matches(QKeySequence::Copy)) copyFull(); else QLabel::keyPressEvent(e);
+    }
+};
+
+// ---- window chrome ------------------------------------------------------------------------------------------------------------
+// Properties is an independent top-level window (not a child of the file manager) drawn without the window manager's frame, so the
+// Windows 11 look (30 px title bar, radius 8) is ours. How the rounded corners are produced depends on what the display can do:
+//  * Translucent: a compositor is running (or the platform always composes: Wayland, offscreen) -> ARGB window, anti-aliased corners.
+//  * Mask:        X11 without a compositor -> opaque window shaped with a region (jagged, but no black corners).
+//  * Plain:       EXPLORER_PROPS_CHROME=plain (square corners, for comparison/diagnosis).
+enum class Chrome { Plain, Mask, Translucent };
+
+#ifndef EXPLORER_NO_XCB
+xcb_atom_t atomOf(xcb_connection_t* c, const char* name) {
+    xcb_intern_atom_reply_t* r = xcb_intern_atom_reply(c, xcb_intern_atom(c, 0, uint16_t(strlen(name)), name), nullptr);
+    const xcb_atom_t a = r ? r->atom : XCB_ATOM_NONE;
+    free(r);
+    return a;
+}
+#endif
+
+// `_NET_WM_CM_Sn` has an owner when a compositing manager runs. Muffin/Mutter/KWin compose without announcing it in every setup, so
+// those window managers are recognised by name as a second signal; any other WM is treated as NOT composing (the safe fallback is the mask).
+bool compositorPresent() {
+    if(QGuiApplication::platformName() != QLatin1String("xcb")) return true;
+#ifndef EXPLORER_NO_XCB
+    auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>();
+    xcb_connection_t* c = x11 ? x11->connection() : nullptr;
+    if(!c) return false;
+    if(const xcb_atom_t cm = atomOf(c, "_NET_WM_CM_S0"); cm != XCB_ATOM_NONE) {
+        xcb_get_selection_owner_reply_t* o = xcb_get_selection_owner_reply(c, xcb_get_selection_owner(c, cm), nullptr);
+        const bool owned = o && o->owner != XCB_NONE;
+        free(o);
+        if(owned) return true;
+    }
+    const xcb_window_t root = xcb_setup_roots_iterator(xcb_get_setup(c)).data->root;
+    const xcb_atom_t check = atomOf(c, "_NET_SUPPORTING_WM_CHECK"), name = atomOf(c, "_NET_WM_NAME"), utf8 = atomOf(c, "UTF8_STRING");
+    xcb_get_property_reply_t* r = xcb_get_property_reply(c, xcb_get_property(c, 0, root, check, XCB_ATOM_WINDOW, 0, 1), nullptr);
+    xcb_window_t wm = XCB_NONE;
+    if(r && xcb_get_property_value_length(r) >= 4) wm = *static_cast<xcb_window_t*>(xcb_get_property_value(r));
+    free(r);
+    if(wm == XCB_NONE) return false;
+    r = xcb_get_property_reply(c, xcb_get_property(c, 0, wm, name, utf8, 0, 64), nullptr);
+    const QString wmName = r ? QString::fromUtf8(static_cast<const char*>(xcb_get_property_value(r)), xcb_get_property_value_length(r)) : QString();
+    free(r);
+    for(const char* known : {"Mutter", "Muffin", "GNOME Shell", "KWin", "Cinnamon"}) {
+        if(wmName.startsWith(QLatin1String(known), Qt::CaseInsensitive)) return true;
+    }
+#endif
+    return false;
+}
+
+Chrome chromeMode() {
+    const QByteArray forced = qgetenv("EXPLORER_PROPS_CHROME");
+    if(forced == "plain") return Chrome::Plain;
+    if(forced == "mask") return Chrome::Mask;
+    if(forced == "translucent") return Chrome::Translucent;
+    return compositorPresent() ? Chrome::Translucent : Chrome::Mask;
+}
+
+QPainterPath roundedPath(const QRectF& r, qreal radius) {
+    QPainterPath path;
+    path.addRoundedRect(r, radius, radius);
+    return path;
+}
+
+// Win32-style check box: 13x13 box, tri-state square, text right of it. Painted by hand so no platform style (dark) leaks in.
 class ClassicCheck final : public QCheckBox {
 public:
     using QCheckBox::QCheckBox;
-    QSize sizeHint() const override { return {19 + fontMetrics().horizontalAdvance(text()) + 2, 16}; }
+    double k() const { return fontScale(); }
+    int boxSize() const { return qRound(13 * k()); }
+    int textX() const { return qRound(19 * k()); }
+    QSize sizeHint() const override { return {textX() + int(std::ceil(fontMetrics().horizontalAdvance(text()))) + 2, qMax(qRound(16 * k()), fontMetrics().height())}; }
+    QSize minimumSizeHint() const override { return sizeHint(); }
 protected:
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
-        const QRectF box(0.5, (height() - 13) / 2 + 0.5, 12, 12);
+        const int bs = boxSize();
+        const QRectF box(0.5, (height() - bs) / 2 + 0.5, bs - 1, bs - 1);   // integer centring: the same pixels as the reference painter
         // D5 `checkbox-unchecked` / `checkbox-checked` (13x13, same art in both schemes) while the clean set is active and has them.
         // PartiallyChecked and disabled boxes have no captured art: they keep the painter.
         const QIcon art = ExplorerCleanIcon::checkboxArt(this);
         if(!art.isNull()) {
-            art.paint(&p, QRect(0, (height() - 13) / 2, 13, 13));
+            art.paint(&p, QRect(0, (height() - bs) / 2, bs, bs));
         } else {
             const bool on = checkState() != Qt::Unchecked;
             const QColor accent(0x00, 0x67, 0xc0);
             p.setPen(QPen(on ? accent : QColor(isEnabled() ? 0x333333 : 0xbbbbbb), 1));
             p.setBrush(on ? accent : (isEnabled() ? QColor(0xfdfdfd) : QColor(0xf0f0f0)));
-            p.drawRoundedRect(box, 2.5, 2.5);
-            p.setPen(QPen(Qt::white, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.drawRoundedRect(box, 2.5 * k(), 2.5 * k());
+            p.setPen(QPen(Qt::white, 1.5 * k(), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             if(checkState() == Qt::Checked) {
-                p.drawPolyline(QPolygonF({box.center() + QPointF(-3.2, 0.2), box.center() + QPointF(-1, 2.6), box.center() + QPointF(3.4, -2.6)}));
+                p.drawPolyline(QPolygonF({box.center() + QPointF(-3.2, 0.2) * k(), box.center() + QPointF(-1, 2.6) * k(), box.center() + QPointF(3.4, -2.6) * k()}));
             } else if(checkState() == Qt::PartiallyChecked) {
-                p.drawLine(box.center() + QPointF(-3, 0), box.center() + QPointF(3, 0));
+                p.drawLine(box.center() + QPointF(-3, 0) * k(), box.center() + QPointF(3, 0) * k());
             }
         }
         p.setPen(isEnabled() ? QColor(0x1b1b1b) : QColor(0x8a8a8a));
-        p.drawText(QRect(19, 0, width() - 19, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
+        p.drawText(QRect(textX(), 0, width() - textX(), height()), Qt::AlignVCenter | Qt::AlignLeft, text());
         if(hasFocus()) {
             p.setPen(QPen(QColor(0x5e6570), 1, Qt::DotLine));
             p.setBrush(Qt::NoBrush);
-            p.drawRect(QRectF(17.5, 0.5, width() - 19, height() - 1));
+            p.drawRect(QRectF(textX() - 1.5, 0.5, width() - textX() + 0.5, height() - 1));
         }
     }
 };
 
 class CloseButton final : public QAbstractButton {
 public:
-    explicit CloseButton(QWidget* parent) : QAbstractButton(parent) { setFixedSize(46, 30); setFocusPolicy(Qt::NoFocus); setMouseTracking(true); }
+    explicit CloseButton(QWidget* parent, double scale, qreal cornerRadius) : QAbstractButton(parent), k_(scale), radius_(cornerRadius) {
+        setFixedSize(qRound(46 * scale), qRound(30 * scale));
+        setFocusPolicy(Qt::NoFocus);
+        setMouseTracking(true);
+    }
 protected:
     void enterEvent(QEnterEvent*) override { update(); }
     void leaveEvent(QEvent*) override { update(); }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
-        const bool hot = underMouse();
-        if(hot) p.fillRect(rect(), QColor(0xc4, 0x2b, 0x1c));
         p.setRenderHint(QPainter::Antialiasing);
+        const bool hot = underMouse();
+        if(hot) {   // the hover fill follows the window's rounded top-right corner
+            QPainterPath path;
+            const qreal w = width(), h = height(), r = radius_;
+            path.moveTo(0, 0);
+            if(r > 0) { path.lineTo(w - r, 0); path.arcTo(QRectF(w - 2 * r, 0, 2 * r, 2 * r), 90, -90); } else path.lineTo(w, 0);
+            path.lineTo(w, h);
+            path.lineTo(0, h);
+            path.closeSubpath();
+            p.fillPath(path, QColor(0xc4, 0x2b, 0x1c));
+        }
         p.setPen(QPen(hot ? Qt::white : QColor(0x1b1b1b), 1));
         const QPointF c(width() / 2.0, height() / 2.0);
-        p.drawLine(c + QPointF(-5, -5), c + QPointF(5, 5));
-        p.drawLine(c + QPointF(-5, 5), c + QPointF(5, -5));
+        p.drawLine(c + QPointF(-5, -5) * k_, c + QPointF(5, 5) * k_);
+        p.drawLine(c + QPointF(-5, 5) * k_, c + QPointF(5, -5) * k_);
     }
+private:
+    double k_;
+    qreal radius_;
 };
 
 // The tab strip. Reproduces TCS_MULTILINE: rows of tabs, the row that owns the active tab sits right above the page.
-class TabStrip final : public QWidget {
+class TabStrip final : public QWidget, public TextFitProvider {
 public:
     explicit TabStrip(QWidget* parent) : QWidget(parent) { setObjectName(QStringLiteral("propsTabs")); setMouseTracking(true); }
-    static constexpr int kRowH = 18;
+    int rowH() const { return qMax(18, qRound(18 * fontScale())); }
     int addTab(const QString& label) { labels_ << label; relayout(); return labels_.size() - 1; }
     int current() const { return current_; }
     void setCurrent(int index) { if(index != current_ && index >= 0 && index < labels_.size()) { current_ = index; relayout(); changed(index); } }
     int rowCount() const { return rows_.size(); }
     QList<QList<int>> rows() const { return rows_; }
     QRect tabRect(int index) const { return rects_.value(index); }
-    QList<int> tabWidths() const { QList<int> w; for(const auto& l : labels_) w << fontMetrics().horizontalAdvance(l) + 18; return w; }
+    QList<TextFitCell> textFitCells() const override {
+        QList<TextFitCell> cells;
+        for(int i = 0; i < labels_.size(); ++i) cells.append({labels_[i], QRectF(rects_.value(i).adjusted(0, 0, 0, -1)), false, {}});
+        return cells;
+    }
+    QList<int> tabWidths() const {
+        QList<int> w;
+        for(const auto& l : labels_) w << int(std::ceil(fontMetrics().horizontalAdvance(l))) + qRound(18 * fontScale());
+        return w;
+    }
     std::function<void(int)> changed = [](int) {};
     void relayout() {
         rows_ = layoutTabRows(tabWidths(), width(), current_);
         rects_.assign(labels_.size(), QRect());
         const auto widths = tabWidths();
+        const int kRowH = rowH();
         for(int r = 0; r < rows_.size(); ++r) {
             int sum = 0;
             for(int i : rows_[r]) sum += widths[i];
@@ -452,13 +608,25 @@ private:
 };
 
 // Draws Permitir/Negar marks for the Security page.
-class PermissionView final : public QWidget {
+class PermissionView final : public QWidget, public TextFitProvider {
 public:
     explicit PermissionView(QWidget* parent) : QWidget(parent) { setObjectName(QStringLiteral("propsPermissions")); }
     struct Row { QString label; bool allowed; };
+    double k() const { return fontScale(); }
+    int rowH() const { return qMax(qRound(18 * k()), fontMetrics().height() + 2); }
+    int totalHeight() const { return 3 + 3 * rowH() + 3; }
     void setRows(QList<Row> rows) { rows_ = std::move(rows); update(); }
     const QList<Row>& rows() const { return rows_; }
+    QList<TextFitCell> textFitCells() const override {
+        QList<TextFitCell> cells;
+        for(int i = 0; i < rows_.size(); ++i) cells.append({rows_[i].label, labelRect(i), false, {}});
+        return cells;
+    }
+    // Where the marks sit (centres, reference 211 / 274), shared by the labels "Permitir"/"Negar" above.
+    int allowX() const { return qRound(211 * k()); }
+    int denyX() const { return qRound(274 * k()); }
 protected:
+    QRectF labelRect(int i) const { return QRectF(qRound(10 * k()), 3 + i * rowH(), allowX() - qRound(10 * k()) - qRound(14 * k()), rowH()); }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.fillRect(rect(), Qt::white);
@@ -466,12 +634,13 @@ protected:
         p.drawRect(rect().adjusted(0, 0, -1, -1));
         p.setRenderHint(QPainter::Antialiasing);
         for(int i = 0; i < rows_.size(); ++i) {
-            const int y = 3 + i * 18;
+            const int y = 3 + i * rowH();
             p.setPen(QColor(0x1b, 0x1b, 0x1b));
-            p.drawText(QRect(10, y, 180, 18), Qt::AlignVCenter, rows_[i].label);
-            const int markX = rows_[i].allowed ? 211 : 274;
-            p.setPen(QPen(QColor(0x8a, 0x8a, 0x8a), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-            p.drawPolyline(QPolygonF({QPointF(markX - 5, y + 9), QPointF(markX - 2, y + 12), QPointF(markX + 4, y + 5)}));
+            p.drawText(labelRect(i), Qt::AlignVCenter, rows_[i].label);
+            const int markX = rows_[i].allowed ? allowX() : denyX();
+            p.setPen(QPen(QColor(0x8a, 0x8a, 0x8a), 1.6 * k(), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            const double cy = y + rowH() / 2.0;
+            p.drawPolyline(QPolygonF({QPointF(markX - 5 * k(), cy), QPointF(markX - 2 * k(), cy + 3 * k()), QPointF(markX + 4 * k(), cy - 4 * k())}));
         }
     }
 private:
@@ -480,10 +649,9 @@ private:
 
 // Win32 buttons are 75x23 boxes drawn as a 73x21 rounded rectangle: the 1px margin is part of the widget (reference).
 const char* kStyleSheet = R"(
-QDialog#explorerProperties { background:#f0f0f0; }
 QDialog#explorerProperties QLabel { color:#1b1b1b; background:transparent; }
 QDialog#explorerProperties QLabel:disabled { color:#8a8a8a; }
-QWidget#propsTitle { background:#f0f4f9; }
+QWidget#propsTitle { background:transparent; }
 QFrame#propsPage { background:#f9f9f9; border:1px solid #e5e5e5; }
 QFrame#propsPage QWidget#propsPageBody { background:#f9f9f9; }
 QDialog#explorerProperties QPushButton { background:#fdfdfd; color:#1b1b1b; border:1px solid #d0d0d0; border-radius:3px; margin:1px; padding:0; }
@@ -505,7 +673,7 @@ QToolTip { background:#f9f9f9; color:#1b1b1b; border:1px solid #e9e9e9; }
 
 QFont propsFont() {
     QFont f = QApplication::font();
-    f.setPixelSize(12);
+    f.setPixelSize(qMax(12, QFontInfo(QApplication::font()).pixelSize()));
     return f;
 }
 
@@ -519,13 +687,21 @@ QString kindText(const Fm::FileInfo& fi) {
 
 class PropertiesDialog final : public QDialog {
 public:
-    PropertiesDialog(const Fm::FileInfoList& files, QWidget* parent) :
-        QDialog(parent, Qt::Dialog | Qt::FramelessWindowHint), files_(files), locale_(defaultLocale()) {
+    PropertiesDialog(const Fm::FileInfoList& files, QWidget* owner) :
+        // A top-level window of its own: no parent, so the window manager lists it, moves it independently of the file manager's
+        // window and does not keep it glued above it (non-modal; several can be open at once).
+        QDialog(nullptr, Qt::Window | Qt::FramelessWindowHint), files_(files), locale_(defaultLocale()), owner_(owner) {
         setObjectName(QStringLiteral("explorerProperties"));
         setAttribute(Qt::WA_DeleteOnClose);
         setAttribute(Qt::WA_AlwaysShowToolTips);
-        setFixedSize(kWidth, kHeight);
+        setWindowModality(Qt::NonModal);
+        s_ = fontScale();
         setFont(propsFont());
+        chrome_ = chromeMode();
+        if(chrome_ == Chrome::Translucent) {
+            setAttribute(Qt::WA_TranslucentBackground);
+            setAutoFillBackground(false);
+        }
         // Reference dialog is Win32 light even when Explorer is dark: pin a light palette on this widget tree only.
         QPalette light;
         light.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0));
@@ -544,12 +720,21 @@ public:
         }
         single_ = files_.size() == 1;
         local_ = !paths_.contains(QString());
+        measureColumns();
+        // With a compositor the window manager draws no shadow for an ARGB window: the margin around the visible frame is ours.
+        m_ = shadowMargin();
+        fh_ = S(kRefHeight);
+        setFixedSize(w_ + 2 * m_, fh_ + 2 * m_);
+        frame_ = new QWidget(this);   // the visible window; everything below is positioned inside it
+        frame_->setObjectName(QStringLiteral("propsFrame"));
+        frame_->setGeometry(m_, m_, w_, fh_);
         buildTitle();
         buildTabs();
         buildFooter();
         loadGeneral();
         refreshFileIcons();
-        if(!files_.empty()) move(QCursor::pos() - QPoint(width() / 2, 40));
+        fitHeight();
+        placeInitially();
     }
     ~PropertiesDialog() override { stopCounter(); }
 
@@ -558,16 +743,38 @@ protected:
         if(event->type() == QEvent::ThemeChange) refreshFileIcons();
         return QDialog::event(event);
     }
-    void paintEvent(QPaintEvent* e) override {
-        QDialog::paintEvent(e);
+    void resizeEvent(QResizeEvent* e) override {
+        QDialog::resizeEvent(e);
+        updateShape();
+    }
+    void showEvent(QShowEvent* e) override {
+        QDialog::showEvent(e);
+        updateShape();
+        publishFrameExtents();
+    }
+    void paintEvent(QPaintEvent*) override {
         QPainter p(this);
-        p.setPen(QColor(0x4a, 0x4a, 0x4a));
-        p.drawRect(rect().adjusted(0, 0, -1, -1));
+        p.setRenderHint(QPainter::Antialiasing);
+        const qreal r = radius();
+        const QRectF fr(m_, m_, w_, fh_);
+        for(int i = m_; i >= 1; --i) {   // soft shadow: 1px rings, fading out, a little lower than the window like Windows' DWM shadow
+            const qreal t = 1.0 - i / (m_ + 1.0);
+            p.setPen(QPen(QColor(0, 0, 0, int(58 * t * t)), 1));
+            p.setBrush(Qt::NoBrush);
+            p.drawPath(roundedPath(fr.adjusted(-i, -i + m_ / 4.0, i, i + m_ / 4.0), r + i));
+        }
+        p.setClipPath(roundedPath(fr, r));
+        p.fillRect(fr, QColor(0xf0, 0xf0, 0xf0));
+        p.fillRect(QRectF(m_ + 1, m_ + 1, w_ - 2, S(kRefTitleH) - 1), QColor(0xf0, 0xf4, 0xf9));   // title bar, under the rounded corners
+        p.setClipping(false);
+        p.setPen(QPen(QColor(0x4a, 0x4a, 0x4a), 1));
+        p.setBrush(Qt::NoBrush);
+        p.drawPath(roundedPath(fr.adjusted(0.5, 0.5, -0.5, -0.5), qMax<qreal>(0, r - 0.5)));
     }
     bool eventFilter(QObject* watched, QEvent* event) override {
         if(watched == title_ && event->type() == QEvent::MouseButtonPress && windowHandle() &&
-           static_cast<QMouseEvent*>(event)->button() == Qt::LeftButton && windowHandle()->startSystemMove()) {
-            return true;
+           static_cast<QMouseEvent*>(event)->button() == Qt::LeftButton) {
+            if(windowHandle()->startSystemMove()) return true;
         }
         return QDialog::eventFilter(watched, event);
     }
@@ -582,31 +789,114 @@ protected:
     }
 
 private:
+    // ------------------------------------------------------------------ scale / metrics
+    int S(double v) const { return qRound(v * s_); }
+    QRect S(QRect r) const { return QRect(S(r.x()), S(r.y()), S(r.width()), S(r.height())); }
+    qreal radius() const { return chrome_ == Chrome::Plain ? 0 : S(kRefRadius); }
+    int lineH() const { return int(std::ceil(QFontMetricsF(font(), this).height())); }
+    // Width of `text` laid out on one line / lines it needs in `width` px, with this dialog's own font.
+    double advance(const QString& text) const { return QFontMetricsF(font(), this).horizontalAdvance(text); }
+    int lines(const QString& text, double width) const { return linesFor(QFontMetricsF(font(), this), text, width); }
+
+    // 12 px (reference radius 8 + blur) around the window when a compositor will blend it; none for the mask / plain / offscreen-without-request cases.
+    int shadowMargin() const {
+        const QByteArray forced = qgetenv("EXPLORER_PROPS_SHADOW");
+        if(forced == "0") return 0;
+        if(chrome_ != Chrome::Translucent) return 0;
+        if(forced == "1" || QGuiApplication::platformName() == QLatin1String("xcb")) return S(12);
+        return 0;
+    }
+    // `_GTK_FRAME_EXTENTS` tells the window manager how much of the window is shadow (it positions, tiles and clamps by the frame).
+    void publishFrameExtents() {
+#ifndef EXPLORER_NO_XCB
+        if(m_ <= 0 || QGuiApplication::platformName() != QLatin1String("xcb")) return;
+        auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>();
+        xcb_connection_t* c = x11 ? x11->connection() : nullptr;
+        if(!c) return;
+        const xcb_atom_t atom = atomOf(c, "_GTK_FRAME_EXTENTS");
+        const qreal dpr = devicePixelRatioF();
+        const uint32_t px = uint32_t(qRound(m_ * dpr));
+        const uint32_t extents[4] = {px, px, px, px};
+        xcb_change_property(c, XCB_PROP_MODE_REPLACE, xcb_window_t(winId()), atom, XCB_ATOM_CARDINAL, 32, 4, extents);
+        xcb_flush(c);
+#endif
+    }
+
+    // y (in `parent` coordinates) moved down to the next position that lands on a whole device pixel (at DPR 1.5 every other logical pixel).
+    int snapToDevicePixels(QWidget* parent, int y) const {
+        const qreal dpr = devicePixelRatioF();
+        int step = 1;
+        while(step < 8 && qAbs(step * dpr - std::round(step * dpr)) > 1e-3) ++step;
+        const int base = parent->mapTo(this, QPoint(0, 0)).y();
+        int absolute = base + y;
+        absolute = ((absolute + step - 1) / step) * step;
+        return absolute - base;
+    }
+
+    void updateShape() {
+        if(chrome_ != Chrome::Mask) return;
+        QBitmap bitmap(size());
+        bitmap.fill(Qt::color0);
+        QPainter mp(&bitmap);
+        mp.setPen(Qt::NoPen);
+        mp.setBrush(Qt::color1);
+        mp.drawRoundedRect(QRect(QPoint(0, 0), size()), radius(), radius());
+        mp.end();
+        setMask(QRegion(bitmap));
+    }
+
+    // Columns: caption column wide enough for its longest word; dialog wide enough for the longest date the General tab will show.
+    void measureColumns() {
+        capW_ = S(70);
+        for(const QString& caption : {QStringLiteral("Tipo de arquivo:"), QStringLiteral("Abre com:"), QStringLiteral("Tamanho em disco:"), QStringLiteral("Modificado em:"),
+                                      QStringLiteral("Acessado em:"), QStringLiteral("Criado em:"), QStringLiteral("Atributos:"), QStringLiteral("Contém:")}) {
+            for(const QString& word : caption.split(QLatin1Char(' '))) capW_ = qMax(capW_, int(std::ceil(advance(word))) + 2);
+        }
+        valueX_ = qMax(S(87), S(15) + capW_ + S(2));
+        w_ = S(kRefWidth);
+        if(single_ && local_) {
+            const StatInfo st = statPath(paths_.front());
+            double widest = 0;
+            for(const qint64 when : {st.btime, st.mtime, st.atime}) {
+                if(when >= 0) widest = qMax(widest, advance(formatDate(QDateTime::fromSecsSinceEpoch(when), locale_)));
+            }
+            // the window grows (up to 40 %) instead of cutting or wrapping the date; the reference width is the minimum
+            const double need = valueX_ + widest + S(31);
+            w_ = qMax(w_, qMin(int(std::ceil(need)) + 1, S(kRefWidth) * 14 / 10));
+        }
+    }
+    int pageW() const { return w_ - S(16); }          // tab strip / page frame width (reference 347)
+    int rightEdge() const { return w_ - S(31); }       // right edge of values/separators inside the page (reference 332)
+    int bodyRight() const { return pageW() - 2 - S(13); }   // same edge, in page-body coordinates (reference 332)
+
     // ------------------------------------------------------------------ frame
     void buildTitle() {
-        title_ = new QWidget(this);
+        title_ = new QWidget(frame_);
         title_->setObjectName(QStringLiteral("propsTitle"));
-        title_->setGeometry(1, 1, kWidth - 2, kTitleH - 1);
+        title_->setGeometry(1, 1, w_ - 2, S(kRefTitleH) - 1);
         title_->installEventFilter(this);
         icon_ = new QLabel(title_);
-        icon_->setGeometry(9, 7, 16, 16);
-        titleText_ = new QLabel(title_);
-        titleText_->setObjectName(QStringLiteral("propsTitleText"));
-        titleText_->setGeometry(29, 0, 280, 30);
-        titleText_->setAttribute(Qt::WA_TransparentForMouseEvents);
-        auto* close = new CloseButton(title_);
-        close->move(title_->width() - 46, 0);
+        icon_->setGeometry(S(9), S(7), S(16), S(16));
+        auto* close = new CloseButton(title_, s_, qMax<qreal>(0, radius() - 1));
+        close->move(title_->width() - close->width(), 0);
         close->setObjectName(QStringLiteral("propsClose"));
         close->setToolTip(QStringLiteral("Fechar"));
+        close->setAccessibleName(QStringLiteral("Fechar"));
         connect(close, &QAbstractButton::clicked, this, &QDialog::reject);
+        auto* text = new ElidedLabel(title_);
+        text->setObjectName(QStringLiteral("propsTitleText"));
+        text->setGeometry(S(29), 0, close->x() - S(29) - S(4), S(30));
+        text->setAttribute(Qt::WA_TransparentForMouseEvents);
+        titleText_ = text;
     }
 
     void refreshFileIcons() {
         if(!icon_ || !iconLabel_ || files_.empty()) return;
         const auto& info = files_.front()->icon();
         const QIcon icon = info ? info->qicon() : QIcon();
-        icon_->setPixmap(icon.pixmap(16, 16));
-        iconLabel_->setPixmap(icon.pixmap(32, 32));
+        icon_->setPixmap(icon.pixmap(S(16), S(16)));
+        iconLabel_->setPixmap(icon.pixmap(S(32), S(32)));
+        if(!icon.isNull()) setWindowIcon(icon);   // its own icon in the window list / Alt+Tab
     }
 
     void updateTitle() {
@@ -615,7 +905,7 @@ private:
         else name = QStringLiteral("%1 itens").arg(files_.size());
         const QString text = QStringLiteral("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name);
         setWindowTitle(text);
-        titleText_->setText(QFontMetrics(font()).elidedText(text, Qt::ElideMiddle, titleText_->width()));
+        static_cast<ElidedLabel*>(titleText_)->setValue(text);
     }
 
     QWidget* addPage(const QString& label) {
@@ -629,13 +919,13 @@ private:
     }
 
     void buildTabs() {
-        strip_ = new TabStrip(this);
-        strip_->setGeometry(7, 40, 347, 19);
+        strip_ = new TabStrip(frame_);
+        strip_->setGeometry(S(7), S(40), pageW(), strip_->rowH() + 1);
         // page frame sits right under the strip: top edge shared with the tab row border
-        pageFrame_ = new QFrame(this);
+        pageFrame_ = new QFrame(frame_);
         pageFrame_->setObjectName(QStringLiteral("propsPage"));
         pageFrame_->setFrameShape(QFrame::NoFrame);
-        pageFrame_->setGeometry(7, 58, 347, 461 - 58);
+        pageFrame_->setGeometry(S(7), S(58), pageW(), S(461 - 58));
         general_ = addPage(QStringLiteral("Geral"));
         buildGeneral(general_);
         if(local_ && single_) {
@@ -646,9 +936,7 @@ private:
                 buildDetails(details_);
             }
         }
-        strip_->setGeometry(7, 40, 347, strip_->height());
-        pageFrame_->setGeometry(7, 40 + strip_->height() - 1, 347, 461 - (40 + strip_->height() - 1));
-        for(auto* page : pages_) page->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
+        layoutPageFrame();
         strip_->raise();
         strip_->changed = [this](int index) {
             for(int i = 0; i < pages_.size(); ++i) pages_[i]->setVisible(i == index);
@@ -657,18 +945,32 @@ private:
         strip_->setFocus();
     }
 
+    // strip height depends on the rows of tabs; the page frame fills what is left above the footer
+    void layoutPageFrame() {
+        strip_->setGeometry(S(7), S(40), pageW(), strip_->height());
+        const int top = S(40) + strip_->height() - 1;
+        pageFrame_->setGeometry(S(7), top, pageW(), footerTop() - S(7) - top);
+        for(auto* page : pages_) page->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
+        if(details_) {
+            if(auto* tree = details_->findChild<QTreeWidget*>(QStringLiteral("propsDetails"))) tree->setGeometry(S(8), S(8), pageW() - 2 - S(15), details_->height() - S(16));
+        }
+    }
+    int footerTop() const { return fh_ - S(kRefHeight - 468); }
+
     QPushButton* footerButton(const QString& text, int x, const QString& name) {
-        auto* b = new QPushButton(text, this);
+        auto* b = new QPushButton(text, frame_);
         b->setObjectName(name);
-        b->setGeometry(x, 468, 75, 23);
+        b->setGeometry(x, footerTop(), S(75), S(23));
         b->setAutoDefault(false);
+        footer_ << b;
         return b;
     }
 
     void buildFooter() {
-        ok_ = footerButton(QStringLiteral("OK"), 119, QStringLiteral("propsOk"));
-        auto* cancel = footerButton(QStringLiteral("Cancelar"), 200, QStringLiteral("propsCancel"));
-        apply_ = footerButton(QStringLiteral("Aplicar"), 281, QStringLiteral("propsApply"));
+        const int apply = w_ - S(82);
+        ok_ = footerButton(QStringLiteral("OK"), apply - 2 * S(81), QStringLiteral("propsOk"));
+        auto* cancel = footerButton(QStringLiteral("Cancelar"), apply - S(81), QStringLiteral("propsCancel"));
+        apply_ = footerButton(QStringLiteral("Aplicar"), apply, QStringLiteral("propsApply"));
         ok_->setDefault(true);
         apply_->setEnabled(false);
         connect(ok_, &QPushButton::clicked, this, &QDialog::accept);
@@ -676,99 +978,205 @@ private:
         connect(apply_, &QPushButton::clicked, this, [this] { applyChanges(); });
     }
 
+    // The General page can need more room than the reference (two-line captions, wider fonts): grow the window downwards.
+    void fitHeight() {
+        const int innerNeeded = qMax(generalBottom_, securityBottom_);
+        const int available = pageFrame_->height() - 2;
+        if(innerNeeded > available) {
+            fh_ += innerNeeded - available;
+            setFixedSize(w_ + 2 * m_, fh_ + 2 * m_);
+            frame_->resize(w_, fh_);
+            for(auto* b : footer_) b->move(b->x(), footerTop());
+            layoutPageFrame();
+        }
+    }
+
+    void placeInitially() {
+        if(files_.empty()) return;
+        QPoint at = QCursor::pos() - QPoint(w_ / 2, 40);   // top-left of the visible frame
+        const QScreen* screen = QGuiApplication::screenAt(QCursor::pos());
+        if(!screen && owner_) screen = owner_->screen();
+        if(!screen) screen = QGuiApplication::primaryScreen();
+        if(screen) {
+            const QRect area = screen->availableGeometry();
+            at.setX(qBound(area.left(), at.x(), qMax(area.left(), area.right() - w_ + 1)));
+            at.setY(qBound(area.top(), at.y(), qMax(area.top(), area.bottom() - fh_ + 1)));
+        }
+        move(at - QPoint(m_, m_));
+    }
+
     // ------------------------------------------------------------------ General
-    QLabel* label(QWidget* page, const QString& text, QRect r, const QString& name = {}, bool selectable = false) {
+    // A "caption: value" row. `refCenter` is the vertical centre in reference pixels and `refLines` the caption lines the reference has;
+    // reflowGeneral() moves everything below when the text here needs more lines than the reference.
+    struct GRow {
+        enum Kind { Row, Separator, Attributes } kind = Row;
+        QLabel *cap = nullptr, *val = nullptr;
+        QWidget* button = nullptr;       // "Alterar…" beside the value
+        QWidget *a = nullptr, *b = nullptr;   // Attributes: the two check boxes
+        int refCenter = 0, refLines = 1;
+        int valueRight = 0;              // right edge of the value (px), 0 = rightEdge()
+        bool secondaryOnSameRow = false;
+    };
+
+    QLabel* captionLabel(QWidget* page, const QString& text) {
         auto* l = new QLabel(text, page);
-        l->setGeometry(r);
-        l->setWordWrap(!selectable);
-        if(!name.isEmpty()) l->setObjectName(name);
-        if(selectable) l->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        l->setWordWrap(true);
         return l;
     }
-    void separator(QWidget* page, int y) {
+    QLabel* valueLabel(QWidget* page, const QString& name, bool elide) {
+        QLabel* l = elide ? static_cast<QLabel*>(new ElidedLabel(page)) : new QLabel(page);
+        if(!elide) {
+            l->setWordWrap(true);
+            l->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        }
+        l->setObjectName(name);
+        return l;
+    }
+    QLabel* row(QWidget* page, const QString& caption, const QString& name, int refCenter, int refLines = 1, bool elide = false, int valueRight = 0) {
+        GRow r;
+        r.cap = captionLabel(page, caption);
+        r.val = valueLabel(page, name, elide);
+        r.refCenter = refCenter;
+        r.refLines = refLines;
+        r.valueRight = valueRight;
+        grid_.push_back(r);
+        return r.val;
+    }
+    QFrame* separator(QWidget* page, int refY) {
         auto* line = new QFrame(page);
-        line->setGeometry(15, y, 316, 1);
         line->setStyleSheet(QStringLiteral("background:#d5d5d5;"));
         line->setObjectName(QStringLiteral("propsSeparator"));
+        GRow r;
+        r.kind = GRow::Separator;
+        r.a = line;
+        r.refCenter = refY;
+        grid_.push_back(r);
+        return line;
     }
-    // One "label: value" row; `center` is the vertical centre in page coordinates (reference).
-    QLabel* row(QWidget* page, const QString& caption, const QString& name, int center, int labelH = 16) {
-        label(page, caption, QRect(15, center - labelH / 2, 70, labelH));
-        return label(page, {}, QRect(87, center - 8, 245, 16), name, true);
+    void setValue(QLabel* l, const QString& text) {
+        if(auto* e = dynamic_cast<ElidedLabel*>(l)) e->setValue(text); else l->setText(text);
+        reflowGeneral();
+    }
+
+    void reflowGeneral() {
+        if(grid_.empty()) return;
+        int shift = 0;
+        const int lh = lineH();
+        for(auto& r : grid_) {
+            if(r.kind == GRow::Separator) {
+                r.a->setGeometry(S(15), S(r.refCenter) + shift, rightEdge() - S(15), 1);
+                continue;
+            }
+            if(r.kind == GRow::Attributes) {
+                const int y = S(r.refCenter) + shift;
+                const int box = snapToDevicePixels(r.a->parentWidget(), y - S(8));   // check boxes are 1px art: keep them on whole device pixels
+                // the reference row: caption "Atributos:" at y-8; "Somente leitura" beside it; "Oculto" on the same row (files) or below
+                r.cap->setGeometry(S(15), y - S(8), capW_, qMax(lh, lines(r.cap->text(), capW_) * lh));
+                r.a->setGeometry(valueX_, box, qMin(rightEdge() - valueX_, static_cast<QWidget*>(r.a)->sizeHint().width()), qMax(S(16), lh));
+                const int hiddenW = r.b->sizeHint().width();
+                if(r.secondaryOnSameRow) {
+                    const int x = qMax(valueX_ + r.a->width() + S(12), S(204));
+                    r.b->setGeometry(x, box, hiddenW, qMax(S(16), lh));
+                } else {
+                    r.b->setGeometry(valueX_, box + qMax(S(20), lh + S(4)), hiddenW, qMax(S(16), lh));
+                }
+                generalBottom_ = qMax(r.b->geometry().bottom(), r.a->geometry().bottom()) + S(12);
+                continue;
+            }
+            const int right = r.valueRight ? r.valueRight : rightEdge();
+            const int valueW = right - valueX_;
+            const int capLines = lines(r.cap->text(), capW_);
+            const bool elided = dynamic_cast<ElidedLabel*>(r.val) != nullptr;
+            const int valLines = elided ? 1 : lines(r.val->text(), valueW);
+            const int h = qMax(capLines, valLines) * lh;
+            const int refH = r.refLines * S(16);
+            const int extra = h - refH;
+            const int center = S(r.refCenter) + shift + extra / 2;
+            r.cap->setGeometry(S(15), center - capLines * lh / 2, capW_, capLines * lh);
+            r.val->setGeometry(valueX_, center - valLines * lh / 2, valueW, valLines * lh);
+            if(r.button) r.button->move(r.button->x(), center - r.button->height() / 2);
+            shift += extra;
+        }
+        fitHeightLater();
+    }
+    void fitHeightLater() {
+        if(pageFrame_) fitHeight();
     }
 
     void buildGeneral(QWidget* page) {
         iconLabel_ = new QLabel(page);
-        iconLabel_->setGeometry(15, 11, 32, 32);
+        iconLabel_->setGeometry(S(15), S(11), S(32), S(32));
         iconLabel_->setObjectName(QStringLiteral("propsIcon"));
         nameEdit_ = new QLineEdit(page);
         nameEdit_->setObjectName(QStringLiteral("propsName"));
-        nameEdit_->setGeometry(88, 19, 244, 23);
+        const int nameX = qMax(S(88), valueX_ + S(1));
+        nameEdit_->setGeometry(nameX, S(19), rightEdge() - nameX, S(23));
         separator(page, 54);
         const bool isDir = single_ && files_.front()->isDir();
-        type_ = row(page, isDir || !single_ ? QStringLiteral("Tipo:") : QStringLiteral("Tipo de arquivo:"), QStringLiteral("propsType"), 72, single_ && !isDir ? 32 : 16);
+        type_ = row(page, isDir || !single_ ? QStringLiteral("Tipo:") : QStringLiteral("Tipo de arquivo:"), QStringLiteral("propsType"), 72, single_ && !isDir ? 2 : 1);
         int y = 98;
         if(single_ && !isDir) {   // "Abre com:" with its Alterar… button
-            label(page, QStringLiteral("Abre com:"), QRect(15, 90, 70, 16));
-            opens_ = label(page, {}, QRect(87, 90, 150, 16), QStringLiteral("propsOpensWith"), true);
             change_ = new QPushButton(QStringLiteral("Alterar…"), page);
             change_->setObjectName(QStringLiteral("propsChange"));
-            change_->setGeometry(246, 84, 75, 23);
+            change_->setGeometry(S(246) + (w_ - S(kRefWidth)), S(84), S(75), S(23));
             change_->setAutoDefault(false);
             connect(change_, &QPushButton::clicked, this, &PropertiesDialog::changeOpensWith);
+            opens_ = row(page, QStringLiteral("Abre com:"), QStringLiteral("propsOpensWith"), 98, 1, true, change_->x() - S(9));
+            grid_.back().button = change_;
             y = 122;
         }
         const int top = y;
-        location_ = row(page, QStringLiteral("Local:"), QStringLiteral("propsLocation"), top + (single_ && !isDir ? 0 : 0));
+        location_ = row(page, QStringLiteral("Local:"), QStringLiteral("propsLocation"), top, 1, true);
         size_ = row(page, QStringLiteral("Tamanho:"), QStringLiteral("propsSize"), top + 27);
-        disk_ = row(page, QStringLiteral("Tamanho em disco:"), QStringLiteral("propsDisk"), top + 55, 32);
-        disk_->move(87, top + 47);
+        disk_ = row(page, QStringLiteral("Tamanho em disco:"), QStringLiteral("propsDisk"), top + 55, 2);
         int next = top + 80;
         if(!single_ || isDir) {
             contains_ = row(page, QStringLiteral("Contém:"), QStringLiteral("propsContains"), next);
             next += 20;
         }
         sepDates_ = next;
-        separator(page, next);
+        auto* firstSep = separator(page, next);
         next += 19;
         const StatInfo st = single_ && local_ ? statPath(paths_.front()) : StatInfo();
         // pitch measured in the reference: Criado -> Modificado (two-line caption) 31 px, -> Acessado 27 px
-        auto dateRow = [&](const QString& caption, const QString& name, qint64 when, int advance, bool wrap = false) {
+        auto dateRow = [&](const QString& caption, const QString& name, qint64 when, int advance, int refLines = 1) {
             if(when < 0) return;   // the filesystem does not have this timestamp: omit instead of inventing it
-            auto* v = row(page, caption, name, next, wrap ? 32 : 16);
-            v->setGeometry(87, next - 8, 245, 16);
+            auto* v = row(page, caption, name, next, refLines);
             v->setText(formatDate(QDateTime::fromSecsSinceEpoch(when), locale_));
             next += advance;
         };
         if(st.valid) {
             dateRow(QStringLiteral("Criado em:"), QStringLiteral("propsCreated"), st.btime, isDir ? 20 : 30);
             if(!isDir) {
-                dateRow(QStringLiteral("Modificado em:"), QStringLiteral("propsModified"), st.mtime, 31, true);
+                dateRow(QStringLiteral("Modificado em:"), QStringLiteral("propsModified"), st.mtime, 31, 2);
                 dateRow(QStringLiteral("Acessado em:"), QStringLiteral("propsAccessed"), st.atime, 20);
             }
         }
         const int dateEnd = next;
-        if(dateEnd == sepDates_ + 19) {   // nothing was added (next never moved)   // no date at all: drop the empty block and its separator
-            findChildren<QFrame*>(QStringLiteral("propsSeparator")).last()->hide();
+        if(dateEnd == sepDates_ + 19) {   // no date at all: drop the empty block and its separator
+            firstSep->hide();
             next = sepDates_;
-        } else {
-            next += 0;
         }
         separator(page, next);
         attrY_ = next + 18;
-        label(page, QStringLiteral("Atributos:"), QRect(15, attrY_ - 8, 70, 16));
+        GRow attrs;
+        attrs.kind = GRow::Attributes;
+        attrs.cap = captionLabel(page, QStringLiteral("Atributos:"));
         readOnly_ = new ClassicCheck(QStringLiteral("Somente leitura"), page);
         readOnly_->setObjectName(QStringLiteral("propsReadOnly"));
-        readOnly_->setGeometry(87, attrY_ - 8, 230, 16);
         hidden_ = new ClassicCheck(QStringLiteral("Oculto"), page);
         hidden_->setObjectName(QStringLiteral("propsHidden"));
-        if(single_ && !isDir) hidden_->setGeometry(204, attrY_ - 8, 90, 16);   // files: same row as in the reference
-        else hidden_->setGeometry(87, attrY_ + 12, 90, 16);
+        attrs.a = readOnly_;
+        attrs.b = hidden_;
+        attrs.refCenter = attrY_;
+        attrs.secondaryOnSameRow = single_ && !isDir;   // files: same row as in the reference
+        grid_.push_back(attrs);
         // Linux has no hidden attribute; the app has no ".hidden"/rename-to-dot function either, so it only mirrors the state.
         hidden_->setEnabled(false);
         hidden_->setToolTip(QStringLiteral("No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar."));
         connect(nameEdit_, &QLineEdit::textChanged, this, [this] { updateDirty(); });
         connect(readOnly_, &QCheckBox::stateChanged, this, [this] { updateDirty(); });
+        reflowGeneral();
     }
 
     void loadGeneral() {
@@ -780,8 +1188,7 @@ private:
             nameEdit_->setReadOnly(!local_);
             type_->setText(kindText(*fi));
             const QString parent = local_ ? QFileInfo(paths_.front()).absolutePath() : QString::fromUtf8(fi->dirPath().displayName().get());
-            location_->setText(parent);
-            location_->setToolTip(parent);
+            setValue(location_, parent);
             hidden_->setChecked(fi->isHidden() || currentName_.startsWith(QLatin1Char('.')));
             if(opens_) {
                 updateOpensWith();
@@ -789,9 +1196,13 @@ private:
         } else {
             QStringList names;
             for(const auto& f : files_) names << f->displayName();
-            nameEdit_->setText(names.join(QStringLiteral(", ")));
+            // A long list is elided in the middle; the tooltip (one name per line) carries all of it.
+            const QString all = names.join(QStringLiteral(", "));
+            const QString shown = QFontMetricsF(nameEdit_->font(), nameEdit_).elidedText(all, Qt::ElideMiddle, nameEdit_->width() - S(12));
+            nameEdit_->setText(shown);
             nameEdit_->setReadOnly(true);
             nameEdit_->setToolTip(names.join(QLatin1Char('\n')));
+            if(shown != all) nameEdit_->setProperty("textFitFullText", names.join(QLatin1Char('\n')));
             QString mime = files_.front()->mimeType() ? QString::fromUtf8(files_.front()->mimeType()->name()) : QString();
             bool same = true, sameDir = true;
             const QString firstParent = local_ ? QFileInfo(paths_.front()).absolutePath() : QString();
@@ -800,7 +1211,7 @@ private:
                 if(local_ && QFileInfo(paths_[i]).absolutePath() != firstParent) sameDir = false;
             }
             type_->setText(same ? QStringLiteral("Todos de tipo %1").arg(kindText(*files_.front())) : QStringLiteral("Vários tipos"));
-            location_->setText(local_ ? (sameDir ? QStringLiteral("Todos em %1").arg(firstParent) : QStringLiteral("Vários locais")) : QString());
+            setValue(location_, local_ ? (sameDir ? QStringLiteral("Todos em %1").arg(firstParent) : QStringLiteral("Vários locais")) : QString());
         }
         // sizes
         if(single_ && !isDir) {
@@ -830,6 +1241,7 @@ private:
         }
         updateTitle();
         dirtyReset();
+        reflowGeneral();
     }
 
     void showTotals(const Totals& t, bool final) {
@@ -840,6 +1252,7 @@ private:
             contains_->setText(QStringLiteral("%1 %2, %3 %4").arg(locale_.toString(t.files), t.files == 1 ? QStringLiteral("Arquivo") : QStringLiteral("Arquivos"),
                 locale_.toString(t.dirs), t.dirs == 1 ? QStringLiteral("Pasta") : QStringLiteral("Pastas")));
         }
+        reflowGeneral();
         Q_UNUSED(final);
     }
 
@@ -857,7 +1270,7 @@ private:
     QString mimeName() const { return files_.front()->mimeType() ? QString::fromUtf8(files_.front()->mimeType()->name()) : QString(); }
     void updateOpensWith() {
         GAppInfo* app = g_app_info_get_default_for_type(mimeName().toUtf8().constData(), FALSE);
-        opens_->setText(app ? QString::fromUtf8(g_app_info_get_display_name(app)) : QStringLiteral("(nenhum aplicativo)"));
+        setValue(opens_, app ? QString::fromUtf8(g_app_info_get_display_name(app)) : QStringLiteral("(nenhum aplicativo)"));
         if(app) g_object_unref(app);
     }
     void changeOpensWith() {
@@ -866,21 +1279,32 @@ private:
         QDialog chooser(this, Qt::Dialog | Qt::FramelessWindowHint);
         chooser.setObjectName(QStringLiteral("explorerPropertiesChooser"));
         chooser.setWindowTitle(QStringLiteral("Abrir com"));
-        chooser.setFixedSize(300, 300);
+        chooser.setFont(font());
+        const int cw = S(300);
+        const QString captionText = QStringLiteral("Escolha um aplicativo para abrir arquivos %1").arg(kindText(*files_.front()));
+        const int captionH = qMax(S(24), lines(captionText, cw - S(20)) * lineH());
+        const int listTop = S(8) + captionH + S(4);
+        chooser.setFixedSize(cw, listTop + S(210) + S(10) + S(23) + S(10));
+        auto* caption = new QLabel(captionText, &chooser);
+        caption->setWordWrap(true);
+        caption->setGeometry(S(10), S(8), cw - S(20), captionH);
         auto* list = new QListWidget(&chooser);
         list->setObjectName(QStringLiteral("propsAppList"));
-        list->setGeometry(10, 36, 280, 210);
-        auto* caption = new QLabel(QStringLiteral("Escolha um aplicativo para abrir arquivos %1").arg(kindText(*files_.front())), &chooser);
-        caption->setGeometry(10, 8, 280, 24);
+        list->setGeometry(S(10), listTop, cw - S(20), S(210));
+        list->setTextElideMode(Qt::ElideMiddle);
+        const int by = listTop + S(210) + S(10);
         auto* ok = new QPushButton(QStringLiteral("OK"), &chooser);
-        ok->setGeometry(133, 266, 75, 23);
+        ok->setGeometry(cw - S(167), by, S(75), S(23));
         auto* cancel = new QPushButton(QStringLiteral("Cancelar"), &chooser);
-        cancel->setGeometry(214, 266, 75, 23);
+        cancel->setGeometry(cw - S(86), by, S(75), S(23));
         std::vector<GAppInfo*> apps;
         for(GList* l = all; l; l = l->next) {
             auto* app = G_APP_INFO(l->data);
-            auto* item = new QListWidgetItem(QString::fromUtf8(g_app_info_get_display_name(app)), list);
+            const QString name = QString::fromUtf8(g_app_info_get_display_name(app));
+            auto* item = new QListWidgetItem(name, list);
             item->setData(Qt::UserRole, int(apps.size()));
+            item->setToolTip(name);                           // elided in the middle when the name is longer than the list: full text here
+            item->setData(kTextFitElidableRole, true);
             apps.push_back(app);
         }
         if(apps.empty()) {
@@ -904,38 +1328,79 @@ private:
     }
 
     // ------------------------------------------------------------------ Security
+    QLabel* plainLabel(QWidget* page, const QString& text, QRect refRect, const QString& name = {}) {
+        auto* l = new QLabel(text, page);
+        QRect g = S(refRect);
+        if(refRect.height() <= 16) g.setHeight(qMax(g.height(), lineH()));   // single-line rows grow with the font
+        l->setGeometry(g);
+        l->setWordWrap(true);
+        if(!name.isEmpty()) l->setObjectName(name);
+        return l;
+    }
+    // grows a wrapped label to the lines it needs; returns the extra height (the rows below move down by it)
+    int growToText(QLabel* l, int minLines = 1) {
+        const int need = qMax(minLines, lines(l->text(), l->width())) * lineH();
+        const int extra = qMax(0, need - l->height());
+        if(extra) l->resize(l->width(), need);
+        return extra;
+    }
+
     void buildSecurity(QWidget* page) {
         const StatInfo st = statPath(paths_.front());
         securityMode_ = st.mode;
-        label(page, QStringLiteral("Nome do objeto:"), QRect(12, 9, 100, 16));
-        auto* object = label(page, paths_.front(), QRect(112, 9, 220, 16), QStringLiteral("propsObjectName"), true);
-        object->setToolTip(paths_.front());
-        label(page, QStringLiteral("Nomes de grupo ou de usuário:"), QRect(12, 40, 300, 16));
+        int dy = 0;
+        const int captionW = qMax(S(100), int(std::ceil(advance(QStringLiteral("Nome do objeto:")))) + S(4));
+        plainLabel(page, QStringLiteral("Nome do objeto:"), QRect(12, 9, 100, 16))->setFixedWidth(captionW);
+        auto* object = new ElidedLabel(page);
+        object->setObjectName(QStringLiteral("propsObjectName"));
+        object->setGeometry(S(12) + captionW, S(9), bodyRight() - (S(12) + captionW), qMax(S(16), lineH()));
+        object->setValue(paths_.front());
+        plainLabel(page, QStringLiteral("Nomes de grupo ou de usuário:"), QRect(12, 40, 300, 16));
         classes_ = new QListWidget(page);
         classes_->setObjectName(QStringLiteral("propsClasses"));
-        classes_->setGeometry(13, 58, 319, 88);
-        classes_->setIconSize({16, 16});
+        classes_->setGeometry(S(13), S(58), bodyRight() - S(13), S(88));
+        classes_->setIconSize({S(16), S(16)});
+        classes_->setTextElideMode(Qt::ElideMiddle);
         const QIcon users = QIcon::fromTheme(QStringLiteral("system-users"), QIcon::fromTheme(QStringLiteral("user-info")));
         for(const auto& text : {QStringLiteral("%1 (Dono)").arg(ownerName(st.uid)), QStringLiteral("%1 (Grupo)").arg(groupName(st.gid)), QStringLiteral("Outros")}) {
             auto* item = new QListWidgetItem(users, text, classes_);
-            item->setSizeHint({0, 17});
+            item->setSizeHint({0, qMax(S(17), lineH() + 1)});
+            item->setToolTip(text);
+            item->setData(kTextFitElidableRole, true);
         }
-        label(page, QStringLiteral("Para alterar permissões, clique em Editar."), QRect(12, 151, 242, 16))->setWordWrap(false);
         edit_ = new QPushButton(QStringLiteral("Editar…"), page);
         edit_->setObjectName(QStringLiteral("propsEditPermissions"));
-        edit_->setGeometry(256, 148, 75, 23);
+        edit_->setGeometry(bodyRight() - S(75), S(148), S(75), S(23));
         edit_->setAutoDefault(false);
+        auto* hint = plainLabel(page, QStringLiteral("Para alterar permissões, clique em Editar."), QRect(12, 151, 0, 16));
+        hint->setGeometry(S(12), S(151), edit_->x() - S(12) - S(6), S(16));
+        const int hintExtra = growToText(hint);
+        dy += hintExtra;
+        edit_->move(edit_->x(), edit_->y() + hintExtra / 2);
         const bool mayEdit = geteuid() == 0 || geteuid() == st.uid;
         edit_->setEnabled(mayEdit);
         if(!mayEdit) edit_->setToolTip(QStringLiteral("Somente o dono ou o administrador pode alterar permissões."));
         connect(edit_, &QPushButton::clicked, this, &PropertiesDialog::editPermissions);
-        permFor_ = label(page, {}, QRect(12, 178, 190, 32), QStringLiteral("propsPermissionsFor"));
-        label(page, QStringLiteral("Permitir"), QRect(188, 189, 60, 16));
-        label(page, QStringLiteral("Negar"), QRect(262, 189, 60, 16));
+        // "Permissões para <nome>": two lines (the name may be long and wrap)
+        permFor_ = plainLabel(page, {}, QRect(12, 178, 170, 32), QStringLiteral("propsPermissionsFor"));
+        int nameLines = 2;
+        for(int i = 0; i < classes_->count(); ++i) nameLines = qMax(nameLines, lines(QStringLiteral("Permissões para\n%1").arg(classes_->item(i)->text()), permFor_->width()));
+        permFor_->setGeometry(S(12), S(178) + dy, permFor_->width(), nameLines * lineH());
+        const int forExtra = permFor_->height() - S(32);
+        const int headY = permFor_->y() + permFor_->height() - lineH() - S(4);
         perms_ = new PermissionView(page);
-        perms_->setGeometry(13, 208, 319, 3 + 3 * 18 + 3);
-        label(page, QStringLiteral("As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente."),
-              QRect(12, 280, 320, 48), QStringLiteral("propsPermissionsNote"));
+        const int permsTop = permFor_->y() + permFor_->height() - S(2);
+        perms_->setGeometry(S(13), permsTop, bodyRight() - S(13), perms_->totalHeight());
+        auto* allow = plainLabel(page, QStringLiteral("Permitir"), QRect(0, 0, 60, 16));
+        auto* deny = plainLabel(page, QStringLiteral("Negar"), QRect(0, 0, 60, 16));
+        allow->setGeometry(S(13) + perms_->allowX() - int(advance(QStringLiteral("Permitir"))) / 2, headY, int(std::ceil(advance(QStringLiteral("Permitir")))) + S(2), lineH());
+        deny->setGeometry(S(13) + perms_->denyX() - int(advance(QStringLiteral("Negar"))) / 2, headY, int(std::ceil(advance(QStringLiteral("Negar")))) + S(2), lineH());
+        Q_UNUSED(forExtra);
+        auto* note = plainLabel(page, QStringLiteral("As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente."),
+                                QRect(12, 280, 320, 48), QStringLiteral("propsPermissionsNote"));
+        note->setGeometry(S(12), perms_->y() + perms_->height() + S(12), bodyRight() - S(12), S(48));
+        growToText(note, 3);
+        securityBottom_ = note->geometry().bottom() + S(10);
         connect(classes_, &QListWidget::currentRowChanged, this, [this](int) { refreshPermissions(); });
         classes_->setCurrentRow(0);
     }
@@ -957,24 +1422,35 @@ private:
         QDialog dlg(this, Qt::Dialog | Qt::FramelessWindowHint);
         dlg.setObjectName(QStringLiteral("explorerPropertiesPermissions"));
         dlg.setWindowTitle(QStringLiteral("Permissões"));
-        dlg.setFixedSize(300, 190);
-        const char* names[] = {"Dono", "Grupo", "Outros"};
-        const char* bits[] = {"Leitura", "Gravação", "Execução"};
+        dlg.setFont(font());
+        const QStringList names{QStringLiteral("Dono"), QStringLiteral("Grupo"), QStringLiteral("Outros")};
+        const QStringList bits{QStringLiteral("Leitura"), QStringLiteral("Gravação"), QStringLiteral("Execução")};
+        int nameW = 0, boxW = 0;
+        for(const auto& n : names) nameW = qMax(nameW, int(std::ceil(advance(n))) + S(4));
         ClassicCheck* box[3][3];
         for(int c = 0; c < 3; ++c) {
-            auto* l = new QLabel(QString::fromUtf8(names[c]), &dlg);
-            l->setGeometry(12, 12 + c * 40, 60, 16);
             for(int b = 0; b < 3; ++b) {
-                box[c][b] = new ClassicCheck(QString::fromUtf8(bits[b]), &dlg);
+                box[c][b] = new ClassicCheck(bits[b], &dlg);
                 box[c][b]->setObjectName(QStringLiteral("perm_%1_%2").arg(c).arg(b));
-                box[c][b]->setGeometry(80 + b * 70, 12 + c * 40, 68, 16);
                 box[c][b]->setChecked((securityMode_ >> ((2 - c) * 3)) & (4 >> b));
+                boxW = qMax(boxW, box[c][b]->sizeHint().width() + S(8));
+            }
+        }
+        const int left = S(12), rowStep = qMax(S(40), lineH() + S(24));
+        const int width = left + nameW + S(8) + 3 * boxW + S(12);
+        const int buttonsY = S(12) + 2 * rowStep + qMax(S(16), lineH()) + S(34);
+        dlg.setFixedSize(qMax(S(300), width), buttonsY + S(23) + S(11));
+        for(int c = 0; c < 3; ++c) {
+            auto* l = new QLabel(names[c], &dlg);
+            l->setGeometry(left, S(12) + c * rowStep, nameW, qMax(S(16), lineH()));
+            for(int b = 0; b < 3; ++b) {
+                box[c][b]->setGeometry(left + nameW + S(8) + b * boxW, S(12) + c * rowStep, boxW - S(2), qMax(S(16), lineH()));
             }
         }
         auto* ok = new QPushButton(QStringLiteral("OK"), &dlg);
-        ok->setGeometry(139, 156, 75, 23);
+        ok->setGeometry(dlg.width() - S(161), buttonsY, S(75), S(23));
         auto* cancel = new QPushButton(QStringLiteral("Cancelar"), &dlg);
-        cancel->setGeometry(220, 156, 75, 23);
+        cancel->setGeometry(dlg.width() - S(80), buttonsY, S(75), S(23));
         connect(ok, &QPushButton::clicked, &dlg, &QDialog::accept);
         connect(cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
         if(dlg.exec() != QDialog::Accepted) return;
@@ -997,7 +1473,7 @@ private:
     void buildDetails(QWidget* page) {
         auto* tree = new QTreeWidget(page);
         tree->setObjectName(QStringLiteral("propsDetails"));
-        tree->setGeometry(8, 8, 330, page->height() - 16);
+        tree->setGeometry(S(8), S(8), pageW() - 2 - S(15), page->height() - S(16));
         tree->setColumnCount(2);
         tree->setHeaderLabels({QStringLiteral("Propriedade"), QStringLiteral("Valor")});
         tree->setRootIsDecorated(false);
@@ -1006,20 +1482,25 @@ private:
         tree->setSelectionMode(QAbstractItemView::ExtendedSelection);
         tree->header()->setStretchLastSection(true);
         tree->header()->setSectionsMovable(false);
-        tree->setColumnWidth(0, 135);
+        tree->setTextElideMode(Qt::ElideMiddle);
         tree->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         const auto& fi = files_.front();
         const StatInfo st = statPath(paths_.front());
-        auto group = [&](const QString& title, const QList<QPair<QString, QString>>& rows) {
+        // Dates use the short numeric format here (the long one has its own room on the General tab).
+        auto shortDate = [&](qint64 when) { return locale_.toString(QDateTime::fromSecsSinceEpoch(when), QLocale::ShortFormat); };
+        QList<QPair<QString, QString>> keys;   // widest first column
+        auto group = [&](const QString& title, const QList<QPair<QString, QString>>& rows, const QStringList& elidable = {}) {
             auto* g = new QTreeWidgetItem(tree, QStringList{title});
             g->setFlags(Qt::ItemIsEnabled);
             g->setForeground(0, QColor(0x1e, 0x3a, 0x8a));
-            QFont f = tree->font();
-            g->setFont(0, f);
-            g->setSizeHint(0, {0, 22});
+            g->setFont(0, tree->font());
+            g->setSizeHint(0, {0, qMax(S(22), lineH() + S(5))});
             for(const auto& r : rows) {
                 auto* it = new QTreeWidgetItem(g, QStringList{r.first, r.second});
-                it->setSizeHint(0, {0, 18});
+                it->setSizeHint(0, {0, qMax(S(18), lineH() + 2)});
+                it->setToolTip(1, r.second);   // the full value, for the ones that are elided in the middle
+                if(elidable.contains(r.first)) it->setData(1, kTextFitElidableRole, true);
+                keys.append(r);
             }
             g->setExpanded(true);
         };
@@ -1046,13 +1527,26 @@ private:
         }
         QList<QPair<QString, QString>> file{{QStringLiteral("Nome"), fi->displayName()}, {QStringLiteral("Tipo de item"), kindText(*fi)},
                                             {QStringLiteral("Caminho da pasta"), QFileInfo(paths_.front()).absolutePath()}};
-        if(st.btime >= 0) file.append({QStringLiteral("Data de criação"), formatDate(QDateTime::fromSecsSinceEpoch(st.btime), locale_)});
-        file.append({{QStringLiteral("Data de modificação"), formatDate(QDateTime::fromSecsSinceEpoch(st.mtime), locale_)},
-                     {QStringLiteral("Último acesso"), formatDate(QDateTime::fromSecsSinceEpoch(st.atime), locale_)},
+        if(st.btime >= 0) file.append({QStringLiteral("Data de criação"), shortDate(st.btime)});
+        file.append({{QStringLiteral("Data de modificação"), shortDate(st.mtime)},
+                     {QStringLiteral("Último acesso"), shortDate(st.atime)},
                      {QStringLiteral("Tamanho"), formatSize(st.size, locale_)},
                      {QStringLiteral("Atributos"), isReadOnlyMode(st.mode) ? QStringLiteral("Somente leitura") : QStringLiteral("Normal")},
                      {QStringLiteral("Proprietário"), ownerName(st.uid)}, {QStringLiteral("Grupo"), groupName(st.gid)}});
-        group(QStringLiteral("Arquivo"), file);
+        group(QStringLiteral("Arquivo"), file, {QStringLiteral("Nome"), QStringLiteral("Tipo de item"), QStringLiteral("Caminho da pasta")});
+        // first column: as wide as the longest property name (and the header), never narrower than the reference
+        int col0 = S(135);
+        for(const auto& r : keys) col0 = qMax(col0, int(std::ceil(advance(r.first))) + S(14));
+        col0 = qMax(col0, int(std::ceil(advance(QStringLiteral("Propriedade")))) + S(14));
+        tree->setColumnWidth(0, col0);
+        // Copiar: Ctrl+C copies the selected rows with the FULL values (what is painted may be elided in the middle)
+        auto* copy = new QShortcut(QKeySequence::Copy, tree);
+        copy->setContext(Qt::WidgetShortcut);
+        connect(copy, &QShortcut::activated, tree, [tree] {
+            QStringList out;
+            for(auto* it : tree->selectedItems()) out << (it->childCount() ? it->text(0) : it->text(0) + QLatin1Char('\t') + it->text(1));
+            QGuiApplication::clipboard()->setText(out.join(QLatin1Char('\n')));
+        });
     }
 
     // ------------------------------------------------------------------ dirty / apply
@@ -1099,7 +1593,7 @@ private:
             paths_[0] = newPath;
             currentName_ = nameEdit_->text();
             if(security_) {
-                if(auto* obj = security_->findChild<QLabel*>(QStringLiteral("propsObjectName"))) { obj->setText(newPath); obj->setToolTip(newPath); }
+                if(auto* obj = dynamic_cast<ElidedLabel*>(security_->findChild<QLabel*>(QStringLiteral("propsObjectName")))) obj->setValue(newPath);
             }
             updateTitle();
         }
@@ -1110,6 +1604,14 @@ private:
     Fm::FileInfoList files_;
     QStringList paths_;
     QLocale locale_;
+    QPointer<QWidget> owner_;
+    Chrome chrome_ = Chrome::Plain;
+    double s_ = 1.0;
+    int w_ = 363, fh_ = 498, m_ = 0, capW_ = 70, valueX_ = 87;
+    QWidget* frame_ = nullptr;
+    int generalBottom_ = 0, securityBottom_ = 0;
+    std::vector<GRow> grid_;
+    QList<QPushButton*> footer_;
     bool single_ = true, local_ = true, dirty_ = false;
     QString currentName_;
     Qt::CheckState initialReadOnly_ = Qt::Unchecked;

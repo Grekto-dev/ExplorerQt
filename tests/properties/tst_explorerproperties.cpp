@@ -4,6 +4,7 @@
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorerproperties.h"
+#include "explorertextfit.h"
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "view.h"
@@ -12,7 +13,11 @@
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/filepropsdialog.h>
 
+#include <QAccessible>
 #include <QCheckBox>
+#include <QClipboard>
+#include <QGuiApplication>
+#include <QPointer>
 #include <QDialog>
 #include <QDir>
 #include <QFile>
@@ -161,6 +166,24 @@ static void withErrorBox(const std::function<void(QMessageBox*)>& inspect) {
     QVERIFY2(seen, "o aviso padrão não apareceu");
 }
 
+struct ChromeEnv {   // EXPLORER_PROPS_CHROME / EXPLORER_PROPS_SHADOW for one dialog
+    QByteArray chrome = qgetenv("EXPLORER_PROPS_CHROME"), shadow = qgetenv("EXPLORER_PROPS_SHADOW");
+    ChromeEnv(const char* c, const char* s) {
+        if(c) qputenv("EXPLORER_PROPS_CHROME", c); else qunsetenv("EXPLORER_PROPS_CHROME");
+        if(s) qputenv("EXPLORER_PROPS_SHADOW", s); else qunsetenv("EXPLORER_PROPS_SHADOW");
+    }
+    ~ChromeEnv() {
+        if(chrome.isEmpty()) qunsetenv("EXPLORER_PROPS_CHROME"); else qputenv("EXPLORER_PROPS_CHROME", chrome);
+        if(shadow.isEmpty()) qunsetenv("EXPLORER_PROPS_SHADOW"); else qputenv("EXPLORER_PROPS_SHADOW", shadow);
+    }
+};
+// The opaque-pixel run along the top row / left column gives the corner radius the user sees.
+static int cornerRadiusOf(const QImage& image, int origin) {
+    int firstOpaqueX = 0;
+    while(firstOpaqueX < image.width() && qAlpha(image.pixel(origin + firstOpaqueX, origin)) < 200) ++firstOpaqueX;
+    return firstOpaqueX;
+}
+
 class PropertiesTest : public QObject {
     Q_OBJECT
     QTemporaryDir dir_;
@@ -203,11 +226,14 @@ private Q_SLOTS:
         QVERIFY(touch(p("foto.jpg"), QByteArray(65536, 'x')));
         auto* d = open({p("foto.jpg")});
         QVERIFY(d);
-        QCOMPARE(d->size(), QSize(363, 498));
+        // 363x498 is the reference; the window grows sideways (never past +40 %) only when the locale's long date would not fit its column.
+        QCOMPARE(d->height(), 498);
+        QVERIFY2(d->width() >= 363 && d->width() <= 363 * 14 / 10, qPrintable(QString::number(d->width())));
+        QCOMPARE(d->findChild<QWidget*>(QStringLiteral("propsFrame"))->size(), d->size());   // no shadow margin without a compositor request
         QCOMPARE(d->windowTitle(), QStringLiteral("Propriedades de foto.jpg"));
         for(const char* name : {"propsOk", "propsCancel", "propsApply"}) QCOMPARE(child<QPushButton>(d, name)->size(), QSize(75, 23));
         QCOMPARE(child<QPushButton>(d, "propsOk")->y(), 468);
-        QCOMPARE(child<QLineEdit>(d, "propsName")->size(), QSize(244, 23));
+        QCOMPARE(child<QLineEdit>(d, "propsName")->size(), QSize(d->width() - 119, 23));   // 244 at the reference width 363
         QVERIFY(child<QPushButton>(d, "propsOk")->isDefault());
         QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());   // Aplicar starts disabled like the reference
         QCOMPARE(child<QLabel>(d, "propsSize")->text(), QStringLiteral("64,0 KB (65.536 bytes)"));
@@ -218,8 +244,139 @@ private Q_SLOTS:
         QVERIFY(!child<QCheckBox>(d, "propsHidden")->isEnabled());   // no hidden attribute on Linux
         QVERIFY(child<QLabel>(d, "propsModified")->text().contains(QStringLiteral(" de ")));
         // values are selectable
-        QVERIFY(child<QLabel>(d, "propsLocation")->textInteractionFlags() & Qt::TextSelectableByMouse);
+        QVERIFY(child<QLabel>(d, "propsSize")->textInteractionFlags() & Qt::TextSelectableByMouse);
+        // the path is elided in the middle when it is long, so it is copied through "Copiar"/Ctrl+C instead (see longPathIsElidedInTheMiddleWithTooltipAndCopy)
+        QVERIFY(dynamic_cast<PCManFM::TextFitProvider*>(child<QLabel>(d, "propsLocation")));
         if(const char* out = getenv("PROPS_CAPTURE_DIR")) { QDir().mkpath(QString::fromUtf8(out)); d->grab().save(QString::fromUtf8(out) + QStringLiteral("/ours-file-general.png")); }
+    }
+
+
+    // ---- item 8: an independent top-level window with rounded corners -------------------------------------------------------
+    void standaloneTopLevelWindow() {
+        QVERIFY(touch(p("solo.txt"), "x"));
+        PCManFM::MainWindow main(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        main.show();
+        Fm::FileInfoList list;
+        list.push_back(infoFor(p("solo.txt")));
+        QPointer<QDialog> d = showExplorerProperties(list, &main);   // asked from a file manager window...
+        QVERIFY(d);
+        QVERIFY(d->isWindow());
+        QVERIFY2(d->parentWidget() == nullptr, "Propriedades must not be a child of the file manager window");
+        QCOMPARE(d->windowType(), Qt::Window);   // a normal window, not Qt::Dialog (which the WM glues to its parent and hides from the task list)
+        QVERIFY(d->windowFlags() & Qt::FramelessWindowHint);
+        QCOMPARE(d->windowModality(), Qt::NonModal);
+        QVERIFY(QApplication::activeModalWidget() == nullptr);
+        QVERIFY(d->windowHandle());
+        QVERIFY2(d->windowHandle()->transientParent() == nullptr, "no transient-for: it is not drawn over / kept above the app");
+        QCOMPARE(d->windowTitle(), QStringLiteral("Propriedades de solo.txt"));
+        // several windows at once, independent of each other and of the file manager
+        QPointer<QDialog> second = showExplorerProperties(list, &main);
+        QVERIFY(second && second != d);
+        QVERIFY(d->isVisible() && second->isVisible() && main.isVisible());
+        second->close();
+        QTRY_VERIFY(!second);
+        QVERIFY(d && d->isVisible());
+        main.close();
+        QVERIFY2(d && d->isVisible(), "closing the file manager window does not take Propriedades down with it");
+        delete d;
+    }
+    void roundedCornersTranslucent() {
+        ChromeEnv env("translucent", "0");
+        QVERIFY(touch(p("round.txt"), "x"));
+        auto* d = open({p("round.txt")});
+        d->show();
+        QVERIFY(d->testAttribute(Qt::WA_TranslucentBackground));
+        const QImage shot = d->grab().toImage().convertToFormat(QImage::Format_ARGB32);
+        const qreal dpr = d->devicePixelRatioF();
+        QVERIFY2(qAlpha(shot.pixel(0, 0)) == 0, "the very corner is see-through (no black corner)");
+        QVERIFY(qAlpha(shot.pixel(shot.width() - 1, 0)) == 0 && qAlpha(shot.pixel(0, shot.height() - 1)) == 0 && qAlpha(shot.pixel(shot.width() - 1, shot.height() - 1)) == 0);
+        QVERIFY(qAlpha(shot.pixel(shot.width() / 2, shot.height() / 2)) == 255);
+        QVERIFY(qAlpha(shot.pixel(shot.width() / 2, 0)) == 255);   // the border itself is solid
+        // radius 8 (measured on the Windows 11 reference: the border arc spans x 404..412 / y 297..305)
+        const int radius = qRound(cornerRadiusOf(shot, 0) / dpr);
+        QVERIFY2(radius >= 6 && radius <= 9, qPrintable(QStringLiteral("corner run %1 logical px").arg(radius)));
+        // the title bar colour reaches the straight part of the top edge but is clipped by the arc
+        QCOMPARE(QColor(shot.pixel(int(40 * dpr), int(10 * dpr))), QColor(0xf0, 0xf4, 0xf9));
+    }
+    void roundedCornersMaskWithoutCompositor() {
+        ChromeEnv env("mask", "0");
+        QVERIFY(touch(p("mask.txt"), "x"));
+        auto* d = open({p("mask.txt")});
+        d->show();
+        QVERIFY(!d->testAttribute(Qt::WA_TranslucentBackground));   // opaque window + shape: no ARGB visual, so no black corners
+        const QRegion mask = d->mask();
+        QVERIFY(!mask.isEmpty());
+        QVERIFY(!mask.contains(QPoint(0, 0)) && !mask.contains(QPoint(1, 1)) && !mask.contains(QPoint(d->width() - 1, d->height() - 1)));
+        QVERIFY(mask.contains(QPoint(8, 8)) && mask.contains(QPoint(d->width() / 2, 0)) && mask.contains(QPoint(0, d->height() / 2)));
+        QCOMPARE(mask.boundingRect(), QRect(QPoint(0, 0), d->size()));
+    }
+    void squareCornersOnRequest() {
+        ChromeEnv env("plain", "0");
+        QVERIFY(touch(p("plain.txt"), "x"));
+        auto* d = open({p("plain.txt")});
+        d->show();
+        QVERIFY(d->mask().isEmpty() && !d->testAttribute(Qt::WA_TranslucentBackground));
+    }
+    void shadowMarginSurroundsTheFrame() {
+        ChromeEnv env("translucent", "1");
+        QVERIFY(touch(p("shadow.txt"), "x"));
+        auto* d = open({p("shadow.txt")});
+        d->show();
+        auto* frame = d->findChild<QWidget*>(QStringLiteral("propsFrame"));
+        QVERIFY(frame);
+        const int m = frame->x();
+        QCOMPARE(m, 12);
+        QCOMPARE(frame->y(), m);
+        QCOMPARE(d->size(), frame->size() + QSize(2 * m, 2 * m));
+        QCOMPARE(frame->height(), 498);
+        const qreal dpr = d->devicePixelRatioF();
+        const QImage shot = d->grab().toImage().convertToFormat(QImage::Format_ARGB32);
+        auto alphaAt = [&](int x, int y) { return qAlpha(shot.pixel(qRound(x * dpr), qRound(y * dpr))); };
+        QVERIFY2(alphaAt(0, 0) == 0, "the outer corner of the margin is clear");
+        const int shade = alphaAt(m - 3, m + 200);
+        QVERIFY2(shade > 0 && shade < 120, qPrintable(QString::number(shade)));   // the shadow: translucent, not a solid edge
+        QVERIFY(alphaAt(m - 3, m + 200) > alphaAt(1, m + 200));   // and fading outwards
+        QVERIFY(alphaAt(m, m) < 255);                              // frame corner still rounded inside the margin
+        QCOMPARE(alphaAt(m + frame->width() / 2, m + 200), 255);
+    }
+    void windowAccessibilityAndKeys() {
+        QVERIFY(touch(p("acc.txt"), "x"));
+        auto* d = open({p("acc.txt")});
+        d->show();
+        auto* iface = QAccessible::queryAccessibleInterface(d);
+        QVERIFY(iface);
+        QCOMPARE(iface->text(QAccessible::Name), QStringLiteral("Propriedades de acc.txt"));
+        QCOMPARE(iface->role(), QAccessible::Dialog);
+        auto* close = d->findChild<QAbstractButton*>(QStringLiteral("propsClose"));
+        QVERIFY(close);
+        QCOMPARE(close->accessibleName(), QStringLiteral("Fechar"));
+        QVERIFY(d->findChild<QWidget*>(QStringLiteral("propsTabs"))->focusPolicy() == Qt::StrongFocus);
+        QPointer<QDialog> guard(d);
+        QTest::mouseClick(close, Qt::LeftButton);   // the app-drawn close box
+        QTRY_VERIFY(!guard);
+    }
+    void longPathIsElidedInTheMiddleWithTooltipAndCopy() {
+        const QString deep = p(QStringLiteral("um/caminho/bastante/comprido/para/nao/caber/na/coluna/da/localizacao/de/uma/janela/de/propriedades"));
+        QVERIFY(QDir().mkpath(deep));
+        QVERIFY(touch(deep + QStringLiteral("/arquivo-com-nome-muito-comprido-para-testar-a-barra-de-titulo-da-janela.txt"), "x"));
+        auto* d = open({deep + QStringLiteral("/arquivo-com-nome-muito-comprido-para-testar-a-barra-de-titulo-da-janela.txt")});
+        d->show();
+        auto* location = child<QLabel>(d, "propsLocation");
+        QCOMPARE(location->text(), deep);                       // the label's text is the whole path
+        QCOMPARE(location->toolTip(), deep);
+        auto* cells = dynamic_cast<PCManFM::TextFitProvider*>(location);
+        QVERIFY(cells);
+        const auto shown = cells->textFitCells().at(0);
+        QVERIFY(shown.text != deep && shown.fullText == deep);
+        QVERIFY2(shown.text.indexOf(QChar(0x2026)) > 0 && shown.text.indexOf(QChar(0x2026)) < shown.text.size() - 1, "elided in the MIDDLE");
+        QVERIFY(shown.text.startsWith(deep.left(10)) && shown.text.endsWith(deep.right(8)));
+        QGuiApplication::clipboard()->setText(QStringLiteral("antes"));
+        location->setFocus();
+        QTest::keyClick(location, Qt::Key_C, Qt::ControlModifier);
+        QCOMPARE(QGuiApplication::clipboard()->text(), deep);   // copying gives the full path, not the elided text
+        auto* title = child<QLabel>(d, "propsTitleText");
+        QVERIFY(title->toolTip().startsWith(QStringLiteral("Propriedades de arquivo-com-nome-muito")));
+        QVERIFY(dynamic_cast<PCManFM::TextFitProvider*>(title)->textFitCells().at(0).fullText == title->toolTip());
     }
 
     // ---- captures for docs/fidelity/properties-reference.md (only when PROPS_CAPTURE_DIR is set)

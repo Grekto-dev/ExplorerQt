@@ -1,0 +1,467 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Item 9 (phase 8): no text may be cut in any dialog the app can reach. Every text-bearing widget of Propriedades (file, folder,
+// several items, Segurança/Detalhes, Permissões, Abrir com), Opções de Pasta, Sobre and the standard prompts is measured against
+// the geometry it really has (tests/textfit/textfit.h) for 7 locales x light/dark; the process-wide DPR (QT_SCALE_FACTOR) and
+// font scale (TEXTFIT_FONT_SCALE) come from CTest, so the same binary runs the DPR 1/1.5/2 x font 100/120/150 % matrix.
+#include "application.h"
+#include "explorerfolderoptions.h"
+#include "explorerproperties.h"
+#include "mainwindow.h"
+#include "textfit.h"
+
+#include <libfm-qt6/core/folderconfig.h>
+
+#include <QAction>
+#include <QCheckBox>
+#include <QDialog>
+#include <QDir>
+#include <QFile>
+#include <QImage>
+#include <QLabel>
+#include <QLibraryInfo>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QScreen>
+#include <QStackedWidget>
+#include <QTabWidget>
+#include <QTemporaryDir>
+#include <QTimer>
+#include <QTranslator>
+#include <QTest>
+#include <gio/gio.h>
+
+using namespace PCManFM;
+using namespace PCManFM::ExplorerProps;
+
+namespace {
+
+struct Condition {
+    const char* name;
+    QLocale::Language language;
+    QLocale::Country country;
+    const char* qm;   // suffix of pcmanfm-qt_<qm>.qm / qtbase_<qm>.qm
+};
+// The 7 languages the shipped translations cover that matter for width: Portuguese (source), English, Spanish, French,
+// German (long words), Russian (Cyrillic, wide) and Japanese (CJK, tall).
+const Condition kConditions[] = {
+    {"pt_BR", QLocale::Portuguese, QLocale::Brazil, "pt_BR"}, {"en_US", QLocale::English, QLocale::UnitedStates, "en"},
+    {"es_ES", QLocale::Spanish, QLocale::Spain, "es"},        {"fr_FR", QLocale::French, QLocale::France, "fr"},
+    {"de_DE", QLocale::German, QLocale::Germany, "de"},       {"ru_RU", QLocale::Russian, QLocale::Russia, "ru"},
+    {"ja_JP", QLocale::Japanese, QLocale::Japan, "ja"},
+};
+
+std::shared_ptr<const Fm::FileInfo> infoFor(const QString& path) {
+    GFile* gf = g_file_new_for_path(QFile::encodeName(path).constData());
+    GFileInfo* gi = g_file_query_info(gf, "*", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
+    Fm::GFileInfoPtr ptr{gi, false};
+    auto fi = std::make_shared<Fm::FileInfo>(ptr, Fm::FilePath::fromLocalPath(QFile::encodeName(path).constData()));
+    g_object_unref(gf);
+    return fi;
+}
+bool touch(const QString& path, const QByteArray& data = {}) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly) && f.write(data) == data.size();
+}
+QDialog* open(const QStringList& paths) {
+    Fm::FileInfoList list;
+    for(const auto& p : paths) list.push_back(infoFor(p));
+    return showExplorerProperties(list, nullptr);
+}
+
+QPalette darkPalette() {
+    QPalette dark;
+    dark.setColor(QPalette::Window, QColor(32, 32, 32));
+    dark.setColor(QPalette::WindowText, Qt::white);
+    dark.setColor(QPalette::Base, QColor(28, 28, 28));
+    dark.setColor(QPalette::Text, Qt::white);
+    dark.setColor(QPalette::Button, QColor(45, 45, 45));
+    dark.setColor(QPalette::ButtonText, Qt::white);
+    return dark;
+}
+
+// Runs `inspect` on the application-modal widget as soon as it shows up (QDialog::exec() blocks the caller).
+void withModal(const std::function<void(QWidget*)>& inspect, const std::function<void()>& trigger) {
+    bool seen = false;
+    QTimer poll;
+    poll.setInterval(10);
+    QObject::connect(&poll, &QTimer::timeout, [&] {
+        QWidget* modal = QApplication::activeModalWidget();
+        if(!modal || !modal->isVisible()) return;
+        poll.stop();
+        seen = true;
+        inspect(modal);
+        if(auto* d = qobject_cast<QDialog*>(modal)) d->reject(); else modal->close();
+    });
+    QTimer guard;
+    guard.setSingleShot(true);
+    QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = QApplication::activeModalWidget()) m->close(); });
+    guard.start(8000);
+    poll.start();
+    trigger();
+    QVERIFY2(seen, "o diálogo modal não apareceu");
+}
+
+}   // namespace
+
+class TextFitTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir dir_;
+    QList<QTranslator*> translators_;
+    QPalette lightPalette_;
+    Prompts defaults_;
+    QString p(const QString& rel) const { return dir_.filePath(rel); }
+
+    void apply(const Condition& c, bool dark) {
+        currentRow_ = QStringLiteral("%1 %2").arg(QLatin1String(c.name), dark ? QStringLiteral("escuro") : QStringLiteral("claro"));
+        for(auto* t : translators_) { QCoreApplication::removeTranslator(t); delete t; }
+        translators_.clear();
+        const QLocale locale(c.language, c.country);
+        QLocale::setDefault(locale);
+        const QString suffix = QString::fromLatin1(c.qm);
+        for(const auto& spec : {std::pair<QString, QString>{QStringLiteral("pcmanfm-qt_") + suffix, QStringLiteral(EXPLORER_QM_DIR)},
+                                {QStringLiteral("qtbase_") + suffix, QLibraryInfo::path(QLibraryInfo::TranslationsPath)}}) {
+            auto* t = new QTranslator(this);
+            if(t->load(spec.first, spec.second)) { QCoreApplication::installTranslator(t); translators_ << t; } else delete t;
+        }
+        QApplication::setPalette(dark ? darkPalette() : lightPalette_);
+    }
+    // TEXTFIT_CAPTURE_DIR: save what was audited (one condition only, set by the caller through TEXTFIT_CAPTURE_ONLY="pt_BR claro").
+    QString currentRow_;
+    void capture(QWidget* w, const QString& label, const QString& suffix) {
+        const QByteArray dir = qgetenv("TEXTFIT_CAPTURE_DIR");
+        if(dir.isEmpty() || (qEnvironmentVariableIsSet("TEXTFIT_CAPTURE_ONLY") && currentRow_ != qEnvironmentVariable("TEXTFIT_CAPTURE_ONLY"))) return;
+        QString name = label + suffix;
+        name.replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9]+")), QStringLiteral("_"));
+        QDir().mkpath(QString::fromUtf8(dir));
+        w->grab().save(QStringLiteral("%1/%2_%3.png").arg(QString::fromUtf8(dir), name, QString(currentRow_).replace(QLatin1Char(' '), QLatin1Char('_'))));
+    }
+    // Audits the window as it is, then every tab of any QTabWidget / the Properties tab strip.
+    int screenLimited_ = 0;
+    QStringList audit(QWidget* w, const QString& label, int* count = nullptr) {
+        w->show();
+        QTest::qWaitForWindowExposed(w);
+        QCoreApplication::processEvents();
+        QStringList out;
+        auto once = [&](const QString& tag) {
+            QCoreApplication::processEvents();
+            TextFit::Audit a(label + tag);
+            a.run(w);
+            for(const auto& i : a.issues()) out << i.str();
+            if(count) *count += a.checked();
+            screenLimited_ += a.screenLimited();
+        };
+        once(QString());
+        capture(w, label, QString());
+        if(auto* strip = w->findChild<QWidget*>(QStringLiteral("propsTabs"))) {
+            if(auto* provider = dynamic_cast<TextFitProvider*>(strip)) {
+                const auto cells = provider->textFitCells();
+                for(int i = 1; i < cells.size(); ++i) {
+                    QTest::mouseClick(strip, Qt::LeftButton, {}, cells[i].rect.center().toPoint());
+                    once(QStringLiteral(" aba %1 (%2)").arg(i).arg(cells[i].text));
+                    capture(w, label, QStringLiteral("-aba%1").arg(i));
+                }
+            }
+        }
+        for(auto* tabs : w->findChildren<QTabWidget*>()) {
+            for(int i = 1; i < tabs->count(); ++i) {
+                tabs->setCurrentIndex(i);
+                once(QStringLiteral(" aba %1 (%2)").arg(i).arg(tabs->tabText(i)));
+                capture(w, label, QStringLiteral("-aba%1").arg(i));
+            }
+        }
+        for(auto* stack : w->findChildren<QStackedWidget*>()) {
+            if(qobject_cast<QTabWidget*>(stack->parentWidget())) continue;   // QTabWidget's own pages are cycled above
+            for(int i = 1; i < stack->count(); ++i) {
+                stack->setCurrentIndex(i);
+                once(QStringLiteral(" página %1").arg(i));
+                capture(w, label, QStringLiteral("-pagina%1").arg(i));
+            }
+        }
+        return out;
+    }
+    static void verify(const QStringList& problems, int count) {
+        QVERIFY2(count > 0, "a auditoria não mediu nenhum widget");
+        QVERIFY2(problems.isEmpty(), qPrintable(QStringLiteral("%1 texto(s) cortado(s):\n  %2").arg(problems.size()).arg(problems.join(QStringLiteral("\n  ")))));
+    }
+    void data() {
+        QTest::addColumn<int>("condition");
+        QTest::addColumn<bool>("dark");
+        for(int i = 0; i < int(std::size(kConditions)); ++i)
+            for(bool dark : {false, true}) QTest::newRow(qPrintable(QStringLiteral("%1 %2").arg(QLatin1String(kConditions[i].name), dark ? QStringLiteral("escuro") : QStringLiteral("claro")))) << i << dark;
+    }
+    // the synthetic cases are written for 12px text whatever font scale the CTest entry runs with
+    static QFont syntheticFont() { QFont f = QApplication::font(); f.setPixelSize(12); return f; }
+    void closeAll() {
+        for(auto* w : QApplication::topLevelWidgets()) {
+            const QString n = w->objectName();
+            if(n == QLatin1String("explorerProperties") || n == QLatin1String("explorerFolderOptions")) delete w;
+        }
+    }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(dir_.isValid());
+        lightPalette_ = QApplication::palette();
+        qInfo("condição: DPR %.2f, fonte do app %d px (%.1f pt), escala de fonte pedida %s", QGuiApplication::primaryScreen()->devicePixelRatio(), QFontInfo(QApplication::font()).pixelSize(),
+              QApplication::font().pointSizeF(), qPrintable(qEnvironmentVariable("TEXTFIT_FONT_SCALE", QStringLiteral("1"))));
+        defaults_ = prompts();
+        prompts().error = [](QWidget*, const QString&) {};
+        QVERIFY(QDir().mkpath(p(QStringLiteral("muitos/niveis/de/pastas/para/deixar/o/caminho/da/localizacao/bem/comprido/Documentos de Trabalho"))));
+        QVERIFY(touch(p(QStringLiteral("muitos/niveis/de/pastas/para/deixar/o/caminho/da/localizacao/bem/comprido/relatorio-trimestral-final-revisado-2026-versao-definitiva.txt")), QByteArray(4500, 'x')));
+        QImage img(40, 30, QImage::Format_RGB32);
+        img.fill(Qt::red);
+        img.setDotsPerMeterX(3780); img.setDotsPerMeterY(3780);
+        QVERIFY(img.save(p(QStringLiteral("foto-de-ferias-na-praia.png"))));
+        QVERIFY(QDir().mkpath(p(QStringLiteral("Pasta Com Nome Longo/sub"))));
+        QVERIFY(touch(p(QStringLiteral("Pasta Com Nome Longo/a.txt")), "a") && touch(p(QStringLiteral("Pasta Com Nome Longo/sub/b.bin")), "bb"));
+    }
+    void cleanup() { closeAll(); }
+    void cleanupTestCase() { qInfo("screen-limited buttons (800x600 offscreen screen): %d", screenLimited_); }
+
+    // ---- the audit itself must see what it is for (otherwise a green sweep means nothing)
+    void auditSeesClippedText() {
+        QWidget host;
+        host.setFont(syntheticFont());
+        host.resize(300, 200);
+        auto* clipped = new QLabel(QStringLiteral("Acessado em: uma legenda que não cabe de jeito nenhum"), &host);
+        clipped->setGeometry(10, 10, 80, 16);
+        auto* tall = new QLabel(QStringLiteral("quebra em varias linhas porque a coluna e estreita demais"), &host);
+        tall->setWordWrap(true);
+        tall->setGeometry(10, 40, 80, 16);
+        auto* button = new QPushButton(QStringLiteral("Cancelar tudo agora"), &host);
+        button->setFixedSize(60, 23);
+        button->move(10, 80);
+        auto* undeclared = new QLabel(QStringLiteral("/home/ab…yz/arquivo"), &host);
+        undeclared->setGeometry(10, 110, 250, 16);
+        auto* overflow = new QLabel(QStringLiteral("filho"), &host);
+        overflow->setGeometry(240, 150, 100, 16);   // sticks out of the 300px parent
+        host.show();
+        QTest::qWaitForWindowExposed(&host);
+        TextFit::Audit audit(QStringLiteral("sintético"));
+        audit.run(&host);
+        QStringList text;
+        for(const auto& i : audit.issues()) text << i.str();
+        const QString all = text.join(QLatin1Char('\n'));
+        QVERIFY2(all.contains(QStringLiteral("QLabel")) && all.contains(QStringLiteral("não cabe")), qPrintable(all));
+        QVERIFY2(all.contains(QStringLiteral("quebra em")), qPrintable(all));
+        QVERIFY2(all.contains(QStringLiteral("QPushButton")), qPrintable(all));
+        QVERIFY2(all.contains(QStringLiteral("elisão não declarada")), qPrintable(all));
+        QVERIFY2(all.contains(QStringLiteral("cortado pela geometria do ancestral")), qPrintable(all));
+        QCOMPARE(audit.issues().size(), 6);   // the fixed-size button is reported by two rules (6px of air, and the caption itself)
+    }
+    void auditAcceptsFittingText() {
+        QWidget host;
+        host.setFont(syntheticFont());
+        host.resize(300, 200);
+        auto* ok = new QLabel(QStringLiteral("Tamanho:"), &host);
+        ok->setGeometry(10, 10, ok->sizeHint().width(), ok->sizeHint().height());
+        auto* wrapped = new QLabel(QStringLiteral("duas linhas de texto cabem aqui dentro"), &host);
+        wrapped->setWordWrap(true);
+        wrapped->setGeometry(10, 40, 80, wrapped->heightForWidth(80));
+        host.show();
+        QTest::qWaitForWindowExposed(&host);
+        TextFit::Audit audit(QStringLiteral("sintético"));
+        audit.run(&host);
+        QStringList text;
+        for(const auto& i : audit.issues()) text << i.str();
+        QVERIFY2(audit.issues().isEmpty(), qPrintable(text.join(QLatin1Char('\n'))));
+        QCOMPARE(audit.checked(), 2);
+    }
+
+    // ---- Propriedades
+    void propertiesFile_data() { data(); }
+    void propertiesFile() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        int count = 0;
+        QStringList problems;
+        for(const char* rel : {"muitos/niveis/de/pastas/para/deixar/o/caminho/da/localizacao/bem/comprido/relatorio-trimestral-final-revisado-2026-versao-definitiva.txt",
+                               "foto-de-ferias-na-praia.png"}) {
+            auto* d = open({p(QString::fromLatin1(rel))});
+            QVERIFY(d);
+            problems += audit(d, QStringLiteral("Propriedades(arquivo %1)").arg(QFileInfo(QString::fromLatin1(rel)).suffix()), &count);
+            delete d;
+        }
+        verify(problems, count);
+    }
+    void propertiesFolder_data() { data(); }
+    void propertiesFolder() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        auto* d = open({p(QStringLiteral("Pasta Com Nome Longo"))});
+        QVERIFY(d);
+        d->show();
+        QTRY_VERIFY(!d->findChild<QLabel*>(QStringLiteral("propsContains"))->text().contains(QStringLiteral("Calculando")));
+        int count = 0;
+        const QStringList problems = audit(d, QStringLiteral("Propriedades(pasta)"), &count);
+        verify(problems, count);
+    }
+    void propertiesMultiple_data() { data(); }
+    void propertiesMultiple() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        auto* d = open({p(QStringLiteral("Pasta Com Nome Longo")), p(QStringLiteral("foto-de-ferias-na-praia.png")),
+                        p(QStringLiteral("muitos/niveis/de/pastas/para/deixar/o/caminho/da/localizacao/bem/comprido/relatorio-trimestral-final-revisado-2026-versao-definitiva.txt"))});
+        QVERIFY(d);
+        d->show();
+        QTRY_VERIFY(!d->findChild<QLabel*>(QStringLiteral("propsContains"))->text().contains(QStringLiteral("Calculando")));
+        int count = 0;
+        const QStringList problems = audit(d, QStringLiteral("Propriedades(vários)"), &count);
+        verify(problems, count);
+    }
+    void propertiesSubdialogs_data() { data(); }
+    void propertiesSubdialogs() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        auto* d = open({p(QStringLiteral("muitos/niveis/de/pastas/para/deixar/o/caminho/da/localizacao/bem/comprido/relatorio-trimestral-final-revisado-2026-versao-definitiva.txt"))});
+        QVERIFY(d);
+        d->show();
+        QStringList problems;
+        int count = 0;
+        // Permissões (Editar…) lives on the Segurança tab
+        auto* strip = d->findChild<QWidget*>(QStringLiteral("propsTabs"));
+        auto* provider = dynamic_cast<TextFitProvider*>(strip);
+        QVERIFY(provider);
+        QTest::mouseClick(strip, Qt::LeftButton, {}, provider->textFitCells().at(1).rect.center().toPoint());
+        auto* edit = d->findChild<QPushButton*>(QStringLiteral("propsEditPermissions"));
+        QVERIFY(edit && edit->isEnabled());
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Permissões"), &count); }, [&] { edit->click(); });
+        // Abrir com → Alterar… (General tab)
+        QTest::mouseClick(strip, Qt::LeftButton, {}, provider->textFitCells().at(0).rect.center().toPoint());
+        auto* change = d->findChild<QPushButton*>(QStringLiteral("propsChange"));
+        QVERIFY(change);
+        bool chooser = false;
+        withModal([&](QWidget* m) { chooser = true; problems += audit(m, QStringLiteral("Abrir com"), &count); }, [&] { change->click(); });
+        QVERIFY2(chooser, "o seletor Abrir com não abriu (aplicativo falso não foi encontrado pelo GIO)");
+        verify(problems, count);
+    }
+
+    // ---- Opções de Pasta
+    void folderOptions_data() { data(); }
+    void folderOptions() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        showExplorerFolderOptions(&window);
+        auto* d = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        QVERIFY(d);
+        int count = 0;
+        const QStringList problems = audit(d, QStringLiteral("Opções de Pasta"), &count);
+        d->close();
+        verify(problems, count);
+    }
+
+    // ---- Sobre
+    void about_data() { data(); }
+    void about() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        auto* action = window.findChild<QAction*>(QStringLiteral("actionAbout"));
+        QVERIFY(action);
+        QStringList problems;
+        int count = 0;
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Sobre"), &count); }, [&] { action->trigger(); });
+        verify(problems, count);
+    }
+
+
+    // ---- diálogos herdados que o app ainda alcança: Preferências (menu ⌄), Conectar ao servidor, atalhos ocultos
+    void upstreamDialogs_data() { data(); }
+    void upstreamDialogs() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        QStringList problems;
+        int count = 0;
+        auto* app = static_cast<Application*>(qApp);
+        app->preferences(QString());
+        QPointer<QWidget> prefs;
+        for(auto* w : QApplication::topLevelWidgets()) if(w->isVisible() && w->inherits("PCManFM::PreferencesDialog")) prefs = w;
+        QVERIFY2(prefs, "a janela de Preferências não abriu");
+        problems += audit(prefs, QStringLiteral("Preferências"), &count);
+        prefs->close();
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);   // the dialog deletes itself on close: the next row must build a fresh one
+        QVERIFY(!prefs);
+        app->connectToServer();
+        QPointer<QWidget> connect;
+        for(auto* w : QApplication::topLevelWidgets()) if(w->isVisible() && w->inherits("PCManFM::ConnectServerDialog")) connect = w;
+        QVERIFY2(connect, "Conectar ao servidor não abriu");
+        problems += audit(connect, QStringLiteral("Conectar ao servidor"), &count);
+        connect->close();
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        auto* shortcuts = window.findChild<QAction*>(QStringLiteral("actionHiddenShortcuts"));
+        QVERIFY(shortcuts);
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Atalhos ocultos"), &count); }, [&] { shortcuts->trigger(); });
+        verify(problems, count);
+    }
+
+    // ---- avisos padrão (confirmar, escolha recursiva, erro) do Propriedades
+    void standardPrompts_data() { data(); }
+    void standardPrompts() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        QStringList problems;
+        int count = 0;
+        const QString name = QStringLiteral("relatorio-trimestral-final-revisado-2026-versao-definitiva.txt");
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Confirmar"), &count); },
+                  [&] { defaults_.confirm(nullptr, QStringLiteral("Alterar permissões"), QStringLiteral("Alterar as permissões de “%1” de 644 para 600?").arg(name)); });
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Atributos"), &count); }, [&] { defaults_.recursiveChoice(nullptr); });
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Erro"), &count); },
+                  [&] { defaults_.error(nullptr, QStringLiteral("%1: não é possível alterar permissões (link simbólico ou inexistente)").arg(name)); });
+        verify(problems, count);
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir isolated;
+    if(!isolated.isValid()) return 2;
+    for(auto [k, v] : {std::pair{"HOME", "home"}, {"XDG_CONFIG_HOME", "config"}, {"XDG_DATA_HOME", "data"}, {"XDG_CACHE_HOME", "cache"},
+                       {"XDG_STATE_HOME", "state"}, {"XDG_RUNTIME_DIR", "runtime"}}) {
+        const auto d = isolated.filePath(QString::fromLatin1(v));
+        if(!QDir().mkpath(d)) return 2;
+        qputenv(k, d.toUtf8());
+    }
+    QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    // A text/plain handler so Propriedades → Abrir com → Alterar… has something to list (GIO reads mimeinfo.cache).
+    const QString apps = isolated.filePath(QStringLiteral("data/applications"));
+    QDir().mkpath(apps);
+    touch(apps + QStringLiteral("/textfit-fake.desktop"),
+          "[Desktop Entry]\nType=Application\nName=Editor de Texto de Teste com um Nome Bastante Comprido\nExec=true %f\nMimeType=text/plain;\n");
+    touch(apps + QStringLiteral("/mimeinfo.cache"), "[MIME Cache]\ntext/plain=textfit-fake.desktop;\n");
+    qputenv("XDG_DATA_DIRS", isolated.filePath(QStringLiteral("data")).toUtf8());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", QByteArray("unix:path=" + isolated.filePath(QStringLiteral("no-bus")).toUtf8()));
+    qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
+    qputenv("QT_QPA_PLATFORMTHEME", QByteArray());
+    qunsetenv("EXPLORER_ICON_SET");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    qunsetenv("LANGUAGE");
+    int appArgc = 1;
+    char* appArgv[] = {argv[0], nullptr};
+    Application app(appArgc, appArgv);
+    app.init();
+    app.setQuitOnLastWindowClosed(false);
+    Fm::FolderConfig::init(isolated.filePath(QStringLiteral("folders.conf")).toUtf8().constData());
+    bool okScale = false;
+    const double scale = qEnvironmentVariable("TEXTFIT_FONT_SCALE", QStringLiteral("1")).toDouble(&okScale);
+    if(okScale && scale != 1.0) {   // what a 120 % / 150 % system font setting does to the application font
+        QFont f = QApplication::font();
+        if(f.pixelSize() > 0) f.setPixelSize(qRound(f.pixelSize() * scale));
+        else f.setPointSizeF(f.pointSizeF() * scale);
+        QApplication::setFont(f);
+    }
+    TextFitTest tests;
+    return QTest::qExec(&tests, argc, argv);
+}
+#include "tst_textfit.moc"

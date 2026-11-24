@@ -160,6 +160,7 @@ add_test(NAME explorer-addressbar COMMAND tst_addressbar)
 set_tests_properties(explorer-addressbar PROPERTIES TIMEOUT 180 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
 add_subdirectory(properties)
+add_subdirectory(textfit)
 
 # WS1 (clean chrome wiring): the same pixel-test binary with the clean set forced from the first line (environment wins over
 # Appearance/IconSet). Only the dual build embeds the clean resources. explorer-chrome above keeps pinning Fluent; the WS1 tests
