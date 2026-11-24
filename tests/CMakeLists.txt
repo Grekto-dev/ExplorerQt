@@ -152,6 +152,12 @@ foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-command-dpr-${_dpr} COMMAND tst_explorerchrome annotatedCommandWidgetDpr)
     set_tests_properties(explorer-command-dpr-${_dpr} PROPERTIES TIMEOUT 30 ENVIRONMENT "${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
 endforeach()
+# Address bar (breadcrumb) mouse behaviour, derived from docs/fidelity/address-bar-behavior.md.
+add_executable(tst_addressbar chrome/tst_addressbar.cpp)
+target_include_directories(tst_addressbar PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_addressbar PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-addressbar COMMAND tst_addressbar)
+set_tests_properties(explorer-addressbar PROPERTIES TIMEOUT 180 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
 add_subdirectory(properties)
 
