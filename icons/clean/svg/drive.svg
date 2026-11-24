@@ -3,11 +3,10 @@
 <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="119" x2="0" y2="186"><stop offset="0" stop-color="#5C5C5C"/><stop offset=".2" stop-color="#727272"/><stop offset=".38" stop-color="#838383"/><stop offset=".56" stop-color="#8E8E8E"/><stop offset=".74" stop-color="#979797"/><stop offset=".92" stop-color="#A1A1A1"/><stop offset="1" stop-color="#B3B3B3"/></linearGradient>
 <linearGradient id="pan" gradientUnits="userSpaceOnUse" x1="0" y1="117" x2="0" y2="179"><stop offset="0" stop-color="#2C2C2C"/><stop offset=".3" stop-color="#393939"/><stop offset="1" stop-color="#666666"/></linearGradient>
 <radialGradient id="led" cx=".38" cy=".36" r=".75"><stop offset="0" stop-color="#AAFFAA"/><stop offset=".45" stop-color="#6EFF6E"/><stop offset=".8" stop-color="#1AE61A"/><stop offset="1" stop-color="#00B300"/></radialGradient>
-<clipPath id="fc"><path d="M64 70H181Q184 70 186 72L233 118V126H12V118L59 72Q61 70 64 70Z"/></clipPath>
 </defs>
 <g transform="translate(5 0)">
 <path d="M64 70H181Q184 70 186 72L233 118V126H12V118L59 72Q61 70 64 70Z" fill="#E1E3E6"/>
-<g clip-path="url(#fc)"><path d="M59 72L12 119M186 72L233 119" fill="none" stroke="#CBCDD0" stroke-width="5" opacity=".75"/></g>
+<path d="M59,72 L12,119 L13.77,120.77 L60.77,73.77 Z M186,72 L233,119 L231.23,120.77 L184.23,73.77 Z" fill="#CBCDD0" opacity=".75"/>
 <path d="M13 117L11 120V179Q11 186 18 186H228Q235 186 235 179V120L233 117Z" fill="url(#rim)"/>
 <path d="M11.5 121V179Q11.5 185.5 18 185.5H228Q234.5 185.5 234.5 179V121" fill="none" stroke="#C6C6C6" stroke-width="1" opacity=".9"/>
 <rect x="18" y="117" width="210" height="62" rx="8" fill="url(#pan)"/>

@@ -16,17 +16,17 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `music` — places, colorido, arte limpa @16 (alias: folder-music)
 - `videos` — places, colorido, arte limpa @16 (alias: folder-videos)
 - `onedrive` — places, colorido, sem arte (alias: cloud)
-- `shared-folder` — places, colorido, arte limpa @16 (alias: folder-publicshare, folder-remote, public)
-- `folder` — places, colorido, arte limpa @16 @32 (alias: folder-templates, inode-directory)
-- `folder-open` — places, colorido, arte limpa @16 @32 (alias: folder-drag-accept, folder-visiting)
-- `folder-empty` — places, colorido, arte limpa @16 @32 (alias: inode-directory-empty)
-- `folder-with-items` — places, colorido, novo, arte limpa @16 @32
-- `folder-zip` — places, colorido, novo, arte limpa @16 @32
-- `folder-hidden` — actions, colorido, novo, arte limpa @16 @32
-- `folder-contacts` — actions, colorido, novo, arte limpa @16 (alias: folder-contact)
-- `folder-saved-games` — actions, colorido, novo, arte limpa @16 (alias: folder-games)
-- `folder-links` — actions, colorido, novo, arte limpa @16
-- `folder-searches` — actions, colorido, novo, arte limpa @16 (alias: folder-saved-searches)
+- `shared-folder` — places, colorido, arte limpa @16 @32 @48 (alias: folder-publicshare, folder-remote, public)
+- `folder` — places, colorido, arte limpa @16 @32 @48 (alias: folder-templates, inode-directory)
+- `folder-open` — places, colorido, arte limpa @16 @32 @48 (alias: folder-drag-accept, folder-visiting)
+- `folder-empty` — places, colorido, arte limpa @16 @32 @48 (alias: inode-directory-empty)
+- `folder-with-items` — places, colorido, novo, arte limpa @16 @32 @48
+- `folder-zip` — places, colorido, novo, arte limpa @16 @32 @48
+- `folder-hidden` — actions, colorido, novo, arte limpa @16 @32 @48
+- `folder-contacts` — actions, colorido, novo, arte limpa @16 @32 @48 (alias: folder-contact)
+- `folder-saved-games` — actions, colorido, novo, arte limpa @16 @32 @48 (alias: folder-games)
+- `folder-links` — actions, colorido, novo, arte limpa @16 @32 @48
+- `folder-searches` — actions, colorido, novo, arte limpa @16 @32 @48 (alias: folder-saved-searches)
 - `library-documents` — actions, colorido, novo, arte limpa @48
 - `library-pictures` — actions, colorido, novo, arte limpa @48
 - `library-music` — actions, colorido, novo, arte limpa @48
@@ -135,7 +135,7 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `panel-nav` — actions, colorido, arte limpa
 - `panel-preview` — actions, colorido, arte limpa
 - `see-more` — actions, monocromático, arte limpa
-- `favorites` — places, colorido, arte limpa @16 (alias: bookmark-new, emblem-favorite, starred)
+- `favorites` — places, colorido, arte limpa @16 @32 @48 (alias: bookmark-new, emblem-favorite, starred)
 - `check` — actions, monocromático, novo, arte limpa
 - `pin` — actions, monocromático, novo, arte limpa
 - `unpin` — actions, monocromático, novo, sem arte

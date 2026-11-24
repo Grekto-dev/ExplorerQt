@@ -92,6 +92,10 @@ def entry_for(stem):
         e = pick(iid, 16, 'dark', 100)
     elif size == '32':
         e = pick(iid, 32, 'dark', 100)
+    elif size == '48' and not base.startswith('library-'):
+        e = pick(iid, 48, 'dark', 100) or pick(iid, 96, 'dark', 100)
+        if e is None:
+            e = pick(iid, 256, 'dark', 300)
     elif size == '48' and base.startswith('library-'):
         e = next(x for x in INV if x['uid'] == f'{iid}@48|normal|dark|100|medium')
         return e, [e['id']]
@@ -128,6 +132,11 @@ def main():
                 note = NOTES[stem]
             elif n.startswith('library-') and stem.endswith('@48'):
                 note = '48 px library variant drawn in pixel units from the dark/100 medium crop: larger emblem and thinner blue platform.'
+            elif n in YELLOW and stem.split('@')[-1] in ('32', '48') and n not in ('folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-zip', 'folder-hidden') or (
+                    n in YELLOW and stem.endswith('@48')):
+                note = NOTES[n] + (' [@%s variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, '
+                                   'but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line '
+                                   'and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]' % stem.split('@')[1])
             else:
                 note = NOTES[n] + ' [@%s variant: simplified art]' % stem.split('@')[1]
             notes = {'text': note, 'main_ref': '%s %s/%s' % (e['id'], e['theme'], e['scale']), 'geometry': 'see tools/icons/drivers/d1_draw.py'}

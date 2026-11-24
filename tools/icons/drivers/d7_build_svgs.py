@@ -97,17 +97,21 @@ def gallery():
 
 
 def network():
+    """Globe (circle + meridian ellipse + two parallels) with the lower-right quadrant x > 6.4, y > 7.4 left open for the monitor.
+    The open part is drawn as explicit arcs/lines cut at that quadrant (no clip-path: QtSvg ignores it and would draw the whole globe)."""
     p = P
     cx, cy, r, rx, l1, l2 = p['net_cx'], p['net_cy'], p['net_r'], p['net_rx'], p['net_lat1'], p['net_lat2']
-    gap = '<defs><clipPath id="gap"><path clip-rule="evenodd" d="M-1 -1H17V17H-1ZM6.4 7.4H17V17H6.4Z"/></clipPath></defs>'
+    X0, Y0 = 6.4, 7.4                                   # the quadrant that stays open
     chord = lambda y: (r * r - (y - cy) ** 2) ** 0.5
-    globe = ('<g clip-path="url(#gap)">' +
-             '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"/>' % (f(cx), f(cy), f(r), INK, f(p['net_stroke'])) +
-             '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="none" stroke="%s" stroke-width="%s"/>' % (f(cx), f(cy), f(rx), f(r), INK, f(p['net_thin'])) +
-             path('M%s %sH%sM%s %sH%s' % (f(cx - chord(l1)), f(l1), f(cx + chord(l1)), f(cx - chord(l2)), f(l2), f(cx + chord(l2))), p['net_thin']) +
-             '</g>')
+    circle_end = cy + r * (1 - ((X0 - cx) / r) ** 2) ** 0.5       # circle meets x = X0 (lower half)
+    ell_x = cx + rx * (1 - ((Y0 - cy) / r) ** 2) ** 0.5            # meridian ellipse meets y = Y0 (right side)
+    ell_end = cy + r * (1 - ((X0 - cx) / rx) ** 2) ** 0.5          # ... and x = X0 (lower half)
+    circle_start = cx + chord(Y0)
+    globe = (path('M%s %sA%s %s 0 1 0 %s %s' % (f(circle_start), f(Y0), f(r), f(r), f(X0), f(circle_end)), p['net_stroke']) +
+             path('M%s %sA%s %s 0 1 0 %s %s' % (f(ell_x), f(Y0), f(rx), f(r), f(X0), f(ell_end)), p['net_thin']) +
+             path('M%s %sH%sM%s %sH%s' % (f(cx - chord(l1)), f(l1), f(cx + chord(l1)), f(cx - chord(l2)), f(l2), f(X0)), p['net_thin']))
     solid = fill('M8.3 8.5H15.2A.8 .8 0 0 1 16 9.3V13.2A.8 .8 0 0 1 15.2 14H13.2V15H13.85V16H9.7V15H10.35V14H8.3A.8 .8 0 0 1 7.5 13.2V9.3A.8 .8 0 0 1 8.3 8.5Z')
-    return gap + globe + solid
+    return globe + solid
 
 
 # name -> (body, stroke widths used, kind)

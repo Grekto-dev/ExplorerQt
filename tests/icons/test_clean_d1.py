@@ -39,8 +39,8 @@ EMBLEM_ONLY_16 = ['desktop', 'downloads', 'documents', 'pictures', 'music', 'vid
 LIBS = ['library-documents', 'library-pictures', 'library-music', 'library-videos']
 ALL = PLAIN + EMBLEM_ONLY_16 + LIBS + ['home']      # `network` belongs to d3 (OWNERS in merge_fragments.py)
 SIZES = {n: [16] for n in PLAIN + EMBLEM_ONLY_16 + ['home']}
-for _n in ('folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-hidden', 'folder-zip'):
-    SIZES[_n] = [16, 32]
+for _n in PLAIN:       # 32 and 48 px: derived grid variants of the yellow family (one whole pixel row of lip), see d1_draw.yellow_variants
+    SIZES[_n] = [16, 32, 48]
 for _n in LIBS:
     SIZES[_n] = [48]
 NEW = {'folder-hidden', 'folder-contacts', 'folder-saved-games', 'folder-links', 'folder-searches'} | set(LIBS)
@@ -221,7 +221,7 @@ class D1Family(unittest.TestCase):
             self.assertIsInstance(e['notes'], str)
             self.assertTrue(e['refs'])
         unmeasured = {e['id'] for e in self.frag_prov if json.loads(e['notes']).get('unmeasured')}
-        self.assertEqual(unmeasured, {'shared-folder', 'shared-folder@16', 'home', 'folder-open', 'folder-open@16', 'folder-open@32'})
+        self.assertEqual(unmeasured, {'shared-folder', 'shared-folder@16', 'shared-folder@32', 'shared-folder@48', 'home', 'folder-open', 'folder-open@16', 'folder-open@32', 'folder-open@48'})
 
     def test_variant_primary_refs_match_the_measured_size(self):
         entries = {e['id']: e for e in self.frag_prov}

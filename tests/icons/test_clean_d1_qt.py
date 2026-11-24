@@ -11,7 +11,9 @@ that are compiled into the binary) or, without it, a fresh tools/icons/build_cle
   1. the colour checks of test_clean_d1_colors.ShippedColours, unchanged, on pictures rendered by QtSvg: region medians of the
      authored art and of the shipped light/dark theme against the numbers measured on the VM crops and on the user's picture;
   2. every folder-family file of the theme (light + dark, 16/32/48/256 where it exists) is a gradient, not a flat panel;
-  3. QtSvg and rsvg agree on every SVG of the theme (a construct QtSvg ignores shows up as a picture that differs).
+  3. QtSvg and rsvg agree on every SVG of the theme (a construct QtSvg ignores shows up as a picture that differs);
+  4. the 3:1 gate of tst_cleanapp (Python port, tools/icons/drivers/d1_gate.py) on the list/navigation surfaces and on the always-light Folder
+     Options pane, for the whole folder family at 16/32/48/96/256 px, both schemes.
 
 Run (the helper path comes from CTest):  D1_QT_RASTER=<build>/qt_svg_raster D1_REQUIRE_QT=1 /usr/bin/python3 -m unittest tests/icons/test_clean_d1_qt.py -v
 Without the helper the suite is skipped, unless D1_REQUIRE_QT=1 (then it fails).
@@ -44,6 +46,8 @@ PARITY_DIFF = 120
 
 
 class QtFixture:
+    special_rows = None
+    special = None
     rows = None
     audit = None
     by_id = None
@@ -82,6 +86,8 @@ def setUpModule():
     A.use_renderer('qt')
     QtFixture.audit = A.audit(QtFixture.rows, QtFixture.theme)
     QtFixture.by_id = {(r['id'], r['source']): r for r in QtFixture.audit}
+    QtFixture.special_rows = C.special_rows(QtFixture.rows)
+    QtFixture.special = {(r['id'], r['source']): r for r in A.audit(QtFixture.special_rows, QtFixture.theme)}
 
 
 def tearDownModule():
@@ -121,12 +127,15 @@ class QtShippedColours(C.ShippedColours):
 
 def folder_family(theme):
     names = json.loads((Path(theme) / 'clean-names.json').read_text())
-    return sorted(n for n in names if n.startswith('folder') or n in ('favorites', 'shared-folder', 'desktop', 'downloads', 'documents', 'pictures', 'music', 'videos'))
+    canon = lambda n: names[n].split('/')[1]
+    return sorted(n for n in names if canon(n).startswith('folder') or canon(n) in ('favorites', 'shared-folder', 'desktop', 'downloads', 'documents',
+                                                                                   'pictures', 'music', 'videos'))
 
 
 class FolderFamilyIsNotFlat(unittest.TestCase):
     def test_every_folder_file_is_a_gradient_in_both_schemes_and_all_sizes(self):
         jobs, cases = [], []
+        names = json.loads((Path(QtFixture.theme) / 'clean-names.json').read_text())
         for name in folder_family(QtFixture.theme):
             for scheme in ('light', 'dark'):
                 theme = 'win11-clean' if scheme == 'light' else 'win11-clean-dark'
@@ -140,7 +149,7 @@ class FolderFamilyIsNotFlat(unittest.TestCase):
         self.assertGreater(len(cases), 100)
         flat = []
         for name, scheme, P, f in cases:
-            if name in ('desktop', 'downloads', 'documents', 'pictures', 'music', 'videos') and P == 16:
+            if names[name].split('/')[1] in ('desktop', 'downloads', 'documents', 'pictures', 'music', 'videos') and P == 16:
                 continue    # the 16 px art of these is the bare emblem
             im = A.render_ours(f, P, A.BG[scheme])
             if im is None:
@@ -148,10 +157,10 @@ class FolderFamilyIsNotFlat(unittest.TestCase):
                 continue
             crop = im[0]
             h = crop.shape[0]
-            tl, tr = np.array(A.sample(crop, A.REGIONS['front_tl'])), np.array(A.sample(crop, A.REGIONS['front_tr']))
-            dl = abs(A.lab(tl)[0] - A.lab(tr)[0])
-            if dl < 2.0:
-                flat.append((name, scheme, P, 'front_tl %s vs front_tr %s: dL %.1f' % (A.hexc(tl), A.hexc(tr), dl)))
+            pts = [np.array(A.sample(crop, A.REGIONS[k])) for k in ('front_tl', 'front_tr', 'front_bl', 'front_br')]
+            spread = max(A.delta_e(a, b) for a in pts for b in pts)      # the front panel is a diagonal gradient; a flat panel has none
+            if spread < 4.0:
+                flat.append((name, scheme, P, 'front regions %s: spread dE %.1f' % ([A.hexc(x) for x in pts], spread)))
         self.assertEqual(flat, [])
 
     def test_aliases_are_byte_identical_copies_of_their_canonical_file(self):
@@ -168,6 +177,52 @@ class FolderFamilyIsNotFlat(unittest.TestCase):
                         self.assertEqual(a.read_bytes(), b.read_bytes(), (scheme, alias))
                         checked += 1
         self.assertGreater(checked, 50)
+
+
+import d1_gate as G  # noqa: E402
+
+GATE_ICONS = ['folder', 'folder-open', 'folder-empty', 'folder-with-items', 'folder-hidden', 'folder-zip', 'favorites', 'folder-contacts',
+              'folder-saved-games', 'folder-links', 'folder-searches', 'shared-folder', 'desktop', 'downloads', 'documents', 'pictures', 'music', 'videos']
+GATE_MIN = 3.0
+
+
+class FolderFamilyKeepsTheGate(unittest.TestCase):
+    def test_3_to_1_on_the_pane_surfaces_in_both_schemes_and_all_sizes(self):
+        jobs = []
+        for n in GATE_ICONS:
+            for scheme in ('light', 'dark'):
+                for P in (16, 32, 48, 96, 256):
+                    jobs.append((A.shipped_svg(QtFixture.theme, scheme, n, P), P))
+        A.qt_render(jobs)
+        low = []
+        for n in GATE_ICONS:
+            for scheme in ('light', 'dark'):
+                for P in (16, 32, 48, 96, 256):
+                    ratio, surface = G.gate(A.shipped_svg(QtFixture.theme, scheme, n, P), P, G.SURFACES[scheme])
+                    if ratio < GATE_MIN:
+                        low.append('%s %s %dpx %s %.2f' % (n, scheme, P, surface, ratio))
+        self.assertEqual(low, [])
+
+    def test_the_folder_options_pane_is_always_light_so_it_gets_the_light_art_at_3_to_1(self):
+        """The pane (#F7F7F7) draws its 27 px illustration from the LIGHT theme under both schemes (pcmanfm/explorerfolderoptions.cpp)."""
+        low = []
+        for n in ('folder', 'documents'):
+            svg = A.shipped_svg(QtFixture.theme, 'light', n, 32)
+            ratio, _ = G.gate(svg, 27, [G.OPTIONS_PANE])
+            if ratio < GATE_MIN:
+                low.append((n, ratio))
+        self.assertEqual(low, [])
+
+    def test_the_dark_theme_folder_is_the_authored_art_and_would_not_read_on_that_pane(self):
+        """Why the pane must ask for the light art: the dark art keeps the reference lip (#FCBD18) and fails on #F7F7F7."""
+        ratio, _ = G.gate(A.shipped_svg(QtFixture.theme, 'dark', 'folder', 32), 27, [G.OPTIONS_PANE])
+        self.assertLess(ratio, GATE_MIN)
+
+    def test_the_reference_itself_does_not_reach_the_gate_on_light_surfaces(self):
+        """Recorded deviation: the authored (= reference) yellow folder is 1.2-1.5:1 on the light list surfaces, the shipped one >= 3:1."""
+        for P in (16, 32, 48):
+            ratio, _ = G.gate(A.source_svg('folder', P), P, G.SURFACES['light'])
+            self.assertLess(ratio, 2.0, (P, ratio))
 
 
 @unittest.skipUnless(shutil.which('rsvg-convert'), 'rsvg-convert not available')

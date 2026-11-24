@@ -591,7 +591,10 @@ private Q_SLOTS:
                 seen.insert(name);
                 QCOMPARE(glyph->pixmap().size(), QSize(27, 27));
                 const QImage art = glyph->pixmap().toImage().convertToFormat(QImage::Format_ARGB32);
-                QCOMPARE(art, render(ExplorerIcons::icon(name), 27));
+                // The pane is always light: the illustration is the LIGHT-scheme artwork under both schemes (never the dark art)
+                const QString lightFile = ExplorerIcons::resourcePath(name, false, 27);
+                QVERIFY2(lightFile.contains(QStringLiteral("win11-clean/")) || lightFile.contains(QStringLiteral("win11-fluent/")), qPrintable(lightFile));
+                QCOMPARE(art, renderFile(lightFile, 27));
                 const QRect region(glyph->mapTo(dialog, QPoint()), glyph->size());
                 const QImage pixels = shot.copy(region);
                 const QColor bg(QStringLiteral("#f7f7f7"));

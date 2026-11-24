@@ -4,7 +4,11 @@
 
 Checks, for every SVG in <root>/svg (default icons/clean/svg):
   * only the allowed elements (svg g defs path rect circle ellipse line polyline polygon linearGradient
-    radialGradient stop clipPath mask); no <image>/<text>/<style>/<script>/<use>/<metadata>/<foreignObject>;
+    radialGradient stop); no <image>/<text>/<style>/<script>/<use>/<metadata>/<foreignObject>;
+  * nothing QtSvg (the renderer of the application) ignores or draws differently from rsvg: no clipPath/clip-path, filter, pattern,
+    marker, symbol, switch, mix-blend-mode, paint-order, vector-effect, fr (QtSvg draws the unclipped shape: the 2026-11-24
+    flat-brown folder); write the cut geometry out as explicit paths.  <mask> is allowed: QtSvg 6.8.3 draws it like rsvg (guarded
+    by the QtSvg-vs-rsvg parity test tests/icons/test_clean_d1_qt.py);
   * no href / xlink, no DOCTYPE / entities / CDATA / comments / processing instructions, no editor metadata
     (sodipodi, inkscape, rdf, ...) and no namespace other than SVG itself, ASCII only;
   * attributes from an allow-list only; paint values are hex colours, none, currentColor, the {{ink}} token or an
@@ -34,8 +38,14 @@ ALLOWED_ATTRS = frozenset(
     'id viewBox width height version preserveAspectRatio d x y rx ry cx cy r x1 y1 x2 y2 points transform '
     'gradientTransform gradientUnits spreadMethod offset fx fy fr fill fill-opacity fill-rule clip-rule stroke '
     'stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset '
-    'stroke-opacity opacity stop-color stop-opacity clip-path mask maskUnits maskContentUnits clipPathUnits '
-    'color shape-rendering'.split())
+    'stroke-opacity opacity stop-color stop-opacity mask maskUnits maskContentUnits color shape-rendering'.split())
+# What the application's renderer (QtSvg 6.8.3, via QSvgIconEngine) does NOT draw like a spec renderer. rsvg honours all of these, so
+# a picture can look right in every tool here and still be wrong in the app (2026-11-24: clip-path made the whole folder front panel a
+# flat brown). Draw the resulting geometry explicitly instead. `mask` is NOT in the list: QtSvg 6.8.3 draws it like rsvg (the three
+# masked glyphs open-with, extract-all, set-as-wallpaper are pixel-compared by tests/icons/test_clean_d1_qt.py, QtSvg vs rsvg).
+QTSVG_IGNORED_ELEMENTS = frozenset('clipPath filter pattern marker symbol use style image text switch'.split())
+QTSVG_IGNORED_ATTRS = frozenset('clip-path clip-rule clipPathUnits filter mix-blend-mode isolation '
+                                'paint-order vector-effect fr style class'.split())
 PAINT_ATTRS = frozenset('fill stroke stop-color color'.split())
 URL_ATTRS = frozenset('fill stroke clip-path mask'.split())
 FAMILIES = frozenset(f'F{i}' for i in range(1, 7))
@@ -125,7 +135,9 @@ def check_svg_bytes(data, max_bytes=DEFAULT_MAX_BYTES):
         if ens != SVG_NS:
             errors.append(f'element {el.tag!r} is not in the SVG namespace')
             return
-        if ename not in ALLOWED_ELEMENTS:
+        if ename in QTSVG_IGNORED_ELEMENTS and ename not in ('use', 'style', 'image', 'text'):
+            errors.append(f'element <{ename}> is not supported by QtSvg (the app renderer ignores it or draws it differently): write the geometry explicitly')
+        elif ename not in ALLOWED_ELEMENTS:
             errors.append(f'element <{ename}> is not allowed')
         if depth > MAX_DEPTH:
             errors.append(f'nesting deeper than {MAX_DEPTH}')
@@ -136,6 +148,9 @@ def check_svg_bytes(data, max_bytes=DEFAULT_MAX_BYTES):
             ans, aname = local(key)
             if ans:
                 errors.append(f'<{ename}> attribute {key!r} is namespaced')
+                continue
+            if aname in QTSVG_IGNORED_ATTRS and aname not in ('style', 'class'):
+                errors.append(f'<{ename}> attribute {aname!r} is ignored by QtSvg (the app renderer): write the geometry explicitly')
                 continue
             if aname not in ALLOWED_ATTRS:
                 errors.append(f'<{ename}> attribute {aname!r} is not allowed')

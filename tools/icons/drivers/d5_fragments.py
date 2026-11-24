@@ -27,7 +27,7 @@ ICONS = {
         geometry='rounded square 10x10, stroke 1.06 (outer edge on the pixel grid), corner radius 0.9 on the centre line',
         measured_ink='#000000 / #FFFFFF', note='light-capture file names -max-/-norm- are swapped; extra.mode used')),
     'restore': ('F5', False, False, '#000000', '#FFFFFF', [], dict(
-        geometry='front rounded square 8x8 + back square 8x8 offset (+2,-2) clipped by the front square grown by 0.94 px (evenodd clipPath); stroke 1.06, r 0.88',
+        geometry='front rounded square 8x8 + back square 8x8 offset (+2,-2) open where the front square grown by 0.94 px covers it (explicit open path: top edge, right edge and the cut corner arcs; no clip-path since QtSvg ignores it); stroke 1.06, r 0.88',
         measured_ink='#000000 / #FFFFFF')),
     'close': ('F5', False, False, '#000000', '#FFFFFF', [], dict(
         geometry='two diagonals corner to corner of the 10x10 cell (3.18..12.82), stroke 1.0, butt caps',

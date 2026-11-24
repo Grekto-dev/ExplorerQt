@@ -90,7 +90,7 @@ if(Python3_Interpreter_FOUND)
     if(TARGET qt_svg_raster)
         set(_qt_plugin_dir "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}")
         add_test(NAME clean-d1-qt COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_d1_qt.py" -v)
-        set_tests_properties(clean-d1-qt PROPERTIES TIMEOUT 300
+        set_tests_properties(clean-d1-qt PROPERTIES TIMEOUT 900
             ENVIRONMENT "D1_QT_RASTER=$<TARGET_FILE:qt_svg_raster>;D1_THEME_DIR=${CMAKE_BINARY_DIR}/clean-theme;D1_REQUIRE_QT=1;QT_QPA_PLATFORM=offscreen;QT_PLUGIN_PATH=${_qt_plugin_dir}")
     endif()
 endif()

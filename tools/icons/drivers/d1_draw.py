@@ -24,6 +24,25 @@ FRONT = ('M0,51 A11,11 0 0 1 11,40 H76 C86,40 98,28 102,28 H212 A12,12 0 0 1 224
 
 BROWN = ('#CF9600', '#9F6A00')
 
+# QtSvg (the renderer of the application) ignores clip-path / clipPath / mask, so no art here uses them: the two shapes that used to be
+# a clipped copy of the front outline are written out as explicit paths (hand-computed from the outline above; every number is a
+# corner of it, a shifted corner, or the chord of its bottom corner arcs).
+def front_shifted(dy):
+    """The front panel outline moved down by dy, cut by the original outline: the top edge is the shifted one (y + dy), the sides and the
+    bottom (y 176, corner arcs of radius 9) are the original ones.  Same pixels as translate(0 dy) + clip-path of the original outline."""
+    return ('M0,%g A11,11 0 0 1 11,%g H76 C86,%g 98,%g 102,%g H212 A12,12 0 0 1 224,%g V167 A9,9 0 0 1 215,176 H9 A9,9 0 0 1 0,167 Z'
+            % (51 + dy, 40 + dy, 40 + dy, 28 + dy, 28 + dy, 40 + dy))
+
+
+def front_band(h):
+    """The bottom `h` units (<= 9) of the front outline: the strip y 176-h..176 between the side walls, closed by the corner arcs."""
+    y0 = 176 - h
+    dx = 9 - math.sqrt(81 - (167 - y0) ** 2) if y0 > 167 else 0.0
+    xl, xr = (dx, 224 - dx) if y0 > 167 else (0, 224)
+    if y0 <= 167:
+        return 'M0,%g H224 V167 A9,9 0 0 1 215,176 H9 A9,9 0 0 1 0,167 Z' % y0
+    return 'M%.3f,%g H%.3f A9,9 0 0 1 215,176 H9 A9,9 0 0 1 %.3f,%g Z' % (xl, y0, xr, xl, y0)
+
 
 def head(vb='0 0 256 256'):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s">\n' % vb)
@@ -50,22 +69,21 @@ def folder_body(key, band_h=4, hi_h=4, tab_shade=True, vm_band=False):
         # (d1_styles_hand.json), the coloured ones keep the straight ramp that already fit their crops
         lin('sh', 0, 24, 0, 40, [(o, s['shade'], a) for o, a in s.get('shade_ramp', [[0, 0], [1, 1]])]),
         lin('hi', 20, 0, 205, 0, [(0, s['hi_left'], None), (0.5, s['hi_right'], None), (1, s['hi_far'], None)]),
-        lin('mn', g['x1'], g['y1'], g['x2'], g['y2'], [(0, g['c0'], None), (1, g['c1'], None)]),
+        # the gradient follows the panel it paints: it used to sit inside translate(0 hi_h), so its y moves down by hi_h as well
+        lin('mn', g['x1'], g['y1'] + hi_h, g['x2'], g['y2'] + hi_h, [(0, g['c0'], None), (1, g['c1'], None)]),
         lin('bd', 20, 0, 205, 0, [(0, s['band_left'], None), (0.52, s['band'], None), (1, s['band_far'], None)]),
-        '<clipPath id="cf"><path d="%s"/></clipPath>' % FRONT,
-        '<clipPath id="cb"><rect x="0" y="%d" width="224" height="%d"/></clipPath>' % (176 - band_h, band_h),
     ]
     body = ['<path d="%s" fill="url(#bk)"/>' % BACK]
     if tab_shade:
         body.append('<path d="M0,24 H100 V40 H0 Z" fill="url(#sh)"/>')
     body.append('<path d="%s" fill="url(#hi)"/>' % FRONT)
-    body.append('<g clip-path="url(#cf)"><path transform="translate(0 %d)" d="%s" fill="url(#mn)"/></g>' % (hi_h, FRONT))
+    body.append('<path d="%s" fill="url(#mn)"/>' % front_shifted(hi_h))
     ov = s.get('overlay')
     if ov:
         defs.append('<radialGradient id="ov" gradientUnits="userSpaceOnUse" cx="%s" cy="%s" r="%s">%s</radialGradient>' % (
-            ov['cx'], ov['cy'], ov['r'], ''.join('<stop offset="%s" stop-color="%s" stop-opacity="%s"/>' % tuple(t) for t in ov['stops'])))
-        body.append('<g clip-path="url(#cf)"><path transform="translate(0 %d)" d="%s" fill="url(#ov)"/></g>' % (hi_h, FRONT))
-    body.append('<path d="%s" fill="url(#bd)" clip-path="url(#cb)"/>' % FRONT)
+            ov['cx'], ov['cy'] + hi_h, ov['r'], ''.join('<stop offset="%s" stop-color="%s" stop-opacity="%s"/>' % tuple(t) for t in ov['stops'])))
+        body.append('<path d="%s" fill="url(#ov)"/>' % front_shifted(hi_h))
+    body.append('<path d="%s" fill="url(#bd)"/>' % front_band(band_h))
     return defs, body
 
 
@@ -165,7 +183,9 @@ def em_videos():
 
 
 def em_desktop():
-    return ['<path d="M0,160 H224 V176 H0 Z" fill="#0A4464" clip-path="url(#cf)"/>',
+    # taskbar strip: rows 160-172 of the 256 art (dark #0A4464 -> #084163 down the strip on the VM crop); the 4 unit bottom lip below it keeps the
+    # folder's own lip colour (#0E5299 on the crop). It used to run to y 176 and cover the lip (edge dE 25.6 against the 256 px crop).
+    return ['<path d="M0,160 H224 V172 H0 Z" fill="#0A4464"/>',
             '<rect x="11" y="57.5" width="13" height="13" rx="3" fill="#F9FCFF"/>',
             '<rect x="11" y="79" width="13" height="13" rx="3" fill="#F9FCFF"/>',
             '<circle cx="197" cy="166" r="3.2" fill="#FEFFFF"/><circle cx="208" cy="166" r="3.2" fill="#FEFFFF"/>']
@@ -207,17 +227,18 @@ def em_zip(pitch=12.4, x0=39.8, tw=5.8):
 # ------------------------------------------------------------------------------------------------ 16 px art
 B16 = 'M0,1 Q0,0 1,0 H6.2 Q7,0 7.5,1.2 L7.9,2 H14 Q15,2 15,3 V12 Q15,13 14,13 H1 Q0,13 0,12 Z'
 F16 = 'M0,5 Q0,4 1,4 H6.4 Q7.2,4 7.6,3.4 L8,3 H14 Q15,3 15,4 V12 Q15,13 14,13 H1 Q0,13 0,12 Z'
+F16_SHIFT1 = 'M0,6 Q0,5 1,5 H6.4 Q7.2,5 7.6,4.4 L8,4 H14 Q15,4 15,5 V12 Q15,13 14,13 H1 Q0,13 0,12 Z'   # F16 down by 1, cut by F16
+F16_BAND = 'M0,12 H15 Q15,13 14,13 H1 Q0,13 0,12 Z'                                                       # F16 below y 12
 
 
 def folder16_parts():
     defs = [lin('b', 0, 0, 15, 0, [(0, '#F5B205', None), (1, '#EDAD13', None)]),
             lin('h', 0, 0, 15, 0, [(0, '#FFEBB0', None), (1, '#FFE090', None)]),
-            lin('m', 0, 4, 7.6, 17.3, [(0, '#FFE7A1', None), (1, '#FFC72E', None)]),
-            lin('d', 0, 0, 15, 0, [(0, '#E7A91D', None), (1, '#E0A42B', None)]),
-            '<clipPath id="cf"><path d="%s"/></clipPath>' % F16, '<clipPath id="cb"><rect x="0" y="12" width="15" height="1"/></clipPath>']
+            lin('m', 0, 5, 7.6, 18.3, [(0, '#FFE7A1', None), (1, '#FFC72E', None)]),   # starts 1 px lower: it follows F16_SHIFT1
+            lin('d', 0, 0, 15, 0, [(0, '#E7A91D', None), (1, '#E0A42B', None)])]
     body = ['<path d="%s" fill="url(#b)"/>' % B16, '<path d="%s" fill="url(#h)"/>' % F16,
-            '<g clip-path="url(#cf)"><path transform="translate(0 1)" d="%s" fill="url(#m)"/></g>' % F16,
-            '<path d="%s" fill="url(#d)" clip-path="url(#cb)"/>' % F16]
+            '<path d="%s" fill="url(#m)"/>' % F16_SHIFT1,
+            '<path d="%s" fill="url(#d)"/>' % F16_BAND]
     return defs, body
 
 
@@ -360,16 +381,27 @@ def lib_videos():
 
 
 # ------------------------------------------------------------------------------------------------ libraries @48 (px units)
+CUT48 = 40   # content of the 48 px libraries ends at y 40 (measured on the 48 px crops); no clip-path (QtSvg ignores it): shapes that would
+             # cross it are written already cut (rrect_cut)
+
+
+def rrect_cut(x, w, h, r, cut):
+    """Rounded rect x..x+w, y 0..h (radius r) cut flat at y=cut (> h - r): the explicit path of the rect clipped by a rectangle."""
+    dx = math.sqrt(r * r - (cut - (h - r)) ** 2)
+    return ('M%g,0 H%g A%g,%g 0 0 1 %g,%g V%g A%g,%g 0 0 1 %.3f,%g H%.3f A%g,%g 0 0 1 %g,%g V%g A%g,%g 0 0 1 %g,0 Z'
+            % (x + r, x + w - r, r, r, x + w, r, h - r, r, r, x + w - r + dx, cut, x + r - dx, r, r, x, h - r, r, r, r, x + r))
+
+
 def lib48(content_defs, content, dy=0):
     """48 px library art in pixel units (ink 42 x 44 at translate(3 2)); plate: top face y 38.4-41, front 41-44 (dy shifts it up for Pictures).
-    Content is drawn over the plate's top face and clipped at the front face (measured on the 48 px crops)."""
+    Content is drawn over the plate's top face and ends at the front face (y 40, measured on the 48 px crops)."""
     t, f = 38.4 + dy, 41 + dy
     defs = [lin('pt', 0, t, 0, f, [(0, '#35B8EB', None), (1, '#2EB0E6', None)]),
             lin('pf', 0, f, 0, f + 3, [(0, '#0173CC', None), (0.5, '#0569BD', None), (1, '#0B5AA0', None)]),
-            '<clipPath id="cc"><rect x="-1" y="-1" width="50" height="%s"/></clipPath>' % (f - dy + 0.0 - 0.0)] + content_defs
+            ] + content_defs
     body = ['<path d="M2.2,%s H39.8 L42,%s H0 Z" fill="url(#pt)"/>' % (t, f),
             '<path d="M0,%s H42 V%s Q42,%s 41.2,%s H0.8 Q0,%s 0,%s Z" fill="url(#pf)"/>' % (f, f + 2.2, f + 3, f + 3, f + 3, f + 2.2),
-            '<g clip-path="url(#cc)">'] + content + ['</g>']
+            ] + content
     return defs, body
 
 
@@ -379,7 +411,7 @@ def w48(defs, body):
 
 def l48_documents():
     c = [lin('sg', 6, 3, 35, 37, [(0, '#B3C4D6', None), (1, '#6986A3', None)]),
-         '<rect x="6" y="0" width="30" height="41" rx="3" fill="url(#sg)"/>',
+         '<path d="%s" fill="url(#sg)"/>' % rrect_cut(6, 30, 41, 3, CUT48),
          '<g fill="#FFFFFF"><rect x="11" y="12" width="10" height="2"/><rect x="11" y="17" width="10" height="2"/><rect x="24" y="12" width="7" height="7" rx="1.5"/>'
          '<rect x="11" y="22" width="20" height="2"/><rect x="11" y="27" width="20" height="2"/></g>']
     return lib48([], c)
@@ -403,7 +435,7 @@ def l48_music():
 def l48_videos():
     d = [lin('vg', 0, 0, 0, 38, [(0, '#BD81F8', None), (1, '#8E4BEA', None)]), lin('hg', 0, 3, 0, 36, [(0, '#5B418B', None), (1, '#3C2B63', None)]),
          lin('pg', 0, 13, 0, 27, [(0, '#FBFBFB', None), (1, '#E8E8E8', None)])]
-    c = ['<rect x="4" y="0" width="34" height="41" rx="2.6" fill="url(#vg)"/>']
+    c = ['<path d="%s" fill="url(#vg)"/>' % rrect_cut(4, 34, 41, 2.6, CUT48)]
     for x in (6, 31):
         for y in (3, 10, 17, 24, 31):
             c.append('<rect x="%d" y="%d" width="5" height="5" rx="0.6" fill="url(#hg)"/>' % (x, y))
@@ -427,19 +459,47 @@ def write(name, text):
     (OUT / name).write_text(text)
 
 
+TR32 = 'translate(16 40)'          # 256 art at 32 px: the ink box starts on pixel (2, 5) and the 4 unit lip is 0.5 px -> 8 units = 1 px
+TR48 = 'translate(16 42.667)'      # 256 art at 48 px: pixel-aligned (ink rows 8-41), so the bottom lip is exactly one pixel row: 16/3 units
+BAND48 = round(16 / 3, 4)
+
+
+def yellow_variants():
+    """-> {file stem: svg text} of the yellow folder family at 32 and 48 px (the 16 px art is separate).
+
+    The scalable art has a 4 unit lip (0.75 px at 48 px: a sub-pixel line); the light scheme needs the lip to reach 3:1 and a sub-pixel line cannot,
+    so at 32 and 48 px the lip is one whole pixel row, as the VM shows it at those sizes (lip colour of the VM crops).  Same hand-drawn outlines,
+    only the band heights and the vertical offset (pixel alignment) differ: derived grid variants, not new measurements."""
+    out = {}
+    emblems = {'folder-contacts': em_contacts(), 'favorites': em_favorites(), 'folder-saved-games': em_games(), 'folder-links': em_links(),
+               'folder-searches': em_search()}
+    for px, band, tr in ((32, 8, TR32), (48, BAND48, TR48)):
+        d, b = folder_body('folder', band_h=band, hi_h=band, vm_band=True)
+        plain = wrap(d, b, tr=tr)
+        for n in ('folder', 'folder-empty', 'folder-with-items', 'folder-open'):
+            out['%s@%d' % (n, px)] = plain
+        out['folder-hidden@%d' % px] = wrap(d, b, opacity='0.5', tr=tr)
+        for n, em in emblems.items():
+            out['%s@%d' % (n, px)] = wrap(d + emblem_brown_defs(), b + em, tr=tr)
+        if px == 32:
+            z = zip32()
+            out['folder-zip@32'] = wrap(d + [z[1]], b + [z[0]] + z[2:], tr=tr)
+        else:
+            out['folder-zip@48'] = wrap(d + em_zip_defs(), b + em_zip(), tr=tr)
+        out['shared-folder@%d' % px] = wrap(d, b + ['<g transform="translate(120 100) scale(6.2)">%s</g>' % ''.join(shared_badge())], tr=tr)
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    # --- plain folder family (256-art, @32 = 1 px bands)
+    # --- plain folder family (256-art; @32/@48 = 1 px lip, see yellow_variants)
     d, b = folder_body('folder')
     base = wrap(d, b)
     for n in ('folder', 'folder-empty', 'folder-with-items', 'folder-open'):
         write(n + '.svg', base)
-    d32, b32 = folder_body('folder', band_h=8, hi_h=8, vm_band=True)
-    s32 = wrap(d32, b32)
-    for n in ('folder', 'folder-empty', 'folder-with-items', 'folder-open'):
-        write(n + '@32.svg', s32)
     write('folder-hidden.svg', wrap(d, b, opacity='0.5'))
-    write('folder-hidden@32.svg', wrap(d32, b32, opacity='0.5'))
+    for stem, text in yellow_variants().items():
+        write(stem + '.svg', text)
     # --- special folders: folder colours + emblem
     specs = {
         'folder-contacts': ('folder', em_contacts(), emblem_brown_defs()),
@@ -460,9 +520,6 @@ def main():
     # zip
     d, b = folder_body('folder')
     write('folder-zip.svg', wrap(d + em_zip_defs(), b + em_zip()))
-    d, b = folder_body('folder', band_h=8, hi_h=8, vm_band=True)
-    z = zip32()
-    write('folder-zip@32.svg', wrap(d + [z[1]], b + [z[0]] + z[2:]))
     # 16 px: plain folder family
     d, b = folder16_parts()
     plain16 = svg16(d, b)
