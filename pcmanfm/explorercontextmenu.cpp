@@ -469,6 +469,8 @@ int classicMenuWidth(const QMenu* menu) {
 
 void applyClassicStyle(QMenu* menu) { applyStyle(menu); }
 
+QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files) { return buildSendTo(parent, files, nullptr); }
+
 bool classicEnabled() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());
     return app && app->settings().classicContextMenu();

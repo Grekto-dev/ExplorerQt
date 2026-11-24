@@ -42,6 +42,7 @@ constexpr int kExplorerNavItemHeight = 32;      // UIA: nav item height
 constexpr int kExplorerNavIconSize = 16;
 constexpr int kExplorerNavPaneWidth = 158;      // x 1..158 including the 16px scrollbar track
 constexpr int kExplorerNavDividerExtra = 33;    // extra pitch where the "Este Computador" group starts (measured: 65 = 32 + 33)
+constexpr int kExplorerNavTopInset = 6;         // REPORT §5 (item 11): Início starts 6 px under the top of the pane, light and dark (measured at 100 %, logical px)
 constexpr int kExplorerNavChildIndent = 8;      // A10 expanded: chevron 17->25, icon 36->44, label 56->64 for the children of "Este Computador"
 constexpr int kExplorerNavChevronX = 17;        // centre of the 16px chevron box (A10 crop: x~17.5)
 constexpr int kExplorerStatusBarHeight = 24;

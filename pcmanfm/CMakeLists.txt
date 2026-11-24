@@ -7,6 +7,8 @@ set(pcmanfm_CORE_SRCS
     explorerchrome.h
     explorercontextmenu.cpp
     explorercontextmenu.h
+    explorernavmenu.cpp
+    explorernavmenu.h
     explorericons.cpp
     exploreranimation.cpp
     explorerstyle_nav.cpp
