@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// The glyph at the left of the breadcrumb: in the Windows 11 Explorer it is a monochrome silhouette (stroke ~1.1-1.4 px, 16x16 cell)
+// of the ROOT of the path - a house (Inicio), a picture frame (Galeria), a globe with a small monitor (Rede) and a monitor for every
+// other root (docs/fidelity/icons-clean-d7.md, .state/p8/ref/REPORT.md section 7). It never changes colour on hover or press.
+// The four hand-drawn SVGs (icons/clean/svg/addressbar-*.svg, `currentColor`) are embedded on their own, so they are available in a
+// Fluent-only build too; the ink is the theme's button text, like the separator chevron next to it.
+#pragma once
+#include <QColor>
+#include <QIcon>
+#include <QImage>
+#include <QSize>
+#include <QString>
+#include <libfm-qt6/core/filepath.h>
+
+class QToolButton;
+
+namespace PCManFM {
+namespace ExplorerAddressIcon {
+
+enum class Kind { Home = 0, Gallery, Computer, Network };
+
+// THE switch to undo the decision "the Fluent set also gets the Windows silhouette" (user request 2026-11-23: "queremos que fique
+// no estilo do windows"). false = with the Fluent set active the first crumb keeps its previous coloured Fluent `computer` icon;
+// the Clean set always shows the silhouette. Decided at every paint, so a live Clean <-> Fluent switch follows it.
+inline constexpr bool kSilhouetteInFluent = true;
+
+// Whether the silhouette is what the first crumb paints right now (Clean set, or kSilhouetteInFluent).
+bool silhouetteActive();
+
+// Glyph for the root of `current` (the bar's path): trash://, computer://, native folders, bibliotecas -> Computer (the monitor serves all
+// of them in the reference); the user's home folder -> Home (the Inicio page); network://, smb://, sftp://, ftp://... -> Network;
+// gallery:// -> Gallery (the app has no Galeria location yet; the glyph is drawn and measured for when it does).
+Kind kindFor(const Fm::FilePath& current, const QString& homePath);
+Kind kindFor(const Fm::FilePath& current);   // homePath = QDir::homePath()
+
+QString kindName(Kind kind);    // "addressbar-home", ...
+QString resourcePath(Kind kind);
+
+// The SVG rasterised the way the app does it (QImageReader/qsvg at the physical size), `currentColor` replaced by `ink`.
+// logical x dpr = physical pixels; the image carries devicePixelRatio = dpr.
+QImage render(Kind kind, const QSize& logical, qreal dpr, const QColor& ink);
+
+// Icon engine bound to `owner`: paints the glyph in owner->palette() ButtonText for every mode/state but Disabled (no hover colour).
+QIcon icon(QToolButton* owner, Kind kind);
+
+// Makes `segment` (the first crumb of the PathBar showing `current`) carry the glyph of `current`. Idempotent; native roots keep the
+// icon-only form of the previous implementation (property explorerComputer), other roots keep their text beside the glyph.
+void apply(QToolButton* segment, const Fm::FilePath& current);
+
+}  // namespace ExplorerAddressIcon
+}  // namespace PCManFM

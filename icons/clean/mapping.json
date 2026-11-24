@@ -2285,6 +2285,58 @@
    "sizes": [],
    "file": "dialog-file-delete.svg",
    "fluent_fallback": false
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "addressbar-home",
+   "sizes": [],
+   "file": "addressbar-home.svg",
+   "fluent_fallback": false,
+   "fill_light": "#636262",
+   "fill_dark": "#D3D1D0"
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "addressbar-gallery",
+   "sizes": [],
+   "file": "addressbar-gallery.svg",
+   "fluent_fallback": false,
+   "fill_light": "#636262",
+   "fill_dark": "#D3D1D0"
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "addressbar-computer",
+   "sizes": [],
+   "file": "addressbar-computer.svg",
+   "fluent_fallback": false,
+   "fill_light": "#636262",
+   "fill_dark": "#D3D1D0"
+  },
+  {
+   "family": "F5",
+   "category": "action",
+   "context": "actions",
+   "aliases": [],
+   "colored": false,
+   "name": "addressbar-network",
+   "sizes": [],
+   "file": "addressbar-network.svg",
+   "fluent_fallback": false,
+   "fill_light": "#636262",
+   "fill_dark": "#D3D1D0"
   }
  ]
 }

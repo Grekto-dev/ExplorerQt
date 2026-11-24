@@ -9,6 +9,7 @@
 #include "exploreranimation.h"
 #include "explorerchrome.h"
 #include "explorerbreadcrumb.h"
+#include "exploreraddressicon.h"
 #include "explorertokens.h"
 #include <QFontDatabase>
 #include <QApplication>
@@ -1252,18 +1253,9 @@ private:
             if(!segment) continue;
             segment->installEventFilter(this);
             behavior_->adopt(segment);
-            if(i == 0 && bar_->path().isValid() && bar_->path().isNative() &&
-               !segment->property("explorerComputer").toBool()) {
-                // Only the real local '/' is represented by the computer.
-                // Don't invent a new location or substitute this icon on SMB.
-                segment->setProperty("explorerComputer", true);
-                segment->setToolTip(segment->text());
-                segment->setAccessibleName(QObject::tr("Raiz do sistema de arquivos"));
-                segment->setIcon(icon("computer"));
-                segment->setIconSize(QSize(16, 16));
-                segment->setText(QString());
-                segment->setToolButtonStyle(Qt::ToolButtonIconOnly);
-            }
+            // The first crumb carries the Windows-style monochrome root silhouette of the current location (house, picture,
+            // globe+monitor, monitor): pcmanfm/exploreraddressicon.cpp, docs/fidelity/icons-clean-d7.md.
+            if(i == 0 && bar_->path().isValid()) ExplorerAddressIcon::apply(segment, bar_->path());
         }
         behavior_->refresh();
         update();

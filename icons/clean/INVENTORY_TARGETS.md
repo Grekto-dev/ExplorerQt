@@ -148,6 +148,10 @@ desconhecido); `novo` = nome que o Fluent do app não tem; `(alias: …)` = nome
 - `header-sort-desc` — actions, monocromático, novo, arte limpa
 - `tree-expand` — actions, monocromático, novo, arte limpa
 - `pin-nav` — actions, monocromático, novo, arte limpa
+- `addressbar-home` — actions, monocromático, novo, arte limpa
+- `addressbar-gallery` — actions, monocromático, novo, arte limpa
+- `addressbar-computer` — actions, monocromático, novo, arte limpa
+- `addressbar-network` — actions, monocromático, novo, arte limpa
 
 ## F6 — Menus de contexto
 

@@ -3,6 +3,8 @@ set(pcmanfm_CORE_SRCS
     mainwindow.cpp
     explorerbreadcrumb.cpp
     explorerbreadcrumb.h
+    exploreraddressicon.cpp
+    exploreraddressicon.h
     explorerchrome.cpp
     explorerchrome.h
     explorercontextmenu.cpp
@@ -74,6 +76,14 @@ qt6_add_resources(pcmanfm-core explorer_icons
     PREFIX "/icons/win11-explorer-qt"
     BASE "${PROJECT_SOURCE_DIR}/icons/explorer"
     FILES ${EXPLORER_ICON_FILES})
+# Address-bar root silhouettes (clean-room d7: icons/clean/svg/addressbar-*.svg, `currentColor`), embedded in EVERY build, also
+# Fluent-only, as `address_glyphs` (:/address-glyphs/addressbar-<kind>.svg); drawn by exploreraddressicon.cpp.
+set(EXPLORER_ADDRESS_GLYPHS addressbar-home.svg addressbar-gallery.svg addressbar-computer.svg addressbar-network.svg)
+list(TRANSFORM EXPLORER_ADDRESS_GLYPHS PREPEND "${PROJECT_SOURCE_DIR}/icons/clean/svg/" OUTPUT_VARIABLE EXPLORER_ADDRESS_GLYPH_FILES)
+qt6_add_resources(pcmanfm-core address_glyphs
+    PREFIX "/address-glyphs"
+    BASE "${PROJECT_SOURCE_DIR}/icons/clean/svg"
+    FILES ${EXPLORER_ADDRESS_GLYPH_FILES})
 # Fluent UI System Icons (MIT): themes generated from icons/fluent by scripts/build_fluent_theme.py, embedded as
 # `fluent_icons` (prefix /icons -> :/icons/win11-fluent[-dark]/..., :/icons/names.json).
 include("${PROJECT_SOURCE_DIR}/icons/fluent/FluentTheme.cmake")

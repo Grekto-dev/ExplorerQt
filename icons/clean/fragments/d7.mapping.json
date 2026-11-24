@@ -1,0 +1,54 @@
+[
+ {
+  "name": "addressbar-home",
+  "file": "addressbar-home.svg",
+  "sizes": [],
+  "colored": false,
+  "fill_light": "#636262",
+  "fill_dark": "#D3D1D0",
+  "new": true,
+  "family": "F5",
+  "category": "action",
+  "context": "actions",
+  "aliases": []
+ },
+ {
+  "name": "addressbar-gallery",
+  "file": "addressbar-gallery.svg",
+  "sizes": [],
+  "colored": false,
+  "fill_light": "#636262",
+  "fill_dark": "#D3D1D0",
+  "new": true,
+  "family": "F5",
+  "category": "action",
+  "context": "actions",
+  "aliases": []
+ },
+ {
+  "name": "addressbar-computer",
+  "file": "addressbar-computer.svg",
+  "sizes": [],
+  "colored": false,
+  "fill_light": "#636262",
+  "fill_dark": "#D3D1D0",
+  "new": true,
+  "family": "F5",
+  "category": "action",
+  "context": "actions",
+  "aliases": []
+ },
+ {
+  "name": "addressbar-network",
+  "file": "addressbar-network.svg",
+  "sizes": [],
+  "colored": false,
+  "fill_light": "#636262",
+  "fill_dark": "#D3D1D0",
+  "new": true,
+  "family": "F5",
+  "category": "action",
+  "context": "actions",
+  "aliases": []
+ }
+]

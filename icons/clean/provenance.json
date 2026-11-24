@@ -30,6 +30,60 @@
    "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"ink_box_px\": \"16x16\", \"kind\": \"ink + accent\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"primary_ref_uid\": \"ctxmenu-moderno/zip/row10/icone|normal|dark|100|S12-d1-zip\", \"reference_theme\": \"dark\", \"stroke_px\": 1, \"variant_theme\": \"dark\", \"viewBox\": \"0 0 16 16\"}"
   },
   {
+   "id": "addressbar-computer",
+   "family": "F5",
+   "ref_sha256": "7ce2e7293663e2c9981fb59cf04d814795035446d2c86d3a5948c6b61b19e1ef",
+   "refs": [
+    "crops/addr/dark-thispc.png|7ce2e7293663e2c9981fb59cf04d814795035446d2c86d3a5948c6b61b19e1ef",
+    "crops/addr/light-thispc.png|49f8caa80accfa0493ad3393f8116117d88f444d4dc5dad5d424cbc61848bcbc",
+    "crops/addr/light-onedrive.png|477352ebde0eccdce7c1cdc92f75abc6af3df60fad3f0fea640b60431e49357c",
+    "crops/addr/dark-onedrive.png|87dc3c5f4865e4688edd52d3bfbfc0cd6f04591e5f4264552ff4f2648c7c373a"
+   ],
+   "method": "hand-drawn",
+   "author": "p8-addricon",
+   "date": "2026-11-23",
+   "notes": "{\"cell_origin_in_crop_px\": [10, 10], \"crop_box_in_full\": [212, 46, 276, 82], \"crops_compared\": 22, \"distinct_crop_sha256\": 4, \"full_frame_dark\": [\"full/addr-dark-thispc.png\", \"7275bf102582c780be3175eb38841db85446769a3004816891613abe38feb5fb\"], \"full_frame_light\": [\"full/addr-light-thispc.png\", \"3b462def2f37b243be1440ecab49c3aabc7acc45b13c5ebe270b7ce72de08af0\"], \"ink_box_px\": \"16x15\", \"kind\": \"ink only (currentColor)\", \"light_ref_uid\": \"crops/addr/light-thispc.png|49f8caa80accfa0493ad3393f8116117d88f444d4dc5dad5d424cbc61848bcbc\", \"measured_ink_dark\": \"#D3D1D0\", \"measured_ink_light\": \"#636262\", \"primary_ref_uid\": \"crops/addr/dark-thispc.png|7ce2e7293663e2c9981fb59cf04d814795035446d2c86d3a5948c6b61b19e1ef\", \"reference_theme\": \"dark\", \"scale\": \"100 % only (the -x8 files are nearest-neighbour enlargements, not an independent scale)\", \"shows\": \"monitor: every other root (Este Computador, drives, CD, libraries, Lixeira, folders)\", \"stroke_px\": \"1.25-1.28 (side 0.36+0.92, top 1.0+0.25)\", \"trademark_omitted\": \"OneDrive \\\"Iniciar backup\\\" cloud (coloured logo) that Windows shows for Desktop/Documents/Pictures/Music/Videos and their sub-folders is NOT drawn (brand mark; no crop was cut); those roots use this monitor. No Windows logo, browser or Microsoft mark appears in any glyph.\", \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "addressbar-gallery",
+   "family": "F5",
+   "ref_sha256": "267fb17c24ee697c95b58ec243fcfc28eba3a8466f7be4841f768daca3ed37df",
+   "refs": [
+    "crops/addr/dark-galeria.png|267fb17c24ee697c95b58ec243fcfc28eba3a8466f7be4841f768daca3ed37df",
+    "crops/addr/light-galeria.png|e800d4f6e5093f5c80ee11d959f9e370fb89b0a534e21e650d5ed4b3cbe2c765"
+   ],
+   "method": "hand-drawn",
+   "author": "p8-addricon",
+   "date": "2026-11-23",
+   "notes": "{\"cell_origin_in_crop_px\": [10, 10], \"crop_box_in_full\": [212, 46, 276, 82], \"crops_compared\": 2, \"distinct_crop_sha256\": 2, \"full_frame_dark\": [\"full/addr-dark-galeria.png\", \"d17de5232590838cac41c0725af85e2eaa023c3f2429ba67d10598ce54d4afc1\"], \"full_frame_light\": [\"full/addr-light-galeria.png\", \"0d9627d3bc13fed92eb962a555595e21a185ea1f0b1d086cf54c2a2834a46b41\"], \"ink_box_px\": \"16x16\", \"kind\": \"ink only (currentColor)\", \"light_ref_uid\": \"crops/addr/light-galeria.png|e800d4f6e5093f5c80ee11d959f9e370fb89b0a534e21e650d5ed4b3cbe2c765\", \"measured_ink_dark\": \"#D3D1D0\", \"measured_ink_light\": \"#636262\", \"primary_ref_uid\": \"crops/addr/dark-galeria.png|267fb17c24ee697c95b58ec243fcfc28eba3a8466f7be4841f768daca3ed37df\", \"reference_theme\": \"dark\", \"scale\": \"100 % only (the -x8 files are nearest-neighbour enlargements, not an independent scale)\", \"shows\": \"Galeria (picture frame)\", \"stroke_px\": \"1.38 (frames), ~1.17 (diagonal mountain)\", \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "addressbar-home",
+   "family": "F5",
+   "ref_sha256": "7a2cccf80c50cb750b9e4b34f1823292c3ab26963e77e61ca6591bda47468fa1",
+   "refs": [
+    "crops/addr/dark-inicio.png|7a2cccf80c50cb750b9e4b34f1823292c3ab26963e77e61ca6591bda47468fa1",
+    "crops/addr/light-inicio.png|c45d09f5cc0847c49c51012a6e98724324cd2e749e7cd1a6bcaa474ac68cfaa8"
+   ],
+   "method": "hand-drawn",
+   "author": "p8-addricon",
+   "date": "2026-11-23",
+   "notes": "{\"cell_origin_in_crop_px\": [10, 10], \"crop_box_in_full\": [212, 46, 276, 82], \"crops_compared\": 2, \"distinct_crop_sha256\": 2, \"full_frame_dark\": [\"full/addr-dark-inicio.png\", \"0c605d409f7a9b4625016a2d671008fd64770f3a8d59f3efb4837ea450657a6c\"], \"full_frame_light\": [\"full/addr-light-inicio.png\", \"8e7a5fde80d6f63b18f605da981b0363d7d533a9d056ddaeccc01aa90bd52127\"], \"ink_box_px\": \"14x15\", \"kind\": \"ink only (currentColor)\", \"light_ref_uid\": \"crops/addr/light-inicio.png|c45d09f5cc0847c49c51012a6e98724324cd2e749e7cd1a6bcaa474ac68cfaa8\", \"measured_ink_dark\": \"#D3D1D0\", \"measured_ink_light\": \"#636262\", \"primary_ref_uid\": \"crops/addr/dark-inicio.png|7a2cccf80c50cb750b9e4b34f1823292c3ab26963e77e61ca6591bda47468fa1\", \"reference_theme\": \"dark\", \"scale\": \"100 % only (the -x8 files are nearest-neighbour enlargements, not an independent scale)\", \"shows\": \"Inicio (house)\", \"stroke_px\": \"1.13 (wall 0.87+0.25, door top 0.91+0.22)\", \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "addressbar-network",
+   "family": "F5",
+   "ref_sha256": "27936b446bcb6a288fff379de54fd316711f0e25d767b75f121d07f9e5493500",
+   "refs": [
+    "crops/addr/dark-rede.png|27936b446bcb6a288fff379de54fd316711f0e25d767b75f121d07f9e5493500",
+    "crops/addr/light-rede.png|d9f9afb39682d09164fad6b29016919682e2e4125b45c65f221e046254c17916"
+   ],
+   "method": "hand-drawn",
+   "author": "p8-addricon",
+   "date": "2026-11-23",
+   "notes": "{\"cell_origin_in_crop_px\": [10, 10], \"crop_box_in_full\": [212, 46, 276, 82], \"crops_compared\": 2, \"distinct_crop_sha256\": 2, \"full_frame_dark\": [\"full/addr-dark-rede.png\", \"feaf353a1e4cefe4f63355276260ff2bc4c800c23c0cce2711f953ac42d9aa10\"], \"full_frame_light\": [\"full/addr-light-rede.png\", \"ec332b11cbcfd28f798fb0ac65a14edd16f2f3c5cf76dad1a722a3c66de839e8\"], \"ink_box_px\": \"16x16\", \"kind\": \"ink only (currentColor)\", \"light_ref_uid\": \"crops/addr/light-rede.png|d9f9afb39682d09164fad6b29016919682e2e4125b45c65f221e046254c17916\", \"measured_ink_dark\": \"#D3D1D0\", \"measured_ink_light\": \"#636262\", \"primary_ref_uid\": \"crops/addr/dark-rede.png|27936b446bcb6a288fff379de54fd316711f0e25d767b75f121d07f9e5493500\", \"reference_theme\": \"dark\", \"scale\": \"100 % only (the -x8 files are nearest-neighbour enlargements, not an independent scale)\", \"shows\": \"Rede (globe with a small solid monitor)\", \"stroke_px\": \"~1.1-1.2 (circle), ~0.86 (grid lines)\", \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
    "id": "ai-actions",
    "family": "F6",
    "ref_sha256": "06844f6e48c2b8d7fdd609fadc3f33ba81b76bcce87553507c745cbf7937d748",
