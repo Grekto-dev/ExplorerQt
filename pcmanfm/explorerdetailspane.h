@@ -25,6 +25,7 @@ class QToolBar;
 
 namespace PCManFM {
 
+class ExplorerComputerPage;
 class TabPage;
 
 namespace ExplorerDetails {
@@ -66,6 +67,9 @@ struct Content {
 
 // What the pane shows. `folder` is the current folder, `itemCount` its visible items, `selection` the selected items.
 Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, int itemCount, const QLocale& locale);
+// The Este Computador page keeps its own selection (tiles, not a libfm model): nothing selected -> the location with its tile count,
+// one tile -> the drive rows (Tipo, Espaço usado/livre, Tamanho total, Sistema de arquivos), several -> the count.
+Content describeComputerPage(const ExplorerComputerPage& page, const QLocale& locale);
 // "image/png" etc. dimensions without decoding the picture; invalid size when unreadable/not local.
 QSize imageDimensions(const QString& path);
 // QSS gives a QToolBar one padding value for its four layout margins (8 px: the command buttons sat 8 px below the top and 2 px above
@@ -115,6 +119,7 @@ private:
     void relayoutBody();
 
     QPointer<TabPage> page_;
+    QPointer<ExplorerComputerPage> computer_;   // the page's own selection/status when the tab shows Este Computador
     QPointer<QAbstractItemModel> model_;
     QPointer<QItemSelectionModel> selection_;
     class DetailsBody* body_ = nullptr;

@@ -15,6 +15,7 @@
 #include <QList>
 #include <QPointer>
 #include <QSet>
+#include <QIcon>
 #include <QString>
 #include <QStringList>
 #include <QTimer>
@@ -128,6 +129,9 @@ public:
     explicit ExplorerComputerPage(ExplorerComputerSource* source, QWidget* parent = nullptr);
     // computer:/// (the root of the "computer" scheme)
     static bool isComputerPath(const Fm::FilePath& path);
+    // The icon of a drive (what the tile paints); `dim` is set when only the connected art exists for a disconnected network drive.
+    // Shared with the details pane so a selected drive shows the same art.
+    static QIcon iconForEntry(const ExplorerDriveEntry& entry, bool* dim = nullptr);
     ~ExplorerComputerPage() override;
 
     // ids used by the "Visualizar" menu (xl, l, m, s, list, details, tiles, content)

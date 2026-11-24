@@ -1110,7 +1110,7 @@ void ExplorerComputerPage::showMenuFor(int itemIndex, const QPoint& globalPos) {
 // ---------------------------------------------------------------------------------------------------------------------
 // painting
 
-void ExplorerComputerPage::drawIcon(QPainter& p, const ExplorerDriveEntry& e, const QRect& box) {
+QIcon ExplorerComputerPage::iconForEntry(const ExplorerDriveEntry& e, bool* dimOut) {
     QStringList names;
     bool dim = false;
     switch(e.kind) {
@@ -1129,6 +1129,13 @@ void ExplorerComputerPage::drawIcon(QPainter& p, const ExplorerDriveEntry& e, co
         if(!icon.isNull() && !e.connected && e.kind == ExplorerDriveEntry::Network && i > 0) dim = true;
     }
     if(icon.isNull()) icon = QIcon::fromTheme(QStringLiteral("drive-harddisk"));
+    if(dimOut) *dimOut = dim;
+    return icon;
+}
+
+void ExplorerComputerPage::drawIcon(QPainter& p, const ExplorerDriveEntry& e, const QRect& box) {
+    bool dim = false;
+    const QIcon icon = iconForEntry(e, &dim);
     const qreal dpr = devicePixelRatioF();
     const QPixmap pm = icon.pixmap(box.size(), dpr);
     if(pm.isNull()) return;

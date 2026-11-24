@@ -191,8 +191,14 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
             segment->setToolButtonStyle(Qt::ToolButtonIconOnly);
         }
     }
-    else if(segment->toolButtonStyle() != Qt::ToolButtonTextBesideIcon) {
-        segment->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    else {
+        if(segment->toolButtonStyle() != Qt::ToolButtonTextBesideIcon) segment->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        // The PathBar names a root by its URI. For computer:/// that is the page the app now draws itself (and whose tab and search box
+        // already say "Este Computador"): the crumb reads like the Windows one (monitor > Este Computador).
+        if(QString::fromUtf8(current.uri().get()) == QLatin1String("computer:///")) {
+            const QString name = QObject::tr("Este Computador");
+            if(segment->text() != name) segment->setText(name);
+        }
     }
 }
 

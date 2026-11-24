@@ -5,6 +5,7 @@
 
 #include "application.h"
 #include "exploreranimation.h"
+#include "explorercomputerpage.h"
 #include "explorericons.h"
 #include "explorerproperties.h"
 #include "explorertextfit.h"
@@ -115,6 +116,10 @@ QString driveType(const QStorageInfo& info) {
     return QObject::tr("Disco Local");
 }
 
+QString selectOneHint() {
+    return QObject::tr("Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.");
+}
+
 QString itemsText(int n) { return n == 1 ? QObject::tr("1 item") : QObject::tr("%1 itens").arg(n); }
 
 QIcon fileIcon(const Fm::FileInfo& fi) {
@@ -125,7 +130,7 @@ QIcon fileIcon(const Fm::FileInfo& fi) {
 
 Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, int itemCount, const QLocale& locale) {
     Content c;
-    const QString info = QObject::tr("Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.");
+    const QString info = selectOneHint();
     if(selection.empty()) {
         c.kind = Content::Kind::Location;
         QString name = folder ? QString::fromUtf8(folder.baseName().get()) : QString();
@@ -190,6 +195,39 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
         const QSize size = imageDimensions(local);
         if(size.isValid()) c.rows.append({QObject::tr("Dimensões"), QStringLiteral("%1 x %2").arg(size.width()).arg(size.height())});
     }
+    return c;
+}
+
+Content describeComputerPage(const ExplorerComputerPage& page, const QLocale& locale) {
+    const QStringList ids = page.selectedIds();
+    if(ids.isEmpty()) return describe(Fm::FileInfoList(), Fm::FilePath::fromUri("computer:///"), page.itemCount(), locale);
+    Content c;
+    if(ids.size() > 1) {
+        c.kind = Content::Kind::Multiple;
+        c.title = QObject::tr("%1 itens selecionados").arg(ids.size());
+        c.info = selectOneHint();
+        return c;
+    }
+    ExplorerDriveEntry e;
+    bool found = false;
+    if(page.source()) {
+        for(const ExplorerDriveEntry& candidate : page.source()->entries()) {
+            if(candidate.id == ids.first()) { e = candidate; found = true; break; }
+        }
+    }
+    if(!found) return describe(Fm::FileInfoList(), Fm::FilePath::fromUri("computer:///"), page.itemCount(), locale);
+    c.kind = Content::Kind::Drive;
+    c.title = e.name;
+    c.icon = ExplorerComputerPage::iconForEntry(e);
+    c.properties = e.mounted && e.native && !e.uri.isEmpty();   // the same condition as the tile menu's Propriedades
+    c.rows.append({QObject::tr("Tipo"), e.typeText()});
+    if(e.total > 0 && e.free >= 0) {
+        const qulonglong total = qulonglong(e.total), freeBytes = qMin(qulonglong(e.free), total);
+        c.rows.append({QObject::tr("Espaço usado"), QString::number(int(qRound((total - freeBytes) * 100.0 / total))) + QLatin1Char('%')});
+        c.rows.append({QObject::tr("Espaço livre"), formatSize(freeBytes, locale)});
+        c.rows.append({QObject::tr("Tamanho total"), formatSize(total, locale)});
+    }
+    if(!e.fsType.isEmpty()) c.rows.append({QObject::tr("Sistema de arquivos"), e.fsType});
     return c;
 }
 
@@ -666,16 +704,21 @@ void ExplorerDetailsPane::setPage(TabPage* page) {
         model = page->folderView()->childView()->model();
         selection = page->folderView()->childView()->selectionModel();
     }
-    if(page != page_ || model != model_ || selection != selection_) connectPage(page);
+    ExplorerComputerPage* computer = page && page->isComputerPage() ? page->computerPage() : nullptr;
+    if(page != page_ || model != model_ || selection != selection_ || computer != computer_) connectPage(page);
     scheduleRefresh();
 }
 
 void ExplorerDetailsPane::connectPage(TabPage* page) {
     if(model_) disconnect(model_, nullptr, this, nullptr);
     if(selection_) disconnect(selection_, nullptr, this, nullptr);
+    if(computer_) disconnect(computer_, nullptr, this, nullptr);
     page_ = page;
     model_ = nullptr;
     selection_ = nullptr;
+    computer_ = page && page->isComputerPage() ? page->computerPage() : nullptr;
+    // Este Computador: the tiles' selection / filter / list changes (the hidden libfm view behind it has neither)
+    if(computer_) connect(computer_, &ExplorerComputerPage::statusChanged, this, [this] { scheduleRefresh(); });
     if(!page || !page->folderView() || !page->folderView()->childView()) return;
     auto* view = page->folderView()->childView();
     model_ = view->model();
@@ -701,12 +744,13 @@ void ExplorerDetailsPane::refresh() {
     Fm::FileInfoList selected;
     Fm::FilePath folder;
     int count = 0;
-    if(page_) {
+    if(page_ && !computer_) {
         selected = page_->selectedFiles();
         folder = page_->path();
         if(model_) count = model_->rowCount();
     }
-    const auto next = ExplorerDetails::describe(selected, folder, count, ExplorerDetails::paneLocale());
+    const auto next = computer_ ? ExplorerDetails::describeComputerPage(*computer_, ExplorerDetails::paneLocale())
+                                : ExplorerDetails::describe(selected, folder, count, ExplorerDetails::paneLocale());
     const bool sameImage = !next.imagePath.isEmpty() && previewFor_ == next.imagePath;
     content_ = next;
     if(content_.imagePath.isEmpty()) { preview_ = QImage(); previewFor_.clear(); ++previewSerial_; }
@@ -764,7 +808,16 @@ void MainWindow::setupExplorerDetails() {
     connect(detailsPane_, &ExplorerDetailsPane::paneVisibleChanged, action, [action](bool on) { QSignalBlocker b(action); action->setChecked(on); });
     connect(detailsPane_, &ExplorerDetailsPane::paneWidthChanged, this, [](int width) { static_cast<Application*>(qApp)->settings().setDetailsPaneWidth(width); });
     connect(detailsPane_, &ExplorerDetailsPane::propertiesRequested, this, [this] {
-        if(auto* page = currentPage(); page && !page->selectedFiles().empty()) on_actionFileProperties_triggered();
+        if(auto* page = currentPage(); page && page->isComputerPage()) {   // a drive tile: the page's own Propriedades (the libfm view behind it is empty)
+            auto* computer = page->computerPage();
+            const QStringList ids = computer->selectedIds();
+            if(ids.size() == 1 && computer->source() && computer->showProperties) {
+                for(const ExplorerDriveEntry& e : computer->source()->entries()) {
+                    if(e.id == ids.first() && e.mounted && e.native && !e.uri.isEmpty()) { computer->showProperties(e.uri); break; }
+                }
+            }
+        }
+        else if(auto* page = currentPage(); page && !page->selectedFiles().empty()) on_actionFileProperties_triggered();
         else on_actionFolderProperties_triggered();
     });
     if(settings.detailsPaneVisible()) action->setChecked(true);
