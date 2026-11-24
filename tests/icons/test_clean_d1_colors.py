@@ -86,8 +86,8 @@ def regions_for(icon):
     return ('tab', 'tab_shadow')
 
 
-def user_edge():
-    row = next(r for r in Fixture.rows if r['scheme'] == 'user')
+def user_edge(fx=Fixture):
+    row = next(r for r in fx.rows if r['scheme'] == 'user')
     return rgb(row['regions']['edge'])
 
 
@@ -122,13 +122,15 @@ class ReferenceNumbers(unittest.TestCase):
 
 
 class ShippedColours(unittest.TestCase):
+    FX = Fixture    # the Qt suite (test_clean_d1_qt.py) re-runs these checks against pictures rendered by QtSvg
+
     def check_rows(self, icons, scheme_filter=None):
         problems, checked = [], 0
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['icon'] not in icons or (scheme_filter and r['scheme'] not in scheme_filter):
                 continue
             for label in ('source', shipped_label(r)):
-                res = Fixture.by_id.get((r['id'], label))
+                res = self.FX.by_id.get((r['id'], label))
                 self.assertIsNotNone(res, (r['id'], label))
                 for region in regions_for(r['icon']):
                     if region not in res['regions']:
@@ -155,9 +157,9 @@ class ShippedColours(unittest.TestCase):
 
     def test_special_folders_match_on_the_tab_in_the_authored_art(self):
         problems = []
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['icon'] in SPECIAL:
-                res = Fixture.by_id[(r['id'], 'source')]
+                res = self.FX.by_id[(r['id'], 'source')]
                 for region in ('tab', 'tab_shadow'):
                     if region in res['regions'] and not (region == 'tab_shadow' and r['P'] < 96):
                         if res['regions'][region]['dE'] > TOL[region]:
@@ -165,28 +167,28 @@ class ShippedColours(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_special_folder_product_paints_cannot_get_worse(self):
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['icon'] in SPECIAL and r['P'] >= 48 and r['scheme'] != 'user':
-                res = Fixture.by_id.get((r['id'], shipped_label(r)))
+                res = self.FX.by_id.get((r['id'], shipped_label(r)))
                 cap = SPECIAL_SHIPPED_TAB_CAP.get((r['icon'], r['scheme']), TOL['tab'])
                 self.assertLessEqual(res['regions']['tab']['dE'], cap, (r['id'], 'shipped'))
 
     def test_scalable_edge_follows_the_user_picture(self):
-        want = user_edge()
+        want = user_edge(self.FX)
         n = 0
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['icon'] in PLAIN and r['scheme'] != 'light' and r['P'] >= 256 and 'edge' in r['regions']:
-                got = rgb(Fixture.by_id[(r['id'], 'source')]['regions']['edge']['ours'])
+                got = rgb(self.FX.by_id[(r['id'], 'source')]['regions']['edge']['ours'])
                 self.assertLessEqual(A.delta_e(got, want), TOL['edge'], r['id'])
                 n += 1
         self.assertGreaterEqual(n, 6)
 
     def test_light_scheme_only_darkens_the_bottom_lip_for_the_3_to_1_gate(self):
         seen = 0
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['scheme'] != 'light' or r['icon'] not in PLAIN + EMBLEM_YELLOW + ['shared-folder'] or r['P'] not in (16, 32, 256):
                 continue
-            src, shp = Fixture.by_id[(r['id'], 'source')], Fixture.by_id[(r['id'], 'shipped-light')]
+            src, shp = self.FX.by_id[(r['id'], 'source')], self.FX.by_id[(r['id'], 'shipped-light')]
             for region, v in shp['regions'].items():
                 if region == 'edge':
                     ours = rgb(v['ours'])
@@ -200,10 +202,10 @@ class ShippedColours(unittest.TestCase):
 
     def test_dark_scheme_lip_is_darkened_only_in_the_scalable_art_for_the_light_options_pane(self):
         seen = 0
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['scheme'] == 'light' or r['icon'] not in PLAIN + EMBLEM_YELLOW or r['P'] < 48 or r['icon'] == 'folder-zip':
                 continue
-            src, shp = Fixture.by_id[(r['id'], 'source')], Fixture.by_id[(r['id'], 'shipped-dark')]
+            src, shp = self.FX.by_id[(r['id'], 'source')], self.FX.by_id[(r['id'], 'shipped-dark')]
             if 'edge' not in shp['regions'] or r['P'] not in (48, 96, 256, 344):
                 continue
             lip = rgb(shp['regions']['edge']['ours'])
@@ -218,12 +220,12 @@ class ShippedColours(unittest.TestCase):
 
     def test_hidden_folder_is_the_plain_folder_at_the_declared_opacity(self):
         seen = 0
-        for r in Fixture.rows:
+        for r in self.FX.rows:
             if r['icon'] != 'folder-hidden' or r['scheme'] == 'user':
                 continue
             plain_id = r['id'].replace('/folder-hidden/', '/folder/')
             for label in ('shipped-light' if r['scheme'] == 'light' else 'shipped-dark',):
-                hid, plain = Fixture.by_id[(r['id'], label)], Fixture.by_id.get((plain_id, 'source'))
+                hid, plain = self.FX.by_id[(r['id'], label)], self.FX.by_id.get((plain_id, 'source'))
                 if plain is None:
                     continue
                 bg = A.BG[r['scheme']]

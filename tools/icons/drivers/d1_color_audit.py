@@ -20,6 +20,8 @@ The reference images are only read; nothing from them is copied into the reposit
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -151,9 +153,64 @@ def mask_of(crop, bg, threshold=60):
     return np.abs(crop.astype(int) - np.array(bg)).sum(2) > threshold
 
 
+# ------------------------------------------------------------------------------------------------------ renderers
+# 'rsvg' (render.py) is what the authored art was drawn and measured with; 'qt' is the renderer of the PRODUCT: QtSvg 6.8 through
+# QIcon -> QSvgIconEngine -> pixmap (tools/icons/drivers/qt_svg_raster.cpp, the path of ThemedSvgEngine).  QtSvg ignores or draws
+# differently constructs rsvg honours (clip-path, mask, ...), so a colour audit that is not run through it can pass while the
+# application shows another picture (the flat brown folder panel of 2026-11-24).
+RENDERER = 'rsvg'
+QT_IMAGES = {}      # (str(svg path), P) -> RGBA PIL image rendered by QtSvg
+
+
+def qt_raster_binary():
+    exe = os.environ.get('D1_QT_RASTER')
+    return exe if exe and Path(exe).is_file() else None
+
+
+def qt_render(jobs, exe=None):
+    """Render [(svg path, P)] with the Qt helper in one process and cache the results in QT_IMAGES. Raises on any failure."""
+    exe = exe or qt_raster_binary()
+    if not exe:
+        raise RuntimeError('D1_QT_RASTER does not name the qt_svg_raster helper')
+    todo = sorted({(str(Path(s).resolve()), int(P)) for s, P in jobs if (str(Path(s).resolve()), int(P)) not in QT_IMAGES})
+    if not todo:
+        return
+    with tempfile.TemporaryDirectory(prefix='d1qt-') as tmp:
+        lines, outs = [], []
+        for i, (s, P) in enumerate(todo):
+            png = os.path.join(tmp, '%d.png' % i)
+            outs.append(png)
+            lines.append('\t'.join([s, png, str(P), str(P)]))
+        (Path(tmp) / 'jobs.tsv').write_text('\n'.join(lines) + '\n')
+        env = dict(os.environ)
+        env.setdefault('QT_QPA_PLATFORM', 'offscreen')
+        proc = subprocess.run([exe, str(Path(tmp) / 'jobs.tsv')], env=env, capture_output=True, text=True, timeout=300)
+        if proc.returncode != 0:
+            raise RuntimeError('qt_svg_raster failed (%d): %s' % (proc.returncode, proc.stderr[-800:]))
+        for (s, P), png in zip(todo, outs):
+            with Image.open(png) as im:
+                QT_IMAGES[(s, P)] = im.convert('RGBA').copy()
+
+
+def use_renderer(name):
+    global RENDERER
+    if name not in ('rsvg', 'qt'):
+        raise ValueError(name)
+    RENDERER = name
+
+
+def ours_image(svg, P):
+    if RENDERER == 'qt':
+        key = (str(Path(svg).resolve()), int(P))
+        if key not in QT_IMAGES:
+            qt_render([(svg, P)])
+        return QT_IMAGES[key]
+    return render.render_svg(svg, P)
+
+
 def render_ours(svg, P, bg):
-    """-> (ink-box RGB crop on bg, alpha mask crop, ink bbox) for the SVG rendered at P x P (rsvg, supersampled by the caller's P)."""
-    im = render.render_svg(svg, P)
+    """-> (ink-box RGB crop on bg, alpha mask crop, ink bbox) for the SVG rendered at P x P (RENDERER: rsvg or the Qt helper)."""
+    im = ours_image(svg, P)
     bb = im.getchannel('A').point(lambda v: 255 if v > 64 else 0).getbbox()
     if bb is None:
         return None
@@ -299,6 +356,14 @@ def audit(rows, out, only=None):
     for the colour part; render ours at the same scale and read ink-box-normalised regions."""
     results = []
     rows = expand_proxies(rows)
+    if RENDERER == 'qt':   # one helper process for every file this audit renders
+        jobs = []
+        for r in rows:
+            if (only and r['icon'] not in only) or (r['icon'] in EMBLEM_ONLY_16 and r['P'] == 16):
+                continue
+            sch = 'light' if r['scheme'] == 'light' else 'dark'
+            jobs += [(source_svg(r['icon'], phys(r)), phys(r)), (shipped_svg(out, sch, r['icon'], phys(r)), phys(r))]
+        qt_render(jobs)
     for r in rows:
         if only and r['icon'] not in only:
             continue
@@ -461,5 +526,5 @@ def reference_rgba(dark_png, light_png):
 
 
 def ours_rgba(svg, P):
-    im = np.array(render.render_svg(svg, P)).astype(float)
+    im = np.array(ours_image(svg, P)).astype(float)
     return np.dstack([im[..., :3], im[..., 3] / 255.0])

@@ -57,6 +57,10 @@ if(TARGET pcmanfm-core AND EXPLORER_ICON_THEME STREQUAL "clean")
     add_test(NAME clean-dpr COMMAND tst_cleandpr)
     set_tests_properties(clean-dpr PROPERTIES TIMEOUT 90
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORMTHEME=;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+    # QtSvg (the renderer of the product) rasterises the generated clean theme for clean-d1-qt below: QtSvg ignores constructs that rsvg
+    # honours (clip-path, mask), so colours must be audited on ITS pixels. Same path as ThemedSvgEngine: QIcon -> QSvgIconEngine -> pixmap.
+    add_executable(qt_svg_raster ${REPO_ROOT}/tools/icons/drivers/qt_svg_raster.cpp)
+    target_link_libraries(qt_svg_raster PRIVATE Qt6::Gui)
 endif()
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
@@ -81,4 +85,12 @@ if(Python3_Interpreter_FOUND)
     # reference picture (tolerances declared in the file); also rejects the 36a0bf7 product paints.
     add_test(NAME clean-d1-colors COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_d1_colors.py" -v)
     set_tests_properties(clean-d1-colors PROPERTIES TIMEOUT 120)
+    # The same colour contract, and the whole theme, as QtSvg 6.8.3 draws it (dual build only: it needs the generated clean theme and the
+    # QtSvg helper). Fails when a construct QtSvg ignores (clip-path, mask, ...) changes the picture, e.g. the flat brown folder panel.
+    if(TARGET qt_svg_raster)
+        set(_qt_plugin_dir "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS}")
+        add_test(NAME clean-d1-qt COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_clean_d1_qt.py" -v)
+        set_tests_properties(clean-d1-qt PROPERTIES TIMEOUT 300
+            ENVIRONMENT "D1_QT_RASTER=$<TARGET_FILE:qt_svg_raster>;D1_THEME_DIR=${CMAKE_BINARY_DIR}/clean-theme;D1_REQUIRE_QT=1;QT_QPA_PLATFORM=offscreen;QT_PLUGIN_PATH=${_qt_plugin_dir}")
+    endif()
 endif()
