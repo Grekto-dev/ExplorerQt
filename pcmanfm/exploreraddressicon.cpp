@@ -76,8 +76,9 @@ public:
         // The glyph is a fixed 16 logical px cell (as in Explorer) centred in the box the style asks for: QToolButton draws the
         // pixmap of iconSize (24 after Fm::PathButton's PM_ToolBarIconSize), it does not call paint().
         const QSize cell(qMin(16, size.width()), qMin(16, size.height()));
-        const QImage glyph = render(kind_, cell, scale, ink);
+        QImage glyph = render(kind_, cell, scale, ink);
         if(glyph.isNull()) return {};
+        glyph.setDevicePixelRatio(1.0);   // composed in physical pixels below: a dpr-tagged image would be drawn at its logical size
         QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
         canvas.fill(Qt::transparent);
         QPainter p(&canvas);
