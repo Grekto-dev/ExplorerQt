@@ -10,3 +10,12 @@ target_link_libraries(tst_ctxmenu PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-ctxmenu COMMAND tst_ctxmenu)
 set_tests_properties(explorer-ctxmenu PROPERTIES TIMEOUT 120
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# Width/text-origin/icon-column checks at fractional and double device pixel ratios (logical px must not change, the grab is dpr x larger).
+foreach(_dpr 1.5 2)
+    string(REPLACE "." "" _tag "${_dpr}")
+    add_test(NAME explorer-ctxmenu-dpr${_tag} COMMAND tst_ctxmenu
+        widthFollowsTheMeasuredWindowsFormula realMenusAreAsNarrowAsTheWindowsFormula textOriginAndIconColumnStayAtTheWindowsPositions)
+    set_tests_properties(explorer-ctxmenu-dpr${_tag} PROPERTIES TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endforeach()

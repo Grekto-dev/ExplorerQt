@@ -30,9 +30,17 @@ inline constexpr int kShadowSide = 10;        // shadow window margins around th
 inline constexpr int kShadowTop = 0;
 inline constexpr int kShadowBottom = 19;
 inline constexpr int kBulletOffset = 16;    // Exibir option mark: 7x6 px dot, left edge 16 px inside the submenu box
-inline constexpr int kMinimumWidth = 306;   // outer width incl. 1 px border
-inline constexpr int kTextOffset = 36;      // text left edge inside the border
+inline constexpr int kTextOffset = 36;      // text left edge inside the border (text origin from the box's left edge)
+// Width: the Windows classic menu has NO fixed minimum; its outer width is the widest row's text advance plus 36 px on the left and
+// 76 px on the right (arrow/accelerator column + margin + 1 px border), for plain, submenu, icon and check rows alike. Measured on every
+// complete menu/submenu of .state/p5/classic-ctx-20261121 (width = ink right of the widest row + 77: 240, 306, 321, 270, 220, 223, 181 px),
+// dark and light. The old fixed 306 px (the width of the *folder* menu, set by "Restaurar versões anteriores", an entry we omit) made every
+// other menu ~25-65 px too wide.
+inline constexpr int kRightTail = 76;       // px from the widest text's advance end to the box's right edge (incl. border)
+inline constexpr int kIconSize = 16;        // icon edge (px)
+inline constexpr int kIndicatorSize = 8;    // check-mark (bullet) box edge in the style sheet
 inline constexpr int kIconOffset = 10;      // 16 px icon left edge inside the border
+inline constexpr int kIconInkCorrection = 3; // the style sheet draws the icon 3 px left of ::icon's padding (measured: ink x 8 instead of the reference's 11)
 
 // Existing libfm/View actions the classic menu re-uses (never duplicated).
 struct FileMenuParts {
@@ -75,7 +83,14 @@ struct FolderMenuParts {
 // True when the running Application's settings ask for the classic menus (false without an Application).
 bool classicEnabled();
 
-QString classicStyleSheet(bool dark);
+// `textColumnShift`: px the style reserves before the text (icon/check column), taken out of the item's left padding so the text origin stays at kTextOffset.
+QString classicStyleSheet(bool dark, int textColumnShift = 0);
+// Outer width (logical px) of a classic menu whose widest row has the given text advance.
+constexpr int classicMenuWidthFor(int widestTextAdvance) { return kTextOffset + widestTextAdvance + kRightTail; }
+// Same for a menu: widest visible row (mnemonic marks removed, bold/own fonts honoured). Never smaller than the Qt-natural size (nothing is clipped).
+int classicMenuWidth(const QMenu* menu);
+// Applies the classic style (QSS, shadow, rounded corners, content-driven width) to a menu and every submenu it owns.
+void applyClassicStyle(QMenu* menu);
 // Measured palette (docs/fidelity/context-menu-reference.md).
 struct Palette { const char* bg; const char* border; const char* sep; const char* hover; const char* ink; const char* disabled; };
 Palette palette(bool dark);

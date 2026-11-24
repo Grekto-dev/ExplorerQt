@@ -393,11 +393,22 @@ private:
     QPointer<MenuShadow> shadow_;
 };
 
+// Width of the column Qt's style-sheet style reserves before the text of every row (measured, Qt 6.8: icon rows +20 = icon-size 16 + 4,
+// check-mark rows +8 = indicator width; icon and mark rows together +20).
+int textColumnShift(const QMenu* menu) {
+    bool icons = false, marks = false;
+    for(const QAction* a : menu->actions()) {
+        if(a->isSeparator() || !a->isVisible()) continue;
+        icons = icons || !a->icon().isNull();
+        marks = marks || a->isCheckable();
+    }
+    return icons ? kIconSize + 4 : (marks ? kIndicatorSize : 0);
+}
+
 void applyStyle(QMenu* menu) {
     const bool dark = ExplorerAnimation::darkMode();
     menu->setObjectName(QStringLiteral("explorerClassicMenu"));
     menu->setStyleSheet(classicStyleSheet(dark));
-    menu->setMinimumWidth(kMinimumWidth);
     menu->setToolTipsVisible(true);
     // Rounded outer corners and the drop shadow need real compositing (see compositingAvailable()); without it the popup is opaque and square.
     const bool composited = compositingAvailable();
@@ -408,6 +419,25 @@ void applyStyle(QMenu* menu) {
         if(composited) {
             m->setAttribute(Qt::WA_TranslucentBackground, true);
             if(!m->property("explorerShadow").toBool()) { m->setProperty("explorerShadow", true); new ShadowController(m); }
+        }
+    }
+    // Width follows the content (see classicMenuWidth): recomputed on every popup, after libfm filled lazy submenus (Novo) in its own aboutToShow.
+    {
+        QList<QMenu*> every = menu->findChildren<QMenu*>();
+        every.prepend(menu);
+        for(QMenu* m : every) {
+            if(m->property("explorerWidth").toBool()) continue;
+            m->setProperty("explorerWidth", true);
+            QObject::connect(m, &QMenu::aboutToShow, m, [m, dark] {
+                // Qt puts an icon/check column in front of the text of EVERY row as soon as one row has an icon or a mark; Windows does not
+                // (the 36 px margin is always there). Take that column out of the item padding so the text stays at its measured origin.
+                const int shift = textColumnShift(m);
+                if(!m->property("explorerShift").isValid() || m->property("explorerShift").toInt() != shift) {
+                    m->setProperty("explorerShift", shift);
+                    m->setStyleSheet(classicStyleSheet(dark, shift));
+                }
+                m->setMinimumWidth(classicMenuWidth(m));
+            });
         }
     }
     auto* style = new MnemonicStyle;
@@ -423,6 +453,22 @@ void applyStyle(QMenu* menu) {
 
 }  // namespace
 
+int classicMenuWidth(const QMenu* menu) {
+    int widest = 0;
+    for(const QAction* a : menu->actions()) {
+        if(a->isSeparator() || !a->isVisible()) continue;
+        QString text = a->text();
+        const int tab = text.indexOf(QLatin1Char('\t'));
+        if(tab >= 0) text.truncate(tab);                          // accelerator column: Qt's natural width covers it
+        text.replace(QLatin1String("&&"), QLatin1String("\x01"));
+        text.remove(QLatin1Char('&'));
+        widest = qMax(widest, QFontMetrics(a->font().resolve(menu->font())).horizontalAdvance(text));
+    }
+    return classicMenuWidthFor(widest);
+}
+
+void applyClassicStyle(QMenu* menu) { applyStyle(menu); }
+
 bool classicEnabled() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());
     return app && app->settings().classicContextMenu();
@@ -434,7 +480,7 @@ Palette palette(bool dark) {
     return {"#f9f9f9", "#e5e5e5", "#e5e5e5", "#f0f0f0", "#000000", "#9f9f9f"};
 }
 
-QString classicStyleSheet(bool dark) {
+QString classicStyleSheet(bool dark, int textColumnShift) {
     const Palette c = palette(dark);
     const QString ink = QString::fromLatin1(c.ink);
     const QString arrow = arrowImage(QColor(ink));
@@ -447,7 +493,7 @@ QString classicStyleSheet(bool dark) {
         "QMenu::item:disabled { color:%5; background:transparent; }"
         "QMenu::separator { height:1px; background:%6; margin:3px %13px 3px %13px; }")
         .arg(QString::fromLatin1(c.bg), ink, QString::fromLatin1(c.border), QString::fromLatin1(c.hover), QString::fromLatin1(c.disabled), QString::fromLatin1(c.sep))
-        .arg(kVerticalPadding).arg(kItemHeight).arg(kTextOffset - kHoverInset).arg(kTextOffset - kHoverInset).arg(kIconOffset - kHoverInset)
+        .arg(kVerticalPadding).arg(kItemHeight).arg(kTextOffset - kHoverInset).arg(kTextOffset - kHoverInset - textColumnShift).arg(kIconOffset - kHoverInset + kIconInkCorrection)
         .arg(kCornerRadius).arg(kSeparatorInset).arg(kHoverInset);
     if(!arrow.isEmpty()) {
         css += QStringLiteral("QMenu::right-arrow { image:url(%1); width:9px; height:9px; margin-right:%2px; }").arg(arrow).arg(11 - kHoverInset);
