@@ -44,10 +44,14 @@ struct ExplorerDriveEntry {
     bool canEject = false;      // optical/removable media: "Ejetar"
     bool canDisconnect = false; // network mount: "Desconectar-se"
     QString typeText() const;   // "Disco Local", "Unidade de CD", ... (Details mode)
+    // A usable capacity: mounted, connected, a non-zero total and a known free space. THE condition for every space text / bar / row
+    // (tiles, Content and Details modes, the details pane): a mounted entry with total 0 or free -1 must not read "0 bytes".
+    bool hasCapacity() const { return mounted && connected && total > 0 && free >= 0; }
     bool inNetworkGroup() const { return kind == Network; }
 };
 
 // Windows (StrFormatByteSize) style: "0 bytes", "836 MB", "10,3 GB", 3 significant digits TRUNCATED, binary units, pt-BR separators.
+// The same formatter as the details pane (ExplorerDetails::formatSize): there is only one.
 QString explorerComputerSizeText(qint64 bytes);
 // "10,3 GB livre(s) de 62,8 GB"; empty when the capacity is unknown.
 QString explorerComputerSpaceText(qint64 freeBytes, qint64 totalBytes);
@@ -91,10 +95,15 @@ public:
     virtual QList<ExplorerDriveEntry> entries() const = 0;
     // Rescans (Atualizar). Never mounts anything.
     virtual void refresh() = 0;
-    // User action: mounts the entry when needed and reports the root URI (empty + message on failure). The callback runs once.
+    // User action: mounts the entry when needed and reports the root URI. On failure uri is empty: a non-empty `error` is a message the page
+    // must still show; an EMPTY error means "the user cancelled or the failure was already shown to the user" (libfm's MountOperation
+    // already opens its own dialog): the page shows nothing. The callback runs at most once (never when the source dies first).
     virtual void open(const QString& id, std::function<void(const QString& uri, const QString& error)> done) = 0;
     // User action: eject / unmount / disconnect the entry.
     virtual void eject(const QString& id) = 0;
+    // The tab left the page (false) or came back (true): an inactive source listens to nothing and queries nothing; becoming active again
+    // rescans and emits changed(). Never mounts anything.
+    virtual void setActive(bool active) { Q_UNUSED(active); }
 Q_SIGNALS:
     void changed();
 };
@@ -109,10 +118,18 @@ public:
     void refresh() override;
     void open(const QString& id, std::function<void(const QString&, const QString&)> done) override;
     void eject(const QString& id) override;
+    void setActive(bool active) override;
+    bool listening() const;   // the monitor handlers are connected AND unblocked (tests)
+    void rescan();            // scans now (no debounce, keeps the cached capacities); tests
+    int queriesStarted(const QString& id) const;   // capacity queries started for an entry since the source was created (tests)
     struct Private;
 private:
     Private* d;
 };
+
+// Ids of the volumes of one scan: the keys (UUID, else device, else name) made unique in order ("k", "k#2", "k#3"; never equal to another key).
+// Two volumes can share a UUID (btrfs subvolumes, cloned disks); open()/eject() find the same volume by the same function.
+QStringList explorerDedupeIds(const QStringList& keys);
 
 // The source a TabPage uses: GIO by default; tests install a fixture factory (never touches the host's volumes).
 ExplorerComputerSource* explorerCreateComputerSource(QObject* parent);
@@ -155,6 +172,9 @@ public:
     QString filter() const { return filter_; }
     void refresh();
     ExplorerComputerSource* source() const { return source_; }
+    // The tab shows the page (true) or left it (false: nothing the page started may navigate any more, and the source stops listening).
+    void setActive(bool active);
+    bool isActive() const { return active_; }
 
     // ---- state (also used by the tests) ----
     int itemCount() const { return visible_.size(); }                 // tiles after the filter
@@ -295,6 +315,8 @@ private:
     QTimer typeAheadTimer_;
     std::function<void(QMenu*, const QPoint&)> menuExec_;
     QSet<QString> opening_;        // ids with a mount in flight (a second double click does nothing)
+    bool active_ = true;
+    quint64 openGeneration_ = 0;   // bumped when the page is left: a mount finishing later must not navigate nor complain
 };
 
 }  // namespace PCManFM

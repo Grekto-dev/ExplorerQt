@@ -1826,8 +1826,8 @@ private Q_SLOTS:
             });
         }
     }
-    // D6: Detalhes takes panel-details in the clean set (it is enabled since item 10: it toggles the details pane).
-    void cleanDetailsButtonUsesPanelDetailsAndStaysDisabled() {
+    // D6: Detalhes takes panel-details in the clean set (it is enabled since item 10: it toggles the details pane; it stopped being disabled then).
+    void cleanDetailsButtonUsesPanelDetailsAndIsEnabled() {
         if(!PCManFM::ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not compiled into this build");
         IconSetScope clean(true);
         auto w = open(lightPalette());

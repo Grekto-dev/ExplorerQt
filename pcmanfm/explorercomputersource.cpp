@@ -19,12 +19,26 @@
 
 namespace PCManFM {
 
+QStringList explorerDedupeIds(const QStringList& keys) {
+    const QSet<QString> reserved(keys.cbegin(), keys.cend());   // a suffixed id must not land on another entry's real key
+    QSet<QString> used;
+    QStringList out;
+    for(const QString& key : keys) {
+        QString id = key;
+        int n = 2;
+        while(used.contains(id) || (id != key && reserved.contains(id))) id = key + QLatin1Char('#') + QString::number(n++);
+        used.insert(id);
+        out << id;
+    }
+    return out;
+}
+
 namespace {
 QString fromC(const char* s) { return s ? QString::fromUtf8(s) : QString(); }
 
 struct SpaceInfo { qint64 total = -1, free = -1; QString fs; };
 
-QString idOfVolume(GVolume* v) {
+QString keyOfVolume(GVolume* v) {
     QString key;
     if(char* uuid = g_volume_get_uuid(v)) { key = fromC(uuid); g_free(uuid); }
     if(key.isEmpty())
@@ -33,6 +47,26 @@ QString idOfVolume(GVolume* v) {
         if(char* n = g_volume_get_name(v)) { key = fromC(n); g_free(n); }
     return QStringLiteral("vol:") + key;
 }
+// The volumes of one monitor snapshot with their (unique) ids, in the monitor's order; scan(), open() and eject() all go through this.
+struct VolumeIds {
+    GList* volumes = nullptr;
+    QStringList ids;
+    explicit VolumeIds(GVolumeMonitor* monitor) {
+        volumes = g_volume_monitor_get_volumes(monitor);
+        QStringList keys;
+        for(GList* l = volumes; l; l = l->next) keys << keyOfVolume(G_VOLUME(l->data));
+        ids = explorerDedupeIds(keys);
+    }
+    ~VolumeIds() { g_list_free_full(volumes, g_object_unref); }
+    VolumeIds(const VolumeIds&) = delete;
+    VolumeIds& operator=(const VolumeIds&) = delete;
+    // a new reference to the volume with this id (null when it is gone)
+    GVolume* find(const QString& id) const {
+        int i = 0;
+        for(GList* l = volumes; l; l = l->next, ++i) if(ids.value(i) == id) return G_VOLUME(g_object_ref(l->data));
+        return nullptr;
+    }
+};
 QString uriOfMount(GMount* m) {
     QString uri;
     if(GFile* root = g_mount_get_root(m)) {
@@ -63,6 +97,10 @@ struct ExplorerGioComputerSource::Private {
     QTimer debounce;
     QList<gulong> handlers;
     quint64 generation = 0;
+    bool active = true;                    // false: the tab left the page, the monitor handlers are blocked
+    struct InFlight { QString uri; quint64 gen; };
+    QHash<QString, InFlight> inFlight;     // capacity queries running per entry: a rescan does not ask the same question twice
+    QHash<QString, int> started;           // capacity queries started per entry (tests)
 
     static void onMonitorEvent(GVolumeMonitor*, gpointer, gpointer user) {
         static_cast<Private*>(user)->debounce.start();
@@ -79,12 +117,20 @@ struct ExplorerGioComputerSource::Private {
             if(const char* t = g_file_info_get_attribute_string(info, G_FILE_ATTRIBUTE_FILESYSTEM_TYPE)) s.fs = fromC(t).toUpper();
             q->src->d->space.insert(q->id, s);
             q->src->d->spaceUri.insert(q->id, q->uri);
-            q->src->d->debounce.start();
+            if(q->src->d->active) q->src->d->debounce.start();   // inactive: the cache is warm for when the page comes back, nothing is reported now
+        }
+        if(q->src) {
+            const auto running = q->src->d->inFlight.constFind(q->id);
+            if(running != q->src->d->inFlight.cend() && running->gen == q->gen && running->uri == q->uri) q->src->d->inFlight.remove(q->id);
         }
         if(info) g_object_unref(info);
     }
     void queryTotals(const ExplorerDriveEntry& e) {
         if(e.uri.isEmpty() || (spaceUri.value(e.id) == e.uri && space.contains(e.id))) return;
+        const auto running = inFlight.constFind(e.id);
+        if(running != inFlight.cend() && running->gen == generation && running->uri == e.uri) return;   // already asked, answer pending
+        inFlight.insert(e.id, {e.uri, generation});
+        ++started[e.id];
         GFile* f = g_file_new_for_uri(e.uri.toUtf8().constData());
         g_file_query_filesystem_info_async(f, "filesystem::size,filesystem::free,filesystem::type", G_PRIORITY_LOW, cancel, onSpace,
                                            new Query{q, e.id, e.uri, generation});
@@ -132,11 +178,12 @@ struct ExplorerGioComputerSource::Private {
             list << e;
         }
         QSet<QString> seenMounts;
-        GList* volumes = g_volume_monitor_get_volumes(monitor);
-        for(GList* l = volumes; l; l = l->next) {
+        const VolumeIds volumeIds(monitor);
+        int volumeIndex = 0;
+        for(GList* l = volumeIds.volumes; l; l = l->next, ++volumeIndex) {
             GVolume* v = G_VOLUME(l->data);
             ExplorerDriveEntry e;
-            e.id = idOfVolume(v);
+            e.id = volumeIds.ids.at(volumeIndex);
             char* name = g_volume_get_name(v);
             e.name = fromC(name);
             g_free(name);
@@ -167,7 +214,6 @@ struct ExplorerGioComputerSource::Private {
             }
             list << e;
         }
-        g_list_free_full(volumes, g_object_unref);
         // optical drives without a disc have no GVolume: the Windows page still shows "Unidade de CD" (name only, no bar)
         GList* drives = g_volume_monitor_get_connected_drives(monitor);
         for(GList* l = drives; l; l = l->next) {
@@ -209,6 +255,12 @@ struct ExplorerGioComputerSource::Private {
         }
         g_list_free_full(mountList, g_object_unref);
 
+        // two drives of the same model / two mounts of one URI share a key as well: every id on the page is unique
+        QStringList allIds;
+        for(const ExplorerDriveEntry& e : std::as_const(list)) allIds << e.id;
+        allIds = explorerDedupeIds(allIds);
+        for(int i = 0; i < list.size(); ++i) list[i].id = allIds.at(i);
+
         for(ExplorerDriveEntry& e : list) {
             queryTotals(e);
             const auto s = space.constFind(e.id);
@@ -242,6 +294,13 @@ ExplorerGioComputerSource::~ExplorerGioComputerSource() {
 
 QList<ExplorerDriveEntry> ExplorerGioComputerSource::entries() const { return d->entries; }
 
+void ExplorerGioComputerSource::rescan() {
+    d->scan();
+    Q_EMIT changed();
+}
+
+int ExplorerGioComputerSource::queriesStarted(const QString& id) const { return d->started.value(id); }
+
 void ExplorerGioComputerSource::refresh() {
     // Atualizar: forget the cached capacities, rescan (no mount, no unmount)
     ++d->generation;
@@ -256,33 +315,28 @@ void ExplorerGioComputerSource::open(const QString& id, std::function<void(const
     for(const ExplorerDriveEntry& e : std::as_const(d->entries))
         if(e.id == id && e.mounted && !e.uri.isEmpty()) { done(e.uri, QString()); return; }
     // not mounted: the one place where this page mounts, because the user asked for it (double click / Enter / Abrir)
-    GList* volumes = g_volume_monitor_get_volumes(d->monitor);
-    GVolume* target = nullptr;
-    for(GList* l = volumes; l && !target; l = l->next)
-        if(idOfVolume(G_VOLUME(l->data)) == id) target = G_VOLUME(g_object_ref(l->data));
-    g_list_free_full(volumes, g_object_unref);
+    // the reference lives as long as the connection below: when this source dies mid-mount the lambda is destroyed with it and releases it
+    const std::shared_ptr<GVolume> target(VolumeIds(d->monitor).find(id), [](GVolume* v) { if(v) g_object_unref(v); });
     if(!target) { done(QString(), QCoreApplication::translate("ExplorerComputer", "A unidade não está mais disponível.")); return; }
-    auto* op = new Fm::MountOperation(true);
+    auto* op = new Fm::MountOperation(true);   // interactive: libfm itself asks for the password and reports a failure
+    static_cast<QObject*>(op)->setParent(this);   // (MountOperation::setParent takes a QWidget) owned: it cannot outlive the source (its destructor cancels the GIO operation)
     QPointer<ExplorerGioComputerSource> self(this);
-    connect(op, &Fm::MountOperation::finished, this, [self, op, target, done](GError* error) {
-        QString uri, message;
-        if(error) message = fromC(error->message);
-        else if(GMount* m = g_volume_get_mount(target)) { uri = uriOfMount(m); g_object_unref(m); }
-        g_object_unref(target);
-        Q_UNUSED(op);
+    connect(op, &Fm::MountOperation::finished, this, [self, target, done](GError* error) {
+        QString uri;
+        if(!error)
+            if(GMount* m = g_volume_get_mount(target.get())) { uri = uriOfMount(m); g_object_unref(m); }
         if(self) { self->d->debounce.start(); }
-        done(uri, uri.isEmpty() && message.isEmpty() ? QCoreApplication::translate("ExplorerComputer", "Não foi possível montar a unidade.") : message);
+        // No message of our own on a failure: with an error libfm has just shown its dialog; without one (the password dialog was
+        // cancelled: libfm clears the error) the user chose this. A second dialog / a warning after cancelling would be wrong.
+        done(uri, QString());
     });
-    op->mount(target);
+    op->mount(target.get());
 }
 
 void ExplorerGioComputerSource::eject(const QString& id) {
-    GList* volumes = g_volume_monitor_get_volumes(d->monitor);
-    GVolume* vol = nullptr;
-    for(GList* l = volumes; l && !vol; l = l->next)
-        if(idOfVolume(G_VOLUME(l->data)) == id) vol = G_VOLUME(g_object_ref(l->data));
-    g_list_free_full(volumes, g_object_unref);
+    GVolume* vol = VolumeIds(d->monitor).find(id);
     auto* op = new Fm::MountOperation(true);
+    static_cast<QObject*>(op)->setParent(this);
     if(vol) {
         GMount* m = g_volume_get_mount(vol);
         bool network = false;
@@ -302,6 +356,30 @@ void ExplorerGioComputerSource::eject(const QString& id) {
     }
     g_list_free_full(mountList, g_object_unref);
     delete op;
+}
+
+void ExplorerGioComputerSource::setActive(bool active) {
+    if(active == d->active) return;
+    d->active = active;
+    if(!active) {
+        d->debounce.stop();   // events already seen are dropped: coming back rescans anyway
+        for(gulong h : std::as_const(d->handlers)) g_signal_handler_block(d->monitor, h);
+        return;
+    }
+    for(gulong h : std::as_const(d->handlers)) g_signal_handler_unblock(d->monitor, h);
+    d->scan();               // what happened meanwhile (the capacities already cached are not asked again)
+    Q_EMIT changed();
+}
+
+bool ExplorerGioComputerSource::listening() const {
+    if(!d->active || d->handlers.isEmpty()) return false;
+    for(const char* sig : {"volume-added", "volume-removed", "volume-changed", "mount-added", "mount-removed", "mount-changed", "drive-connected",
+                           "drive-disconnected", "drive-changed"}) {
+        const guint id = g_signal_lookup(sig, G_TYPE_FROM_INSTANCE(d->monitor));
+        if(!g_signal_handler_find(d->monitor, GSignalMatchType(G_SIGNAL_MATCH_ID | G_SIGNAL_MATCH_DATA | G_SIGNAL_MATCH_UNBLOCKED), id, 0, nullptr, nullptr, d))
+            return false;
+    }
+    return true;
 }
 
 namespace {

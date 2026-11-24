@@ -26,7 +26,7 @@ Os testes usam uma fonte simulada; nenhum depende do hardware do host.
 | Cabeçalho de grupo | altura 27 (y142..168), hover cobre a linha toda | `kHeaderHeight=27`, hover `(77,77,77)` / claro `(229,243,255)` | `groupsAndTilesSit…`, `hoverAndSelectionPixelsDark` |
 | Chevron | 11×6 em (+6,+10) do cabeçalho, `(161,161,161)` | idem | `darkPixelsMatchTheFrames` |
 | Texto do cabeçalho | x+22, 15 px, 155 px de largura ("Dispositivos e unidades"), claro `(30,50,135)` | idem (Selawik 15 px) | idem, `lightPixelsMatchTheFrames` |
-| Bloco (Blocos) | 250×52, passo X 254 (CD em x436), 1 px entre cabeçalho e bloco, 3 px do bloco ao próximo cabeçalho | `kTileW/H`, `kPitchX` | `groupsAndTilesSit…`, `metricsAreTheMeasuredOnes` |
+| Bloco (Blocos) | **250×52** (hover x182..431, y170..221), passo X 254 (CD em x436), 1 px entre cabeçalho e bloco, 3 px do bloco ao próximo cabeçalho. **Erratum**: `.state/p8/ref/REPORT.md` §4.2 diz 248×52 (x182–429): é a tinta da seleção/da primeira medida; o preenchimento do hover vai até x431 (medido por script em `pc-page-dark-hover-c.png`: (77,77,77) contíguo de x=182 a x=431 nas linhas y=172 e y=219 = 250 px; y170..221 = 52 linhas) e é o que `kTileW=250` e os testes usam. O REPORT (fora do Git) foi corrigido com a mesma nota. | `kTileW/H`, `kPitchX` | `groupsAndTilesSit…`, `metricsAreTheMeasuredOnes` |
 | Ícone | 48×48 em (+3,+2) | idem | geometria |
 | Texto | origem +56; nome base 14, rótulo 29, espaço 45; só nome base 21 | `kBase*` | tinta do nome/espaço ±1 |
 | Barra de uso | 189×13 em (+56,+19), borda `(188,188,188)`, trilho `(230,230,230)`, preenchimento `(0,112,203)`, sem cantos arredondados | `drawBar` | `darkPixelsMatchTheFrames` (x do 1º/último px do preenchimento, trilho, bordas), `lightPixelsMatchTheFrames`, `contentModeShowsTheBar…` |
@@ -37,8 +37,10 @@ Os testes usam uma fonte simulada; nenhum depende do hardware do host.
 | Fundo | `(25,25,25)` / `(255,255,255)` | idem | pixels |
 | "N itens" | barra de status do app (`explorerStatusTotalText`) | `TabPage::updateComputerStatus` | `searchBoxFiltersTheTiles…`, `clickCtrlShift…` |
 
-Texto de espaço (`StrFormatByteSize`): `0 bytes`, `836 MB`, `10,3 GB`, 3 algarismos significativos **truncados**, vírgula decimal, unidades KB/MB/GB/TB
-(base 1024) → "10,3 GB livre(s) de 62,8 GB" (`sizeTextFollowsTheWindowsFormat`). Unidade sem capacidade (não montada, sem dado, rede desconectada) e CD/DVD:
+Texto de espaço (`StrFormatByteSize`): `0 bytes`, `1 bytes`, `1023 bytes`, `836 MB`, `10,3 GB`, 3 algarismos significativos **truncados**, vírgula decimal, sem agrupar milhar, unidades KB/MB/GB/TB
+(base 1024, troca em 1024) → "10,3 GB livre(s) de 62,8 GB" (`sizeTextFollowsTheWindowsFormat`). É o **mesmo formatador** do painel de detalhes (`ExplorerDetails::formatSize`; teste
+`pageAndDetailsPaneFormatSizesIdentically`): a página antiga dizia "1 byte" (a VM mediu "1 bytes"), agrupava milhar com o `QLocale` ("1.000 bytes") e trocava KB→MB em 1000. **NÃO MEDIDO**:
+1000–1023 KB. A condição de capacidade é uma só (`ExplorerDriveEntry::hasCapacity()`: montado, conectado, total > 0, livre ≥ 0), também no modo Detalhes (antes `total >= 0` mostrava "0 bytes" espúrio). Unidade sem capacidade (não montada, sem dado, rede desconectada) e CD/DVD:
 **sem barra**; o CD mostra nome, rótulo do disco e "0 bytes livre(s) de 836 MB" em três linhas (quadro `pc-page-dark-base`).
 
 ### Outros modos de visualização (REPORT §4.4, quadros `pc-page-dark-mode-*`)
@@ -66,6 +68,20 @@ Textos e ordem do Windows; o estilo é o do app (`ExplorerContextMenu::applyClas
 * **Omitidos (o app não pode fazer no Linux)**: Ligar BitLocker, Verificar com o Microsoft Defender, Conceder acesso a ▸, Restaurar versões anteriores, Fixar em Iniciar, Formatar…, Copiar (a unidade não é um arquivo copiável), Criar atalho, Renomear (renomear rótulo exige udisks/privilégio), Propriedades do fundo (propriedades do sistema). "Fixar no Acesso rápido" não aparece para unidade não montada/rede (não há caminho a fixar).
 * Mouse: clique seleciona, Ctrl/Shift estendem, clique em área vazia limpa a seleção (o foco fica), duplo clique/Enter abre, botão do meio e Ctrl+Enter abrem em nova guia, botões Voltar/Avançar do mouse navegam, botão direito dentro da seleção a mantém.
 * Teclado: setas (também entre grupos), Home/End, PgUp/PgDn, Ctrl+A, Ctrl+Espaço, Esc, Enter, Menu/Shift+F10, digitação (type-ahead). F2 (renomear) e Del **não se aplicam** (renomear/excluir unidade não é feito aqui).
+
+## Revisão (fase 8, onda 3): montagem, navegação e vazamentos
+
+* **Um só diálogo**: `Fm::MountOperation(true)` já abre o diálogo de erro do libfm (e nada quando a senha é cancelada: o libfm zera o erro). A fonte GIO devolve `done(uri, "")` em toda falha; **erro vazio =
+  "já mostrado/cancelado"**: a página não emite `errorOccurred` e não guarda `lastOpenError()`. Só mensagem não vazia (ex.: "A unidade não está mais disponível.", sem diálogo do libfm) vira aviso.
+* **Navegação sequestrada**: `ExplorerComputerPage::setActive(false)` (chamado por `TabPage::leaveComputer()`) incrementa uma geração; o retorno assíncrono de `open()` de uma geração antiga não emite
+  `openRequested` nem erro (a montagem que o usuário pediu continua e o ponto de montagem aparece quando ele voltar). `enterComputer()` chama `setActive(true)`.
+* **Fonte GIO só escuta na página**: `setActive(false)` bloqueia os 9 handlers do `GVolumeMonitor`, para o debounce e não reporta resultados de capacidade que cheguem depois; `setActive(true)` desbloqueia e
+  rescaneia (as capacidades em cache não são consultadas de novo). Teste `theGioSourcePausesItsListenersAndDeduplicatesCapacityQueries` (usa `g_signal_handler_find(... UNBLOCKED)`, sem depender dos volumes do host).
+* **Vazamentos**: a referência do `GVolume` está num `shared_ptr` capturado pelo lambda (some com a conexão se a fonte morre durante a montagem); `Fm::MountOperation` ganha a fonte como pai (`QObject::setParent`; o
+  `setParent` próprio da classe só aceita `QWidget*`) e o destrutor dela cancela a operação GIO.
+* **Consultas de capacidade**: uma por (entrada, URI, geração) em andamento (`inFlight`); repetir o scan não repete a pergunta. Teste com 5 `rescan()` seguidos.
+* **Ids**: UUID pode se repetir (subvolumes btrfs, discos clonados): `explorerDedupeIds` gera `k`, `k#2`, `k#3` sem cair numa chave real; `scan()`, `open()` e `eject()` usam a mesma função (`VolumeIds`), e todos os ids
+  da lista (inclusive `drv:`/`mnt:`) são únicos. O desempate depende da ordem do monitor; não coberto por teste com volumes reais (**NÃO TESTADO** no host: depende do hardware).
 
 ## Integração
 

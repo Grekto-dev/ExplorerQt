@@ -25,6 +25,7 @@
 #include <QStyleHints>
 #include <QToolTip>
 #include <QActionGroup>
+#include "explorerdetailspane.h"
 #include <algorithm>
 #include <cmath>
 
@@ -48,19 +49,8 @@ QString ExplorerDriveEntry::typeText() const {
 }
 
 QString explorerComputerSizeText(qint64 bytes) {
-    const QLocale loc(QLocale::Portuguese, QLocale::Brazil);
-    if(bytes < 0) bytes = 0;
-    if(bytes == 1) return QStringLiteral("1 byte");
-    if(bytes < 1024) return loc.toString(bytes) + QStringLiteral(" bytes");
-    static const char* units[] = {"KB", "MB", "GB", "TB", "PB"};
-    double v = bytes / 1024.0;
-    int u = 0;
-    while(v >= 1000.0 && u < 4) { v /= 1024.0; ++u; }
-    // three significant digits, truncated (never rounded up): 62,87 GB -> 62,8 GB
-    const int decimals = v < 10.0 ? 2 : (v < 100.0 ? 1 : 0);
-    const double scale = std::pow(10.0, decimals);
-    const double cut = std::floor(v * scale + 1e-9) / scale;
-    return loc.toString(cut, 'f', decimals) + QLatin1Char(' ') + QLatin1String(units[u]);
+    // ONE formatter for the page and the details pane (they used to disagree on "1.000 bytes", "1 byte" and the KB -> MB limit)
+    return ExplorerDetails::formatSize(bytes < 0 ? 0 : qulonglong(bytes), ExplorerDetails::paneLocale());
 }
 
 QString explorerComputerSpaceText(qint64 freeBytes, qint64 totalBytes) {
@@ -75,7 +65,7 @@ QString fold(const QString& s) {
         if(c.category() != QChar::Mark_NonSpacing) out.append(c);
     return out.toCaseFolded();
 }
-bool hasCapacity(const ExplorerDriveEntry& e) { return e.mounted && e.connected && e.total > 0 && e.free >= 0; }
+bool hasCapacity(const ExplorerDriveEntry& e) { return e.hasCapacity(); }
 bool hasBar(const ExplorerDriveEntry& e) { return hasCapacity(e) && e.kind != ExplorerDriveEntry::Optical; }
 }
 
@@ -966,6 +956,16 @@ void ExplorerComputerPage::contextMenuEvent(QContextMenuEvent* event) {
 // ---------------------------------------------------------------------------------------------------------------------
 // open / menus
 
+void ExplorerComputerPage::setActive(bool active) {
+    if(active == active_) return;
+    active_ = active;
+    if(!active) {
+        ++openGeneration_;   // a mount that ends from now on belongs to a page nobody is looking at: it must not navigate nor complain
+        viewport()->unsetCursor();
+    }
+    if(source_) source_->setActive(active);
+}
+
 void ExplorerComputerPage::openEntry(const QString& id, OpenTarget target) {
     const int vi = indexOfId(entries_, visible_, id);
     if(vi < 0 || opening_.contains(id)) return;
@@ -979,14 +979,17 @@ void ExplorerComputerPage::openEntry(const QString& id, OpenTarget target) {
     opening_.insert(id);
     viewport()->setCursor(Qt::BusyCursor);
     QPointer<ExplorerComputerPage> self(this);
+    const quint64 generation = openGeneration_;
     // the one place that mounts anything, and only because the user asked (double click, Enter, Abrir)
-    source_->open(id, [self, id, target](const QString& uri, const QString& error) {
+    source_->open(id, [self, id, target, generation](const QString& uri, const QString& error) {
         if(!self) return;
         self->opening_.remove(id);
+        if(self->openGeneration_ != generation) return;   // the tab left the page meanwhile: no navigation, no dialog
         if(self->opening_.isEmpty()) self->viewport()->unsetCursor();
         if(uri.isEmpty()) {
-            self->lastError_ = error.isEmpty() ? tr("Não foi possível abrir o local.") : error;
-            Q_EMIT self->errorOccurred(self->lastError_);
+            // an empty message = cancelled by the user or already shown by the mount operation (libfm opens its own dialog): stay silent
+            self->lastError_ = error;
+            if(!error.isEmpty()) Q_EMIT self->errorOccurred(error);
             return;
         }
         Q_EMIT self->openRequested(uri, int(target));
@@ -1262,7 +1265,7 @@ void ExplorerComputerPage::paintDetailsRow(QPainter& p, const Item& it, const QR
     const QRect nameRect = it.text.translated(d);
     p.drawText(QPoint(nameRect.x(), base), fm.elidedText(name, Qt::ElideRight, nameRect.width()));
     p.drawText(QPoint(cx + 159 + 7, base), fm.elidedText(e.typeText(), Qt::ElideRight, 200 - 14));
-    if(e.total >= 0 && e.mounted && e.connected) {
+    if(hasCapacity(e)) {
         const QString total = explorerComputerSizeText(e.total), free = explorerComputerSizeText(e.free);
         p.drawText(QPoint(cx + 487 - 8 - fm.horizontalAdvance(total), base), total);
         p.drawText(QPoint(cx + 615 - 8 - fm.horizontalAdvance(free), base), free);

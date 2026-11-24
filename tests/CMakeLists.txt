@@ -193,7 +193,7 @@ if(EXPLORER_ICON_THEME STREQUAL "clean")
         cleanCaptionButtonsPaintTheD5SvgsInEveryState cleanSearchSwapsTheNativeClearButtonForTheSearchClearAction
         searchClearFollowsTheIconSetLiveAndKeepsTheText cleanCommandGlyphsKeepBothColoursInEveryDprAndScheme
         cleanCommandAndMenuGlyphsAreLegibleOnTheirRealBackgrounds cleanMoreMenuUsesTheD6IconsAndKeepsItsActions
-        cleanDetailsButtonUsesPanelDetailsAndStaysDisabled modernMenusDrawTheCleanChevronOnlyInTheCleanSet
+        cleanDetailsButtonUsesPanelDetailsAndIsEnabled modernMenusDrawTheCleanChevronOnlyInTheCleanSet
         modernMenuChevronFollowsTheIconSetLive fileContextMenuInheritsTheCleanChevronFromTheWindow
         wiredControlsRepaintLiveWhenTheIconSetChanges annotatedCommandPixmapDpr fluentIconsOfTheWiredControlsAreUnchanged
         searchClearVisibilityFollowsTheTextWhateverSetsIt searchClearActionReproducesTheNativeButtonSemantics classicMenuKeepsItsOwnArrowWhateverTheIconSet
