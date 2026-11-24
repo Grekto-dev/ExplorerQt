@@ -1,0 +1,320 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorernavmenu.h"
+#include "explorercleanicon.h"
+#include "explorercontextmenu.h"
+#include "explorericons.h"
+#include <QAction>
+#include <QCoreApplication>
+#include <QFont>
+#include <QMenu>
+#include <QPointer>
+#include <algorithm>
+
+namespace PCManFM {
+namespace ExplorerNavMenu {
+namespace {
+
+QString tr(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerNavMenu", s); }
+
+using C = Cmd;
+
+// ---- the measured tables (REPORT §3.3, dark, opening "b"; light has the same text and order) ---------------------------------
+// Rows the Windows menu shows only intermittently (Defender) are part of the table; the app omits them anyway.
+const QList<Cmd> kHome{C::Expand, C::Sep, C::NewTab, C::NewWindow, C::PinCurrent, C::PinToStart};
+const QList<Cmd> kHomeShift{C::Expand, C::Sep, C::NewProcess, C::NewTab, C::NewWindow, C::PinCurrent, C::PinToStart};
+const QList<Cmd> kGallery{C::Expand, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::PinToStart, C::Sep, C::Grant};
+const QList<Cmd> kGalleryShift{C::Expand, C::Sep, C::NewProcess, C::NewTab, C::NewWindow, C::Pin, C::PinToStart, C::Sep, C::Grant};
+const QList<Cmd> kPinned{C::Expand, C::Sep, C::Pin, C::NewTab, C::NewWindow, C::Terminal, C::Sep, C::Grant, C::RestoreVersions,
+                         C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep, C::SendTo, C::Sep, C::Copy, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kPinnedShift{C::Expand, C::Sep, C::NewProcess, C::NewTab, C::NewWindow, C::Terminal, C::PowerShell, C::Defender, C::Sep,
+                              C::Pin, C::Grant, C::RestoreVersions, C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep, C::SendTo,
+                              C::Sep, C::Copy, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kFrequent{C::Expand, C::Sep, C::RemoveFrequent, C::NewTab, C::NewWindow, C::Pin, C::Terminal, C::Sep, C::Grant,
+                           C::RestoreVersions, C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep, C::SendTo, C::Sep, C::Copy, C::Sep,
+                           C::New, C::Sep, C::Properties};
+const QList<Cmd> kFrequentShift{C::Expand, C::Sep, C::NewProcess, C::NewTab, C::NewWindow, C::Pin, C::Terminal, C::PowerShell, C::Sep,
+                                C::RemoveFrequent, C::Grant, C::RestoreVersions, C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep,
+                                C::SendTo, C::Sep, C::Copy, C::Sep, C::New, C::Sep, C::Properties};
+// "Usuários": a folder with subfolders
+const QList<Cmd> kTreeWithChildren{C::Expand, C::Sep, C::Terminal, C::Defender, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::Grant,
+                                   C::RestoreVersions, C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep, C::SendTo, C::Sep, C::Cut,
+                                   C::Copy, C::Sep, C::Delete, C::Sep, C::New, C::Sep, C::Properties};
+// "OEM": a folder without subfolders
+const QList<Cmd> kTreeLeaf{C::Expand, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::Terminal, C::Sep, C::Grant, C::RestoreVersions,
+                           C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep, C::SendTo, C::Sep, C::Cut, C::Copy, C::Sep, C::Delete,
+                           C::Rename, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kUser{C::Expand, C::Sep, C::Terminal, C::Defender, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::Grant, C::RestoreVersions,
+                       C::IncludeLibrary, C::PinToStart, C::CopyPath, C::Sep, C::SendTo, C::Sep, C::Copy, C::Sep, C::Delete, C::Sep, C::New};
+const QList<Cmd> kComputer{C::Expand, C::Sep, C::Manage, C::PinToStart, C::MapDrive, C::NewTab, C::NewWindow, C::Pin, C::DisconnectDrive,
+                           C::Sep, C::AddNetworkPlace, C::Sep, C::Delete, C::Rename, C::Sep, C::Properties};
+const QList<Cmd> kComputerShift{C::Expand, C::Sep, C::Manage, C::PinToStart, C::MapDrive, C::NewProcess, C::NewTab, C::NewWindow, C::Pin,
+                                C::DisconnectDrive, C::Sep, C::AddNetworkPlace, C::Sep, C::Delete, C::Rename, C::Sep, C::Properties};
+const QList<Cmd> kLocal{C::Expand, C::Sep, C::BitLocker, C::Pin, C::Defender, C::Sep, C::NewTab, C::NewWindow, C::Grant, C::RestoreVersions,
+                        C::PinToStart, C::Format, C::Sep, C::Terminal, C::Sep, C::Copy, C::Sep, C::Rename, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kLocalShift{C::Expand, C::Sep, C::BitLocker, C::Pin, C::PowerShell, C::Defender, C::Sep, C::NewProcess, C::NewTab,
+                             C::NewWindow, C::Grant, C::RestoreVersions, C::PinToStart, C::Format, C::Sep, C::Terminal, C::Sep, C::Copy,
+                             C::Sep, C::Rename, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kOptical{C::Expand, C::Sep, C::Pin, C::Defender, C::Sep, C::NewTab, C::NewWindow, C::Grant, C::PinToStart, C::Eject, C::Sep,
+                          C::Terminal, C::Sep, C::Copy, C::Sep, C::Properties};
+const QList<Cmd> kOpticalShift{C::Expand, C::Sep, C::Pin, C::PowerShell, C::Sep, C::NewProcess, C::NewTab, C::NewWindow, C::Grant,
+                               C::PinToStart, C::Eject, C::Sep, C::Terminal, C::Sep, C::Copy, C::Sep, C::Properties};
+const QList<Cmd> kNetDrive{C::Expand, C::Sep, C::Pin, C::RestoreVersions, C::NewTab, C::NewWindow, C::PinToStart, C::Disconnect, C::Sep,
+                           C::Terminal, C::Sep, C::Copy, C::Sep, C::Rename, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kNetDriveShift{C::Expand, C::Sep, C::Pin, C::PowerShell, C::Defender, C::RestoreVersions, C::NewProcess, C::NewTab,
+                                C::NewWindow, C::PinToStart, C::Disconnect, C::Sep, C::Terminal, C::Sep, C::Copy, C::Sep, C::Rename, C::Sep,
+                                C::New, C::Sep, C::Properties};
+const QList<Cmd> kNetwork{C::Expand, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::PinToStart, C::MapDrive, C::DisconnectDrive, C::Sep,
+                          C::Delete, C::Sep, C::Properties};
+const QList<Cmd> kNetworkShift{C::Expand, C::Sep, C::NewProcess, C::NewTab, C::NewWindow, C::Pin, C::PinToStart, C::MapDrive,
+                               C::DisconnectDrive, C::Sep, C::Delete, C::Sep, C::Properties};
+const QList<Cmd> kTrash{C::Expand, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::EmptyTrash, C::PinToStart, C::Sep, C::Rename, C::Sep, C::Properties};
+const QList<Cmd> kLibraryRoot{C::Expand, C::Sep, C::RestoreLibraries, C::Sep, C::PinToStart, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::Sep,
+                              C::Copy, C::Sep, C::New};
+const QList<Cmd> kLibrary{C::Expand, C::Sep, C::NewTab, C::NewWindow, C::Pin, C::Sep, C::Grant, C::HideFromNav, C::PinToStart, C::Sep,
+                          C::SendTo, C::Sep, C::Copy, C::Sep, C::Delete, C::Rename, C::Sep, C::New, C::Sep, C::Properties};
+const QList<Cmd> kBackground{C::ShowLibraries, C::ExpandAll, C::ExpandToCurrent};
+
+const QList<Cmd>& table(const Context& c) {
+    switch(c.kind) {
+    case Kind::Home: return c.shift ? kHomeShift : kHome;
+    case Kind::Gallery: return c.shift ? kGalleryShift : kGallery;
+    case Kind::PinnedFolder: return c.shift ? kPinnedShift : kPinned;
+    case Kind::FrequentFolder: return c.shift ? kFrequentShift : kFrequent;
+    case Kind::TreeFolder: return c.hasChildren ? kTreeWithChildren : kTreeLeaf;        // Shift: not captured, same table
+    case Kind::UserFolder: return kUser;                                                 // Shift: not captured
+    case Kind::Computer: return c.shift ? kComputerShift : kComputer;
+    case Kind::LocalDrive: return c.shift ? kLocalShift : kLocal;
+    case Kind::OpticalDrive: return c.shift ? kOpticalShift : kOptical;
+    case Kind::NetworkDrive: return c.shift ? kNetDriveShift : kNetDrive;
+    case Kind::Network: return c.shift ? kNetworkShift : kNetwork;
+    case Kind::Trash: return kTrash;                                                     // Shift: not captured
+    case Kind::LibraryRoot: return kLibraryRoot;
+    case Kind::Library: return kLibrary;
+    case Kind::Background: return kBackground;
+    }
+    return kBackground;
+}
+
+bool isSystemNode(Kind k) {
+    return k == Kind::Computer || k == Kind::Network || k == Kind::Trash || k == Kind::LocalDrive || k == Kind::OpticalDrive ||
+           k == Kind::NetworkDrive || k == Kind::Gallery || k == Kind::Library || k == Kind::LibraryRoot;
+}
+
+}  // namespace
+
+QString plain(const QString& text) {
+    QString t = text;
+    t.replace(QLatin1String("&&"), QLatin1String("\x01"));
+    t.remove(QLatin1Char('&'));
+    t.replace(QLatin1Char('\x01'), QLatin1Char('&'));
+    return t;
+}
+
+QList<Cmd> windowsRows(const Context& ctx) {
+    QList<Cmd> rows = table(ctx);
+    // Unmeasured: a removable (non optical) drive. The local-drive table plus the Ejetar row Windows shows for every removable drive,
+    // in the place it has in the CD table (after "Fixar em Iniciar"). Formatar stays above it as in the local table.
+    if(ctx.kind == Kind::LocalDrive && ctx.removable) {
+        const int at = int(rows.indexOf(C::Format));
+        if(at >= 0) rows.insert(at + 1, C::Eject);
+    }
+    return rows;
+}
+
+int windowsHeight(const QList<Cmd>& rows) {
+    int n = 0, seps = 0;
+    for(Cmd c : rows) (c == C::Sep ? seps : n)++;
+    return 24 * n + 7 * seps + 10;
+}
+
+QString windowsText(Cmd cmd, const Context& ctx) {
+    switch(cmd) {
+    case C::Sep: return {};
+    case C::Expand: return ctx.expanded ? tr("Recol&her") : tr("Expan&dir");
+    case C::NewProcess: return tr("Abrir em novo &processo");
+    case C::NewTab: return tr("Abrir em nova &guia");
+    case C::NewWindow: return tr("Abrir em nova jan&ela");
+    case C::PinCurrent: return tr("Fixar pasta atual em Acesso rápido");
+    case C::Pin: return ctx.pinned ? tr("Desafixar do &Acesso rápido") : tr("Fixar no &Acesso rápido");
+    case C::RemoveFrequent: return tr("Remo&ver do Acesso rápido");
+    case C::Terminal: return tr("Abrir no &Terminal");
+    case C::PowerShell: return tr("Abrir janela do Power&Shell aqui");
+    case C::Defender: return tr("Verificar com o Microsoft Defender...");
+    case C::BitLocker: return tr("Ligar BitLoc&ker");
+    case C::Grant: return tr("&Conceder acesso a");
+    case C::RestoreVersions: return tr("Resta&urar versões anteriores");
+    case C::IncludeLibrary: return tr("&Incluir na biblioteca");
+    case C::PinToStart: return tr("&Fixar em Iniciar");
+    case C::CopyPath: return tr("Cop&iar como caminho");
+    case C::SendTo: return tr("E&nviar para");
+    case C::Cut: return tr("Rec&ortar");
+    case C::Copy: return tr("&Copiar");
+    case C::Delete: return tr("E&xcluir");
+    case C::Rename: return tr("&Renomear");
+    case C::New: return tr("No&vo");
+    case C::Properties: return tr("&Propriedades");
+    case C::Format: return tr("Forma&tar...");
+    case C::Eject: return tr("&Ejetar");
+    case C::Disconnect: return tr("&Desconectar-se");
+    case C::Manage: return tr("&Gerenciar");
+    case C::MapDrive: return tr("Mapear u&nidade de rede...");
+    case C::DisconnectDrive: return tr("Des&conectar unidade de rede...");
+    case C::AddNetworkPlace: return tr("Adicionar u&m local de rede");
+    case C::EmptyTrash: return tr("E&svaziar Lixeira");
+    case C::RestoreLibraries: return tr("&Restaurar bibliotecas padrão");
+    case C::HideFromNav: return tr("Não mostrar no painel de navegação");
+    case C::ShowLibraries: return tr("Mostrar &bibliotecas");
+    case C::ExpandAll: return tr("Expandir tod&as as pastas");
+    case C::ExpandToCurrent: return tr("Expandir para pasta at&ual");
+    case C::NewFolder: return tr("&Pasta");
+    case C::Mount: return tr("&Montar");
+    }
+    return {};
+}
+
+const char* omissionReason(Cmd cmd, const Context& c) {
+    switch(cmd) {
+    case C::Sep: return nullptr;
+    case C::Expand: return nullptr;
+    case C::NewProcess: return "o app é de instância única (D-Bus): outro processo só repassaria o pedido à janela que já existe";
+    case C::PowerShell: return "PowerShell é do Windows; o equivalente real do app é \"Abrir no Terminal\"";
+    case C::Defender: return "antivírus do Windows";
+    case C::BitLocker: return "criptografia de disco do Windows";
+    case C::Grant: return "compartilhamento do Windows";
+    case C::RestoreVersions: return "VSS/histórico de arquivos do Windows";
+    case C::IncludeLibrary: return "bibliotecas do Windows";
+    case C::PinToStart: return "menu Iniciar do Windows";
+    case C::Format: return "formatar é destrutivo e exige privilégio; sem comando seguro e portável";
+    case C::Manage: return "console de gerenciamento do Windows";
+    case C::MapDrive: return "letras de unidade não existem no Linux";
+    case C::DisconnectDrive: return "letras de unidade não existem no Linux (o compartilhamento montado tem \"Desconectar-se\")";
+    case C::RestoreLibraries: case C::HideFromNav: case C::ShowLibraries: return "o app não tem bibliotecas";
+    case C::RemoveFrequent: return "o app não guarda uma lista de pastas frequentes";
+    case C::NewTab: case C::NewWindow: return c.openable ? nullptr : "volume sem montagem: não há local para abrir (o clique no item monta)";
+    case C::PinCurrent: return c.currentFolderPinnable ? nullptr : "a pasta atual não é uma pasta local";
+    case C::Pin: return c.pinnable ? nullptr : "só pastas locais entram no Acesso rápido (favoritos); locais virtuais e volumes sem montagem não";
+    case C::Terminal: return !c.native ? "o Terminal só abre em pasta local" : (!c.terminalConfigured ? "nenhum comando de terminal configurado" : nullptr);
+    case C::CopyPath: return c.native ? nullptr : "o caminho só existe para pastas locais";
+    case C::SendTo: return c.native ? nullptr : "Enviar para só vale para pastas locais";
+    case C::Copy: return c.native ? nullptr : "só pastas locais vão para a área de transferência";
+    case C::Cut: return c.native && c.kind == Kind::TreeFolder ? nullptr : "mover a pasta pessoal/do sistema pela barra lateral não é oferecido";
+    case C::Delete: return c.native && c.kind == Kind::TreeFolder ? nullptr
+                          : (c.kind == Kind::UserFolder ? "a pasta pessoal é protegida" : "objeto do sistema (Este Computador, Rede, unidade, biblioteca): não é excluído por aqui");
+    case C::Rename: return c.native && c.kind == Kind::TreeFolder ? nullptr
+                          : (isSystemNode(c.kind) ? "nome de objeto do sistema (computador, unidade, Lixeira, Rede): não é renomeado por aqui" : "a pasta fixada não é renomeada pela barra lateral");
+    case C::New: return c.native ? nullptr : "Novo > Pasta só vale para pastas locais";
+    case C::Properties: return c.native && c.kind != Kind::UserFolder ? nullptr
+                              : (c.kind == Kind::UserFolder ? "o Windows não oferece Propriedades neste menu" : "locais virtuais não têm janela de propriedades");
+    case C::Eject: return c.canEject ? nullptr : "esta unidade não é removível";
+    case C::Disconnect: return c.canDisconnect ? nullptr : "não há montagem para desconectar";
+    case C::AddNetworkPlace: return nullptr;   // Conectar ao servidor (diálogo do app)
+    case C::EmptyTrash: return nullptr;        // shown greyed while the bin is empty
+    case C::ExpandAll: case C::ExpandToCurrent: case C::NewFolder: case C::Mount: return nullptr;
+    }
+    return nullptr;
+}
+
+namespace {
+
+QList<Entry> normalised(QList<Entry> in) {
+    QList<Entry> out;
+    for(const Entry& e : in) {
+        if(e.isSeparator() && (out.isEmpty() || out.last().isSeparator())) continue;
+        out << e;
+    }
+    while(!out.isEmpty() && out.last().isSeparator()) out.removeLast();
+    return out;
+}
+
+Entry entryFor(Cmd cmd, const Context& c) {
+    Entry e;
+    e.cmd = cmd;
+    e.text = windowsText(cmd, c);
+    switch(cmd) {
+    case C::Expand: e.enabled = c.hasChildren; e.bold = c.hasChildren; break;
+    case C::EmptyTrash: e.enabled = !c.trashEmpty; break;
+    case C::SendTo: case C::New: e.submenu = true; break;
+    case C::ExpandAll: e.checkable = true; e.checked = c.expandAllChecked; break;
+    case C::ExpandToCurrent: e.checkable = true; e.checked = c.expandToCurrentChecked; break;
+    default: break;
+    }
+    return e;
+}
+
+}  // namespace
+
+QList<Entry> entries(const Context& ctx) {
+    QList<Entry> out;
+    for(Cmd cmd : windowsRows(ctx)) {
+        if(cmd == C::Sep) { out << Entry(); continue; }
+        if(omissionReason(cmd, ctx)) continue;
+        out << entryFor(cmd, ctx);
+    }
+    // Not a Windows row: an unmounted volume (Windows has none) keeps the old "Montar", right under the first group.
+    if(ctx.unmounted && (ctx.kind == Kind::LocalDrive || ctx.kind == Kind::OpticalDrive)) {
+        const int eject = [&] { for(int i = 0; i < out.size(); ++i) if(out[i].cmd == C::Eject) return i; return -1; }();
+        const int sep = [&] { for(int i = 0; i < out.size(); ++i) if(out[i].isSeparator()) return i; return -1; }();
+        out.insert(eject >= 0 ? eject : (sep >= 0 ? sep + 1 : out.size()), entryFor(C::Mount, ctx));    // next to Ejetar when there is one
+    }
+    return normalised(out);
+}
+
+QList<Omitted> omitted(const Context& ctx) {
+    QList<Omitted> out;
+    for(Cmd cmd : windowsRows(ctx)) {
+        if(cmd == C::Sep) continue;
+        if(const char* why = omissionReason(cmd, ctx)) out << Omitted{cmd, plain(windowsText(cmd, ctx)), QString::fromUtf8(why)};
+    }
+    return out;
+}
+
+QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent) {
+    auto* menu = new QMenu(parent);
+    menu->setProperty("explorerNavMenu", true);
+    QList<Entry> rows = entries(ctx);
+    QList<QAction*> acts;      // null = separator
+    for(const Entry& e : std::as_const(rows)) {
+        if(e.isSeparator()) { acts << nullptr; continue; }
+        auto* a = new QAction(e.text, menu);
+        a->setProperty("explorerNavCmd", int(e.cmd));
+        a->setEnabled(e.enabled);
+        if(e.bold) { QFont f = a->font(); f.setBold(true); a->setFont(f); }
+        if(e.checkable) { a->setCheckable(true); a->setChecked(e.checked); }
+        if(e.cmd == C::Terminal) {
+            a->setIcon(ExplorerCleanIcon::cleanArt(QStringLiteral("terminal")));      // the measured Windows glyph; no clean set, no invented icon
+        } else if(e.cmd == C::EmptyTrash) {
+            a->setIcon(ExplorerIcons::icon(QStringLiteral("trash")));
+        }
+        if(e.cmd == C::SendTo) {
+            QMenu* sub = hooks.sendTo ? hooks.sendTo(menu) : nullptr;
+            if(!sub) { delete a; continue; }              // no real target: the row is left out like the other omissions
+            a->setMenu(sub);
+        } else if(e.cmd == C::New) {
+            auto* sub = new QMenu(menu);
+            sub->setObjectName(QStringLiteral("explorerNavNewMenu"));
+            auto* folder = new QAction(windowsText(C::NewFolder, ctx), sub);
+            folder->setProperty("explorerNavCmd", int(C::NewFolder));
+            QObject::connect(folder, &QAction::triggered, menu, [run = hooks.run] { if(run) run(C::NewFolder); });
+            sub->addAction(folder);
+            a->setMenu(sub);
+        } else {
+            QObject::connect(a, &QAction::triggered, menu, [run = hooks.run, cmd = e.cmd] { if(run) run(cmd); });
+        }
+        acts << a;
+    }
+    // separators around a dropped row collapse
+    bool pendingSep = false, any = false;
+    for(int i = 0; i < acts.size(); ++i) {
+        if(!acts[i]) { pendingSep = any; continue; }
+        if(pendingSep) menu->addSeparator();
+        pendingSep = false; any = true;
+        menu->addAction(acts[i]);
+    }
+    ExplorerContextMenu::applyClassicStyle(menu);
+    menu->setProperty("explorerNavMenu", true);   // applyClassicStyle renames the menu; the property is the stable handle
+    return menu;
+}
+
+}  // namespace ExplorerNavMenu
+}  // namespace PCManFM

@@ -8,6 +8,12 @@
 #include "exploreranimation.h"
 #include "explorerstyle_nav.h"
 #include "explorericons.h"
+#include "explorernavmenu.h"
+#include "explorercontextmenu.h"
+#include "explorerproperties.h"
+#include <QClipboard>
+#include <QScreen>
+#include <QMimeData>
 #include <QPainter>
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/folderview.h>
@@ -60,12 +66,12 @@ double contrast(QColor a, QColor b) {
 QStringList g_mountLog, g_ejectLog, g_unmountLog;
 int g_finished = 0;           // operations that completed (MountOperation::wait() spins a nested loop until then: never overlap them)
 
-struct FakeVol { GObject parent; char* name; char* uuid; };
+struct FakeVol { GObject parent; char* name; char* uuid; char* icon; };
 struct FakeVolClass { GObjectClass parent_class; };
 static void fake_vol_iface_init(GVolumeIface* iface);
 G_DEFINE_TYPE_WITH_CODE(FakeVol, fake_vol, G_TYPE_OBJECT, G_IMPLEMENT_INTERFACE(G_TYPE_VOLUME, fake_vol_iface_init))
 static void fake_vol_init(FakeVol*) {}
-static void fake_vol_finalize(GObject* o) { FakeVol* v = reinterpret_cast<FakeVol*>(o); g_free(v->name); g_free(v->uuid); G_OBJECT_CLASS(fake_vol_parent_class)->finalize(o); }
+static void fake_vol_finalize(GObject* o) { FakeVol* v = reinterpret_cast<FakeVol*>(o); g_free(v->name); g_free(v->uuid); g_free(v->icon); G_OBJECT_CLASS(fake_vol_parent_class)->finalize(o); }
 static void fake_vol_class_init(FakeVolClass* k) { G_OBJECT_CLASS(k)->finalize = fake_vol_finalize; }
 // the completion is deferred (150 ms) so that MountOperation::wait() is already spinning when the operation "finishes"
 static gboolean finishTask(gpointer t) { ++g_finished; g_task_return_boolean(G_TASK(t), TRUE); g_object_unref(t); return G_SOURCE_REMOVE; }
@@ -77,7 +83,7 @@ static void deferred(gpointer self, GCancellable* c, GAsyncReadyCallback cb, gpo
 static void fake_vol_iface_init(GVolumeIface* i) {
     i->get_name = [](GVolume* v) { return g_strdup(reinterpret_cast<FakeVol*>(v)->name); };
     i->get_uuid = [](GVolume* v) { return g_strdup(reinterpret_cast<FakeVol*>(v)->uuid); };
-    i->get_icon = [](GVolume*) { return static_cast<GIcon*>(g_themed_icon_new("drive-harddisk")); };
+    i->get_icon = [](GVolume* v) { return static_cast<GIcon*>(g_themed_icon_new(reinterpret_cast<FakeVol*>(v)->icon)); };
     i->get_drive = [](GVolume*) -> GDrive* { return nullptr; };
     i->get_mount = [](GVolume*) -> GMount* { return nullptr; };
     i->can_mount = [](GVolume*) -> gboolean { return TRUE; };
@@ -89,9 +95,9 @@ static void fake_vol_iface_init(GVolumeIface* i) {
     i->eject_with_operation = [](GVolume* v, GMountUnmountFlags, GMountOperation*, GCancellable* c, GAsyncReadyCallback cb, gpointer ud) { deferred(v, c, cb, ud, &g_ejectLog, reinterpret_cast<FakeVol*>(v)->uuid); };
     i->eject_with_operation_finish = [](GVolume*, GAsyncResult* r, GError** e) -> gboolean { return g_task_propagate_boolean(G_TASK(r), e); };
 }
-GVolume* newFakeVolume(const char* name, const char* uuid) {
+GVolume* newFakeVolume(const char* name, const char* uuid, const char* icon = "drive-harddisk") {
     FakeVol* v = static_cast<FakeVol*>(g_object_new(fake_vol_get_type(), nullptr));
-    v->name = g_strdup(name); v->uuid = g_strdup(uuid);
+    v->name = g_strdup(name); v->uuid = g_strdup(uuid); v->icon = g_strdup(icon);
     return G_VOLUME(v);
 }
 
@@ -197,10 +203,10 @@ class NavTest : public QObject {
         });
     }
     // right click on a node; returns the popped-up menu (the hidden PlacesView builds it)
-    QMenu* rightClick(QTreeView* tree, const QModelIndex& node) {
+    QMenu* rightClick(QTreeView* tree, const QModelIndex& node, Qt::KeyboardModifiers mods = {}) {
         for(QWidget* t : QApplication::topLevelWidgets()) if(auto* m = qobject_cast<QMenu*>(t)) m->close();
         const QPoint pos(60, tree->visualRect(node).bottom() + 1 - kExplorerNavItemHeight / 2);
-        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, tree->viewport()->mapToGlobal(pos));
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, tree->viewport()->mapToGlobal(pos), mods);
         QApplication::sendEvent(tree->viewport(), &ev);
         QMenu* found = nullptr;
         QTest::qWait(60);
@@ -208,14 +214,19 @@ class NavTest : public QObject {
         lastMenuPos_ = tree->viewport()->mapToGlobal(pos);
         return found;
     }
+    // text of every row of a menu without access keys ("-" is a separator)
+    static QStringList menuLines(QMenu* m) { QStringList out; for(QAction* a : m->actions()) out << (a->isSeparator() ? QStringLiteral("-") : ExplorerNavMenu::plain(a->text())); return out; }
+    static QAction* menuAction(QMenu* m, const QString& plainText) { for(QAction* a : m->actions()) if(!a->isSeparator() && ExplorerNavMenu::plain(a->text()) == plainText) return a; return nullptr; }
+    static bool triggerRow(QMenu* m, const QString& plainText) { QAction* a = menuAction(m, plainText); if(!a) return false; a->trigger(); return true; }
+    static QMenu* subMenuOf(QMenu* m, const QString& plainText) { QAction* a = menuAction(m, plainText); return a ? a->menu() : nullptr; }
     static QList<QAction*> realActions(QMenu* m) { QList<QAction*> out; for(QAction* a : m->actions()) if(!a->isSeparator()) out << a; return out; }
     QPoint lastMenuPos_;
     struct FakeDevices {            // fake items of the PlacesModel, removed again by the destructor
         QStandardItem* root = nullptr; QList<QStandardItem*> items;
         ~FakeDevices() { for(QStandardItem* it : std::as_const(items)) if(it && root && it->row() >= 0) root->removeRow(it->row()); }
     };
-    Fm::PlacesModelVolumeItem* addVolume(FakeDevices& d, Fm::PlacesModel* pm, const char* name, const char* uuid) {
-        GVolume* v = newFakeVolume(name, uuid);
+    Fm::PlacesModelVolumeItem* addVolume(FakeDevices& d, Fm::PlacesModel* pm, const char* name, const char* uuid, const char* icon = "drive-harddisk") {
+        GVolume* v = newFakeVolume(name, uuid, icon);
         auto* item = new Fm::PlacesModelVolumeItem(v);
         g_object_unref(v);
         d.root = pm->item(1); pm->item(1)->appendRow(item); d.items << item;
@@ -265,6 +276,18 @@ class NavTest : public QObject {
     }
     QStringList menuTexts_;
     static QByteArray listOf(const QStringList& uris) { QByteArray b; for(const QString& u : uris) b += u.toUtf8() + "\r\n"; return b; }
+
+    static constexpr int kTextLeftForTests = 56;
+    static QStringList lines(std::initializer_list<const char*> l) { QStringList out; for(const char* s : l) out << QString::fromUtf8(s); return out; }
+    static bool isDisabled(QMenu* m, const QString& plainText) { QAction* a = menuAction(m, plainText); return a && !a->isEnabled(); }
+    static bool isBold(QMenu* m, const QString& plainText) { QAction* a = menuAction(m, plainText); return a && a->font().bold(); }
+    // Fixes of the process state every menu test relies on: a terminal is configured, the bookmarks live under the private HOME.
+    void menuFixture() {
+        auto* app = static_cast<Application*>(qApp);
+        if(app->settings().terminal().isEmpty()) app->settings().setTerminal(QStringLiteral("xterm"));
+        QVERIFY(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation).startsWith(home_));
+    }
+
 
 private Q_SLOTS:
     // popups and the progress/transfer dialogs of the file operations started by a test must not outlive it (they would take the
@@ -582,17 +605,15 @@ private Q_SLOTS:
             QMenu* menu = rightClick(tree, findRow(tree, label));
             QVERIFY2(menu, qPrintable(label));
             QVERIFY2((menu->geometry().topLeft() - lastMenuPos_).manhattanLength() <= 6, qPrintable(QStringLiteral("menu at %1,%2 for click %3,%4").arg(menu->x()).arg(menu->y()).arg(lastMenuPos_.x()).arg(lastMenuPos_.y())));
-            const QList<QAction*> acts = realActions(menu);
-            QVERIFY(acts.size() >= 2);
-            QVERIFY2(acts[0]->text().contains(QStringLiteral("Tab")) || acts[0]->text().contains(QStringLiteral("Aba")), qPrintable(acts[0]->text()));
-            QVERIFY2(acts[1]->text().contains(QStringLiteral("Window")) || acts[1]->text().contains(QStringLiteral("Janela")), qPrintable(acts[1]->text()));
+            QAction* tab = menuAction(menu, QStringLiteral("Abrir em nova guia")); QAction* win = menuAction(menu, QStringLiteral("Abrir em nova janela"));
+            QVERIFY2(tab && win, qPrintable(menuLines(menu).join(QLatin1Char('|'))));
             QCOMPARE(tree->currentIndex().data().toString(), keep.data().toString());   // the right click does not move the highlight
-            acts[0]->trigger();
+            tab->trigger();
             QCOMPARE(got.size(), 1);
             QCOMPARE(got[0].first, 1);                                       // 1 = new tab
             QCOMPARE(got[0].second, QDir(home_).filePath(dir));              // the path of the clicked item, not of a neighbour or the current folder
             got.clear();
-            acts[1]->trigger();
+            win->trigger();
             QCOMPARE(got.size(), 1); QCOMPARE(got[0].first, 2); QCOMPARE(got[0].second, QDir(home_).filePath(dir));
             menu->close();
             tree->setCurrentIndex(findRow(tree, QStringLiteral("Imagens")));         // (the new tab navigated: put the cursor back)
@@ -602,19 +623,17 @@ private Q_SLOTS:
         got.clear();
         QMenu* menu = rightClick(tree, tree->model()->index(0, 0, findRow(tree, QStringLiteral("Este Computador"))));
         QVERIFY(menu);
-        realActions(menu)[0]->trigger();
+        QVERIFY2(triggerRow(menu, QStringLiteral("Abrir em nova guia")), qPrintable(menuLines(menu).join(QLatin1Char('|'))));
         QCOMPARE(got.size(), 1); QCOMPARE(got[0].second, home_);
         menu->close();
     }
-    void mountEjectUnmountAndHideActOnTheClickedFakeItem() {
+    void mountEjectAndDisconnectActOnTheClickedFakeItem() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
         QVERIFY(showAndFocusPane(w, tree));
         auto pm = Fm::PlacesModel::globalInstance();
-        auto* proxy = qobject_cast<QSortFilterProxyModel*>(enginOf(w)->model()); QVERIFY(proxy);
         FakeDevices dev;
-        const auto cleanup = qScopeGuard([&] { static_cast<Fm::PlacesProxyModel*>(proxy)->setHidden(QStringLiteral("FAKE-UUID-B"), false); });
-        addVolume(dev, pm.get(), "Fake A", "FAKE-UUID-A"); addVolume(dev, pm.get(), "Fake B", "FAKE-UUID-B");
+        addVolume(dev, pm.get(), "Fake A", "FAKE-UUID-A"); addVolume(dev, pm.get(), "Fake B", "FAKE-UUID-B", "drive-optical");
         addMount(dev, pm.get(), "Share One", "smb://srv/one"); addMount(dev, pm.get(), "Share Two", "smb://srv/two");
         tree->setExpanded(findRow(tree, QStringLiteral("Este Computador")), true);
         tree->setExpanded(findRow(tree, QStringLiteral("Rede")), true);
@@ -623,50 +642,39 @@ private Q_SLOTS:
         const QStringList net = childTexts(tree, QStringLiteral("Rede"));      // (the host may have shares of its own: look at ours only)
         QVERIFY2(net.contains(QStringLiteral("Share One")) && net.indexOf(QStringLiteral("Share One")) < net.indexOf(QStringLiteral("Share Two")), qPrintable(net.join(QLatin1Char('|'))));   // non-native roots are shares
         QVERIFY(!childTexts(tree, QStringLiteral("Este Computador")).contains(QStringLiteral("Share One")));
-        // Mount / Eject on the SECOND volume only
+        // Montar / Ejetar on the SECOND volume (an optical one) only. An unmounted volume has no location: nothing else to offer.
         const QModelIndex b = childRow(tree, QStringLiteral("Este Computador"), QStringLiteral("Fake B"));
         QCOMPARE(srcItem(b), dev.items[1]);                                         // the node of B is B's item, not A's
         QMenu* menu = rightClick(tree, b); QVERIFY(menu);
-        QList<QAction*> acts = realActions(menu);
-        QStringList texts; for(QAction* a : acts) texts << a->text();
-        // Mount, Eject, Hide (an unmounted volume has no "open in new tab"), then "Mostrar todas as entradas" (always there: the
-        // applications entry is hidden by default)
-        QVERIFY2(acts.size() == 4, qPrintable(texts.join(QLatin1Char('|'))));
-        acts[0]->trigger();
+        QVERIFY2(menuLines(menu) == (QStringList{QStringLiteral("Expandir"), QStringLiteral("-"), QStringLiteral("Montar"), QStringLiteral("Ejetar")}), qPrintable(menuLines(menu).join(QLatin1Char('|'))));
+        QVERIFY2(triggerRow(menu, QStringLiteral("Montar")), qPrintable(menuLines(menu).join(QLatin1Char('|'))));
         QTRY_COMPARE_WITH_TIMEOUT(g_mountLog, (QStringList{QStringLiteral("FAKE-UUID-B")}), 3000);
         QTRY_COMPARE_WITH_TIMEOUT(g_finished, 1, 3000);
         QVERIFY(g_ejectLog.isEmpty());
         menu->close();
         menu = rightClick(tree, b); QVERIFY(menu);
-        realActions(menu)[1]->trigger();
+        QVERIFY2(triggerRow(menu, QStringLiteral("Ejetar")), qPrintable(menuLines(menu).join(QLatin1Char('|'))));
         QTRY_COMPARE_WITH_TIMEOUT(g_ejectLog, (QStringList{QStringLiteral("FAKE-UUID-B")}), 3000);
         QTRY_COMPARE_WITH_TIMEOUT(g_finished, 2, 3000);
         QCOMPARE(g_mountLog, (QStringList{QStringLiteral("FAKE-UUID-B")}));
+        menu->close();
+        // the local fake disk is not removable: no Ejetar
+        menu = rightClick(tree, childRow(tree, QStringLiteral("Este Computador"), QStringLiteral("Fake A"))); QVERIFY(menu);
+        QCOMPARE(menuLines(menu), (QStringList{QStringLiteral("Expandir"), QStringLiteral("-"), QStringLiteral("Montar")}));
         menu->close();
         // a click on A mounts A (and only A: the click path of the hidden view)
         const QModelIndex a = childRow(tree, QStringLiteral("Este Computador"), QStringLiteral("Fake A"));
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(80, tree->visualRect(a).center().y()));
         QTRY_COMPARE_WITH_TIMEOUT(g_mountLog, (QStringList{QStringLiteral("FAKE-UUID-B"), QStringLiteral("FAKE-UUID-A")}), 3000);
         QTRY_COMPARE_WITH_TIMEOUT(g_finished, 3, 3000);
-        // Unmount on the second share
+        // Desconectar-se on the second share (the Windows row of a mapped drive); nothing of libfm's Ocultar / Mostrar todas as entradas
         const QModelIndex s2 = childRow(tree, QStringLiteral("Rede"), QStringLiteral("Share Two"));
         menu = rightClick(tree, s2); QVERIFY(menu);
-        acts = realActions(menu);
-        QCOMPARE(acts.size(), 2);                                                    // Unmount, "Mostrar todas as entradas"
-        acts[0]->trigger();
+        QCOMPARE(menuLines(menu), (QStringList{QStringLiteral("Expandir"), QStringLiteral("-"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"), QStringLiteral("Desconectar-se")}));
+        QVERIFY2(triggerRow(menu, QStringLiteral("Desconectar-se")), qPrintable(menuLines(menu).join(QLatin1Char('|'))));
         QTRY_COMPARE_WITH_TIMEOUT(g_unmountLog, (QStringList{QStringLiteral("Share Two")}), 3000);
         QTRY_COMPARE_WITH_TIMEOUT(g_finished, 4, 3000);
         menu->close();
-        // Hide on B hides B and leaves A
-        menu = rightClick(tree, childRow(tree, QStringLiteral("Este Computador"), QStringLiteral("Fake B"))); QVERIFY(menu);
-        acts = realActions(menu);
-        QCOMPARE(acts.size(), 4);
-        acts[2]->trigger();                                              // checkable: the trigger toggles it on -> triggered(true)
-        menu->close();
-        QVERIFY(static_cast<Fm::PlacesProxyModel*>(proxy)->isHidden(QStringLiteral("FAKE-UUID-B")));
-        QVERIFY(!static_cast<Fm::PlacesProxyModel*>(proxy)->isHidden(QStringLiteral("FAKE-UUID-A")));
-        QTRY_VERIFY(!childTexts(tree, QStringLiteral("Este Computador")).contains(QStringLiteral("Fake B")));
-        QVERIFY(childTexts(tree, QStringLiteral("Este Computador")).contains(QStringLiteral("Fake A")));
         verifyMapping(tree);
     }
     void hotPlugKeepsTheTreeInSyncAndSurvivesRemovingSelectedAndExpandedNodes() {
@@ -1193,6 +1201,12 @@ private Q_SLOTS:
         // before constructing the window/models (as in the fluent-app dark listing test).
         ExplorerIcons::installTheme();
 
+        {   // bookmarks left by earlier tests of this process would add rows (item 11 made the pane 6 px taller): start from none
+            auto bookmarks = Fm::Bookmarks::globalInstance(); const auto all = bookmarks->items();
+            for(const auto& i : all) bookmarks->remove(i);
+            QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection);
+            QTest::qWait(100);
+        }
         QTemporaryDir fixture;
         makeFixture(fixture);
         for(int i = 0; i < 10; ++i) {
@@ -1219,7 +1233,7 @@ private Q_SLOTS:
         QVERIFY(details->isChecked() && !large->isChecked());
         QVERIFY(!cut->isEnabled());
         QVERIFY(!label->isVisible());
-        QVERIFY(!pane->verticalScrollBar()->isVisible());  // short fixture: do not force the reference's overflow rail
+        QVERIFY2(!pane->verticalScrollBar()->isVisible(), qPrintable(QStringLiteral("rows %1 max %2 vp %3").arg(pane->model()->rowCount()).arg(pane->verticalScrollBar()->maximum()).arg(pane->viewport()->height())));  // short fixture: do not force the reference's overflow rail
 
         const QString evidenceDir = qEnvironmentVariable("EXPLORER_DARK_PIXEL_ARTIFACTS");
         const QImage emptySelection = w.grab().toImage();
@@ -1266,7 +1280,10 @@ private Q_SLOTS:
         check("command bar", selected, QPoint(850, 110), "#191919");
         check("command divider", selected, QPoint(850, 135), "#3a3a3a");
         check("content", selected, QPoint(600, 570), "#191919");
-        check("navigation", selected, pane->viewport()->mapTo(&w, QPoint(120, 310)), "#191919");
+        // (item 11 moved the rows 6 px down: sample the 1 px gap at the top of the row under y=310, never a glyph)
+        const QModelIndex navRow = pane->indexAt(QPoint(120, 310 - pane->viewport()->mapTo(&w, QPoint(0, 0)).y()));
+        const int navY = navRow.isValid() ? pane->visualRect(navRow).bottom() + 1 - kExplorerNavItemHeight : 310 - pane->viewport()->mapTo(&w, QPoint(0, 0)).y();
+        check("navigation", selected, pane->viewport()->mapTo(&w, QPoint(120, navY)), "#191919");
         // The splitter handle's grab area extends over the panes; sample the painted line between them.
         check("navigation splitter", selected, splitter->mapTo(&w, QPoint(splitter->widget(0)->geometry().right() + 1, 310)), "#2b2b2b");
         check("status", selected, status->mapTo(&w, QPoint(800, 12)), "#1c1c1c");
@@ -1959,6 +1976,353 @@ private Q_SLOTS:
             QVERIFY2(near(inkLogical(img, QRectF(right - 22, cy(dl) - 8, 22, 17), t.paneBackground, 24), wantPin, mode), qPrintable(mode + QStringLiteral(": pin ink off the art's box")));
         }
     }
+    // =====================================================================================================================
+    // Phase 8 / item 5: the context menu of the pane, one table per node type (REPORT §3.3), item 7 (hand cursor), item 11 (top inset)
+    // =====================================================================================================================
+private Q_SLOTS:
+    void sidebarMenuHasTheMeasuredWindowsTablePerNodeType() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+        // Início: only Expandir (grey: no children), the two openers and "Fixar pasta atual em Acesso rápido" (Fixar em Iniciar omitted)
+        QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Início"))); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));
+        QVERIFY(isDisabled(m, QStringLiteral("Expandir"))); QVERIFY(!isBold(m, QStringLiteral("Expandir")));
+        m->close();
+        // pinned folder: Desafixar, openers, Terminal | Copiar como caminho | Enviar para | Copiar | Novo | Propriedades
+        for(const char* name : {"Downloads", "Documentos", "Imagens", "Músicas", "Vídeos", "Área de Trabalho"}) {
+            m = rightClick(tree, findRow(tree, QString::fromUtf8(name))); QVERIFY2(m, name);
+            QCOMPARE(menuLines(m), lines({"Expandir", "-", "Desafixar do Acesso rápido", "Abrir em nova guia", "Abrir em nova janela", "Abrir no Terminal", "-",
+                                          "Copiar como caminho", "-", "Enviar para", "-", "Copiar", "-", "Novo", "-", "Propriedades"}));
+            QVERIFY(isDisabled(m, QStringLiteral("Expandir")));
+            QVERIFY(subMenuOf(m, QStringLiteral("Enviar para")));     // ▸
+            QVERIFY(subMenuOf(m, QStringLiteral("Novo")));
+            m->close();
+        }
+        // Este Computador, collapsed then expanded: bold Expandir / Recolher; the Windows-only rows are gone
+        QVERIFY(!tree->isExpanded(pc));
+        m = rightClick(tree, pc); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "-", "Adicionar um local de rede"}));
+        QVERIFY(isBold(m, QStringLiteral("Expandir"))); QVERIFY(!isDisabled(m, QStringLiteral("Expandir")));
+        m->close();
+        tree->setExpanded(pc, true);
+        m = rightClick(tree, pc); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Recolher", "-", "Abrir em nova guia", "Abrir em nova janela", "-", "Adicionar um local de rede"}));
+        QVERIFY(isBold(m, QStringLiteral("Recolher")));
+        m->close();
+        // the personal folder (UserFolder table: no Propriedades, no Excluir here)
+        m = rightClick(tree, tree->model()->index(0, 0, pc)); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir no Terminal", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Copiar como caminho",
+                                      "-", "Enviar para", "-", "Copiar", "-", "Novo"}));
+        m->close();
+        // Rede (the row below it is machine dependent: only the head is fixed)
+        m = rightClick(tree, findRow(tree, QStringLiteral("Rede"))); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela"}));
+        m->close();
+        // Lixeira, when this session has one: Esvaziar Lixeira with its icon, grey while the bin is empty
+        const QModelIndex trash = findRow(tree, QStringLiteral("Lixeira"));
+        if(trash.isValid()) {
+            m = rightClick(tree, trash); QVERIFY(m);
+            QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Esvaziar Lixeira"}));
+            QVERIFY(menuAction(m, QStringLiteral("Esvaziar Lixeira")) && !menuAction(m, QStringLiteral("Esvaziar Lixeira"))->icon().isNull());
+            m->close();
+        }
+    }
+    void sidebarMenuWithShiftFollowsTheShiftTables() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        // Downloads with Shift (REPORT: Terminal moves above, Desafixar after it): the order differs from the plain menu
+        QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Downloads")), Qt::ShiftModifier); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Abrir no Terminal", "-", "Desafixar do Acesso rápido", "Copiar como caminho",
+                                      "-", "Enviar para", "-", "Copiar", "-", "Novo", "-", "Propriedades"}));
+        m->close();
+        m = rightClick(tree, findRow(tree, QStringLiteral("Início")), Qt::ShiftModifier); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));   // Abrir em novo processo omitted
+        m->close();
+        m = rightClick(tree, findRow(tree, QStringLiteral("Este Computador")), Qt::ShiftModifier); QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "-", "Adicionar um local de rede"}));
+        m->close();
+    }
+    void sidebarMenuIsTheClassicOwnerDrawLookWithMeasuredWidthHeightAndIcons() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        QVERIFY(!ExplorerContextMenu::classicEnabled());      // the option of the file menus is off: this surface is classic anyway
+        QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Downloads"))); QVERIFY(m);
+        QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
+        QCOMPARE(m->styleSheet(), ExplorerContextMenu::classicStyleSheet(ExplorerAnimation::darkMode(), m->property("explorerShift").toInt()));     // (the icon/check column shift depends on the rows that have an icon)
+        // width by the classic mechanism (36 + widest text + 76), height = 24 per row + 7 per separator + 10 (REPORT §3.1)
+        QCOMPARE(m->minimumWidth(), ExplorerContextMenu::classicMenuWidth(m));
+        QVERIFY2(m->width() >= m->minimumWidth() && m->width() <= m->minimumWidth() + 2, qPrintable(QStringLiteral("%1 vs %2").arg(m->width()).arg(m->minimumWidth())));
+        int rowsN = 0, seps = 0; for(QAction* a : m->actions()) (a->isSeparator() ? seps : rowsN)++;
+        QCOMPARE(m->height(), 24 * rowsN + 7 * seps + 10);
+        // submenu rows have the arrow (an attached menu), only the Terminal row has an icon (Esvaziar Lixeira is the other Windows one)
+        for(QAction* a : m->actions()) {
+            if(a->isSeparator()) continue;
+            const QString t = ExplorerNavMenu::plain(a->text());
+            QCOMPARE(a->menu() != nullptr, t == QLatin1String("Enviar para") || t == QLatin1String("Novo"));
+            QCOMPARE(!a->icon().isNull(), ExplorerIcons::cleanSetActive() && t == QLatin1String("Abrir no Terminal"));
+        }
+        QVERIFY(m->findChild<QMenu*>());
+        m->close();
+    }
+    void sidebarMenuActsOnTheClickedPlace() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        Fm::SidePane* pane = paneOf(w);
+        QStringList terminal, newFolder; QList<QPair<int, QString>> chdir;
+        // the window's own handlers would start a real terminal / open the new-folder dialog: only the requests are checked here
+        QObject::disconnect(pane, &Fm::SidePane::openFolderInTerminalRequested, &w, nullptr);
+        QObject::disconnect(pane, &Fm::SidePane::createNewFolderRequested, &w, nullptr);
+        QObject::connect(pane, &Fm::SidePane::openFolderInTerminalRequested, pane, [&](const Fm::FilePath& p) { terminal << QString::fromUtf8(p.localPath().get()); });
+        QObject::connect(pane, &Fm::SidePane::createNewFolderRequested, pane, [&](const Fm::FilePath& p) { newFolder << QString::fromUtf8(p.localPath().get()); });
+        QObject::connect(pane, &Fm::SidePane::chdirRequested, pane, [&](int t, const Fm::FilePath& p) { chdir << qMakePair(t, QString::fromUtf8(p.localPath().get())); });
+        const QString docs = QDir(home_).filePath(QStringLiteral("Documents"));
+        const QModelIndex doc = findRow(tree, QStringLiteral("Documentos"));
+        // Terminal / Novo > Pasta / Copiar como caminho / Copiar: all on the clicked folder
+        QMenu* m = rightClick(tree, doc); QVERIFY(m);
+        QVERIFY2(triggerRow(m, QStringLiteral("Abrir no Terminal")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QCOMPARE(terminal, QStringList{docs});
+        m->close();
+        m = rightClick(tree, doc); QVERIFY(m);
+        QMenu* novo = subMenuOf(m, QStringLiteral("Novo")); QVERIFY(novo);
+        QCOMPARE(novo->actions().size(), 1); QCOMPARE(ExplorerNavMenu::plain(novo->actions()[0]->text()), QStringLiteral("Pasta"));
+        novo->actions()[0]->trigger();
+        QCOMPARE(newFolder, QStringList{docs});
+        m->close();
+        m = rightClick(tree, doc); QVERIFY(m);
+        QVERIFY2(triggerRow(m, QStringLiteral("Copiar como caminho")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QCOMPARE(QApplication::clipboard()->text(), QStringLiteral("\"%1\"").arg(docs));
+        m->close();
+        m = rightClick(tree, doc); QVERIFY(m);
+        QApplication::clipboard()->clear();
+        QVERIFY2(triggerRow(m, QStringLiteral("Copiar")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QVERIFY(QApplication::clipboard()->mimeData() && QApplication::clipboard()->mimeData()->hasUrls());
+        QCOMPARE(QApplication::clipboard()->mimeData()->urls().value(0).toLocalFile(), docs);
+        m->close();
+        // Início: "Fixar pasta atual" pins the folder shown in the window
+        const QString current = fx.path();
+        m = rightClick(tree, findRow(tree, QStringLiteral("Início"))); QVERIFY(m);
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto pinnedPaths = [&] { QStringList out; for(const auto& i : bookmarks->items()) out << QString::fromUtf8(i->path().localPath().get()); return out; };
+        const auto restore = qScopeGuard([&] { const auto all = bookmarks->items(); for(const auto& i : all) bookmarks->remove(i); QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection); });
+        QVERIFY(!pinnedPaths().contains(current));
+        QVERIFY2(triggerRow(m, QStringLiteral("Fixar pasta atual em Acesso rápido")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QVERIFY2(pinnedPaths().contains(current), qPrintable(pinnedPaths().join(QLatin1Char('|'))));
+        m->close();
+        // the new bookmark is a pinned folder of the pane: Desafixar removes it again
+        QTRY_VERIFY(findRow(tree, QFileInfo(current).fileName()).isValid());
+        // libfm re-reads the bookmarks file after the insert and the tree follows a moment later: until then the node is stale
+        QTRY_VERIFY_WITH_TIMEOUT(([&] { m = rightClick(tree, findRow(tree, QFileInfo(current).fileName())); if(m && menuAction(m, QStringLiteral("Desafixar do Acesso rápido"))) return true; if(m) m->close(); return false; })(), 5000);
+        QVERIFY2(triggerRow(m, QStringLiteral("Desafixar do Acesso rápido")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QVERIFY(!pinnedPaths().contains(current));
+        m->close();
+        // personal folder: Fixar no Acesso rápido -> bookmark -> Desafixar
+        tree->setExpanded(findRow(tree, QStringLiteral("Este Computador")), true);
+        const auto personalMenu = [&] { m = rightClick(tree, tree->model()->index(0, 0, findRow(tree, QStringLiteral("Este Computador")))); return m != nullptr; };
+        QTRY_VERIFY_WITH_TIMEOUT(personalMenu(), 5000);
+        QVERIFY2(triggerRow(m, QStringLiteral("Fixar no Acesso rápido")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QVERIFY2(pinnedPaths().contains(home_), qPrintable(pinnedPaths().join(QLatin1Char('|')) + QLatin1String(" / ") + home_));
+        m->close();
+        m = rightClick(tree, tree->model()->index(0, 0, findRow(tree, QStringLiteral("Este Computador")))); QVERIFY(m);
+        QVERIFY2(menuAction(m, QStringLiteral("Desafixar do Acesso rápido")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        m->close();
+        // Expandir / Recolher (let the rebuilds that the bookmark changes queued finish first)
+        QTest::qWait(400);
+        QVERIFY(tree->isExpanded(findRow(tree, QStringLiteral("Este Computador"))));
+        m = rightClick(tree, findRow(tree, QStringLiteral("Este Computador"))); QVERIFY(m);
+        QVERIFY2(triggerRow(m, QStringLiteral("Recolher")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QVERIFY(!tree->isExpanded(findRow(tree, QStringLiteral("Este Computador"))));
+        m->close();
+        m = rightClick(tree, findRow(tree, QStringLiteral("Este Computador"))); QVERIFY(m);
+        QVERIFY2(triggerRow(m, QStringLiteral("Expandir")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QVERIFY(tree->isExpanded(findRow(tree, QStringLiteral("Este Computador"))));
+        m->close();
+    }
+    void sidebarUnpinOfASystemFolderHidesItAndPropertiesOpensTheOwnWindow() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto* proxy = static_cast<Fm::PlacesProxyModel*>(qobject_cast<QSortFilterProxyModel*>(enginOf(w)->model())); QVERIFY(proxy);
+        QStringList hidden;
+        QObject::connect(paneOf(w), &Fm::SidePane::hiddenPlaceSet, paneOf(w), [&](const QString& uri, bool hide) { if(hide) hidden << uri; });
+        const QString uri = QUrl::fromLocalFile(QDir(home_).filePath(QStringLiteral("Videos"))).toString();
+        const auto restore = qScopeGuard([&] { proxy->setHidden(uri, false); });
+        // Propriedades: the app's own window for that folder
+        QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Vídeos"))); QVERIFY(m);
+        QVERIFY2(triggerRow(m, QStringLiteral("Propriedades")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        QDialog* dlg = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT((dlg = QApplication::activeModalWidget() ? qobject_cast<QDialog*>(QApplication::activeModalWidget()) : nullptr, [&] { for(QWidget* t : QApplication::topLevelWidgets()) if(t->objectName() == QLatin1String("explorerProperties") && t->isVisible()) { dlg = qobject_cast<QDialog*>(t); return true; } return false; }()), 3000);
+        dlg->close();
+        m->close();
+        // Desafixar on a system folder: the place is hidden (and the choice goes to the settings through hiddenPlaceSet)
+        m = rightClick(tree, findRow(tree, QStringLiteral("Vídeos"))); QVERIFY(m);
+        QVERIFY2(triggerRow(m, QStringLiteral("Desafixar do Acesso rápido")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
+        m->close();
+        QTRY_VERIFY(!findRow(tree, QStringLiteral("Vídeos")).isValid());
+        QCOMPARE(hidden.size(), 1);
+        QVERIFY(findRow(tree, QStringLiteral("Músicas")).isValid());          // the neighbours stay
+    }
+    void sidebarBackgroundMenuHasTheExpandOptionsAsMarks() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+        w.resize(1104, 1500); QTest::qWait(60);              // tall enough that the expanded tree still leaves background
+        tree->collapseAll();
+        for(QWidget* t : QApplication::topLevelWidgets()) if(auto* mm = qobject_cast<QMenu*>(t)) mm->close();
+        const QPoint pos(60, tree->viewport()->height() - 4);
+        QVERIFY(!tree->indexAt(pos).isValid());
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, tree->viewport()->mapToGlobal(pos));
+        QApplication::sendEvent(tree->viewport(), &ev); QTest::qWait(60);
+        QMenu* m = nullptr; for(QWidget* t : QApplication::topLevelWidgets()) if(auto* mm = qobject_cast<QMenu*>(t); mm && mm->isVisible()) m = mm;
+        QVERIFY(m);
+        QCOMPARE(menuLines(m), lines({"Expandir todas as pastas", "Expandir para pasta atual"}));      // Mostrar bibliotecas omitted: no libraries
+        QAction* all = menuAction(m, QStringLiteral("Expandir todas as pastas")); QAction* cur = menuAction(m, QStringLiteral("Expandir para pasta atual"));
+        QVERIFY(all && cur);
+        QVERIFY(all->isCheckable() && cur->isCheckable());
+        QVERIFY(!all->isChecked()); QVERIFY(cur->isChecked());
+        QCOMPARE(m->height(), 24 * 2 + 10);
+        all->trigger();
+        QVERIFY(tree->isExpanded(pc));
+        QVERIFY(!tree->indexAt(pos).isValid());
+        m->close();
+        QContextMenuEvent ev2(QContextMenuEvent::Mouse, pos, tree->viewport()->mapToGlobal(pos));
+        QApplication::sendEvent(tree->viewport(), &ev2); QTest::qWait(60);
+        m = nullptr; for(QWidget* t : QApplication::topLevelWidgets()) if(auto* mm = qobject_cast<QMenu*>(t); mm && mm->isVisible()) m = mm;
+        QVERIFY(m);
+        QVERIFY2(menuAction(m, QStringLiteral("Expandir todas as pastas")) && menuAction(m, QStringLiteral("Expandir todas as pastas"))->isChecked(), qPrintable(menuLines(m).join(QLatin1Char('|'))));     // the mark is the state
+        m->close();
+    }
+    void theRightClickedRowIsHighlightedWithTheAccentWhileTheMenuIsOpen() {
+        menuFixture();
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(const bool dark : {true, false}) {
+            QApplication::setPalette(dark ? darkPalette() : original);
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+            QVERIFY(showAndFocusPane(w, tree));
+            const QModelIndex row = findRow(tree, QStringLiteral("Documentos")), current = findRow(tree, QStringLiteral("Imagens"));
+            tree->setCurrentIndex(current); tree->viewport()->update(); QTest::qWait(30);
+            const int cy = tree->visualRect(row).bottom() + 1 - kExplorerNavItemHeight / 2;
+            const QString what = QLatin1String(dark ? "dark" : "light");
+            QImage before = grabView(tree);
+            QMenu* m = rightClick(tree, row); QVERIFY(m);
+            QTest::qWait(80);
+            const QImage img = grabView(tree);
+            // REPORT §3.1: dark fill (98,98,98) + 1 px border (96,205,255); light fill (204,232,255) + black border
+            const QColor fill = dark ? QColor(98, 98, 98) : QColor(204, 232, 255), border = dark ? QColor(96, 205, 255) : QColor(0, 0, 0);
+            QCOMPARE(hex(img.pixel(12, cy)), hex(fill.rgb()));
+            QCOMPARE(hex(img.pixel(3, cy)), hex(border.rgb()));
+            QCOMPARE(hex(img.pixel(12, tree->visualRect(findRow(tree, QStringLiteral("Downloads"))).center().y())), hex(before.pixel(12, tree->visualRect(findRow(tree, QStringLiteral("Downloads"))).center().y())));
+            QCOMPARE(tree->currentIndex().data().toString(), current.data().toString());      // the current folder keeps its own highlight
+            m->close();
+            QTRY_COMPARE(hex(grabView(tree).pixel(3, cy)), hex(before.pixel(3, cy)));          // back to normal when the menu closes
+            Q_UNUSED(what);
+        }
+    }
+
+    // ---- item 7: the hand of a link over the places, no underline; the arrow elsewhere ----
+    void hoveringAPlaceShowsThePointingHandWithoutUnderline() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        QWidget* vp = tree->viewport();
+        const QModelIndex doc = findRow(tree, QStringLiteral("Documentos")), pc = findRow(tree, QStringLiteral("Este Computador"));
+        QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
+        const int cy = tree->visualRect(doc).bottom() + 1 - kExplorerNavItemHeight / 2;
+        QTest::mouseMove(vp, QPoint(80, cy)); QTest::qWait(60);
+        QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
+        QTest::mouseMove(vp, QPoint(150, cy)); QTest::qWait(30);                         // anywhere on the row, also over the empty right part
+        QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
+        tree->scrollTo(pc); QTest::qWait(30);
+        const int pcy = tree->visualRect(pc).bottom() + 1 - kExplorerNavItemHeight / 2;
+        // a parent as well (when the pointer position exists on the screen: at 2x the offscreen screen is only 300 logical px high)
+        if(vp->screen()->geometry().contains(vp->mapToGlobal(QPoint(80, pcy)))) {
+            QTest::mouseMove(vp, QPoint(80, pcy)); QTest::qWait(30);
+            QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
+        }
+        // the 6 px above Início, the divider gap above Este Computador and the empty area below the last row are background: the arrow
+        QTest::mouseMove(vp, QPoint(80, 2)); QTest::qWait(30);
+        QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
+        QTest::mouseMove(vp, QPoint(80, tree->visualRect(pc).top() + 4)); QTest::qWait(30);
+        QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
+        QTest::mouseMove(vp, QPoint(80, vp->height() - 3)); QTest::qWait(30);
+        if(!tree->indexAt(QPoint(80, vp->height() - 3)).isValid()) QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);     // (only when the tree leaves a gap)
+        // back on a place, then out of the pane: the arrow again
+        QTest::mouseMove(vp, QPoint(80, cy)); QTest::qWait(30);
+        QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(60);
+        QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
+        // no underline anywhere: no font/style-sheet hover rule, and no text-coloured horizontal run under the hovered label
+        QVERIFY(!tree->font().underline());
+        for(const bool dark : {false, true}) QVERIFY(!explorerNavStyleSheet(dark).contains(QLatin1String("underline")) && !explorerNavStyleSheet(dark).contains(QLatin1String("text-decoration")));
+        QVERIFY(!tree->styleSheet().contains(QLatin1String("underline")) && !tree->styleSheet().contains(QLatin1String("text-decoration")));
+        QTest::mouseMove(vp, QPoint(80, cy)); QTest::qWait(80);
+        const QImage img = grabView(tree);
+        const QColor fill(img.pixel(12, cy));
+        const qreal dpr = img.devicePixelRatio() > 1.0 ? img.devicePixelRatio() : qreal(img.width()) / vp->width();
+        const QRect r(int(kTextLeftForTests * dpr), int((tree->visualRect(doc).bottom() + 1 - kExplorerNavItemHeight) * dpr), int(100 * dpr), int(kExplorerNavItemHeight * dpr));
+        int longestRun = 0;
+        for(int y = r.top(); y <= r.bottom(); ++y) {
+            int run = 0;
+            for(int x = r.left(); x < r.right(); ++x) {
+                const QColor c(img.pixel(x, y));
+                if(qAbs(c.lightness() - fill.lightness()) > 90) { ++run; longestRun = qMax(longestRun, run); } else run = 0;
+            }
+        }
+        QVERIFY2(longestRun < int(14 * dpr), qPrintable(QStringLiteral("a %1 px horizontal ink run: underline?").arg(longestRun)));      // letters are <= 9 px wide runs
+    }
+
+    // ---- item 11: Início starts 6 px under the top of the pane (REPORT §5), at every device pixel ratio ----
+    void firstRowStartsSixPixelsBelowThePaneTop() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : original);
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+            QVERIFY(showAndFocusPane(w, tree));
+            const qreal dpr = tree->devicePixelRatioF();
+            QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble());
+            const QModelIndex start = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads"));
+            QVERIFY(start.isValid() && dl.isValid());
+            QCOMPARE(tree->verticalScrollBar()->value(), 0);
+            // geometry: the first row owns the 6 px above its 32 px, every other row is exactly 32
+            QCOMPARE(tree->visualRect(start).top(), 0);
+            QCOMPARE(tree->visualRect(start).height(), kExplorerNavItemHeight + 6);
+            QCOMPARE(tree->visualRect(dl).top() - tree->visualRect(start).top(), kExplorerNavItemHeight + 6);
+            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight);
+            // pixels: select Início (dark/light fills differ from the pane) and find where the row's fill starts
+            tree->setCurrentIndex(start); QTest::qWait(60);
+            const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            QCOMPARE(img.devicePixelRatio(), dpr);
+            const QColor pane = explorerNavTokens(dark).paneBackground;
+            const int x = int(100 * dpr);
+            int top = -1, bottom = -1;
+            for(int y = 0; y < img.height(); ++y) {
+                const bool paneColour = QColor(img.pixel(x, y)) == pane;
+                if(!paneColour && top < 0) top = y;
+                if(!paneColour && top >= 0 && bottom < 0 && y > top) { /* keep scanning to the end of the fill */ }
+                if(top >= 0 && bottom < 0 && paneColour) bottom = y - 1;
+                if(bottom >= 0) break;
+            }
+            QVERIFY(top >= 0 && bottom > top);
+            QCOMPARE(top, int(std::lround(6 * dpr)));                                         // 6 logical px from the top of the viewport
+            QCOMPARE(bottom - top + 1, int(std::lround(kExplorerNavItemHeight * dpr)));        // a 32 px row, nothing glued to the edge
+        }
+    }
+
 };
 
 int main(int argc, char** argv) {

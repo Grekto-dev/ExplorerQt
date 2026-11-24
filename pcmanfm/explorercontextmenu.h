@@ -5,6 +5,7 @@
 #include <functional>
 #include <QString>
 #include <QStringList>
+#include <libfm-qt6/core/fileinfo.h>
 
 class QAction;
 class QMenu;
@@ -100,6 +101,9 @@ Palette palette(bool dark);
 void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured);
 // Same for the empty-area menu (no measured reference; same aesthetics).
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured);
+
+// "Enviar para ▸" of the file menu for the given local items (null when there is no real target). Used by the navigation pane menu.
+QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);
 
 // Pure helpers (also used by the tests).
 QString windowsQuotedPaths(const QStringList& paths);        // "C:\a"\n"C:\b" analogue: "/a"\n"/b"

@@ -1,0 +1,110 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// Phase 8 item 5: context menu of the navigation pane, one table per node type, measured on Windows 11 (26300, pt-BR, 96 dpi,
+// dark+light, with and without Shift): .state/p8/ref/REPORT.md §3.3 (rows, order, separators, bold/grey/arrow) and §3.1 (geometry).
+// The Windows menu of this surface is an owner-drawn classic menu in every configuration, so the app always gives it the classic
+// look (ExplorerContextMenu::applyClassicStyle: 36 px + widest text + 76 px width, 24 px rows, 7 px separators), independent of the
+// "menus clássicos" option that only governs the file-list menus.
+//
+// The module has no dependency on the tree: `windowsRows()` is the measured table as is, `entries()` is what this app shows
+// (rows it cannot perform are left out, and `omitted()` says which and why), `buildMenu()` makes the styled QMenu and reports the
+// clicked command through a callback. explorerstyle_nav.cpp supplies the context of a node and executes the commands.
+#pragma once
+#include <QList>
+#include <QString>
+#include <functional>
+
+class QMenu;
+class QWidget;
+
+namespace PCManFM {
+namespace ExplorerNavMenu {
+
+// Node types of the Windows navigation pane (REPORT §3.3 headings).
+enum class Kind {
+    Home,            // Início
+    Gallery,         // Galeria (the app has no such node; the table is kept for completeness and tested)
+    PinnedFolder,    // pasta fixada no Acesso rápido (system folders, Área de Trabalho, bookmarks)
+    FrequentFolder,  // pasta frequente, não fixada (the app keeps no frequent list: no node reaches this table)
+    TreeFolder,      // pasta comum numa árvore (hasChildren selects the "Usuários" table, otherwise the "OEM" one)
+    UserFolder,      // pasta do usuário (personal folder under Este Computador)
+    Computer,        // Este Computador
+    LocalDrive,      // unidade local (C:)
+    OpticalDrive,    // unidade de CD
+    NetworkDrive,    // unidade de rede mapeada / compartilhamento montado
+    Network,         // Rede
+    Trash,           // Lixeira
+    LibraryRoot,     // Bibliotecas (no node in the app)
+    Library,         // uma biblioteca (no node in the app)
+    Background       // área vazia da barra lateral
+};
+
+// A command of the menu. `Sep` is the separator marker of the tables.
+enum class Cmd {
+    Sep, Expand, NewProcess, NewTab, NewWindow, PinCurrent, Pin, RemoveFrequent, Terminal, PowerShell, Defender, BitLocker,
+    Grant, RestoreVersions, IncludeLibrary, PinToStart, CopyPath, SendTo, Cut, Copy, Delete, Rename, New, Properties, Format,
+    Eject, Disconnect, Manage, MapDrive, DisconnectDrive, AddNetworkPlace, EmptyTrash, RestoreLibraries, HideFromNav,
+    ShowLibraries, ExpandAll, ExpandToCurrent,
+    Mount,          // NOT a Windows row: Windows mounts every volume by itself. Kept for an unmounted volume (the old libfm "Montar")
+    NewFolder       // the one entry of the "Novo" submenu (not a row of the tables)
+};
+
+// What the menu needs to know about the node. Defaults describe a plain, non-expandable node with nothing available.
+struct Context {
+    Kind kind = Kind::TreeFolder;
+    bool shift = false;
+    bool hasChildren = false;      // the node has children in the tree: Expandir/Recolher is enabled and the default (bold) row
+    bool expanded = false;         // "Recolher" instead of "Expandir"
+    bool pinned = false;           // the folder is already in the Quick access: "Desafixar do Acesso rápido"
+    bool openable = true;          // has a location to open in a new tab/window (an unmounted volume has none)
+    bool native = false;           // a local folder: Copiar, Copiar como caminho, Terminal, Enviar para, Novo, Propriedades
+    bool pinnable = false;         // can enter the Quick access (a local folder)
+    bool currentFolderPinnable = false;   // Início: "Fixar pasta atual em Acesso rápido" needs a local current folder
+    bool terminalConfigured = false;
+    bool trashEmpty = true;        // Esvaziar Lixeira stays in the menu, greyed (Windows greys it for an empty bin)
+    bool unmounted = false;        // a volume that is not mounted: nothing to open, "Montar" is offered
+    bool removable = false;        // a removable drive that is not optical (unmeasured on Windows: the local-drive table plus Ejetar)
+    bool canEject = false;
+    bool canDisconnect = false;
+    bool expandAllChecked = false;       // background menu marks
+    bool expandToCurrentChecked = true;
+};
+
+// One row of what the app shows.
+struct Entry {
+    Cmd cmd = Cmd::Sep;
+    QString text;                  // pt-BR with the Windows access key marked by '&'
+    bool enabled = true;
+    bool bold = false;             // the default verb
+    bool checkable = false, checked = false;
+    bool submenu = false;          // ▸
+    bool isSeparator() const { return cmd == Cmd::Sep; }
+};
+
+// A row of the Windows table the app does not show.
+struct Omitted { Cmd cmd; QString label; QString reason; };
+
+// The measured table of Windows for the node (separators included), before any omission.
+QList<Cmd> windowsRows(const Context& ctx);
+// Windows text of a command given the state (Expandir/Recolher, Fixar/Desafixar ...), access key marked by '&'.
+QString windowsText(Cmd cmd, const Context& ctx);
+// null when the app shows the command for this node; otherwise why it does not.
+const char* omissionReason(Cmd cmd, const Context& ctx);
+// The table after the omissions: no leading/trailing/double separators.
+QList<Entry> entries(const Context& ctx);
+// Rows of the Windows table the app leaves out for this node, with the reason.
+QList<Omitted> omitted(const Context& ctx);
+// Plain text (no access key) of a Windows row, for tables and tests.
+QString plain(const QString& text);
+// Windows height of a menu of the given rows (REPORT §3.1: 24 px rows, 7 px separators, +10 for border and padding).
+int windowsHeight(const QList<Cmd>& rows);
+
+struct Hooks {
+    std::function<void(Cmd)> run;                         // called when a row is triggered
+    std::function<QMenu*(QMenu* parent)> sendTo;          // builds "Enviar para ▸"; null result drops the row
+};
+// Builds the classic-styled popup. The caller pops it up. `parent` owns it (WA_DeleteOnClose is the caller's choice).
+QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent);
+
+}  // namespace ExplorerNavMenu
+}  // namespace PCManFM
