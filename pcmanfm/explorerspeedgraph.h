@@ -68,6 +68,7 @@ private:
     void rescale();
     void pushRing(const Sample& s);
     void notifyAccessibility();
+    QString lastAnnounced_;   // value last sent to assistive technology: an unchanged value is not announced again
 
     // Ring buffer: size_ items starting at head_.
     QVector<Sample> ring_;

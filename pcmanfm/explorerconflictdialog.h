@@ -18,6 +18,8 @@ class ExplorerConflictDialog : public QDialog {
 public:
     enum class Result { Cancel, Replace, Skip, KeepBoth, DecideEach, Retry };
     enum class Kind { Single, Multiple, Error };
+    // Buttons of the error page: retry or give up the whole operation; the same plus "Ignorar" (skip this item); a bare "OK" (critical: nothing to choose).
+    enum class ErrorChoices { RetryCancel, RetrySkipCancel, OkOnly };
     struct FileFacts {
         QString name;           // file name
         QString folder;         // name of its folder ("src", "dst1")
@@ -29,20 +31,27 @@ public:
     static ExplorerConflictDialog* single(const QString& summaryHtml, const FileFacts& src, const FileFacts& dest, QWidget* parent = nullptr);
     static ExplorerConflictDialog* multiple(const QString& summaryHtml, int count, QWidget* parent = nullptr);
     // Error page (Arquivo em Uso, permission, other): `title`, `message`, optional file facts; buttons Tentar novamente / Cancelar.
-    static ExplorerConflictDialog* error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent = nullptr);
+    static ExplorerConflictDialog* error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent = nullptr,
+                                       ErrorChoices choices = ErrorChoices::RetryCancel);
 
     Result result() const { return result_; }
     Kind kind() const { return kind_; }
     // The comparison page "Conflito de Arquivo" (checkboxes of the versions to keep); returns Cancel when dismissed.
     Result compare();
     // Name for "keep both": "name (2).ext", the first free number is chosen by the caller (it knows the destination).
-    static QString numberedName(const QString& name, int number);
+    // A leading dot is part of the name (".bashrc" -> ".bashrc (2)"), "a.tar.gz" keeps its double extension ("a (2).tar.gz"), a folder has no extension ("a.2026" -> "a.2026 (2)").
+    static QString numberedName(const QString& name, int number, bool directory = false);
+    // Same rule on the raw bytes of a file name (names need not be valid UTF-8; nothing is decoded or re-encoded).
+    static QByteArray numberedNameBytes(const QByteArray& name, int number, bool directory = false);
 
     ExplorerDialogChrome* chrome() const { return chrome_; }
     int optionCount() const { return int(options_.size()); }
     QPushButton* optionButton(int i) const;
     QPushButton* retryButton() const { return retry_; }
     QPushButton* cancelButton() const { return cancel_; }
+    QPushButton* skipButton() const { return skip_; }
+    // Index of the option that has the focus (= the highlighted row = the one Enter/Space act on), -1 when another widget has it.
+    int focusedOption() const;
     QString headline() const;
     void setCompareChoiceForTesting(bool keepSource, bool keepDestination);
 
@@ -59,7 +68,8 @@ private:
     void addOption(Result result, const QString& text, int glyph);
     void applyTheme();
     void finish(Result r);
-    void moveHighlight(int delta);
+    void moveFocus(int delta);
+    void focusSafeOption();
 
     Kind kind_;
     Result result_ = Result::Cancel;
@@ -70,10 +80,10 @@ private:
     QList<Result> optionResults_;
     QPushButton* retry_ = nullptr;
     QPushButton* cancel_ = nullptr;
+    QPushButton* skip_ = nullptr;
     QLabel* preview_ = nullptr;
     QLabel* facts_ = nullptr;
     FileFacts src_, dest_;
     bool keepSource_ = false, keepDestination_ = false, haveCompareTestChoice_ = false;
-    int highlight_ = 0;
     int footerY_ = 0;
 };

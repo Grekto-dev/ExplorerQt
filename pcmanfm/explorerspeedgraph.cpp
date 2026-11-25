@@ -209,7 +209,10 @@ QString ExplorerSpeedGraph::speedText() const {
 
 void ExplorerSpeedGraph::notifyAccessibility() {
     if(!QAccessible::isActive()) return;
-    QAccessibleValueChangeEvent event(this, speedText());
+    const QString text = speedText();
+    if(text == lastAnnounced_) return;   // the dialog refreshes ~10 times a second: only a changed value is worth an event
+    lastAnnounced_ = text;
+    QAccessibleValueChangeEvent event(this, text);
     QAccessible::updateAccessibility(&event);
 }
 
