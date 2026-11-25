@@ -405,7 +405,6 @@ protected:
     void drawBranches(QPainter*, const QRect&, const QModelIndex&) const override {}
 
     bool viewportEvent(QEvent* e) override {
-        if(qEnvironmentVariableIsSet("NAVDBG") && (e->type() == QEvent::MouseMove || e->type() == QEvent::HoverMove || e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave || e->type()==QEvent::MouseButtonPress || e->type()==QEvent::MouseButtonRelease)) qWarning() << "ev" << e->type();
         if(e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave) viewport()->update();
         // Item 7: the hand of a link over a place (its 32 px row), the arrow over the background (6 px above Início, the divider gap of
         // Este Computador, the empty area) and outside the pane. The label is never underlined: nothing here changes the font on hover.
