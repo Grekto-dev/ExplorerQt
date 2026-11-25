@@ -27,7 +27,7 @@ from pathlib import Path
 
 from PIL import Image
 from Xlib import X, XK, display, protocol
-from Xlib.ext import xtest
+from Xlib.ext import xtest, shape
 
 MARGIN_LOGICAL = 24   # ExplorerWindowShape::kShadowMargin
 RADIUS_LOGICAL = 8    # ExplorerWindowShape::kRadius
@@ -269,7 +269,28 @@ def main():
             f4 = frame_of(main_id)
             result['resize'] = {'start': [f2['w'], f2['h']], 'after_edge': [f3['w'], f3['h']], 'after_corner': [f4['w'], f4['h']]}
             if f4['margin']:
-                drag(f4['x'] + f4['w'] + int(f4['margin'] // 2), f4['y'] + f4['h'] // 2, 20, 0)   # in the transparent margin, right of the frame
+                # the transparent shadow margin: click-through but for a thin band (kResizeOutside = 8 logical px) outside the visible frame.
+                # Read what the server delivers: the window's INPUT shape, and which window is under the pointer 20 px / 4 px right of the frame.
+                midy = f4['y'] + f4['h'] // 2
+                wobj = conn.create_resource_object('window', main_id)
+                try:
+                    rects = wobj.shape_get_rectangles(shape.SK.Input).rectangles
+                    result['input_shape'] = [[r_.x, r_.y, r_.width, r_.height] for r_ in rects]
+                    result['input_shape_frame'] = [f4['w'], f4['h']]
+                except Exception as exc:   # (no SHAPE extension)
+                    result['input_shape'] = 'unavailable: %r' % exc
+                def under(dx):
+                    mouse(f4['x'] + f4['w'] - 1 + dx, midy, .25)
+                    child = scr.root.query_pointer().child
+                    return child.id if child else 0
+                result['pointer_under'] = {'main': main_id, 'inside_4': under(-4), 'out_4': under(int(4 * S)), 'out_7': under(int(7 * S)), 'out_20': under(int(20 * S))}
+                f4b = frame_of(main_id)
+                # 20 px out: the press goes to whatever is below (the desktop): nothing resizes
+                drag(f4['x'] + f4['w'] + int(20 * S), midy, 20, 0)
+                f5a = frame_of(main_id)
+                result['resize']['after_far_margin_drag'] = [f5a['w'], f5a['h']]
+                # 4 px out: inside the band, the window resizes as from its own edge
+                drag(f5a['x'] + f5a['w'] + int(4 * S), f5a['y'] + f5a['h'] // 2, 20, 0)
                 f5 = frame_of(main_id)
                 result['resize']['after_margin_drag'] = [f5['w'], f5['h']]
             fN = frame_of(main_id)
@@ -289,6 +310,13 @@ def main():
             st = wm_state(main_id)
             fm = frame_of(main_id)
             result['maximized'] = {'by': how, 'double_click_maximizes': via_double_click, 'state': st, 'frame': fm, 'extents': extents(main_id), 'edge_constraints': prop_value(xprop(main_id, '_GTK_EDGE_CONSTRAINTS'))}
+
+            def input_rects(wid):
+                try:
+                    return [[r_.x, r_.y, r_.width, r_.height] for r_ in conn.create_resource_object('window', wid).shape_get_rectangles(shape.SK.Input).rectangles]
+                except Exception as exc:
+                    return 'unavailable: %r' % exc
+            result['maximized']['input_shape'] = input_rects(main_id); result['maximized']['outer'] = frame_of(main_id)['outer']
             imm = shot('maximized')
             crop_corners(imm, fm, 'corners-maximized')
             result['maximized']['top_row'] = [imm.getpixel((dx, 0)) for dx in (0, 1, 2, 5, 12, 100)]
@@ -302,6 +330,7 @@ def main():
             time.sleep(1.5)
             fr = frame_of(main_id)
             result['restored'] = {'frame': fr, 'extents': extents(main_id), 'size_equals_before_maximize': abs(fr['w'] - fN['w']) <= 1 and abs(fr['h'] - fN['h']) <= 1, 'before': [fN['w'], fN['h']]}
+            result['restored']['input_shape'] = input_rects(main_id)
             imr = shot('restored'); crop_corners(imr, fr, 'corners-restored'); result['corners_restored'] = corner_facts(imr, fr)
             # ---- minimize / restore
             click(fr['x'] + fr['w'] - int(115 * S), fr['y'] + int(15 * S))
@@ -410,7 +439,20 @@ def verify(result, args):
         need(r['after_edge'][0] >= r['start'][0] + 70, 'resize from the right edge: %r' % r)
         need(r['after_corner'][0] >= r['after_edge'][0] + 30 and r['after_corner'][1] >= r['start'][1] + 20, 'resize from the corner: %r' % r)
         if 'after_margin_drag' in r:
-            need(r['after_margin_drag'][0] >= r['after_corner'][0] + 20, 'resize by dragging the transparent margin: %r' % r)
+            need(r['after_far_margin_drag'] == r['after_corner'], 'a drag started 20 px outside the visible frame (transparent margin) must not resize: %r' % r)
+            need(r['after_margin_drag'][0] >= r['after_far_margin_drag'][0] + 20, 'a drag started 4 px outside the visible frame (inside the resize band) must resize: %r' % r)
+            pu = result['pointer_under']
+            need(pu['inside_4'] == pu['main'] and pu['out_4'] == pu['main'] and pu['out_7'] == pu['main'], 'the window must be under the pointer inside the frame and in the 8 px band: %r' % pu)
+            need(pu['out_20'] != pu['main'], 'the window must NOT be under the pointer 20 px outside the frame (the margin lets the pointer through): %r' % pu)
+            isr = result.get('input_shape')
+            b = int(round(8 * S)); m = margin
+            if isinstance(isr, list) and len(isr) == 1:
+                x_, y_, w_, h_ = isr[0]
+                need(abs(x_ - (m - b)) <= 1 and abs(y_ - (m - b)) <= 1, 'input shape origin %r, expected the frame minus the 8 px band (%d,%d)' % (isr[0], m - b, m - b))
+                fw, fh = result['input_shape_frame']
+                need(abs((x_ + w_) - (m + fw + b)) <= 1 and abs((y_ + h_) - (m + fh + b)) <= 1, 'input shape %r: its far corner must be the frame plus the band (%d,%d)' % (isr[0], m + fw + b, m + fh + b))
+            else:
+                need(False, 'the window must publish one INPUT shape rectangle (frame + band): %r' % (isr,))
         mx = result['maximized']
         need('MAXIMIZED_HORZ' in mx['state'] and 'MAXIMIZED_VERT' in mx['state'], 'double click on the title did not maximize: %r' % mx['state'])
         need(not mx['extents'] or mx['extents'] == [0] * 4, 'maximized window must publish no shadow margin: %r' % mx['extents'])
@@ -419,10 +461,17 @@ def verify(result, args):
         need(len({tuple(p) for p in top}) == 1, 'maximized top row is not one straight colour (square corner expected): %r' % top)
         bl = mx['bottom_left']
         need(len({tuple(p) for p in bl}) == 1, 'maximized bottom edge is not straight at the corner: %r' % bl)
+        isx = mx.get('input_shape')
+        o = mx['outer']
+        need(isinstance(isx, list) and (len(isx) == 0 or (len(isx) == 1 and isx[0][0] <= 0 and isx[0][1] <= 0 and isx[0][2] >= o['w'] and isx[0][3] >= o['h'])),
+             'a maximized window takes the pointer over its whole area: input shape %r for %r' % (isx, o))
         rs = result['restored']
         need(rs['size_equals_before_maximize'], 'restoring gave another visible size: %r (before %r)' % (rs['frame'], rs['before']))
         if args.expect == 'compositor':
             need(rs['extents'] == [margin] * 4, 'restored window lost its shadow margin: %r' % rs['extents'])
+            rsx = rs.get('input_shape')
+            b8 = int(round(8 * S))
+            need(isinstance(rsx, list) and len(rsx) == 1 and abs(rsx[0][0] - (margin - b8)) <= 1 and abs(rsx[0][1] - (margin - b8)) <= 1, 'the restored window must take the pointer only in the frame + band again: input shape %r' % (rsx,))
             for k in ('TL', 'TR', 'BL', 'BR'):
                 cr = result['corners_restored'][k]
                 need(lum(cr['corner']) > 0.25 * lum(cr['desktop']) + 1, 'restored %s corner is dark %r' % (k, cr['corner']))

@@ -764,13 +764,15 @@ protected:
         if(event->type() != QEvent::MouseButtonPress && event->type() != QEvent::MouseMove) return false;
         auto* mouse = static_cast<QMouseEvent*>(event);
         // Edges are those of the VISIBLE frame; the transparent shadow margin around it is part of the edge (like a GTK client-side window).
-        const QRect frame = ExplorerWindowShapeController::visibleFrame(window_);
-        const QPoint p = window_->mapFromGlobal(mouse->globalPosition().toPoint()) - frame.topLeft();
+        const QPoint p = window_->mapFromGlobal(mouse->globalPosition().toPoint());
         Qt::Edges edges;
-        if(p.x() < 5) edges |= Qt::LeftEdge;
-        if(p.x() >= frame.width()-5) edges |= Qt::RightEdge;
-        if(p.y() < 5) edges |= Qt::TopEdge;
-        if(p.y() >= frame.height()-5) edges |= Qt::BottomEdge;
+        if(auto* shape = ExplorerWindowShapeController::of(window_)) edges = shape->resizeEdgesAt(p);
+        else {
+            if(p.x() < 5) edges |= Qt::LeftEdge;
+            if(p.x() >= window_->width()-5) edges |= Qt::RightEdge;
+            if(p.y() < 5) edges |= Qt::TopEdge;
+            if(p.y() >= window_->height()-5) edges |= Qt::BottomEdge;
+        }
         if(event->type() == QEvent::MouseButtonPress && mouse->button() == Qt::LeftButton && edges && window_->windowHandle()) return window_->windowHandle()->startSystemResize(edges);
         if(event->type() == QEvent::MouseMove) {
             if(cursorWidget_ && (cursorWidget_ != w || !edges)) cursorWidget_->unsetCursor();
