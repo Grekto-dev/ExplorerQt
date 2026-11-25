@@ -184,6 +184,9 @@ private Q_SLOTS:
         QCOMPARE(shape->margin(), m);
         QCOMPARE(ExplorerWindowShapeController::visibleFrame(w.get()), QRect(m, m, w->width() - 2 * m, w->height() - 2 * m));
         QCOMPARE(ExplorerWindowShapeController::visibleSize(w.get()), QSize(1104, 642));
+        // (what the tab drag uses to decide that a tab left the window: the visible frame in global coordinates, not the shadow margin)
+        QCOMPARE(ExplorerWindowShapeController::visibleFrameGlobal(w.get()), QRect(w->mapToGlobal(QPoint(m, m)), QSize(1104, 642)));
+        QVERIFY(!ExplorerWindowShapeController::visibleFrameGlobal(w.get()).contains(w->mapToGlobal(QPoint(m / 2, w->height() / 2))));   // a point in the margin is outside
         QCOMPARE(w->contentsMargins().left(), m + 1);   // content inside margin + 1 px border
         QVERIFY(w->minimumWidth() >= 760 + 2 * m && w->minimumHeight() >= 420 + 2 * m);
         const qreal dpr = w->devicePixelRatioF();

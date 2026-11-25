@@ -102,7 +102,7 @@ void TabBar::mouseMoveEvent(QMouseEvent *event)
 
     if((event->buttons() & Qt::LeftButton)
        && dragStarted_
-       && !QRect(window()->mapToGlobal(ExplorerWindowShapeController::visibleFrame(window()).topLeft()), ExplorerWindowShapeController::visibleFrame(window()).size()).contains(event->globalPosition().toPoint())) {
+       && !ExplorerWindowShapeController::visibleFrameGlobal(window()).contains(event->globalPosition().toPoint())) {
         if(currentIndex() == -1) {
             return;
         }

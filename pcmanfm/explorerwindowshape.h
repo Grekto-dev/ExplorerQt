@@ -66,6 +66,8 @@ public:
 
     // The visible frame in window coordinates (the whole window when nothing is attached, the shadow margin is excluded otherwise).
     static QRect visibleFrame(const QWidget* window);
+    // The same in global coordinates (the window's geometry() minus the shadow margin).
+    static QRect visibleFrameGlobal(const QWidget* window);
     // Whole-window size that has `visible` as its visible frame now (adds the shadow margin), and the opposite.
     static QSize outerSize(const QWidget* window, const QSize& visible);
     static QSize visibleSize(const QWidget* window);

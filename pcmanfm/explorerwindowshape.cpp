@@ -309,6 +309,10 @@ QRect ExplorerWindowShapeController::visibleFrame(const QWidget* window) {
     if(auto* c = of(window)) return c->frame();
     return window->rect();
 }
+QRect ExplorerWindowShapeController::visibleFrameGlobal(const QWidget* window) {
+    const QRect frame = visibleFrame(window);
+    return QRect(window->mapToGlobal(frame.topLeft()), frame.size());
+}
 QSize ExplorerWindowShapeController::outerSize(const QWidget* window, const QSize& visible) {
     auto* c = of(window);
     const int m = c ? c->marginWanted_ : 0;
