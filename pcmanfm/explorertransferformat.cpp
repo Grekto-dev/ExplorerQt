@@ -41,6 +41,12 @@ QString speed(double bytesPerSecond) {
 
 QString speedLabel(double bytesPerSecond) { return QStringLiteral("Velocidade: %1").arg(speed(bytesPerSecond)); }
 
+QString count(std::uint64_t n);
+QString itemsSpeedLabel(double itemsPerSecond) {
+    const std::uint64_t n = itemsPerSecond > 0 ? static_cast<std::uint64_t>(std::min(itemsPerSecond, 1.0e15)) : 0;
+    return QStringLiteral("Velocidade: %1 %2/s").arg(count(n), n == 1 ? QStringLiteral("item") : QStringLiteral("itens"));
+}
+
 QString count(std::uint64_t n) {
     QString digits = QString::number(n);
     for(int i = digits.size() - 3; i > 0; i -= 3) digits.insert(i, QLatin1Char('.'));
@@ -50,28 +56,35 @@ QString count(std::uint64_t n) {
 QString items(std::uint64_t n) { return n == 1 ? QStringLiteral("1 item") : QStringLiteral("%1 itens").arg(count(n)); }
 
 QString remaining(unsigned int seconds) {
+    // Windows 11 "Cerca de ..." (observed on the VM, docs/fidelity/transfer-dialog.md section 2): the estimate is shown on a coarse grid
+    // that gets coarser as it grows: 5 s steps up to 30 s, then 45 and "60 segundos" (never "1 minuto"), 15 s steps up to 3 min
+    // ("1 minuto e 15 segundos", "2 minutos", "2 minutos e 45 segundos"), 30 s steps beyond ("3 minutos e 30 segundos",
+    // "6 minutos e 30 segundos"), whole minutes ("14 minutos", "30 minutos") and, from an hour, hours and 5-minute steps
+    // ("2 horas e 25 minutos"). Rounded up here (never promises less than the engine's estimate). NOT MEASURED: where exactly the
+    // 30 s step turns into whole minutes (10 min here) and the hour wording of 1 h / exact hours.
     if(seconds == 0) return QString();
     const auto plural = [](unsigned v, const char* one, const char* many) {
         return QStringLiteral("%1 %2").arg(v).arg(QString::fromLatin1(v == 1 ? one : many));
     };
-    if(seconds < 60) {
-        const unsigned rounded = std::max(5u, (seconds + 4) / 5 * 5);
-        return rounded >= 60 ? QStringLiteral("1 minuto") : plural(rounded, "segundo", "segundos");
+    const auto ceilTo = [](unsigned v, unsigned step) { return (v + step - 1) / step * step; };
+    unsigned s = seconds;
+    if(s <= 30) return plural(std::max(5u, ceilTo(s, 5)), "segundo", "segundos");
+    if(s <= 60) return plural(ceilTo(s, 15), "segundo", "segundos");
+    if(s <= 180) s = ceilTo(s, 15);
+    else if(s <= 600) s = ceilTo(s, 30);
+    else if(s < 3600) {
+        const unsigned minutes = (s + 59) / 60;
+        if(minutes < 60) return plural(minutes, "minuto", "minutos");
+        s = 3600;
+    } else s = ceilTo(s, 300);
+    if(s >= 3600) {
+        const unsigned hours = s / 3600, minutes = s % 3600 / 60;
+        if(minutes == 0) return plural(hours, "hora", "horas");
+        return QStringLiteral("%1 e %2").arg(plural(hours, "hora", "horas"), plural(minutes, "minuto", "minutos"));
     }
-    if(seconds < 120) {
-        const unsigned rest = (seconds - 60 + 4) / 5 * 5;
-        if(rest == 0) return QStringLiteral("1 minuto");
-        if(rest >= 60) return QStringLiteral("2 minutos");
-        return QStringLiteral("1 minuto e %1").arg(plural(rest, "segundo", "segundos"));
-    }
-    if(seconds < 3600) {
-        const unsigned minutes = (seconds + 59) / 60;
-        return minutes >= 60 ? QStringLiteral("1 hora") : plural(minutes, "minuto", "minutos");
-    }
-    const unsigned totalMinutes = (seconds + 59) / 60;
-    const unsigned hours = totalMinutes / 60, minutes = totalMinutes % 60;
-    if(minutes == 0) return plural(hours, "hora", "horas");
-    return QStringLiteral("%1 e %2").arg(plural(hours, "hora", "horas"), plural(minutes, "minuto", "minutos"));
+    const unsigned minutes = s / 60, rest = s % 60;
+    if(rest == 0) return plural(minutes, "minuto", "minutos");
+    return QStringLiteral("%1 e %2").arg(plural(minutes, "minuto", "minutos"), plural(rest, "segundo", "segundos"));
 }
 
 QString remainingLine(unsigned int seconds) {

@@ -11,6 +11,9 @@
 #include <QAccessible>
 #include <QApplication>
 #include <QDir>
+#include <QFile>
+#include <QMap>
+#include <QWheelEvent>
 #include <QImage>
 #include <QKeyEvent>
 #include <QLabel>
@@ -103,6 +106,56 @@ QVector<ExplorerSpeedGraph::Sample> ramp(int n, double toFraction, double from, 
     }
     return v;
 }
+QVector<ExplorerConflictDialog::ConflictItem> vmFixture() {
+    // The 12 files of the VM capture: 1,2,6,8,10 identical; 3,7,12 other date; 4,9 other size; 5,11 both.
+    QVector<ExplorerConflictDialog::ConflictItem> v;
+    const QDateTime base(QDate(2026, 11, 20), QTime(10, 0));
+    const bool dateDiff[12] = {false, false, true, false, true, false, true, false, false, false, true, true};
+    const bool sizeDiff[12] = {false, false, false, true, true, false, false, false, true, false, true, false};
+    for(int i = 1; i <= 12; ++i) {
+        ExplorerConflictDialog::ConflictItem it;
+        it.key = QStringLiteral("/dst/arq-%1.dat").arg(i, 2, 10, QLatin1Char('0'));
+        it.source = {QStringLiteral("arq-%1.dat").arg(i, 2, 10, QLatin1Char('0')), QStringLiteral("srcc"), quint64(1048576 + i * 17408), base};
+        it.dest = {it.source.name, QStringLiteral("dstc"), it.source.size + (sizeDiff[i - 1] ? 5000 : 0), base};
+        if(dateDiff[i - 1]) it.dest.modified = base.addDays(3).addSecs(60 * i);
+        v << it;
+    }
+    return v;
+}
+std::unique_ptr<ExplorerConflictListDialog> listDialog(const QVector<ExplorerConflictDialog::ConflictItem>& items) {
+    auto d = std::make_unique<ExplorerConflictListDialog>(items);
+    d->show();
+    return d;
+}
+
+using R = ExplorerConflictDialog::Result;
+struct EngineRun {
+    QTemporaryDir root;
+    QString src, dst;
+    QStringList names{QStringLiteral("a.dat"), QStringLiteral("b.dat"), QStringLiteral("c.dat"), QStringLiteral("d.dat"), QStringLiteral("e.dat")};
+    EngineRun() {
+        src = root.filePath(QStringLiteral("src")); dst = root.filePath(QStringLiteral("dst"));
+        QDir().mkpath(src); QDir().mkpath(dst);
+        for(const QString& n : names) {
+            write(src + QLatin1Char('/') + n, "SRC-" + n.toUtf8() + "-new");
+            write(dst + QLatin1Char('/') + n, "DST-" + n.toUtf8());
+        }
+    }
+    static void write(const QString& path, const QByteArray& data) { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(data); }
+    QByteArray read(const QString& name) const { QFile f(dst + QLatin1Char('/') + name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray("<missing>"); }
+    QByteArray srcData(const QString& n) const { return "SRC-" + n.toUtf8() + "-new"; }
+    QByteArray dstData(const QString& n) const { return "DST-" + n.toUtf8(); }
+    bool copy() {
+        Fm::FilePathList list;
+        for(const QString& n : names) list.push_back(Fm::FilePath::fromLocalPath((src + QLatin1Char('/') + n).toLocal8Bit().constData()));
+        Fm::FileOperation::setDialogFactory(&createExplorerTransferDialog);
+        Fm::FileOperation* op = Fm::FileOperation::copyFiles(list, Fm::FilePath::fromLocalPath(dst.toLocal8Bit().constData()));
+        QSignalSpy spy(op, &Fm::FileOperation::finished);
+        const bool done = spy.count() > 0 || spy.wait(20000);
+        Fm::FileOperation::setDialogFactory(nullptr);
+        return done;
+    }
+};
 }  // namespace
 
 class TransferDialogTest : public QObject {
@@ -157,20 +210,42 @@ private Q_SLOTS:
         QTest::addColumn<unsigned>("seconds");
         QTest::addColumn<QString>("text");
         QTest::newRow("none") << 0u << QString();
+        // Observed on the VM (docs/fidelity/transfer-dialog.md section 2): 5 s steps to 30 s, 45 and "60 segundos", 15 s steps to 3 min,
+        // 30 s steps beyond, whole minutes, hours + 5 minutes.
         QTest::newRow("1 s is shown as 5") << 1u << QStringLiteral("5 segundos");     // the dialog sat at "5 segundos" until the end
         QTest::newRow("5") << 5u << QStringLiteral("5 segundos");
         QTest::newRow("12 up to 15") << 12u << QStringLiteral("15 segundos");
         QTest::newRow("20") << 20u << QStringLiteral("20 segundos");
-        QTest::newRow("59") << 59u << QStringLiteral("1 minuto");
-        QTest::newRow("60") << 60u << QStringLiteral("1 minuto");
-        QTest::newRow("75") << 75u << QStringLiteral("1 minuto e 15 segundos");     // "Cerca de 1 minuto e 15 segundos"
-        QTest::newRow("119") << 119u << QStringLiteral("2 minutos");
-        QTest::newRow("6 min") << 360u << QStringLiteral("6 minutos");              // "Cerca de 6 minutos"
-        QTest::newRow("6 min 5 s rounds up") << 365u << QStringLiteral("7 minutos");
+        QTest::newRow("25 observed") << 25u << QStringLiteral("25 segundos");
+        QTest::newRow("30 observed") << 30u << QStringLiteral("30 segundos");
+        QTest::newRow("31 -> 45 observed grid") << 31u << QStringLiteral("45 segundos");
+        QTest::newRow("45 observed") << 45u << QStringLiteral("45 segundos");
+        QTest::newRow("59 is 60 segundos") << 59u << QStringLiteral("60 segundos");  // never \"1 minuto\" in the dialog
+        QTest::newRow("60 observed") << 60u << QStringLiteral("60 segundos");
+        QTest::newRow("75 observed") << 75u << QStringLiteral("1 minuto e 15 segundos");
+        QTest::newRow("90 observed") << 90u << QStringLiteral("1 minuto e 30 segundos");
+        QTest::newRow("105 observed") << 105u << QStringLiteral("1 minuto e 45 segundos");
+        QTest::newRow("119 up to 2 min") << 119u << QStringLiteral("2 minutos");
+        QTest::newRow("135 observed") << 135u << QStringLiteral("2 minutos e 15 segundos");
+        QTest::newRow("150 observed") << 150u << QStringLiteral("2 minutos e 30 segundos");
+        QTest::newRow("165 observed") << 165u << QStringLiteral("2 minutos e 45 segundos");
+        QTest::newRow("180 observed") << 180u << QStringLiteral("3 minutos");
+        QTest::newRow("181 -> 30 s step") << 181u << QStringLiteral("3 minutos e 30 segundos");
+        QTest::newRow("210 observed") << 210u << QStringLiteral("3 minutos e 30 segundos");
+        QTest::newRow("330 observed") << 330u << QStringLiteral("5 minutos e 30 segundos");
+        QTest::newRow("6 min") << 360u << QStringLiteral("6 minutos");
+        QTest::newRow("390 observed") << 390u << QStringLiteral("6 minutos e 30 segundos");
+        QTest::newRow("6 min 5 s rounds up") << 365u << QStringLiteral("6 minutos e 30 segundos");
         QTest::newRow("11 min") << 660u << QStringLiteral("11 minutos");
-        QTest::newRow("1 h (not observed)") << 3600u << QStringLiteral("1 hora");
-        QTest::newRow("1 h 15 (not observed)") << 4500u << QStringLiteral("1 hora e 15 minutos");
-        QTest::newRow("2 h (not observed)") << 7200u << QStringLiteral("2 horas");
+        QTest::newRow("14 min observed") << 840u << QStringLiteral("14 minutos");
+        QTest::newRow("14 min 1 s rounds up") << 841u << QStringLiteral("15 minutos");
+        QTest::newRow("30 min observed") << 1800u << QStringLiteral("30 minutos");
+        QTest::newRow("59 min") << 3540u << QStringLiteral("59 minutos");
+        QTest::newRow("1 h (hour wording not observed)") << 3600u << QStringLiteral("1 hora");
+        QTest::newRow("1 h 15") << 4500u << QStringLiteral("1 hora e 15 minutos");
+        QTest::newRow("2 h") << 7200u << QStringLiteral("2 horas");
+        QTest::newRow("2 h 25 observed") << 8700u << QStringLiteral("2 horas e 25 minutos");
+        QTest::newRow("2 h 21 rounds up to 2 h 25") << 8460u << QStringLiteral("2 horas e 25 minutos");
     }
     void remainingTimeWording() {
         QFETCH(unsigned, seconds);
@@ -563,7 +638,7 @@ private Q_SLOTS:
         one->setCompareChoiceForTesting(true, true);  QCOMPARE(one->compare(), R::KeepBoth);
         one->setCompareChoiceForTesting(true, false); QCOMPARE(one->compare(), R::Replace);
         one->setCompareChoiceForTesting(false, true); QCOMPARE(one->compare(), R::Skip);
-        one->setCompareChoiceForTesting(false, false); QCOMPARE(one->compare(), R::Cancel);
+        one->setCompareChoiceForTesting(false, false); QCOMPARE(one->compare(), R::Cancel);   // (seam only: the real page keeps both = Skip, see below)
         QCOMPARE(ExplorerConflictDialog::numberedName(QStringLiteral("grande-2g5.bin"), 2), QStringLiteral("grande-2g5 (2).bin"));
         QCOMPARE(ExplorerConflictDialog::numberedName(QStringLiteral("LEIAME"), 3), QStringLiteral("LEIAME (3)"));
     }
@@ -602,6 +677,271 @@ private Q_SLOTS:
 
     // Capture only: with EXPLORER_TEST_ARTIFACTS set, renders the dialog in the states of the Windows frames (dark and light) into
     // <dir>/transfer-dialog-w5/*.png (DPR 1, grab); without it nothing is written. The series imitates the VM run (hog-slowed copy).
+
+    // ---- the Windows comparison LIST (item 1 of wave 6): one list, check boxes per version, "Ignorar N arquivos com mesma data e tamanho" ----
+    void listPageHasTheMeasuredStructure() {
+        auto d = listDialog(vmFixture());
+        QCOMPARE(ExplorerConflictListDialog::titleFor(12), QStringLiteral("12 Conflitos de arquivo no Total"));
+        QCOMPARE(ExplorerConflictListDialog::titleFor(1), QStringLiteral("Conflito de Arquivo 1"));
+        QCOMPARE(ExplorerConflictListDialog::titleFor(1500), QStringLiteral("1.500 Conflitos de arquivo no Total"));
+        // visible frame 528 x 525 (VM: x 456..983, y 160..684)
+        QCOMPARE(d->chrome()->visibleSize(), QSize(528, 525));
+        QCOMPARE(d->itemCount(), 12);
+        QCOMPARE(d->identicalCount(), 5);
+        QCOMPARE(d->ignoreBox()->text(), QStringLiteral("Ignorar 5 arquivos com mesma data e tamanho"));
+        QVERIFY(d->continueButton()->isEnabled());   // observed: Continuar is available with no box ticked
+        QCOMPARE(d->continueButton()->text(), QStringLiteral("Continuar"));
+        QCOMPARE(d->cancelButton()->text(), QStringLiteral("Cancelar"));
+        const int m = d->chrome()->margin();
+        QCOMPARE(d->continueButton()->geometry(), QRect(m + 326, m + 491, 91, 24));
+        QCOMPARE(d->cancelButton()->geometry(), QRect(m + 425, m + 491, 91, 24));
+        QCOMPARE(d->listView()->geometry(), QRect(m + 1, m + 144, 526, 337));
+        QCOMPARE(d->sourceHeaderState(), Qt::Unchecked);
+        QCOMPARE(d->destinationHeaderState(), Qt::Unchecked);
+        QCOMPARE(d->visibleItemCount(), 12);
+        // row boxes: 13 x 13 at x 26 / 268, 30 px under the row top, rows 104 px apart
+        QCOMPARE(d->boxRect(0, true), QRect(26, 30, 13, 13));
+        QCOMPARE(d->boxRect(0, false), QRect(268, 30, 13, 13));
+        QCOMPARE(d->boxRect(2, true), QRect(26, 2 * 104 + 30, 13, 13));
+    }
+    void listPageDecisionsFollowTheMeasuredVmRun() {
+        // The VM run: footer ticked (identical hidden); 03 source only, 04 destination only, 05 both, 07 none, 09 source only, 11 none,
+        // 12 destination only. Result on disk: 03 replaced, 04 kept, 05 kept + "arq-05 (2).dat", 07 kept, 09 replaced, 11 kept, 12 kept.
+        using R = ExplorerConflictDialog::Result;
+        auto d = listDialog(vmFixture());
+        d->setIgnoreIdentical(true);
+        QCOMPARE(d->visibleItemCount(), 7);                         // 12 - 5 identical
+        d->setKeep(2, true, false);   // arq-03
+        d->setKeep(3, false, true);   // arq-04
+        d->setKeep(4, true, true);    // arq-05
+        d->setKeep(8, true, false);   // arq-09
+        d->setKeep(11, false, true);  // arq-12
+        QCOMPARE(d->sourceHeaderState(), Qt::PartiallyChecked);   // tri-state header over the visible rows
+        QCOMPARE(d->destinationHeaderState(), Qt::PartiallyChecked);
+        const auto dec = d->decisions();
+        QCOMPARE(dec.size(), 12);
+        const QMap<int, R> want{{0, R::Skip}, {1, R::Skip}, {2, R::Replace}, {3, R::Skip}, {4, R::KeepBoth}, {5, R::Skip}, {6, R::Skip},
+                                {7, R::Skip}, {8, R::Replace}, {9, R::Skip}, {10, R::Skip}, {11, R::Skip}};
+        for(int i = 0; i < 12; ++i) {
+            QCOMPARE(dec[i].key, QStringLiteral("/dst/arq-%1.dat").arg(i + 1, 2, 10, QLatin1Char('0')));
+            QCOMPARE(int(dec[i].result), int(want[i]));
+        }
+        // turning the footer off again brings the identical rows back and keeps what was ticked
+        d->setIgnoreIdentical(false);
+        QCOMPARE(d->visibleItemCount(), 12);
+        QVERIFY(d->keepSource(2) && !d->keepDestination(2));
+        QVERIFY(d->keepSource(4) && d->keepDestination(4));
+        // nothing ticked on a hidden-or-not row is NEVER an overwrite
+        auto fresh = listDialog(vmFixture());
+        for(const auto& x : fresh->decisions()) QCOMPARE(int(x.result), int(R::Skip));
+    }
+    void listPageHeaderBoxesTickEveryVisibleRow() {
+        auto d = listDialog(vmFixture());
+        QTest::mouseClick(d->sourceHeaderBox(), Qt::LeftButton);
+        QCOMPARE(d->sourceHeaderState(), Qt::Checked);
+        for(int i = 0; i < 12; ++i) { QVERIFY(d->keepSource(i)); QVERIFY(!d->keepDestination(i)); }
+        QTest::mouseClick(d->destinationHeaderBox(), Qt::LeftButton);
+        for(const auto& x : d->decisions()) QCOMPARE(int(x.result), int(ExplorerConflictDialog::Result::KeepBoth));
+        d->setKeep(3, false, true);
+        QCOMPARE(d->sourceHeaderState(), Qt::PartiallyChecked);
+        QTest::mouseClick(d->sourceHeaderBox(), Qt::LeftButton);        // partial -> all
+        QCOMPARE(d->sourceHeaderState(), Qt::Checked);
+        QTest::mouseClick(d->sourceHeaderBox(), Qt::LeftButton);        // all -> none
+        QCOMPARE(d->sourceHeaderState(), Qt::Unchecked);
+        QVERIFY(!d->keepSource(0));
+        // a click on a row's box toggles that file only
+        d->setKeep(3, false, false);
+        QTest::mouseClick(d->listView(), Qt::LeftButton, Qt::NoModifier, d->boxRect(1, true).center());
+        QVERIFY(d->keepSource(1) && !d->keepSource(0) && !d->keepSource(2));
+    }
+    void listPageScrollsByTheMeasuredWheelStep() {
+        auto d = listDialog(vmFixture());
+        QCOMPARE(d->scrollOffset(), 0);
+        QWheelEvent e(QPointF(200, 100), QPointF(200, 100), QPoint(), QPoint(0, -360), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(d->listView(), &e);                  // 3 notches
+        QVERIFY2(std::abs(d->scrollOffset() - 92) <= 1, qPrintable(QString::number(d->scrollOffset())));
+        d->scrollTo(100000);
+        QCOMPARE(d->scrollOffset(), 12 * 104 + 1 - 337);             // clamped to the end: the last separator is visible
+        QVERIFY(d->boxRect(11, true).y() < 337);
+    }
+    void listPageEscGoesBackCancelCloseAndContinueMap() {
+        using O = ExplorerConflictListDialog::Outcome;
+        {   auto d = listDialog(vmFixture()); QTest::keyClick(d.get(), Qt::Key_Escape); QCOMPARE(d->outcome(), O::Back); }
+        {   auto d = listDialog(vmFixture()); QTest::mouseClick(d->cancelButton(), Qt::LeftButton); QCOMPARE(d->outcome(), O::Cancel); }
+        {   auto d = listDialog(vmFixture()); Q_EMIT d->chrome()->closeRequested(); QCOMPARE(d->outcome(), O::Cancel); }     // the window's close button
+        {   auto d = listDialog(vmFixture()); QTest::mouseClick(d->continueButton(), Qt::LeftButton); QCOMPARE(d->outcome(), O::Continue); }
+        auto one = listDialog({vmFixture().first()});
+        QCOMPARE(one->itemCount(), 1);
+    }
+    void listPagePaintsBoxesBoldAndFooterLikeTheVm() {
+        for(const bool dark : {true, false}) {
+            qputenv("EXPLORER_TRANSFER_THEME", dark ? "dark" : "light");
+            auto d = listDialog(vmFixture());
+            d->setKeep(0, true, false);
+            const QImage img = render(d.get());
+            const int m = d->chrome()->margin();
+            const ExplorerDialogTheme th = ExplorerDialogTheme::of(dark);
+            const auto at = [&](QRect r, int dx, int dy) { return px(img, m + 1 + r.x() + dx, m + 144 + r.y() + dy); };
+            // unchecked box: 1 px outline (#AAAAAA in the dark theme, measured); checked: accent fill with a tick
+            const QRect off = d->boxRect(0, false), on = d->boxRect(0, true);
+            QCOMPARE(at(off, 6, 0), dark ? QColor(170, 170, 170) : QColor(96, 96, 96));
+            QCOMPARE(at(off, 6, 6), th.body);
+            QCOMPARE(at(on, 6, 0), th.barFill);
+            QCOMPARE(at(on, 6, 2), th.barFill);
+            // row separators every 104 px
+            QCOMPARE(px(img, m + 100, m + 144), th.separator);
+            QCOMPARE(px(img, m + 100, m + 144 + 104), th.separator);
+            // footer strip under the separator at y 481
+            QCOMPARE(px(img, m + 5, m + 481), th.separator);
+            QCOMPARE(px(img, m + 5, m + 500), dark ? QColor(32, 32, 32) : QColor(243, 243, 243));
+        }
+        qputenv("EXPLORER_TRANSFER_THEME", "dark");
+    }
+    void listPageLongNamesAreElidedWithTheirTooltip() {
+        auto items = vmFixture();
+        const QString longName = QStringLiteral("relatorio-trimestral-final-revisado-2026-versao-definitiva-do-departamento-de-engenharia-civil-e-ambiental.xlsx");
+        items[0].source.name = items[0].dest.name = longName;
+        auto d = listDialog(items);
+        d->hoverRowForTesting(0);
+        QCOMPARE(d->listView()->toolTip(), longName);
+    }
+
+    // ---- the decision reaches the ENGINE with the right file (real FileOperation, real dialog, scripted pages) ----
+    void engineGetsTheDecisionOfEachFileFromTheList() {
+        EngineRun run;
+        int choicePages = 0, lists = 0;
+        QVector<ExplorerConflictDialog::ConflictItem> seen;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) { ++choicePages; return k == ExplorerConflictDialog::Kind::Multiple ? R::DecideEach : R::Cancel; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>* out) {
+            ++lists;
+            seen = items;
+            const QMap<QString, R> choose{{QStringLiteral("a.dat"), R::Replace}, {QStringLiteral("b.dat"), R::Skip}, {QStringLiteral("c.dat"), R::KeepBoth},
+                                          {QStringLiteral("d.dat"), R::Skip}, {QStringLiteral("e.dat"), R::Replace}};
+            for(const auto& it : items) out->append({it.key, choose.value(it.dest.name, R::Cancel)});
+            return ExplorerConflictDialog::ListOutcome::Continue;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const bool done = run.copy();
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY(done);
+        QCOMPARE(choicePages, 1);                 // "O destino tem 5 arquivos com os mesmos nomes" once
+        QCOMPARE(lists, 1);                       // ONE list for all of them, not one page per file
+        QCOMPARE(seen.size(), 5);
+        for(int i = 0; i < 5; ++i) {
+            QCOMPARE(seen[i].dest.name, run.names[i]);
+            QCOMPARE(seen[i].key, run.dst + QLatin1Char('/') + run.names[i]);
+            QCOMPARE(seen[i].source.size, quint64(run.srcData(run.names[i]).size()));
+            QCOMPARE(seen[i].dest.size, quint64(run.dstData(run.names[i]).size()));
+            QCOMPARE(seen[i].source.folder, QStringLiteral("src"));
+            QCOMPARE(seen[i].dest.folder, QStringLiteral("dst"));
+        }
+        // what the ENGINE did, file by file
+        QCOMPARE(run.read(QStringLiteral("a.dat")), run.srcData(QStringLiteral("a.dat")));      // Replace
+        QCOMPARE(run.read(QStringLiteral("b.dat")), run.dstData(QStringLiteral("b.dat")));      // Skip
+        QCOMPARE(run.read(QStringLiteral("c.dat")), run.dstData(QStringLiteral("c.dat")));      // KeepBoth: the old one stays ...
+        QCOMPARE(run.read(QStringLiteral("c (2).dat")), run.srcData(QStringLiteral("c.dat")));  // ... and the copy is numbered
+        QCOMPARE(run.read(QStringLiteral("d.dat")), run.dstData(QStringLiteral("d.dat")));      // Skip
+        QCOMPARE(run.read(QStringLiteral("e.dat")), run.srcData(QStringLiteral("e.dat")));      // Replace
+    }
+    void escOnTheListGoesBackToTheChoicePageAndNothingIsOverwrittenByDefault() {
+        EngineRun run;
+        int choicePages = 0, lists = 0;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind) { ++choicePages; return choicePages == 1 ? R::DecideEach : R::Skip; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>&, QVector<ExplorerConflictDialog::Decision>*) { ++lists; return ExplorerConflictDialog::ListOutcome::Back; };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const bool done = run.copy();
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY(done);
+        QCOMPARE(lists, 1);
+        QCOMPARE(choicePages, 2);                 // Esc on the list returned to the three-choice page, where the user then chose "Ignorar"
+        for(const QString& n : run.names) QCOMPARE(run.read(n), run.dstData(n));
+        QVERIFY(!QFile::exists(run.dst + QStringLiteral("/a (2).dat")));
+    }
+    void closingTheWindowOrCancelOverwritesNothing() {
+        for(const int how : {0, 1, 2}) {   // 0: close/Esc on the choice page, 1: Cancelar on the list, 2: the list never returns decisions
+            EngineRun run;
+            ExplorerConflictDialog::Script script;
+            script.choicePage = [&](ExplorerConflictDialog::Kind) { return how == 0 ? R::Cancel : R::DecideEach; };
+            script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>&, QVector<ExplorerConflictDialog::Decision>*) {
+                return how == 1 ? ExplorerConflictDialog::ListOutcome::Cancel : ExplorerConflictDialog::ListOutcome::Continue;   // Continue with no decisions
+            };
+            ExplorerConflictDialog::setScriptForTesting(&script);
+            const bool done = run.copy();
+            ExplorerConflictDialog::setScriptForTesting(nullptr);
+            QVERIFY(done);
+            for(const QString& n : run.names) QCOMPARE(run.read(n), run.dstData(n));
+            for(const QString& n : QDir(run.dst).entryList(QDir::Files)) QVERIFY2(!n.contains(QLatin1String("(2)")), qPrintable(n));
+        }
+    }
+    void replaceAllAndSkipAllStillWorkFromTheFirstPage() {
+        for(const bool replace : {true, false}) {
+            EngineRun run;
+            ExplorerConflictDialog::Script script;
+            script.choicePage = [&](ExplorerConflictDialog::Kind) { return replace ? R::Replace : R::Skip; };
+            ExplorerConflictDialog::setScriptForTesting(&script);
+            const bool done = run.copy();
+            ExplorerConflictDialog::setScriptForTesting(nullptr);
+            QVERIFY(done);
+            for(const QString& n : run.names) QCOMPARE(run.read(n), replace ? run.srcData(n) : run.dstData(n));
+        }
+    }
+    void aSingleConflictUsesTheComparisonListWithOneRow() {
+        EngineRun run;
+        run.names = QStringList{QStringLiteral("a.dat")};
+        int lists = 0;
+        QVector<ExplorerConflictDialog::ConflictItem> seen;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) { return k == ExplorerConflictDialog::Kind::Single ? R::DecideEach : R::Cancel; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>* out) {
+            ++lists; seen = items;
+            out->append({items.first().key, R::KeepBoth});   // both boxes: the old one stays, the new one is numbered
+            return ExplorerConflictDialog::ListOutcome::Continue;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        QVERIFY(run.copy());
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QCOMPARE(lists, 1);
+        QCOMPARE(seen.size(), 1);
+        QCOMPARE(run.read(QStringLiteral("a.dat")), run.dstData(QStringLiteral("a.dat")));
+        QCOMPARE(run.read(QStringLiteral("a (2).dat")), run.srcData(QStringLiteral("a.dat")));
+    }
+
+    // ---- delete / recycle (item 2): the same window, "Reciclando"/"Excluindo N itens de <pasta>", the graph counts items/s ----
+    void deleteAndRecycleUseTheMeasuredWordingAndItemsPerSecond() {
+        QCOMPARE(ExplorerTransferFormat::itemsSpeedLabel(123.4), QStringLiteral("Velocidade: 123 itens/s"));
+        QCOMPARE(ExplorerTransferFormat::itemsSpeedLabel(1234), QStringLiteral("Velocidade: 1.234 itens/s"));
+        QCOMPARE(ExplorerTransferFormat::itemsSpeedLabel(1), QStringLiteral("Velocidade: 1 item/s"));
+        QTemporaryDir root;
+        QDir().mkpath(root.filePath(QStringLiteral("bin1")));
+        QFile f(root.filePath(QStringLiteral("bin1/d00001.txt")));
+        QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
+        const Fm::FilePathList list{Fm::FilePath::fromLocalPath(f.fileName().toLocal8Bit().constData())};
+        for(const auto type : {Fm::FileOperation::Trash, Fm::FileOperation::Delete}) {
+            const bool trash = type == Fm::FileOperation::Trash;
+            Fm::FileOperation op(type, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            QVERIFY(d);
+            d->setSourceFiles(list);
+            // before the items are known: "Preparando-se para reciclar/excluir de bin1"
+            QCOMPARE(QTextDocumentFragment_plain(d->findChild<QLabel*>(QStringLiteral("transferSummary"))->text()),
+                     trash ? QStringLiteral("Preparando-se para reciclar de bin1") : QStringLiteral("Preparando-se para excluir de bin1"));
+            qint64 now = 0;
+            d->setClockForTesting([&now] { return now; });
+            d->setFilesProcessed(0, 20000);
+            QCOMPARE(QTextDocumentFragment_plain(d->findChild<QLabel*>(QStringLiteral("transferSummary"))->text()),
+                     trash ? QStringLiteral("Reciclando 20.000 itens de bin1") : QStringLiteral("Excluindo 20.000 itens de bin1"));
+            QVERIFY(d->speedGraph()->itemsMode());
+            now = 1000; d->setFilesProcessed(100, 20000);
+            now = 2000; d->setFilesProcessed(195, 20000);
+            QVERIFY(d->speedSamples().size() >= 1);
+            QCOMPARE(d->speedSamples().last().bytesPerSecond, 95.0);       // the "bytes" of the series are ITEMS here
+            d->speedGraph()->setCurrentSpeed(95);
+            QCOMPARE(d->speedGraph()->speedText(), QStringLiteral("Velocidade: 95 itens/s"));
+            QCOMPARE(d->findChild<QLabel*>(QStringLiteral("transferDetailItems"))->text(), QStringLiteral("Itens restantes: 19.805"));
+        }
+    }
     void capturesStatesWhenArtifactsRequested() {
         const QString artifacts = qEnvironmentVariable("EXPLORER_TEST_ARTIFACTS");
         if(artifacts.isEmpty()) return;
@@ -671,6 +1011,41 @@ private Q_SLOTS:
                 std::unique_ptr<ExplorerConflictDialog> err(ExplorerConflictDialog::error(QStringLiteral("Arquivo em Uso"),
                     QStringLiteral("A ação não pode ser concluída porque o arquivo está aberto em outro programa.\nFeche o arquivo e tente novamente."), f));
                 err->show(); save(err.get(), QStringLiteral("error-in-use"));
+                // the comparison list (the 12 files of the VM capture)
+                auto list = listDialog(vmFixture());
+                save(list.get(), QStringLiteral("conflict-list-initial"));
+                list->setKeep(2, true, false); list->setKeep(3, false, true); list->setKeep(4, true, true);
+                save(list.get(), QStringLiteral("conflict-list-selected"));
+                list->setIgnoreIdentical(true);
+                save(list.get(), QStringLiteral("conflict-list-ignoring-identical"));
+                list->scrollTo(10000);
+                save(list.get(), QStringLiteral("conflict-list-end"));
+                auto oneRow = listDialog({vmFixture().first()});
+                save(oneRow.get(), QStringLiteral("conflict-list-one"));
+            }
+            {   // recycle (items per second)
+                QTemporaryDir root;
+                QDir().mkpath(root.filePath(QStringLiteral("bin1")));
+                QFile f(root.filePath(QStringLiteral("bin1/d00001.txt")));
+                QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
+                const Fm::FilePathList list{Fm::FilePath::fromLocalPath(f.fileName().toLocal8Bit().constData())};
+                Fm::FileOperation op(Fm::FileOperation::Trash, list);
+                std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+                d->setDarkTheme(dark);
+                d->setSourceFiles(list);
+                d->show();
+                save(d.get(), QStringLiteral("recycle-preparing"));
+                qint64 now = 0;
+                d->setClockForTesting([&now] { return now; });
+                d->setFilesProcessed(0, 20000);
+                static const double ips[] = {123, 110, 104, 99, 97, 96, 96, 97, 98, 96, 95, 93, 92, 90};
+                std::uint64_t done = 0;
+                for(const double v : ips) { now += 1000; done += std::uint64_t(v); d->setFilesProcessed(done, 20000); }
+                d->setPercent(int(done * 100 / 20000));
+                d->setCurFile(QStringLiteral("d04897.txt"));
+                d->setDetailsExpanded(true, false);
+                d->setRemainingTime(135);
+                save(d.get(), QStringLiteral("recycle-expanded"));
             }
             qputenv("EXPLORER_TRANSFER_THEME", "dark");
         }

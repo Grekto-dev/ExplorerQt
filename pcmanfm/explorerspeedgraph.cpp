@@ -204,7 +204,7 @@ double ExplorerSpeedGraph::peakFraction() const {
 
 QString ExplorerSpeedGraph::speedText() const {
     if(!hasSpeed()) return QString();
-    return ExplorerTransferFormat::speedLabel(currentSpeed());
+    return itemsMode_ ? ExplorerTransferFormat::itemsSpeedLabel(currentSpeed()) : ExplorerTransferFormat::speedLabel(currentSpeed());
 }
 
 void ExplorerSpeedGraph::notifyAccessibility() {

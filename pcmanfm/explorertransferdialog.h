@@ -12,6 +12,8 @@
 #include <functional>
 #include "explorertransfercontroller.h"
 #include "explorerdialogchrome.h"
+#include "explorerconflictdialog.h"
+#include <QHash>
 
 class ExplorerSpeedGraph;
 
@@ -85,7 +87,10 @@ private:
     void updatePresentation();
     void updateDetailTexts();
     QString summaryHtml() const;
+    void feedItems(std::uint64_t done, std::uint64_t total, qint64 now);
     int countNameCollisions() const;
+    QVector<ExplorerConflictDialog::ConflictItem> collectCollisions() const;
+    Fm::FileOperationJob::FileExistsAction engineAction(int decision, const Fm::FileInfo& dest, Fm::FilePath& newDest) const;
     QWidget* content_;
     QLabel* summary_;
     QLabel* progressText_;
@@ -117,9 +122,11 @@ private:
     bool prepared_ = false;
     bool dark_ = true;
     bool placed_ = false;
+    bool itemsMode_ = false;   // delete / recycle: graph and rate in items per second
     bool conflictAsked_ = false;
     bool decideEach_ = false;
     Fm::FileOperationJob::FileExistsAction conflictDefault_ = Fm::FileOperationJob::CANCEL;
+    QHash<QString, ExplorerConflictDialog::Result> planned_;   // decisions of the comparison list, by destination path
     unsigned int percent_ = 0;
     unsigned int remainingSeconds_ = 0;
     std::uint64_t transferred_ = 0;
