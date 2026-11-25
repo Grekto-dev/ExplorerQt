@@ -7,6 +7,7 @@
 #include <QPushButton>
 #include <QWidget>
 #include <QVector>
+#include <QByteArrayList>
 #include <QElapsedTimer>
 #include <QPointer>
 #include <functional>
@@ -44,6 +45,11 @@ public:
     // Returns false (and records nothing) for non-advancing time or bytes.
     bool recordSpeedSample(std::uint64_t bytes, std::uint64_t total, qint64 atMs);
     QVector<SpeedSample> speedSamples() const;
+    // Folder-aware count of the files that already exist in the destination under the same relative name (what "Substituir todos" would
+    // overwrite, subfolders included). Raw byte paths; `maxVisited` bounds the walk (0 = unlimited), so a huge tree yields a lower bound.
+    static int countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited = 20000);
+    // Where "Manter ambos" puts the incoming file: the first free "name (N).ext" next to `existing` (byte-exact name, any scheme).
+    static Fm::FilePath keepBothTarget(const Fm::FilePath& existing, bool directory);
     // Test seam: replaces the elapsed-time source used by setDataTransferred() (ms since the dialog started).
     void setClockForTesting(std::function<qint64()> clockMs) { clockMs_ = std::move(clockMs); }
     // Maps the controller state to title/bar/glyphs; refreshPauseState() feeds it
@@ -86,6 +92,7 @@ private:
     void updateDetailTexts();
     QString summaryHtml() const;
     int countNameCollisions() const;
+    Fm::FileOperationJob::FileExistsAction conflictDecision(const Fm::FileInfo& src, const Fm::FileInfo& dest, Fm::FilePath& newDest);
     QWidget* content_;
     QLabel* summary_;
     QLabel* progressText_;
@@ -122,6 +129,9 @@ private:
     Fm::FileOperationJob::FileExistsAction conflictDefault_ = Fm::FileOperationJob::CANCEL;
     unsigned int percent_ = 0;
     unsigned int remainingSeconds_ = 0;
+    bool haveEstimate_ = false;      // libfm has given a non-zero estimate: a later 0 means "almost done", not "calculating"
+    QString barStyle_;               // last style sheet applied to the bar (re-polishing is not free)
+    bool samplesDirty_ = true;       // the graph model must be rebuilt
     std::uint64_t transferred_ = 0;
     std::uint64_t total_ = 0;
     std::uint64_t filesDone_ = 0;

@@ -18,8 +18,14 @@
 #include <QPushButton>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QPointer>
 #include <QTest>
+#include <QTimer>
+#include <fcntl.h>
+#include <functional>
+#include <gio/gio.h>
 #include <memory>
+#include <unistd.h>
 
 using ExplorerTransferFormat::count;
 using ExplorerTransferFormat::dataSize;
@@ -53,6 +59,71 @@ struct DialogFixture {
     }
     template<typename T> T* child(const char* name) const { return dialog->findChild<T*>(QString::fromLatin1(name)); }
 };
+
+// Source and destination trees for the conflict tests: every path is relative to the temp root; `sourcesTopLevel` are the items of the copy.
+struct ConflictFixture {
+    QTemporaryDir root;
+    Fm::FilePathList sources;
+    std::unique_ptr<Fm::FileOperation> operation;
+    std::unique_ptr<ExplorerTransferDialog> dialog;
+    ConflictFixture(const QStringList& sourceFiles, const QStringList& destFiles, const QStringList& sourcesTopLevel) {
+        const auto write = [&](const QString& rel, const char* content) {
+            QDir().mkpath(QFileInfo(root.filePath(rel)).absolutePath());
+            QFile f(root.filePath(rel));
+            if(f.open(QIODevice::WriteOnly)) { f.write(content); f.close(); }
+        };
+        QDir().mkpath(root.filePath(QStringLiteral("dst1")));
+        for(const QString& f : sourceFiles) write(QStringLiteral("src/") + f, "new");
+        for(const QString& f : destFiles) write(QStringLiteral("dst1/") + f, "old");
+        for(const QString& t : sourcesTopLevel) sources.push_back(Fm::FilePath::fromLocalPath(root.filePath(QStringLiteral("src/") + t).toLocal8Bit().constData()));
+        operation = std::make_unique<Fm::FileOperation>(Fm::FileOperation::Copy, sources);
+        dialog.reset(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(operation.get())));
+        dialog->setSourceFiles(sources);
+        dialog->setDestPath(Fm::FilePath::fromLocalPath(root.filePath(QStringLiteral("dst1")).toLocal8Bit().constData()));
+        dialog->setPrepared();
+    }
+    Fm::FileInfo info(const QString& rel) const {
+        const Fm::FilePath p = Fm::FilePath::fromLocalPath(root.filePath(rel).toLocal8Bit().constData());
+        GFileInfo* gi = g_file_query_info(p.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+        return Fm::FileInfo(Fm::GFileInfoPtr{gi, false}, p, p.parent());
+    }
+    // What the engine receives when libfm finds `rel` in both places.
+    Fm::FileOperationJob::FileExistsAction ask(const QString& rel) {
+        Fm::FilePath newDest;
+        return dialog->askRename(info(QStringLiteral("src/") + rel), info(QStringLiteral("dst1/") + rel), newDest);
+    }
+};
+
+// Runs `act` on the next conflict/error page that is shown (the page is modal, exec() blocks the caller: the driver is a timer in
+// that nested loop). Keys go to the widget that has the focus, as a real keyboard does.
+QTimer* drivePage(std::function<void(ExplorerConflictDialog*)> act) {
+    auto* t = new QTimer(qApp);
+    t->setInterval(5);
+    QObject::connect(t, &QTimer::timeout, t, [t, act] {
+        for(QWidget* w : QApplication::topLevelWidgets())
+            if(auto* d = qobject_cast<ExplorerConflictDialog*>(w); d && d->isVisible()) {
+                t->stop();
+                t->deleteLater();
+                act(d);
+                return;
+            }
+    });
+    t->start();
+    return t;
+}
+void press(ExplorerConflictDialog* d, int key, Qt::KeyboardModifiers mods = Qt::NoModifier) {
+    QWidget* target = d->focusWidget() ? d->focusWidget() : d;
+    QTest::keyClick(target, Qt::Key(key), mods);
+}
+// True when a nested event loop ran inside `call` (a modal page was shown): a 0 ms timer cannot fire otherwise.
+template<typename F> bool runsEventLoop(F call) {
+    bool fired = false;
+    QTimer::singleShot(0, qApp, [&fired] { fired = true; });
+    call();
+    const bool ran = fired;
+    QCoreApplication::processEvents();   // let the timer go if it did not fire
+    return ran;
+}
 
 QImage render(QWidget* w) { return w->grab().toImage(); }
 int countColour(const QImage& img, const QColor& c, const QRect& area = QRect()) {
@@ -321,6 +392,20 @@ private Q_SLOTS:
         QVERIFY2(factor >= 0.69 && factor <= 0.71, qPrintable(QString::number(factor)));
     }
 
+    void aLargePeakJumpRescalesToTwicePeakInOneStepNotMeasuredOnWindows() {
+        // Windows frames only showed a 0.69..0.71 rescale (peak 52 -> 36 of 76 px). A jump far beyond that is NOT measured: the app
+        // applies the same rule (axis = 2 x peak), so the new peak sits at half the plot height whatever the factor was.
+        auto* g = new ExplorerSpeedGraph;
+        std::unique_ptr<ExplorerSpeedGraph> keep(g);
+        g->setSamples({{0.1, 10 * MiB, 1.0}, {0.2, 12 * MiB, 1.0}});
+        const double before = g->peakFraction();
+        QVERIFY(qAbs(before - 0.6) < 0.1);                                   // 12 vs axis 20: still the first scale
+        g->appendSample({0.3, 400 * MiB, 1.0});                              // 33x jump
+        QVERIFY2(qAbs(g->peakFraction() - 0.5) < 1e-9, "the new peak is drawn at half the height");
+        g->appendSample({0.4, 8 * MiB, 1.0});                                // falling back never shrinks the axis (incremental path)
+        QVERIFY(qAbs(g->peakFraction() - 0.5) < 1e-9);
+    }
+
     void ringBufferKeepsTheWholeTransferInsideItsCapacity() {
         ExplorerSpeedGraph g;
         double bytes = 0;
@@ -467,8 +552,8 @@ private Q_SLOTS:
         QCOMPARE(fx.child<QLabel>("transferDetailItems")->text(), QStringLiteral("Itens restantes: 4.000 (2,00 GB)"));
         fx.dialog->setRemainingTime(75);
         QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Cerca de 1 minuto e 15 segundos"));
-        fx.dialog->setRemainingTime(0);
-        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Calculando…"));
+        fx.dialog->setRemainingTime(0);   // libfm's "less than a second left" after an estimate: measured Windows stays at 5 s, not "Calculando"
+        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Cerca de 5 segundos"));
     }
 
     void discoveringItemsUntilTheOperationIsPrepared() {
@@ -508,8 +593,8 @@ private Q_SLOTS:
         fx.dialog->setClockForTesting([&now] { return now; });
         constexpr std::uint64_t total = 100'000'000;
         fx.dialog->setDataTransferred(0, total);                          // baseline
-        now = 400; fx.dialog->setDataTransferred(4'000'000, total);       // < 1 s: ignored
-        now = 900; fx.dialog->setDataTransferred(9'000'000, total);
+        now = 400; fx.dialog->setDataTransferred(4'000'000, total);       // well under a second: ignored
+        now = 700; fx.dialog->setDataTransferred(7'000'000, total);
         QCOMPARE(fx.dialog->speedSamples().size(), 0);
         now = 1000; fx.dialog->setDataTransferred(10'000'000, total);     // the second sample point
         QCOMPARE(fx.dialog->speedSamples().size(), 1);
@@ -519,6 +604,60 @@ private Q_SLOTS:
         now = 2000; fx.dialog->setDataTransferred(20'000'000, total);
         QCOMPARE(fx.dialog->speedSamples().size(), 2);
         QCOMPARE(fx.dialog->speedGraph()->samples().size(), 2);           // the graph model got them
+    }
+
+    void liveFeedJitterDoesNotDropSamples() {
+        // libfm calls setDataTransferred every second tick of a 500 ms QTimer: the intervals scatter around 1000 ms (975..1025 seen).
+        DialogFixture fx;
+        qint64 now = 0;
+        fx.dialog->setClockForTesting([&now] { return now; });
+        constexpr std::uint64_t total = 1'000'000'000;
+        fx.dialog->setDataTransferred(0, total);
+        std::uint64_t bytes = 0;
+        int expected = 0;
+        for(const int step : {975, 1025, 990, 1010, 980, 1020, 999, 1001}) {
+            now += step; bytes += std::uint64_t(step) * 10'000;     // 10 MB/s
+            fx.dialog->setDataTransferred(bytes, total);
+            QCOMPARE(fx.dialog->speedSamples().size(), ++expected);
+        }
+        for(const ExplorerTransferDialog::SpeedSample& sample : fx.dialog->speedSamples()) QVERIFY(qAbs(sample.bytesPerSecond - 10'000'000.0) < 1.0);
+    }
+
+    void estimateOfZeroAfterTheFirstOneMeansAlmostDone() {
+        DialogFixture fx;
+        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Calculando…"));
+        fx.dialog->setRemainingTime(0);                                  // no estimate yet: still calculating
+        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Calculando…"));
+        fx.dialog->setRemainingTime(40);
+        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Cerca de 40 segundos"));
+        fx.dialog->setRemainingTime(0);                                  // under a second left: the measured row stays at 5 s
+        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Cerca de 5 segundos"));
+        fx.dialog->setRemainingTime(0xFFFFFFFFu);                        // the largest 32-bit estimate must not wrap into a small one
+        QCOMPARE(fx.child<QLabel>("transferDetailRemaining")->text(), QStringLiteral("Tempo restante: Cerca de 1193046 horas e 29 minutos"));
+    }
+
+    void refreshingTenTimesASecondDoesNotFloodTheScreenReader() {
+        DialogFixture fx;
+        fx.dialog->setPauseAvailable(true);
+        qint64 now = 0;
+        fx.dialog->setClockForTesting([&now] { return now; });
+        fx.dialog->setDataTransferred(0, 1000);
+        now = 1000; fx.dialog->setDataTransferred(300, 1000);
+        fx.dialog->setPercent(30);
+        ExplorerSpeedGraph* graph = fx.dialog->speedGraph();
+        const int before = graph->accessibilityAnnouncements();
+        struct StyleCounter final : QObject {
+            int n = 0;
+            bool eventFilter(QObject*, QEvent* e) override { if(e->type() == QEvent::StyleChange) ++n; return false; }
+        } counter;
+        fx.child<QProgressBar>("transferProgress")->installEventFilter(&counter);
+        const int& styleChanges = counter.n;
+        for(int i = 0; i < 20; ++i) fx.dialog->applyTransferState(ExplorerTransferController::State::Running, false);   // the controller's 100 ms tick
+        QCOMPARE(graph->accessibilityAnnouncements(), before);                   // same value: not announced again
+        QCOMPARE(styleChanges, 0);                                               // the bar is not re-polished 10 times a second either
+        graph->setCurrentSpeed(1234.0 * MiB);                                    // positive control: a real change IS announced
+        QCOMPARE(graph->accessibilityAnnouncements(), before + 1);
+        QCOMPARE(fx.dialog->speedGraph()->samples().size(), 1);
     }
 
     // ---- conflict and error pages ---------------------------------------------------------------------------------------------------
@@ -537,9 +676,12 @@ private Q_SLOTS:
         QCOMPARE(dlg->size(), QSize(449, 286));
         // measured rows: x 27..421, y 103 / 144 / 185, 40 px tall
         for(int i = 0; i < 3; ++i) QCOMPARE(dlg->optionButton(i)->geometry(), QRect(27, 103 + 41 * i, 395, 40));
-        QTest::keyClick(dlg.get(), Qt::Key_Down);
-        QTest::keyClick(dlg.get(), Qt::Key_Return);
-        QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Skip);
+        // The page opens by itself: it must not open on the destructive row (Windows does; here a stray Enter only skips).
+        QCOMPARE(dlg->focusedOption(), 1);
+        press(dlg.get(), Qt::Key_Up);                 // an explicit move to the first row...
+        QCOMPARE(dlg->focusedOption(), 0);
+        press(dlg.get(), Qt::Key_Return);             // ...and an explicit Enter on it
+        QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Replace);
     }
 
     void multipleConflictsAnnounceTheCount() {
@@ -585,6 +727,305 @@ private Q_SLOTS:
         QCOMPARE(dlg->cancelButton()->geometry(), QRect(330, 184, 92, 23));
         QTest::mouseClick(dlg->retryButton(), Qt::LeftButton);
         QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Retry);
+    }
+
+    // ---- keyboard on the conflict page: focus == highlight == what Enter/Space send to the engine -----------------------------------------
+    void keyboardNeverReplacesWithoutAnExplicitChoice_data() {
+        QTest::addColumn<bool>("multiple");
+        QTest::addColumn<QString>("keys");
+        for(const bool multiple : {false, true})
+            for(const char* keys : {"", "Tab", "Tab,Tab", "Tab,Tab,Tab", "Tab,Tab,Tab,Tab", "Backtab", "Backtab,Backtab", "Backtab,Backtab,Backtab",
+                                    "Down", "Down,Down", "Down,Down,Down", "Up", "Up,Up", "Up,Up,Up", "Tab,Backtab", "Down,Up,Tab", "Tab,Tab,Backtab"})
+                QTest::newRow(qPrintable(QStringLiteral("%1 [%2]").arg(multiple ? QStringLiteral("vários") : QStringLiteral("um"), QString::fromLatin1(keys))))
+                    << multiple << QString::fromLatin1(keys);
+    }
+    void keyboardNeverReplacesWithoutAnExplicitChoice() {
+        QFETCH(bool, multiple);
+        QFETCH(QString, keys);
+        using R = ExplorerConflictDialog::Result;
+        std::unique_ptr<ExplorerConflictDialog> dlg(multiple ? ExplorerConflictDialog::multiple(QStringLiteral("x"), 5)
+                                                             : ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+        dlg->show();
+        for(const QString& k : keys.split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+            if(k == QLatin1String("Tab")) press(dlg.get(), Qt::Key_Tab);
+            else if(k == QLatin1String("Backtab")) press(dlg.get(), Qt::Key_Backtab, Qt::ShiftModifier);
+            else if(k == QLatin1String("Down")) press(dlg.get(), Qt::Key_Down);
+            else press(dlg.get(), Qt::Key_Up);
+        }
+        const int focused = dlg->focusedOption();
+        // the drawn highlight is on the focused row and on no other one
+        const QImage img = render(dlg.get());
+        const auto t = ExplorerDialogTheme::of(true);
+        for(int i = 0; i < 3; ++i) {
+            const QRect r = dlg->optionButton(i)->geometry();
+            QCOMPARE(px(img, r.right() - 12, r.center().y()) == t.optionFill, i == focused);
+        }
+        press(dlg.get(), Qt::Key_Return);
+        if(focused < 0) {   // the focus left the rows (it is on the window's own controls): Enter must not have chosen a row
+            QVERIFY(dlg->result() != R::Replace);
+            return;
+        }
+        const R expected[3] = {R::Replace, R::Skip, R::DecideEach};
+        QCOMPARE(dlg->result(), expected[focused]);                        // the action sent is the one of the focused (highlighted) row
+        if(dlg->result() == R::Replace) QVERIFY2(!keys.isEmpty(), "replace without any key pressed");
+        if(keys.isEmpty()) QCOMPARE(dlg->result(), R::Skip);               // a bare Enter on the freshly opened page only skips
+    }
+
+    void spaceActsOnTheFocusedRowLikeEnter_data() {
+        QTest::addColumn<int>("tabs");
+        QTest::addColumn<int>("expected");
+        QTest::newRow("opens on Ignorar") << 0 << int(ExplorerConflictDialog::Result::Skip);
+        QTest::newRow("Tab to Comparar") << 1 << int(ExplorerConflictDialog::Result::DecideEach);
+    }
+    void spaceActsOnTheFocusedRowLikeEnter() {
+        QFETCH(int, tabs);
+        QFETCH(int, expected);
+        std::unique_ptr<ExplorerConflictDialog> dlg(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+        dlg->show();
+        for(int i = 0; i < tabs; ++i) press(dlg.get(), Qt::Key_Tab);
+        press(dlg.get(), Qt::Key_Space);
+        QCOMPARE(int(dlg->result()), expected);
+    }
+
+    void pointerMovementMovesTheFocusSoEnterAndSpaceActOnTheRowUnderIt() {
+        using R = ExplorerConflictDialog::Result;
+        for(const int key : {int(Qt::Key_Space), int(Qt::Key_Return)}) {
+            std::unique_ptr<ExplorerConflictDialog> dlg(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+            dlg->show();
+            QMouseEvent move(QEvent::MouseMove, QPointF(30, 10), dlg->optionButton(2)->mapToGlobal(QPointF(30, 10)), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+            QApplication::sendEvent(dlg->optionButton(2), &move);          // the pointer moves over "Comparar"
+            QCOMPARE(dlg->focusedOption(), 2);                              // highlight and focus moved together
+            press(dlg.get(), key);
+            QCOMPARE(dlg->result(), R::DecideEach);                         // (the old code sent the row focused by Tab, not the hovered one)
+        }
+    }
+
+    void aPointerRestingUnderTheNewPageDoesNotMoveTheFocus() {
+        std::unique_ptr<ExplorerConflictDialog> dlg(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+        dlg->show();
+        QEnterEvent enter(QPointF(30, 10), QPointF(30, 10), QPointF(30, 10));
+        QApplication::sendEvent(dlg->optionButton(0), &enter);              // the pointer was already over "Substituir" when the page opened
+        QCOMPARE(dlg->focusedOption(), 1);
+        press(dlg.get(), Qt::Key_Return);
+        QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Skip);
+    }
+
+    void aHeldEnterDoesNotRepeatAndEscapeAfterTabCancels() {
+        std::unique_ptr<ExplorerConflictDialog> dlg(ExplorerConflictDialog::multiple(QStringLiteral("x"), 5));
+        dlg->show();
+        QKeyEvent repeat(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier, QString(), true);   // auto-repeat of a key held from before
+        QApplication::sendEvent(dlg->focusWidget(), &repeat);
+        QVERIFY(dlg->isVisible());                                           // not answered by the repeat
+        press(dlg.get(), Qt::Key_Up);                                        // focus on "Substituir"
+        QCOMPARE(dlg->focusedOption(), 0);
+        press(dlg.get(), Qt::Key_Escape);
+        QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Cancel);     // Esc is a cancel, never the focused row
+        QVERIFY(!dlg->isVisible());
+    }
+
+    void closeButtonIsACancelNeverAReplace() {
+        std::unique_ptr<ExplorerConflictDialog> dlg(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+        dlg->show();
+        dlg->close();
+        QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Cancel);
+    }
+
+    // ---- what the engine receives (askRename), driven through the real modal pages ---------------------------------------------------
+    void engineGetsSkipFromABareEnterAndOverwriteOnlyFromAnExplicitReplace() {
+        using A = Fm::FileOperationJob;
+        {
+            ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+            drivePage([](ExplorerConflictDialog* d) { press(d, Qt::Key_Return); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::SKIP);
+        }
+        {
+            ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+            drivePage([](ExplorerConflictDialog* d) { press(d, Qt::Key_Up); press(d, Qt::Key_Return); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::OVERWRITE);
+        }
+        {
+            ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+            drivePage([](ExplorerConflictDialog* d) { press(d, Qt::Key_Up); press(d, Qt::Key_Escape); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::CANCEL);              // Esc on the Replace row still cancels
+        }
+        {
+            ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+            drivePage([](ExplorerConflictDialog* d) { d->close(); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::CANCEL);              // X
+        }
+    }
+
+    void ignoreTheseFilesIsRememberedAndTheEnterDefaultOfTheManyPageIsTheSafeRow() {
+        using A = Fm::FileOperationJob;
+        ConflictFixture fx({QStringLiteral("a.txt"), QStringLiteral("b.txt")}, {QStringLiteral("a.txt"), QStringLiteral("b.txt")},
+                           {QStringLiteral("a.txt"), QStringLiteral("b.txt")});
+        QString headline;
+        drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Return); });
+        QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::SKIP);
+        QCOMPARE(headline, QStringLiteral("O destino tem 2 arquivos com os mesmos nomes"));
+        QVERIFY(!runsEventLoop([&] { QCOMPARE(fx.ask(QStringLiteral("b.txt")), A::SKIP); }));   // remembered: no second page
+    }
+
+    void cancelOnTheManyPageStopsAndOverwriteAllIsOnlyAnExplicitChoice() {
+        using A = Fm::FileOperationJob;
+        {
+            ConflictFixture fx({QStringLiteral("a.txt"), QStringLiteral("b.txt")}, {QStringLiteral("a.txt"), QStringLiteral("b.txt")},
+                               {QStringLiteral("a.txt"), QStringLiteral("b.txt")});
+            drivePage([](ExplorerConflictDialog* d) { press(d, Qt::Key_Up); press(d, Qt::Key_Escape); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::CANCEL);
+        }
+        {
+            ConflictFixture fx({QStringLiteral("a.txt"), QStringLiteral("b.txt")}, {QStringLiteral("a.txt"), QStringLiteral("b.txt")},
+                               {QStringLiteral("a.txt"), QStringLiteral("b.txt")});
+            drivePage([](ExplorerConflictDialog* d) { press(d, Qt::Key_Up); press(d, Qt::Key_Return); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), A::OVERWRITE);
+            QVERIFY(!runsEventLoop([&] { QCOMPARE(fx.ask(QStringLiteral("b.txt")), A::OVERWRITE); }));
+        }
+    }
+
+    void theAnnouncedCountIncludesTheFilesInsideCollidingFolders() {
+        // "Substituir todos" also overwrites what is inside the folders that exist on both sides: the headline counts those files.
+        ConflictFixture fx({QStringLiteral("pasta/um.txt"), QStringLiteral("pasta/dois.txt"), QStringLiteral("pasta/novo.txt"), QStringLiteral("pasta/sub/tres.txt")},
+                           {QStringLiteral("pasta/um.txt"), QStringLiteral("pasta/dois.txt"), QStringLiteral("pasta/sub/tres.txt"), QStringLiteral("pasta/so-destino.txt")},
+                           {QStringLiteral("pasta")});
+        QString headline;
+        drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Escape); });
+        QCOMPARE(fx.ask(QStringLiteral("pasta/um.txt")), Fm::FileOperationJob::CANCEL);
+        QCOMPARE(headline, QStringLiteral("O destino tem 3 arquivos com os mesmos nomes"));
+        QCOMPARE(ExplorerTransferDialog::countCollisions({fx.root.filePath(QStringLiteral("src/pasta")).toUtf8()}, fx.root.filePath(QStringLiteral("dst1")).toUtf8()), 3);
+        QCOMPARE(ExplorerTransferDialog::countCollisions({fx.root.filePath(QStringLiteral("src/pasta")).toUtf8()}, fx.root.filePath(QStringLiteral("dst1")).toUtf8(), 2), 1);   // bounded walk
+    }
+
+    // ---- error() by severity -------------------------------------------------------------------------------------------------------
+    void errorsBelowModerateAreSwallowedWithoutAPage() {
+        using Sev = Fm::Job::ErrorSeverity;
+        DialogFixture fx;
+        for(const Sev severity : {Sev::UNKNOWN, Sev::WARNING, Sev::MILD}) {
+            GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED, "pasta ilegível");
+            Fm::Job::ErrorAction got = Fm::Job::ErrorAction::ABORT;
+            QPointer<QTimer> watchdog = drivePage([](ExplorerConflictDialog* d) { d->close(); });   // a page here is a failure: close it instead of hanging
+            const bool ranLoop = runsEventLoop([&] { got = fx.dialog->error(e, severity); });
+            delete watchdog.data();
+            QVERIFY(!ranLoop);                                                       // no modal page, nothing to answer
+            QCOMPARE(got, Fm::Job::ErrorAction::CONTINUE);                           // the copy goes on (never an abort of the whole job)
+            g_error_free(e);
+        }
+    }
+
+    void moderateErrorOffersRetryIgnoreAndCancelWithTheRightActions_data() {
+        QTest::addColumn<int>("severity");
+        QTest::addColumn<QString>("how");
+        QTest::addColumn<int>("expected");
+        using A = Fm::Job::ErrorAction;
+        for(const auto sev : {Fm::Job::ErrorSeverity::MODERATE, Fm::Job::ErrorSeverity::SEVERE}) {
+            const QString n = sev == Fm::Job::ErrorSeverity::MODERATE ? QStringLiteral("moderado") : QStringLiteral("grave");
+            QTest::newRow(qPrintable(n + QStringLiteral(" Tentar novamente"))) << int(sev) << QStringLiteral("retry") << int(A::RETRY);
+            QTest::newRow(qPrintable(n + QStringLiteral(" Ignorar"))) << int(sev) << QStringLiteral("skip") << int(A::CONTINUE);
+            QTest::newRow(qPrintable(n + QStringLiteral(" Cancelar"))) << int(sev) << QStringLiteral("cancel") << int(A::ABORT);
+            QTest::newRow(qPrintable(n + QStringLiteral(" Esc"))) << int(sev) << QStringLiteral("esc") << int(A::ABORT);
+            QTest::newRow(qPrintable(n + QStringLiteral(" X"))) << int(sev) << QStringLiteral("close") << int(A::ABORT);
+            QTest::newRow(qPrintable(n + QStringLiteral(" Enter (foco inicial)"))) << int(sev) << QStringLiteral("enter") << int(A::RETRY);
+        }
+    }
+    void moderateErrorOffersRetryIgnoreAndCancelWithTheRightActions() {
+        QFETCH(int, severity);
+        QFETCH(QString, how);
+        QFETCH(int, expected);
+        DialogFixture fx;
+        bool hasSkip = false;
+        drivePage([&](ExplorerConflictDialog* d) {
+            hasSkip = d->skipButton() && d->retryButton() && d->cancelButton();
+            if(how == QLatin1String("retry")) d->retryButton()->click();
+            else if(how == QLatin1String("skip")) d->skipButton()->click();
+            else if(how == QLatin1String("cancel")) d->cancelButton()->click();
+            else if(how == QLatin1String("esc")) press(d, Qt::Key_Escape);
+            else if(how == QLatin1String("close")) d->close();
+            else press(d, Qt::Key_Return);
+        });
+        GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_FAILED, "falhou");
+        const auto got = fx.dialog->error(e, Fm::Job::ErrorSeverity(severity));
+        g_error_free(e);
+        QVERIFY(hasSkip);
+        QCOMPARE(int(got), expected);
+    }
+
+    void criticalErrorOnlyAcknowledges() {
+        DialogFixture fx;
+        bool onlyOk = false;
+        QString okText;
+        drivePage([&](ExplorerConflictDialog* d) {
+            onlyOk = !d->retryButton() && !d->skipButton() && d->cancelButton();
+            okText = d->cancelButton()->text();
+            press(d, Qt::Key_Return);
+        });
+        GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_FAILED, "disco cheio");
+        const auto got = fx.dialog->error(e, Fm::Job::ErrorSeverity::CRITICAL);
+        g_error_free(e);
+        QVERIFY(onlyOk);
+        QCOMPARE(okText, QStringLiteral("OK"));
+        QCOMPARE(got, Fm::Job::ErrorAction::ABORT);      // the job is already cancelled by the engine; there is nothing to retry
+    }
+
+    void errorMessageFromTheSystemIsSanitisedLikeFileNames() {
+        DialogFixture fx;
+        QString shown;
+        drivePage([&](ExplorerConflictDialog* d) { shown = d->headline(); d->cancelButton()->click(); });
+        GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_FAILED, "falha em \xE2\x80\xAE" "txt.exe");   // U+202E right-to-left override
+        fx.dialog->error(e, Fm::Job::ErrorSeverity::MODERATE);
+        g_error_free(e);
+        QVERIFY(!shown.contains(QChar(0x202E)));
+        QVERIFY(shown.contains(QChar(0xFFFD)));
+    }
+
+    // ---- "Manter ambos": names ------------------------------------------------------------------------------------------------------
+    void numberedNamesHandleDotfilesFoldersAndMultipleExtensions_data() {
+        QTest::addColumn<QByteArray>("name");
+        QTest::addColumn<bool>("directory");
+        QTest::addColumn<QByteArray>("expected");
+        QTest::newRow("extension") << QByteArray("relatório.txt") << false << QByteArray("relatório (2).txt");
+        QTest::newRow("no extension") << QByteArray("LEIAME") << false << QByteArray("LEIAME (2)");
+        QTest::newRow("dotfile") << QByteArray(".bashrc") << false << QByteArray(".bashrc (2)");
+        QTest::newRow("dotfile with extension") << QByteArray(".config.json") << false << QByteArray(".config (2).json");
+        QTest::newRow("tar.gz") << QByteArray("backup.tar.gz") << false << QByteArray("backup (2).tar.gz");
+        QTest::newRow("TAR.XZ") << QByteArray("Backup.TAR.xz") << false << QByteArray("Backup (2).TAR.xz");
+        QTest::newRow("two dots") << QByteArray("a.b.c") << false << QByteArray("a.b (2).c");
+        QTest::newRow("trailing dot") << QByteArray("a.") << false << QByteArray("a. (2)");
+        QTest::newRow("folder with a dot") << QByteArray("relatório.2026") << true << QByteArray("relatório.2026 (2)");
+        QTest::newRow("not utf-8") << QByteArray("caf\xE9.txt") << false << QByteArray("caf\xE9 (2).txt");
+    }
+    void numberedNamesHandleDotfilesFoldersAndMultipleExtensions() {
+        QFETCH(QByteArray, name);
+        QFETCH(bool, directory);
+        QFETCH(QByteArray, expected);
+        QCOMPARE(ExplorerConflictDialog::numberedNameBytes(name, 2, directory), expected);
+        if(QString::fromUtf8(name).toUtf8() == name)
+            QCOMPARE(ExplorerConflictDialog::numberedName(QString::fromUtf8(name), 2, directory), QString::fromUtf8(expected));
+    }
+
+    void keepBothUsesTheRealNameBytesAndTheFirstFreeNumber() {
+        QTemporaryDir root;
+        const QByteArray dir = root.path().toLocal8Bit();
+        const auto touch = [&](const QByteArray& name) { const int fd = ::open(QByteArray(dir + "/" + name).constData(), O_CREAT | O_WRONLY, 0600); QVERIFY(fd >= 0); ::close(fd); };
+        const auto target = [&](const QByteArray& name, bool isDir = false) {
+            const Fm::FilePath existing = Fm::FilePath::fromLocalPath(QByteArray(dir + "/" + name).constData());
+            return QByteArray(ExplorerTransferDialog::keepBothTarget(existing, isDir).baseName().get());
+        };
+        touch("caf\xE9.txt");                                    // invalid UTF-8: displayName() would alter it, the path bytes do not
+        QCOMPARE(target("caf\xE9.txt"), QByteArray("caf\xE9 (2).txt"));
+        touch("caf\xE9 (2).txt");
+        touch("caf\xE9 (3).txt");
+        QCOMPARE(target("caf\xE9.txt"), QByteArray("caf\xE9 (4).txt"));
+        touch(".bashrc");
+        QCOMPARE(target(".bashrc"), QByteArray(".bashrc (2)"));
+        touch(".bashrc (2)");
+        QCOMPARE(target(".bashrc"), QByteArray(".bashrc (3)"));
+        QVERIFY(QDir(root.path()).mkdir(QStringLiteral("relatório.2026")));
+        QCOMPARE(target("relatório.2026", true), QByteArray("relatório.2026 (2)"));
+        touch("a.tar.gz");
+        QCOMPARE(target("a.tar.gz"), QByteArray("a (2).tar.gz"));
+        QVERIFY(::symlink("/nonexistent", QByteArray(dir + "/b (2).txt").constData()) == 0);   // a dangling link occupies the name as well
+        touch("b.txt");
+        QCOMPARE(target("b.txt"), QByteArray("b (3).txt"));
     }
 
     void conflictPagesFollowTheTheme() {

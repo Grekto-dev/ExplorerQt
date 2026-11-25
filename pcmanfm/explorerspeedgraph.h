@@ -50,6 +50,8 @@ public:
     // Speed of the line and the label (the latest instantaneous reading; it follows the last sample when never set).
     void setCurrentSpeed(double bytesPerSecond);
     double currentSpeed() const;
+    // How many times the value was announced to assistive technology (a repeated, unchanged value is not announced again).
+    int accessibilityAnnouncements() const { return announcements_; }
     bool hasSpeed() const;                       // false: no data, or paused (Windows hides line and label while paused)
     // Value (bytes/s) of the top of the plot now, and the position of the line / the curve peak as a fraction of the plot height.
     double axisMax() const { return axisMax_; }
@@ -68,6 +70,8 @@ private:
     void rescale();
     void pushRing(const Sample& s);
     void notifyAccessibility();
+    int announcements_ = 0;   // value-change announcements made (also counted when no assistive technology listens: testable)
+    QString lastAnnounced_;   // value last sent to assistive technology: an unchanged value is not announced again
 
     // Ring buffer: size_ items starting at head_.
     QVector<Sample> ring_;

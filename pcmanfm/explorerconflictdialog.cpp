@@ -28,11 +28,12 @@ constexpr int kErrorHeight = 268;       // measured "Arquivo em Uso" 152..419
 constexpr int kOptionX = 27, kOptionW = 395, kOptionH = 40, kOptionY0 = 103, kOptionPitch = 41;
 constexpr int kOptionsFooterY = 240, kErrorFooterY = 223;
 
-// Row of the three-choice list: icon at x+10, text at x+31 (15 px). The row under the pointer (or the keyboard) is highlighted.
+// Row of the three-choice list: icon at x+10, text at x+31 (15 px). The highlighted row IS the focused row: pointer movement,
+// Tab/Shift+Tab and the arrows all move the one focus, and Enter/Space/click act on exactly the row that is drawn highlighted.
 class OptionButton final : public QPushButton {
 public:
-    OptionButton(int glyph, const ExplorerDialogTheme* theme, int index, std::function<void(int)> hovered, QWidget* parent)
-        : QPushButton(parent), glyph_(glyph), theme_(theme), index_(index), hovered_(std::move(hovered)) {
+    OptionButton(int glyph, const ExplorerDialogTheme* theme, QWidget* parent)
+        : QPushButton(parent), glyph_(glyph), theme_(theme) {
         setFlat(true);
         setAutoDefault(false);
         setFocusPolicy(Qt::StrongFocus);
@@ -43,12 +44,18 @@ public:
         setFont(f);   // painted at 15 px: the layout and the text-fit audit must measure that font, not the system size
     }
     QSize sizeHint() const override { return {31 + fontMetrics().horizontalAdvance(text()) + 8, kOptionH}; }
-    bool highlighted = false;
+    // The window's focus widget (independent of whether the window is active, so a grab shows the same state a keypress would act on).
+    bool highlighted() const { return window() && window()->focusWidget() == this; }
 protected:
-    void enterEvent(QEnterEvent*) override { if(hovered_) hovered_(index_); }
+    // Real pointer movement (not the synthetic enter of a dialog that opens under a resting pointer) moves the focus here.
+    void mouseMoveEvent(QMouseEvent* e) override {
+        if(!highlighted()) setFocus(Qt::MouseFocusReason);
+        QPushButton::mouseMoveEvent(e);
+    }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
+        const bool highlighted = this->highlighted();
         if(highlighted) {
             p.setPen(QPen(theme_->optionBorder, 1));
             p.setBrush(theme_->optionFill);
@@ -79,17 +86,10 @@ protected:
         p.setFont(f);
         p.setPen(ink);
         p.drawText(QRectF(31, 0, width() - 31, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
-        if(hasFocus() && !highlighted) {
-            p.setPen(QPen(theme_->focusRing, 1));
-            p.setBrush(Qt::NoBrush);
-            p.drawRect(QRectF(0.5, 0.5, width() - 1, height() - 1));
-        }
     }
 private:
     int glyph_;
     const ExplorerDialogTheme* theme_;
-    int index_;
-    std::function<void(int)> hovered_;
 };
 
 // Check box of the comparison page: a 16 x 16 square with a 1 px border and a check mark (the style-sheet driven native indicator
@@ -257,6 +257,7 @@ ExplorerConflictDialog* ExplorerConflictDialog::single(const QString& summaryHtm
     d->addOption(Result::Replace, QStringLiteral("Substituir o arquivo no destino"), 0);
     d->addOption(Result::Skip, QStringLiteral("Ignorar este arquivo"), 1);
     d->addOption(Result::DecideEach, QStringLiteral("Comparar informações para ambos os arquivos"), 2);
+    d->focusSafeOption();
     return d;
 }
 
@@ -266,10 +267,11 @@ ExplorerConflictDialog* ExplorerConflictDialog::multiple(const QString& summaryH
     d->addOption(Result::Replace, QStringLiteral("Substituir os arquivos no destino"), 0);
     d->addOption(Result::Skip, QStringLiteral("Ignorar estes arquivos"), 1);
     d->addOption(Result::DecideEach, QStringLiteral("Deixe-me decidir para cada arquivo"), 2);
+    d->focusSafeOption();
     return d;
 }
 
-ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent) {
+ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent, ErrorChoices choices) {
     auto* d = new ExplorerConflictDialog(Kind::Error, title, QString(), message, parent);
     d->dest_ = file;
     const int m = d->chrome_->margin();
@@ -300,17 +302,29 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         d->facts_->setText(lines.join(QLatin1Char('\n')));
         d->facts_->setGeometry(m + 96, m + 128, 320, 52);
     }
-    d->retry_ = new OutlineButton(QStringLiteral("Tentar novamente"), &d->chrome_->theme(), d);
-    d->retry_->setObjectName(QStringLiteral("conflictRetry"));
-    {   // measured 104 px; widened to the caption + 7 px each side when the font is wider (the text-fit contract), right edge fixed at 318
-        const int w = std::max(104, int(std::ceil(QFontMetricsF(d->retry_->font()).horizontalAdvance(d->retry_->text()))) + 14);
-        d->retry_->setGeometry(m + 318 - w, m + 184, w, 23);
-    }
-    d->cancel_ = new OutlineButton(QStringLiteral("Cancelar"), &d->chrome_->theme(), d);
+    const bool retry = choices != ErrorChoices::OkOnly;
+    d->cancel_ = new OutlineButton(choices == ErrorChoices::OkOnly ? QStringLiteral("OK") : QStringLiteral("Cancelar"), &d->chrome_->theme(), d);
     d->cancel_->setObjectName(QStringLiteral("conflictCancel"));
     d->cancel_->setGeometry(m + 330, m + 184, 92, 23);
-    connect(d->retry_, &QPushButton::clicked, d, [d] { d->finish(Result::Retry); });
-    connect(d->cancel_, &QPushButton::clicked, d, [d] { d->finish(Result::Cancel); });
+    connect(d->cancel_, &QPushButton::clicked, d, [d] { d->finish(Result::Cancel); });   // OK = acknowledge: nothing is retried or skipped
+    int left = m + 318;
+    if(retry) {
+        d->retry_ = new OutlineButton(QStringLiteral("Tentar novamente"), &d->chrome_->theme(), d);
+        d->retry_->setObjectName(QStringLiteral("conflictRetry"));
+        // measured 104 px; widened to the caption + 7 px each side when the font is wider (the text-fit contract), right edge fixed at 318
+        const int w = std::max(104, int(std::ceil(QFontMetricsF(d->retry_->font()).horizontalAdvance(d->retry_->text()))) + 14);
+        d->retry_->setGeometry(left - w, m + 184, w, 23);
+        left -= w;
+        connect(d->retry_, &QPushButton::clicked, d, [d] { d->finish(Result::Retry); });
+    }
+    if(choices == ErrorChoices::RetrySkipCancel) {   // not measured on Windows: "Ignorar" skips this item and the copy goes on
+        d->skip_ = new OutlineButton(QStringLiteral("Ignorar"), &d->chrome_->theme(), d);
+        d->skip_->setObjectName(QStringLiteral("conflictSkip"));
+        const int w = std::max(92, int(std::ceil(QFontMetricsF(d->skip_->font()).horizontalAdvance(d->skip_->text()))) + 14);
+        d->skip_->setGeometry(left - 8 - w, m + 184, w, 23);
+        connect(d->skip_, &QPushButton::clicked, d, [d] { d->finish(Result::Skip); });
+    }
+    (retry ? d->retry_ : d->cancel_)->setFocus(Qt::OtherFocusReason);
     d->applyTheme();
     return d;
 }
@@ -318,10 +332,7 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
 void ExplorerConflictDialog::addOption(Result result, const QString& text, int glyph) {
     const int m = chrome_->margin();
     const int index = int(options_.size());
-    auto* b = new OptionButton(glyph, &chrome_->theme(), index, [this](int i) {
-        highlight_ = i;
-        for(int k = 0; k < options_.size(); ++k) { static_cast<OptionButton*>(options_[k])->highlighted = (k == highlight_); options_[k]->update(); }
-    }, this);
+    auto* b = new OptionButton(glyph, &chrome_->theme(), this);
     b->setText(text);
     b->setObjectName(QStringLiteral("conflictOption%1").arg(index));
     b->setGeometry(m + kOptionX, m + kOptionY0 + index * kOptionPitch, kOptionW, kOptionH);
@@ -329,8 +340,20 @@ void ExplorerConflictDialog::addOption(Result result, const QString& text, int g
     connect(b, &QPushButton::clicked, this, [this, result] { finish(result); });
     options_ << b;
     optionResults_ << result;
-    static_cast<OptionButton*>(b)->highlighted = (index == 0);
-    if(index == 0) b->setFocus();
+}
+
+// Safe default: the dialog opens by itself, so a key typed (or held) before the user looks at it must never destroy data. The
+// Windows page opens with the first row (replace) focused; here the non-destructive "Ignorar" row takes the focus instead.
+void ExplorerConflictDialog::focusSafeOption() {
+    for(int i = 0; i < optionResults_.size(); ++i)
+        if(optionResults_[i] == Result::Skip) { options_[i]->setFocus(Qt::OtherFocusReason); break; }
+    for(QPushButton* o : options_) o->update();
+}
+
+int ExplorerConflictDialog::focusedOption() const {
+    QWidget* f = focusWidget();
+    for(int i = 0; i < options_.size(); ++i) if(options_[i] == f) return i;
+    return -1;
 }
 
 QPushButton* ExplorerConflictDialog::optionButton(int i) const { return i >= 0 && i < options_.size() ? options_[i] : nullptr; }
@@ -343,17 +366,24 @@ void ExplorerConflictDialog::finish(Result r) {
 
 void ExplorerConflictDialog::reject() { result_ = Result::Cancel; QDialog::reject(); }
 
-void ExplorerConflictDialog::moveHighlight(int delta) {
-    if(options_.isEmpty()) return;
-    highlight_ = (highlight_ + delta + int(options_.size())) % int(options_.size());
-    for(int k = 0; k < options_.size(); ++k) { static_cast<OptionButton*>(options_[k])->highlighted = (k == highlight_); options_[k]->update(); }
-    options_[highlight_]->setFocus();
+void ExplorerConflictDialog::moveFocus(int delta) {
+    const int n = int(options_.size());
+    if(n == 0) return;
+    const int cur = focusedOption();
+    const int next = cur < 0 ? (delta > 0 ? 0 : n - 1) : (cur + delta + n) % n;
+    options_[next]->setFocus(Qt::TabFocusReason);
+    for(QPushButton* o : options_) o->update();
 }
 
 void ExplorerConflictDialog::keyPressEvent(QKeyEvent* e) {
-    if(e->key() == Qt::Key_Down) { moveHighlight(1); return; }
-    if(e->key() == Qt::Key_Up) { moveHighlight(-1); return; }
-    if((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && !options_.isEmpty() && !retry_) { finish(optionResults_[highlight_]); return; }
+    if(e->key() == Qt::Key_Down) { moveFocus(1); return; }
+    if(e->key() == Qt::Key_Up) { moveFocus(-1); return; }
+    if(e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) {
+        // Enter acts on the FOCUSED button (the one drawn highlighted / with the ring) and on nothing else; a held key does not repeat it.
+        if(!e->isAutoRepeat())
+            if(auto* b = qobject_cast<QPushButton*>(focusWidget()); b && b->isEnabled() && b->isVisible()) b->click();
+        return;
+    }
     QDialog::keyPressEvent(e);
 }
 
@@ -398,11 +428,26 @@ void ExplorerConflictDialog::paintEvent(QPaintEvent*) {
     }
 }
 
-QString ExplorerConflictDialog::numberedName(const QString& name, int number) {
-    const QFileInfo fi(name);
-    const QString suffix = fi.suffix();
-    const QString base = suffix.isEmpty() ? name : name.left(name.size() - suffix.size() - 1);
-    return suffix.isEmpty() ? QStringLiteral("%1 (%2)").arg(base).arg(number) : QStringLiteral("%1 (%2).%3").arg(base).arg(number).arg(suffix);
+QByteArray ExplorerConflictDialog::numberedNameBytes(const QByteArray& name, int number, bool directory) {
+    // The extension starts at the last dot that is neither the first character (a dotfile: ".bashrc" has none) nor the last one; a
+    // folder has none at all. ".tar" before it belongs to it ("a.tar.gz" -> "a (2).tar.gz"). Works on raw bytes: '.' never occurs inside
+    // a UTF-8 sequence and names that are not valid UTF-8 are left untouched.
+    int ext = -1;
+    if(!directory) {
+        const int dot = name.lastIndexOf('.');
+        if(dot > 0 && dot < name.size() - 1) {
+            ext = dot;
+            const int prev = name.lastIndexOf('.', dot - 1);
+            if(prev > 0 && name.mid(prev + 1, dot - prev - 1).toLower() == "tar") ext = prev;
+        }
+    }
+    const QByteArray tag = " (" + QByteArray::number(number) + ")";
+    if(ext < 0) return QByteArray(name + tag);
+    return QByteArray(name.left(ext) + tag + name.mid(ext));
+}
+
+QString ExplorerConflictDialog::numberedName(const QString& name, int number, bool directory) {
+    return QString::fromUtf8(numberedNameBytes(name.toUtf8(), number, directory));
 }
 
 void ExplorerConflictDialog::setCompareChoiceForTesting(bool keepSource, bool keepDestination) {

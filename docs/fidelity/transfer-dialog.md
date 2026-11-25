@@ -64,7 +64,7 @@ Barra compacta: preenchimento escuro `#60CDFF`, pausado `#FCE100`, trilho `#3838
 ## 4. Conflito e erro (páginas de `ExplorerConflictDialog`) — textos transcritos dos quadros
 
 * **Substituir ou Ignorar Arquivos** (só botão X ativo; ícone de relógio): resumo `Copiando 1 item de src para dst1`; `O destino já tem um arquivo chamado "grande-2g5.bin"`;
-  opções de 395 × 40 em x = 27, y = 103 / 144 / 185, a primeira com foco (realce azul): `Substituir o arquivo no destino` (✓), `Ignorar este arquivo` (↶), `Comparar informações para ambos os arquivos` (⇄).
+  opções de 395 × 40 em x = 27, y = 103 / 144 / 185, a primeira com foco no Windows (realce azul; **o app abre com o foco em `Ignorar`**, ver §8): `Substituir o arquivo no destino` (✓), `Ignorar este arquivo` (↶), `Comparar informações para ambos os arquivos` (⇄).
   Vários: `Copiando 40 itens de small para dst1`, `O destino tem 40 arquivos com os mesmos nomes`, `Substituir os arquivos no destino`, `Ignorar estes arquivos`, `Deixe-me decidir para cada arquivo`.
   Rodapé cinza “Mais detalhes”/“Menos detalhes”: **inerte** nas capturas (sc5: o clique não mudou nada). Fechar no X ou Cancelar cancela a operação inteira (sc7, sc8, sc19).
 * **Conflito de Arquivo 1** (comparar): `Quais arquivos você deseja manter?`, `Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.`, caixas `Arquivos de src` / `Arquivos já em dst1`,
@@ -111,3 +111,39 @@ Divergências conhecidas (não corrigidas, em ordem de visibilidade):
 8. **“Pausando”:** a VM mostra o botão de pausa desabilitado e o gráfico ainda com cores/linha de execução até a confirmação; o app não foi comparado quadro a quadro nesse instante.
 9. **Pausa:** só existe para cópia de **um** arquivo regular (limite do overlay do libfm: `FileTransferJob::supportsCooperativePause`); com muitos itens o app não mostra o botão (o Windows pausa qualquer operação — NÃO REPLICADO, motor intocado).
 10. **Erros:** `Arquivo em Uso` não pôde ser provocado no Linux (o libfm não devolve `G_IO_ERROR_BUSY` ao copiar um arquivo aberto) nem o erro de gravação negada (a pasta somente leitura desabilita Colar); só os estados renderizados pelo teste foram vistos.
+
+## 8. Correções da revisão independente (copydlg-review)
+
+**Teclado no conflito (B-1, S-1).** Foco e realce são a MESMA coisa: a linha desenhada em azul é `window()->focusWidget()`; Tab/Shift+Tab, ↑/↓ (com volta) e o movimento real do mouse
+movem esse único foco; Enter e Espaço acionam exatamente a linha focada (nunca um “índice realçado” separado); Enter repetido (tecla segurada) é ignorado; Esc e o X fecham como **Cancelar**
+(nunca substituem). **Divergência declarada:** o Windows abre com `Substituir` focado (§4); o diálogo abre sozinho ≈ 1 s depois do Ctrl+V, então um Enter/Espaço já digitado sobrescreveria — o app abre com o foco em
+`Ignorar este arquivo` / `Ignorar estes arquivos` (escolha não destrutiva). Um ponteiro já parado sobre uma linha quando a página abre não move o foco (só movimento real). A contagem anunciada em
+“O destino tem N arquivos com os mesmos nomes” agora inclui os arquivos dentro de pastas que existem dos dois lados (é isso que “Substituir os arquivos” sobrescreve), com limite de 20 000 entradas visitadas (acima disso o N é um mínimo).
+Testes: `keyboardNeverReplacesWithoutAnExplicitChoice` (34 sequências de Tab/Shift+Tab/↑/↓ + Enter, vários e um), `spaceActsOnTheFocusedRowLikeEnter`, `pointerMovement…`, `aPointerResting…`, `aHeldEnter…`,
+`engineGetsSkipFromABareEnter…` (valor devolvido ao motor), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders`.
+
+**Erros (B-2).** `error()` segue a política do diálogo original: severidade abaixo de MODERATE (o que a soma de tamanhos / pasta ilegível reporta) = `CONTINUE` sem página; MODERATE/SEVERE = página com
+`Tentar novamente` (RETRY) / `Ignorar` (CONTINUE: pula o item e a cópia segue) / `Cancelar`, X e Esc (ABORT: o usuário desiste da operação inteira, rótulo explícito); CRITICAL = só `OK` (o motor já cancelou o job).
+`Ignorar` não foi medido no Windows. Mensagem do sistema passa por `safeName`. **Divergência conhecida:** `G_IO_ERROR_BUSY` continua com o texto “aberto em outro programa” (o GIO também usa EBUSY para ponto de montagem/executável em uso; o libfm não informa a causa).
+Testes: `errorsBelowModerateAreSwallowedWithoutAPage`, `moderateErrorOffersRetryIgnoreAndCancel…` (6 ações × 2 severidades), `criticalErrorOnlyAcknowledges`, `errorMessageFromTheSystemIsSanitised…`.
+
+**Gráfico e tempo (L-3, L-4, L-7).** O filtro de amostras é 800 ms (o libfm chama `setDataTransferred` a cada 2 ticks de um QTimer de 500 ms, com jitter): `liveFeedJitterDoesNotDropSamples` (975–1025 ms). Depois da 1ª estimativa,
+`setRemainingTime(0)` mostra `Cerca de 5 segundos` (o Windows ficou nisso até o fim) em vez de voltar a “Calculando…”; `remaining()` faz a conta em 64 bits. **Divergência:** “Calculando…” dura só até a 1ª estimativa do libfm (no Windows
+durou até ≈ 24–26 %). A atualização a ~10 Hz do controller não reaplica a folha de estilo da barra nem reconstrói o gráfico sem amostra nova, e o valor de acessibilidade só é anunciado quando muda
+(`refreshingTenTimesASecondDoesNotFloodTheScreenReader`).
+
+**“Manter ambos” (L-5).** O nome numerado trabalha sobre os bytes do nome real do destino (nome não UTF-8 preservado), trata arquivo oculto (`.bashrc` → `.bashrc (2)`), pasta (`relatório.2026` → `relatório.2026 (2)`) e `.tar.xx`
+(`a.tar.gz` → `a (2).tar.gz`); a existência de cada candidato é verificada também em destino não nativo (`g_file_query_exists`) e um link quebrado ocupa o nome. **Não testado:** destino remoto real (sem GVfs no ambiente de teste).
+
+**Janela mínima (S-3).** Se a janela de transferência está minimizada, é restaurada antes da página modal; se ela for destruída durante a página, o resultado é CANCEL e a página é liberada uma vez só.
+
+**Lacunas que continuam abertas / corrigidas no texto:** (a) “Mover na mesma unidade sem diálogo” é inferência do código (`TotalSizeJob` roda antes de mover): **NÃO VERIFICADO** em árvores grandes;
+(b) excluir/lixeira passam a usar esta janela (a fábrica serve a todas as operações do libfm); o conteúdo de “Mais detalhes” nelas **não foi verificado**; (c) “Itens restantes” em cópia por tamanho fica no número de itens de topo (o libfm só chama
+`setDataTransferred`): divergência declarada; (d) com a parada de bytes nenhuma amostra é gravada e o gráfico mantém a última velocidade; o buffer do gráfico tem capacidade 1024 e o diálogo funde em 512; ao fundir, o eixo pode encolher (não medido);
+(e) pasta com pasta usa o texto de arquivo (“arquivo chamado”) embora o libfm mescle (FO-05 não feito).
+
+**Captura por teclado (Xephyr privado, só XTEST; escuro e claro, inspecionada a olho).** Pasta `a/conf.txt` (“NOVO”) colada sobre `b/conf.txt` (“ANTIGO”); a página abre com a linha `Ignorar este arquivo` realçada
+(o anel de foco e o realce são a mesma moldura branca + preenchimento azul). Sequências e conteúdo de `b/conf.txt` depois: Enter sozinho → ANTIGO; Tab, Shift+Tab, Enter → ANTIGO (cada Tab/Shift+Tab move o realce junto:
+Ignorar → Comparar → Ignorar); Tab ×3 + Esc → ANTIGO (o foco percorre Comparar → Substituir → Ignorar, só as três linhas); Tab ×3 + Enter (cai em Ignorar) → ANTIGO; ↑ (realce em `Substituir`) + Enter → NOVO
+(escolha explícita, controle positivo). Script e saídas: `.state/w5f-cap/` (`w5f-steps.py`, `out-dark/`, `out-light/`, `run-*.log`). Overlay do libfm de `p6-integration`: `diff -r` do fonte reconstruído (pin 4294f29 + 3 patches) = idêntico,
+`fm-qt6_export.h` igual, nenhum fonte mais novo que `libfm-qt6.so.17.0.0`.

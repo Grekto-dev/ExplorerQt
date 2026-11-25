@@ -20,7 +20,10 @@
 #include <QVBoxLayout>
 #include <algorithm>
 #include <cmath>
+#include <dirent.h>
 #include <gio/gio.h>
+#include <sys/stat.h>
+#include <string>
 #include <memory>
 
 // Geometry/colours measured from the Windows 11 copy dialog; see docs/fidelity/transfer-dialog-measurements.md (dark, phase 3)
@@ -35,7 +38,9 @@ constexpr int kContentX = 27;          // bar/graph outer left edge
 constexpr int kContentWidth = 395;     // bar/graph outer width (with border)
 constexpr int kBarY = 90;
 constexpr int kBarHeight = 15;
-constexpr qint64 kLiveSampleIntervalMs = 1000;   // the live feed samples once per second (the graph updates about every second)
+// The live feed samples about once per second (the graph updates about every second). libfm calls setDataTransferred every 2nd tick of a
+// 500 ms QTimer, which jitters: the gate sits well under 1 s so a 975 ms interval is not thrown away.
+constexpr qint64 kLiveSampleIntervalMs = 800;
 
 // Buttons are drawn by hand: keep them out of the QDialog default-button logic (Enter must not trigger them)
 // and draw a focus indicator only for keyboard focus (Tab/Backtab/Shortcut), never at rest or after a click.
@@ -472,6 +477,10 @@ void ExplorerTransferDialog::setFilesProcessed(std::uint64_t finished, std::uint
 }
 void ExplorerTransferDialog::setRemainingTime(unsigned int seconds) {
     // Only libfm's own estimate is shown; until it has one the row says "Calculando…".
+    // After the first estimate libfm reports 0 when under a second is left: that is "almost done" (the measured Windows row stays at
+    // "Cerca de 5 segundos" to the end), not a fresh "Calculando…".
+    if(seconds > 0) haveEstimate_ = true;
+    else if(haveEstimate_) seconds = 5;
     remainingSeconds_ = seconds;
     updateDetailTexts();
 }
@@ -487,6 +496,7 @@ bool ExplorerTransferDialog::recordSpeedSample(std::uint64_t bytes, std::uint64_
         const bool hadSamples = !samples_.isEmpty();
         samples_.clear();
         rebase();
+        samplesDirty_ = true;
         if(hadSamples) updatePresentation();
         return false;
     }
@@ -503,6 +513,7 @@ bool ExplorerTransferDialog::recordSpeedSample(std::uint64_t bytes, std::uint64_
     rebase();
     if(!samples_.isEmpty() && sample.fraction < samples_.last().fraction) return false;   // keep x monotonic
     samples_.append(sample);
+    samplesDirty_ = true;
     // Bounded: merge adjacent pairs (bytes and time conserved, x of the later one) when the vector is full.
     constexpr int kMaxSamples = 512;
     if(samples_.size() > kMaxSamples) {
@@ -556,17 +567,21 @@ void ExplorerTransferDialog::updatePresentation() {
     const ExplorerDialogTheme& t = chrome_->theme();
     const bool yellow = paused_ || cancelRequested_;
     const QColor accent = yellow ? t.barPaused : t.barFill;
-    progress_->setStyleSheet(QStringLiteral("QProgressBar{border:1px solid %1;background:%2;}"
+    const QString barStyle = QStringLiteral("QProgressBar{border:1px solid %1;background:%2;}"
                                             "QProgressBar::chunk{background:%3;margin:0;}")
-                             .arg(t.barBorder.name(), t.barTrack.name(), accent.name()));
+                             .arg(t.barBorder.name(), t.barTrack.name(), accent.name());
+    if(barStyle != barStyle_) { barStyle_ = barStyle; progress_->setStyleSheet(barStyle); }   // re-polishing only when the colours change
     // The graph keeps the running colours while cancelling (observed) and turns yellow only when paused.
     graph_->setState(paused_ ? ExplorerSpeedGraph::State::Paused
                   : cancelRequested_ ? ExplorerSpeedGraph::State::Cancelling : ExplorerSpeedGraph::State::Running);
     graph_->setProgress(percent_ / 100.0);
-    QVector<ExplorerSpeedGraph::Sample> model;
-    model.reserve(samples_.size());
-    for(const SpeedSample& s : samples_) model.append({s.fraction, s.bytesPerSecond, s.intervalSeconds});
-    graph_->setSamples(model);
+    if(samplesDirty_) {   // the controller refreshes ~10 times a second, the series changes about once a second
+        samplesDirty_ = false;
+        QVector<ExplorerSpeedGraph::Sample> model;
+        model.reserve(samples_.size());
+        for(const SpeedSample& s : samples_) model.append({s.fraction, s.bytesPerSecond, s.intervalSeconds});
+        graph_->setSamples(model);
+    }
 }
 
 void ExplorerTransferDialog::applyTransferState(ExplorerTransferController::State state, bool pauseAcknowledged) {
@@ -662,16 +677,88 @@ void ExplorerTransferDialog::refreshPauseState() {
 
 // ---- conflicts and errors (Windows pages instead of the upstream rename / message boxes) -----------------------------------------
 
+namespace {
+// Files below `src` (or `src` itself) whose same-named counterpart already exists below `dst`: directories present on both sides are
+// merged, so only their contents can collide. Raw bytes (names need not be UTF-8); lstat, so symlinks are neither followed nor descended.
+void walkCollisions(const std::string& src, const std::string& dst, int depth, int maxVisited, int& visited, int& collisions) {
+    if(maxVisited > 0 && visited >= maxVisited) return;
+    struct stat ds;
+    if(::lstat(dst.c_str(), &ds) != 0) return;
+    ++visited;
+    struct stat ss;
+    if(depth < 64 && ::lstat(src.c_str(), &ss) == 0 && S_ISDIR(ss.st_mode) && S_ISDIR(ds.st_mode)) {
+        if(DIR* d = ::opendir(src.c_str())) {
+            while(const dirent* e = ::readdir(d)) {
+                const std::string name = e->d_name;
+                if(name == "." || name == "..") continue;
+                walkCollisions(src + "/" + name, dst + "/" + name, depth + 1, maxVisited, visited, collisions);
+            }
+            ::closedir(d);
+        }
+        return;
+    }
+    ++collisions;
+}
+
+// What the dialog shows is a decision about whatever sits under the cursor: a Qt dialog it parents can outlive neither it nor a
+// minimised window, so the page is run through this and released here (even if the parent died in the nested event loop).
+ExplorerConflictDialog::Result runPage(QPointer<ExplorerTransferDialog> owner, ExplorerConflictDialog* raw) {
+    QPointer<ExplorerConflictDialog> page(raw);
+    if(owner && owner->isMinimized()) owner->showNormal();   // a minimised parent can hide its transient page and leave the job waiting
+    raw->exec();
+    if(!page) return ExplorerConflictDialog::Result::Cancel;
+    const ExplorerConflictDialog::Result r = page->result();
+    delete page.data();
+    return r;
+}
+}  // namespace
+
+int ExplorerTransferDialog::countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited) {
+    int visited = 0, collisions = 0;
+    for(const QByteArray& source : sourcePaths) {
+        const int slash = source.lastIndexOf('/');
+        const QByteArray name = slash >= 0 ? source.mid(slash + 1) : source;
+        if(name.isEmpty()) continue;
+        walkCollisions(source.toStdString(), QByteArray(destinationDir + '/' + name).toStdString(), 0, maxVisited, visited, collisions);
+    }
+    return collisions;
+}
+
 int ExplorerTransferDialog::countNameCollisions() const {
-    // Top-level names of the sources that already exist in the (native) destination: what Windows announces as "N arquivos com os mesmos nomes".
+    // The sources that already exist in the (native) destination, folders merged: what Windows announces as "N arquivos com os
+    // mesmos nomes". "Substituir todos" also overwrites the files inside colliding folders, so those are counted too.
     if(!destinationPath_.isValid() || !destinationPath_.isNative()) return 1;
-    const QString dir = QString::fromUtf8(destinationPath_.localPath().get());
+    const QByteArray dir = QByteArray(destinationPath_.localPath().get());
+    QByteArrayList natives;
     int n = 0;
     for(const auto& source : sourcePaths_) {
-        const QString name = QString::fromUtf8(source.baseName().get());
-        if(!name.isEmpty() && QFileInfo::exists(QDir(dir).filePath(name))) ++n;
+        if(source.isNative()) { natives << QByteArray(source.localPath().get()); continue; }
+        struct stat st;
+        const QByteArray name = QByteArray(source.baseName().get());
+        if(!name.isEmpty() && ::lstat(QByteArray(dir + '/' + name).constData(), &st) == 0) ++n;
     }
-    return std::max(n, 1);
+    return std::max(n + countCollisions(natives, dir), 1);
+}
+
+Fm::FilePath ExplorerTransferDialog::keepBothTarget(const Fm::FilePath& existing, bool directory) {
+    // "Manter ambos": the first free "name (N).ext" beside the existing file. The name is the REAL one (bytes of the path), never the
+    // display name, which is altered for names that are not valid UTF-8; existence is asked of the file system the path lives on
+    // (a remote destination is checked too, not assumed free).
+    const QByteArray name(existing.baseName().get());
+    const Fm::FilePath dir = existing.parent();
+    Fm::FilePath trial;
+    for(int n = 2; n < 10000; ++n) {
+        trial = dir.child(ExplorerConflictDialog::numberedNameBytes(name, n, directory).constData());
+        bool taken;
+        if(trial.isNative()) {
+            struct stat st;
+            taken = ::lstat(trial.localPath().get(), &st) == 0;
+        } else {
+            taken = g_file_query_exists(trial.gfile().get(), nullptr);
+        }
+        if(!taken) break;
+    }
+    return trial;
 }
 
 Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const Fm::FileInfo& src, const Fm::FileInfo& dest, Fm::FilePath& newDest) {
@@ -690,63 +777,70 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
     };
     const QString html = summaryHtml();
     using R = ExplorerConflictDialog::Result;
+    QPointer<ExplorerTransferDialog> self(this);
     R choice = R::DecideEach;
     if(!decideEach_ && !conflictAsked_) {
         const int count = countNameCollisions();
         conflictAsked_ = true;
         if(count >= 2) {
-            std::unique_ptr<ExplorerConflictDialog> multi(ExplorerConflictDialog::multiple(html, count, this));
-            multi->exec();
-            choice = multi->result();
+            choice = runPage(self, ExplorerConflictDialog::multiple(html, count, this));
+            if(!self) return Job::CANCEL;
             if(choice == R::Replace) { conflictDefault_ = Job::OVERWRITE; return Job::OVERWRITE; }
             if(choice == R::Skip) { conflictDefault_ = Job::SKIP; return Job::SKIP; }
-            if(choice == R::Cancel) return Job::CANCEL;
+            if(choice != R::DecideEach) return Job::CANCEL;   // closed / Esc / anything unexpected: stop, never overwrite
             decideEach_ = true;   // "Deixe-me decidir para cada arquivo": one comparison page per file
         }
     }
-    std::unique_ptr<ExplorerConflictDialog> page(ExplorerConflictDialog::single(html, facts(src), facts(dest), this));
+    QPointer<ExplorerConflictDialog> page(ExplorerConflictDialog::single(html, facts(src), facts(dest), this));
     if(decideEach_) {
         choice = page->compare();
     } else {
-        page->exec();
-        choice = page->result();
-        if(choice == R::DecideEach) choice = page->compare();
+        choice = runPage(self, page.data());
+        if(!self) return Job::CANCEL;
+        if(choice == R::DecideEach) {
+            page = ExplorerConflictDialog::single(html, facts(src), facts(dest), this);   // the comparison page is shown from a fresh single page
+            choice = page->compare();
+        }
     }
+    if(page) delete page.data();
+    if(!self) return Job::CANCEL;
     switch(choice) {
     case R::Replace: return Job::OVERWRITE;
     case R::Skip: return Job::SKIP;
-    case R::KeepBoth: {
-        const QString name = dest.displayName();
-        const Fm::FilePath dir = dest.path().parent();
-        QString candidate;
-        for(int n = 2; n < 10000; ++n) {
-            candidate = ExplorerConflictDialog::numberedName(name, n);
-            const Fm::FilePath trial = dir.child(candidate.toUtf8().constData());
-            if(!trial.isNative() || !QFileInfo::exists(QString::fromUtf8(trial.localPath().get()))) break;
-        }
-        newDest = dir.child(candidate.toUtf8().constData());
+    case R::KeepBoth:
+        newDest = keepBothTarget(dest.path(), dest.isDir());
         return Job::RENAME;
-    }
     default: return Job::CANCEL;
     }
 }
 
 Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSeverity severity) {
-    Q_UNUSED(severity);
+    using Sev = Fm::Job::ErrorSeverity;
+    // Same policy as the upstream dialog: below MODERATE (what a size scan or an unreadable subfolder reports) nothing is asked and the
+    // job goes on; MODERATE/SEVERE offer retry, skip this item or give up; CRITICAL has already cancelled the job (only OK).
+    if(severity < Sev::MODERATE) return Fm::Job::ErrorAction::CONTINUE;
+    const bool critical = severity == Sev::CRITICAL;
+    const QString detail = err && err->message ? safeName(QString::fromUtf8(err->message)) : QString();
     QString title = tr("Erro");
-    QString message = err && err->message ? QString::fromUtf8(err->message) : tr("A operação não pôde ser concluída.");
+    QString message = detail.isEmpty() ? tr("A operação não pôde ser concluída.") : detail;
     if(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_BUSY) {
         title = tr("Arquivo em Uso");
         message = tr("A ação não pode ser concluída porque o arquivo está aberto em outro programa.") + QStringLiteral("\n")
                   + tr("Feche o arquivo e tente novamente.");
     } else if(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_PERMISSION_DENIED) {
         title = tr("Você precisa de permissão");
-        message = tr("Você precisa de permissão para executar esta ação.") + QStringLiteral("\n")
-                  + QString::fromUtf8(err->message);
+        message = tr("Você precisa de permissão para executar esta ação.") + QStringLiteral("\n") + detail;
     }
-    std::unique_ptr<ExplorerConflictDialog> page(ExplorerConflictDialog::error(title, message, ExplorerConflictDialog::FileFacts(), this));
-    page->exec();
-    return page->result() == ExplorerConflictDialog::Result::Retry ? Fm::Job::ErrorAction::RETRY : Fm::Job::ErrorAction::ABORT;
+    using Choices = ExplorerConflictDialog::ErrorChoices;
+    QPointer<ExplorerTransferDialog> self(this);
+    const auto result = runPage(self, ExplorerConflictDialog::error(title, message, ExplorerConflictDialog::FileFacts(), this,
+                                                                    critical ? Choices::OkOnly : Choices::RetrySkipCancel));
+    using R = ExplorerConflictDialog::Result;
+    if(!critical && self) {
+        if(result == R::Retry) return Fm::Job::ErrorAction::RETRY;
+        if(result == R::Skip) return Fm::Job::ErrorAction::CONTINUE;
+    }
+    return Fm::Job::ErrorAction::ABORT;   // "Cancelar", X, Esc: the user gave up the whole operation (an explicit, labelled choice)
 }
 
 Fm::FileOperationDialog* createExplorerTransferDialog(Fm::FileOperation* operation) {
