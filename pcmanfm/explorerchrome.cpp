@@ -680,10 +680,10 @@ public:
         connect(tabs, &TabBar::activeCardGeometryChanged, this, &TitleBar::updateJoin);
         connect(tabs, &QTabBar::tabMoved, this, &TitleBar::updateJoin);
         auto* addHost = new QWidget(this); addHost->setFixedSize(40,ExplorerTokens::kStripHeight);   // "+" ink centre 24.0 rows below the window top (VM, bars-alignment.md)
-        auto* addRow = new QHBoxLayout(addHost); addRow->setContentsMargins(4,6,0,0); addRow->setSpacing(0);
+        auto* addRow = new QHBoxLayout(addHost); addRow->setContentsMargins(6,11,0,0); addRow->setSpacing(0);   // plate 32 x 24 on window rows 13..36 (VM AddButton rect 32 x 24; 2 rows of strip stay under it)
         auto* add = new QToolButton(addHost); add->setObjectName(QStringLiteral("explorerNewTab"));
-        newTab->setIcon(icon("plus")); add->setDefaultAction(newTab); ExplorerAnimation::styleButton(add); add->setAccessibleName(tr("Nova guia")); add->setFixedSize(36,32);
-        addRow->addWidget(add);
+        newTab->setIcon(icon("plus")); add->setDefaultAction(newTab); ExplorerAnimation::styleButton(add); add->setAccessibleName(tr("Nova guia")); add->setFixedSize(32,24);
+        addRow->addWidget(add, 0, Qt::AlignTop | Qt::AlignLeft);
         row->addWidget(addHost,0,Qt::AlignBottom); row->addStretch(1);
         auto button = [this,row](const char* name, CaptionButton::Glyph glyph, const QString& label) {
             auto* b = new CaptionButton(glyph, this); b->setObjectName(QString::fromLatin1(name));
