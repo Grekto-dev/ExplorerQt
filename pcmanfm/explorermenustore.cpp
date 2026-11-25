@@ -11,6 +11,7 @@
 #include <QStandardPaths>
 #include <cerrno>
 #include <cstring>
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -78,18 +79,49 @@ Fingerprint fingerprintOf(const QByteArray& data) {
     return f;
 }
 
-// The file holds commands that run with the user's permissions. One that the group or others could write (a context-menu.json from before the
-// file was kept private, a folder opened up later) would let them plant a command: at READ time it is tightened to 0600 and the folder to 0700 when
-// it is writable by others (the sticky bit, as in /tmp, protects an entry from other users); what cannot be tightened is refused with the reason.
-// Returns an empty string when the file may be used.
-QString securePermissions(const QString& path) {
+// How the stored file is opened (it holds commands that run with the user's permissions): ONE descriptor, opened without following a link
+// (O_NOFOLLOW) and without waiting for a writer (O_NONBLOCK: a pipe in its place must not freeze the interface), and every later check and the
+// reading itself use that same descriptor, so nothing can be swapped between «checked» and «read». Returns the descriptor, or -1 with `missing`
+// (there is no such file) or `why` (it is there but must not be used).
+int openRegularForRead(const QString& path, struct stat* st, QString* why, bool* missing) {
     const QByteArray raw = QFile::encodeName(path);
-    struct stat st;
-    if(::stat(raw.constData(), &st) != 0) return {};
-    const bool root = ::geteuid() == 0;
-    if(!root && st.st_uid != ::geteuid()) return tr("O arquivo pertence a outro usuário.");
+    const int fd = ::open(raw.constData(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
+    if(fd < 0) {
+        if(errno == ENOENT || errno == ENOTDIR) *missing = true;
+        else if(errno == ELOOP) *why = tr("O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.");
+        else *why = tr("Não foi possível ler o arquivo: %1").arg(QString::fromLocal8Bit(strerror(errno)));
+        return -1;
+    }
+    if(::fstat(fd, st) != 0 || !S_ISREG(st->st_mode)) {
+        *why = tr("O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.");
+        ::close(fd);
+        return -1;
+    }
+    return fd;
+}
+
+// Reads at most `limit` bytes from the descriptor (a regular file: never waits).
+QByteArray readFrom(int fd, qint64 limit) {
+    QByteArray data;
+    char buf[8192];
+    while(data.size() < limit) {
+        const ssize_t n = ::read(fd, buf, size_t(qMin<qint64>(sizeof buf, limit - data.size())));
+        if(n < 0 && errno == EINTR) continue;
+        if(n <= 0) break;
+        data.append(buf, int(n));
+    }
+    return data;
+}
+
+// A file that the group or others could write (a context-menu.json from before the file was kept private, a folder opened up later) would let them plant
+// a command: at READ time it is tightened to 0600 (through the descriptor) and the folder to 0700 when it is writable by others (the sticky bit, as in
+// /tmp, protects an entry from other users); what cannot be tightened is refused with the reason. A file of ANOTHER user is never used, not even by
+// the administrator (the commands would run with the permissions of whoever opens the application, but they were written by someone else).
+// Returns an empty string when the file may be used.
+QString securePermissions(int fd, const struct stat& st, const QString& path) {
+    if(st.st_uid != ::geteuid()) return tr("O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.").arg(st.st_uid);
     if(st.st_mode & 077) {
-        if(::chmod(raw.constData(), 0600) != 0 && (st.st_mode & 022)) return tr("O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).").arg(QString::fromLocal8Bit(strerror(errno)));
+        if(::fchmod(fd, 0600) != 0 && (st.st_mode & 022)) return tr("O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).").arg(QString::fromLocal8Bit(strerror(errno)));
     }
     const QByteArray dirRaw = QFile::encodeName(QFileInfo(path).absolutePath());
     struct stat ds;
@@ -101,9 +133,14 @@ QString securePermissions(const QString& path) {
 }  // namespace
 
 Fingerprint fingerprint(const QString& path) {
-    QFile file(path);
-    if(!file.exists() || !file.open(QIODevice::ReadOnly)) return {};
-    return fingerprintOf(file.read(EMC::kMaxFileBytes + 1));
+    struct stat st;
+    QString why;
+    bool missing = false;
+    const int fd = openRegularForRead(path, &st, &why, &missing);
+    if(fd < 0) return {};
+    const QByteArray data = readFrom(fd, EMC::kMaxFileBytes + 1);
+    ::close(fd);
+    return fingerprintOf(data);
 }
 
 QString filePath() {
@@ -125,20 +162,23 @@ namespace {
 LoadResult loadImpl(const QString& path, Fingerprint* fp) {
     LoadResult r;
     r.config = EMC::defaultConfig();
-    QFile f(path);
-    if(!f.exists()) return r;
+    struct stat st;
+    QString why;
+    bool missing = false;
+    const int fd = openRegularForRead(path, &st, &why, &missing);
+    if(fd < 0 && missing) return r;
     r.exists = true;
-    const auto broken = [&](const QStringList& why) {
+    const auto broken = [&](const QStringList& reasons) {
         r.corrupt = true;
         r.config = EMC::defaultConfig();
         r.warnings << tr("O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1").arg(path);
-        r.warnings << why;
+        r.warnings << reasons;
     };
-    if(const QString unsafe = securePermissions(path); !unsafe.isEmpty()) { broken({unsafe}); return r; }
-    if(f.size() > EMC::kMaxFileBytes) { broken({tr("Arquivo grande demais.")}); return r; }
-    if(!f.open(QIODevice::ReadOnly)) { broken({tr("Não foi possível ler o arquivo: %1").arg(f.errorString())}); return r; }
-    const QByteArray data = f.read(EMC::kMaxFileBytes + 1);
-    f.close();
+    if(fd < 0) { broken({why}); return r; }
+    if(const QString unsafe = securePermissions(fd, st, path); !unsafe.isEmpty()) { ::close(fd); broken({unsafe}); return r; }
+    if(st.st_size > EMC::kMaxFileBytes) { ::close(fd); broken({tr("Arquivo grande demais.")}); return r; }
+    const QByteArray data = readFrom(fd, EMC::kMaxFileBytes + 1);
+    ::close(fd);
     if(fp) *fp = fingerprintOf(data);
     // Our own file, read leniently: one entry that no longer validates (a program path from an older version, a label equal to a standard item...)
     // is disabled with a warning, the rest of the menu stays.
@@ -173,11 +213,18 @@ bool saveImpl(const QString& path, const EMC::Config& config, QString* error, Fi
 
     // The previous file becomes the backup right before the new one replaces it - but only a file that still parses: a corrupt one must never
     // overwrite a good backup (it is set aside as .corrupt for the user to recover instead).
-    if(QFile::exists(path)) {
-        QFile old(path);
-        if(!old.open(QIODevice::ReadOnly)) return fail(tr("Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1").arg(old.errorString()));
-        const QByteArray previous = old.read(EMC::kMaxFileBytes + 1);
-        old.close();
+    // A link or a pipe in its place is not written through or waited on (loading refuses them too): the user removes it.
+    struct stat now;
+    if(::lstat(QFile::encodeName(path).constData(), &now) == 0) {
+        if(S_ISLNK(now.st_mode)) return fail(tr("O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar."));
+        if(!S_ISREG(now.st_mode)) return fail(tr("O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar."));
+        struct stat seen;
+        QString readWhy;
+        bool missing = false;
+        const int fd = openRegularForRead(path, &seen, &readWhy, &missing);
+        if(fd < 0) return fail(tr("Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1").arg(readWhy));
+        const QByteArray previous = readFrom(fd, EMC::kMaxFileBytes + 1);
+        ::close(fd);
         const bool good = previous.size() <= EMC::kMaxFileBytes && EMC::parseJson(previous).ok();
         QString why;
         if(!writePrivate(path + (good ? QStringLiteral(".bak") : QStringLiteral(".corrupt")), previous, &why))

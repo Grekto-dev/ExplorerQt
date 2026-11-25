@@ -12,9 +12,15 @@
 #include <QFileInfo>
 #include <QMenu>
 #include <QProcess>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+#include <atomic>
+#include <cerrno>
+#include <fcntl.h>
 #include <sys/stat.h>
+#include <thread>
+#include <unistd.h>
 
 namespace EMC = PCManFM::ExplorerMenuConfig;
 namespace Eng = PCManFM::ExplorerMenuEngine;
@@ -467,6 +473,29 @@ private Q_SLOTS:
         const qint64 total = t.elapsed();
         QVERIFY2(first < 1500 && total < 3000, qPrintable(QStringLiteral("matches() %1 ms, plan() %2 ms (shown=%3)").arg(first).arg(total).arg(shown)));
     }
+    // S4b: once the menu's budget is spent the remaining filters are refused at once: they neither walk the selection nor fold the names again.
+    // 400 entries that only EXCLUDE, over 5000 items of 255 characters, after one hostile entry used the whole budget.
+    void afterTheBudgetIsSpentTheExcludeLoopsLeaveImmediately() {
+        Entry hog = custom(S("custom.hog"), S("Hog"), S("/bin/true"));
+        for(int i = 0; i < 64; ++i) hog.filter.exclude << QStringLiteral("*") + QString(2 + i % 30, QLatin1Char('a')) + QStringLiteral("*b");
+        QList<EMC::Item> items;
+        for(int i = 0; i < EMC::kMaxItemsForCustomEntries; ++i) items << fileItem(QString(255, QLatin1Char('a')));
+        const EMC::Context ctx = ctxOf(items);
+        QVERIFY(!EMC::matches(hog, ctx));
+        QVERIFY2(ctx.globBudgetExhausted, "the hostile entry was expected to spend the whole budget of this menu");
+        QList<Entry> rest;
+        for(int i = 0; i < 400; ++i) {
+            Entry e = custom(QStringLiteral("custom.x%1").arg(i), QStringLiteral("Only exclude %1").arg(i), S("/bin/true"));
+            e.filter.exclude << S("*.zzz") << S("*.yyy");
+            rest << e;
+        }
+        QElapsedTimer t; t.start();
+        int shown = 0;
+        for(const Entry& e : rest) shown += EMC::matches(e, ctx) ? 1 : 0;
+        const qint64 ms = t.elapsed();
+        QCOMPARE(shown, 0);                                     // fail closed: hidden, none runs
+        QVERIFY2(ms < 100, qPrintable(QStringLiteral("400 filters after the budget took %1 ms").arg(ms)));
+    }
     void aPatternOverTheNewLimitIsRefusedButMimeTypesStillFit() {
         QVERIFY(!EMC::validatePattern(QString(65, QLatin1Char('a'))).isEmpty());
         QVERIFY(EMC::validatePattern(QString(64, QLatin1Char('a'))).isEmpty());
@@ -796,6 +825,166 @@ private Q_SLOTS:
         // an IMPORTED document stays all-or-nothing, with the pointer (the user is looking at it)
         QVERIFY(!EMC::parseJson(EMC::toJson(cfg)).ok());
     }
+
+    // ================================================================================================================================
+    // S7a: a CUSTOM entry that carries the id of a factory divider («sep.fN») must not make the real divider disappear
+    // ================================================================================================================================
+    static QByteArray documentWithACustomEntryCalled(const QString& id, bool beforeTheDivider) {
+        Config cfg = EMC::defaultConfig();
+        Entry hijack = custom(S("custom.h"), S("Mine"), S("/bin/true"));
+        int at = -1;
+        for(int i = 0; i < cfg.item.size(); ++i) if(cfg.item.at(i).kind == Kind::Separator && cfg.item.at(i).id == S("sep.f2")) at = i;
+        cfg.item.insert(beforeTheDivider ? at : at + 1, hijack);
+        QByteArray json = EMC::toJson(cfg);
+        json.replace(QByteArray("\"custom.h\""), QByteArray(QByteArray("\"") + id.toUtf8() + QByteArray("\"")));
+        return json;
+    }
+    static int factoryDividers(const Config& c, Surface s) {
+        int n = 0;
+        for(const auto& e : c.layout(s)) n += (e.kind == Kind::Separator && EMC::isFactorySeparatorId(e.id)) ? 1 : 0;
+        return n;
+    }
+    void aCustomEntryCalledLikeAFactoryDividerDoesNotRemoveIt_data() {
+        QTest::addColumn<bool>("before");
+        QTest::newRow("listed before the divider") << true;
+        QTest::newRow("listed after the divider") << false;
+    }
+    void aCustomEntryCalledLikeAFactoryDividerDoesNotRemoveIt() {
+        QFETCH(bool, before);
+        const int want = factoryDividers(EMC::defaultConfig(), Surface::Item);
+        QVERIFY(want >= 5);
+        const QByteArray json = documentWithACustomEntryCalled(S("sep.f2"), before);
+        // reading the stored file (lenient) ...
+        QTemporaryDir tmp;
+        const QString path = tmp.filePath(QStringLiteral("context-menu.json"));
+        { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(json); }
+        QVERIFY(::chmod(QFile::encodeName(path).constData(), 0600) == 0);
+        const Store::LoadResult r = Store::load(path);
+        QVERIFY2(!r.corrupt, qPrintable(r.warnings.join(QLatin1Char('\n'))));
+        QCOMPARE(factoryDividers(r.config, Surface::Item), want);
+        int customs = 0;
+        for(const auto& e : r.config.item) if(e.kind == Kind::Custom) { ++customs; QVERIFY2(!EMC::isFactorySeparatorId(e.id), qPrintable(e.id)); QVERIFY(e.enabled); }
+        QCOMPARE(customs, 1);                                   // the entry itself survives, with a renewed id
+        // ... and importing it (strict: the document is either refused or the divider is kept)
+        const EMC::ParseResult pr = EMC::parseJson(json);
+        QVERIFY2(!pr.ok(), "an imported document with a reserved divider id must be refused");
+        if(pr.ok()) {
+            for(auto mode : {EMC::ImportMode::Replace, EMC::ImportMode::Merge}) {
+                const Config out = EMC::importInto(EMC::defaultConfig(), pr.config, mode);
+                QCOMPARE(factoryDividers(out, Surface::Item), want);
+            }
+        }
+        // and the divider is really in the planned menu: the entry before it must not take its place
+        QStringList base{S("open"), S("openWith"), S("-"), S("copyPath"), S("-"), S("extras"), S("-"), S("sendTo"), S("-"), S("cut"), S("copy"), S("-"), S("shortcut"), S("delete"), S("rename"), S("-"), S("properties")};
+        int dividers = 0, dividersDefault = 0;
+        for(const auto& n : EMC::plan(r.config, ctxOf({fileItem(S("a.txt"))}), base)) dividers += n.type == EMC::PlanNode::Type::Separator ? 1 : 0;
+        for(const auto& n : EMC::plan(EMC::defaultConfig(), ctxOf({fileItem(S("a.txt"))}), base)) dividersDefault += n.type == EMC::PlanNode::Type::Separator ? 1 : 0;
+        QCOMPARE(dividers, dividersDefault);
+    }
+
+    // the same in memory (what the editor and Store::setCurrent hand to normalize() before any validation): the divider stays, the entry is renewed
+    void normalizingACustomEntryCalledLikeAFactoryDividerKeepsTheDivider() {
+        for(bool before : {true, false}) {
+            Config cfg = EMC::defaultConfig();
+            const int want = factoryDividers(cfg, Surface::Item), wantBg = factoryDividers(cfg, Surface::Background);
+            int at = -1;
+            for(int i = 0; i < cfg.item.size(); ++i) if(cfg.item.at(i).kind == Kind::Separator && cfg.item.at(i).id == S("sep.f3")) at = i;
+            QVERIFY(at > 0);
+            cfg.item.insert(before ? at : at + 1, custom(S("sep.f3"), S("Mine"), S("/bin/true")));
+            Entry sub = custom(S("sep.f1"), S("Sub"), S("/bin/true"));
+            sub.kind = Kind::Submenu; sub.command = {};
+            sub.children << custom(S("sep.f4"), S("Child"), S("/bin/true"));
+            cfg.background.push_front(sub);
+            const QStringList notes = EMC::normalize(&cfg);
+            QCOMPARE(factoryDividers(cfg, Surface::Item), want);
+            QCOMPARE(factoryDividers(cfg, Surface::Background), wantBg);
+            for(const Entry& e : cfg.item) if(e.kind == Kind::Custom) QVERIFY2(!EMC::isFactorySeparatorId(e.id), qPrintable(e.id));
+            for(const Entry& e : cfg.background) if(e.kind == Kind::Submenu) {
+                QVERIFY2(!EMC::isFactorySeparatorId(e.id), qPrintable(e.id));
+                for(const Entry& c : e.children) QVERIFY2(!EMC::isFactorySeparatorId(c.id), qPrintable(c.id));
+            }
+            QVERIFY(!notes.isEmpty());
+            QVERIFY(EMC::validate(cfg).isEmpty());
+        }
+    }
+
+    // ================================================================================================================================
+    // S5: how the stored file is OPENED. A link, a pipe or a file of someone else is not read (and must not hang or be changed)
+    // ================================================================================================================================
+    void aLinkAsTheStoredFileIsRefusedAndItsTargetIsLeftAlone() {
+        QTemporaryDir tmp;
+        const QString real = tmp.filePath(QStringLiteral("elsewhere.json"));
+        Config cfg = EMC::defaultConfig();
+        cfg.item.push_back(custom(S("custom.p"), S("Meu comando"), S("/bin/true")));
+        { QFile f(real); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(EMC::toJson(cfg)); }
+        QVERIFY(::chmod(QFile::encodeName(real).constData(), 0644) == 0);
+        const QString link = tmp.filePath(QStringLiteral("context-menu.json"));
+        QVERIFY(QFile::link(real, link));
+        const Store::LoadResult r = Store::load(link);
+        QVERIFY(r.corrupt);
+        QCOMPARE(r.config, EMC::defaultConfig());                  // the commands behind the link are NOT used
+        QVERIFY2(r.warnings.join(QLatin1Char(' ')).contains(S("link simbólico")), qPrintable(r.warnings.join(QLatin1Char('\n'))));
+        QCOMPARE(mode(real), QStringLiteral("644"));                // and the file it points to was not chmod-ed
+        // a dangling one is refused the same way (not mistaken for «no file yet»)
+        const QString dangling = tmp.filePath(QStringLiteral("dangling.json"));
+        QVERIFY(QFile::link(tmp.filePath(QStringLiteral("nothing-here.json")), dangling));
+        QVERIFY(Store::load(dangling).corrupt);
+        // Apply never writes THROUGH the link either
+        QString error;
+        QVERIFY(!Store::save(link, EMC::defaultConfig(), &error));
+        QVERIFY2(error.contains(S("link simbólico")), qPrintable(error));
+        QCOMPARE(readAll(real).toUtf8(), EMC::toJson(cfg));
+    }
+    void aPipeAsTheStoredFileDoesNotBlockTheGui() {
+        QTemporaryDir tmp;
+        const QString path = tmp.filePath(QStringLiteral("context-menu.json"));
+        QVERIFY(::mkfifo(QFile::encodeName(path).constData(), 0600) == 0);
+        // Whoever opens the pipe for reading waits for a writer: a helper gives it one after 2 s so that the OLD behaviour ends (slowly) instead of hanging the suite.
+        std::atomic<bool> stop{false};
+        std::thread writer([&] {
+            QElapsedTimer since; since.start();
+            while(!stop && since.elapsed() < 2000) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            while(!stop) {
+                const int fd = ::open(QFile::encodeName(path).constData(), O_WRONLY | O_NONBLOCK);
+                if(fd >= 0) { ::close(fd); break; }
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            }
+        });
+        QElapsedTimer t; t.start();
+        const Store::LoadResult r = Store::load(path);
+        const qint64 ms = t.elapsed();
+        stop = true;
+        writer.join();
+        QVERIFY2(ms < 1000, qPrintable(QStringLiteral("load() waited %1 ms on a pipe").arg(ms)));
+        QVERIFY(r.corrupt);
+        QCOMPARE(r.config, EMC::defaultConfig());
+        QVERIFY2(r.warnings.join(QLatin1Char(' ')).contains(S("arquivo comum")), qPrintable(r.warnings.join(QLatin1Char('\n'))));
+        // the editor's «changed by someone else» check and Apply (backup) read the same path: neither blocks on it
+        t.restart();
+        const Store::Fingerprint fp = Store::fingerprint(path);
+        QString error;
+        const bool saved = Store::save(path, EMC::defaultConfig(), &error);
+        QVERIFY2(t.elapsed() < 1000, qPrintable(QStringLiteral("%1 ms").arg(t.elapsed())));
+        QVERIFY(!fp.exists || fp.size == 0);
+        QVERIFY(!saved);
+    }
+    // The file is read through the descriptor that was checked (no window between the check and the read): a file that grows beyond the limit
+    // after being swapped cannot be read whole, and the owner check is the descriptor's. Here: the owner check, as ROOT of a user namespace
+    // (euid 0, files of the real root appear as an unmapped owner): the old rule «root accepts any owner» let such a file through.
+    void aFileOfAnotherOwnerIsRefusedEvenForRoot() {
+        const QString unshare = QStandardPaths::findExecutable(QStringLiteral("unshare"));
+        if(unshare.isEmpty()) QSKIP("unshare(1) not available");
+        QProcess probe;
+        probe.start(unshare, {S("-r"), S("/bin/true")});
+        if(!probe.waitForFinished(10000) || probe.exitCode() != 0) QSKIP("unprivileged user namespaces are not available");
+        QProcess child;
+        child.setProcessChannelMode(QProcess::MergedChannels);
+        child.start(unshare, {S("-r"), QCoreApplication::applicationFilePath(), S("--w5z-load"), S("/etc/passwd")});
+        QVERIFY(child.waitForFinished(30000));
+        const QString out = QString::fromUtf8(child.readAll());
+        QVERIFY2(out.contains(S("corrupt=1")), qPrintable(out));
+        QVERIFY2(out.contains(S("outro usuário")), qPrintable(out));   // refused for its owner, not for what the text happens to contain
+    }
     void aFileThatIsNotStructurallyValidIsStillRefusedWhole() {
         QTemporaryDir tmp;
         const QString path = tmp.filePath(QStringLiteral("context-menu.json"));
@@ -808,6 +997,12 @@ private Q_SLOTS:
 
 int main(int argc, char** argv) {
     qputenv("QT_QPA_PLATFORM", "offscreen");
+    if(argc == 3 && QByteArray(argv[1]) == "--w5z-load") {         // helper of aFileOfAnotherOwnerIsRefusedEvenForRoot: load() one path, say what it made of it
+        QCoreApplication app(argc, argv);
+        const Store::LoadResult r = Store::load(QString::fromLocal8Bit(argv[2]));
+        printf("euid=%u corrupt=%d\n%s\n", unsigned(::geteuid()), r.corrupt ? 1 : 0, qPrintable(r.warnings.join(QLatin1Char('\n'))));
+        return 0;
+    }
     QApplication app(argc, argv);
     TstMenuSec t;
     return QTest::qExec(&t, argc, argv);
