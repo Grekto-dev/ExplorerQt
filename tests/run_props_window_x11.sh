@@ -25,7 +25,7 @@ for cand in $(seq 71 99); do
     [[ -e /tmp/.X11-unix/X$cand || -e /tmp/.X$cand-lock ]] || { n=$cand; break; }
 done
 [[ -n $n ]] || { echo "no free display number" >&2; exit 2; }
-xargs_=(-screen 1280x800 -ac -nolisten tcp)
+xargs_=(-screen "${XEPHYR_SCREEN:-1280x800}" -ac -nolisten tcp)   # (a bigger screen for a scaled application)
 [[ $mode == compositor ]] && xargs_+=(-glamor +extension COMPOSITE)
 Xephyr ":$n" "${xargs_[@]}" >"$scratch/xephyr.log" 2>&1 &
 xpid=$!
@@ -54,8 +54,9 @@ else
     sleep 2
 fi
 set +e
-DISPLAY=":$n" NO_AT_BRIDGE=1 TMPDIR="$scratch" /usr/bin/python3 "$repo/tests/props_window_x11.py" --binary "$bin" --out "$out" \
-    --label "$mode" --verify --expect "$mode"
+# X11_PROBE / X11_PROBE_ARGS let another probe (tests/run_main_window_x11.sh) reuse this server + window-manager harness.
+DISPLAY=":$n" NO_AT_BRIDGE=1 TMPDIR="$scratch" /usr/bin/python3 "${X11_PROBE:-$repo/tests/props_window_x11.py}" --binary "$bin" --out "$out" \
+    --label "$mode" --verify --expect "$mode" ${X11_PROBE_ARGS:-}
 rc=$?
 set -e
 exit $rc

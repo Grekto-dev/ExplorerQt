@@ -393,6 +393,7 @@ bool Settings::loadFile(QString filePath) {
     splitterPos_ = settings.value(QStringLiteral("SplitterPos"), 180).toInt();
     detailsPaneVisible_ = settings.value(QStringLiteral("DetailsPaneVisible"), false).toBool();
     detailsPaneWidth_ = settings.value(QStringLiteral("DetailsPaneWidth"), 302).toInt();
+    roundedWindowCorners_ = settings.value(QStringLiteral("RoundedWindowCorners"), true).toBool();
     sidePaneVisible_ = settings.value(QStringLiteral("SidePaneVisible"), true).toBool();
     sidePaneMode_ = sidePaneModeFromString(settings.value(QStringLiteral("SidePaneMode")).toString());
     showMenuBar_ = settings.value(QStringLiteral("ShowMenuBar"), false).toBool();
@@ -569,6 +570,7 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("SplitterPos"), splitterPos_);
     settings.setValue(QStringLiteral("DetailsPaneVisible"), detailsPaneVisible_);
     settings.setValue(QStringLiteral("DetailsPaneWidth"), detailsPaneWidth_);
+    settings.setValue(QStringLiteral("RoundedWindowCorners"), roundedWindowCorners_);
     settings.setValue(QStringLiteral("SidePaneVisible"), sidePaneVisible_);
     settings.setValue(QStringLiteral("SidePaneMode"), QString::fromUtf8(sidePaneModeToString(sidePaneMode_)));
     settings.setValue(QStringLiteral("ShowMenuBar"), showMenuBar_);

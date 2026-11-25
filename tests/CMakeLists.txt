@@ -246,3 +246,6 @@ if(EXPLORER_X11_TESTS)
             ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endforeach()
 endif()
+
+# Rounded corners of the main window (offscreen pixel tests; the optional X11 verifier is registered there too).
+add_subdirectory(windowshape)

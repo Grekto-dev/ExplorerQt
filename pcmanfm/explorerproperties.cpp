@@ -11,6 +11,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include "explorertextfit.h"
+#include "explorerwindowshape.h"
 
 #include <QBitmap>
 #include <QClipboard>
@@ -44,7 +45,6 @@
 #include <climits>
 
 #include <gio/gio.h>
-#include <xcb/xcb.h>
 #include <cmath>
 #include <dirent.h>
 #include <fcntl.h>
@@ -389,51 +389,13 @@ protected:
 //  * Translucent: a compositor is PROVEN (_NET_WM_CM_S0 has an owner; the platform always composes: Wayland, offscreen) -> ARGB window, anti-aliased corners.
 //  * Mask:        X11 without a compositor -> opaque window shaped with a region (jagged, but no black corners).
 //  * Plain:       EXPLORER_PROPS_CHROME=plain (square corners, for comparison/diagnosis).
-enum class Chrome { Plain, Mask, Translucent };
-
-#ifndef EXPLORER_NO_XCB
-xcb_atom_t atomOf(xcb_connection_t* c, const char* name) {
-    xcb_intern_atom_reply_t* r = xcb_intern_atom_reply(c, xcb_intern_atom(c, 0, uint16_t(strlen(name)), name), nullptr);
-    const xcb_atom_t a = r ? r->atom : XCB_ATOM_NONE;
-    free(r);
-    return a;
-}
-#endif
-
-// Proof that a compositing manager runs: the ICCCM selection `_NET_WM_CM_S0` has an owner (Muffin, Mutter, KWin and picom all take it).
-// A window manager's NAME proves nothing (Mutter/KWin can run with compositing off, and an ARGB visual is offered by the X server with or
-// without a compositor: without one an ARGB window shows black corners), so without the selection there is no compositor as far as we can
-// tell and the window is opaque and shaped by a mask (never black). Wayland / offscreen always compose.
-bool compositorPresent() {
-    if(QGuiApplication::platformName() != QLatin1String("xcb")) return true;
-#ifndef EXPLORER_NO_XCB
-    auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>();
-    xcb_connection_t* c = x11 ? x11->connection() : nullptr;
-    if(!c) return false;
-    const xcb_atom_t cm = atomOf(c, "_NET_WM_CM_S0");
-    if(cm == XCB_ATOM_NONE) return false;
-    xcb_get_selection_owner_reply_t* o = xcb_get_selection_owner_reply(c, xcb_get_selection_owner(c, cm), nullptr);
-    const bool owned = o && o->owner != XCB_NONE;
-    free(o);
-    return owned;
-#else
-    return false;
-#endif
-}
+using ExplorerWindowShape::Chrome;   // the mechanism (compositor proof, mask, _GTK_FRAME_EXTENTS) is shared with the main window: explorerwindowshape.h
 
 Chrome chromeMode() {
-    const QByteArray forced = qgetenv("EXPLORER_PROPS_CHROME");
-    if(forced == "plain") return Chrome::Plain;
-    if(forced == "mask") return Chrome::Mask;
-    if(forced == "translucent") return Chrome::Translucent;
-    return compositorPresent() ? Chrome::Translucent : Chrome::Mask;
+    return ExplorerWindowShape::chromeFromName(qgetenv("EXPLORER_PROPS_CHROME"), ExplorerWindowShape::automaticChrome());
 }
 
-QPainterPath roundedPath(const QRectF& r, qreal radius) {
-    QPainterPath path;
-    path.addRoundedRect(r, radius, radius);
-    return path;
-}
+using ExplorerWindowShape::roundedPath;
 
 // Win32-style check box: 13x13 box, tri-state square, text right of it. Painted by hand so no platform style (dark) leaks in.
 class ClassicCheck final : public QCheckBox {
@@ -799,21 +761,7 @@ private:
         if(forced == "1" || QGuiApplication::platformName() == QLatin1String("xcb")) return S(12);
         return 0;
     }
-    // `_GTK_FRAME_EXTENTS` tells the window manager how much of the window is shadow (it positions, tiles and clamps by the frame).
-    void publishFrameExtents() {
-#ifndef EXPLORER_NO_XCB
-        if(m_ <= 0 || QGuiApplication::platformName() != QLatin1String("xcb")) return;
-        auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>();
-        xcb_connection_t* c = x11 ? x11->connection() : nullptr;
-        if(!c) return;
-        const xcb_atom_t atom = atomOf(c, "_GTK_FRAME_EXTENTS");
-        const qreal dpr = devicePixelRatioF();
-        const uint32_t px = uint32_t(qRound(m_ * dpr));
-        const uint32_t extents[4] = {px, px, px, px};
-        xcb_change_property(c, XCB_PROP_MODE_REPLACE, xcb_window_t(winId()), atom, XCB_ATOM_CARDINAL, 32, 4, extents);
-        xcb_flush(c);
-#endif
-    }
+    void publishFrameExtents() { if(m_ > 0) ExplorerWindowShape::publishFrameExtents(this, m_, m_, m_, m_); }
 
     // y (in `parent` coordinates) moved down to the next position that lands on a whole device pixel (at DPR 1.5 every other logical pixel).
     int snapToDevicePixels(QWidget* parent, int y) const {
@@ -826,17 +774,7 @@ private:
         return absolute - base;
     }
 
-    void updateShape() {
-        if(chrome_ != Chrome::Mask) return;
-        QBitmap bitmap(size());
-        bitmap.fill(Qt::color0);
-        QPainter mp(&bitmap);
-        mp.setPen(Qt::NoPen);
-        mp.setBrush(Qt::color1);
-        mp.drawRoundedRect(QRect(QPoint(0, 0), size()), radius(), radius());
-        mp.end();
-        setMask(QRegion(bitmap));
-    }
+    void updateShape() { if(chrome_ == Chrome::Mask) ExplorerWindowShape::applyRoundedMask(this, radius()); }
 
     // Columns: caption column wide enough for its longest word; dialog wide enough for the longest date the General tab will show.
     void measureColumns() {

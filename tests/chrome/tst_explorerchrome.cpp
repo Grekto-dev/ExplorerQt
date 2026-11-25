@@ -9,6 +9,7 @@
 #include <QDialog>
 #include <functional>
 #include "explorertokens.h"
+#include "explorerwindowshape.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
 #include <QtTest>
@@ -476,8 +477,14 @@ private Q_SLOTS:
             QVERIFY2(best <= 3, qPrintable(QStringLiteral("%1/%2: the %3 SVG is not painted (worst delta %4)").arg(QString::fromLatin1(control), state.name, art).arg(best)));
             if(dpr == 1.0) QCOMPARE(bestAt, QPoint(qRound(logicalOrigin.x()), qRound(logicalOrigin.y())));
             // Nothing else of the old painter survives: every pixel outside the glyph box is the plate.
+            // (The close button sits in the window's top-right corner: the rounded frame (radius 8 + its 1 px ring, tst_windowshape) reaches the
+            // pixels of its top-right (radius+1) x (radius+1) square. Measured: at 200 % the ring's inner arc already tints (78,0), 8 px short of the
+            // corner, by 4 of 255. Those pixels belong to the window shape, not to the button, so they are not "strays".)
+            const QRect windowCorner(full.width() - qRound((PCManFM::ExplorerWindowShape::kRadius + 1) * dpr), 0, qRound((PCManFM::ExplorerWindowShape::kRadius + 1) * dpr), qRound((PCManFM::ExplorerWindowShape::kRadius + 1) * dpr));
+            const QPoint buttonAt = b->mapTo(w.get(), QPoint()) * dpr;
             for(int y = 0; y < grab.height(); ++y) for(int x = 0; x < grab.width(); ++x) {
                 if(QRect(bestAt - QPoint(1, 1), glyph.size() + QSize(2, 2)).contains(x, y)) continue;
+                if(isClose && windowCorner.contains(buttonAt + QPoint(x, y))) continue;
                 QVERIFY2(maxChannelDelta(grab.pixelColor(x, y), plate) <= 3, qPrintable(QStringLiteral("%1/%2 stray pixel at %3,%4").arg(QString::fromLatin1(control), state.name).arg(x).arg(y)));
             }
             if(state.name != QLatin1String("disabled")) {

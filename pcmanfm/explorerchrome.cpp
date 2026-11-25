@@ -11,6 +11,7 @@
 #include "explorerbreadcrumb.h"
 #include "exploreraddressicon.h"
 #include "explorertokens.h"
+#include "explorerwindowshape.h"
 #include <QFontDatabase>
 #include <QApplication>
 #include <QClipboard>
@@ -762,12 +763,14 @@ protected:
         if(!w || w->window() != window_ || window_->isMaximized()) return false;
         if(event->type() != QEvent::MouseButtonPress && event->type() != QEvent::MouseMove) return false;
         auto* mouse = static_cast<QMouseEvent*>(event);
-        const QPoint p = window_->mapFromGlobal(mouse->globalPosition().toPoint());
+        // Edges are those of the VISIBLE frame; the transparent shadow margin around it is part of the edge (like a GTK client-side window).
+        const QRect frame = ExplorerWindowShapeController::visibleFrame(window_);
+        const QPoint p = window_->mapFromGlobal(mouse->globalPosition().toPoint()) - frame.topLeft();
         Qt::Edges edges;
         if(p.x() < 5) edges |= Qt::LeftEdge;
-        if(p.x() >= window_->width()-5) edges |= Qt::RightEdge;
+        if(p.x() >= frame.width()-5) edges |= Qt::RightEdge;
         if(p.y() < 5) edges |= Qt::TopEdge;
-        if(p.y() >= window_->height()-5) edges |= Qt::BottomEdge;
+        if(p.y() >= frame.height()-5) edges |= Qt::BottomEdge;
         if(event->type() == QEvent::MouseButtonPress && mouse->button() == Qt::LeftButton && edges && window_->windowHandle()) return window_->windowHandle()->startSystemResize(edges);
         if(event->type() == QEvent::MouseMove) {
             if(cursorWidget_ && (cursorWidget_ != w || !edges)) cursorWidget_->unsetCursor();
@@ -1338,6 +1341,7 @@ QString explorerStyleSheet(bool dark) {
     // (+1 border), command bar 46 (+1 border); fields 32 px; radii UNMEASURED (partB) use 4 px controls, 8 px tabs/menus.
     const QString chrome = applyTokens(QStringLiteral(R"CSS(
 QMainWindow#MainWindow { background:@window@; border:1px solid @windowBorder@; }
+QMainWindow#MainWindow[explorerShaped="true"] { background:transparent; border:0; }
 QWidget { color:@text@; }
 QToolBar { border:0; spacing:4px; background:@window@; }
 QToolBar#explorerTitleToolbar, QWidget#explorerTitleBar { background:@stripBg@; padding:0; margin:0; border:0; }
@@ -1467,6 +1471,7 @@ void MainWindow::setupExplorerChrome() {
     auto* commands = new CommandToolBar(this);
     explorerCommands_ = commands;
     explorerCommands_->setObjectName(QStringLiteral("explorerCommands"));
+    ExplorerWindowShapeController::attach(this, static_cast<Application*>(qApp)->settings().roundedWindowCorners());   // before the stylesheet: it reads [explorerShaped]
     setStyleSheet(explorerStyleSheet());
     new FrameController(this);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyExplorerTheme(); });
