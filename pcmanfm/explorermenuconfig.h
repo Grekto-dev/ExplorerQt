@@ -63,7 +63,7 @@ struct Filter {
 struct Entry {
     QString id;                 // stable, unique inside a surface: [A-Za-z0-9._:-]{1,64}
     Kind kind = Kind::Custom;
-    QString label;              // custom / submenu; '&' marks the mnemonic like any Qt label
+    QString label;              // custom / submenu; '&' marks the accelerator like any Qt label
     QString icon;               // icon THEME name, optional
     bool enabled = true;        // custom / submenu: false keeps it in the list but never shows it
     Command command;            // custom

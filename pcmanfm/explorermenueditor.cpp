@@ -69,7 +69,7 @@ std::function<bool(QWidget*, const QString&, const QString&)>& confirmHandler() 
 
 QString tt(const char* s) { return QCoreApplication::translate("ExplorerMenuEditor", s); }
 
-QString plainLabel(QString s) {   // mnemonic marks out
+QString plainLabel(QString s) {   // accelerator marks out
     s.replace(QLatin1String("&&"), QStringLiteral("\x01"));
     s.remove(QLatin1Char('&'));
     s.replace(QLatin1Char('\x01'), QLatin1Char('&'));
@@ -375,8 +375,8 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(modalOwnerOf(ow
             QPoint c = anchor.isValid() ? anchor.center() : avail.center();
             QRect r(QPoint(), size());
             r.moveCenter(c);
-            r.moveLeft(qBound(avail.left(), r.left(), avail.right() - r.width() + 1));
-            r.moveTop(qBound(avail.top(), r.top(), avail.bottom() - r.height() + 1));
+            r.moveLeft(qBound(avail.left(), r.left(), qMax(avail.left(), avail.right() - r.width() + 1)));
+            r.moveTop(qBound(avail.top(), r.top(), qMax(avail.top(), avail.bottom() - r.height() + 1)));
             move(r.topLeft());
         }
     }

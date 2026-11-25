@@ -165,4 +165,18 @@ Teclas e botões são as mesmas operações públicas (`moveEntry`, `addEntry`, 
 `menuEditor` de `tests/textfit` (matriz DPR 1/1,5/2 × fonte 100/120/150 %, claro/escuro, 7 idiomas; inclui o editor com comando/shell/fundo
 e o diálogo de importação).
 
-<!-- EVIDENCE -->
+## Evidência
+
+Verificação (build duplo, ambiente privado `HOME/XDG/TMPDIR`, offscreen, barramento DBus inválido, overlay libfm do p6-integration):
+
+* CTest nos dois conjuntos de ícones (`EXPLORER_ICON_THEME=clean` e só-Fluent): `menu-config-model` (50), `menu-config-engine` (18),
+  `menu-config-editor` (28, + variantes DPR 1,5 e 2), `menu-config-integration` (9, MainWindow + menus reais do libfm),
+  `explorer-ctxmenu*`, `explorer-folder-options`, `textfit-dpr{1,1.5,2}-font{1,1.2,1.5}` (inclui `menuEditor`), `explorer-computer*`,
+  `explorer-props*`, `explorer-windowshape*`, `explorer-navmenu*`, `explorer-p8int*`, `bars-*`.
+* Mutação: retirar a linha que reinsere um padrão em `normalize()` faz 5 testes de `tst_menuconfig` falharem.
+* Capturas no aplicativo real (Xephyr próprio, HOME/XDG/DBus privados, fixture e configuração semeada, claro e escuro): menu clássico do arquivo
+  com «Registrar nome (imagens)» e o submenu «Ferramentas» aberto no mesmo estilo; Opções de Pasta ▸ Geral com «Personalizar…»; janela do editor
+  (propriedades de um comando, pré-visualização, escuro); diálogo de importação com o aviso, a lista de comandos (o de shell em vermelho) e
+  «Importar» desligado até marcar a caixa. Achado na captura: o editor, aberto de dentro das Opções (modal), ficava bloqueado atrás delas;
+  agora é janela filha do diálogo enquanto ele existir e vira independente quando ele fecha (teste
+  `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`).
