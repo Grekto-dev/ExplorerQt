@@ -7,8 +7,10 @@
 #include <QRect>
 #include <QSize>
 #include <QImage>
+#include <Qt>
 
 class QWidget;
+class QWindow;
 
 namespace PCManFM {
 
@@ -27,6 +29,10 @@ inline constexpr int kRadius = 8;
 // Transparent margin (logical px) a composited window keeps around its visible frame for the shadow; `_GTK_FRAME_EXTENTS` tells the window
 // manager about it. Fitted to the Windows 11 shadow of the same capture (about 30 px reach, strongest at the sides).
 inline constexpr int kShadowMargin = 24;
+// The only part of that margin that still takes the pointer: a band this wide outside the visible frame resizes the window (the Windows 11
+// invisible border); the rest of the margin is click-through. Inside the frame the resize band is kResizeInside wide.
+inline constexpr int kResizeOutside = 8;
+inline constexpr int kResizeInside = 5;
 // The ONE switch of the main window's corners: the default of the `RoundedWindowCorners` profile setting (Settings::roundedWindowCorners()).
 inline constexpr bool kRoundedByDefault = true;
 
@@ -46,6 +52,9 @@ void applyRoundedMask(QWidget* window, qreal radius);
 // `_GTK_FRAME_EXTENTS` (left, right, top, bottom; logical px, published in device pixels): how much of the window is shadow, so the window
 // manager positions, tiles and clamps by the visible frame. No-op off X11.
 void publishFrameExtents(QWidget* window, int left, int right, int top, int bottom);
+// X11 (Shape extension, kind Input): the window takes pointer events only inside `rectDevicePx` (window coordinates in device pixels);
+// everything outside it, e.g. a transparent shadow margin, lets clicks through to what is below. No-op off X11.
+void setInputRect(QWidget* window, const QRect& rectDevicePx);
 
 }  // namespace ExplorerWindowShape
 
@@ -77,6 +86,16 @@ public:
     bool square() const { return square_; }       // maximized, full screen, tiled or Plain
     int radius() const { return square_ ? 0 : ExplorerWindowShape::kRadius; }
     bool tiled() const { return tiled_; }
+    // Which edges a pointer at `windowPos` (window coordinates) grabs: kResizeInside px inside the visible frame, kResizeOutside px outside it.
+    Qt::Edges resizeEdgesAt(const QPoint& windowPos) const;
+    // The part of the window that takes input (window coordinates): the visible frame plus the outer resize band; the whole window when square.
+    QRect inputRect() const;
+    // Test seams.
+    QSize shadowImageSizeForTests() const { return shadow_.size(); }
+    qreal shadowImageDprForTests() const { return shadow_.devicePixelRatio(); }
+    int extentsPublishCountForTests() const { return publishCount_; }
+    void setDevicePixelRatioForTests(qreal dpr);   // pretend the window moved to a screen with another scale (0 = the real one)
+    static int lookupScansForTests();              // how many times a lookup had to walk the window's children (0 now: the controllers are registered)
     void setTiled(bool tiled);                    // fed by the X11 edge-constraints watcher (and by tests)
 
 protected:
@@ -86,9 +105,13 @@ private:
     ExplorerWindowShapeController(QWidget* window, Chrome chrome, int margin);
     void applyState();
     void restack();
+    void updateInputRegion();
+    void screenOrScaleChanged();
+    void watchScreen();
     void updateChildren();
     void rebuildShadow();
     QRect frame() const;
+    qreal dpr() const;
     friend class WindowBackdrop;
     friend class WindowCorners;
 
@@ -106,6 +129,9 @@ private:
     QSize shadowFor_;
     qreal shadowDpr_ = 0;
     int shadowMargin_ = -1;
+    int publishCount_ = 0;
+    qreal dprOverride_ = 0;
+    QPointer<QWindow> watchedWindow_;
     QPointer<QWidget> backdrop_;
     QPointer<QWidget> corners_;
 };

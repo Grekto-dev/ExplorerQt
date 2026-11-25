@@ -39,6 +39,8 @@
 #include <algorithm>
 #include <atomic>
 #include <memory>
+#include <thread>
+#include <cstdlib>
 #include <dirent.h>
 #include <sys/stat.h>
 
@@ -116,23 +118,58 @@ namespace CrumbIO {
 namespace {
 std::atomic<int> g_workerDelayMs{0};
 std::atomic<int> g_scanLimit{kDefaultScanLimit};
+std::atomic<int> g_mountParses{0};
+std::atomic<int> g_scanTimeoutMs{0};
+QMutex g_stuckMutex;
+int g_stuck = 0;                    // abandoned workers that have not returned yet (guarded by g_stuckMutex)
+QHash<QByteArray, int> g_hung;      // folder -> abandoned workers still inside it (guarded by g_stuckMutex)
+QMutex g_hookMutex;
+std::function<void(const QByteArray&)> g_scanHook;
 
-QByteArray mountTable(bool read) {
-    static QMutex mutex;
-    static QByteArray table;
-    static QElapsedTimer age;
-    if(!read) {
-        // The UI side only peeks at what a worker already read: it never touches /proc itself.
-        QMutexLocker lock(&mutex);
-        return table;
-    }
-    QMutexLocker lock(&mutex);
-    if(table.isNull() || !age.isValid() || age.hasExpired(10000)) {
-        QFile f(QStringLiteral("/proc/self/mountinfo"));
-        table = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray("");
-        age.restart();
-    }
+// The table the UI and the workers share: interpreted once, kept for kDefaultMaxAge (the mounts change rarely), refreshed by whoever finds it
+// stale on a worker thread. The GUI never reads /proc and never waits for a worker: it uses what is there.
+constexpr int kDefaultMaxAgeMs = 10000;
+struct MountCache {
+    QMutex mutex;
+    QSharedPointer<const MountTable> table;
+    QElapsedTimer age;                      // started with `table`
+    std::atomic<bool> refreshing{false};
+    std::atomic<int> maxAgeMs{kDefaultMaxAgeMs};
+    bool useText = false;
+    QByteArray text;
+};
+MountCache& mountCache() { static MountCache c; return c; }
+
+QSharedPointer<const MountTable> refreshMountTable() {
+    MountCache& c = mountCache();
+    QByteArray raw;
+    bool useText; { QMutexLocker l(&c.mutex); useText = c.useText; raw = c.text; }
+    if(!useText) { QFile f(QStringLiteral("/proc/self/mountinfo")); raw = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(""); }   // (not under the lock)
+    auto table = QSharedPointer<const MountTable>::create(MountTable::parse(raw));
+    QMutexLocker l(&c.mutex);
+    c.table = table;
+    c.age.restart();
     return table;
+}
+bool mountTableStale(MountCache& c) { return !c.table || !c.age.isValid() || c.age.hasExpired(c.maxAgeMs.load()); }
+
+// Worker side: the current table, read now when there is none or it is stale.
+QSharedPointer<const MountTable> workerMountTable() {
+    MountCache& c = mountCache();
+    { QMutexLocker l(&c.mutex); if(!mountTableStale(c)) return c.table; }
+    return refreshMountTable();
+}
+// GUI side: whatever is there; a missing/stale table is refreshed by a short-lived thread (at most one at a time).
+QSharedPointer<const MountTable> guiMountTable() {
+    MountCache& c = mountCache();
+    QSharedPointer<const MountTable> t;
+    bool stale;
+    { QMutexLocker l(&c.mutex); t = c.table; stale = mountTableStale(c); }
+    bool expected = false;
+    if(stale && c.refreshing.compare_exchange_strong(expected, true)) {
+        std::thread([] { refreshMountTable(); mountCache().refreshing = false; }).detach();
+    }
+    return t;
 }
 
 QByteArray unescapeMount(const QByteArray& in) {
@@ -190,30 +227,88 @@ int compareKeys(const QString& x, const QString& y) {
     return 0;
 }
 
-bool isRemoteMount(const QByteArray& path, const QByteArray& mountInfo) {
-    if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return true;
-    int bestLen = -1;
-    QByteArray bestFs;
+int mountTableParseCount() { return g_mountParses.load(); }
+void setScanHookForTests(const std::function<void(const QByteArray&)>& hook) { QMutexLocker l(&g_hookMutex); g_scanHook = hook; }
+void setMountInfoForTests(const QByteArray& text, bool dropTable) {
+    MountCache& c = mountCache();
+    QMutexLocker l(&c.mutex);
+    c.useText = true; c.text = text;
+    if(dropTable) c.table.reset();
+}
+void clearMountInfoForTests() {
+    MountCache& c = mountCache();
+    QMutexLocker l(&c.mutex);
+    c.useText = false; c.text.clear(); c.table.reset();
+}
+void setScanTimeoutForTests(int ms) { g_scanTimeoutMs = ms; }
+int stuckWorkerCount() { QMutexLocker l(&g_stuckMutex); return g_stuck; }
+void setMountTableMaxAgeForTests(int ms) { mountCache().maxAgeMs = ms > 0 ? ms : kDefaultMaxAgeMs; }
+void prewarmMountTable() { guiMountTable(); }
+
+MountTable MountTable::parse(const QByteArray& mountInfo) {
+    ++g_mountParses;
+    MountTable t;
     for(const QByteArray& line : mountInfo.split('\n')) {
         const QList<QByteArray> f = line.split(' ');
         const int dash = f.indexOf("-");
         if(f.size() < 7 || dash < 6 || dash + 1 >= f.size()) continue;
-        const QByteArray mp = unescapeMount(f[4]);
-        const bool under = mp == "/" || path == mp || path.startsWith(QByteArray(mp).append('/'));
-        if(under && mp.size() > bestLen) { bestLen = mp.size(); bestFs = f[dash + 1]; }
+        t.entries_.push_back({unescapeMount(f[4]), f[dash + 1]});
     }
-    return bestLen >= 0 && remoteFs(bestFs);
+    // sorted by mount point; mounts on the same point keep the file's order (the later one is on top)
+    std::stable_sort(t.entries_.begin(), t.entries_.end(), [](const Entry& a, const Entry& b) { return a.mountPoint < b.mountPoint; });
+    return t;
+}
+
+QByteArray MountTable::fsTypeOf(const QByteArray& path) const {
+    if(path.isEmpty() || path[0] != '/') return {};
+    QByteArray p = path;
+    while(p.size() > 1 && p.endsWith('/')) p.chop(1);
+    for(;;) {   // the path itself, then each parent: the first mount point found is the longest one
+        const auto it = std::upper_bound(entries_.begin(), entries_.end(), p, [](const QByteArray& key, const Entry& e) { return key < e.mountPoint; });
+        if(it != entries_.begin() && std::prev(it)->mountPoint == p) return std::prev(it)->fsType;
+        if(p == "/") return {};
+        const qsizetype slash = p.lastIndexOf('/');
+        p = slash <= 0 ? QByteArray("/") : p.left(slash);
+    }
+}
+
+bool MountTable::isRemote(const QByteArray& path) const {
+    if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return true;
+    const QByteArray fs = fsTypeOf(path);
+    return !fs.isEmpty() && remoteFs(fs);
+}
+
+bool isRemoteMount(const QByteArray& path, const QByteArray& mountInfo) {
+    return MountTable::parse(mountInfo).isRemote(path);
+}
+
+bool isRemoteMountCached(const QByteArray& path) {
+    if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return true;   // (the shape needs no table)
+    const auto table = guiMountTable();
+    return table && table->isRemote(path);
 }
 
 Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled) {
     Listing r;
-    if(isRemoteMount(dir, mountTable(true))) { r.remote = true; return r; }
+    const auto table = workerMountTable();
+    if(table->isRemote(dir)) { r.remote = true; return r; }
+    std::function<void(const QByteArray&)> hook;
+    { QMutexLocker l(&g_hookMutex); hook = g_scanHook; }
+    if(hook) hook(dir);
+    // The text of the path can hide a remote mount (a link to a NFS/FUSE folder): judge the real place. realpath() itself may have to ask
+    // the hung server; that is why this runs on a worker that the watchdog can abandon, never on the GUI thread.
+    QByteArray target = dir;
+    if(char* real = ::realpath(dir.constData(), nullptr)) {
+        target = QByteArray(real);
+        ::free(real);
+        if(target != dir && table->isRemote(target)) { r.remote = true; return r; }
+    }
     struct stat st {};
-    if(::stat(dir.constData(), &st) != 0) { r.unreadable = true; return r; }
+    if(::stat(target.constData(), &st) != 0) { r.unreadable = true; return r; }
     r.mtimeNs = qint64(st.st_mtim.tv_sec) * 1000000000LL + st.st_mtim.tv_nsec;
     if(knownMtimeNs == r.mtimeNs) { r.unchanged = true; return r; }
     for(int waited = 0; waited < g_workerDelayMs.load() && !canceled(); waited += 5) QThread::msleep(5);
-    DIR* d = ::opendir(dir.constData());
+    DIR* d = ::opendir(target.constData());
     if(!d) { r.unreadable = true; return r; }
     const int fd = ::dirfd(d);
     while(const dirent* e = ::readdir(d)) {
@@ -249,20 +344,60 @@ Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int lim
 }  // namespace CrumbIO
 
 namespace {
-// The pool is leaked on purpose: a worker stuck in opendir() on a hung mount must not block the application's exit.
+// The pool is leaked on purpose: a worker stuck in opendir() on a hung mount must not block the application's exit. It is larger than
+// the number of workers that may be stuck at once, so ordinary folders are still served while some are lost.
 QThreadPool* pool() {
-    static QThreadPool* p = [] { auto* q = new QThreadPool; q->setMaxThreadCount(3); return q; }();
+    static QThreadPool* p = [] { auto* q = new QThreadPool; q->setMaxThreadCount(CrumbIO::kMaxStuckWorkers + 3); return q; }();
     return p;
 }
 
+// One request: the promise is completed by whoever wins the state change, the worker (answer) or the GUI-side watchdog (timeout).
+struct ScanJob {
+    QPromise<CrumbIO::Listing> promise;
+    std::atomic<int> state{0};   // 0 running, 1 answered, 2 abandoned
+};
+
+CrumbIO::Listing timedOutListing() { CrumbIO::Listing r; r.timedOut = true; return r; }
+
+// startScan runs on the GUI thread; the future is already started and is completed exactly once.
 QFuture<CrumbIO::Listing> startScan(const QByteArray& dir, qint64 known, bool probeOnly) {
-    auto promise = std::make_shared<QPromise<CrumbIO::Listing>>();
-    QFuture<CrumbIO::Listing> future = promise->future();
+    auto job = std::make_shared<ScanJob>();
+    QFuture<CrumbIO::Listing> future = job->promise.future();
+    job->promise.start();
+    {   // a folder whose worker is still stuck, or too many stuck workers: fail now instead of queueing behind them / adding another one
+        QMutexLocker lock(&CrumbIO::g_stuckMutex);
+        if(CrumbIO::g_stuck >= CrumbIO::kMaxStuckWorkers || CrumbIO::g_hung.contains(dir)) {
+            job->state = 1;
+            job->promise.addResult(timedOutListing());
+            job->promise.finish();
+            return future;
+        }
+    }
     const int limit = CrumbIO::g_scanLimit.load();
-    pool()->start([promise, dir, known, probeOnly, limit] {
-        promise->start();
-        if(!promise->isCanceled()) promise->addResult(CrumbIO::scan(dir, known, probeOnly, limit, [&promise] { return promise->isCanceled(); }));
-        promise->finish();
+    pool()->start([job, dir, known, probeOnly, limit] {
+        const CrumbIO::Listing r = CrumbIO::scan(dir, known, probeOnly, limit, [job] { return job->promise.isCanceled() || job->state.load() == 2; });
+        QMutexLocker lock(&CrumbIO::g_stuckMutex);
+        int running = 0;
+        if(job->state.compare_exchange_strong(running, 1)) {
+            lock.unlock();
+            if(!job->promise.isCanceled()) job->promise.addResult(r);
+            job->promise.finish();
+            return;
+        }
+        // abandoned by the watchdog meanwhile: nobody wants the answer, but the worker is back
+        --CrumbIO::g_stuck;
+        if(auto it = CrumbIO::g_hung.find(dir); it != CrumbIO::g_hung.end() && --it.value() <= 0) CrumbIO::g_hung.erase(it);
+    });
+    const int timeout = CrumbIO::g_scanTimeoutMs.load() > 0 ? CrumbIO::g_scanTimeoutMs.load() : CrumbIO::kDefaultScanTimeoutMs;
+    QTimer::singleShot(timeout, qApp, [job, dir] {
+        QMutexLocker lock(&CrumbIO::g_stuckMutex);
+        int running = 0;
+        if(!job->state.compare_exchange_strong(running, 2)) return;   // answered in time
+        ++CrumbIO::g_stuck;
+        ++CrumbIO::g_hung[dir];
+        lock.unlock();
+        if(!job->promise.isCanceled()) job->promise.addResult(timedOutListing());
+        job->promise.finish();
     });
     return future;
 }
@@ -434,14 +569,14 @@ void CrumbFlyout::setItems(const QStringList& names, const QList<QByteArray>& ra
     update();
 }
 
-void CrumbFlyout::setMessage(const QString& text) {
+void CrumbFlyout::setMessage(const QString& text, bool loading) {
     for(const unsigned id : std::as_const(a11yRows_)) QAccessible::deleteAccessibleInterface(id);
     a11yRows_.clear();
     items_.clear();
     raws_.clear();
     note_.clear();
     message_ = text;
-    loading_ = true;
+    loading_ = loading;
     hover_ = -1;
     scroll_ = 0;
     setProperty("explorerItems", QStringList());
@@ -657,7 +792,7 @@ BreadcrumbBehavior::BreadcrumbBehavior(Fm::PathBar* bar, QScrollArea* area, QWid
     }
     QTimer::singleShot(0, this, [this] { polishEditor(); });
     // Read the mount table once, off the GUI thread, so that remote file systems are recognised without touching /proc here.
-    pool()->start([] { CrumbIO::mountTable(true); });
+    CrumbIO::prewarmMountTable();
 }
 
 BreadcrumbBehavior::~BreadcrumbBehavior() {
@@ -731,7 +866,7 @@ bool BreadcrumbBehavior::chevronActive(const QToolButton* segment) const {
 // Whether the folder lives where the UI thread must not go (FUSE, gvfs, sshfs, nfs...). Decided from the mount table a worker read
 // (and the gvfs path shape); never reads /proc or the folder here.
 bool BreadcrumbBehavior::looksRemote(const QByteArray& dir) const {
-    return CrumbIO::isRemoteMount(dir, CrumbIO::mountTable(false));
+    return CrumbIO::isRemoteMountCached(dir);
 }
 
 void BreadcrumbBehavior::refresh() {
@@ -785,6 +920,7 @@ void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
         probedMtime_ = -1;
     }
     probeBusy_ = true;
+    bar_->setProperty("explorerProbing", true);
     auto* watcher = new QFutureWatcher<CrumbIO::Listing>(this);
     probeWatch_ = watcher;
     connect(watcher, &QFutureWatcher<CrumbIO::Listing>::finished, this, [this, watcher, dir] {
@@ -793,8 +929,17 @@ void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
         const bool answered = !watcher->isCanceled() && watcher->future().resultCount() > 0;
         if(watcher == probeWatch_) probeWatch_ = nullptr;
         watcher->deleteLater();
-        if(!current || !answered) { if(current) probeBusy_ = false; return; }
+        if(!current || !answered) { if(current) { probeBusy_ = false; bar_->setProperty("explorerProbing", false); } return; }
         probeBusy_ = false;
+        bar_->setProperty("explorerProbing", false);
+        if(r.timedOut) {   // the folder does not answer: no chevron; asked again only after the usual few seconds (and then fails at once while it hangs)
+            probedHas_ = probedHasHidden_ = false;
+            probedMtime_ = -1;
+            probedKnown_ = true;
+            probedAge_.restart();
+            refresh();
+            return;
+        }
         if(!r.unchanged) {
             probedHas_ = r.hasSubfolder;
             probedHasHidden_ = r.hasHiddenSubfolder;
@@ -1136,8 +1281,11 @@ void BreadcrumbBehavior::listingArrived(const QByteArray& dir, const CrumbIO::Li
     if(!flyout_ || dir != flyoutDir_) return;
     if(listing.remote) { closeFlyout(); return; }
     if(listing.unreadable) {
-        flyout_->setMessage(QStringLiteral("Não foi possível abrir a pasta"));
-        flyout_->setProperty("explorerLoading", false);
+        flyout_->setMessage(QStringLiteral("Não foi possível abrir a pasta"), false);
+        return;
+    }
+    if(listing.timedOut) {   // a hung folder: the wait is over (the worker was abandoned), say so
+        flyout_->setMessage(QStringLiteral("A pasta não respondeu (tempo esgotado)"), false);
         return;
     }
     if(listing.unchanged) {

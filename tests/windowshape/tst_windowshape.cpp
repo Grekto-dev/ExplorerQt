@@ -338,6 +338,115 @@ private Q_SLOTS:
         QVERIFY2(QColor(after.pixel(after.width() / 2, 0)).red() + QColor(after.pixel(after.width() / 2, 0)).green() > 0, "the border row is painted");
     }
 
+    // ---- the transparent shadow margin is click-through but for a thin resize band (Windows 11: ~8 px outside the visible frame) ----
+    void onlyAThinBandOfTheShadowMarginResizes() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QVERIFY(shape && shape->margin() == kShadowMargin);
+        const int m = kShadowMargin, W = w->width(), H = w->height(), midX = W / 2, midY = H / 2;
+        using E = Qt::Edges;
+        // outside the visible frame: 20 px out is click-through, 8 px (the band) resizes, 9 px does not
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - 20, midY)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - 9, midY)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - ExplorerWindowShape::kResizeOutside, midY)), E(Qt::LeftEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - 1, midY)), E(Qt::LeftEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(W - m + ExplorerWindowShape::kResizeOutside - 1, midY)), E(Qt::RightEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(W - m + ExplorerWindowShape::kResizeOutside, midY)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(midX, m - 20)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(midX, m - 4)), E(Qt::TopEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(midX, H - m + 7)), E(Qt::BottomEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(midX, H - m + 20)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - 3, m - 3)), E(Qt::LeftEdge | Qt::TopEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(W - m + 3, H - m + 3)), E(Qt::RightEdge | Qt::BottomEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - 20, m - 20)), E());   // the far corner of the margin
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m - 20, midY + 50)), E());
+        // inside: five px, as before
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m + 4, midY)), E(Qt::LeftEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(m + 5, midY)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(W - m - 5, midY)), E(Qt::RightEdge));
+        QCOMPARE(shape->resizeEdgesAt(QPoint(W - m - 6, midY)), E());
+        QCOMPARE(shape->resizeEdgesAt(QPoint(midX, midY)), E());
+        // what the display server is told to deliver to the window: the frame plus the band, nothing of the far margin
+        const QRect frame = ExplorerWindowShapeController::visibleFrame(w.get());
+        const int b = ExplorerWindowShape::kResizeOutside;
+        QCOMPARE(shape->inputRect(), frame.adjusted(-b, -b, b, b));
+    }
+    void theResizeCursorFollowsTheBandNotTheWholeMargin() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        const int m = kShadowMargin, midY = w->height() / 2;
+        QTest::mouseMove(w.get(), QPoint(m - 20, midY)); QTest::qWait(20);
+        QCOMPARE(w->cursor().shape(), Qt::ArrowCursor);
+        QTest::mouseMove(w.get(), QPoint(m - 4, midY)); QTest::qWait(20);
+        QCOMPARE(w->cursor().shape(), Qt::SizeHorCursor);
+        QTest::mouseMove(w.get(), QPoint(m - 20, midY)); QTest::qWait(20);
+        QCOMPARE(w->cursor().shape(), Qt::ArrowCursor);
+    }
+    void squareWindowsTakeInputEverywhere() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        w->setWindowState(Qt::WindowFullScreen);
+        QTest::qWait(100);
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QCOMPARE(shape->margin(), 0);
+        QCOMPARE(shape->inputRect(), w->rect());
+    }
+
+    // ---- cost: no window-sized image without a margin, one lookup of the controller per window ---------------------------------------
+    void withoutAMarginNoShadowImageIsAllocated() {
+        {
+            Chrome env("translucent", "0");
+            auto w = open();
+            auto* shape = ExplorerWindowShapeController::of(w.get());
+            QVERIFY(shape->shadowImageSizeForTests().isEmpty());
+            for(int i = 0; i < 5; ++i) { w->resize(1200 + 30 * i, 700); QTest::qWait(10); }
+            QVERIFY2(shape->shadowImageSizeForTests().isEmpty(), "a resize allocated a shadow image although there is no shadow");
+        }
+        Chrome env("translucent", "1");
+        auto w = open();
+        QVERIFY(!ExplorerWindowShapeController::of(w.get())->shadowImageSizeForTests().isEmpty());
+    }
+    void theControllerIsLookedUpOncePerWindow() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        ExplorerWindowShapeController::of(w.get());
+        const int before = ExplorerWindowShapeController::lookupScansForTests();
+        for(int i = 0; i < 1000; ++i) QVERIFY(ExplorerWindowShapeController::of(w.get()));
+        QVERIFY2(ExplorerWindowShapeController::lookupScansForTests() - before <= 1, "of() walked the children of the window on every call");
+        QWidget plain;
+        QVERIFY(!ExplorerWindowShapeController::of(&plain));
+    }
+
+    // ---- another screen scale (dragged between monitors): the shadow and the published extents follow without any Resize ---------------
+    void movingToAScreenWithAnotherScaleRebuildsTheShadowAndRepublishesTheExtents() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        const qreal d0 = w->devicePixelRatioF();
+        QCOMPARE(shape->shadowImageDprForTests(), d0);
+        const auto expectedSize = [&](qreal d) { return QSize(qRound(w->width() * d), qRound(w->height() * d)); };
+        QCOMPARE(shape->shadowImageSizeForTests(), expectedSize(d0));
+        int published = shape->extentsPublishCountForTests();
+        shape->setDevicePixelRatioForTests(d0 * 2);
+        QEvent change(QEvent::DevicePixelRatioChange);
+        QCoreApplication::sendEvent(w.get(), &change);
+        QCOMPARE(shape->shadowImageDprForTests(), d0 * 2);
+        QCOMPARE(shape->shadowImageSizeForTests(), expectedSize(d0 * 2));
+        QVERIFY2(shape->extentsPublishCountForTests() > published, "_GTK_FRAME_EXTENTS (device pixels) was not republished");
+        // the other route: the window's screen changed
+        published = shape->extentsPublishCountForTests();
+        shape->setDevicePixelRatioForTests(d0);
+        Q_EMIT w->windowHandle()->screenChanged(w->screen());
+        QCOMPARE(shape->shadowImageDprForTests(), d0);
+        QCOMPARE(shape->shadowImageSizeForTests(), expectedSize(d0));
+        QVERIFY(shape->extentsPublishCountForTests() > published);
+        // and the window still paints a shadow at that scale: the pixel next to the frame is translucent, the far margin clear
+        const QImage shot = shotOf(w.get());
+        QCOMPARE(qAlpha(shot.pixel(0, 0)), 0);
+        QVERIFY(qAlpha(shot.pixel(qRound((kShadowMargin - 3) * d0), shot.height() / 2)) > 20);
+    }
+
     // ---- two windows (-n): each has its own shape, closing one leaves the other intact
     void severalWindowsKeepTheirOwnShape() {
         Chrome env("translucent", "0");

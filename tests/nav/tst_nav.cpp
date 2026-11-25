@@ -2234,7 +2234,27 @@ private Q_SLOTS:
         }
     }
 
-    // ---- item 7: the hand of a link over the places, no underline; the arrow elsewhere ----
+    // ---- the pane never logs pointer events, whatever the environment says (the NAVDBG debugging hook is gone) ----
+    void theNavPaneLogsNothingForPointerEventsEvenWithTheOldDebugVariable() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        QWidget* vp = tree->viewport();
+        static QStringList seen;
+        seen.clear();
+        const QByteArray before = qgetenv("NAVDBG");
+        qputenv("NAVDBG", "1");
+        const QtMessageHandler old = qInstallMessageHandler([](QtMsgType, const QMessageLogContext&, const QString& m) { seen << m; });
+        const int cy = tree->visualRect(findRow(tree, QStringLiteral("Documentos"))).center().y();
+        for(int i = 0; i < 4; ++i) QTest::mouseMove(vp, QPoint(40 + i * 20, cy));
+        QTest::mouseClick(vp, Qt::LeftButton, Qt::NoModifier, QPoint(80, cy));
+        QTest::qWait(30);
+        qInstallMessageHandler(old);
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(30);   // pointer away from the pane (the next test starts from the arrow)
+        if(before.isNull()) qunsetenv("NAVDBG"); else qputenv("NAVDBG", before);
+        QVERIFY2(seen.isEmpty(), qPrintable(seen.join(QLatin1Char('|'))));
+    }
+// ---- item 7: the hand of a link over the places, no underline; the arrow elsewhere ----
     void hoveringAPlaceShowsThePointingHandWithoutUnderline() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);

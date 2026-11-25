@@ -19,6 +19,8 @@
 #include <QtGui/qguiapplication_platform.h>
 
 #include <xcb/xcb.h>
+#include <xcb/xcbext.h>
+#include <sys/uio.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -83,6 +85,32 @@ void applyRoundedMask(QWidget* window, qreal radius) {
     mp.drawRoundedRect(QRect(QPoint(0, 0), window->size()), radius, radius);
     mp.end();
     window->setMask(QRegion(bitmap));
+}
+
+// The window's INPUT region (X Shape extension, kind Input): where the server delivers pointer events to the window; elsewhere they go to
+// whatever lies below. Independent of the bounding shape (setMask), which only decides what is painted. `rect` in device pixels. The
+// request is sent raw (opcode 1, ShapeRectangles) because the xcb-shape development headers are not part of the build.
+void setInputRect(QWidget* window, const QRect& rect) {
+    xcb_connection_t* c = x11Connection();
+    if(!c || !window->windowHandle()) return;
+    static xcb_extension_t shapeExtension = {"SHAPE", 0};
+    struct Request {
+        uint8_t major, minor; uint16_t length;
+        uint8_t op, kind, ordering, pad;
+        uint32_t window;
+        int16_t xOffset, yOffset;
+    } header = {};
+    struct Rect { int16_t x, y; uint16_t w, h; } r = {int16_t(rect.x()), int16_t(rect.y()), uint16_t(rect.width()), uint16_t(rect.height())};
+    header.op = 0;        // ShapeSet
+    header.kind = 2;      // ShapeInput
+    header.ordering = 0;  // Unsorted
+    header.window = xcb_window_t(window->winId());
+    struct iovec parts[4] = {};
+    parts[2].iov_base = &header; parts[2].iov_len = sizeof(header);
+    parts[3].iov_base = &r;      parts[3].iov_len = sizeof(r);
+    xcb_protocol_request_t request = {2, &shapeExtension, 1 /* ShapeRectangles */, 1 /* no reply */};
+    xcb_send_request(c, 0, parts + 2, &request);
+    xcb_flush(c);
 }
 
 void publishFrameExtents(QWidget* window, int left, int right, int top, int bottom) {
@@ -195,6 +223,7 @@ protected:
         // platform does not; X11 does), otherwise the anti-aliased arc would harden a little with every partial repaint.
         p.setCompositionMode(QPainter::CompositionMode_Source);
         if(!ctl_->shadow_.isNull()) p.drawImage(QPointF(0, 0), ctl_->shadow_);
+        else p.fillRect(rect(), Qt::transparent);   // no margin, no shadow image: still start the dirty region from clear (Source), as the empty image did
         p.setCompositionMode(QPainter::CompositionMode_SourceOver);
         p.setRenderHint(QPainter::Antialiasing);
         const QRectF frame(ctl_->frame());
@@ -235,14 +264,14 @@ protected:
         p.setRenderHint(QPainter::Antialiasing);
         const QRectF f(0, 0, width(), height());
         const qreal r = ctl_->radius();
-        if(ctl_->chrome() == Chrome::Translucent && r > 0 && !ctl_->corner_.isNull()) {
+        if(ctl_->chrome() == Chrome::Translucent && r > 0) {
             // Corner squares: old content * (1 - coverage) + shadow * coverage, with the coverage of the part outside the arc.
             p.setCompositionMode(QPainter::CompositionMode_Clear);
             QPainterPath outside; outside.addRect(f);
             outside = outside.subtracted(ExplorerWindowShape::roundedPath(f, r));
             p.fillPath(outside, Qt::black);
             p.setCompositionMode(QPainter::CompositionMode_SourceOver);
-            p.drawImage(QPointF(0, 0), ctl_->corner_);
+            if(!ctl_->corner_.isNull()) p.drawImage(QPointF(0, 0), ctl_->corner_);
         }
         // The ring is a WHOLE number of device pixels, floor(DPR): 1 at 100 % and 150 %, 2 at 200 %, so it is always crisp (a 1.5 px ring would
         // tint a half pixel of whatever lies next to it) and never wider than the 1 logical px band the content leaves free (contents margin 1).
@@ -267,9 +296,17 @@ private:
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 
+// Controllers by window, registered at construction and dropped with the controller: of() is asked on every mouse move (FrameController),
+// so it must not walk the window's children.
+namespace {
+QHash<const QWidget*, QPointer<ExplorerWindowShapeController>>& registry() { static QHash<const QWidget*, QPointer<ExplorerWindowShapeController>> r; return r; }
+int g_lookupScans = 0;
+}
 ExplorerWindowShapeController::ExplorerWindowShapeController(QWidget* window, Chrome chrome, int margin) :
     QObject(window), window_(window), chrome_(chrome), marginWanted_(margin) {
     setObjectName(QStringLiteral("explorerWindowShape"));
+    registry().insert(window, this);
+    connect(this, &QObject::destroyed, this, [window] { registry().remove(window); });   // (direct: runs while the window is still the same object)
     baseMinimum_ = window->minimumSize();
     baseMaximum_ = window->maximumSize();
     if(chrome_ == Chrome::Translucent) {
@@ -299,10 +336,12 @@ ExplorerWindowShapeController* ExplorerWindowShapeController::attach(QWidget* wi
     return new ExplorerWindowShapeController(window, chrome, margin);
 }
 
+int ExplorerWindowShapeController::lookupScansForTests() { return g_lookupScans; }
+
 ExplorerWindowShapeController* ExplorerWindowShapeController::of(const QWidget* window) {
     if(!window) return nullptr;
-    for(QObject* child : window->children()) if(auto* c = dynamic_cast<ExplorerWindowShapeController*>(child)) return c;
-    return nullptr;
+    const auto it = registry().constFind(window);
+    return it == registry().constEnd() ? nullptr : it.value().data();
 }
 
 QRect ExplorerWindowShapeController::visibleFrame(const QWidget* window) {
@@ -324,6 +363,54 @@ QRect ExplorerWindowShapeController::frame() const {
     return QRect(QPoint(margin_, margin_), window_->size() - QSize(2 * margin_, 2 * margin_));
 }
 
+Qt::Edges ExplorerWindowShapeController::resizeEdgesAt(const QPoint& windowPos) const {
+    using ExplorerWindowShape::kResizeInside;
+    using ExplorerWindowShape::kResizeOutside;
+    const QRect f = frame();
+    const QPoint p = windowPos - f.topLeft();
+    // The grabbing band runs from kResizeOutside px outside the visible frame to kResizeInside px inside it; the rest of the shadow margin is
+    // not part of the window as far as the pointer goes (it is click-through, see updateInputRegion()).
+    const bool inX = p.x() >= -kResizeOutside && p.x() < f.width() + kResizeOutside;
+    const bool inY = p.y() >= -kResizeOutside && p.y() < f.height() + kResizeOutside;
+    Qt::Edges edges;
+    if(!inX || !inY) return edges;
+    if(p.x() < kResizeInside) edges |= Qt::LeftEdge;
+    if(p.x() >= f.width() - kResizeInside) edges |= Qt::RightEdge;
+    if(p.y() < kResizeInside) edges |= Qt::TopEdge;
+    if(p.y() >= f.height() - kResizeInside) edges |= Qt::BottomEdge;
+    return edges;
+}
+qreal ExplorerWindowShapeController::dpr() const { return dprOverride_ > 0 ? dprOverride_ : window_->devicePixelRatioF(); }
+QRect ExplorerWindowShapeController::inputRect() const {
+    if(margin_ <= 0) return window_->rect();
+    const int b = ExplorerWindowShape::kResizeOutside;
+    return frame().adjusted(-b, -b, b, b).intersected(window_->rect());
+}
+// Tells the display server where the window takes the pointer. Translucent windows only (they are the ones with a margin); a square window is
+// reset to its whole area. Device pixels, rounded outwards so that the frame is never clipped at a fractional scale.
+void ExplorerWindowShapeController::updateInputRegion() {
+    if(chrome_ != Chrome::Translucent || !window_->windowHandle()) return;
+    const QRect r = inputRect();
+    const qreal d = window_->devicePixelRatioF();
+    const int x0 = int(std::floor(r.left() * d)), y0 = int(std::floor(r.top() * d));
+    const int x1 = int(std::ceil((r.right() + 1) * d)), y1 = int(std::ceil((r.bottom() + 1) * d));
+    ExplorerWindowShape::setInputRect(window_, QRect(x0, y0, x1 - x0, y1 - y0));
+}
+// The window moved to a screen with another scale (or the scale changed): everything measured in device pixels is stale although the logical
+// size did not change, so no Resize announces it.
+void ExplorerWindowShapeController::screenOrScaleChanged() {
+    shadowDpr_ = 0;   // forces rebuildShadow()
+    applyState();     // geometry of the children, mask, _GTK_FRAME_EXTENTS and the input region in the new device pixels
+}
+void ExplorerWindowShapeController::watchScreen() {
+    QWindow* handle = window_->windowHandle();
+    if(!handle || watchedWindow_ == handle) return;
+    if(watchedWindow_) disconnect(watchedWindow_, nullptr, this, nullptr);
+    watchedWindow_ = handle;
+    connect(handle, &QWindow::screenChanged, this, [this] { screenOrScaleChanged(); });
+}
+void ExplorerWindowShapeController::setDevicePixelRatioForTests(qreal d) { dprOverride_ = d; }
+
 void ExplorerWindowShapeController::setTiled(bool tiled) {
     if(tiled_ == tiled) return;
     tiled_ = tiled;
@@ -344,7 +431,7 @@ void ExplorerWindowShapeController::applyState() {
         window_->setMinimumSize(baseMinimum_ + QSize(2 * margin_, 2 * margin_));
         if(baseMaximum_.width() < QWIDGETSIZE_MAX && baseMaximum_.height() < QWIDGETSIZE_MAX) window_->setMaximumSize(baseMaximum_ + QSize(2 * margin_, 2 * margin_));
     }
-    if(window_->isVisible()) ExplorerWindowShape::publishFrameExtents(window_, margin_, margin_, margin_, margin_);
+    if(window_->isVisible()) { ExplorerWindowShape::publishFrameExtents(window_, margin_, margin_, margin_, margin_); ++publishCount_; updateInputRegion(); }
     if(chrome_ == Chrome::Mask) ExplorerWindowShape::applyRoundedMask(window_, radius());
     updateChildren();
 }
@@ -361,8 +448,16 @@ void ExplorerWindowShapeController::updateChildren() {
 
 void ExplorerWindowShapeController::rebuildShadow() {
     if(chrome_ != Chrome::Translucent) return;
-    const qreal dpr = window_->devicePixelRatioF();
+    const qreal dpr = this->dpr();
     const int r = radius();
+    if(margin_ <= 0) {   // no shadow: nothing to allocate or paint (the corner squares are still cleared by WindowCorners)
+        shadow_ = QImage();
+        corner_ = QImage();
+        shadowFor_ = window_->size();
+        shadowDpr_ = dpr;
+        shadowMargin_ = r;
+        return;
+    }
     if(!shadow_.isNull() && shadowFor_ == window_->size() && shadowDpr_ == dpr && shadowMargin_ == margin_ * 1000 + r) return;
     shadowFor_ = window_->size();
     shadowDpr_ = dpr;
@@ -404,6 +499,9 @@ bool ExplorerWindowShapeController::eventFilter(QObject* watched, QEvent* event)
         applyState();
         if(chrome_ != Chrome::Plain) {
             ExplorerWindowShape::publishFrameExtents(window_, margin_, margin_, margin_, margin_);
+            ++publishCount_;
+            updateInputRegion();
+            watchScreen();
             if(QGuiApplication::platformName() == QLatin1String("xcb")) EdgeWatcher::instance().add(window_, this);
         }
         break;
@@ -413,6 +511,11 @@ bool ExplorerWindowShapeController::eventFilter(QObject* watched, QEvent* event)
     case QEvent::Resize:
         if(chrome_ == Chrome::Mask) ExplorerWindowShape::applyRoundedMask(window_, radius());
         updateChildren();
+        updateInputRegion();
+        break;
+    case QEvent::DevicePixelRatioChange:
+    case QEvent::ScreenChangeInternal:
+        screenOrScaleChanged();
         break;
     case QEvent::ChildAdded:
         if(auto* added = static_cast<QChildEvent*>(event)->child(); added && added != backdrop_ && added != corners_ && added->isWidgetType() && !restackQueued_) {

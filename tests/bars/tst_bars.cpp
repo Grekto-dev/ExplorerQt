@@ -282,6 +282,45 @@ private Q_SLOTS:
         QVERIFY2(misses_.isEmpty(), qPrintable(misses_.join(QLatin1Char('\n'))));
     }
 
+    // The hover plate of the "+" button is the Windows one (VM, 100 %, dark and light: AddButton rect 32 x 24, UIA; plate rows 13..36 of the
+    // window, centred 0.5 px under the glyph at 24.0, 2 px of strip left under it before the divider; .state/p7/ref chrome/adicionar-nova-guia
+    // control-tight hover): not a 36 x 32 plate that runs into the base of the strip.
+    void newTabHoverPlateIs32x24AndLeavesTheBaseOfTheStrip_data() { barGlyphsSitOnTheMeasuredCentre_data(); }
+    void newTabHoverPlateIs32x24AndLeavesTheBaseOfTheStrip() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* b = named<QToolButton>(w, "explorerNewTab"); QVERIFY(b);
+        const QRectF br = rectIn(w, b);
+        const QRect area = QRectF(br.left() - 14, 0, br.width() + 28, 41).toAlignedRect();   // the strip around the button, divider included
+        const auto grabArea = [&] { return w.grab().toImage().convertToFormat(QImage::Format_RGB32).copy(QRectF(area.x() * dpr(), area.y() * dpr(), area.width() * dpr(), area.height() * dpr()).toAlignedRect()); };
+        // (The offscreen platform keeps the pointer where an earlier window left it, so a real move cannot be relied on to enter/leave the
+        // button of a new window: the hover STATE the style sheet paints from is set directly, which is what the real events do.)
+        const auto setHover = [&](bool on) { b->setAttribute(Qt::WA_UnderMouse, on); b->update(); QTest::qWait(60); };
+        setHover(false);
+        const QImage idle = grabArea();
+        setHover(true);
+        const QImage hot = grabArea();
+        saveArtifact(hot, QStringLiteral("newtab-hover-%1-dpr%2.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr()));
+        QCOMPARE(hot.size(), idle.size());
+        int x0 = hot.width(), x1 = -1, y0 = hot.height(), y1 = -1;
+        for(int y = 0; y < hot.height(); ++y) for(int x = 0; x < hot.width(); ++x) {
+            const QColor a = idle.pixelColor(x, y), c = hot.pixelColor(x, y);
+            if(qAbs(a.red() - c.red()) + qAbs(a.green() - c.green()) + qAbs(a.blue() - c.blue()) > 6) { x0 = qMin(x0, x); x1 = qMax(x1, x); y0 = qMin(y0, y); y1 = qMax(y1, y); }
+        }
+        QVERIFY2(x1 >= 0, "hovering the button paints a plate");
+        const double t = 1.0 + (dpr() == 1.0 ? 0.0 : 0.5);   // device px
+        // (the glyph changes colour on hover too: it lies inside the plate, so the box of the changed pixels is the plate's)
+        const double left = area.x() + x0 / dpr(), top = area.y() + y0 / dpr(), width = (x1 - x0 + 1) / dpr(), height = (y1 - y0 + 1) / dpr();
+        qInfo().noquote() << QStringLiteral("plus plate: x %1 y %2 w %3 h %4 (button %5,%6 %7x%8)").arg(left).arg(top).arg(width).arg(height).arg(br.x()).arg(br.y()).arg(br.width()).arg(br.height());
+        QVERIFY2(qAbs(width * dpr() - 32 * dpr()) <= t && qAbs(height * dpr() - 24 * dpr()) <= t, qPrintable(QStringLiteral("plate %1 x %2 logical px, want 32 x 24").arg(width).arg(height)));
+        QVERIFY2(qAbs(top * dpr() - 13 * dpr()) <= t, qPrintable(QStringLiteral("plate top at row %1, want 13").arg(top)));
+        QVERIFY2(39 - (top + height) >= 2 - t / dpr(), qPrintable(QStringLiteral("the plate ends at row %1: it must leave 2 px of strip above the divider (row 39)").arg(top + height)));
+        // the glyph stays where it was measured: centred in the plate horizontally (+-1) and 0.5 px above its centre vertically
+        QVERIFY2(qAbs((left + width / 2) - br.center().x()) <= 1.0 + t / dpr(), "the plate is centred on the button's glyph");
+    }
+
     // Item 2: the status bar's mode buttons fill the whole 24 px bar (Windows: box rows 708..731 of a bar 708..731) instead of starting
     // 3 px low and being cut off by the window edge; glyph centre relative to the bar top: details 12.5 (+1.0 under the middle), large 11.5.
     void statusModeButtonsAreCentredInTheStatusBar_data() { barGlyphsSitOnTheMeasuredCentre_data(); }
