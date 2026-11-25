@@ -196,12 +196,16 @@ ExecState execStateOf(mode_t mode) {
 mode_t execApply(mode_t mode, bool allow) {
     if(!allow) return mode_t(mode & ~mode_t(0111));
     mode_t next = mode_t(mode | execWanted(mode));
-    // Kernel semantics: set-user-ID acts as soon as the file can be executed by ANYONE (any x bit; the owner need not hold it: 04050 runs as the
-    // owner for the group), while set-group-ID needs the GROUP x bit (without it the bit is a legacy locking marker). Giving a file the x
-    // bit would ARM them (04644 -> 04755; 04040 -> 04050), which the box never promised: they are cleared when this very change is what
-    // would activate them. One that already acted (04755, 04050 + more x) is left alone.
-    if((mode & 0111) == 0 && (next & 0111) != 0) next &= ~mode_t(S_ISUID);
-    if((next & S_IXGRP) && !(mode & S_IXGRP)) next &= ~mode_t(S_ISGID);
+    // Kernel semantics: set-user-ID acts for a class as soon as that class can execute the file (04050 runs as the owner for the group, even
+    // though the owner holds no x), and set-group-ID needs the GROUP x bit (without it the bit is a legacy locking marker). The box never
+    // promised to arm either: it must not hand a privilege to a class that could not run the file before. So S_ISUID is cleared when the
+    // group or others GAIN x now (04644 -> 0755, 04744 -> 0755, 04754 -> 0755: running as the owner is a gain only for someone else), and
+    // S_ISGID when any x is gained while the group x will be present (02644/02745 -> 0755, 02754 -> 0755: members of the group, or now
+    // the owner/others, would start running with the file's group). A bit that gains nobody new (04755, 02755, 04050, 04655: only the owner
+    // gets x) is left alone. Forbidding (x off) never touches them.
+    const mode_t gained = mode_t(next & ~mode & 0111);
+    if(gained & (S_IXGRP | S_IXOTH)) next &= ~mode_t(S_ISUID);
+    if(gained && (next & S_IXGRP)) next &= ~mode_t(S_ISGID);
     return next;
 }
 

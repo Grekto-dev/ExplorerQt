@@ -12,14 +12,18 @@ O Linux não tem um «atributo executável» único: há três bits `x` (dono, g
 - **Quem pode ler** = as classes (dono/grupo/outros) com o bit `r`; se **ninguém** lê o arquivo, só o dono conta.
 - **Marcado (permitir)** = ligar `x` para cada classe que pode ler. Os bits `r`, `w` e sticky **não mudam**; setuid/setgid só mudam como descrito abaixo.
   Ex.: `0644 → 0755`, `0640 → 0750`, `0600 → 0700`, `0444 → 0555`, `01640 → 01750`. Não se dá execução a quem não podia ler (e não depende da umask).
-- **setuid/setgid inertes não são armados** (revisão de segurança). Semântica do kernel: `S_ISUID` age assim que **qualquer** bit `x` (dono, grupo ou outros) permite executar o arquivo
-  (`04050` roda como o dono para o grupo, mesmo sem `x` do dono); `S_ISGID` só age com o `x` do **grupo** (sem ele é um marcador legado de trava). Em arquivo sem nenhum `x`, `S_ISUID` é inerte;
-  em arquivo sem `x` do grupo, `S_ISGID` é inerte. Ligar `x` os **ativaria** (`04644 → 04755` passaria a rodar como o dono), o que a caixa «Permitir execução do arquivo como um programa»
-  nunca prometeu. Decisão: **limpar** o bit que esta mesma mudança ativaria: `S_ISUID` quando o arquivo não tinha nenhum `x` e passa a ter algum (`04644 → 0755`, `04040 → 0050`, `04004 → 0005`,
-  `04044 → 0055`); `S_ISGID` quando o `x` do grupo é ligado agora (`02644 → 0755`, `02745 → 0755`). Um bit que já agia (`04755`, `02755`, `04050`, `04054 → 04055`) é preservado.
-  Optou-se por limpar em vez de pedir confirmação: a caixa é de um clique, o setuid inerte não tem efeito a perder e quem o quer ativo usa «Editar…». Proibir (`x` desligado) nunca mexe neles.
-  Testes: `executeStateTable` (linhas `04644`, `02644`, `06644`, `02745`, `04755`, `04744`, `01644`, `04040`, `04004`, `04044`, `06040`, `04050`, `04054`),
-  `executeAllowedOnAFileWithInertSetuidDoesNotArmIt` (arquivo real).
+- **A caixa nunca arma setuid/setgid novo para uma classe que antes não podia executar** (revisão de segurança). Semântica do kernel: `S_ISUID` age para uma classe assim que **o `x` dela**
+  permite executar o arquivo (`04050` roda como o dono para o grupo, mesmo sem `x` do dono); `S_ISGID` só age com o `x` do **grupo** (sem ele é um marcador legado de trava). Ligar `x` por
+  um clique **ativaria** esses bits para quem não podia rodar o arquivo (`04644 → 04755`, mas também `04744 → 04755` e `04754 → 04755`: um binário que só o dono/grupo executava passaria a rodar
+  como o dono para qualquer usuário; `02754 → 02755`: o setgid passaria a valer para os outros). A caixa «Permitir execução do arquivo como um programa» nunca prometeu isso.
+  Regra única, sobre os bits `x` **ganhos agora** (`next & ~mode & 0111`): `S_ISUID` é **limpo** quando o grupo ou os outros ganham `x` (o dono ganhar `x` não dá privilégio a ninguém: rodar como o dono sendo o dono);
+  `S_ISGID` é **limpo** quando qualquer `x` é ganho e o `x` do grupo estará presente depois (membros do grupo, o dono ou os outros passariam a rodar com o grupo do arquivo).
+  Exemplos: `04644 → 0755`, `04744 → 0755`, `04754 → 0755`, `04745 → 0755`, `04054 → 0055`, `04040 → 0050`, `04004 → 0005`, `04044 → 0055`, `02644 → 0755`, `02745 → 0755`, `02754 → 0755`, `06754 → 0755`.
+  Preservado quando ninguém novo passa a executar: `04755`, `02755`, `04050` (nada a ligar), `04655 → 04755` (só o dono ganha `x`; grupo e outros já rodavam).
+  Custo assumido: `04054 → 0055` perde o setuid que o grupo já usava; o conjunto de bits é do arquivo inteiro e não há como preservá-lo só para «a mesma classe» sem armá-lo para a nova. Quem quer o bit ativo
+  para todos usa «Editar…» (escolha explícita). Optou-se por limpar em vez de pedir confirmação: a caixa é de um clique. Proibir (`x` desligado) nunca mexe neles.
+  Testes: `executeStateTable` (linhas `04644`, `02644`, `06644`, `02745`, `04755`, `04744`, `04754`, `04745`, `02754`, `06754`, `04655`, `02654`, `01644`, `04040`, `04004`, `04044`, `06040`, `04050`, `04054`),
+  `executeAllowedOnAFileWithInertSetuidDoesNotArmIt` (arquivo real, inclui `04744`, `04754`, `02754`, `04655`).
 - **Desmarcado (proibir)** = desligar `x` de dono, grupo e outros (`0755 → 0644`). Os demais bits continuam.
 - **Estado exibido**: *Desmarcado* quando não há nenhum bit `x`; *Marcado* quando toda classe que pode ler tem `x` (o que «Marcado» produz);
   **Parcial (tri-state)** em qualquer outro caso (ex.: `0744`, só o dono executa mas o grupo lê). Parcial não muda nada por si só: o botão Aplicar
