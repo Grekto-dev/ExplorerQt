@@ -96,8 +96,8 @@ public:
     static QString argsToText(const QStringList& args);
     static QStringList textToArgs(const QString& text);
 
-    QSize sizeHint() const override { return QSize(940, 660); }
-    QSize minimumSizeHint() const override { return QSize(760, 520); }
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
 
 protected:
     void paintEvent(QPaintEvent*) override;
@@ -169,7 +169,10 @@ public:
     QPushButton* importButton() const { return import_; }
     QString summary() const;
     bool needsAcknowledgement() const { return !commandList_.isEmpty(); }
+protected:
+    void showEvent(QShowEvent*) override;
 private:
+    void adjustToContents();
     ExplorerMenuConfig::ParseResult parsed_;
     QList<ExplorerMenuConfig::CommandInfo> commandList_;
     QTreeWidget* commands_ = nullptr;

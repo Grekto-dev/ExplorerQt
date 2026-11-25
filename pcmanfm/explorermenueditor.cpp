@@ -3,6 +3,7 @@
 #include "explorermenueditor.h"
 #include "exploreranimation.h"
 #include "explorermenustore.h"
+#include "explorertextfit.h"
 #include "explorertokens.h"
 #include <QAbstractButton>
 #include <QAction>
@@ -334,7 +335,6 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     setWindowModality(Qt::NonModal);
     setWindowTitle(tr("Personalizar menu de contexto"));
     setSizeGripEnabled(false);
-    setMinimumSize(minimumSizeHint());   // resizable, but never smaller than the layout fits
     setMouseTracking(true);
     chrome_ = ExplorerWindowShape::chromeFromName(qgetenv("EXPLORER_MENUEDITOR_CHROME"), ExplorerWindowShape::automaticChrome());
     if(chrome_ == ExplorerWindowShape::Chrome::Translucent) { setAttribute(Qt::WA_TranslucentBackground); setAutoFillBackground(false); }
@@ -346,6 +346,7 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     pos_ = 0;
     buildUi();
     applyTheme();
+    setMinimumSize(minimumSizeHint());   // resizable, but never smaller than the layout needs (grows with the font)
     rebuildTree();
     const QStringList warnings = ExplorerMenuStore::currentWarnings();
     if(!warnings.isEmpty()) { banner_->setText(warnings.join(QLatin1Char('\n'))); banner_->setVisible(true); }
@@ -373,6 +374,9 @@ ExplorerMenuEditor::~ExplorerMenuEditor() {
     delete panel_;
     panel_ = nullptr;
 }
+
+QSize ExplorerMenuEditor::minimumSizeHint() const { return QDialog::minimumSizeHint().expandedTo(QSize(760, 520)); }
+QSize ExplorerMenuEditor::sizeHint() const { return QDialog::sizeHint().expandedTo(QSize(940, 660)); }
 
 void ExplorerMenuEditor::buildUi() {
     auto* outer = new QVBoxLayout(this);
@@ -469,6 +473,7 @@ void ExplorerMenuEditor::buildUi() {
     tree_->setUniformRowHeights(true);
     tree_->setExpandsOnDoubleClick(false);
     tree_->setIndentation(18);
+    tree_->setTextElideMode(Qt::ElideMiddle);   // long labels: the full text is the tooltip (declared to the text-fit audit)
     tree_->setIconSize(QSize(16, 16));
     ll->addWidget(tree_, 1);
     splitter_->addWidget(left);
@@ -529,6 +534,7 @@ void ExplorerMenuEditor::buildUi() {
     preview_->setSelectionMode(QAbstractItemView::NoSelection);
     preview_->setFocusPolicy(Qt::TabFocus);
     preview_->setIndentation(18);
+    preview_->setTextElideMode(Qt::ElideMiddle);
     preview_->setUniformRowHeights(true);
     pl->addWidget(preview_, 1);
     auto* pvNote = new QLabel(tr("A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item."), pv);
@@ -539,6 +545,7 @@ void ExplorerMenuEditor::buildUi() {
     splitter_->addWidget(rightTabs_);
     splitter_->setStretchFactor(0, 5);
     splitter_->setStretchFactor(1, 6);
+    splitter_->setSizes({430, 510});
 
     // ---- footer ----
     status_ = new QLabel(this);
@@ -848,6 +855,7 @@ void ExplorerMenuEditor::applyTheme() {
     pal.setColor(QPalette::Highlight, QColor(accent));
     pal.setColor(QPalette::HighlightedText, QColor(dark_ ? "#000000" : "#ffffff"));
     setPalette(pal);
+    if(surfaceTabs_) surfaceTabs_->setMinimumWidth(surfaceTabs_->sizeHint().width());   // both surfaces always visible
     if(auto* cb = static_cast<CloseButton*>(closeBtn_)) { cb->ink = QColor(text); cb->radius = radius_; cb->update(); }
     if(tree_) rebuildTree();
 }
@@ -1313,13 +1321,13 @@ void ExplorerMenuEditor::rebuildTree(const QString& selectId) {
                 const auto* info = EMC::builtinInfo(surface_, e.id);
                 item->setText(0, info ? QCoreApplication::translate("ExplorerMenuEditor", info->label) : e.id);
                 item->setIcon(0, lock);
-                item->setToolTip(0, tr("Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado."));
+                item->setToolTip(1, tr("Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado."));
                 break;
             }
             case Kind::Separator:
                 item->setText(0, tr("──────  separador  ──────"));
                 item->setForeground(0, QColor(QString::fromLatin1(ExplorerTokens::chrome(dark_).textSecondary)));
-                if(EMC::isFactorySeparatorId(e.id)) item->setToolTip(0, tr("Separador padrão: pode ser movido ou removido."));
+                if(EMC::isFactorySeparatorId(e.id)) item->setToolTip(1, tr("Separador padrão: pode ser movido ou removido."));
                 break;
             case Kind::Custom:
             case Kind::Submenu: {
@@ -1331,12 +1339,14 @@ void ExplorerMenuEditor::rebuildTree(const QString& selectId) {
                 const auto errs = EMC::validateEntry(own, surface_, QString(), depth);
                 if(!errs.isEmpty()) {
                     item->setForeground(0, QColor(QString::fromLatin1(dark_ ? "#ff8a80" : "#b3261e")));
-                    item->setToolTip(0, errs.first().message);
+                    item->setToolTip(1, errs.first().message);
                     item->setText(1, kindText(e) + QStringLiteral(" ⚠"));
-                } else if(e.kind == Kind::Custom) item->setToolTip(0, EMC::commandLineForDisplay(e.command));
+                } else if(e.kind == Kind::Custom) item->setToolTip(1, EMC::commandLineForDisplay(e.command));
                 break;
             }
             }
+            item->setToolTip(0, item->text(0));            // the whole text when the row is elided
+            item->setData(0, kTextFitElidableRole, true);
             items_.insert(e.id, item);
             if(e.kind == Kind::Submenu) add(e.children, item, depth + 1);
         }
@@ -1472,12 +1482,13 @@ void ExplorerMenuEditor::commitPanel() {
     if(auto* item = items_.value(id)) {
         const QSignalBlocker b(tree_);
         item->setText(0, e.label);
+        item->setToolTip(0, e.label);
         item->setIcon(0, e.icon.isEmpty() ? QIcon() : QIcon::fromTheme(e.icon));
         Entry own = e;
         own.children.clear();
         const auto errs = EMC::validateEntry(own, surface_, QString(), l.depth);
         item->setForeground(0, errs.isEmpty() ? (e.enabled ? tree_->palette().color(QPalette::Text) : QColor(QString::fromLatin1(ExplorerTokens::chrome(dark_).textDisabled))) : QColor(QString::fromLatin1(dark_ ? "#ff8a80" : "#b3261e")));
-        item->setToolTip(0, errs.isEmpty() ? (e.kind == Kind::Custom ? EMC::commandLineForDisplay(e.command) : QString()) : errs.first().message);
+        item->setToolTip(1, errs.isEmpty() ? (e.kind == Kind::Custom ? EMC::commandLineForDisplay(e.command) : QString()) : errs.first().message);
         item->setText(1, kindText(e) + (errs.isEmpty() ? QString() : QStringLiteral(" ⚠")));
         QStringList msgs;
         for(const auto& pr : errs) msgs << pr.message;
@@ -1556,6 +1567,8 @@ void ExplorerMenuEditor::refreshPreview() {
                 add(n.children, item);
                 break;
             }
+            item->setToolTip(0, item->text(0));
+            item->setData(0, kTextFitElidableRole, true);
         }
     };
     add(nodes, nullptr);
@@ -1604,12 +1617,15 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
             QString line = c.commandLine;
             if(c.shell) line = tr("[SHELL] ") + line;
             item->setText(2, line);
-            item->setToolTip(2, line);
+            for(int col = 0; col < 3; ++col) { item->setToolTip(col, item->text(col)); item->setData(col, kTextFitElidableRole, true); }
             if(c.shell) { item->setForeground(2, QColor(0xb3, 0x26, 0x1e)); item->setData(0, Qt::UserRole, true); }
         }
-        commands_->header()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
-        commands_->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
-        commands_->header()->setStretchLastSection(true);
+        commands_->setTextElideMode(Qt::ElideMiddle);   // long commands: the whole text is the tooltip
+        commands_->header()->setSectionResizeMode(0, QHeaderView::Interactive);
+        commands_->header()->setSectionResizeMode(1, QHeaderView::Interactive);
+        commands_->header()->setSectionResizeMode(2, QHeaderView::Stretch);
+        commands_->setColumnWidth(0, 190);
+        commands_->setColumnWidth(1, 120);
         commands_->setMinimumHeight(110);
         v->addWidget(commands_, 1);
         understood_ = new QCheckBox(tr("Entendo que estes comandos poderão ser executados e quero importá-los"), this);
@@ -1618,16 +1634,20 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
     }
     auto* modes = new QGroupBox(tr("Como importar"), this);
     auto* ml = new QVBoxLayout(modes);
-    auto* r1 = new QRadioButton(tr("&Mesclar: acrescentar as entradas personalizadas às que já existem (a ordem dos itens padrão fica)"), modes);
+    auto* r1 = new QRadioButton(tr("&Mesclar"), modes);
     r1->setObjectName(QStringLiteral("menuEditorImportMerge"));
-    auto* r2 = new QRadioButton(tr("&Substituir: usar a ordem e as entradas do arquivo (os itens padrão continuam, nunca somem)"), modes);
+    auto* d1 = new QLabel(tr("Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está."), modes);
+    auto* r2 = new QRadioButton(tr("&Substituir"), modes);
     r2->setObjectName(QStringLiteral("menuEditorImportReplace"));
+    auto* d2 = new QLabel(tr("Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem."), modes);
+    for(QLabel* d : {d1, d2}) { d->setWordWrap(true); d->setContentsMargins(22, 0, 0, 0); d->setObjectName(QStringLiteral("menuEditorNote")); }
     r1->setChecked(true);
     ml->addWidget(r1);
+    ml->addWidget(d1);
     ml->addWidget(r2);
+    ml->addWidget(d2);
     merge_ = r1;
     replace_ = r2;
-    for(QRadioButton* r : {r1, r2}) r->setStyleSheet(QStringLiteral("QRadioButton { padding:1px 0; }"));
     v->addWidget(modes);
     auto* bb = new QDialogButtonBox(this);
     import_ = bb->addButton(tr("&Importar"), QDialogButtonBox::AcceptRole);
@@ -1640,9 +1660,19 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
     connect(bb, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(bb, &QDialogButtonBox::rejected, this, &QDialog::reject);
     v->addWidget(bb);
-    resize(700, 460);
+    resize(760, 480);
+    adjustToContents();
     // the dialog follows the editor's colours (it is a child of it, so the style sheet cascades)
 }
+
+void ExplorerMenuImportDialog::adjustToContents() {
+    // wrapped labels: the layout only knows the height they need for a given width
+    const int w = qMax(width(), layout()->totalMinimumSize().width());
+    const int h = layout()->totalHeightForWidth(w);
+    if(h > height() || w > width()) resize(w, qMax(h, height()));
+    setMinimumSize(w > 0 ? QSize(qMin(w, 520), qMin(layout()->totalMinimumSize().height(), h)) : QSize());
+}
+void ExplorerMenuImportDialog::showEvent(QShowEvent* e) { QDialog::showEvent(e); adjustToContents(); }
 
 EMC::ImportMode ExplorerMenuImportDialog::mode() const { return replace_->isChecked() ? EMC::ImportMode::Replace : EMC::ImportMode::Merge; }
 
