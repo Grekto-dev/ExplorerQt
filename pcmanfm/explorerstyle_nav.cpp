@@ -83,7 +83,7 @@ const ExplorerNavTokens kLight{
 const ExplorerNavTokens kDark{
     QColor(0x1c, 0x1c, 0x1c), QColor(0x19, 0x19, 0x19),  // status, pane
     QColor(0x33, 0x33, 0x33), QColor(0x1d, 0x4e, 0x7a), QColor(0x3a, 0x3a, 0x3a),  // unmeasured nav states
-    QColor(0x45, 0x45, 0x45), QColor(0x2b, 0x2b, 0x2b),  // group divider (unchanged), splitter
+    QColor(0x38, 0x38, 0x38), QColor(0x2b, 0x2b, 0x2b),  // group divider (measured VM dark: #383838, was #454545), splitter
     QColor(0xf0, 0xf0, 0xf0), QColor(0xc0, 0xc0, 0xc0),  // retained ink (shared across nav/status states)
     QColor(0x4d, 0x4d, 0x4d), QColor(0x63, 0x63, 0x63),  // active status mode fill/border
     QColor(0x38, 0x38, 0x38), QColor(0xf7, 0xf7, 0xf7)}; // unmeasured mode hover, measured status separator
@@ -150,7 +150,13 @@ public:
         if(isRoot(index)) return;
         const ExplorerNavTokens& t = explorerNavTokens(ExplorerAnimation::darkMode());
         QRect row = option.rect;
-        if(startsGroup(index)) p->fillRect(row.left() + 10, row.top() + kExplorerNavDividerExtra / 2, 121, 1, t.divider);
+        if(startsGroup(index)) {
+            // Windows (VM, bars-alignment.md): 1 px line from 10 px right of the pane edge to 28 px before its right edge (inclusive),
+            // at every pane width (158/258/358 measured): it follows the splitter. The pane is the tree widget (scrollbar track included).
+            const int paneWidth = option.widget ? option.widget->width() : row.width();
+            const int w = paneWidth - kExplorerNavDividerLeft - kExplorerNavDividerRight;
+            if(w > 0) p->fillRect(row.left() + kExplorerNavDividerLeft, row.top() + kExplorerNavDividerExtra / 2, w, 1, t.divider);
+        }
         if(extraTop(index, tree_) > 0) row.setTop(row.bottom() + 1 - kExplorerNavItemHeight);
         const bool selected = option.state & QStyle::State_Selected;
         const QWidget* w = option.widget;

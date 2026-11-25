@@ -1,0 +1,342 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Phase 8 / wave 4 (polish-bars): (1) the group divider of the navigation pane follows the pane width, (2) the glyphs of the bars sit
+// on the vertical centre measured on Windows 11 (docs/fidelity/bars-alignment.md). Run at DPR 1 / 1.5 / 2 and with both icon sets.
+#include "application.h"
+#include "mainwindow.h"
+#include "tabpage.h"
+#include "view.h"
+#include "exploreranimation.h"
+#include "explorerstyle_nav.h"
+#include "explorericons.h"
+#include <libfm-qt6/sidepane.h>
+#include <libfm-qt6/core/folderconfig.h>
+#include <QtTest>
+#include <QApplication>
+#include <QImage>
+#include <QPalette>
+#include <QScopeGuard>
+#include <QSplitter>
+#include <QTemporaryDir>
+#include <QHeaderView>
+#include <QLabel>
+#include <QLineEdit>
+#include <QStatusBar>
+#include <QTabBar>
+#include <QToolButton>
+#include <QTreeView>
+
+using namespace PCManFM;
+
+namespace {
+Fm::FilePath fp(const QString& p) { return Fm::FilePath::fromLocalPath(p.toUtf8().constData()); }
+double dpr() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble(); }
+int dev(double logical) { return qRound(logical * dpr()); }
+bool near(int a, int b, int tol = 1) { return qAbs(a - b) <= tol; }
+
+void setScheme(bool dark) {
+    QPalette p = QApplication::palette();
+    if(dark) {
+        p.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); p.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        p.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); p.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+    } else {
+        p.setColor(QPalette::Window, QColor(0xf3, 0xf3, 0xf3)); p.setColor(QPalette::WindowText, QColor(0x1b, 0x1b, 0x1b));
+        p.setColor(QPalette::Base, Qt::white); p.setColor(QPalette::Text, QColor(0x1b, 0x1b, 0x1b));
+    }
+    QApplication::setPalette(p);
+    ExplorerIcons::installTheme();
+}
+}
+
+class BarsTest : public QObject {
+    Q_OBJECT
+    QPalette original_;
+
+    static QTreeView* navTree(MainWindow& w) { auto* pane = w.findChild<Fm::SidePane*>(); return pane ? explorerNavTree(pane) : nullptr; }
+    static QModelIndex findRow(QTreeView* v, const QString& text) {
+        QModelIndex found;
+        std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& parent) {
+            for(int r = 0; r < v->model()->rowCount(parent); ++r) {
+                const QModelIndex i = v->model()->index(r, 0, parent);
+                if(!found.isValid() && i.data().toString() == text) found = i;
+                walk(i);
+            }
+        };
+        walk(QModelIndex());
+        return found;
+    }
+    static void show(MainWindow& w) {
+        w.resize(1104, 642); w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        w.activateWindow(); QTest::qWait(80);
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(30);
+    }
+    // Horizontal extent [first, last] (device px, inclusive) of `colour` on the divider row of "Este Computador" in a grab of the tree.
+    struct Run { int row = -1, first = -1, last = -1; };
+    static Run dividerRun(QTreeView* tree, const QColor& colour) {
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+        Run run; if(!pc.isValid()) return run;
+        const QRect r = tree->visualRect(pc);
+        const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const int y0 = dev(r.top()), y1 = dev(r.top() + kExplorerNavDividerExtra);
+        for(int y = y0; y < y1 && y < img.height(); ++y) {
+            int first = -1, last = -1;
+            for(int x = 0; x < img.width(); ++x) if(QColor(img.pixel(x, y)) == colour) { if(first < 0) first = x; last = x; }
+            if(first >= 0 && last - first > 20) { run.row = y; run.first = first; run.last = last; break; }
+        }
+        return run;
+    }
+
+private Q_SLOTS:
+    void initTestCase() {
+        original_ = QApplication::palette(); QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
+        const QString home = qEnvironmentVariable("HOME");
+        for(const char* n : {"Downloads", "Documents", "Pictures", "Music", "Videos", "Desktop"}) QDir().mkpath(home + QLatin1Char('/') + QString::fromLatin1(n));
+    }
+    void cleanup() {
+        for(QWidget* t : QApplication::topLevelWidgets()) if(qobject_cast<MainWindow*>(t)) { t->close(); t->deleteLater(); }
+        QTest::qWait(30);
+        QApplication::setPalette(original_);
+    }
+
+    // Item 1. Windows (VM, p8/polish-ref): the 1 px group divider starts 10 px right of the pane edge and ends 28 px before its right edge
+    // (inclusive last column = paneWidth - 28) at EVERY pane width (158, 258, 358 measured), colour #d6d6d6 light / #383838 dark.
+    void groupDividerFollowsThePaneWidth_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void groupDividerFollowsThePaneWidth() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid()); QVERIFY(QDir(fx.path()).mkdir(QStringLiteral("sub")));
+        MainWindow w(fp(fx.path()));
+        auto* tree = navTree(w); QVERIFY(tree);
+        show(w);
+        auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
+        const QColor colour = explorerNavTokens(dark).divider;
+        for(const int paneW : {158, 258, 358, 458}) {
+            split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
+            QTest::qWait(120);
+            QCOMPARE(tree->width(), paneW);
+            const Run run = dividerRun(tree, colour);
+            const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
+            QVERIFY2(run.row >= 0, tag.constData());
+            QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1), qPrintable(QStringLiteral("%1: last %2 want %3").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 27) - 1)));
+        }
+    }
+
+
+private:
+    // ---- items 2/3: glyph centres against the Windows 11 measurement (VM, 100 %, dark = light) --------------------------------------
+    // Every reference is the vertical centre of the ink box in rows from the top of the window (outer border = row 0), measured on the
+    // VM and written in the same row-index convention as ink.py ((first + last) / 2). Tolerance 1 logical px (+ half a device px when the
+    // pixel ratio is fractional). Windows does NOT centre most glyphs: the command-bar glyphs sit 1 px and the labels 1-1.5 px under the
+    // bar's geometric centre, and the references keep that.
+    struct Cluster { double x0, x1, cy; };       // logical, window coordinates; cy in the row-index convention of the references
+    // Ink clusters (columns separated by >= gap logical px) of `roi` (logical, window coordinates) in a grab of the window.
+    static QList<Cluster> clusters(const QImage& img, QRectF roi, double gap = 3, int thr = 60) {
+        const double d = img.devicePixelRatio();
+        const QRect r = QRectF(roi.x() * d, roi.y() * d, roi.width() * d, roi.height() * d).toAlignedRect().intersected(img.rect());
+        QHash<QRgb, int> freq; QRgb bg = 0; int best = 0;
+        for(int y = r.top(); y <= r.bottom(); ++y) for(int x = r.left(); x <= r.right(); ++x) { const QRgb c = img.pixel(x, y) & 0xffffff; if(++freq[c] > best) { best = freq[c]; bg = c; } }
+        const auto ink = [&](int x, int y) { const QRgb c = img.pixel(x, y); return qAbs(qRed(c) - qRed(bg)) + qAbs(qGreen(c) - qGreen(bg)) + qAbs(qBlue(c) - qBlue(bg)) > thr; };
+        QList<Cluster> out; int start = -1, prev = -1;
+        const auto flush = [&] {
+            if(start < 0) return;
+            int top = INT_MAX, bottom = -1;
+            for(int x = start; x <= prev; ++x) for(int y = r.top(); y <= r.bottom(); ++y) if(ink(x, y)) { top = qMin(top, y); bottom = qMax(bottom, y); }
+            out.append({start / d, (prev + 1) / d, (top + bottom) / (2.0 * d) + (1.0 - 1.0 / d) / 2.0 * 0});
+            // continuous centre (top + bottom + 1) / 2d minus half a logical px = the row-index convention (identical at d = 1)
+            out.last().cy = (top + bottom + 1) / (2.0 * d) - 0.5;
+            start = -1;
+        };
+        for(int x = r.left(); x <= r.right(); ++x) {
+            bool any = false; for(int y = r.top(); y <= r.bottom() && !any; ++y) any = ink(x, y);
+            if(!any) continue;
+            if(start < 0) start = x; else if(x - prev > gap * d) { flush(); start = x; }
+            prev = x;
+        }
+        flush();
+        return out;
+    }
+    static void saveArtifact(const QImage& img, const QString& name) {
+        const QString dir = qEnvironmentVariable("EXPLORER_BARS_ARTIFACTS");
+        if(!dir.isEmpty()) img.save(QDir(dir).filePath(ExplorerIcons::iconSetName() + QLatin1Char('-') + name));
+    }
+    // Text ink at a pixel ratio other than 1 is positioned by the font rasteriser (hinting, baseline rounding to device pixels) and the Windows
+    // references exist only at 100 %: labels get 0.5 logical px more there (glyphs keep the plain tolerance).
+    static double tol() { return 1.0 + (dpr() == 1.0 ? 0.0 : 0.5 / dpr()); }
+    static QRectF rectIn(MainWindow& w, QWidget* x) { return QRectF(x->mapTo(&w, QPoint(0, 0)), QSizeF(x->size())); }
+    template<class T> static T* named(MainWindow& w, const char* name) { return w.findChild<T*>(QString::fromLatin1(name)); }
+    static void startWindow(MainWindow& w) {
+        show(w);
+        QTRY_VERIFY_WITH_TIMEOUT(named<QToolButton>(w, "explorerDetails") != nullptr, 2000);
+        QTest::qWait(150);
+    }
+    QStringList misses_;
+    void check(const QString& surface, const QString& item, double ref, const Cluster* c, bool text = false) {
+        if(!c) { misses_ << QStringLiteral("%1 / %2: no ink found").arg(surface, item); return; }
+        const double dev = c->cy - ref;
+        qInfo().noquote() << QStringLiteral("AUDIT %1 | %2 | ref %3 | got %4 | dev %5").arg(surface, item).arg(ref, 0, 'f', 1).arg(c->cy, 0, 'f', 1).arg(dev, 0, 'f', 1);
+        if(qAbs(dev) > tol() + (text && dpr() != 1.0 ? 0.5 : 0.0) + 1e-6) misses_ << QStringLiteral("%1 / %2: centre %3 want %4 (dev %5)").arg(surface, item).arg(c->cy, 0, 'f', 2).arg(ref, 0, 'f', 1).arg(dev, 0, 'f', 2);
+    }
+    // icon = first cluster, label = the one after it
+    void checkButton(MainWindow& w, const QImage& img, const char* name, double iconRef, double labelRef = qQNaN()) {
+        auto* b = named<QWidget>(w, name); QVERIFY2(b, name);
+        const QList<Cluster> cs = clusters(img, rectIn(w, b).adjusted(1, 2, -1, -1));   // 2 px under the top: the window border is not a glyph
+        if(cs.isEmpty()) { misses_ << QStringLiteral("%1: no ink").arg(QString::fromLatin1(name)); return; }
+        check(QStringLiteral("bar"), QString::fromLatin1(name) + QStringLiteral(" glyph"), iconRef, &cs[0]);
+        if(!qIsNaN(labelRef)) { if(cs.size() < 2) misses_ << QStringLiteral("%1: no label").arg(QString::fromLatin1(name)); else check(QStringLiteral("bar"), QString::fromLatin1(name) + QStringLiteral(" label"), labelRef, &cs[1], true); }
+    }
+
+private Q_SLOTS:
+    void barGlyphsSitOnTheMeasuredCentre_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void barGlyphsSitOnTheMeasuredCentre() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        for(const char* n : {"a.txt", "b.txt"}) { QFile f(fx.filePath(QString::fromLatin1(n))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        MainWindow w(fp(fx.path())); startWindow(w);
+        misses_.clear();
+        const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        saveArtifact(img, QStringLiteral("bars-%1-dpr%2.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr()));
+        // command bar (Windows: lines at rows 88 and 135; glyphs +1.0, labels +1.5 under the centre 111.5)
+        checkButton(w, img, "explorerNew", 112.0, 113.5);
+        for(const char* n : {"explorerCut", "explorerCopy", "explorerPaste", "explorerRename", "explorerShare", "explorerDelete"}) checkButton(w, img, n, 112.5);
+        checkButton(w, img, "explorerSort", 112.5, 113.0);
+        checkButton(w, img, "explorerView", 112.5, 113.0);
+        checkButton(w, img, "explorerMore", 113.0);
+        checkButton(w, img, "explorerDetails", 112.5, 113.0);       // the button the user pointed at (item 3)
+        // address row (rows 40..87): glyphs +0.0 under 63.5 -> centred
+        for(const char* n : {"explorerBack", "explorerForward", "explorerUp", "explorerRefresh"}) checkButton(w, img, n, 63.5);
+        // title strip: caption glyphs, "+", tab icon and tab close
+        checkButton(w, img, "explorerMinimize", 15.0); checkButton(w, img, "explorerMaximize", 14.5); checkButton(w, img, "explorerClose", 14.5);
+        checkButton(w, img, "explorerNewTab", 24.0);
+        if(auto* tabs = named<QTabBar>(w, "explorerTabs")) {
+            const QRectF tr = QRectF(tabs->mapTo(&w, tabs->tabRect(0).topLeft()), QSizeF(tabs->tabRect(0).size()));
+            const QList<Cluster> icon = clusters(img, QRectF(tr.left() + 6, tr.top() + 2, 30, tr.height() - 4));
+            const QList<Cluster> close = clusters(img, QRectF(tr.right() - 36, tr.top() + 2, 30, tr.height() - 4));
+            if(icon.isEmpty() || close.isEmpty()) misses_ << QStringLiteral("tab: no icon/close ink");
+            else { check(QStringLiteral("tab"), QStringLiteral("icon"), 23.0, &icon.first()); check(QStringLiteral("tab"), QStringLiteral("close"), 23.0, &close.last()); }
+        } else misses_ << QStringLiteral("tab bar missing");
+        // search lupa (right end of the field) and the address silhouette icon (left end of the crumb bar)
+        if(auto* s = named<QLineEdit>(w, "explorerSearch")) {
+            const QRectF r = rectIn(w, s); const QList<Cluster> cs = clusters(img, QRectF(r.right() - 30, r.top() + 4, 26, r.height() - 8));
+            if(cs.isEmpty()) misses_ << QStringLiteral("search lupa: no ink"); else check(QStringLiteral("search"), QStringLiteral("lupa"), 63.5, &cs.last());
+        }
+        if(auto* a = named<QWidget>(w, "explorerAddress")) {
+            const QRectF r = rectIn(w, a); const QList<Cluster> cs = clusters(img, QRectF(r.left() + 2, r.top() + 4, 32, r.height() - 8));
+            if(cs.isEmpty()) misses_ << QStringLiteral("address icon: no ink"); else check(QStringLiteral("address"), QStringLiteral("silhouette icon"), 63.0, &cs.first());
+        }
+        QVERIFY2(misses_.isEmpty(), qPrintable(misses_.join(QLatin1Char('\n'))));
+    }
+
+    // Item 2: the status bar's mode buttons fill the whole 24 px bar (Windows: box rows 708..731 of a bar 708..731) instead of starting
+    // 3 px low and being cut off by the window edge; glyph centre relative to the bar top: details 12.5 (+1.0 under the middle), large 11.5.
+    void statusModeButtonsAreCentredInTheStatusBar_data() { barGlyphsSitOnTheMeasuredCentre_data(); }
+    void statusModeButtonsAreCentredInTheStatusBar() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* bar = w.findChild<QStatusBar*>(); QVERIFY(bar);
+        auto* details = named<QToolButton>(w, "explorerStatusDetails"); auto* large = named<QToolButton>(w, "explorerStatusLargeIcons");
+        QVERIFY(details && large);
+        QCOMPARE(bar->height(), kExplorerStatusBarHeight);
+        for(QToolButton* b : {details, large}) {
+            QCOMPARE(b->mapTo(bar, QPoint(0, 0)).y(), 0);                                 // the bar's first row
+            QCOMPARE(b->mapTo(bar, QPoint(0, b->height() - 1)).y(), bar->height() - 1);   // ... and its last: nothing is cut off
+            QCOMPARE(b->size(), QSize(kExplorerStatusButtonSize, kExplorerStatusButtonSize));
+        }
+        QCOMPARE(large->x() - details->x(), kExplorerStatusButtonSize);
+        QVERIFY(bar->width() - (large->mapTo(bar, QPoint(0, 0)).x() + large->width()) <= 6);
+        misses_.clear();
+        const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const double top = bar->mapTo(&w, QPoint(0, 0)).y();
+        for(auto [b, ref] : {std::pair<QToolButton*, double>{details, 12.5}, std::pair<QToolButton*, double>{large, 11.5}}) {
+            const QRectF r = rectIn(w, b).adjusted(3, 3, -3, -3);
+            const QList<Cluster> cs = clusters(img, r, 8);
+            if(cs.isEmpty()) { misses_ << b->objectName() + QStringLiteral(": no glyph ink"); continue; }
+            Cluster c = cs.first(); c.cy -= top;
+            check(QStringLiteral("status"), b->objectName(), ref, &c);
+        }
+        for(const char* n : {"explorerStatusTotal"}) {
+            auto* l = named<QLabel>(w, n); QVERIFY(l);
+            const QList<Cluster> cs = clusters(img, rectIn(w, l), 20);
+            if(cs.isEmpty()) { misses_ << QStringLiteral("status text: no ink"); continue; }
+            Cluster c = cs.first(); c.cy -= top; check(QStringLiteral("status"), QStringLiteral("N itens text"), 11.0, &c, true);   // VM: -0.5 under the bar centre 11.5
+        }
+        QVERIFY2(misses_.isEmpty(), qPrintable(misses_.join(QLatin1Char('\n'))));
+    }
+
+    // Detail-view column header: label ink centre 12.0 rows under the header top (VM rows 184..192 below a header at 176), the sort arrow 2.0.
+    void columnHeaderLabelAndArrowSitOnTheMeasuredRows_data() { barGlyphsSitOnTheMeasuredCentre_data(); }
+    void columnHeaderLabelAndArrowSitOnTheMeasuredRows() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        for(const char* n : {"a.txt", "b.txt"}) { QFile f(fx.filePath(QString::fromLatin1(n))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* tree = qobject_cast<QTreeView*>(w.currentPage()->folderView()->childView()); QVERIFY(tree);
+        QTRY_VERIFY(tree->model()->rowCount() >= 2);
+        QHeaderView* h = tree->header(); QVERIFY(h && h->isVisible());
+        h->setSortIndicator(0, Qt::AscendingOrder); QTest::qWait(100);
+        misses_.clear();
+        const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QRectF hr = rectIn(w, h);
+        const double top = hr.top();
+        const int sx = h->sectionViewportPosition(0), sw = h->sectionSize(0);
+        // label: the section's text (left part); arrow: the 10x6 box at the section centre, touching the header top
+        const QList<Cluster> label = clusters(img, QRectF(hr.left() + sx + 4, top + 5, qMin(60, sw - 8), 18), 6);
+        const QList<Cluster> arrow = clusters(img, QRectF(hr.left() + sx + sw / 2.0 - 8, top, 16, 6), 4, 40);
+        if(label.isEmpty()) misses_ << QStringLiteral("header label: no ink"); else { Cluster c = label.first(); c.cy -= top; check(QStringLiteral("header"), QStringLiteral("Name label"), 12.0, &c, true); }
+        if(arrow.isEmpty()) misses_ << QStringLiteral("header arrow: no ink"); else { Cluster c = arrow.first(); c.cy -= top; check(QStringLiteral("header"), QStringLiteral("sort arrow"), 2.0, &c); }
+        QVERIFY2(misses_.isEmpty(), qPrintable(misses_.join(QLatin1Char('\n'))));
+    }
+
+    // Navigation rows: icon on the 32 px row's centre (VM 0.0), label -0.5, pin +0.5 (Windows centres the glyph, the label sits half a pixel up).
+    void navigationRowsKeepTheirGlyphsOnTheRowCentre_data() { barGlyphsSitOnTheMeasuredCentre_data(); }
+    void navigationRowsKeepTheirGlyphsOnTheRowCentre() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* tree = navTree(w); QVERIFY(tree);
+        misses_.clear();
+        const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QPoint origin = tree->viewport()->mapTo(&w, QPoint(0, 0));
+        for(const QString& name : {QStringLiteral("Início"), QStringLiteral("Downloads"), QStringLiteral("Este Computador")}) {
+            const QModelIndex i = findRow(tree, name); QVERIFY2(i.isValid(), qPrintable(name));
+            const QRect vr = tree->visualRect(i);
+            const double rowTop = origin.y() + vr.bottom() - kExplorerNavItemHeight + 1, rowC = rowTop + (kExplorerNavItemHeight - 1) / 2.0;
+            const QList<Cluster> cs = clusters(img, QRectF(origin.x() + 20, rowTop, tree->viewport()->width() - 22, kExplorerNavItemHeight), 3);
+            if(cs.size() < 2) { misses_ << name + QStringLiteral(": row has no icon+label"); continue; }
+            Cluster icon = cs[0]; icon.cy -= rowC; check(QStringLiteral("nav"), name + QStringLiteral(" icon"), 0.0, &icon);
+            if(name == QLatin1String("Este Computador")) continue;   // "p" has a descender: the ink centre is not comparable with the VM rows measured on pinned labels
+            Cluster text = cs[1]; text.cy -= rowC; check(QStringLiteral("nav"), name + QStringLiteral(" label"), -0.5, &text, true);
+            if(name == QLatin1String("Downloads")) { Cluster pin = cs.last(); pin.cy -= rowC; check(QStringLiteral("nav"), QStringLiteral("pin"), 0.5, &pin); }
+        }
+        QVERIFY2(misses_.isEmpty(), qPrintable(misses_.join(QLatin1Char('\n'))));
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir home;
+    if(!home.isValid()) return 2;
+    qputenv("HOME", home.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", (home.path() + QStringLiteral("/.config")).toUtf8());
+    qputenv("XDG_CACHE_HOME", (home.path() + QStringLiteral("/.cache")).toUtf8());
+    qputenv("XDG_DATA_HOME", (home.path() + QStringLiteral("/.local/share")).toUtf8());
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(QStringLiteral("bars-test"));
+    const auto folderConfig = (home.path() + QStringLiteral("/folders.conf")).toUtf8();
+    Fm::FolderConfig::init(folderConfig.constData());
+    app.setQuitOnLastWindowClosed(false);
+    BarsTest test;
+    return QTest::qExec(&test, argc, argv);
+}
+#include "tst_bars.moc"

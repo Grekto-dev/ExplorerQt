@@ -41,6 +41,7 @@ constexpr int kTextOriginLeft = 24; // B00: text ink starts at +25 (368-343); gl
 constexpr int kTextPad = 8;         // measured: 14/11/2026 starts 8 px after the divider
 constexpr int kHeaderHeight = 29;   // 25 px of header (136..160) + 4 px gap before the first row (165)
 constexpr int kHeaderDrawHeight = 25;
+constexpr int kHeaderLabelLift = 4;       // text rect shortened at the bottom: the centred label rises 2 px (bars-alignment.md)
 
 // ---- clean set: header sort arrows ------------------------------------------------------------------------------------
 // header-sort-asc (8x5 "^", stroke 0.71, butt) and header-sort-desc (7x4 "v", stroke 0.58, round) are two different drawings on one
@@ -401,7 +402,7 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
         // label
         const bool first = ho->position == QStyleOptionHeader::Beginning || ho->position == QStyleOptionHeader::OnlyOneSection;
         QRect textRect = option->rect.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
-        textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight));
+        textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight) - kHeaderLabelLift);   // lifts the label: VM ink centre 12.0 below the header top, was 14.0
         painter->save();
         painter->setPen(t.secondaryText);
         painter->setFont(ho->fontMetrics.height() > 0 ? painter->font() : painter->font());
