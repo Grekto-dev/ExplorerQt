@@ -489,6 +489,8 @@ private Q_SLOTS:
         problems += audit(one.get(), QStringLiteral("Conflito(um arquivo)"), &count);
         std::unique_ptr<ExplorerConflictDialog> many(ExplorerConflictDialog::multiple(link, 1234567));
         problems += audit(many.get(), QStringLiteral("Conflito(vários)"), &count);
+        std::unique_ptr<ExplorerConflictDialog> atLeast(ExplorerConflictDialog::multiple(link, 20000, nullptr, true));   // the walk's own limit: "pelo menos 20.000"
+        problems += audit(atLeast.get(), QStringLiteral("Conflito(pelo menos N)"), &count);
         std::unique_ptr<ExplorerConflictDialog> err(ExplorerConflictDialog::error(QStringLiteral("Arquivo em Uso"),
             QStringLiteral("A ação não pode ser concluída porque o arquivo está aberto em outro programa. Feche o arquivo e tente novamente."), a));
         problems += audit(err.get(), QStringLiteral("Erro(arquivo em uso)"), &count);
@@ -496,6 +498,9 @@ private Q_SLOTS:
             QStringLiteral("Você precisa de permissão para executar esta ação.\nPermissão negada ao abrir o arquivo."), a, nullptr,
             ExplorerConflictDialog::ErrorChoices::RetrySkipCancel));
         problems += audit(errSkip.get(), QStringLiteral("Erro(tentar/ignorar/cancelar)"), &count);
+        std::unique_ptr<ExplorerConflictDialog> errNoRetry(ExplorerConflictDialog::error(QStringLiteral("Erro"),
+            QStringLiteral("Cannot copy a directory into itself!"), a, nullptr, ExplorerConflictDialog::ErrorChoices::SkipCancel));
+        problems += audit(errNoRetry.get(), QStringLiteral("Erro(ignorar/cancelar)"), &count);
         std::unique_ptr<ExplorerConflictDialog> errOk(ExplorerConflictDialog::error(QStringLiteral("Erro"),
             QStringLiteral("A operação não pôde ser concluída."), a, nullptr, ExplorerConflictDialog::ErrorChoices::OkOnly));
         problems += audit(errOk.get(), QStringLiteral("Erro(crítico, só OK)"), &count);

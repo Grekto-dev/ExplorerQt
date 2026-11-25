@@ -680,24 +680,47 @@ void ExplorerTransferDialog::refreshPauseState() {
 namespace {
 // Files below `src` (or `src` itself) whose same-named counterpart already exists below `dst`: directories present on both sides are
 // merged, so only their contents can collide. Raw bytes (names need not be UTF-8); lstat, so symlinks are neither followed nor descended.
-void walkCollisions(const std::string& src, const std::string& dst, int depth, int maxVisited, int& visited, int& collisions) {
-    if(maxVisited > 0 && visited >= maxVisited) return;
+// The walk runs on the GUI thread while the job waits for the answer, so what it costs is bounded by what it READS, not by what it
+// finds: every entry is counted before any lstat (a huge source against a destination that has none of its names reads just as much),
+// and a time budget stops it whatever the entry limit says.
+struct CollisionWalk {
+    int maxVisited;          // <= 0: no entry limit
+    qint64 budgetMs;         // <= 0: no time limit
+    QElapsedTimer clock;
+    int visited = 0;
+    int collisions = 0;
+    bool truncated = false;  // an entry was left unread: `collisions` is a lower bound
+    CollisionWalk(int maxEntries, int budget) : maxVisited(maxEntries), budgetMs(budget) { clock.start(); }
+    // To be called for each entry read, before anything is asked of the file system about it.
+    bool take() {
+        if(truncated) return false;
+        if((maxVisited > 0 && visited >= maxVisited) || (budgetMs > 0 && clock.hasExpired(budgetMs))) {
+            truncated = true;
+            return false;
+        }
+        ++visited;
+        return true;
+    }
+};
+
+void walkCollisions(const std::string& src, const std::string& dst, int depth, CollisionWalk& walk) {
+    if(!walk.take()) return;
     struct stat ds;
     if(::lstat(dst.c_str(), &ds) != 0) return;
-    ++visited;
     struct stat ss;
     if(depth < 64 && ::lstat(src.c_str(), &ss) == 0 && S_ISDIR(ss.st_mode) && S_ISDIR(ds.st_mode)) {
         if(DIR* d = ::opendir(src.c_str())) {
             while(const dirent* e = ::readdir(d)) {
                 const std::string name = e->d_name;
                 if(name == "." || name == "..") continue;
-                walkCollisions(src + "/" + name, dst + "/" + name, depth + 1, maxVisited, visited, collisions);
+                walkCollisions(src + "/" + name, dst + "/" + name, depth + 1, walk);
+                if(walk.truncated) break;   // stop reading the directory too, not only counting
             }
             ::closedir(d);
         }
         return;
     }
-    ++collisions;
+    ++walk.collisions;
 }
 
 // What the dialog shows is a decision about whatever sits under the cursor: a Qt dialog it parents can outlive neither it nor a
@@ -713,21 +736,22 @@ ExplorerConflictDialog::Result runPage(QPointer<ExplorerTransferDialog> owner, E
 }
 }  // namespace
 
-int ExplorerTransferDialog::countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited) {
-    int visited = 0, collisions = 0;
+ExplorerTransferDialog::CollisionCount ExplorerTransferDialog::countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited, int budgetMs) {
+    CollisionWalk walk(maxVisited, budgetMs);
     for(const QByteArray& source : sourcePaths) {
         const int slash = source.lastIndexOf('/');
         const QByteArray name = slash >= 0 ? source.mid(slash + 1) : source;
         if(name.isEmpty()) continue;
-        walkCollisions(source.toStdString(), QByteArray(destinationDir + '/' + name).toStdString(), 0, maxVisited, visited, collisions);
+        walkCollisions(source.toStdString(), QByteArray(destinationDir + '/' + name).toStdString(), 0, walk);
+        if(walk.truncated) break;
     }
-    return collisions;
+    return {walk.collisions, walk.visited, walk.truncated};
 }
 
-int ExplorerTransferDialog::countNameCollisions() const {
+ExplorerTransferDialog::NameCollisions ExplorerTransferDialog::countNameCollisions() const {
     // The sources that already exist in the (native) destination, folders merged: what Windows announces as "N arquivos com os
     // mesmos nomes". "Substituir todos" also overwrites the files inside colliding folders, so those are counted too.
-    if(!destinationPath_.isValid() || !destinationPath_.isNative()) return 1;
+    if(!destinationPath_.isValid() || !destinationPath_.isNative()) return {};
     const QByteArray dir = QByteArray(destinationPath_.localPath().get());
     QByteArrayList natives;
     int n = 0;
@@ -737,7 +761,8 @@ int ExplorerTransferDialog::countNameCollisions() const {
         const QByteArray name = QByteArray(source.baseName().get());
         if(!name.isEmpty() && ::lstat(QByteArray(dir + '/' + name).constData(), &st) == 0) ++n;
     }
-    return std::max(n + countCollisions(natives, dir), 1);
+    const CollisionCount walked = countCollisions(natives, dir, collisionMaxVisited_, collisionBudgetMs_);
+    return {std::max(n + walked.collisions, 1), walked.truncated};
 }
 
 Fm::FilePath ExplorerTransferDialog::keepBothTarget(const Fm::FilePath& existing, bool directory) {
@@ -780,10 +805,11 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
     QPointer<ExplorerTransferDialog> self(this);
     R choice = R::DecideEach;
     if(!decideEach_ && !conflictAsked_) {
-        const int count = countNameCollisions();
+        const NameCollisions found = countNameCollisions();
+        const int count = found.count;
         conflictAsked_ = true;
         if(count >= 2) {
-            choice = runPage(self, ExplorerConflictDialog::multiple(html, count, this));
+            choice = runPage(self, ExplorerConflictDialog::multiple(html, count, this, found.atLeast));
             if(!self) return Job::CANCEL;
             if(choice == R::Replace) { conflictDefault_ = Job::OVERWRITE; return Job::OVERWRITE; }
             if(choice == R::Skip) { conflictDefault_ = Job::SKIP; return Job::SKIP; }
@@ -833,8 +859,12 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
     }
     using Choices = ExplorerConflictDialog::ErrorChoices;
     QPointer<ExplorerTransferDialog> self(this);
-    const auto result = runPage(self, ExplorerConflictDialog::error(title, message, ExplorerConflictDialog::FileFacts(), this,
-                                                                    critical ? Choices::OkOnly : Choices::RetrySkipCancel));
+    // "Tentar novamente" is offered only where the answer can be RETRY and a retry can succeed. NOT_SUPPORTED is the same on every attempt
+    // (and the engine's own refusals of a directory into itself or of a special file do not look at the answer: there RETRY would be a
+    // silent "Ignorar"). The engine does not say which of its other error points honour RETRY: see docs/fidelity/transfer-dialog.md §8.
+    const bool retryCanHelp = !(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_NOT_SUPPORTED);
+    const Choices choices = critical ? Choices::OkOnly : retryCanHelp ? Choices::RetrySkipCancel : Choices::SkipCancel;
+    const auto result = runPage(self, ExplorerConflictDialog::error(title, message, ExplorerConflictDialog::FileFacts(), this, choices));
     using R = ExplorerConflictDialog::Result;
     if(!critical && self) {
         if(result == R::Retry) return Fm::Job::ErrorAction::RETRY;

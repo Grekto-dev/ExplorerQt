@@ -118,7 +118,7 @@ Divergências conhecidas (não corrigidas, em ordem de visibilidade):
 movem esse único foco; Enter e Espaço acionam exatamente a linha focada (nunca um “índice realçado” separado); Enter repetido (tecla segurada) é ignorado; Esc e o X fecham como **Cancelar**
 (nunca substituem). **Divergência declarada:** o Windows abre com `Substituir` focado (§4); o diálogo abre sozinho ≈ 1 s depois do Ctrl+V, então um Enter/Espaço já digitado sobrescreveria — o app abre com o foco em
 `Ignorar este arquivo` / `Ignorar estes arquivos` (escolha não destrutiva). Um ponteiro já parado sobre uma linha quando a página abre não move o foco (só movimento real). A contagem anunciada em
-“O destino tem N arquivos com os mesmos nomes” agora inclui os arquivos dentro de pastas que existem dos dois lados (é isso que “Substituir os arquivos” sobrescreve), com limite de 20 000 entradas visitadas (acima disso o N é um mínimo).
+“O destino tem N arquivos com os mesmos nomes” agora inclui os arquivos dentro de pastas que existem dos dois lados (é isso que “Substituir os arquivos” sobrescreve), com limite de 20 000 entradas lidas e orçamento de 150 ms (acima disso o N é um mínimo e a página diz “Há pelo menos N”: ver “Re-revisão” abaixo).
 Testes: `keyboardNeverReplacesWithoutAnExplicitChoice` (34 sequências de Tab/Shift+Tab/↑/↓ + Enter, vários e um), `spaceActsOnTheFocusedRowLikeEnter`, `pointerMovement…`, `aPointerResting…`, `aHeldEnter…`,
 `engineGetsSkipFromABareEnter…` (valor devolvido ao motor), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders`.
 
@@ -135,7 +135,43 @@ durou até ≈ 24–26 %). A atualização a ~10 Hz do controller não reaplica 
 **“Manter ambos” (L-5).** O nome numerado trabalha sobre os bytes do nome real do destino (nome não UTF-8 preservado), trata arquivo oculto (`.bashrc` → `.bashrc (2)`), pasta (`relatório.2026` → `relatório.2026 (2)`) e `.tar.xx`
 (`a.tar.gz` → `a (2).tar.gz`); a existência de cada candidato é verificada também em destino não nativo (`g_file_query_exists`) e um link quebrado ocupa o nome. **Não testado:** destino remoto real (sem GVfs no ambiente de teste).
 
-**Janela mínima (S-3).** Se a janela de transferência está minimizada, é restaurada antes da página modal; se ela for destruída durante a página, o resultado é CANCEL e a página é liberada uma vez só.
+**Janela mínima (S-3).** Se a janela de transferência está minimizada, é restaurada antes da página modal; se ela for destruída durante a página, o resultado é CANCEL e a página é liberada uma vez só. Cobertura na re-revisão: ver R-6/R-7 abaixo.
+
+### Re-revisão (copydlg-rereview): R-1, R-2, R-3, R-5, R-6, R-7
+
+**Contagem de colisões (R-1, R-2).** A contagem de “N arquivos com os mesmos nomes” roda na thread da GUI com o job parado esperando a resposta, então o custo precisa ser limitado pelo que ela
+LÊ, não pelo que ela ENCONTRA. Cada entrada lida (`readdir`) é contada **antes** de qualquer `lstat`, existindo ou não no destino (uma origem com 500 000 arquivos contra um destino vazio lia tudo sem nunca
+atingir o limite e congelava a janela), e o laço de `readdir` para quando o limite é atingido. Dois limites valem juntos: 20 000 entradas lidas e 150 ms de relógio (`QElapsedTimer`); passou de qualquer um
+a contagem para e o resultado vem marcado como truncado (`CollisionCount::truncated`, N = limite inferior). Estourar o orçamento NÃO bloqueia a cópia: só muda o texto. Uma montagem de rede
+lenta continua podendo atrasar **uma** chamada de `lstat` (não há como interromper uma chamada de sistema), mas não acumula 20 000 delas além dos 150 ms.
+Texto da página de vários arquivos (pt-BR, concordância): exato — “O destino tem 1 arquivo com o mesmo nome” / “O destino tem N arquivos com os mesmos nomes”; truncado — “Há pelo menos 1 arquivo com o mesmo
+nome” / “Há pelo menos N arquivos com os mesmos nomes” (“O destino tem pelo menos 20.000 …” não cabe nos 410 px e seria elidido no meio perdendo o número; o resumo logo acima já nomeia o destino).
+Truncado com 0 ou 1 colisão conhecida: aparece a página do arquivo único, como em qualquer conflito isolado (nada diz “vários”). “Substituir os arquivos” continua valendo para todos os conflitos
+seguintes, inclusive os não contados (a página agora diz “pelo menos”, não um número exato).
+Testes: `aHugeSourceAgainstAnEmptyDestinationIsCutShortInsteadOfFreezingTheWindow` (30 000 entradas, destino vazio: retorno rápido, `truncated`, ≤ 20 000 lidas; orçamento de 1 ms corta com limite de entradas desligado;
+controle sem limites lê as 30 001 e é exato), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders` (limite exato × limite − 1), `aTruncatedCountIsAnnouncedAsAtLeastNeverAsExact`,
+`collisionHeadlineAgreesInNumberAndStatesTheMinimum` (singular/plural, “pelo menos”, a frase mais longa cabe em uma linha), `aTruncatedCountBelowTwoStaysOnTheSingleFilePage`; `tst_textfit` audita a página “Há pelo menos 20.000”.
+
+**“Tentar novamente” (R-3).** O libfm não informa, no `error()`, se o ponto que emitiu o erro trata RETRY: em vários pontos de `filetransferjob.cpp` (pasta de origem ilegível, arquivo especial/FIFO,
+diretório dentro dele mesmo, link simbólico) e de `deletejob.cpp`/`untrashjob.cpp` a resposta RETRY é ignorada e equivale a “Ignorar”. Decisão: (a) `G_IO_ERROR_NOT_SUPPORTED` é determinístico (e é o erro “Cannot copy a
+directory into itself!”, que não olha a resposta): a página oferece só `Ignorar` e `Cancelar` (`ErrorChoices::SkipCancel`, `Ignorar` no lugar de `Tentar novamente`, foco em `Ignorar`); (b) para os demais erros
+o botão continua, **com esta divergência declarada**: onde o ponto do motor não trata RETRY ele pula o item (sem perda de dados), e distinguir isso exigiria um sinal novo no overlay do libfm (fora deste escopo);
+(c) **“Ignorar todos” NÃO foi feito**: a linha de botões é medida (Cancelar 92 px em x = 330, Tentar novamente com borda em 318) e um quarto botão estoura os 395 px úteis com fontes maiores (contrato do
+`tst_textfit`); 5 000 arquivos sem permissão continuam sendo 5 000 páginas, com `Cancelar` como única saída em massa. Testes: `anErrorThatNoRetryCanFixOffersOnlyIgnoreAndCancel`, `skipCancelErrorPageHasNoRetryButtonAndKeepsTheLayout`
+(+ o controle de `PERMISSION_DENIED` com `Tentar novamente`), `tst_textfit` (“Erro(ignorar/cancelar)”).
+
+**Duplo clique (R-5).** Toda página de conflito/erro ignora cliques, Enter e Espaço que RESPONDERIAM durante 400 ms depois de aparecer (`ExplorerConflictDialog::kDefaultInputShieldMs`, contado a partir do `showEvent`): o
+segundo clique de um duplo clique em `Substituir` fecha a página A e cairia na linha 0 da página B que abre no mesmo lugar. Esc, o X e a navegação (setas/Tab/mouse) não são retidos (desistir nunca é bloqueado).
+A página “Conflito de Arquivo” (comparação) não tem o escudo: nela nada responde sem marcar uma caixa e clicar em `Continuar`. Efeito colateral: uma resposta dada em menos de 400 ms depois de a página abrir é
+descartada (precisa ser repetida) — é o objetivo. Testes: `aDoubleClickOnSubstituirCannotAnswerTheNextPage` (Replace explícito na página A, depois `mouseClick` + `mouseDClick` + Enter + Espaço na B:
+nada responde; depois do escudo o mesmo clique responde), `theInputShieldCoversEveryAnsweringButtonButNeverEscapeOrClose`. Os demais testes zeram o escudo (`setInputShieldMsForTesting(0)`) porque respondem no instante em que a página abre.
+
+**Comparação e janela destruída (R-6, R-7).** `compare()` alocava o `QDialog` na pilha como filho da página: se a janela de transferência (pai) fosse destruída dentro do `exec()` aninhado, o destrutor do pai
+dava `delete` no objeto da pilha (corrupção: `double free or corruption` observado no teste antes da correção) e o código lia caixas já apagadas. Agora o diálogo é alocado no heap, observado por `QPointer` (junto
+com a página e as duas caixas) e apagado uma única vez; se o dono sumiu durante o laço o resultado é CANCEL e nada do dono é tocado. Testes: `theProgressWindowDestroyedWhileAPageIsOpenCancelsWithoutAPageDeletedTwice`
+(página de um arquivo, de vários, de erro e a comparação: CANCEL/ABORT e nenhum crash) e `aMinimisedProgressWindowIsRestoredBeforeAConflictOrErrorPage` (janela minimizada com conflito/erro aparece restaurada; com a
+chamada `showNormal` removida o teste falha). Limitação: o teste de “sem dupla exclusão” é por ausência de abort/corrupção do alocador (sem ASan no ambiente).
+
 
 **Lacunas que continuam abertas / corrigidas no texto:** (a) “Mover na mesma unidade sem diálogo” é inferência do código (`TotalSizeJob` roda antes de mover): **NÃO VERIFICADO** em árvores grandes;
 (b) excluir/lixeira passam a usar esta janela (a fábrica serve a todas as operações do libfm); o conteúdo de “Mais detalhes” nelas **não foi verificado**; (c) “Itens restantes” em cópia por tamanho fica no número de itens de topo (o libfm só chama

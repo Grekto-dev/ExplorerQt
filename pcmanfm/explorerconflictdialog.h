@@ -5,6 +5,7 @@
 
 #include <QDateTime>
 #include <QDialog>
+#include <QElapsedTimer>
 #include <QString>
 
 class QLabel;
@@ -19,7 +20,7 @@ public:
     enum class Result { Cancel, Replace, Skip, KeepBoth, DecideEach, Retry };
     enum class Kind { Single, Multiple, Error };
     // Buttons of the error page: retry or give up the whole operation; the same plus "Ignorar" (skip this item); a bare "OK" (critical: nothing to choose).
-    enum class ErrorChoices { RetryCancel, RetrySkipCancel, OkOnly };
+    enum class ErrorChoices { RetryCancel, RetrySkipCancel, SkipCancel, OkOnly };
     struct FileFacts {
         QString name;           // file name
         QString folder;         // name of its folder ("src", "dst1")
@@ -29,7 +30,8 @@ public:
 
     // Summary line: "Copiando 1 item de <a>src</a> para <a>dst1</a>" (rich text, names already escaped).
     static ExplorerConflictDialog* single(const QString& summaryHtml, const FileFacts& src, const FileFacts& dest, QWidget* parent = nullptr);
-    static ExplorerConflictDialog* multiple(const QString& summaryHtml, int count, QWidget* parent = nullptr);
+    // `atLeast`: the count is only a lower bound (the walk was cut short): "pelo menos N".
+    static ExplorerConflictDialog* multiple(const QString& summaryHtml, int count, QWidget* parent = nullptr, bool atLeast = false);
     // Error page (Arquivo em Uso, permission, other): `title`, `message`, optional file facts; buttons Tentar novamente / Cancelar.
     static ExplorerConflictDialog* error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent = nullptr,
                                        ErrorChoices choices = ErrorChoices::RetryCancel);
@@ -43,6 +45,12 @@ public:
     static QString numberedName(const QString& name, int number, bool directory = false);
     // Same rule on the raw bytes of a file name (names need not be valid UTF-8; nothing is decoded or re-encoded).
     static QByteArray numberedNameBytes(const QByteArray& name, int number, bool directory = false);
+
+    // A page opens by itself, so a click or Enter aimed at the previous page (double click on "Substituir") can land on it: every
+    // click / Enter / Space that would answer is ignored for this long after the page is shown (Esc, X and keyboard navigation are not).
+    static constexpr int kDefaultInputShieldMs = 400;
+    static void setInputShieldMsForTesting(int ms);
+    static int inputShieldMs();
 
     ExplorerDialogChrome* chrome() const { return chrome_; }
     int optionCount() const { return int(options_.size()); }
@@ -70,6 +78,7 @@ private:
     void finish(Result r);
     void moveFocus(int delta);
     void focusSafeOption();
+    bool inputShielded() const;
 
     Kind kind_;
     Result result_ = Result::Cancel;
@@ -86,4 +95,5 @@ private:
     FileFacts src_, dest_;
     bool keepSource_ = false, keepDestination_ = false, haveCompareTestChoice_ = false;
     int footerY_ = 0;
+    QElapsedTimer shownAt_;   // started by showEvent: see inputShielded()
 };

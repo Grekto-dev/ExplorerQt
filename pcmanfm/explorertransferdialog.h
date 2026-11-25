@@ -45,9 +45,18 @@ public:
     // Returns false (and records nothing) for non-advancing time or bytes.
     bool recordSpeedSample(std::uint64_t bytes, std::uint64_t total, qint64 atMs);
     QVector<SpeedSample> speedSamples() const;
+    // Result of the folder-aware collision count: `collisions` is exact unless `truncated`, then it is only a lower bound.
+    struct CollisionCount {
+        int collisions = 0;
+        int visited = 0;          // entries read (every one, whether or not it exists in the destination)
+        bool truncated = false;   // the walk stopped at the entry limit or the time budget
+    };
     // Folder-aware count of the files that already exist in the destination under the same relative name (what "Substituir todos" would
-    // overwrite, subfolders included). Raw byte paths; `maxVisited` bounds the walk (0 = unlimited), so a huge tree yields a lower bound.
-    static int countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited = 20000);
+    // overwrite, subfolders included). Raw byte paths. The walk runs on the GUI thread while the job waits, so BOTH bounds apply to every
+    // entry read: `maxVisited` entries (0 = unlimited) and `budgetMs` milliseconds (<= 0 = unlimited); past either the count stops.
+    static CollisionCount countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited = 20000, int budgetMs = 150);
+    // Test seam: the limits the conflict page uses for the announced count.
+    void setCollisionLimitsForTesting(int maxVisited, int budgetMs) { collisionMaxVisited_ = maxVisited; collisionBudgetMs_ = budgetMs; }
     // Where "Manter ambos" puts the incoming file: the first free "name (N).ext" next to `existing` (byte-exact name, any scheme).
     static Fm::FilePath keepBothTarget(const Fm::FilePath& existing, bool directory);
     // Test seam: replaces the elapsed-time source used by setDataTransferred() (ms since the dialog started).
@@ -91,7 +100,8 @@ private:
     void updatePresentation();
     void updateDetailTexts();
     QString summaryHtml() const;
-    int countNameCollisions() const;
+    struct NameCollisions { int count = 1; bool atLeast = false; };
+    NameCollisions countNameCollisions() const;
     Fm::FileOperationJob::FileExistsAction conflictDecision(const Fm::FileInfo& src, const Fm::FileInfo& dest, Fm::FilePath& newDest);
     QWidget* content_;
     QLabel* summary_;
@@ -126,6 +136,8 @@ private:
     bool placed_ = false;
     bool conflictAsked_ = false;
     bool decideEach_ = false;
+    int collisionMaxVisited_ = 20000;
+    int collisionBudgetMs_ = 150;
     Fm::FileOperationJob::FileExistsAction conflictDefault_ = Fm::FileOperationJob::CANCEL;
     unsigned int percent_ = 0;
     unsigned int remainingSeconds_ = 0;
