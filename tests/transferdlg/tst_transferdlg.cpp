@@ -18,6 +18,7 @@
 #include <QPushButton>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QPointer>
 #include <QTest>
 #include <QTimer>
 #include <fcntl.h>
@@ -95,7 +96,7 @@ struct ConflictFixture {
 
 // Runs `act` on the next conflict/error page that is shown (the page is modal, exec() blocks the caller: the driver is a timer in
 // that nested loop). Keys go to the widget that has the focus, as a real keyboard does.
-void drivePage(std::function<void(ExplorerConflictDialog*)> act) {
+QTimer* drivePage(std::function<void(ExplorerConflictDialog*)> act) {
     auto* t = new QTimer(qApp);
     t->setInterval(5);
     QObject::connect(t, &QTimer::timeout, t, [t, act] {
@@ -108,13 +109,12 @@ void drivePage(std::function<void(ExplorerConflictDialog*)> act) {
             }
     });
     t->start();
+    return t;
 }
 void press(ExplorerConflictDialog* d, int key, Qt::KeyboardModifiers mods = Qt::NoModifier) {
     QWidget* target = d->focusWidget() ? d->focusWidget() : d;
     QTest::keyClick(target, Qt::Key(key), mods);
 }
-int g_valueChanges = 0;
-void countValueChanges(QAccessibleEvent* e) { if(e->type() == QAccessible::ValueChanged) ++g_valueChanges; }
 // True when a nested event loop ran inside `call` (a modal page was shown): a 0 ms timer cannot fire otherwise.
 template<typename F> bool runsEventLoop(F call) {
     bool fired = false;
@@ -630,13 +630,19 @@ private Q_SLOTS:
         fx.dialog->setDataTransferred(0, 1000);
         now = 1000; fx.dialog->setDataTransferred(300, 1000);
         fx.dialog->setPercent(30);
-        QAccessible::setActive(true);
-        QAccessible::installUpdateHandler(&countValueChanges);
-        g_valueChanges = 0;
+        ExplorerSpeedGraph* graph = fx.dialog->speedGraph();
+        const int before = graph->accessibilityAnnouncements();
+        struct StyleCounter final : QObject {
+            int n = 0;
+            bool eventFilter(QObject*, QEvent* e) override { if(e->type() == QEvent::StyleChange) ++n; return false; }
+        } counter;
+        fx.child<QProgressBar>("transferProgress")->installEventFilter(&counter);
+        const int& styleChanges = counter.n;
         for(int i = 0; i < 20; ++i) fx.dialog->applyTransferState(ExplorerTransferController::State::Running, false);   // the controller's 100 ms tick
-        QAccessible::installUpdateHandler(nullptr);
-        QAccessible::setActive(false);
-        QCOMPARE(g_valueChanges, 0);
+        QCOMPARE(graph->accessibilityAnnouncements(), before);                   // same value: not announced again
+        QCOMPARE(styleChanges, 0);                                               // the bar is not re-polished 10 times a second either
+        graph->setCurrentSpeed(1234.0 * MiB);                                    // positive control: a real change IS announced
+        QCOMPARE(graph->accessibilityAnnouncements(), before + 1);
         QCOMPARE(fx.dialog->speedGraph()->samples().size(), 1);
     }
 
@@ -883,7 +889,10 @@ private Q_SLOTS:
         for(const Sev severity : {Sev::UNKNOWN, Sev::WARNING, Sev::MILD}) {
             GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED, "pasta ilegível");
             Fm::Job::ErrorAction got = Fm::Job::ErrorAction::ABORT;
-            QVERIFY(!runsEventLoop([&] { got = fx.dialog->error(e, severity); }));   // no modal page, nothing to answer
+            QPointer<QTimer> watchdog = drivePage([](ExplorerConflictDialog* d) { d->close(); });   // a page here is a failure: close it instead of hanging
+            const bool ranLoop = runsEventLoop([&] { got = fx.dialog->error(e, severity); });
+            delete watchdog.data();
+            QVERIFY(!ranLoop);                                                       // no modal page, nothing to answer
             QCOMPARE(got, Fm::Job::ErrorAction::CONTINUE);                           // the copy goes on (never an abort of the whole job)
             g_error_free(e);
         }
