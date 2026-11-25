@@ -11,6 +11,7 @@
 #include <QAccessible>
 #include <QApplication>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QImage>
 #include <QKeyEvent>
 #include <QLabel>
@@ -181,8 +182,9 @@ class TransferDialogTest : public QObject {
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY2(qEnvironmentVariableIsSet("EXPLORER_TRANSFER_DIALOG_CONF"), "the test must not write the real profile");
+        ExplorerConflictDialog::setInputShieldMsForTesting(0);   // most tests answer a page the instant it is shown; the shield tests set it back
     }
-    void init() { ExplorerTransferDialog::forgetRememberedDetails(); }
+    void init() { ExplorerTransferDialog::forgetRememberedDetails(); ExplorerConflictDialog::setInputShieldMsForTesting(0); }
 
     // ---- formats (measured strings) -------------------------------------------------------------------------------------------------
     void dataSizeFollowsTheShellThreeDigitsTruncated_data() {
@@ -888,12 +890,278 @@ private Q_SLOTS:
         ConflictFixture fx({QStringLiteral("pasta/um.txt"), QStringLiteral("pasta/dois.txt"), QStringLiteral("pasta/novo.txt"), QStringLiteral("pasta/sub/tres.txt")},
                            {QStringLiteral("pasta/um.txt"), QStringLiteral("pasta/dois.txt"), QStringLiteral("pasta/sub/tres.txt"), QStringLiteral("pasta/so-destino.txt")},
                            {QStringLiteral("pasta")});
+        fx.dialog->setCollisionLimitsForTesting(20000, 0);
         QString headline;
         drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Escape); });
         QCOMPARE(fx.ask(QStringLiteral("pasta/um.txt")), Fm::FileOperationJob::CANCEL);
         QCOMPARE(headline, QStringLiteral("O destino tem 3 arquivos com os mesmos nomes"));
-        QCOMPARE(ExplorerTransferDialog::countCollisions({fx.root.filePath(QStringLiteral("src/pasta")).toUtf8()}, fx.root.filePath(QStringLiteral("dst1")).toUtf8()), 3);
-        QCOMPARE(ExplorerTransferDialog::countCollisions({fx.root.filePath(QStringLiteral("src/pasta")).toUtf8()}, fx.root.filePath(QStringLiteral("dst1")).toUtf8(), 2), 1);   // bounded walk
+        const QByteArrayList src{fx.root.filePath(QStringLiteral("src/pasta")).toUtf8()};
+        const QByteArray dst = fx.root.filePath(QStringLiteral("dst1")).toUtf8();
+        const auto exact = ExplorerTransferDialog::countCollisions(src, dst, 20000, 0);   // no time budget: a loaded machine must not make it inexact
+        QCOMPARE(exact.collisions, 3);
+        QVERIFY(!exact.truncated);
+        // the bound counts every entry read: at exactly the number of entries it is still exact, one less is a lower bound
+        QVERIFY(!ExplorerTransferDialog::countCollisions(src, dst, exact.visited, 0).truncated);
+        const auto cut = ExplorerTransferDialog::countCollisions(src, dst, exact.visited - 1, 0);
+        QVERIFY(cut.truncated);
+        QVERIFY(cut.collisions <= 3);                                       // a lower bound (which entry is last depends on the directory order)
+    }
+
+    // ---- R-1/R-2: the count runs on the GUI thread with the job parked: bounded in entries AND time, and honest about it ---------------
+    void aHugeSourceAgainstAnEmptyDestinationIsCutShortInsteadOfFreezingTheWindow() {
+        QTemporaryDir root;
+        QVERIFY(QDir().mkpath(root.filePath(QStringLiteral("src/grande"))));
+        QVERIFY(QDir().mkpath(root.filePath(QStringLiteral("dst/grande"))));   // exists on both sides, but holds none of the names
+        const int total = 30000;
+        for(int i = 0; i < total; ++i) {
+            const QByteArray path = root.filePath(QStringLiteral("src/grande/arquivo-%1").arg(i)).toUtf8();
+            const int fd = ::open(path.constData(), O_CREAT | O_WRONLY | O_CLOEXEC, 0600);
+            QVERIFY(fd >= 0);
+            ::close(fd);
+        }
+        const QByteArrayList src{root.filePath(QStringLiteral("src/grande")).toUtf8()};
+        const QByteArray dst = root.filePath(QStringLiteral("dst")).toUtf8();
+        QElapsedTimer t;
+        t.start();
+        const auto r = ExplorerTransferDialog::countCollisions(src, dst);
+        QVERIFY2(t.elapsed() < 1500, qPrintable(QStringLiteral("took %1 ms").arg(t.elapsed())));
+        QVERIFY(r.truncated);                       // 30 000 entries read > the 20 000 limit, although none of them exists in the destination
+        QVERIFY2(r.visited <= 20000, qPrintable(QStringLiteral("visited %1").arg(r.visited)));
+        QCOMPARE(r.collisions, 0);
+        // The time budget cuts it too, whatever the entry limit says (0 = no entry limit).
+        const auto timed = ExplorerTransferDialog::countCollisions(src, dst, 0, 1);
+        QVERIFY(timed.truncated);
+        QVERIFY2(timed.visited < total, qPrintable(QStringLiteral("visited %1").arg(timed.visited)));
+        // Control: neither bound hit -> the whole tree was read and the answer is exact.
+        const auto all = ExplorerTransferDialog::countCollisions(src, dst, 0, 0);
+        QVERIFY(!all.truncated);
+        QCOMPARE(all.visited, total + 1);
+        QCOMPARE(all.collisions, 0);
+    }
+
+    void aTruncatedCountIsAnnouncedAsAtLeastNeverAsExact() {
+        const QStringList names{QStringLiteral("pasta/a.txt"), QStringLiteral("pasta/b.txt"), QStringLiteral("pasta/c.txt"), QStringLiteral("pasta/d.txt"), QStringLiteral("pasta/e.txt")};
+        {   // positive control: the whole tree fits the limits -> exact
+            ConflictFixture fx(names, names, {QStringLiteral("pasta")});
+            fx.dialog->setCollisionLimitsForTesting(20000, 0);
+            QString headline;
+            drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Escape); });
+            QCOMPARE(fx.ask(QStringLiteral("pasta/a.txt")), Fm::FileOperationJob::CANCEL);
+            QCOMPARE(headline, QStringLiteral("O destino tem 5 arquivos com os mesmos nomes"));
+        }
+        {   // the walk is cut after 4 entries (the folder and 3 files): 3 are known, there are more
+            ConflictFixture fx(names, names, {QStringLiteral("pasta")});
+            fx.dialog->setCollisionLimitsForTesting(4, 0);
+            QString headline;
+            drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Escape); });
+            QCOMPARE(fx.ask(QStringLiteral("pasta/a.txt")), Fm::FileOperationJob::CANCEL);
+            QCOMPARE(headline, QStringLiteral("Há pelo menos 3 arquivos com os mesmos nomes"));
+        }
+    }
+
+    void collisionHeadlineAgreesInNumberAndStatesTheMinimum() {
+        const auto h = [](int n, bool atLeast) {
+            std::unique_ptr<ExplorerConflictDialog> d(ExplorerConflictDialog::multiple(QStringLiteral("x"), n, nullptr, atLeast));
+            return d->headline();
+        };
+        QCOMPARE(h(1, false), QStringLiteral("O destino tem 1 arquivo com o mesmo nome"));
+        QCOMPARE(h(2, false), QStringLiteral("O destino tem 2 arquivos com os mesmos nomes"));
+        QCOMPARE(h(1, true), QStringLiteral("Há pelo menos 1 arquivo com o mesmo nome"));
+        QCOMPARE(h(2, true), QStringLiteral("Há pelo menos 2 arquivos com os mesmos nomes"));
+        QCOMPARE(h(20000, true), QStringLiteral("Há pelo menos 20.000 arquivos com os mesmos nomes"));
+        QCOMPARE(h(1234567, false), QStringLiteral("O destino tem 1.234.567 arquivos com os mesmos nomes"));
+        // the longest sentence the limit itself can produce fits on one line (an elided headline keeps the full text only as a tooltip)
+        std::unique_ptr<ExplorerConflictDialog> longest(ExplorerConflictDialog::multiple(QStringLiteral("x"), 20000, nullptr, true));
+        QVERIFY2(longest->findChild<QLabel*>(QStringLiteral("conflictHeadline"))->toolTip().isEmpty(), "headline elided");
+    }
+
+    void aTruncatedCountBelowTwoStaysOnTheSingleFilePage() {
+        // Cut short with 0 or 1 known collisions: nothing says "many", so the page of this one file is shown (as for any single conflict).
+        ConflictFixture fx({QStringLiteral("pasta/a.txt"), QStringLiteral("pasta/b.txt"), QStringLiteral("pasta/c.txt"), QStringLiteral("pasta/d.txt")},
+                           {QStringLiteral("pasta/a.txt")}, {QStringLiteral("pasta")});
+        fx.dialog->setCollisionLimitsForTesting(3, 0);
+        QString headline;
+        drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Return); });
+        QCOMPARE(fx.ask(QStringLiteral("pasta/a.txt")), Fm::FileOperationJob::SKIP);
+        QVERIFY2(headline.startsWith(QStringLiteral("O destino já tem um arquivo chamado")), qPrintable(headline));
+    }
+
+    // ---- R-3: "Tentar novamente" only where a retry can succeed ---------------------------------------------------------------------
+    void anErrorThatNoRetryCanFixOffersOnlyIgnoreAndCancel() {
+        using A = Fm::Job::ErrorAction;
+        const auto run = [](GQuark domain, int code, const QString& how, bool* hasRetry, bool* hasSkip) {
+            DialogFixture fx;
+            drivePage([&](ExplorerConflictDialog* d) {
+                *hasRetry = d->retryButton() != nullptr;
+                *hasSkip = d->skipButton() != nullptr;
+                if(how == QLatin1String("enter")) press(d, Qt::Key_Return);
+                else if(how == QLatin1String("cancel")) d->cancelButton()->click();
+                else d->skipButton()->click();
+            });
+            GError* e = g_error_new_literal(domain, code, "Cannot copy a directory into itself!");
+            const A got = fx.dialog->error(e, Fm::Job::ErrorSeverity::MODERATE);
+            g_error_free(e);
+            return got;
+        };
+        bool retry = true, skip = false;
+        QCOMPARE(run(G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, QStringLiteral("enter"), &retry, &skip), A::CONTINUE);   // the focus is on the harmless choice
+        QVERIFY(!retry);
+        QVERIFY(skip);
+        QCOMPARE(run(G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, QStringLiteral("skip"), &retry, &skip), A::CONTINUE);
+        QCOMPARE(run(G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED, QStringLiteral("cancel"), &retry, &skip), A::ABORT);
+        // control: a permission or I/O error can be fixed by the user and retried
+        retry = false;
+        QCOMPARE(run(G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED, QStringLiteral("enter"), &retry, &skip), A::RETRY);
+        QVERIFY(retry);
+    }
+
+    void skipCancelErrorPageHasNoRetryButtonAndKeepsTheLayout() {
+        std::unique_ptr<ExplorerConflictDialog> dlg(ExplorerConflictDialog::error(QStringLiteral("Erro"), QStringLiteral("x"), {}, nullptr,
+                                                                                 ExplorerConflictDialog::ErrorChoices::SkipCancel));
+        dlg->show();
+        QVERIFY(!dlg->retryButton());
+        QVERIFY(dlg->skipButton() && dlg->cancelButton());
+        QCOMPARE(dlg->skipButton()->text(), QStringLiteral("Ignorar"));
+        QCOMPARE(dlg->cancelButton()->text(), QStringLiteral("Cancelar"));
+        QVERIFY(dlg->skipButton()->geometry().right() < dlg->cancelButton()->geometry().left());
+        QCOMPARE(dlg->skipButton()->geometry().right() + 1, dlg->chrome()->margin() + 318);   // the right edge of the measured "Tentar novamente" slot
+        QCOMPARE(dlg->focusWidget(), dlg->skipButton());
+    }
+
+    // ---- R-5: a double click on "Substituir" must not answer the page that opens in its place ----------------------------------------
+    void aDoubleClickOnSubstituirCannotAnswerTheNextPage() {
+        using R = ExplorerConflictDialog::Result;
+        ExplorerConflictDialog::setInputShieldMsForTesting(400);
+        std::unique_ptr<ExplorerConflictDialog> a(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+        a->show();
+        QTest::qWait(450);                                                   // the user looked at page A and clicked "Substituir" (explicit)
+        QTest::mouseClick(a->optionButton(0), Qt::LeftButton);
+        QCOMPARE(a->result(), R::Replace);
+        std::unique_ptr<ExplorerConflictDialog> b(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+        b->show();                                                           // page B opens in the same place, the 2nd click of the double click follows
+        QTest::mouseClick(b->optionButton(0), Qt::LeftButton);
+        QTest::mouseDClick(b->optionButton(0), Qt::LeftButton);
+        QVERIFY(b->isVisible());
+        QCOMPARE(b->result(), R::Cancel);                                    // nothing was answered
+        QTest::keyClick(b.get(), Qt::Key_Return);                            // nor does an Enter / Space typed meanwhile
+        QTest::keyClick(b.get(), Qt::Key_Space);
+        QVERIFY(b->isVisible());
+        QTest::qWait(450);                                                   // positive control: after the shield the same click answers
+        QTest::mouseClick(b->optionButton(0), Qt::LeftButton);
+        QCOMPARE(b->result(), R::Replace);
+        QVERIFY(!b->isVisible());
+    }
+
+    void theInputShieldCoversEveryAnsweringButtonButNeverEscapeOrClose() {
+        using R = ExplorerConflictDialog::Result;
+        ExplorerConflictDialog::setInputShieldMsForTesting(400);
+        {
+            std::unique_ptr<ExplorerConflictDialog> d(ExplorerConflictDialog::error(QStringLiteral("Erro"), QStringLiteral("x"), {}, nullptr,
+                                                                                   ExplorerConflictDialog::ErrorChoices::RetrySkipCancel));
+            d->show();
+            QTest::mouseClick(d->retryButton(), Qt::LeftButton);
+            QTest::mouseClick(d->skipButton(), Qt::LeftButton);
+            QTest::mouseClick(d->cancelButton(), Qt::LeftButton);
+            QTest::keyClick(d.get(), Qt::Key_Return);
+            QVERIFY(d->isVisible());
+            QCOMPARE(d->result(), R::Cancel);
+            QTest::qWait(450);
+            QTest::mouseClick(d->retryButton(), Qt::LeftButton);
+            QCOMPARE(d->result(), R::Retry);
+        }
+        {
+            std::unique_ptr<ExplorerConflictDialog> d(ExplorerConflictDialog::multiple(QStringLiteral("x"), 3));
+            d->show();
+            QTest::keyClick(d.get(), Qt::Key_Escape);                         // giving up is never held back
+            QVERIFY(!d->isVisible());
+            QCOMPARE(d->result(), R::Cancel);
+        }
+        {
+            std::unique_ptr<ExplorerConflictDialog> d(ExplorerConflictDialog::single(QStringLiteral("x"), {}, {}));
+            d->show();
+            QTest::keyClick(d.get(), Qt::Key_Down);                           // arrows only move the focus, also inside the shield
+            QCOMPARE(d->focusedOption(), 2);
+            d->close();
+            QVERIFY(!d->isVisible());
+        }
+    }
+
+    // ---- R-6/R-7: minimised progress window, and the progress window destroyed while a page is open -----------------------------------
+    void aMinimisedProgressWindowIsRestoredBeforeAConflictOrErrorPage() {
+        {
+            ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+            fx.dialog->show();
+            fx.dialog->showMinimized();
+            QVERIFY(fx.dialog->isMinimized());
+            bool minimisedWhilePageIsOpen = true;
+            drivePage([&](ExplorerConflictDialog* d) { minimisedWhilePageIsOpen = fx.dialog->isMinimized(); press(d, Qt::Key_Return); });
+            QCOMPARE(fx.ask(QStringLiteral("a.txt")), Fm::FileOperationJob::SKIP);
+            QVERIFY(!minimisedWhilePageIsOpen);
+        }
+        {
+            DialogFixture fx;
+            fx.dialog->show();
+            fx.dialog->showMinimized();
+            QVERIFY(fx.dialog->isMinimized());
+            bool minimisedWhilePageIsOpen = true;
+            drivePage([&](ExplorerConflictDialog* d) { minimisedWhilePageIsOpen = fx.dialog->isMinimized(); d->cancelButton()->click(); });
+            GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_FAILED, "falhou");
+            QCOMPARE(fx.dialog->error(e, Fm::Job::ErrorSeverity::MODERATE), Fm::Job::ErrorAction::ABORT);
+            g_error_free(e);
+            QVERIFY(!minimisedWhilePageIsOpen);
+        }
+    }
+
+    void theProgressWindowDestroyedWhileAPageIsOpenCancelsWithoutAPageDeletedTwice() {
+        using A = Fm::FileOperationJob;
+        const auto destroyLater = [](std::function<void()> kill) { QTimer::singleShot(40, qApp, std::move(kill)); };
+        {   // single-file page
+            ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+            destroyLater([&fx] { fx.dialog.reset(); });
+            Fm::FilePath unused;
+            const auto got = fx.dialog->askRename(fx.info(QStringLiteral("src/a.txt")), fx.info(QStringLiteral("dst1/a.txt")), unused);
+            QCOMPARE(got, A::CANCEL);
+            QVERIFY(!fx.dialog);
+        }
+        {   // many-files page
+            ConflictFixture fx({QStringLiteral("a.txt"), QStringLiteral("b.txt")}, {QStringLiteral("a.txt"), QStringLiteral("b.txt")},
+                               {QStringLiteral("a.txt"), QStringLiteral("b.txt")});
+            destroyLater([&fx] { fx.dialog.reset(); });
+            Fm::FilePath unused;
+            QCOMPARE(fx.dialog->askRename(fx.info(QStringLiteral("src/a.txt")), fx.info(QStringLiteral("dst1/a.txt")), unused), A::CANCEL);
+            QVERIFY(!fx.dialog);
+        }
+        {   // error page
+            DialogFixture fx;
+            destroyLater([&fx] { fx.dialog.reset(); });
+            GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_FAILED, "falhou");
+            QCOMPARE(fx.dialog->error(e, Fm::Job::ErrorSeverity::MODERATE), Fm::Job::ErrorAction::ABORT);
+            g_error_free(e);
+            QVERIFY(!fx.dialog);
+        }
+        {   // the comparison page ("Conflito de Arquivo") opened by "Deixe-me decidir para cada arquivo"
+            ConflictFixture fx({QStringLiteral("a.txt"), QStringLiteral("b.txt")}, {QStringLiteral("a.txt"), QStringLiteral("b.txt")},
+                               {QStringLiteral("a.txt"), QStringLiteral("b.txt")});
+            drivePage([](ExplorerConflictDialog* d) { press(d, Qt::Key_Down); press(d, Qt::Key_Return); });   // Ignorar -> Deixe-me decidir
+            auto* watch = new QTimer(qApp);
+            watch->setInterval(5);
+            bool compareShown = false;
+            QObject::connect(watch, &QTimer::timeout, watch, [&] {
+                for(QWidget* w : QApplication::topLevelWidgets())
+                    if(w->objectName() == QLatin1String("explorerTransferCompare") && w->isVisible()) {
+                        compareShown = true;
+                        watch->stop();
+                        fx.dialog.reset();                                  // the owner dies inside the nested comparison loop
+                        return;
+                    }
+            });
+            watch->start();
+            Fm::FilePath unused;
+            QCOMPARE(fx.dialog->askRename(fx.info(QStringLiteral("src/a.txt")), fx.info(QStringLiteral("dst1/a.txt")), unused), A::CANCEL);
+            delete watch;
+            QVERIFY(compareShown);
+            QVERIFY(!fx.dialog);
+        }
     }
 
     // ---- error() by severity -------------------------------------------------------------------------------------------------------

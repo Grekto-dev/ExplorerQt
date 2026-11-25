@@ -15,6 +15,7 @@
 #include <QMimeType>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPointer>
 #include <QPushButton>
 #include <QShowEvent>
 #include <algorithm>
@@ -261,9 +262,14 @@ ExplorerConflictDialog* ExplorerConflictDialog::single(const QString& summaryHtm
     return d;
 }
 
-ExplorerConflictDialog* ExplorerConflictDialog::multiple(const QString& summaryHtml, int count, QWidget* parent) {
-    auto* d = new ExplorerConflictDialog(Kind::Multiple, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml,
-                                         QStringLiteral("O destino tem %1 arquivos com os mesmos nomes").arg(ExplorerTransferFormat::count(quint64(count))), parent);
+ExplorerConflictDialog* ExplorerConflictDialog::multiple(const QString& summaryHtml, int count, QWidget* parent, bool atLeast) {
+    // pt-BR number agreement, and "pelo menos" when the walk that counted was cut short: the figure is then a lower bound, never exact.
+    // ("O destino tem pelo menos 20.000 ..." does not fit the 410 px line at 15 px and would be elided in the middle, losing the figure;
+    // "Há pelo menos 20.000 ..." fits, and the summary line above already names the destination.)
+    const QString n = ExplorerTransferFormat::count(quint64(count));
+    const QString what = count == 1 ? QStringLiteral("arquivo com o mesmo nome") : QStringLiteral("arquivos com os mesmos nomes");
+    const QString headline = atLeast ? QStringLiteral("Há pelo menos %1 %2").arg(n, what) : QStringLiteral("O destino tem %1 %2").arg(n, what);
+    auto* d = new ExplorerConflictDialog(Kind::Multiple, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml, headline, parent);
     d->addOption(Result::Replace, QStringLiteral("Substituir os arquivos no destino"), 0);
     d->addOption(Result::Skip, QStringLiteral("Ignorar estes arquivos"), 1);
     d->addOption(Result::DecideEach, QStringLiteral("Deixe-me decidir para cada arquivo"), 2);
@@ -302,7 +308,8 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         d->facts_->setText(lines.join(QLatin1Char('\n')));
         d->facts_->setGeometry(m + 96, m + 128, 320, 52);
     }
-    const bool retry = choices != ErrorChoices::OkOnly;
+    const bool retry = choices == ErrorChoices::RetryCancel || choices == ErrorChoices::RetrySkipCancel;
+    const bool skip = choices == ErrorChoices::RetrySkipCancel || choices == ErrorChoices::SkipCancel;
     d->cancel_ = new OutlineButton(choices == ErrorChoices::OkOnly ? QStringLiteral("OK") : QStringLiteral("Cancelar"), &d->chrome_->theme(), d);
     d->cancel_->setObjectName(QStringLiteral("conflictCancel"));
     d->cancel_->setGeometry(m + 330, m + 184, 92, 23);
@@ -317,14 +324,14 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         left -= w;
         connect(d->retry_, &QPushButton::clicked, d, [d] { d->finish(Result::Retry); });
     }
-    if(choices == ErrorChoices::RetrySkipCancel) {   // not measured on Windows: "Ignorar" skips this item and the copy goes on
+    if(skip) {   // not measured on Windows: "Ignorar" skips this item and the copy goes on; without "Tentar novamente" it takes that slot
         d->skip_ = new OutlineButton(QStringLiteral("Ignorar"), &d->chrome_->theme(), d);
         d->skip_->setObjectName(QStringLiteral("conflictSkip"));
         const int w = std::max(92, int(std::ceil(QFontMetricsF(d->skip_->font()).horizontalAdvance(d->skip_->text()))) + 14);
-        d->skip_->setGeometry(left - 8 - w, m + 184, w, 23);
+        d->skip_->setGeometry(left - (retry ? 8 : 0) - w, m + 184, w, 23);
         connect(d->skip_, &QPushButton::clicked, d, [d] { d->finish(Result::Skip); });
     }
-    (retry ? d->retry_ : d->cancel_)->setFocus(Qt::OtherFocusReason);
+    (retry ? d->retry_ : skip ? d->skip_ : d->cancel_)->setFocus(Qt::OtherFocusReason);
     d->applyTheme();
     return d;
 }
@@ -359,7 +366,17 @@ int ExplorerConflictDialog::focusedOption() const {
 QPushButton* ExplorerConflictDialog::optionButton(int i) const { return i >= 0 && i < options_.size() ? options_[i] : nullptr; }
 QString ExplorerConflictDialog::headline() const { return headline_->toolTip().isEmpty() ? headline_->text() : headline_->toolTip(); }
 
+namespace { int g_inputShieldMs = ExplorerConflictDialog::kDefaultInputShieldMs; }
+void ExplorerConflictDialog::setInputShieldMsForTesting(int ms) { g_inputShieldMs = ms; }
+int ExplorerConflictDialog::inputShieldMs() { return g_inputShieldMs; }
+
+bool ExplorerConflictDialog::inputShielded() const {
+    const int ms = g_inputShieldMs;
+    return ms > 0 && shownAt_.isValid() && shownAt_.elapsed() < ms;
+}
+
 void ExplorerConflictDialog::finish(Result r) {
+    if(inputShielded()) return;   // a click / Enter aimed at the page that was here a moment ago (double click) answers nothing
     result_ = r;
     QDialog::done(r == Result::Cancel ? Rejected : Accepted);
 }
@@ -390,8 +407,7 @@ void ExplorerConflictDialog::keyPressEvent(QKeyEvent* e) {
 void ExplorerConflictDialog::showEvent(QShowEvent* e) {
     QDialog::showEvent(e);
     chrome_->onShow();
-    static bool placed = false;
-    Q_UNUSED(placed);
+    shownAt_.start();
     if(!testAttribute(Qt::WA_Moved)) chrome_->placeInitially(0);
 }
 
@@ -460,7 +476,12 @@ void ExplorerConflictDialog::setCompareChoiceForTesting(bool keepSource, bool ke
 ExplorerConflictDialog::Result ExplorerConflictDialog::compare() {
     const auto decide = [](bool s, bool d) { return s && d ? Result::KeepBoth : s ? Result::Replace : d ? Result::Skip : Result::Cancel; };
     if(haveCompareTestChoice_) return decide(keepSource_, keepDestination_);
-    QDialog dlg(this);
+    // The window is heap-allocated and watched: it is a child of this page, so it dies with it, and the page dies with the progress window
+    // (a destroyed owner inside the nested loop below). Nothing of `this` or of the child widgets is touched after exec() unless both are
+    // still alive, and the dialog is deleted exactly once, here.
+    QPointer<ExplorerConflictDialog> self(this);
+    QPointer<QDialog> guard(new QDialog(this));
+    QDialog& dlg = *guard;
     dlg.setObjectName(QStringLiteral("explorerTransferCompare"));
     dlg.setModal(true);
     auto* chrome = new ExplorerDialogChrome(&dlg, 527, 525);
@@ -532,6 +553,13 @@ ExplorerConflictDialog::Result ExplorerConflictDialog::compare() {
     back->lower();
     dlg.move(pos());
     chrome->placeInitially(0);
-    const bool accepted = dlg.exec() == QDialog::Accepted;
-    return accepted ? decide(srcOne->isChecked(), dstOne->isChecked()) : Result::Cancel;
+    QPointer<QCheckBox> keepSrc(srcOne), keepDst(dstOne);
+    const int code = dlg.exec();
+    if(!self || !guard || !keepSrc || !keepDst) {   // the owner went away while the page was open
+        delete guard.data();
+        return Result::Cancel;
+    }
+    const Result r = code == QDialog::Accepted ? decide(keepSrc->isChecked(), keepDst->isChecked()) : Result::Cancel;
+    delete guard.data();
+    return r;
 }
