@@ -6,6 +6,7 @@
 #include <QString>
 #include <QStringList>
 #include <libfm-qt6/core/fileinfo.h>
+#include <libfm-qt6/core/filepath.h>
 
 class QAction;
 class QMenu;
@@ -100,7 +101,13 @@ Palette palette(bool dark);
 // Idempotent. `terminalConfigured` hides "Abrir no Terminal" when there is no terminal command.
 void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured);
 // Same for the empty-area menu (no measured reference; same aesthetics).
-void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured);
+void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder = Fm::FilePath());
+
+// Context-menu customisation (docs/fidelity/context-menu-customization.md): re-orders the standard entries of a menu that already holds
+// them and adds the user's custom entries, per the stored configuration. Standard entries are never removed. The classic styling calls
+// this by itself; the Windows 11 style menus call these two right after they are built (View::prepareFileMenu / prepareFolderMenu).
+void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts);
+void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder);
 
 // "Enviar para ▸" of the file menu for the given local items (null when there is no real target). Used by the navigation pane menu.
 QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);

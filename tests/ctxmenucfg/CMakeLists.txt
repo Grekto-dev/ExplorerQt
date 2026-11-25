@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Context-menu customisation: model (schema, validation, migration, matching, commands, plan), store, engine, editor.
+# Every suite runs under a private HOME/XDG (set by the test itself before any QStandardPaths use) and never touches a real profile.
+set(_ctxcfg_env "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_executable(tst_menuconfig tst_menuconfig.cpp)
+target_compile_options(tst_menuconfig PRIVATE -fexceptions)
+target_include_directories(tst_menuconfig PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_menuconfig PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME menu-config-model COMMAND tst_menuconfig)
+set_tests_properties(menu-config-model PROPERTIES TIMEOUT 60 ENVIRONMENT "${_ctxcfg_env}")
