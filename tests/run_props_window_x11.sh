@@ -54,8 +54,9 @@ else
     sleep 2
 fi
 set +e
-DISPLAY=":$n" NO_AT_BRIDGE=1 TMPDIR="$scratch" /usr/bin/python3 "$repo/tests/props_window_x11.py" --binary "$bin" --out "$out" \
-    --label "$mode" --verify --expect "$mode"
+# X11_PROBE / X11_PROBE_ARGS let another probe (tests/run_main_window_x11.sh) reuse this server + window-manager harness.
+DISPLAY=":$n" NO_AT_BRIDGE=1 TMPDIR="$scratch" /usr/bin/python3 "${X11_PROBE:-$repo/tests/props_window_x11.py}" --binary "$bin" --out "$out" \
+    --label "$mode" --verify --expect "$mode" ${X11_PROBE_ARGS:-}
 rc=$?
 set -e
 exit $rc

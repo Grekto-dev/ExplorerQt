@@ -22,6 +22,7 @@
 #include <QListWidgetItem>
 #include "application.h"
 #include "mainwindow.h"
+#include "explorerwindowshape.h"
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/iconinfo.h>
 
@@ -81,7 +82,7 @@ void AutoRunDialog::accept() {
             // open the path in a new window
             // FIXME: or should we open it in a new tab? Make this optional later
             MainWindow* win = new MainWindow(path);
-            win->resize(settings.windowWidth(), settings.windowHeight());
+            win->resize(ExplorerWindowShapeController::outerSize(win, QSize(settings.windowWidth(), settings.windowHeight())));
             if(settings.windowMaximized()) {
                 win->setWindowState(win->windowState() | Qt::WindowMaximized);
             }

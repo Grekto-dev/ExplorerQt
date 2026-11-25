@@ -1,0 +1,364 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// Rounded corners of the REAL main window: pixels of the four corners (transparent / outside the arc, 1 px border inside), radius per DPR,
+// shadow margin and visible frame, maximized = square, the opaque-mask fallback, light/dark, and the user's switch back to square corners.
+// DPR comes from QT_SCALE_FACTOR (CTest runs 1, 1.5 and 2). The window's own chrome mode is forced with EXPLORER_WINDOW_CHROME /
+// EXPLORER_WINDOW_SHADOW (what the real display decides on X11 is covered by tests/run_main_window_x11.sh).
+#include "application.h"
+#include "mainwindow.h"
+#include "settings.h"
+#include "exploreranimation.h"
+#include "explorertokens.h"
+#include "explorerwindowshape.h"
+
+#include <libfm-qt6/core/folderconfig.h>
+
+#include <QDir>
+#include <QGuiApplication>
+#include <QImage>
+#include <QPainter>
+#include <QScreen>
+#include <QTemporaryDir>
+#include <QWindow>
+#include <QtTest>
+#include <cmath>
+#include <memory>
+
+using namespace PCManFM;
+using ExplorerWindowShape::kRadius;
+using ExplorerWindowShape::kShadowMargin;
+
+namespace {
+QPalette darkPalette() {
+    QPalette d;
+    d.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); d.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+    d.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); d.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+    return d;
+}
+QPalette lightPalette() {
+    QPalette l; l.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0)); l.setColor(QPalette::WindowText, Qt::black);
+    l.setColor(QPalette::Base, Qt::white); l.setColor(QPalette::Text, Qt::black);
+    return l;
+}
+qreal dprNow() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble(); }
+
+// Scoped environment + profile setting for one window.
+struct Chrome {
+    QByteArray oldChrome, oldShadow;
+    bool hadChrome, hadShadow;
+    Chrome(const char* mode, const char* shadow, bool rounded = true) {
+        hadChrome = qEnvironmentVariableIsSet("EXPLORER_WINDOW_CHROME"); oldChrome = qgetenv("EXPLORER_WINDOW_CHROME");
+        hadShadow = qEnvironmentVariableIsSet("EXPLORER_WINDOW_SHADOW"); oldShadow = qgetenv("EXPLORER_WINDOW_SHADOW");
+        if(mode) qputenv("EXPLORER_WINDOW_CHROME", mode); else qunsetenv("EXPLORER_WINDOW_CHROME");
+        if(shadow) qputenv("EXPLORER_WINDOW_SHADOW", shadow); else qunsetenv("EXPLORER_WINDOW_SHADOW");
+        static_cast<Application*>(qApp)->settings().setRoundedWindowCorners(rounded);
+    }
+    ~Chrome() {
+        if(hadChrome) qputenv("EXPLORER_WINDOW_CHROME", oldChrome); else qunsetenv("EXPLORER_WINDOW_CHROME");
+        if(hadShadow) qputenv("EXPLORER_WINDOW_SHADOW", oldShadow); else qunsetenv("EXPLORER_WINDOW_SHADOW");
+        static_cast<Application*>(qApp)->settings().setRoundedWindowCorners(true);
+    }
+};
+
+// Leading pixels of the scanline starting at (x0,y0) going (dx,dy) whose alpha is below `limit`.
+int leadingRun(const QImage& im, int x0, int y0, int dx, int dy, int limit, int maxSteps) {
+    int n = 0;
+    while(n < maxSteps) {
+        const int x = x0 + dx * n, y = y0 + dy * n;
+        if(x < 0 || y < 0 || x >= im.width() || y >= im.height() || qAlpha(im.pixel(x, y)) >= limit) break;
+        ++n;
+    }
+    return n;
+}
+int colorDistance(QRgb a, QRgb b) { return qAbs(qRed(a) - qRed(b)) + qAbs(qGreen(a) - qGreen(b)) + qAbs(qBlue(a) - qBlue(b)); }
+QRgb tokenRgb(const char* hex) { return QColor(QLatin1String(hex)).rgb(); }
+}  // namespace
+
+class WindowCornersTest : public QObject {
+    Q_OBJECT
+    using WinPtr = std::unique_ptr<MainWindow>;
+    QTemporaryDir dir_;
+
+    WinPtr open(const QPalette& pal = lightPalette()) {
+        QApplication::setPalette(pal);
+        WinPtr w(new MainWindow(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData())));
+        w->resize(ExplorerWindowShapeController::outerSize(w.get(), QSize(1104, 642)));
+        w->show();
+        QTest::qWaitForWindowExposed(w.get());
+        QTest::qWait(300);
+        return w;
+    }
+    static QImage shotOf(QWidget* w) { return w->grab().toImage().convertToFormat(QImage::Format_ARGB32); }
+
+    // Four corners of the visible frame (device px): row by row, the transparent run before the arc must match a circle of radius R.
+    static void verifyCorners(const QImage& shot, int originDev, qreal dpr, const char* what, int cornerAlphaMax = 0, int outsideLimit = 128) {
+        const int R = qRound(kRadius * dpr);
+        const int frameW = shot.width() - 2 * originDev, frameH = shot.height() - 2 * originDev;
+        struct C { int x, y, dx, dy; const char* n; };
+        const C corners[] = {{originDev, originDev, 1, 1, "TL"}, {originDev + frameW - 1, originDev, -1, 1, "TR"},
+                             {originDev, originDev + frameH - 1, 1, -1, "BL"}, {originDev + frameW - 1, originDev + frameH - 1, -1, -1, "BR"}};
+        for(const C& c : corners) {
+            QVERIFY2(qAlpha(shot.pixel(c.x, c.y)) <= cornerAlphaMax, qPrintable(QStringLiteral("%1 %2: the very corner pixel is see-through (alpha %3)").arg(QLatin1String(what), QLatin1String(c.n)).arg(qAlpha(shot.pixel(c.x, c.y)))));
+            for(int row = 0; row < R; ++row) {
+                const int run = leadingRun(shot, c.x, c.y + c.dy * row, c.dx, 0, outsideLimit, R + 2);
+                const double expected = R - std::sqrt(double(R) * R - (R - row - 0.5) * (R - row - 0.5));   // pixel centres left of the arc
+                QVERIFY2(qAbs(run - expected) <= 1.2, qPrintable(QStringLiteral("%1 %2 row %3 (R=%4 device px): transparent run %5, circle says %6")
+                    .arg(QLatin1String(what), QLatin1String(c.n)).arg(row).arg(R).arg(run).arg(expected)));
+            }
+            // anti-aliased: the arc has partially covered pixels, not a staircase of 0/255 only
+            bool partial = false;
+            for(int i = 0; i < 2 * R && !partial; ++i) { const int a = qAlpha(shot.pixel(c.x + c.dx * i, c.y + c.dy * (i / 2))); partial = a > 0 && a < 255; }
+            QVERIFY2(partial, qPrintable(QStringLiteral("%1 %2: the arc is anti-aliased").arg(QLatin1String(what), QLatin1String(c.n))));
+        }
+    }
+    // One device-pixel border on the four straight edges (exact token colour), the next pixel in is not border, and along the diagonal the
+    // first clearly visible pixel of the arc (alpha >= 96) is border-coloured.
+    static void verifyBorder(const QImage& shot, int originDev, qreal dpr, bool dark) {
+        const QRgb border = tokenRgb(ExplorerTokens::chrome(dark).windowBorder);
+        const int R = qRound(kRadius * dpr);
+        const int x0 = originDev, y0 = originDev, x1 = shot.width() - originDev - 1, y1 = shot.height() - originDev - 1;
+        const int mx = shot.width() / 2, my = shot.height() / 2;
+        // exact at 100 %; at a fractional DPR the anti-aliased straight edge keeps 97 % coverage (distance <= 6 of 765), measured
+        const int tolerance = dpr == 1.0 ? 0 : 6;
+        for(const QPoint& p : {QPoint(mx, y0), QPoint(mx, y1), QPoint(x0, my), QPoint(x1, my)})
+            QVERIFY2(colorDistance(shot.pixel(p), border) <= tolerance, qPrintable(QStringLiteral("border pixel at %1,%2: %3 vs %4").arg(p.x()).arg(p.y()).arg(QColor(shot.pixel(p)).name(), QColor(border).name())));
+        // one LOGICAL pixel wide (1 device px at 100 %, 2 at 200 %): the first pixel past it is content, not border
+        const int past = int(std::ceil(dpr));
+        QVERIFY2(colorDistance(shot.pixel(mx, y0 + past), border) > 12, "the border is ONE logical pixel wide (top)");
+        QVERIFY2(colorDistance(shot.pixel(x0 + past, my), border) > 12, "the border is ONE logical pixel wide (left)");
+        if(dpr == std::floor(dpr)) for(int i = 1; i < past; ++i) QCOMPARE(colorDistance(shot.pixel(mx, y0 + i), border), 0);   // ...and solid across it
+        // Along the diagonal of the corner the 1 px ring is anti-aliased: some visible pixel (alpha >= 96) must be mostly border-coloured,
+        // measured against the colour the content has just inside the top border.
+        const QRgb inner = shot.pixel(x0 + R + 4, y0 + int(std::ceil(dpr)) + 2);   // the title strip right under the top border, past the arc
+        int best = 1 << 20, bestAt = -1;
+        for(int i = 0; i < R + 3; ++i) {
+            const QRgb p = shot.pixel(x0 + i, y0 + i);
+            if(qAlpha(p) >= 96 && colorDistance(p, border) < best) { best = colorDistance(p, border); bestAt = i; }
+        }
+        QVERIFY2(bestAt >= 0, "no visible pixel on the diagonal of the corner");
+        QVERIFY2(best * 100 <= colorDistance(border, inner) * 65, qPrintable(QStringLiteral("nearest diagonal pixel to the border %1 is %2 away at %3 (content %4)")
+            .arg(QColor(border).name()).arg(best).arg(bestAt).arg(QColor(inner).name())));
+        return;
+        QFAIL("no opaque pixel on the diagonal of the corner");
+    }
+
+private Q_SLOTS:
+    void initTestCase() { QVERIFY(dir_.isValid()); }
+    void init() { static_cast<Application*>(qApp)->settings().setLastWindowMaximized(false); }   // an earlier window's state is remembered by the profile
+    void cleanup() { QApplication::setPalette(lightPalette()); static_cast<Application*>(qApp)->settings().setLastWindowMaximized(false); QTest::qWait(20); }
+
+    // ---- with a compositor (translucent window), no shadow margin: the window IS the frame
+    void translucentCornersLightAndDark_data() { QTest::addColumn<bool>("dark"); QTest::newRow("claro") << false; QTest::newRow("escuro") << true; }
+    void translucentCornersLightAndDark() {
+        QFETCH(bool, dark);
+        Chrome env("translucent", "0");
+        auto w = open(dark ? darkPalette() : lightPalette());
+        QVERIFY(w->testAttribute(Qt::WA_TranslucentBackground));
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QVERIFY(shape);
+        QCOMPARE(shape->chrome(), ExplorerWindowShape::Chrome::Translucent);
+        QCOMPARE(shape->margin(), 0);
+        const qreal dpr = w->devicePixelRatioF();
+        QCOMPARE(dpr, dprNow());
+        const QImage shot = shotOf(w.get());
+        QCOMPARE(shot.size(), QSize(qRound(w->width() * dpr), qRound(w->height() * dpr)));
+        verifyCorners(shot, 0, dpr, dark ? "escuro" : "claro");
+        verifyBorder(shot, 0, dpr, dark);
+        QCOMPARE(qAlpha(shot.pixel(shot.width() / 2, shot.height() / 2)), 255);
+    }
+
+    // ---- with the shadow margin: the visible frame is inset, the margin carries the shadow, the corner squares keep a shadow too
+    void shadowMarginAndVisibleFrame() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QVERIFY(shape);
+        const int m = kShadowMargin;
+        QCOMPARE(shape->margin(), m);
+        QCOMPARE(ExplorerWindowShapeController::visibleFrame(w.get()), QRect(m, m, w->width() - 2 * m, w->height() - 2 * m));
+        QCOMPARE(ExplorerWindowShapeController::visibleSize(w.get()), QSize(1104, 642));
+        QCOMPARE(w->contentsMargins().left(), m + 1);   // content inside margin + 1 px border
+        QVERIFY(w->minimumWidth() >= 760 + 2 * m && w->minimumHeight() >= 420 + 2 * m);
+        const qreal dpr = w->devicePixelRatioF();
+        const QImage shot = shotOf(w.get());
+        const int od = qRound(m * dpr);
+        verifyCorners(shot, od, dpr, "com margem", 120, 200);   // the corner square carries the shadow: see-through enough, never the window
+        verifyBorder(shot, od, dpr, false);
+        auto alphaAt = [&](double lx, double ly) { return qAlpha(shot.pixel(qRound(lx * dpr), qRound(ly * dpr))); };
+        const double midX = w->width() / 2.0, midY = w->height() / 2.0;
+        QCOMPARE(alphaAt(0, 0), 0);                                  // outer corner of the margin: clear
+        QCOMPARE(alphaAt(midX, 0), 0);
+        const int left3 = alphaAt(m - 3, midY), left12 = alphaAt(m - 12, midY), left20 = alphaAt(m - 20, midY);
+        QVERIFY2(left3 > 40 && left3 < 140, qPrintable(QStringLiteral("shadow 3 px from the edge: alpha %1").arg(left3)));
+        QVERIFY2(left3 > left12 && left12 > left20 && left20 >= 0, qPrintable(QStringLiteral("fades outwards: %1 > %2 > %3").arg(left3).arg(left12).arg(left20)));
+        const int top3 = alphaAt(midX, m - 3), bottom3 = alphaAt(midX, w->height() - m + 2);
+        QVERIFY2(top3 < left3 && bottom3 > left3, qPrintable(QStringLiteral("the source sits a little low: top %1 < side %2 < bottom %3").arg(top3).arg(left3).arg(bottom3)));
+        // the part of each corner square outside the arc still carries the shadow (no light notch at the corner)
+        const int notch = alphaAt(m + 0.5, m + 0.5);
+        QVERIFY2(notch > 40, qPrintable(QStringLiteral("corner square keeps the shadow: alpha %1").arg(notch)));
+        QCOMPARE(alphaAt(midX, midY), 255);
+    }
+
+    // ---- maximized / full screen: square corners, no margin, border kept; coming back restores the rounded frame (no leftovers)
+    void maximizedAndFullScreenAreSquare() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QCOMPARE(shape->margin(), kShadowMargin);
+        QVERIFY(!shape->square());
+        for(Qt::WindowState state : {Qt::WindowMaximized, Qt::WindowFullScreen}) {
+            w->setWindowState(state);
+            QTRY_VERIFY2(shape->square(), "square once maximized / full screen");
+            QTRY_COMPARE(shape->margin(), 0);
+            QCOMPARE(w->contentsMargins().left(), 1);
+            QCOMPARE(w->minimumSize(), QSize(760, 420));
+            QCOMPARE(ExplorerWindowShapeController::visibleFrame(w.get()), w->rect());
+            QTest::qWait(100);
+            const QImage shot = shotOf(w.get());
+            const qreal dpr = w->devicePixelRatioF();
+            const QRgb border = tokenRgb(ExplorerTokens::chrome(false).windowBorder);
+            for(const QPoint& p : {QPoint(0, 0), QPoint(shot.width() - 1, 0), QPoint(0, shot.height() - 1), QPoint(shot.width() - 1, shot.height() - 1)})
+                QVERIFY2(qAlpha(shot.pixel(p)) == 255 && colorDistance(shot.pixel(p), border) == 0, qPrintable(QStringLiteral("square corner at %1,%2 is the opaque border (dpr %3)").arg(p.x()).arg(p.y()).arg(dpr)));
+            w->setWindowState(Qt::WindowNoState);
+            QTRY_VERIFY(!shape->square());
+            QCOMPARE(shape->margin(), kShadowMargin);
+            QCOMPARE(w->contentsMargins().left(), kShadowMargin + 1);
+        }
+        // tiled (the window manager says so with _GTK_EDGE_CONSTRAINTS): same as maximized
+        shape->setTiled(true);
+        QVERIFY(shape->square());
+        QCOMPARE(shape->margin(), 0);
+        shape->setTiled(false);
+        QVERIFY(!shape->square());
+        QCOMPARE(shape->margin(), kShadowMargin);
+    }
+
+    // ---- the window size the user chose (and the one saved) is the VISIBLE one
+    void sizeSettingIsTheVisibleSize() {
+        Chrome env("translucent", "1");
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        auto w = open();
+        w->resize(ExplorerWindowShapeController::outerSize(w.get(), QSize(1000, 600)));
+        QTest::qWait(50);
+        QVERIFY(settings.rememberWindowSize());
+        QCOMPARE(QSize(settings.windowWidth(), settings.windowHeight()), QSize(1000, 600));
+        QCOMPARE(w->size(), QSize(1000 + 2 * kShadowMargin, 600 + 2 * kShadowMargin));
+    }
+
+    // ---- without a compositor: opaque window shaped by a region (never see-through, never black), jagged but not square
+    void maskWithoutCompositor() {
+        Chrome env("mask", nullptr);
+        auto w = open();
+        QVERIFY(!w->testAttribute(Qt::WA_TranslucentBackground));
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QCOMPARE(shape->chrome(), ExplorerWindowShape::Chrome::Mask);
+        QCOMPARE(shape->margin(), 0);
+        const QRegion mask = w->mask();
+        QVERIFY(!mask.isEmpty());
+        const int W = w->width(), H = w->height();
+        QVERIFY(!mask.contains(QPoint(0, 0)) && !mask.contains(QPoint(W - 1, 0)) && !mask.contains(QPoint(0, H - 1)) && !mask.contains(QPoint(W - 1, H - 1)));
+        QVERIFY(!mask.contains(QPoint(1, 1)));
+        QVERIFY(mask.contains(QPoint(kRadius, kRadius)) && mask.contains(QPoint(W / 2, 0)) && mask.contains(QPoint(0, H / 2)) && mask.contains(QPoint(W - 1, H / 2)));
+        QCOMPARE(mask.boundingRect(), QRect(QPoint(0, 0), w->size()));
+        // radius ~ 8 logical px: the mask leaves the square corner out down to (about) the circle
+        int firstInRow0 = 0;
+        while(!mask.contains(QPoint(firstInRow0, 0)) && firstInRow0 < W) ++firstInRow0;
+        QVERIFY2(firstInRow0 >= 4 && firstInRow0 <= 6, qPrintable(QString::number(firstInRow0)));
+        // the corner pixels the mask keeps are opaque window (no black corner is possible: the visual has no alpha)
+        const QImage shot = shotOf(w.get());
+        QCOMPARE(qAlpha(shot.pixel(shot.width() / 2, 0)), 255);
+        // maximized: the shape is gone
+        w->setWindowState(Qt::WindowMaximized);
+        QTRY_VERIFY(w->mask().isEmpty());
+        w->setWindowState(Qt::WindowNoState);
+        QTRY_VERIFY(!w->mask().isEmpty());
+    }
+
+    // ---- the user asked for square corners (Settings::roundedWindowCorners false) or the display says so: today's look, untouched
+    void squareCornersOnRequest() {
+        for(bool viaSetting : {true, false}) {
+            Chrome env(viaSetting ? "translucent" : "plain", "1", !viaSetting);   // the setting wins over a compositor; "plain" forces it
+            auto w = open();
+            auto* shape = ExplorerWindowShapeController::of(w.get());
+            QVERIFY(shape);
+            QCOMPARE(shape->chrome(), ExplorerWindowShape::Chrome::Plain);
+            QVERIFY(!w->testAttribute(Qt::WA_TranslucentBackground));
+            QVERIFY(w->mask().isEmpty());
+            QCOMPARE(shape->margin(), 0);
+            QCOMPARE(w->contentsMargins().left(), 1);
+            QVERIFY(!w->findChild<QWidget*>(QStringLiteral("explorerWindowCorners")));
+            const QImage shot = shotOf(w.get());
+            const QRgb border = tokenRgb(ExplorerTokens::chrome(false).windowBorder);
+            for(const QPoint& p : {QPoint(0, 0), QPoint(shot.width() - 1, shot.height() - 1)}) QCOMPARE(colorDistance(shot.pixel(p), border), 0);
+        }
+    }
+
+    // ---- what the compositor actually receives: the real backing store, after partial repaints over the corners
+    void cornersSurvivePartialRepaints() {
+        Chrome env("translucent", "0");
+        auto w = open();
+        QWindow* handle = w->windowHandle();
+        QVERIFY(handle);
+        auto grabNative = [&] { return handle->screen()->grabWindow(handle->winId()).toImage().convertToFormat(QImage::Format_ARGB32); };
+        QImage before = grabNative();
+        // (grabWindow() answers in device pixels on some platforms and in logical ones on others: the checks below work in either)
+        const qreal dprNowF = w->devicePixelRatioF();
+        const bool sizeOk = !before.isNull() && (before.size() == QSize(qRound(w->width() * dprNowF), qRound(w->height() * dprNowF)) || before.size() == w->size());
+        if(!sizeOk)
+            QSKIP(qPrintable(QStringLiteral("this QPA platform cannot read a window back (got %1x%2 for a %3x%4 window at dpr %5)").arg(before.width()).arg(before.height()).arg(w->width()).arg(w->height()).arg(w->devicePixelRatioF())));
+        const qreal dpr = w->devicePixelRatioF();
+        // invalidate only small regions around each corner and in the middle of the edges, several times
+        for(int round = 0; round < 3; ++round) {
+            w->update(QRect(0, 0, 40, 40)); w->update(QRect(w->width() - 40, 0, 40, 40));
+            w->update(QRect(0, w->height() - 40, 40, 40)); w->update(QRect(w->width() - 40, w->height() - 40, 40, 40));
+            QTest::qWait(60);
+        }
+        const QImage after = grabNative();
+        QCOMPARE(after.size(), before.size());
+        const int R = qRound(kRadius * (before.width() == w->width() ? 1.0 : dpr)), box = 3 * R;
+        // grabWindow() hands back the backing store without its alpha: a see-through pixel reads black. The corner squares must be
+        // identical after the partial repaints (nothing the content painted may remain outside the arc), and be that black.
+        for(const QPoint& o : {QPoint(0, 0), QPoint(after.width() - box, 0), QPoint(0, after.height() - box), QPoint(after.width() - box, after.height() - box)}) {
+            QCOMPARE(after.copy(QRect(o, QSize(box, box))), before.copy(QRect(o, QSize(box, box))));
+        }
+        if(after.width() == qRound(w->width() * dprNowF) && dprNowF == 1.0) {   // (a down-scaled read-back blends the see-through pixels with their neighbours)
+            QCOMPARE(QColor(after.pixel(0, 0)).red() + QColor(after.pixel(0, 0)).green() + QColor(after.pixel(0, 0)).blue(), 0);
+            QCOMPARE(QColor(after.pixel(after.width() - 1, after.height() - 1)).red(), 0);
+        }
+        QVERIFY2(QColor(after.pixel(after.width() / 2, 0)).red() + QColor(after.pixel(after.width() / 2, 0)).green() > 0, "the border row is painted");
+    }
+
+    // ---- two windows (-n): each has its own shape, closing one leaves the other intact
+    void severalWindowsKeepTheirOwnShape() {
+        Chrome env("translucent", "0");
+        auto a = open();
+        auto b = open();
+        QVERIFY(ExplorerWindowShapeController::of(a.get()) && ExplorerWindowShapeController::of(b.get()));
+        QVERIFY(ExplorerWindowShapeController::of(a.get()) != ExplorerWindowShapeController::of(b.get()));
+        a.reset();
+        QTest::qWait(30);
+        const QImage shot = shotOf(b.get());
+        QCOMPARE(qAlpha(shot.pixel(0, 0)), 0);
+        QCOMPARE(qAlpha(shot.pixel(shot.width() / 2, shot.height() / 2)), 255);
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir home;
+    if(!home.isValid()) return 2;
+    qputenv("HOME", home.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", (home.path() + QStringLiteral("/.config")).toUtf8());
+    qputenv("XDG_CACHE_HOME", (home.path() + QStringLiteral("/.cache")).toUtf8());
+    qputenv("XDG_DATA_HOME", (home.path() + QStringLiteral("/.local/share")).toUtf8());
+    qputenv("GIO_USE_VOLUME_MONITOR", "unix");
+    qputenv("LC_ALL", "C.UTF-8");
+    qunsetenv("LANGUAGE");
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(QStringLiteral("windowshape-test"));
+    Fm::FolderConfig::init((home.path() + QStringLiteral("/folders.conf")).toUtf8().constData());
+    app.setQuitOnLastWindowClosed(false);
+    WindowCornersTest t;
+    return QTest::qExec(&t, argc, argv);
+}
+#include "tst_windowshape.moc"

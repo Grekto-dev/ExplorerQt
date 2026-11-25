@@ -28,6 +28,7 @@ set(pcmanfm_CORE_SRCS
     preferencesdialog.cpp
     explorerfolderoptions.cpp
     explorerproperties.cpp
+    explorerwindowshape.cpp
     explorerdetailspane.cpp
     xdgdir.cpp
     connectserverdialog.cpp

@@ -51,6 +51,7 @@
 #include "explorercontent.h"
 #include "explorericons.h"
 #include "explorertokens.h"
+#include "explorerwindowshape.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/bookmarkaction.h>
 #include <libfm-qt6/fileoperation.h>
@@ -425,7 +426,7 @@ MainWindow::MainWindow(Fm::FilePath path):
     }
 
     // size from settings
-    resize(settings.windowWidth(), settings.windowHeight());
+    resize(ExplorerWindowShapeController::outerSize(this, QSize(settings.windowWidth(), settings.windowHeight())));   // the setting is the VISIBLE size
     if(settings.rememberWindowSize() && settings.windowMaximized()) {
         setWindowState(windowState() | Qt::WindowMaximized);
      }
@@ -1642,8 +1643,9 @@ void MainWindow::resizeEvent(QResizeEvent* event) {
         settings.setLastWindowMaximized(isMaximized());
 
         if(!isMaximized()) {
-            settings.setLastWindowWidth(width());
-            settings.setLastWindowHeight(height());
+            const QSize visible = ExplorerWindowShapeController::visibleSize(this);   // without the shadow margin
+            settings.setLastWindowWidth(visible.width());
+            settings.setLastWindowHeight(visible.height());
         }
     }
 }
@@ -1659,8 +1661,9 @@ void MainWindow::closeEvent(QCloseEvent* event) {
         settings.setLastWindowMaximized(isMaximized());
 
         if(!isMaximized()) {
-            settings.setLastWindowWidth(width());
-            settings.setLastWindowHeight(height());
+            const QSize visible = ExplorerWindowShapeController::visibleSize(this);   // without the shadow margin
+            settings.setLastWindowWidth(visible.width());
+            settings.setLastWindowHeight(visible.height());
         }
     }
 

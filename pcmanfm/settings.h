@@ -575,6 +575,10 @@ public:
     int detailsPaneWidth() const { return detailsPaneWidth_; }
     void setDetailsPaneWidth(int width) { detailsPaneWidth_ = width; }
 
+    // Rounded corners of the main window ([Window] RoundedWindowCorners, read when a window opens; false = square corners).
+    bool roundedWindowCorners() const { return roundedWindowCorners_; }
+    void setRoundedWindowCorners(bool rounded) { roundedWindowCorners_ = rounded; }
+
     int splitterPos() const {
         return splitterPos_;
     }
@@ -1169,6 +1173,7 @@ private:
     int splitterPos_;
     bool detailsPaneVisible_ = false;
     int detailsPaneWidth_ = 302;
+    bool roundedWindowCorners_ = true;   // ExplorerWindowShape::kRoundedByDefault
     bool sidePaneVisible_;
     Fm::SidePane::Mode sidePaneMode_;
     bool showMenuBar_;

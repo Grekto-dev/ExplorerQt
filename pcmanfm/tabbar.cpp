@@ -21,6 +21,7 @@
 #include "tabbar.h"
 #include "explorertokens.h"
 #include "exploreranimation.h"
+#include "explorerwindowshape.h"
 #include <QPainter>
 #include <QRegion>
 #include <QPaintEvent>
@@ -101,7 +102,7 @@ void TabBar::mouseMoveEvent(QMouseEvent *event)
 
     if((event->buttons() & Qt::LeftButton)
        && dragStarted_
-       && !window()->geometry().contains(event->globalPosition().toPoint())) {
+       && !QRect(window()->mapToGlobal(ExplorerWindowShapeController::visibleFrame(window()).topLeft()), ExplorerWindowShapeController::visibleFrame(window()).size()).contains(event->globalPosition().toPoint())) {
         if(currentIndex() == -1) {
             return;
         }

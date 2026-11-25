@@ -40,6 +40,7 @@
 #include <QStringList>
 #include <dlfcn.h>
 #include "mainwindow.h"
+#include "explorerwindowshape.h"
 #include "application.h"
 #include <libfm-qt6/core/filepath.h>
 
@@ -417,7 +418,7 @@ bool Launcher::openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folder
             }
         }
         mainWindow = new MainWindow(std::move(path));
-        mainWindow->resize(app->settings().windowWidth(), app->settings().windowHeight());
+        mainWindow->resize(ExplorerWindowShapeController::outerSize(mainWindow, QSize(app->settings().windowWidth(), app->settings().windowHeight())));
 
         if(app->settings().windowMaximized()) {
             mainWindow->setWindowState(mainWindow->windowState() | Qt::WindowMaximized);
