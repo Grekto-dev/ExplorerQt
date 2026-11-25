@@ -363,7 +363,9 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     chrome_ = ExplorerWindowShape::chromeFromName(qgetenv("EXPLORER_MENUEDITOR_CHROME"), ExplorerWindowShape::automaticChrome());
     if(chrome_ == ExplorerWindowShape::Chrome::Translucent) { setAttribute(Qt::WA_TranslucentBackground); setAutoFillBackground(false); }
     radius_ = chrome_ == ExplorerWindowShape::Chrome::Plain ? 0 : ExplorerWindowShape::kRadius;
-    const auto loaded = ExplorerMenuStore::current();
+    // The configuration shown and the fingerprint registered as "what I opened" come from ONE read of the file (see Store::snapshot).
+    const ExplorerMenuStore::Snapshot snap = ExplorerMenuStore::snapshot();
+    const auto loaded = snap.load.config;
     working_ = loaded;
     applied_ = loaded;
     history_ = {working_};
@@ -372,9 +374,9 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     applyTheme();
     setMinimumSize(minimumSizeHint());   // resizable, but never smaller than the layout needs (grows with the font)
     rebuildTree();
-    const QStringList warnings = ExplorerMenuStore::currentWarnings();
+    const QStringList warnings = snap.load.warnings;
     if(!warnings.isEmpty()) { banner_->setText(warnings.join(QLatin1Char('\n'))); banner_->setVisible(true); }
-    openedFp_ = ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath());
+    openedFp_ = snap.fingerprint;
     if(QWidget* modal = modalOwnerOf(owner)) attachToModal(modal);
     restoreGeometryState();
     if(!geometryRestored_) {
@@ -1235,11 +1237,12 @@ bool ExplorerMenuEditor::apply() {
     }
     EMC::normalize(&working_);
     QString error;
-    if(!ExplorerMenuStore::setCurrent(working_, &error)) {
+    ExplorerMenuStore::Fingerprint written;
+    if(!ExplorerMenuStore::setCurrent(working_, &error, &written)) {
         message(tr("Não foi possível gravar a configuração: %1").arg(error));
         return false;
     }
-    openedFp_ = ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath());
+    openedFp_ = written;   // the bytes this window wrote, not a second read of the file
     applied_ = working_;
     banner_->setVisible(false);
     message(tr("Aplicado. Vale já para o próximo menu de contexto de todas as janelas."), false);
@@ -1262,9 +1265,9 @@ ExplorerMenuEditor::Conflict ExplorerMenuEditor::askConflict() {
 }
 
 void ExplorerMenuEditor::reloadFromDisk() {
-    ExplorerMenuStore::invalidate();
-    openedFp_ = ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath());
-    applied_ = ExplorerMenuStore::current();
+    const ExplorerMenuStore::Snapshot snap = ExplorerMenuStore::snapshot();
+    openedFp_ = snap.fingerprint;
+    applied_ = snap.load.config;
     setConfig(applied_);
     applied_ = working_;   // normalised like the working copy: not "dirty"
     const QStringList warnings = ExplorerMenuStore::currentWarnings();

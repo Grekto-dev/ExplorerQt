@@ -947,8 +947,49 @@ int countCustom(const Config& c) {
     return n;
 }
 
+namespace {
+// The entry a JSON pointer ("/menus/item/3/children/1/command/args/0") belongs to: the innermost custom entry or submenu on the path. Null when the
+// pointer names no entry (the document as a whole). `entryPointer` receives that entry's own pointer.
+Entry* entryAtPointer(Config* c, const QString& pointer, QString* entryPointer) {
+    const QStringList seg = pointer.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    Surface surface;
+    if(seg.size() < 3 || seg.at(0) != QLatin1String("menus") || !surfaceFromId(seg.at(1), &surface)) return nullptr;
+    QList<Entry>* list = &c->layout(surface);
+    Entry* found = nullptr;
+    QString at = QStringLiteral("/menus/") + seg.at(1);
+    for(int k = 2; k < seg.size();) {
+        bool ok = false;
+        const int idx = seg.at(k).toInt(&ok);
+        if(!ok || idx < 0 || idx >= list->size()) break;
+        found = &(*list)[idx];
+        at += QLatin1Char('/') + seg.at(k);
+        ++k;
+        if(k + 1 < seg.size() && seg.at(k) == QLatin1String("children")) { list = &found->children; at += QStringLiteral("/children"); ++k; }
+        else break;
+    }
+    if(entryPointer) *entryPointer = at;
+    return found;
+}
+
+// Lenient reading of the stored file (see parseJson): turns each validation problem that belongs to ONE entry into "that entry is disabled".
+void disableInvalidEntries(ParseResult* r) {
+    const QList<Problem> problems = r->errors;
+    r->errors.clear();
+    for(const Problem& p : problems) {
+        QString entryPointer;
+        Entry* e = entryAtPointer(&r->config, p.pointer, &entryPointer);
+        if(!e) { r->errors.push_back(p); continue; }                       // the document as a whole: still refused
+        if(e->kind == Kind::Builtin || e->kind == Kind::Separator) { r->errors.push_back(p); continue; }   // a standard entry unknown, repeated or nested: someone edited the structure by hand; still refused whole
+        if(p.pointer == entryPointer + QStringLiteral("/id")) continue;       // a repeated, malformed or reserved id is renewed by normalize()
+        e->enabled = false;
+        r->warnings.push_back({entryPointer, tr("Entrada «%1» desativada (corrija-a no editor): %2").arg(plainLabelOf(e->label).trimmed().isEmpty() ? e->id : plainLabelOf(e->label).trimmed(), describe(p))});
+    }
+}
+
+}  // namespace
+
 // ---- parse / serialise -----------------------------------------------------------------------------------------------------------
-ParseResult parseJson(const QByteArray& json) {
+ParseResult parseJson(const QByteArray& json, bool lenient) {
     ParseResult r;
     if(json.size() > kMaxFileBytes) {
         r.errors.push_back({QString(), tr("Arquivo grande demais (%1 bytes; máximo %2).").arg(json.size()).arg(kMaxFileBytes)});
@@ -997,7 +1038,10 @@ ParseResult parseJson(const QByteArray& json) {
     r.config.schemaVersion = kSchemaVersion;
     r.errors = p.errors;
     r.warnings += p.warnings;
-    if(r.errors.isEmpty()) r.errors = validate(r.config);
+    if(r.errors.isEmpty()) {
+        r.errors = validate(r.config);
+        if(lenient && !r.errors.isEmpty()) disableInvalidEntries(&r);
+    }
     return r;
 }
 

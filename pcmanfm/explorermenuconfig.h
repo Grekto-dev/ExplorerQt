@@ -138,7 +138,10 @@ struct ParseResult {
     bool migrated = false;
     bool ok() const { return errors.isEmpty(); }
 };
-ParseResult parseJson(const QByteArray& json);       // strict; migrates older versions; rejects future ones; NEVER executes anything
+// strict; migrates older versions; rejects future ones; NEVER executes anything. `lenient` is for the file the application itself stored (not for an
+// import the user is looking at): an entry that fails validation is DISABLED with a warning that names it and says why (the rest of the file and every
+// standard item stay); only what cannot be tied to one entry (not JSON, wrong structure, too many entries) still refuses the whole document.
+ParseResult parseJson(const QByteArray& json, bool lenient = false);
 enum class ExportScope { All, CustomOnly };
 QByteArray toJson(const Config& c, ExportScope scope = ExportScope::All);
 

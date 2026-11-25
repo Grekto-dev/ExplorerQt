@@ -25,6 +25,13 @@ struct Fingerprint {
     bool operator==(const Fingerprint&) const = default;
 };
 Fingerprint fingerprint(const QString& path);
+// The file read ONCE: the configuration the application uses AND the fingerprint of the very bytes it was made from (the editor registers the latter
+// as "what I opened"; two separate reads would let a write in between be registered as already seen). Also refreshes the shared cache.
+struct Snapshot {
+    LoadResult load;
+    Fingerprint fingerprint;
+};
+Snapshot snapshot();
 
 QString filePath();                                     // the override, else the active profile's file
 void setFilePathOverride(const QString& path);          // tests; empty restores the default
@@ -36,7 +43,8 @@ const ExplorerMenuConfig::Config& current();
 QStringList currentWarnings();
 bool currentFileCorrupt();
 // Normalises, validates, writes the file and updates the cache. False (with `error`) leaves everything as it was.
-bool setCurrent(const ExplorerMenuConfig::Config& config, QString* error = nullptr);
+// `written` (optional) receives the fingerprint of the bytes that were written.
+bool setCurrent(const ExplorerMenuConfig::Config& config, QString* error = nullptr, Fingerprint* written = nullptr);
 void invalidate();                                      // forget the cache (next current() re-reads)
 bool isCustomized();                                    // current() differs from the factory menu
 

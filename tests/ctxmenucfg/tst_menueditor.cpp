@@ -25,6 +25,8 @@
 #include <QTabBar>
 #include <QTest>
 #include <QWindow>
+#include <fcntl.h>
+#include <sys/stat.h>
 #include <QTreeWidget>
 
 namespace EMC = PCManFM::ExplorerMenuConfig;
@@ -110,6 +112,33 @@ private Q_SLOTS:
     }
     void init() { QDir(dir_.path() + QStringLiteral("/config")).removeRecursively(); }
     void cleanup() { ed_.reset(); Store::setFilePathOverride(QString()); }
+
+    // L3: the editor's configuration and the fingerprint that later detects another writer must come from the SAME read of the file. The cache
+    // of the store is keyed by size + mtime, so a write that keeps both (same-length content, mtime put back) is the deterministic form of "the
+    // file changed between the two reads": the editor used to show the cached text while registering the NEW file as what it had read, and the
+    // next Aplicar overwrote it without the conflict question.
+    void theEditorShowsTheFileItFingerprinted() {
+        Store::setFilePathOverride(storePath());
+        const auto cfgWith = [](const char* id, const char* label) {
+            Config c = EMC::defaultConfig();
+            Entry e; e.id = S(id); e.kind = Kind::Custom; e.label = S(label); e.command.program = S("/bin/true");
+            c.item.push_back(e);
+            return c;
+        };
+        QVERIFY(Store::setCurrent(cfgWith("custom.aaaa", "Alfa")));   // the store has now read (and cached) this very file
+        const QString path = storePath();
+        struct stat st;
+        QVERIFY(::stat(QFile::encodeName(path).constData(), &st) == 0);
+        const QByteArray other = EMC::toJson(cfgWith("custom.bbbb", "Beta"));
+        { QFile f(path); QVERIFY(f.open(QIODevice::ReadOnly)); QCOMPARE(qint64(other.size()), f.size()); }
+        { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate)); QCOMPARE(f.write(other), qint64(other.size())); }
+        const struct timespec times[2] = {st.st_atim, st.st_mtim};
+        QVERIFY(::utimensat(AT_FDCWD, QFile::encodeName(path).constData(), times, 0) == 0);   // same size, same mtime: the cache cannot tell
+        ed_.reset(new ExplorerMenuEditor(nullptr));
+        ed_->setAttribute(Qt::WA_DeleteOnClose, false);
+        QVERIFY2(order(ed_->config()).contains(S("custom.bbbb")) && !order(ed_->config()).contains(S("custom.aaaa")),
+                 qPrintable(order(ed_->config()).join(QLatin1Char(' ')) + QStringLiteral(": the editor shows text that is not the file it fingerprinted")));
+    }
 
     // ---- presentation -----------------------------------------------------------------------------------------------------------
     void opensWithEveryStandardEntryLockedAndNothingToApply() {

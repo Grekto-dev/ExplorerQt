@@ -9,6 +9,10 @@
 #include <QFileInfo>
 #include <QSaveFile>
 #include <QStandardPaths>
+#include <cerrno>
+#include <cstring>
+#include <sys/stat.h>
+#include <unistd.h>
 
 namespace PCManFM {
 namespace ExplorerMenuStore {
@@ -65,15 +69,41 @@ bool writePrivate(const QString& path, const QByteArray& data, QString* error) {
 
 }  // namespace
 
-Fingerprint fingerprint(const QString& path) {
+namespace {
+Fingerprint fingerprintOf(const QByteArray& data) {
     Fingerprint f;
-    QFile file(path);
-    if(!file.exists() || !file.open(QIODevice::ReadOnly)) return f;
     f.exists = true;
-    const QByteArray data = file.read(EMC::kMaxFileBytes + 1);
     f.size = data.size();
     f.hash = QCryptographicHash::hash(data, QCryptographicHash::Sha256);
     return f;
+}
+
+// The file holds commands that run with the user's permissions. One that the group or others could write (a context-menu.json from before the
+// file was kept private, a folder opened up later) would let them plant a command: at READ time it is tightened to 0600 and the folder to 0700 when
+// it is writable by others (the sticky bit, as in /tmp, protects an entry from other users); what cannot be tightened is refused with the reason.
+// Returns an empty string when the file may be used.
+QString securePermissions(const QString& path) {
+    const QByteArray raw = QFile::encodeName(path);
+    struct stat st;
+    if(::stat(raw.constData(), &st) != 0) return {};
+    const bool root = ::geteuid() == 0;
+    if(!root && st.st_uid != ::geteuid()) return tr("O arquivo pertence a outro usuário.");
+    if(st.st_mode & 077) {
+        if(::chmod(raw.constData(), 0600) != 0 && (st.st_mode & 022)) return tr("O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).").arg(QString::fromLocal8Bit(strerror(errno)));
+    }
+    const QByteArray dirRaw = QFile::encodeName(QFileInfo(path).absolutePath());
+    struct stat ds;
+    if(::stat(dirRaw.constData(), &ds) == 0 && (ds.st_mode & 022) && !(ds.st_mode & S_ISVTX)) {
+        if(ds.st_uid != ::geteuid() || ::chmod(dirRaw.constData(), 0700) != 0) return tr("A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.");
+    }
+    return {};
+}
+}  // namespace
+
+Fingerprint fingerprint(const QString& path) {
+    QFile file(path);
+    if(!file.exists() || !file.open(QIODevice::ReadOnly)) return {};
+    return fingerprintOf(file.read(EMC::kMaxFileBytes + 1));
 }
 
 QString filePath() {
@@ -86,7 +116,13 @@ QString filePath() {
 
 void setFilePathOverride(const QString& path) { overridePath() = path; invalidate(); }
 
-LoadResult load(const QString& path) {
+namespace {
+LoadResult loadImpl(const QString& path, Fingerprint* fp);
+}
+LoadResult load(const QString& path) { return loadImpl(path, nullptr); }
+
+namespace {
+LoadResult loadImpl(const QString& path, Fingerprint* fp) {
     LoadResult r;
     r.config = EMC::defaultConfig();
     QFile f(path);
@@ -98,11 +134,15 @@ LoadResult load(const QString& path) {
         r.warnings << tr("O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1").arg(path);
         r.warnings << why;
     };
+    if(const QString unsafe = securePermissions(path); !unsafe.isEmpty()) { broken({unsafe}); return r; }
     if(f.size() > EMC::kMaxFileBytes) { broken({tr("Arquivo grande demais.")}); return r; }
     if(!f.open(QIODevice::ReadOnly)) { broken({tr("Não foi possível ler o arquivo: %1").arg(f.errorString())}); return r; }
     const QByteArray data = f.read(EMC::kMaxFileBytes + 1);
     f.close();
-    const EMC::ParseResult pr = EMC::parseJson(data);
+    if(fp) *fp = fingerprintOf(data);
+    // Our own file, read leniently: one entry that no longer validates (a program path from an older version, a label equal to a standard item...)
+    // is disabled with a warning, the rest of the menu stays.
+    const EMC::ParseResult pr = EMC::parseJson(data, true);
     if(!pr.ok()) {
         QStringList why;
         for(int i = 0; i < pr.errors.size() && i < 10; ++i) why << EMC::describe(pr.errors.at(i));
@@ -114,8 +154,14 @@ LoadResult load(const QString& path) {
     r.warnings += EMC::normalize(&r.config);
     return r;
 }
+}  // namespace
 
-bool save(const QString& path, const EMC::Config& config, QString* error) {
+namespace {
+bool saveImpl(const QString& path, const EMC::Config& config, QString* error, Fingerprint* written);
+}
+bool save(const QString& path, const EMC::Config& config, QString* error) { return saveImpl(path, config, error, nullptr); }
+namespace {
+bool saveImpl(const QString& path, const EMC::Config& config, QString* error, Fingerprint* written) {
     const auto fail = [&](const QString& m) { if(error) *error = m; return false; };
     const QList<EMC::Problem> problems = EMC::validate(config);
     if(!problems.isEmpty()) return fail(EMC::describe(problems.first()));
@@ -139,8 +185,10 @@ bool save(const QString& path, const EMC::Config& config, QString* error) {
     }
     QString why;
     if(!writePrivate(path, data, &why)) return fail(why);
+    if(written) *written = fingerprintOf(data);
     return true;
 }
+}  // namespace
 
 const EMC::Config& current() {
     Cache& c = cache();
@@ -166,11 +214,31 @@ QStringList currentWarnings() { current(); return cache().warnings; }
 bool currentFileCorrupt() { current(); return cache().corrupt; }
 void invalidate() { cache().valid = false; }
 
-bool setCurrent(const EMC::Config& config, QString* error) {
+Snapshot snapshot() {
+    Cache& c = cache();
+    const QString path = filePath();
+    qint64 size, mtime;
+    bool exists;
+    statFile(path, &size, &mtime, &exists);   // BEFORE the read: a write after it makes the cache stale and the next current() re-reads
+    Snapshot s;
+    s.load = loadImpl(path, &s.fingerprint);
+    c.valid = true;
+    c.path = path;
+    c.size = size;
+    c.mtime = mtime;
+    c.exists = exists;
+    c.config = s.load.config;
+    c.warnings = s.load.warnings;
+    c.corrupt = s.load.corrupt;
+    for(const auto& w : s.load.warnings) qWarning("context-menu.json: %s", qUtf8Printable(w));
+    return s;
+}
+
+bool setCurrent(const EMC::Config& config, QString* error, Fingerprint* written) {
     EMC::Config c = config;
     EMC::normalize(&c);
     const QString path = filePath();
-    if(!save(path, c, error)) return false;
+    if(!saveImpl(path, c, error, written)) return false;
     invalidate();
     current();
     return true;

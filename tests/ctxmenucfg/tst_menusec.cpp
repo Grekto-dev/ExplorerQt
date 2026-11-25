@@ -668,6 +668,24 @@ private Q_SLOTS:
         QVERIFY2(Store::save(path, EMC::defaultConfig(), &error), qPrintable(error));
         QCOMPARE(mode(path), QStringLiteral("600"));
     }
+    // S5: an existing file that the group could write is tightened when it is READ (not only on the next save)
+    void aWideExistingFileAndFolderAreTightenedWhenLoaded() {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        const QString dir = tmp.filePath(QStringLiteral("profile"));
+        QVERIFY(QDir().mkpath(dir));
+        QVERIFY(::chmod(QFile::encodeName(dir).constData(), 0775) == 0);
+        const QString path = dir + QStringLiteral("/context-menu.json");
+        Config cfg = EMC::defaultConfig();
+        cfg.item.push_back(custom(S("custom.p"), S("Meu comando"), S("/bin/true")));
+        { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(EMC::toJson(cfg)); }
+        QVERIFY(::chmod(QFile::encodeName(path).constData(), 0664) == 0);
+        const Store::LoadResult r = Store::load(path);
+        QVERIFY2(!r.corrupt, qPrintable(r.warnings.join(QLatin1Char('\n'))));
+        QCOMPARE(mode(path), QStringLiteral("600"));
+        QCOMPARE(rawMode(dir) & 0022u, 0u);          // no longer writable by group or others
+    }
+
     void aCorruptFileNeverReplacesAGoodBackup() {
         QTemporaryDir dir;
         const QString path = dir.filePath(QStringLiteral("context-menu.json"));
