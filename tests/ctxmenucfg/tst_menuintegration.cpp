@@ -12,6 +12,9 @@
 #include "view.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/core/gioptrs.h>
+#include <QElapsedTimer>
+#include <gio/gio.h>
 #include <QAbstractItemView>
 #include <QAction>
 #include <QApplication>
@@ -144,6 +147,81 @@ private Q_SLOTS:
     void Eng_setup() { ExplorerMenuEngine::setErrorSink([this](const QString& t, const QString& m) { errors_ << t + S(" | ") + m; }); errors_.clear(); }
     void cleanup() { delete root_; root_ = nullptr; ExplorerMenuStore::setFilePathOverride(QString()); QFile::remove(ExplorerMenuStore::filePath()); ExplorerMenuStore::invalidate(); }
 
+
+    // ---- the cost of customising a menu (security review: every right click built a MIME context for every selected file) --------
+    static Fm::FileInfoList syntheticFiles(int n) {
+        Fm::FileInfoList list;
+        list.reserve(n);
+        for(int i = 0; i < n; ++i) {
+            const QByteArray name = "arquivo-sintetico-numero-" + QByteArray::number(i) + ".txt";
+            Fm::GFileInfoPtr gi(g_file_info_new(), false);
+            g_file_info_set_name(gi.get(), name.constData());
+            g_file_info_set_display_name(gi.get(), name.constData());
+            g_file_info_set_file_type(gi.get(), G_FILE_TYPE_REGULAR);
+            g_file_info_set_content_type(gi.get(), "text/plain");
+            g_file_info_set_size(gi.get(), 10);
+            list.push_back(std::make_shared<Fm::FileInfo>(gi, Fm::FilePath::fromLocalPath(QByteArray("/tmp/w5x-synthetic/" + name).constData()), Fm::FilePath::fromLocalPath("/tmp/w5x-synthetic")));
+        }
+        return list;
+    }
+    static ExplorerContextMenu::FileMenuParts noParts() { return {}; }
+
+    void theFactoryConfigurationBuildsNoContextAtAll() {
+        // No custom entry and the factory order: the customisation has nothing to do, so it must not even turn the selection into model items
+        // (a MIME database lookup per file on every right click). A real right click on three files:
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        ExplorerContextMenu::resetCustomizationStats();
+        rightClick(w, {S("a.txt"), S("b.txt"), S("foto.png")}, [&](QMenu* m) { QVERIFY(find(m, S("Propriedades"))); });
+        const auto st = ExplorerContextMenu::customizationStats();
+        QCOMPARE(st.itemsBuilt, 0);
+        QCOMPARE(st.mimeLookups, 0);
+        QVERIFY2(st.menusSkipped >= 1, "the menu was customised although nothing is configured");
+        // the same on the modern menu
+        settings().setClassicContextMenu(false);
+        ExplorerContextMenu::resetCustomizationStats();
+        rightClick(w, {S("a.txt"), S("b.txt")}, [&](QMenu* m) { QVERIFY(m->separatorsCollapsible()); QVERIFY(!m->actions().isEmpty()); });
+        QCOMPARE(ExplorerContextMenu::customizationStats().itemsBuilt, 0);
+    }
+    void aHugeSelectionDoesNotFreezeTheMenu() {
+        EMC::Entry byName = custom(S("custom.name"), S("Por nome"), recorder_);
+        byName.filter.include = {S("*.txt")};
+        EMC::Entry byMime = custom(S("custom.mime"), S("Por tipo"), recorder_);
+        byMime.filter.include = {S("text/*")};
+        store(withItem({byName, byMime}));
+        const auto build = [&](int n, bool* sawName, bool* sawMime) {
+            const Fm::FileInfoList files = syntheticFiles(n);
+            Fm::FileMenu menu(files, files.front(), Fm::FilePath::fromLocalPath("/tmp/w5x-synthetic"));
+            ExplorerContextMenu::resetCustomizationStats();
+            QElapsedTimer t;
+            t.start();
+            ExplorerContextMenu::customizeModernFileMenu(&menu, noParts());
+            const qint64 ms = t.elapsed();
+            *sawName = false; *sawMime = false;
+            for(QAction* a : menu.actions()) { *sawName = *sawName || a->text() == S("Por nome"); *sawMime = *sawMime || a->text() == S("Por tipo"); }
+            return ms;
+        };
+        bool name = false, mime = false;
+        // 50 thousand files: the menu is built in a blink (a per-file context would take seconds); custom entries - which would need every
+        // file looked at - are left out and the standard menu stays complete
+        const qint64 big = build(50000, &name, &mime);
+        const auto st = ExplorerContextMenu::customizationStats();
+        QVERIFY2(big < 400, qPrintable(QStringLiteral("customising a 50000-file selection took %1 ms").arg(big)));
+        QVERIFY2(st.itemsBuilt <= 5000, qPrintable(QStringLiteral("%1 items built").arg(st.itemsBuilt)));
+        QVERIFY(!name && !mime);
+        // a few thousand files are still evaluated, each MIME type looked up once (not once per file)
+        const qint64 mid = build(3000, &name, &mime);
+        const auto st2 = ExplorerContextMenu::customizationStats();
+        QVERIFY2(mid < 1500, qPrintable(QStringLiteral("customising a 3000-file selection took %1 ms").arg(mid)));
+        QVERIFY(name && mime);
+        QVERIFY2(st2.mimeLookups <= 5, qPrintable(QStringLiteral("%1 MIME lookups for one MIME type").arg(st2.mimeLookups)));
+        // only names are asked for: no MIME work at all
+        store(withItem({byName}));
+        build(3000, &name, &mime);
+        QVERIFY(name);
+        QCOMPARE(ExplorerContextMenu::customizationStats().mimeLookups, 0);
+    }
     void classicFileMenuGetsCustomEntriesAndKeepsEveryStandardOne() {
         settings().setClassicContextMenu(true);
         // baseline: the factory configuration
@@ -277,7 +355,15 @@ private Q_SLOTS:
         store(EMC::defaultConfig());
         rightClick(w, {S("foto.png")}, [&](QMenu* m) { factory = texts(m); });
         QVERIFY(!factory.contains(S("Comando moderno")));
-        QCOMPARE(withoutCustom(custom1, {S("Comando moderno")}), factory);
+        // The factory menu is no longer touched at all, so it keeps the repeated dividers libfm leaves in the modern menu; QMenu draws consecutive
+        // separators as one (separatorsCollapsible), and the customised menu - re-planned - has them collapsed. Compare what is DRAWN.
+        const auto drawn = [](const QStringList& l) {
+            QStringList out;
+            for(const auto& t : l) if(!(t == S("-") && (out.isEmpty() || out.last() == S("-")))) out << t;
+            while(!out.isEmpty() && out.last() == S("-")) out.removeLast();
+            return out;
+        };
+        QCOMPARE(drawn(withoutCustom(custom1, {S("Comando moderno")})), drawn(factory));
     }
     void folderBackgroundMenusAreCustomisedInBothStyles() {
         for(bool classic : {true, false}) {

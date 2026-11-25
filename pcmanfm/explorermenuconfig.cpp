@@ -678,6 +678,20 @@ Config defaultConfig() {
     c.background = defaultLayout(Surface::Background);
     return c;
 }
+bool changesMenu(const Config& c, Surface s) { return c.layout(s) != defaultLayout(s); }
+bool filtersByMime(const Config& c, Surface s) {
+    std::function<bool(const QList<Entry>&)> any = [&](const QList<Entry>& l) {
+        for(const Entry& e : l) {
+            if(e.kind == Kind::Custom || e.kind == Kind::Submenu) {
+                if(!e.enabled) continue;
+                for(const QStringList* list : {&e.filter.include, &e.filter.exclude}) for(const QString& p : *list) if(p.contains(QLatin1Char('/'))) return true;
+                if(any(e.children)) return true;
+            }
+        }
+        return false;
+    };
+    return any(c.layout(s));
+}
 bool isFactoryOrder(const QList<Entry>& layout, Surface s) {
     QStringList have, want;
     for(const auto& e : layout)

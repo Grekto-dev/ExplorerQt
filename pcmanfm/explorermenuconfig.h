@@ -32,6 +32,7 @@ inline constexpr int kMaxGlobStars = 4;          // '*' in one pattern (each one
 inline constexpr int kMaxGlobQuestions = 16;
 inline constexpr int kMaxGlobClasses = 8;
 inline constexpr int kMaxSelectionBound = 100000;
+inline constexpr int kMaxItemsForCustomEntries = 5000;   // a selection larger than this gets the standard menu (in the configured order) without custom entries
 
 enum class Surface { Item, Background };
 enum class Kind { Builtin, Custom, Submenu, Separator };
@@ -104,6 +105,11 @@ inline constexpr const char* kSeparatorMarker = "-"; // in a base order (see pla
 QList<Entry> defaultLayout(Surface s);               // factory order, separators "sep.f<N>"
 Config defaultConfig();
 bool isFactorySeparatorId(const QString& id);
+// Does the configuration change the menu of this surface at all? False for exactly the factory layout (no custom entry, no user separator, factory
+// order): then nothing has to be computed about the selection. True otherwise.
+bool changesMenu(const Config& c, Surface s);
+// Does any entry of this surface filter by MIME type (a pattern with '/')? Only then does the selection need its MIME types.
+bool filtersByMime(const Config& c, Surface s);
 // True when the sequence of built-in entries and factory separators at the ROOT equals the factory one (custom entries and the user's own
 // separators do not count). Then the menu keeps the arrangement it already has and the custom entries are only inserted.
 bool isFactoryOrder(const QList<Entry>& layout, Surface s);
