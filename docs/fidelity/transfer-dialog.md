@@ -27,8 +27,7 @@ rótulo de velocidade (300–420, 118–137, só no modo expandido); `Nome:` (24
 ## 2. Textos (pt-BR, observados)
 
 * Antes de existir a lista: `Descobrindo itens`. Depois: `Copiando 1 item de <origem> para <destino>` (origem e destino são links), `Copiando 4.021 itens de …`,
-  `Movendo …` para mover. **NÃO MEDIDO:** a frase exata do cabeçalho em mover/excluir (sc20/sc21 existem como quadros, mas o texto não foi transcrito); os verbos
-  `Movendo`, `Excluindo`, `Movendo para a lixeira` do app são o que o diálogo já tinha e não foram confrontados com a VM.
+  `Movendo …` para mover (mover na mesma unidade não mostra janela; **NÃO MEDIDO** o texto de um mover longo). Excluir/Lixeira (onda 6): `Reciclando 20.000 itens de bin1` e `Excluindo 20.000 itens de perm1` (abaixo).
 * Título e linha da barra: `NN% concluído`; ao pausar: `Pausando - NN% concluído` até a confirmação, depois `Pausado - NN% concluído`;
   ao cancelar: `Cancelando - NN% concluído` (o gráfico continua azul; a linha `Tempo restante:` esvazia).
 * `Nome: <arquivo>`; `Tempo restante: Calculando…` → `Tempo restante: Cerca de 15 segundos` → `Cerca de 5 segundos`;
