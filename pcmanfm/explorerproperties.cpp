@@ -196,10 +196,11 @@ ExecState execStateOf(mode_t mode) {
 mode_t execApply(mode_t mode, bool allow) {
     if(!allow) return mode_t(mode & ~mode_t(0111));
     mode_t next = mode_t(mode | execWanted(mode));
-    // set-user-ID / set-group-ID only act when the owner / group may execute the file: on a file nobody could run they are inert. Giving the
-    // file the x bit would ARM them (04644 -> 04755: it would start to run as its owner), which the box never promised: they are cleared when
-    // this very change is what would activate them. One that already acted (04755) is left alone.
-    if((next & S_IXUSR) && !(mode & S_IXUSR)) next &= ~mode_t(S_ISUID);
+    // Kernel semantics: set-user-ID acts as soon as the file can be executed by ANYONE (any x bit; the owner need not hold it: 04050 runs as the
+    // owner for the group), while set-group-ID needs the GROUP x bit (without it the bit is a legacy locking marker). Giving a file the x
+    // bit would ARM them (04644 -> 04755; 04040 -> 04050), which the box never promised: they are cleared when this very change is what
+    // would activate them. One that already acted (04755, 04050 + more x) is left alone.
+    if((mode & 0111) == 0 && (next & 0111) != 0) next &= ~mode_t(S_ISUID);
     if((next & S_IXGRP) && !(mode & S_IXGRP)) next &= ~mode_t(S_ISGID);
     return next;
 }

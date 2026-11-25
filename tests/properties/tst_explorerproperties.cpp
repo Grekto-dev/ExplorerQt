@@ -805,6 +805,13 @@ private Q_SLOTS:
         QTest::newRow("04755 active setuid stays") << 04755 << on << 04755 << 04644;
         QTest::newRow("04744 owner already runs it: setuid stays") << 04744 << mixed << 04755 << 04644;
         QTest::newRow("02745 group gains x: setgid cleared") << 02745 << mixed << 0755 << 02644;
+        // the kernel arms setuid with ANY x bit (not only the owner's): the owner cannot read, yet a group/others x would run it as the owner
+        QTest::newRow("04040 owner cannot read, group reads: setuid cleared") << 04040 << off << 0050 << 04040;
+        QTest::newRow("04004 only others read: setuid cleared") << 04004 << off << 0005 << 04004;
+        QTest::newRow("04044 group+others read: setuid cleared") << 04044 << off << 0055 << 04044;
+        QTest::newRow("06040 both: setuid and setgid cleared") << 06040 << off << 0050 << 06040;
+        QTest::newRow("04050 setuid already acts for the group: kept") << 04050 << on << 04050 << 04040;
+        QTest::newRow("04054 group has x, others gain it: setuid kept") << 04054 << mixed << 04055 << 04044;
         QTest::newRow("01644 sticky is not touched") << 01644 << off << 01755 << 01644;
         QTest::newRow("02755 setgid kept") << 02755 << on << 02755 << 02644;
         QTest::newRow("01777 sticky kept") << 01777 << on << 01777 << 01666;
