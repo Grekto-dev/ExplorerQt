@@ -52,6 +52,7 @@
 #include <pwd.h>
 #include <set>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <unistd.h>
 #include <utility>
 
@@ -175,6 +176,84 @@ bool setReadOnly(const QString& path, bool readOnly, bool recursive, QString* er
         ok = setReadOnly(entry.absoluteFilePath(), readOnly, true, error) && ok;
     }
     return ok;
+}
+
+// ---- "Executar" ---------------------------------------------------------------------------------------------------
+namespace {
+// x bits to grant: one per class that can read; the owner alone when nobody can read.
+mode_t execWanted(mode_t mode) {
+    const mode_t readers = mode & 0444;
+    return readers ? mode_t(readers >> 2) : mode_t(S_IXUSR);
+}
+}   // namespace
+
+ExecState execStateOf(mode_t mode) {
+    if((mode & 0111) == 0) return ExecState::Off;
+    const mode_t wanted = execWanted(mode);
+    return (mode & wanted) == wanted ? ExecState::On : ExecState::Mixed;
+}
+
+mode_t execApply(mode_t mode, bool allow) {
+    return allow ? mode_t(mode | execWanted(mode)) : mode_t(mode & ~mode_t(0111));
+}
+
+ExecState execAggregate(const QList<ExecState>& states) {
+    if(states.isEmpty()) return ExecState::Off;
+    for(const ExecState state : states) {
+        if(state != states.first()) return ExecState::Mixed;
+    }
+    return states.first();
+}
+
+ExecEligibility execEligibility(const StatInfo& st, uid_t euid, bool readOnlyFilesystem) {
+    ExecEligibility out;
+    if(!st.valid) out.reason = QStringLiteral("Não foi possível ler as informações do item.");
+    else if(st.isLink) out.reason = QStringLiteral("Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.");
+    else if(st.isDir) out.reason = QStringLiteral("Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).");
+    else if(!S_ISREG(st.mode)) out.reason = QStringLiteral("Somente arquivos comuns podem ser executados como programa.");
+    else if(readOnlyFilesystem) out.reason = QStringLiteral("O sistema de arquivos deste item é somente leitura.");
+    else if(euid != 0 && euid != st.uid) out.reason = QStringLiteral("Somente o dono ou o administrador pode alterar permissões.");
+    else out.ok = true;
+    return out;
+}
+
+ExecEligibility execEligibilityForPath(const QString& path) {
+    const StatInfo st = statPath(path);
+    bool readOnlyFs = false;
+    if(st.valid && !st.isLink && !st.isDir) {
+        struct statvfs vfs;
+        if(statvfs(QFile::encodeName(path).constData(), &vfs) == 0) readOnlyFs = (vfs.f_flag & ST_RDONLY) != 0;
+    }
+    return execEligibility(st, geteuid(), readOnlyFs);
+}
+
+bool setExecutable(const QString& path, bool allow, QString* error) {
+    const auto fail = [&](const QString& why) {
+        if(error) *error = QStringLiteral("%1: %2").arg(path, why);
+        return false;
+    };
+    const QByteArray raw = QFile::encodeName(path);
+    // O_PATH|O_NOFOLLOW: a symlink is opened as the link itself (and refused below), never its target; every later step uses this descriptor.
+    const int fd = open(raw.constData(), O_PATH | O_NOFOLLOW | O_CLOEXEC);
+    if(fd < 0) return fail(QString::fromLocal8Bit(strerror(errno)));
+    struct stat st;
+    if(fstat(fd, &st) != 0) {
+        const QString why = QString::fromLocal8Bit(strerror(errno));
+        close(fd);
+        return fail(why);
+    }
+    if(S_ISLNK(st.st_mode)) { close(fd); return fail(QStringLiteral("é um link simbólico; a permissão pertence ao arquivo de destino")); }
+    if(!S_ISREG(st.st_mode)) { close(fd); return fail(QStringLiteral("não é um arquivo comum")); }
+    const mode_t next = execApply(st.st_mode & 07777, allow);
+    bool ok = true;
+    int err = 0;
+    if(next != (st.st_mode & 07777)) {
+        // chmod() on the descriptor's /proc entry acts on the inode the descriptor holds (fchmod() refuses O_PATH descriptors).
+        const QByteArray viaProc = "/proc/self/fd/" + QByteArray::number(fd);
+        if(chmod(viaProc.constData(), next) != 0) { ok = false; err = errno; }
+    }
+    close(fd);
+    return ok ? true : fail(QString::fromLocal8Bit(strerror(err)));
 }
 
 bool renameEntry(const QString& path, const QString& newName, QString* newPath, QString* error) {
@@ -404,19 +483,32 @@ public:
     double k() const { return fontScale(); }
     int boxSize() const { return qRound(13 * k()); }
     int textX() const { return qRound(19 * k()); }
-    QSize sizeHint() const override { return {textX() + int(std::ceil(fontMetrics().horizontalAdvance(text()))) + 2, qMax(qRound(16 * k()), fontMetrics().height())}; }
+    // A long caption may wrap inside `width` px instead of growing the box (the "Executar" option): sizeHint() is then the wrapped size and the
+    // box sits on the first line. 0 = the original single line.
+    void setWrapWidth(int width) { wrapWidth_ = width; updateGeometry(); }
+    // device-aware height (QFontMetricsF is 24.5 px where the integer metrics say 24 at a 150 % font): rounded UP, like the dialog's lineH()
+    int firstLineHeight() const { return qMax(qRound(16 * k()), int(std::ceil(QFontMetricsF(font(), this).height()))); }
+    QSize sizeHint() const override {
+        if(wrapWidth_ > 0) {
+            const QRectF need = QFontMetricsF(font(), this).boundingRect(QRectF(0, 0, qMax(1, wrapWidth_ - textX() - 2), 100000), Qt::TextWordWrap | Qt::AlignLeft, text());
+            const int lines = qMax(1, int(std::ceil(need.height() / QFontMetricsF(font(), this).lineSpacing() - 0.01)));
+            return {qMin(wrapWidth_, textX() + int(std::ceil(need.width())) + 2), firstLineHeight() + (lines - 1) * int(std::ceil(QFontMetricsF(font(), this).lineSpacing()))};
+        }
+        return {textX() + int(std::ceil(fontMetrics().horizontalAdvance(text()))) + 2, qMax(qRound(16 * k()), fontMetrics().height())};
+    }
     QSize minimumSizeHint() const override { return sizeHint(); }
 protected:
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
         const int bs = boxSize();
-        const QRectF box(0.5, (height() - bs) / 2 + 0.5, bs - 1, bs - 1);   // integer centring: the same pixels as the reference painter
+        const int boxArea = wrapWidth_ > 0 ? firstLineHeight() : height();   // wrapped: the box is centred on the first line
+        const QRectF box(0.5, (boxArea - bs) / 2 + 0.5, bs - 1, bs - 1);   // integer centring: the same pixels as the reference painter
         // D5 `checkbox-unchecked` / `checkbox-checked` (13x13, same art in both schemes) while the clean set is active and has them.
         // PartiallyChecked and disabled boxes have no captured art: they keep the painter.
         const QIcon art = ExplorerCleanIcon::checkboxArt(this);
         if(!art.isNull()) {
-            art.paint(&p, QRect(0, (height() - bs) / 2, bs, bs));
+            art.paint(&p, QRect(0, (boxArea - bs) / 2, bs, bs));
         } else {
             const bool on = checkState() != Qt::Unchecked;
             const QColor accent(0x00, 0x67, 0xc0);
@@ -431,13 +523,16 @@ protected:
             }
         }
         p.setPen(isEnabled() ? QColor(0x1b1b1b) : QColor(0x8a8a8a));
-        p.drawText(QRect(textX(), 0, width() - textX(), height()), Qt::AlignVCenter | Qt::AlignLeft, text());
+        if(wrapWidth_ > 0) p.drawText(QRect(textX(), (firstLineHeight() - fontMetrics().height()) / 2, width() - textX(), height()), Qt::AlignTop | Qt::AlignLeft | Qt::TextWordWrap, text());
+        else p.drawText(QRect(textX(), 0, width() - textX(), height()), Qt::AlignVCenter | Qt::AlignLeft, text());
         if(hasFocus()) {
             p.setPen(QPen(QColor(0x5e6570), 1, Qt::DotLine));
             p.setBrush(Qt::NoBrush);
             p.drawRect(QRectF(textX() - 1.5, 0.5, width() - textX() + 0.5, height() - 1));
         }
     }
+private:
+    int wrapWidth_ = 0;
 };
 
 class CloseButton final : public QAbstractButton {
@@ -570,7 +665,13 @@ public:
     double k() const { return fontScale(); }
     int rowH() const { return qMax(qRound(18 * k()), fontMetrics().height() + 2); }
     int totalHeight() const { return 3 + 3 * rowH() + 3; }
-    void setRows(QList<Row> rows) { rows_ = std::move(rows); update(); }
+    void setRows(QList<Row> rows) {
+        rows_ = std::move(rows);
+        QString marks;   // testable mirror of what is painted: "110" = Leitura and Gravação allowed, Execução denied
+        for(const Row& r : std::as_const(rows_)) marks += r.allowed ? QLatin1Char('1') : QLatin1Char('0');
+        setProperty("allowedRows", marks);
+        update();
+    }
     const QList<Row>& rows() const { return rows_; }
     QList<TextFitCell> textFitCells() const override {
         QList<TextFitCell> cells;
@@ -887,10 +988,11 @@ private:
         pageFrame_->setGeometry(S(7), S(58), pageW(), S(461 - 58));
         general_ = addPage(QStringLiteral("Geral"));
         buildGeneral(general_);
-        if(local_ && single_) {
+        if(local_) {
+            // One item: owner/group/others + "Executar". Several: only "Executar" (a tri-state over the selection); the per-class editor is per item.
             security_ = addPage(QStringLiteral("Segurança"));
             buildSecurity(security_);
-            if(!files_.front()->isDir()) {
+            if(single_ && !files_.front()->isDir()) {
                 details_ = addPage(QStringLiteral("Detalhes"));
                 buildDetails(details_);
             }
@@ -1327,7 +1429,99 @@ private:
         return extra;
     }
 
+    // "Executar": caption + rule + one check box (object names propsExecuteCaption / propsExecuteRule / propsExecute). Returns the bottom.
+    int buildExecuteGroup(QWidget* page, int top) {
+        auto* caption = plainLabel(page, QStringLiteral("Executar"), QRect(12, 0, 60, 16), QStringLiteral("propsExecuteCaption"));
+        const int capW = int(std::ceil(advance(QStringLiteral("Executar")))) + S(4);
+        caption->setWordWrap(false);
+        caption->setGeometry(S(12), top, capW, lineH());
+        auto* rule = new QFrame(page);
+        rule->setObjectName(QStringLiteral("propsExecuteRule"));
+        rule->setStyleSheet(QStringLiteral("background:#d5d5d5;"));
+        const int ruleX = S(12) + capW + S(4);
+        rule->setGeometry(ruleX, top + lineH() / 2, qMax(S(10), bodyRight() - ruleX), 1);
+        exec_ = new ClassicCheck(QStringLiteral("Permitir execução do arquivo como um programa"), page);
+        exec_->setObjectName(QStringLiteral("propsExecute"));
+        const int x = S(12) + S(8), width = bodyRight() - x;
+        static_cast<ClassicCheck*>(exec_)->setWrapWidth(width);
+        const QSize need = exec_->sizeHint();
+        exec_->setGeometry(x, top + lineH() + S(6), width, need.height());
+        refreshExecute();
+        connect(exec_, &QCheckBox::stateChanged, this, [this] { updateDirty(); });
+        return exec_->geometry().bottom() + 1;
+    }
+
+    // Re-reads the real mode of every item and shows it: enabled only when at least one item can be changed (regular file, not a link, ours or
+    // root, writable filesystem); the state is the aggregate over THOSE items; the tooltip says what the box does or why it is off.
+    void refreshExecute() {
+        if(!exec_) return;
+        QList<ExecState> states;
+        execPaths_.clear();
+        QStringList reasons;
+        int ignored = 0;
+        for(const QString& path : std::as_const(paths_)) {
+            const ExecEligibility eligibility = execEligibilityForPath(path);
+            if(!eligibility.ok) {
+                ++ignored;
+                if(!reasons.contains(eligibility.reason)) reasons << eligibility.reason;
+                continue;
+            }
+            execPaths_ << path;
+            states << execStateOf(statPath(path).mode);
+        }
+        const ExecState aggregate = execAggregate(states);
+        const Qt::CheckState shown = aggregate == ExecState::On ? Qt::Checked : aggregate == ExecState::Mixed ? Qt::PartiallyChecked : Qt::Unchecked;
+        QSignalBlocker block(exec_);
+        exec_->setTristate(shown == Qt::PartiallyChecked);
+        exec_->setCheckState(shown);
+        execInitial_ = shown;
+        const bool usable = !execPaths_.isEmpty();
+        exec_->setEnabled(usable);
+        QString tip;
+        if(!usable) tip = reasons.size() == 1 ? reasons.first() : QStringLiteral("Nenhum dos itens selecionados permite alterar a execução como programa.");
+        else {
+            tip = QStringLiteral("Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.");
+            if(shown == Qt::PartiallyChecked) tip += QStringLiteral("\nOs itens têm estados diferentes: nada muda até você marcar ou desmarcar.");
+            if(ignored) tip += QStringLiteral("\n%1 de %2 itens não serão alterados (%3)").arg(ignored).arg(paths_.size()).arg(reasons.join(QStringLiteral("; ")));
+        }
+        exec_->setToolTip(tip);
+        block.unblock();
+        // the mode just (re)read is also what the per-class view and the "Editar…" dialog start from
+        if(single_ && classes_ && perms_) {
+            const StatInfo now = statPath(paths_.front());
+            if(now.valid) { securityMode_ = now.mode; refreshPermissions(); }
+        }
+        updateDirty();
+    }
+
+    bool applyExecute() {
+        if(!exec_ || !exec_->isEnabled()) return true;
+        const Qt::CheckState state = exec_->checkState();
+        if(state == execInitial_ || state == Qt::PartiallyChecked) return true;
+        QStringList errors;
+        for(const QString& path : std::as_const(execPaths_)) {
+            QString err;
+            if(!setExecutable(path, state == Qt::Checked, &err)) errors << err;
+        }
+        refreshExecute();   // what is really on disk now (after a partial failure: Mixed), never what the box wished
+        if(!errors.isEmpty()) {
+            prompts().error(this, errors.join(QLatin1Char('\n')));
+            return false;
+        }
+        return true;
+    }
+
+    void buildSecurityMultiple(QWidget* page) {
+        auto* note = plainLabel(page, QStringLiteral("Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. "
+                                                     "A opção abaixo vale para todos os arquivos comuns da seleção."),
+                                QRect(12, 9, 320, 48), QStringLiteral("propsPermissionsNote"));
+        note->setGeometry(S(12), S(9), bodyRight() - S(12), S(48));
+        growToText(note, 3);
+        securityBottom_ = buildExecuteGroup(page, note->geometry().bottom() + S(14)) + S(10);
+    }
+
     void buildSecurity(QWidget* page) {
+        if(!single_) { buildSecurityMultiple(page); return; }
         const StatInfo st = statPath(paths_.front());
         securityMode_ = st.mode;
         int dy = 0;
@@ -1382,7 +1576,7 @@ private:
                                 QRect(12, 280, 320, 48), QStringLiteral("propsPermissionsNote"));
         note->setGeometry(S(12), perms_->y() + perms_->height() + S(12), bodyRight() - S(12), S(48));
         growToText(note, 3);
-        securityBottom_ = note->geometry().bottom() + S(10);
+        securityBottom_ = buildExecuteGroup(page, note->geometry().bottom() + S(14)) + S(10);
         connect(classes_, &QListWidget::currentRowChanged, this, [this](int) { refreshPermissions(); });
         classes_->setCurrentRow(0);
     }
@@ -1449,6 +1643,7 @@ private:
         }
         securityMode_ = statPath(paths_.front()).mode;
         refreshPermissions();
+        refreshExecute();   // the mode just changed under the "Executar" box: show the real state (a pending, unapplied choice is dropped)
     }
 
     // ------------------------------------------------------------------ Details
@@ -1538,7 +1733,8 @@ private:
         if(!nameEdit_ || !readOnly_ || !apply_) return;
         const bool nameChanged = single_ && local_ && nameEdit_->text() != currentName_;
         const bool attrChanged = local_ && readOnly_->checkState() != initialReadOnly_ && readOnly_->checkState() != Qt::PartiallyChecked;
-        dirty_ = nameChanged || attrChanged;
+        const bool execChanged = local_ && exec_ && exec_->isEnabled() && exec_->checkState() != execInitial_ && exec_->checkState() != Qt::PartiallyChecked;
+        dirty_ = nameChanged || attrChanged || execChanged;
         apply_->setEnabled(dirty_);
     }
 
@@ -1565,7 +1761,9 @@ private:
             initialReadOnly_ = state;
             readOnly_->setTristate(false);
         }
-        // 2. rename (single item)
+        // 2. "Executar" (regular files only; refreshes its own state, reports every failure)
+        if(!applyExecute()) return false;
+        // 3. rename (single item)
         if(single_ && nameEdit_->text() != currentName_) {
             QString newPath, err;
             if(!renameEntry(paths_.front(), nameEdit_->text(), &newPath, &err)) {
@@ -1574,6 +1772,7 @@ private:
             }
             paths_[0] = newPath;
             currentName_ = nameEdit_->text();
+            refreshExecute();   // the box now acts on the new path
             if(security_) {
                 if(auto* obj = dynamic_cast<ElidedLabel*>(security_->findChild<QLabel*>(QStringLiteral("propsObjectName")))) obj->setValue(newPath);
             }
@@ -1603,7 +1802,9 @@ private:
     QLabel *icon_ = nullptr, *titleText_ = nullptr, *iconLabel_ = nullptr, *type_ = nullptr, *location_ = nullptr, *size_ = nullptr, *disk_ = nullptr,
            *contains_ = nullptr, *opens_ = nullptr, *permFor_ = nullptr;
     QLineEdit* nameEdit_ = nullptr;
-    QCheckBox *readOnly_ = nullptr, *hidden_ = nullptr;
+    QCheckBox *readOnly_ = nullptr, *hidden_ = nullptr, *exec_ = nullptr;
+    Qt::CheckState execInitial_ = Qt::Unchecked;
+    QStringList execPaths_;   // the items "Executar" applies to (regular files we may chmod)
     QPushButton *ok_ = nullptr, *apply_ = nullptr, *change_ = nullptr, *edit_ = nullptr;
     TabStrip* strip_ = nullptr;
     QFrame* pageFrame_ = nullptr;

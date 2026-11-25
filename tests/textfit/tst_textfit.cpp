@@ -491,6 +491,56 @@ private Q_SLOTS:
         const QStringList problems = audit(d, QStringLiteral("Propriedades(vários)"), &count);
         verify(problems, count);
     }
+    // Wave 5 / item A: the "Executar" group of Segurança (file, folder = disabled, several items = tri-state): the audit above measures the
+    // texts; this one also proves the wrapped check box has the room of ALL its lines and lies inside the page, in every condition.
+    void propertiesExecuteGroup_data() { data(); }
+    void propertiesExecuteGroup() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        const QString longFile = p(QStringLiteral("muitos/niveis/de/pastas/para/deixar/o/caminho/da/localizacao/bem/comprido/relatorio-trimestral-final-revisado-2026-versao-definitiva.txt"));
+        const QList<QStringList> selections{{longFile}, {p(QStringLiteral("Pasta Com Nome Longo"))}, {p(QStringLiteral("foto-de-ferias-na-praia.png")), longFile}};
+        int index = 0;
+        for(const QStringList& selection : selections) {
+            ++index;
+            auto* d = open(selection);
+            QVERIFY(d);
+            d->show();
+            QTest::qWaitForWindowExposed(d);
+            auto* strip = d->findChild<QWidget*>(QStringLiteral("propsTabs"));
+            auto* provider = dynamic_cast<TextFitProvider*>(strip);
+            QVERIFY(provider);
+            for(const auto& cell : provider->textFitCells()) {
+                if(cell.text == QStringLiteral("Segurança")) QTest::mouseClick(strip, Qt::LeftButton, {}, cell.rect.center().toPoint());
+            }
+            QCoreApplication::processEvents();
+            auto* box = d->findChild<QCheckBox*>(QStringLiteral("propsExecute"));
+            auto* caption = d->findChild<QLabel*>(QStringLiteral("propsExecuteCaption"));
+            QVERIFY2(box && caption, qPrintable(QStringLiteral("selection %1: the Executar group is missing").arg(index)));
+            QVERIFY2(box->isVisible() && caption->isVisible(), "the group is not on the page of the Segurança tab");
+            QCOMPARE(box->text(), QStringLiteral("Permitir execução do arquivo como um programa"));
+            QCOMPARE(box->isEnabled(), index != 2);                                  // a folder: disabled, with the reason as tooltip
+            if(index == 2) QVERIFY(box->toolTip().contains(QStringLiteral("Pastas")));
+            // every line of the wrapped caption has room (the box's own width minus the 19 px box + text gap, scaled like the dialog)
+            const double k = qMax(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0);
+            const QFontMetricsF fm(box->font(), box);
+            const double need = fm.boundingRect(QRectF(0, 0, box->width() - qRound(19 * k) - 2, 1e5), Qt::TextWordWrap, box->text()).height();
+            QVERIFY2(box->height() + 0.5 >= need, qPrintable(QStringLiteral("selection %1: caption needs %2 px, box has %3").arg(index).arg(need).arg(box->height())));
+            QVERIFY2(box->sizeHint().width() <= box->width(), "the box is narrower than its own size hint");
+            // inside the page body (which scrolls when the window is capped; here nothing is capped)
+            QWidget* body = box->parentWidget();
+            QVERIFY2(box->geometry().bottom() < body->height() && box->geometry().right() < body->width(), qPrintable(QStringLiteral("selection %1: sticks out of the page").arg(index)));
+            QVERIFY(caption->geometry().bottom() < box->geometry().top());
+            QVERIFY2(caption->sizeHint().width() <= caption->width() + 1, "caption \"Executar\" is clipped");
+            // no overlap with the content above it
+            for(auto* sibling : body->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly)) {
+                if(sibling == box || sibling == caption || !sibling->isVisibleTo(body) || sibling->objectName() == QLatin1String("propsExecuteRule")) continue;
+                if(sibling->geometry().top() >= caption->geometry().top() - 1) QVERIFY2(!sibling->geometry().intersects(box->geometry()), qPrintable(sibling->objectName()));
+            }
+            capture(d, QStringLiteral("Executar"), QStringLiteral("-sel%1").arg(index));
+            delete d;
+        }
+    }
     void propertiesSubdialogs_data() { data(); }
     void propertiesSubdialogs() {
         QFETCH(int, condition);

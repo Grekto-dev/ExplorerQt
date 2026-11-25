@@ -1,0 +1,38 @@
+# Propriedades › Segurança › «Executar» (fase 8, onda 5, item A)
+
+Pedido do usuário (2026-11-25): «na aba "segurança" das propriedades, criar uma opção chamada "Executar" e um checkbox "Permitir execução do arquivo como um programa"».
+
+Implementação: `pcmanfm/explorerproperties.{h,cpp}` (`execStateOf`, `execApply`, `execAggregate`, `execEligibility*`, `setExecutable`, o grupo `propsExecute*` do
+`PropertiesDialog`). Testes: `tests/properties/tst_explorerproperties.cpp` (`execute*`), `tests/textfit/tst_textfit.cpp` (`propertiesExecuteGroup`, DPR 1/1,5/2 × fonte
+100/120/150 %, claro/escuro, Clean/Fluent).
+
+## Semântica (uma só definição)
+O Linux não tem um «atributo executável» único: há três bits `x` (dono, grupo, outros). A caixa os resume assim:
+
+- **Quem pode ler** = as classes (dono/grupo/outros) com o bit `r`; se **ninguém** lê o arquivo, só o dono conta.
+- **Marcado (permitir)** = ligar `x` para cada classe que pode ler. Os demais bits (`r`, `w`, setuid, setgid, sticky) **não mudam**.
+  Ex.: `0644 → 0755`, `0640 → 0750`, `0600 → 0700`, `0444 → 0555`, `04640 → 04750`. Não se dá execução a quem não podia ler (e não depende da umask).
+- **Desmarcado (proibir)** = desligar `x` de dono, grupo e outros (`0755 → 0644`). Os demais bits continuam.
+- **Estado exibido**: *Desmarcado* quando não há nenhum bit `x`; *Marcado* quando toda classe que pode ler tem `x` (o que «Marcado» produz);
+  **Parcial (tri-state)** em qualquer outro caso (ex.: `0744`, só o dono executa mas o grupo lê). Parcial não muda nada por si só: o botão Aplicar
+  só habilita quando o usuário escolhe Marcado ou Desmarcado.
+- É idempotente: marcar e ler de volta dá Marcado; desmarcar e ler dá Desmarcado.
+
+## Comportamento na janela
+- Reflete o estado **real** do arquivo (relido do disco ao abrir, depois de Aplicar/OK, depois de «Editar…» e depois de renomear).
+- Entra no mecanismo existente: **Aplicar/OK** (nada é gravado ao clicar na caixa); Cancelar descarta. Erros de `chmod` são mostrados com o caminho
+  (`prompts().error`), o diálogo **não fecha** no OK e a caixa passa a mostrar o que realmente está no disco (após falha parcial em vários itens: Parcial).
+- **Não segue symlink**: o arquivo é aberto com `O_PATH|O_NOFOLLOW`, verificado como arquivo comum e alterado pelo descritor; um link trocado depois da
+  verificação não redireciona a mudança. Um link simbólico mostra a caixa **desabilitada** («Um link simbólico não tem permissões próprias…»).
+- **Desabilitada, com o motivo na dica (tooltip)**: pasta («Pastas não são executadas como programa…»), link simbólico, arquivo especial (FIFO, soquete…),
+  sistema de arquivos somente leitura, arquivo de outro dono sem ser administrador («Somente o dono ou o administrador pode alterar permissões.»).
+- **Arquivo somente leitura** (sem bit de escrita): o dono ainda pode dar execução; nenhum bit de escrita aparece (`0444 → 0555`).
+- **Seleção múltipla**: a aba Segurança passa a existir também para vários itens locais, só com este grupo (o editor por classe é de um item de cada vez).
+  O estado é o agregado dos itens aplicáveis (todos iguais → Marcado/Desmarcado; diferentes → tri-state). Pastas, links e itens de outro dono **são
+  ignorados** e a dica diz quantos («2 de 3 itens não serão alterados (…)»). Sem nenhum item aplicável a caixa fica desabilitada.
+- Uma escolha ainda não aplicada é descartada quando «Editar…» grava as permissões (a caixa passa a mostrar o novo estado real).
+
+## Layout
+Legenda «Executar» + linha fina + caixa com a legenda quebrando em mais de uma linha quando precisa (`ClassicCheck::setWrapWidth`; a caixa de 13 px fica na
+primeira linha). Nada é cortado em nenhum DPR/escala de fonte (auditoria `tests/textfit` + `propertiesExecuteGroup`); a página rola quando a janela está
+limitada à tela.
