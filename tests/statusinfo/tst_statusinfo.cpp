@@ -17,6 +17,7 @@
 #include <QtTest>
 #include <QApplication>
 #include <QImage>
+#include <QDir>
 #include <QLabel>
 #include <QPalette>
 #include <QTemporaryDir>
@@ -512,6 +513,26 @@ private Q_SLOTS:
         hung.release();
         qDeleteAll(failing);
         ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // The remote query is bounded by a watchdog thread; if THAT thread cannot be started (the per-user process limit) the application must not abort
+    // (this library has no exceptions: a failing std::thread terminates the whole process). The query answers "no capacity" instead, and the
+    // watchdog threads of the queries that did run leave once the call is over (they are detached, none is joined).
+    void theRemoteQueryWithoutAWatchdogThreadAnswersNoCapacityInsteadOfAborting() {
+        const QString remote = QStringLiteral("w5zunknown://host.invalid/share");   // no handler: GIO answers at once (after the first call set GIO up)
+        QVERIFY(!ExplorerFreeSpace::query(remote).valid);                          // warm-up: GIO may start its own helper threads here, once
+        const auto threadCount = [] { return QDir(QStringLiteral("/proc/self/task")).entryList(QDir::Dirs | QDir::NoDotAndDotDot).size(); };
+        const int before = threadCount();
+        struct rlimit saved;
+        QVERIFY(getrlimit(RLIMIT_NPROC, &saved) == 0);
+        struct rlimit none = saved; none.rlim_cur = 1;                                // every new thread of this user fails with EAGAIN
+        QVERIFY(setrlimit(RLIMIT_NPROC, &none) == 0);
+        bool valid = true;
+        for(int i = 0; i < 3; ++i) valid = valid && ExplorerFreeSpace::query(remote).valid;   // (reaching the next line at all is the point)
+        QVERIFY(setrlimit(RLIMIT_NPROC, &saved) == 0);
+        QVERIFY(!valid);
+        // with threads available again: the same call works, and every watchdog is gone shortly after the calls
+        for(int i = 0; i < 10; ++i) QVERIFY(!ExplorerFreeSpace::query(remote).valid);
+        QTRY_VERIFY2_WITH_TIMEOUT(threadCount() <= before, qPrintable(QStringLiteral("%1 threads, %2 before").arg(threadCount()).arg(before)), 3000);
     }
     // Eight stuck queries is the limit; the ninth is not started and that is no longer silent.
     void reachingTheWorkerLimitIsReported() {

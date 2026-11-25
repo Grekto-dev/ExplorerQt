@@ -17,7 +17,6 @@
 #include <memory>
 #include <pthread.h>
 #include <mutex>
-#include <thread>
 
 namespace PCManFM {
 
@@ -82,20 +81,40 @@ ExplorerFreeSpace::Info ExplorerFreeSpace::query(const QString& where) {
         return out;
     }
     // Remote location: GIO, bounded by a watchdog that cancels the call after 5 s so a dead server cannot park the worker for good.
+    // The watchdog is a detached pthread (not std::thread: this library is built without exceptions, and std::thread reports a failure to start by
+    // throwing, i.e. aborting the whole application, exactly when the per-user process limit is hit). If it cannot be started the call is NOT made
+    // unguarded (a dead server would hold this worker for good): the place simply answers "no capacity" and the next tick tries again.
+    struct Watch {
+        std::mutex m;
+        std::condition_variable cv;
+        bool done = false;
+        GCancellable* cancel = g_cancellable_new();
+        ~Watch() { g_object_unref(cancel); }
+    };
+    const auto watch = std::make_shared<Watch>();
+    auto* handed = new std::shared_ptr<Watch>(watch);       // the thread's own reference: the watchdog may outlive this call by a moment
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    pthread_t thread;
+    const int rc = pthread_create(&thread, &attr, [](void* arg) -> void* {
+        std::unique_ptr<std::shared_ptr<Watch>> mine(static_cast<std::shared_ptr<Watch>*>(arg));
+        Watch& w = **mine;
+        std::unique_lock<std::mutex> lock(w.m);
+        if(!w.cv.wait_for(lock, std::chrono::seconds(5), [&] { return w.done; })) g_cancellable_cancel(w.cancel);
+        return nullptr;
+    }, handed);
+    pthread_attr_destroy(&attr);
+    if(rc != 0) {
+        delete handed;
+        qWarning("free space: could not start the watchdog thread (%s); %s gives no free space for now", strerror(rc), qUtf8Printable(where));
+        return out;
+    }
     GFile* file = g_file_new_for_uri(where.toUtf8().constData());
-    GCancellable* cancel = g_cancellable_new();
-    std::mutex m;
-    std::condition_variable cv;
-    bool done = false;
-    std::thread watchdog([&] {
-        std::unique_lock<std::mutex> lock(m);
-        if(!cv.wait_for(lock, std::chrono::seconds(5), [&] { return done; })) g_cancellable_cancel(cancel);
-    });
     GError* err = nullptr;
-    GFileInfo* info = g_file_query_filesystem_info(file, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE "," G_FILE_ATTRIBUTE_FILESYSTEM_FREE, cancel, &err);
-    { std::lock_guard<std::mutex> lock(m); done = true; }
-    cv.notify_all();
-    watchdog.join();
+    GFileInfo* info = g_file_query_filesystem_info(file, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE "," G_FILE_ATTRIBUTE_FILESYSTEM_FREE, watch->cancel, &err);
+    { std::lock_guard<std::mutex> lock(watch->m); watch->done = true; }
+    watch->cv.notify_all();
     if(info) {
         if(g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE) && g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_FILESYSTEM_FREE)) {
             const guint64 total = g_file_info_get_attribute_uint64(info, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE);
@@ -109,7 +128,6 @@ ExplorerFreeSpace::Info ExplorerFreeSpace::query(const QString& where) {
         g_object_unref(info);
     }
     if(err) g_error_free(err);
-    g_object_unref(cancel);
     g_object_unref(file);
     return out;
 }

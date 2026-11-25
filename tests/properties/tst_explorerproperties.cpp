@@ -803,7 +803,14 @@ private Q_SLOTS:
         QTest::newRow("02644 inert setgid is cleared") << 02644 << off << 0755 << 02644;
         QTest::newRow("06644 both cleared") << 06644 << off << 0755 << 06644;
         QTest::newRow("04755 active setuid stays") << 04755 << on << 04755 << 04644;
-        QTest::newRow("04744 owner already runs it: setuid stays") << 04744 << mixed << 04755 << 04644;
+        // «Permitir execução» never arms a NEW set-uid/gid for a class that could not run the file before (properties-execute.md)
+        QTest::newRow("04744 group+others gain x: setuid cleared") << 04744 << mixed << 0755 << 04644;
+        QTest::newRow("04754 others gain x: setuid cleared") << 04754 << mixed << 0755 << 04644;
+        QTest::newRow("04745 group gains x: setuid cleared") << 04745 << mixed << 0755 << 04644;
+        QTest::newRow("02754 others gain x, group already ran it: setgid cleared") << 02754 << mixed << 0755 << 02644;
+        QTest::newRow("06754 both cleared when others gain x") << 06754 << mixed << 0755 << 06644;
+        QTest::newRow("04655 only the owner gains x: setuid stays") << 04655 << mixed << 04755 << 04644;
+        QTest::newRow("02654 owner+others gain x: setgid cleared") << 02654 << mixed << 0755 << 02644;
         QTest::newRow("02745 group gains x: setgid cleared") << 02745 << mixed << 0755 << 02644;
         // the kernel arms setuid with ANY x bit (not only the owner's): the owner cannot read, yet a group/others x would run it as the owner
         QTest::newRow("04040 owner cannot read, group reads: setuid cleared") << 04040 << off << 0050 << 04040;
@@ -811,7 +818,7 @@ private Q_SLOTS:
         QTest::newRow("04044 group+others read: setuid cleared") << 04044 << off << 0055 << 04044;
         QTest::newRow("06040 both: setuid and setgid cleared") << 06040 << off << 0050 << 06040;
         QTest::newRow("04050 setuid already acts for the group: kept") << 04050 << on << 04050 << 04040;
-        QTest::newRow("04054 group has x, others gain it: setuid kept") << 04054 << mixed << 04055 << 04044;
+        QTest::newRow("04054 group has x, others gain it: setuid cleared") << 04054 << mixed << 0055 << 04044;
         QTest::newRow("01644 sticky is not touched") << 01644 << off << 01755 << 01644;
         QTest::newRow("02755 setgid kept") << 02755 << on << 02755 << 02644;
         QTest::newRow("01777 sticky kept") << 01777 << on << 01777 << 01666;
@@ -1059,6 +1066,12 @@ private Q_SLOTS:
         QVERIFY(changeMode(p("ex-suid.sh"), 04755, &err));
         QVERIFY(setExecutable(p("ex-suid.sh"), true, &err));
         QCOMPARE(octal(p("ex-suid.sh")), QStringLiteral("4755"));
+        // ... but one that ran only for the owner is NOT extended to group/others (04744 -> 755, 04754 -> 755, 02754 -> 755), on the real file
+        for(const auto& c : {std::pair<int, const char*>{04744, "755"}, {04754, "755"}, {02754, "755"}, {04655, "4755"}}) {
+            QVERIFY(changeMode(p("ex-suid.sh"), mode_t(c.first), &err));
+            QVERIFY2(setExecutable(p("ex-suid.sh"), true, &err), qPrintable(err));
+            QCOMPARE(octal(p("ex-suid.sh")), QString::fromLatin1(c.second));
+        }
     }
     void executeWithoutProcExplainsItInsteadOfSayingNoSuchFile() {
         QVERIFY(touch(p("ex-noproc.sh"), "x"));

@@ -596,15 +596,16 @@ struct FoldedItem {
 };
 // Does any of `globs` match the item? Charges `steps`; on exhaustion it returns false and *steps is negative.
 bool anyGlobMatches(const QList<Glob>& globs, FoldedItem& f, qint64* steps) {
+    if(*steps < 0) return false;                       // already out of budget: neither fold nor compare anything more
     for(const Glob& g : globs) {
         if(g.mime) {
             if(!f.haveMimes) {
-                for(const QString& m : f.item->mimes) { *steps -= m.size(); f.mimes.push_back(foldedCodePoints(m)); }
+                for(const QString& m : f.item->mimes) { *steps -= m.size(); if(*steps < 0) return false; f.mimes.push_back(foldedCodePoints(m)); }
                 f.haveMimes = true;
             }
             for(const auto& m : std::as_const(f.mimes)) { if(globMatches(g, m, steps)) return true; if(*steps < 0) return false; }
         } else {
-            if(!f.haveName) { *steps -= f.item->name.size(); f.name = foldedCodePoints(f.item->name); f.haveName = true; }
+            if(!f.haveName) { *steps -= f.item->name.size(); if(*steps < 0) return false; f.name = foldedCodePoints(f.item->name); f.haveName = true; }
             if(globMatches(g, f.name, steps)) return true;
         }
         if(*steps < 0) return false;
@@ -919,8 +920,11 @@ QList<Problem> validate(const Config& c) {
                     seenBuiltin.insert(e.id);
                     continue;
                 }
-                if(ids.contains(e.id)) out.push_back({ep + QStringLiteral("/id"), tr("Identificador «%1» duplicado.").arg(e.id)});
-                ids.insert(e.id);
+                // a custom entry or submenu that carries a divider's id is refused for THAT (validateEntry: «reservado»); it does not also claim the id,
+                // or the real divider that comes after it would be reported as the duplicate and the whole file refused
+                const bool claimsAnId = e.kind == Kind::Separator || !isFactorySeparatorId(e.id);
+                if(claimsAnId && ids.contains(e.id)) out.push_back({ep + QStringLiteral("/id"), tr("Identificador «%1» duplicado.").arg(e.id)});
+                if(claimsAnId) ids.insert(e.id);
                 if(root) out += validateEntry(e, s, ep, 0);
                 if(e.kind == Kind::Submenu) walk(e.children, ep + QStringLiteral("/children"), false);
             }
@@ -1082,7 +1086,7 @@ QStringList normalize(Config* c) {
                     continue;
                 }
                 if(e.kind != Kind::Separator || !isFactorySeparatorId(e.id)) {
-                    if(usedIds.contains(e.id) || !isValidId(e.id) || builtinInfo(s, e.id)) {
+                    if(usedIds.contains(e.id) || !isValidId(e.id) || builtinInfo(s, e.id) || isFactorySeparatorId(e.id)) {   // (here e is never a factory divider: a custom entry must not take its id)
                         const QString old = e.id;
                         QString id;
                         do id = e.kind == Kind::Separator ? newSeparatorId() : newCustomId(); while(usedIds.contains(id));
@@ -1300,6 +1304,7 @@ bool matches(const Entry& e, const Context& ctx) {
     for(const Item& it : ctx.items)
         if(!(allowed & typeBit(it.type))) return false;
     if(!f.include.isEmpty() || !f.exclude.isEmpty()) {
+        if(ctx.globBudgetExhausted) return false;       // the menu's budget is already spent: hidden at once, nothing compiled, walked or folded again
         // One budget for the whole menu (every entry's filter draws from it) and every name folded once per item, not once per pattern: a hostile
         // filter against a huge selection of long names costs a bounded amount of work, and when it does not fit the entry is HIDDEN (fail closed).
         if(ctx.globStepsLeft < 0) ctx.globStepsLeft = kGlobBaseSteps + kGlobStepsPerItem * qint64(ctx.items.size());
@@ -1314,8 +1319,10 @@ bool matches(const Entry& e, const Context& ctx) {
                 if(!anyGlobMatches(include, fi, &steps)) { result = false; break; }
         }
         if(result && !exclude.isEmpty()) {
-            for(FoldedItem& fi : folded)
+            for(FoldedItem& fi : folded) {
                 if(anyGlobMatches(exclude, fi, &steps)) { result = false; break; }
+                if(steps < 0) break;                    // out of budget: leave now, the entry is hidden below
+            }
         }
         if(steps < 0) { ctx.globStepsLeft = 0; ctx.globBudgetExhausted = true; return false; }
         ctx.globStepsLeft = steps;
