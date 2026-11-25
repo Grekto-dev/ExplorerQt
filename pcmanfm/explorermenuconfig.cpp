@@ -1074,27 +1074,49 @@ Config importInto(const Config& current, const Config& imported, ImportMode mode
     return out;
 }
 
+// A HEURISTIC, not a guarantee: it only decides whether the review panel marks the command [SHELL] and asks for the «Entendo…» confirmation. It
+// cannot know every program that runs text it is given (sed's e command, make, xargs -I..., find -fprint..., any script of the user's own);
+// the command is always shown whole in the panel, and that - not this list - is what the user is asked to read.
 bool runsInlineCode(const QString& program, const QStringList& args) {
     QString prog = program;
     QStringList rest = args;
-    for(int depth = 0; depth < 4; ++depth) {   // env / sudo / nohup... wrap the real program
+    for(int depth = 0; depth < 6; ++depth) {   // env / sudo / nohup... wrap the real program
         const QString base = QFileInfo(prog).fileName().toLower();
         static const QSet<QString> wrappers = {QStringLiteral("env"), QStringLiteral("nohup"), QStringLiteral("setsid"), QStringLiteral("exec"), QStringLiteral("command"),
                                                QStringLiteral("nice"), QStringLiteral("ionice"), QStringLiteral("timeout"), QStringLiteral("sudo"), QStringLiteral("doas"),
-                                               QStringLiteral("pkexec"), QStringLiteral("busybox"), QStringLiteral("stdbuf"), QStringLiteral("xargs"), QStringLiteral("time")};
+                                               QStringLiteral("pkexec"), QStringLiteral("busybox"), QStringLiteral("stdbuf"), QStringLiteral("xargs"), QStringLiteral("time"),
+                                               QStringLiteral("flatpak-spawn"), QStringLiteral("chrt"), QStringLiteral("taskset"), QStringLiteral("unshare"), QStringLiteral("nsenter"),
+                                               QStringLiteral("chroot"), QStringLiteral("watch")};
         if(!wrappers.contains(base)) break;
         static const QSet<QString> takesValue = {QStringLiteral("-u"), QStringLiteral("-C"), QStringLiteral("-n"), QStringLiteral("-c"), QStringLiteral("-s"), QStringLiteral("-k"),
                                                  QStringLiteral("-g"), QStringLiteral("-h"), QStringLiteral("-p"), QStringLiteral("-r"), QStringLiteral("-U"), QStringLiteral("-I")};
         int i = 0;
         bool needDuration = base == QLatin1String("timeout");
+        bool resplit = false;
         for(; i < rest.size(); ++i) {
             const QString& a = rest.at(i);
             if(a == QLatin1String("--")) { ++i; break; }
+            if(base == QLatin1String("env")) {   // env -S "sh -c ..." / --split-string=... / -Ssh...: the value is a command line that env splits itself
+                QString value;
+                int used = 0;
+                if(a == QLatin1String("-S") && i + 1 < rest.size()) { value = rest.at(i + 1); used = 2; }
+                else if(a.startsWith(QLatin1String("--split-string="))) { value = a.mid(15); used = 1; }
+                else if(a.startsWith(QLatin1String("-S")) && a.size() > 2 && !a.startsWith(QLatin1String("--"))) { value = a.mid(2); used = 1; }
+                if(used) {
+                    const QStringList parts = QProcess::splitCommand(value) + rest.mid(i + used);
+                    if(parts.isEmpty()) return false;
+                    prog = parts.first();
+                    rest = parts.mid(1);
+                    resplit = true;
+                    break;
+                }
+            }
             if(a.startsWith(QLatin1Char('-')) && a.size() > 1) { if(takesValue.contains(a) && base != QLatin1String("busybox")) ++i; continue; }
             if(a.contains(QLatin1Char('=')) && base == QLatin1String("env")) continue;
             if(needDuration) { needDuration = false; continue; }
             break;
         }
+        if(resplit) continue;
         if(i >= rest.size()) return false;
         prog = rest.at(i);
         rest = rest.mid(i + 1);
@@ -1113,15 +1135,47 @@ bool runsInlineCode(const QString& program, const QStringList& args) {
         for(const QString& a : std::as_const(rest)) for(const char* o : opts) if(a == QLatin1String(o)) return true;
         return false;
     };
+    const auto anyPrefix = [&](std::initializer_list<const char*> opts) {
+        for(const QString& a : std::as_const(rest)) for(const char* o : opts) if(a.startsWith(QLatin1String(o))) return true;
+        return false;
+    };
     static const QSet<QString> shells = {QStringLiteral("sh"), QStringLiteral("bash"), QStringLiteral("dash"), QStringLiteral("zsh"), QStringLiteral("ksh"), QStringLiteral("mksh"),
-                                         QStringLiteral("ash"), QStringLiteral("csh"), QStringLiteral("tcsh"), QStringLiteral("fish"), QStringLiteral("rbash"), QStringLiteral("yash")};
-    if(shells.contains(name)) return anyCluster(QStringLiteral("c"));
+                                         QStringLiteral("ash"), QStringLiteral("csh"), QStringLiteral("tcsh"), QStringLiteral("fish"), QStringLiteral("rbash"), QStringLiteral("yash"),
+                                         QStringLiteral("su"), QStringLiteral("runuser"), QStringLiteral("script"), QStringLiteral("flock")};
+    if(shells.contains(name)) return anyCluster(QStringLiteral("c")) || anyEqual({"--command"}) || anyPrefix({"--command="});
     static const QRegularExpression python(QStringLiteral("\\Apypy[0-9.]*\\z|\\Apython[0-9.]*\\z"));
     if(python.match(name).hasMatch()) return anyCluster(QStringLiteral("c"));
     if(name == QLatin1String("perl")) return anyCluster(QStringLiteral("eE"));
     if(name == QLatin1String("ruby") || name == QLatin1String("lua") || name == QLatin1String("luajit")) return anyCluster(QStringLiteral("e"));
-    if(name == QLatin1String("node") || name == QLatin1String("nodejs") || name == QLatin1String("bun")) return anyEqual({"-e", "--eval", "-p", "--print"});
+    if(name == QLatin1String("node") || name == QLatin1String("nodejs") || name == QLatin1String("bun") || name == QLatin1String("deno")) {
+        // up to the script name (what follows it belongs to the script): -e/-p, a cluster that holds one (-pe), --eval[=...] / --print[=...]
+        for(const QString& a : std::as_const(rest)) {
+            if(!a.startsWith(QLatin1Char('-'))) break;
+            if(a == QLatin1String("--eval") || a == QLatin1String("--print") || a.startsWith(QLatin1String("--eval=")) || a.startsWith(QLatin1String("--print=")) || clusterHas(a, QStringLiteral("ep"))) return true;
+        }
+        return false;
+    }
     if(name == QLatin1String("php")) return anyCluster(QStringLiteral("r"));
+    if(name == QLatin1String("awk") || name == QLatin1String("gawk") || name == QLatin1String("mawk") || name == QLatin1String("nawk")) {
+        static const QRegularExpression code(QStringLiteral("system\\s*\\(|getline|\\|&|\\|\\s*\""));
+        for(const QString& a : std::as_const(rest)) if(code.match(a).hasMatch()) return true;
+        return false;
+    }
+    if(name == QLatin1String("find")) return anyEqual({"-exec", "-execdir", "-ok", "-okdir"});
+    if(name == QLatin1String("ssh")) {   // the first argument that is not an option (or its value) is the host; anything after it is a command run THERE
+        static const QSet<QString> sshValue = {QStringLiteral("-p"), QStringLiteral("-l"), QStringLiteral("-i"), QStringLiteral("-o"), QStringLiteral("-F"), QStringLiteral("-J"), QStringLiteral("-L"),
+                                               QStringLiteral("-R"), QStringLiteral("-D"), QStringLiteral("-b"), QStringLiteral("-c"), QStringLiteral("-e"), QStringLiteral("-m"), QStringLiteral("-O"),
+                                               QStringLiteral("-Q"), QStringLiteral("-S"), QStringLiteral("-W"), QStringLiteral("-w"), QStringLiteral("-B"), QStringLiteral("-E"), QStringLiteral("-I"),
+                                               QStringLiteral("-P")};
+        int i = 0;
+        for(; i < rest.size(); ++i) {
+            const QString& a = rest.at(i);
+            if(a == QLatin1String("--")) { ++i; break; }
+            if(a.startsWith(QLatin1Char('-')) && a.size() > 1) { if(sshValue.contains(a)) ++i; continue; }
+            break;
+        }
+        return i + 1 < rest.size();   // host at i, a command after it
+    }
     return false;
 }
 

@@ -307,6 +307,28 @@ private Q_SLOTS:
         row("php -r", "php", {S("-r"), S("x")}, true);
         row("env sh -c", "env", {S("FOO=1"), S("sh"), S("-c"), S("x")}, true);
         row("env -i bash -c", "/usr/bin/env", {S("-i"), S("bash"), S("-c"), S("x")}, true);
+        // re-review S3: forms the first heuristic missed (still a heuristic: the command stays whole in the review panel)
+        row("node -pe", "node", {S("-pe"), S("x")}, true);
+        row("node --eval=", "node", {S("--eval=process.exit()")}, true);
+        row("node --print=", "node", {S("--print=1")}, true);
+        row("bun --eval=", "bun", {S("--eval=1")}, true);
+        row("node script", "node", {S("/opt/app.js"), S("%f")}, false);
+        row("node -r module", "node", {S("-r"), S("mod"), S("/opt/app.js")}, false);
+        row("env -S", "env", {S("-S"), S("sh -c 'rm -rf ~'")}, true);
+        row("env --split-string=", "env", {S("--split-string=sh -c x")}, true);
+        row("env -S plain", "env", {S("-S"), S("/opt/tool %f")}, false);
+        row("awk system", "awk", {S("BEGIN{system(\"rm -rf ~\")}")}, true);
+        row("gawk pipe", "gawk", {S("BEGIN{\"id\" | getline x}")}, true);
+        row("awk plain", "awk", {S("{print $1}"), S("%f")}, false);
+        row("find -exec", "find", {S("%d"), S("-exec"), S("rm"), S("{}"), S(";")}, true);
+        row("find -execdir", "find", {S("%d"), S("-execdir"), S("rm"), S("{}"), S("+")}, true);
+        row("find -ok", "find", {S("%d"), S("-ok"), S("rm"), S("{}"), S(";")}, true);
+        row("find plain", "find", {S("%d"), S("-name"), S("x")}, false);
+        row("ssh host cmd", "ssh", {S("host"), S("rm -rf ~")}, true);
+        row("ssh -p host cmd", "/usr/bin/ssh", {S("-p"), S("22"), S("host"), S("ls")}, true);
+        row("ssh host only", "ssh", {S("host")}, false);
+        row("ssh -N host", "ssh", {S("-N"), S("host")}, false);
+        row("su -c", "su", {S("-c"), S("id")}, true);
         row("bash script", "bash", {S("/opt/tool.sh"), S("%f")}, false);
         row("python3 script", "python3", {S("/opt/tool.py"), S("%f")}, false);
         row("plain program", "/usr/bin/convert", {S("%f"), S("-c")}, false);       // -c for a program that is not an interpreter
