@@ -359,7 +359,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Show &amp;Hidden</string>
+    <string>&amp;Itens ocultos</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+H</string>
@@ -521,7 +521,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;Ascending</string>
+    <string>&amp;Crescente</string>
    </property>
    <property name="icon">
     <iconset theme="view-sort-ascending"/>
@@ -532,7 +532,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;Descending</string>
+    <string>&amp;Decrescente</string>
    </property>
    <property name="icon">
     <iconset theme="view-sort-descending"/>
@@ -543,7 +543,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;By File Name</string>
+    <string>&amp;Nome</string>
    </property>
   </action>
   <action name="actionByMTime">
@@ -551,7 +551,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By &amp;Modification Time</string>
+    <string>Data de &amp;modificação</string>
    </property>
   </action>
   <action name="actionByCrTime">
@@ -559,7 +559,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By C&amp;reation Time</string>
+    <string>Data de c&amp;riação</string>
    </property>
   </action>
   <action name="actionByDTime">
@@ -567,7 +567,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By Deletio&amp;n Time</string>
+    <string>Hora da e&amp;xclusão</string>
    </property>
   </action>
   <action name="actionByFileType">
@@ -575,7 +575,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By File &amp;Type</string>
+    <string>&amp;Tipo</string>
    </property>
   </action>
   <action name="actionByOwner">
@@ -583,7 +583,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By &amp;Owner</string>
+    <string>&amp;Proprietário</string>
    </property>
   </action>
   <action name="actionByGroup">
@@ -591,7 +591,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By &amp;Group</string>
+    <string>&amp;Grupo</string>
    </property>
   </action>
   <action name="actionFolderFirst">
@@ -599,7 +599,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;Folder First</string>
+    <string>Pastas pr&amp;imeiro</string>
    </property>
   </action>
   <action name="actionHiddenLast">
@@ -607,7 +607,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;Hidden Last</string>
+    <string>&amp;Ocultos por último</string>
    </property>
   </action>
   <action name="actionNewTab">
@@ -714,7 +714,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;Case Sensitive</string>
+    <string>Diferenciar mai&amp;úsculas e minúsculas</string>
    </property>
   </action>
   <action name="actionByFileSize">
@@ -722,7 +722,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>By File &amp;Size</string>
+    <string>Ta&amp;manho</string>
    </property>
   </action>
   <action name="actionCloseWindow">
@@ -746,7 +746,7 @@
     <iconset theme="utilities-terminal"/>
    </property>
    <property name="text">
-    <string>Open &amp;Terminal</string>
+    <string>Abrir no &amp;Terminal</string>
    </property>
    <property name="shortcut">
     <string>F4</string>
@@ -947,10 +947,10 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Show Thumb&amp;nails</string>
+    <string>Mi&amp;niaturas</string>
    </property>
    <property name="toolTip">
-    <string>Show Thumbnails</string>
+    <string>Miniaturas</string>
    </property>
   </action>
   <action name="actionSidePane">

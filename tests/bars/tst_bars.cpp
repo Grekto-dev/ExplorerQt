@@ -73,8 +73,8 @@ class BarsTest : public QObject {
     }
     // Horizontal extent [first, last] (device px, inclusive) of `colour` on the divider row of "Este Computador" in a grab of the tree.
     struct Run { int row = -1, first = -1, last = -1, imageWidth = 0; };   // imageWidth: device px of the viewport grab (= the pane's useful columns)
-    static Run dividerRun(QTreeView* tree, const QColor& colour) {
-        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+    static Run dividerRun(QTreeView* tree, const QColor& colour, const QString& rowText = QStringLiteral("Este Computador")) {
+        const QModelIndex pc = findRow(tree, rowText);
         Run run; if(!pc.isValid()) return run;
         const QRect r = tree->visualRect(pc);
         const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
@@ -130,6 +130,44 @@ private Q_SLOTS:
             // the last column of the line IS the last column of the pane (exact: not a device pixel short of it, not beyond it)
             QCOMPARE(run.imageWidth, dev(paneW));
             QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3 (the pane's last column)").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
+        }
+    }
+    // Wave 6, item 1. Windows paints a SECOND divider after Início/Galeria/OneDrive, above the pinned folders (VM: same colour, same 10 px left
+    // inset, same 33 px gap, line at +16 of the gap; .state/p8/polish-ref/full/nav-*-w0-default.png y=294 and y=614). The app has no Galeria/OneDrive,
+    // so it sits between Início and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight).
+    void firstGroupDividerSitsBetweenInicioAndThePinnedFolders_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void firstGroupDividerSitsBetweenInicioAndThePinnedFolders() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        auto* tree = navTree(w); QVERIFY(tree);
+        show(w);
+        auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
+        const QColor colour = explorerNavTokens(dark).divider;
+        const QModelIndex home = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads")), doc = findRow(tree, QStringLiteral("Documentos"));
+        QVERIFY(home.isValid() && dl.isValid() && doc.isValid());
+        // geometry: the same 65 px pitch (32 + 33) as the one above Este Computador, and ordinary rows keep 32
+        QCOMPARE(tree->visualRect(dl).bottom() - tree->visualRect(home).bottom(), kExplorerNavItemHeight + kExplorerNavDividerExtra);
+        QCOMPARE(tree->visualRect(doc).bottom() - tree->visualRect(dl).bottom(), kExplorerNavItemHeight);
+        for(const int paneW : {158, 258}) {
+            split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
+            QTest::qWait(120);
+            QVERIFY2(!tree->verticalScrollBar()->isVisible(), "the fixture must not need a scroll bar here");
+            const Run run = dividerRun(tree, colour, QStringLiteral("Downloads"));
+            const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
+            QVERIFY2(run.row >= 0, tag.constData());
+            QCOMPARE(run.row, dev(tree->visualRect(dl).top() + kExplorerNavDividerExtra / 2));
+            QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
+            QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
+            // no divider inside the group: neither above the other pinned folders nor above Início
+            QCOMPARE(dividerRun(tree, colour, QStringLiteral("Documentos")).row, -1);
+            QCOMPARE(dividerRun(tree, colour, QStringLiteral("Início")).row, -1);
+            // and the one of Este Computador is still there
+            QVERIFY(dividerRun(tree, colour).row >= 0);
         }
     }
     // An odd width (a fractional device width at 150 %): still the last useful column, to the device pixel.

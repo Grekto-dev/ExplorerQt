@@ -1180,6 +1180,29 @@ private Q_SLOTS:
         QVERIFY(!prefs->text().isEmpty());
         QCOMPARE(prefs->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_Comma));
     }
+    // Wave 6 (item 4): the Classificar and Mostrar entries of main-win.ui are Portuguese in the SOURCE (Windows wording: Crescente/Decrescente),
+    // so that they do not show in English when the pt_BR catalogue is not installed or the locale is not pt. Run without any translator.
+    void sortAndShowMenusAreInPortugueseWithoutACatalogue() {
+        QTemporaryDir folder; QVERIFY(folder.isValid());
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
+        const QHash<QString, QString> want{
+            {QStringLiteral("actionByFileName"), QStringLiteral("Nome")}, {QStringLiteral("actionByMTime"), QStringLiteral("Data de modificação")},
+            {QStringLiteral("actionByFileType"), QStringLiteral("Tipo")}, {QStringLiteral("actionByFileSize"), QStringLiteral("Tamanho")},
+            {QStringLiteral("actionAscending"), QStringLiteral("Crescente")}, {QStringLiteral("actionDescending"), QStringLiteral("Decrescente")},
+            {QStringLiteral("actionShowHidden"), QStringLiteral("Itens ocultos")}, {QStringLiteral("actionShowThumbnails"), QStringLiteral("Miniaturas")},
+            {QStringLiteral("actionFolderFirst"), QStringLiteral("Pastas primeiro")}, {QStringLiteral("actionHiddenLast"), QStringLiteral("Ocultos por último")}};
+        for(auto it = want.cbegin(); it != want.cend(); ++it) {
+            auto* a = window.findChild<QAction*>(it.key());
+            QVERIFY2(a, qPrintable(it.key()));
+            QString text = a->text(); text.remove(QLatin1Char('&'));
+            QCOMPARE(text, it.value());
+        }
+        // and nothing of the menu is left in English
+        for(auto* a : window.findChildren<QAction*>(QStringLiteral("actionOpenTerminal"))) {
+            QString text = a->text(); text.remove(QLatin1Char('&'));
+            QCOMPARE(text, QStringLiteral("Abrir no Terminal"));
+        }
+    }
     void ptBrTermsAreConsistent() {
         const auto messages = readPtBrTs();
         const QHash<QString,QString> expected{

@@ -60,6 +60,38 @@ Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `gr
 escuro: primeira coluna = 10 px, **última coluna = última coluna do painel, exata**), `groupDividerReachesTheEdgeOfAnOddPane` (201/257/333 px) e
 `groupDividerStopsAtAVisibleScrollBar` (barra de rolagem visível). RED na base (`last 366 want 387` a DPR 1,5: a linha parava 28 px antes), GREEN depois.
 
+### 1c. Onda 6 (item 1) — a SEGUNDA divisória: entre Início e as pastas fixadas
+
+Pedido do usuário (capturas do app real × Windows): a barra lateral do Windows tem **duas** divisórias horizontais; o app só pintava a de «Este Computador».
+
+**Medição na VM** (as mesmas capturas da §1, `.state/p8/polish-ref/full/nav-{dark,light}-w0-default.png`, 100 %, 1440×900; nenhuma captura nova foi necessária;
+medido por PIL com `tools/measure_div.py` e o agrupamento de linhas de ícones): no Windows o painel lista
+`Início · Galeria · OneDrive | Área de Trabalho · Downloads · … · task-owned | Este Computador · …` e as linhas 1 px estão em **y = 294** (entre OneDrive e
+Área de Trabalho) e **y = 614** (entre task-owned e Este Computador):
+
+| | divisória 1 (antes das fixadas) | divisória 2 (antes de Este Computador) |
+|---|---|---|
+| y (janela em y = 40) | 294 | 614 |
+| primeira / última coluna (painel de 158) | 78 / 198 (borda do painel + 10 / splitter − 28) | idem |
+| cor claro / escuro | #d6d6d6 / #383838 (pixel a pixel nas duas linhas) | idem |
+| passo entre o centro do último ícone do grupo e o do primeiro do grupo seguinte | OneDrive 261 → Área de Trabalho 325,5 = **64,5** | task-owned 581 → Este Computador 646 = **65** |
+| linha em relação ao centro do ícone acima / abaixo | +33 / −31,5 | +33 / −32 |
+
+As duas divisórias têm **a mesma geometria, cor e recuo**. **Decisão:** o app não tem Galeria nem OneDrive, então o ponto equivalente é o **limite entre Início e a
+primeira pasta fixada** (Downloads): a linha existe se a linha anterior da árvore é «Início» e a atual é uma pasta fixada
+(`NavDelegate::startsPinnedGroup`, `pcmanfm/explorerstyle_nav.cpp`). Sem pastas fixadas (home sem pastas XDG) não há linha, e «Este Computador» continua com a sua.
+Mesma geometria da existente: a linha da pasta ganha o espaço `kExplorerNavDividerExtra = 33` px acima dos seus 32 px (passo 65 = 32 + 33, igual ao de Este
+Computador), linha de 1 px a 16 px do topo da folga, primeira coluna `kExplorerNavDividerLeft = 10`, última coluna = última coluna útil do painel
+(`kExplorerNavDividerRight = 0`, a regra pedida na §1b, uma só constante para as duas linhas), cor `explorerNavTokens().divider`. A folga é fundo (não recebe
+hover, clique, cursor de mão) como a de Este Computador, porque `extraTop()` já trata qualquer linha com `startsGroup`.
+
+**No app real** (Xephyr privado, DPR 1, claro, `clean`): linhas 1 px em y = 210 e y = 467 (janela em y = 20), x = 31..178 em ambas (borda do painel em 21: recuo 10, última coluna 178 = painel de 158 px).
+
+Teste: `BarsTest::firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (claro/escuro × painel 158/258 × DPR 1/1,5/2 × Fluent/clean): passo 65 entre Início e
+Downloads, 32 entre as demais fixadas, linha na linha `top + 16`, primeira coluna = 10, última = última do painel, **nenhuma** linha acima de Documentos nem de Início, a de Este
+Computador continua. RED na base (`Actual 32 Expected 65`), GREEN depois. Os testes de `tst_nav` que usavam o retângulo inteiro da linha Downloads
+(altura 32, centro) passaram a medir os 32 px de conteúdo (`bottom() + 1 − 32`).
+
 ## 2. Ícones fora do centro vertical das barras
 
 ### Método

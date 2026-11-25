@@ -387,12 +387,12 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 
     ExplorerContextMenu::FileMenuParts classicParts;   // the actions below, handed to the Windows 10 layout when it is enabled
     if(all_directory) {
-        QAction* action = new QAction(menuIcon(QStringLiteral("open-in-new-tab"), QStringLiteral("tab-new")), tr("Open in New T&ab"), menu);
+        QAction* action = new QAction(menuIcon(QStringLiteral("open-in-new-tab"), QStringLiteral("tab-new")), tr("Abrir em nova &guia"), menu);
         connect(action, &QAction::triggered, this, &View::onNewTab);
         menu->insertAction(menu->separator1(), action);
         classicParts.newTab = action;
 
-        action = new QAction(menuIcon(QStringLiteral("open-in-new-window"), QStringLiteral("window-new")), tr("Open in New Win&dow"), menu);
+        action = new QAction(menuIcon(QStringLiteral("open-in-new-window"), QStringLiteral("window-new")), tr("Abrir em nova &janela"), menu);
         connect(action, &QAction::triggered, this, &View::onNewWindow);
         menu->insertAction(menu->separator1(), action);
         classicParts.newWindow = action;
@@ -401,7 +401,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
         // action = menu->addAction(_("Search"));
 
         if(all_native) {
-            action = new QAction(menuIcon(QStringLiteral("terminal"), QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
+            action = new QAction(menuIcon(QStringLiteral("terminal"), QStringLiteral("utilities-terminal")), tr("Abrir no &Terminal"), menu);
             connect(action, &QAction::triggered, this, &View::onOpenInTerminal);
             menu->insertAction(menu->separator1(), action);
             classicParts.terminal = action;
@@ -442,7 +442,7 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     explorerInterceptProperties(menu, folder, window());
     QAction* terminalAction = nullptr;
     if(folder && folder->isNative()) {
-        QAction *action = new QAction(menuIcon(QStringLiteral("terminal"), QStringLiteral("utilities-terminal")), tr("Open in Termina&l"), menu);
+        QAction *action = new QAction(menuIcon(QStringLiteral("terminal"), QStringLiteral("utilities-terminal")), tr("Abrir no &Terminal"), menu);
         connect(action, &QAction::triggered, this, [folder] {
             Application* app = static_cast<Application*>(qApp);
             app->openFolderInTerminal(folder->path());
