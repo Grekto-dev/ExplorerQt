@@ -15,3 +15,17 @@ target_include_directories(tst_menuengine PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_menuengine PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME menu-config-engine COMMAND tst_menuengine)
 set_tests_properties(menu-config-engine PROPERTIES TIMEOUT 90 ENVIRONMENT "${_ctxcfg_env}")
+
+add_executable(tst_menueditor tst_menueditor.cpp)
+target_compile_options(tst_menueditor PRIVATE -fexceptions)
+target_include_directories(tst_menueditor PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_menueditor PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME menu-config-editor COMMAND tst_menueditor)
+set_tests_properties(menu-config-editor PROPERTIES TIMEOUT 120 ENVIRONMENT "${_ctxcfg_env}")
+# the same window at fractional and double device pixel ratios
+foreach(_dpr 1.5 2)
+    string(REPLACE "." "" _tag "${_dpr}")
+    add_test(NAME menu-config-editor-dpr${_tag} COMMAND tst_menueditor windowFitsAndPaintsInBothSchemes dragAndDropMovesWithTheModelRules)
+    set_tests_properties(menu-config-editor-dpr${_tag} PROPERTIES TIMEOUT 120
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endforeach()

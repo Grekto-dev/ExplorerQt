@@ -8,6 +8,7 @@
 #include "explorertokens.h"
 #include "explorermenuengine.h"
 #include <QMimeDatabase>
+#include <QUrl>
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/archiver.h>
 #include <libfm-qt6/core/filepath.h>
@@ -829,6 +830,39 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
                                {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, true);
     applyStyle(menu);
+}
+
+void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive) {
+    if(!menu || menu->property("explorerCustomized").toBool()) return;
+    menu->setProperty("explorerCustomized", true);
+    static const QHash<QString, QString> names = {
+        {QStringLiteral("explorerComputerOpen"), QStringLiteral("open")}, {QStringLiteral("explorerComputerNewTab"), QStringLiteral("openNewTab")},
+        {QStringLiteral("explorerComputerNewWindow"), QStringLiteral("openNewWindow")}, {QStringLiteral("explorerComputerPin"), QStringLiteral("pin")},
+        {QStringLiteral("explorerComputerEject"), QStringLiteral("eject")}, {QStringLiteral("explorerComputerProperties"), QStringLiteral("properties")},
+        {QStringLiteral("explorerComputerView"), QStringLiteral("view")}, {QStringLiteral("explorerComputerSort"), QStringLiteral("sort")},
+        {QStringLiteral("explorerComputerGroup"), QStringLiteral("group")}, {QStringLiteral("explorerComputerRefresh"), QStringLiteral("refresh")},
+        {QStringLiteral("explorerComputerPaste"), QStringLiteral("paste")}, {QStringLiteral("explorerComputerAddNetwork"), QStringLiteral("addNetwork")}};
+    QHash<QString, QAction*> actions;
+    for(QAction* a : menu->actions()) {
+        const QString key = a->menu() ? a->menu()->objectName() : a->objectName();
+        if(names.contains(key)) actions.insert(names.value(key), a);
+    }
+    EMC::Item it;
+    it.name = driveName;
+    it.type = drive ? EMC::TargetType::Drive : EMC::TargetType::Background;
+    if(drive) {
+        it.url = driveUri;
+        it.path = driveUri.startsWith(QLatin1String("file:")) ? QUrl(driveUri).toLocalFile() : QString();
+        it.mimes << QStringLiteral("inode/directory");
+    } else {
+        it.name = QObject::tr("Este Computador");
+        it.url = QStringLiteral("computer:///");
+    }
+    EMC::Context ctx;
+    ctx.surface = drive ? EMC::Surface::Item : EMC::Surface::Background;
+    ctx.items.push_back(it);
+    ctx.folder = it.path;
+    customizeMenu(menu, actions, ctx, classicEnabled());
 }
 
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts) {

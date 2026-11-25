@@ -4,6 +4,7 @@
 #include "application.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
+#include "explorermenueditor.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "tabpage.h"
@@ -347,9 +348,9 @@ private:
         option<OptionsCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
         option<OptionsCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("OneDrive e recomendações da conta Microsoft não estão disponíveis."));
         auto* history = new QHBoxLayout;
-        history->addWidget(note(tr("Limpar arquivos e buscas recentes do aplicativo")), 1);
+        history->addWidget(note(tr("Limpar arquivos e buscas recentes")), 1);
         clear_ = action(tr("Limpar"), QStringLiteral("clearAppHistory"));
-        clear_->setToolTip(tr("A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema."));
+        clear_->setToolTip(tr("Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema."));
         history->addWidget(clear_);
         privacy->addLayout(history);
         connect(clear_, &QPushButton::clicked, this, [this] { clearPending_ = true; updateDirty(); });
@@ -411,7 +412,16 @@ private:
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
         classicMenu_ = option<OptionsCheckBox>(row, tr("Usar menus de contexto clássicos\n(estilo Windows 10)"), QStringLiteral("classicContextMenu"));
-        row->addWidget(restore, 0, Qt::AlignBottom);
+        // "Personalizar…" (context-menu editor window) stacks above the restore button: the fixed page has no room for another row.
+        auto* buttons = new QVBoxLayout;
+        buttons->setSpacing(1);
+        customizeMenu_ = action(tr("Personalizar…"), QStringLiteral("customizeContextMenu"));
+        customizeMenu_->setToolTip(tr("Personalizar menu de contexto…\nReordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar."));
+        customizeMenu_->setAccessibleName(tr("Personalizar menu de contexto"));
+        connect(customizeMenu_, &QPushButton::clicked, this, [this] { showExplorerMenuEditor(this); });
+        buttons->addWidget(customizeMenu_);
+        buttons->addWidget(restore);
+        row->addLayout(buttons);
         layout->addLayout(row);
         classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas."));
         classicMenu_->setChecked(savedClassicMenu_);
@@ -597,6 +607,7 @@ private:
     std::optional<Fm::FolderView::ViewMode> pendingMode_;
     bool clearPending_ = false;
     QCheckBox* classicMenu_ = nullptr;
+    QPushButton* customizeMenu_ = nullptr;
     bool savedClassicMenu_ = false;
     QCheckBox* cleanIcons_ = nullptr;
     bool savedCleanIcons_ = true;

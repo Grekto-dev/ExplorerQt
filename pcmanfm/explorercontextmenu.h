@@ -109,6 +109,9 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts);
 void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder);
 
+// The menus of the This Computer page (a drive row, or the empty area); the standard actions are found by their object names.
+void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);
+
 // "Enviar para ▸" of the file menu for the given local items (null when there is no real target). Used by the navigation pane menu.
 QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);
 

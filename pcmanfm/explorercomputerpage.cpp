@@ -1001,8 +1001,12 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
     auto* menu = new QMenu(this);
     menu->setObjectName(QStringLiteral("explorerComputerMenu"));
     const int vi = id.isEmpty() ? -1 : indexOfId(entries_, visible_, id);
+    ExplorerDriveEntry driveEntry;   // the entry the menu is for (customisation context)
+    bool isDrive = false;
     if(vi >= 0) {
         const ExplorerDriveEntry e = entries_.at(visible_.at(vi));
+        driveEntry = e;
+        isDrive = true;
         QAction* open = menu->addAction(tr("&Abrir"));
         QFont bold = open->font();
         bold.setBold(true);
@@ -1010,8 +1014,10 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
         open->setObjectName(QStringLiteral("explorerComputerOpen"));
         connect(open, &QAction::triggered, this, [this, id] { openEntry(id, OpenTarget::Here); });
         QAction* tab = menu->addAction(tr("Abrir em nova &guia"));
+        tab->setObjectName(QStringLiteral("explorerComputerNewTab"));
         connect(tab, &QAction::triggered, this, [this, id] { openEntry(id, OpenTarget::NewTab); });
         QAction* win = menu->addAction(tr("Abrir em nova jan&ela"));
+        win->setObjectName(QStringLiteral("explorerComputerNewWindow"));
         connect(win, &QAction::triggered, this, [this, id] { openEntry(id, OpenTarget::NewWindow); });
         if(e.mounted && e.native && !e.uri.isEmpty() && togglePin) {
             const bool pinned = isPinned && isPinned(e.uri);
@@ -1091,12 +1097,15 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
         connect(refreshAction, &QAction::triggered, this, [this] { refresh(); });
         menu->addSeparator();
         QAction* paste = menu->addAction(tr("C&olar"));
+        paste->setObjectName(QStringLiteral("explorerComputerPaste"));
         paste->setEnabled(false);   // measured: disabled
         menu->addSeparator();
         QAction* net = menu->addAction(tr("Adicionar u&m local de rede"));
         net->setObjectName(QStringLiteral("explorerComputerAddNetwork"));
         connect(net, &QAction::triggered, this, [this] { if(addNetworkLocation) addNetworkLocation(); });
     }
+    // User customisation (docs/fidelity/context-menu-customization.md): order + custom entries; the standard entries stay.
+    ExplorerContextMenu::customizeComputerMenu(menu, isDrive ? driveEntry.name : QString(), isDrive ? driveEntry.uri : QString(), isDrive);
     if(ExplorerContextMenu::classicEnabled()) ExplorerContextMenu::applyClassicStyle(menu);
     else ExplorerAnimation::styleMenu(menu);
     return menu;

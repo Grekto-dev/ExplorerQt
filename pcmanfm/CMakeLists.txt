@@ -15,6 +15,8 @@ set(pcmanfm_CORE_SRCS
     explorermenustore.h
     explorermenuengine.cpp
     explorermenuengine.h
+    explorermenueditor.cpp
+    explorermenueditor.h
     explorernavmenu.cpp
     explorernavmenu.h
     explorericons.cpp
