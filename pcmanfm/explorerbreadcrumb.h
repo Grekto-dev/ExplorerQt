@@ -16,6 +16,7 @@
 #include <QSharedPointer>
 #include <QStringList>
 #include <QWidget>
+#include <vector>
 #include <libfm-qt6/core/filepath.h>
 
 class QPainter;
@@ -40,6 +41,7 @@ struct Listing {
     qint64 mtimeNs = -1;        // directory mtime when it was read (the cache key besides the path)
     bool unchanged = false;     // the mtime still equals the one the caller already has: `entries` is empty, keep the cached ones
     bool remote = false;        // FUSE / gvfs / sshfs / nfs...: never listed from here
+    bool timedOut = false;      // the worker did not answer in time (a hung mount behind a link) or too many workers are stuck: nothing was read
     bool unreadable = false;
     bool truncated = false;     // the scan stopped at the limit
     bool hasSubfolder = false;  // probe mode only: a visible (non-dot) sub-folder exists
@@ -48,8 +50,39 @@ struct Listing {
 constexpr int kDefaultScanLimit = 100000;
 QString foldKey(const QString& name);                                   // lower case + accents dropped (done once per name)
 int compareKeys(const QString& foldedA, const QString& foldedB);        // StrCmpLogical-like on folded keys
+// The mount table, interpreted ONCE: (mount point, file system) pairs sorted by mount point, so asking about a path is a few binary searches
+// (the longest mount point that is a prefix decides; of two mounts on the same point the later, upper one does).
+class MountTable {
+public:
+    static MountTable parse(const QByteArray& mountInfo);                // /proc/self/mountinfo text
+    QByteArray fsTypeOf(const QByteArray& path) const;                   // file system of the longest mount point above `path` (empty: unknown)
+    bool isRemote(const QByteArray& path) const;                         // the gvfs path shape, or a remote / user-space file system
+    int size() const { return int(entries_.size()); }
+private:
+    struct Entry { QByteArray mountPoint, fsType; };
+    std::vector<Entry> entries_;
+};
 // Whether `path` lies on a file system that must not be touched from the UI (FUSE, gvfs, sshfs, nfs, cifs...), given /proc/self/mountinfo.
+// Interprets the text on every call: for tests and one-off use; the UI uses isRemoteMountCached().
 bool isRemoteMount(const QByteArray& path, const QByteArray& mountInfo);
+// GUI side: the same question answered from the shared, expiring, already-interpreted table. Never reads /proc and never blocks: until a
+// worker has read the table (and when it is stale) only the gvfs path shape is known; a stale table is refreshed off the GUI thread.
+bool isRemoteMountCached(const QByteArray& path);
+// Reads the table on a background thread now (so that the first question already has an answer).
+void prewarmMountTable();
+// Test seams.
+void setMountInfoForTests(const QByteArray& text, bool dropTable = true);   // use this text instead of /proc/self/mountinfo (and drop the table read so far)
+void clearMountInfoForTests();
+void setMountTableMaxAgeForTests(int ms);             // 0 = the default (10 s)
+int mountTableParseCount();                           // how many times a mount table text was interpreted
+// A worker that does not answer (a dead NFS/FUSE reached through a symlink, invisible to the textual check) is abandoned after a timeout:
+// the request gets an answer with `timedOut`, the worker stays counted as stuck until it returns, and at most kMaxStuckWorkers may be stuck
+// at once (the pool is larger, so ordinary folders keep being served); beyond that, and for a folder already known to hang, requests fail at once.
+constexpr int kMaxStuckWorkers = 4;
+constexpr int kDefaultScanTimeoutMs = 6000;
+void setScanHookForTests(const std::function<void(const QByteArray&)>& hook);   // runs on the worker right before the directory IO
+void setScanTimeoutForTests(int ms);                                   // 0 = the default
+int stuckWorkerCount();                                                // abandoned workers that have not returned yet
 // The directory's sub-folders (symlinks to folders included). `probeOnly` stops at the first one. Runs off the GUI thread.
 Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled);
 }  // namespace CrumbIO
@@ -69,7 +102,8 @@ public:
     // `raws` (optional) are the names as stored on disk, parallel to `names`; navigation uses them, the list shows `names`.
     void setItems(const QStringList& names, const QList<QByteArray>& raws = {});
     // A single non-selectable line instead of the items ("Carregando…", "Sem permissão…"); setItems() replaces it.
-    void setMessage(const QString& text);
+    // `loading` false: the line is a final answer ("Não foi possível…"), not a wait.
+    void setMessage(const QString& text, bool loading = true);
     // A non-selectable last line declaring that the list is cut (limit reached).
     void setNote(const QString& text);
     QStringList items() const { return items_; }
@@ -190,6 +224,7 @@ public:
     static void setScanLimitForTests(int limit);
     static void clearListingCacheForTests();
     bool flyoutLoading() const { return flyout_ && flyout_->isLoading(); }
+    bool probeBusyForTests() const { return probeBusy_; }
 };
 
 }  // namespace PCManFM
