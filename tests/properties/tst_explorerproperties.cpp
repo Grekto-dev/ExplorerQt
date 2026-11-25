@@ -1034,6 +1034,7 @@ private Q_SLOTS:
         QVERIFY(!setExecutable(dir_.path(), true, &why));
         QVERIFY(why.contains(QStringLiteral("não é um arquivo comum")));
         QVERIFY(mkfifo(QFile::encodeName(p("ex-fifo")).constData(), 0644) == 0);
+        QVERIFY(::chmod(QFile::encodeName(p("ex-fifo")).constData(), 0644) == 0);       // mkfifo honours the umask of the process: the fixture must not depend on it
         QVERIFY(!setExecutable(p("ex-fifo"), true, &why));
         QCOMPARE(octal(p("ex-fifo")), QStringLiteral("644"));
     }
