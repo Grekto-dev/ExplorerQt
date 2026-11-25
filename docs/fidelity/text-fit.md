@@ -74,3 +74,12 @@ Atalhos) mudam de idioma. "7 idiomas disponíveis" foi interpretado como esse co
 * Só as janelas listadas acima foram alcançadas; diálogos de operação de arquivos (cópia/exclusão/conflito) são de outros fronts.
 * Folder Options (`ExplorerFolderOptions`) usa tamanho fixo 380×487 com layouts internos e fonte de 11 px fixa (passa a medição porque o texto-fonte
   cabe nas 3 abas nas 14 combinações localidade×tema das 9 entradas, mas não escala com a fonte do sistema como Propriedades escala): fora do escopo do item 8, registrado.
+
+## Elisão do meio e o «Local» das Propriedades (integração da onda 5)
+
+A matriz falhou uma vez (`textfit-dpr1.5-font1.5`, ru_RU, «texto de 560,1 px não cabe em 557 px») e não reproduziu ao repetir: dependia do nome
+**aleatório** do diretório temporário que aparece no «Local». Causa raiz: `QFontMetrics::elidedText(..., Qt::ElideMiddle)` mede as duas metades
+separadamente, e quando o corte cai dentro de uma ligadura («fi», «ff») o texto unido sai mais largo que o pedido (até ~5 px; cerca de 1 nome em
+10 000). `ElidedLabel::elided()` agora usa as métricas com dispositivo (as mesmas da pintura e da auditoria) e encolhe o pedido de 1 px em 1 px até
+o texto caber. Teste determinístico `elidedLocationNeverOverflowsItsColumnWhateverTheName`: 30 000 nomes semeados (4242) × 400 larguras no rótulo real
+da janela real, em toda a matriz DPR × fonte; sem a correção falha (2–4 estouros por rodada) em DPR 1, 1,5 e 2.

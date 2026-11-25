@@ -447,7 +447,16 @@ public:
         update();
     }
     void copyFull() const { QGuiApplication::clipboard()->setText(text()); }
-    QString elided() const { return fontMetrics().elidedText(text(), Qt::ElideMiddle, contentsRect().width()); }
+    // Measured with the metrics the text is painted (and audited) with: the device-aware ones. Qt lays the two halves of a middle elision
+    // out apart, so the joined result can come out a few px wider than asked (kerning at the join; about 1 name in 10000 at a fractional
+    // DPR, which made the text-fit sweep fail now and then depending on the random name of its temporary directory): shrink until it fits.
+    QString elided() const {
+        const QFontMetricsF fm(font(), this);
+        const qreal room = contentsRect().width();
+        QString shown = fm.elidedText(text(), Qt::ElideMiddle, room);
+        for(qreal ask = room - 1; ask > 0 && fm.horizontalAdvance(shown) > room; ask -= 1) shown = fm.elidedText(text(), Qt::ElideMiddle, ask);
+        return shown;
+    }
     QList<TextFitCell> textFitCells() const override {
         const QString shown = elided();
         return {{shown, QRectF(contentsRect()), false, shown != text() ? text() : QString()}};

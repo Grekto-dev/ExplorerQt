@@ -36,6 +36,7 @@
 #include <QScreen>
 #include <QStackedWidget>
 #include <QTabWidget>
+#include <QRandomGenerator>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QTranslator>
@@ -465,6 +466,46 @@ private Q_SLOTS:
             delete d;
         }
         verify(problems, count);
+    }
+    // The "Local" value of Propriedades is middle-elided to its column. Qt lays the two halves of a middle elision out apart, so for ~1 name in
+    // 10000 (and a fractional DPR) the joined text came out up to 5 px wider than asked, and the sweep above failed depending on the RANDOM name
+    // of its temporary directory (a flake that vanished on rerun). This one is deterministic: a seeded sweep of temp-dir-like names (random
+    // scratch + random leaf, the shape that exposed it) x widths, through the real label of the real dialog; every shown text must fit by the
+    // metrics the audit uses, and the sweep must really elide.
+    void elidedLocationNeverOverflowsItsColumnWhateverTheName() {
+        apply(kConditions[0], false);
+        auto* d = open({p(QStringLiteral("foto-de-ferias-na-praia.png"))});
+        QVERIFY(d);
+        d->show();
+        QVERIFY(QTest::qWaitForWindowExposed(d));
+        auto* label = d->findChild<QLabel*>(QStringLiteral("propsLocation"));
+        auto* provider = dynamic_cast<TextFitProvider*>(label);
+        QVERIFY(label && provider);
+        label->setMinimumWidth(0);
+        static const char alpha[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        QRandomGenerator rng(4242);
+        const QFontMetricsF fm(label->font(), label);
+        int checked = 0, elided = 0;
+        QStringList bad;
+        const double sampleWidth = fm.horizontalAdvance(QStringLiteral("/home/pedro/.hermes/cache/scratch/w5s-ct.abcdef/t/win11-explorer-qt-abcdef"));
+        for(int step = 0; step < 400; ++step) {
+            label->setFixedWidth(qRound(sampleWidth * (0.45 + 0.5 * step / 400.0)));   // always narrower than the text: it is always elided
+            QCoreApplication::processEvents();
+            for(int k = 0; k < 75; ++k) {
+                QString leaf, scratch;
+                for(int i = 0; i < 6; ++i) { leaf += QLatin1Char(alpha[rng.bounded(62)]); scratch += QLatin1Char(alpha[rng.bounded(62)]); }
+                const QString full = QStringLiteral("/home/pedro/.hermes/cache/scratch/w5s-ct.%1/t/win11-explorer-qt-%2").arg(scratch, leaf);
+                label->setText(full);
+                const TextFitCell cell = provider->textFitCells().first();
+                ++checked;
+                if(cell.text != full) ++elided;
+                const double need = fm.horizontalAdvance(cell.text);
+                if(need > cell.rect.width() + 0.5 && bad.size() < 5) bad << QStringLiteral("%1 -> %2: %3px in %4px").arg(full, cell.text).arg(need, 0, 'f', 1).arg(cell.rect.width());
+            }
+        }
+        QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("%1 of %2 elided names overflow:\n  %3").arg(bad.size()).arg(checked).arg(bad.join(QStringLiteral("\n  ")))));
+        QVERIFY2(elided > checked * 9 / 10, "the sweep must exercise the elision");
+        delete d;
     }
     void propertiesFolder_data() { data(); }
     void propertiesFolder() {
