@@ -112,6 +112,7 @@ protected:
 
 private:
     struct Panel;
+    void releaseFromOwner();
     void buildUi();
     void buildPanel(QWidget* page);
     void applyTheme();

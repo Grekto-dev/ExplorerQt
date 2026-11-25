@@ -7,6 +7,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDialog>
 #include <QDir>
 #include <QFile>
 #include <QLabel>
@@ -14,6 +15,7 @@
 #include <QAbstractScrollArea>
 #include <QPalette>
 #include <QPlainTextEdit>
+#include <QPointer>
 #include <QPushButton>
 #include <QScopedPointer>
 #include <QSpinBox>
@@ -573,6 +575,31 @@ private Q_SLOTS:
         QCoreApplication::processEvents();
         QVERIFY(ed_->width() >= ed_->minimumSizeHint().width());
         QVERIFY(ed_->height() >= ed_->minimumSizeHint().height());
+    }
+    void openedFromAModalDialogItIsNotBlockedAndOutlivesIt() {
+        // Folder Options is application-modal: a parentless window would open dead behind it, so the editor becomes its child window...
+        QDialog owner;
+        owner.setWindowModality(Qt::ApplicationModal);
+        owner.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner));
+        auto* editor = ExplorerMenuEditor::showFor(&owner);
+        QVERIFY(editor);
+        QCOMPARE(editor->parentWidget(), &owner);
+        QVERIFY(editor->isVisible());
+        QCOMPARE(editor->windowModality(), Qt::NonModal);
+        QPointer<ExplorerMenuEditor> guard(editor);
+        // ...and once the dialog is dismissed it is an independent top-level window again (still open, still editable)
+        owner.accept();
+        QTRY_VERIFY(guard && !guard->parentWidget());
+        QVERIFY(guard->isVisible());
+        guard->close();
+        QTRY_VERIFY(!guard);
+        // opened from a non-modal widget: independent from the start
+        QWidget plain;
+        plain.show();
+        auto* e2 = ExplorerMenuEditor::showFor(&plain);
+        QVERIFY(!e2->parentWidget());
+        e2->close();
     }
     void windowFitsAndPaintsInBothSchemes() {
         for(bool dark : {false, true}) {

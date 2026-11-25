@@ -323,12 +323,22 @@ ExplorerMenuEditor* ExplorerMenuEditor::showFor(QWidget* owner) {
     auto* editor = new ExplorerMenuEditor(owner);
     instance() = editor;
     editor->show();
+    editor->raise();            // a parentless window can open behind the one that asked for it under strict focus policies
+    editor->activateWindow();
     return editor;
 }
 
 void showExplorerMenuEditor(QWidget* owner) { ExplorerMenuEditor::showFor(owner); }
 
-ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Window | Qt::FramelessWindowHint), panel_(new Panel) {
+// When it is opened from a modal dialog (Folder Options is application-modal) the editor must be a child window of that dialog: Qt blocks input
+// to every other top-level window while a modal one is up, and the editor would open dead behind it. It stays non-modal itself and, once
+// the dialog is gone, it becomes the independent window it is meant to be (releaseFromOwner).
+static QWidget* modalOwnerOf(QWidget* owner) {
+    QWidget* w = owner ? owner->window() : nullptr;
+    return w && w->windowModality() != Qt::NonModal && w->isVisible() ? w : nullptr;
+}
+
+ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(modalOwnerOf(owner), Qt::Window | Qt::FramelessWindowHint), panel_(new Panel) {
     setObjectName(QStringLiteral("explorerMenuEditor"));
     setAttribute(Qt::WA_DeleteOnClose);
     setAttribute(Qt::WA_AlwaysShowToolTips);
@@ -350,6 +360,10 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     rebuildTree();
     const QStringList warnings = ExplorerMenuStore::currentWarnings();
     if(!warnings.isEmpty()) { banner_->setText(warnings.join(QLatin1Char('\n'))); banner_->setVisible(true); }
+    if(QWidget* modal = modalOwnerOf(owner)) {
+        if(auto* dlg = qobject_cast<QDialog*>(modal))
+            connect(dlg, &QDialog::finished, this, &ExplorerMenuEditor::releaseFromOwner);
+    }
     restoreGeometryState();
     if(!geometryRestored_) {
         resize(sizeHint());
@@ -366,6 +380,17 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
             move(r.topLeft());
         }
     }
+}
+
+void ExplorerMenuEditor::releaseFromOwner() {
+    if(!parentWidget() || closing_) return;
+    const QRect g = geometry();
+    setParent(nullptr, Qt::Window | Qt::FramelessWindowHint);
+    setGeometry(g);
+    show();   // it was hidden together with the dialog; the editor only ever goes away through close()
+    raise();
+    activateWindow();
+    if(chrome_ == ExplorerWindowShape::Chrome::Translucent) { setAttribute(Qt::WA_TranslucentBackground); }
 }
 
 ExplorerMenuEditor::~ExplorerMenuEditor() {
@@ -1331,7 +1356,7 @@ void ExplorerMenuEditor::rebuildTree(const QString& selectId) {
                 break;
             case Kind::Custom:
             case Kind::Submenu: {
-                item->setText(0, e.label);
+                item->setText(0, plainLabel(e.label));
                 if(!e.icon.isEmpty()) item->setIcon(0, QIcon::fromTheme(e.icon));
                 if(!e.enabled) item->setForeground(0, QColor(QString::fromLatin1(ExplorerTokens::chrome(dark_).textDisabled)));
                 Entry own = e;
@@ -1481,7 +1506,7 @@ void ExplorerMenuEditor::commitPanel() {
     // update only what changed on screen: the row, the messages, the preview
     if(auto* item = items_.value(id)) {
         const QSignalBlocker b(tree_);
-        item->setText(0, e.label);
+        item->setText(0, plainLabel(e.label));
         item->setToolTip(0, e.label);
         item->setIcon(0, e.icon.isEmpty() ? QIcon() : QIcon::fromTheme(e.icon));
         Entry own = e;
