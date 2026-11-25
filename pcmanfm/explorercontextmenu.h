@@ -44,6 +44,17 @@ inline constexpr int kIndicatorSize = 8;    // check-mark (bullet) box edge in t
 inline constexpr int kIconOffset = 10;      // 16 px icon left edge inside the border
 inline constexpr int kIconInkCorrection = 3; // the style sheet draws the icon 3 px left of ::icon's padding (measured: ink x 8 instead of the reference's 11)
 
+// Test seam of the context-menu customisation: what building its context cost for the menus opened so far (see explorercontextmenu.cpp).
+struct CustomizationStats {
+    int itemsBuilt = 0;        // selected files turned into model items (one MIME-database lookup each when a filter needs it)
+    int mimeLookups = 0;       // MIME database queries
+    int menusCustomized = 0;   // menus on which the engine was asked to act
+    int menusSkipped = 0;      // menus left alone without building anything (factory configuration, or too many items)
+    qint64 micros = 0;         // time spent in the customisation hooks
+};
+CustomizationStats customizationStats();
+void resetCustomizationStats();
+
 // Existing libfm/View actions the classic menu re-uses (never duplicated).
 struct FileMenuParts {
     QAction* newTab = nullptr;      // "Abrir em nova guia" (folders)

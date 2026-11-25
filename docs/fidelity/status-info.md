@@ -25,8 +25,14 @@ O tamanho do item selecionado continua o de hoje (`explorerFormatSize`); o espa�
 vírgula decimal, KB/MB/GB de 1024).
 
 ## Espaço livre
-- **Nunca na thread da interface**: `ExplorerFreeSpace` consulta em um `QThreadPool` próprio de 1 thread (`QStorageInfo` para caminhos locais, GIO
+- **Nunca na thread da interface**: `ExplorerFreeSpace` consulta numa **thread por consulta** (`QStorageInfo` para caminhos locais, GIO
   `g_file_query_filesystem_info` com vigia de 5 s para os demais). Cada resposta leva uma **geração**: a resposta lenta da pasta anterior é descartada.
+  Uma montagem travada (NFS/FUSE sem resposta) não segura mais as janelas (antes: um pool de 1 thread sem prazo): a consulta tem **prazo de 5 s** (também no ramo local; passado o prazo
+  a janela deixa de mostrar o espaço daquela unidade), a thread presa termina sozinha quando o sistema devolver, **nada novo é enfileirado enquanto há uma consulta em andamento para o
+  mesmo caminho** (no máximo uma nova ao voltar) e há no máximo 8 threads em voo no processo. Se `std::thread` falhar (limite de processos do usuário, memória), o espaço da consulta é devolvido (o caminho não fica «em andamento» e o contador não vaza) e vai um aviso; ao chegar às 8 threads em voo também vai **um** aviso por episódio (as janelas ficam sem espaço livre até uma voltar). Testes: `aThreadThatCannotBeStartedGivesItsSlotBack` (limite `RLIMIT_NPROC`), `reachingTheWorkerLimitIsReported`. Testes: `aHungDriveDoesNotLeaveOtherWindowsWithoutFreeSpace`,
+  `aHungQueryIsGivenUpOnAndNeverQueuedTwiceForTheSamePath`.
+- **Janela oculta ou minimizada: nenhuma consulta** (`MainWindow::syncFreeSpaceActivity`: ativo só com a opção ligada e a janela visível); ao reaparecer a resposta volta.
+  Teste `aHiddenWindowAsksNothing`.
 - Atualiza **ao mudar de pasta/unidade** (debounce de 150 ms desde a última mudança: uma série rápida gera uma consulta só), quando o conteúdo da pasta muda
   (coalescido, no mínimo 2 s entre consultas) e **periodicamente** a cada 15 s enquanto a opção está ligada. Desligada: nenhum timer, nenhuma consulta.
 - Ao mudar de pasta o valor da pasta anterior some até a nova resposta chegar (não se mostra o espaço de outra unidade).
@@ -34,10 +40,14 @@ vírgula decimal, KB/MB/GB de 1024).
 
 ## Layout
 O rótulo central é filho livre da barra (o layout de `QStatusBar` não centra no todo), com a mesma elevação de 1 px dos textos da esquerda. Largura máxima =
-o dobro da menor folga entre o centro e a margem esquerda/os botões de modo à direita: **nunca sobrepõe os botões**. Além disso o texto é elidido **no meio**,
+o dobro da menor folga entre o centro e a margem esquerda/a **reserva real** dos botões de modo à direita (da posição do espaço reservado até a borda da barra, não só a largura dos botões: uma margem direita entra na conta): **nunca sobrepõe os botões**. Além disso o texto é elidido **no meio**,
 a dica (tooltip) traz o texto completo e a propriedade `textFitFullText` o declara para a auditoria `tests/textfit`. A largura do rótulo tem a paridade da barra,
 para o mesmo número de pixels de cada lado.
 
 ## Testes de pixel
 `StatusInfoTest::centredOnTheWholeWindow`: janela de 700/1104/1600 px × claro/escuro × DPR 1/1,5/2: o centro da tinta do texto na captura real da janela difere do
 centro da janela ≤ 1,5 px lógico (bearing do primeiro/último glifo), a barra está centrada na janela, o texto não encosta nos botões de modo.
+
+Variante com a margem de sombra do X11 composto (`EXPLORER_WINDOW_CHROME=translucent EXPLORER_WINDOW_SHADOW=1`, CTest `statusinfo-shadow-dpr1/2`): o centro medido é o da janela
+**visível** (`ExplorerWindowShapeController::visibleFrame`), com a margem de sombra comprovadamente ativa. `aBarWithARightMarginKeepsTheElidedTextClearOfTheButtons`: com margem direita de
+12/24 px o texto elidido continua ≥ 8 px antes dos botões (antes da correção, com a largura dos botões, a borda do rótulo chegava em 195 contra o botão em 196).

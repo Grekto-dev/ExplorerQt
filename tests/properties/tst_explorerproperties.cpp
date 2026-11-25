@@ -798,7 +798,21 @@ private Q_SLOTS:
         QTest::newRow("0444 read-only") << 0444 << off << 0555 << 0444;
         QTest::newRow("0555") << 0555 << on << 0555 << 0444;
         QTest::newRow("0200 write only") << 0200 << off << 0300 << 0200;
-        QTest::newRow("04644 setuid kept") << 04644 << off << 04755 << 04644;
+        // setuid/setgid on a file nobody could execute are INERT: allowing execution must not arm them (docs/fidelity/properties-execute.md)
+        QTest::newRow("04644 inert setuid is cleared") << 04644 << off << 0755 << 04644;
+        QTest::newRow("02644 inert setgid is cleared") << 02644 << off << 0755 << 02644;
+        QTest::newRow("06644 both cleared") << 06644 << off << 0755 << 06644;
+        QTest::newRow("04755 active setuid stays") << 04755 << on << 04755 << 04644;
+        QTest::newRow("04744 owner already runs it: setuid stays") << 04744 << mixed << 04755 << 04644;
+        QTest::newRow("02745 group gains x: setgid cleared") << 02745 << mixed << 0755 << 02644;
+        // the kernel arms setuid with ANY x bit (not only the owner's): the owner cannot read, yet a group/others x would run it as the owner
+        QTest::newRow("04040 owner cannot read, group reads: setuid cleared") << 04040 << off << 0050 << 04040;
+        QTest::newRow("04004 only others read: setuid cleared") << 04004 << off << 0005 << 04004;
+        QTest::newRow("04044 group+others read: setuid cleared") << 04044 << off << 0055 << 04044;
+        QTest::newRow("06040 both: setuid and setgid cleared") << 06040 << off << 0050 << 06040;
+        QTest::newRow("04050 setuid already acts for the group: kept") << 04050 << on << 04050 << 04040;
+        QTest::newRow("04054 group has x, others gain it: setuid kept") << 04054 << mixed << 04055 << 04044;
+        QTest::newRow("01644 sticky is not touched") << 01644 << off << 01755 << 01644;
         QTest::newRow("02755 setgid kept") << 02755 << on << 02755 << 02644;
         QTest::newRow("01777 sticky kept") << 01777 << on << 01777 << 01666;
     }
@@ -891,15 +905,15 @@ private Q_SLOTS:
     }
     void executeKeepsOtherBitsAndFollowsReaders() {
         QVERIFY(touch(p("ex-bits.bin"), "x"));
-        QString err; QVERIFY(changeMode(p("ex-bits.bin"), 04640, &err));              // setuid, group can read, others cannot
+        QString err; QVERIFY(changeMode(p("ex-bits.bin"), 01640, &err));              // sticky (kept), group can read, others cannot  [was 04640: set-user-ID is now cleared, see executeAllowedOnAFileWithInertSetuidDoesNotArmIt]
         QPointer<QDialog> d = open({p("ex-bits.bin")});
         openSecurity(d);
         executeBox(d)->click();
         QVERIFY(clickApply(d));
-        QCOMPARE(octal(p("ex-bits.bin")), QStringLiteral("4750"));                   // x for owner + group only: others had no r
+        QCOMPARE(octal(p("ex-bits.bin")), QStringLiteral("1750"));                   // x for owner + group only: others had no r
         executeBox(d)->click();
         QVERIFY(clickApply(d));
-        QCOMPARE(octal(p("ex-bits.bin")), QStringLiteral("4640"));
+        QCOMPARE(octal(p("ex-bits.bin")), QStringLiteral("1640"));
     }
     void executeOnAReadOnlyFile() {
         QVERIFY(touch(p("ex-ro.txt"), "x"));
@@ -1027,9 +1041,53 @@ private Q_SLOTS:
         QVERIFY(!setExecutable(dir_.path(), true, &why));
         QVERIFY(why.contains(QStringLiteral("não é um arquivo comum")));
         QVERIFY(mkfifo(QFile::encodeName(p("ex-fifo")).constData(), 0644) == 0);
-        QVERIFY(chmod(QFile::encodeName(p("ex-fifo")).constData(), 0644) == 0);   // mkfifo honours the umask (0077 gave 0600): pin the mode the assertions expect
+        QVERIFY(::chmod(QFile::encodeName(p("ex-fifo")).constData(), 0644) == 0);       // mkfifo honours the umask of the process: the fixture must not depend on it
         QVERIFY(!setExecutable(p("ex-fifo"), true, &why));
         QCOMPARE(octal(p("ex-fifo")), QStringLiteral("644"));
+    }
+    // ---- review: setuid/setgid, the unreadable message without /proc, a chmod that did nothing ------------------------------------
+    void executeAllowedOnAFileWithInertSetuidDoesNotArmIt() {
+        QVERIFY(touch(p("ex-suid.sh"), "x"));
+        QString err;
+        QVERIFY(changeMode(p("ex-suid.sh"), 04644, &err));
+        QCOMPARE(octal(p("ex-suid.sh")), QStringLiteral("4644"));
+        QVERIFY2(setExecutable(p("ex-suid.sh"), true, &err), qPrintable(err));
+        QCOMPARE(octal(p("ex-suid.sh")), QStringLiteral("755"));            // executable, and NOT set-user-ID
+        QVERIFY(setExecutable(p("ex-suid.sh"), false, &err));
+        QCOMPARE(octal(p("ex-suid.sh")), QStringLiteral("644"));
+        // a set-user-ID file that already runs keeps it (the user did not ask to change that)
+        QVERIFY(changeMode(p("ex-suid.sh"), 04755, &err));
+        QVERIFY(setExecutable(p("ex-suid.sh"), true, &err));
+        QCOMPARE(octal(p("ex-suid.sh")), QStringLiteral("4755"));
+    }
+    void executeWithoutProcExplainsItInsteadOfSayingNoSuchFile() {
+        QVERIFY(touch(p("ex-noproc.sh"), "x"));
+        QString err;
+        QVERIFY(changeMode(p("ex-noproc.sh"), 0644, &err));
+        setProcFdDirForTest(dir_.path() + QStringLiteral("/no-such-proc/self/fd"));
+        const bool ok = setExecutable(p("ex-noproc.sh"), true, &err);
+        setProcFdDirForTest(QString());
+        QVERIFY(!ok);
+        QVERIFY2(err.startsWith(p("ex-noproc.sh") + QStringLiteral(": ")), qPrintable(err));
+        QVERIFY2(err.contains(QStringLiteral("/proc")), qPrintable(err));                       // says what is missing
+        QVERIFY2(!err.contains(QStringLiteral("No such file")) && !err.contains(QStringLiteral("inexistente")), qPrintable(err));   // not the misleading errno text
+        QCOMPARE(octal(p("ex-noproc.sh")), QStringLiteral("644"));
+    }
+    static int chmodThatDoesNothing(const char*, mode_t) { return 0; }
+    void executeWarnsWhenTheFilesystemAcceptsChmodButKeepsTheMode() {
+        QVERIFY(touch(p("ex-fixedmode.sh"), "x"));
+        QString err;
+        QVERIFY(changeMode(p("ex-fixedmode.sh"), 0644, &err));
+        setChmodForTest(&chmodThatDoesNothing);               // what vfat / ntfs / some FUSE mounts do
+        const bool ok = setExecutable(p("ex-fixedmode.sh"), true, &err);
+        setChmodForTest(nullptr);
+        QVERIFY2(!ok, "reported success although the file is not executable");
+        QVERIFY2(err.startsWith(p("ex-fixedmode.sh") + QStringLiteral(": ")), qPrintable(err));
+        QVERIFY2(err.contains(QStringLiteral("não aplicou")) && err.contains(QStringLiteral("vfat")), qPrintable(err));
+        QCOMPARE(octal(p("ex-fixedmode.sh")), QStringLiteral("644"));
+        // the real thing still works afterwards
+        QVERIFY(setExecutable(p("ex-fixedmode.sh"), true, &err));
+        QCOMPARE(octal(p("ex-fixedmode.sh")), QStringLiteral("755"));
     }
     void executeIsDisabledForAFileOfAnotherOwner() {
         if(geteuid() == 0) QSKIP("root may change any file");

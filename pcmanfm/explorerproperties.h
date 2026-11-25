@@ -111,6 +111,10 @@ ExecEligibility execEligibilityForPath(const QString& path);
 // Applies Allow/Forbid to one regular file. Never follows a symlink (the file is opened O_PATH|O_NOFOLLOW and changed through the
 // descriptor, so a link swapped in after the check cannot redirect it); only regular files. False + `error` (pt-BR, with the path) on failure.
 bool setExecutable(const QString& path, bool allow, QString* error);
+// Test seams of setExecutable: where /proc/self/fd lives (a system without /proc has none) and the chmod call (a filesystem such as vfat/ntfs/FUSE
+// accepts chmod and keeps the old mode). Empty / null restore the real ones.
+void setProcFdDirForTest(const QString& dir);
+void setChmodForTest(int (*fn)(const char* path, mode_t mode));
 // Renames inside the same folder without replacing an existing entry (renameat2 NOREPLACE).
 bool renameEntry(const QString& path, const QString& newName, QString* newPath, QString* error);
 

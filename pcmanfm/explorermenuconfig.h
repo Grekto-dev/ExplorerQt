@@ -27,8 +27,15 @@ inline constexpr int kMaxId = 64;
 inline constexpr int kMaxArgs = 64;
 inline constexpr int kMaxArgLength = 4096;
 inline constexpr int kMaxPatterns = 64;
-inline constexpr int kMaxPatternLength = 256;
+inline constexpr int kMaxPatternLength = 64;      // a name glob
+inline constexpr int kMaxMimePatternLength = 128; // a MIME glob (type/subtype); real types reach ~75 characters
+inline constexpr qint64 kGlobBaseSteps = 2000000; // work (comparison steps) one menu may spend on globs: this + kGlobStepsPerItem x items; then the entry is hidden
+inline constexpr qint64 kGlobStepsPerItem = 8000;
+inline constexpr int kMaxGlobStars = 4;          // '*' in one pattern (each one multiplies the work of a comparison)
+inline constexpr int kMaxGlobQuestions = 16;
+inline constexpr int kMaxGlobClasses = 8;
 inline constexpr int kMaxSelectionBound = 100000;
+inline constexpr int kMaxItemsForCustomEntries = 5000;   // a selection larger than this gets the standard menu (in the configured order) without custom entries
 
 enum class Surface { Item, Background };
 enum class Kind { Builtin, Custom, Submenu, Separator };
@@ -101,6 +108,11 @@ inline constexpr const char* kSeparatorMarker = "-"; // in a base order (see pla
 QList<Entry> defaultLayout(Surface s);               // factory order, separators "sep.f<N>"
 Config defaultConfig();
 bool isFactorySeparatorId(const QString& id);
+// Does the configuration change the menu of this surface at all? False for exactly the factory layout (no custom entry, no user separator, factory
+// order): then nothing has to be computed about the selection. True otherwise.
+bool changesMenu(const Config& c, Surface s);
+// Does any entry of this surface filter by MIME type (a pattern with '/')? Only then does the selection need its MIME types.
+bool filtersByMime(const Config& c, Surface s);
 // True when the sequence of built-in entries and factory separators at the ROOT equals the factory one (custom entries and the user's own
 // separators do not count). Then the menu keeps the arrangement it already has and the custom entries are only inserted.
 bool isFactoryOrder(const QList<Entry>& layout, Surface s);
@@ -126,7 +138,10 @@ struct ParseResult {
     bool migrated = false;
     bool ok() const { return errors.isEmpty(); }
 };
-ParseResult parseJson(const QByteArray& json);       // strict; migrates older versions; rejects future ones; NEVER executes anything
+// strict; migrates older versions; rejects future ones; NEVER executes anything. `lenient` is for the file the application itself stored (not for an
+// import the user is looking at): an entry that fails validation is DISABLED with a warning that names it and says why (the rest of the file and every
+// standard item stay); only what cannot be tied to one entry (not JSON, wrong structure, too many entries) still refuses the whole document.
+ParseResult parseJson(const QByteArray& json, bool lenient = false);
 enum class ExportScope { All, CustomOnly };
 QByteArray toJson(const Config& c, ExportScope scope = ExportScope::All);
 
@@ -143,10 +158,16 @@ Config importInto(const Config& current, const Config& imported, ImportMode mode
 struct CommandInfo {
     QString pointer;
     QString label;
-    QString commandLine;        // for display only (arguments are quoted); never executed from this string
-    bool shell = false;
+    QString commandLine;        // for display only (arguments are quoted/escaped); never executed from this string
+    bool shell = false;         // runs a shell/interpreter script: shell:true, OR an interpreter given inline code (sh -c, python -c, perl -e, node -e...)
+    bool interpreter = false;   // the second case alone (the program is not marked "shell" in the file but behaves like one)
     bool terminal = false;
+    Command command;            // everything the review panel shows IN FULL (nothing is elided)
+    Filter filter;
 };
+// True when `program args...` hands a piece of code to an interpreter (best effort: sh/bash/zsh/... -c, python -c, perl -e, ruby -e, node -e, php -r,
+// lua -e, also behind env/sudo/nohup/timeout...). A heuristic for the warning only; the command itself is always shown in full.
+bool runsInlineCode(const QString& program, const QStringList& args);
 QList<CommandInfo> commandList(const Config& c);
 int countEntries(const QList<Entry>& entries);       // every node, children included
 int countCustom(const Config& c);
@@ -177,6 +198,9 @@ struct Context {
     QString folder;             // the folder being shown
     bool classic = true;
     int count() const { return surface == Surface::Background ? 0 : int(items.size()); }
+    // Glob work left for THIS menu (a plan() asks every entry; the whole menu shares one budget). -1 = not started; set by the first match.
+    mutable qint64 globStepsLeft = -1;
+    mutable bool globBudgetExhausted = false;   // true: some entry was hidden because its filter would have cost more than the budget
 };
 // Custom entry or submenu: does the filter accept this context? (Built-in entries are not filtered.)
 bool matches(const Entry& e, const Context& ctx);

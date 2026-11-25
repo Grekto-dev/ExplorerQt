@@ -13,11 +13,14 @@
 #include <QPointer>
 #include <QProcess>
 #include <QStandardPaths>
+#include <memory>
 
 namespace PCManFM {
 namespace ExplorerMenuEngine {
 namespace EMC = ExplorerMenuConfig;
 namespace {
+
+constexpr qsizetype kOutputTailBytes = 16 * 1024;   // what is kept of the output of a command that is waited for
 
 QString tr(const char* s) { return QCoreApplication::translate("ExplorerMenuEngine", s); }
 
@@ -62,6 +65,30 @@ void fillCustom(QMenu* menu, const QList<EMC::PlanNode>& nodes, const EMC::Conte
         default: break;   // built-in nodes never occur inside custom submenus
         }
     }
+}
+
+// A program name -> the absolute path that is started. The process changes to the working directory (by default the shown folder) before it
+// executes, so nothing may be left to a lookup relative to it: a name without '/' is searched in the ABSOLUTE entries of PATH only (an
+// entry like "." or an empty one would name the shown folder, where a file can be planted), and a path with '/' must already be absolute.
+bool resolveProgram(const QString& name, QString* out, QString* error) {
+    QString program = name;
+    if(!program.contains(QLatin1Char('/'))) {
+        program.clear();
+        const QStringList dirs = QString::fromLocal8Bit(qgetenv("PATH")).split(QLatin1Char(':'));
+        for(const QString& dir : dirs) {
+            if(!dir.startsWith(QLatin1Char('/'))) continue;   // relative or empty entry: skipped, never resolved against any directory
+            const QFileInfo fi(QDir(dir).filePath(name));
+            if(fi.isFile() && fi.isExecutable()) { program = fi.absoluteFilePath(); break; }
+        }
+        if(program.isEmpty()) { *error = tr("Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).").arg(name); return false; }
+    } else if(!program.startsWith(QLatin1Char('/'))) {
+        *error = tr("O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.").arg(program);
+        return false;
+    }
+    const QFileInfo fi(program);
+    if(!fi.exists() || fi.isDir() || !fi.isExecutable()) { *error = tr("«%1» não existe ou não é executável.").arg(program); return false; }
+    *out = program;
+    return true;
 }
 
 }  // namespace
@@ -145,16 +172,20 @@ QStringList apply(QMenu* menu, const EMC::Config& config, const EMC::Context& ct
 void run(const EMC::Command& command, const EMC::Context& ctx, const QString& label, QWidget* parent) {
     const QString title = tr("Menu de contexto: %1").arg(label);
     EMC::Invocation inv = EMC::buildInvocation(command, ctx);
-    if(inv.error.isEmpty() && command.inTerminal) inv = EMC::wrapInTerminal(inv, configuredTerminalCommand());
-    if(!inv.error.isEmpty()) { report(parent, title, inv.error); return; }
-    QString program = inv.program;
-    if(!program.contains(QLatin1Char('/'))) {
-        program = QStandardPaths::findExecutable(program);
-        if(program.isEmpty()) { report(parent, title, tr("Programa «%1» não encontrado no PATH.").arg(inv.program)); return; }
-    } else {
-        const QFileInfo fi(program);
-        if(!fi.exists() || fi.isDir() || !fi.isExecutable()) { report(parent, title, tr("«%1» não existe ou não é executável.").arg(program)); return; }
+    QString problem;
+    if(inv.error.isEmpty() && command.inTerminal) {
+        // The user's program travels INSIDE the terminal's fixed script (sh -c '"$0" "$@"'), where the shell would look it up in PATH with the
+        // shown folder as the working directory: a script planted there would run. It is resolved to an absolute path HERE, before it is wrapped.
+        QString absolute;
+        if(!resolveProgram(inv.program, &absolute, &problem)) { report(parent, title, problem); return; }
+        inv.program = absolute;
+        inv = EMC::wrapInTerminal(inv, configuredTerminalCommand());
     }
+    if(!inv.error.isEmpty()) { report(parent, title, inv.error); return; }
+    // The program is resolved NOW to an absolute path, and that is what is started: the process changes to the working directory (by default the
+    // shown folder) before it executes, so a relative name there would run whatever file sits in that folder.
+    QString program;
+    if(!resolveProgram(inv.program, &program, &problem)) { report(parent, title, problem); return; }
     if(!inv.workDir.isEmpty() && !QDir(inv.workDir).exists()) { report(parent, title, tr("A pasta de trabalho «%1» não existe.").arg(inv.workDir)); return; }
     if(inv.wait) {
         auto* p = new QProcess(qApp);
@@ -162,13 +193,22 @@ void run(const EMC::Command& command, const EMC::Context& ctx, const QString& la
         p->setArguments(inv.args);
         if(!inv.workDir.isEmpty()) p->setWorkingDirectory(inv.workDir);
         p->setProcessChannelMode(QProcess::MergedChannels);
+        p->setStandardInputFile(QProcess::nullDevice());   // the command sees end-of-file at once instead of waiting for input nobody will type
+        // Only the TAIL of the output is kept (what an error message shows): a command that writes without end cannot grow the application.
+        auto tail = std::make_shared<QByteArray>();
+        QObject::connect(p, &QProcess::readyRead, p, [p, tail] {
+            tail->append(p->readAll());
+            if(tail->size() > kOutputTailBytes) tail->remove(0, tail->size() - kOutputTailBytes);
+        });
         QPointer<QWidget> guard(parent);
         QObject::connect(p, &QProcess::errorOccurred, p, [p, title, guard](QProcess::ProcessError e) {
             if(e == QProcess::FailedToStart) { report(guard, title, tr("Não foi possível iniciar: %1").arg(p->errorString())); p->deleteLater(); }
         });
-        QObject::connect(p, &QProcess::finished, p, [p, title, guard](int code, QProcess::ExitStatus status) {
+        QObject::connect(p, &QProcess::finished, p, [p, title, guard, tail](int code, QProcess::ExitStatus status) {
+            tail->append(p->readAll());
+            if(tail->size() > kOutputTailBytes) tail->remove(0, tail->size() - kOutputTailBytes);
             if(status != QProcess::NormalExit || code != 0) {
-                QString out = QString::fromUtf8(p->readAll()).trimmed();
+                QString out = QString::fromUtf8(*tail).trimmed();
                 if(out.size() > 1500) out = QStringLiteral("…") + out.right(1500);
                 report(guard, title, (status == QProcess::NormalExit ? tr("O comando terminou com código %1.").arg(code) : tr("O comando foi interrompido.")) + (out.isEmpty() ? QString() : QStringLiteral("\n\n") + out));
             }

@@ -1082,6 +1082,56 @@ private Q_SLOTS:
         QTRY_VERIFY(!guard);
     }
 
+    // Security review (10): the editor stays open after Options is dismissed; Options is reopened (application-modal again) and «Personalizar…» is
+    // clicked again. The existing, parentless editor is raised - and must take real input although the modal dialog is up.
+    void reopeningOptionsAndClickingCustomizeAgainLeavesTheOpenEditorUsable() {
+        SetOverride set;
+        if(compiledWithClean) set.set(true);
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        ExplorerMenuStore::setFilePathOverride(root.filePath(QStringLiteral("ctx/context-menu.json")));
+        const auto resetStore = qScopeGuard([] { ExplorerMenuStore::setFilePathOverride(QString()); });
+        MainWindow window(path(root.path()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        const auto findEditor = [&]() -> QDialog* {
+            for(QWidget* w : QApplication::topLevelWidgets())
+                if(w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible()) return qobject_cast<QDialog*>(w);
+            return nullptr;
+        };
+        // 1st time: Options -> Personalizar... -> dismiss Options: the editor lives on, independent
+        auto* dialog = open(window);
+        QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
+        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu")), Qt::LeftButton);
+        QDialog* editor = findEditor();
+        QVERIFY(editor);
+        QPointer<QDialog> guard(editor);
+        QVERIFY(QTest::qWaitForWindowExposed(editor));
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QTest::qWait(100);
+        QVERIFY(guard && guard->isVisible());
+        QVERIFY2(!guard->windowHandle()->transientParent(), "the editor must be independent once Options is gone");
+        // 2nd time: the editor is still open when Options is opened again and «Personalizar…» is clicked again
+        dialog = open(window);
+        QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
+        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu")), Qt::LeftButton);
+        QCOMPARE(findEditor(), editor);                                     // the same window, raised (not a second one)
+        QCOMPARE(guard->windowHandle()->transientParent(), dialog->windowHandle());
+        auto* surfaces = guard->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
+        QVERIFY(surfaces);
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 1);                         // a real click is delivered: the modal dialog does not block it
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QTest::qWait(100);
+        QVERIFY(guard && guard->isVisible());
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 0);
+        guard->close();
+        QTRY_VERIFY(!guard);
+    }
+
     void clearingHistoryIsLocalAndTransactional() {
         QTemporaryDir root;
         QVERIFY(root.isValid());

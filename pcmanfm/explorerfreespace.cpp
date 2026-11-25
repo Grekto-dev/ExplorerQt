@@ -5,9 +5,7 @@
 #include <QCoreApplication>
 #include <QElapsedTimer>
 #include <QPointer>
-#include <QRunnable>
 #include <QStorageInfo>
-#include <QThreadPool>
 #include <QTimer>
 #include <QUrl>
 
@@ -15,47 +13,28 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <cstring>
+#include <memory>
+#include <pthread.h>
 #include <mutex>
 #include <thread>
 
 namespace PCManFM {
 
 namespace {
-std::mutex& overrideMutex() { static std::mutex m; return m; }
-std::function<ExplorerFreeSpace::Info(const QString&)>& overrideFn() { static std::function<ExplorerFreeSpace::Info(const QString&)> fn; return fn; }
+// Leaked on purpose: a worker stuck in a dead mount may outlive static destruction at exit.
+std::mutex& overrideMutex() { static std::mutex& m = *new std::mutex; return m; }
+std::function<ExplorerFreeSpace::Info(const QString&)>& overrideFn() { static auto& fn = *new std::function<ExplorerFreeSpace::Info(const QString&)>; return fn; }
 
-QThreadPool* pool() {
-    // Own single-thread pool: a hung query occupies one thread and cannot starve the shared global pool; kept for the process lifetime.
-    static QThreadPool* p = [] { auto* q = new QThreadPool; q->setMaxThreadCount(1); q->setExpiryTimeout(5000); return q; }();
-    return p;
-}
+constexpr int kMaxWorkers = 8;               // threads out at once, stuck ones included: past this nothing new is started until one returns
+std::atomic<int> g_workers{0};
+std::atomic<bool> g_limitReported{false};    // the "limit reached" warning is logged once per episode, not at every tick
+std::atomic<int> g_timeout{5000};
 
 qint64 nowMs() {
     static QElapsedTimer clock = [] { QElapsedTimer t; t.start(); return t; }();
     return clock.elapsed();
 }
-
-class Job final : public QRunnable {
-public:
-    Job(QPointer<ExplorerFreeSpace> owner, int generation, QString where) : owner_(std::move(owner)), generation_(generation), where_(std::move(where)) { setAutoDelete(true); }
-    void run() override {
-        ExplorerFreeSpace::Info info;
-        std::function<ExplorerFreeSpace::Info(const QString&)> hook;
-        { std::lock_guard<std::mutex> lock(overrideMutex()); hook = overrideFn(); }
-        info = hook ? hook(where_) : ExplorerFreeSpace::query(where_);
-        QPointer<ExplorerFreeSpace> owner = owner_;
-        const int generation = generation_;
-        // Delivered through the application object (always alive while the loop runs), checked for the owner on the GUI thread: posting
-        // straight to a window that is being destroyed would race its destructor.
-        if(QCoreApplication* app = QCoreApplication::instance()) {
-            QMetaObject::invokeMethod(app, [owner, generation, info] { if(owner) owner->deliver(generation, info); }, Qt::QueuedConnection);
-        }
-    }
-private:
-    QPointer<ExplorerFreeSpace> owner_;
-    int generation_;
-    QString where_;
-};
 }   // namespace
 
 namespace {
@@ -69,6 +48,9 @@ void ExplorerFreeSpace::setTimings(int debounce, int period, int minInterval) {
     g_period = period > 0 ? period : 15000;
     g_minInterval = minInterval > 0 ? minInterval : 2000;
 }
+
+void ExplorerFreeSpace::setQueryTimeout(int ms) { g_timeout = ms > 0 ? ms : 5000; }
+int ExplorerFreeSpace::queryTimeoutMs() { return g_timeout; }
 
 bool ExplorerFreeSpace::isVirtualLocation(const QString& where) {
     if(where.isEmpty()) return true;
@@ -144,6 +126,9 @@ ExplorerFreeSpace::ExplorerFreeSpace(QObject* parent) : QObject(parent) {
     connect(debounce_, &QTimer::timeout, this, &ExplorerFreeSpace::start);
     periodic_ = new QTimer(this);
     connect(periodic_, &QTimer::timeout, this, &ExplorerFreeSpace::refresh);
+    timeout_ = new QTimer(this);
+    timeout_->setSingleShot(true);
+    connect(timeout_, &QTimer::timeout, this, &ExplorerFreeSpace::onTimeout);
 }
 
 ExplorerFreeSpace::~ExplorerFreeSpace() = default;
@@ -152,6 +137,8 @@ void ExplorerFreeSpace::setLocation(const QString& where) {
     if(where == location_) return;
     location_ = where;
     ++generation_;                       // a pending/slow answer for the old place is now stale
+    pending_ = false;
+    timeout_->stop();
     if(info_.valid) {                    // never show the previous drive's space for the new place while the answer is on its way
         info_ = Info();
         Q_EMIT changed(info_);
@@ -178,6 +165,8 @@ void ExplorerFreeSpace::setActive(bool active) {
     } else {
         periodic_->stop();
         debounce_->stop();
+        timeout_->stop();
+        pending_ = false;
         ++generation_;
         if(info_.valid) { info_ = Info(); Q_EMIT changed(info_); }
     }
@@ -186,11 +175,68 @@ void ExplorerFreeSpace::setActive(bool active) {
 void ExplorerFreeSpace::start() {
     if(!active_ || isVirtualLocation(location_)) return;
     lastStartMs_ = nowMs();
-    pool()->start(new Job(QPointer<ExplorerFreeSpace>(this), generation_, location_));
+    if(running_.contains(location_)) { pending_ = true; return; }     // one is still out for this very path (maybe stuck): ask again when it returns
+    int workers = g_workers.load();
+    do {
+        if(workers >= kMaxWorkers) {   // too many stuck: try again at the next tick (and say so once: the window shows no free space meanwhile)
+            if(!g_limitReported.exchange(true))
+                qWarning("free space: %d queries are still out (mounts that do not answer?); the limit was reached, no new query is started until one returns", kMaxWorkers);
+            return;
+        }
+    } while(!g_workers.compare_exchange_weak(workers, workers + 1));
+    running_.insert(location_);
+    timeout_->start(queryTimeoutMs());
+    const QPointer<ExplorerFreeSpace> owner(this);
+    const int generation = generation_;
+    const QString where = location_;
+    // One thread per query (a stuck mount holds only its own), detached: it hands its answer over through the application object, checked for
+    // the owner on the GUI thread, because posting straight to a window that is being destroyed would race its destructor.
+    auto* job = new std::function<void()>([owner, generation, where] {
+        ExplorerFreeSpace::Info info;
+        std::function<ExplorerFreeSpace::Info(const QString&)> hook;
+        { std::lock_guard<std::mutex> lock(overrideMutex()); hook = overrideFn(); }
+        info = hook ? hook(where) : ExplorerFreeSpace::query(where);
+        --g_workers;
+        g_limitReported = false;
+        if(QCoreApplication* app = QCoreApplication::instance())
+            QMetaObject::invokeMethod(app, [owner, generation, where, info] { if(owner) { owner->deliver(generation, info); owner->onQueryEnded(where); } }, Qt::QueuedConnection);
+    });
+    // pthread_create (not std::thread: this library is built without exceptions, and std::thread reports a failure by throwing): a failure to start
+    // (the per-user process limit, memory) gives back the slot taken above, otherwise the path would look "still running" and the worker count taken
+    // for good.
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    pthread_t thread;
+    const int rc = pthread_create(&thread, &attr, [](void* arg) -> void* {
+        std::unique_ptr<std::function<void()>> run(static_cast<std::function<void()>*>(arg));
+        (*run)();
+        return nullptr;
+    }, job);
+    pthread_attr_destroy(&attr);
+    if(rc != 0) {
+        delete job;
+        --g_workers;
+        running_.remove(where);
+        timeout_->stop();
+        qWarning("free space: could not start the query thread (%s); will try again at the next tick", strerror(rc));
+    }
+}
+
+void ExplorerFreeSpace::onQueryEnded(const QString& where) {
+    running_.remove(where);
+    if(where == location_ && pending_ && active_) { pending_ = false; refresh(); }
+}
+
+void ExplorerFreeSpace::onTimeout() {
+    if(!active_ || !running_.contains(location_)) return;
+    ++generation_;                       // whatever it answers later is stale: the window shows no free space for a drive that does not answer
+    if(info_.valid) { info_ = Info(); Q_EMIT changed(info_); }
 }
 
 void ExplorerFreeSpace::deliver(int generation, const Info& info) {
     if(generation != generation_ || !active_) return;   // stale: the folder changed (or the option was turned off) while it ran
+    timeout_->stop();
     if(info == info_) return;
     info_ = info;
     Q_EMIT changed(info_);

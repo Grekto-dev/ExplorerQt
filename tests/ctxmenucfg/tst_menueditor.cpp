@@ -15,6 +15,7 @@
 #include <QAbstractScrollArea>
 #include <QPalette>
 #include <QPlainTextEdit>
+#include <QTextEdit>
 #include <QPointer>
 #include <QPushButton>
 #include <QScopedPointer>
@@ -24,6 +25,8 @@
 #include <QTabBar>
 #include <QTest>
 #include <QWindow>
+#include <fcntl.h>
+#include <sys/stat.h>
 #include <QTreeWidget>
 
 namespace EMC = PCManFM::ExplorerMenuConfig;
@@ -109,6 +112,33 @@ private Q_SLOTS:
     }
     void init() { QDir(dir_.path() + QStringLiteral("/config")).removeRecursively(); }
     void cleanup() { ed_.reset(); Store::setFilePathOverride(QString()); }
+
+    // L3: the editor's configuration and the fingerprint that later detects another writer must come from the SAME read of the file. The cache
+    // of the store is keyed by size + mtime, so a write that keeps both (same-length content, mtime put back) is the deterministic form of "the
+    // file changed between the two reads": the editor used to show the cached text while registering the NEW file as what it had read, and the
+    // next Aplicar overwrote it without the conflict question.
+    void theEditorShowsTheFileItFingerprinted() {
+        Store::setFilePathOverride(storePath());
+        const auto cfgWith = [](const char* id, const char* label) {
+            Config c = EMC::defaultConfig();
+            Entry e; e.id = S(id); e.kind = Kind::Custom; e.label = S(label); e.command.program = S("/bin/true");
+            c.item.push_back(e);
+            return c;
+        };
+        QVERIFY(Store::setCurrent(cfgWith("custom.aaaa", "Alfa")));   // the store has now read (and cached) this very file
+        const QString path = storePath();
+        struct stat st;
+        QVERIFY(::stat(QFile::encodeName(path).constData(), &st) == 0);
+        const QByteArray other = EMC::toJson(cfgWith("custom.bbbb", "Beta"));
+        { QFile f(path); QVERIFY(f.open(QIODevice::ReadOnly)); QCOMPARE(qint64(other.size()), f.size()); }
+        { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate)); QCOMPARE(f.write(other), qint64(other.size())); }
+        const struct timespec times[2] = {st.st_atim, st.st_mtim};
+        QVERIFY(::utimensat(AT_FDCWD, QFile::encodeName(path).constData(), times, 0) == 0);   // same size, same mtime: the cache cannot tell
+        ed_.reset(new ExplorerMenuEditor(nullptr));
+        ed_->setAttribute(Qt::WA_DeleteOnClose, false);
+        QVERIFY2(order(ed_->config()).contains(S("custom.bbbb")) && !order(ed_->config()).contains(S("custom.aaaa")),
+                 qPrintable(order(ed_->config()).join(QLatin1Char(' ')) + QStringLiteral(": the editor shows text that is not the file it fingerprinted")));
+    }
 
     // ---- presentation -----------------------------------------------------------------------------------------------------------
     void opensWithEveryStandardEntryLockedAndNothingToApply() {
@@ -564,6 +594,139 @@ private Q_SLOTS:
     }
 
     // ---- window ------------------------------------------------------------------------------------------------------------------
+
+    // ---- security review: what the user is asked to confirm must be the whole truth ---------------------------------------------
+    void importReviewShowsTheWholeCommandNotJustItsEnds() {
+        open();
+        const QString payload = S("PAYLOAD-HIDDEN-IN-THE-MIDDLE;touch /tmp/never");
+        const QString longArg = QString(1900, QLatin1Char('A')) + payload + QString(1900, QLatin1Char('B'));   // 3.8k characters: a column would elide the middle
+        Config incoming = EMC::defaultConfig();
+        Entry big; big.id = S("custom.big"); big.kind = Kind::Custom; big.label = S("Inocente");
+        big.command.program = S("/usr/bin/printf"); big.command.args = {S("--"), longArg, S("naïve café"), S("line1\nline2")};
+        big.filter.include = {S("*.png"), S("image/*")}; big.filter.exclude = {S("*.tmp")}; big.filter.minSelected = 2;
+        Entry interp; interp.id = S("custom.interp"); interp.kind = Kind::Custom; interp.label = S("Script");
+        interp.command.program = S("python3"); interp.command.args = {S("-c"), S("import os")};
+        incoming.item.push_back(big);
+        incoming.item.push_back(interp);
+        const QString file = dir_.path() + QStringLiteral("/review.json");
+        { QFile f(file); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(EMC::toJson(incoming)); }
+        ExplorerMenuImportDialog* dlg = ed_->importFile(file);
+        QVERIFY(dlg);
+        auto* pane = child<QPlainTextEdit>(dlg, "menuEditorImportDetail");
+        QVERIFY2(pane, "the review has no panel with the whole command");
+        QVERIFY(pane->isReadOnly());
+        QCOMPARE(pane->lineWrapMode(), QPlainTextEdit::WidgetWidth);                  // long lines wrap, they are not cut or elided
+        const QString text = pane->toPlainText();
+        QVERIFY2(text.contains(payload), "the hidden middle of a long argument is not shown");
+        QVERIFY2(text.contains(longArg), "the long argument is not shown in full");
+        QVERIFY(text.contains(S("naïve café")));
+        QVERIFY2(text.contains(S("line1\\nline2")), "a line break inside an argument must be visible as an escape");
+        QVERIFY(text.contains(S("*.png")) && text.contains(S("image/*")) && text.contains(S("*.tmp")));   // the filters are part of what is confirmed
+        QVERIFY(text.contains(S("python3")));
+        // the list row is elided in the middle by the column, so what could hide there is announced at its start
+        const QString row0 = dlg->commandTree()->topLevelItem(0)->text(2);
+        QVERIFY2(row0.startsWith(S("[LINHA LONGA]")) && row0.contains(S("[NÃO ASCII]")), qPrintable(row0.left(60)));
+        // the interpreter running inline code is flagged like a shell, in the list and in the panel
+        QVERIFY(dlg->commandTree()->topLevelItem(1)->text(2).contains(S("SHELL")));
+        QVERIFY(text.contains(S("[SHELL]")));
+        // highlights: non-ASCII characters, the escape, and the long line
+        int nonAscii = 0, escapes = 0, longLines = 0;
+        for(const QTextEdit::ExtraSelection& sel : pane->extraSelections()) {
+            const QString chosen = sel.cursor.selectedText();
+            const QString kind = sel.format.property(QTextFormat::UserProperty).toString();
+            if(kind == S("nonascii")) { ++nonAscii; QVERIFY(!chosen.isEmpty() && chosen.at(0).unicode() > 0x7f); }
+            else if(kind == S("escape")) ++escapes;
+            else if(kind == S("long")) ++longLines;
+        }
+        QVERIFY2(nonAscii >= 2, qPrintable(QString::number(nonAscii)));   // ï, é (and the other accent)
+        QVERIFY2(escapes >= 1, qPrintable(QString::number(escapes)));
+        QVERIFY2(longLines >= 1, qPrintable(QString::number(longLines)));
+        // selecting a row of the list brings its section into view
+        dlg->commandTree()->setCurrentItem(dlg->commandTree()->topLevelItem(1));
+        QVERIFY(pane->textCursor().position() > 0);
+        dlg->reject();
+    }
+    void importOfAFileWithABidiLabelIsRefusedWithItsPointer() {
+        open();
+        Config incoming = EMC::defaultConfig();
+        Entry e; e.id = S("custom.bidi"); e.kind = Kind::Custom; e.label = S("Abrir\u202E nigeb"); e.command.program = S("/bin/true");
+        incoming.item.push_back(e);
+        const QString file = dir_.path() + QStringLiteral("/bidi.json");
+        { QFile f(file); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(EMC::toJson(incoming)); }
+        QVERIFY(!ed_->importFile(file));
+        auto* list = ed_->findChild<QPlainTextEdit*>(QStringLiteral("menuEditorImportErrorList"));
+        QVERIFY(list);
+        QVERIFY2(list->toPlainText().contains(S("/menus/item/")) && list->toPlainText().contains(S("/label")), qPrintable(list->toPlainText()));
+    }
+    void anEditorOpenedBeforeTheModalDialogIsReparentedWhenTheDialogReopens() {
+        // 1st use: opened from a plain window (independent). Then Folder Options (application-modal) opens again and the user clicks
+        // «Personalizar…» again: the SAME editor is raised, and it must take input although it was created with no transient parent.
+        QWidget plain;
+        plain.show();
+        auto* editor = ExplorerMenuEditor::showFor(&plain);
+        QVERIFY(editor && !editor->windowHandle()->transientParent());
+        QVERIFY(QTest::qWaitForWindowExposed(editor));
+        QDialog dlg;
+        dlg.setWindowModality(Qt::ApplicationModal);
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        auto* again = ExplorerMenuEditor::showFor(&dlg);
+        QCOMPARE(again, editor);
+        QVERIFY(editor->windowHandle()->transientParent());
+        QCOMPARE(editor->windowHandle()->transientParent(), dlg.windowHandle());
+        auto* surfaces = editor->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
+        QVERIFY(surfaces);
+        QVERIFY(QTest::qWaitForWindowExposed(editor));
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 1);                                    // a real click reaches the editor
+        dlg.accept();
+        QCoreApplication::processEvents();
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 0);                                    // and it is independent again
+        editor->close();
+    }
+    void aFileChangedBehindTheEditorIsNotOverwrittenSilently() {
+        Config base = EMC::defaultConfig();
+        open(&base);
+        const QString mine = addValidCustom(S("Minha"));
+        // another window/process applies a different configuration meanwhile
+        Config theirs = EMC::defaultConfig();
+        Entry t; t.id = S("custom.theirs"); t.kind = Kind::Custom; t.label = S("Deles"); t.command.program = S("/bin/true");
+        theirs.item.push_back(t);
+        QString error;
+        QVERIFY(Store::save(storePath(), theirs, &error));
+        const QByteArray theirBytes = [&] { QFile f(storePath()); f.open(QIODevice::ReadOnly); return f.readAll(); }();
+        int asked = 0;
+        auto choice = ExplorerMenuEditor::Conflict::Cancel;
+        ExplorerMenuEditor::setConflictHandler([&](QWidget*) { ++asked; return choice; });
+        // Cancelar: nothing is written, the edits stay
+        QVERIFY(!ed_->apply());
+        QCOMPARE(asked, 1);
+        QVERIFY(QFile(storePath()).exists());
+        { QFile f(storePath()); QVERIFY(f.open(QIODevice::ReadOnly)); QCOMPARE(f.readAll(), theirBytes); }
+        QVERIFY(findIn(ed_->config().item, mine));
+        QVERIFY(ed_->dirty());
+        // Recarregar: the window takes what is on disk and drops its edits
+        choice = ExplorerMenuEditor::Conflict::Reload;
+        QVERIFY(!ed_->apply());
+        QCOMPARE(asked, 2);
+        QVERIFY(findIn(ed_->config().item, S("custom.theirs")));
+        QVERIFY(!findIn(ed_->config().item, mine));
+        QVERIFY(!ed_->dirty());
+        // once reloaded the next Aplicar is not a conflict
+        const QString again = addValidCustom(S("De novo"));
+        QVERIFY(ed_->apply());
+        QCOMPARE(asked, 2);
+        QVERIFY(findIn(Store::load(storePath()).config.item, again));
+        // Sobrescrever: it is applied over the other change
+        QVERIFY(Store::save(storePath(), theirs, &error));
+        const QString third = addValidCustom(S("Terceira"));
+        choice = ExplorerMenuEditor::Conflict::Overwrite;
+        QVERIFY(ed_->apply());
+        QCOMPARE(asked, 3);
+        QVERIFY(findIn(Store::load(storePath()).config.item, third));
+        ExplorerMenuEditor::setConflictHandler({});
+    }
     void geometryIsRememberedBetweenOpenings() {
         open();
         ed_->resize(781, 563);

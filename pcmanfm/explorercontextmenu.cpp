@@ -7,6 +7,8 @@
 #include "explorercleanicon.h"
 #include "explorertokens.h"
 #include "explorermenuengine.h"
+#include "explorermenustore.h"
+#include <QElapsedTimer>
 #include <QMimeDatabase>
 #include <QUrl>
 #include <libfm-qt6/core/bookmarks.h>
@@ -229,7 +231,12 @@ QString faithfulUtf8(const char* bytes, bool* lossy) {
     return s;
 }
 
-EMC::Item itemFor(const Fm::FileInfoPtr& f) {
+CustomizationStats& stats() { static CustomizationStats s; return s; }
+
+// `mimes`: the selection's MIME types are only needed when a filter asks for them; each distinct type is expanded (aliases + ancestors) once
+// per menu, not once per file.
+EMC::Item itemFor(const Fm::FileInfoPtr& f, bool withMimes, QHash<QString, QStringList>* mimeCache) {
+    ++stats().itemsBuilt;
     EMC::Item it;
     bool lossy = false;
     it.name = faithfulUtf8(f->path().baseName().get(), &lossy);
@@ -237,16 +244,23 @@ EMC::Item itemFor(const Fm::FileInfoPtr& f) {
     it.url = faithfulUtf8(f->path().uri().get(), &lossy);
     it.lossy = lossy;
     it.type = f->isDir() ? EMC::TargetType::Folder : EMC::TargetType::File;
-    if(f->mimeType()) {
+    if(withMimes && f->mimeType()) {
         const QString mime = QString::fromUtf8(f->mimeType()->name());
-        it.mimes << mime;
-        const QMimeType mt = QMimeDatabase().mimeTypeForName(mime);
-        if(mt.isValid()) { it.mimes << mt.aliases(); it.mimes << mt.allAncestors(); }
+        auto cached = mimeCache->constFind(mime);
+        if(cached == mimeCache->constEnd()) {
+            QStringList all{mime};
+            ++stats().mimeLookups;
+            const QMimeType mt = QMimeDatabase().mimeTypeForName(mime);
+            if(mt.isValid()) { all << mt.aliases(); all << mt.allAncestors(); }
+            cached = mimeCache->insert(mime, all);
+        }
+        it.mimes = cached.value();
     }
     return it;
 }
 
 void customizeMenu(QMenu* menu, const QHash<QString, QAction*>& actions, EMC::Context ctx, bool classic) {
+    if(!EMC::changesMenu(ExplorerMenuStore::current(), ctx.surface)) return;   // the factory configuration: the menu stays as it was built
     ctx.classic = classic;
     ExplorerMenuEngine::Builtins builtins;
     for(auto it = actions.begin(); it != actions.end(); ++it) if(it.value()) builtins.actions.insert(it.key(), it.value());
@@ -256,14 +270,32 @@ void customizeMenu(QMenu* menu, const QHash<QString, QAction*>& actions, EMC::Co
 }
 
 void customizeFileMenu(Fm::FileMenu* menu, const QHash<QString, QAction*>& actions, bool classic) {
+    QElapsedTimer timer;
+    timer.start();
+    // The factory configuration changes nothing: do not even look at the selection (a right click on thousands of files must cost nothing).
+    const EMC::Config& config = ExplorerMenuStore::current();
+    if(!EMC::changesMenu(config, EMC::Surface::Item)) { ++stats().menusSkipped; return; }
+    ++stats().menusCustomized;
     EMC::Context ctx;
     ctx.surface = EMC::Surface::Item;
-    for(const auto& f : menu->files()) ctx.items.push_back(itemFor(f));
+    const Fm::FileInfoList& files = menu->files();
+    if(files.size() <= size_t(EMC::kMaxItemsForCustomEntries)) {
+        const bool withMimes = EMC::filtersByMime(config, EMC::Surface::Item);
+        QHash<QString, QStringList> mimeCache;
+        ctx.items.reserve(qsizetype(files.size()));
+        for(const auto& f : files) ctx.items.push_back(itemFor(f, withMimes, &mimeCache));
+    } else {
+        // Too many files to evaluate a filter for each of them without freezing the menu: the standard entries still follow the configured
+        // order, the custom entries (which depend on every file) are left out for this selection.
+        ++stats().menusSkipped;
+    }
     ctx.folder = nativePath(menu->cwd());
     customizeMenu(menu, actions, ctx, classic);
+    stats().micros += timer.nsecsElapsed() / 1000;
 }
 
 void customizeFolderMenu(Fm::FolderMenu* menu, const QHash<QString, QAction*>& actions, const Fm::FilePath& folder, bool classic) {
+    if(!EMC::changesMenu(ExplorerMenuStore::current(), EMC::Surface::Background)) { ++stats().menusSkipped; return; }
     EMC::Context ctx;
     ctx.surface = EMC::Surface::Background;
     EMC::Item it;
@@ -882,6 +914,9 @@ void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& part
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
                                {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, false);
 }
+
+CustomizationStats customizationStats() { return stats(); }
+void resetCustomizationStats() { stats() = CustomizationStats(); }
 
 }  // namespace ExplorerContextMenu
 }  // namespace PCManFM

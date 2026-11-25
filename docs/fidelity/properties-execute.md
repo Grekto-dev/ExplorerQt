@@ -10,8 +10,16 @@ Implementação: `pcmanfm/explorerproperties.{h,cpp}` (`execStateOf`, `execApply
 O Linux não tem um «atributo executável» único: há três bits `x` (dono, grupo, outros). A caixa os resume assim:
 
 - **Quem pode ler** = as classes (dono/grupo/outros) com o bit `r`; se **ninguém** lê o arquivo, só o dono conta.
-- **Marcado (permitir)** = ligar `x` para cada classe que pode ler. Os demais bits (`r`, `w`, setuid, setgid, sticky) **não mudam**.
-  Ex.: `0644 → 0755`, `0640 → 0750`, `0600 → 0700`, `0444 → 0555`, `04640 → 04750`. Não se dá execução a quem não podia ler (e não depende da umask).
+- **Marcado (permitir)** = ligar `x` para cada classe que pode ler. Os bits `r`, `w` e sticky **não mudam**; setuid/setgid só mudam como descrito abaixo.
+  Ex.: `0644 → 0755`, `0640 → 0750`, `0600 → 0700`, `0444 → 0555`, `01640 → 01750`. Não se dá execução a quem não podia ler (e não depende da umask).
+- **setuid/setgid inertes não são armados** (revisão de segurança). Semântica do kernel: `S_ISUID` age assim que **qualquer** bit `x` (dono, grupo ou outros) permite executar o arquivo
+  (`04050` roda como o dono para o grupo, mesmo sem `x` do dono); `S_ISGID` só age com o `x` do **grupo** (sem ele é um marcador legado de trava). Em arquivo sem nenhum `x`, `S_ISUID` é inerte;
+  em arquivo sem `x` do grupo, `S_ISGID` é inerte. Ligar `x` os **ativaria** (`04644 → 04755` passaria a rodar como o dono), o que a caixa «Permitir execução do arquivo como um programa»
+  nunca prometeu. Decisão: **limpar** o bit que esta mesma mudança ativaria: `S_ISUID` quando o arquivo não tinha nenhum `x` e passa a ter algum (`04644 → 0755`, `04040 → 0050`, `04004 → 0005`,
+  `04044 → 0055`); `S_ISGID` quando o `x` do grupo é ligado agora (`02644 → 0755`, `02745 → 0755`). Um bit que já agia (`04755`, `02755`, `04050`, `04054 → 04055`) é preservado.
+  Optou-se por limpar em vez de pedir confirmação: a caixa é de um clique, o setuid inerte não tem efeito a perder e quem o quer ativo usa «Editar…». Proibir (`x` desligado) nunca mexe neles.
+  Testes: `executeStateTable` (linhas `04644`, `02644`, `06644`, `02745`, `04755`, `04744`, `01644`, `04040`, `04004`, `04044`, `06040`, `04050`, `04054`),
+  `executeAllowedOnAFileWithInertSetuidDoesNotArmIt` (arquivo real).
 - **Desmarcado (proibir)** = desligar `x` de dono, grupo e outros (`0755 → 0644`). Os demais bits continuam.
 - **Estado exibido**: *Desmarcado* quando não há nenhum bit `x`; *Marcado* quando toda classe que pode ler tem `x` (o que «Marcado» produz);
   **Parcial (tri-state)** em qualquer outro caso (ex.: `0744`, só o dono executa mas o grupo lê). Parcial não muda nada por si só: o botão Aplicar
@@ -36,3 +44,11 @@ O Linux não tem um «atributo executável» único: há três bits `x` (dono, g
 Legenda «Executar» + linha fina + caixa com a legenda quebrando em mais de uma linha quando precisa (`ClassicCheck::setWrapWidth`; a caixa de 13 px fica na
 primeira linha). Nada é cortado em nenhum DPR/escala de fonte (auditoria `tests/textfit` + `propertiesExecuteGroup`); a página rola quando a janela está
 limitada à tela.
+
+## Falhas explicadas (revisão de segurança)
+- **Sem `/proc`**: a mudança é feita pelo descritor (`/proc/self/fd/N`, para não seguir um link trocado). Num sistema sem `/proc` montado o erro do `chmod` era
+  «No such file or directory» (enganoso: o arquivo existe). Agora: «não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo
+  sem seguir links simbólicos)». Teste `executeWithoutProcExplainsItInsteadOfSayingNoSuchFile` (gancho `setProcFdDirForTest`).
+- **`chmod` aceito e sem efeito** (vfat, ntfs, alguns FUSE, que têm um modo fixo): depois do `chmod` o modo é relido e os bits `x` comparados; se não mudaram, o erro
+  «o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE…)» aparece (o diálogo continua aberto e a caixa
+  mostra o que está no disco). Teste `executeWarnsWhenTheFilesystemAcceptsChmodButKeepsTheMode` (gancho `setChmodForTest`).

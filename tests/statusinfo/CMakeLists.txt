@@ -12,3 +12,11 @@ foreach(_dpr IN ITEMS 1 1.5 2)
     set_tests_properties(statusinfo-dpr${_tag} PROPERTIES TIMEOUT 120
         ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_si_env}")
 endforeach()
+
+# The same centring with the shadow margin of the composited X11 chrome (forced on offscreen): the centre must stay the one of the VISIBLE window.
+foreach(_dpr IN ITEMS 1 2)
+    string(REPLACE "." "" _tag "${_dpr}")
+    add_test(NAME statusinfo-shadow-dpr${_tag} COMMAND tst_statusinfo centredOnTheWholeWindow staysCentredWhileTheWindowIsResized aNarrowBarElidesInTheMiddleWithATooltip)
+    set_tests_properties(statusinfo-shadow-dpr${_tag} PROPERTIES TIMEOUT 120
+        ENVIRONMENT "EXPLORER_WINDOW_CHROME=translucent;EXPLORER_WINDOW_SHADOW=1;EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_si_env}")
+endforeach()

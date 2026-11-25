@@ -9,6 +9,7 @@
 //   * standard entries (padlock) can be moved but never removed or edited; custom entries/submenus/separators are free;
 //   * Importar validates first and asks for confirmation (listing every command it brings) before anything is changed; nothing is executed.
 #include "explorermenuconfig.h"
+#include "explorermenustore.h"
 #include "explorerwindowshape.h"
 #include <QDialog>
 #include <QList>
@@ -91,6 +92,10 @@ public:
     ExplorerMenuImportDialog* importFile(const QString& path);
     void importConfig(const ExplorerMenuConfig::Config& imported, ExplorerMenuConfig::ImportMode mode);   // what the review dialog's OK does
 
+    // The file on disk changed since this window read it (another window or process wrote it): what Aplicar does about it.
+    enum class Conflict { Cancel, Reload, Overwrite };
+    static void setConflictHandler(std::function<Conflict(QWidget* parent)> handler);
+
     // Hooks for tests: replace the question boxes / the message of failures.
     static void setConfirmHandler(std::function<bool(QWidget* parent, const QString& title, const QString& text)> handler);
     static QString argsToText(const QStringList& args);
@@ -131,7 +136,13 @@ private:
     Qt::Edges edgesAt(const QPoint& pos) const;
     QList<ExplorerMenuConfig::Entry>& rootList() { return working_.layout(surface_); }
 
+    void attachToModal(QWidget* modal);                                // transient window of an application-modal dialog (exempt from its input block)
+    void reloadFromDisk();
+    Conflict askConflict();
+
     ExplorerMenuConfig::Config working_, applied_;
+    ExplorerMenuStore::Fingerprint openedFp_;                          // the file as this window last read/wrote it: another writer is detected by comparing
+    QPointer<QWidget> modalOwner_;
     QList<ExplorerMenuConfig::Config> history_;
     int pos_ = 0;
     ExplorerMenuConfig::Surface surface_ = ExplorerMenuConfig::Surface::Item;
@@ -165,6 +176,7 @@ public:
     ExplorerMenuConfig::ImportMode mode() const;
     const ExplorerMenuConfig::Config& imported() const { return parsed_.config; }
     QTreeWidget* commandTree() const { return commands_; }
+    QPlainTextEdit* detailPane() const { return detail_; }
     QCheckBox* understood() const { return understood_; }
     QPushButton* importButton() const { return import_; }
     QString summary() const;
@@ -176,6 +188,8 @@ private:
     ExplorerMenuConfig::ParseResult parsed_;
     QList<ExplorerMenuConfig::CommandInfo> commandList_;
     QTreeWidget* commands_ = nullptr;
+    QPlainTextEdit* detail_ = nullptr;
+    QList<int> sectionStart_;                                          // document position of each command's section in the panel
     QCheckBox* understood_ = nullptr;
     QPushButton* import_ = nullptr;
     QAbstractButton *merge_ = nullptr, *replace_ = nullptr;
