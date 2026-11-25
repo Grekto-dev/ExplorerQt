@@ -85,12 +85,13 @@ if(ENABLE_HEAVY_TRANSFER_TESTS)
     if(NOT EXISTS "${LIBFMQT_SOURCE_DIR}/core/filetransferjob.h" OR NOT EXISTS "${LIBFMQT_INCLUDE_DIR}/fm-qt6_export.h")
         message(FATAL_ERROR "Heavy transfer tests require a built private overlay; run scripts/fidelity/build-libfm-overlay.sh")
     endif()
+    # The dialog now depends on the window chrome, the speed graph and the conflict pages (explorerdialogchrome / explorerwindowshape /
+    # explorerspeedgraph / explorerconflictdialog / explorertransferformat): the production core provides them, so the controller and the
+    # dialog are no longer compiled a second time here (that would also duplicate their moc objects).
     add_executable(tst_explorertransfercontroller
-        ${PROJECT_SOURCE_DIR}/tests/transfer/tst_explorertransfercontroller.cpp
-        ${PROJECT_SOURCE_DIR}/pcmanfm/explorertransfercontroller.cpp
-        ${PROJECT_SOURCE_DIR}/pcmanfm/explorertransferdialog.cpp)
+        ${PROJECT_SOURCE_DIR}/tests/transfer/tst_explorertransfercontroller.cpp)
     target_include_directories(tst_explorertransfercontroller PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${LIBFMQT_SOURCE_DIR} ${LIBFMQT_INCLUDE_DIR})
-    target_link_libraries(tst_explorertransfercontroller PRIVATE Qt6::Core Qt6::Test Qt6::Widgets fm-qt6)
+    target_link_libraries(tst_explorertransfercontroller PRIVATE pcmanfm-core Qt6::Core Qt6::Test Qt6::Widgets fm-qt6)
     add_test(NAME transfer-controller-heavy COMMAND tst_explorertransfercontroller)
     set_tests_properties(transfer-controller-heavy PROPERTIES TIMEOUT 360 LABELS "heavy;transfer" RUN_SERIAL TRUE
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
@@ -252,3 +253,4 @@ endif()
 
 # Rounded corners of the main window (offscreen pixel tests; the optional X11 verifier is registered there too).
 add_subdirectory(windowshape)
+add_subdirectory(transferdlg)

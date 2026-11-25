@@ -26,6 +26,10 @@ set(pcmanfm_CORE_SRCS
     explorercomputersource.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp
+    explorertransferformat.cpp
+    explorerspeedgraph.cpp
+    explorerdialogchrome.cpp
+    explorerconflictdialog.cpp
     tabpage.cpp
     tabbar.cpp
     statusbar.cpp

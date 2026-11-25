@@ -1,20 +1,30 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorertransferdialog.h"
+#include "explorerconflictdialog.h"
+#include "explorerspeedgraph.h"
 #include "explorertransfercontroller.h"
+#include "explorertransferformat.h"
 #include <fileoperation.h>
 
+#include <QCoreApplication>
+#include <QDir>
 #include <QFileInfo>
 #include <QFocusEvent>
 #include <QFontMetrics>
-#include <QLocale>
+#include <QGuiApplication>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPropertyAnimation>
+#include <QSettings>
+#include <QStandardPaths>
 #include <QVBoxLayout>
 #include <algorithm>
 #include <cmath>
+#include <gio/gio.h>
+#include <memory>
 
-// Geometry/colours measured from the Windows 11 copy dialog; see
-// docs/fidelity/transfer-dialog-measurements.md. 96 DPI, device pixel ratio 1.
+// Geometry/colours measured from the Windows 11 copy dialog; see docs/fidelity/transfer-dialog-measurements.md (dark, phase 3)
+// and docs/fidelity/transfer-dialog.md (light, running graph, texts, conflict). 96 DPI, device pixel ratio 1.
 namespace {
 constexpr int kWidth = 449;
 constexpr int kCollapsedHeight = 165;
@@ -25,29 +35,18 @@ constexpr int kContentX = 27;          // bar/graph outer left edge
 constexpr int kContentWidth = 395;     // bar/graph outer width (with border)
 constexpr int kBarY = 90;
 constexpr int kBarHeight = 15;
-constexpr int kGraphHeight = 80;
-const QColor kBackground(44, 44, 44);        // #2C2C2C
-const QColor kAccentRunning(96, 205, 255);   // #60CDFF
-const QColor kAccentPaused(252, 225, 0);     // #FCE100
-const QColor kGlyph(255, 255, 255);
-const QColor kGlyphDim(121, 121, 121);       // #797979 (dimmed ▶ while cancelling)
-const QColor kBorder(87, 87, 87);            // #575757
-const QColor kTrack(56, 56, 56);             // #383838
-
-QColor blend(const QColor& base, const QColor& over, double amount) {
-    const auto mix = [amount](int a, int b) { return int(a + (b - a) * amount + 0.5); };
-    return QColor(mix(base.red(), over.red()), mix(base.green(), over.green()), mix(base.blue(), over.blue()));
-}
+constexpr qint64 kLiveSampleIntervalMs = 1000;   // the live feed samples once per second (the graph updates about every second)
 
 // Buttons are drawn by hand: keep them out of the QDialog default-button logic (Enter must not trigger them)
 // and draw a focus indicator only for keyboard focus (Tab/Backtab/Shortcut), never at rest or after a click.
 class FocusRingButton : public QPushButton {
 public:
-    explicit FocusRingButton(QWidget* parent) : QPushButton(parent) {
+    FocusRingButton(const ExplorerDialogTheme* theme, QWidget* parent) : QPushButton(parent), theme_(theme) {
         setAutoDefault(false);
         setDefault(false);
         setFlat(true);
         setFocusPolicy(Qt::TabFocus);
+        setCursor(Qt::ArrowCursor);   // observed: the pointer stays an arrow over the buttons and the footer row
     }
 protected:
     bool keyboardFocus() const {
@@ -59,12 +58,13 @@ protected:
         p.save();
         p.setRenderHint(QPainter::Antialiasing, false);
         p.setBrush(Qt::NoBrush);
-        p.setPen(QPen(QColor(255, 255, 255), 1));
+        p.setPen(QPen(theme_->focusRing, 1));
         p.drawRect(r.adjusted(1, 1, -2, -2));
         p.restore();
     }
     void focusInEvent(QFocusEvent* e) override { focusReason_ = e->reason(); QPushButton::focusInEvent(e); update(); }
     void focusOutEvent(QFocusEvent* e) override { QPushButton::focusOutEvent(e); focusReason_ = Qt::OtherFocusReason; update(); }
+    const ExplorerDialogTheme* theme_;
 private:
     Qt::FocusReason focusReason_ = Qt::OtherFocusReason;
 };
@@ -72,7 +72,7 @@ private:
 // Glyphs are drawn, not font characters: no Segoe/Windows font or shell asset is bundled (the MIT Fluent glyphs are credited in icons/fluent/NOTICE).
 class GlyphButton final : public FocusRingButton {
 public:
-    explicit GlyphButton(const QString& glyph, QWidget* parent) : FocusRingButton(parent) {
+    GlyphButton(const QString& glyph, const ExplorerDialogTheme* theme, QWidget* parent) : FocusRingButton(theme, parent) {
         setProperty("glyph", glyph);
     }
     void setGlyph(const QString& glyph) { setProperty("glyph", glyph); update(); }
@@ -82,10 +82,10 @@ protected:
         p.setRenderHint(QPainter::Antialiasing);
         if(isEnabled() && (underMouse() || isDown())) {
             p.setPen(Qt::NoPen);
-            p.setBrush(QColor(255, 255, 255, isDown() ? 10 : 16));
+            p.setBrush(isDown() ? theme_->pressed : theme_->hover);
             p.drawRoundedRect(QRectF(rect()).adjusted(1, 1, -1, -1), 4, 4);
         }
-        const QColor colour = isEnabled() ? kGlyph : kGlyphDim;
+        const QColor colour = isEnabled() ? theme_->glyph : theme_->glyphDim;
         const QPointF c(width() / 2.0, height() / 2.0);
         const QString glyph = property("glyph").toString();
         p.setPen(Qt::NoPen);
@@ -113,15 +113,15 @@ protected:
 // Footer row "⌄ Mais detalhes": chevron at x 32..40 and text at x 52 (dialog coordinates).
 class FooterButton final : public FocusRingButton {
 public:
-    explicit FooterButton(QWidget* parent) : FocusRingButton(parent) { setCursor(Qt::PointingHandCursor); }
+    explicit FooterButton(const ExplorerDialogTheme* theme, QWidget* parent) : FocusRingButton(theme, parent) {}
     bool expanded = false;
 protected:
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
-        if(underMouse() || isDown()) p.fillRect(rect().adjusted(2, 2, -2, -2), QColor(255, 255, 255, isDown() ? 6 : 10));
+        if(underMouse() || isDown()) p.fillRect(rect().adjusted(2, 2, -2, -2), isDown() ? theme_->pressed : theme_->hover);
         const double cy = height() / 2.0;
-        p.setPen(QPen(kGlyph, 1.1));
+        p.setPen(QPen(theme_->glyph, 1.1));
         p.setBrush(Qt::NoBrush);
         QPainterPath chevron;
         if(expanded) { chevron.moveTo(31, cy + 2); chevron.lineTo(35.5, cy - 2); chevron.lineTo(40, cy + 2); }
@@ -133,69 +133,6 @@ protected:
         p.drawText(QRectF(51, 0, width() - 51, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
         drawFocusRing(p, QRectF(rect()));
     }
-};
-
-// Speed graph: only ever plots rates computed from real byte observations.
-class SpeedGraph final : public QWidget {
-public:
-    explicit SpeedGraph(QWidget* parent) : QWidget(parent) {}
-    void setData(const QVector<ExplorerTransferDialog::SpeedSample>& samples, double progress, bool yellow) {
-        samples_ = samples; progress_ = progress; yellow_ = yellow; update();
-    }
-protected:
-    void paintEvent(QPaintEvent*) override {
-        QPainter p(this);
-        const QColor accent = yellow_ ? kAccentPaused : kAccentRunning;
-        const int w = width(), h = height();
-        p.fillRect(rect(), kBackground);
-        const bool hasData = !samples_.isEmpty();
-        const int plotRight = hasData ? 1 + int(std::clamp(progress_, 0.0, 1.0) * (w - 2) + 0.5) : 1;
-        if(hasData) p.fillRect(QRect(1, 1, plotRight - 1, h - 2), blend(kBackground, accent, 0.15));
-        // Measured (paused/yellow): vertical grid 60,58,40 and horizontal over the tint 89,83,34. No single alpha of
-        // the blend reproduces (60,58,40) (R needs a < .0793, B needs a > .0795), so the measured state uses the
-        // measured colours verbatim; the running (blue) state has no measurement and keeps the blend.
-        const QColor gridOut = yellow_ ? QColor(60, 58, 40) : blend(kBackground, accent, 0.08);
-        const QColor gridIn = yellow_ ? QColor(89, 83, 34) : blend(kBackground, accent, 0.22);
-        for(int k = 1; k < 10; ++k) {
-            const int x = int(w * k / 10.0 + 0.5);
-            p.fillRect(QRect(x, 1, 1, h - 2), x < plotRight ? gridIn : gridOut);
-        }
-        // Measured: 4 interior rows dividing the span between the two rings (y=1 and y=h-2) into 5 cells.
-        for(int k = 1; k < 5; ++k) {
-            const int y = int(std::lround(1.5 + (h - 3) * k / 5.0));
-            p.fillRect(QRect(1, y, plotRight - 1, 1), gridIn);
-            p.fillRect(QRect(plotRight, y, w - 1 - plotRight, 1), gridOut);
-        }
-        if(hasData) {
-            double peak = 0;
-            for(const auto& s : samples_) peak = std::max(peak, s.bytesPerSecond);
-            const double plotH = (h - 4) * 0.85;
-            const int bottom = h - 2;
-            QPolygonF poly;
-            bool first = true;
-            for(const auto& s : samples_) {
-                const double x = 1 + std::clamp(s.fraction, 0.0, 1.0) * (w - 2);
-                const double y = bottom - (peak > 0 ? s.bytesPerSecond / peak : 0) * plotH;
-                if(first) { poly << QPointF(x, bottom); first = false; }   // starts at the first REAL sample
-                poly << QPointF(x, y);
-            }
-            poly << QPointF(poly.last().x(), bottom);
-            p.setPen(Qt::NoPen);
-            p.setBrush(accent);
-            p.drawPolygon(poly);
-        }
-        // Measured: a 1 px #383838 ring sits just inside the border, over tint and curve alike.
-        p.setPen(kTrack);
-        p.setBrush(Qt::NoBrush);
-        p.drawRect(1, 1, w - 3, h - 3);
-        p.setPen(kBorder);
-        p.setBrush(Qt::NoBrush);
-        p.drawRect(0, 0, w - 1, h - 1);
-    }
-private:
-    QVector<ExplorerTransferDialog::SpeedSample> samples_;
-    double progress_ = 0;
-    bool yellow_ = false;
 };
 
 // File names are attacker-controlled. Control characters, line breaks and bidi/format characters (U+202A..202E,
@@ -219,23 +156,33 @@ QString plainToolTip(const QString& text) {
     return QStringLiteral("<span>") + text.toHtmlEscaped() + QStringLiteral("</span>");
 }
 
-QString formatRemaining(unsigned int seconds) {
-    if(seconds < 60) return QObject::tr("%1 s").arg(seconds);
-    if(seconds < 3600) return QObject::tr("%1 min %2 s").arg(seconds / 60).arg(seconds % 60);
-    return QObject::tr("%1 h %2 min").arg(seconds / 3600).arg((seconds % 3600) / 60);
+QString persistedPath() {
+    const QString forced = qEnvironmentVariable("EXPLORER_TRANSFER_DIALOG_CONF");
+    if(!forced.isEmpty()) return forced;
+    return QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/transfer-dialog.conf");
+}
+
+// Transfer windows open right now (for the cascade of simultaneous ones).
+QList<QPointer<ExplorerTransferDialog>>& openDialogs() {
+    static QList<QPointer<ExplorerTransferDialog>> list;
+    return list;
 }
 }  // namespace
 
 ExplorerTransferDialog::ExplorerTransferDialog(Fm::FileOperation* operation)
     : Fm::FileOperationDialog(operation), content_(new QWidget(this)),
       summary_(new QLabel(content_)), progressText_(new QLabel(content_)),
-      detailName_(new QLabel(content_)), detailRemaining_(new QLabel(content_)), detailItems_(new QLabel(content_)),
-      progress_(new QProgressBar(content_)), separator_(new QWidget(content_)), graph_(new SpeedGraph(content_)),
-      detailsButton_(new FooterButton(content_)),
-      pauseButton_(new GlyphButton(QStringLiteral("pause"), content_)),
-      cancelButton_(new GlyphButton(QStringLiteral("cancel"), content_)),
+      detailName_(new ExplorerElidedLabel(content_)), detailRemaining_(new QLabel(content_)), detailItems_(new QLabel(content_)),
+      progress_(new QProgressBar(content_)), separator_(new QWidget(content_)), graph_(new ExplorerSpeedGraph(content_)),
+      detailsButton_(nullptr), pauseButton_(nullptr), cancelButton_(nullptr),
       operation_(operation), backendJob_(operation->job()) {
     clock_.start();
+    chrome_ = new ExplorerDialogChrome(this, kWidth, kCollapsedHeight);
+    dark_ = ExplorerDialogTheme::paletteIsDark();
+    detailsButton_ = new FooterButton(&chrome_->theme(), content_);
+    pauseButton_ = new GlyphButton(QStringLiteral("pause"), &chrome_->theme(), content_);
+    cancelButton_ = new GlyphButton(QStringLiteral("cancel"), &chrome_->theme(), content_);
+    openDialogs().append(this);
     // Match the verb to the actual operation; don't label moves/deletes as copies.
     switch(operation->type()) {
     case Fm::FileOperation::Copy: verb_ = tr("Copiando"); break;
@@ -249,7 +196,7 @@ ExplorerTransferDialog::ExplorerTransferDialog(Fm::FileOperation* operation)
     // Retain libfm-qt's original widgets and their private state: merely hide
     // its presentation. Base error/conflict methods remain fully functional.
     for(QWidget* child : findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly))
-        if(child != content_) child->hide();
+        if(child != content_ && !qobject_cast<ExplorerDialogChrome*>(child) && !child->objectName().startsWith(QLatin1String("transfer"))) child->hide();
     if(layout()) {
         // The base dialog's own (now hidden) layout must not manage or squash content_:
         // its spacers/nested layouts gave content_ height 0 in the collapsed state.
@@ -258,20 +205,14 @@ ExplorerTransferDialog::ExplorerTransferDialog(Fm::FileOperation* operation)
         layout()->setEnabled(false);
     }
     content_->setObjectName(QStringLiteral("transferContent"));
-    content_->setAttribute(Qt::WA_StyledBackground, true);
-    content_->setStyleSheet(QStringLiteral("#transferContent{background:#2C2C2C;border:1px solid #3D3D3D;}"
-                                           "#transferContent QLabel{background:transparent;color:#FFFFFF;}"));
     summary_->setObjectName(QStringLiteral("transferSummary"));
     summary_->setTextFormat(Qt::RichText);
-    summary_->setStyleSheet(QStringLiteral("QLabel{color:#D0D0D0;font-size:12px;}"));
-    summary_->setText(tr("Copiando 1 item"));
+    summary_->setText(tr("Descobrindo itens"));
     progressText_->setObjectName(QStringLiteral("transferPercent"));
     progressText_->setTextFormat(Qt::PlainText);
-    progressText_->setStyleSheet(QStringLiteral("QLabel{font-size:14px;}"));
     progressText_->setText(tr("0% concluído"));
     for(QLabel* l : {detailName_, detailRemaining_, detailItems_}) {
         l->setTextFormat(Qt::PlainText);   // file names are untrusted: never interpreted as rich text
-        l->setStyleSheet(QStringLiteral("QLabel{font-size:12px;}"));
         l->hide();
     }
     detailName_->setObjectName(QStringLiteral("transferDetailName"));
@@ -283,26 +224,29 @@ ExplorerTransferDialog::ExplorerTransferDialog(Fm::FileOperation* operation)
     progress_->setTextVisible(false);
     separator_->setObjectName(QStringLiteral("transferSeparator"));
     separator_->setAttribute(Qt::WA_StyledBackground, true);
-    separator_->setStyleSheet(QStringLiteral("#transferSeparator{background:#4D4D4D;}"));
     graph_->setObjectName(QStringLiteral("transferSpeedGraph"));
     graph_->hide();
     detailsButton_->setObjectName(QStringLiteral("transferDetailsButton"));
     detailsButton_->setText(tr("Mais detalhes"));
     pauseButton_->setObjectName(QStringLiteral("pauseButton"));
     pauseButton_->setAccessibleName(tr("Pausar"));
-    pauseButton_->setToolTip(tr("Pausar"));
+    pauseButton_->setToolTip(tr("Pausar a operação"));
     pauseButton_->hide();
     cancelButton_->setObjectName(QStringLiteral("transferCancelButton"));
     cancelButton_->setAccessibleName(tr("Cancelar"));
     cancelButton_->setToolTip(tr("Cancelar"));
+    connect(chrome_, &ExplorerDialogChrome::closeRequested, this, &ExplorerTransferDialog::reject);
 
+    expanded_ = false;
     updateDetailTexts();
+    applyTheme();
     updatePresentation();
     relayout();
     updateTitle();
     connect(detailsButton_, &QPushButton::clicked, this, &ExplorerTransferDialog::toggleDetails);
     connect(pauseButton_, &QPushButton::clicked, this, &ExplorerTransferDialog::togglePause);
     connect(cancelButton_, &QPushButton::clicked, this, &ExplorerTransferDialog::reject);
+    if(rememberedDetailsExpanded()) setDetailsExpanded(true, false);
     if(operation && operation->isRunning() && operation->job()) {
         controller_ = new ExplorerTransferController(operation->job(), this);
         if(controller_->attachLate() && controller_->supportsPause()) {
@@ -317,22 +261,105 @@ ExplorerTransferDialog::ExplorerTransferDialog(Fm::FileOperation* operation)
     }
 }
 
+ExplorerTransferDialog::~ExplorerTransferDialog() {
+    openDialogs().removeAll(QPointer<ExplorerTransferDialog>(this));
+}
+
+ExplorerSpeedGraph* ExplorerTransferDialog::speedGraph() const { return graph_; }
+
+bool ExplorerTransferDialog::rememberedDetailsExpanded() {
+    return QSettings(persistedPath(), QSettings::IniFormat).value(QStringLiteral("DetailsExpanded"), false).toBool();
+}
+
+void ExplorerTransferDialog::forgetRememberedDetails() {
+    const QString path = persistedPath();
+    if(QFileInfo::exists(path)) QFile::remove(path);
+}
+
+void ExplorerTransferDialog::setDarkTheme(bool dark) {
+    if(dark_ == dark) return;
+    dark_ = dark;
+    applyTheme();
+}
+
+void ExplorerTransferDialog::applyTheme() {
+    const ExplorerDialogTheme t = ExplorerDialogTheme::of(dark_);
+    chrome_->setTheme(t);
+    graph_->setDark(dark_);
+    content_->setStyleSheet(QStringLiteral("#transferContent{background:transparent;border:none;}"
+                                           "#transferContent QLabel{background:transparent;color:%1;}")
+                            .arg(t.text.name()));
+    summary_->setStyleSheet(QStringLiteral("QLabel{font-size:12px;}"));
+    progressText_->setStyleSheet(QStringLiteral("QLabel{font-size:14px;}"));
+    for(QLabel* l : {detailName_, detailRemaining_, detailItems_}) l->setStyleSheet(QStringLiteral("QLabel{font-size:12px;}"));
+    separator_->setStyleSheet(QStringLiteral("#transferSeparator{background:%1;}").arg(t.separator.name()));
+    updatePresentation();
+    if(prepared_) setPrepared();
+    update();
+}
+
+void ExplorerTransferDialog::changeEvent(QEvent* e) {
+    Fm::FileOperationDialog::changeEvent(e);
+    if(e->type() == QEvent::ApplicationPaletteChange || e->type() == QEvent::PaletteChange) {
+        const bool dark = ExplorerDialogTheme::paletteIsDark();
+        if(dark != dark_) setDarkTheme(dark);
+    }
+}
+
+void ExplorerTransferDialog::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    chrome_->paint(p);
+}
+
+void ExplorerTransferDialog::resizeEvent(QResizeEvent* e) {
+    Fm::FileOperationDialog::resizeEvent(e);
+    chrome_->onResize();
+}
+
+void ExplorerTransferDialog::showEvent(QShowEvent* e) {
+    Fm::FileOperationDialog::showEvent(e);
+    chrome_->onShow();
+    if(!placed_) {
+        placed_ = true;
+        int index = 0;
+        for(const auto& other : openDialogs()) {
+            if(other == this) break;
+            if(other && other->isVisible()) ++index;
+        }
+        if(!testAttribute(Qt::WA_Moved)) chrome_->placeInitially(index);
+        // Opening: a short fade (own choice, the cadence of the capture could not resolve the Windows one).
+        const bool still = QGuiApplication::platformName() == QLatin1String("offscreen") || qEnvironmentVariable("EXPLORER_TRANSFER_ANIMATION") == QLatin1String("0");
+        if(!still) {
+            setWindowOpacity(0.0);
+            auto* fade = new QPropertyAnimation(this, "windowOpacity", this);
+            fade->setDuration(120);
+            fade->setStartValue(0.0);
+            fade->setEndValue(1.0);
+            fade->start(QAbstractAnimation::DeleteWhenStopped);
+        }
+    }
+}
+
 void ExplorerTransferDialog::relayout() {
     const int totalHeight = expanded_ ? kExpandedHeight : kCollapsedHeight;
-    setFixedSize(kWidth, totalHeight);
-    content_->setGeometry(0, 0, kWidth, totalHeight);   // height() is not yet updated for a never-shown dialog
+    chrome_->setVisibleSize(kWidth, totalHeight);   // fixed size = frame + shadow margin
+    const int m = chrome_->margin();
+    content_->setGeometry(m, m, kWidth, totalHeight);   // height() is not yet updated for a never-shown dialog
     const int sepY = expanded_ ? kExpandedSeparatorY : kCollapsedSeparatorY;
     summary_->setGeometry(28, 43, 393, 18);
     progressText_->setGeometry(28, 62, 320, 20);
     pauseButton_->setGeometry(350, 57, 32, 31);   // centre (366, 72.5) in the measured window
     cancelButton_->setGeometry(397, 57, 32, 31);  // centre (413, 72.5)
     progress_->setGeometry(kContentX, kBarY, kContentWidth, kBarHeight);
-    graph_->setGeometry(kContentX, kBarY, kContentWidth, kGraphHeight);
+    graph_->setGeometry(kContentX, kBarY, kContentWidth, ExplorerSpeedGraph::kHeight);
     detailName_->setGeometry(28, 181, 393, 16);
     detailRemaining_->setGeometry(28, 197, 393, 16);
     detailItems_->setGeometry(28, 213, 393, 16);
     separator_->setGeometry(3, sepY, kWidth - 6, 1);
     detailsButton_->setGeometry(1, sepY + 1, kWidth - 2, totalHeight - sepY - 3);
+    for(QWidget* b : {findChild<QWidget*>(QStringLiteral("transferMinimize")), findChild<QWidget*>(QStringLiteral("transferMaximize")),
+                      findChild<QWidget*>(QStringLiteral("transferClose"))})
+        if(b) b->raise();
 }
 
 void ExplorerTransferDialog::setPauseAvailable(bool available) {
@@ -343,7 +370,24 @@ void ExplorerTransferDialog::setPauseAvailable(bool available) {
 
 bool ExplorerTransferDialog::detailsExpanded() const { return expanded_; }
 
+void ExplorerTransferDialog::setDetailsExpanded(bool expanded, bool remember) {
+    if(remember) {
+        QSettings s(persistedPath(), QSettings::IniFormat);
+        s.setValue(QStringLiteral("DetailsExpanded"), expanded);
+    }
+    if(expanded_ == expanded) return;
+    expanded_ = expanded;
+    progress_->setVisible(!expanded_);
+    graph_->setVisible(expanded_);
+    for(QLabel* l : {detailName_, detailRemaining_, detailItems_}) l->setVisible(expanded_);
+    detailsButton_->setText(expanded_ ? tr("Menos detalhes") : tr("Mais detalhes"));
+    static_cast<FooterButton*>(detailsButton_)->expanded = expanded_;
+    relayout();
+    detailsButton_->update();
+}
+
 void ExplorerTransferDialog::setSourceFiles(const Fm::FilePathList& files) {
+    sourcePaths_ = files;
     sourceCount_ = std::max<std::size_t>(files.size(), 1);
     if(!files.empty()) {
         const QString path = QString::fromUtf8(files.front().toString().get());
@@ -355,14 +399,17 @@ void ExplorerTransferDialog::setSourceFiles(const Fm::FilePathList& files) {
     setCurFile(currentFileName_);
 }
 void ExplorerTransferDialog::setDestPath(const Fm::FilePath& destination) {
+    destinationPath_ = destination;
     const QString path = QString::fromUtf8(destination.toString().get());
     destinationName_ = QFileInfo(path).fileName();
     if(destinationName_.isEmpty()) destinationName_ = path;
     destinationName_ = safeName(destinationName_);
 }
-void ExplorerTransferDialog::setPrepared() {
-    const QString count = QString::number(filesTotal_ ? filesTotal_ : sourceCount_);
-    const QString link = QStringLiteral("<a href=\"#\" style=\"color:#60CDFF;text-decoration:none\">%1</a>");
+
+QString ExplorerTransferDialog::summaryHtml() const {
+    const QString count = ExplorerTransferFormat::items(filesTotal_ ? filesTotal_ : sourceCount_);
+    const QString link = QStringLiteral("<a href=\"#\" style=\"color:%2;text-decoration:none\">%1</a>");
+    const QString color = chrome_->theme().link.name();
     // Review E: elide the NAMES (not the HTML) to the 393 px label width, then escape; tooltip keeps the full text.
     QFont f = summary_->font();
     f.setPixelSize(12);
@@ -370,19 +417,27 @@ void ExplorerTransferDialog::setPrepared() {
     constexpr int kSummaryWidth = 393;
     const bool both = showsDestination_ && !sourceName_.isEmpty() && !destinationName_.isEmpty();
     if(both) {
-        const QString frame = tr("%1 %2 item de %3 para %4").arg(verb_, count, QString(), QString());
+        const QString frame = tr("%1 %2 de %3 para %4").arg(verb_, count, QString(), QString());
         const int room = std::max(40, (kSummaryWidth - fm.horizontalAdvance(frame)) / 2);
         const QString src = fm.elidedText(sourceName_, Qt::ElideMiddle, room, Qt::TextSingleLine);
         const QString dst = fm.elidedText(destinationName_, Qt::ElideMiddle, room, Qt::TextSingleLine);
-        summary_->setText(tr("%1 %2 item de %3 para %4")
-                          .arg(verb_, count, link.arg(src.toHtmlEscaped()), link.arg(dst.toHtmlEscaped())));
-        summary_->setToolTip(plainToolTip(tr("%1 %2 item de %3 para %4").arg(verb_, count, sourceName_, destinationName_)));
-    } else if(!sourceName_.isEmpty()) {
-        const QString frame = tr("%1 %2 item: %3").arg(verb_, count, QString());
-        const QString src = fm.elidedText(sourceName_, Qt::ElideMiddle, std::max(40, kSummaryWidth - fm.horizontalAdvance(frame)), Qt::TextSingleLine);
-        summary_->setText(tr("%1 %2 item: %3").arg(verb_, count, src.toHtmlEscaped()));
-        summary_->setToolTip(plainToolTip(tr("%1 %2 item: %3").arg(verb_, count, sourceName_)));
+        return tr("%1 %2 de %3 para %4").arg(verb_, count, link.arg(src.toHtmlEscaped(), color), link.arg(dst.toHtmlEscaped(), color));
     }
+    if(!sourceName_.isEmpty()) {
+        const QString frame = tr("%1 %2: %3").arg(verb_, count, QString());
+        const QString src = fm.elidedText(sourceName_, Qt::ElideMiddle, std::max(40, kSummaryWidth - fm.horizontalAdvance(frame)), Qt::TextSingleLine);
+        return tr("%1 %2: %3").arg(verb_, count, src.toHtmlEscaped());
+    }
+    return tr("%1 %2").arg(verb_, count);
+}
+
+void ExplorerTransferDialog::setPrepared() {
+    prepared_ = true;
+    summary_->setText(summaryHtml());
+    const bool both = showsDestination_ && !sourceName_.isEmpty() && !destinationName_.isEmpty();
+    const QString count = ExplorerTransferFormat::items(filesTotal_ ? filesTotal_ : sourceCount_);
+    if(both) summary_->setToolTip(plainToolTip(tr("%1 %2 de %3 para %4").arg(verb_, count, sourceName_, destinationName_)));
+    else if(!sourceName_.isEmpty()) summary_->setToolTip(plainToolTip(tr("%1 %2: %3").arg(verb_, count, sourceName_)));
 }
 void ExplorerTransferDialog::setCurFile(QString file) {
     currentFileName_ = QFileInfo(file).fileName();
@@ -397,8 +452,17 @@ void ExplorerTransferDialog::setPercent(unsigned int percent) {
     updatePresentation();
 }
 void ExplorerTransferDialog::setDataTransferred(std::uint64_t finished, std::uint64_t total) {
+    // libfm reports whole finished files only, while its percentage already includes the file in flight (a single large file
+    // would sit at 0 bytes until it ends). The percentage is floor(ratio*100), so it never overstates: use the larger of the two.
+    if(total > 0 && percent_ > 0) finished = std::max<std::uint64_t>(finished, std::uint64_t(double(total) * percent_ / 100.0));
     transferred_ = finished; total_ = total;
-    recordSpeedSample(finished, total, clockMs_ ? clockMs_() : clock_.elapsed());
+    const qint64 now = clockMs_ ? clockMs_() : clock_.elapsed();
+    // Live feed: one observation per second (the graph updates about every second on Windows). The first call, and any call
+    // after the counters restarted, only sets the baseline.
+    if(now - lastLiveObservationMs_ >= kLiveSampleIntervalMs || !haveLastObservation_) {
+        lastLiveObservationMs_ = now;
+        recordSpeedSample(finished, total, now);
+    }
     updateDetailTexts();
 }
 void ExplorerTransferDialog::setFilesProcessed(std::uint64_t finished, std::uint64_t total) {
@@ -469,31 +533,40 @@ void ExplorerTransferDialog::updateDetailTexts() {
     const QString fullName = tr("Nome: %1").arg(currentFileName_);
     detailName_->setText(detailName_->fontMetrics().elidedText(fullName, Qt::ElideMiddle, 393, Qt::TextSingleLine));
     detailName_->setToolTip(plainToolTip(fullName));
-    detailRemaining_->setText(remainingSeconds_ ? tr("Tempo restante: %1").arg(formatRemaining(remainingSeconds_))
-                                                : tr("Tempo restante: Calculando…"));
+    // Observed: while cancelling the row is left empty after its caption.
+    detailRemaining_->setText(cancelRequested_ ? tr("Tempo restante:") : ExplorerTransferFormat::remainingLine(remainingSeconds_));
     const std::uint64_t items = filesTotal_ ? (filesTotal_ > filesDone_ ? filesTotal_ - filesDone_ : 0) : sourceCount_;
     if(total_)
-        detailItems_->setText(tr("Itens restantes: %1 (%2)").arg(items).arg(
-            QLocale().formattedDataSize(qint64(total_ > transferred_ ? total_ - transferred_ : 0), 2, QLocale::DataSizeSIFormat)));
+        detailItems_->setText(tr("Itens restantes: %1 (%2)").arg(ExplorerTransferFormat::count(items),
+            ExplorerTransferFormat::dataSize(total_ > transferred_ ? total_ - transferred_ : 0)));
     else
-        detailItems_->setText(tr("Itens restantes: %1").arg(items));
+        detailItems_->setText(tr("Itens restantes: %1").arg(ExplorerTransferFormat::count(items)));
 }
 
 void ExplorerTransferDialog::updateTitle() {
     const QString base = tr("%1% concluído").arg(percent_);
     const QString text = cancelRequested_ ? tr("Cancelando - %1").arg(base)
-                       : paused_ ? tr("Pausado - %1").arg(base) : base;
-    setWindowTitle(text);
+                       : paused_ ? tr("Pausado - %1").arg(base)
+                       : pausing_ ? tr("Pausando - %1").arg(base) : base;
+    chrome_->setTitle(text);
     progressText_->setText(text);
 }
 
 void ExplorerTransferDialog::updatePresentation() {
+    const ExplorerDialogTheme& t = chrome_->theme();
     const bool yellow = paused_ || cancelRequested_;
-    const QColor accent = yellow ? kAccentPaused : kAccentRunning;
+    const QColor accent = yellow ? t.barPaused : t.barFill;
     progress_->setStyleSheet(QStringLiteral("QProgressBar{border:1px solid %1;background:%2;}"
                                             "QProgressBar::chunk{background:%3;margin:0;}")
-                             .arg(kBorder.name(), kTrack.name(), accent.name()));
-    static_cast<SpeedGraph*>(graph_)->setData(samples_, percent_ / 100.0, yellow);
+                             .arg(t.barBorder.name(), t.barTrack.name(), accent.name()));
+    // The graph keeps the running colours while cancelling (observed) and turns yellow only when paused.
+    graph_->setState(paused_ ? ExplorerSpeedGraph::State::Paused
+                  : cancelRequested_ ? ExplorerSpeedGraph::State::Cancelling : ExplorerSpeedGraph::State::Running);
+    graph_->setProgress(percent_ / 100.0);
+    QVector<ExplorerSpeedGraph::Sample> model;
+    model.reserve(samples_.size());
+    for(const SpeedSample& s : samples_) model.append({s.fraction, s.bytesPerSecond, s.intervalSeconds});
+    graph_->setSamples(model);
 }
 
 void ExplorerTransferDialog::applyTransferState(ExplorerTransferController::State state, bool pauseAcknowledged) {
@@ -503,6 +576,7 @@ void ExplorerTransferDialog::applyTransferState(ExplorerTransferController::Stat
     // Paused only after a real backend ACK; Cancelling keeps the last known pause state.
     if(state == State::Paused || (state == State::Pausing && pauseAcknowledged)) paused_ = true;
     else if(state == State::Running || state == State::Preparing || state == State::Pausing) paused_ = false;
+    pausing_ = state == State::Pausing && !pauseAcknowledged && !cancelRequested_;
     if(wasPaused && !paused_) haveLastObservation_ = false;   // Retomar: the pause must not be averaged into a rate
     auto* pause = static_cast<GlyphButton*>(pauseButton_);
     if(cancelRequested_) {
@@ -519,15 +593,16 @@ void ExplorerTransferDialog::applyTransferState(ExplorerTransferController::Stat
         pause->setGlyph(QStringLiteral("resume"));
         pause->setEnabled(true);
         pause->setAccessibleName(tr("Retomar"));
-        pause->setToolTip(tr("Retomar"));
+        pause->setToolTip(tr("Retomar a operação"));
     } else if(state == State::Running || state == State::Preparing) {
         pause->setGlyph(QStringLiteral("pause"));
         pause->setEnabled(true);
         pause->setAccessibleName(tr("Pausar"));
-        pause->setToolTip(tr("Pausar"));
+        pause->setToolTip(tr("Pausar a operação"));
     } else {
         pause->setEnabled(false);
     }
+    updateDetailTexts();
     updateTitle();
     updatePresentation();
 }
@@ -562,16 +637,7 @@ void ExplorerTransferDialog::reject() {
         QDialog::reject();                          // hides only; the FileOperation still destroys the dialog
 }
 
-void ExplorerTransferDialog::toggleDetails() {
-    expanded_ = !expanded_;
-    progress_->setVisible(!expanded_);
-    graph_->setVisible(expanded_);
-    for(QLabel* l : {detailName_, detailRemaining_, detailItems_}) l->setVisible(expanded_);
-    detailsButton_->setText(expanded_ ? tr("Menos detalhes") : tr("Mais detalhes"));
-    static_cast<FooterButton*>(detailsButton_)->expanded = expanded_;
-    relayout();
-    detailsButton_->update();
-}
+void ExplorerTransferDialog::toggleDetails() { setDetailsExpanded(!expanded_, true); }
 
 void ExplorerTransferDialog::togglePause() {
     if(!controller_) return;
@@ -592,6 +658,95 @@ void ExplorerTransferDialog::refreshPauseState() {
     if(!controller_) return;
     const auto snapshot = controller_->snapshot();
     applyTransferState(snapshot.state, snapshot.paused);
+}
+
+// ---- conflicts and errors (Windows pages instead of the upstream rename / message boxes) -----------------------------------------
+
+int ExplorerTransferDialog::countNameCollisions() const {
+    // Top-level names of the sources that already exist in the (native) destination: what Windows announces as "N arquivos com os mesmos nomes".
+    if(!destinationPath_.isValid() || !destinationPath_.isNative()) return 1;
+    const QString dir = QString::fromUtf8(destinationPath_.localPath().get());
+    int n = 0;
+    for(const auto& source : sourcePaths_) {
+        const QString name = QString::fromUtf8(source.baseName().get());
+        if(!name.isEmpty() && QFileInfo::exists(QDir(dir).filePath(name))) ++n;
+    }
+    return std::max(n, 1);
+}
+
+Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const Fm::FileInfo& src, const Fm::FileInfo& dest, Fm::FilePath& newDest) {
+    using Job = Fm::FileOperationJob;
+    // Same file on both sides (paste into the own folder): the upstream rename dialog handles that case.
+    if(src.path() == dest.path()) return Fm::FileOperationDialog::askRename(src, dest, newDest);
+    if(conflictDefault_ != Job::CANCEL) return conflictDefault_;
+    const auto facts = [](const Fm::FileInfo& f) {
+        ExplorerConflictDialog::FileFacts x;
+        x.name = safeName(f.displayName());
+        const QString parent = f.dirPath().isValid() ? QString::fromUtf8(f.dirPath().baseName().get()) : QString();
+        x.folder = safeName(parent);
+        x.size = f.size();
+        x.modified = QDateTime::fromSecsSinceEpoch(qint64(f.mtime()));
+        return x;
+    };
+    const QString html = summaryHtml();
+    using R = ExplorerConflictDialog::Result;
+    R choice = R::DecideEach;
+    if(!decideEach_ && !conflictAsked_) {
+        const int count = countNameCollisions();
+        conflictAsked_ = true;
+        if(count >= 2) {
+            std::unique_ptr<ExplorerConflictDialog> multi(ExplorerConflictDialog::multiple(html, count, this));
+            multi->exec();
+            choice = multi->result();
+            if(choice == R::Replace) { conflictDefault_ = Job::OVERWRITE; return Job::OVERWRITE; }
+            if(choice == R::Skip) { conflictDefault_ = Job::SKIP; return Job::SKIP; }
+            if(choice == R::Cancel) return Job::CANCEL;
+            decideEach_ = true;   // "Deixe-me decidir para cada arquivo": one comparison page per file
+        }
+    }
+    std::unique_ptr<ExplorerConflictDialog> page(ExplorerConflictDialog::single(html, facts(src), facts(dest), this));
+    if(decideEach_) {
+        choice = page->compare();
+    } else {
+        page->exec();
+        choice = page->result();
+        if(choice == R::DecideEach) choice = page->compare();
+    }
+    switch(choice) {
+    case R::Replace: return Job::OVERWRITE;
+    case R::Skip: return Job::SKIP;
+    case R::KeepBoth: {
+        const QString name = dest.displayName();
+        const Fm::FilePath dir = dest.path().parent();
+        QString candidate;
+        for(int n = 2; n < 10000; ++n) {
+            candidate = ExplorerConflictDialog::numberedName(name, n);
+            const Fm::FilePath trial = dir.child(candidate.toUtf8().constData());
+            if(!trial.isNative() || !QFileInfo::exists(QString::fromUtf8(trial.localPath().get()))) break;
+        }
+        newDest = dir.child(candidate.toUtf8().constData());
+        return Job::RENAME;
+    }
+    default: return Job::CANCEL;
+    }
+}
+
+Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSeverity severity) {
+    Q_UNUSED(severity);
+    QString title = tr("Erro");
+    QString message = err && err->message ? QString::fromUtf8(err->message) : tr("A operação não pôde ser concluída.");
+    if(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_BUSY) {
+        title = tr("Arquivo em Uso");
+        message = tr("A ação não pode ser concluída porque o arquivo está aberto em outro programa.") + QStringLiteral("\n")
+                  + tr("Feche o arquivo e tente novamente.");
+    } else if(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_PERMISSION_DENIED) {
+        title = tr("Você precisa de permissão");
+        message = tr("Você precisa de permissão para executar esta ação.") + QStringLiteral("\n")
+                  + QString::fromUtf8(err->message);
+    }
+    std::unique_ptr<ExplorerConflictDialog> page(ExplorerConflictDialog::error(title, message, ExplorerConflictDialog::FileFacts(), this));
+    page->exec();
+    return page->result() == ExplorerConflictDialog::Result::Retry ? Fm::Job::ErrorAction::RETRY : Fm::Job::ErrorAction::ABORT;
 }
 
 Fm::FileOperationDialog* createExplorerTransferDialog(Fm::FileOperation* operation) {

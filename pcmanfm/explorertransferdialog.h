@@ -11,8 +11,9 @@
 #include <QPointer>
 #include <functional>
 #include "explorertransfercontroller.h"
+#include "explorerdialogchrome.h"
 
-class ExplorerTransferController;
+class ExplorerSpeedGraph;
 
 // Presentation-only subclass: libfm-qt still owns the operation and its
 // conflict/error handlers. Pause is exposed only when the live job confirms support.
@@ -20,6 +21,7 @@ class ExplorerTransferDialog final : public Fm::FileOperationDialog {
     Q_OBJECT
 public:
     explicit ExplorerTransferDialog(Fm::FileOperation* operation);
+    ~ExplorerTransferDialog() override;
     void setSourceFiles(const Fm::FilePathList& files) override;
     void setDestPath(const Fm::FilePath& destination) override;
     void setPrepared() override;
@@ -28,6 +30,9 @@ public:
     void setDataTransferred(std::uint64_t finished, std::uint64_t total) override;
     void setFilesProcessed(std::uint64_t finished, std::uint64_t total) override;
     void setRemainingTime(unsigned int seconds) override;
+    // Windows-style conflict ("Substituir ou Ignorar Arquivos") and error ("Arquivo em Uso") pages instead of the upstream dialogs.
+    Fm::FileOperationJob::FileExistsAction askRename(const Fm::FileInfo& src, const Fm::FileInfo& dest, Fm::FilePath& newDest) override;
+    Fm::Job::ErrorAction error(GError* err, Fm::Job::ErrorSeverity severity) override;
 
     // One point of the speed graph: x = fraction of the total bytes already
     // transferred, y = average rate over the interval since the previous
@@ -47,8 +52,26 @@ public:
     // The pause button exists for the user only when the live job advertised it.
     void setPauseAvailable(bool available);
     bool detailsExpanded() const;
+    // "Menos/Mais detalhes" is remembered between operations and runs (file transfer-dialog.conf in the application config
+    // directory, or EXPLORER_TRANSFER_DIALOG_CONF). setDetailsExpanded() stores it unless `remember` is false.
+    void setDetailsExpanded(bool expanded, bool remember = true);
+    static bool rememberedDetailsExpanded();
+    static void forgetRememberedDetails();
+    // Theme of the window (dark / light); the dialog follows the application palette, tests and captures force it.
+    bool darkTheme() const { return dark_; }
+    void setDarkTheme(bool dark);
+    ExplorerSpeedGraph* speedGraph() const;
+    ExplorerDialogChrome* chrome() const { return chrome_; }
+    // True while the operation has not announced its items yet ("Descobrindo itens").
+    bool discovering() const { return !prepared_; }
 
     void reject() override;
+
+protected:
+    void paintEvent(QPaintEvent*) override;
+    void showEvent(QShowEvent*) override;
+    void resizeEvent(QResizeEvent*) override;
+    void changeEvent(QEvent*) override;
 
 private Q_SLOTS:
     void toggleDetails();
@@ -57,9 +80,12 @@ private Q_SLOTS:
 
 private:
     void relayout();
+    void applyTheme();
     void updateTitle();
     void updatePresentation();
     void updateDetailTexts();
+    QString summaryHtml() const;
+    int countNameCollisions() const;
     QWidget* content_;
     QLabel* summary_;
     QLabel* progressText_;
@@ -68,10 +94,11 @@ private:
     QLabel* detailItems_;
     QProgressBar* progress_;
     QWidget* separator_;
-    QWidget* graph_;
+    ExplorerSpeedGraph* graph_;
     QPushButton* detailsButton_;
     QPushButton* pauseButton_;
     QPushButton* cancelButton_;
+    ExplorerDialogChrome* chrome_ = nullptr;
     ExplorerTransferController* controller_ = nullptr;
     QPointer<Fm::FileOperation> operation_;
     QPointer<Fm::FileOperationJob> backendJob_;   // tracked, never a possibly dangling FileOperation::job_
@@ -79,11 +106,20 @@ private:
     QString destinationName_;
     QString currentFileName_;
     QString verb_ = tr("Copiando");
+    Fm::FilePathList sourcePaths_;
+    Fm::FilePath destinationPath_;
     bool showsDestination_ = true;
     bool expanded_ = false;
     bool pauseAvailable_ = false;
     bool paused_ = false;
+    bool pausing_ = false;
     bool cancelRequested_ = false;
+    bool prepared_ = false;
+    bool dark_ = true;
+    bool placed_ = false;
+    bool conflictAsked_ = false;
+    bool decideEach_ = false;
+    Fm::FileOperationJob::FileExistsAction conflictDefault_ = Fm::FileOperationJob::CANCEL;
     unsigned int percent_ = 0;
     unsigned int remainingSeconds_ = 0;
     std::uint64_t transferred_ = 0;
@@ -98,6 +134,7 @@ private:
     std::uint64_t lastBytes_ = 0;
     qint64 lastMs_ = 0;
     std::uint64_t lastTotal_ = 0;
+    qint64 lastLiveObservationMs_ = -1000000;
 };
 
 Fm::FileOperationDialog* createExplorerTransferDialog(Fm::FileOperation* operation);
