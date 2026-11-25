@@ -141,3 +141,9 @@ durou até ≈ 24–26 %). A atualização a ~10 Hz do controller não reaplica 
 (b) excluir/lixeira passam a usar esta janela (a fábrica serve a todas as operações do libfm); o conteúdo de “Mais detalhes” nelas **não foi verificado**; (c) “Itens restantes” em cópia por tamanho fica no número de itens de topo (o libfm só chama
 `setDataTransferred`): divergência declarada; (d) com a parada de bytes nenhuma amostra é gravada e o gráfico mantém a última velocidade; o buffer do gráfico tem capacidade 1024 e o diálogo funde em 512; ao fundir, o eixo pode encolher (não medido);
 (e) pasta com pasta usa o texto de arquivo (“arquivo chamado”) embora o libfm mescle (FO-05 não feito).
+
+**Captura por teclado (Xephyr privado, só XTEST; escuro e claro, inspecionada a olho).** Pasta `a/conf.txt` (“NOVO”) colada sobre `b/conf.txt` (“ANTIGO”); a página abre com a linha `Ignorar este arquivo` realçada
+(o anel de foco e o realce são a mesma moldura branca + preenchimento azul). Sequências e conteúdo de `b/conf.txt` depois: Enter sozinho → ANTIGO; Tab, Shift+Tab, Enter → ANTIGO (cada Tab/Shift+Tab move o realce junto:
+Ignorar → Comparar → Ignorar); Tab ×3 + Esc → ANTIGO (o foco percorre Comparar → Substituir → Ignorar, só as três linhas); Tab ×3 + Enter (cai em Ignorar) → ANTIGO; ↑ (realce em `Substituir`) + Enter → NOVO
+(escolha explícita, controle positivo). Script e saídas: `.state/w5f-cap/` (`w5f-steps.py`, `out-dark/`, `out-light/`, `run-*.log`). Overlay do libfm de `p6-integration`: `diff -r` do fonte reconstruído (pin 4294f29 + 3 patches) = idêntico,
+`fm-qt6_export.h` igual, nenhum fonte mais novo que `libfm-qt6.so.17.0.0`.

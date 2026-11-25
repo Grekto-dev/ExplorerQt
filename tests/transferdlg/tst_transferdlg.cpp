@@ -392,6 +392,20 @@ private Q_SLOTS:
         QVERIFY2(factor >= 0.69 && factor <= 0.71, qPrintable(QString::number(factor)));
     }
 
+    void aLargePeakJumpRescalesToTwicePeakInOneStepNotMeasuredOnWindows() {
+        // Windows frames only showed a 0.69..0.71 rescale (peak 52 -> 36 of 76 px). A jump far beyond that is NOT measured: the app
+        // applies the same rule (axis = 2 x peak), so the new peak sits at half the plot height whatever the factor was.
+        auto* g = new ExplorerSpeedGraph;
+        std::unique_ptr<ExplorerSpeedGraph> keep(g);
+        g->setSamples({{0.1, 10 * MiB, 1.0}, {0.2, 12 * MiB, 1.0}});
+        const double before = g->peakFraction();
+        QVERIFY(qAbs(before - 0.6) < 0.1);                                   // 12 vs axis 20: still the first scale
+        g->appendSample({0.3, 400 * MiB, 1.0});                              // 33x jump
+        QVERIFY2(qAbs(g->peakFraction() - 0.5) < 1e-9, "the new peak is drawn at half the height");
+        g->appendSample({0.4, 8 * MiB, 1.0});                                // falling back never shrinks the axis (incremental path)
+        QVERIFY(qAbs(g->peakFraction() - 0.5) < 1e-9);
+    }
+
     void ringBufferKeepsTheWholeTransferInsideItsCapacity() {
         ExplorerSpeedGraph g;
         double bytes = 0;
