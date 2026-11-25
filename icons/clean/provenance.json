@@ -1590,6 +1590,36 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@16 dark/100\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon. [@16 variant: simplified art]\"}"
   },
   {
+   "id": "favorites@32",
+   "family": "F1",
+   "ref_sha256": "da7a51fa828e17b5be384a368469a69ed19d0010f3282419c8ef973030a14717",
+   "refs": [
+    "shell/home/favorites@16",
+    "shell/home/favorites@256",
+    "shell/home/favorites@48",
+    "shell/home/favorites@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@96 dark/100\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon. [@32 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
+   "id": "favorites@48",
+   "family": "F1",
+   "ref_sha256": "e94fa3ad228dd539e31cf1988d1877b19bfd6f8a92ce7ffafb76603059a851cb",
+   "refs": [
+    "shell/home/favorites@16",
+    "shell/home/favorites@256",
+    "shell/home/favorites@48",
+    "shell/home/favorites@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/favorites@48 dark/100\", \"text\": \"yellow folder + brown (#CF9600->#9F6A00) star; the user folder \\\"Favoritos\\\". The \\\"Acesso rapido\\\" star of the nav pane was not captured as an icon. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
    "id": "file-bat",
    "family": "F2",
    "ref_sha256": "3d8b5c3c28515ea630d7a7e507ad854e6b7c6f4257e2fc0297c699f315e6fbcc",
@@ -2787,6 +2817,36 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@16 dark/100\", \"text\": \"yellow folder + brown disc with person cut-outs. [@16 variant: simplified art]\"}"
   },
   {
+   "id": "folder-contacts@32",
+   "family": "F1",
+   "ref_sha256": "b2edc660f031c8ac777cb6fd14c67477d2a103185e7ff941e67b3dda4a779cf0",
+   "refs": [
+    "shell/home/contatos@16",
+    "shell/home/contatos@256",
+    "shell/home/contatos@48",
+    "shell/home/contatos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@96 dark/100\", \"text\": \"yellow folder + brown disc with person cut-outs. [@32 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
+   "id": "folder-contacts@48",
+   "family": "F1",
+   "ref_sha256": "b1f6a052798fcee55c471728bc8054a8b038be161d4be6b2e4f52cc936302376",
+   "refs": [
+    "shell/home/contatos@16",
+    "shell/home/contatos@256",
+    "shell/home/contatos@48",
+    "shell/home/contatos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/contatos@48 dark/100\", \"text\": \"yellow folder + brown disc with person cut-outs. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
    "id": "folder-empty",
    "family": "F1",
    "ref_sha256": "1053e9759684b9d05cb791616093c3cbb8bece9f2ac836cf15e430c05c2d4bcc",
@@ -2833,6 +2893,22 @@
    "author": "p7-d1",
    "date": "2026-11-21",
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256). [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-empty@48",
+   "family": "F1",
+   "ref_sha256": "a0a76148df2dd4d2b34853f17474b36a0f620f83b2d436038a8217b6b95f871e",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@48 dark/100\", \"text\": \"pixel-identical to folder in all captured sizes/themes (measured: max diff 0 at 16/48/96/256). [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
   },
   {
    "id": "folder-hidden",
@@ -2883,6 +2959,22 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@32 dark/100\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel). [@32 variant: simplified art]\"}"
   },
   {
+   "id": "folder-hidden@48",
+   "family": "F1",
+   "ref_sha256": "1cb42461249db151714fc4d172f6f23f9ac532f9f665cd8bb896ad970cbf1f68",
+   "refs": [
+    "shell/folder/hidden-folder@16",
+    "shell/folder/hidden-folder@256",
+    "shell/folder/hidden-folder@32",
+    "shell/folder/hidden-folder@48",
+    "shell/folder/hidden-folder@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/hidden-folder@48 dark/100\", \"text\": \"folder at 50 % opacity: measured alpha 0.50 (solving dark vs light captures per pixel). [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
    "id": "folder-links",
    "family": "F1",
    "ref_sha256": "6435cdd323103d8772524cc400fc902731cc23b9d74b90eb6dab0073dabca5d6",
@@ -2911,6 +3003,36 @@
    "author": "p7-d1",
    "date": "2026-11-21",
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@16 dark/100\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar). [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-links@32",
+   "family": "F1",
+   "ref_sha256": "9ed76eeced10c273f7434b659791e4cbf308ef94257abfd99bd4611a1ff7cdf6",
+   "refs": [
+    "shell/home/links@16",
+    "shell/home/links@256",
+    "shell/home/links@48",
+    "shell/home/links@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@96 dark/100\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar). [@32 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
+   "id": "folder-links@48",
+   "family": "F1",
+   "ref_sha256": "e12a429b060c96cc0ae6eaac578cfe48469b8b2258cee454de838460be5c7904",
+   "refs": [
+    "shell/home/links@16",
+    "shell/home/links@256",
+    "shell/home/links@48",
+    "shell/home/links@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/links@48 dark/100\", \"text\": \"yellow folder + brown chain (two stroked C shapes + bar). [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
   },
   {
    "id": "folder-open",
@@ -2961,6 +3083,22 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured. [@32 variant: simplified art]\", \"unmeasured\": true}"
   },
   {
+   "id": "folder-open@48",
+   "family": "F1",
+   "ref_sha256": "a0a76148df2dd4d2b34853f17474b36a0f620f83b2d436038a8217b6b95f871e",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@48 dark/100\", \"text\": \"NOT CAPTURED (UNCAPTURED.md): drawn identical to the closed folder (what the Win11 navigation pane shows); unmeasured. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\", \"unmeasured\": true}"
+  },
+  {
    "id": "folder-saved-games",
    "family": "F1",
    "ref_sha256": "37257b3d9e8848394b1269bf382fc1137e5524e85dbcc3e7bd6d4aaae72515b8",
@@ -2991,6 +3129,36 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@16 dark/100\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots). [@16 variant: simplified art]\"}"
   },
   {
+   "id": "folder-saved-games@32",
+   "family": "F1",
+   "ref_sha256": "c1833b00ec1a07ec1c05905f1d846064ab0bc6b4b354373895b3ea30aabfef0b",
+   "refs": [
+    "shell/home/jogos-salvos@16",
+    "shell/home/jogos-salvos@256",
+    "shell/home/jogos-salvos@48",
+    "shell/home/jogos-salvos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@96 dark/100\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots). [@32 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
+   "id": "folder-saved-games@48",
+   "family": "F1",
+   "ref_sha256": "e744c1425268321e366eda791183cdb3b3be0bb7db42dbcc994dc2a01d2c0197",
+   "refs": [
+    "shell/home/jogos-salvos@16",
+    "shell/home/jogos-salvos@256",
+    "shell/home/jogos-salvos@48",
+    "shell/home/jogos-salvos@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/jogos-salvos@48 dark/100\", \"text\": \"yellow folder + brown gamepad (cut-out plus and two dots). [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
    "id": "folder-searches",
    "family": "F1",
    "ref_sha256": "0ccd51f15c87336a9a5abe98a3f16c2a02c986ca46ef1d02b3337c0581d8f6be",
@@ -3019,6 +3187,36 @@
    "author": "p7-d1",
    "date": "2026-11-21",
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@16 dark/100\", \"text\": \"yellow folder + brown magnifier. [@16 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder-searches@32",
+   "family": "F1",
+   "ref_sha256": "93e3cee9a5d91f8578c997a90001027a1289fafb8fa1dad176cbc9bf4e334faf",
+   "refs": [
+    "shell/home/pesquisas@16",
+    "shell/home/pesquisas@256",
+    "shell/home/pesquisas@48",
+    "shell/home/pesquisas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@96 dark/100\", \"text\": \"yellow folder + brown magnifier. [@32 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
+   "id": "folder-searches@48",
+   "family": "F1",
+   "ref_sha256": "fe8d669cbce0d79538a50e85507c6345aac3295fa6325aeea8476c66cb1d4738",
+   "refs": [
+    "shell/home/pesquisas@16",
+    "shell/home/pesquisas@256",
+    "shell/home/pesquisas@48",
+    "shell/home/pesquisas@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/home/pesquisas@48 dark/100\", \"text\": \"yellow folder + brown magnifier. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
   },
   {
    "id": "folder-with-items",
@@ -3069,6 +3267,22 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@32 dark/100\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art. [@32 variant: simplified art]\"}"
   },
   {
+   "id": "folder-with-items@48",
+   "family": "F1",
+   "ref_sha256": "a0a76148df2dd4d2b34853f17474b36a0f620f83b2d436038a8217b6b95f871e",
+   "refs": [
+    "shell/folder/many@16",
+    "shell/folder/many@256",
+    "shell/folder/many@32",
+    "shell/folder/many@48",
+    "shell/folder/many@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/many@48 dark/100\", \"text\": \"pixel-identical to folder in the captures (Win11 draws no paper inside); same art. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
    "id": "folder-zip",
    "family": "F1",
    "ref_sha256": "a6eb6dfa573ca1a8f8555483540010e704d489e62651468c99286f79cf2d6ecf",
@@ -3117,6 +3331,22 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@32 dark/100\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop. [@32 variant: simplified art]\"}"
   },
   {
+   "id": "folder-zip@48",
+   "family": "F1",
+   "ref_sha256": "cbef85f2f7febeccbba604a525fd76c19b59975d16ed01f335e5400b2f6ffade",
+   "refs": [
+    "shell/folder/folder-zip.zip@16",
+    "shell/folder/folder-zip.zip@256",
+    "shell/folder/folder-zip.zip@32",
+    "shell/folder/folder-zip.zip@48",
+    "shell/folder/folder-zip.zip@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/folder-zip.zip@48 dark/100\", \"text\": \"folder + silver zipper (rail #B07A12->#8A5A08, white teeth, grey slider and pull tab with a hole) measured on the 256 px crop. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
+  },
+  {
    "id": "folder@16",
    "family": "F1",
    "ref_sha256": "7ea6fa4bb0853e2a9511b7128c915c1b648d3db6089288511b13432d3d1822b0",
@@ -3147,6 +3377,22 @@
    "author": "p7-d1",
    "date": "2026-11-21",
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@32 dark/100\", \"measured_colours\": {\"band\": \"#FCBD18\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728 on the VM crops (scalable art: #FCBD18 as in the user reference picture, see lip_reference); same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@32 variant: simplified art]\"}"
+  },
+  {
+   "id": "folder@48",
+   "family": "F1",
+   "ref_sha256": "a0a76148df2dd4d2b34853f17474b36a0f620f83b2d436038a8217b6b95f871e",
+   "refs": [
+    "shell/folder/empty@16",
+    "shell/folder/empty@256",
+    "shell/folder/empty@32",
+    "shell/folder/empty@48",
+    "shell/folder/empty@96"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/folder/empty@48 dark/100\", \"measured_colours\": {\"band\": \"#FCBD18\", \"front_gradient\": \"#FFEAAA -> #FFC834\", \"hi_left\": \"#FFEDB8\", \"hi_right\": \"#FFE59C\", \"rim\": \"#F6B71E\", \"shade\": \"#D9A318\", \"tab_left\": \"#FEBE17\"}, \"text\": \"folder art in 224x176 units placed at translate(16 40) of a 256 box. Measured on the 256 px crop (dark/300): tab (back) #FEBE17->#F6B71E horizontal, rim 4 px #F6B71E, shadow under the tab to #D9A318, front panel linear gradient #FFEAAA (top-left) -> #FFC834 (bottom-right) (plane fit rms<1), highlight band 4 px #FFEDB8/#FFE59C, bottom band 4 px #E4A728 on the VM crops (scalable art: #FCBD18 as in the user reference picture, see lip_reference); same colours in light and dark (pixel-identical). Tab edge and the step to the front panel fitted to measured edge points. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\"}"
   },
   {
    "id": "font",
@@ -4468,7 +4714,7 @@
    "method": "hand-drawn",
    "author": "p7-d5",
    "date": "2026-11-21",
-   "notes": "{\"geometry\": \"front rounded square 8x8 + back square 8x8 offset (+2,-2) clipped by the front square grown by 0.94 px (evenodd clipPath); stroke 1.06, r 0.88\", \"measured_ink\": \"#000000 / #FFFFFF\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+   "notes": "{\"geometry\": \"front rounded square 8x8 + back square 8x8 offset (+2,-2) open where the front square grown by 0.94 px covers it (explicit open path: top edge, right edge and the cut corner arcs; no clip-path since QtSvg ignores it); stroke 1.06, r 0.88\", \"measured_ink\": \"#000000 / #FFFFFF\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
   },
   {
    "id": "rotate-left",
@@ -4741,6 +4987,30 @@
    "author": "p7-d1",
    "date": "2026-11-21",
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured. [@16 variant: simplified art]\", \"unmeasured\": true}"
+  },
+  {
+   "id": "shared-folder@32",
+   "family": "F1",
+   "ref_sha256": "dca3fdfb6db090a52734d331a20c31433eef94bb0bfd81edd9ba442e083ac362",
+   "refs": [
+    "shell/desktop/shared-folder-shortcut@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured. [@32 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\", \"unmeasured\": true}"
+  },
+  {
+   "id": "shared-folder@48",
+   "family": "F1",
+   "ref_sha256": "dca3fdfb6db090a52734d331a20c31433eef94bb0bfd81edd9ba442e083ac362",
+   "refs": [
+    "shell/desktop/shared-folder-shortcut@desktop"
+   ],
+   "method": "hand-drawn",
+   "author": "p7-d1",
+   "date": "2026-11-21",
+   "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"shell/desktop/shared-folder-shortcut@desktop dark/100\", \"text\": \"APPROXIMATE / NOT CAPTURED (UNCAPTURED.md: no local shared folder was created): folder with a generic blue \\\"people\\\" badge; the captured desktop shortcut shows a plain folder. Unmeasured. [@48 variant: DERIVED grid variant (2026-11-24), not a new measurement: same hand-drawn outlines and colours as the 256 art, but the bottom lip is one whole pixel row and the ink box is pixel-aligned, because QtSvg draws a 4 unit lip as a sub-pixel line and the 3:1 gate of the light scheme needs a row that is darkened (lip colour of the VM crops at this size)]\", \"unmeasured\": true}"
   },
   {
    "id": "shortcut",

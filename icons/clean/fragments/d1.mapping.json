@@ -4,7 +4,8 @@
   "file": "folder.svg",
   "sizes": [
    16,
-   32
+   32,
+   48
   ],
   "colored": true
  },
@@ -13,7 +14,8 @@
   "file": "folder-open.svg",
   "sizes": [
    16,
-   32
+   32,
+   48
   ],
   "colored": true
  },
@@ -22,7 +24,8 @@
   "file": "folder-empty.svg",
   "sizes": [
    16,
-   32
+   32,
+   48
   ],
   "colored": true
  },
@@ -31,7 +34,8 @@
   "file": "folder-with-items.svg",
   "sizes": [
    16,
-   32
+   32,
+   48
   ],
   "colored": true
  },
@@ -40,7 +44,8 @@
   "file": "folder-zip.svg",
   "sizes": [
    16,
-   32
+   32,
+   48
   ],
   "colored": true
  },
@@ -49,7 +54,8 @@
   "file": "folder-hidden.svg",
   "sizes": [
    16,
-   32
+   32,
+   48
   ],
   "colored": true,
   "aliases": [],
@@ -108,7 +114,9 @@
   "name": "favorites",
   "file": "favorites.svg",
   "sizes": [
-   16
+   16,
+   32,
+   48
   ],
   "colored": true
  },
@@ -116,7 +124,9 @@
   "name": "folder-contacts",
   "file": "folder-contacts.svg",
   "sizes": [
-   16
+   16,
+   32,
+   48
   ],
   "colored": true,
   "aliases": [
@@ -129,7 +139,9 @@
   "name": "folder-saved-games",
   "file": "folder-saved-games.svg",
   "sizes": [
-   16
+   16,
+   32,
+   48
   ],
   "colored": true,
   "aliases": [
@@ -142,7 +154,9 @@
   "name": "folder-links",
   "file": "folder-links.svg",
   "sizes": [
-   16
+   16,
+   32,
+   48
   ],
   "colored": true,
   "aliases": [],
@@ -153,7 +167,9 @@
   "name": "folder-searches",
   "file": "folder-searches.svg",
   "sizes": [
-   16
+   16,
+   32,
+   48
   ],
   "colored": true,
   "aliases": [
@@ -166,7 +182,9 @@
   "name": "shared-folder",
   "file": "shared-folder.svg",
   "sizes": [
-   16
+   16,
+   32,
+   48
   ],
   "colored": true
  },

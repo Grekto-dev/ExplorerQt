@@ -738,7 +738,9 @@
    "file": "favorites.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -755,7 +757,9 @@
    "file": "shared-folder.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -772,7 +776,8 @@
    "colored": true,
    "sizes": [
     16,
-    32
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -789,7 +794,8 @@
    "colored": true,
    "sizes": [
     16,
-    32
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -805,7 +811,8 @@
    "colored": true,
    "sizes": [
     16,
-    32
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -1175,7 +1182,8 @@
    "colored": true,
    "sizes": [
     16,
-    32
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -1189,7 +1197,8 @@
    "colored": true,
    "sizes": [
     16,
-    32
+    32,
+    48
    ],
    "fluent_fallback": false
   },
@@ -1597,7 +1606,8 @@
    "name": "folder-hidden",
    "sizes": [
     16,
-    32
+    32,
+    48
    ],
    "file": "folder-hidden.svg",
    "fluent_fallback": false
@@ -1612,7 +1622,9 @@
    "colored": true,
    "name": "folder-contacts",
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "file": "folder-contacts.svg",
    "fluent_fallback": false
@@ -1627,7 +1639,9 @@
    "colored": true,
    "name": "folder-saved-games",
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "file": "folder-saved-games.svg",
    "fluent_fallback": false
@@ -1640,7 +1654,9 @@
    "colored": true,
    "name": "folder-links",
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "file": "folder-links.svg",
    "fluent_fallback": false
@@ -1655,7 +1671,9 @@
    "colored": true,
    "name": "folder-searches",
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "file": "folder-searches.svg",
    "fluent_fallback": false

@@ -245,8 +245,11 @@ private:
     }
 
     // Group illustrations follow the active icon set (ExplorerIcons name); a legacy resource path still works.
+    // The pane is ALWAYS light (#F7F7F7), also under the dark application scheme, so the illustration asks for the LIGHT-scheme artwork
+    // of the active set (the dark artwork has light lips/strokes that vanish on it). Names without such a file fall back to icon().
     static QPixmap groupGlyph(const QString& nameOrPath) {
-        const QIcon icon = nameOrPath.startsWith(QLatin1Char(':')) ? QIcon(nameOrPath) : ExplorerIcons::icon(nameOrPath);
+        const QString light = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, false, 32);   // the 32 px hinted art (whole-pixel lip) scaled to 27: a 27 px request would pick the scalable art
+        const QIcon icon = light.isEmpty() ? ExplorerIcons::icon(nameOrPath) : QIcon(light);
         return icon.pixmap(27, 27);
     }
 

@@ -392,20 +392,69 @@ old body #765313 vs #191919 2.53 vs #FFFFFF 6.96 vs #D9D9D9 4.93
 - Claro: a referência chega a **1,5–2,3:1** (aba 1,71:1 sobre branco, lábio da VM 2,13:1): falha 3:1 e portanto o lábio escurecido é um desvio de produto. Pasta clara 16/32/48 px mín. 5,20 / 3,71 / 3,71 → 3,71 / 3,71 / 3,54.
 - Opções (27 px, painel `#F7F7F7`): pasta clara 4,88 → 4,66; escura 6,72 → 3,19.
 
-### Teste RED/GREEN
+### Teste RED/GREEN (rodada de 2026-11-23; os limites de lábio escuro, opacidade 0,75 única e “teto de aba” foram substituídos pela correção de 2026-11-24 abaixo)
 
 `tests/icons/test_clean_d1_colors.py` (`clean-d1-colors` no CTest) compara as cores do tema **gerado** com `tools/icons/drivers/d1_color_reference.json` (123 linhas de números medidos, cada uma ligada ao SHA-256 do recorte; com as capturas presentes ele também remede e confere o JSON). Tolerâncias (ΔE76; pior caso observado entre colchetes): aba ≤ 2,5 [1,2]; sombra ≤ 4,0 (≥ 96 px) [3,0]; frente ≤ 5,0 [4,7]; lábio ≤ 3,0 [0,6 na VM 16/32, 0,4 na imagem do usuário]; no claro e no escuro escalável o lábio só precisa chegar a 3:1 e o resto igualar a arte autorada (ΔE ≤ 1); oculta = pasta lisa a 0,75 (≤ 4); pastas especiais: aba da arte autorada ≤ 2,5 e teto do erro de aba do produto (não pode piorar). Um teste mutante reconstrói o tema com as regras de `36a0bf7` (`tests/icons/fixtures/d1_folder_product_paint_36a0bf7.json`) e exige ΔE > 20 na aba.
 
 - RED (árvore de `36a0bf7` + teste, execução real): 6 falhas em 12 (`plain_folders…`, `yellow_folders_with_an_emblem…`, `scalable_edge…`, `light_scheme_only_darkens…`, `dark_scheme_lip…`, `hidden_folder…`), p. ex. aba `#744D16` contra `#FCBC19` (ΔE 60,6) e lábio ΔE 57,4.
 - GREEN (esta árvore): 12 testes OK; CTest `clean|icons` 30/30 (inclui `clean-app`, `clean-dpr`, `explorer-*-clean*`, `nav-ui-clean*`); `cleanroom_check --ref-dir ../../p7/ref --require-refs` 284 SVG / 0 problemas; `build_clean_theme --check` determinístico (1172 arquivos); `merge_fragments --check` e `inventory_targets --check` ok.
 
+## Correção 2026-11-24: o QtSvg ignora `clip-path` (pastas marrons no app real)
+
+### Causa
+
+`folder*.svg` desenhava o lábio inferior como o contorno inteiro do painel frontal + `clip-path` de uma faixa; o QtSvg 6.8.3 (renderizador do app, via `QIcon` → `QSvgIconEngine`) **ignora `clip-path`** e pintou o painel todo com a cor do lábio (`#986514` claro, `#B8801C` escuro: ponto qualquer do tema gerado `(152,101,20)`). O rsvg respeita o `clip-path`, por isso `clean-d1-colors` passava. Só a captura do app real mostrava o erro.
+
+### O que mudou
+
+- **Geometria explícita** em vez de `clip-path`: `d1_draw.py` (`front_shifted`, `front_band`, `rrect_cut`, `F16_SHIFT1`, `F16_BAND`; o gradiente do painel desloca junto com ele) e nos SVG de todas as pastas e bibliotecas @48; `addressbar-network` (`d7_build_svgs.py`: arcos abertos), `restore` (caminho aberto), `drive`, `drive-system`, `optical-drive`, `network` (clips que não mudavam pixel foram só removidos). Equivalência conferida contra os SVG anteriores renderizados pelo rsvg (diferença máxima de 7–11 em 765 por canal somado, 0 pixels > 30), `cleanroom_check` e `merge_fragments --check` ok.
+- **Verificador estático** em `tools/icons/cleanroom_check.py`: rejeita `clipPath`, `clip-path`, `clip-rule`, `filter`, `pattern`, `marker`, `symbol`, `switch`, `mix-blend-mode`, `paint-order`, `vector-effect`, `fr` com a mensagem “not supported by QtSvg”. `<mask>` **continua permitido**: três glifos (`open-with`, `extract-all`, `set-as-wallpaper`) o usam e o teste de paridade QtSvg × rsvg (`clean-d1-qt`) mostra que o QtSvg 6.8.3 o desenha igual (diferença < 1,2 % dos pixels). Os SVG de varredura: 46 arquivos tinham `clip-path`, 6 tinham `mask`; nenhum usa `filter`, `<style>`, `gradientTransform`, `<use>`, `<pattern>`, `spreadMethod` etc.
+- **Lábio de 1 px nas variantes @32 e @48** (`d1_draw.yellow_variants`, derivadas, não medidas): o lábio de 4 unidades da arte escalável vira uma linha subpixel a 48 px e o gate do claro precisa de uma linha inteira; `@48` das pastas amarelas é novo (tabela `d1.mapping.json` tamanhos 16/32/48).
+- **Pastas coloridas** (`desktop`, `downloads`, `documents`, `videos`, `music`, `pictures`): no **escuro o tema gerado é a arte autorada** (removidas as regras `product_paint` de `desktop`, `documents`, `videos`, `downloads` escuro: a referência passa 3:1 com 4,1–8,1:1 nas superfícies do escuro). No claro ficam só `downloads` (×0,75) e `music` (×0,85), exigidos pelo gate (`downloads` 16 px 2,03:1 → 3,40:1; `music` 16 px 2,54 → 3,31). A faixa da barra de tarefas de `desktop` deixou de cobrir o lábio (lábio contra o recorte de 256 px: ΔE 25,6 → ≤ 1; aba ≤ 1,2; frente ≤ 3,7).
+- **Pasta de Opções de Pasta**: o painel é sempre claro (`#F7F7F7`); `explorerfolderoptions.cpp::groupGlyph` pede a arte do **esquema claro** (`ExplorerIcons::resourcePath(name, false, 27)`); com isso o lábio escuro volta a `#FCBD18` (autorado, igual à imagem do usuário) e a regra `dark: #FCBD18 → #B8801C` foi removida. O teste C++ (`folderOptionsIllustrationsAreReadableOnTheRealLightPane`) agora confere o pixel contra o arquivo do tema claro e a razão ≥ 3:1.
+- **Pasta oculta**: a regra de opacidade passou a ter escopo por esquema (`opacity_scheme`, `build_clean_theme.py`): **0,75 no claro** (0,50 chega a 2,2:1 mesmo com o lábio ×0,40; 0,75 dá 3,47) e **0,60 no escuro** (medido: 0,50 dá 2,86:1 < 3:1; 0,55 dá 3,11; 0,60 dá 3,39; 0,75 não é necessário). Lábio oculto do claro (×0,40) continua desvio do gate. `folder-hidden` não é usado por nenhum ponto do app (`grep` em `pcmanfm/`): vale só para quem pedir o nome.
+
+### Teste
+
+`tests/icons/test_clean_d1_qt.py` (`clean-d1-qt` no CTest do build duplo; auxiliar `tools/icons/drivers/qt_svg_raster.cpp`, `QIcon → QSvgIconEngine → pixmap`, Qt 6.8.3, compilado como `qt_svg_raster`): (1) todas as verificações de cor de `test_clean_d1_colors.py` repetidas sobre pixels do QtSvg no **tema gerado pelo build** (`D1_THEME_DIR`, comparado em hash com um build novo); (2) todas as pastas (claro/escuro, 16/32/48/256) com frente em gradiente; (3) paridade QtSvg × rsvg de todos os SVG do tema; (4) gate 3:1 (porte em Python, `d1_gate.py`) da família de pastas em 16/32/48/96/256 nas superfícies de lista/navegação e no painel de Opções claro; (5) mutante: um SVG com `clip-path` precisa sair *diferente* no QtSvg. `test_clean_d1_colors.py` ganhou, para as pastas coloridas, frente/aba/sombra/lábio contra o recorte 256 px nos dois esquemas, e “escuro = arte autorada”.
+
+- RED (`1902038`, árvore anterior + testes): 8 falhas (todas as `ShippedColours` sobre QtSvg, pastas planas, paridade). `clean-d1-colors` (rsvg) passava.
+
+### ΔE76 por região no Qt (tema gerado, pior caso sobre todas as linhas de referência), antes → depois
+
+| ícone | esquema | aba | frente (4 cantos + centro) | lábio |
+|---|---|---:|---:|---:|
+| `folder` (e `-open/-empty/-with-items`) | claro | 2,5 → 1,8 | 47,5 → 3,1 | 18,4 → 31,8 (desvio declarado, gate) |
+| `folder` | escuro | 2,8 → 2,4 | 43,3 → 4,7 | 15,4 → 21,8 (*) |
+| `desktop` | escuro | 21,2 → 0,7 | 39,0 → 2,6 | 43,5 → 21,9 (*) |
+| `desktop` | claro | 0,6 → 0,6 | 67,8 → 1,8 | 14,0 → 18,1 (*) |
+| `documents` | escuro | 24,1 → 0,8 | 18,2 → 3,5 | 31,0 → 18,2 (*) |
+| `downloads` | escuro | 25,0 → 1,2 | 31,2 → 3,7 | 27,7 → 16,9 (*) |
+| `videos` | escuro | 23,1 → 0,7 | 50,9 → 13,2 (**) | 35,0 → 33,3 (**) |
+| `videos` | claro | 0,6 → 0,6 | 58,0 → 54,5 (**) | 20,0 → 13,0 |
+| `music` | escuro / claro | 1,7 / 1,1 → 2,0 / 1,2 | 62,7 / 61,5 → 10,6 / 9,1 (emblema) | 38,1 / 57,0 → 17,5 / 21,9 (*) |
+| `pictures` | escuro / claro | 0,7 / 0,6 | 36,7 / 40,1 → 16,3 / 34,9 (centro = emblema) | 58,1 / 6,0 → 55,2 / 12,7 (*) |
+| `folder-zip` | claro | 2,5 → 1,8 | 47,5 → 37,2 (emblema do zip @32) | 68,4 → 71,4 (**) |
+| `folder-hidden` | escuro / claro | 24,3 / 22,2 → 9,7 / 22,5 | 36,5 / 47,2 → 10,5 / 19,0 | 28,6 / 17,3 → 22,6 / 39,1 |
+
+(*) o “lábio” medido nos recortes de 48/96 px da VM (`#CE9A2A`–`#E6A929`) discorda da imagem do usuário (`#FCBD18`, que o teste segue na arte escalável); a divergência é da referência, não do QtSvg, e vem do cenário anterior igualmente. (**) lacuna aberta (abaixo). Na coluna “frente” de pastas com emblema o centro contém o emblema.
+
+### Desvios explícitos para o dono decidir
+
+1. **Lábio da pasta amarela no claro** (`#926E0E`–`#997117`): a referência (`#FCBD18`/`#E6A929`) dá 1,2–1,5:1 nas superfícies do claro e o gate 3:1 exige o desvio; ΔE contra a referência ≈ 31. Só o lábio (≈ 2 % da área) é recolorido; frente e aba idênticas à arte.
+2. **Pasta oculta**: opacidade 0,75 (claro) e 0,60 (escuro) em vez de 0,50; lábio ×0,40 no claro.
+3. **`downloads` (×0,75) e `music` (×0,85) claros**: recolorização para 3:1 em 16 px (emblemas nus); a referência a 16 px não passa (2,0 e 2,5:1).
+4. **Variantes @32/@48 de lábio de 1 px**: derivadas, não medidas.
+
 ### Lacunas
 
-- **Pastas coloridas especiais no escuro** (`desktop`, `downloads`, `documents`, `videos`): o tema gerado continua com a aba ΔE 17–23 (recoloração para o gate 3:1 sobre `#505050`, a referência não passa). Reduzir exige regras por tamanho/região e novo ciclo do gate; fica para decisão.
+- `videos`: o recorte claro de 48 px da VM (frente `#B376F5`/`#9452EC`, sem tiras de filme escuras) discorda dos recortes escuros de 96/256 px (frente `#5E438F`, tiras); a arte segue os de 96/256 (ΔE < 3 contra eles). Frente e lábio contra o recorte 48 px permanecem ΔE 10–54. Resolver exige decidir qual das capturas da VM é a verdade.
+- `folder-zip@32` claro: emblema do zip desloca a caixa de tinta frente ao recorte de 48 px (ΔE 37–71 em `front_bl`/`edge`); anterior a esta rodada (68,4 antes).
+- `pictures`/`music`/`videos` 48 px: lábio e frente da VM de 48 px diferem da arte de 256 (ΔE 12–55), como acima.
+- `folder-open` e `shared-folder` **sem captura** (`UNCAPTURED`): comparados com a pasta lisa.
+- Painel de Opções de Pasta nos dois esquemas só testado por pixel (C++), não capturado no app real.
 - Lábio a 16/32 px: sem evidência da imagem do usuário nesses tamanhos; mantida a VM.
-- `folder-hidden`: 0,75 em vez de 0,50 (gate); `folder-open` e `shared-folder` **não têm captura** (`UNCAPTURED`): comparados com a pasta lisa (o crachá de `shared-folder` desloca a caixa de tinta: só a aba é comparada); bibliotecas não entraram nesta tabela.
-- Se o painel de Opções passar a usar a arte do esquema claro (C++, fora desta tarefa), o lábio escuro do escuro escalável (`#B8801C`) pode voltar a `#FCBD18`.
-- Seleção/hover não mudam a arte; 16 px de `desktop/downloads/documents/pictures/music/videos` é só emblema (sem corpo): fora das regiões de pasta.
+- Seleção/hover não mudam a arte; 16 px de `desktop/downloads/documents/pictures/music/videos` é só emblema.
 
 ### Reproduzir
 
@@ -417,6 +466,9 @@ old body #765313 vs #191919 2.53 vs #FFFFFF 6.96 vs #D9D9D9 4.93
 /usr/bin/python3 tools/icons/drivers/d1_color_report.py --before-root <git archive de 36a0bf7> --gate-before a.csv --gate-after b.csv
 /usr/bin/python3 tools/icons/drivers/d1_color_sheets.py .state/p8/shots-folders --before-root <git archive de 36a0bf7>
 /usr/bin/python3 -m unittest tests/icons/test_clean_d1_colors.py -v          # D1_REQUIRE_REFS=1 exige as capturas
+D1_QT_RASTER=<build>/tests/icons/qt_svg_raster D1_THEME_DIR=<build>/clean-theme D1_REQUIRE_QT=1 /usr/bin/python3 -m unittest tests/icons/test_clean_d1_qt.py -v   # QtSvg
+D1_QT_RASTER=... /usr/bin/python3 tools/icons/drivers/d1_qt_report.py --json out.json [--theme <build>/clean-theme]   # ΔE por região no Qt
+D1_QT_RASTER=... /usr/bin/python3 tools/icons/drivers/d1_gate.py   # gate 3:1 da família de pastas
 ```
 
 Folhas lado a lado referência × antes × depois (16/32/48/256, claro e escuro; imagem do usuário; família completa): `.state/p8/shots-folders/` (fora do Git, são recortes de captura): `folder-dark-16-32-48-256.png`, `folder-light-16-32-48-256.png`, `folder-user-reference.png`, `family-dark.png`, `family-light.png`.

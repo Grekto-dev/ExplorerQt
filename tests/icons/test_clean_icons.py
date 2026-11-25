@@ -66,9 +66,8 @@ class CleanroomSvgTests(unittest.TestCase):
     def test_valid_svgs_pass(self):
         good = [
             HEAD % OK_BODY,
-            HEAD % '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFD561"/></linearGradient>'
-                   '<clipPath id="c"><rect width="24" height="24"/></clipPath></defs>'
-                   '<g clip-path="url(#c)"><path d="M2 4h8l2 2h10v14H2z" fill="url(#g)" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/></g>',
+            HEAD % '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFD561"/></linearGradient></defs>'
+                   '<g><path d=\"M2 4h8l2 2h10v14H2z\" fill=\"url(#g)\" stroke=\"#8A5A00\" stroke-width=\"1\" stroke-linejoin=\"round\"/></g>',
             HEAD % '<circle cx="12" cy="12" r="5" fill="{{ink}}"/><ellipse cx="1" cy="1" rx="1" ry="1"/><line x1="0" y1="0" x2="1" y2="1" stroke="none"/>'
                    '<polyline points="0,0 1,1"/><polygon points="0,0 1,1 2,0"/>',
             '<?xml version="1.0" encoding="UTF-8"?>\n' + HEAD % OK_BODY,
@@ -115,6 +114,12 @@ class CleanroomSvgTests(unittest.TestCase):
         for label, svg in bad.items():
             with self.subTest(label):
                 self.assertTrue(self.errors(svg), f'{label} should be rejected')
+
+    def test_constructs_qtsvg_ignores_are_rejected_with_the_reason(self):
+        for svg in (HEAD % '<defs><clipPath id=\"c\"><rect width=\"1\" height=\"1\"/></clipPath></defs><g clip-path=\"url(#c)\"><path d=\"M0 0\"/></g>',
+                    HEAD % '<path d=\"M0 0\" filter=\"url(#f)\"/>', HEAD % '<path d=\"M0 0\" mix-blend-mode=\"multiply\"/>'):
+            errors = self.errors(svg)
+            self.assertTrue(errors and all('QtSvg' in e for e in errors), (svg, errors))
 
     def test_size_limit(self):
         svg = HEAD % ('<path d="M0 0h1v1z" fill="#000"/>' * 40)

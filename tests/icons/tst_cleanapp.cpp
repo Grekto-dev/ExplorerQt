@@ -358,7 +358,7 @@ private Q_SLOTS:
         const QIcon folder = ExplorerIcons::icon(QStringLiteral("folder"));
         QVERIFY(render(folder, 16) != renderFile(ExplorerIcons::resourcePath(QStringLiteral("folder"), false), 16));
         QCOMPARE(render(folder, 16), renderFile(QStringLiteral(":/icons/win11-clean/16x16/places/folder.svg"), 16));
-        QCOMPARE(render(folder, 48), renderFile(QStringLiteral(":/icons/win11-clean/scalable/places/folder.svg"), 48));
+        QCOMPARE(render(folder, 48), renderFile(QStringLiteral(":/icons/win11-clean/48x48/places/folder.svg"), 48));   // one whole pixel row of lip (QtSvg draws the 4 unit lip as a sub-pixel line)
     }
 
     void library48UsesHintedArtworkAtOneX() {
@@ -591,7 +591,10 @@ private Q_SLOTS:
                 seen.insert(name);
                 QCOMPARE(glyph->pixmap().size(), QSize(27, 27));
                 const QImage art = glyph->pixmap().toImage().convertToFormat(QImage::Format_ARGB32);
-                QCOMPARE(art, render(ExplorerIcons::icon(name), 27));
+                // The pane is always light: the illustration is the LIGHT-scheme artwork under both schemes (never the dark art)
+                const QString lightFile = ExplorerIcons::resourcePath(name, false, 32);
+                QVERIFY2(lightFile.contains(QStringLiteral("win11-clean/")) || lightFile.contains(QStringLiteral("win11-fluent/")), qPrintable(lightFile));
+                QCOMPARE(art, renderFile(lightFile, 27));
                 const QRect region(glyph->mapTo(dialog, QPoint()), glyph->size());
                 const QImage pixels = shot.copy(region);
                 const QColor bg(QStringLiteral("#f7f7f7"));

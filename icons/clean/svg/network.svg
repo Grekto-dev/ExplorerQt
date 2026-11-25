@@ -3,7 +3,6 @@
 <linearGradient id="mscr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CDDE5"/><stop offset=".5" stop-color="#27B0D5"/><stop offset="1" stop-color="#0F7CC3"/></linearGradient>
 <linearGradient id="mnk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F868C"/><stop offset="1" stop-color="#9EA6AF"/></linearGradient>
 <radialGradient id="gl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6DB0D2"/><stop offset=".55" stop-color="#4793B8"/><stop offset="1" stop-color="#2C6580"/></radialGradient>
-<clipPath id="gc"><circle cx="12" cy="12" r="11.6"/></clipPath>
 </defs>
 <g transform="translate(8 5.5) scale(5)">
 <g transform="translate(6 10)">
@@ -16,8 +15,8 @@
 </g>
 <circle cx="12" cy="12" r="12" fill="#2E667F"/>
 <circle cx="12" cy="12" r="11.6" fill="url(#gl)"/>
-<g clip-path="url(#gc)" fill="#D2EAF0" opacity=".9">
-<path d="M1.5 6.5Q3.5 2.5 8 3.5Q10.5 4 9 6.5Q7 8 5 7.5Q3 9 1.5 8.5Z"/>
+<g fill="#D2EAF0" opacity=".9">
+<path d="M1.8 6.5Q3.5 2.5 8 3.5Q10.5 4 9 6.5Q7 8 5 7.5Q3 9 1.5 8.5Z"/>
 <path d="M4 11.5Q8 10.5 10.5 12.5Q11.5 15 9 18Q7 19.5 5.5 17.5Q4.5 14.5 4 11.5Z"/>
 <path d="M16.5 3Q19.5 3 21.5 5.5Q22.5 8 21 11Q19.5 12.5 18 10.5Q16.5 8 16.5 3Z" opacity=".85"/>
 </g>

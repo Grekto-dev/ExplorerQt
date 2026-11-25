@@ -135,7 +135,7 @@ def validate_product_paint(rules):
 
     for i, rule in enumerate(rules):
         where = f'palette product_paint[{i}]'
-        if not isinstance(rule, dict) or rule.keys() - {'names', 'both', 'light', 'dark', 'opacity', 'strokes'}:
+        if not isinstance(rule, dict) or rule.keys() - {'names', 'both', 'light', 'dark', 'opacity', 'opacity_scheme', 'strokes'}:
             errors.append(f'{where}: invalid rule keys')
             continue
         names = rule.get('names')
@@ -149,6 +149,8 @@ def validate_product_paint(rules):
         opacity = rule.get('opacity')
         if 'opacity' in rule and not (isinstance(opacity, list) and len(opacity) == 2 and all(number(v, 1) for v in opacity)):
             errors.append(f'{where}.opacity: expected two decimal strings in (0, 1]')
+        if 'opacity_scheme' in rule and (rule['opacity_scheme'] not in ('light', 'dark') or 'opacity' not in rule):
+            errors.append(f'{where}.opacity_scheme: "light" or "dark", and only together with opacity')
         strokes = rule.get('strokes', [])
         paint_ref = re.compile(r'currentColor|#[0-9a-fA-F]{6}|url\(#[a-zA-Z0-9_-]+\)')
         if not isinstance(strokes, list) or not all(
@@ -186,7 +188,7 @@ def paint(svg_text, ink, rules=(), scheme='light'):
             original = '|'.join(re.escape(w) for w in stroke['from'])
             svg_text = re.sub(r'(stroke="(?:' + paints + r')" stroke-width=")(?:' + original + r')(")',
                               lambda m: f'{m[1]}{stroke["to"]}{m[2]}', svg_text)
-        if 'opacity' in rule:
+        if 'opacity' in rule and rule.get('opacity_scheme', scheme) == scheme:     # opacity_scheme scopes the rule to one colour scheme
             before, after = rule['opacity']
             svg_text = re.sub(r'(?<![-\w])opacity="' + re.escape(before) + r'"', f'opacity="{after}"', svg_text)
     svg_text = PAINT_HEX.sub(lambda m: f'{m[1]}="{colors.get(m[2].upper(), m[2])}"', svg_text)

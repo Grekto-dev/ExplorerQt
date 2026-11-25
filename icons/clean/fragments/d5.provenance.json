@@ -36,7 +36,7 @@
   "method": "hand-drawn",
   "author": "p7-d5",
   "date": "2026-11-21",
-  "notes": "{\"geometry\": \"front rounded square 8x8 + back square 8x8 offset (+2,-2) clipped by the front square grown by 0.94 px (evenodd clipPath); stroke 1.06, r 0.88\", \"measured_ink\": \"#000000 / #FFFFFF\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
+  "notes": "{\"geometry\": \"front rounded square 8x8 + back square 8x8 offset (+2,-2) open where the front square grown by 0.94 px covers it (explicit open path: top edge, right edge and the cut corner arcs; no clip-path since QtSvg ignores it); stroke 1.06, r 0.88\", \"measured_ink\": \"#000000 / #FFFFFF\", \"scale\": \"100 % (1 logical px = 1 physical px), pass-2 references\", \"viewBox\": \"0 0 16 16\"}"
  },
  {
   "id": "close",
