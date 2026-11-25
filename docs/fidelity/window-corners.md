@@ -110,4 +110,17 @@ release, então o Qt não vê o segundo clique como duplo. Sob **Muffin** maximi
 
 ## 7. Execução final
 
-(preenchido ao fim da rodada)
+Árvore em `caadd66` (código = `69d6fe3`, depois só docs). CTest serial `-j1`, ambiente privado, overlay libfm de `p6-integration` verificado (`diff -r` do fonte reconstruído = idêntico, cabeçalhos e `fm-qt6_export.h` iguais, `.so` mais novo que o fonte):
+
+| Build | Resultado |
+|---|---|
+| `EXPLORER_ICON_THEME=clean` | 100/100 passam (840 s), inclui `explorer-windowshape-dpr-1/1.5/2`, `explorer-chrome*`, `nav-ui*`, `explorer-p8int*`, `fidelity-harness`, `explorer-properties*` |
+| só-Fluent | 75/75 passam (518 s) |
+| Verificador X11 (Xephyr privado) | `main-window-x11` none/compositor a 100 % e 150 %, claro e escuro: todos os fatos afirmados passam; `props-window-x11` (Propriedades, após a extração do helper) none/compositor passam |
+| RED | sem `attach()` os testes falham (`WA_TranslucentBackground` falso, `shape` nulo); verificador X11 contra a base `8f70f14` falha nos 4 cantos |
+
+Único ajuste em teste existente: `explorer-chrome*` (`cleanCaptionButtonsPaintTheD5SvgsInEveryState`) passou a ignorar os pixels do canto superior direito da **janela** (quadrado (raio+1)²) ao procurar "pixels perdidos" do botão Fechar: medido, a 200 % o anel interno do arco tinge (78,0) em 4/255 e a 150 % o pixel (68,12); pertencem à forma da janela, não ao botão. Tolerância não relaxada. Rodada com `EXPLORER_WINDOW_CHROME=translucent EXPLORER_WINDOW_SHADOW=1` forçado em todo o CTest (modo X11 composto no offscreen): **falha** em testes que medem a janela inteira (`explorer-ui` largura mínima 808≠760, `nav-ui`, `explorer-chrome`: posições deslocam 24 px), como esperado: esse modo só existe no X11 composto, fora do alcance do CTest offscreen; os testes de geometria rodam no modo padrão do offscreen (sem margem).
+
+Capturas (Xephyr+Muffin GL / metacity, `docs/fidelity/window-corners/`): `canto-sup-esq-ampliado-12x.png` (compositor claro/escuro, máscara claro/escuro), `compositor-escuro.png`, `sem-compositor-claro.png`, `maximizada-reta.png`. Inspecionadas a olho: arco liso com antialias e borda contínua no compositor (sombra suave, sem pixel preto ou entalhe); degraus de 1 px e sem canto preto na máscara; maximizada reta, borda de 1 px, sem margem.
+
+**Conflito com `phase8/polish-bars` (9260162)**: `git merge-tree` com este ramo não acusa conflito textual (explorerchrome.cpp, tests/CMakeLists.txt, tst_explorerchrome.cpp tocam trechos distintos). Risco semântico não testado: `tst_bars` mede glifos nas barras em coordenadas da janela (no offscreen a margem é 0, então não deveria mudar) e o teste do botão Fechar de ambos os ramos mexe perto do mesmo laço.
