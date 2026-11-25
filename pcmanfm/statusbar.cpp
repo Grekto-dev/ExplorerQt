@@ -21,6 +21,7 @@
 #include <QAction>
 #include <QToolButton>
 #include <QHBoxLayout>
+#include <QResizeEvent>
 #include "explorerstyle_nav.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
@@ -141,6 +142,11 @@ StatusBar::StatusBar(QWidget *parent):
     modeReserve_ = new QWidget(this); modeReserve_->setFixedSize(right->width(), 1); modeReserve_->installEventFilter(this);
     addPermanentWidget(modeReserve_);
     right->raise();
+    centerLabel_ = new QLabel(this); centerLabel_->setObjectName(QStringLiteral("explorerStatusCenter"));
+    centerLabel_->setAlignment(Qt::AlignHCenter | Qt::AlignVCenter);
+    centerLabel_->setContentsMargins(0, 0, 0, 4);   // the same 1 px lift above the centre line as the left texts (A14)
+    centerLabel_->setAttribute(Qt::WA_TransparentForMouseEvents, false);
+    centerLabel_->hide();
     setStatus(QString(), QString());                       // paints the divider colour before the first folder status arrives
     setSizeGripEnabled(false);
     setFixedHeight(kExplorerStatusBarHeight);
@@ -168,19 +174,75 @@ bool StatusBar::eventFilter(QObject* watched, QEvent* event) {
 }
 
 void StatusBar::setStatus(const QString& total, const QString& selection) {
+    total_ = total; selection_ = selection;
     totalLabel_->setText(total);
     selectionLabel_->setText(selection);
-    const bool has = !selection.isEmpty();
+    const bool has = !selection.isEmpty() && !centered_;
     selectionLabel_->setVisible(has); trailingSeparator_->setVisible(has);
+    separator_->setVisible(!centered_);
+    totalLabel_->setVisible(!centered_);
     for(QWidget* d : {separator_, trailingSeparator_}) {      // re-read the token: the scheme can change between updates
         QPalette pal = d->palette();
         pal.setColor(QPalette::Window, explorerNavTokens(ExplorerAnimation::darkMode()).statusSeparator);
         d->setPalette(pal);
     }
+    updateCenter();
 }
 
 void StatusBar::setFsInfo(const QString& text) {
     totalLabel_->setToolTip(text);
+    fsTip_ = text;
+    updateCenter();
+}
+
+void StatusBar::setCenteredInfo(bool on) {
+    if(on == centered_) return;
+    centered_ = on;
+    setStatus(total_, selection_);   // shows/hides the left texts and refreshes the centred one
+}
+
+void StatusBar::setFreeSpace(qint64 bytes) {
+    if(bytes == freeBytes_) return;
+    freeBytes_ = bytes;
+    updateCenter();
+}
+
+void StatusBar::resizeEvent(QResizeEvent* event) {
+    QStatusBar::resizeEvent(event);
+    updateCenter();
+}
+
+void StatusBar::changeEvent(QEvent* event) {
+    QStatusBar::changeEvent(event);
+    if(event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange || event->type() == QEvent::LocaleChange) updateCenter();
+}
+
+// The centre of the line is the centre of the bar (= of the window). It may use as much width as is free on BOTH sides of that centre: the
+// narrower of the left margin and the right-hand mode buttons decides, so the text stays centred however long it is; past that it is
+// elided in the middle and the tooltip carries the whole text.
+void StatusBar::updateCenter() {
+    if(!centerLabel_) return;
+    if(!centered_) { centerLabel_->hide(); return; }
+    centerFull_ = explorerStatusCenteredText(total_, selection_, freeBytes_);
+    const int barW = width();
+    const int leftMargin = 11;                                           // where the left texts used to start
+    const int rightReserve = modeBox_ ? modeBox_->width() : 0;           // the mode buttons (fixed width, flush right)
+    const int gap = 8;
+    const int half = qMax(0, qMin(barW / 2 - leftMargin - gap, barW / 2 - rightReserve - gap));
+    const int maxW = 2 * half;
+    const QFontMetrics fm(centerLabel_->font());
+    const QString shown = fm.elidedText(centerFull_, Qt::ElideMiddle, maxW);
+    int textW = fm.horizontalAdvance(shown) + 2;
+    int w = qMin(qMax(textW, 1), qMax(maxW, 1));
+    if(((barW - w) & 1) != 0) ++w;                                       // same parity as the bar: both sides get the same number of pixels
+    centerLabel_->setText(shown);
+    const bool elided = shown != centerFull_;
+    centerLabel_->setToolTip(elided ? centerFull_ : fsTip_);
+    centerLabel_->setProperty("textFitFullText", elided ? centerFull_ : QString());
+    centerLabel_->setGeometry((barW - w) / 2, 0, w, height());
+    centerLabel_->setVisible(!shown.isEmpty());
+    centerLabel_->raise();
+    if(modeBox_) modeBox_->raise();
 }
 
 void StatusBar::setModeActions(QAction* details, QAction* largeIcons) {

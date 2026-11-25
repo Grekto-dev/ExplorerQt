@@ -42,6 +42,24 @@ Antes/depois no app real (Xephyr privado, DPR 1, `app/before|after/*-10-larga*.p
 Teste RED/GREEN: `BarsTest::groupDividerFollowsThePaneWidth` (offscreen; alarga o splitter para 158/258/358/458 e mede primeira/última coluna da linha
 na grab da árvore, claro e escuro, DPR 1/1,5/2). RED na base (`pane 258: last 130 want 230`), GREEN depois.
 
+### 1b. Onda 5 (item E) — a linha vai até a borda vertical da barra lateral (desvio deliberado do Windows medido)
+
+Pedido do usuário (2026-11-25): «queremos que o divisor horizontal da barra lateral esquerda (…) se estenda até a borda vertical da barra (atualmente,
+parece haver um padding ou algo do tipo)». O «padding» era o recuo direito medido na VM (28 px, tabela acima): o Windows para a linha 28 px antes da borda
+direita; o usuário quer a borda.
+
+**Decisão:** o recuo direito é a constante única `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`), agora **0**; o recuo esquerdo continua
+`kExplorerNavDividerLeft = 10` (o usuário só falou da borda vertical). Para voltar ao Windows medido, basta `kExplorerNavDividerRight = 27` (a coluna
+final é `largura − 1 − recuo`; 27 reproduz «largura − 28»). **Este é um desvio deliberado do Windows medido, pedido pelo usuário**; as medidas da seção 1
+(10 px à esquerda, 28 px à direita, cor, espessura) continuam sendo a referência do Windows.
+
+**Última coluna útil:** a largura usada é a da *viewport* da árvore (não a do widget): sem barra de rolagem vertical ela é a largura do painel; com a
+barra visível a linha termina na última coluna antes da barra e nunca é pintada sobre ela.
+
+Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (painel de 158/258/358/458 px, claro e
+escuro: primeira coluna = 10 px, **última coluna = última coluna do painel, exata**), `groupDividerReachesTheEdgeOfAnOddPane` (201/257/333 px) e
+`groupDividerStopsAtAVisibleScrollBar` (barra de rolagem visível). RED na base (`last 366 want 387` a DPR 1,5: a linha parava 28 px antes), GREEN depois.
+
 ## 2. Ícones fora do centro vertical das barras
 
 ### Método

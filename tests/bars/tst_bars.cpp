@@ -20,6 +20,7 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
+#include <QScrollBar>
 #include <QStatusBar>
 #include <QTabBar>
 #include <QToolButton>
@@ -71,12 +72,13 @@ class BarsTest : public QObject {
         QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(30);
     }
     // Horizontal extent [first, last] (device px, inclusive) of `colour` on the divider row of "Este Computador" in a grab of the tree.
-    struct Run { int row = -1, first = -1, last = -1; };
+    struct Run { int row = -1, first = -1, last = -1, imageWidth = 0; };   // imageWidth: device px of the viewport grab (= the pane's useful columns)
     static Run dividerRun(QTreeView* tree, const QColor& colour) {
         const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
         Run run; if(!pc.isValid()) return run;
         const QRect r = tree->visualRect(pc);
         const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        run.imageWidth = img.width();
         const int y0 = dev(r.top()), y1 = dev(r.top() + kExplorerNavDividerExtra);
         for(int y = y0; y < y1 && y < img.height(); ++y) {
             int first = -1, last = -1;
@@ -98,8 +100,10 @@ private Q_SLOTS:
         QApplication::setPalette(original_);
     }
 
-    // Item 1. Windows (VM, p8/polish-ref): the 1 px group divider starts 10 px right of the pane edge and ends 28 px before its right edge
-    // (inclusive last column = paneWidth - 28) at EVERY pane width (158, 258, 358 measured), colour #d6d6d6 light / #383838 dark.
+    // Item 1 (+ wave 5, item E). The 1 px group divider starts kExplorerNavDividerLeft (10 px, Windows measured) right of the pane edge and
+    // follows the pane width. Windows leaves 28 px free at the right (VM, p8/polish-ref); the USER asked for the vertical edge, so the right
+    // inset is the single constant kExplorerNavDividerRight = 0 and the last column of the line is the last useful column of the pane.
+    // Colour #d6d6d6 light / #383838 dark.
     void groupDividerFollowsThePaneWidth_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("light") << false; QTest::newRow("dark") << true;
@@ -113,18 +117,62 @@ private Q_SLOTS:
         show(w);
         auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
         const QColor colour = explorerNavTokens(dark).divider;
+        QCOMPARE(kExplorerNavDividerRight, 0);   // the single, reversible constant
         for(const int paneW : {158, 258, 358, 458}) {
             split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
             QTest::qWait(120);
             QCOMPARE(tree->width(), paneW);
+            QVERIFY2(!tree->verticalScrollBar()->isVisible(), "the fixture must not need a scroll bar here");
             const Run run = dividerRun(tree, colour);
             const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
             QVERIFY2(run.row >= 0, tag.constData());
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
-            QVERIFY2(near(run.last, dev(paneW - 27) - 1), qPrintable(QStringLiteral("%1: last %2 want %3").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 27) - 1)));
+            // the last column of the line IS the last column of the pane (exact: not a device pixel short of it, not beyond it)
+            QCOMPARE(run.imageWidth, dev(paneW));
+            QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3 (the pane's last column)").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
         }
     }
-
+    // An odd width (a fractional device width at 150 %): still the last useful column, to the device pixel.
+    void groupDividerReachesTheEdgeOfAnOddPane() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        auto* tree = navTree(w); QVERIFY(tree);
+        show(w);
+        auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
+        const QColor colour = explorerNavTokens(false).divider;
+        for(const int paneW : {201, 257, 333}) {
+            split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
+            QTest::qWait(120);
+            QCOMPARE(tree->width(), paneW);
+            const Run run = dividerRun(tree, colour);
+            QVERIFY2(run.row >= 0, qPrintable(QString::number(paneW)));
+            QVERIFY2(near(run.last, run.imageWidth - 1, dpr() == 1.0 ? 0 : 1), qPrintable(QStringLiteral("pane %1: last %2 of %3 columns").arg(paneW).arg(run.last).arg(run.imageWidth)));
+        }
+    }
+    // With a vertical scroll bar the pane's useful columns end where the bar starts: the line stops there and never paints under the bar.
+    void groupDividerStopsAtAVisibleScrollBar() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        auto* tree = navTree(w); QVERIFY(tree);
+        show(w);
+        tree->expandAll();
+        tree->setMaximumHeight(110);   // far fewer rows than the tree has: the bar must appear
+        auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
+        split->setSizes({258, split->width() - split->handleWidth() - 258});
+        QTest::qWait(150);
+        QVERIFY2(tree->verticalScrollBar()->isVisible(), "the fixture must show the scroll bar");
+        tree->scrollTo(findRow(tree, QStringLiteral("Este Computador")), QAbstractItemView::PositionAtCenter);
+        QTest::qWait(60);
+        const int barLeft = tree->verticalScrollBar()->mapTo(tree, QPoint(0, 0)).x();   // the bar lives in a container: map it into the tree's own coordinates
+        const Run run = dividerRun(tree, explorerNavTokens(false).divider);
+        QVERIFY(run.row >= 0);
+        QCOMPARE(run.imageWidth, dev(tree->viewport()->width()));
+        QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("last %1 of %2").arg(run.last).arg(run.imageWidth)));
+        QVERIFY2(barLeft >= tree->viewport()->width() - 1 && barLeft < tree->width(), "the bar sits at the right of the viewport");
+        QVERIFY2(run.last < dev(barLeft), qPrintable(QStringLiteral("the line must end before the scroll bar: last %1, bar left %2 px, viewport %3, tree %4").arg(run.last).arg(dev(barLeft)).arg(tree->viewport()->width()).arg(tree->width())));
+    }
 
 private:
     // ---- items 2/3: glyph centres against the Windows 11 measurement (VM, 100 %, dark = light) --------------------------------------

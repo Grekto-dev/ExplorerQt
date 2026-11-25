@@ -6,6 +6,7 @@
 #include "explorercontextmenu.h"
 #include "explorernavmenu.h"
 #include "explorerproperties.h"
+#include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/sidepane.h>
@@ -151,9 +152,11 @@ public:
         const ExplorerNavTokens& t = explorerNavTokens(ExplorerAnimation::darkMode());
         QRect row = option.rect;
         if(startsGroup(index)) {
-            // Windows (VM, bars-alignment.md): 1 px line from 10 px right of the pane edge to 28 px before its right edge (inclusive),
-            // at every pane width (158/258/358 measured): it follows the splitter. The pane is the tree widget (scrollbar track included).
-            const int paneWidth = option.widget ? option.widget->width() : row.width();
+            // 1 px line from kExplorerNavDividerLeft right of the pane edge to kExplorerNavDividerRight before the last useful column of the
+            // pane, at every pane width: it follows the splitter. Windows (VM, bars-alignment.md) leaves 28 px; the user asked for the edge
+            // (right inset 0, a deliberate deviation). The last useful column is the viewport's: a visible scroll bar is not painted over.
+            const auto* area = qobject_cast<const QAbstractScrollArea*>(option.widget);
+            const int paneWidth = area ? area->viewport()->width() : (option.widget ? option.widget->width() : row.width());
             const int w = paneWidth - kExplorerNavDividerLeft - kExplorerNavDividerRight;
             if(w > 0) p->fillRect(row.left() + kExplorerNavDividerLeft, row.top() + kExplorerNavDividerExtra / 2, w, 1, t.divider);
         }
@@ -1150,10 +1153,28 @@ QString explorerStatusTotalText(int items) {
     return trNav("%1 itens").arg(QLocale().toString(items));
 }
 
+namespace {
+// Between the count and the size of a selection text ("1 item selecionado  90,0 KB"); explorerStatusCenteredText() splits on it.
+const QString& selectionSizeSeparator() { static const QString s = QStringLiteral("  "); return s; }
+}
+
 QString explorerStatusSelectionText(int selected, qint64 bytes, bool sizeKnown) {
     if(selected <= 0) return {};
     QString text = selected == 1 ? trNav("1 item selecionado") : trNav("%1 itens selecionados").arg(QLocale().toString(selected));
-    if(sizeKnown) text += QStringLiteral("  ") + explorerFormatSize(bytes);
+    if(sizeKnown) text += selectionSizeSeparator() + explorerFormatSize(bytes);
+    return text;
+}
+
+QString explorerStatusCenteredText(const QString& total, const QString& selection, qint64 freeBytes) {
+    QString text = total;
+    if(!selection.isEmpty()) {
+        const int cut = selection.indexOf(selectionSizeSeparator());
+        text = cut < 0 ? selection : selection.left(cut) + QStringLiteral(" (") + selection.mid(cut + selectionSizeSeparator().size()).trimmed() + QLatin1Char(')');
+    }
+    if(freeBytes >= 0) {
+        const QString free = trNav("%1 livres").arg(ExplorerDetails::formatSize(qulonglong(freeBytes), QLocale()));
+        text = text.isEmpty() ? free : text + QStringLiteral(", ") + free;
+    }
     return text;
 }
 

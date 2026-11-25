@@ -8,6 +8,7 @@
 #include <libfm-qt6/core/fileinfo.h>
 
 #include <QDateTime>
+#include <QList>
 #include <QLocale>
 #include <QMetaType>
 #include <QString>
@@ -88,6 +89,28 @@ StatInfo statPath(const QString& path);
 bool isReadOnlyMode(mode_t mode);
 bool setReadOnly(const QString& path, bool readOnly, bool recursive, QString* error);
 bool changeMode(const QString& path, mode_t newMode, QString* error);
+// ---- "Executar" (Segurança): allow the file to run as a program --------------------------------------------------
+// Semantics (one place, documented in docs/fidelity/properties-execute.md):
+//   * the classes that "can read" = those with the r bit; when nobody can read, only the owner counts;
+//   * Allow   = set x for every class that can read (owner, group, others); other bits (r/w, setuid/setgid/sticky) are untouched;
+//   * Forbid  = clear x for owner, group and others;
+//   * state   = Off when no x bit is set; On when every class that can read has x; Mixed otherwise (e.g. 0744, or x only for the owner
+//               of a file the group can read). A Mixed box is a tri-state: it changes nothing until the user picks On or Off.
+enum class ExecState { Off, On, Mixed };
+ExecState execStateOf(mode_t mode);
+mode_t execApply(mode_t mode, bool allow);
+// Several items: On/Off when all agree, Mixed otherwise (an empty list is Off).
+ExecState execAggregate(const QList<ExecState>& states);
+// Why the option is available or not for one item. Pure: the caller supplies the effective uid and whether the filesystem is read-only.
+struct ExecEligibility {
+    bool ok = false;
+    QString reason;   // pt-BR, shown as the tooltip of the disabled box; empty when ok
+};
+ExecEligibility execEligibility(const StatInfo& st, uid_t euid, bool readOnlyFilesystem);
+ExecEligibility execEligibilityForPath(const QString& path);
+// Applies Allow/Forbid to one regular file. Never follows a symlink (the file is opened O_PATH|O_NOFOLLOW and changed through the
+// descriptor, so a link swapped in after the check cannot redirect it); only regular files. False + `error` (pt-BR, with the path) on failure.
+bool setExecutable(const QString& path, bool allow, QString* error);
 // Renames inside the same folder without replacing an existing entry (renameat2 NOREPLACE).
 bool renameEntry(const QString& path, const QString& newName, QString* newPath, QString* error);
 

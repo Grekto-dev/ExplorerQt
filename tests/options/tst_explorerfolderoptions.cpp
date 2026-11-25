@@ -2,6 +2,7 @@
 #include "application.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
+#include "statusbar.h"
 #include "tabpage.h"
 #include "view.h"
 #include <libfm-qt6/core/folderconfig.h>
@@ -889,6 +890,76 @@ private Q_SLOTS:
         QVERIFY2(background->statusText() != before, "background tab status text is stale after showing hidden items");
         QCOMPARE(background->statusText(), current->statusText());
         QCOMPARE(legacy->statusText(), current->statusText());
+    }
+
+    // Wave 5, item B: "Mostrar o número de itens e o espaço livre na barra de status" (off by default, persisted, live in every window).
+    void centeredStatusInfoCheckboxIsOffByDefault_appliesCancelsRestoresAndPersists() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        auto& settings = app()->settings();
+        settings.setCenteredStatusInfo(false);
+        MainWindow window(path(root.path()));
+        window.show();
+        QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        QCOMPARE(dialog->size(), QSize(380, 487));
+        auto* tabs = dialog->findChild<QTabWidget*>();
+        QWidget* page = tabs->currentWidget();
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
+        QVERIFY2(box, "Geral must carry the status-bar checkbox");
+        QCOMPARE(box->text(), QStringLiteral("Mostrar número de itens e espaço livre na barra de status"));
+        QVERIFY(box->isEnabled());
+        QVERIFY(!box->isChecked());                                   // default: off
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QVERIFY(box->toolTip().contains(QStringLiteral("centralizado")));
+        // it fits: inside the page, as wide as its text, not overlapping its neighbours, and every line of its text visible
+        QVERIFY(box->isVisibleTo(page));
+        const QRect pageRect = page->rect();
+        const QRect boxRect(box->mapTo(page, QPoint(0, 0)), box->size());
+        QVERIFY2(pageRect.contains(boxRect), qPrintable(QStringLiteral("sticks out of the page: %1 %2").arg(boxRect.right()).arg(boxRect.bottom())));
+        QVERIFY2(box->width() >= box->sizeHint().width(), qPrintable(QStringLiteral("clipped: %1 < %2").arg(box->width()).arg(box->sizeHint().width())));
+        QVERIFY2(box->height() >= box->sizeHint().height(), qPrintable(QStringLiteral("cut: %1 < %2").arg(box->height()).arg(box->sizeHint().height())));
+        for(auto* other : page->findChildren<QAbstractButton*>()) {
+            if(other == box || !other->isVisibleTo(page)) continue;
+            QVERIFY2(!boxRect.intersects(QRect(other->mapTo(page, QPoint(0, 0)), other->size())), qPrintable(other->objectName() + QStringLiteral(" overlaps the status checkbox")));
+        }
+        if(!qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS").isEmpty()) QVERIFY(dialog->grab().save(QDir(qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS")).filePath(QStringLiteral("options-general-statusinfo.png"))));
+
+        box->setChecked(true);                                        // Cancel discards
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!settings.centeredStatusInfo());
+        QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
+
+        dialog = open(window);
+        box = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
+        QVERIFY(!box->isChecked());
+        box->setChecked(true);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Aplicar: live, the dialog stays
+        QVERIFY(settings.centeredStatusInfo());
+        QVERIFY(window.findChild<StatusBar*>()->centeredInfo());
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        const QString file = settings.profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
+        QVERIFY(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());   // persisted
+        settings.load(QStringLiteral("folder-options-test"));                                                             // ...and read back
+        QVERIFY(settings.centeredStatusInfo());
+        // a second window opened afterwards starts with it on
+        MainWindow second(path(root.path()));
+        QVERIFY(second.findChild<StatusBar*>()->centeredInfo());
+
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        QTest::mouseClick(restore, Qt::LeftButton);                   // Restaurar Padrões: off, applied only on Aplicar/OK
+        QVERIFY(!box->isChecked());
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QVERIFY(settings.centeredStatusInfo());
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!settings.centeredStatusInfo());
+        QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
+        QVERIFY(!second.findChild<StatusBar*>()->centeredInfo());     // every window follows
+        QVERIFY(!QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());
     }
 
     void clearingHistoryIsLocalAndTransactional() {

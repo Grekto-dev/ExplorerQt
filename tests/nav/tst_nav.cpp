@@ -2386,13 +2386,19 @@ private Q_SLOTS:
             }
             const QModelIndex before = tree->currentIndex();
             const QString pathBefore = QString::fromUtf8(w.currentPage()->path().toString().get());
-            // the pointer in the padding: the arrow and no fill anywhere in the row (the divider line is x 10..131: look right of it)
+            // the pointer in the padding: the arrow and no fill anywhere in the row. Wave 5 (item E): the divider line of Este Computador now runs
+            // from x 10 to the pane's last column, so its own 1 px row is either the divider colour or the background (never a hover fill)
             movePointer(vp, QPoint(150, padY)); QTest::qWait(60);
             QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
             QImage img = grabView(tree);
             const qreal dpr = img.devicePixelRatio() > 1.0 ? img.devicePixelRatio() : qreal(img.width()) / vp->width();
             const auto px = [&](const QImage& i, int x, int y) { return hex(i.pixel(int(x * dpr), int(y * dpr))); };
-            for(int y = vr.top(); y <= vr.bottom(); ++y) QVERIFY2(px(img, 150, y) == hex(t.paneBackground.rgb()), qPrintable(QStringLiteral("%1: hover fill at y=%2 with the pointer in the padding").arg(name).arg(y)));
+            const int dividerY = vr.top() + kExplorerNavDividerExtra / 2;
+            for(int y = vr.top(); y <= vr.bottom(); ++y) {
+                const bool isDivider = name == QStringLiteral("Este Computador") && y == dividerY;
+                const QString got = px(img, 150, y);
+                QVERIFY2(got == hex(t.paneBackground.rgb()) || (isDivider && got == hex(t.divider.rgb())), qPrintable(QStringLiteral("%1: hover fill at y=%2 with the pointer in the padding").arg(name).arg(y)));
+            }
             // press, click, double click and a middle click in the padding do nothing
             QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, padY)); QTest::qWait(60);
             QTest::mouseDClick(vp, Qt::LeftButton, {}, QPoint(80, padY)); QTest::qWait(60);

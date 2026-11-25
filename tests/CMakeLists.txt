@@ -61,6 +61,7 @@ set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "LD_LIBRAR
 add_subdirectory(options)
 add_subdirectory(ctxmenu)
 add_subdirectory(bars)
+add_subdirectory(statusinfo)
 add_subdirectory(navmenu)
 add_subdirectory(computer)
 

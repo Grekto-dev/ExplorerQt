@@ -186,6 +186,23 @@ static int cornerRadiusOf(const QImage& image, int origin) {
     return firstOpaqueX;
 }
 
+// ---- "Executar" helpers
+static QString octal(const QString& path) { return QString::number(statPath(path).mode & 07777, 8); }
+static void openSecurity(QDialog* d) {
+    auto* strip = d->findChild<QWidget*>(QStringLiteral("propsTabs"));
+    auto* provider = dynamic_cast<PCManFM::TextFitProvider*>(strip);
+    QVERIFY(provider);
+    const auto cells = provider->textFitCells();
+    int index = -1;
+    for(int i = 0; i < cells.size(); ++i) if(cells[i].text == QStringLiteral("Segurança")) index = i;
+    QVERIFY2(index >= 0, "no Segurança tab");
+    QTest::mouseClick(strip, Qt::LeftButton, {}, cells[index].rect.center().toPoint());
+}
+static QCheckBox* executeBox(QDialog* d) { return child<QCheckBox>(d, "propsExecute"); }
+// as the user does it: through the Aplicar button
+static bool clickApply(QDialog* d) { auto* b = child<QPushButton>(d, "propsApply"); if(!b->isEnabled()) return false; b->click(); return true; }
+
+
 class PropertiesTest : public QObject {
     Q_OBJECT
     QTemporaryDir dir_;
@@ -757,6 +774,362 @@ private Q_SLOTS:
         QVERIFY(list->item(0)->text().endsWith(QStringLiteral("(Dono)")));
         QVERIFY(list->item(1)->text().endsWith(QStringLiteral("(Grupo)")));
         QCOMPARE(list->item(2)->text(), QStringLiteral("Outros"));
+    }
+
+    // ---- "Executar" (Segurança): Permitir execução do arquivo como um programa -------------------------------------------------
+    // Semantics (docs/fidelity/properties-execute.md): Allow = x for every class that has r (the owner alone when nobody can read);
+    // Forbid = no x at all; state Off = no x, On = x wherever r, Mixed = anything else (tri-state, changes nothing until the user picks).
+    void executeStateTable_data() {
+        QTest::addColumn<int>("mode");
+        QTest::addColumn<int>("state");   // ExecState
+        QTest::addColumn<int>("allowed");
+        QTest::addColumn<int>("forbidden");
+        const int off = int(ExecState::Off), on = int(ExecState::On), mixed = int(ExecState::Mixed);
+        QTest::newRow("0644 rw-r--r--") << 0644 << off << 0755 << 0644;
+        QTest::newRow("0600 owner only") << 0600 << off << 0700 << 0600;
+        QTest::newRow("0640 group can read") << 0640 << off << 0750 << 0640;
+        QTest::newRow("0755") << 0755 << on << 0755 << 0644;
+        QTest::newRow("0700") << 0700 << on << 0700 << 0600;
+        QTest::newRow("0744 only owner has x") << 0744 << mixed << 0755 << 0644;
+        QTest::newRow("0645 only others have x") << 0645 << mixed << 0755 << 0644;
+        QTest::newRow("0111 x without r") << 0111 << on << 0111 << 0000;     // nobody can read: the owner alone counts and has x
+        QTest::newRow("0011 x of group+others only") << 0011 << mixed << 0111 << 0000;
+        QTest::newRow("0000 nothing") << 0000 << off << 0100 << 0000;          // nobody reads: the owner gets it
+        QTest::newRow("0444 read-only") << 0444 << off << 0555 << 0444;
+        QTest::newRow("0555") << 0555 << on << 0555 << 0444;
+        QTest::newRow("0200 write only") << 0200 << off << 0300 << 0200;
+        QTest::newRow("04644 setuid kept") << 04644 << off << 04755 << 04644;
+        QTest::newRow("02755 setgid kept") << 02755 << on << 02755 << 02644;
+        QTest::newRow("01777 sticky kept") << 01777 << on << 01777 << 01666;
+    }
+    void executeStateTable() {
+        QFETCH(int, mode); QFETCH(int, state); QFETCH(int, allowed); QFETCH(int, forbidden);
+        QCOMPARE(int(execStateOf(mode_t(mode))), state);
+        QCOMPARE(int(execApply(mode_t(mode), true)), allowed);
+        QCOMPARE(int(execApply(mode_t(mode), false)), forbidden);
+        // idempotent, and the result always reads back as the state that was asked for
+        QCOMPARE(execApply(execApply(mode_t(mode), true), true), execApply(mode_t(mode), true));
+        QCOMPARE(execStateOf(execApply(mode_t(mode), true)), ExecState::On);
+        QCOMPARE(execStateOf(execApply(mode_t(mode), false)), ExecState::Off);
+    }
+    void executeAggregate() {
+        QCOMPARE(execAggregate({}), ExecState::Off);
+        QCOMPARE(execAggregate({ExecState::On, ExecState::On}), ExecState::On);
+        QCOMPARE(execAggregate({ExecState::Off, ExecState::Off, ExecState::Off}), ExecState::Off);
+        QCOMPARE(execAggregate({ExecState::On, ExecState::Off}), ExecState::Mixed);
+        QCOMPARE(execAggregate({ExecState::On, ExecState::Mixed}), ExecState::Mixed);
+        QCOMPARE(execAggregate({ExecState::Mixed}), ExecState::Mixed);
+    }
+    void executeEligibilityRules() {
+        StatInfo reg; reg.valid = true; reg.mode = S_IFREG | 0644; reg.uid = 1000;
+        QVERIFY(execEligibility(reg, 1000, false).ok);
+        QVERIFY(execEligibility(reg, 0, false).ok);                                   // root may
+        QVERIFY(execEligibility(reg, 1000, false).reason.isEmpty());
+        const auto notOwner = execEligibility(reg, 1001, false);
+        QVERIFY(!notOwner.ok); QVERIFY2(notOwner.reason.contains(QStringLiteral("dono")), qPrintable(notOwner.reason));
+        const auto ro = execEligibility(reg, 1000, true);
+        QVERIFY(!ro.ok); QVERIFY2(ro.reason.contains(QStringLiteral("somente leitura")), qPrintable(ro.reason));
+        StatInfo dirInfo = reg; dirInfo.isDir = true; dirInfo.mode = S_IFDIR | 0755;
+        QVERIFY(!execEligibility(dirInfo, 1000, false).ok); QVERIFY(execEligibility(dirInfo, 1000, false).reason.contains(QStringLiteral("Pastas")));
+        StatInfo link = reg; link.isLink = true; link.mode = S_IFLNK | 0777;
+        QVERIFY(!execEligibility(link, 1000, false).ok); QVERIFY(execEligibility(link, 1000, false).reason.contains(QStringLiteral("link simbólico")));
+        StatInfo fifo = reg; fifo.mode = S_IFIFO | 0644;
+        QVERIFY(!execEligibility(fifo, 1000, false).ok);
+        QVERIFY(!execEligibility(StatInfo(), 1000, false).ok);
+    }
+
+    void executeMarkAndUnmarkAFile() {
+        QVERIFY(touch(p("ex-mark.sh"), "#!/bin/sh\n"));
+        QString err; QVERIFY(changeMode(p("ex-mark.sh"), 0644, &err));
+        QPointer<QDialog> d = open({p("ex-mark.sh")});
+        openSecurity(d);
+        auto* box = executeBox(d);
+        QVERIFY(box && box->isEnabled());
+        QCOMPARE(box->text(), QStringLiteral("Permitir execução do arquivo como um programa"));
+        QCOMPARE(box->checkState(), Qt::Unchecked);
+        QVERIFY(!box->isTristate());
+        QVERIFY(child<QLabel>(d, "propsExecuteCaption") && child<QLabel>(d, "propsExecuteCaption")->text() == QStringLiteral("Executar"));
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());                  // reflects the file, nothing pending
+        // mark: nothing happens to the file until Aplicar
+        box->click();
+        QCOMPARE(box->checkState(), Qt::Checked);
+        QCOMPARE(octal(p("ex-mark.sh")), QStringLiteral("644"));
+        QVERIFY(child<QPushButton>(d, "propsApply")->isEnabled());
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-mark.sh")), QStringLiteral("755"));                     // x for owner, group and others (all can read)
+        // the Permissões list above shows the new mode too (Dono: Leitura+Gravação+Execução), not the one from when the window opened
+        auto* classes = d->findChild<QListWidget*>(QStringLiteral("propsClasses"));
+        QCOMPARE(d->findChild<QWidget*>(QStringLiteral("propsPermissions"))->property("allowedRows").toString(), QStringLiteral("111"));
+        classes->setCurrentRow(2);                                                    // Outros: Leitura + Execução now
+        QCOMPARE(d->findChild<QWidget*>(QStringLiteral("propsPermissions"))->property("allowedRows").toString(), QStringLiteral("101"));
+        classes->setCurrentRow(0);
+        QCOMPARE(box->checkState(), Qt::Checked);
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());
+        QVERIFY(access(QFile::encodeName(p("ex-mark.sh")).constData(), X_OK) == 0);   // it really runs
+        // unmark
+        box->click();
+        QCOMPARE(box->checkState(), Qt::Unchecked);
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-mark.sh")), QStringLiteral("644"));
+        QCOMPARE(d->findChild<QWidget*>(QStringLiteral("propsPermissions"))->property("allowedRows").toString(), QStringLiteral("110"));
+        QVERIFY(access(QFile::encodeName(p("ex-mark.sh")).constData(), X_OK) != 0);
+        // OK applies too and closes
+        box->click();
+        child<QPushButton>(d, "propsOk")->click();
+        QCOMPARE(octal(p("ex-mark.sh")), QStringLiteral("755"));
+        QTRY_VERIFY(!d);
+    }
+    void executeCancelChangesNothing() {
+        QVERIFY(touch(p("ex-cancel.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-cancel.sh"), 0600, &err));
+        QPointer<QDialog> d = open({p("ex-cancel.sh")});
+        openSecurity(d);
+        executeBox(d)->click();
+        child<QPushButton>(d, "propsCancel")->click();
+        QTRY_VERIFY(!d);
+        QCOMPARE(octal(p("ex-cancel.sh")), QStringLiteral("600"));
+    }
+    void executeKeepsOtherBitsAndFollowsReaders() {
+        QVERIFY(touch(p("ex-bits.bin"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-bits.bin"), 04640, &err));              // setuid, group can read, others cannot
+        QPointer<QDialog> d = open({p("ex-bits.bin")});
+        openSecurity(d);
+        executeBox(d)->click();
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-bits.bin")), QStringLiteral("4750"));                   // x for owner + group only: others had no r
+        executeBox(d)->click();
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-bits.bin")), QStringLiteral("4640"));
+    }
+    void executeOnAReadOnlyFile() {
+        QVERIFY(touch(p("ex-ro.txt"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-ro.txt"), 0444, &err));                 // Somente leitura (no write bit at all)
+        QPointer<QDialog> d = open({p("ex-ro.txt")});
+        openSecurity(d);
+        QVERIFY(executeBox(d)->isEnabled());                                          // the owner may still chmod it
+        QCOMPARE(executeBox(d)->checkState(), Qt::Unchecked);
+        executeBox(d)->click();
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-ro.txt")), QStringLiteral("555"));                      // no write bit appeared
+        QVERIFY(!(statPath(p("ex-ro.txt")).mode & 0222));
+    }
+    void executePartialStateIsATriStateAndChangesNothing() {
+        QVERIFY(touch(p("ex-part.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-part.sh"), 0744, &err));                // only the owner has x, the others can read
+        QPointer<QDialog> d = open({p("ex-part.sh")});
+        openSecurity(d);
+        auto* box = executeBox(d);
+        QVERIFY(box->isTristate());
+        QCOMPARE(box->checkState(), Qt::PartiallyChecked);
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());                   // leaving it Mixed is not a change
+        QVERIFY(box->toolTip().contains(QStringLiteral("diferentes")));
+        child<QPushButton>(d, "propsOk")->click();                                     // OK with nothing chosen
+        QTRY_VERIFY(!d);
+        QCOMPARE(octal(p("ex-part.sh")), QStringLiteral("744"));
+        // now pick a side
+        d = open({p("ex-part.sh")});
+        openSecurity(d);
+        box = executeBox(d);
+        while(box->checkState() != Qt::Checked) box->click();                          // Qt's tri-state cycle reaches Marcado
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-part.sh")), QStringLiteral("755"));
+        QVERIFY(!box->isTristate());
+        QCOMPARE(box->checkState(), Qt::Checked);
+    }
+    void executeMultipleSelectionIsATriState() {
+        for(const char* name : {"ex-m1.sh", "ex-m2.sh", "ex-m3.sh"}) QVERIFY(touch(p(name), "x"));
+        QString err;
+        QVERIFY(changeMode(p("ex-m1.sh"), 0644, &err)); QVERIFY(changeMode(p("ex-m2.sh"), 0755, &err)); QVERIFY(changeMode(p("ex-m3.sh"), 0600, &err));
+        QPointer<QDialog> d = open({p("ex-m1.sh"), p("ex-m2.sh"), p("ex-m3.sh")});
+        QVERIFY(d);
+        openSecurity(d);                                                               // several items: the tab exists with the option only
+        QVERIFY(!d->findChild<QListWidget*>(QStringLiteral("propsClasses")));
+        auto* box = executeBox(d);
+        QVERIFY(box && box->isEnabled() && box->isTristate());
+        QCOMPARE(box->checkState(), Qt::PartiallyChecked);
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());
+        while(box->checkState() != Qt::Checked) box->click();
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-m1.sh")), QStringLiteral("755"));
+        QCOMPARE(octal(p("ex-m2.sh")), QStringLiteral("755"));
+        QCOMPARE(octal(p("ex-m3.sh")), QStringLiteral("700"));                        // owner only: nobody else could read it
+        QCOMPARE(box->checkState(), Qt::Checked);                                     // all agree now: no tri-state any more
+        QVERIFY(!box->isTristate());
+        box->click();
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-m1.sh")), QStringLiteral("644"));
+        QCOMPARE(octal(p("ex-m2.sh")), QStringLiteral("644"));
+        QCOMPARE(octal(p("ex-m3.sh")), QStringLiteral("600"));
+    }
+    void executeMultipleSelectionSkipsFoldersLinksAndForeignFiles() {
+        QVERIFY(touch(p("ex-s1.sh"), "x")); QVERIFY(touch(p("ex-outside.sh"), "x"));
+        QVERIFY(QDir().mkpath(p("ex-folder")));
+        QString err;
+        QVERIFY(changeMode(p("ex-s1.sh"), 0644, &err)); QVERIFY(changeMode(p("ex-outside.sh"), 0644, &err));
+        QVERIFY(changeMode(p("ex-folder"), 0750, &err));
+        QVERIFY(QFile::link(p("ex-outside.sh"), p("ex-s1.lnk")));
+        QPointer<QDialog> d = open({p("ex-s1.sh"), p("ex-folder"), p("ex-s1.lnk")});
+        openSecurity(d);
+        auto* box = executeBox(d);
+        QVERIFY(box->isEnabled());
+        QCOMPARE(box->checkState(), Qt::Unchecked);                                    // judged by the one regular file only
+        QVERIFY2(box->toolTip().contains(QStringLiteral("2 de 3 itens não serão alterados")), qPrintable(box->toolTip()));
+        box->click();
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-s1.sh")), QStringLiteral("755"));
+        QCOMPARE(octal(p("ex-folder")), QStringLiteral("750"));                       // the folder was not touched
+        QCOMPARE(octal(p("ex-outside.sh")), QStringLiteral("644"));                   // nor the file the link points to
+    }
+    void executeIsDisabledForAFolderWithTheReason() {
+        QVERIFY(QDir().mkpath(p("ex-dir")));
+        QPointer<QDialog> d = open({p("ex-dir")});
+        openSecurity(d);
+        auto* box = executeBox(d);
+        QVERIFY(box);
+        QVERIFY(!box->isEnabled());
+        QVERIFY2(box->toolTip().contains(QStringLiteral("Pastas")), qPrintable(box->toolTip()));
+        QCOMPARE(box->checkState(), Qt::Unchecked);
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());
+        // several folders: also disabled, one reason
+        QVERIFY(QDir().mkpath(p("ex-dir2")));
+        d = open({p("ex-dir"), p("ex-dir2")});
+        openSecurity(d);
+        QVERIFY(!executeBox(d)->isEnabled());
+        QVERIFY(executeBox(d)->toolTip().contains(QStringLiteral("Pastas")));
+    }
+    void executeIsDisabledForASymlinkAndNeverFollowsIt() {
+        QVERIFY(touch(p("ex-target.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-target.sh"), 0644, &err));
+        QVERIFY(QFile::link(p("ex-target.sh"), p("ex-link.sh")));
+        // the Properties of the link: off, with the reason
+        QPointer<QDialog> d = open({p("ex-link.sh")});
+        openSecurity(d);
+        QVERIFY(!executeBox(d)->isEnabled());
+        QVERIFY2(executeBox(d)->toolTip().contains(QStringLiteral("link simbólico")), qPrintable(executeBox(d)->toolTip()));
+        // and the primitive refuses it, whichever way it is called
+        QString why;
+        QVERIFY(!setExecutable(p("ex-link.sh"), true, &why));
+        QVERIFY2(why.contains(QStringLiteral("link simbólico")), qPrintable(why));
+        QCOMPARE(octal(p("ex-target.sh")), QStringLiteral("644"));
+        // a link out of the folder (into a directory the test owns, away from the fixture's own)
+        QTemporaryDir other; QVERIFY(other.isValid());
+        const QString far = other.filePath(QStringLiteral("far.sh"));
+        QVERIFY(touch(far, "x")); QVERIFY(changeMode(far, 0640, &err));
+        QVERIFY(QFile::link(far, p("ex-far.lnk")));
+        QVERIFY(!setExecutable(p("ex-far.lnk"), true, &why));
+        QCOMPARE(octal(far), QStringLiteral("640"));
+        // a dangling link and a link to a folder
+        QVERIFY(QFile::link(p("does-not-exist"), p("ex-dangling.lnk")));
+        QVERIFY(!setExecutable(p("ex-dangling.lnk"), true, &why));
+        QVERIFY(QFile::link(dir_.path(), p("ex-dirlink")));
+        QVERIFY(!setExecutable(p("ex-dirlink"), true, &why));
+        // a folder / a FIFO are not files to run either
+        QVERIFY(!setExecutable(dir_.path(), true, &why));
+        QVERIFY(why.contains(QStringLiteral("não é um arquivo comum")));
+        QVERIFY(mkfifo(QFile::encodeName(p("ex-fifo")).constData(), 0644) == 0);
+        QVERIFY(!setExecutable(p("ex-fifo"), true, &why));
+        QCOMPARE(octal(p("ex-fifo")), QStringLiteral("644"));
+    }
+    void executeIsDisabledForAFileOfAnotherOwner() {
+        if(geteuid() == 0) QSKIP("root may change any file");
+        if(statPath(QStringLiteral("/proc/version")).uid == geteuid()) QSKIP("fixture is owned by this user");
+        QPointer<QDialog> d = open({QStringLiteral("/proc/version")});
+        openSecurity(d);
+        QVERIFY(!executeBox(d)->isEnabled());
+        QVERIFY2(executeBox(d)->toolTip().contains(QStringLiteral("dono")), qPrintable(executeBox(d)->toolTip()));
+        QString why;
+        QVERIFY(!setExecutable(QStringLiteral("/proc/version"), true, &why));          // the system says no: reported with the path, not swallowed
+        QVERIFY2(why.startsWith(QStringLiteral("/proc/version: ")), qPrintable(why));
+    }
+    void executeErrorIsShownAndTheDialogStaysOpen() {
+        QVERIFY(touch(p("ex-gone.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-gone.sh"), 0644, &err));
+        QPointer<QDialog> d = open({p("ex-gone.sh")});
+        openSecurity(d);
+        executeBox(d)->click();
+        QVERIFY(child<QPushButton>(d, "propsApply")->isEnabled());
+        QStringList shown;
+        const auto saved = prompts().error;
+        prompts().error = [&](QWidget*, const QString& text) { shown << text; };
+        QVERIFY(QFile::remove(p("ex-gone.sh")));                                       // the file vanishes before Aplicar
+        child<QPushButton>(d, "propsOk")->click();                                     // OK: the failure keeps the window
+        prompts().error = saved;
+        QCOMPARE(shown.size(), 1);
+        QVERIFY2(shown.first().contains(QStringLiteral("ex-gone.sh")), qPrintable(shown.first()));
+        QVERIFY(d && d->isVisible());
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled() || executeBox(d)->isEnabled());   // consistent with what is on disk now
+        QVERIFY(!executeBox(d)->isEnabled());                                          // nothing left to change
+    }
+    void executeStatePartlyAppliedIsShownAsItIs() {
+        // two files; the second cannot be changed (made unwritable-by-us is not possible for the owner, so remove it): the first is
+        // changed, the error is reported, and the box shows what is on disk (the first changed, only one eligible item left)
+        QVERIFY(touch(p("ex-p1.sh"), "x")); QVERIFY(touch(p("ex-p2.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-p1.sh"), 0644, &err)); QVERIFY(changeMode(p("ex-p2.sh"), 0644, &err));
+        QPointer<QDialog> d = open({p("ex-p1.sh"), p("ex-p2.sh")});
+        openSecurity(d);
+        executeBox(d)->click();
+        QStringList shown;
+        const auto saved = prompts().error;
+        prompts().error = [&](QWidget*, const QString& text) { shown << text; };
+        QVERIFY(QFile::remove(p("ex-p2.sh")));
+        QVERIFY(clickApply(d));
+        prompts().error = saved;
+        QCOMPARE(octal(p("ex-p1.sh")), QStringLiteral("755"));
+        QCOMPARE(shown.size(), 1);
+        QVERIFY(shown.first().contains(QStringLiteral("ex-p2.sh")));
+        QCOMPARE(executeBox(d)->checkState(), Qt::Checked);                            // what is on disk (the one remaining file)
+    }
+    void executeSurvivesTheRenameOfTheFile() {
+        QVERIFY(touch(p("ex-rn.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-rn.sh"), 0644, &err));
+        QPointer<QDialog> d = open({p("ex-rn.sh")});
+        auto* name = child<QLineEdit>(d, "propsName");
+        name->setText(QStringLiteral("ex-renamed.sh"));
+        openSecurity(d);
+        executeBox(d)->click();
+        QVERIFY(clickApply(d));
+        QVERIFY(QFile::exists(p("ex-renamed.sh")));
+        QCOMPARE(octal(p("ex-renamed.sh")), QStringLiteral("755"));
+        executeBox(d)->click();                                                        // a second change after the rename hits the new path
+        QVERIFY(clickApply(d));
+        QCOMPARE(octal(p("ex-renamed.sh")), QStringLiteral("644"));
+    }
+    void executeBoxWrapsInsteadOfClipping() {
+        QVERIFY(touch(p("ex-wrap.sh"), "x"));
+        struct Restore { QFont font = QApplication::font(); ~Restore() { QApplication::setFont(font); qputenv("EXPLORER_PROPS_SCREEN", "3000x2000"); } } restore;
+        qputenv("EXPLORER_PROPS_SCREEN", "3000x2000");
+        for(const int px : {12, 15, 18, 24}) {
+            QFont f = QApplication::font(); f.setPixelSize(px); QApplication::setFont(f);
+            QPointer<QDialog> d = open({p("ex-wrap.sh")});
+            d->show();
+            openSecurity(d);
+            auto* box = executeBox(d);
+            QVERIFY(box);
+            const QFontMetricsF fm(box->font(), box);
+            const double need = fm.boundingRect(QRectF(0, 0, box->width() - qRound(19 * qMax(1.0, px / 12.0)) - 2, 1e5), Qt::TextWordWrap, box->text()).height();
+            QVERIFY2(box->height() + 0.5 >= need, qPrintable(QStringLiteral("%1 px: box %2 px high, text needs %3").arg(px).arg(box->height()).arg(need)));
+            QVERIFY2(box->sizeHint().width() <= box->width(), qPrintable(QString::number(px)));
+            // fully inside its page (it may scroll, never be cut off by the page's frame)
+            QVERIFY2(box->geometry().bottom() < box->parentWidget()->height(), qPrintable(QString::number(px)));
+            QVERIFY2(box->geometry().right() < box->parentWidget()->width(), qPrintable(QString::number(px)));
+            delete d;
+        }
+    }
+    void executeBoxIsPaintedWithTheStateOfTheFile() {
+        QVERIFY(touch(p("ex-paint.sh"), "x"));
+        QString err; QVERIFY(changeMode(p("ex-paint.sh"), 0755, &err));
+        QPointer<QDialog> d = open({p("ex-paint.sh")});
+        d->show();
+        openSecurity(d);
+        QVERIFY(QTest::qWaitForWindowExposed(d));
+        auto* box = executeBox(d);
+        QVERIFY(box->isVisible());
+        const QImage on = grabBox(box);
+        QVERIFY(!on.isNull());
+        box->click();                                                                   // -> Unchecked
+        QCoreApplication::processEvents();
+        const QImage off = grabBox(box);
+        QVERIFY2(on != off, "marked and unmarked boxes look the same");
     }
 
     // ---- details
