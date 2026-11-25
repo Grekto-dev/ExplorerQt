@@ -45,7 +45,8 @@ constexpr int kExplorerNavIconSize = 16;
 constexpr int kExplorerNavPaneWidth = 158;      // x 1..158 including the 16px scrollbar track
 constexpr int kExplorerNavDividerExtra = 33;    // extra pitch where the "Este Computador" group starts (measured: 65 = 32 + 33)
 constexpr int kExplorerNavDividerLeft = 10;     // group divider: first column, from the pane's left edge (VM measured, 3 pane widths)
-constexpr int kExplorerNavDividerRight = 27;    // group divider: columns left free at the right (last = paneWidth - 28)
+constexpr int kExplorerNavDividerRight = 0;     // group divider: columns left free at the right of the pane (the single constant; 0 = the line reaches the vertical edge).
+                                                // Windows measured 28 (last column = width - 28) and polish-bars used 27 here; the user asked for the edge (docs/fidelity/bars-alignment.md §1b). Set 27 to go back.
 constexpr int kExplorerNavTopInset = 6;         // REPORT §5 (item 11): Início starts 6 px under the top of the pane, light and dark (measured at 100 %, logical px)
 constexpr int kExplorerNavChildIndent = 8;      // A10 expanded: chevron 17->25, icon 36->44, label 56->64 for the children of "Este Computador"
 constexpr int kExplorerNavChevronX = 17;        // centre of the 16px chevron box (A10 crop: x~17.5)

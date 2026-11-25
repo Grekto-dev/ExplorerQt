@@ -151,9 +151,11 @@ public:
         const ExplorerNavTokens& t = explorerNavTokens(ExplorerAnimation::darkMode());
         QRect row = option.rect;
         if(startsGroup(index)) {
-            // Windows (VM, bars-alignment.md): 1 px line from 10 px right of the pane edge to 28 px before its right edge (inclusive),
-            // at every pane width (158/258/358 measured): it follows the splitter. The pane is the tree widget (scrollbar track included).
-            const int paneWidth = option.widget ? option.widget->width() : row.width();
+            // 1 px line from kExplorerNavDividerLeft right of the pane edge to kExplorerNavDividerRight before the last useful column of the
+            // pane, at every pane width: it follows the splitter. Windows (VM, bars-alignment.md) leaves 28 px; the user asked for the edge
+            // (right inset 0, a deliberate deviation). The last useful column is the viewport's: a visible scroll bar is not painted over.
+            const auto* area = qobject_cast<const QAbstractScrollArea*>(option.widget);
+            const int paneWidth = area ? area->viewport()->width() : (option.widget ? option.widget->width() : row.width());
             const int w = paneWidth - kExplorerNavDividerLeft - kExplorerNavDividerRight;
             if(w > 0) p->fillRect(row.left() + kExplorerNavDividerLeft, row.top() + kExplorerNavDividerExtra / 2, w, 1, t.divider);
         }
