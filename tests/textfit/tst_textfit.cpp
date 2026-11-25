@@ -5,7 +5,9 @@
 // font scale (TEXTFIT_FONT_SCALE) come from CTest, so the same binary runs the DPR 1/1.5/2 x font 100/120/150 % matrix.
 #include "application.h"
 #include "explorerfolderoptions.h"
+#include "explorerconflictdialog.h"
 #include "explorerproperties.h"
+#include "explorertransferdialog.h"
 #include "mainwindow.h"
 #include "textfit.h"
 
@@ -445,6 +447,50 @@ private Q_SLOTS:
     void theSweepScreenIsAsBigAsARealOne() {
         const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();   // logical px
         QVERIFY2(screen.width() >= 1366 && screen.height() >= 700, qPrintable(QStringLiteral("a tela virtual da varredura é %1x%2").arg(screen.width()).arg(screen.height())));
+    }
+
+    // ---- Diálogo de copiar/mover (Menos/Mais detalhes, nomes longos, muitos itens, conflito e erro), claro e escuro
+    void transferDialog_data() { data(); }
+    void transferDialog() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        qputenv("EXPLORER_TRANSFER_THEME", dark ? "dark" : "light");
+        int count = 0;
+        QStringList problems;
+        QTemporaryDir dir;
+        const QString longName = QStringLiteral("relatorio-trimestral-final-revisado-2026-versao-definitiva-com-nome-muito-comprido.txt");
+        QDir().mkpath(dir.filePath(QStringLiteral("origem/subpasta-com-um-nome-bem-comprido-para-testar-o-corte")));
+        QDir().mkpath(dir.filePath(QStringLiteral("destino")));
+        QFile f(dir.filePath(QStringLiteral("origem/subpasta-com-um-nome-bem-comprido-para-testar-o-corte/") + longName));
+        QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
+        const Fm::FilePathList list{Fm::FilePath::fromLocalPath(f.fileName().toLocal8Bit().constData())};
+        for(const bool expanded : {false, true}) {
+            Fm::FileOperation op(Fm::FileOperation::Copy, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            QVERIFY(d);
+            d->setDarkTheme(dark);
+            d->setSourceFiles(list);
+            d->setDestPath(Fm::FilePath::fromLocalPath(dir.filePath(QStringLiteral("destino")).toLocal8Bit().constData()));
+            d->setCurFile(f.fileName());
+            d->setFilesProcessed(0, 1234567);
+            d->setDataTransferred(1ULL << 40, 3ULL << 40);
+            d->setPercent(33);
+            d->setRemainingTime(7260);
+            d->setDetailsExpanded(expanded, false);
+            problems += audit(d.get(), QStringLiteral("Transferência(%1)").arg(expanded ? QStringLiteral("mais detalhes") : QStringLiteral("menos detalhes")), &count);
+        }
+        const QString link = QStringLiteral("Copiando 1.234.567 itens de origem-com-nome-comprido para destino-com-nome-comprido-tambem");
+        ExplorerConflictDialog::FileFacts a{longName, QStringLiteral("origem"), 2684354560ULL, QDateTime::currentDateTime()};
+        std::unique_ptr<ExplorerConflictDialog> one(ExplorerConflictDialog::single(link, a, a));
+        problems += audit(one.get(), QStringLiteral("Conflito(um arquivo)"), &count);
+        std::unique_ptr<ExplorerConflictDialog> many(ExplorerConflictDialog::multiple(link, 1234567));
+        problems += audit(many.get(), QStringLiteral("Conflito(vários)"), &count);
+        std::unique_ptr<ExplorerConflictDialog> err(ExplorerConflictDialog::error(QStringLiteral("Arquivo em Uso"),
+            QStringLiteral("A ação não pode ser concluída porque o arquivo está aberto em outro programa. Feche o arquivo e tente novamente."), a));
+        problems += audit(err.get(), QStringLiteral("Erro(arquivo em uso)"), &count);
+        qputenv("EXPLORER_TRANSFER_THEME", "dark");
+        verify(problems, count);
     }
 
     // ---- Propriedades

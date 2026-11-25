@@ -202,6 +202,9 @@ class ExplorerTest : public QObject {
     Q_OBJECT
 private Q_SLOTS:
 
+    // The dialog's "Menos/Mais detalhes" is remembered between windows (docs/fidelity/transfer-dialog.md): every case starts from the default.
+    void init() { ExplorerTransferDialog::forgetRememberedDetails(); }
+
     // ---- Windows copy-dialog contract (docs/fidelity/transfer-dialog-measurements.md) ----
     void transferDialogTitleFollowsStateAfterRealAck() {
         TransferDialogFixture fx;
@@ -209,9 +212,9 @@ private Q_SLOTS:
         fx.dialog->setPauseAvailable(true);
         fx.dialog->setPercent(32);
         QCOMPARE(fx.dialog->windowTitle(), QStringLiteral("32% concluído"));
-        // Requested but not acknowledged: the title must not claim "Pausado".
+        // Requested but not acknowledged: the title must not claim "Pausado"; the VM showed "Pausando - N% concluído" meanwhile.
         fx.dialog->applyTransferState(ExplorerTransferController::State::Pausing, false);
-        QCOMPARE(fx.dialog->windowTitle(), QStringLiteral("32% concluído"));
+        QCOMPARE(fx.dialog->windowTitle(), QStringLiteral("Pausando - 32% concluído"));
         fx.dialog->applyTransferState(ExplorerTransferController::State::Pausing, true);
         QCOMPARE(fx.dialog->windowTitle(), QStringLiteral("Pausado - 32% concluído"));
         QCOMPARE(fx.child<QLabel>("transferPercent")->text(), QStringLiteral("Pausado - 32% concluído"));
@@ -510,10 +513,10 @@ private Q_SLOTS:
         QCOMPARE(eta->text(), QStringLiteral("Tempo restante: Calculando…"));
         constexpr std::uint64_t total = 3ULL << 30, done = 1ULL << 30;
         fx.dialog->setDataTransferred(done, total);
-        QCOMPARE(items->text(), QStringLiteral("Itens restantes: 1 (%1)")
-                     .arg(QLocale().formattedDataSize(qint64(total - done), 2, QLocale::DataSizeSIFormat)));
+        // Windows text: three significant digits truncated, base 1024 ("1 (2,00 GB)"), "Cerca de ..." wording (measured on the VM)
+        QCOMPARE(items->text(), QStringLiteral("Itens restantes: 1 (2,00 GB)"));
         fx.dialog->setRemainingTime(75);
-        QCOMPARE(eta->text(), QStringLiteral("Tempo restante: 1 min 15 s"));
+        QCOMPARE(eta->text(), QStringLiteral("Tempo restante: Cerca de 1 minuto e 15 segundos"));
     }
 
     // Review B: file names are attacker-controlled; the detail labels must show them literally,
@@ -570,9 +573,12 @@ private Q_SLOTS:
         live.dialog->setClockForTesting([&nowMs] { return nowMs; });
         live.dialog->setDataTransferred(1'000, 10'000);
         nowMs = 500;
+        live.dialog->setDataTransferred(3'000, 10'000);                          // the live feed samples once per second: ignored
+        QCOMPARE(live.dialog->speedSamples().size(), 0);
+        nowMs = 1000;
         live.dialog->setDataTransferred(5'000, 10'000);
         QCOMPARE(live.dialog->speedSamples().size(), 1);
-        QCOMPARE(live.dialog->speedSamples().first().bytesPerSecond, 8'000.0);   // 4000 B in 0.5 s
+        QCOMPARE(live.dialog->speedSamples().first().bytesPerSecond, 4'000.0);   // 4000 B in 1 s
         QCOMPARE(live.dialog->speedSamples().first().fraction, 0.5);
     }
 
@@ -656,8 +662,9 @@ private Q_SLOTS:
         QVERIFY(qAbs(bytes - 3'000'000.0) < 1.0);                        // compaction conserves the bytes
     }
 
-    // Review C4: the curve starts at the first REAL sample; nothing is drawn to its left (no invented plateau).
-    void transferDialogSpeedGraphDoesNotInventSeriesLeftOfFirstSample() {
+    // Review C4 (superseded by the VM measurement of 2026-11-25, docs/fidelity/transfer-dialog.md): the Windows curve touches the left
+    // edge of the plot at the height of the first sample (no ramp from the corner, no empty stretch before the first sample).
+    void transferDialogSpeedGraphStartsAtTheLeftEdgeAtTheFirstSampleHeight() {
         TransferDialogFixture fx;
         QVERIFY(fx.dialog);
         fx.dialog->setPauseAvailable(true);
@@ -675,7 +682,7 @@ private Q_SLOTS:
         for(int y = 0; y < img.height(); ++y)
             for(int x = 0; x < img.width(); ++x)
                 if(QColor(img.pixel(x, y)) == QColor(252, 225, 0)) (x < 38 ? left : right)++;
-        QCOMPARE(left, 0);
+        QVERIFY(left > 20);
         QVERIFY(right > 200);
     }
 
@@ -933,7 +940,7 @@ private Q_SLOTS:
         fx.dialog->applyTransferState(ExplorerTransferController::State::Paused, true);
         const QImage img = fx.child<QWidget>("transferSpeedGraph")->grab().toImage();
         QCOMPARE(QColor(img.pixel(5, 17)), QColor(89, 83, 34));                   // horizontal, over the tint
-        const int vx = int(img.width() * 6 / 10.0 + 0.5);                          // vertical, past the tint (30 %)
+        const int vx = int(std::lround(1 + 39.2 * 6));                             // vertical k=6 (measured: 1 + 39.2 k, was 39.5 k), past the tint (30 %)
         QCOMPARE(QColor(img.pixel(vx, 3)), QColor(60, 58, 40));
     }
 
@@ -960,7 +967,7 @@ private Q_SLOTS:
         QCoreApplication::processEvents();
         QCOMPARE(fx.child<QWidget>("transferContent")->geometry(), QRect(0, 0, 449, 165));
         const QImage img = fx.dialog->grab().toImage();
-        QCOMPARE(QColor(img.pixel(10, 10)), QColor(44, 44, 44));    // measured body #2C2C2C, not the default window grey
+        QCOMPARE(QColor(img.pixel(10, 60)), QColor(44, 44, 44));    // measured body #2C2C2C, not the default window grey (y 60: under the title strip)
         QCOMPARE(QColor(img.pixel(224, 120)), QColor(77, 77, 77));  // footer separator row (y 120)
     }
 
@@ -3339,6 +3346,11 @@ int main(int argc, char** argv) {
     }
     QTemporaryDir config;
     if(!config.isValid()) return 2;
+    // The transfer-dialog contract tests below measure the DARK Windows dialog (the light one is covered by tst_transferdlg); the remembered
+    // Menos/Mais detalhes goes to the temporary profile, never to the real one.
+    qputenv("EXPLORER_TRANSFER_THEME", "dark");
+    qputenv("EXPLORER_TRANSFER_ANIMATION", "0");
+    qputenv("EXPLORER_TRANSFER_DIALOG_CONF", (config.path() + QStringLiteral("/transfer-dialog.conf")).toUtf8());
     qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
     PCManFM::Application app(argc, argv);

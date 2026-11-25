@@ -1,0 +1,391 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorerconflictdialog.h"
+#include "explorertransferformat.h"
+
+#include <QApplication>
+#include <QCheckBox>
+#include <QEvent>
+#include <QFileInfo>
+#include <QFontMetrics>
+#include <QKeyEvent>
+#include <QLabel>
+#include <QLocale>
+#include <QMimeDatabase>
+#include <QMimeType>
+#include <QPainter>
+#include <QPainterPath>
+#include <QPushButton>
+#include <QShowEvent>
+#include <algorithm>
+#include <functional>
+
+namespace {
+constexpr int kWidth = 449;
+constexpr int kOptionsHeight = 286;     // measured 152..437
+constexpr int kErrorHeight = 268;       // measured "Arquivo em Uso" 152..419
+constexpr int kOptionX = 27, kOptionW = 395, kOptionH = 40, kOptionY0 = 103, kOptionPitch = 41;
+constexpr int kOptionsFooterY = 240, kErrorFooterY = 223;
+
+// Row of the three-choice list: icon at x+10, text at x+31 (15 px). The row under the pointer (or the keyboard) is highlighted.
+class OptionButton final : public QPushButton {
+public:
+    OptionButton(int glyph, const ExplorerDialogTheme* theme, int index, std::function<void(int)> hovered, QWidget* parent)
+        : QPushButton(parent), glyph_(glyph), theme_(theme), index_(index), hovered_(std::move(hovered)) {
+        setFlat(true);
+        setAutoDefault(false);
+        setFocusPolicy(Qt::StrongFocus);
+        setMouseTracking(true);
+        setCursor(Qt::ArrowCursor);
+    }
+    bool highlighted = false;
+protected:
+    void enterEvent(QEnterEvent*) override { if(hovered_) hovered_(index_); }
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        if(highlighted) {
+            p.setPen(QPen(theme_->optionBorder, 1));
+            p.setBrush(theme_->optionFill);
+            p.drawRect(QRectF(0.5, 0.5, width() - 1, height() - 1));
+        }
+        const QColor ink = highlighted && theme_->dark ? QColor(255, 255, 255) : theme_->text;
+        const QPointF c(10 + 8, height() / 2.0);
+        p.setBrush(Qt::NoBrush);
+        if(glyph_ == 0) {                                // Substituir: green check
+            p.setPen(QPen(theme_->dark ? QColor(108, 203, 95) : QColor(15, 123, 15), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.drawPolyline(QPolygonF({c + QPointF(-6, 0), c + QPointF(-2, 4), c + QPointF(6, -5)}));
+        } else if(glyph_ == 1) {                         // Ignorar: return arrow
+            p.setPen(QPen(theme_->dark ? QColor(96, 205, 255) : QColor(0, 103, 184), 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            QPainterPath arrow;
+            arrow.moveTo(c + QPointF(5, -5));
+            arrow.cubicTo(c + QPointF(9, -1), c + QPointF(5, 5), c + QPointF(-3, 5));
+            p.drawPath(arrow);
+            p.drawPolyline(QPolygonF({c + QPointF(-3, 5), c + QPointF(-3 + 4.5, 5 - 4.5)}));
+            p.drawPolyline(QPolygonF({c + QPointF(-3, 5), c + QPointF(-3 + 4.5, 5 + 4.5)}));
+        } else {                                         // Comparar / decidir: two squares with arrows
+            p.setPen(QPen(theme_->dark ? QColor(108, 203, 95) : QColor(15, 123, 15), 1.3));
+            p.drawRect(QRectF(c.x() - 7, c.y() - 7, 7, 7));
+            p.setPen(QPen(theme_->dark ? QColor(96, 205, 255) : QColor(0, 103, 184), 1.3));
+            p.drawRect(QRectF(c.x(), c.y(), 7, 7));
+        }
+        QFont f = font();
+        f.setPixelSize(15);
+        p.setFont(f);
+        p.setPen(ink);
+        p.drawText(QRectF(31, 0, width() - 31, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
+        if(hasFocus() && !highlighted) {
+            p.setPen(QPen(theme_->focusRing, 1));
+            p.setBrush(Qt::NoBrush);
+            p.drawRect(QRectF(0.5, 0.5, width() - 1, height() - 1));
+        }
+    }
+private:
+    int glyph_;
+    const ExplorerDialogTheme* theme_;
+    int index_;
+    std::function<void(int)> hovered_;
+};
+
+// Outlined push button ("Tentar novamente", "Cancelar", "Continuar").
+class OutlineButton final : public QPushButton {
+public:
+    OutlineButton(const QString& text, const ExplorerDialogTheme* theme, QWidget* parent) : QPushButton(text, parent), theme_(theme) {
+        setAutoDefault(false);
+        setFlat(true);
+        setFocusPolicy(Qt::StrongFocus);
+        setCursor(Qt::ArrowCursor);
+    }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const bool on = isEnabled();
+        p.setPen(QPen(on ? theme_->buttonBorder : theme_->separator, 1));
+        QColor fill = theme_->buttonFill;
+        if(on && underMouse()) fill = theme_->dark ? QColor(60, 60, 60) : QColor(243, 243, 243);
+        if(on && isDown()) fill = theme_->dark ? QColor(52, 52, 52) : QColor(235, 235, 235);
+        p.setBrush(fill);
+        p.drawRoundedRect(QRectF(0.5, 0.5, width() - 1, height() - 1), 3, 3);
+        QFont f = font();
+        f.setPixelSize(12);
+        p.setFont(f);
+        p.setPen(on ? theme_->text : theme_->textDim);
+        p.drawText(rect(), Qt::AlignCenter, text());
+        if(hasFocus()) {
+            p.setPen(QPen(theme_->focusRing, 1));
+            p.setBrush(Qt::NoBrush);
+            p.drawRoundedRect(QRectF(1.5, 1.5, width() - 3, height() - 3), 2, 2);
+        }
+    }
+private:
+    const ExplorerDialogTheme* theme_;
+};
+
+QString mimeName(const QString& name) {
+    const QMimeType t = QMimeDatabase().mimeTypeForFile(name, QMimeDatabase::MatchExtension);
+    return t.isValid() ? t.comment() : QString();
+}
+}  // namespace
+
+ExplorerConflictDialog::ExplorerConflictDialog(Kind kind, const QString& title, const QString& summaryHtml, const QString& headline, QWidget* parent)
+    : QDialog(parent), kind_(kind), chrome_(new ExplorerDialogChrome(this, kWidth, kind == Kind::Error ? kErrorHeight : kOptionsHeight)) {
+    setObjectName(QStringLiteral("explorerTransferConflict"));
+    setModal(true);
+    footerY_ = kind == Kind::Error ? kErrorFooterY : kOptionsFooterY;
+    const int m = chrome_->margin();
+    chrome_->setTitle(title);
+    connect(chrome_, &ExplorerDialogChrome::closeRequested, this, &ExplorerConflictDialog::reject);
+    summary_ = new QLabel(this);
+    summary_->setObjectName(QStringLiteral("conflictSummary"));
+    summary_->setTextFormat(Qt::RichText);
+    summary_->setText(summaryHtml);
+    summary_->setGeometry(m + 27, m + 43, 395, 16);
+    headline_ = new QLabel(this);
+    headline_->setObjectName(QStringLiteral("conflictHeadline"));
+    headline_->setTextFormat(Qt::PlainText);
+    headline_->setText(headline);
+    if(kind == Kind::Error) headline_->setGeometry(m + 27, m + 43, 395, 36);
+    else headline_->setGeometry(m + 27, m + 68, 395, 22);
+    headline_->setWordWrap(kind == Kind::Error);
+    summary_->setVisible(kind != Kind::Error);
+    applyTheme();
+}
+
+void ExplorerConflictDialog::applyTheme() {
+    const ExplorerDialogTheme t = ExplorerDialogTheme::of(ExplorerDialogTheme::paletteIsDark());
+    chrome_->setTheme(t);
+    const QString css = QStringLiteral("QLabel{background:transparent;color:%1;}").arg(t.text.name());
+    summary_->setStyleSheet(css + QStringLiteral("QLabel{font-size:12px;}"));
+    headline_->setStyleSheet(css + QStringLiteral("QLabel{font-size:%1px;}").arg(kind_ == Kind::Error ? 12 : 15));
+    if(facts_) facts_->setStyleSheet(css + QStringLiteral("QLabel{font-size:12px;}"));
+    update();
+}
+
+void ExplorerConflictDialog::changeEvent(QEvent* e) {
+    QDialog::changeEvent(e);
+    if(e->type() == QEvent::PaletteChange || e->type() == QEvent::ApplicationPaletteChange) applyTheme();
+}
+
+ExplorerConflictDialog* ExplorerConflictDialog::single(const QString& summaryHtml, const FileFacts& src, const FileFacts& dest, QWidget* parent) {
+    auto* d = new ExplorerConflictDialog(Kind::Single, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml,
+                                         QStringLiteral("O destino já tem um arquivo chamado \"%1\"").arg(dest.name), parent);
+    d->src_ = src;
+    d->dest_ = dest;
+    d->addOption(Result::Replace, QStringLiteral("Substituir o arquivo no destino"), 0);
+    d->addOption(Result::Skip, QStringLiteral("Ignorar este arquivo"), 1);
+    d->addOption(Result::DecideEach, QStringLiteral("Comparar informações para ambos os arquivos"), 2);
+    return d;
+}
+
+ExplorerConflictDialog* ExplorerConflictDialog::multiple(const QString& summaryHtml, int count, QWidget* parent) {
+    auto* d = new ExplorerConflictDialog(Kind::Multiple, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml,
+                                         QStringLiteral("O destino tem %1 arquivos com os mesmos nomes").arg(count), parent);
+    d->addOption(Result::Replace, QStringLiteral("Substituir os arquivos no destino"), 0);
+    d->addOption(Result::Skip, QStringLiteral("Ignorar estes arquivos"), 1);
+    d->addOption(Result::DecideEach, QStringLiteral("Deixe-me decidir para cada arquivo"), 2);
+    return d;
+}
+
+ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent) {
+    auto* d = new ExplorerConflictDialog(Kind::Error, title, QString(), message, parent);
+    d->dest_ = file;
+    const int m = d->chrome_->margin();
+    if(!file.name.isEmpty()) {
+        d->preview_ = new QLabel(d);
+        d->preview_->setGeometry(m + 40, m + 111, 36, 46);   // generic file-page icon (drawn, no system asset)
+        d->preview_->setObjectName(QStringLiteral("conflictPreview"));
+        d->facts_ = new QLabel(d);
+        d->facts_->setObjectName(QStringLiteral("conflictFacts"));
+        d->facts_->setTextFormat(Qt::PlainText);
+        QStringList lines{file.name};
+        const QString type = mimeName(file.name);
+        if(!type.isEmpty()) lines << QStringLiteral("Tipo: %1").arg(type);
+        lines << QStringLiteral("Tamanho: %1").arg(ExplorerTransferFormat::dataSize(file.size));
+        if(file.modified.isValid()) lines << QStringLiteral("Data de modificação: %1").arg(file.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")));
+        d->facts_->setText(lines.join(QLatin1Char('\n')));
+        d->facts_->setGeometry(m + 96, m + 111, 320, 60);
+    }
+    d->retry_ = new OutlineButton(QStringLiteral("Tentar novamente"), &d->chrome_->theme(), d);
+    d->retry_->setObjectName(QStringLiteral("conflictRetry"));
+    d->retry_->setGeometry(m + 214, m + 184, 104, 23);
+    d->cancel_ = new OutlineButton(QStringLiteral("Cancelar"), &d->chrome_->theme(), d);
+    d->cancel_->setObjectName(QStringLiteral("conflictCancel"));
+    d->cancel_->setGeometry(m + 330, m + 184, 92, 23);
+    connect(d->retry_, &QPushButton::clicked, d, [d] { d->finish(Result::Retry); });
+    connect(d->cancel_, &QPushButton::clicked, d, [d] { d->finish(Result::Cancel); });
+    d->applyTheme();
+    return d;
+}
+
+void ExplorerConflictDialog::addOption(Result result, const QString& text, int glyph) {
+    const int m = chrome_->margin();
+    const int index = int(options_.size());
+    auto* b = new OptionButton(glyph, &chrome_->theme(), index, [this](int i) {
+        highlight_ = i;
+        for(int k = 0; k < options_.size(); ++k) { static_cast<OptionButton*>(options_[k])->highlighted = (k == highlight_); options_[k]->update(); }
+    }, this);
+    b->setText(text);
+    b->setObjectName(QStringLiteral("conflictOption%1").arg(index));
+    b->setGeometry(m + kOptionX, m + kOptionY0 + index * kOptionPitch, kOptionW, kOptionH);
+    b->setAccessibleName(text);
+    connect(b, &QPushButton::clicked, this, [this, result] { finish(result); });
+    options_ << b;
+    optionResults_ << result;
+    static_cast<OptionButton*>(b)->highlighted = (index == 0);
+    if(index == 0) b->setFocus();
+}
+
+QPushButton* ExplorerConflictDialog::optionButton(int i) const { return i >= 0 && i < options_.size() ? options_[i] : nullptr; }
+QString ExplorerConflictDialog::headline() const { return headline_->text(); }
+
+void ExplorerConflictDialog::finish(Result r) {
+    result_ = r;
+    QDialog::done(r == Result::Cancel ? Rejected : Accepted);
+}
+
+void ExplorerConflictDialog::reject() { result_ = Result::Cancel; QDialog::reject(); }
+
+void ExplorerConflictDialog::moveHighlight(int delta) {
+    if(options_.isEmpty()) return;
+    highlight_ = (highlight_ + delta + int(options_.size())) % int(options_.size());
+    for(int k = 0; k < options_.size(); ++k) { static_cast<OptionButton*>(options_[k])->highlighted = (k == highlight_); options_[k]->update(); }
+    options_[highlight_]->setFocus();
+}
+
+void ExplorerConflictDialog::keyPressEvent(QKeyEvent* e) {
+    if(e->key() == Qt::Key_Down) { moveHighlight(1); return; }
+    if(e->key() == Qt::Key_Up) { moveHighlight(-1); return; }
+    if((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && !options_.isEmpty() && !retry_) { finish(optionResults_[highlight_]); return; }
+    QDialog::keyPressEvent(e);
+}
+
+void ExplorerConflictDialog::showEvent(QShowEvent* e) {
+    QDialog::showEvent(e);
+    chrome_->onShow();
+    static bool placed = false;
+    Q_UNUSED(placed);
+    if(!testAttribute(Qt::WA_Moved)) chrome_->placeInitially(0);
+}
+
+void ExplorerConflictDialog::resizeEvent(QResizeEvent* e) { QDialog::resizeEvent(e); chrome_->onResize(); }
+
+void ExplorerConflictDialog::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    chrome_->paint(p);
+    const ExplorerDialogTheme& t = chrome_->theme();
+    const int m = chrome_->margin();
+    p.setRenderHint(QPainter::Antialiasing, false);
+    p.fillRect(QRect(m + 1, m + footerY_, kWidth - 2, 1), t.separator);
+    // Footer "Mais detalhes": disabled on Windows while a decision is pending (greyed chevron and text).
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(QPen(t.textDim, 1.1));
+    const double cy = m + footerY_ + 22;
+    p.drawPolyline(QPolygonF({QPointF(m + 31, cy + 2), QPointF(m + 35.5, cy - 2), QPointF(m + 40, cy + 2)}));
+    QFont f = font();
+    f.setPixelSize(12);
+    p.setFont(f);
+    p.drawText(QRectF(m + 51, cy - 10, 200, 20), Qt::AlignVCenter | Qt::AlignLeft, QStringLiteral("Menos detalhes"));
+    if(preview_) {   // page icon: folded corner, drawn
+        const QRectF r(preview_->geometry());
+        QPainterPath page;
+        page.moveTo(r.left(), r.top());
+        page.lineTo(r.right() - 10, r.top());
+        page.lineTo(r.right(), r.top() + 10);
+        page.lineTo(r.right(), r.bottom());
+        page.lineTo(r.left(), r.bottom());
+        page.closeSubpath();
+        p.setPen(QPen(t.dark ? QColor(160, 160, 160) : QColor(140, 140, 140), 1));
+        p.setBrush(t.dark ? QColor(236, 236, 236) : QColor(250, 250, 250));
+        p.drawPath(page);
+    }
+}
+
+QString ExplorerConflictDialog::numberedName(const QString& name, int number) {
+    const QFileInfo fi(name);
+    const QString suffix = fi.suffix();
+    const QString base = suffix.isEmpty() ? name : name.left(name.size() - suffix.size() - 1);
+    return suffix.isEmpty() ? QStringLiteral("%1 (%2)").arg(base).arg(number) : QStringLiteral("%1 (%2).%3").arg(base).arg(number).arg(suffix);
+}
+
+void ExplorerConflictDialog::setCompareChoiceForTesting(bool keepSource, bool keepDestination) {
+    haveCompareTestChoice_ = true;
+    keepSource_ = keepSource;
+    keepDestination_ = keepDestination;
+}
+
+// "Conflito de Arquivo 1": which versions to keep. Both -> keep both (numbered), only the new one -> replace, only the old one -> skip.
+ExplorerConflictDialog::Result ExplorerConflictDialog::compare() {
+    const auto decide = [](bool s, bool d) { return s && d ? Result::KeepBoth : s ? Result::Replace : d ? Result::Skip : Result::Cancel; };
+    if(haveCompareTestChoice_) return decide(keepSource_, keepDestination_);
+    QDialog dlg(this);
+    dlg.setObjectName(QStringLiteral("explorerTransferCompare"));
+    dlg.setModal(true);
+    auto* chrome = new ExplorerDialogChrome(&dlg, 527, 525);
+    const ExplorerDialogTheme th = ExplorerDialogTheme::of(ExplorerDialogTheme::paletteIsDark());
+    chrome->setTheme(th);
+    chrome->setTitle(QStringLiteral("Conflito de Arquivo 1"));
+    const int m = chrome->margin();
+    const QString css = QStringLiteral("QLabel,QCheckBox{background:transparent;color:%1;font-size:12px;}").arg(th.text.name());
+    dlg.setStyleSheet(css);
+    auto* head = new QLabel(QStringLiteral("Quais arquivos você deseja manter?"), &dlg);
+    head->setStyleSheet(QStringLiteral("QLabel{background:transparent;color:%1;font-size:15px;}").arg(th.link.name()));
+    head->setGeometry(m + 26, m + 42, 470, 22);
+    auto* sub = new QLabel(QStringLiteral("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado."), &dlg);
+    sub->setWordWrap(true);
+    sub->setGeometry(m + 26, m + 64, 470, 32);
+    auto* srcAll = new QCheckBox(QStringLiteral("Arquivos de %1").arg(src_.folder), &dlg);
+    srcAll->setGeometry(m + 26, m + 117, 230, 18);
+    auto* dstAll = new QCheckBox(QStringLiteral("Arquivos já em %1").arg(dest_.folder), &dlg);
+    dstAll->setGeometry(m + 267, m + 117, 230, 18);
+    auto* name = new QLabel(dest_.name, &dlg);
+    name->setGeometry(m + 26, m + 150, 470, 16);
+    auto* srcOne = new QCheckBox(&dlg);
+    srcOne->setGeometry(m + 26, m + 180, 18, 18);
+    auto* dstOne = new QCheckBox(&dlg);
+    dstOne->setGeometry(m + 267, m + 180, 18, 18);
+    const auto facts = [&](const FileFacts& f, int x) {
+        auto* l = new QLabel(QStringLiteral("%1\n%2").arg(f.modified.isValid() ? f.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")) : QString(),
+                                                           ExplorerTransferFormat::dataSize(f.size)), &dlg);
+        l->setGeometry(m + x, m + 174, 150, 40);
+    };
+    facts(src_, 112);
+    facts(dest_, 354);
+    connect(srcAll, &QCheckBox::toggled, srcOne, &QCheckBox::setChecked);
+    connect(dstAll, &QCheckBox::toggled, dstOne, &QCheckBox::setChecked);
+    auto* go = new OutlineButton(QStringLiteral("Continuar"), &th, &dlg);
+    go->setGeometry(m + 325, m + 491, 91, 23);
+    auto* no = new OutlineButton(QStringLiteral("Cancelar"), &th, &dlg);
+    no->setGeometry(m + 424, m + 491, 91, 23);
+    go->setEnabled(false);
+    const auto refresh = [&] { go->setEnabled(srcOne->isChecked() || dstOne->isChecked()); go->update(); };
+    connect(srcOne, &QCheckBox::toggled, &dlg, refresh);
+    connect(dstOne, &QCheckBox::toggled, &dlg, refresh);
+    connect(go, &QPushButton::clicked, &dlg, &QDialog::accept);
+    connect(no, &QPushButton::clicked, &dlg, &QDialog::reject);
+    connect(chrome, &ExplorerDialogChrome::closeRequested, &dlg, &QDialog::reject);
+    // Paint the chrome through an event filter-free approach: a child painter widget would be overkill; QDialog::paintEvent is not virtual-
+    // overridable on a local dialog, so the body is drawn by a transparent overlay widget lowered under the controls.
+    class Backdrop final : public QWidget {
+    public:
+        Backdrop(ExplorerDialogChrome* c, QWidget* parent) : QWidget(parent), chrome_(c) { setAttribute(Qt::WA_TransparentForMouseEvents); }
+    protected:
+        void paintEvent(QPaintEvent*) override {
+            QPainter p(this);
+            chrome_->paint(p);
+            const auto& t = chrome_->theme();
+            const int m = chrome_->margin();
+            p.fillRect(QRect(m + 1, m + 143, 525, 1), t.separator);
+            p.fillRect(QRect(m + 1, m + 481, 525, 1), t.separator);
+        }
+    private:
+        ExplorerDialogChrome* chrome_;
+    };
+    auto* back = new Backdrop(chrome, &dlg);
+    back->setGeometry(0, 0, dlg.width(), dlg.height());
+    back->lower();
+    dlg.move(pos());
+    chrome->placeInitially(0);
+    const bool accepted = dlg.exec() == QDialog::Accepted;
+    return accepted ? decide(srcOne->isChecked(), dstOne->isChecked()) : Result::Cancel;
+}
