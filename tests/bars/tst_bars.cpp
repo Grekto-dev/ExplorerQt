@@ -302,6 +302,7 @@ private Q_SLOTS:
         const QImage idle = grabArea();
         setHover(true);
         const QImage hot = grabArea();
+        saveArtifact(hot, QStringLiteral("newtab-hover-%1-dpr%2.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr()));
         QCOMPARE(hot.size(), idle.size());
         int x0 = hot.width(), x1 = -1, y0 = hot.height(), y1 = -1;
         for(int y = 0; y < hot.height(); ++y) for(int x = 0; x < hot.width(); ++x) {
