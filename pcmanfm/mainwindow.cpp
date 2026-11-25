@@ -19,6 +19,7 @@
 
 #include "mainwindow.h"
 #include "explorerdetailspane.h"
+#include "explorerfreespace.h"
 #include <cmath>
 #include <QSignalBlocker>
 
@@ -230,6 +231,12 @@ MainWindow::MainWindow(Fm::FilePath path):
     // add filesystem info to status bar
     // (free space is no longer a bar item: StatusBar::setFsInfo() keeps it as the item-count tooltip)
     ui.statusbar->setModeActions(ui.actionDetailedList, ui.actionIconView);
+    freeSpace_ = new ExplorerFreeSpace(this);   // answers on a worker thread; only the centred text option uses it
+    connect(freeSpace_, &ExplorerFreeSpace::changed, this, [this](const ExplorerFreeSpace::Info& info) {
+        ui.statusbar->setFreeSpace(info.valid ? qint64(info.freeBytes) : -1);
+    });
+    ui.statusbar->setCenteredInfo(settings.centeredStatusInfo());
+    freeSpace_->setActive(settings.centeredStatusInfo());
 
     // setup the splitter
     ui.splitter->setStretchFactor(1, 1); // only the right pane can be stretched
@@ -1726,6 +1733,18 @@ void MainWindow::updateStatusBarForCurrentPage() {
     TabPage* tabPage = currentPage();
     ui.statusbar->setStatus(tabPage->statusText(TabPage::StatusTextNormal), tabPage->statusText(TabPage::StatusTextSelectedFiles));
     ui.statusbar->setFsInfo(tabPage->statusText(TabPage::StatusTextFSInfo));
+    updateFreeSpaceLocation(tabPage);
+}
+
+// The drive whose free space the centred status text shows: the folder of the page; nothing for the virtual pages (Este Computador, search...).
+void MainWindow::updateFreeSpaceLocation(TabPage* tabPage) {
+    if(!freeSpace_ || !tabPage) return;
+    QString where;
+    if(!tabPage->isComputerPage()) {
+        const Fm::FilePath path = tabPage->path();
+        if(path) where = path.isNative() ? QString::fromUtf8(path.localPath().get()) : QString::fromUtf8(path.uri().get());
+    }
+    freeSpace_->setLocation(where);
 }
 
 void MainWindow::updateViewMenuForCurrentPage() {
@@ -2031,6 +2050,10 @@ void MainWindow::onTabPageStatusChanged(int type, QString statusText) {
             // although the status text may change very frequently,
             // the text of PCManFM::StatusBar is updated with a delay
             ui.statusbar->setStatus(tabPage->statusText(TabPage::StatusTextNormal), tabPage->statusText(TabPage::StatusTextSelectedFiles));
+            if(type == TabPage::StatusTextNormal) {   // a folder (re)loaded or its content changed: the free space may have changed too
+                updateFreeSpaceLocation(tabPage);
+                if(freeSpace_) freeSpace_->refresh();
+            }
             break;
         }
         case TabPage::StatusTextFSInfo:
@@ -2565,6 +2588,11 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
 
 void MainWindow::updateFromSettings(Settings& settings) {
     ui.actionShowThumbnails->setChecked(settings.showThumbnails());
+    ui.statusbar->setCenteredInfo(settings.centeredStatusInfo());
+    if(freeSpace_) {
+        freeSpace_->setActive(settings.centeredStatusInfo());
+        if(settings.centeredStatusInfo()) updateFreeSpaceLocation(currentPage());
+    }
     // apply settings
 
     // menu

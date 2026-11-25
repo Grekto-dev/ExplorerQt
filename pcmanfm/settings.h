@@ -1045,6 +1045,15 @@ public:
         classicContextMenu_ = classic;
     }
 
+    // Opções de Pasta > Geral: centred status-bar text with the item count and the free space of the folder's drive (off by default).
+    bool centeredStatusInfo() const {
+        return centeredStatusInfo_;
+    }
+
+    void setCenteredStatusInfo(bool on) {
+        centeredStatusInfo_ = on;
+    }
+
     int maxSearchHistory() const {
         return maxSearchHistory_;
     }
@@ -1238,6 +1247,7 @@ private:
     bool searchRecursive_;
     bool searchhHidden_;
     bool classicContextMenu_ = false;
+    bool centeredStatusInfo_ = false;
     bool cleanIconSet_ = true;
     int maxSearchHistory_;
     QStringList namePatterns_;

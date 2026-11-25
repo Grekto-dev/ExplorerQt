@@ -286,6 +286,8 @@ private:
     QAction* explorerShare_ = nullptr;
     QAction* explorerDetails_ = nullptr;
     class ExplorerDetailsPane* detailsPane_ = nullptr;   // Alt+Shift+P pane (explorerdetailspane.cpp)
+    class ExplorerFreeSpace* freeSpace_ = nullptr;       // free space of the current folder's drive (centred status text; explorerfreespace.cpp)
+    void updateFreeSpaceLocation(TabPage* page);
     void setupExplorerDetails();
     QActionGroup* explorerViewModes_ = nullptr;
     bool explorerDark_ = false; // scheme the chrome stylesheet was last generated for

@@ -30,6 +30,7 @@ set(pcmanfm_CORE_SRCS
     explorerproperties.cpp
     explorerwindowshape.cpp
     explorerdetailspane.cpp
+    explorerfreespace.cpp
     xdgdir.cpp
     connectserverdialog.cpp
     settings.cpp

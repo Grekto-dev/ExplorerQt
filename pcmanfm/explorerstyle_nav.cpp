@@ -6,6 +6,7 @@
 #include "explorercontextmenu.h"
 #include "explorernavmenu.h"
 #include "explorerproperties.h"
+#include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/sidepane.h>
@@ -1152,10 +1153,28 @@ QString explorerStatusTotalText(int items) {
     return trNav("%1 itens").arg(QLocale().toString(items));
 }
 
+namespace {
+// Between the count and the size of a selection text ("1 item selecionado  90,0 KB"); explorerStatusCenteredText() splits on it.
+const QString& selectionSizeSeparator() { static const QString s = QStringLiteral("  "); return s; }
+}
+
 QString explorerStatusSelectionText(int selected, qint64 bytes, bool sizeKnown) {
     if(selected <= 0) return {};
     QString text = selected == 1 ? trNav("1 item selecionado") : trNav("%1 itens selecionados").arg(QLocale().toString(selected));
-    if(sizeKnown) text += QStringLiteral("  ") + explorerFormatSize(bytes);
+    if(sizeKnown) text += selectionSizeSeparator() + explorerFormatSize(bytes);
+    return text;
+}
+
+QString explorerStatusCenteredText(const QString& total, const QString& selection, qint64 freeBytes) {
+    QString text = total;
+    if(!selection.isEmpty()) {
+        const int cut = selection.indexOf(selectionSizeSeparator());
+        text = cut < 0 ? selection : selection.left(cut) + QStringLiteral(" (") + selection.mid(cut + selectionSizeSeparator().size()).trimmed() + QLatin1Char(')');
+    }
+    if(freeBytes >= 0) {
+        const QString free = trNav("%1 livres").arg(ExplorerDetails::formatSize(qulonglong(freeBytes), QLocale()));
+        text = text.isEmpty() ? free : text + QStringLiteral(", ") + free;
+    }
     return text;
 }
 

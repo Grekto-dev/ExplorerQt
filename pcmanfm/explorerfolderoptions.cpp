@@ -316,8 +316,15 @@ private:
         // The icon set checkbox (buildIconSetRow) needs ~20 px more than the fixed 487 px page had spare: the vertical rhythm of the
         // lower half is tightened (spacing 8 -> 3, bottom margin 7 -> 2, Privacidade padding 5/7 -> 4/4 and row spacing 2 -> 1); the top row keeps its
         // measured position and the first group moves up 5 px.
-        layout->setSpacing(3);
+        layout->setSpacing(1);
         layout->setContentsMargins(13, 9, 14, 2);
+        // Wave 5: the "status bar" checkbox is one more line on this fixed 380x487 page: the two upper groups give back 4 px of bottom
+        // margin and 1 px of row spacing each (Privacidade 4/4 -> 3/3), the page spacing 3 -> 1 (about 14 px in all).
+        const auto tighten = [](QVBoxLayout* groupLayout) {
+            const QMargins m = groupLayout->contentsMargins();
+            groupLayout->setContentsMargins(m.left(), m.top(), m.right(), 3);
+            groupLayout->setSpacing(1);
+        };
         auto* startup = new QHBoxLayout;
         startup->addWidget(note(tr("Abrir Explorador de Arquivos para:")), 1);
         auto* startValue = new QComboBox;
@@ -328,11 +335,13 @@ private:
         layout->addLayout(startup);
 
         auto* browse = group(layout, tr("Navegar nas pastas"), QStringLiteral("folder"));
+        tighten(browse);
         sameWindow_ = option<QRadioButton>(browse, tr("Abrir pastas na mesma janela"));
         ownWindow_ = option<QRadioButton>(browse, tr("Abrir pastas em nova janela"), QStringLiteral("openOwnWindow"));
         ownWindow_->setToolTip(tr("Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção."));
 
         auto* clicks = group(layout, tr("Clicar nos itens como a seguir"), QStringLiteral("text-document"));
+        tighten(clicks);
         singleClick_ = option<QRadioButton>(clicks, tr("Clicar uma vez para abrir um item"), QStringLiteral("openSingleClick"));
         singleClick_->setToolTip(tr("O atraso para selecionar ao apontar é definido em Preferências."));
         auto* underlines = option<OptionsCheckBox>(clicks, tr("Sublinhar títulos de ícones ao apontar"), {},
@@ -341,7 +350,7 @@ private:
         doubleClick_ = option<QRadioButton>(clicks, tr("Clicar duas vezes para abrir um item"));
 
         auto* privacy = group(layout, tr("Privacidade"), QStringLiteral("documents"));
-        privacy->setContentsMargins(43, 4, 7, 4);
+        privacy->setContentsMargins(43, 3, 7, 3);
         privacy->setSpacing(1);
         privacy->addWidget(note(tr("A lista de arquivos recentes é configurada nas Preferências deste aplicativo.")));
         option<OptionsCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
@@ -360,9 +369,11 @@ private:
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
             restoreContextMenuStyle();
             restoreIconSet();
+            restoreStatusInfo();
         });
         buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
         buildIconSetRow(layout);            // must run right after it: stacks above that row (takes the row just added)
+        buildStatusInfoRow(layout);         // stacks above the icon set row (takes the layout just added)
         return page;
     }
 
@@ -389,6 +400,23 @@ private:
             cleanIcons_->setToolTip(cleanIcons_->toolTip() + QLatin1Char('\n') + tr("A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção."));
         cleanIcons_->setChecked(savedCleanIcons_);
     }
+    // "Mostrar número de itens e espaço livre na barra de status" (Behavior/CenteredStatusInfo, default off). Self-contained like the two rows
+    // above: own control, own saved value, own apply step (live: every window's status bar follows through MainWindow::updateFromSettings).
+    void buildStatusInfoRow(QVBoxLayout* layout) {
+        savedStatusInfo_ = settings_.centeredStatusInfo();
+        auto* below = layout->takeAt(layout->count() - 1);
+        auto* stack = new QVBoxLayout;
+        stack->setSpacing(1);
+        statusInfo_ = option<OptionsCheckBox>(stack, tr("Mostrar número de itens e espaço livre na barra de status"), QStringLiteral("centeredStatusInfo"));
+        statusInfo_->setToolTip(tr("Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre."));
+        stack->addItem(below);
+        layout->addLayout(stack);
+        statusInfo_->setChecked(savedStatusInfo_);
+    }
+    void restoreStatusInfo() { if(statusInfo_) statusInfo_->setChecked(false); }   // default: off
+    bool statusInfoDirty() const { return statusInfo_ && statusInfo_->isChecked() != savedStatusInfo_; }
+    void applyStatusInfo() { if(statusInfoDirty()) settings_.setCenteredStatusInfo(statusInfo_->isChecked()); }   // the windows follow in apply()
+
     void restoreIconSet() { if(cleanIcons_ && cleanIcons_->isEnabled()) cleanIcons_->setChecked(true); }   // default: clean
     bool iconSetDirty() const { return cleanIcons_ && cleanIcons_->isEnabled() && cleanIcons_->isChecked() != savedCleanIcons_; }
     void applyIconSet() {
@@ -535,7 +563,8 @@ private:
 
     void updateDirty() {
         if(!apply_) return;
-        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty() || iconSetDirty());
+        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty() || iconSetDirty()
+                               || statusInfoDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         clear_->setEnabled(!clearPending_ && (!settings_.getRecentFiles().isEmpty() ||
             !settings_.namePatterns().isEmpty() || !settings_.contentPatterns().isEmpty()));
@@ -545,7 +574,7 @@ private:
         if(!apply_->isEnabled()) return true;
         const auto chosen = controls();
         const bool hiddenChanged = chosen.hidden != saved_.hidden;
-        const bool liveSettingsChanged = chosen.singleClick != saved_.singleClick || chosen.iconsOnly != saved_.iconsOnly;
+        const bool liveSettingsChanged = chosen.singleClick != saved_.singleClick || chosen.iconsOnly != saved_.iconsOnly || statusInfoDirty();
         if(chosen.ownWindow != saved_.ownWindow) settings_.setOpenActivatedFoldersInNewWindow(chosen.ownWindow);
         if(chosen.singleClick != saved_.singleClick) settings_.setSingleClick(chosen.singleClick);
         if(hiddenChanged) settings_.setShowHidden(chosen.hidden);
@@ -553,6 +582,7 @@ private:
         if(pendingMode_) settings_.setViewMode(*pendingMode_);
         applyContextMenuStyle();
         applyIconSet();
+        applyStatusInfo();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
         if(clearPending_) {
@@ -587,6 +617,7 @@ private:
         saved_ = Options::read(settings_);
         savedClassicMenu_ = settings_.classicContextMenu();
         savedCleanIcons_ = settings_.cleanIconSet();
+        savedStatusInfo_ = settings_.centeredStatusInfo();
         loadControls(saved_);
         return true;
     }
@@ -600,6 +631,8 @@ private:
     bool savedClassicMenu_ = false;
     QCheckBox* cleanIcons_ = nullptr;
     bool savedCleanIcons_ = true;
+    QCheckBox* statusInfo_ = nullptr;
+    bool savedStatusInfo_ = false;
     QWidget* title_ = nullptr;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
     QRadioButton *sameWindow_, *ownWindow_, *singleClick_, *doubleClick_, *showHidden_, *hideHidden_;

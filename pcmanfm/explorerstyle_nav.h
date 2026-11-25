@@ -89,6 +89,11 @@ QString explorerDriveRole(const QStringList& iconNames, bool removable);
 QString explorerStatusTotalText(int items);                                          // "0 itens" "1 item" "14 itens"
 QString explorerStatusSelectionText(int selected, qint64 bytes, bool sizeKnown);    // "1 item selecionado  90,0 KB"
 QString explorerFormatSize(qint64 bytes);                                            // 3 significant digits, KB/MB/GB (1024)
+// Text of the optional centred status line (Opções de Pasta > "Mostrar o número de itens e o espaço livre na barra de status"):
+// "9 itens, 52,5 GB livres", "1 item, 900 MB livres", with a selection "2 itens selecionados (1,2 MB), 52,5 GB livres" (the selection text
+// replaces the total; its size goes in parentheses). `freeBytes` < 0 = unknown/no capacity: the free-space part is omitted. The free space is
+// formatted by ExplorerDetails::formatSize (the one size formatter of the app) in the current locale.
+QString explorerStatusCenteredText(const QString& total, const QString& selection, qint64 freeBytes);
 
 } // namespace PCManFM
 
