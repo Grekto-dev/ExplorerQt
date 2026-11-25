@@ -39,7 +39,8 @@ Filtros (`custom` e `submenu`): `types` (`file`, `folder`, `drive`, `background`
 `contexts` (`classic`, `modern`). Semântica com vários itens: **todos** os itens precisam ter um tipo aceito e combinar com `include`;
 **qualquer** item que combine com `exclude` esconde a entrada. No fundo da pasta «o item» é a própria pasta (a contagem de selecionados é 0).
 
-Limites: arquivo ≤ 1 MiB, ≤ 500 nós, rótulo ≤ 128, ≤ 64 argumentos de ≤ 4096 caracteres, ≤ 64 padrões por lista, id `[A-Za-z0-9._:-]{1,64}`.
+Limites: arquivo ≤ 1 MiB, ≤ 500 nós, rótulo ≤ 128, ≤ 64 argumentos de ≤ 4096 caracteres, ≤ 64 padrões por lista (cada padrão ≤ 256 caracteres, ≤ 4 `*`, ≤ 16 `?`,
+≤ 8 classes `[...]`), id `[A-Za-z0-9._:-]{1,64}` (âncoras `\A…\z`: um `\n` final não passa).
 
 ### Ordem: como os itens padrão ficam seguros
 
@@ -92,10 +93,11 @@ Com a configuração de fábrica o menu fica **bit a bit** como antes (o motor r
 
 ## Persistência
 
-`<config>/win11-explorer-qt/<perfil>/context-menu.json`. Escrita atômica (`QSaveFile`: temporário + rename), o arquivo anterior vira
-`context-menu.json.bak`, validação antes de gravar (uma configuração inválida não chega ao disco). **Leitura tolerante**: arquivo ausente,
+`<config>/win11-explorer-qt/<perfil>/context-menu.json`. Escrita atômica (`QSaveFile`: temporário + rename), o arquivo anterior **que ainda é válido** vira
+`context-menu.json.bak` (um arquivo corrompido nunca substitui um backup bom: ele é guardado como `context-menu.json.corrupt`), validação antes de gravar (uma
+configuração inválida não chega ao disco). Arquivo, `.bak` e `.corrupt` em **0600** e as pastas criadas em **0700**, qualquer que seja o umask. **Leitura tolerante**: arquivo ausente,
 grande demais, malformado, inválido ou de versão futura ⇒ menu de fábrica + aviso (`qWarning` e faixa no topo do editor); o arquivo ruim
-**não é apagado nem sobrescrito** até o usuário aplicar outra configuração (então ele vira o `.bak`). Um arquivo válido ao qual faltem
+**não é apagado nem sobrescrito** até o usuário aplicar outra configuração (então ele é guardado como `.corrupt` e o `.bak` bom continua). Um arquivo válido ao qual faltem
 itens padrão é reparado ao carregar. O cache (`ExplorerMenuStore::current()`) compara tamanho/horário do arquivo: «Aplicar» vale para o
 próximo menu de **todas** as janelas, sem reiniciar. A geometria do editor fica em `context-menu-editor.conf` na mesma pasta.
 
@@ -115,7 +117,7 @@ próximo menu de **todas** as janelas, sem reiniciar. A geometria do editor fica
 * **Shell** (`shell: true`, desligado por padrão, marcado «perigoso» no editor com aviso em vermelho e `[SHELL]` na importação): o texto do
   campo «Programa» vira um script de `/bin/sh -c '<script>' sh <args…>`; os arquivos chegam em `$1`, `$@`… como **parâmetros posicionais**,
   nunca dentro do texto. O texto do script **não** recebe marcadores.
-* **Terminal**: usa o emulador configurado (Preferências ▸ Avançado), `-e` (ou `--` para gnome-terminal/tilix/kgx/ptyxis) e um **script fixo**
+* **Terminal**: usa o emulador configurado (Preferências ▸ Avançado), `-e` (ou `--` para gnome-terminal/tilix/kgx/ptyxis; `-x` para xfce4-terminal/mate-terminal/terminator, cujo `-e` aceita um único texto; o lxterminal só tem essa forma e é **recusado** com mensagem) e um **script fixo**
   sem texto do usuário (`"$0" "$@"; … read`) para a janela esperar Enter; o comando segue como argumentos.
 * **Erros**: programa não encontrado/sem permissão, pasta de trabalho inexistente, marcador sem item, terminal não configurado, falha de
   início, e (com «esperar») código de saída ≠ 0 com a saída do comando ⇒ caixa **não bloqueante** (`show()`, nunca `exec()`).
@@ -145,6 +147,35 @@ próximo menu de **todas** as janelas, sem reiniciar. A geometria do editor fica
 
 Teclas e botões são as mesmas operações públicas (`moveEntry`, `addEntry`, `removeSelected`, …) que os testes chamam.
 
+## Segurança: modelo de ameaça e mitigações
+
+**Modelo.** O arquivo `context-menu.json` e os arquivos importados são **código em potencial**: uma entrada é um programa que roda com as permissões do usuário
+quando ele a aciona. Adversários considerados: (a) quem entrega um JSON «de presente» (importação); (b) um nome de arquivo hostil na pasta exibida ou na seleção
+(`-rf`, `--help`, `;`, `$(…)`); (c) um arquivo plantado na pasta exibida (o diretório de trabalho padrão); (d) texto que mente sobre o que faz (rótulo que imita um item
+padrão, caracteres de direção de texto, miolo escondido por elisão); (e) outro processo/janela que reescreve o arquivo; (f) leitura do arquivo por outros usuários.
+Fora do modelo: quem já escreve na conta do usuário (ele edita o arquivo, o `PATH` ou o programa-alvo diretamente) e o conteúdo do programa chamado.
+
+| # | Ameaça | Mitigação | Teste que a prova |
+|---|---|---|---|
+| 1 | `%n`/`%N` entregam `-rf`, `--help`, `-write` como **opção** | Um argumento que **começaria com `-` por causa do nome** recebe `./` na frente (`./-rf`: o mesmo arquivo, não é opção); a opção do próprio usuário (`--out=%n`) não é tocada. Vale no modo shell (parâmetros posicionais) e em argumento composto que **começa** pelo marcador (`%n.bak` → `./-x.bak`). Decisão: prefixar, e não recusar, porque o arquivo continua utilizável. Limite honesto: `@arq`/`+arq` (que alguns programas leem como arquivo de opções) não são tratados. (`buildInvocation`) | `dashNamesAreSafeInTheArgumentList`, `aRealProcessNeverSeesAFileNameAsAnOption` (executável-prova que classifica cada argumento: iniciado por `-` = `OPT:`) |
+| 2 | Programa **relativo** com `/` (`./x.sh`, `bin/x`): validado contra a pasta do aplicativo, executado depois do `chdir(pasta exibida)` | Só **caminho absoluto** ou **nome simples** (procurado no `PATH`). `checkCommand` recusa o relativo na validação, na importação e no editor (ponteiro `/command`); o motor resolve o nome para caminho **absoluto** antes de iniciar (inclusive uma entrada relativa do `PATH`) e recusa de novo o que ainda for relativo. O texto do modo shell é script, não caminho. | `relativeProgramsWithASlashAreRefused`, `aScriptPlantedInTheShownFolderIsNeverExecuted` (planta `./x.sh` e `bin/x` na pasta exibida **e** na do aplicativo: nenhum roda), `aRelativePathEntryCannotSmuggleInThePlantedScript` |
+| 3 | Rótulo/comando que mente: U+200E/F, U+202A–202E, U+2066–2069, U+061C, U+2028/9, U+200B–D, U+FEFF… | Rótulo, programa, argumentos, pasta de trabalho, ícone e padrões **recusam** controles C0/C1, DEL, caracteres de **formato** (Cf), separadores de linha/parágrafo, substitutos soltos e alguns «brancos» (U+115F/1160/3164/FFA0/2800…). Quebra de linha e tab só em argumento e em texto de shell (script multilinha). ZWJ/ZWNJ em rótulo (emoji composto) é recusado: custo aceito. | `invisibleAndBidiCharactersAreRefusedEverywhere` (26 pontos de código × 7 campos), `ordinaryLayoutWhitespaceAndUnicodeTextStaysAllowed`, `importOfAFileWithABidiLabelIsRefusedWithItsPointer` |
+| 3b | A confirmação da importação esconde o miolo (elisão) | A lista continua resumida (elide **à direita**, dica curta) e abaixo há um **painel com cada comando por inteiro**: quebra de linha em qualquer ponto, rolagem, programa, **um argumento por linha**, pasta, terminal/esperar, tipos, «só para»/«nunca para», seleção mín–máx e a linha de comando equivalente. **Destaques**: caracteres fora do ASCII (amarelo), quebras de linha/tabs/controles como escapes visíveis (`\n`, `\x1b`, `\u{202e}`; vermelho) e linhas longas (> 200 caracteres) com aviso. `[SHELL]` aparece também para interpretador com código embutido (`sh/bash/zsh/dash -c`, `python -c`, `perl -e`, `ruby -e`, `node -e`, `php -r`, atrás de `env`/`sudo`/`nohup`/`timeout`…; é heurística de aviso, o painel mostra tudo). A linha de uma coluna escapa controles (`$'…\n…'`). | `importReviewShowsTheWholeCommandNotJustItsEnds`, `interpretersRunningInlineCodeAreMarkedAsShell`, `theDisplayedCommandLineEscapesWhatCouldForgeIt` |
+| 4 | Rótulo igual ao de item padrão (Excluir, Colar…) para enganar | **Recusa**: o rótulo normalizado (caixa, espaços, pontuação, acentos, `&`, letras cirílicas/gregas parecidas, largura total) não pode ser igual ao de um item do catálogo (pt-BR, traduções e os nomes em inglês). Escolhido recusar em vez de marcar a entrada no menu real: a marca teria de existir nos dois estilos de menu e o próprio rótulo é a única superfície de engano; «Excluir tudo» continua permitido. | `labelsThatImpersonateAStandardItemAreRefused` (28 recusados, 6 aceitos) |
+| 5 | ReDoS / congelamento por glob (`*a*a*a*…*z`) | Matcher **próprio** (`*`, `?`, `[abc]`, `[a-z]`, `[!x]`, `\x`; sem regex): percurso de dois ponteiros que lembra só a última `*`, O(nome × padrão). Validação: ≤ 4 `*`, ≤ 16 `?`, ≤ 8 classes, ≤ 256 caracteres. Padrões compilados uma vez e guardados (cache por thread). Os filtros aparecem na confirmação. | `aCatastrophicGlobFinishesInMilliseconds` (nomes de 24 a 60 000 caracteres), `globLimitsAreEnforced`, `globSemanticsAreUnchanged`, `manyItemsTimesManyPatternsStaysFast` (20 000 itens × 65 padrões) |
+| 6 | Cada clique direito montava contexto (MIME) para **todos** os arquivos | `changesMenu()`: com a configuração de fábrica nada é construído; o MIME só é consultado se algum filtro pede (`filtersByMime`) e cada tipo é expandido **uma vez por menu**; acima de **5000** itens as entradas personalizadas (que dependem de cada arquivo) ficam de fora naquela seleção e os itens padrão seguem a ordem configurada. | `theFactoryConfigurationBuildsNoContextAtAll` (clique direito real), `aHugeSelectionDoesNotFreezeTheMenu` (50 000 arquivos) |
+| 7 | `context-menu.json` legível por outros | 0600 (arquivo, `.bak`, `.corrupt`), pastas criadas em 0700; um arquivo antigo mais aberto é apertado no próximo Aplicar. | `theFileIsPrivateWhateverTheUmask` (umask 022, 002, 000), `aWiderExistingFileIsTightenedOnTheNextSave` |
+| 8 | «Só personalizadas» + **Substituir** perdia as divisórias; entrada depois de divisória aparecia antes | `importInto(Replace)` de um documento **sem layout** (nenhum item padrão nem divisória de fábrica) parte da disposição de fábrica; um documento completo em que o usuário **removeu** divisórias continua sem elas. `plan()`: no modo ordem de fábrica a divisória de fábrica avança o cursor, então a entrada que o usuário pôs **depois** dela aparece depois. Prévia e menu real usam o mesmo `plan()`. | `onlyCustomExportThenReplaceKeepsEveryFactoryDivider` (as 7 divisórias do menu de itens e as 5 do fundo), `aDividerTheUserRemovedStaysRemovedOnAFullImport`, `aCustomEntryAfterADividerShowsUpAfterIt` (inclui o `QMenu` real) |
+| 9 | `$` casa antes de `\n` final | `\A…\z` em id, separador de fábrica, ícone, MIME e exibição. | `idsAndIconsWithATrailingNewlineAreRefused` |
+| 10 | Editor aberto antes do diálogo modal ficava bloqueado ao reabrir as Opções | `showFor` reparenta (janela transiente) o editor existente ao diálogo modal atual (esconde, troca o pai transiente, mostra) e o devolve à frente quando o diálogo fecha. | `anEditorOpenedBeforeTheModalDialogIsReparentedWhenTheDialogReopens` (cliques reais), `openedFromAModalDialogItIsNotBlockedAndOutlivesIt` |
+| 11 | Backup ruim e edição concorrente | Só um arquivo válido vira `.bak`; o inválido vai para `.corrupt`; falha ao copiar **falha o Aplicar** (nada é gravado). O editor guarda a **impressão digital** (SHA-256 do conteúdo) do arquivo ao abrir/aplicar e, se mudou no Aplicar, pergunta: **Recarregar** (descarta as edições), **Sobrescrever** ou **Cancelar**. | `aCorruptFileNeverReplacesAGoodBackup`, `aFailedBackupFailsTheSaveAndLeavesTheFileAlone`, `theFingerprintSeesAnotherWriter`, `aFileChangedBehindTheEditorIsNotOverwrittenSilently` |
+| 12 | `xfce4-terminal`/`mate-terminal`/`terminator`/`lxterminal` e `-e` com texto | `-x` + argv para os três primeiros; lxterminal recusado com mensagem. | `everyKnownEmulatorReceivesAFormItUnderstands` (emuladores-prova que imitam o `-e`/`-x` reais) |
+| 13 | «Esperar»: stdin aberto, saída sem limite, `QProcess` vazado | stdin = `/dev/null`; só a **cauda** (16 KiB) da saída é guardada; o processo é apagado ao terminar ou ao falhar ao iniciar. | `aWaitingCommandSeesEndOfInputAndIsReported`, `aNoisyWaitingCommandDoesNotGrowTheMemoryOfTheApplication` (64 MB de saída, RSS) |
+
+**Resíduos conhecidos.** Espaços não-ASCII comuns (NBSP, U+3000) e letras de outros alfabetos continuam permitidos e são só **destacados** na confirmação. A heurística
+de interpretadores não cobre tudo (`awk` com programa no argumento, `ssh host 'cmd'`): por isso a confirmação mostra o comando inteiro e exige a caixa «Entendo…». O
+aplicativo nunca executa nada ao carregar/importar; quem aciona uma entrada importada continua responsável por ela.
+
 ## Decisões e limites conhecidos
 
 * Itens padrão só na raiz e sem «esconder»: foi a leitura do pedido («não podem ser apagados, apenas reorganizados»). Esconder um item
@@ -152,7 +183,8 @@ Teclas e botões são as mesmas operações públicas (`moveEntry`, `addEntry`, 
 * Dois menus por superfície compartilham **uma** árvore (clássico e moderno); `contexts` filtra só as entradas customizadas. No moderno a
   barra de ações não é reordenável.
 * O menu da barra lateral (árvore de pastas) e o da área de trabalho (inexistente neste build) não são personalizáveis.
-* A exportação «só custom» não guarda **onde** cada entrada ficava em relação aos padrão: ao mesclar, entram no fim da raiz.
+* A exportação «só custom» não guarda **onde** cada entrada ficava em relação aos padrão: ao mesclar, entram no fim da raiz. Com **Substituir**, um arquivo sem nenhum
+  item padrão nem divisória de fábrica (a exportação «só personalizadas») parte da disposição de fábrica (com as suas divisórias) e põe as entradas depois dela.
 * Nomes de arquivo não UTF-8 são recusados pelos comandos (limite do Qt, ver acima).
 * Sem tradução: os textos novos estão em pt-BR (idioma-fonte do aplicativo), como os demais diálogos de Opções.
 * Ajuste colateral em `explorerfolderoptions.cpp` (a aba Geral tem altura fixa): o rótulo «Limpar arquivos e buscas recentes do
@@ -161,7 +193,7 @@ Teclas e botões são as mesmas operações públicas (`moveEntry`, `addEntry`, 
 
 ## Testes
 
-`tests/ctxmenucfg/` (CTest `menu-config-model`, `menu-config-engine`, `menu-config-editor`, `menu-config-editor-dpr15/dpr2`) e o caso
+`tests/ctxmenucfg/` (CTest `menu-config-model`, `menu-config-security`, `menu-config-engine`, `menu-config-editor`, `menu-config-editor-dpr15/dpr2`) e o caso
 `menuEditor` de `tests/textfit` (matriz DPR 1/1,5/2 × fonte 100/120/150 %, claro/escuro, 7 idiomas; inclui o editor com comando/shell/fundo
 e o diálogo de importação).
 
