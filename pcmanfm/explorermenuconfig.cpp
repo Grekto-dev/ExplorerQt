@@ -730,6 +730,7 @@ QString placeholderHelp() {
     return tr("Marcadores (cada um vira argumentos separados, nunca texto de shell):\n"
               "  %f  caminho do primeiro item\n  %F  caminhos de todos os itens (sozinho no argumento)\n"
               "  %n  nome do primeiro item\n  %N  nomes de todos os itens (sozinho no argumento)\n"
+              "      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)\n"
               "  %d  pasta exibida\n  %p  pasta que contém o primeiro item\n"
               "  %u  URL do primeiro item\n  %U  URLs de todos os itens (sozinho no argumento)\n  %%  um % literal\n"
               "No menu do fundo da pasta, «o item» é a própria pasta.");
@@ -1221,17 +1222,19 @@ Invocation buildInvocation(const Command& c, const Context& ctx) {
             if(needAllPaths && it.path.isEmpty()) return fail(tr("Um dos itens não é um arquivo local (%F)."));
             if(needAllUrls && it.url.isEmpty()) return fail(tr("Um dos itens não tem URL (%U)."));
         }
-    // An argument that would START with '-' only because of a file name (-rf, --help, -write) is an OPTION to almost every program: such a name
-    // gets "./" in front (a path that names the same file). The user's own option text (--out=%n) owns the start of its argument and is untouched.
+    // A file NAME is a path that names the same file with "./" in front, and every name gets it: whatever the name starts with could be read by
+    // some program as something else (-rf, --help: an option; +!cmd: an editor command for vim/ex; @file: an options file for gcc/javac/ld).
+    // The user's own text owns the start of its argument (--out=%n) and is untouched; paths (%f, %F) start with '/' already.
+    const auto dotSlash = [](const QString& name) { return name.contains(QLatin1Char('/')) ? name : QStringLiteral("./") + name; };
     const auto guarded = [](const QString& expanded) { return expanded.startsWith(QLatin1Char('-')) ? QStringLiteral("./") + expanded : expanded; };
     QStringList args;
     for(const QString& a : c.args) {
         if(a == QLatin1String("%F")) { for(const Item& it : ctx.items) args << guarded(it.path); }
-        else if(a == QLatin1String("%N")) { for(const Item& it : ctx.items) args << guarded(it.name); }
+        else if(a == QLatin1String("%N")) { for(const Item& it : ctx.items) args << dotSlash(it.name); }
         else if(a == QLatin1String("%U")) { for(const Item& it : ctx.items) args << guarded(it.url); }
         else {
             const QString v = expandSingle(a, first.path, first.name, ctx.folder, parent, first.url);
-            args << (a.startsWith(QLatin1Char('-')) ? v : guarded(v));
+            args << (a.startsWith(QLatin1String("%n")) ? (first.name.contains(QLatin1Char('/')) ? v : QStringLiteral("./") + v) : (a.startsWith(QLatin1Char('-')) ? v : guarded(v)));
         }
     }
     QString wd = workDirTemplate.isEmpty() ? ctx.folder : expandSingle(workDirTemplate, first.path, first.name, ctx.folder, parent, first.url);

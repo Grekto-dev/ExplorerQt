@@ -357,9 +357,9 @@ private Q_SLOTS:
         QCOMPARE(inv.args.at(0), S("--first=/home/u/docs/") + nasty.at(0));
         for(int i = 0; i < n; ++i) QCOMPARE(inv.args.at(1 + i), items.at(i).path);
         QCOMPARE(inv.args.at(1 + n), S("--name"));
-        QCOMPARE(inv.args.at(2 + n), nasty.at(0));
-        // a name that would start with '-' travels as ./name (never as an option): the name still identifies the same file
-        for(int i = 0; i < n; ++i) QCOMPARE(inv.args.at(3 + n + i), items.at(i).name.startsWith(QLatin1Char('-')) ? S("./") + items.at(i).name : items.at(i).name);
+        QCOMPARE(inv.args.at(2 + n), S("./") + nasty.at(0));   // every name travels as ./name
+        // a name travels as ./name (never as an option, an editor command or an options file): the name still identifies the same file
+        for(int i = 0; i < n; ++i) QCOMPARE(inv.args.at(3 + n + i), items.at(i).name.contains(QLatin1Char('/')) ? items.at(i).name : S("./") + items.at(i).name);   // (a real base name never has a slash)
         QCOMPARE(inv.args.at(3 + 2 * n), S("--dir"));
         QCOMPARE(inv.args.at(4 + 2 * n), S("/home/u/docs"));
         QCOMPARE(inv.args.at(5 + 2 * n), S("/home/u/docs"));   // parent of the first item

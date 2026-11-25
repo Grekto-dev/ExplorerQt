@@ -279,7 +279,7 @@ private Q_SLOTS:
         QStringList got;
         for(const QByteArray& p : f.readAll().split('\0')) if(!p.isEmpty()) got << QString::fromUtf8(p);
         QCOMPARE(got.mid(0, 1), (QStringList{S("--n")}));
-        QVERIFY(got.contains(S("a.txt")) && got.contains(S("b.txt")));
+        QVERIFY2(got.contains(S("./a.txt")) && got.contains(S("./b.txt")), qPrintable(got.join(QLatin1Char('|'))));   // names travel as ./name
         QVERIFY(got.contains(root_->filePath(S("a.txt"))) && got.contains(root_->filePath(S("b.txt"))));
         QVERIFY(got.contains(S("--d=") + root_->path()));
         // a single selection does not show a "2 or more" entry

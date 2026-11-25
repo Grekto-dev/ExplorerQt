@@ -82,16 +82,16 @@ private Q_SLOTS:
             return inv.error.isEmpty() ? (shell ? inv.args.mid(3) : inv.args) : QStringList{QStringLiteral("ERROR: ") + inv.error};
         };
         QCOMPARE(build({S("%n")}), QStringList{S("./") + name});
-        QCOMPARE(build({S("%N")}), (QStringList{S("./") + name, S("ok.txt"), S("./-other")}));
+        QCOMPARE(build({S("%N")}), (QStringList{S("./") + name, S("./ok.txt"), S("./-other")}));
         QCOMPARE(build({S("%n.bak")}), QStringList{S("./") + name + S(".bak")});          // a composite argument that STARTS with the name
         QCOMPARE(build({S("--out=%n")}), QStringList{S("--out=") + name});                // the user's own option owns the start
         QCOMPARE(build({S("%d/%n")}), QStringList{S("/home/u/docs/") + name});            // starts with a slash
         QCOMPARE(build({S("%f")}), QStringList{S("/home/u/docs/") + name});
-        QCOMPARE(build({S("%N")}, true), (QStringList{S("./") + name, S("ok.txt"), S("./-other")}));   // shell mode: positional parameters get the same protection
-        // an ordinary name is left alone
+        QCOMPARE(build({S("%N")}, true), (QStringList{S("./") + name, S("./ok.txt"), S("./-other")}));   // shell mode: positional parameters get the same protection
+        // every NAME (an ordinary one too) is a path that names the same file: no program reads "./report.txt" as anything but a file
         const EMC::Context plain = ctxOf({fileItem(S("report.txt"))});
         EMC::Command c; c.program = S("/bin/echo"); c.args = {S("%n"), S("%N")};
-        QCOMPARE(EMC::buildInvocation(c, plain).args, (QStringList{S("report.txt"), S("report.txt")}));
+        QCOMPARE(EMC::buildInvocation(c, plain).args, (QStringList{S("./report.txt"), S("./report.txt")}));
     }
     // The proof executable behaves like a typical option parser: an argument starting with '-' is an OPTION, anything else a file operand.
     void aRealProcessNeverSeesAFileNameAsAnOption_data() {
@@ -105,9 +105,9 @@ private Q_SLOTS:
         QVERIFY(dir.isValid());
         const QString out = dir.filePath(QStringLiteral("argv.out"));
         const QString parser = dir.filePath(QStringLiteral("parser.sh"));
-        const QByteArray loop = "for a in \"$@\"; do case \"$a\" in -*) echo \"OPT:$a\";; *) echo \"ARG:$a\";; esac; done";
+        const QByteArray loop = "for a in \"$@\"; do case \"$a\" in -*) echo \"OPT:$a\";; +*) echo \"CMD:$a\";; @*) echo \"RSP:$a\";; *) echo \"ARG:$a\";; esac; done";
         QVERIFY(writeExec(parser, "#!/bin/sh\nout=\"$1\"; shift\n{ " + loop + "; } > \"$out.tmp\"\nmv \"$out.tmp\" \"$out\"\n"));
-        const QStringList names{S("-rf"), S("--help"), S("-write"), S("-"), S("--"), S("plain name.txt")};
+        const QStringList names{S("-rf"), S("--help"), S("-write"), S("-"), S("--"), S("+!cmd"), S("@opts"), S("plain name.txt")};
         QList<EMC::Item> items;
         for(const auto& n : names) items << fileItem(n, dir.path());
         EMC::Command c;
@@ -122,9 +122,11 @@ private Q_SLOTS:
         Eng::run(c, ctxOf(items, dir.path()), S("proof"), nullptr);
         QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(out), 8000);
         const QString got = readAll(out);
-        QVERIFY2(!got.contains(QStringLiteral("OPT:")), qPrintable(QStringLiteral("a file name reached the program as an option:\n") + got));
+        QVERIFY2(!got.contains(QStringLiteral("OPT:")) && !got.contains(QStringLiteral("CMD:")) && !got.contains(QStringLiteral("RSP:")),
+                 qPrintable(QStringLiteral("a file name reached the program as an option, an editor command or an options file:\n") + got));
         QVERIFY2(got.contains(QStringLiteral("ARG:./-rf\n")) && got.contains(QStringLiteral("ARG:./--help\n")) && got.contains(QStringLiteral("ARG:./-write\n")), qPrintable(got));
-        QVERIFY2(got.contains(QStringLiteral("ARG:plain name.txt\n")), qPrintable(got));
+        QVERIFY2(got.contains(QStringLiteral("ARG:./+!cmd\n")) && got.contains(QStringLiteral("ARG:./@opts\n")), qPrintable(got));
+        QVERIFY2(got.contains(QStringLiteral("ARG:./plain name.txt\n")), qPrintable(got));
         QVERIFY(errors_.isEmpty());
     }
 
@@ -680,6 +682,57 @@ private Q_SLOTS:
         f.write(data);
         f.close();
         QVERIFY(Store::fingerprint(path) != before);
+    }
+
+    // S7: one bad entry disables THAT entry (with a warning that names it and says why); the rest of the file and the standard items stay
+    void oneInvalidEntryDoesNotDiscardTheWholeFile() {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        const QString path = tmp.filePath(QStringLiteral("context-menu.json"));
+        Config cfg = EMC::defaultConfig();
+        cfg.item.push_back(custom(S("custom.good"), S("Meu comando"), S("/bin/true")));
+        cfg.item.push_back(custom(S("custom.rel"), S("Relativo"), S("./x.sh")));                 // written by an older version
+        cfg.item.push_back(custom(S("custom.std"), S("Abrir"), S("/bin/true")));                 // label of a standard item
+        Entry sub; sub.id = S("custom.sub"); sub.kind = Kind::Submenu; sub.label = S("Grupo");
+        sub.children.push_back(custom(S("custom.kid"), S("Filho bom"), S("/bin/true")));
+        sub.children.push_back(custom(S("custom.badkid"), S("Filho ruim"), S("bin/y")));
+        cfg.item.push_back(sub);
+        cfg.background.push_back(custom(S("custom.bg"), S("Fundo bom"), S("/bin/true")));
+        { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(EMC::toJson(cfg)); }
+        const Store::LoadResult r = Store::load(path);
+        QVERIFY2(!r.corrupt, qPrintable(r.warnings.join(QLatin1Char('\n'))));
+        const auto find = [&](const QString& id) -> const Entry* {
+            const std::function<const Entry*(const QList<Entry>&)> walk = [&](const QList<Entry>& l) -> const Entry* {
+                for(const Entry& e : l) { if(e.id == id) return &e; if(const Entry* c = walk(e.children)) return c; }
+                return nullptr;
+            };
+            return walk(r.config.item);
+        };
+        QVERIFY(find(S("custom.good")) && find(S("custom.good"))->enabled);
+        QVERIFY(find(S("custom.kid")) && find(S("custom.kid"))->enabled);
+        QVERIFY(find(S("custom.sub")) && find(S("custom.sub"))->enabled);
+        QVERIFY(find(S("custom.rel")) && !find(S("custom.rel"))->enabled);
+        QVERIFY(find(S("custom.std")) && !find(S("custom.std"))->enabled);
+        QVERIFY(find(S("custom.badkid")) && !find(S("custom.badkid"))->enabled);
+        QCOMPARE(r.config.background.size(), EMC::defaultConfig().background.size() + 1);
+        const QString all = r.warnings.join(QLatin1Char('\n'));
+        QVERIFY2(all.contains(S("Relativo")) && all.contains(S("caminho absoluto")), qPrintable(all));
+        QVERIFY2(all.contains(S("Abrir")) && all.contains(S("item padrão")), qPrintable(all));
+        QVERIFY2(all.contains(S("Filho ruim")), qPrintable(all));
+        // the menu shows the good ones only, in the standard menu that is still there
+        const auto nodes = EMC::plan(r.config, ctxOf({fileItem(S("a.txt"))}), {S("open"), QString::fromLatin1(EMC::kSeparatorMarker)});
+        QStringList ids; for(const auto& n : nodes) ids << n.id;
+        QVERIFY2(ids.contains(S("custom.good")) && ids.contains(S("custom.sub")) && !ids.contains(S("custom.rel")) && !ids.contains(S("custom.std")), qPrintable(ids.join(QLatin1Char(' '))));
+        // an IMPORTED document stays all-or-nothing, with the pointer (the user is looking at it)
+        QVERIFY(!EMC::parseJson(EMC::toJson(cfg)).ok());
+    }
+    void aFileThatIsNotStructurallyValidIsStillRefusedWhole() {
+        QTemporaryDir tmp;
+        const QString path = tmp.filePath(QStringLiteral("context-menu.json"));
+        { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("{ \"schemaVersion\": 1, \"menus\": [ "); }
+        const Store::LoadResult r = Store::load(path);
+        QVERIFY(r.corrupt);
+        QCOMPARE(r.config, EMC::defaultConfig());
     }
 };
 
