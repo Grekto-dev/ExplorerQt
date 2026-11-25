@@ -62,10 +62,12 @@ Medidas em capturas já existentes (`.state/reference`, `.state/p5/props-2026112
   (397,131) relativo ao quadro visível com e sem margem.
 
 ### Borda e HiDPI
-O anel é de **1 px lógico**, a faixa que o conteúdo já deixava livre (`contentsMargins` 1): 1 px físico a 100 %, 2 a 200 %, 1,5 (meia
-cobertura em 1 px) a 150 %. Um anel de 1 px **físico** a 200 % deixaria 1 px de cor de janela dentro dele (a franja que o pedido proíbe); o QSS antigo
-também era 1 px lógico. O Windows usa 1 px físico: **diferença declarada, não adotada**. O raio é 8·DPR px físicos exatos
-(12 a 150 %, 16 a 200 %).
+O anel é de **floor(DPR) pixels físicos inteiros**: 1 px a 100 % e a 150 %, 2 px a 200 %. Sempre nítido (um anel de 1,5 px tingiria meio pixel do vizinho
+e quebrou o teste de "pixel perdido" do botão Fechar a 150 %), nunca mais largo que a faixa de 1 px **lógico** que o conteúdo já deixava livre
+(`contentsMargins` 1; o QSS antigo também era 1 px lógico). Um anel de 1 px físico a 200 % deixaria uma linha de 1 px da cor da janela por dentro (a franja que o
+pedido proíbe), por isso lá são 2. Resta **meio pixel** de folga a 150 %: o `WindowBackdrop` pinta a cor da faixa de título sob a faixa
+(`stripBg`), então a folga some no topo (capturas ampliadas: sem linha clara). O Windows usa 1 px físico em qualquer escala: **diferença declarada** (200 %). O raio é
+8·DPR px físicos exatos (12 a 150 %, 16 a 200 %).
 
 ## 4. Verificação (o que foi rodado)
 
@@ -73,8 +75,7 @@ Ver o fim deste arquivo (§7) para os números da execução final.
 
 * `tests/windowshape/tst_windowshape.cpp` (CTest `explorer-windowshape-dpr-1|1.5|2`, offscreen, janela **real**): os 4 cantos são transparentes
   (alfa 0 no pixel do canto) e, linha a linha, a corrida transparente segue um círculo de raio `8·DPR` (±1,2 px); arco com antialias; borda
-  de 1 px lógico exata nas 4 bordas retas (cor do token claro/escuro; ≤ 6/765 a 1,5 por cobertura do antialias), mais clara na diagonal só
-  por mistura; margem de sombra (visível = 1104×642 + 24 px), sombra decrescente para fora, mais fraca em cima que embaixo, sem entalhe claro no
+  de floor(DPR) px exata nas 4 bordas retas (cor do token claro/escuro; ≤ 4/765 a 1,5 por quantização de 8 bits da cobertura), e o anel segue o arco (alguma linha do canto tem a cor da borda quase pura); margem de sombra (visível = 1104×642 + 24 px), sombra decrescente para fora, mais fraca em cima que embaixo, sem entalhe claro no
   canto; maximizada/tela cheia/ladrilhada → cantos retos, margem 0, tamanho mínimo restaurado; tamanho gravado = visível; **máscara** sem compositor
   (cantos fora, meio dentro, raio ≈ 5 px na linha 0, some ao maximizar); cantos retos pelo perfil e por `plain`; leitura do backing store
   depois de repinturas parciais dos cantos (idempotente); duas janelas.
