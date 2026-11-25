@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QEvent>
+#include <QFocusEvent>
 #include <QFileInfo>
 #include <QFontMetrics>
 #include <QKeyEvent>
@@ -20,6 +21,7 @@
 #include <QHelpEvent>
 #include <QMouseEvent>
 #include <QScrollBar>
+#include <QTimer>
 #include <QToolTip>
 #include <QWheelEvent>
 #include <QAccessible>
@@ -369,6 +371,12 @@ public:
     QSize sizeHint() const override { return {18 + fontMetrics().horizontalAdvance(text()) + 2, 18}; }
     QSize minimumSizeHint() const override { return sizeHint(); }
 protected:
+    void focusInEvent(QFocusEvent* e) override {
+        // the first focus given while the window opens is not a keyboard action: no ring until the user tabs
+        keyboardFocus_ = window()->property("conflictSettled").toBool() &&
+                         (e->reason() == Qt::TabFocusReason || e->reason() == Qt::BacktabFocusReason || e->reason() == Qt::ShortcutFocusReason);
+        QCheckBox::focusInEvent(e);
+    }
     void nextCheckState() override { setCheckState(checkState() == Qt::Checked ? Qt::Unchecked : Qt::Checked); }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
@@ -387,7 +395,7 @@ protected:
             p.drawPolyline(QPolygonF({QPointF(box.left() + 3, box.center().y() + 0.3), QPointF(box.left() + 5.2, box.center().y() + 2.6), QPointF(box.right() - 2.6, box.top() + 3.4)}));
         else if(checkState() == Qt::PartiallyChecked)
             p.drawLine(QPointF(box.left() + 3, box.center().y()), QPointF(box.right() - 3, box.center().y()));
-        if(hasFocus()) {
+        if(hasFocus() && keyboardFocus_) {   // the ring shows for keyboard focus only (the dialog opens without one, as on Windows)
             p.setBrush(Qt::NoBrush);
             p.setPen(QPen(theme_->focusRing, 1, Qt::DotLine));
             p.drawRect(QRectF(0, 0, width() - 1, height() - 1));
@@ -401,6 +409,7 @@ protected:
     }
 private:
     const ExplorerDialogTheme* theme_;
+    bool keyboardFocus_ = false;
 };
 }  // namespace
 
@@ -530,7 +539,7 @@ protected:
             for(const bool source : {true, false}) {
                 const QRect box(source ? kSrcBoxX : kDstBoxX, top + kBoxY, kBox, kBox);
                 drawBox(p, box, source ? r.keepSource : r.keepDest);
-                if(hasFocus() && cur_ == visible_[slot] && curSource_ == source) {
+                if(hasFocus() && keyboard_ && cur_ == visible_[slot] && curSource_ == source) {
                     p.setPen(QPen(t.focusRing, 1, Qt::DotLine));
                     p.setBrush(Qt::NoBrush);
                     p.drawRect(box.adjusted(-3, -3, 3, 3));
@@ -583,6 +592,7 @@ protected:
         e->accept();
     }
     void keyPressEvent(QKeyEvent* e) override {
+        keyboard_ = true;
         if(visible_.isEmpty()) { QWidget::keyPressEvent(e); return; }
         if(cur_ < 0 || slotOf(cur_) < 0) cur_ = visible_.first();
         int slot = slotOf(cur_);
@@ -605,7 +615,12 @@ protected:
         update();
     }
     void resizeEvent(QResizeEvent* e) override { QWidget::resizeEvent(e); setOffset(offset_); }
-    void focusInEvent(QFocusEvent* e) override { QWidget::focusInEvent(e); update(); }
+    void focusInEvent(QFocusEvent* e) override {
+        keyboard_ = window()->property("conflictSettled").toBool() &&
+                    (e->reason() == Qt::TabFocusReason || e->reason() == Qt::BacktabFocusReason || e->reason() == Qt::ShortcutFocusReason);
+        QWidget::focusInEvent(e);
+        update();
+    }
     void focusOutEvent(QFocusEvent* e) override { QWidget::focusOutEvent(e); update(); }
     bool event(QEvent* e) override {
         if(e->type() == QEvent::ToolTip) {
@@ -676,6 +691,7 @@ private:
     int cur_ = -1;
     bool curSource_ = true;
     double wheelCarry_ = 0;
+    bool keyboard_ = false;
 };
 
 QString ExplorerConflictListDialog::titleFor(int count) {
@@ -689,6 +705,7 @@ ExplorerConflictListDialog::ExplorerConflictListDialog(const QVector<Item>& item
     setObjectName(QStringLiteral("explorerTransferCompare"));
     setModal(true);
     const int m = chrome_->margin();
+    chrome_->setCloseOnly(true);
     chrome_->setTitle(titleFor(int(items.size())));
     connect(chrome_, &ExplorerDialogChrome::closeRequested, this, [this] { finish(Outcome::Cancel); });
     const ExplorerDialogTheme& th = chrome_->theme();
@@ -858,6 +875,7 @@ void ExplorerConflictListDialog::showEvent(QShowEvent* e) {
     QDialog::showEvent(e);
     chrome_->onShow();
     if(!testAttribute(Qt::WA_Moved)) chrome_->placeInitially(0);
+    QTimer::singleShot(0, this, [this] { setProperty("conflictSettled", true); });
 }
 void ExplorerConflictListDialog::resizeEvent(QResizeEvent* e) { QDialog::resizeEvent(e); chrome_->onResize(); }
 

@@ -114,3 +114,15 @@ Divergências conhecidas (não corrigidas, em ordem de visibilidade):
 8. **“Pausando”:** a VM mostra o botão de pausa desabilitado e o gráfico ainda com cores/linha de execução até a confirmação; o app não foi comparado quadro a quadro nesse instante.
 9. **Pausa:** só existe para cópia de **um** arquivo regular (limite do overlay do libfm: `FileTransferJob::supportsCooperativePause`); com muitos itens o app não mostra o botão (o Windows pausa qualquer operação — NÃO REPLICADO, motor intocado).
 10. **Erros:** `Arquivo em Uso` não pôde ser provocado no Linux (o libfm não devolve `G_IO_ERROR_BUSY` ao copiar um arquivo aberto) nem o erro de gravação negada (a pasta somente leitura desabilita Colar); só os estados renderizados pelo teste foram vistos.
+
+## 8. Onda 6 — lista de conflito, excluir/Lixeira, tempo restante, persistência (comparação VM × app)
+
+Folhas lado a lado em `.state/p8/w6c-ref/review/cmp-*.png` (VM à esquerda, app à direita), capturas do app real (Xephyr privado, escuro e claro) em `app-captures/`, estados renderizados pelo teste em `app-render/`,
+quadros e logs da VM em `shots/` e `logs/` (`incident.txt`, `vm_initial_state.txt`, `vm_final_state.txt`, `throttle_*.txt`).
+Inspecionado a olho: a página de lista bate com a VM em janela 528 × 525, só ✕ e título sem ícone, cabeçalho, caixas de 13 px com três estados, linhas de 104 px, negrito, rodapé, botões e barra de rolagem fina;
+diferem a fonte (app mais estreita: a frase do subtítulo quebra em outro ponto), o tingimento da barra de título e a forma exata do traço de rolagem.
+Execução real do app (12 arquivos com 5 idênticos, “Deixe-me decidir”, `Ignorar 5…` marcado, 03 só origem, 04 só destino, 05 as duas, Continuar): 03 substituído, 04 mantido, 05 mantido + `arq-05 (2).dat` com o conteúdo da origem,
+os demais intactos — o mesmo resultado em disco que a VM. Esc na lista volta à página de três opções (visto na captura 7).
+Excluir/Lixeira: mesma estrutura da VM (`Reciclando 20.000 itens de bin1`, gráfico em itens/s, `Tempo restante` na grade). Diferenças conhecidas: o Windows mostra o botão de pausa também aqui (o motor só pausa a cópia de um arquivo — NÃO REPLICADO),
+a Lixeira do libfm não informa bytes (o app mostra só a contagem em `Itens restantes`, o Windows `13.335 (52,0 MB)`), e a fase `Descoberto N itens (S)...` não existe no motor.
+**Incidente de medição (registrado):** para medir minutos/horas o disco do guest foi limitado com `virsh blkdeviotune windows11 sda --total-bytes-sec` (6 MiB/s → 0,5 MiB/s → 100 KiB/s → 30 KiB/s, só `--live`, valor inicial 0 restaurado). Depois de ≈ 25 min nesse regime o guest sofreu BSOD `UNEXPECTED_STORE_EXCEPTION (0x154)` e travou; foi reiniciado com `virsh reset` e voltou sem perda (fixtures removidos, Lixeira esvaziada — estava vazia, tema escuro e `EnthusiastMode = 0` como no início). Não repetir limites abaixo de alguns MiB/s por tanto tempo.
