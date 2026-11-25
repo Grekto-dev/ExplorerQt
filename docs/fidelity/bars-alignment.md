@@ -1,0 +1,118 @@
+# Alinhamento vertical das barras e divisória da barra lateral (fase 8, onda 4)
+
+Pedido do usuário (2026-11-24): «1- ao expandir a barra lateral esquerda, a divisória precisa expandir junto; 2 e 3- subir os ícones alguns pixels pra
+ficarem verticalmente alinhados ao centro das respectivas barras e não colados nas bordas». A imagem marcada (`.state/p8/user/6-polish-markup.png`)
+resolveu a ambiguidade: **(1)** a linha horizontal da barra lateral acima de «Este Computador»; **(2)** os dois ícones de modo de exibição da barra
+de status; **(3)** o botão «Detalhes» da barra de comandos.
+
+Material de referência (clean room, só capturas): `.state/p8/polish-ref/` (`MANIFEST.md` com SHA-256, `full/`, `crops/`, `data/`, `tools/`, `app/before|after`).
+Implementação: `pcmanfm/explorerstyle_nav.{h,cpp}`, `pcmanfm/statusbar.{h,cpp}`, `pcmanfm/explorerchrome.cpp`, `pcmanfm/explorercontent.cpp`.
+Testes: `tests/bars/tst_bars.cpp` (CTest `bars-{fluent,clean}-dpr{1,15,2}`).
+
+## 1. A divisória que não acompanhava o painel
+
+**Qual era:** o separador de grupo de 1 px que o `NavDelegate` pinta na linha de «Este Computador» (entre o bloco de pastas e Este Computador/Rede).
+Estava fixo em **121 px** (`fillRect(left + 10, …, 121, 1)`), ou seja, só cobria o painel de 158 px; alargando o painel (arrastando o splitter) ele
+ficava no mesmo lugar. O splitter vertical, a barra de endereço e a barra de comandos nunca dependeram da largura do painel (diferença entre capturas
+de 3 larguras: 0 px acima da área de conteúdo, na VM).
+
+**Medição na VM** (Windows 11 pt-BR, 1440×900, 100 % físico, claro e escuro; janela própria em `C:\Users\Public\ExplorerFidelityPhase5\task-owned\p8b-nav`,
+divisor do painel arrastado por entrada QEMU de 158 → 258 → 358 px; `full/nav-{dark,light}-w{0-default,1,2,0b}.png`, `tools/measure_div.py`,
+`data/nav-divider-measure.txt`):
+
+| Largura do painel | Linha 1 px (y) | Primeira coluna | Última coluna | Cor claro / escuro |
+|---|---|---|---|---|
+| 158 (padrão) | 294 e 614 (janela em y 40) | 78 = borda do painel + **10** | 198 = splitter (226) − **28** | #d6d6d6 / #383838 |
+| 258 | idem | 78 | 298 = splitter (326) − 28 | idem |
+| 358 | idem | 78 | 398 = splitter (426) − 28 | idem |
+
+Regra: primeira coluna = borda esquerda do painel + 10; última coluna = **largura − 28** (inclusive); espessura 1 px; o preenchimento de seleção/hover e os alfinetes
+já acompanhavam a largura (usam `row.right()`), só o divisor não. A cor escura medida é **#383838** (o app usava #454545, «unchanged» da fase 5; claro #d6d6d6 já batia).
+
+**Correção:** `kExplorerNavDividerLeft = 10`, `kExplorerNavDividerRight = 27`; largura = largura do widget da árvore − 37. Cor escura → #383838.
+Antes/depois no app real (Xephyr privado, DPR 1, `app/before|after/*-10-larga*.png`, `tools/measure_div_app.py`):
+
+| Largura do painel | antes: divisor | depois: divisor |
+|---|---|---|
+| 158 | x 10..130 (121 px), 27 px livres à direita | x 10..130 (121 px), 27 livres |
+| 256 | x 10..130, **125 px livres** | x 10..228 (219 px), 27 livres |
+| 356 | x 10..130, **225 px livres** | x 10..328 (319 px), 27 livres |
+| 456 | x 10..130, **325 px livres** | x 10..428 (419 px), 27 livres |
+
+Teste RED/GREEN: `BarsTest::groupDividerFollowsThePaneWidth` (offscreen; alarga o splitter para 158/258/358/458 e mede primeira/última coluna da linha
+na grab da árvore, claro e escuro, DPR 1/1,5/2). RED na base (`pane 258: last 130 want 230`), GREEN depois.
+
+## 2. Ícones fora do centro vertical das barras
+
+### Método
+Referência = **centro vertical da caixa de tinta** de cada glifo na VM, em linhas contadas do topo da janela (borda externa = linha 0, formato
+`(primeira+última)/2`), claro = escuro (`data/vm-reference-centres.json`; capturas `full/nav-*-w0-default.png` + as de 3840×2160 da fase 7 como
+conferência independente: mesmos valores). A janela do app em Xephyr tem exatamente a mesma geometria de barras (título linhas 1–39, endereço 40–87,
+comandos 88–135, conteúdo desde 136), então o desvio é `medido − referência`. O app foi capturado no Xephyr privado (clean e Fluent, claro e escuro,
+DPR 1) e os mesmos números saem do teste de pixel offscreen (DPR 1/1,5/2). **O Windows não centra a maioria dos glifos**: na barra de comandos os
+glifos ficam **+1,0** e os rótulos **+1,0…1,5** abaixo do centro geométrico (111,5), e a referência mantém isso.
+
+### Causas encontradas
+1. **Barra de status** — `QStatusBar` começa seus itens 3 px abaixo do topo (`vbox->addSpacing(3)`): o widget dos dois botões de 24 px ficava em y=3, com o fundo
+   **cortado pela borda da janela** (3 px para fora) e o glifo 3 px baixo. No Windows a caixa de 24 px ocupa a barra inteira (linhas 708..731). Correção: a caixa
+   dos botões é filha livre da barra em y=0; um espaçador permanente de mesma largura mantém o layout (`StatusBar::eventFilter` a acompanha).
+2. **Barra de comandos** — `QToolBar#explorerCommands QToolButton { padding:4px 5px 0 5px }` (herança do item 12, «mantém glifo e rótulo onde a VM mediu»)
+   punha glifo e rótulo **2 px abaixo** do que a VM mede agora, em **todos** os botões, incluindo «Detalhes» (item 3). Correção: `padding:0 5px 0 5px`.
+   Os quatro ícones pintados por `CommandIcon` (Novo, Classificar, Visualizar, Detalhes no Fluent) já vinham compensados por `translate(…, -3)`; viraram `-1`
+   (o glifo do clean usa SVG e já ficou certo só com o padding). Os 4 hashes de `fluentIconsOfTheWiredControlsAreUnchanged` foram regravados por esse deslocamento de 2 px.
+3. **Botão «+» de nova aba** — 2,5 px acima do Windows (margens 4/2 → 6/0, centro da tinta 21,5 → 23,5; Windows 24,0).
+4. **Cabeçalho de colunas** — o rótulo «Nome» ficava 2 px abaixo (centro 14,0; Windows 12,0 com cabeçalho de 24 px): retângulo do texto encurtado 4 px embaixo.
+
+### Desvios > 1 px antes → depois (centro da tinta, linhas desde o topo da janela; DPR 1, escuro; claro idêntico)
+«Barra de status»: relativo ao centro da barra (24 px). «Cabeçalho»: relativo ao topo do cabeçalho.
+
+| Superfície | Item | Windows | Antes (clean) | Depois (clean) | Antes (Fluent) | Depois (Fluent) |
+|---|---|---|---|---|---|---|
+| título/abas | + nova aba | +24.0 | 21.5 (-2.5) | 23.5 (-0.5) | 21.5 (-2.5) | 23.5 (-0.5) |
+| barra de comandos | Novo texto | +113.5 | 115.0 (+1.5) | 113.0 (-0.5) | 115.0 (+1.5) | 113.0 (-0.5) |
+| barra de comandos | Recortar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| barra de comandos | Copiar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| barra de comandos | Colar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| barra de comandos | Renomear | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| barra de comandos | Compartilhar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| barra de comandos | Excluir | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| barra de comandos | Classificar texto | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
+| barra de comandos | Visualizar texto | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
+| barra de comandos | Mais ⋯ | +113.0 | 114.5 (+1.5) | 112.5 (-0.5) | 114.5 (+1.5) | 112.5 (-0.5) |
+| barra de comandos | Detalhes ícone | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 112.5 (+0.0) | 112.5 (+0.0) |
+| barra de comandos | Detalhes texto | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
+| barra de status | modo Ícones grandes | +0.0 | 3.0 (+3.0) | 0.0 (+0.0) | 3.0 (+3.0) | 0.0 (+0.0) |
+| cabeçalho | "Nome" (texto) | +12.0 | 14.0 (+2.0) | 12.0 (+0.0) | 14.0 (+2.0) | 12.0 (+0.0) |
+
+Na barra de comandos o «Detalhes» (item 3 do pedido) passou de ícone 114,5 / rótulo 115,0 para 112,5 / 113,0 (Windows 112,5 / 113,0), que é o centro do botão de 36 px;
+a placa do botão (6 px acima / 4 abaixo, medida no item 12) não mudou. Contagem de desvios > 1 px: **15 → 0** (clean) e **14 → 0** (Fluent), claro e escuro.
+Fora da tabela, `modo Detalhes` da barra de status também era −1,0 (agora 0,0).
+
+### Tudo o que foi medido e ficou dentro de 1 px (sem mudança)
+Título: ícone da aba, ✕ da aba, minimizar/maximizar/fechar. Endereço: voltar/avançar/subir/atualizar, ícone silhueta, chevron do crumb, lupa da busca.
+Comandos: chevrons ⌄ (112,5), Novo ícone. Barra lateral: ícones (0,0/−0,5), chevron da árvore (0,0; Windows +0,5), setas de ordenação (1,5; Windows 2,0).
+Status: divisor, modo Ícones grandes. Este Computador/painel Detalhes (captura máxima da p8): título do grupo, chevron do grupo e textos dos blocos dentro de 1 px.
+No limite exato de 1,0 px (aceitos pelo teste, não corrigidos; o próprio Windows tem ±0,5 de arredondamento de fonte):
+
+| Superfície | Item | Windows | Medido | Desvio |
+|---|---|---|---|---|
+| título/abas | ícone da aba | +23.0 | 24.0 | +1.0 |
+| barra de status | texto "N itens" | -0.5 | -1.5 | -1.0 |
+| barra lateral | texto Início | -0.5 | 0.5 | +1.0 |
+| barra lateral | alfinete (linha fixada) | +0.5 | -0.5 | -1.0 |
+
+### Testes (`tests/bars/tst_bars.cpp`)
+Mede a caixa de tinta por ROI do widget real (grab da janela, fundo = cor mais frequente do ROI) e compara com a tabela da VM, tolerância 1 px lógico
+(+0,5 px de dispositivo com DPR fracionário; rótulos de texto +0,5 px lógico fora de 100 %, porque a VM só existe a 100 % e a fonte é rasterizada por dispositivo):
+`barGlyphsSitOnTheMeasuredCentre` (comandos, endereço, título/abas, busca, ícone silhueta), `statusModeButtonsAreCentredInTheStatusBar` (geometria: primeira e última
+linha da barra + centros 12,5/11,5 + texto 11,0), `columnHeaderLabelAndArrowSitOnTheMeasuredRows`, `navigationRowsKeepTheirGlyphsOnTheRowCentre`, `groupDividerFollowsThePaneWidth`.
+Claro e escuro × Fluent e clean × DPR 1/1,5/2. Prova RED: com `pcmanfm/` revertido para a base, 8 dos 12 casos do DPR 1 falham (log `.state/bars-red-clean-dpr1.log`:
+divisor 130 ≠ 230; rótulo Novo 115,0 ≠ 113,5; botões de modo fora da barra; cabeçalho 14,0 ≠ 12,0).
+
+## 3. NÃO MEDIDO / em aberto
+* **Windows a 150 %/200 %**: a VM só foi capturada a 100 %; nesses DPR a conferência é o mesmo valor em px lógicos (os testes passam a 1,5 e 2).
+* **✕ de limpar da busca** (aparece só com texto) e o **chevron da árvore de pastas** em todas as linhas: sem captura de referência da VM dedicada (o chevron foi medido 0,0 contra +0,5 de um só ponto).
+* **Ícone de unidade da página Este Computador**: a arte do Windows (disco com logotipo, 33 px de altura) é outra; só o rodapé coincide (71 × 70). Alinhamento de centro não comparável.
+* **✕ da aba**: o glifo do app tem 12×12 px e o do Windows 9×9 (centros 23,5 × 23,0); é tamanho, não alinhamento, e não foi alterado.
+* **Botão «Detalhes»**: o glifo agora está centrado no botão como no Windows; se o usuário ainda o achar baixo, o que restaria é a posição da placa (6 acima/4 abaixo, medida na onda 2), não o glifo.
+* Texto «N itens» (−1,0), rótulo das linhas da barra lateral (+1,0), alfinete (−1,0) e ícone da aba (+1,0) ficaram no limite; mover 1 px quebraria testes fotométricos antigos sem ganho medido.
