@@ -400,8 +400,10 @@ private Q_SLOTS:
         QVERIFY(showAndFocusPane(w, view));
         const QModelIndex dl = findRow(view, QStringLiteral("Downloads")), doc = findRow(view, QStringLiteral("Documentos"));
         QVERIFY(dl.isValid() && doc.isValid());
-        QCOMPARE(view->visualRect(dl).height(), kExplorerNavItemHeight);
-        QCOMPARE(view->visualRect(doc).y() - view->visualRect(dl).y(), kExplorerNavItemHeight);
+        // wave 6: Downloads is the first row of the pinned group and owns the divider gap above its 32 px (like Este Computador)
+        QCOMPARE(view->visualRect(dl).height(), kExplorerNavItemHeight + kExplorerNavDividerExtra);
+        QCOMPARE(view->visualRect(doc).height(), kExplorerNavItemHeight);
+        QCOMPARE(view->visualRect(doc).bottom() - view->visualRect(dl).bottom(), kExplorerNavItemHeight);
         const QModelIndex pc = findRow(view, QStringLiteral("Este Computador")), prev = findRow(view, QStringLiteral("Área de Trabalho"));
         QVERIFY(pc.isValid() && prev.isValid());
         // measured pitch from the last pinned item to "Este Computador" is 65 px (32 + 33 divider); Trash sits in between
@@ -444,7 +446,8 @@ private Q_SLOTS:
         MainWindow w(fp(fx.path())); auto* view = placesView(w); QVERIFY(view);
         QVERIFY(showAndFocusPane(w, view));
         const QModelIndex dl = findRow(view, QStringLiteral("Downloads")); QVERIFY(dl.isValid());
-        const QRect r = view->visualRect(dl);
+        QRect r = view->visualRect(dl);
+        r.setTop(r.bottom() + 1 - kExplorerNavItemHeight);   // the 32 px of the row, not the divider gap above it
         const QImage img = grabView(view);
         int minX = 999, maxX = -1, minY = 999, maxY = -1;
         for(int y = r.top(); y <= r.bottom(); ++y) for(int x = 28; x < 54; ++x) {
@@ -1699,7 +1702,8 @@ private Q_SLOTS:
         int light = 0; for(int y = cy - 8; y <= cy + 8; ++y) for(int x = kExplorerNavChevronX - 8; x <= kExplorerNavChevronX + 8; ++x) if(QColor(img.pixel(x, y)).lightness() > 150) ++light;
         QVERIFY2(light > 5, "chevron must be light ink on the dark pane");
         const QRect dl = tree->visualRect(findRow(tree, QStringLiteral("Downloads"))); int pin = 0;
-        for(int y = dl.center().y() - 8; y <= dl.center().y() + 8; ++y) for(int x = tree->viewport()->width() - 22; x < tree->viewport()->width(); ++x) if(QColor(img.pixel(x, y)).lightness() > 120) ++pin;
+        const int dlCy = dl.bottom() + 1 - kExplorerNavItemHeight / 2;   // centre of the 32 px (the row owns the divider gap above them)
+        for(int y = dlCy - 8; y <= dlCy + 8; ++y) for(int x = tree->viewport()->width() - 22; x < tree->viewport()->width(); ++x) if(QColor(img.pixel(x, y)).lightness() > 120) ++pin;
         QVERIFY2(pin > 4, "pin must be light on the dark pane");
         const QColor div(img.pixel(40, r.top() + kExplorerNavDividerExtra / 2));
         QVERIFY2(div.lightness() > QColor(img.pixel(40, r.top() + 3)).lightness() + 10, qPrintable(div.name()));
@@ -1816,7 +1820,7 @@ private Q_SLOTS:
         const ExplorerNavTokens& t = explorerNavTokens(true);
         const QColor cleanInk = svgInk(QStringLiteral("view-details"), true);
         const QModelIndex dl = findRow(tree, QStringLiteral("Downloads")); QVERIFY(dl.isValid());
-        const QRect pinBox(tree->viewport()->width() - 22, dl.isValid() ? tree->visualRect(dl).center().y() - 8 : 0, 22, 17);
+        const QRect pinBox(tree->viewport()->width() - 22, dl.isValid() ? tree->visualRect(dl).bottom() + 1 - kExplorerNavItemHeight / 2 - 8 : 0, 22, 17);
         const auto ink = [&] { return hex(details->grab().toImage().convertToFormat(QImage::Format_RGB32).pixel(10, 8)); };
         const auto pin = [&] { return grabView(tree).copy(pinBox); };
         QTRY_COMPARE(ink(), hex(cleanInk.rgb()));
@@ -2324,7 +2328,7 @@ private Q_SLOTS:
             QCOMPARE(tree->visualRect(start).top(), 0);
             QCOMPARE(tree->visualRect(start).height(), kExplorerNavItemHeight + 6);
             QCOMPARE(tree->visualRect(dl).top() - tree->visualRect(start).top(), kExplorerNavItemHeight + 6);
-            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight);
+            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight + kExplorerNavDividerExtra);   // wave 6: the divider gap of the pinned group
             // pixels: select Início (dark/light fills differ from the pane) and find where the row's fill starts
             tree->setCurrentIndex(start); QTest::qWait(60);
             const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);

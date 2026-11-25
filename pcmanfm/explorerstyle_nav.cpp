@@ -135,7 +135,14 @@ public:
     explicit NavDelegate(QObject* parent, bool tree = false) : QStyledItemDelegate(parent), tree_(tree) {}
 
     bool isRoot(const QModelIndex& i) const { return !tree_ && !i.parent().isValid(); }
-    static bool startsGroup(const QModelIndex& i) { return i.data(kRoleKey).toString() == QLatin1String("computer"); }
+    // Windows paints TWO group dividers (VM, .state/p8/polish-ref/full/nav-*-w0-default.png, same colour, same 10 px left inset, same 33 px gap):
+    // one after Início/Galeria/OneDrive (above the pinned folders) and one above Este Computador. This app has no Galeria/OneDrive, so the
+    // first one sits between Início and the first pinned folder (docs/fidelity/bars-alignment.md §3). Wave 6, item 1.
+    static bool startsPinnedGroup(const QModelIndex& i) {
+        if(!i.isValid() || i.row() < 1 || !i.data(kPinnedKey).toBool()) return false;
+        return i.siblingAtRow(i.row() - 1).data(kRoleKey).toString() == QLatin1String("home");
+    }
+    static bool startsGroup(const QModelIndex& i) { return i.data(kRoleKey).toString() == QLatin1String("computer") || startsPinnedGroup(i); }
     // Item 11: the first top-level row owns the 6 px above its 32 px (the space between the pane edge and Início); like the divider
     // gap of Este Computador it is part of the row's rectangle and painted/hit-tested apart from the 32 px content.
     static bool isFirstRow(const QModelIndex& i) { return !i.parent().isValid() && i.row() == 0; }
