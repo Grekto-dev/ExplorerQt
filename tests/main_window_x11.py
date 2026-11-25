@@ -75,12 +75,17 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     scratch = Path(os.environ.get('TMPDIR', '/tmp'))
     root = Path(tempfile.mkdtemp(prefix='p8k-mainx11-', dir=scratch))
+    S_ = args.scale
     for n in ('source', 'config', 'data', 'cache', 'home'):
         (root / n).mkdir()
     for name in ('Documentos', 'Imagens', 'Projetos'):
         (root / 'source' / name).mkdir()
     for name in ('Leia-me.txt', 'Notas.txt', 'relatorio-final.txt'):
         (root / 'source' / name).write_text('conteudo\n' * 50)
+    if S_ != 1.0:   # a scaled window must fit the (small) test screen: ask for a smaller visible size in the profile
+        prof = root / 'config' / 'win11-explorer-qt' / 'p8k'
+        prof.mkdir(parents=True)
+        (prof / 'settings.conf').write_text('[Window]\nLastWindowWidth=800\nLastWindowHeight=500\n')
     env = dict(os.environ, QT_QPA_PLATFORM='xcb', QT_QPA_PLATFORMTHEME='', HOME=str(root / 'home'), XDG_CONFIG_HOME=str(root / 'config'),
                XDG_CACHE_HOME=str(root / 'cache'), XDG_DATA_HOME=str(root / 'data'), NO_AT_BRIDGE='1', LC_ALL='C.UTF-8',
                QT_SCALE_FACTOR=str(args.scale), QT_SCREEN_SCALE_FACTORS='')
@@ -174,6 +179,12 @@ def main():
         scr.root.send_event(ev, event_mask=X.SubstructureRedirectMask | X.SubstructureNotifyMask)
         conn.sync(); time.sleep(.6)
 
+    def ewmh_state(wid, add, name):
+        ev = protocol.event.ClientMessage(window=conn.create_resource_object('window', wid), client_type=conn.intern_atom('_NET_WM_STATE'),
+                                          data=(32, [1 if add else 0, conn.intern_atom(name), 0, 1, 0]))
+        scr.root.send_event(ev, event_mask=X.SubstructureRedirectMask | X.SubstructureNotifyMask)
+        conn.sync(); time.sleep(1.3)
+
     def wm_state(wid):
         return prop_value(xprop(wid, '_NET_WM_STATE'))
 
@@ -253,7 +264,8 @@ def main():
             f2 = frame_of(main_id)
             drag(f2['x'] + f2['w'] - 3, f2['y'] + f2['h'] // 2, 80, 0)
             f3 = frame_of(main_id)
-            drag(f3['x'] + f3['w'] - 3, f3['y'] + f3['h'] - 3, 30, 20)
+            # (4 logical px from the corner: inside the arc, so the click lands on our window and not on the desktop through the rounded corner)
+            drag(f3['x'] + f3['w'] - int(4 * S), f3['y'] + f3['h'] - int(4 * S), 30, 20)
             f4 = frame_of(main_id)
             result['resize'] = {'start': [f2['w'], f2['h']], 'after_edge': [f3['w'], f3['h']], 'after_corner': [f4['w'], f4['h']]}
             if f4['margin']:
@@ -300,6 +312,15 @@ def main():
             fx = frame_of(main_id)
             result['minimize'] = {'hidden_after_click': hidden, 'visible_after_activate': 'HIDDEN' not in wm_state(main_id), 'frame': fx}
             imx = shot('after-minimize'); result['corners_after_minimize'] = corner_facts(imx, fx)
+            # ---- full screen (the EWMH request a "show full screen" gesture of the desktop sends): square, no margin; and back
+            ewmh_state(main_id, True, '_NET_WM_STATE_FULLSCREEN')
+            ff = frame_of(main_id)
+            imf = shot('fullscreen')
+            result['fullscreen'] = {'state': wm_state(main_id), 'extents': extents(main_id), 'frame': ff, 'screen': [scr.width_in_pixels, scr.height_in_pixels],
+                                    'top_row': [imf.getpixel((dx, 0)) for dx in (0, 1, 2, 5, 12, 100)]}
+            ewmh_state(main_id, False, '_NET_WM_STATE_FULLSCREEN')
+            fb = frame_of(main_id)
+            result['fullscreen']['back'] = {'frame': fb, 'extents': extents(main_id), 'same_visible_size': abs(fb['w'] - fx['w']) <= 1 and abs(fb['h'] - fx['h']) <= 1}
             # ---- second window
             before_windows = set(mains())
             key('n', ('Control_L',), 2.0)
@@ -383,7 +404,8 @@ def verify(result, args):
         need(pops, 'the Classificar menu did not open')
         if pops:
             px, py = pops[0]
-            need(int(380 * S) <= px <= int(440 * S) and int(120 * S) <= py <= int(150 * S), 'menu popup at %r relative to the visible frame, expected under the Classificar button (~397,131 x scale)' % [pops[0]])
+            # (397,131) at 100 %; the command bar's font metrics are not linear in the scale, so a scaled window gets a wider band
+            need(int(380 * S) <= px <= int((440 if S == 1 else 500) * S) and int(120 * S) <= py <= int(150 * S), 'menu popup at %r relative to the visible frame, expected under the Classificar button (~397,131 x scale)' % [pops[0]])
         r = result['resize']
         need(r['after_edge'][0] >= r['start'][0] + 70, 'resize from the right edge: %r' % r)
         need(r['after_corner'][0] >= r['after_edge'][0] + 30 and r['after_corner'][1] >= r['start'][1] + 20, 'resize from the corner: %r' % r)
@@ -419,6 +441,14 @@ def verify(result, args):
         mn = result['minimize']
         need(mn['hidden_after_click'], 'the minimize button did not minimize')
         need(mn['visible_after_activate'], 'the window did not come back')
+        fs = result['fullscreen']
+        need('FULLSCREEN' in fs['state'], 'the window did not go full screen: %r' % fs['state'])
+        need(not fs['extents'] or fs['extents'] == [0] * 4, 'a full-screen window must publish no shadow margin: %r' % fs['extents'])
+        need(fs['frame']['w'] >= fs['screen'][0] - 2 and fs['frame']['h'] >= fs['screen'][1] - 2, 'full-screen frame %r does not fill the screen %r' % (fs['frame'], fs['screen']))
+        need(len({tuple(p) for p in fs['top_row']}) == 1, 'full-screen top row is not one straight colour (square corner expected): %r' % fs['top_row'])
+        need(fs['back']['same_visible_size'], 'leaving full screen gave another visible size: %r' % fs['back'])
+        if args.expect == 'compositor':
+            need(fs['back']['extents'] == [margin] * 4, 'the margin did not come back after full screen: %r' % fs['back']['extents'])
         sw = result['second_window']
         need(sw['opened'], 'Ctrl+N did not open a second window')
         if sw['opened'] and args.expect == 'compositor':

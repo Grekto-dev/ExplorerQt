@@ -118,26 +118,33 @@ class WindowCornersTest : public QObject {
         const int R = qRound(kRadius * dpr);
         const int x0 = originDev, y0 = originDev, x1 = shot.width() - originDev - 1, y1 = shot.height() - originDev - 1;
         const int mx = shot.width() / 2, my = shot.height() / 2;
-        // exact at 100 %; at a fractional DPR the anti-aliased straight edge keeps 97 % coverage (distance <= 6 of 765), measured
-        const int tolerance = dpr == 1.0 ? 0 : 6;
+        // exact at whole DPRs; at 150 % the stroke is 2/3 of a logical pixel in float and the scan converter's 8-bit coverage leaves
+        // #8194a2 for #7f93a1 on the bottom row (measured: 4 of 765), the same on both themes
+        const int tolerance = dpr == std::floor(dpr) ? 0 : 4;
         for(const QPoint& p : {QPoint(mx, y0), QPoint(mx, y1), QPoint(x0, my), QPoint(x1, my)})
             QVERIFY2(colorDistance(shot.pixel(p), border) <= tolerance, qPrintable(QStringLiteral("border pixel at %1,%2: %3 vs %4").arg(p.x()).arg(p.y()).arg(QColor(shot.pixel(p)).name(), QColor(border).name())));
-        // one LOGICAL pixel wide (1 device px at 100 %, 2 at 200 %): the first pixel past it is content, not border
-        const int past = int(std::ceil(dpr));
-        QVERIFY2(colorDistance(shot.pixel(mx, y0 + past), border) > 12, "the border is ONE logical pixel wide (top)");
-        QVERIFY2(colorDistance(shot.pixel(x0 + past, my), border) > 12, "the border is ONE logical pixel wide (left)");
-        if(dpr == std::floor(dpr)) for(int i = 1; i < past; ++i) QCOMPARE(colorDistance(shot.pixel(mx, y0 + i), border), 0);   // ...and solid across it
-        // Along the diagonal of the corner the 1 px ring is anti-aliased: some visible pixel (alpha >= 96) must be mostly border-coloured,
-        // measured against the colour the content has just inside the top border.
+        // floor(DPR) device pixels wide (1 at 100 % and 150 %, 2 at 200 %), crisp: the first pixel past it is content, not border
+        const int past = int(std::floor(dpr));
+        QVERIFY2(colorDistance(shot.pixel(mx, y0 + past), border) > 12, "the border ring ends after floor(DPR) device pixels (top)");
+        QVERIFY2(colorDistance(shot.pixel(x0 + past, my), border) > 12, "the border ring ends after floor(DPR) device pixels (left)");
+        QVERIFY2(colorDistance(shot.pixel(x1 - past, my), border) > 12, "the border ring ends after floor(DPR) device pixels (right)");
+        QVERIFY2(colorDistance(shot.pixel(mx, y1 - past), border) > 12, "the border ring ends after floor(DPR) device pixels (bottom)");
+        for(int i = 1; i < past; ++i) QCOMPARE(colorDistance(shot.pixel(mx, y0 + i), border), 0);   // ...and solid across it
+        // The ring follows the arc: scanning each row of the corner from the outside, the first clearly visible pixel (alpha >= 200) is ring; on at
+        // least one row it is (nearly) the border colour (a 1 px ring on a diagonal is split between two pixels, so no single row is guaranteed).
         const QRgb inner = shot.pixel(x0 + R + 4, y0 + int(std::ceil(dpr)) + 2);   // the title strip right under the top border, past the arc
-        int best = 1 << 20, bestAt = -1;
-        for(int i = 0; i < R + 3; ++i) {
-            const QRgb p = shot.pixel(x0 + i, y0 + i);
-            if(qAlpha(p) >= 96 && colorDistance(p, border) < best) { best = colorDistance(p, border); bestAt = i; }
+        int best = 1 << 20, bestRow = -1;
+        for(int row = 0; row < R; ++row) {
+            for(int i = 0; i < R + 3; ++i) {
+                const QRgb p = shot.pixel(x0 + i, y0 + row);
+                if(qAlpha(p) < 200) continue;
+                if(colorDistance(p, border) < best) { best = colorDistance(p, border); bestRow = row; }
+                break;
+            }
         }
-        QVERIFY2(bestAt >= 0, "no visible pixel on the diagonal of the corner");
-        QVERIFY2(best * 100 <= colorDistance(border, inner) * 65, qPrintable(QStringLiteral("nearest diagonal pixel to the border %1 is %2 away at %3 (content %4)")
-            .arg(QColor(border).name()).arg(best).arg(bestAt).arg(QColor(inner).name())));
+        QVERIFY2(bestRow >= 0, "no visible pixel on the arc of the corner");
+        QVERIFY2(best * 100 <= colorDistance(border, inner) * 40, qPrintable(QStringLiteral("the arc's ring: nearest first-visible pixel to the border %1 is %2 away (row %3; content %4)")
+            .arg(QColor(border).name()).arg(best).arg(bestRow).arg(QColor(inner).name())));
         return;
         QFAIL("no opaque pixel on the diagonal of the corner");
     }

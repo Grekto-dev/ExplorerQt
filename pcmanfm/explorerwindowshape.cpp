@@ -110,8 +110,9 @@ public:
     void add(QWidget* window, ExplorerWindowShapeController* ctl) {
         if(!installed_) { qApp->installNativeEventFilter(this); installed_ = true; }
         const WId id = window->winId();
+        if(windows_.contains(id) && windows_.value(id) == ctl) return;
         windows_.insert(id, ctl);
-        QObject::connect(window, &QObject::destroyed, window, [this, id] { windows_.remove(id); });
+        QObject::connect(ctl, &QObject::destroyed, ctl, [this, id] { windows_.remove(id); });   // (the controller dies with the window)
     }
     bool nativeEventFilter(const QByteArray& type, void* message, qintptr*) override {
         if(type != "xcb_generic_event_t") return false;
@@ -140,6 +141,7 @@ private:
 };
 
 QColor borderColor() { return QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).windowBorder)); }
+QColor stripColor() { return QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).stripBg)); }
 QColor fillColor() { return QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).window)); }
 
 // Shadow of the Windows 11 window, fitted to the capture .state/p5/props-20261121 (dark Explorer, active): at the left edge the backdrop
@@ -195,7 +197,14 @@ protected:
         if(!ctl_->shadow_.isNull()) p.drawImage(QPointF(0, 0), ctl_->shadow_);
         p.setCompositionMode(QPainter::CompositionMode_SourceOver);
         p.setRenderHint(QPainter::Antialiasing);
-        p.fillPath(ExplorerWindowShape::roundedPath(QRectF(ctl_->frame()), ctl_->radius()), fillColor());
+        const QRectF frame(ctl_->frame());
+        const QPainterPath shape = ExplorerWindowShape::roundedPath(frame, ctl_->radius());
+        p.fillPath(shape, fillColor());
+        // The title strip's colour under the strip: at a fractional scale (150 %) the 1 logical px band left for the border is 1.5 device
+        // px and the ring takes 1, so one pixel of this backdrop shows between the ring and the strip: the strip's own colour, not a light line.
+        QPainterPath strip;
+        strip.addRect(QRectF(frame.left(), frame.top(), frame.width(), ExplorerTokens::kStripHeight + 1));
+        p.fillPath(shape.intersected(strip), stripColor());
     }
 private:
     ExplorerWindowShapeController* ctl_;
@@ -235,9 +244,10 @@ protected:
             p.setCompositionMode(QPainter::CompositionMode_SourceOver);
             p.drawImage(QPointF(0, 0), ctl_->corner_);
         }
-        // The ring is ONE LOGICAL pixel wide, exactly the band the content leaves free (contents margin 1): 1 device px at 100 %, 2 at 200 %. A 1
-        // device-pixel ring at 200 % would leave a 1 px line of window colour inside it (the fringe); the old QSS border was 1 logical px too.
-        const qreal px = 1.0;
+        // The ring is a WHOLE number of device pixels, floor(DPR): 1 at 100 % and 150 %, 2 at 200 %, so it is always crisp (a 1.5 px ring would
+        // tint a half pixel of whatever lies next to it) and never wider than the 1 logical px band the content leaves free (contents margin 1).
+        // A 1 device-pixel ring at 200 % would leave a 1 px line of window colour inside it (the fringe); the old QSS border was 1 logical px.
+        const qreal px = std::floor(devicePixelRatioF()) / devicePixelRatioF();
         if(r <= 0) {   // square (maximized, full screen, tiled): four exact bars, nothing to anti-alias
             p.setRenderHint(QPainter::Antialiasing, false);
             const QColor color = borderColor();
@@ -385,6 +395,8 @@ bool ExplorerWindowShapeController::eventFilter(QObject* watched, QEvent* event)
     if(watched != window_) return QObject::eventFilter(watched, event);
     switch(event->type()) {
     case QEvent::Show:
+    case QEvent::WinIdChange:   // (the native window is re-created when a window flag changes: the properties are gone with it)
+        if(event->type() == QEvent::WinIdChange && !window_->windowHandle()) break;
         applyState();
         if(chrome_ != Chrome::Plain) {
             ExplorerWindowShape::publishFrameExtents(window_, margin_, margin_, margin_, margin_);

@@ -25,7 +25,7 @@ for cand in $(seq 71 99); do
     [[ -e /tmp/.X11-unix/X$cand || -e /tmp/.X$cand-lock ]] || { n=$cand; break; }
 done
 [[ -n $n ]] || { echo "no free display number" >&2; exit 2; }
-xargs_=(-screen 1280x800 -ac -nolisten tcp)
+xargs_=(-screen "${XEPHYR_SCREEN:-1280x800}" -ac -nolisten tcp)   # (a bigger screen for a scaled application)
 [[ $mode == compositor ]] && xargs_+=(-glamor +extension COMPOSITE)
 Xephyr ":$n" "${xargs_[@]}" >"$scratch/xephyr.log" 2>&1 &
 xpid=$!
