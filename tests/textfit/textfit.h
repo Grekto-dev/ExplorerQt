@@ -39,6 +39,27 @@ struct Issue {
     QString str() const { return QStringLiteral("[%1] %2 \"%3\": %4").arg(window, widget, text.left(60), reason); }
 };
 
+// A text that does not fit ONLY because its window already fills the (virtual) screen. It is never dropped silently: the audit records it with the
+// full problem, and the caller must either name it (screenLimitProblems with an explicit allowance list) or fail.
+struct Limited {
+    QString window, widget, text, problem;
+    QString key() const { return widget + QLatin1Char('|') + text.left(60); }
+    QString str() const { return QStringLiteral("[%1] %2 \"%3\": limitado pela tela e não declarado: %4").arg(window, widget, text.left(60), problem); }
+};
+
+// Verdict on the screen-limited cases of one audit: every one must be named in `allowed` (keys "Widget#name|text") and the number of
+// allowed ones may not exceed `cap`. Returns the failures (empty when the audit is clean).
+inline QStringList screenLimitProblems(const QList<Limited>& items, const QStringList& allowed, int cap) {
+    QStringList out;
+    int named = 0;
+    for(const Limited& l : items) {
+        if(allowed.contains(l.key())) ++named;
+        else out << l.str();
+    }
+    if(named > cap) out << QStringLiteral("%1 casos limitados pela tela dentro da lista nomeada, o teto é %2").arg(named).arg(cap);
+    return out;
+}
+
 inline QString plain(QString s) {
     s.replace(QStringLiteral("&&"), QStringLiteral("\x01"));
     s.remove(QLatin1Char('&'));
@@ -72,7 +93,8 @@ public:
     explicit Audit(QString window) : window_(std::move(window)) {}
     const QList<Issue>& issues() const { return issues_; }
     int checked() const { return checked_; }
-    int screenLimited() const { return screenLimited_; }
+    int screenLimited() const { return int(limited_.size()); }
+    const QList<Limited>& limited() const { return limited_; }
 
     void run(QWidget* top) {
         const auto all = top->findChildren<QWidget*>();
@@ -84,7 +106,8 @@ private:
     QList<Issue> issues_;
     QString window_;
     int checked_ = 0;
-    int screenLimited_ = 0;
+    QList<Limited> limited_;
+    void limit(const QWidget* w, const QString& text, const QString& why) { limited_.append({window_, nameOf(w), text, why}); }
 
     void fail(const QWidget* w, const QString& text, const QString& why) { issues_.append({window_, nameOf(w), text, why}); }
 
@@ -187,7 +210,10 @@ private:
         const QScreen* screen = b->screen();
         const bool fillsScreen = !fixed && screen && b->window()->width() + 8 >= screen->availableGeometry().width();
         const bool tooNarrow = check ? b->sizeHint().width() > b->width() : (adv + 4 > b->width() + 0.5 || (!fixed && b->sizeHint().width() > b->width()));
-        if(tooNarrow && fillsScreen) { ++screenLimited_; return; }
+        if(tooNarrow && fillsScreen) {
+            limit(b, t, QStringLiteral("legenda de %1px, botão de %2px (sizeHint %3px), janela de %4px = largura da tela").arg(adv, 0, 'f', 1).arg(b->width()).arg(b->sizeHint().width()).arg(b->window()->width()));
+            return;
+        }
         if(check) {
             if(b->sizeHint().width() > b->width()) fail(b, t, QStringLiteral("sizeHint %1px > largura real %2px").arg(b->sizeHint().width()).arg(b->width()));
         } else {
@@ -232,7 +258,10 @@ private:
         const double adv = metricsFor(c).horizontalAdvance(c->currentText());
         // Same screen-limit rule as for buttons: a window that already fills the (offscreen 800 px) screen cannot grow to give the box more room.
         const QScreen* screen = c->screen();
-        if(adv > field.width() + 0.5 && screen && c->window()->width() + 8 >= screen->availableGeometry().width()) { ++screenLimited_; return; }
+        if(adv > field.width() + 0.5 && screen && c->window()->width() + 8 >= screen->availableGeometry().width()) {
+            limit(c, c->currentText(), QStringLiteral("texto de %1px, campo de %2px, janela de %3px = largura da tela").arg(adv, 0, 'f', 1).arg(field.width()).arg(c->window()->width()));
+            return;
+        }
         if(adv > field.width() + 0.5) fail(c, c->currentText(), QStringLiteral("texto de %1px, campo de texto da caixa tem %2px (caixa %3px, sizeHint %4px, política %5)").arg(adv, 0, 'f', 1).arg(field.width()).arg(c->width()).arg(c->sizeHint().width()).arg(int(c->sizeAdjustPolicy())));
     }
 
@@ -288,9 +317,11 @@ private:
                     if(declared) continue;
                     const QScreen* screen = v->screen();
                     const bool fillsScreen = screen && v->window()->width() + 8 >= screen->availableGeometry().width();
-                    if(const QString p = fitProblem(fm, t, QSizeF(avail, wrap ? rect.height() : 1e6), wrap); !p.isEmpty() && fillsScreen) { ++screenLimited_; continue; }
-                    if(const QString p = fitProblem(fm, t, QSizeF(avail, wrap ? rect.height() : 1e6), wrap); !p.isEmpty())
-                        fail(v, t, QStringLiteral("item (%1,%2) em %4x%5: %3").arg(r).arg(c).arg(p).arg(rect.width()).arg(rect.height()));
+                    const QString p = fitProblem(fm, t, QSizeF(avail, wrap ? rect.height() : 1e6), wrap);
+                    if(p.isEmpty()) continue;
+                    const QString what = QStringLiteral("item (%1,%2) em %4x%5: %3").arg(r).arg(c).arg(p).arg(rect.width()).arg(rect.height());
+                    if(fillsScreen) limit(v, t, what);
+                    else fail(v, t, what);
                 }
                 if(m->hasChildren(m->index(r, 0, parent))) walk(m->index(r, 0, parent));
             }

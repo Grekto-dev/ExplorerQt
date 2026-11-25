@@ -6,6 +6,11 @@ window manager sees: client-list membership, transient-for, window type, state, 
 main window, plus a screenshot and the results of: dragging by the app-drawn title bar outside the main window,
 a second Properties window while the first is open (non-modal), focus return, Esc and Alt+F4.
 
+With --verify (what the optional CTest entries use) the recorded facts are ASSERTED and the exit status says whether they hold:
+no WM_TRANSIENT_FOR, _NET_WM_WINDOW_TYPE_NORMAL, no SKIP_TASKBAR, listed by the window manager on its own, the chrome matching the
+display (--expect compositor: 32-bit visual + _GTK_FRAME_EXTENTS, --expect none: opaque 24-bit visual, no extents), dragged by its own
+title bar out of the application window, non-modal (two at once), Esc / Alt+F4 close only the focused one, the application survives.
+
 SPDX-License-Identifier: GPL-2.0-or-later
 """
 import argparse
@@ -51,6 +56,9 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--label', default='run')
     ap.add_argument('--no-input-phases', action='store_true', help='only open + describe + screenshot')
+    ap.add_argument('--verify', action='store_true', help='assert the recorded facts; non-zero exit when one fails')
+    ap.add_argument('--expect', choices=('compositor', 'none', 'any'), default='any',
+                    help='what the display offers: with a compositor the window is ARGB with _GTK_FRAME_EXTENTS, without it opaque')
     args = ap.parse_args()
     target = os.environ.get('DISPLAY', '')
     guard_display(target)
@@ -124,6 +132,14 @@ def main():
         c = w.translate_coords(scr.root, 0, 0)   # client origin in root coordinates
         return {'x': -c.x, 'y': -c.y, 'w': g.width, 'h': g.height}
 
+    def activate(wid):
+        """What a task bar / Alt+Tab does: ask the WM (EWMH _NET_ACTIVE_WINDOW, source = pager) to focus the window."""
+        from Xlib import protocol
+        ev = protocol.event.ClientMessage(window=conn.create_resource_object('window', wid), client_type=conn.intern_atom('_NET_ACTIVE_WINDOW'),
+                                          data=(32, [2, X.CurrentTime, 0, 0, 0]))
+        scr.root.send_event(ev, event_mask=X.SubstructureRedirectMask | X.SubstructureNotifyMask)
+        conn.sync(); time.sleep(.5)
+
     def active_window():
         p = scr.root.get_full_property(conn.intern_atom('_NET_ACTIVE_WINDOW'), X.AnyPropertyType)
         return p.value[0] if p and len(p.value) else 0
@@ -195,6 +211,12 @@ def main():
                 click(gg['x'] + margin + 200, gg['y'] + margin + 12)
                 time.sleep(.5)
                 result['active_is_remaining_props_before_alt_f4'] = active_window() == props_after_esc[0]
+                if not result['active_is_remaining_props_before_alt_f4']:
+                    # Known test-bed quirk (docs/fidelity/properties-reference.md): metacity without a compositor does not hand focus over when
+                    # the click is on the app-drawn title bar (it starts the move). A task bar would activate the window: do that, and record it.
+                    activate(props_after_esc[0])
+                    result['needed_ewmh_activation_for_alt_f4'] = True
+                    result['active_after_ewmh_activation'] = active_window() == props_after_esc[0]
                 key('F4', ('Alt_L',), 1.0)
             result['windows_after_alt_f4'] = len([w for w, n in client_list() if n.startswith('Propriedades de')])
             result['main_still_open'] = main_id in {w for w, _ in client_list()}
@@ -216,6 +238,53 @@ def main():
                 pass
         shutil.copy(root / 'app.log', args.out / ('%s-app.log' % args.label))
     print(json.dumps(result, indent=2, ensure_ascii=False))
+    if args.verify:
+        failures = verify(result, args)
+        (args.out / ('%s-verdict.txt' % args.label)).write_text('\n'.join(failures) + ('\n' if failures else 'OK\n'))
+        if failures:
+            print('FAILED:\n  ' + '\n  '.join(failures), file=sys.stderr)
+            sys.exit(1)
+        print('verify: all window-manager facts hold (%s)' % args.label)
+
+
+def verify(result, args):
+    """The facts of docs/fidelity/properties-reference.md (\"Janela avulsa\"), as assertions."""
+    bad = []
+
+    def need(cond, what):
+        if not cond:
+            bad.append(what)
+
+    need(result.get('ok'), 'the run did not complete: %s' % result.get('error'))
+    info = result.get('properties_window')
+    if not info:
+        return bad
+    need('not found' in info['WM_TRANSIENT_FOR'] or 'window id' not in info['WM_TRANSIENT_FOR'],
+         'WM_TRANSIENT_FOR must be absent (it was %r)' % info['WM_TRANSIENT_FOR'])
+    need(result.get('transient_for_main') is False, 'the window is transient for the application window')
+    need('_NET_WM_WINDOW_TYPE_NORMAL' in info['_NET_WM_WINDOW_TYPE'] and 'DIALOG' not in info['_NET_WM_WINDOW_TYPE'],
+         '_NET_WM_WINDOW_TYPE must be NORMAL (it was %r)' % info['_NET_WM_WINDOW_TYPE'])
+    need(result.get('skip_taskbar') is False, '_NET_WM_STATE_SKIP_TASKBAR is set')
+    need(result.get('wm_lists_separately') is True, 'the window manager does not list it on its own')
+    need(info.get('_NET_WM_ICON_present') is True, 'no _NET_WM_ICON')
+    need(info['name'].startswith('Propriedades de'), 'window title %r' % info['name'])
+    ext = 'not found' not in info['_GTK_FRAME_EXTENTS'] and '=' in info['_GTK_FRAME_EXTENTS'] or info.get('frame_margin', 0) > 0
+    if args.expect == 'compositor':
+        need(info['depth'] == 32, 'with a compositor the window must have a 32-bit (ARGB) visual, depth %s' % info['depth'])
+        need(ext and info['frame_margin'] > 0, 'with a compositor _GTK_FRAME_EXTENTS must carry the shadow margin')
+    elif args.expect == 'none':
+        need(info['depth'] == 24, 'without a compositor the window must be opaque (24-bit), depth %s: black corners otherwise' % info['depth'])
+        need(not ext, '_GTK_FRAME_EXTENTS must be absent without a compositor')
+    if not args.no_input_phases:
+        need(result.get('moved_by_title_drag') is True, 'dragging by the app-drawn title bar did not move the window')
+        need(result.get('outside_main_after_drag') is True, 'the window could not leave the application window area')
+        need(result.get('stays_open_when_main_focused') is True, 'the window closed when the main window got focus')
+        need(result.get('windows_open_after_second_alt_enter') == 2, 'not two Properties windows at once (non-modal): %r' % result.get('windows_open_after_second_alt_enter'))
+        need(result.get('windows_after_escape') == 1, 'Esc must close exactly the focused window: %r' % result.get('windows_after_escape'))
+        need(result.get('active_is_remaining_props_before_alt_f4') or result.get('active_after_ewmh_activation'), 'the remaining window could not be given focus even through EWMH activation')
+        need(result.get('windows_after_alt_f4') == 0, 'Alt+F4 did not close the last window: %r' % result.get('windows_after_alt_f4'))
+        need(result.get('main_still_open') is True, 'the application window vanished')
+    return bad
 
 
 if __name__ == '__main__':

@@ -9,8 +9,10 @@
 #include <QApplication>
 #include <QCompleter>
 #include <QAbstractItemView>
+#include <QAccessible>
+#include <QAccessibleWidget>
 #include <QDir>
-#include <QDirIterator>
+#include <QElapsedTimer>
 #include <QEnterEvent>
 #include <QFile>
 #include <QFileInfo>
@@ -19,11 +21,15 @@
 #include <QKeyEvent>
 #include <QLayout>
 #include <QMouseEvent>
+#include <QMutex>
 #include <QPainter>
 #include <QPainterPath>
 #include <QScreen>
 #include <QScrollArea>
 #include <QStyle>
+#include <QPromise>
+#include <QThread>
+#include <QThreadPool>
 #include <QTimer>
 #include <QToolButton>
 #include <QVariantAnimation>
@@ -31,6 +37,10 @@
 #include <QWindow>
 #include <xcb/xcb.h>
 #include <algorithm>
+#include <atomic>
+#include <memory>
+#include <dirent.h>
+#include <sys/stat.h>
 
 namespace PCManFM {
 namespace {
@@ -98,9 +108,55 @@ void paintChevronGlyph(QPainter& painter, const QRect& box, const QColor& ink, b
     painter.restore();
 }
 
-// Explorer's order (StrCmpLogical): case- and accent-insensitive, digit runs compared as numbers ("2" before "10"); dot-names sort first.
-// Done by hand: QCollator's numeric mode needs ICU, which the Qt in use may lack.
-QString foldAccents(const QString& s) {
+}  // namespace
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Disk access of the breadcrumb: only ever called from a worker thread (see BreadcrumbBehavior), except the pure helpers.
+namespace CrumbIO {
+namespace {
+std::atomic<int> g_workerDelayMs{0};
+std::atomic<int> g_scanLimit{kDefaultScanLimit};
+
+QByteArray mountTable(bool read) {
+    static QMutex mutex;
+    static QByteArray table;
+    static QElapsedTimer age;
+    if(!read) {
+        // The UI side only peeks at what a worker already read: it never touches /proc itself.
+        QMutexLocker lock(&mutex);
+        return table;
+    }
+    QMutexLocker lock(&mutex);
+    if(table.isNull() || !age.isValid() || age.hasExpired(10000)) {
+        QFile f(QStringLiteral("/proc/self/mountinfo"));
+        table = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray("");
+        age.restart();
+    }
+    return table;
+}
+
+QByteArray unescapeMount(const QByteArray& in) {
+    QByteArray out;
+    for(int i = 0; i < in.size(); ++i) {
+        if(in[i] == '\\' && in.size() - i >= 4) {
+            bool ok = false;
+            const int v = in.mid(i + 1, 3).toInt(&ok, 8);
+            if(ok) { out.append(char(v)); i += 3; continue; }
+        }
+        out.append(in[i]);
+    }
+    return out;
+}
+
+bool remoteFs(const QByteArray& fs) {
+    if(fs.startsWith("fuse")) return fs != "fuseblk";   // fuse, fuse.sshfs, fuse.gvfsd-fuse, fuse.portal...: user-space servers that can hang; fuseblk (ntfs-3g/exfat on a disk) is local
+    static const QList<QByteArray> remote = {"nfs", "nfs4", "cifs", "smb3", "smbfs", "9p", "ceph", "afs", "davfs", "autofs", "ncpfs",
+                                             "glusterfs", "lustre", "beegfs", "coda", "orangefs", "ocfs2"};
+    return remote.contains(fs);
+}
+}  // namespace
+
+QString foldKey(const QString& s) {
     QString out;
     out.reserve(s.size());
     for(const QChar c : s.normalized(QString::NormalizationForm_D)) {
@@ -108,8 +164,10 @@ QString foldAccents(const QString& s) {
     }
     return out;
 }
-int naturalCompare(const QString& a, const QString& b) {
-    const QString x = foldAccents(a), y = foldAccents(b);
+
+// Explorer's order (StrCmpLogical): case- and accent-insensitive (the keys are already folded), digit runs compared as numbers ("2" before "10").
+// Done by hand: QCollator's numeric mode needs ICU, which the Qt in use may lack.
+int compareKeys(const QString& x, const QString& y) {
     int i = 0, j = 0;
     while(i < x.size() && j < y.size()) {
         if(x[i].isDigit() && y[j].isDigit()) {
@@ -129,38 +187,215 @@ int naturalCompare(const QString& a, const QString& b) {
         }
     }
     if(x.size() - i != y.size() - j) return x.size() - i < y.size() - j ? -1 : 1;
-    return QString::compare(a, b);   // same letters in another case/accents: stable, deterministic
+    return 0;
 }
 
-QStringList subfolders(const Fm::FilePath& dir) {
-    QStringList out;
-    const auto local = dir.localPath();
-    if(!local) return out;
-    QDir::Filters filters = QDir::Dirs | QDir::NoDotAndDotDot;
-    if(showHidden()) filters |= QDir::Hidden;
-    out = QDir(QString::fromUtf8(local.get())).entryList(filters, QDir::NoSort);
-    std::sort(out.begin(), out.end(), [](const QString& a, const QString& b) { return naturalCompare(a, b) < 0; });
-    return out;
+bool isRemoteMount(const QByteArray& path, const QByteArray& mountInfo) {
+    if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return true;
+    int bestLen = -1;
+    QByteArray bestFs;
+    for(const QByteArray& line : mountInfo.split('\n')) {
+        const QList<QByteArray> f = line.split(' ');
+        const int dash = f.indexOf("-");
+        if(f.size() < 7 || dash < 6 || dash + 1 >= f.size()) continue;
+        const QByteArray mp = unescapeMount(f[4]);
+        const bool under = mp == "/" || path == mp || path.startsWith(QByteArray(mp).append('/'));
+        if(under && mp.size() > bestLen) { bestLen = mp.size(); bestFs = f[dash + 1]; }
+    }
+    return bestLen >= 0 && remoteFs(bestFs);
 }
 
-// True when the folder holds at least one sub-folder (the iterator's filter already skips everything that is not a directory).
-bool hasSubfolder(const Fm::FilePath& dir) {
-    const auto local = dir.localPath();
-    if(!local) return false;
-    QDir::Filters filters = QDir::Dirs | QDir::NoDotAndDotDot;
-    if(showHidden()) filters |= QDir::Hidden;
-    QDirIterator it(QString::fromUtf8(local.get()), filters);
-    return it.hasNext();
+Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled) {
+    Listing r;
+    if(isRemoteMount(dir, mountTable(true))) { r.remote = true; return r; }
+    struct stat st {};
+    if(::stat(dir.constData(), &st) != 0) { r.unreadable = true; return r; }
+    r.mtimeNs = qint64(st.st_mtim.tv_sec) * 1000000000LL + st.st_mtim.tv_nsec;
+    if(knownMtimeNs == r.mtimeNs) { r.unchanged = true; return r; }
+    for(int waited = 0; waited < g_workerDelayMs.load() && !canceled(); waited += 5) QThread::msleep(5);
+    DIR* d = ::opendir(dir.constData());
+    if(!d) { r.unreadable = true; return r; }
+    const int fd = ::dirfd(d);
+    while(const dirent* e = ::readdir(d)) {
+        if(canceled()) break;
+        if(e->d_name[0] == '.' && (e->d_name[1] == 0 || (e->d_name[1] == '.' && e->d_name[2] == 0))) continue;
+        bool isDir = e->d_type == DT_DIR;
+        if(e->d_type == DT_LNK || e->d_type == DT_UNKNOWN) {   // a link to a folder counts as a folder
+            struct stat s {};
+            isDir = ::fstatat(fd, e->d_name, &s, 0) == 0 && S_ISDIR(s.st_mode);
+        }
+        if(!isDir) continue;
+        const bool dot = e->d_name[0] == '.';
+        if(probeOnly) {
+            (dot ? r.hasHiddenSubfolder : r.hasSubfolder) = true;
+            if(!dot) break;
+            continue;
+        }
+        if(r.entries.size() >= limit) { r.truncated = true; break; }
+        Entry en;
+        en.raw = QByteArray(e->d_name);
+        en.name = QString::fromUtf8(en.raw);
+        en.hidden = dot;
+        en.key = foldKey(en.name);
+        r.entries.append(std::move(en));
+    }
+    ::closedir(d);
+    std::sort(r.entries.begin(), r.entries.end(), [](const Entry& a, const Entry& b) {
+        if(const int c = compareKeys(a.key, b.key)) return c < 0;
+        return a.raw < b.raw;   // same letters in another case/accents: stable, deterministic
+    });
+    return r;
+}
+}  // namespace CrumbIO
+
+namespace {
+// The pool is leaked on purpose: a worker stuck in opendir() on a hung mount must not block the application's exit.
+QThreadPool* pool() {
+    static QThreadPool* p = [] { auto* q = new QThreadPool; q->setMaxThreadCount(3); return q; }();
+    return p;
 }
 
+QFuture<CrumbIO::Listing> startScan(const QByteArray& dir, qint64 known, bool probeOnly) {
+    auto promise = std::make_shared<QPromise<CrumbIO::Listing>>();
+    QFuture<CrumbIO::Listing> future = promise->future();
+    const int limit = CrumbIO::g_scanLimit.load();
+    pool()->start([promise, dir, known, probeOnly, limit] {
+        promise->start();
+        if(!promise->isCanceled()) promise->addResult(CrumbIO::scan(dir, known, probeOnly, limit, [&promise] { return promise->isCanceled(); }));
+        promise->finish();
+    });
+    return future;
+}
+
+// Listings by (directory, mtime): a re-open shows the cached list at once and a worker only revalidates it. Bounded by entry count.
+struct Cache {
+    QList<QPair<QByteArray, QSharedPointer<const CrumbIO::Listing>>> lru;   // most recent first
+    qint64 total = 0;
+    QSharedPointer<const CrumbIO::Listing> get(const QByteArray& dir) {
+        for(int i = 0; i < lru.size(); ++i) {
+            if(lru[i].first != dir) continue;
+            auto hit = lru[i].second;
+            lru.move(i, 0);
+            return hit;
+        }
+        return {};
+    }
+    void put(const QByteArray& dir, const CrumbIO::Listing& l) {
+        for(int i = 0; i < lru.size(); ++i) if(lru[i].first == dir) { total -= lru[i].second->entries.size(); lru.removeAt(i); break; }
+        lru.prepend({dir, QSharedPointer<const CrumbIO::Listing>::create(l)});
+        total += l.entries.size();
+        while(lru.size() > 1 && (total > 200000 || lru.size() > 24)) { total -= lru.last().second->entries.size(); lru.removeLast(); }
+    }
+};
+Cache& cache() { static Cache c; return c; }
 }  // namespace
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Accessibility: the flyout is a List whose rows are ListItems (they are virtual children: the rows are painted, not widgets).
+class CrumbRowAccessible : public QAccessibleInterface, public QAccessibleActionInterface {
+public:
+    CrumbRowAccessible(CrumbFlyout* flyout, int row) : f_(flyout), row_(row) {}
+    int row() const { return row_; }
+    bool isValid() const override { return f_ && row_ < f_->items_.size(); }
+    QObject* object() const override { return nullptr; }
+    QAccessibleInterface* parent() const override { return f_ ? QAccessible::queryAccessibleInterface(f_) : nullptr; }
+    QAccessibleInterface* child(int) const override { return nullptr; }
+    QAccessibleInterface* childAt(int, int) const override { return nullptr; }
+    int childCount() const override { return 0; }
+    int indexOfChild(const QAccessibleInterface*) const override { return -1; }
+    QString text(QAccessible::Text t) const override { return t == QAccessible::Name && isValid() ? f_->items_[row_] : QString(); }
+    void setText(QAccessible::Text, const QString&) override {}
+    QRect rect() const override {
+        if(!isValid()) return QRect();
+        const QRect r = f_->rowRect(row_);
+        return QRect(f_->mapToGlobal(r.topLeft()), r.size());
+    }
+    QAccessible::Role role() const override { return QAccessible::ListItem; }
+    QAccessible::State state() const override {
+        QAccessible::State st;
+        st.focusable = true;
+        st.selectable = true;
+        if(isValid() && f_->hover_ == row_) { st.focused = true; st.selected = true; }
+        if(isValid() && !f_->rect().intersects(f_->rowRect(row_))) st.offscreen = true;
+        return st;
+    }
+    void* interface_cast(QAccessible::InterfaceType type) override {
+        return type == QAccessible::ActionInterface ? static_cast<QAccessibleActionInterface*>(this) : nullptr;
+    }
+    QStringList actionNames() const override { return {QAccessibleActionInterface::pressAction()}; }
+    void doAction(const QString& name) override {
+        if(name != QAccessibleActionInterface::pressAction() || !isValid()) return;
+        Q_EMIT f_->chosen(row_);
+        f_->close();
+    }
+    QStringList keyBindingsForAction(const QString&) const override { return {QStringLiteral("Return")}; }
+private:
+    QPointer<CrumbFlyout> f_;
+    int row_;
+};
+
+class CrumbFlyoutAccessible : public QAccessibleWidget {
+public:
+    explicit CrumbFlyoutAccessible(CrumbFlyout* w) : QAccessibleWidget(w, QAccessible::List) {}
+    int childCount() const override { return flyout()->items_.size(); }
+    QAccessibleInterface* child(int index) const override {
+        CrumbFlyout* f = flyout();
+        if(index < 0 || index >= f->items_.size()) return nullptr;
+        const auto it = f->a11yRows_.constFind(index);
+        if(it != f->a11yRows_.constEnd()) return QAccessible::accessibleInterface(*it);
+        auto* row = new CrumbRowAccessible(f, index);
+        f->a11yRows_.insert(index, QAccessible::registerAccessibleInterface(row));
+        return row;
+    }
+    int indexOfChild(const QAccessibleInterface* c) const override {
+        const auto* row = dynamic_cast<const CrumbRowAccessible*>(c);
+        return row ? row->row() : -1;
+    }
+    QAccessibleInterface* childAt(int x, int y) const override {
+        const QPoint local = flyout()->mapFromGlobal(QPoint(x, y));
+        return child(flyout()->rowAt(local));
+    }
+    QAccessibleInterface* focusChild() const override { return child(flyout()->hover_); }
+    QString text(QAccessible::Text t) const override {
+        if(t == QAccessible::Name) {
+            const QString n = flyout()->accessibleName();
+            return n.isEmpty() ? QStringLiteral("Subpastas") : n;
+        }
+        return QAccessibleWidget::text(t);
+    }
+    QAccessible::State state() const override {
+        QAccessible::State st = QAccessibleWidget::state();
+        st.focusable = true;
+        st.busy = flyout()->isLoading();
+        return st;
+    }
+private:
+    CrumbFlyout* flyout() const { return static_cast<CrumbFlyout*>(widget()); }
+};
+
+QAccessibleInterface* crumbAccessibleFactory(const QString& className, QObject* object) {
+    if(className == QLatin1String("PCManFM::CrumbFlyout"))
+        if(auto* flyout = qobject_cast<CrumbFlyout*>(object)) return new CrumbFlyoutAccessible(flyout);
+    return nullptr;
+}
+
+void announceCurrent(CrumbFlyout* flyout, int row) {
+    if(!QAccessible::isActive()) return;
+    QAccessibleEvent event(flyout, QAccessible::Focus);
+    event.setChild(row);
+    QAccessible::updateAccessibility(&event);
+}
 
 // ---------------------------------------------------------------------------------------------------------------------------
 CrumbFlyout::CrumbFlyout(QWidget* owner)
     : QWidget(owner, Qt::Popup | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint) {
+    static const bool installed = (QAccessible::installFactory(&crumbAccessibleFactory), true);
+    Q_UNUSED(installed);
     setObjectName(QStringLiteral("explorerCrumbFlyout"));
+    setAccessibleName(QStringLiteral("Subpastas"));
     setAttribute(Qt::WA_DeleteOnClose, true);
     setMouseTracking(true);
+    setFocusPolicy(Qt::StrongFocus);
     translucent_ = translucentPopups();
     if(translucent_) setAttribute(Qt::WA_TranslucentBackground, true);
     anim_ = new QVariantAnimation(this);
@@ -171,30 +406,99 @@ CrumbFlyout::CrumbFlyout(QWidget* owner)
     connect(anim_, &QVariantAnimation::valueChanged, this, [this](const QVariant& v) { slide_ = v.toDouble(); update(); });
 }
 
-void CrumbFlyout::setItems(const QStringList& names) {
+CrumbFlyout::~CrumbFlyout() {
+    for(const unsigned id : std::as_const(a11yRows_)) QAccessible::deleteAccessibleInterface(id);
+}
+
+int CrumbFlyout::rowCount() const {
+    if(items_.isEmpty()) return message_.isEmpty() ? 0 : 1;
+    return int(items_.size()) + (note_.isEmpty() ? 0 : 1);
+}
+
+QRect CrumbFlyout::rowRect(int row) const {
+    return QRect(kPad, kPad + row * kRowHeight - scroll_, width() - 2 * kPad, kRowHeight);
+}
+
+void CrumbFlyout::setItems(const QStringList& names, const QList<QByteArray>& raws) {
+    for(const unsigned id : std::as_const(a11yRows_)) QAccessible::deleteAccessibleInterface(id);
+    a11yRows_.clear();
     items_ = names;
+    raws_ = raws;
+    message_.clear();
+    loading_ = false;
+    if(hover_ >= items_.size()) hover_ = -1;
     setProperty("explorerItems", names);
+    relayout();
+    scroll_ = qBound(0, scroll_, qMax(0, contentHeight() - viewHeight()));
+    if(QAccessible::isActive()) { QAccessibleEvent event(this, QAccessible::ObjectReorder); QAccessible::updateAccessibility(&event); }
+    update();
+}
+
+void CrumbFlyout::setMessage(const QString& text) {
+    for(const unsigned id : std::as_const(a11yRows_)) QAccessible::deleteAccessibleInterface(id);
+    a11yRows_.clear();
+    items_.clear();
+    raws_.clear();
+    note_.clear();
+    message_ = text;
+    loading_ = true;
+    hover_ = -1;
+    scroll_ = 0;
+    setProperty("explorerItems", QStringList());
+    setProperty("explorerMessage", text);
+    relayout();
+    update();
+}
+
+void CrumbFlyout::setNote(const QString& text) {
+    note_ = text;
+    setProperty("explorerNote", text);
+    relayout();
+    update();
+}
+
+void CrumbFlyout::relayout() {
     ensurePolished();   // the application font (not the pre-polish default) decides the width
     const QFontMetrics fm(font());
     int widest = 0;
-    for(const auto& n : names) widest = qMax(widest, fm.horizontalAdvance(n));
+    if(items_.isEmpty()) {
+        widest = fm.horizontalAdvance(message_);
+    }
+    else {
+        // Measuring tens of thousands of names would stall the UI: the widest few by character count decide (the rest elide when painted).
+        QList<int> longest;
+        longest.reserve(items_.size());
+        for(int i = 0; i < items_.size(); ++i) longest.append(i);
+        const int probe = qMin<int>(48, longest.size());
+        std::partial_sort(longest.begin(), longest.begin() + probe, longest.end(), [this](int a, int b) { return items_[a].size() > items_[b].size(); });
+        for(int i = 0; i < probe; ++i) widest = qMax(widest, fm.horizontalAdvance(items_[longest[i]]));
+        if(!note_.isEmpty()) widest = qMax(widest, fm.horizontalAdvance(note_));
+    }
     const int width = qBound(kMinWidth, widest + 2 * kTextOffset + 6, 420);   // +6: the painter font can measure a pixel wider than the pre-show one
     resize(width, viewHeight() + 2 * kPad);
+    if(isVisible()) place();
 }
 
-void CrumbFlyout::openAt(const QPoint& topLeft, const QRect& anchor) {
-    anchor_ = anchor;
-    QPoint at = topLeft;
-    if(const QScreen* screen = QGuiApplication::screenAt(topLeft)) {
+void CrumbFlyout::place() {
+    QPoint at(rtl_ ? anchor_.right() + 1 - width() : anchor_.left(), topY_);
+    if(const QScreen* screen = QGuiApplication::screenAt(at)) {
         const QRect avail = screen->availableGeometry();
         if(at.x() + width() > avail.right() + 1) at.setX(avail.right() + 1 - width());
         if(at.x() < avail.left()) at.setX(avail.left());
-        if(at.y() + height() > avail.bottom() + 1) at.setY(qMax(avail.top(), anchor.top() - height()));
+        if(at.y() + height() > avail.bottom() + 1) at.setY(qMax(avail.top(), anchor_.top() - height()));
     }
-    move(at);
+    if(at != pos()) move(at);
+}
+
+void CrumbFlyout::openAt(const QRect& anchor, int top, bool rtl) {
+    anchor_ = anchor;
+    topY_ = top;
+    rtl_ = rtl;
+    place();
     slide_ = 0.0;
     show();
     anim_->start();
+    if(QAccessible::isActive()) { QAccessibleEvent event(this, QAccessible::PopupMenuStart); QAccessible::updateAccessibility(&event); }
 }
 
 int CrumbFlyout::rowAt(const QPoint& p) const {
@@ -202,7 +506,7 @@ int CrumbFlyout::rowAt(const QPoint& p) const {
     const int y = p.y() - kPad + scroll_;
     if(p.y() < kPad || p.y() >= kPad + viewHeight() || y < 0) return -1;
     const int row = y / kRowHeight;
-    return row < items_.size() ? row : -1;
+    return row < items_.size() ? row : -1;   // the message and the note line are not selectable
 }
 
 void CrumbFlyout::scrollTo(int row) {
@@ -210,6 +514,18 @@ void CrumbFlyout::scrollTo(int row) {
     const int top = row * kRowHeight, bottom = top + kRowHeight;
     if(top < scroll_) scroll_ = top;
     else if(bottom > scroll_ + viewHeight()) scroll_ = bottom - viewHeight();
+}
+
+void CrumbFlyout::setCurrentRow(int row) { moveCurrent(row); }
+
+void CrumbFlyout::moveCurrent(int row) {
+    if(items_.isEmpty()) return;
+    row = qBound(0, row, int(items_.size()) - 1);
+    const bool changed = row != hover_;
+    hover_ = row;
+    scrollTo(row);
+    update();
+    if(changed) announceCurrent(this, row);
 }
 
 void CrumbFlyout::paintEvent(QPaintEvent*) {
@@ -227,15 +543,20 @@ void CrumbFlyout::paintEvent(QPaintEvent*) {
     p.setPen(Qt::NoPen);
     // The content slides down from under the top edge (f92-f97), clipped by it.
     p.translate(0, -qRound((1.0 - slide_) * viewHeight()));
-    for(int i = 0; i < items_.size(); ++i) {
-        const QRect row(kPad, kPad + i * kRowHeight - scroll_, width() - 2 * kPad, kRowHeight);
-        if(row.bottom() < 0 || row.top() > height()) continue;
+    // Only the rows inside the view are painted (the list can hold tens of thousands).
+    const int first = qMax(0, scroll_ / kRowHeight), last = qMin(rowCount() - 1, (scroll_ + viewHeight() - 1) / kRowHeight);
+    QColor dim(c.text);
+    dim.setAlpha(170);
+    for(int i = first; i <= last; ++i) {
+        const QRect row = rowRect(i);
         if(i == hover_) {
             p.setBrush(QColor(c.menuHover));
             p.drawRoundedRect(row.adjusted(0, 1, 0, -1), 4, 4);
         }
-        p.setPen(QColor(c.text));
-        const QString text = p.fontMetrics().elidedText(items_[i], Qt::ElideRight, width() - kTextOffset - 8);
+        const bool plain = i < items_.size();
+        const QString& source = plain ? items_[i] : (items_.isEmpty() ? message_ : note_);
+        p.setPen(plain ? QColor(c.text) : dim);
+        const QString text = p.fontMetrics().elidedText(source, Qt::ElideRight, width() - kTextOffset - 8);
         p.drawText(QRect(kTextOffset, row.top(), width() - 2 * kTextOffset, row.height()), Qt::AlignVCenter | Qt::AlignLeft, text);
         p.setPen(Qt::NoPen);
     }
@@ -244,7 +565,7 @@ void CrumbFlyout::paintEvent(QPaintEvent*) {
 void CrumbFlyout::mouseMoveEvent(QMouseEvent* e) {
     Q_EMIT pointerAt(e->globalPosition().toPoint());
     const int row = rowAt(e->position().toPoint());
-    if(row != hover_) { hover_ = row; update(); }
+    if(row != hover_) { hover_ = row; update(); announceCurrent(this, row); }
 }
 
 void CrumbFlyout::mousePressEvent(QMouseEvent* e) {
@@ -272,23 +593,33 @@ void CrumbFlyout::leaveEvent(QEvent*) {
     if(hover_ != -1) { hover_ = -1; update(); }
 }
 
+// HYPOTHESIS (the recording never scrolled a flyout): a notch (120 angle units) moves one row; precise devices move by their pixels.
+// A zero vertical delta (horizontal wheel/tilt) does nothing - it used to count as "scroll down".
 void CrumbFlyout::wheelEvent(QWheelEvent* e) {
+    e->accept();
+    int delta = 0;
+    if(!e->pixelDelta().isNull()) delta = e->pixelDelta().y();
+    else delta = e->angleDelta().y() * kRowHeight / 120;
+    if(delta == 0) return;
     const int maxScroll = qMax(0, contentHeight() - viewHeight());
-    scroll_ = qBound(0, scroll_ - (e->angleDelta().y() > 0 ? 1 : -1) * kRowHeight, maxScroll);
+    scroll_ = qBound(0, scroll_ - delta, maxScroll);
     hover_ = rowAt(e->position().toPoint());
     update();
-    e->accept();
 }
 
+// HYPOTHESIS (no keyboard use in the recording): arrows/Home/End/PageUp/PageDown move the current row, Enter/Space open it, Esc closes.
 void CrumbFlyout::keyPressEvent(QKeyEvent* e) {
+    const int last = int(items_.size()) - 1;
     switch(e->key()) {
     case Qt::Key_Escape: close(); return;
-    case Qt::Key_Down: hover_ = hover_ < 0 ? 0 : qMin(int(items_.size()) - 1, hover_ + 1); scrollTo(hover_); update(); return;
-    case Qt::Key_Up: hover_ = hover_ < 0 ? int(items_.size()) - 1 : qMax(0, hover_ - 1); scrollTo(hover_); update(); return;
-    case Qt::Key_Home: hover_ = 0; scrollTo(hover_); update(); return;
-    case Qt::Key_End: hover_ = int(items_.size()) - 1; scrollTo(hover_); update(); return;
+    case Qt::Key_Down: moveCurrent(hover_ < 0 ? 0 : hover_ + 1); return;
+    case Qt::Key_Up: moveCurrent(hover_ < 0 ? last : hover_ - 1); return;
+    case Qt::Key_Home: moveCurrent(0); return;
+    case Qt::Key_End: moveCurrent(last); return;
+    case Qt::Key_PageDown: moveCurrent(hover_ < 0 ? kMaxRows - 1 : hover_ + kMaxRows - 1); return;
+    case Qt::Key_PageUp: moveCurrent(hover_ < 0 ? 0 : hover_ - (kMaxRows - 1)); return;
     case Qt::Key_Return: case Qt::Key_Enter: case Qt::Key_Space:
-        if(hover_ >= 0) { Q_EMIT chosen(hover_); close(); }
+        if(hover_ >= 0 && hover_ < items_.size()) { Q_EMIT chosen(hover_); close(); }
         return;
     default: break;
     }
@@ -297,6 +628,7 @@ void CrumbFlyout::keyPressEvent(QKeyEvent* e) {
 
 void CrumbFlyout::hideEvent(QHideEvent* e) {
     QWidget::hideEvent(e);
+    if(QAccessible::isActive()) { QAccessibleEvent event(this, QAccessible::PopupMenuEnd); QAccessible::updateAccessibility(&event); }
     Q_EMIT dismissed();
 }
 
@@ -324,7 +656,21 @@ BreadcrumbBehavior::BreadcrumbBehavior(Fm::PathBar* bar, QScrollArea* area, QWid
         w->installEventFilter(this);
     }
     QTimer::singleShot(0, this, [this] { polishEditor(); });
+    // Read the mount table once, off the GUI thread, so that remote file systems are recognised without touching /proc here.
+    pool()->start([] { CrumbIO::mountTable(true); });
 }
+
+BreadcrumbBehavior::~BreadcrumbBehavior() {
+    // Workers keep running to their end (a hung mount cannot be interrupted) but nobody listens any more.
+    ++generation_;
+    if(listWatch_) { listWatch_->cancel(); listWatch_->disconnect(this); }
+    if(probeWatch_) { probeWatch_->cancel(); probeWatch_->disconnect(this); }
+    if(flyout_) { flyout_->disconnect(this); flyout_->close(); }
+}
+
+void BreadcrumbBehavior::setWorkerDelayForTests(int ms) { CrumbIO::g_workerDelayMs = ms; }
+void BreadcrumbBehavior::setScanLimitForTests(int limit) { CrumbIO::g_scanLimit = limit > 0 ? limit : CrumbIO::kDefaultScanLimit; }
+void BreadcrumbBehavior::clearListingCacheForTests() { cache() = Cache(); }
 
 bool BreadcrumbBehavior::isSegment(QObject* object) const {
     auto* button = qobject_cast<QToolButton*>(object);
@@ -382,29 +728,32 @@ bool BreadcrumbBehavior::chevronActive(const QToolButton* segment) const {
     return chevronPainted(segment) && segment->property("explorerChevronActive").toBool();
 }
 
+// Whether the folder lives where the UI thread must not go (FUSE, gvfs, sshfs, nfs...). Decided from the mount table a worker read
+// (and the gvfs path shape); never reads /proc or the folder here.
+bool BreadcrumbBehavior::looksRemote(const QByteArray& dir) const {
+    return CrumbIO::isRemoteMount(dir, CrumbIO::mountTable(false));
+}
+
 void BreadcrumbBehavior::refresh() {
     const auto segs = segments();
     if(segs.isEmpty()) return;
     bool anyChecked = false;
     for(auto* s : segs) anyChecked = anyChecked || s->isChecked();
     if(!anyChecked) return;
+    // A flyout belongs to the folder shown when it opened: navigating (keys, tab switch, D-Bus) dismisses it.
+    if(flyout_ && !(bar_->path() == barPathAtOpen_)) closeFlyout();
     for(int i = 0; i < segs.size(); ++i) {
         QToolButton* segment = segs[i];
         const Fm::FilePath path = segmentPath(segment);
-        const bool native = path.isValid() && path.isNative();
+        const QByteArray dir = path.isValid() && path.isNative() ? QByteArray(path.localPath().get()) : QByteArray();
+        const bool native = !dir.isEmpty() && !looksRemote(dir);
         // Every crumb with another crumb after it has a sub-folder by construction; the last one only if it really does (f1: the
-        // empty Downloads has no chevron). Remote locations keep the separator but no flyout.
+        // empty Downloads has no chevron) - asked of a worker thread (until the answer arrives: no chevron). Remote locations keep the
+        // separator but no flyout and are never probed.
         bool painted = true;
         if(i == segs.size() - 1 && native) {
-            // The last crumb's folder is probed once per (path, mtime, showHidden): sync() runs on every layout pass.
-            const QString key = QString::fromUtf8(path.localPath().get());
-            const qint64 stamp = QFileInfo(key).lastModified().toMSecsSinceEpoch() * 2 + (showHidden() ? 1 : 0);
-            if(key != probedPath_ || stamp != probedStamp_) {
-                probedPath_ = key;
-                probedStamp_ = stamp;
-                probedHas_ = hasSubfolder(path);
-            }
-            painted = probedHas_;
+            requestProbe(dir);
+            painted = probedKnown_ && probedDir_ == dir && (probedHas_ || (showHidden() && probedHasHidden_));
         }
         const bool active = painted && native;
         segment->setProperty("explorerChevronActive", active);
@@ -413,9 +762,49 @@ void BreadcrumbBehavior::refresh() {
             segment->style()->unpolish(segment);
             segment->style()->polish(segment);
             segment->updateGeometry();
+            // The probe answers after the first layout: the last crumb gets (or loses) its chevron room later, which pushes it towards the
+            // right edge. Re-lay out and keep the current crumb in view, as PathBar does when it toggles a button.
+            if(i == segs.size() - 1 && segment->isChecked()) {
+                if(content_->layout()) content_->layout()->activate();
+                area_->ensureWidgetVisible(segment, 1);
+            }
         }
     }
     overlay_->update();
+}
+
+// The last crumb's folder is probed once per (path, mtime) off the GUI thread; sync() runs on every layout pass, so a known answer is
+// only re-asked (cheaply: a worker stat()s the mtime) every few seconds.
+void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
+    const bool same = dir == probedDir_;
+    if(same && (probeBusy_ || (probedKnown_ && !probedAge_.hasExpired(3000)))) return;
+    if(!same) {
+        if(probeWatch_) { probeWatch_->cancel(); probeWatch_->disconnect(this); probeWatch_->deleteLater(); probeWatch_ = nullptr; }
+        probedDir_ = dir;
+        probedKnown_ = probedHas_ = probedHasHidden_ = false;
+        probedMtime_ = -1;
+    }
+    probeBusy_ = true;
+    auto* watcher = new QFutureWatcher<CrumbIO::Listing>(this);
+    probeWatch_ = watcher;
+    connect(watcher, &QFutureWatcher<CrumbIO::Listing>::finished, this, [this, watcher, dir] {
+        const bool current = watcher == probeWatch_ && dir == probedDir_;
+        const CrumbIO::Listing r = watcher->isCanceled() || watcher->future().resultCount() == 0 ? CrumbIO::Listing() : watcher->result();
+        const bool answered = !watcher->isCanceled() && watcher->future().resultCount() > 0;
+        if(watcher == probeWatch_) probeWatch_ = nullptr;
+        watcher->deleteLater();
+        if(!current || !answered) { if(current) probeBusy_ = false; return; }
+        probeBusy_ = false;
+        if(!r.unchanged) {
+            probedHas_ = r.hasSubfolder;
+            probedHasHidden_ = r.hasHiddenSubfolder;
+            probedMtime_ = r.mtimeNs;
+        }
+        probedKnown_ = true;
+        probedAge_.restart();
+        refresh();
+    });
+    watcher->setFuture(startScan(dir, probedKnown_ ? probedMtime_ : -1, true));
 }
 
 BreadcrumbBehavior::Zone BreadcrumbBehavior::zoneAt(QToolButton* segment, const QPoint& local) const {
@@ -554,6 +943,10 @@ bool BreadcrumbBehavior::eventFilter(QObject* watched, QEvent* event) {
         updateBarHot();
         break;
     }
+    case QEvent::Hide:
+    case QEvent::Destroy:
+        if(watched == bar_ && flyout_) closeFlyout();   // tab switch / window teardown: the list belongs to a bar nobody sees
+        break;
     case QEvent::Leave:
         if(watched == bar_) {
             pointerInBar_ = false;
@@ -620,6 +1013,15 @@ bool BreadcrumbBehavior::filterSegment(QToolButton* segment, QEvent* event) {
         if(zoneAt(segment, release->position().toPoint()) == Zone::Chevron) toggleFlyout(segment);
         return true;
     }
+    case QEvent::KeyPress: {
+        // HYPOTHESIS (keyboard use was not recorded): Alt+Down on a focused crumb with a chevron opens its flyout, like a combo box.
+        auto* key = static_cast<QKeyEvent*>(event);
+        if(key->key() == Qt::Key_Down && (key->modifiers() & Qt::AltModifier) && chevronActive(segment)) {
+            toggleFlyout(segment, true);
+            return true;
+        }
+        return false;
+    }
     case QEvent::MouseButtonDblClick: {
         auto* click = static_cast<QMouseEvent*>(event);
         return click->button() == Qt::LeftButton && zoneAt(segment, click->position().toPoint()) == Zone::Chevron;
@@ -645,46 +1047,114 @@ void BreadcrumbBehavior::turnChevron(QToolButton* segment, double to, int ms) {
     turn_->start();
 }
 
-void BreadcrumbBehavior::toggleFlyout(QToolButton* segment) {
+void BreadcrumbBehavior::cancelListing() {
+    ++generation_;
+    if(listWatch_) {
+        listWatch_->cancel();
+        listWatch_->disconnect(this);
+        listWatch_->deleteLater();
+        listWatch_ = nullptr;
+    }
+}
+
+void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
     if(flyout_) {
         closeFlyout();
         return;
     }
     const Fm::FilePath path = segmentPath(segment);
     if(!path.isValid() || !path.isNative()) return;
-    const QStringList names = subfolders(path);
-    if(names.isEmpty()) return;
+    const QByteArray dir(path.localPath().get());
+    if(looksRemote(dir)) return;
     auto* flyout = new CrumbFlyout(bar_->window());
-    flyout->setItems(names);
     flyout_ = flyout;
     flyoutPath_ = path;
+    flyoutDir_ = dir;
+    flyoutByKeyboard_ = byKeyboard;
+    barPathAtOpen_ = bar_->path();
     open_ = segment;
     hot_.clear();
     hotZone_ = Zone::None;
+    flyout->setAccessibleName(QStringLiteral("Subpastas de %1").arg(segment->text().remove(QLatin1Char('&'))));
     connect(flyout, &CrumbFlyout::pointerAt, this, [this](const QPoint& g) { lastGlobal_ = g; });
     connect(flyout, &CrumbFlyout::dismissed, this, &BreadcrumbBehavior::onDismissed);
     connect(flyout, &CrumbFlyout::chosen, this, [this, path](int row) {
-        const QStringList items = flyout_ ? flyout_->items() : QStringList();
-        if(row < 0 || row >= items.size()) return;
-        const Fm::FilePath target = path.child(QFile::encodeName(items[row]).constData());
+        const QByteArray raw = flyout_ ? flyout_->rawAt(row) : QByteArray();
+        if(raw.isEmpty()) return;
+        // The name as stored on disk (it need not be UTF-8): never round-tripped through a QString.
+        const Fm::FilePath target = path.child(raw.constData());
         // After the popup is gone: the bar rebuilds its crumbs (and its pointer state) for the new path.
-        QTimer::singleShot(0, this, [this, target] { bar_->setPath(target); });
+        QTimer::singleShot(0, this, [this, target] { Q_EMIT bar_->chdir(target); });
     });
+    // The list: from the cache at once when there is one (a worker only revalidates it by mtime), else a "Carregando…" line.
+    const auto cached = cache().get(dir);
+    bool shown = false;
+    if(cached && !cached->entries.isEmpty()) shown = fillFlyout(*cached);
+    if(!shown) flyout->setMessage(QStringLiteral("Carregando…"));
     const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
     const QRect box(segment->mapToGlobal(QPoint(rtl ? 0 : segment->width() - kChevronWidth, 0)), QSize(kChevronWidth, segment->height()));
     const int top = bar_->mapToGlobal(QPoint(0, bar_->height())).y() + 1;   // f92: the flyout starts ~1 px under the bar
-    const int left = rtl ? box.right() + 1 - flyout->width() : box.left();
     turnChevron(segment, 90.0, 70);
     updateBarHot();
     overlay_->update();
-    flyout->openAt(QPoint(left, top), box);
+    flyout->openAt(box, top, rtl);
+
+    const quint64 generation = ++generation_;
+    auto* watcher = new QFutureWatcher<CrumbIO::Listing>(this);
+    listWatch_ = watcher;
+    connect(watcher, &QFutureWatcher<CrumbIO::Listing>::finished, this, [this, watcher, dir, generation] {
+        const bool answered = !watcher->isCanceled() && watcher->future().resultCount() > 0;
+        const CrumbIO::Listing r = answered ? watcher->result() : CrumbIO::Listing();
+        if(watcher == listWatch_) listWatch_ = nullptr;
+        watcher->deleteLater();
+        if(answered && generation == generation_) listingArrived(dir, r);
+    });
+    watcher->setFuture(startScan(dir, cached && !cached->entries.isEmpty() ? cached->mtimeNs : -1, false));
+}
+
+// Shows `listing` (minus dot folders unless "show hidden" is on). False when there is nothing to show.
+bool BreadcrumbBehavior::fillFlyout(const CrumbIO::Listing& listing) {
+    if(!flyout_) return false;
+    QStringList names;
+    QList<QByteArray> raws;
+    names.reserve(listing.entries.size());
+    raws.reserve(listing.entries.size());
+    const bool hidden = showHidden();
+    for(const auto& e : listing.entries) {
+        if(e.hidden && !hidden) continue;
+        names << e.name;
+        raws << e.raw;
+    }
+    if(names.isEmpty()) return false;
+    flyout_->setItems(names, raws);
+    flyout_->setNote(listing.truncated ? QStringLiteral("Mais pastas não listadas (limite de %1)").arg(listing.entries.size()) : QString());
+    if(flyoutByKeyboard_ && flyout_->currentRow() < 0) flyout_->setCurrentRow(0);
+    return true;
+}
+
+void BreadcrumbBehavior::listingArrived(const QByteArray& dir, const CrumbIO::Listing& listing) {
+    if(!flyout_ || dir != flyoutDir_) return;
+    if(listing.remote) { closeFlyout(); return; }
+    if(listing.unreadable) {
+        flyout_->setMessage(QStringLiteral("Não foi possível abrir a pasta"));
+        flyout_->setProperty("explorerLoading", false);
+        return;
+    }
+    if(listing.unchanged) {
+        if(flyout_->isLoading()) closeFlyout();   // cannot happen without a cached list; never leave "Carregando…" behind
+        return;
+    }
+    cache().put(dir, listing);
+    if(!fillFlyout(listing)) closeFlyout();   // no sub-folders (or only dot folders): nothing to list
 }
 
 void BreadcrumbBehavior::closeFlyout() {
     if(flyout_) flyout_->close();
+    else cancelListing();
 }
 
 void BreadcrumbBehavior::onDismissed() {
+    cancelListing();
     if(!open_) return;
     QToolButton* segment = open_;
     open_.clear();

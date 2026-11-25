@@ -160,6 +160,12 @@ target_include_directories(tst_addressbar PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_addressbar PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-addressbar COMMAND tst_addressbar)
 set_tests_properties(explorer-addressbar PROPERTIES TIMEOUT 180 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
+# Breadcrumb flyout: worker-thread disk access, cache, remote/hung mounts, cancellation, keyboard and accessibility.
+add_executable(tst_addressbar_flyout chrome/tst_addressbar_flyout.cpp)
+target_include_directories(tst_addressbar_flyout PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_addressbar_flyout PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-addressbar-flyout COMMAND tst_addressbar_flyout)
+set_tests_properties(explorer-addressbar-flyout PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 # Address-bar root silhouette (clean-room family d7, docs/fidelity/icons-clean-d7.md): icon pixels per location type, light/dark, hover,
 # DPR 1 / 1.5 / 2, in the Fluent set (silhouette decision) and in the Clean set (only in the dual build).
 add_executable(tst_addressicon chrome/tst_addressicon.cpp)
@@ -227,4 +233,15 @@ if(EXPLORER_ICON_THEME STREQUAL "clean")
     endforeach()
     add_test(NAME explorer-ctxmenu-clean COMMAND tst_ctxmenu modernMenuIconsFollowTheCleanSetAndFallBack classicMenuKeepsIconsClearedExceptTheCleanTerminal classicFolderOrderLabelsBoldArrowsIcons)
     set_tests_properties(explorer-ctxmenu-clean PROPERTIES TIMEOUT 60 ENVIRONMENT "${_ws3_env};QT_SCALE_FACTOR=1")
+endif()
+
+# Optional window-manager verification of the Properties window on a PRIVATE nested Xephyr (never :0/:1): `-DEXPLORER_X11_TESTS=ON`,
+# then `ctest -L x11`. Needs Xephyr, xprop, metacity (no compositor) and muffin (compositor), python3-xlib + PIL; absent tools => skipped (77).
+option(EXPLORER_X11_TESTS "Add the optional private-Xephyr window-manager tests (ctest -L x11)" OFF)
+if(EXPLORER_X11_TESTS)
+    foreach(_wm none compositor)
+        add_test(NAME props-window-x11-${_wm} COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_props_window_x11.sh $<TARGET_FILE:win11-explorer-qt> ${_wm} ${CMAKE_BINARY_DIR}/props-window-x11-${_wm})
+        set_tests_properties(props-window-x11-${_wm} PROPERTIES LABELS "x11;optional" TIMEOUT 240 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
+            ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+    endforeach()
 endif()

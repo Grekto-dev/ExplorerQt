@@ -215,7 +215,7 @@ private Q_SLOTS:
         QTest::mousePress(seg, Qt::LeftButton, {}, chevronPoint(seg)); QTest::qWait(60);
         QVERIFY2(!flyoutOf(w.get()), "must not open while the button is only held down");
         QTest::mouseRelease(seg, Qt::LeftButton, {}, chevronPoint(seg));
-        QTRY_VERIFY(flyoutOf(w.get()));
+        QTRY_VERIFY(flyoutOf(w.get()) && !itemsOf(flyoutOf(w.get())).isEmpty());
         QVERIFY(w->currentPage()->path() == before);
         QVERIFY2(!bar->findChild<QLineEdit*>(), "a chevron click must not open the text editor");
         QCOMPARE(itemsOf(flyoutOf(w.get())), QStringList({QStringLiteral("sub1"), QStringLiteral("Sub2")}));
@@ -232,13 +232,13 @@ private Q_SLOTS:
         QStringList withHidden = plain; withHidden.prepend(QStringLiteral(".oculta"));
         settings.setShowHidden(false);
         QTest::mouseClick(parent, Qt::LeftButton, {}, chevronPoint(parent));
-        QTRY_VERIFY(flyoutOf(w.get()));
+        QTRY_VERIFY(flyoutOf(w.get()) && !itemsOf(flyoutOf(w.get())).isEmpty());
         QCOMPARE(itemsOf(flyoutOf(w.get())), plain);
         flyoutOf(w.get())->close(); QTest::qWait(30);
         settings.setShowHidden(true);
         QTest::mouseMove(parent, QPoint(1, 1)); QTest::mouseMove(parent, chevronPoint(parent)); QTest::qWait(30);
         QTest::mouseClick(parent, Qt::LeftButton, {}, chevronPoint(parent));
-        QTRY_VERIFY(flyoutOf(w.get()));
+        QTRY_VERIFY(flyoutOf(w.get()) && !itemsOf(flyoutOf(w.get())).isEmpty());
         QCOMPARE(itemsOf(flyoutOf(w.get())), withHidden);
         flyoutOf(w.get())->close();
         settings.setShowHidden(false);
@@ -249,7 +249,7 @@ private Q_SLOTS:
         auto* bar = barOf(w.get());
         auto segs = segmentsOf(bar); auto* seg = segs[segs.size() - 1];
         QTest::mouseClick(seg, Qt::LeftButton, {}, chevronPoint(seg));
-        QTRY_VERIFY(flyoutOf(w.get()));
+        QTRY_VERIFY(flyoutOf(w.get()) && !itemsOf(flyoutOf(w.get())).isEmpty());
         auto* fly = flyoutOf(w.get());
         int widest = 0;
         for(const auto& n : itemsOf(fly)) widest = qMax(widest, QFontMetrics(fly->font()).horizontalAdvance(n));
@@ -265,7 +265,7 @@ private Q_SLOTS:
         auto* seg = segs.first();
         QVERIFY(seg->property("explorerComputer").toBool());
         QTest::mouseClick(seg, Qt::LeftButton, {}, chevronPoint(seg));
-        QTRY_VERIFY(flyoutOf(w.get()));
+        QTRY_VERIFY(flyoutOf(w.get()) && !itemsOf(flyoutOf(w.get())).isEmpty());
         auto* fly = flyoutOf(w.get());
         const int count = itemsOf(fly).size();
         QVERIFY(count >= 3);

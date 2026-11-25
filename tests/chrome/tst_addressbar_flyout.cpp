@@ -1,0 +1,495 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// The breadcrumb flyout's disk access and keyboard/accessibility behaviour (review findings of docs/fidelity/address-bar-behavior.md §9):
+// every directory read runs on a worker thread, the list is cached by (path, mtime), remote file systems are never touched, the flyout
+// survives (and cancels on) navigation / tab switch / window close, and it is a List of ListItems usable from the keyboard.
+#include "application.h"
+#include "explorerbreadcrumb.h"
+#include "explorertokens.h"
+#include "exploreranimation.h"
+#include "mainwindow.h"
+#include "tabpage.h"
+#include <QAccessible>
+#include <QElapsedTimer>
+#include <QScrollArea>
+#include <QTemporaryDir>
+#include <QTimer>
+#include <QToolButton>
+#include <QWheelEvent>
+#include <QtTest>
+#include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/pathbar.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+using PCManFM::BreadcrumbBehavior;
+using namespace PCManFM::CrumbIO;
+
+namespace {
+QByteArray u8(const QString& s) { return s.toUtf8(); }
+}
+
+class AddressFlyoutTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir root_;
+    using WinPtr = std::unique_ptr<PCManFM::MainWindow>;
+    QString dir(const QString& rel) const { return root_.filePath(rel); }
+    static void mk(const QString& path) { QVERIFY2(QDir().mkpath(path), qPrintable(path)); }
+    WinPtr openAt(const QString& path) {
+        WinPtr w(new PCManFM::MainWindow(Fm::FilePath::fromLocalPath(u8(path).constData())));
+        w->resize(1800, 642); w->show();
+        (void)QTest::qWaitForWindowExposed(w.get());
+        QTest::qWait(300);
+        return w;
+    }
+    static Fm::PathBar* barOf(PCManFM::MainWindow* w) { return w->findChild<Fm::PathBar*>(); }
+    static QList<QToolButton*> segmentsOf(Fm::PathBar* bar) {
+        QList<QToolButton*> out;
+        auto* layout = bar->findChild<QScrollArea*>()->widget()->layout();
+        for(int i = 0; i < layout->count(); ++i) if(auto* b = qobject_cast<QToolButton*>(layout->itemAt(i)->widget())) out << b;
+        return out;
+    }
+    static QToolButton* lastSeg(PCManFM::MainWindow* w) { return segmentsOf(barOf(w)).last(); }
+    static QToolButton* parentSeg(PCManFM::MainWindow* w) { auto s = segmentsOf(barOf(w)); return s[s.size() - 2]; }
+    static QPoint chevronPoint(QToolButton* b) { return QPoint(b->width() - 12, b->height() / 2); }
+    static QWidget* flyout() {
+        for(auto* top : QApplication::topLevelWidgets()) if(top->objectName() == QLatin1String("explorerCrumbFlyout") && top->isVisible()) return top;
+        return nullptr;
+    }
+    static PCManFM::CrumbFlyout* flyoutObj() { return qobject_cast<PCManFM::CrumbFlyout*>(flyout()); }
+    static QStringList itemsOf(QWidget* f) { return f ? f->property("explorerItems").toStringList() : QStringList(); }
+    static void openChevron(QToolButton* seg) {
+        QTest::mouseMove(seg, QPoint(1, 1)); QTest::mouseMove(seg, chevronPoint(seg)); QTest::qWait(20);
+        QTest::mouseClick(seg, Qt::LeftButton, {}, chevronPoint(seg));
+    }
+    static Fm::FilePath pathOf(const QString& p) { return Fm::FilePath::fromLocalPath(u8(p).constData()); }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(root_.isValid());
+        for(const char* n : {"Alfa", "Alfa/sub1", "Alfa/Sub2", "vazia", "outra", "gvfs/sub"}) mk(dir(QString::fromUtf8(n)));
+        for(int i = 0; i < 15; ++i) mk(dir(QStringLiteral("muitas/pasta-%1").arg(i, 2, 10, QLatin1Char('0'))));
+    }
+    void cleanup() {
+        BreadcrumbBehavior::setWorkerDelayForTests(0);
+        BreadcrumbBehavior::setScanLimitForTests(0);
+        BreadcrumbBehavior::clearListingCacheForTests();
+        QAccessible::setActive(false);
+        QCoreApplication::processEvents();
+    }
+
+    // ---- the worker-side functions ----------------------------------------------------------------------------------------------
+    void naturalOrderOnFoldedKeys() {
+        auto cmp = [](const char* a, const char* b) { return compareKeys(foldKey(QString::fromUtf8(a)), foldKey(QString::fromUtf8(b))); };
+        QVERIFY(cmp("2", "10") < 0);
+        QVERIFY(cmp("pasta-9", "pasta-10") < 0);
+        QVERIFY(cmp("alfa", "BETA") < 0);
+        QVERIFY(cmp("Çedilha", "dado") < 0);          // the cedilla is not sorted after 'z'
+        QCOMPARE(cmp("Área", "area"), 0);              // the same letters: the tie is broken by the raw name, not by the key
+        QVERIFY(cmp("a01", "a1") == 0 || cmp("a01", "a1") < 0 || cmp("a01", "a1") > 0);
+    }
+    void scanListsFoldersLinksAndRawNames() {
+        const QString base = dir(QStringLiteral("scan1"));
+        for(const char* n : {"b", "B2", "a10", "a9", ".dot", "Çe"}) mk(base + QLatin1Char('/') + QString::fromUtf8(n));
+        QFile f(base + QStringLiteral("/file.txt")); QVERIFY(f.open(QIODevice::WriteOnly)); f.close();
+        QVERIFY(QFile::link(base + QStringLiteral("/b"), base + QStringLiteral("/linkdir")));
+        QVERIFY(QFile::link(base + QStringLiteral("/file.txt"), base + QStringLiteral("/linkfile")));
+        QVERIFY(QFile::link(base + QStringLiteral("/nowhere"), base + QStringLiteral("/dangling")));
+        const QByteArray bad = QByteArray("caf\xe9-\xff");   // not UTF-8
+        QVERIFY(::mkdir(QByteArray(u8(base)).append("/").append(bad).constData(), 0755) == 0);
+        const Listing r = scan(u8(base), -1, false, kDefaultScanLimit, [] { return false; });
+        QVERIFY(!r.remote && !r.unreadable && !r.truncated);
+        QStringList names; QList<QByteArray> raws;
+        for(const auto& e : r.entries) { names << e.name; raws << e.raw; }
+        QVERIFY2(names.contains(QStringLiteral("linkdir")), "a link to a folder is a folder");
+        QVERIFY2(!names.contains(QStringLiteral("linkfile")) && !names.contains(QStringLiteral("dangling")) && !names.contains(QStringLiteral("file.txt")), qPrintable(names.join(QLatin1Char('|'))));
+        QVERIFY2(raws.contains(bad), "the on-disk bytes are kept");
+        QVERIFY(QString::fromUtf8(bad).contains(QChar(0xFFFD)));   // what the user sees; navigation uses the bytes
+        QVERIFY(r.entries.first().name == QStringLiteral(".dot"));   // dot names first, like Explorer's order
+        QVERIFY(r.entries.first().hidden);
+        const int a9 = int(names.indexOf(QStringLiteral("a9"))), a10 = int(names.indexOf(QStringLiteral("a10")));
+        QVERIFY(a9 >= 0 && a9 < a10);
+        // unchanged mtime: nothing is read again
+        const Listing again = scan(u8(base), r.mtimeNs, false, kDefaultScanLimit, [] { return false; });
+        QVERIFY(again.unchanged && again.entries.isEmpty());
+    }
+    void scanSortsTwentyThousandFoldersQuickly() {
+        const QString base = dir(QStringLiteral("scan20k"));
+        mk(base);
+        for(int i = 0; i < 20000; ++i) QVERIFY(::mkdir(u8(base + QStringLiteral("/Pasta %1").arg(19999 - i)).constData(), 0755) == 0);
+        QElapsedTimer t; t.start();
+        const Listing r = scan(u8(base), -1, false, kDefaultScanLimit, [] { return false; });
+        const qint64 ms = t.elapsed();
+        QCOMPARE(r.entries.size(), 20000);
+        QCOMPARE(r.entries.first().name, QStringLiteral("Pasta 0"));
+        QCOMPARE(r.entries.last().name, QStringLiteral("Pasta 19999"));
+        QVERIFY2(ms < 3000, qPrintable(QStringLiteral("scan+sort of 20000 names took %1 ms").arg(ms)));
+        qInfo() << "scan+sort of 20000 folders (worker side):" << ms << "ms";
+    }
+    void scanStopsAtTheLimitAndDeclaresIt() {
+        const Listing r = scan(u8(dir(QStringLiteral("muitas"))), -1, false, 4, [] { return false; });
+        QCOMPARE(r.entries.size(), 4);
+        QVERIFY(r.truncated);
+    }
+    void scanHonoursCancellation() {
+        int calls = 0;
+        const Listing r = scan(u8(dir(QStringLiteral("muitas"))), -1, false, kDefaultScanLimit, [&calls] { return ++calls > 3; });
+        QVERIFY(r.entries.size() <= 3);
+    }
+    void scanReportsAnUnreadableFolder() {
+        if(::geteuid() == 0) QSKIP("root reads everything");
+        const QString locked = dir(QStringLiteral("scanlocked")); mk(locked + QStringLiteral("/x"));
+        QVERIFY(::chmod(u8(locked).constData(), 0) == 0);
+        const Listing r = scan(u8(locked), -1, false, kDefaultScanLimit, [] { return false; });
+        ::chmod(u8(locked).constData(), 0755);
+        QVERIFY(r.unreadable);
+        QVERIFY(r.entries.isEmpty());
+        QVERIFY(scan(u8(dir(QStringLiteral("does-not-exist"))), -1, false, 10, [] { return false; }).unreadable);
+    }
+    void probeSeparatesVisibleFromDotFolders() {
+        const QString onlyDot = dir(QStringLiteral("probeDot")); mk(onlyDot + QStringLiteral("/.cache"));
+        const Listing a = scan(u8(onlyDot), -1, true, 10, [] { return false; });
+        QVERIFY(!a.hasSubfolder && a.hasHiddenSubfolder);
+        const Listing b = scan(u8(dir(QStringLiteral("Alfa"))), -1, true, 10, [] { return false; });
+        QVERIFY(b.hasSubfolder);
+        const Listing c = scan(u8(dir(QStringLiteral("vazia"))), -1, true, 10, [] { return false; });
+        QVERIFY(!c.hasSubfolder && !c.hasHiddenSubfolder);
+    }
+    void remoteMountsAreRecognisedFromTheMountTable() {
+        const QByteArray mi =
+            "22 1 8:2 / / rw,relatime shared:1 - ext4 /dev/sda2 rw\n"
+            "40 22 0:35 / /home/u/mnt\\040sshfs rw,nosuid,nodev,relatime - fuse.sshfs u@host:/ rw,user_id=1000\n"
+            "41 22 0:36 / /run/user/1000/gvfs rw,nosuid,nodev,relatime - fuse.gvfsd-fuse gvfsd-fuse rw\n"
+            "42 22 0:37 / /mnt/nfs rw,relatime - nfs4 srv:/x rw\n"
+            "43 22 8:17 / /mnt/ntfs rw,relatime - fuseblk /dev/sdb1 rw\n"
+            "44 22 0:38 / /mnt/smb rw,relatime - cifs //srv/s rw\n"
+            "45 40 8:3 / /home/u/mnt\\040sshfs/local rw,relatime - ext4 /dev/sda3 rw\n";
+        QVERIFY(!isRemoteMount("/home/u/Documentos", mi));
+        QVERIFY(isRemoteMount("/home/u/mnt sshfs/pasta", mi));
+        QVERIFY(isRemoteMount("/home/u/mnt sshfs", mi));
+        QVERIFY2(!isRemoteMount("/home/u/mnt sshfs/local/x", mi), "the longest mount point decides");
+        QVERIFY(isRemoteMount("/run/user/1000/gvfs/smb-share:server=x/y", mi));
+        QVERIFY(isRemoteMount("/mnt/nfs/a", mi));
+        QVERIFY(isRemoteMount("/mnt/smb", mi));
+        QVERIFY2(!isRemoteMount("/mnt/ntfs/a", mi), "fuseblk is a local disk");
+        QVERIFY(!isRemoteMount("/home/u/mnt-sshfs", mi));   // a sibling whose name merely starts like the mount point
+        QVERIFY(isRemoteMount("/anything/gvfs/x", QByteArray()));   // the gvfs path shape alone is enough
+        QVERIFY(!isRemoteMount("/anything", QByteArray()));
+    }
+
+    // ---- the flyout in a real window ---------------------------------------------------------------------------------------------
+    void twentyThousandFoldersNeverFreezeTheGui() {
+        const QString base = dir(QStringLiteral("big20k"));
+        mk(base);
+        for(int i = 0; i < 20000; ++i) QVERIFY(::mkdir(u8(base + QStringLiteral("/d%1").arg(i, 5, 10, QLatin1Char('0'))).constData(), 0755) == 0);
+        auto w = openAt(base + QStringLiteral("/d00000"));   // the view shows a small folder; the PARENT crumb lists the 20000
+        QTest::qWait(300);
+        auto* seg = parentSeg(w.get());
+        // The event loop keeps ticking while the list is read, sorted and installed.
+        qint64 worst = 0; QElapsedTimer since; since.start(); qint64 lastTick = 0;
+        QTimer beat; beat.setInterval(5);
+        connect(&beat, &QTimer::timeout, [&] { const qint64 now = since.elapsed(); worst = qMax(worst, now - lastTick); lastTick = now; });
+        beat.start();
+        QElapsedTimer click; click.start();
+        openChevron(seg);
+        const qint64 clickMs = click.elapsed();
+        QVERIFY2(flyout(), "the flyout opens at once (with its placeholder)");
+        QTRY_VERIFY_WITH_TIMEOUT(itemsOf(flyout()).size() == 20000, 20000);
+        beat.stop();
+        auto* f = flyoutObj();
+        QCOMPARE(itemsOf(f).first(), QStringLiteral("d00000"));
+        QCOMPARE(itemsOf(f).last(), QStringLiteral("d19999"));
+        QCOMPARE(f->height(), 10 * 34 + 8);   // ten rows visible, the rest scrolls
+        QElapsedTimer paint; paint.start();
+        const QImage im = f->grab().toImage();   // only the visible rows are painted
+        const qint64 paintMs = paint.elapsed();
+        QVERIFY(!im.isNull());
+        QVERIFY2(paintMs < 400, qPrintable(QStringLiteral("painting a 20000 row flyout took %1 ms").arg(paintMs)));
+        qInfo() << "20k folders: click returned in" << clickMs << "ms, worst event-loop gap" << worst << "ms, paint" << paintMs << "ms";
+        QVERIFY2(clickMs < 300, qPrintable(QStringLiteral("opening blocked the GUI for %1 ms").arg(clickMs)));
+        QVERIFY2(worst < 400, qPrintable(QStringLiteral("the event loop stalled for %1 ms").arg(worst)));
+        f->close();
+    }
+    void flyoutShowsLoadingThenTheListAndTheSecondOpenIsCached() {
+        BreadcrumbBehavior::setWorkerDelayForTests(500);
+        auto w = openAt(dir(QStringLiteral("Alfa")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());   // (the probe is only delayed on a changed mtime: it read it above)
+        BreadcrumbBehavior::clearListingCacheForTests();
+        openChevron(seg);
+        auto* f = flyoutObj(); QVERIFY(f);
+        QVERIFY(f->isLoading());
+        QCOMPARE(f->property("explorerMessage").toString(), QStringLiteral("Carregando…"));
+        QVERIFY(itemsOf(f).isEmpty());
+        QTest::keyClick(f, Qt::Key_Down);          // nothing to select yet, nothing breaks
+        QCOMPARE(f->currentRow(), -1);
+        QTRY_VERIFY_WITH_TIMEOUT(!itemsOf(flyout()).isEmpty(), 5000);
+        QVERIFY(!flyoutObj()->isLoading());
+        QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("sub1"), QStringLiteral("Sub2")}));
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        // Second open: straight from the cache (the worker only revalidates by mtime), no placeholder even with a slow worker.
+        QTest::mouseMove(seg, QPoint(1, 1)); QTest::qWait(30);
+        openChevron(seg);
+        QVERIFY(flyout());
+        QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("sub1"), QStringLiteral("Sub2")}));
+        QVERIFY(!flyoutObj()->isLoading());
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        // The folder changes: the cached list is shown first and replaced by the revalidated one.
+        mk(dir(QStringLiteral("Alfa/Zeta")));
+        QTest::mouseMove(seg, QPoint(1, 1)); QTest::qWait(30);
+        openChevron(seg);
+        QVERIFY(flyout());
+        QTRY_COMPARE_WITH_TIMEOUT(itemsOf(flyout()).size(), 3, 5000);
+        QCOMPARE(itemsOf(flyout()).last(), QStringLiteral("Zeta"));
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QVERIFY(QDir(dir(QStringLiteral("Alfa/Zeta"))).removeRecursively());
+    }
+    void closingWhileLoadingCancelsTheListing() {
+        BreadcrumbBehavior::setWorkerDelayForTests(400);
+        auto w = openAt(dir(QStringLiteral("muitas")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QVERIFY(flyoutObj() && flyoutObj()->isLoading());
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        QTest::qWait(900);   // the worker finishes; its answer must not resurrect or crash anything
+        QVERIFY(!flyout());
+    }
+    void navigatingWhileLoadingDismissesTheFlyout() {
+        BreadcrumbBehavior::setWorkerDelayForTests(600);
+        auto w = openAt(dir(QStringLiteral("muitas")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QVERIFY(flyoutObj() && flyoutObj()->isLoading());
+        w->chdir(pathOf(dir(QStringLiteral("outra"))));
+        QTRY_VERIFY(!flyout());
+        QTest::qWait(900);
+        QVERIFY(!flyout());
+    }
+    void switchingTabsDismissesTheFlyout() {
+        BreadcrumbBehavior::setWorkerDelayForTests(300);
+        auto w = openAt(dir(QStringLiteral("Alfa")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QVERIFY(flyout());
+        w->addTab(pathOf(dir(QStringLiteral("outra"))));
+        QTRY_VERIFY(!flyout());
+        QTest::qWait(500);
+        QVERIFY(!flyout());
+    }
+    void hidingTheBarDismissesTheFlyout() {   // what a tab switch does to the bar of the tab that is left
+        auto w = openAt(dir(QStringLiteral("Alfa")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 2);
+        barOf(w.get())->hide();
+        QTRY_VERIFY(!flyout());
+    }
+    void closingTheWindowWhileLoadingIsSafe() {
+        BreadcrumbBehavior::setWorkerDelayForTests(500);
+        auto w = openAt(dir(QStringLiteral("muitas")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QVERIFY(flyoutObj() && flyoutObj()->isLoading());
+        w.reset();   // the window (and its bar, behavior and watchers) is gone while the worker still sleeps
+        QTRY_VERIFY(!flyout());
+        QTest::qWait(900);
+        QCoreApplication::processEvents();
+        QVERIFY(!flyout());
+    }
+    void anUnreadableFolderSaysSoInsteadOfHanging() {
+        if(::geteuid() == 0) QSKIP("root reads everything");
+        mk(dir(QStringLiteral("locked/inner")));
+        auto w = openAt(dir(QStringLiteral("locked/inner")));
+        QVERIFY(::chmod(u8(dir(QStringLiteral("locked"))).constData(), 0) == 0);
+        auto* seg = parentSeg(w.get());   // "locked": listing it fails
+        openChevron(seg);
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("Não foi possível")), 5000);
+        QVERIFY(itemsOf(flyout()).isEmpty());
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        ::chmod(u8(dir(QStringLiteral("locked"))).constData(), 0755);
+    }
+    void aFolderWhoseNameIsNotUtf8IsOpenedByItsBytes() {
+        const QString base = dir(QStringLiteral("rawnames"));
+        mk(base);
+        const QByteArray bad = QByteArray("caf\xe9");
+        QVERIFY(::mkdir(QByteArray(u8(base)).append("/").append(bad).constData(), 0755) == 0);
+        mk(base + QStringLiteral("/normal"));
+        auto w = openAt(base);
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 2);
+        const int row = int(itemsOf(flyout()).indexOf(QString::fromUtf8(bad)));
+        QVERIFY(row >= 0);
+        QCOMPARE(flyoutObj()->rawAt(row), bad);
+        QTest::keyClick(flyout(), Qt::Key_Home);
+        for(int i = 0; i < row; ++i) QTest::keyClick(flyout(), Qt::Key_Down);
+        QTest::keyClick(flyout(), Qt::Key_Return);
+        const Fm::FilePath want = pathOf(base).child(bad.constData());
+        QTRY_VERIFY2(w->currentPage()->path() == want, w->currentPage()->path().toString().get());
+    }
+    void gvfsLikePathsAreRemoteNoChevronNoFlyoutNoProbe() {
+        auto w = openAt(dir(QStringLiteral("gvfs/sub")));
+        QTest::qWait(300);
+        auto segs = segmentsOf(barOf(w.get()));
+        QVERIFY(segs.size() >= 3);
+        auto* last = segs.last(); auto* gvfs = segs[segs.size() - 2];
+        QVERIFY2(!last->property("explorerChevronActive").toBool(), "a remote last crumb is never probed and has no flyout");
+        QVERIFY2(!gvfs->property("explorerChevronActive").toBool(), "the chevron is painted but inactive on a remote crumb");
+        openChevron(gvfs);
+        QTest::qWait(200);
+        QVERIFY(!flyout());
+    }
+    void aListCutAtTheLimitSaysSo() {
+        BreadcrumbBehavior::setScanLimitForTests(6);
+        BreadcrumbBehavior::clearListingCacheForTests();
+        auto w = openAt(dir(QStringLiteral("muitas")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 6);
+        QVERIFY(flyout()->property("explorerNote").toString().contains(QStringLiteral("Mais pastas não listadas")));
+        QCOMPARE(flyoutObj()->rowCount(), 7);
+        QCOMPARE(flyout()->height(), 7 * 34 + 8);
+        QTest::keyClick(flyout(), Qt::Key_End);
+        QCOMPARE(flyoutObj()->currentRow(), 5);   // the note is not selectable
+        QTest::keyClick(flyout(), Qt::Key_Down);
+        QCOMPARE(flyoutObj()->currentRow(), 5);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+    }
+
+    // ---- keyboard, wheel, accessibility ------------------------------------------------------------------------------------------
+    void keysMoveByRowsAndPagesAndEnterOpens() {
+        auto w = openAt(dir(QStringLiteral("muitas")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 15);
+        auto* f = flyoutObj();
+        QTest::keyClick(f, Qt::Key_Down); QCOMPARE(f->currentRow(), 0);
+        QTest::keyClick(f, Qt::Key_End); QCOMPARE(f->currentRow(), 14);
+        QVERIFY2(f->scrollOffset() > 0, "End scrolls the last row into view");
+        QTest::keyClick(f, Qt::Key_Home); QCOMPARE(f->currentRow(), 0); QCOMPARE(f->scrollOffset(), 0);
+        QTest::keyClick(f, Qt::Key_PageDown); QCOMPARE(f->currentRow(), 9);
+        QTest::keyClick(f, Qt::Key_PageDown); QCOMPARE(f->currentRow(), 14);
+        QTest::keyClick(f, Qt::Key_PageUp); QCOMPARE(f->currentRow(), 5);
+        QTest::keyClick(f, Qt::Key_Up); QCOMPARE(f->currentRow(), 4);
+        QTest::keyClick(f, Qt::Key_Return);
+        QTRY_VERIFY(w->currentPage()->path() == pathOf(dir(QStringLiteral("muitas/pasta-04"))));
+        QTRY_VERIFY(!flyout());
+    }
+    void altDownOnAFocusedCrumbOpensTheFlyout() {
+        auto w = openAt(dir(QStringLiteral("Alfa")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevronActive").toBool());
+        QVERIFY(seg->focusPolicy() != Qt::NoFocus);
+        seg->setFocus();
+        QTest::keyClick(seg, Qt::Key_Down, Qt::AltModifier);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 2);
+        QCOMPARE(flyoutObj()->currentRow(), 0);   // opened from the keyboard: the first row is current
+        QTest::keyClick(flyout(), Qt::Key_Down);
+        QTest::keyClick(flyout(), Qt::Key_Return);
+        QTRY_VERIFY(w->currentPage()->path() == pathOf(dir(QStringLiteral("Alfa/Sub2"))));
+        // Plain Down (no Alt) does not open it
+        auto* again = lastSeg(w.get());
+        again->setFocus();
+        QTest::keyClick(again, Qt::Key_Down);
+        QTest::qWait(100);
+        QVERIFY(!flyout());
+    }
+    void wheelUsesPixelDeltasAndIgnoresAZeroVerticalDelta() {
+        auto w = openAt(dir(QStringLiteral("muitas")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 15);
+        auto* f = flyoutObj();
+        QTest::qWait(250);
+        const QPointF pos(f->width() / 2.0, 50), global = f->mapToGlobal(pos);
+        auto wheel = [&](QPoint pixel, QPoint angle) {
+            QWheelEvent e(pos, global, pixel, angle, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+            QApplication::sendEvent(f, &e);
+        };
+        wheel(QPoint(0, 0), QPoint(0, 0));         // the old code scrolled one row down for y == 0
+        QCOMPARE(f->scrollOffset(), 0);
+        wheel(QPoint(0, 0), QPoint(120, 0));       // horizontal wheel: nothing
+        QCOMPARE(f->scrollOffset(), 0);
+        wheel(QPoint(0, -20), QPoint(0, -15));     // touchpad: its own pixels
+        QCOMPARE(f->scrollOffset(), 20);
+        wheel(QPoint(0, 0), QPoint(0, -120));      // one notch = one row
+        QCOMPARE(f->scrollOffset(), 20 + 34);
+        wheel(QPoint(0, 0), QPoint(0, 120));
+        QCOMPARE(f->scrollOffset(), 20);
+        wheel(QPoint(0, 500), QPoint(0, 0));       // clamped
+        QCOMPARE(f->scrollOffset(), 0);
+        wheel(QPoint(0, -5000), QPoint(0, 0));
+        QCOMPARE(f->scrollOffset(), 5 * 34);       // 15 rows, 10 visible
+        f->close();
+    }
+    void theFlyoutIsAListOfListItemsForAssistiveTechnology() {
+        QAccessible::setActive(true);
+        auto w = openAt(dir(QStringLiteral("Alfa")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 2);
+        QAccessibleInterface* list = QAccessible::queryAccessibleInterface(flyout());
+        QVERIFY(list);
+        QCOMPARE(list->role(), QAccessible::List);
+        QCOMPARE(list->text(QAccessible::Name), QStringLiteral("Subpastas de Alfa"));
+        QCOMPARE(list->childCount(), 2);
+        QAccessibleInterface* first = list->child(0);
+        QAccessibleInterface* second = list->child(1);
+        QVERIFY(first && second);
+        QCOMPARE(first->role(), QAccessible::ListItem);
+        QCOMPARE(first->text(QAccessible::Name), QStringLiteral("sub1"));
+        QCOMPARE(second->text(QAccessible::Name), QStringLiteral("Sub2"));
+        QCOMPARE(list->indexOfChild(second), 1);
+        QVERIFY(first->parent() == list);
+        QVERIFY(!first->rect().isEmpty());
+        QVERIFY(!first->state().focused);
+        QTest::keyClick(flyout(), Qt::Key_Down);
+        QVERIFY(first->state().focused && first->state().selected);
+        QVERIFY(!second->state().focused);
+        QCOMPARE(list->focusChild(), first);
+        QTest::keyClick(flyout(), Qt::Key_Down);
+        QVERIFY(second->state().focused && !first->state().focused);
+        QAccessibleActionInterface* action = second->actionInterface();
+        QVERIFY(action);
+        QVERIFY(action->actionNames().contains(QAccessibleActionInterface::pressAction()));
+        action->doAction(QAccessibleActionInterface::pressAction());
+        QTRY_VERIFY(w->currentPage()->path() == pathOf(dir(QStringLiteral("Alfa/Sub2"))));
+        QTRY_VERIFY(!flyout());
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir config;
+    if(!config.isValid()) return 2;
+    qputenv("QT_QPA_PLATFORMTHEME", "");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", noBus);
+    qputenv("HOME", config.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+    qputenv("XDG_DATA_HOME", (config.path() + QStringLiteral("/data")).toUtf8());
+    qputenv("XDG_CACHE_HOME", (config.path() + QStringLiteral("/cache")).toUtf8());
+    qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(QStringLiteral("addressflyout-test"));
+    Fm::FolderConfig::init((config.path() + QStringLiteral("/folders.conf")).toUtf8().constData());
+    app.setQuitOnLastWindowClosed(false);
+    AddressFlyoutTest t;
+    return QTest::qExec(&t, argc, argv);
+}
+#include "tst_addressbar_flyout.moc"
