@@ -309,6 +309,26 @@ private Q_SLOTS:
         }
     }
 
+    // Wave 6 (item 4): the entries the APP itself adds to the modern menu are Portuguese in the source, so they do not depend on an installed
+    // catalogue ("Open in Terminal" showed in English wherever pcmanfm-qt_pt_BR.qm was not found or the locale was not pt). The libfm-qt entries
+    // (Open, Open With, Create New...) come from libfm's own catalogue, an environment matter, and are not asserted here.
+    void modernMenuEntriesOfTheAppAreInPortugueseWithoutACatalogue() {
+        settings().setClassicContextMenu(false);
+        MainWindow w(path(root_->path()));
+        w.show();
+        rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) {
+            QVERIFY(find(m, QStringLiteral("Abrir em nova guia")));
+            QVERIFY(find(m, QStringLiteral("Abrir em nova janela")));
+            QVERIFY(find(m, QStringLiteral("Abrir no Terminal")));
+            for(QAction* a : m->actions()) QVERIFY2(!plain(a->text()).startsWith(QStringLiteral("Open in")), qPrintable(a->text()));
+        });
+        QVERIFY(!QTest::currentTestFailed());
+        rightClick(w, QString(), [&](QMenu* m) {
+            QVERIFY(find(m, QStringLiteral("Abrir no Terminal")));
+            for(QAction* a : m->actions()) QVERIFY2(!plain(a->text()).startsWith(QStringLiteral("Open in")), qPrintable(a->text()));
+        });
+    }
+
     // D6 no menu clássico: só o Terminal ganha a arte Clean; os demais itens continuam sem ícone, em um ou vários itens.
     void classicMenuKeepsIconsClearedExceptTheCleanTerminal() {
         if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
