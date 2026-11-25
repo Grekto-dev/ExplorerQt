@@ -594,6 +594,9 @@ private Q_SLOTS:
         QVERIFY2(text.contains(S("line1\\nline2")), "a line break inside an argument must be visible as an escape");
         QVERIFY(text.contains(S("*.png")) && text.contains(S("image/*")) && text.contains(S("*.tmp")));   // the filters are part of what is confirmed
         QVERIFY(text.contains(S("python3")));
+        // the list row is elided in the middle by the column, so what could hide there is announced at its start
+        const QString row0 = dlg->commandTree()->topLevelItem(0)->text(2);
+        QVERIFY2(row0.startsWith(S("[LINHA LONGA]")) && row0.contains(S("[NÃO ASCII]")), qPrintable(row0.left(60)));
         // the interpreter running inline code is flagged like a shell, in the list and in the panel
         QVERIFY(dlg->commandTree()->topLevelItem(1)->text(2).contains(S("SHELL")));
         QVERIFY(text.contains(S("[SHELL]")));

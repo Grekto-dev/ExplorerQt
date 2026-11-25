@@ -1769,17 +1769,21 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
             auto* item = new QTreeWidgetItem(commands_);
             item->setText(0, c.pointer);
             item->setText(1, c.label);
+            // The list is a SUMMARY (a long row is elided in the middle, as the text-fit contract of the application requires); what could hide in
+            // that middle is announced at the START of the row, where it is always visible, and the panel below shows every command in FULL.
             QString line = c.commandLine;
+            bool longLine = c.command.program.size() > kLongLine, nonAscii = false;
+            const auto scan = [&](const QString& t) { longLine = longLine || t.size() > kLongLine; for(const QChar ch : t) nonAscii = nonAscii || ch.unicode() > 0x7f; };
+            scan(c.command.program);
+            for(const QString& a : c.command.args) scan(a);
+            if(nonAscii) line = tr("[NÃO ASCII] ") + line;
+            if(longLine) line = tr("[LINHA LONGA] ") + line;
             if(c.shell) line = tr("[SHELL] ") + line;
             item->setText(2, line);
-            for(int col = 0; col < 3; ++col) {
-                // the list is a summary (its rows are cut to the column); the panel below shows each command in FULL, so the tooltip only points there
-                item->setToolTip(col, item->text(col).size() > 300 ? item->text(col).left(300) + tr("…  (o comando inteiro está no painel abaixo)") : item->text(col));
-                item->setData(col, kTextFitElidableRole, true);
-            }
+            for(int col = 0; col < 3; ++col) { item->setToolTip(col, item->text(col)); item->setData(col, kTextFitElidableRole, true); }
             if(c.shell) { item->setForeground(2, QColor(0xb3, 0x26, 0x1e)); item->setData(0, Qt::UserRole, true); }
         }
-        commands_->setTextElideMode(Qt::ElideRight);   // the beginning (program, [SHELL]) stays visible; nothing is hidden in the middle
+        commands_->setTextElideMode(Qt::ElideMiddle);   // the whole text is the tooltip and, below, the panel
         commands_->header()->setSectionResizeMode(0, QHeaderView::Interactive);
         commands_->header()->setSectionResizeMode(1, QHeaderView::Interactive);
         commands_->header()->setSectionResizeMode(2, QHeaderView::Stretch);
