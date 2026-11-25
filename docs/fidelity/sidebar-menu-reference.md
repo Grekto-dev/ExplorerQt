@@ -69,7 +69,13 @@ Legenda: ✔ implementado · ✖ omitido (motivo na tabela abaixo) · ◐ condic
 - Excluir/Renomear usam `FileOperation::trashFiles` e `renameFile` (mesmos diálogos do menu de arquivos); Propriedades usa `showExplorerProperties` (janela própria do ramo props, API atual).
 
 ## Item 7
-`NavTree::viewportEvent` define `Qt::PointingHandCursor` no viewport sobre uma linha (32 px) e remove o cursor sobre o fundo, o recuo de 6 px acima do Início, o vão do divisor e fora do painel. Nenhuma regra de fonte/QSS muda ao passar o mouse (teste varre `underline`/`text-decoration` e corridas horizontais de tinta sob o rótulo).
+`NavTree::viewportEvent` define `Qt::PointingHandCursor` no viewport sobre uma linha (32 px) e remove o cursor sobre o fundo, o recuo de 6 px acima do Início, o vão do divisor e fora do painel. Nenhuma regra de fonte/QSS muda ao passar o mouse; o teste mede **pixels** (sem corrida horizontal de tinta com a cor do rótulo sob ele em hover, e o detetor é provado primeiro numa fonte sublinhada) além de varrer o QSS.
+
+**Vão de 6 px / divisor**: clique esquerdo (press/release/duplo/meio), hover (preenchimento), cursor de mão e menu de contexto usam o mesmo `hitIndex` (só os 32 px de conteúdo): no vão não há hover, clique, mão nem menu (teste `thePaddingOfARowIsBackgroundForHoverClickAndCursor`).
+
+**Teclas de acesso**: "Fixar no Acesso rápido" sai SEM tecla (`[-]`, REPORT §3.3) em C:, CD (sob o PC e na raiz) e unidade de rede, também com Shift; nos demais tipos é `&A`; "Desafixar" e "Fixar pasta atual…" conforme o REPORT. `accessKeysOfEveryCapturedSceneAreTheReportOnes` confere a sequência de teclas de cada cena capturada (transcrita do REPORT).
+
+**Pasta pessoal**: marcada no rebuild pela identidade do item `home` (papel `Qt::UserRole+103`), não por igualdade de texto de caminho. **Enviar para**: monta o `FileInfo` só com o caminho (sem `g_file_query_info` síncrono na UI a cada clique direito; Propriedades/Renomear continuam consultando, uma vez, por ação). **Excluir/Renomear/Esvaziar Lixeira** têm teste que aciona o comando real (diálogo de confirmação/renomear, `explorerNavRunCommand`) e confere que age só sobre o caminho do nó clicado, em HOME descartável (a Lixeira usa um alvo substituto por `explorerNavSetEmptyTrashTarget`, nunca a lixeira real).
 
 ## Item 11
 `kExplorerNavTopInset = 6` px (REPORT §5, igual no claro e no escuro): a primeira linha do painel ocupa 6 + 32 px; pintura, destaque e acerto do mouse usam só os 32 px de baixo. Teste mede o topo do preenchimento da linha selecionada contra o topo do viewport em DPR 1, 1,5 e 2.

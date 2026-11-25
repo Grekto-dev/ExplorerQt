@@ -405,50 +405,71 @@ int textColumnShift(const QMenu* menu) {
     return icons ? kIconSize + 4 : (marks ? kIndicatorSize : 0);
 }
 
+// Everything a classic menu or submenu needs, once per QMenu (idempotent): translucent popup + shadow, the width/text-column fit at every
+// popup, the mnemonic style and the submenu placement filter. Also adopts the submenus that exist at that moment AND, at every popup, the ones
+// created after the style was applied (libfm builds "Novo" in its own aboutToShow, a submenu can be attached later): `root` owns the
+// shared style/filter objects.
+void adoptMenu(QMenu* root, QMenu* m);
+
+// The shared helpers hang off the root menu (no Q_OBJECT: found by dynamic type among its direct children).
+template<class T> T* sharedChild(QMenu* root) {
+    for(QObject* c : root->children()) if(auto* t = dynamic_cast<T*>(c)) return t;
+    return nullptr;
+}
+
+void adoptSubmenus(QMenu* root, QMenu* m) {
+    QList<QMenu*> subs = m->findChildren<QMenu*>();
+    for(const QAction* a : m->actions()) if(QMenu* sub = a->menu()) if(!subs.contains(sub)) subs << sub;
+    for(QMenu* sub : std::as_const(subs)) if(sub != m) adoptMenu(root, sub);
+}
+
+void adoptMenu(QMenu* root, QMenu* m) {
+    if(!m->property("explorerAdopted").toBool()) {
+        m->setProperty("explorerAdopted", true);
+        m->setWindowFlag(Qt::NoDropShadowWindowHint, true);
+        if(compositingAvailable()) {
+            // Rounded outer corners and the drop shadow need real compositing (see compositingAvailable()); without it the popup is opaque and square.
+            m->setAttribute(Qt::WA_TranslucentBackground, true);
+            if(!m->property("explorerShadow").toBool()) { m->setProperty("explorerShadow", true); new ShadowController(m); }
+        }
+        // Width follows the content (see classicMenuWidth): recomputed on every popup, after libfm filled lazy submenus (Novo) in its own aboutToShow.
+        QPointer<QMenu> rootGuard(root);
+        QObject::connect(m, &QMenu::aboutToShow, m, [m, rootGuard] {
+            // Submenus created since the last popup join the style now (their own aboutToShow runs when they open).
+            if(rootGuard) adoptSubmenus(rootGuard, m);
+            // Qt puts an icon/check column in front of the text of EVERY row as soon as one row has an icon or a mark; Windows does not
+            // (the 36 px margin is always there). Take that column out of the item padding so the text stays at its measured origin.
+            const bool dark = ExplorerAnimation::darkMode();
+            const int shift = textColumnShift(m);
+            if(!m->property("explorerShift").isValid() || m->property("explorerShift").toInt() != shift || m->property("explorerShiftDark").toBool() != dark) {
+                m->setProperty("explorerShift", shift);
+                m->setProperty("explorerShiftDark", dark);
+                m->setStyleSheet(classicStyleSheet(dark, shift));
+            }
+            m->setMinimumWidth(classicMenuWidth(m));
+        });
+        if(auto* style = sharedChild<MnemonicStyle>(root)) m->setStyle(style);
+        if(auto* reveal = sharedChild<MnemonicReveal>(root)) m->installEventFilter(reveal);
+    }
+    adoptSubmenus(root, m);
+}
+
 void applyStyle(QMenu* menu) {
     const bool dark = ExplorerAnimation::darkMode();
     menu->setObjectName(QStringLiteral("explorerClassicMenu"));
     menu->setStyleSheet(classicStyleSheet(dark));
     menu->setToolTipsVisible(true);
-    // Rounded outer corners and the drop shadow need real compositing (see compositingAvailable()); without it the popup is opaque and square.
-    const bool composited = compositingAvailable();
-    QList<QMenu*> targets = menu->findChildren<QMenu*>();
-    targets.prepend(menu);
-    for(QMenu* m : targets) {
-        m->setWindowFlag(Qt::NoDropShadowWindowHint, true);
-        if(composited) {
-            m->setAttribute(Qt::WA_TranslucentBackground, true);
-            if(!m->property("explorerShadow").toBool()) { m->setProperty("explorerShadow", true); new ShadowController(m); }
-        }
+    // A second applyStyle on the same menu (theme change, re-arranged rows) resets the style sheet above to the base one: forget the
+    // text-column shift of every menu of the tree so that the next popup applies it again (a stale "explorerShift" used to skip it).
+    QList<QMenu*> tree = menu->findChildren<QMenu*>();
+    tree.prepend(menu);
+    for(QMenu* m : std::as_const(tree)) m->setProperty("explorerShift", QVariant());
+    if(!sharedChild<MnemonicStyle>(menu)) {
+        auto* style = new MnemonicStyle;
+        style->setParent(menu);
+        new MnemonicReveal(menu);
     }
-    // Width follows the content (see classicMenuWidth): recomputed on every popup, after libfm filled lazy submenus (Novo) in its own aboutToShow.
-    {
-        QList<QMenu*> every = menu->findChildren<QMenu*>();
-        every.prepend(menu);
-        for(QMenu* m : every) {
-            if(m->property("explorerWidth").toBool()) continue;
-            m->setProperty("explorerWidth", true);
-            QObject::connect(m, &QMenu::aboutToShow, m, [m, dark] {
-                // Qt puts an icon/check column in front of the text of EVERY row as soon as one row has an icon or a mark; Windows does not
-                // (the 36 px margin is always there). Take that column out of the item padding so the text stays at its measured origin.
-                const int shift = textColumnShift(m);
-                if(!m->property("explorerShift").isValid() || m->property("explorerShift").toInt() != shift) {
-                    m->setProperty("explorerShift", shift);
-                    m->setStyleSheet(classicStyleSheet(dark, shift));
-                }
-                m->setMinimumWidth(classicMenuWidth(m));
-            });
-        }
-    }
-    auto* style = new MnemonicStyle;
-    style->setParent(menu);
-    auto* reveal = new MnemonicReveal(menu);
-    QList<QMenu*> all = menu->findChildren<QMenu*>();
-    all.prepend(menu);
-    for(QMenu* m : all) {
-        m->setStyle(style);
-        m->installEventFilter(reveal);
-    }
+    adoptMenu(menu, menu);
 }
 
 }  // namespace

@@ -5,7 +5,9 @@ target_compile_options(tst_ctxmenu PRIVATE -fexceptions)
 target_include_directories(tst_ctxmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_ctxmenu PRIVATE
     CTXMENU_REFERENCE_DIR="${PROJECT_SOURCE_DIR}/.state/p5/classic-ctx-20261121"
-    CTXMENU_REFERENCE_ALT="${PROJECT_SOURCE_DIR}/../../p5/classic-ctx-20261121")
+    CTXMENU_REFERENCE_ALT="${PROJECT_SOURCE_DIR}/../../p5/classic-ctx-20261121"
+    CTXMENU_SIDEBAR_REFERENCE_DIR="${PROJECT_SOURCE_DIR}/.state/p8/ref/menus"
+    CTXMENU_SIDEBAR_REFERENCE_ALT="${PROJECT_SOURCE_DIR}/../../p8/ref/menus")
 target_link_libraries(tst_ctxmenu PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-ctxmenu COMMAND tst_ctxmenu)
 set_tests_properties(explorer-ctxmenu PROPERTIES TIMEOUT 120
