@@ -5,6 +5,7 @@
 // widths and (through the CTest entries) three device pixel ratios; the free space comes from a worker thread.
 #include "application.h"
 #include "explorerfreespace.h"
+#include "explorerwindowshape.h"
 #include "explorericons.h"
 #include "explorerstyle_nav.h"
 #include "mainwindow.h"
@@ -22,6 +23,8 @@
 #include <QThread>
 #include <QToolButton>
 #include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <mutex>
 
 using namespace PCManFM;
@@ -61,6 +64,24 @@ struct FakeDrives {
         if(free.contains(where)) { out.valid = true; out.freeBytes = free.value(where); out.totalBytes = free.value(where) * 2; }
         return out;
     }
+};
+
+// A drive that never answers (a dead NFS/FUSE mount): every path under /hung blocks until released; anything else answers at once.
+struct HungDrives {
+    std::mutex m;
+    std::condition_variable cv;
+    bool released = false;
+    QHash<QString, int> calls;
+    Info answer(const QString& where) {
+        std::unique_lock<std::mutex> lock(m);
+        ++calls[where];
+        if(where.startsWith(QStringLiteral("/hung"))) cv.wait_for(lock, std::chrono::seconds(25), [&] { return released; });
+        Info out;
+        if(!where.startsWith(QStringLiteral("/hung"))) { out.valid = true; out.freeBytes = kGiB; out.totalBytes = 2 * kGiB; }
+        return out;
+    }
+    int count(const QString& where) { std::lock_guard<std::mutex> lock(m); return calls.value(where); }
+    void release() { { std::lock_guard<std::mutex> lock(m); released = true; } cv.notify_all(); }
 };
 }   // namespace
 
@@ -186,19 +207,28 @@ private Q_SLOTS:
         auto* label = bar->centerLabel();
         QVERIFY(label->isVisible());
         QCOMPARE(label->text(), QStringLiteral("9 itens, 52,5 GB livres"));        // wide enough: not elided
-        // geometry: the label's centre is the bar's centre, which is the window's centre
+        // geometry: the label's centre is the bar's centre, which is the centre of the VISIBLE window (with a shadow margin around it the window
+        // widget is larger than what is drawn: both margins are equal, so the visible centre is the widget's too, but it is the visible frame we measure)
+        const bool shadow = qgetenv("EXPLORER_WINDOW_SHADOW") == "1";
+        const QRect visible = ExplorerWindowShapeController::visibleFrame(&w);
+        if(shadow) {
+            auto* shape = ExplorerWindowShapeController::of(&w);
+            QVERIFY2(shape && shape->margin() > 0, "the shadow variant did not get its shadow margin");
+            QVERIFY(visible.width() < w.width());
+        }
+        const double visibleCentre = visible.x() + visible.width() / 2.0;
         const QPoint barOrigin = bar->mapTo(&w, QPoint(0, 0));
-        QVERIFY2(qAbs(barOrigin.x() + bar->width() / 2.0 - w.width() / 2.0) <= 1.0, qPrintable(QStringLiteral("the bar is not centred on the window: x %1 w %2 window %3").arg(barOrigin.x()).arg(bar->width()).arg(w.width())));
+        QVERIFY2(qAbs(barOrigin.x() + bar->width() / 2.0 - visibleCentre) <= 1.0, qPrintable(QStringLiteral("the bar is not centred on the visible window: x %1 w %2 visible centre %3").arg(barOrigin.x()).arg(bar->width()).arg(visibleCentre)));
         const double labelCentre = label->x() + label->width() / 2.0;
         QVERIFY2(qAbs(labelCentre - bar->width() / 2.0) <= 0.5, qPrintable(QStringLiteral("label centre %1 bar centre %2").arg(labelCentre).arg(bar->width() / 2.0)));
-        // pixels of the real window: the text's ink is centred on the window (<= 1.5 logical px: side bearings of the first/last glyph)
+        // pixels of the real window: the text's ink is centred on the visible window (<= 1.5 logical px: side bearings of the first/last glyph)
         const QImage shot = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
         const double d = shot.devicePixelRatio() > 0 ? shot.devicePixelRatio() : 1.0;
         const QRect roi(qRound((barOrigin.x() + label->x() - 2) * d), qRound((barOrigin.y() + 2) * d), qRound((label->width() + 4) * d), qRound((bar->height() - 4) * d));
         const Ink ink = inkOf(shot, roi);
         QVERIFY2(ink.any, "no text ink found in the centred label");
-        const double windowCentre = shot.width() / 2.0;
-        QVERIFY2(qAbs(ink.centre - windowCentre) <= 1.5 * d, qPrintable(QStringLiteral("ink centre %1 px, window centre %2 px (dpr %3, width %4)").arg(ink.centre).arg(windowCentre).arg(d).arg(width)));
+        const double windowCentre = visibleCentre * d;
+        QVERIFY2(qAbs(ink.centre - windowCentre) <= 1.5 * d, qPrintable(QStringLiteral("ink centre %1 px, visible window centre %2 px (dpr %3, width %4)").arg(ink.centre).arg(windowCentre).arg(d).arg(width)));
         // it is not the centre of the free room between the other items: that would be to the left of the window centre by (modeButtons - margin) / 2
         QVERIFY(qAbs(ink.centre - windowCentre) < 0.75 * (2 * kExplorerStatusButtonSize - 11) / 2.0 * d + 1);
         // no overlap with the mode buttons at the right, nor with the left margin
@@ -410,6 +440,99 @@ private Q_SLOTS:
         QVERIFY(label->geometry().right() < details->mapTo(&bar, QPoint(0, 0)).x());
         QVERIFY2(qAbs(label->x() + label->width() / 2.0 - bar.width() / 2.0) <= 0.5, "even elided it is centred");
         QVERIFY(QFontMetricsF(label->font()).horizontalAdvance(label->text()) <= label->width() + 0.5);   // what is painted fits its label
+    }
+
+    // ---- security review (free space): a hung mount must not take the free space away from every window --------------------------------
+    void aHungDriveDoesNotLeaveOtherWindowsWithoutFreeSpace() {
+        HungDrives hung;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        ExplorerFreeSpace dead, healthy;
+        dead.setActive(true);
+        dead.setLocation(QStringLiteral("/hung/a"));
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/a")) == 1, 3000);      // the query is stuck in the dead mount
+        healthy.setActive(true);
+        healthy.setLocation(QStringLiteral("/fast/b"));
+        QTRY_VERIFY_WITH_TIMEOUT(healthy.info().valid, 3000);                            // one stuck thread must not starve the others
+        QCOMPARE(healthy.info().freeBytes, kGiB);
+        hung.release();
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    void aHungQueryIsGivenUpOnAndNeverQueuedTwiceForTheSamePath() {
+        HungDrives hung;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryTimeout(300);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        ExplorerFreeSpace space;
+        QList<Info> seen;
+        connect(&space, &ExplorerFreeSpace::changed, this, [&](const Info& i) { seen << i; });
+        space.setActive(true);
+        space.setLocation(QStringLiteral("/hung/x"));
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/x")) == 1, 3000);
+        for(int i = 0; i < 6; ++i) { space.refresh(); QTest::qWait(90); }                // the folder keeps changing / the timer keeps ticking
+        QCOMPARE(hung.count(QStringLiteral("/hung/x")), 1);                              // ...but nothing new is started for a path that is still stuck
+        QVERIFY(!space.info().valid);                                                    // no free space shown for the stuck drive
+        hung.release();
+        QTest::qWait(500);                                                               // the stuck call returns now: at most ONE re-ask, not one per refresh()
+        QVERIFY2(hung.count(QStringLiteral("/hung/x")) <= 2, qPrintable(QString::number(hung.count(QStringLiteral("/hung/x")))));
+        // and the window recovers when it goes to a healthy folder
+        space.setLocation(QStringLiteral("/fast/y"));
+        QTRY_VERIFY_WITH_TIMEOUT(space.info().valid, 3000);
+        ExplorerFreeSpace::setQueryTimeout(0);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    void aHiddenWindowAsksNothing() {
+        useFakeDrives();
+        ExplorerFreeSpace::setTimings(10, 100, 20);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        QVERIFY(QFile(fx.filePath(QStringLiteral("a.txt"))).open(QIODevice::WriteOnly));
+        drives_.free.insert(fx.path(), k52_5);
+        MainWindow w(fp(fx.path()));
+        enable(w, true);
+        show(w, 900);
+        const auto asked = [&] { std::lock_guard<std::mutex> lock(drives_.m); return drives_.asked.size(); };
+        QTRY_VERIFY_WITH_TIMEOUT(asked() >= 2, 4000);                                    // visible: it asks, and keeps asking periodically
+        QVERIFY(spaceOf(w)->active());
+        w.hide();
+        QTest::qWait(250);                                                               // let a call in flight finish
+        QVERIFY2(!spaceOf(w)->active(), "a hidden window keeps asking for the free space");
+        const int n = asked();
+        QTest::qWait(600);                                                               // six periods
+        QCOMPARE(asked(), n);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        QTRY_VERIFY_WITH_TIMEOUT(asked() > n, 4000);                                     // shown again: the answer comes back
+        QTRY_VERIFY(centerText(w).endsWith(QStringLiteral("livres")));
+        // minimised is hidden for this purpose too
+        w.showMinimized();
+        QTest::qWait(250);
+        if(w.isMinimized()) {
+            QVERIFY(!spaceOf(w)->active());
+            const int m = asked();
+            QTest::qWait(500);
+            QCOMPARE(asked(), m);
+        }
+    }
+    // The room on the right is what the bar really reserves (where the placeholder of the mode buttons sits), not the buttons' own width: anything
+    // between them and the bar's edge (a right margin, the shadow margin of a framed window) is part of it. Elided text must keep clear of the buttons.
+    void aBarWithARightMarginKeepsTheElidedTextClearOfTheButtons() {
+        for(const int margin : {0, 12, 24}) {
+            StatusBar bar;
+            bar.setContentsMargins(0, 0, margin, 0);
+            bar.resize(260, 24);
+            bar.setCenteredInfo(true);
+            bar.setStatus(QStringLiteral("123.456 itens"), explorerStatusSelectionText(123456, 123456789, true));
+            bar.setFreeSpace(qint64(k52_5));
+            bar.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&bar));
+            QTest::qWait(30);
+            auto* label = bar.centerLabel();
+            auto* details = bar.findChild<QToolButton*>(QStringLiteral("explorerStatusDetails"));
+            const int buttonsLeft = details->mapTo(&bar, QPoint(0, 0)).x();
+            QVERIFY2(label->text().contains(QChar(0x2026)), "the text is meant to be elided in this test");
+            QVERIFY2(label->geometry().right() + 8 <= buttonsLeft + 1, qPrintable(QStringLiteral("margin %1: label right edge %2, first button at %3").arg(margin).arg(label->geometry().right()).arg(buttonsLeft)));
+            QVERIFY2(qAbs(label->x() + label->width() / 2.0 - bar.width() / 2.0) <= 0.5, "and it is still centred on the bar");
+        }
     }
     void turningTheOptionOffRestoresTheLeftText() {
         useFakeDrives();

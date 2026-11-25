@@ -236,7 +236,7 @@ MainWindow::MainWindow(Fm::FilePath path):
         ui.statusbar->setFreeSpace(info.valid ? qint64(info.freeBytes) : -1);
     });
     ui.statusbar->setCenteredInfo(settings.centeredStatusInfo());
-    freeSpace_->setActive(settings.centeredStatusInfo());
+    syncFreeSpaceActivity();
 
     // setup the splitter
     ui.splitter->setStretchFactor(1, 1); // only the right pane can be stretched
@@ -1737,6 +1737,15 @@ void MainWindow::updateStatusBarForCurrentPage() {
 }
 
 // The drive whose free space the centred status text shows: the folder of the page; nothing for the virtual pages (Este Computador, search...).
+// The free space is asked only while it is shown: option on AND the window visible and not minimised (a hidden window must not keep touching drives).
+void MainWindow::syncFreeSpaceActivity() {
+    if(!freeSpace_) return;
+    const bool want = static_cast<Application*>(qApp)->settings().centeredStatusInfo() && isVisible() && !isMinimized();
+    if(want == freeSpace_->active()) return;
+    freeSpace_->setActive(want);
+    if(want) updateFreeSpaceLocation(currentPage());
+}
+
 void MainWindow::updateFreeSpaceLocation(TabPage* tabPage) {
     if(!freeSpace_ || !tabPage) return;
     QString where;
@@ -2295,6 +2304,11 @@ bool MainWindow::event(QEvent* event) {
     case QEvent::WindowActivate:
         lastActive_ = this;
         break;
+    case QEvent::Show:
+    case QEvent::Hide:
+    case QEvent::WindowStateChange:
+        QTimer::singleShot(0, this, [this] { syncFreeSpaceActivity(); });   // after the new visibility/state is in force
+        break;
     default:
         break;
     }
@@ -2589,10 +2603,7 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
 void MainWindow::updateFromSettings(Settings& settings) {
     ui.actionShowThumbnails->setChecked(settings.showThumbnails());
     ui.statusbar->setCenteredInfo(settings.centeredStatusInfo());
-    if(freeSpace_) {
-        freeSpace_->setActive(settings.centeredStatusInfo());
-        if(settings.centeredStatusInfo()) updateFreeSpaceLocation(currentPage());
-    }
+    syncFreeSpaceActivity();
     // apply settings
 
     // menu

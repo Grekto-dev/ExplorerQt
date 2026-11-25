@@ -194,7 +194,14 @@ ExecState execStateOf(mode_t mode) {
 }
 
 mode_t execApply(mode_t mode, bool allow) {
-    return allow ? mode_t(mode | execWanted(mode)) : mode_t(mode & ~mode_t(0111));
+    if(!allow) return mode_t(mode & ~mode_t(0111));
+    mode_t next = mode_t(mode | execWanted(mode));
+    // set-user-ID / set-group-ID only act when the owner / group may execute the file: on a file nobody could run they are inert. Giving the
+    // file the x bit would ARM them (04644 -> 04755: it would start to run as its owner), which the box never promised: they are cleared when
+    // this very change is what would activate them. One that already acted (04755) is left alone.
+    if((next & S_IXUSR) && !(mode & S_IXUSR)) next &= ~mode_t(S_ISUID);
+    if((next & S_IXGRP) && !(mode & S_IXGRP)) next &= ~mode_t(S_ISGID);
+    return next;
 }
 
 ExecState execAggregate(const QList<ExecState>& states) {
@@ -227,6 +234,13 @@ ExecEligibility execEligibilityForPath(const QString& path) {
     return execEligibility(st, geteuid(), readOnlyFs);
 }
 
+namespace {
+QByteArray& procFdDir() { static QByteArray d = "/proc/self/fd"; return d; }
+int (*&chmodFn())(const char*, mode_t) { static int (*f)(const char*, mode_t) = &::chmod; return f; }
+}   // namespace
+void setProcFdDirForTest(const QString& dir) { procFdDir() = dir.isEmpty() ? QByteArray("/proc/self/fd") : QFile::encodeName(dir); }
+void setChmodForTest(int (*fn)(const char*, mode_t)) { chmodFn() = fn ? fn : &::chmod; }
+
 bool setExecutable(const QString& path, bool allow, QString* error) {
     const auto fail = [&](const QString& why) {
         if(error) *error = QStringLiteral("%1: %2").arg(path, why);
@@ -249,11 +263,23 @@ bool setExecutable(const QString& path, bool allow, QString* error) {
     int err = 0;
     if(next != (st.st_mode & 07777)) {
         // chmod() on the descriptor's /proc entry acts on the inode the descriptor holds (fchmod() refuses O_PATH descriptors).
-        const QByteArray viaProc = "/proc/self/fd/" + QByteArray::number(fd);
-        if(chmod(viaProc.constData(), next) != 0) { ok = false; err = errno; }
+        const QByteArray viaProc = procFdDir() + "/" + QByteArray::number(fd);
+        if(chmodFn()(viaProc.constData(), next) != 0) { ok = false; err = errno; }
+        else {
+            // Some filesystems (vfat, ntfs, a few FUSE mounts) accept chmod and keep a fixed mode: read the mode back before saying it worked.
+            struct stat after;
+            if(fstat(fd, &after) == 0 && (after.st_mode & 0111) != (next & 0111)) {
+                close(fd);
+                return fail(QStringLiteral("o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, "
+                                           "que têm um modo fixo para todos os arquivos)"));
+            }
+        }
     }
     close(fd);
-    return ok ? true : fail(QString::fromLocal8Bit(strerror(err)));
+    if(ok) return true;
+    if(err == ENOENT && access(procFdDir().constData(), F_OK) != 0)
+        return fail(QStringLiteral("não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)"));
+    return fail(QString::fromLocal8Bit(strerror(err)));
 }
 
 bool renameEntry(const QString& path, const QString& newName, QString* newPath, QString* error) {

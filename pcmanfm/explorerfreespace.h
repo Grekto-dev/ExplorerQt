@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Free space of the drive that holds the folder shown in a window, for the optional centred status-bar text ("9 itens, 52,5 GB livres").
-// The question is asked on a worker thread (QStorageInfo for local paths, GIO for the others), never on the GUI thread: a stale network
-// mount can block for minutes. Answers are tagged with a generation so a slow answer for the previous folder is dropped.
+// The question is asked on a worker thread of its own per query (QStorageInfo for local paths, GIO for the others), never on the GUI thread: a stale
+// network mount can block for minutes. A query that takes longer than queryTimeoutMs() is given up on (the window shows no space for it); its
+// thread is left to finish by itself, nothing new is started for the same path meanwhile, and at most a few such threads exist at any time.
+// Nothing is asked while the option is off or the window is hidden/minimised (MainWindow turns setActive off then). Answers are tagged with a generation so a slow answer for the previous folder is dropped.
 #ifndef PCMANFM_EXPLORERFREESPACE_H
 #define PCMANFM_EXPLORERFREESPACE_H
 
 #include <QObject>
+#include <QSet>
 #include <QString>
 #include <functional>
 
@@ -54,6 +57,9 @@ public:
     static int minIntervalMs();
     // Test seam: shorter timings (0/negative = the default of that one).
     static void setTimings(int debounce, int period, int minInterval);
+    // How long a query may run before its answer is given up on (ms; 0/negative = the default, 5000). Test seam as well.
+    static void setQueryTimeout(int ms);
+    static int queryTimeoutMs();
 
 Q_SIGNALS:
     // Emitted on the GUI thread whenever the known answer for the current location changes (also to "no answer" on a folder change).
@@ -61,6 +67,8 @@ Q_SIGNALS:
 
 private:
     void start();
+    void onQueryEnded(const QString& where);   // GUI thread: a worker came back (late or not)
+    void onTimeout();                          // GUI thread: the current query has taken too long
 
     QString location_;
     Info info_;
@@ -69,6 +77,9 @@ private:
     qint64 lastStartMs_ = -1000000;
     QTimer* debounce_ = nullptr;
     QTimer* periodic_ = nullptr;
+    QTimer* timeout_ = nullptr;
+    QSet<QString> running_;                // paths with a worker still out (a stuck one stays here until it returns: never a second one beside it)
+    bool pending_ = false;                 // asked again while one was still out: one more ask when it returns
 };
 
 }   // namespace PCManFM

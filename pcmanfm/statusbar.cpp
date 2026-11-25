@@ -169,6 +169,7 @@ bool StatusBar::eventFilter(QObject* watched, QEvent* event) {
     if(watched == modeReserve_ && modeBox_ && (event->type() == QEvent::Move || event->type() == QEvent::Resize || event->type() == QEvent::Show)) {
         modeBox_->setGeometry(modeReserve_->x(), 0, modeBox_->width(), height());
         modeBox_->raise();
+        updateCenter();   // the room on the right moved with it
     }
     return QStatusBar::eventFilter(watched, event);
 }
@@ -226,7 +227,9 @@ void StatusBar::updateCenter() {
     centerFull_ = explorerStatusCenteredText(total_, selection_, freeBytes_);
     const int barW = width();
     const int leftMargin = 11;                                           // where the left texts used to start
-    const int rightReserve = modeBox_ ? modeBox_->width() : 0;           // the mode buttons (fixed width, flush right)
+    // What the bar really keeps for the mode buttons: from their placeholder to the bar's right edge (the buttons' own width plus whatever sits
+    // between them and that edge: a right margin, the shadow margin of a framed window). Before the first layout the buttons' width stands in.
+    const int rightReserve = (modeReserve_ && modeReserve_->x() > 0) ? barW - modeReserve_->x() : (modeBox_ ? modeBox_->width() : 0);
     const int gap = 8;
     const int half = qMax(0, qMin(barW / 2 - leftMargin - gap, barW / 2 - rightReserve - gap));
     const int maxW = 2 * half;
