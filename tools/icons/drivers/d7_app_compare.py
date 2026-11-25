@@ -4,9 +4,10 @@
 
 Both images are turned into ink coverage maps (pixel luma between the local background and the measured ink luma) so that the
 different surface under the icon (Windows' translucent bar vs. our flat bar) does not count; SSIM (7x7, tools/icons/compare.ssim) and
-the IoU of the >0.25 coverage masks are computed with the cell aligned by the MEASURED crop origin of both (placed) and by the
+the IoU of the >0.25 coverage masks are computed with the cell aligned by the origin of each ink box (ink-centred/fitted, not a placement proof) and by the
 ink bounding box (shape-only).  usage: d7_app_compare.py <capture.png> <crop name e.g. dark-thispc> [--cell X Y]
-The capture is outside the repository (.state/cap-after); crops come from .state/p8/ref after the SHA check of d7_compare.load_crop.
+The capture is outside the repository (.state/cap-after); crops come from the reference tree of d7_compare (D7_REF / .state/p8/ref found upward)
+after the SHA check of d7_compare.load_crop.
 """
 import sys
 from pathlib import Path
@@ -58,7 +59,7 @@ def main():
     region = cov_all[:, 203:240]
     x0, y0, x1, y1 = ink_origin(region)
     x0 += 203; x1 += 203
-    # our crop: put OUR ink box's top-left where the reference's is (placed = measured origin of each ink box)
+    # our crop: put OUR ink box's top-left where the reference's is (ink-centred/fitted: the origin of each ink box)
     rx0, ry0, rx1, ry1 = ink_origin(ref[:, :40])
     ours = np.zeros_like(ref)
     h, w = ref.shape

@@ -40,6 +40,8 @@ Queixa (`.state/p8/user/3-context-width.png`): o menu do app era ~37 % mais larg
 ### Medição no Windows (px físicos a 100 %, `.state/p5/classic-ctx-20261121/`, escuro e claro)
 Medida em todas as caixas completas (bordas por colunas de runs ≥ 100 px; tinta do texto por linha, excluindo seta/ícone): **largura = x da tinta mais à direita da linha mais larga + 77**, sem largura mínima observada (menor caixa medida: 181):
 
+> Convenção de "tinta à direita": x do **último pixel entintado** (INCLUSIVO) da linha mais larga, contado a partir da coluna da borda esquerda (= 0); o avanço do texto termina 1 px depois (tinta + 1) e o avanço real é ≥ isso (bearing direito ≥ 0). Ler a tinta no lugar do avanço só pode subestimar a entrada da fórmula em 0–1 px (o viés −1 px que a tolerância ±1 absorve). O teste `widthFormulaReproducesTheWindowsCaptures` LÊ caixa e tinta dos PNGs (p5 e `.state/p8/ref/menus`, claro e escuro) com essa convenção; nenhum literal de medição. Em DPR 1,5/2 a tela offscreen virtual é alta (2400×3600) para que nenhum menu seja cortado e só tenha piso `>=`; o teste falha e nomeia o menu/DPR se algum ainda for.
+
 | Caixa | Linha mais larga (tinta, x desde a borda esq.) | Largura |
 |---|---|---|
 | fundo da pasta (claro e escuro) | "Personalizar esta pasta…" 37–163 | **240** |

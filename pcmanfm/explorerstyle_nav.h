@@ -6,9 +6,11 @@
 #include <QByteArray>
 #include <QColor>
 #include <QList>
+#include <QModelIndex>
 #include <QString>
 #include <QStringList>
 #include <QtGlobal>
+#include <functional>
 
 class QSplitter;
 class QTreeView;
@@ -61,6 +63,12 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter);
 // libfm places model (Fm::PlacesView stays alive but hidden: it owns the mount/eject/hide/context-menu logic and is driven by
 // the tree). nullptr when the pane is in the directory-tree mode.
 QTreeView* explorerNavTree(Fm::SidePane* pane);
+// Test seam: runs a command of the pane menu (an ExplorerNavMenu::Cmd value) on `node` exactly as its menu row does (Excluir, Renomear and
+// Esvaziar Lixeira show real dialogs; the Windows tables only offer Excluir/Renomear on tree folders, which this tree never builds).
+void explorerNavRunCommand(QTreeView* tree, int cmd, const QModelIndex& node);
+// Test seam: maps the URI that "Esvaziar Lixeira" deletes ("trash:///") to another one, so that a test can drive the real confirmation and the real
+// deletion on a disposable folder and never on the bin of whoever runs it. An empty function restores the production behaviour.
+void explorerNavSetEmptyTrashTarget(std::function<QString(const QString&)> hook);
 // Re-applies the stylesheet/tokens after a light<->dark change.
 void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
 

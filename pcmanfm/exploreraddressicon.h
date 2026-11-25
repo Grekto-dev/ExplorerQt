@@ -11,6 +11,7 @@
 #include <QImage>
 #include <QSize>
 #include <QString>
+#include <optional>
 #include <libfm-qt6/core/filepath.h>
 
 class QToolButton;
@@ -25,8 +26,14 @@ enum class Kind { Home = 0, Gallery, Computer, Network };
 // the Clean set always shows the silhouette. Decided at every paint, so a live Clean <-> Fluent switch follows it.
 inline constexpr bool kSilhouetteInFluent = true;
 
-// Whether the silhouette is what the first crumb paints right now (Clean set, or kSilhouetteInFluent).
+// Whether the silhouette is what the first crumb paints right now (Clean set, or silhouetteInFluent()).
 bool silhouetteActive();
+// kSilhouetteInFluent, unless a test replaced it (so that the "false" branch of the revert point is exercised, not only promised).
+bool silhouetteInFluent();
+// Test seams (nullopt restores the production behaviour): replace kSilhouetteInFluent; replace the SVG bytes of every glyph (e.g. garbage,
+// to simulate a Qt without a working SVG image plugin: render() then returns a null image and the crumb must fall back to its previous icon).
+void setSilhouetteInFluentOverride(std::optional<bool> value);
+void setSvgSourceOverride(std::optional<QByteArray> svg);
 
 // Glyph for the root of `current` (the bar's path): trash://, computer://, native folders, bibliotecas -> Computer (the monitor serves all
 // of them in the reference); the user's home folder -> Home (the Inicio page); network://, smb://, sftp://, ftp://... -> Network;

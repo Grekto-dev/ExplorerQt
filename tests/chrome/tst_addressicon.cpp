@@ -12,6 +12,7 @@
 #include <QtTest>
 #include <QDir>
 #include <QImage>
+#include <QScopeGuard>
 #include <QScrollArea>
 #include <QTemporaryDir>
 #include <QToolButton>
@@ -212,9 +213,55 @@ private Q_SLOTS:
     }
     void cleanup() { QApplication::setPalette(lightPalette()); QCoreApplication::processEvents(); }
 
+    // kSilhouetteInFluent is the single revert point: nothing here depends on its value being true. The tests that need the silhouette
+    // skip (never pass vacuously) when the constant says otherwise; theRevertPointWorksInBothPositions drives both branches.
     void theConstantAndTheActiveSetAgree() {
+        QCOMPARE(AI::silhouetteInFluent(), AI::kSilhouetteInFluent);
         QCOMPARE(AI::silhouetteActive(), AI::kSilhouetteInFluent || PCManFM::ExplorerIcons::cleanSetActive());
-        QVERIFY(AI::kSilhouetteInFluent);   // the user's decision; flipping the constant is the single revert point
+    }
+    static int maxSaturationOf(const QImage& im) {
+        int m = 0;
+        for(int y = 0; y < im.height(); ++y) for(int x = 0; x < im.width(); ++x) { const QColor c = im.pixelColor(x, y); if(c.alpha() > 128) m = qMax(m, saturation(c)); }
+        return m;
+    }
+    void theRevertPointWorksInBothPositions() {
+        const auto restore = qScopeGuard([] { AI::setSilhouetteInFluentOverride(std::nullopt); });
+        auto w = openAt(lightPalette(), Fm::FilePath::fromLocalPath(dir(QStringLiteral("Downloads")).toUtf8().constData()));
+        auto* seg = firstSegment(barOf(w.get())); QVERIFY(seg);
+        const QSize size(24, 24); const qreal d = dpr();
+        const QImage previous = PCManFM::ExplorerIcons::icon(QStringLiteral("computer")).pixmap(size, d).toImage();
+        QVERIFY(!previous.isNull());
+        QImage silhouette;
+        for(const bool on : {true, false, true}) {
+            AI::setSilhouetteInFluentOverride(on);
+            QCOMPARE(AI::silhouetteInFluent(), on);
+            const bool cleanSet = PCManFM::ExplorerIcons::cleanSetActive();
+            QCOMPARE(AI::silhouetteActive(), on || cleanSet);      // the Clean set always shows the silhouette
+            const QImage got = seg->icon().pixmap(size, d).toImage();    // decided at every paint: no reload, no new window
+            QVERIFY(!got.isNull());
+            if(on || cleanSet) {
+                QVERIFY2(maxSaturationOf(got) <= 12, "the silhouette has a hue");
+                QVERIFY2(got != previous, "the silhouette equals the previous icon");
+                if(silhouette.isNull()) silhouette = got; else QCOMPARE(got, silhouette);
+            } else {
+                QCOMPARE(got, previous);                            // Fluent set, switch off: the previous coloured computer icon, pixel for pixel
+            }
+        }
+    }
+    // Qt without a working SVG image plugin: the first crumb must keep an icon (the previous one) instead of turning into nothing.
+    void aSvgThatCannotBeRasterisedFallsBackToThePreviousIcon() {
+        const auto restore = qScopeGuard([] { AI::setSvgSourceOverride(std::nullopt); });
+        AI::setSvgSourceOverride(QByteArray("this is not an svg"));
+        QVERIFY(AI::render(Kind::Computer, QSize(16, 16), 1.0, Qt::black).isNull());
+        auto w = openAt(lightPalette(), Fm::FilePath::fromLocalPath(dir(QStringLiteral("Downloads")).toUtf8().constData()));
+        auto* seg = firstSegment(barOf(w.get())); QVERIFY(seg);
+        QVERIFY(seg->property("explorerComputer").toBool());       // native root: icon only, no text beside it - the icon is all there is
+        const QSize size(24, 24); const qreal d = dpr();
+        const QImage got = seg->icon().pixmap(size, d).toImage();
+        QVERIFY2(!got.isNull(), "the crumb has no icon at all");
+        QCOMPARE(got, PCManFM::ExplorerIcons::icon(QStringLiteral("computer")).pixmap(size, d).toImage());
+        const IconPixels rest = iconPixels(w.get(), seg, false);
+        QVERIFY2(rest.changed > 20, qPrintable(QStringLiteral("nothing painted for the first crumb (changed %1)").arg(rest.changed)));
     }
 
     // --- the location -> glyph table (REPORT section 7): the monitor serves every folder, drive, CD, library and the Lixeira
@@ -306,6 +353,7 @@ private Q_SLOTS:
     }
     void firstCrumbPaintsTheSilhouette() {
         QFETCH(QString, uri); QFETCH(bool, native); QFETCH(bool, dark); QFETCH(Kind, kind);
+        if(!AI::silhouetteActive()) QSKIP("kSilhouetteInFluent is false: the Fluent set keeps its coloured icon (theRevertPointWorksInBothPositions covers that branch)");
         const Fm::FilePath path = native ? Fm::FilePath::fromLocalPath(uri.toUtf8().constData()) : Fm::FilePath::fromUri(uri.toUtf8().constData());
         auto w = openAt(dark ? darkPalette() : lightPalette(), path);
         QTRY_VERIFY(barOf(w.get()) && barOf(w.get())->path().isValid());

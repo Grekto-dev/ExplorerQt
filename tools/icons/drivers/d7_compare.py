@@ -8,16 +8,20 @@ Does NOT trace anything: renders our SVGs (rsvg, native 16 px cell, no supersamp
 Every crop is verified against the SHA-256 listed in .state/p8/ref/MANIFEST.md and against the pixels of its full frame.
 
 Two scores per case, labelled by alignment (see the clean-room skill):
-  placed  = the SVG's 16x16 cell is pasted at crop pixel (10, 10), the cell origin MEASURED from the crop (the ink bbox of
-            the monitor starts there); this is the only score that proves placement.
+  fitted  = ink-centred/fitted: the SVG's 16x16 cell is pasted at crop pixel (10, 10), an origin DERIVED from the ink of the very crop it is
+            then compared with (the ink bbox of the monitor starts there). It measures fit on that crop, NOT placement in the control:
+            no independently known control origin exists for these crops (the skill's rule: only that proves placement).
   aligned = ink bounding boxes aligned by compare.compare (shape only, hides offset/size).
 
-  /usr/bin/python3 tools/icons/drivers/d7_compare.py [--only name,name] [--out DIR] [--no-sheets]
-Writes d7_results.json and sheets/ to /home/pedro/win11-explorer-qt/.state/p8/out/d7 (outside Git).
+  /usr/bin/python3 tools/icons/drivers/d7_compare.py [--ref DIR] [--only name,name] [--out DIR] [--no-sheets]
+The reference crops live outside Git: --ref DIR (or $D7_REF) is the p8 reference tree (MANIFEST.md, crops/, full/); without either it is
+looked for as `.state/p8/ref` in this checkout and its parents (a worktree under <repo>/.state/worktrees finds the repository's).
+Results go to --out DIR (or $D7_OUT; default `.state/p8/out/d7` in this checkout), outside Git.
 """
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
@@ -32,8 +36,19 @@ import compare  # noqa: E402
 import render  # noqa: E402
 from d7_build_svgs import G  # noqa: E402
 
-REF = Path('/home/pedro/win11-explorer-qt/.state/p8/ref')
-OUT = Path('/home/pedro/win11-explorer-qt/.state/p8/out/d7')
+
+
+def _find_state(rel):
+    """`.state/<rel>` in this checkout or the nearest parent that has it (None when no ancestor does)."""
+    for base in (REPO, *REPO.parents):
+        if (base / '.state' / rel).exists():
+            return base / '.state' / rel
+    return None
+
+
+# outside Git: $D7_REF / --ref, else .state/p8/ref found upward from this checkout (None = must be given)
+REF = Path(os.environ['D7_REF']) if os.environ.get('D7_REF') else _find_state('p8/ref')
+OUT = Path(os.environ['D7_OUT']) if os.environ.get('D7_OUT') else REPO / '.state' / 'p8' / 'out' / 'd7'
 SVG_DIR = REPO / 'icons' / 'clean' / 'svg'
 CELL = (10, 10)                 # crop pixel of the glyph cell's top-left corner (measured)
 CROP_ORIGIN_IN_FULL = (212, 46)
@@ -56,6 +71,8 @@ _manifest = None
 def manifest():
     """{(relative file): sha256} from MANIFEST.md rows (`| id | `file` | ... | `sha` | ...`)."""
     global _manifest
+    if REF is None:
+        raise ValueError('no reference tree: pass --ref DIR or set D7_REF (the p8 VM references live outside Git)')
     if _manifest is None:
         rows = {}
         text = (REF / 'MANIFEST.md').read_text(encoding='utf-8')
@@ -104,8 +121,8 @@ def svg_path(icon):
     return p
 
 
-def placed(icon, crop, theme, bg):
-    """Cell pasted at CELL on the crop's background; returns the metric dict of the VIEW region."""
+def fitted(icon, crop, theme, bg):
+    """Cell pasted at CELL (derived from this crop's own ink: fit, not placement) on the crop's background; metric dict of the VIEW region."""
     bgc = compare.hex_rgb(bg)
     cell = render.render_svg(svg_path(icon), 16, ink=INK[theme])
     layer = Image.new('RGBA', crop.size, (0, 0, 0, 0))
@@ -124,7 +141,7 @@ def placed(icon, crop, theme, bg):
 def run_one(icon, name, theme, outdir, tmp, sheets=True):
     crop, rec = load_crop(theme, name)
     bg = bg_of(crop)
-    pl, ref_c, svg_c = placed(icon, crop, theme, bg)
+    pl, ref_c, svg_c = fitted(icon, crop, theme, bg)
     cell_ref = tmp / 'ref.png'
     crop.crop((CELL[0] - 2, CELL[1] - 2, CELL[0] + 18, CELL[1] + 18)).save(cell_ref)
     al = compare.compare(svg_path(icon), cell_ref, bg=bg, ref_scale=1.0, align=True, ink=INK[theme])
@@ -132,18 +149,22 @@ def run_one(icon, name, theme, outdir, tmp, sheets=True):
         al.pop(k, None)
     tag = f'{icon}__{theme}-{name}'
     if sheets:
-        sheet = outdir / 'sheets' / f'{tag}_placed.png'
+        sheet = outdir / 'sheets' / f'{tag}_fitted.png'
         sheet.parent.mkdir(parents=True, exist_ok=True)
-        compare.make_sheet(ref_c, svg_c, f"placed ssim {pl['ssim']:.3f} iou {pl['iou']:.3f}", zoom=12).save(sheet)
-    return dict(icon=icon, bg=bg, ink=INK[theme], placed=pl, aligned=al, **rec)
+        compare.make_sheet(ref_c, svg_c, f"fitted (ink-centred) ssim {pl['ssim']:.3f} iou {pl['iou']:.3f}", zoom=12).save(sheet)
+    return dict(icon=icon, bg=bg, ink=INK[theme], fitted=pl, alignment_basis='ink-centred/fitted (origin derived from the compared crop)', aligned=al, **rec)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument('--ref', help='p8 reference tree (MANIFEST.md, crops/, full/); default $D7_REF or .state/p8/ref found upward')
     ap.add_argument('--only')
     ap.add_argument('--out', default=str(OUT))
     ap.add_argument('--no-sheets', action='store_true')
     a = ap.parse_args(argv)
+    global REF, _manifest
+    if a.ref:
+        REF, _manifest = Path(a.ref), None
     only = set(SPECS) if a.only is None else {t.strip() for t in a.only.split(',')}
     if unknown := only - SPECS.keys():
         ap.error(f"unknown --only target(s): {', '.join(map(repr, sorted(unknown)))}")
@@ -174,12 +195,12 @@ def main(argv=None):
     if not a.no_sheets or measured:
         outdir.mkdir(parents=True, exist_ok=True)
         (outdir / 'd7_results.json').write_text(json.dumps(results, indent=1))
-    print(f"{'icon':20s} {'crop':10s} th | placed ssim iou | aligned ssim iou dE | size_ratio offset")
+    print(f"{'icon':20s} {'crop':10s} th | fitted ssim iou | aligned ssim iou dE | size_ratio offset")
     for r in results:
         if 'error' in r:
             print(r['icon'], r['theme'], r['name'], 'ERROR', r['error'], file=sys.stderr)
             continue
-        A, P = r['aligned'], r['placed']
+        A, P = r['aligned'], r['fitted']
         m = A['metrics']
         print(f"{r['icon']:20s} {r['name']:10s} {r['theme'][0]}  | {P['ssim']:.3f} {P['iou']:.3f} | {m['ssim']:.3f} {m['iou']:.3f} "
               f"{m['delta_e_ink'] if m['delta_e_ink'] is not None else -1:5.1f} | {A['ink_size_ratio']} {A['ink_offset_px']}")

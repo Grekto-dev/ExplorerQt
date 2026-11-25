@@ -12,6 +12,8 @@
 #include "explorercontextmenu.h"
 #include "explorerproperties.h"
 #include <QClipboard>
+#include <QLineEdit>
+#include <QFontMetrics>
 #include <QScreen>
 #include <QMimeData>
 #include <QPainter>
@@ -2238,6 +2240,7 @@ private Q_SLOTS:
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
         QVERIFY(showAndFocusPane(w, tree));
         QWidget* vp = tree->viewport();
+        plainFont_ = tree->font();
         const QModelIndex doc = findRow(tree, QStringLiteral("Documentos")), pc = findRow(tree, QStringLiteral("Este Computador"));
         QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
         const int cy = tree->visualRect(doc).bottom() + 1 - kExplorerNavItemHeight / 2;
@@ -2264,25 +2267,44 @@ private Q_SLOTS:
         QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
         QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(60);
         QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
-        // no underline anywhere: no font/style-sheet hover rule, and no text-coloured horizontal run under the hovered label
+        // no underline anywhere: no font/style-sheet hover rule ...
         QVERIFY(!tree->font().underline());
         for(const bool dark : {false, true}) QVERIFY(!explorerNavStyleSheet(dark).contains(QLatin1String("underline")) && !explorerNavStyleSheet(dark).contains(QLatin1String("text-decoration")));
         QVERIFY(!tree->styleSheet().contains(QLatin1String("underline")) && !tree->styleSheet().contains(QLatin1String("text-decoration")));
-        QTest::mouseMove(vp, QPoint(80, cy)); QTest::qWait(80);
-        const QImage img = grabView(tree);
-        const QColor fill(img.pixel(12, cy));
-        const qreal dpr = img.devicePixelRatio() > 1.0 ? img.devicePixelRatio() : qreal(img.width()) / vp->width();
-        const QRect r(int(kTextLeftForTests * dpr), int((tree->visualRect(doc).bottom() + 1 - kExplorerNavItemHeight) * dpr), int(100 * dpr), int(kExplorerNavItemHeight * dpr));
-        int longestRun = 0;
-        for(int y = r.top(); y <= r.bottom(); ++y) {
+        // ... and, measured on the pixels (a rule can be added in code, not only in a style sheet): with the pointer over the label there is no
+        // line of label-coloured ink under it. The detector is first proven to see an underline (same tree, an underlined font), so that
+        // the "none" below is a measurement and not a blind spot.
+        movePointer(vp, QPoint(80, cy)); QTest::qWait(80);
+        const QRect label = labelBand(tree, doc);
+        const QImage plain = grabView(tree);
+        const qreal dpr = plain.devicePixelRatio() > 1.0 ? plain.devicePixelRatio() : qreal(plain.width()) / vp->width();
+        const QColor fill(plain.pixel(int(12 * dpr), int(cy * dpr)));
+        QCOMPARE(fill.name(), explorerNavTokens(ExplorerAnimation::darkMode()).hover.name());      // it is the hovered row that was measured
+        const int plainRun = longestInkRun(plain, label, dpr, fill);
+        QFont underlined = tree->font(); underlined.setUnderline(true);
+        tree->setFont(underlined); tree->viewport()->update(); QTest::qWait(80);
+        const int controlRun = longestInkRun(grabView(tree), label, dpr, fill);
+        tree->setFont(plainFont_); tree->viewport()->update(); QTest::qWait(80);
+        QVERIFY2(controlRun >= int(30 * dpr), qPrintable(QStringLiteral("the detector does not see an underline (longest run %1 px)").arg(controlRun)));
+        QVERIFY2(plainRun < int(14 * dpr), qPrintable(QStringLiteral("a %1 px horizontal ink run under the hovered label: underline?").arg(plainRun)));      // letters are <= 9 px wide runs
+    }
+public:
+    QFont plainFont_;
+    // The band the label sits in (the 32 px content of the row, from the text column to 100 px further).
+    static QRect labelBand(QTreeView* tree, const QModelIndex& row) { return QRect(kTextLeftForTests, tree->visualRect(row).bottom() + 1 - kExplorerNavItemHeight, 100, kExplorerNavItemHeight); }
+    // Longest horizontal run, in physical pixels, of pixels far from the fill in lightness (label-coloured ink) inside `logical`.
+    static int longestInkRun(const QImage& img, const QRect& logical, qreal dpr, const QColor& fill) {
+        const QRect r(int(logical.left() * dpr), int(logical.top() * dpr), int(logical.width() * dpr), int(logical.height() * dpr));
+        int longest = 0;
+        for(int y = r.top(); y <= r.bottom() && y < img.height(); ++y) {
             int run = 0;
-            for(int x = r.left(); x < r.right(); ++x) {
-                const QColor c(img.pixel(x, y));
-                if(qAbs(c.lightness() - fill.lightness()) > 90) { ++run; longestRun = qMax(longestRun, run); } else run = 0;
+            for(int x = r.left(); x < r.right() && x < img.width(); ++x) {
+                if(qAbs(QColor(img.pixel(x, y)).lightness() - fill.lightness()) > 90) { ++run; longest = qMax(longest, run); } else run = 0;
             }
         }
-        QVERIFY2(longestRun < int(14 * dpr), qPrintable(QStringLiteral("a %1 px horizontal ink run: underline?").arg(longestRun)));      // letters are <= 9 px wide runs
+        return longest;
     }
+private Q_SLOTS:
 
     // ---- item 11: Início starts 6 px under the top of the pane (REPORT §5), at every device pixel ratio ----
     void firstRowStartsSixPixelsBelowThePaneTop() {
@@ -2321,6 +2343,225 @@ private Q_SLOTS:
             QCOMPARE(top, int(std::lround(6 * dpr)));                                         // 6 logical px from the top of the viewport
             QCOMPARE(bottom - top + 1, int(std::lround(kExplorerNavItemHeight * dpr)));        // a 32 px row, nothing glued to the edge
         }
+    }
+
+public:
+    // QTest::mouseMove without a pressed button is QCursor::setPos, which the offscreen platform turns into a mouse move only now and then (not
+    // right after a click that navigated): the move is also delivered as the explicit spontaneous QMouseEvent a real pointer produces.
+    static void movePointer(QWidget* vp, const QPoint& pos) {
+        QTest::mouseMove(vp, pos);
+        QMouseEvent me(QEvent::MouseMove, pos, vp->mapToGlobal(pos), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+        QSpontaneKeyEvent::setSpontaneous(&me);
+        QApplication::sendEvent(vp, &me);
+        QTest::qWait(30);
+    }
+private Q_SLOTS:
+    // ---- the padding of a row is background: hover, click and hand agree with the context menu (hitIndex) ----
+    void thePaddingOfARowIsBackgroundForHoverClickAndCursor() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        QWidget* vp = tree->viewport();
+        const ExplorerNavTokens& t = explorerNavTokens(ExplorerAnimation::darkMode());
+        int chdirs = 0;
+        QObject::connect(paneOf(w), &Fm::SidePane::chdirRequested, paneOf(w), [&](int, const Fm::FilePath&) { ++chdirs; });
+        const auto onScreen = [&](const QPoint& p) { return vp->screen()->geometry().contains(vp->mapToGlobal(p)); };
+        int measured = 0;
+        for(const QString& name : {QStringLiteral("Início"), QStringLiteral("Este Computador")}) {
+            const QModelIndex row = findRow(tree, name); QVERIFY2(row.isValid(), qPrintable(name));
+            tree->scrollTo(row); QTest::qWait(30);
+            const QRect vr = tree->visualRect(row);
+            const int extra = vr.height() - kExplorerNavItemHeight;
+            QVERIFY2(extra > 0, qPrintable(name + QStringLiteral(" has no padding above its 32 px")));
+            const int padY = vr.top() + 3, contentY = vr.bottom() + 1 - kExplorerNavItemHeight / 2;
+            QVERIFY(padY < vr.bottom() + 1 - kExplorerNavItemHeight);
+            if(!onScreen(QPoint(80, padY)) || !onScreen(QPoint(80, contentY))) continue;       // (at 2x the offscreen screen is only 300 logical px high)
+            ++measured;
+            // the row under test must not be the selected one, so that its fill is the HOVER: really go to Downloads (a click on its row)
+            if(tree->currentIndex().data().toString() == name) {
+                const QModelIndex dl = findRow(tree, QStringLiteral("Downloads")); tree->scrollTo(dl);
+                QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, tree->visualRect(dl).bottom() + 1 - kExplorerNavItemHeight / 2));
+                QTRY_COMPARE_WITH_TIMEOUT(tree->currentIndex().data().toString(), QStringLiteral("Downloads"), 4000);
+                tree->scrollTo(row); QTest::qWait(60); chdirs = 0;
+            }
+            const QModelIndex before = tree->currentIndex();
+            const QString pathBefore = QString::fromUtf8(w.currentPage()->path().toString().get());
+            // the pointer in the padding: the arrow and no fill anywhere in the row (the divider line is x 10..131: look right of it)
+            movePointer(vp, QPoint(150, padY)); QTest::qWait(60);
+            QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
+            QImage img = grabView(tree);
+            const qreal dpr = img.devicePixelRatio() > 1.0 ? img.devicePixelRatio() : qreal(img.width()) / vp->width();
+            const auto px = [&](const QImage& i, int x, int y) { return hex(i.pixel(int(x * dpr), int(y * dpr))); };
+            for(int y = vr.top(); y <= vr.bottom(); ++y) QVERIFY2(px(img, 150, y) == hex(t.paneBackground.rgb()), qPrintable(QStringLiteral("%1: hover fill at y=%2 with the pointer in the padding").arg(name).arg(y)));
+            // press, click, double click and a middle click in the padding do nothing
+            QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, padY)); QTest::qWait(60);
+            QTest::mouseDClick(vp, Qt::LeftButton, {}, QPoint(80, padY)); QTest::qWait(60);
+            QTest::mouseClick(vp, Qt::MiddleButton, {}, QPoint(80, padY)); QTest::qWait(150);
+            QCOMPARE(chdirs, 0);
+            QCOMPARE(QString::fromUtf8(w.currentPage()->path().toString().get()), pathBefore);
+            QCOMPARE(tree->currentIndex(), before);
+            // the content: the hand, the fill from exactly 32 px above the row's bottom edge down to its last pixel, a click navigates
+            movePointer(vp, QPoint(150, contentY)); QTest::qWait(60);
+            QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
+            img = grabView(tree);
+            QVERIFY2(px(img, 150, contentY) == hex(t.hover.rgb()), qPrintable(name + QStringLiteral(": hover fill over the content is %1, want %2 (current %3)").arg(px(img, 150, contentY), hex(t.hover.rgb()), tree->currentIndex().data().toString())));
+            QCOMPARE(px(img, 150, vr.bottom() + 1 - kExplorerNavItemHeight), hex(t.hover.rgb()));        // first line of the 32 px
+            QCOMPARE(px(img, 150, vr.bottom() - kExplorerNavItemHeight), hex(t.paneBackground.rgb()));    // the line above it is padding
+            QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, contentY));
+            QTRY_VERIFY_WITH_TIMEOUT(QString::fromUtf8(w.currentPage()->path().toString().get()) != pathBefore, 4000);
+            QTRY_COMPARE_WITH_TIMEOUT(tree->currentIndex().data().toString(), name, 4000);
+            // from the content back into the padding: the fill goes away at once
+            movePointer(vp, QPoint(150, padY)); QTest::qWait(60);
+            QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
+            img = grabView(tree);
+            QVERIFY2(px(img, 150, contentY) != hex(t.hover.rgb()), qPrintable(name + QStringLiteral(": the row still shows hover with the pointer in the padding")));
+            chdirs = 0;
+        }
+        QVERIFY2(measured >= 1, "no padded row could be measured on this screen");
+    }
+
+public:
+    // ---- Excluir / Renomear / Esvaziar Lixeira run for real: confirmation or dialog first, then on the path of the clicked node ----
+    struct DialogAnswer { QString cls, title, text, edit; bool seen = false; };
+    // Answers the next modal dialog (the commands run a nested loop inside the call): records its class, title, text and line edit, optionally types
+    // `newName`, then accepts or rejects it. `answer` is polled from the event loop that the command itself runs.
+    static void answerNextDialog(DialogAnswer* a, QTimer* poll, bool accept, const QString& newName = QString()) {
+        QObject::connect(poll, &QTimer::timeout, poll, [a, accept, newName] {
+            QWidget* m = QApplication::activeModalWidget();
+            if(!m || a->seen) return;
+            a->seen = true;
+            a->cls = QString::fromLatin1(m->metaObject()->className()); a->title = m->windowTitle();
+            if(auto* le = m->findChild<QLineEdit*>()) { a->edit = le->text(); if(!newName.isEmpty()) le->setText(newName); }
+            if(auto* box = qobject_cast<QMessageBox*>(m)) {
+                a->text = box->text();
+                if(QAbstractButton* b = box->button(accept ? QMessageBox::Yes : QMessageBox::No)) b->click(); else box->done(accept ? QMessageBox::Yes : QMessageBox::No);
+            } else if(auto* d = qobject_cast<QDialog*>(m)) { if(accept) d->accept(); else d->reject(); }
+        });
+        poll->start(30);
+    }
+    DialogAnswer runAndAnswer(QTreeView* tree, ExplorerNavMenu::Cmd cmd, const QModelIndex& node, bool accept, const QString& newName = QString()) {
+        DialogAnswer a; QTimer poll;
+        answerNextDialog(&a, &poll, accept, newName);
+        explorerNavRunCommand(tree, int(cmd), node);
+        QTest::qWait(200);
+        if(!a.seen) QTest::qWait(1500);
+        if(!a.seen) { QStringList tl; for(QWidget* t : QApplication::topLevelWidgets()) if(t->isVisible()) tl << QString::fromLatin1(t->metaObject()->className()) + QLatin1Char(':') + t->windowTitle() + (t->isModal() ? QStringLiteral("(modal)") : QString()); qInfo() << "DBG no dialog; node" << node.isValid() << node.data() << "tops" << tl << "activeModal" << QApplication::activeModalWidget() << "poll active" << poll.isActive(); }
+        poll.stop();
+        return a;
+    }
+private Q_SLOTS:
+    void deleteAndRenameAskFirstAndActOnTheClickedNodesPath() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        const QString victim = fx.filePath(QStringLiteral("victim")), bystander = fx.filePath(QStringLiteral("bystander"));
+        QVERIFY(QDir().mkpath(victim) && QDir().mkpath(bystander));
+        { QFile f(victim + QStringLiteral("/inside.txt")); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto restore = qScopeGuard([&] { const auto all = bookmarks->items(); for(const auto& i : all) bookmarks->remove(i); QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection); });
+        bookmarks->insert(fp(victim), QStringLiteral("victim"), -1);
+        bookmarks->insert(fp(bystander), QStringLiteral("bystander"), -1);
+        QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection);
+        QTRY_VERIFY_WITH_TIMEOUT(findRow(tree, QStringLiteral("victim")).isValid() && findRow(tree, QStringLiteral("bystander")).isValid(), 5000);
+        QTest::qWait(500);       // the bookmark inserts rebuild the tree a few times: let it settle, nodes are looked up again at each call
+        const auto node = [&](const char* n) { return findRow(tree, QString::fromLatin1(n)); };
+
+        // Excluir -> asks (and says it is the Lixeira), "No" leaves everything; "Yes" takes only the clicked folder away
+        DialogAnswer a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Delete, node("victim"), false);
+        QVERIFY2(a.seen, "Excluir did not ask for a confirmation");
+        QCOMPARE(a.cls, QStringLiteral("QMessageBox"));
+        QVERIFY2(a.text.contains(QStringLiteral("trash"), Qt::CaseInsensitive) || a.text.contains(QStringLiteral("lixeira"), Qt::CaseInsensitive), qPrintable(a.text));
+        QVERIFY(QFileInfo::exists(victim + QStringLiteral("/inside.txt"))); QVERIFY(QFileInfo::exists(bystander));
+        a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Delete, node("victim"), true);
+        QVERIFY2(a.seen, "second Excluir did not ask");
+        QTRY_VERIFY_WITH_TIMEOUT(!QFileInfo::exists(victim), 10000);
+        QVERIFY2(QFileInfo::exists(bystander), "Excluir took another folder");
+        QVERIFY(QFileInfo::exists(fx.filePath(QStringLiteral("a.txt"))));
+
+        // Renomear -> the dialog opens on the clicked folder's own name; cancel leaves it, OK renames that folder only
+        a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Rename, node("bystander"), false);
+        QVERIFY2(a.seen, "Renomear did not open a dialog");
+        QCOMPARE(a.edit, QStringLiteral("bystander"));
+        QVERIFY(QFileInfo(bystander).isDir());
+        a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Rename, node("bystander"), true, QStringLiteral("renamed"));
+        QVERIFY2(a.seen, "second Renomear did not open a dialog");
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo(fx.filePath(QStringLiteral("renamed"))).isDir(), 10000);
+        QVERIFY(!QFileInfo::exists(bystander));
+        QVERIFY(QFileInfo(fx.filePath(QStringLiteral("sub"))).isDir());
+    }
+    void emptyTheTrashAsksAndEmptiesTheDisposableTrash() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        // The bin of whoever runs the test is never touched: the command's target (trash:///) is redirected to a disposable stand-in folder, the
+        // confirmation and the deletion are the real ones. The hook also records what the command asked to delete.
+        const QString bin = fx.filePath(QStringLiteral("standin-bin"));
+        QVERIFY(QDir().mkpath(bin)); { QFile f(bin + QStringLiteral("/junk.txt")); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        QStringList asked;
+        explorerNavSetEmptyTrashTarget([&](const QString& uri) { asked << uri; return QStringLiteral("file://") + QString::fromUtf8(QUrl::toPercentEncoding(bin, "/")); });
+        const auto restore = qScopeGuard([] { explorerNavSetEmptyTrashTarget({}); });
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex trash = findRow(tree, QStringLiteral("Lixeira"));
+        QVERIFY2(trash.isValid(), "this session has no trash:/// place to test");
+        // "No": the real confirmation appears and nothing is deleted
+        DialogAnswer a = runAndAnswer(tree, ExplorerNavMenu::Cmd::EmptyTrash, trash, false);
+        QVERIFY2(a.seen, "Esvaziar Lixeira did not ask for a confirmation");
+        QCOMPARE(a.cls, QStringLiteral("QMessageBox"));
+        QVERIFY2(a.text.contains(QStringLiteral("delete"), Qt::CaseInsensitive) || a.text.contains(QStringLiteral("exclu"), Qt::CaseInsensitive), qPrintable(a.text));
+        QCOMPARE(asked, QStringList{QStringLiteral("trash:///")});             // it acts on the bin node (the trash:/// place), nothing else
+        QTest::qWait(300);
+        QVERIFY(QFileInfo::exists(bin + QStringLiteral("/junk.txt")));
+        // "Yes": the job runs
+        a = runAndAnswer(tree, ExplorerNavMenu::Cmd::EmptyTrash, trash, true);
+        QVERIFY2(a.seen, "second Esvaziar Lixeira did not ask");
+        QTRY_VERIFY_WITH_TIMEOUT(!QFileInfo::exists(bin), 10000);
+        QCOMPARE(asked, (QStringList{QStringLiteral("trash:///"), QStringLiteral("trash:///")}));
+        QVERIFY(QFileInfo::exists(fx.filePath(QStringLiteral("a.txt"))));
+    }
+    // The personal folder is marked by the identity of the home item, not by a string equal to $HOME: whatever $HOME spells like.
+    void thePersonalFolderIsRecognisedByItemIdentityNotByPathText() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+        tree->setExpanded(pc, true);
+        const QModelIndex personal = tree->model()->index(0, 0, pc);
+        QVERIFY(personal.isValid());
+        QVERIFY2(personal.data(Qt::UserRole + 103).toBool(), "the home child is not marked");
+        int marked = 0; walk(tree->model(), QModelIndex(), [&](const QModelIndex& i) { if(i.data(Qt::UserRole + 103).toBool()) ++marked; });
+        QCOMPARE(marked, 1);
+        // its menu is the personal-folder one (no Excluir / Renomear / Cortar, nothing destructive), whatever the text of the path
+        QMenu* m = rightClick(tree, personal); QVERIFY(m);
+        const QStringList lines = menuLines(m);
+        for(const char* gone : {"Excluir", "Renomear", "Recortar", "Propriedades"}) QVERIFY2(!lines.contains(QString::fromUtf8(gone)), gone);
+        QVERIFY(lines.contains(QStringLiteral("Copiar como caminho")));
+        m->close();
+        // a bookmark of the very same folder is a pinned folder, not the personal one (no mark, and its menu keeps Propriedades)
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto restore = qScopeGuard([&] { const auto all = bookmarks->items(); for(const auto& i : all) bookmarks->remove(i); QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection); });
+        bookmarks->insert(fp(fx.path()), QStringLiteral("fixture"), -1);
+        QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection);
+        QTRY_VERIFY_WITH_TIMEOUT(findRow(tree, QStringLiteral("fixture")).isValid(), 5000);
+        QVERIFY(!findRow(tree, QStringLiteral("fixture")).data(Qt::UserRole + 103).toBool());
+    }
+    // "Enviar para" no longer stats the folder on the GUI thread at each right click: its sources are built from the path alone and still copy that folder.
+    void sendToUsesTheClickedPathWithoutQueryingTheFolder() {
+        menuFixture();
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Imagens"))); QVERIFY(m);
+        QMenu* sendTo = subMenuOf(m, QStringLiteral("Enviar para")); QVERIFY(sendTo);
+        QAction* docs = nullptr; for(QAction* a : sendTo->actions()) if(a->text() == QStringLiteral("Documentos")) docs = a;
+        QVERIFY2(docs, qPrintable(menuLines(sendTo).join(QLatin1Char('|'))));
+        const QString copy = QDir(home_).filePath(QStringLiteral("Documents/Pictures"));
+        QVERIFY(!QFileInfo::exists(copy));
+        { QFile f(QDir(home_).filePath(QStringLiteral("Pictures/p.txt"))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("p"); }
+        docs->trigger();
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo(copy + QStringLiteral("/p.txt")).exists(), 10000);
+        m->close();
     }
 
 };

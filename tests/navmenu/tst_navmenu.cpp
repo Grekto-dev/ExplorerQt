@@ -123,6 +123,59 @@ private Q_SLOTS:
         QCOMPARE(key(NM::windowsText(C::Pin, pinned)), QLatin1Char('a'));
     }
 
+    // The access key of EVERY row of every captured scene, per node type (REPORT §3.3 "[x]"; "-" = the row has none, e.g. "Fixar no Acesso
+    // rápido" on C:, on a CD and on a network drive, and "Fixar pasta atual em Acesso rápido" on Início). One char per row, Defender and the
+    // separators left out (the first row is Expandir "d"/Recolher "h": the context is the collapsed one). Typed from the REPORT scenes.
+    void accessKeysOfEveryCapturedSceneAreTheReportOnes_data() {
+        QTest::addColumn<int>("kind"); QTest::addColumn<bool>("shift"); QTest::addColumn<QString>("keys");
+        const auto add = [](const char* n, K k, bool sh, const char* keys) { QTest::newRow(n) << int(k) << sh << QString::fromLatin1(keys); };
+        add("inicio", K::Home, false, "dge-f");
+        add("inicio-shift", K::Home, true, "dpge-f");
+        add("galeria", K::Gallery, false, "dgeafc");
+        add("galeria-shift", K::Gallery, true, "dpgeafc");
+        add("downloads", K::PinnedFolder, false, "dagetcuifincvp");
+        add("downloads-shift", K::PinnedFolder, true, "dpgetsacuifincvp");
+        add("capturas", K::FrequentFolder, false, "dvgeatcuifincvp");
+        add("capturas-shift", K::FrequentFolder, true, "dpgeatsvcuifincvp");
+        add("tree-usuarios", K::TreeFolder, false, "dtgeacuifinocxvp");
+        add("userfolder", K::UserFolder, false, "dtgeacuifincxv");
+        add("este-computador", K::Computer, false, "dgfngeacmxrp");
+        add("este-computador-shift", K::Computer, true, "dgfnpgeacmxrp");
+        add("c", K::LocalDrive, false, "dk-gecufttcrvp");
+        add("c-shift", K::LocalDrive, true, "dk-spgecufttcrvp");
+        add("cd", K::OpticalDrive, false, "d-gecfetcp");
+        add("cd-shift", K::OpticalDrive, true, "d-spgecfetcp");
+        add("unidade-de-rede", K::NetworkDrive, false, "d-ugefdtcrvp");
+        add("unidade-de-rede-shift", K::NetworkDrive, true, "d-supgefdtcrvp");
+        add("rede", K::Network, false, "dgeafncxp");
+        add("rede-shift", K::Network, true, "dpgeafncxp");
+        add("lixeira", K::Trash, false, "dgeasfrp");
+        add("bibliotecas", K::LibraryRoot, false, "drfgeacv");
+        add("biblioteca", K::Library, false, "dgeac-fncxrvp");
+    }
+    void accessKeysOfEveryCapturedSceneAreTheReportOnes() {
+        QFETCH(int, kind); QFETCH(bool, shift); QFETCH(QString, keys);
+        NM::Context ctx = ctxOf(K(kind), shift); ctx.hasChildren = true;
+        QString got;
+        for(C c : NM::windowsRows(ctx)) {
+            if(c == C::Sep || c == C::Defender) continue;
+            const QString t = NM::windowsText(c, ctx);
+            const int i = t.indexOf(QLatin1Char('&'));
+            got += i >= 0 && i + 1 < t.size() ? t.at(i + 1).toLower() : QLatin1Char('-');
+        }
+        QCOMPARE(got, keys);
+    }
+    void aPinnedDriveOfEveryKindKeepsDesafixarWithItsKey() {
+        // the key-less spelling is only for "Fixar no Acesso rápido" of the three drive kinds; "Desafixar" (never captured on a drive) keeps &A
+        for(K k : {K::LocalDrive, K::OpticalDrive, K::NetworkDrive}) {
+            NM::Context c = ctxOf(k); c.pinned = false;
+            QVERIFY(!NM::windowsText(C::Pin, c).contains(QLatin1Char('&')));
+            QCOMPARE(NM::plain(NM::windowsText(C::Pin, c)), QStringLiteral("Fixar no Acesso rápido"));
+            c.pinned = true;
+            QVERIFY(NM::windowsText(C::Pin, c).contains(QStringLiteral("&Acesso")));
+        }
+    }
+
     // ---- what the app shows: only what it can really do, nothing invented ----
     void everyWindowsRowIsShownOrOmittedWithAReason_data() {
         QTest::addColumn<int>("kind"); QTest::addColumn<bool>("shift");

@@ -136,7 +136,11 @@ QString windowsText(Cmd cmd, const Context& ctx) {
     case C::NewTab: return tr("Abrir em nova &guia");
     case C::NewWindow: return tr("Abrir em nova jan&ela");
     case C::PinCurrent: return tr("Fixar pasta atual em Acesso rápido");
-    case C::Pin: return ctx.pinned ? tr("Desafixar do &Acesso rápido") : tr("Fixar no &Acesso rápido");
+    case C::Pin:
+        if(ctx.pinned) return tr("Desafixar do &Acesso rápido");
+        // REPORT §3.3: drives (C:, CD under the PC and at the root, network drive; also with Shift) show it without an access key [-]
+        if(ctx.kind == Kind::LocalDrive || ctx.kind == Kind::OpticalDrive || ctx.kind == Kind::NetworkDrive) return tr("Fixar no Acesso rápido");
+        return tr("Fixar no &Acesso rápido");
     case C::RemoveFrequent: return tr("Remo&ver do Acesso rápido");
     case C::Terminal: return tr("Abrir no &Terminal");
     case C::PowerShell: return tr("Abrir janela do Power&Shell aqui");

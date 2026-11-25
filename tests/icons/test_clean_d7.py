@@ -162,6 +162,35 @@ class D7Tests(unittest.TestCase):
         doc = (REPO / 'docs' / 'fidelity' / 'icons-clean-d7.md').read_text()
         self.assertIn('kSilhouetteInFluent', doc)
 
+    def test_comparison_drivers_are_portable_and_label_the_alignment_honestly(self):
+        import os
+        import subprocess
+        drivers = REPO / 'tools' / 'icons' / 'drivers'
+        for name in ('d7_compare.py', 'd7_app_compare.py', 'd7_fragments.py', 'd7_build_svgs.py'):
+            src = (drivers / name).read_text()
+            self.assertNotIn('/home/', src, f'{name}: absolute path of one machine')
+        text = (drivers / 'd7_compare.py').read_text()
+        self.assertNotRegex(text, r"(?m)^REF\s*=\s*Path\('/", 'REF must come from --ref / $D7_REF / discovery')
+        self.assertIn('D7_REF', text)
+        self.assertIn('--ref', text)
+        # the score pasted at an origin derived from the compared crop's own ink is a fit, never a "placement" proof
+        self.assertIn('ink-centred/fitted', text)
+        self.assertNotRegex(text, r"(?m)^def placed\(")
+        # --ref is honoured and a missing tree is a clear error (exit 2), not a traceback or a silent fallback to someone's checkout
+        with tempfile.TemporaryDirectory() as t:
+            env = {k: v for k, v in os.environ.items() if k not in ('D7_REF', 'D7_OUT')}
+            r = subprocess.run([sys.executable, str(drivers / 'd7_compare.py'), '--ref', t, '--out', t, '--no-sheets'], capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn('MANIFEST.md', r.stderr)
+            self.assertNotIn('Traceback', r.stderr)
+            env['D7_REF'] = t
+            r = subprocess.run([sys.executable, str(drivers / 'd7_compare.py'), '--out', t, '--no-sheets'], capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn(t, r.stderr)
+        doc = (REPO / 'docs' / 'fidelity' / 'icons-clean-d7.md').read_text()
+        self.assertNotIn('**placed**', doc)
+        self.assertIn('ink-centred/fitted', doc)
+
 
 if __name__ == '__main__':
     unittest.main()

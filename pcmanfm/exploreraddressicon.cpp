@@ -40,7 +40,16 @@ size_t qHash(const RasterKey& k, size_t seed = 0) noexcept {
     return qHashMulti(seed, k.kind, k.ink, k.alpha, k.physical.width(), k.physical.height(), k.dprMilli);
 }
 
+std::optional<bool> g_silhouetteOverride;
+std::optional<QByteArray> g_svgOverride;
+
+QHash<RasterKey, QImage>& renderCache() {
+    static QHash<RasterKey, QImage> cache;
+    return cache;
+}
+
 const QByteArray& source(Kind kind) {
+    if(g_svgOverride) return *g_svgOverride;
     static QHash<int, QByteArray> sources;
     auto it = sources.find(int(kind));
     if(it == sources.end()) {
@@ -67,17 +76,17 @@ public:
     QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return scaledPixmap(size, mode, state, 1.0); }
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
         if(size.isEmpty()) return {};
-        if(!silhouetteActive()) {
-            // kSilhouetteInFluent == false and the Fluent set is in use: the previous coloured computer icon
-            return ExplorerIcons::icon(QStringLiteral("computer")).pixmap(size, scale, mode, state);
-        }
+        // The previous coloured `computer` icon: what the crumb showed before the silhouette. Used when the silhouette is switched off for the
+        // Fluent set, and when the SVG cannot be rasterised (no working SVG image plugin): the first crumb must never turn into nothing.
+        const auto previous = [&] { return ExplorerIcons::icon(QStringLiteral("computer")).pixmap(size, scale, mode, state); };
+        if(!silhouetteActive()) return previous();
         const auto group = mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active;
         const QColor ink = owner_ ? owner_->palette().color(group, QPalette::ButtonText) : QColor(0x20, 0x20, 0x20);
         // The glyph is a fixed 16 logical px cell (as in Explorer) centred in the box the style asks for: QToolButton draws the
         // pixmap of iconSize (24 after Fm::PathButton's PM_ToolBarIconSize), it does not call paint().
         const QSize cell(qMin(16, size.width()), qMin(16, size.height()));
         QImage glyph = render(kind_, cell, scale, ink);
-        if(glyph.isNull()) return {};
+        if(glyph.isNull()) return previous();
         glyph.setDevicePixelRatio(1.0);   // composed in physical pixels below: a dpr-tagged image would be drawn at its logical size
         QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
         canvas.fill(Qt::transparent);
@@ -94,8 +103,21 @@ private:
 
 }  // namespace
 
+bool silhouetteInFluent() {
+    return g_silhouetteOverride ? *g_silhouetteOverride : kSilhouetteInFluent;
+}
+
 bool silhouetteActive() {
-    return kSilhouetteInFluent || ExplorerIcons::cleanSetActive();
+    return silhouetteInFluent() || ExplorerIcons::cleanSetActive();
+}
+
+void setSilhouetteInFluentOverride(std::optional<bool> value) {
+    g_silhouetteOverride = value;
+}
+
+void setSvgSourceOverride(std::optional<QByteArray> svg) {
+    g_svgOverride = std::move(svg);
+    renderCache().clear();      // a replaced source must not be served from the raster cache
 }
 
 QString kindName(Kind kind) {
@@ -135,7 +157,7 @@ Kind kindFor(const Fm::FilePath& current) {
 
 QImage render(Kind kind, const QSize& logical, qreal dpr, const QColor& ink) {
     if(logical.isEmpty() || dpr <= 0) return {};
-    static QHash<RasterKey, QImage> cache;
+    QHash<RasterKey, QImage>& cache = renderCache();
     const QSize physical(qRound(logical.width() * dpr), qRound(logical.height() * dpr));
     const RasterKey key{int(kind), ink.rgb(), ink.alpha(), physical, qRound(dpr * 1000)};
     const auto hit = cache.constFind(key);

@@ -50,6 +50,7 @@
 #include <QStyledItemDelegate>
 #include <QToolTip>
 #include <QTimer>
+#include <functional>
 #include <QTreeView>
 #include <QDir>
 
@@ -152,8 +153,11 @@ public:
         if(startsGroup(index)) p->fillRect(row.left() + 10, row.top() + kExplorerNavDividerExtra / 2, 121, 1, t.divider);
         if(extraTop(index, tree_) > 0) row.setTop(row.bottom() + 1 - kExplorerNavItemHeight);
         const bool selected = option.state & QStyle::State_Selected;
-        const bool hover = option.state & QStyle::State_MouseOver;
         const QWidget* w = option.widget;
+        bool hover = option.state & QStyle::State_MouseOver;
+        // A row with padding above its 32 px (6 px over Início, the divider gap of Este Computador) is "hovered" by the model while the
+        // pointer is in that padding too; it only lights up while the tree says the pointer is over the content (same hitIndex as the hand/click).
+        if(hover && tree_ && extraTop(index, tree_) > 0 && w) hover = w->property("explorerNavHit").value<QPersistentModelIndex>() == QPersistentModelIndex(index);
         const bool focused = w && w->hasFocus() && w->window()->isActiveWindow();
         const int off = tree_ && index.parent().isValid() ? kExplorerNavChildIndent : 0;
         // the row a context menu was opened on: accent fill + 1 px border (REPORT §3.1). Dark: (98,98,98)+(96,205,255), or (80,80,80)+(195,195,195)
@@ -259,6 +263,7 @@ private:
 //   Início, pinned XDG folders, desktop, user bookmarks, Lixeira | Este Computador (personal folder + drives) | Rede (mounts).
 // Every action is executed by the hidden Fm::PlacesView (open, middle-click new tab, mount-on-click, context menu with
 // new tab/window, mount/unmount/eject, hide ...): the tree only translates its own indices to the places proxy.
+constexpr int kUserKey = Qt::UserRole + 103;     // bool: the node of the personal folder (the home item under "Este Computador"), by identity
 constexpr int kSrcRole = Qt::UserRole + 102;      // QPersistentModelIndex of the PlacesModel item behind a node
 
 void installItems(Fm::PlacesModel* model);
@@ -299,6 +304,20 @@ std::shared_ptr<const Fm::FileInfo> fileInfoOf(const Fm::FilePath& path) {
     auto info = std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path);
     return info;
 }
+// A FileInfo that only knows the path (name, display name, folder type): no I/O at all. "Enviar para" needs nothing else of the item (it
+// uses the path of the sources), so the right click does not stat the folder on the GUI thread (a stalled NFS/CIFS mount would freeze
+// the menu). Properties and Rename still use the full fileInfoOf() above: they run on an explicit action, once, and need the real data.
+std::shared_ptr<const Fm::FileInfo> pathOnlyInfoOf(const Fm::FilePath& path) {
+    if(!path) return {};
+    GFileInfo* gi = g_file_info_new();
+    const Fm::CStrPtr base = path.baseName();
+    const char* name = base ? base.get() : "";
+    g_file_info_set_name(gi, name);
+    g_file_info_set_display_name(gi, name);
+    g_file_info_set_file_type(gi, G_FILE_TYPE_DIRECTORY);
+    g_file_info_set_content_type(gi, "inode/directory");
+    return std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path);
+}
 bool terminalConfigured() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());
     return app && !app->settings().terminal().isEmpty();
@@ -309,6 +328,8 @@ bool trashIsEmpty(Fm::PlacesModelItem* item) {
     auto icn = item->icon();
     return !icn || icn->qicon().name() == QLatin1String("user-trash");
 }
+
+std::function<QString(const QString&)>& emptyTrashTargetHook() { static std::function<QString(const QString&)> h; return h; }
 
 class NavTree final : public QTreeView {
 public:
@@ -368,11 +389,14 @@ public:
     }
 
     void applyStyle(bool dark) { setStyleSheet(explorerNavStyleSheet(dark)); viewport()->update(); }
+    // Test seam (explorerNavRunCommand): the same execute() the menu rows call, on a chosen node.
+    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, QPersistentModelIndex(node), contextFor(node, false)); }
 
 protected:
     void drawBranches(QPainter*, const QRect&, const QModelIndex&) const override {}
 
     bool viewportEvent(QEvent* e) override {
+        if(qEnvironmentVariableIsSet("NAVDBG") && (e->type() == QEvent::MouseMove || e->type() == QEvent::HoverMove || e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave || e->type()==QEvent::MouseButtonPress || e->type()==QEvent::MouseButtonRelease)) qWarning() << "ev" << e->type();
         if(e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave) viewport()->update();
         // Item 7: the hand of a link over a place (its 32 px row), the arrow over the background (6 px above Início, the divider gap of
         // Este Computador, the empty area) and outside the pane. The label is never underlined: nothing here changes the font on hover.
@@ -380,19 +404,25 @@ protected:
         case QEvent::MouseMove: updateCursor(static_cast<QMouseEvent*>(e)->position().toPoint()); break;
         case QEvent::HoverMove: case QEvent::HoverEnter: updateCursor(static_cast<QHoverEvent*>(e)->position().toPoint()); break;
         case QEvent::Enter: updateCursor(static_cast<QEnterEvent*>(e)->position().toPoint()); break;
-        case QEvent::Leave: case QEvent::HoverLeave: viewport()->unsetCursor(); break;
+        case QEvent::Leave: case QEvent::HoverLeave: viewport()->unsetCursor(); setHit(QModelIndex()); break;
         default: break;
         }
         return QTreeView::viewportEvent(e);
     }
     void focusInEvent(QFocusEvent* e) override { QTreeView::focusInEvent(e); viewport()->update(); }
 
+    // The padding of a row (6 px above Início, the divider gap above Este Computador) is background: no press, click, double click or
+    // drag starts there, exactly like the hand cursor, the hover and the context menu (all decided by hitIndex()).
+    bool inRowPadding(const QPoint& pos) const { return indexAt(pos).isValid() && !hitIndex(pos).isValid(); }
+    void mouseDoubleClickEvent(QMouseEvent* e) override { if(inRowPadding(e->pos())) { e->accept(); return; } QTreeView::mouseDoubleClickEvent(e); }
     void mousePressEvent(QMouseEvent* e) override {
+        if(inRowPadding(e->pos())) { e->accept(); return; }
         const QModelIndex idx = indexAt(e->pos());
         if(e->button() == Qt::MiddleButton && idx.isValid()) { activate(idx, 1); return; }   // middle click opens a new tab (libfm rule)
         QTreeView::mousePressEvent(e);
     }
     void mouseReleaseEvent(QMouseEvent* e) override {
+        if(inRowPadding(e->pos())) { e->accept(); return; }
         const QModelIndex idx = indexAt(e->pos());
         if(e->button() == Qt::LeftButton && idx.isValid() && model_->hasChildren(idx)) {
             const int off = idx.parent().isValid() ? kExplorerNavChildIndent : 0;
@@ -438,8 +468,7 @@ protected:
         ExplorerNavMenu::Hooks hooks;
         hooks.run = [this, target, ctx](ExplorerNavMenu::Cmd cmd) { execute(cmd, target, ctx); };
         hooks.sendTo = [this, target](QMenu* parent) -> QMenu* {
-            const Fm::FilePath path = pathOf(target);
-            const auto info = fileInfoOf(path);
+            const auto info = pathOnlyInfoOf(pathOf(target));
             if(!info) return nullptr;
             Fm::FileInfoList list; list.push_back(info);
             return ExplorerContextMenu::buildSendToMenu(parent, list);
@@ -465,7 +494,16 @@ protected:
         return i.isValid() && contentRect(i).contains(pos) ? i : QModelIndex();
     }
     void updateCursor(const QPoint& pos) {
-        if(hitIndex(pos).isValid()) viewport()->setCursor(Qt::PointingHandCursor); else viewport()->unsetCursor();
+        const QModelIndex hit = hitIndex(pos);
+        if(hit.isValid()) viewport()->setCursor(Qt::PointingHandCursor); else viewport()->unsetCursor();
+        setHit(hit);
+    }
+    // The row whose content the pointer is over (read by the delegate through the "explorerNavHit" property).
+    void setHit(const QModelIndex& hit) {
+        const QPersistentModelIndex now(hit);
+        if(property("explorerNavHit").value<QPersistentModelIndex>() == now) return;
+        setProperty("explorerNavHit", QVariant::fromValue(now));
+        viewport()->update();
     }
 
     // ---- drag and drop: same rules as Fm::PlacesView::dropEvent / PlacesModel::dropMimeData, applied to the place under the pointer ----
@@ -552,7 +590,7 @@ private:
         else if(role == QLatin1String("trash")) c.kind = Kind::Trash;
         else if(role == QLatin1String("optical-drive")) c.kind = Kind::OpticalDrive;
         else if(role == QLatin1String("usb") || role == QLatin1String("drive")) { c.kind = Kind::LocalDrive; c.removable = role == QLatin1String("usb"); }
-        else if(child && c.native && local == QDir::homePath()) c.kind = Kind::UserFolder;
+        else if(node.data(kUserKey).toBool()) c.kind = Kind::UserFolder;      // marked at the rebuild by the identity of the home item
         else if(node.data(kPinnedKey).toBool() || (item && item->type() == Fm::PlacesModelItem::Bookmark)) c.kind = Kind::PinnedFolder;
         else c.kind = Kind::TreeFolder;
         // Quick access: local folders only (virtual places and unmounted volumes do not pin)
@@ -609,7 +647,13 @@ private:
             break;
         case Cmd::EmptyTrash:
             // a nested loop (the confirmation) must not run inside this slot (same precaution as libfm's PlacesView)
-            QTimer::singleShot(0, this, [] { Fm::FilePathList files; files.push_back(Fm::FilePath::fromUri("trash:///")); Fm::FileOperation::deleteFiles(std::move(files), true); });
+            QTimer::singleShot(0, this, [] {
+                Fm::FilePathList files;
+                QString target = QStringLiteral("trash:///");
+                if(emptyTrashTargetHook()) target = emptyTrashTargetHook()(target);      // tests only: a disposable stand-in for the real bin
+                files.push_back(Fm::FilePath::fromUri(target.toUtf8().constData()));
+                Fm::FileOperation::deleteFiles(std::move(files), true);
+            });
             break;
         case Cmd::AddNetworkPlace:
             QTimer::singleShot(0, this, [] { if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) app->connectToServer(); });
@@ -771,8 +815,9 @@ private:
         return net;
     }
 
-    QStandardItem* makeNode(Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned) const {
+    QStandardItem* makeNode(Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned, bool user) const {
         auto* node = new QStandardItem(text);
+        node->setData(user, kUserKey);
         node->setEditable(false);
         node->setData(role, kRoleKey);
         node->setData(pinned, kPinnedKey);
@@ -782,7 +827,7 @@ private:
     }
 
     // One planned node of the tree: where it comes from, how it shows and under which parent (index in the plan, -1 = top).
-    struct Plan { Fm::PlacesModelItem* src; QString role, text; bool pinned; int parent; };
+    struct Plan { Fm::PlacesModelItem* src; QString role, text; bool pinned; int parent; bool user = false; };
 
     void rebuild() {
         // The proxy and its source come from the live view: nothing is built (and no global PlacesModel is created) in the
@@ -802,7 +847,7 @@ private:
         for(const ExplorerMountEntry& m : explorerParseMountInfo(readMountInfo())) mounts.insert(m.mountPoint, m);
 
         QList<Plan> plan;
-        const auto add = [&](Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned, int parent) { plan.append({src, role, text, pinned, parent}); return int(plan.size()) - 1; };
+        const auto add = [&](Fm::PlacesModelItem* src, const QString& role, const QString& text, bool pinned, int parent, bool user = false) { plan.append({src, role, text, pinned, parent, user}); return int(plan.size()) - 1; };
         Fm::PlacesModelItem* computer = nullptr; Fm::PlacesModelItem* network = nullptr; Fm::PlacesModelItem* trash = nullptr; Fm::PlacesModelItem* home = nullptr;
         for(int i = 0; placesRoot && i < placesRoot->rowCount(); ++i) {
             auto* item = static_cast<Fm::PlacesModelItem*>(placesRoot->child(i, 0));
@@ -822,7 +867,8 @@ private:
         if(trash) add(trash, QStringLiteral("trash"), trash->text(), false, -1);
         if(computer) {
             const int pc = add(computer, QStringLiteral("computer"), computer->text(), false, -1);
-            if(home) add(home, QStringLiteral("folder"), QDir::home().dirName().isEmpty() ? home->text() : QDir::home().dirName(), false, pc);
+            // the personal folder is marked by the identity of the item (the "home" place), not by comparing its path with $HOME
+            if(home) add(home, QStringLiteral("folder"), QDir::home().dirName().isEmpty() ? home->text() : QDir::home().dirName(), false, pc, true);
             for(int i = 0; devicesRoot && i < devicesRoot->rowCount(); ++i) {
                 auto* item = static_cast<Fm::PlacesModelItem*>(devicesRoot->child(i, 0));
                 if(item && visible(item) && !isNetwork(item, mounts)) add(item, driveRole(item), item->text(), false, pc);
@@ -838,7 +884,7 @@ private:
         // Nothing the tree shows changed (an icon refresh of the trash, a mount update ...): keep everything as it is,
         // scroll position, keyboard cursor and expansions included.
         QStringList sig;
-        for(const Plan& p : std::as_const(plan)) sig << QStringLiteral("%1|%2|%3|%4|%5").arg(p.src ? QString::fromUtf8(p.src->path() ? p.src->path().toString().get() : "") : QString()).arg(p.role, p.text).arg(p.pinned).arg(p.parent);
+        for(const Plan& p : std::as_const(plan)) sig << QStringLiteral("%1|%2|%3|%4|%5").arg(p.src ? QString::fromUtf8(p.src->path() ? p.src->path().toString().get() : "") : QString()).arg(p.role, p.text).arg(p.pinned).arg(p.parent) + (p.user ? QStringLiteral("|u") : QString());
         // The signature is made of VALUES (uri, role, text, pin, parent), never of item addresses: the PlacesModel recreates its
         // items on every bookmark change and a freed address is reused. Skipping also needs every node to still point to the
         // live item of the plan (a valid persistent index equal to the planned one).
@@ -866,7 +912,7 @@ private:
         model_->clear();
         QList<QStandardItem*> nodes;
         for(const Plan& p : std::as_const(plan)) {
-            QStandardItem* node = makeNode(p.src, p.role, p.text, p.pinned);
+            QStandardItem* node = makeNode(p.src, p.role, p.text, p.pinned, p.user);
             (p.parent < 0 ? model_->invisibleRootItem() : nodes[p.parent])->appendRow(node);
             nodes << node;
         }
@@ -1036,6 +1082,12 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
             if(total > kExplorerNavPaneWidth) sp->setSizes({kExplorerNavPaneWidth, total - kExplorerNavPaneWidth});
         });
     }
+}
+
+void explorerNavSetEmptyTrashTarget(std::function<QString(const QString&)> hook) { emptyTrashTargetHook() = std::move(hook); }
+
+void explorerNavRunCommand(QTreeView* tree, int cmd, const QModelIndex& node) {
+    if(tree && tree->objectName() == QLatin1String("explorerNavTree")) static_cast<NavTree*>(tree)->runCommand(ExplorerNavMenu::Cmd(cmd), node);
 }
 
 QTreeView* explorerNavTree(Fm::SidePane* pane) {

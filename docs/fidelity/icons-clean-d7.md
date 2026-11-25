@@ -28,7 +28,13 @@ máx. 11/255), **sem hover nem pressionado** (não é botão). O monitor serve p
 - **Conjunto Fluent**: a silhueta também vale no Fluent ("queremos o estilo do windows"). Os 4 SVG vão num recurso próprio
   (`address_glyphs`) embutido em **todas** as compilações (também só-Fluent). **Constante única para reverter:**
   `PCManFM::ExplorerAddressIcon::kSilhouetteInFluent` em `pcmanfm/exploreraddressicon.h` (`false` = com o Fluent ativo a primeira migalha
-  volta ao ícone colorido `computer` anterior; o Clean sempre mostra a silhueta). Decidida a cada pintura (troca Clean↔Fluent ao vivo).
+  volta ao ícone colorido `computer` anterior; o Clean sempre mostra a silhueta). Decidida a cada pintura (troca Clean↔Fluent ao vivo). O ramo `false` é
+  exercitado de verdade: `setSilhouetteInFluentOverride()` (só teste) liga/desliga a chave com a janela aberta e `theRevertPointWorksInBothPositions`
+  confere pixel a pixel a silhueta (ligada) e o ícone colorido anterior (desligada, conjunto Fluent); o teste não exige mais que a constante seja `true`
+  (os testes que precisam da silhueta se pulam quando ela é `false`, nunca passam em vazio).
+- **Falha do plugin SVG**: se o SVG não pode ser rasterizado (Qt sem plugin de imagem SVG), `AddressGlyphEngine::scaledPixmap` devolve o ícone colorido
+  `computer` anterior (antes devolvia `{}` e a primeira migalha das raízes nativas, que não tem texto, sumia). Teste
+  `aSvgThatCannotBeRasterisedFallsBackToThePreviousIcon` (`setSvgSourceOverride()` só de teste).
 
 ## Arte e medição
 
@@ -52,10 +58,13 @@ independente). Referência principal escura; clara registrada em `notes` (`light
 
 ### SSIM/IoU nativos a 100 % (`tools/icons/drivers/d7_compare.py`, rsvg 16 px sem supersampling)
 
-**placed** = célula colada em (10,10) do recorte (origem MEDIDA: a tinta do monitor começa aí) — prova posição; **aligned** = caixas de tinta
-alinhadas (só forma; a razão de tamanho ≈1,16–1,25 vem do recorte 20×20 usado e distorce o aligned do monitor). Limiar de tinta 32/255.
+**fitted** (rótulo: *ink-centred/fitted*; no código e no JSON era `placed`) = célula colada em (10,10) do recorte. Essa origem **foi derivada da tinta do
+próprio recorte** (a tinta do monitor começa aí) e o score é calculado nesse mesmo recorte: mede **ajuste**, **não prova posição** no controle
+(pela regra da skill clean-room só uma origem de controle conhecida de forma independente prova posição, e aqui não existe). **aligned** = caixas
+de tinta alinhadas (só forma; a razão de tamanho ≈1,16–1,25 vem do recorte 20×20 usado e distorce o aligned do monitor). Limiar de tinta 32/255.
+Os dois são "ink-centred / fitted shift" e **nenhum** dos dois é "origem de controle independente".
 
-| glifo | tema | placed SSIM | placed IoU | aligned SSIM | aligned IoU | ΔE tinta |
+| glifo | tema | fitted SSIM | fitted IoU | aligned SSIM | aligned IoU | ΔE tinta |
 |---|---|---|---|---|---|---|
 | casa (Início) | claro | 0,994 | 0,977 | 0,979 | 0,898 | 3,8 |
 | casa | escuro | 0,994 | 0,946 | 0,975 | 0,908 | 4,9 |
@@ -68,6 +77,9 @@ alinhadas (só forma; a razão de tamanho ≈1,16–1,25 vem do recorte 20×20 u
 | globo+monitor | escuro | 0,988 | 0,967 | 0,977 | 0,898 | 2,6 |
 
 Os parâmetros foram ajustados nos mesmos recortes (mede ajuste, não generalização; para o monitor há 1 SHA por tema).
+
+O driver é portável: `d7_compare.py [--ref DIR] [--out DIR]` (ou `$D7_REF`/`$D7_OUT`); sem nenhum deles procura `.state/p8/ref` neste checkout e nos
+diretórios acima (um worktree em `<repo>/.state/worktrees/` acha o do repositório). Sem a árvore de referência sai com erro claro (código 2).
 
 ### Como o **app** pinta (Qt em Xephyr privado, 100 %, `tools/icons/drivers/d7_app_compare.py`)
 
@@ -99,6 +111,7 @@ Capturas antes/depois (fora do Git): `.state/p8/out/d7/app/{before,after,after-m
 
 `tests/icons/test_clean_d7.py` (CTest `clean-d7`): arquivos/fragmento, uma dona por nome, SHA/proveniência, SVG monocromático e limpo,
 caixa de tinta medida (±1 px), gate 3:1, `currentColor`, `cleanroom_check` + build do tema em cópia temporária, constante de reversão.
+`tests/icons/test_clean_d7.py` também confere que os drivers não têm caminho absoluto de uma máquina, que `--ref`/`$D7_REF` são respeitados e o rótulo *ink-centred/fitted*.
 `tests/chrome/tst_addressicon.cpp` (CTest `explorer-addressicon-{fluent,clean}` e `-dpr-1.5/-2`): tabela local→glifo (19 casos), raster só
 tinta e escala por DPR, e a janela real: pixels do ícone em claro/escuro × Início/pasta/biblioteca/Lixeira/Este Computador/Rede, em
 repouso e com hover (sem matiz, tinta do tema, contraste ≥ 3:1, glifo certo por IoU contra o raster do app).
