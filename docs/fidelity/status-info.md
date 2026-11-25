@@ -29,7 +29,7 @@ vírgula decimal, KB/MB/GB de 1024).
   `g_file_query_filesystem_info` com vigia de 5 s para os demais). Cada resposta leva uma **geração**: a resposta lenta da pasta anterior é descartada.
   Uma montagem travada (NFS/FUSE sem resposta) não segura mais as janelas (antes: um pool de 1 thread sem prazo): a consulta tem **prazo de 5 s** (também no ramo local; passado o prazo
   a janela deixa de mostrar o espaço daquela unidade), a thread presa termina sozinha quando o sistema devolver, **nada novo é enfileirado enquanto há uma consulta em andamento para o
-  mesmo caminho** (no máximo uma nova ao voltar) e há no máximo 8 threads em voo no processo. Testes: `aHungDriveDoesNotLeaveOtherWindowsWithoutFreeSpace`,
+  mesmo caminho** (no máximo uma nova ao voltar) e há no máximo 8 threads em voo no processo. Se `std::thread` falhar (limite de processos do usuário, memória), o espaço da consulta é devolvido (o caminho não fica «em andamento» e o contador não vaza) e vai um aviso; ao chegar às 8 threads em voo também vai **um** aviso por episódio (as janelas ficam sem espaço livre até uma voltar). Testes: `aThreadThatCannotBeStartedGivesItsSlotBack` (limite `RLIMIT_NPROC`), `reachingTheWorkerLimitIsReported`. Testes: `aHungDriveDoesNotLeaveOtherWindowsWithoutFreeSpace`,
   `aHungQueryIsGivenUpOnAndNeverQueuedTwiceForTheSamePath`.
 - **Janela oculta ou minimizada: nenhuma consulta** (`MainWindow::syncFreeSpaceActivity`: ativo só com a opção ligada e a janela visível); ao reaparecer a resposta volta.
   Teste `aHiddenWindowAsksNothing`.

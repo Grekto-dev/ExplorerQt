@@ -13,6 +13,9 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <cstring>
+#include <memory>
+#include <pthread.h>
 #include <mutex>
 #include <thread>
 
@@ -25,6 +28,7 @@ std::function<ExplorerFreeSpace::Info(const QString&)>& overrideFn() { static au
 
 constexpr int kMaxWorkers = 8;               // threads out at once, stuck ones included: past this nothing new is started until one returns
 std::atomic<int> g_workers{0};
+std::atomic<bool> g_limitReported{false};    // the "limit reached" warning is logged once per episode, not at every tick
 std::atomic<int> g_timeout{5000};
 
 qint64 nowMs() {
@@ -173,7 +177,13 @@ void ExplorerFreeSpace::start() {
     lastStartMs_ = nowMs();
     if(running_.contains(location_)) { pending_ = true; return; }     // one is still out for this very path (maybe stuck): ask again when it returns
     int workers = g_workers.load();
-    do { if(workers >= kMaxWorkers) return; } while(!g_workers.compare_exchange_weak(workers, workers + 1));   // too many stuck: try again at the next tick
+    do {
+        if(workers >= kMaxWorkers) {   // too many stuck: try again at the next tick (and say so once: the window shows no free space meanwhile)
+            if(!g_limitReported.exchange(true))
+                qWarning("free space: %d queries are still out (mounts that do not answer?); the limit was reached, no new query is started until one returns", kMaxWorkers);
+            return;
+        }
+    } while(!g_workers.compare_exchange_weak(workers, workers + 1));
     running_.insert(location_);
     timeout_->start(queryTimeoutMs());
     const QPointer<ExplorerFreeSpace> owner(this);
@@ -181,15 +191,36 @@ void ExplorerFreeSpace::start() {
     const QString where = location_;
     // One thread per query (a stuck mount holds only its own), detached: it hands its answer over through the application object, checked for
     // the owner on the GUI thread, because posting straight to a window that is being destroyed would race its destructor.
-    std::thread([owner, generation, where] {
+    auto* job = new std::function<void()>([owner, generation, where] {
         ExplorerFreeSpace::Info info;
         std::function<ExplorerFreeSpace::Info(const QString&)> hook;
         { std::lock_guard<std::mutex> lock(overrideMutex()); hook = overrideFn(); }
         info = hook ? hook(where) : ExplorerFreeSpace::query(where);
         --g_workers;
+        g_limitReported = false;
         if(QCoreApplication* app = QCoreApplication::instance())
             QMetaObject::invokeMethod(app, [owner, generation, where, info] { if(owner) { owner->deliver(generation, info); owner->onQueryEnded(where); } }, Qt::QueuedConnection);
-    }).detach();
+    });
+    // pthread_create (not std::thread: this library is built without exceptions, and std::thread reports a failure by throwing): a failure to start
+    // (the per-user process limit, memory) gives back the slot taken above, otherwise the path would look "still running" and the worker count taken
+    // for good.
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    pthread_t thread;
+    const int rc = pthread_create(&thread, &attr, [](void* arg) -> void* {
+        std::unique_ptr<std::function<void()>> run(static_cast<std::function<void()>*>(arg));
+        (*run)();
+        return nullptr;
+    }, job);
+    pthread_attr_destroy(&attr);
+    if(rc != 0) {
+        delete job;
+        --g_workers;
+        running_.remove(where);
+        timeout_->stop();
+        qWarning("free space: could not start the query thread (%s); will try again at the next tick", strerror(rc));
+    }
 }
 
 void ExplorerFreeSpace::onQueryEnded(const QString& where) {

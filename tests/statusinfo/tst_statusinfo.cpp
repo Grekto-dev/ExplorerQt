@@ -26,6 +26,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <mutex>
+#include <sys/resource.h>
 
 using namespace PCManFM;
 using Info = ExplorerFreeSpace::Info;
@@ -479,6 +480,62 @@ private Q_SLOTS:
         space.setLocation(QStringLiteral("/fast/y"));
         QTRY_VERIFY_WITH_TIMEOUT(space.info().valid, 3000);
         ExplorerFreeSpace::setQueryTimeout(0);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // std::thread can throw (the per-user process limit, memory): the query then never ran, so its slot (running_, g_workers) must be given back.
+    // Otherwise a few failures leave the window without free space for good (the path looks "still running", the 8 worker slots look taken).
+    void aThreadThatCannotBeStartedGivesItsSlotBack() {
+        HungDrives hung;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        struct rlimit saved;
+        QVERIFY(getrlimit(RLIMIT_NPROC, &saved) == 0);
+        struct rlimit none = saved; none.rlim_cur = 1;        // every new thread of this user fails with EAGAIN
+        QList<ExplorerFreeSpace*> failing;
+        QVERIFY(setrlimit(RLIMIT_NPROC, &none) == 0);
+        for(int i = 0; i < 12; ++i) {                            // more than the 8 slots: a leak would exhaust them
+            auto* space = new ExplorerFreeSpace;
+            failing << space;
+            space->setActive(true);
+            space->setLocation(QStringLiteral("/fail/%1").arg(i));
+        }
+        QTest::qWait(250);                                       // every debounce fired: start() hit the failure
+        QVERIFY(setrlimit(RLIMIT_NPROC, &saved) == 0);
+        for(auto* space : failing) QVERIFY(!space->info().valid);
+        ExplorerFreeSpace healthy;
+        healthy.setActive(true);
+        healthy.setLocation(QStringLiteral("/fast/after-failure"));
+        QTRY_VERIFY_WITH_TIMEOUT(healthy.info().valid, 3000);   // a new query still finds a free slot
+        // and a window whose start failed asks again for the SAME path (its running_ entry was removed)
+        failing.first()->refresh();
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/fail/0")) == 1, 3000);
+        hung.release();
+        qDeleteAll(failing);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // Eight stuck queries is the limit; the ninth is not started and that is no longer silent.
+    void reachingTheWorkerLimitIsReported() {
+        HungDrives hung;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        QList<ExplorerFreeSpace*> spaces;
+        for(int i = 0; i < 8; ++i) {
+            auto* space = new ExplorerFreeSpace;
+            spaces << space;
+            space->setActive(true);
+            space->setLocation(QStringLiteral("/hung/limit%1").arg(i));
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/limit7")) == 1, 4000);
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(QStringLiteral("free space.*limit|limit.*free space"), QRegularExpression::CaseInsensitiveOption));
+        auto* ninth = new ExplorerFreeSpace;
+        spaces << ninth;
+        ninth->setActive(true);
+        ninth->setLocation(QStringLiteral("/hung/limit8"));
+        QTest::qWait(300);
+        QCOMPARE(hung.count(QStringLiteral("/hung/limit8")), 0);   // not started
+        hung.release();
+        QTest::qWait(300);
+        qDeleteAll(spaces);
         ExplorerFreeSpace::setQueryOverride(nullptr);
     }
     void aHiddenWindowAsksNothing() {
