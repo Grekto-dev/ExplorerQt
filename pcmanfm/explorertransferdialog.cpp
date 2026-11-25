@@ -172,7 +172,7 @@ QList<QPointer<ExplorerTransferDialog>>& openDialogs() {
 ExplorerTransferDialog::ExplorerTransferDialog(Fm::FileOperation* operation)
     : Fm::FileOperationDialog(operation), content_(new QWidget(this)),
       summary_(new QLabel(content_)), progressText_(new QLabel(content_)),
-      detailName_(new QLabel(content_)), detailRemaining_(new QLabel(content_)), detailItems_(new QLabel(content_)),
+      detailName_(new ExplorerElidedLabel(content_)), detailRemaining_(new QLabel(content_)), detailItems_(new QLabel(content_)),
       progress_(new QProgressBar(content_)), separator_(new QWidget(content_)), graph_(new ExplorerSpeedGraph(content_)),
       detailsButton_(nullptr), pauseButton_(nullptr), cancelButton_(nullptr),
       operation_(operation), backendJob_(operation->job()) {

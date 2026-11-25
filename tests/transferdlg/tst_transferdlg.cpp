@@ -577,7 +577,11 @@ private Q_SLOTS:
         QVERIFY(dlg->retryButton() && dlg->cancelButton());
         QCOMPARE(dlg->retryButton()->text(), QStringLiteral("Tentar novamente"));
         QCOMPARE(dlg->cancelButton()->text(), QStringLiteral("Cancelar"));
-        QCOMPARE(dlg->retryButton()->geometry(), QRect(214, 184, 104, 23));     // measured
+        // measured 104 x 23 with the right edge at 318; the button grows to the caption + 7 px per side when the font is wider (text-fit contract)
+        QVERIFY(dlg->retryButton()->width() >= 104);
+        QCOMPARE(dlg->retryButton()->geometry().right() + 1, 318);
+        QCOMPARE(dlg->retryButton()->geometry().y(), 184);
+        QCOMPARE(dlg->retryButton()->height(), 23);
         QCOMPARE(dlg->cancelButton()->geometry(), QRect(330, 184, 92, 23));
         QTest::mouseClick(dlg->retryButton(), Qt::LeftButton);
         QCOMPARE(dlg->result(), ExplorerConflictDialog::Result::Retry);

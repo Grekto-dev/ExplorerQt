@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #pragma once
+#include "explorertextfit.h"
+
 #include <QColor>
+#include <QLabel>
 #include <QObject>
 #include <QPointer>
 #include <QRect>
@@ -76,4 +79,15 @@ private:
     QWidget* minimize_ = nullptr;
     QWidget* maximize_ = nullptr;
     QWidget* close_ = nullptr;
+};
+
+// One-line label whose text may be elided in the middle (long file names). The shown (elided) text is text(), the full text is the tooltip;
+// it publishes both to the text-fit audit as a declared elision (tests/textfit), like the Properties window's ElidedLabel.
+class ExplorerElidedLabel final : public QLabel, public PCManFM::TextFitProvider {
+public:
+    using QLabel::QLabel;
+    QList<PCManFM::TextFitCell> textFitCells() const override {
+        const QString full = toolTip();
+        return {{text(), QRectF(contentsRect()), wordWrap(), (!full.isEmpty() && full != text()) ? full : QString()}};
+    }
 };

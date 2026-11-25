@@ -480,7 +480,7 @@ private Q_SLOTS:
             d->setDetailsExpanded(expanded, false);
             problems += audit(d.get(), QStringLiteral("Transferência(%1)").arg(expanded ? QStringLiteral("mais detalhes") : QStringLiteral("menos detalhes")), &count);
         }
-        const QString link = QStringLiteral("Copiando 1.234.567 itens de origem-com-nome-comprido para destino-com-nome-comprido-tambem");
+        const QString link = QStringLiteral("Copiando 1.234.567 itens de origem-c…ido para destin…bem");   // as ExplorerTransferDialog::summaryHtml elides it
         ExplorerConflictDialog::FileFacts a{longName, QStringLiteral("origem"), 2684354560ULL, QDateTime::currentDateTime()};
         std::unique_ptr<ExplorerConflictDialog> one(ExplorerConflictDialog::single(link, a, a));
         problems += audit(one.get(), QStringLiteral("Conflito(um arquivo)"), &count);

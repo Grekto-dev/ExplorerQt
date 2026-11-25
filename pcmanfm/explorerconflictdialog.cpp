@@ -18,6 +18,7 @@
 #include <QPushButton>
 #include <QShowEvent>
 #include <algorithm>
+#include <cmath>
 #include <functional>
 
 namespace {
@@ -37,7 +38,11 @@ public:
         setFocusPolicy(Qt::StrongFocus);
         setMouseTracking(true);
         setCursor(Qt::ArrowCursor);
+        QFont f = font();
+        f.setPixelSize(15);
+        setFont(f);   // painted at 15 px: the layout and the text-fit audit must measure that font, not the system size
     }
+    QSize sizeHint() const override { return {31 + fontMetrics().horizontalAdvance(text()) + 8, kOptionH}; }
     bool highlighted = false;
 protected:
     void enterEvent(QEnterEvent*) override { if(hovered_) hovered_(index_); }
@@ -87,6 +92,72 @@ private:
     std::function<void(int)> hovered_;
 };
 
+// Check box of the comparison page: a 16 x 16 square with a 1 px border and a check mark (the style-sheet driven native indicator
+// disappears on the dark palette; the Windows one is a plain outlined square, filled with the accent colour when checked).
+class ChoiceBox final : public QCheckBox {
+public:
+    ChoiceBox(const QString& text, const ExplorerDialogTheme* theme, QWidget* parent) : QCheckBox(text, parent), theme_(theme) {
+        setFocusPolicy(Qt::StrongFocus);
+        setCursor(Qt::ArrowCursor);
+    }
+    QSize sizeHint() const override {
+        const QFontMetrics fm(font());
+        return {16 + 8 + fm.horizontalAdvance(text()), 18};
+    }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF box(0.5, (height() - 16) / 2.0 + 0.5, 15, 15);
+        p.setPen(QPen(isChecked() ? theme_->barFill : theme_->glyph, 1));
+        if(isChecked()) p.setBrush(theme_->barFill);
+        else p.setBrush(Qt::NoBrush);
+        p.drawRoundedRect(box, 2.5, 2.5);
+        if(isChecked()) {
+            p.setPen(QPen(theme_->dark ? QColor(0, 0, 0) : QColor(255, 255, 255), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.drawPolyline(QPolygonF({QPointF(box.left() + 3.6, box.center().y()), QPointF(box.left() + 6.4, box.center().y() + 3), QPointF(box.right() - 3.2, box.top() + 4)}));
+        }
+        if(hasFocus()) {
+            p.setBrush(Qt::NoBrush);
+            p.setPen(QPen(theme_->focusRing, 1, Qt::DotLine));
+            p.drawRect(QRectF(box).adjusted(-2, -2, 2, 2));
+        }
+        p.setPen(theme_->text);
+        QFont f = font();
+        f.setPixelSize(12);
+        p.setFont(f);
+        p.drawText(QRectF(24, 0, width() - 24, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
+    }
+private:
+    const ExplorerDialogTheme* theme_;
+};
+
+// Generic file-page icon (white page with a folded corner), drawn: the VM showed the same blank page for every unknown type.
+class PageIcon final : public QWidget {
+public:
+    PageIcon(const ExplorerDialogTheme* theme, QWidget* parent) : QWidget(parent), theme_(theme) { setAttribute(Qt::WA_TransparentForMouseEvents); }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF r = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
+        QPainterPath page;
+        page.moveTo(r.left(), r.top());
+        page.lineTo(r.right() - 12, r.top());
+        page.lineTo(r.right(), r.top() + 12);
+        page.lineTo(r.right(), r.bottom());
+        page.lineTo(r.left(), r.bottom());
+        page.closeSubpath();
+        p.setPen(QPen(theme_->dark ? QColor(160, 160, 160) : QColor(140, 140, 140), 1));
+        p.setBrush(theme_->dark ? QColor(250, 250, 250) : QColor(252, 252, 252));
+        p.drawPath(page);
+        p.setBrush(theme_->dark ? QColor(214, 214, 214) : QColor(228, 228, 228));
+        p.drawPolygon(QPolygonF({QPointF(r.right() - 12, r.top()), QPointF(r.right() - 12, r.top() + 12), QPointF(r.right(), r.top() + 12)}));
+    }
+private:
+    const ExplorerDialogTheme* theme_;
+};
+
 // Outlined push button ("Tentar novamente", "Cancelar", "Continuar").
 class OutlineButton final : public QPushButton {
 public:
@@ -95,7 +166,11 @@ public:
         setFlat(true);
         setFocusPolicy(Qt::StrongFocus);
         setCursor(Qt::ArrowCursor);
+        QFont f = font();
+        f.setPixelSize(12);
+        setFont(f);   // the caption is painted at 12 px: the layout (sizeHint, text-fit audit) must measure the same font
     }
+    QSize sizeHint() const override { return {fontMetrics().horizontalAdvance(text()) + 14, 23}; }
 protected:
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
@@ -140,13 +215,20 @@ ExplorerConflictDialog::ExplorerConflictDialog(Kind kind, const QString& title, 
     summary_->setObjectName(QStringLiteral("conflictSummary"));
     summary_->setTextFormat(Qt::RichText);
     summary_->setText(summaryHtml);
-    summary_->setGeometry(m + 27, m + 43, 395, 16);
-    headline_ = new QLabel(this);
+    summary_->setGeometry(m + 27, m + 43, 395, 18);
+    headline_ = new ExplorerElidedLabel(this);
     headline_->setObjectName(QStringLiteral("conflictHeadline"));
     headline_->setTextFormat(Qt::PlainText);
     headline_->setText(headline);
-    if(kind == Kind::Error) headline_->setGeometry(m + 27, m + 43, 395, 36);
-    else headline_->setGeometry(m + 27, m + 68, 395, 22);
+    if(kind == Kind::Error) headline_->setGeometry(m + 27, m + 43, 395, 66);   // up to 4 lines of 15 px (sentence, blank line, advice)
+    else {
+        headline_->setGeometry(m + 27, m + 68, 410, 22);   // the right margin is 27 px: 12 px of it hold the longest count of items
+        QFont f = headline_->font();
+        f.setPixelSize(15);
+        const QString shown = QFontMetrics(f).elidedText(headline, Qt::ElideMiddle, 410, Qt::TextSingleLine);
+        headline_->setText(shown);
+        if(shown != headline) headline_->setToolTip(headline);   // a long file name: the full sentence stays in the tooltip
+    }
     headline_->setWordWrap(kind == Kind::Error);
     summary_->setVisible(kind != Kind::Error);
     applyTheme();
@@ -180,7 +262,7 @@ ExplorerConflictDialog* ExplorerConflictDialog::single(const QString& summaryHtm
 
 ExplorerConflictDialog* ExplorerConflictDialog::multiple(const QString& summaryHtml, int count, QWidget* parent) {
     auto* d = new ExplorerConflictDialog(Kind::Multiple, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml,
-                                         QStringLiteral("O destino tem %1 arquivos com os mesmos nomes").arg(count), parent);
+                                         QStringLiteral("O destino tem %1 arquivos com os mesmos nomes").arg(ExplorerTransferFormat::count(quint64(count))), parent);
     d->addOption(Result::Replace, QStringLiteral("Substituir os arquivos no destino"), 0);
     d->addOption(Result::Skip, QStringLiteral("Ignorar estes arquivos"), 1);
     d->addOption(Result::DecideEach, QStringLiteral("Deixe-me decidir para cada arquivo"), 2);
@@ -198,17 +280,32 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         d->facts_ = new QLabel(d);
         d->facts_->setObjectName(QStringLiteral("conflictFacts"));
         d->facts_->setTextFormat(Qt::PlainText);
-        QStringList lines{file.name};
+        auto* nameLabel = new ExplorerElidedLabel(d);
+        nameLabel->setObjectName(QStringLiteral("conflictFactName"));
+        nameLabel->setTextFormat(Qt::PlainText);
+        nameLabel->setGeometry(m + 96, m + 110, 320, 18);
+        nameLabel->setStyleSheet(QStringLiteral("QLabel{background:transparent;color:%1;font-size:12px;}").arg(d->chrome_->theme().text.name()));
+        {
+            QFont nf = nameLabel->font();
+            nf.setPixelSize(12);
+            const QString shown = QFontMetrics(nf).elidedText(file.name, Qt::ElideMiddle, 320, Qt::TextSingleLine);
+            nameLabel->setText(shown);
+            if(shown != file.name) nameLabel->setToolTip(file.name);
+        }
+        QStringList lines;
         const QString type = mimeName(file.name);
         if(!type.isEmpty()) lines << QStringLiteral("Tipo: %1").arg(type);
         lines << QStringLiteral("Tamanho: %1").arg(ExplorerTransferFormat::dataSize(file.size));
         if(file.modified.isValid()) lines << QStringLiteral("Data de modificação: %1").arg(file.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")));
         d->facts_->setText(lines.join(QLatin1Char('\n')));
-        d->facts_->setGeometry(m + 96, m + 111, 320, 60);
+        d->facts_->setGeometry(m + 96, m + 128, 320, 52);
     }
     d->retry_ = new OutlineButton(QStringLiteral("Tentar novamente"), &d->chrome_->theme(), d);
     d->retry_->setObjectName(QStringLiteral("conflictRetry"));
-    d->retry_->setGeometry(m + 214, m + 184, 104, 23);
+    {   // measured 104 px; widened to the caption + 7 px each side when the font is wider (the text-fit contract), right edge fixed at 318
+        const int w = std::max(104, int(std::ceil(QFontMetricsF(d->retry_->font()).horizontalAdvance(d->retry_->text()))) + 14);
+        d->retry_->setGeometry(m + 318 - w, m + 184, w, 23);
+    }
     d->cancel_ = new OutlineButton(QStringLiteral("Cancelar"), &d->chrome_->theme(), d);
     d->cancel_->setObjectName(QStringLiteral("conflictCancel"));
     d->cancel_->setGeometry(m + 330, m + 184, 92, 23);
@@ -237,7 +334,7 @@ void ExplorerConflictDialog::addOption(Result result, const QString& text, int g
 }
 
 QPushButton* ExplorerConflictDialog::optionButton(int i) const { return i >= 0 && i < options_.size() ? options_[i] : nullptr; }
-QString ExplorerConflictDialog::headline() const { return headline_->text(); }
+QString ExplorerConflictDialog::headline() const { return headline_->toolTip().isEmpty() ? headline_->text() : headline_->toolTip(); }
 
 void ExplorerConflictDialog::finish(Result r) {
     result_ = r;
@@ -334,16 +431,20 @@ ExplorerConflictDialog::Result ExplorerConflictDialog::compare() {
     auto* sub = new QLabel(QStringLiteral("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado."), &dlg);
     sub->setWordWrap(true);
     sub->setGeometry(m + 26, m + 64, 470, 32);
-    auto* srcAll = new QCheckBox(QStringLiteral("Arquivos de %1").arg(src_.folder), &dlg);
+    auto* srcAll = new ChoiceBox(QStringLiteral("Arquivos de %1").arg(src_.folder), &th, &dlg);
     srcAll->setGeometry(m + 26, m + 117, 230, 18);
-    auto* dstAll = new QCheckBox(QStringLiteral("Arquivos já em %1").arg(dest_.folder), &dlg);
+    auto* dstAll = new ChoiceBox(QStringLiteral("Arquivos já em %1").arg(dest_.folder), &th, &dlg);
     dstAll->setGeometry(m + 267, m + 117, 230, 18);
     auto* name = new QLabel(dest_.name, &dlg);
     name->setGeometry(m + 26, m + 150, 470, 16);
-    auto* srcOne = new QCheckBox(&dlg);
+    auto* srcOne = new ChoiceBox(QString(), &th, &dlg);
     srcOne->setGeometry(m + 26, m + 180, 18, 18);
-    auto* dstOne = new QCheckBox(&dlg);
+    auto* dstOne = new ChoiceBox(QString(), &th, &dlg);
     dstOne->setGeometry(m + 267, m + 180, 18, 18);
+    for(const int x : {m + 54, m + 294}) {
+        auto* icon = new PageIcon(&th, &dlg);
+        icon->setGeometry(x, m + 174, 42, 54);
+    }
     const auto facts = [&](const FileFacts& f, int x) {
         auto* l = new QLabel(QStringLiteral("%1\n%2").arg(f.modified.isValid() ? f.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")) : QString(),
                                                            ExplorerTransferFormat::dataSize(f.size)), &dlg);
