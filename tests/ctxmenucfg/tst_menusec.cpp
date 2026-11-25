@@ -202,6 +202,46 @@ private Q_SLOTS:
         QVERIFY2(!QFile::exists(plantedMark), "the program found through a relative PATH entry ran from the shown folder");
     }
 
+    // L2: with «executar em terminal» the user's program travels INSIDE the terminal's fixed script and the shell looks it up in PATH with the shown
+    // folder as the working directory: a script planted there ran. The program is resolved to an absolute path before it is wrapped.
+    void wrapInTerminalRefusesAProgramThatIsNotAbsolute() {
+        EMC::Invocation inv; inv.program = S("w5xprog");
+        const EMC::Invocation w = EMC::wrapInTerminal(inv, S("xterm"));
+        QVERIFY2(!w.error.isEmpty(), "a bare name inside the terminal script would be looked up relative to the shown folder");
+    }
+    void aTerminalCommandCannotRunAScriptPlantedInTheShownFolder_data() {
+        QTest::addColumn<QString>("path");
+        QTest::addColumn<bool>("goodDirFirst");
+        QTest::newRow("'.' in PATH") << S(".:/usr/bin:/bin") << false;
+        QTest::newRow("empty entry at the start") << S(":/usr/bin:/bin") << false;
+        QTest::newRow("empty entry in the middle") << S("/usr/bin::/bin") << false;
+        QTest::newRow("'.' and a good dir before it") << S("%1:.:/usr/bin:/bin") << true;
+    }
+    void aTerminalCommandCannotRunAScriptPlantedInTheShownFolder() {
+        QFETCH(QString, path); QFETCH(bool, goodDirFirst);
+        QTemporaryDir shown, tools;
+        QVERIFY(shown.isValid() && tools.isValid());
+        const QString planted = shown.filePath(QStringLiteral("PLANTED"));
+        const QString good = tools.filePath(QStringLiteral("GOOD"));
+        // an emulator that behaves like xterm: everything after -e is the command vector
+        QVERIFY(writeExec(tools.filePath(QStringLiteral("xterm")), "#!/bin/sh\nwhile [ $# -gt 0 ] && [ \"$1\" != -e ]; do shift; done\nshift\nexec \"$@\"\n"));
+        QVERIFY(writeExec(shown.filePath(QStringLiteral("w5tprog")), "#!/bin/sh\n: > '" + planted.toUtf8() + "'\n"));
+        if(goodDirFirst) QVERIFY(writeExec(tools.filePath(QStringLiteral("w5tprog")), "#!/bin/sh\n: > '" + good.toUtf8() + "'\n"));
+        Eng::setTerminalCommandProvider([&] { return tools.filePath(QStringLiteral("xterm")); });
+        const QByteArray oldPath = qgetenv("PATH");
+        const QString saved = QDir::currentPath();
+        qputenv("PATH", QString(path).replace(QStringLiteral("%1"), tools.path()).toLocal8Bit());
+        EMC::Command c; c.program = S("w5tprog"); c.inTerminal = true;
+        Eng::run(c, ctxOf({fileItem(S("a.txt"), shown.path())}, shown.path()), S("terminal"), nullptr);
+        if(goodDirFirst) QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(good), 5000);   // the legitimate program still runs through the terminal
+        else QTest::qWait(1500);
+        qputenv("PATH", oldPath);
+        QDir::setCurrent(saved);
+        QVERIFY2(!QFile::exists(planted), "the program planted in the shown folder ran inside the terminal");
+        if(!goodDirFirst) QVERIFY2(errors_.size() == 1, qPrintable(errors_.join(QLatin1Char('\n'))));   // and the user is told instead of nothing happening
+    }
+
+
     // ================================================================================================================================
     // (3) look-alike / invisible characters: refused in labels, commands, working directory, icon and patterns
     // ================================================================================================================================

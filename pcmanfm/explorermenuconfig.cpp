@@ -1224,6 +1224,9 @@ Invocation buildInvocation(const Command& c, const Context& ctx) {
 Invocation wrapInTerminal(const Invocation& in, const QString& terminalSetting) {
     Invocation out = in;
     if(!in.error.isEmpty()) return out;
+    // The program goes INSIDE the fixed script below ("$0" "$@"), where the shell looks a bare name up in PATH from the shown folder: the caller resolves
+    // it to an absolute path first, and here a name that is not one is refused rather than trusted.
+    if(!in.program.startsWith(QLatin1Char('/'))) { out.error = tr("O programa «%1» precisa ser um caminho absoluto para rodar no terminal.").arg(in.program); return out; }
     const QStringList parts = QProcess::splitCommand(terminalSetting.trimmed());
     if(parts.isEmpty()) { out.error = tr("Nenhum emulador de terminal está configurado (Preferências > Avançado)."); return out; }
     const QString base = QFileInfo(parts.first()).fileName();
