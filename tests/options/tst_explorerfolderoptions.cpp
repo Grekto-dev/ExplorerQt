@@ -19,9 +19,11 @@
 #include <QDir>
 #include <QFile>
 #include <QPalette>
+#include <QPointer>
 #include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QTabBar>
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
@@ -31,6 +33,8 @@
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorercontent.h"
+#include "explorermenueditor.h"
+#include "explorermenustore.h"
 #include <QMessageBox>
 #include <unistd.h>
 #include <QFileInfo>
@@ -960,6 +964,122 @@ private Q_SLOTS:
         QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
         QVERIFY(!second.findChild<StatusBar*>()->centeredInfo());     // every window follows
         QVERIFY(!QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());
+    }
+
+    // Integration (wave 5 A+B+C on the same fixed 380x487 page): the real Geral page carries, at once, the new "status bar" check box and the
+    // "Personalizar…" button of the context-menu editor. Every control keeps its own room (nothing overlaps, nothing is cut), the dialog keeps its
+    // measured size, and the button really opens the editor window from this APPLICATION-MODAL dialog: usable at once (input is not blocked) and
+    // still there, as an independent window, once the dialog is gone.
+    void generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor() {
+        SetOverride set;
+        if(compiledWithClean) set.set(true);
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        ExplorerMenuStore::setFilePathOverride(root.filePath(QStringLiteral("ctx/context-menu.json")));
+        const auto resetStore = qScopeGuard([] { ExplorerMenuStore::setFilePathOverride(QString()); });
+        MainWindow window(path(root.path()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        QVERIFY(QTest::qWaitForWindowExposed(dialog));
+        QCOMPARE(dialog->size(), QSize(380, 487));                    // the measured size is kept with everything on the page
+        auto* tabs = dialog->findChild<QTabWidget*>();
+        QWidget* page = tabs->currentWidget();
+        auto* custom = dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu"));
+        auto* statusBox = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
+        auto* classic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        auto* clear = dialog->findChild<QPushButton*>(QStringLiteral("clearAppHistory"));
+        QVERIFY(custom && statusBox && classic && restore && clear);
+        for(QAbstractButton* b : {static_cast<QAbstractButton*>(custom), static_cast<QAbstractButton*>(statusBox), static_cast<QAbstractButton*>(classic), static_cast<QAbstractButton*>(restore), static_cast<QAbstractButton*>(clear)}) {
+            QVERIFY2(b->isVisibleTo(page), qPrintable(b->objectName()));
+            QVERIFY2(page->rect().contains(QRect(b->mapTo(page, QPoint(0, 0)), b->size())), qPrintable(b->objectName() + QStringLiteral(" sticks out of the page")));
+            QVERIFY2(b->width() >= b->sizeHint().width() && b->height() >= b->sizeHint().height(), qPrintable(b->objectName() + QStringLiteral(" is smaller than its own size hint")));
+        }
+        QCOMPARE(custom->text(), QStringLiteral("Personalizar…"));
+        QVERIFY(custom->isEnabled());
+        // no two controls of the page overlap (the page is full: the checkbox, the button and the groups share it)
+        const QList<QAbstractButton*> all = page->findChildren<QAbstractButton*>();
+        for(int i = 0; i < all.size(); ++i) {
+            if(!all[i]->isVisibleTo(page)) continue;
+            const QRect a(all[i]->mapTo(page, QPoint(0, 0)), all[i]->size());
+            for(int j = i + 1; j < all.size(); ++j) {
+                if(!all[j]->isVisibleTo(page)) continue;
+                const QRect b(all[j]->mapTo(page, QPoint(0, 0)), all[j]->size());
+                QVERIFY2(!a.intersects(b), qPrintable(all[i]->objectName() + QStringLiteral(" (") + all[i]->text() + QStringLiteral(") overlaps ") + all[j]->objectName() + QStringLiteral(" (") + all[j]->text() + QLatin1Char(')')));
+            }
+        }
+        // the layout itself fits the page (nothing is squeezed below its minimum)
+        QVERIFY2(page->layout()->minimumSize().height() <= page->height(), qPrintable(QStringLiteral("page minimum %1 > page %2").arg(page->layout()->minimumSize().height()).arg(page->height())));
+        // every check box keeps ALL the lines of its caption
+        for(auto* box : page->findChildren<QCheckBox*>()) {
+            if(!box->isVisibleTo(page) || box->text().isEmpty()) continue;
+            QVERIFY2(box->height() >= box->sizeHint().height(), qPrintable(box->text() + QStringLiteral(": cut ") + QString::number(box->height()) + QLatin1Char('<') + QString::number(box->sizeHint().height())));
+        }
+        // a real click (the window system path, at the indicator and on the text) toggles it: nothing sits on top of it
+        for(const QPoint at : {QPoint(8, statusBox->height() / 2), QPoint(statusBox->width() / 2, statusBox->height() / 2)}) {
+            QWidget* hit = page->childAt(statusBox->mapTo(page, at));
+            QVERIFY2(hit == statusBox, qPrintable(QStringLiteral("at %1,%2 the widget on top is %3 \"%4\"").arg(at.x()).arg(at.y()).arg(QString::fromLatin1(hit ? hit->metaObject()->className() : "null"), hit ? hit->objectName() : QString())));
+            QTest::mouseClick(statusBox, Qt::LeftButton, {}, at);
+            QVERIFY2(statusBox->isChecked(), "a click on the status-bar check box did not toggle it");
+            QTest::mouseClick(statusBox, Qt::LeftButton, {}, at);
+            QVERIFY(!statusBox->isChecked());
+        }
+        if(compiledWithClean) {   // the new check box paints the clean art too (#626262 frame when off, #005FB8 fill when on), at this DPR
+            const qreal dpr = statusBox->devicePixelRatioF();
+            const QRect r = indicatorRect(statusBox);
+            const QImage off = grabRect(statusBox, r);
+            QVERIFY2(countRgb(off, 0x626262) >= int(16 * dpr * dpr), qPrintable(QStringLiteral("frame #626262: %1").arg(countRgb(off, 0x626262))));
+            QCOMPARE(countRgb(off, 0x6b6b6b), 0);   // the old painter's frame
+            statusBox->setChecked(true);
+            const QImage on = grabRect(statusBox, r);
+            QVERIFY2(countRgb(on, 0x005FB8) >= int(100 * dpr * dpr), qPrintable(QStringLiteral("fill #005FB8: %1").arg(countRgb(on, 0x005FB8))));
+            QCOMPARE(countRgb(on, 0x0067b9), 0);
+            statusBox->setChecked(false);
+            QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        }
+        if(!qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS").isEmpty()) QVERIFY(dialog->grab().save(QDir(qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS")).filePath(QStringLiteral("options-general-everything.png"))));
+
+        // the button opens the editor as a TRANSIENT window of the modal dialog, and it is usable right away
+        const auto findEditor = [&]() -> QDialog* {
+            for(QWidget* w : QApplication::topLevelWidgets())
+                if(w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible()) return qobject_cast<QDialog*>(w);
+            return nullptr;
+        };
+        QVERIFY(!findEditor());
+        QTest::mouseClick(custom, Qt::LeftButton);
+        QDialog* editor = findEditor();
+        QVERIFY2(editor, "Personalizar… did not open the editor");
+        QPointer<QDialog> guard(editor);
+        QVERIFY(QTest::qWaitForWindowExposed(editor));
+        QVERIFY(!editor->parentWidget());                                   // not a child: a child crashed the application when Options was dismissed
+        QCOMPARE(editor->windowHandle()->transientParent(), dialog->windowHandle());
+        QCOMPARE(editor->windowModality(), Qt::NonModal);
+        auto* surfaces = editor->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
+        QVERIFY(surfaces);
+        QCOMPARE(surfaces->currentIndex(), 0);
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());   // real input, delivered through the window system path
+        QTRY_COMPARE(surfaces->currentIndex(), 1);                                        // ...so the modal dialog does not block it
+        // the Options style sheet does not leak onto the editor (its buttons keep the editor's own look)
+        QVERIFY2(!editor->styleSheet().isEmpty(), "the editor styles itself");
+        // a second click on "Personalizar…" raises the same window instead of opening another
+        QTest::mouseClick(custom, Qt::LeftButton);
+        int editors = 0;
+        for(QWidget* w : QApplication::topLevelWidgets()) editors += w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible();
+        QCOMPARE(editors, 1);
+        // dismissing Options (which deletes it) leaves the editor open, alive and usable as an independent window
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QCoreApplication::processEvents();
+        QVERIFY(guard);
+        QVERIFY(guard->isVisible());
+        QVERIFY(guard->windowFlags() & Qt::FramelessWindowHint);
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 0);
+        QTest::qWait(50);                                                                 // events queued by the deletion are delivered: no dangling style
+        guard->close();
+        QTRY_VERIFY(!guard);
     }
 
     void clearingHistoryIsLocalAndTransactional() {

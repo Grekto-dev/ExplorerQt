@@ -180,3 +180,9 @@ Verificação (build duplo, ambiente privado `HOME/XDG/TMPDIR`, offscreen, barra
   «Importar» desligado até marcar a caixa. Achado na captura: o editor, aberto de dentro das Opções (modal), ficava bloqueado atrás delas;
   agora é janela filha do diálogo enquanto ele existir e vira independente quando ele fecha (teste
   `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`).
+* **Integração (onda 5, `phase8/w5-int`)**: a «janela filha» era um filho QObject do diálogo e **derrubava o aplicativo ao fechar as Opções com
+  o editor aberto** (o editor herdava o proxy de folha de estilo do diálogo, cujo estilo-base o diálogo apagava; SIGSEGV em
+  `QWidget::isActiveWindow` no primeiro evento depois do OK; reproduzido no aplicativo real em Xephyr). Agora o editor é uma janela de nível superior
+  **transiente** das Opções (`QWindow::setTransientParent`: isenta do bloqueio da janela modal, sem herdar estilo/folha de estilo nem depender do
+  ciclo de vida do diálogo) e volta para a frente quando o diálogo fecha. Testes: `generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor`
+  (botão real das Opções ▸ editor, clique real, OK, o editor sobrevive) e `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`.

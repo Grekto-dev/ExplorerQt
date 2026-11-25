@@ -44,6 +44,7 @@
 #include <QShortcut>
 #include <QSpinBox>
 #include <QSplitter>
+#include <QTimer>
 #include <QTabBar>
 #include <QTabWidget>
 #include <QTreeWidgetItemIterator>
@@ -330,15 +331,17 @@ ExplorerMenuEditor* ExplorerMenuEditor::showFor(QWidget* owner) {
 
 void showExplorerMenuEditor(QWidget* owner) { ExplorerMenuEditor::showFor(owner); }
 
-// When it is opened from a modal dialog (Folder Options is application-modal) the editor must be a child window of that dialog: Qt blocks input
-// to every other top-level window while a modal one is up, and the editor would open dead behind it. It stays non-modal itself and, once
-// the dialog is gone, it becomes the independent window it is meant to be (releaseFromOwner).
+// When it is opened from a modal dialog (Folder Options is application-modal) the editor must be a TRANSIENT window of that dialog: Qt blocks
+// input to every other top-level window while an application-modal one is up, and the editor would open dead behind it; a transient child of the
+// modal window is exempt. It is NOT made a QObject child of the dialog (an earlier version was, and that crashed the application when the dialog
+// was dismissed: the editor shared the dialog's style-sheet proxy, whose base style the dialog owned and deleted; it also made the dialog's own
+// style sheet cascade over the editor). It stays non-modal itself, and once the dialog is gone it is simply the independent window it is meant to be.
 static QWidget* modalOwnerOf(QWidget* owner) {
     QWidget* w = owner ? owner->window() : nullptr;
     return w && w->windowModality() != Qt::NonModal && w->isVisible() ? w : nullptr;
 }
 
-ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(modalOwnerOf(owner), Qt::Window | Qt::FramelessWindowHint), panel_(new Panel) {
+ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Window | Qt::FramelessWindowHint), panel_(new Panel) {
     setObjectName(QStringLiteral("explorerMenuEditor"));
     setAttribute(Qt::WA_DeleteOnClose);
     setAttribute(Qt::WA_AlwaysShowToolTips);
@@ -361,8 +364,15 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(modalOwnerOf(ow
     const QStringList warnings = ExplorerMenuStore::currentWarnings();
     if(!warnings.isEmpty()) { banner_->setText(warnings.join(QLatin1Char('\n'))); banner_->setVisible(true); }
     if(QWidget* modal = modalOwnerOf(owner)) {
-        if(auto* dlg = qobject_cast<QDialog*>(modal))
-            connect(dlg, &QDialog::finished, this, &ExplorerMenuEditor::releaseFromOwner);
+        winId();   // creates the native window: the transient parent is a property of the QWindow
+        if(windowHandle() && modal->windowHandle()) windowHandle()->setTransientParent(modal->windowHandle());
+        // When the dialog is dismissed the window manager hands the focus (and the stacking order) back to the main window, which would bury the
+        // editor behind it: bring the editor back to the front once the dialog is gone.
+        if(auto* dlg = qobject_cast<QDialog*>(modal)) {
+            connect(dlg, &QDialog::finished, this, [this] {
+                for(const int delay : {0, 150, 400}) QTimer::singleShot(delay, this, [this] { if(isVisible() && !closing_) { raise(); activateWindow(); } });
+            });
+        }
     }
     restoreGeometryState();
     if(!geometryRestored_) {
@@ -380,17 +390,6 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(modalOwnerOf(ow
             move(r.topLeft());
         }
     }
-}
-
-void ExplorerMenuEditor::releaseFromOwner() {
-    if(!parentWidget() || closing_) return;
-    const QRect g = geometry();
-    setParent(nullptr, Qt::Window | Qt::FramelessWindowHint);
-    setGeometry(g);
-    show();   // it was hidden together with the dialog; the editor only ever goes away through close()
-    raise();
-    activateWindow();
-    if(chrome_ == ExplorerWindowShape::Chrome::Translucent) { setAttribute(Qt::WA_TranslucentBackground); }
 }
 
 ExplorerMenuEditor::~ExplorerMenuEditor() {

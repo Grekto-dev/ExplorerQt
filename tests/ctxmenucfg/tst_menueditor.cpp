@@ -21,7 +21,9 @@
 #include <QSpinBox>
 #include <QTabWidget>
 #include <QTemporaryDir>
+#include <QTabBar>
 #include <QTest>
+#include <QWindow>
 #include <QTreeWidget>
 
 namespace EMC = PCManFM::ExplorerMenuConfig;
@@ -577,21 +579,34 @@ private Q_SLOTS:
         QVERIFY(ed_->height() >= ed_->minimumSizeHint().height());
     }
     void openedFromAModalDialogItIsNotBlockedAndOutlivesIt() {
-        // Folder Options is application-modal: a parentless window would open dead behind it, so the editor becomes its child window...
+        // Folder Options is application-modal: a plain top-level window would open dead behind it, so the editor is a TRANSIENT window of the
+        // dialog (exempt from the block) but never a QObject child of it: a child shared the dialog's style-sheet proxy and crashed the
+        // application when the dialog was dismissed...
         QDialog owner;
         owner.setWindowModality(Qt::ApplicationModal);
         owner.show();
         QVERIFY(QTest::qWaitForWindowExposed(&owner));
         auto* editor = ExplorerMenuEditor::showFor(&owner);
         QVERIFY(editor);
-        QCOMPARE(editor->parentWidget(), &owner);
+        QVERIFY(!editor->parentWidget());
+        QVERIFY(editor->windowHandle());
+        QCOMPARE(editor->windowHandle()->transientParent(), owner.windowHandle());
         QVERIFY(editor->isVisible());
         QCOMPARE(editor->windowModality(), Qt::NonModal);
         QPointer<ExplorerMenuEditor> guard(editor);
-        // ...and once the dialog is dismissed it is an independent top-level window again (still open, still editable)
+        QVERIFY(QTest::qWaitForWindowExposed(editor));
+        // ...and it takes real input while the modal dialog is up
+        auto* surfaces = editor->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
+        QVERIFY(surfaces);
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 1);
+        // dismissing the dialog (and deleting it) leaves the editor open, still editable, and nothing dangles
         owner.accept();
-        QTRY_VERIFY(guard && !guard->parentWidget());
+        QCoreApplication::processEvents();
+        QVERIFY(guard);
         QVERIFY(guard->isVisible());
+        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
+        QTRY_COMPARE(surfaces->currentIndex(), 0);
         guard->close();
         QTRY_VERIFY(!guard);
         // opened from a non-modal widget: independent from the start
@@ -599,6 +614,7 @@ private Q_SLOTS:
         plain.show();
         auto* e2 = ExplorerMenuEditor::showFor(&plain);
         QVERIFY(!e2->parentWidget());
+        QVERIFY(!e2->windowHandle()->transientParent());
         e2->close();
     }
     void windowFitsAndPaintsInBothSchemes() {
