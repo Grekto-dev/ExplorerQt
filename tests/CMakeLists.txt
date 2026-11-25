@@ -225,7 +225,7 @@ if(EXPLORER_ICON_THEME STREQUAL "clean")
     set(_ws3_env "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_SCREEN_SCALE_FACTORS=;QT_FONT_DPI=96;QT_ENABLE_HIGHDPI_SCALING=1;QT_USE_PHYSICAL_DPI=0;QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough;QT_DPI_ADJUSTMENT_POLICY=AdjustDpi;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     set(_ws3_options_tests optionsCheckBoxesUseTheCleanCheckboxArtAndKeepTheFluentPainter optionsCheckBoxKeepsThePainterWhenTheEngineYieldsNoIcon
         optionsCheckBoxLabelMnemonicAndFocusMatchTheFluentPath iconSetCheckboxIsComplete_appliesCancelsRestoresAndSwitchesLive
-        generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor)
+        generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor reopeningOptionsAndClickingCustomizeAgainLeavesTheOpenEditorUsable)
     set(_ws3_properties_tests classicCheckUsesTheCleanCheckboxArtAndFallsBackToFluentPainter classicCheckKeepsThePainterWhenTheEngineYieldsNoIcon
         errorPromptUsesTheCleanWarningIconAndFallsBack errorPromptKeepsTheStyleWarningWhenTheEngineYieldsNoIcon readOnlyFileApplyAndRestore)
     foreach(_dpr 1 1.5 2)
