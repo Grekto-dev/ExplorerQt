@@ -27,7 +27,10 @@ inline constexpr int kMaxId = 64;
 inline constexpr int kMaxArgs = 64;
 inline constexpr int kMaxArgLength = 4096;
 inline constexpr int kMaxPatterns = 64;
-inline constexpr int kMaxPatternLength = 256;
+inline constexpr int kMaxPatternLength = 64;      // a name glob
+inline constexpr int kMaxMimePatternLength = 128; // a MIME glob (type/subtype); real types reach ~75 characters
+inline constexpr qint64 kGlobBaseSteps = 2000000; // work (comparison steps) one menu may spend on globs: this + kGlobStepsPerItem x items; then the entry is hidden
+inline constexpr qint64 kGlobStepsPerItem = 8000;
 inline constexpr int kMaxGlobStars = 4;          // '*' in one pattern (each one multiplies the work of a comparison)
 inline constexpr int kMaxGlobQuestions = 16;
 inline constexpr int kMaxGlobClasses = 8;
@@ -192,6 +195,9 @@ struct Context {
     QString folder;             // the folder being shown
     bool classic = true;
     int count() const { return surface == Surface::Background ? 0 : int(items.size()); }
+    // Glob work left for THIS menu (a plan() asks every entry; the whole menu shares one budget). -1 = not started; set by the first match.
+    mutable qint64 globStepsLeft = -1;
+    mutable bool globBudgetExhausted = false;   // true: some entry was hidden because its filter would have cost more than the budget
 };
 // Custom entry or submenu: does the filter accept this context? (Built-in entries are not filtered.)
 bool matches(const Entry& e, const Context& ctx);

@@ -444,6 +444,36 @@ private Q_SLOTS:
         QVERIFY2(t.elapsed() < 400, qPrintable(QStringLiteral("took %1 ms").arg(t.elapsed())));
     }
 
+    // S4: a hostile filter (64+64 patterns of 64 characters) against 5000 items with 255-character names must not hang the menu
+    void hostileGlobFiltersAgainstManyLongNamesFinishInMilliseconds() {
+        Entry e = custom(S("custom.g"), S("Glob"), S("/bin/true"));
+        for(int i = 0; i < 63; ++i) {
+            const QString pat = QStringLiteral("*") + QString(20 + i % 40, QLatin1Char('a')) + QString(1, QLatin1Char(i < 40 ? 'b' : 'c'));
+            e.filter.include << pat;
+            e.filter.exclude << pat + QLatin1Char('d');
+        }
+        e.filter.include << S("*");                      // matches, but only after 63 failed (slow) attempts per item
+        e.filter.exclude << S("*a*a*a*a") + QString(50, QLatin1Char('z'));
+        QList<EMC::Item> items;
+        for(int i = 0; i < EMC::kMaxItemsForCustomEntries; ++i) items << fileItem(QString(255, QLatin1Char('a')));
+        const EMC::Context ctx = ctxOf(items);
+        QElapsedTimer t; t.start();
+        const bool shown = EMC::matches(e, ctx);
+        const qint64 first = t.elapsed();
+        Config cfg = EMC::defaultConfig();
+        cfg.item.push_back(e);
+        const auto nodes = EMC::plan(cfg, ctxOf(items), {S("open"), QString::fromLatin1(EMC::kSeparatorMarker)});
+        Q_UNUSED(nodes);
+        const qint64 total = t.elapsed();
+        QVERIFY2(first < 1500 && total < 3000, qPrintable(QStringLiteral("matches() %1 ms, plan() %2 ms (shown=%3)").arg(first).arg(total).arg(shown)));
+    }
+    void aPatternOverTheNewLimitIsRefusedButMimeTypesStillFit() {
+        QVERIFY(!EMC::validatePattern(QString(65, QLatin1Char('a'))).isEmpty());
+        QVERIFY(EMC::validatePattern(QString(64, QLatin1Char('a'))).isEmpty());
+        QVERIFY(EMC::validatePattern(S("application/vnd.openxmlformats-officedocument.wordprocessingml.document")).isEmpty());   // a real 71-character MIME type
+    }
+
+
     // ================================================================================================================================
     // (8) factory dividers survive «only custom» + Replace, and a custom entry keeps its place relative to a divider
     // ================================================================================================================================

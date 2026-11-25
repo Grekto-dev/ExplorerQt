@@ -559,19 +559,24 @@ bool tokMatches(const Glob::Tok& t, char32_t c) {
     }
 }
 
-bool globMatches(const Glob& g, const QString& subject) {
-    const QList<char32_t> s = foldedCodePoints(subject);
+// `steps`: the work left (one per loop iteration, and one per character folded); null = unlimited. Returns false as soon as it runs out
+// (the caller looks at *steps < 0).
+bool globMatches(const Glob& g, const QList<char32_t>& s, qint64* steps) {
     const int n = int(s.size()), m = int(g.toks.size());
+    const Glob::Tok* toks = g.toks.constData();
+    const char32_t* subject = s.constData();
     int i = 0, j = 0, starJ = -1, starI = 0;
     while(i < n) {
-        if(j < m && g.toks.at(j).kind == Glob::Star) { starJ = j++; starI = i; }
-        else if(j < m && tokMatches(g.toks.at(j), s.at(i))) { ++i; ++j; }
+        if(steps && --*steps < 0) return false;
+        if(j < m && toks[j].kind == Glob::Star) { starJ = j++; starI = i; }
+        else if(j < m && tokMatches(toks[j], subject[i])) { ++i; ++j; }
         else if(starJ >= 0) { j = starJ + 1; i = ++starI; }
         else return false;
     }
-    while(j < m && g.toks.at(j).kind == Glob::Star) ++j;
+    while(j < m && toks[j].kind == Glob::Star) ++j;
     return j == m;
 }
+bool globMatches(const Glob& g, const QString& subject) { return globMatches(g, foldedCodePoints(subject), nullptr); }
 
 // Patterns are compiled once and kept (a plan() asks the same few patterns for every selected item).
 const Glob& cachedGlob(const QString& pattern) {
@@ -580,6 +585,39 @@ const Glob& cachedGlob(const QString& pattern) {
     if(it != cache.constEnd()) return it.value();
     if(cache.size() > 512) cache.clear();
     return cache.insert(pattern, compileGlob(pattern)).value();
+}
+
+// One selected item with its name (and MIME types) folded ONCE, however many patterns are tried against it.
+struct FoldedItem {
+    const Item* item = nullptr;
+    bool haveName = false, haveMimes = false;
+    QList<char32_t> name;
+    QList<QList<char32_t>> mimes;
+};
+// Does any of `globs` match the item? Charges `steps`; on exhaustion it returns false and *steps is negative.
+bool anyGlobMatches(const QList<Glob>& globs, FoldedItem& f, qint64* steps) {
+    for(const Glob& g : globs) {
+        if(g.mime) {
+            if(!f.haveMimes) {
+                for(const QString& m : f.item->mimes) { *steps -= m.size(); f.mimes.push_back(foldedCodePoints(m)); }
+                f.haveMimes = true;
+            }
+            for(const auto& m : std::as_const(f.mimes)) { if(globMatches(g, m, steps)) return true; if(*steps < 0) return false; }
+        } else {
+            if(!f.haveName) { *steps -= f.item->name.size(); f.name = foldedCodePoints(f.item->name); f.haveName = true; }
+            if(globMatches(g, f.name, steps)) return true;
+        }
+        if(*steps < 0) return false;
+    }
+    return false;
+}
+QList<Glob> compileAll(const QStringList& patterns) {
+    QList<Glob> out;
+    for(const QString& pattern : patterns) {
+        const QString p = pattern.trimmed();
+        if(!p.isEmpty()) out.push_back(cachedGlob(p));   // (a copy: the cache may be cleared by a later pattern)
+    }
+    return out;
 }
 
 QString idFor(const char* prefix) {
@@ -738,7 +776,8 @@ QString placeholderHelp() {
 
 QString validatePattern(const QString& pattern) {
     if(pattern.trimmed().isEmpty()) return tr("Padrão vazio.");
-    if(pattern.size() > kMaxPatternLength) return tr("Padrão longo demais (máximo %1).").arg(kMaxPatternLength);
+    const int maxLength = pattern.contains(QLatin1Char('/')) ? kMaxMimePatternLength : kMaxPatternLength;
+    if(pattern.size() > maxLength) return tr("Padrão longo demais (máximo %1).").arg(maxLength);
     if(hasUnsafeChars(pattern)) return tr("Caracteres de controle ou invisíveis não são permitidos.");
     int stars = 0, questions = 0, classes = 0;
     for(int i = 0; i < pattern.size(); ++i) {
@@ -1216,16 +1255,28 @@ bool matches(const Entry& e, const Context& ctx) {
     }
     for(const Item& it : ctx.items)
         if(!(allowed & typeBit(it.type))) return false;
-    if(!f.include.isEmpty()) {
-        for(const Item& it : ctx.items) {
-            bool any = false;
-            for(const auto& p : f.include) if(matchesPattern(p, it)) { any = true; break; }
-            if(!any) return false;
+    if(!f.include.isEmpty() || !f.exclude.isEmpty()) {
+        // One budget for the whole menu (every entry's filter draws from it) and every name folded once per item, not once per pattern: a hostile
+        // filter against a huge selection of long names costs a bounded amount of work, and when it does not fit the entry is HIDDEN (fail closed).
+        if(ctx.globStepsLeft < 0) ctx.globStepsLeft = kGlobBaseSteps + kGlobStepsPerItem * qint64(ctx.items.size());
+        qint64 steps = ctx.globStepsLeft;
+        const QList<Glob> include = compileAll(f.include), exclude = compileAll(f.exclude);
+        QList<FoldedItem> folded;
+        folded.reserve(ctx.items.size());
+        for(const Item& it : ctx.items) { FoldedItem fi; fi.item = &it; folded.push_back(fi); }
+        bool result = true;
+        if(!f.include.isEmpty()) {
+            for(FoldedItem& fi : folded)
+                if(!anyGlobMatches(include, fi, &steps)) { result = false; break; }
         }
+        if(result && !exclude.isEmpty()) {
+            for(FoldedItem& fi : folded)
+                if(anyGlobMatches(exclude, fi, &steps)) { result = false; break; }
+        }
+        if(steps < 0) { ctx.globStepsLeft = 0; ctx.globBudgetExhausted = true; return false; }
+        ctx.globStepsLeft = steps;
+        if(!result) return false;
     }
-    for(const Item& it : ctx.items)
-        for(const auto& p : f.exclude)
-            if(matchesPattern(p, it)) return false;
     return true;
 }
 
@@ -1408,6 +1459,7 @@ QList<PlanNode> plan(const Config& cfg, const Context& ctx, const QStringList& b
                 if(warnings) *warnings += tr("«%1» não estava na ordem e foi anexado ao fim.").arg(id);
             }
     }
+    if(ctx.globBudgetExhausted && warnings) *warnings += tr("Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.");
     QList<PlanNode> clean;
     for(const auto& n : std::as_const(out)) {
         if(n.type == PlanNode::Type::Separator && (clean.isEmpty() || clean.last().type == PlanNode::Type::Separator)) continue;
