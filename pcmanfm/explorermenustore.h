@@ -17,6 +17,15 @@ struct LoadResult {
     bool corrupt = false;                // the file existed but was not used (config is the factory menu)
 };
 
+// Identity of the file's content at this moment: lets the editor notice that another window/process rewrote it meanwhile.
+struct Fingerprint {
+    bool exists = false;
+    qint64 size = -1;
+    QByteArray hash;                                    // SHA-256 of the content
+    bool operator==(const Fingerprint&) const = default;
+};
+Fingerprint fingerprint(const QString& path);
+
 QString filePath();                                     // the override, else the active profile's file
 void setFilePathOverride(const QString& path);          // tests; empty restores the default
 LoadResult load(const QString& path);

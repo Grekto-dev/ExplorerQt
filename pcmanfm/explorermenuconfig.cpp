@@ -82,16 +82,54 @@ QList<QStringList> factoryGroups(Surface s) {
 
 unsigned allowedTypeBits(Surface s) { return s == Surface::Item ? (kFile | kFolder | kDrive) : kBackground; }
 
-bool hasControlChars(const QString& s) {
-    for(const QChar c : s)
-        if(c.unicode() < 0x20 || c.unicode() == 0x7f || (c.unicode() >= 0x80 && c.unicode() < 0xa0)) return true;
+// Characters that make text lie about what it is: control characters (C0, DEL, C1), format characters (bidi overrides and isolates, zero-width
+// joiners, BOM, soft hyphen, tag characters...), line/paragraph separators, lone surrogates and a few blank-looking letters. A label or a command
+// holding one can show something other than what it does. `allowLayout`: a line break or a tab (an argument or a shell script may be multi-line).
+bool unsafeCodePoint(char32_t cp, bool allowLayout) {
+    if(allowLayout && (cp == U'\n' || cp == U'\t')) return false;
+    switch(cp) {
+    case 0xFEFF: case 0x115F: case 0x1160: case 0x3164: case 0xFFA0: case 0x2800: case 0x17B4: case 0x17B5: case 0x034F: return true;   // blank-looking letters/marks
+    default: break;
+    }
+    switch(QChar::category(cp)) {
+    case QChar::Other_Control: case QChar::Other_Format: case QChar::Other_Surrogate: case QChar::Separator_Line: case QChar::Separator_Paragraph:
+        return true;
+    default:
+        return false;
+    }
+}
+bool hasUnsafeChars(const QString& s, bool allowLayout = false) {
+    for(int i = 0; i < s.size(); ++i) {
+        const QChar c = s.at(i);
+        char32_t cp = c.unicode();
+        if(c.isHighSurrogate() && i + 1 < s.size() && s.at(i + 1).isLowSurrogate()) { cp = QChar::surrogateToUcs4(c, s.at(i + 1)); ++i; }
+        else if(c.isSurrogate()) return true;   // unpaired
+        if(unsafeCodePoint(cp, allowLayout)) return true;
+    }
     return false;
 }
 
 QString quoteForDisplay(const QString& s) {
     if(s.isEmpty()) return QStringLiteral("''");
-    static const QRegularExpression safe(QStringLiteral("^[A-Za-z0-9_@%+=:,./-]+$"));
+    static const QRegularExpression safe(QStringLiteral("\\A[A-Za-z0-9_@%+=:,./-]+\\z"));
     if(safe.match(s).hasMatch()) return s;
+    // Anything that could break the one-line display (a line break, a tab, an escape sequence, an invisible character) is written as an escape
+    // in $'...' form, so a displayed command can never be forged by its own content.
+    bool escapes = false;
+    QString body;
+    for(int i = 0; i < s.size(); ++i) {
+        const QChar c = s.at(i);
+        char32_t cp = c.unicode();
+        if(c.isHighSurrogate() && i + 1 < s.size() && s.at(i + 1).isLowSurrogate()) { cp = QChar::surrogateToUcs4(c, s.at(i + 1)); ++i; }
+        if(cp == U'\n') { body += QStringLiteral("\\n"); escapes = true; }
+        else if(cp == U'\t') { body += QStringLiteral("\\t"); escapes = true; }
+        else if(cp == U'\r') { body += QStringLiteral("\\r"); escapes = true; }
+        else if(cp == U'\\') body += QStringLiteral("\\\\");
+        else if(cp == U'\'') body += QStringLiteral("\\'");
+        else if(unsafeCodePoint(cp, false) || (cp < 0x20) || cp == 0x7f) { body += QStringLiteral("\\u{%1}").arg(quint32(cp), 4, 16, QLatin1Char('0')); escapes = true; }
+        else body += QString::fromUcs4(&cp, 1);
+    }
+    if(escapes) return QStringLiteral("$'") + body + QLatin1Char('\'');
     QString q = s;
     q.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
     return QLatin1Char('\'') + q + QLatin1Char('\'');
@@ -379,6 +417,146 @@ QJsonObject migrateV0(QJsonObject root) {
 
 QString plainLabelOf(QString s) { s.remove(QLatin1Char('&')); return s; }
 
+// ---- look-alike labels --------------------------------------------------------------------------------------------------------------
+// The label of a custom entry must not read as a standard one («Excluir», «Colar»...): it would let a command pose as the real item. The
+// comparison ignores case, spacing, punctuation, accents, the '&' mnemonic and the Latin-looking Cyrillic/Greek letters.
+QString labelKey(const QString& label) {
+    static const QHash<char32_t, char32_t> confusable = {
+        {0x0430, U'a'}, {0x0435, U'e'}, {0x043E, U'o'}, {0x0440, U'p'}, {0x0441, U'c'}, {0x0445, U'x'}, {0x0443, U'y'}, {0x0456, U'i'}, {0x0458, U'j'},
+        {0x0455, U's'}, {0x0501, U'd'}, {0x04BB, U'h'}, {0x051B, U'q'}, {0x051D, U'w'}, {0x03BF, U'o'}, {0x03BD, U'v'}, {0x03B1, U'a'}, {0x03B9, U'i'},
+        {0x03BA, U'k'}, {0x03C1, U'p'}, {0x03C5, U'u'}, {0x03C7, U'x'}, {0x03F2, U'c'}, {0x0131, U'i'}, {0x04CF, U'l'}, {0x0406, U'i'}};
+    QString s = label;
+    s.remove(QLatin1Char('&'));
+    s = s.normalized(QString::NormalizationForm_KD);
+    QString out;
+    for(int i = 0; i < s.size(); ++i) {
+        const QChar c = s.at(i);
+        char32_t cp = c.unicode();
+        if(c.isHighSurrogate() && i + 1 < s.size() && s.at(i + 1).isLowSurrogate()) { cp = QChar::surrogateToUcs4(c, s.at(i + 1)); ++i; }
+        const QChar::Category cat = QChar::category(cp);
+        if(cat == QChar::Mark_NonSpacing || cat == QChar::Mark_SpacingCombining || cat == QChar::Mark_Enclosing) continue;
+        cp = QChar::toCaseFolded(cp);
+        const auto it = confusable.constFind(cp);
+        if(it != confusable.constEnd()) cp = it.value();
+        if(QChar::isLetterOrNumber(cp)) out += QString::fromUcs4(&cp, 1);
+    }
+    return out;
+}
+
+bool impersonatesStandardLabel(const QString& label) {
+    static QSet<QString> keys;
+    static bool built = false;
+    if(!built) {   // pt-BR source labels, their translations and the English names the system menus use
+        const auto add = [&](const QString& l) { const QString k = labelKey(l); if(!k.isEmpty()) keys.insert(k); };
+        for(const auto& b : catalog()) {
+            add(L(b.label));
+            add(QCoreApplication::translate("ExplorerMenuEditor", b.label));
+            add(QCoreApplication::translate("ExplorerMenuConfig", b.label));
+        }
+        for(const char* en : {"Open", "Open in new tab", "Open in new window", "Pin to Quick access", "Open in Terminal", "Open with", "Extract All", "Extract here",
+                              "Copy as path", "Send to", "New", "Cut", "Copy", "Paste", "Eject", "Restore", "Create shortcut", "Delete", "Rename", "Properties", "View", "Sort by",
+                              "Group by", "Refresh", "Select all", "Show hidden files", "Add a network location"})
+            add(L(en));
+        built = true;
+    }
+    return keys.contains(labelKey(label));
+}
+
+// ---- glob matcher ----------------------------------------------------------------------------------------------------------------
+// Linear-ish matcher of our own (wildcardToRegularExpression handed the pattern to a backtracking engine: '*a*a*a*...*z' was a denial of
+// service). Syntax: * (any run), ? (one character), [abc] [a-z] [!abc] [^abc] (a class), \x (the literal x); case-insensitive. Matching is the
+// classic two-pointer walk that remembers only the LAST star: O(name x pattern), never exponential.
+struct Glob {
+    enum Kind : quint8 { Lit, Any, Star, Class };
+    struct Tok { Kind kind = Lit; char32_t ch = 0; bool negate = false; QList<QPair<char32_t, char32_t>> ranges; };
+    QList<Tok> toks;
+    bool mime = false;
+};
+
+QList<char32_t> foldedCodePoints(const QString& s) {
+    QList<char32_t> out;
+    out.reserve(s.size());
+    for(int i = 0; i < s.size(); ++i) {
+        const QChar c = s.at(i);
+        char32_t cp = c.unicode();
+        if(c.isHighSurrogate() && i + 1 < s.size() && s.at(i + 1).isLowSurrogate()) { cp = QChar::surrogateToUcs4(c, s.at(i + 1)); ++i; }
+        out.push_back(QChar::toCaseFolded(cp));
+    }
+    return out;
+}
+
+Glob compileGlob(const QString& pattern) {
+    Glob g;
+    g.mime = pattern.contains(QLatin1Char('/'));
+    const QList<char32_t> p = foldedCodePoints(pattern);
+    for(int i = 0; i < p.size(); ++i) {
+        Glob::Tok t;
+        const char32_t c = p.at(i);
+        if(c == U'*') {
+            if(!g.toks.isEmpty() && g.toks.last().kind == Glob::Star) continue;   // ** == *
+            t.kind = Glob::Star;
+        } else if(c == U'?') t.kind = Glob::Any;
+        else if(c == U'\\' && i + 1 < p.size()) { t.kind = Glob::Lit; t.ch = p.at(++i); }
+        else if(c == U'[') {
+            int j = i + 1;
+            Glob::Tok cls;
+            cls.kind = Glob::Class;
+            if(j < p.size() && (p.at(j) == U'!' || p.at(j) == U'^')) { cls.negate = true; ++j; }
+            bool closed = false;
+            bool first = true;
+            for(; j < p.size(); ++j) {
+                if(p.at(j) == U']' && !first) { closed = true; break; }
+                first = false;
+                char32_t lo = p.at(j);
+                if(lo == U'\\' && j + 1 < p.size()) lo = p.at(++j);
+                char32_t hi = lo;
+                if(j + 2 < p.size() && p.at(j + 1) == U'-' && p.at(j + 2) != U']') { hi = p.at(j + 2); j += 2; }
+                cls.ranges.push_back({lo, hi});
+            }
+            if(closed) { t = cls; i = j; }
+            else { t.kind = Glob::Lit; t.ch = c; }   // no closing ']': a literal '['
+        } else { t.kind = Glob::Lit; t.ch = c; }
+        g.toks.push_back(t);
+    }
+    return g;
+}
+
+bool tokMatches(const Glob::Tok& t, char32_t c) {
+    switch(t.kind) {
+    case Glob::Lit: return t.ch == c;
+    case Glob::Any: return true;
+    case Glob::Class: {
+        bool in = false;
+        for(const auto& r : t.ranges) if(c >= r.first && c <= r.second) { in = true; break; }
+        return in != t.negate;
+    }
+    default: return false;
+    }
+}
+
+bool globMatches(const Glob& g, const QString& subject) {
+    const QList<char32_t> s = foldedCodePoints(subject);
+    const int n = int(s.size()), m = int(g.toks.size());
+    int i = 0, j = 0, starJ = -1, starI = 0;
+    while(i < n) {
+        if(j < m && g.toks.at(j).kind == Glob::Star) { starJ = j++; starI = i; }
+        else if(j < m && tokMatches(g.toks.at(j), s.at(i))) { ++i; ++j; }
+        else if(starJ >= 0) { j = starJ + 1; i = ++starI; }
+        else return false;
+    }
+    while(j < m && g.toks.at(j).kind == Glob::Star) ++j;
+    return j == m;
+}
+
+// Patterns are compiled once and kept (a plan() asks the same few patterns for every selected item).
+const Glob& cachedGlob(const QString& pattern) {
+    static thread_local QHash<QString, Glob> cache;
+    auto it = cache.constFind(pattern);
+    if(it != cache.constEnd()) return it.value();
+    if(cache.size() > 512) cache.clear();
+    return cache.insert(pattern, compileGlob(pattern)).value();
+}
+
 QString idFor(const char* prefix) {
     return QString::fromLatin1(prefix) + QString::number(QRandomGenerator::global()->generate64() & 0xffffffffffffULL, 16).rightJustified(12, QLatin1Char('0'));
 }
@@ -403,7 +581,18 @@ void collectCommands(const QList<Entry>& l, const QString& ptr, QList<CommandInf
     for(int i = 0; i < l.size(); ++i) {
         const Entry& e = l.at(i);
         const QString p = ptr + QLatin1Char('/') + QString::number(i);
-        if(e.kind == Kind::Custom) out->push_back({p, e.label, commandLineForDisplay(e.command), e.command.useShell, e.command.inTerminal});
+        if(e.kind == Kind::Custom) {
+            CommandInfo ci;
+            ci.pointer = p;
+            ci.label = e.label;
+            ci.commandLine = commandLineForDisplay(e.command);
+            ci.interpreter = !e.command.useShell && runsInlineCode(e.command.program, e.command.args);
+            ci.shell = e.command.useShell || ci.interpreter;
+            ci.terminal = e.command.inTerminal;
+            ci.command = e.command;
+            ci.filter = e.filter;
+            out->push_back(ci);
+        }
         if(e.kind == Kind::Submenu) collectCommands(e.children, p + QStringLiteral("/children"), out);
     }
 }
@@ -443,11 +632,11 @@ bool targetTypeFromId(const QString& id, TargetType* out) {
 QString newCustomId() { return idFor("custom."); }
 QString newSeparatorId() { return idFor("sep.u"); }
 bool isValidId(const QString& id) {
-    static const QRegularExpression re(QStringLiteral("^[A-Za-z0-9._:-]{1,64}$"));
+    static const QRegularExpression re(QStringLiteral("\\A[A-Za-z0-9._:-]{1,64}\\z"));   // \z: '$' would also accept a trailing newline
     return re.match(id).hasMatch();
 }
 bool isFactorySeparatorId(const QString& id) {
-    static const QRegularExpression re(QStringLiteral("^sep\\.f[0-9]+$"));
+    static const QRegularExpression re(QStringLiteral("\\Asep\\.f[0-9]+\\z"));
     return re.match(id).hasMatch();
 }
 
@@ -510,9 +699,20 @@ QString placeholderHelp() {
 QString validatePattern(const QString& pattern) {
     if(pattern.trimmed().isEmpty()) return tr("Padrão vazio.");
     if(pattern.size() > kMaxPatternLength) return tr("Padrão longo demais (máximo %1).").arg(kMaxPatternLength);
-    if(pattern.contains(QChar(0)) || hasControlChars(pattern)) return tr("Caracteres de controle não são permitidos.");
+    if(hasUnsafeChars(pattern)) return tr("Caracteres de controle ou invisíveis não são permitidos.");
+    int stars = 0, questions = 0, classes = 0;
+    for(int i = 0; i < pattern.size(); ++i) {
+        const QChar c = pattern.at(i);
+        if(c == QLatin1Char('\\')) { ++i; continue; }
+        if(c == QLatin1Char('*')) ++stars;
+        else if(c == QLatin1Char('?')) ++questions;
+        else if(c == QLatin1Char('[')) ++classes;
+    }
+    if(stars > kMaxGlobStars) return tr("Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.").arg(kMaxGlobStars);
+    if(questions > kMaxGlobQuestions) return tr("Pontos de interrogação demais no padrão (máximo %1).").arg(kMaxGlobQuestions);
+    if(classes > kMaxGlobClasses) return tr("Classes «[...]» demais no padrão (máximo %1).").arg(kMaxGlobClasses);
     if(pattern.contains(QLatin1Char('/'))) {
-        static const QRegularExpression mime(QStringLiteral("^[A-Za-z0-9!#$&^_.+*?-]+/[A-Za-z0-9!#$&^_.+*?-]+$"));
+        static const QRegularExpression mime(QStringLiteral("\\A[A-Za-z0-9!#$&^_.+*?-]+/[A-Za-z0-9!#$&^_.+*?-]+\\z"));
         if(!mime.match(pattern).hasMatch()) return tr("Tipo MIME inválido (exemplos: image/*, text/plain).");
     }
     return {};
@@ -521,10 +721,15 @@ QString validatePattern(const QString& pattern) {
 QString checkCommand(const Command& c) {
     if(c.program.trimmed().isEmpty()) return tr("O programa não pode ficar vazio.");
     if(c.program.contains(QChar(0))) return tr("O programa contém um caractere nulo.");
+    if(hasUnsafeChars(c.program, c.useShell)) return tr("O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.");
     if(c.useShell) {
         if(c.program.size() > 4 * kMaxArgLength) return tr("O texto do shell é longo demais.");
     } else {
         if(c.program.size() > kMaxArgLength) return tr("O programa é longo demais.");
+        // A relative path with a slash (./x.sh, bin/x) is looked up in the folder the application happens to be in when it is checked, but the
+        // command runs in the SHOWN folder: a script planted there would run. Only an absolute path or a bare name (searched in PATH) is accepted.
+        if(c.program.contains(QLatin1Char('/')) && !c.program.startsWith(QLatin1Char('/')))
+            return tr("O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.").arg(c.program.left(40));
         for(int i = 0; i < c.program.size(); ++i) {
             if(c.program.at(i) != QLatin1Char('%')) continue;
             if(i + 1 < c.program.size() && c.program.at(i + 1) == QLatin1Char('%')) { ++i; continue; }
@@ -536,11 +741,12 @@ QString checkCommand(const Command& c) {
         const QString& a = c.args.at(i);
         if(a.size() > kMaxArgLength) return tr("Argumento %1 longo demais.").arg(i + 1);
         if(a.contains(QChar(0))) return tr("Argumento %1 contém um caractere nulo.").arg(i + 1);
+        if(hasUnsafeChars(a, true)) return tr("O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).").arg(i + 1);
         const QString r = checkTemplate(a, true);
         if(!r.isEmpty()) return tr("Argumento %1: %2").arg(i + 1).arg(r);
     }
     if(!c.workDir.isEmpty()) {
-        if(c.workDir.size() > kMaxArgLength || c.workDir.contains(QChar(0))) return tr("Diretório de trabalho inválido.");
+        if(c.workDir.size() > kMaxArgLength || hasUnsafeChars(c.workDir)) return tr("Diretório de trabalho inválido.");
         const QString r = checkTemplate(c.workDir, false, false);
         if(!r.isEmpty()) return tr("Diretório de trabalho: %1").arg(r);
         if(!c.workDir.startsWith(QLatin1Char('/')) && !c.workDir.startsWith(QLatin1String("%d")) && !c.workDir.startsWith(QLatin1String("%p")))
@@ -573,10 +779,12 @@ QList<Problem> validateEntry(const Entry& e, Surface s, const QString& ptr, int 
     if(isFactorySeparatorId(e.id)) add(QStringLiteral("id"), tr("O identificador «%1» é reservado a um separador padrão.").arg(e.id));
     if(e.label.trimmed().isEmpty()) add(QStringLiteral("label"), tr("O rótulo não pode ficar vazio."));
     if(e.label.size() > kMaxLabel) add(QStringLiteral("label"), tr("Rótulo longo demais (máximo %1).").arg(kMaxLabel));
-    if(hasControlChars(e.label)) add(QStringLiteral("label"), tr("Caracteres de controle não são permitidos no rótulo."));
+    if(hasUnsafeChars(e.label)) add(QStringLiteral("label"), tr("Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo."));
+    else if(!e.label.trimmed().isEmpty() && impersonatesStandardLabel(e.label))
+        add(QStringLiteral("label"), tr("O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.").arg(plainLabelOf(e.label).trimmed()));
     if(e.icon.size() > kMaxIcon) add(QStringLiteral("icon"), tr("Nome de ícone longo demais."));
     if(!e.icon.isEmpty()) {
-        static const QRegularExpression iconRe(QStringLiteral("^[A-Za-z0-9][A-Za-z0-9._-]*$"));
+        static const QRegularExpression iconRe(QStringLiteral("\\A[A-Za-z0-9][A-Za-z0-9._-]*\\z"));
         if(!iconRe.match(e.icon).hasMatch()) add(QStringLiteral("icon"), tr("Use o nome de um ícone do tema (letras, dígitos, . _ -)."));
     }
     // filter
@@ -798,6 +1006,17 @@ Config importInto(const Config& current, const Config& imported, ImportMode mode
     Config out;
     if(mode == ImportMode::Replace) {
         out = imported;
+        // A document with NO standard layout at all (the «only custom» export has no standard entry and no factory divider) says nothing about
+        // where the dividers and the standard entries go: start from the factory arrangement and put the document's entries after it, instead of
+        // losing the dividers (a full export in which the user deliberately removed some dividers keeps them removed).
+        for(Surface s : {Surface::Item, Surface::Background}) {
+            bool hasLayout = false;
+            for(const Entry& e : out.layout(s)) hasLayout = hasLayout || e.kind == Kind::Builtin || (e.kind == Kind::Separator && isFactorySeparatorId(e.id));
+            if(hasLayout) continue;
+            QList<Entry> merged = defaultLayout(s);
+            merged += out.layout(s);
+            out.layout(s) = merged;
+        }
     } else {
         out = current;
         for(Surface s : {Surface::Item, Surface::Background}) {
@@ -815,6 +1034,57 @@ Config importInto(const Config& current, const Config& imported, ImportMode mode
     return out;
 }
 
+bool runsInlineCode(const QString& program, const QStringList& args) {
+    QString prog = program;
+    QStringList rest = args;
+    for(int depth = 0; depth < 4; ++depth) {   // env / sudo / nohup... wrap the real program
+        const QString base = QFileInfo(prog).fileName().toLower();
+        static const QSet<QString> wrappers = {QStringLiteral("env"), QStringLiteral("nohup"), QStringLiteral("setsid"), QStringLiteral("exec"), QStringLiteral("command"),
+                                               QStringLiteral("nice"), QStringLiteral("ionice"), QStringLiteral("timeout"), QStringLiteral("sudo"), QStringLiteral("doas"),
+                                               QStringLiteral("pkexec"), QStringLiteral("busybox"), QStringLiteral("stdbuf"), QStringLiteral("xargs"), QStringLiteral("time")};
+        if(!wrappers.contains(base)) break;
+        static const QSet<QString> takesValue = {QStringLiteral("-u"), QStringLiteral("-C"), QStringLiteral("-n"), QStringLiteral("-c"), QStringLiteral("-s"), QStringLiteral("-k"),
+                                                 QStringLiteral("-g"), QStringLiteral("-h"), QStringLiteral("-p"), QStringLiteral("-r"), QStringLiteral("-U"), QStringLiteral("-I")};
+        int i = 0;
+        bool needDuration = base == QLatin1String("timeout");
+        for(; i < rest.size(); ++i) {
+            const QString& a = rest.at(i);
+            if(a == QLatin1String("--")) { ++i; break; }
+            if(a.startsWith(QLatin1Char('-')) && a.size() > 1) { if(takesValue.contains(a) && base != QLatin1String("busybox")) ++i; continue; }
+            if(a.contains(QLatin1Char('=')) && base == QLatin1String("env")) continue;
+            if(needDuration) { needDuration = false; continue; }
+            break;
+        }
+        if(i >= rest.size()) return false;
+        prog = rest.at(i);
+        rest = rest.mid(i + 1);
+    }
+    const QString name = QFileInfo(prog).fileName().toLower();
+    const auto clusterHas = [&](const QString& arg, const QString& letters) {
+        if(!arg.startsWith(QLatin1Char('-')) || arg.startsWith(QLatin1String("--")) || arg.size() < 2) return false;
+        for(int i = 1; i < arg.size(); ++i) {
+            if(!arg.at(i).isLetter()) return false;
+            if(letters.contains(arg.at(i))) return true;
+        }
+        return false;
+    };
+    const auto anyCluster = [&](const QString& letters) { for(const QString& a : std::as_const(rest)) if(clusterHas(a, letters)) return true; return false; };
+    const auto anyEqual = [&](std::initializer_list<const char*> opts) {
+        for(const QString& a : std::as_const(rest)) for(const char* o : opts) if(a == QLatin1String(o)) return true;
+        return false;
+    };
+    static const QSet<QString> shells = {QStringLiteral("sh"), QStringLiteral("bash"), QStringLiteral("dash"), QStringLiteral("zsh"), QStringLiteral("ksh"), QStringLiteral("mksh"),
+                                         QStringLiteral("ash"), QStringLiteral("csh"), QStringLiteral("tcsh"), QStringLiteral("fish"), QStringLiteral("rbash"), QStringLiteral("yash")};
+    if(shells.contains(name)) return anyCluster(QStringLiteral("c"));
+    static const QRegularExpression python(QStringLiteral("\\Apypy[0-9.]*\\z|\\Apython[0-9.]*\\z"));
+    if(python.match(name).hasMatch()) return anyCluster(QStringLiteral("c"));
+    if(name == QLatin1String("perl")) return anyCluster(QStringLiteral("eE"));
+    if(name == QLatin1String("ruby") || name == QLatin1String("lua") || name == QLatin1String("luajit")) return anyCluster(QStringLiteral("e"));
+    if(name == QLatin1String("node") || name == QLatin1String("nodejs") || name == QLatin1String("bun")) return anyEqual({"-e", "--eval", "-p", "--print"});
+    if(name == QLatin1String("php")) return anyCluster(QStringLiteral("r"));
+    return false;
+}
+
 QList<CommandInfo> commandList(const Config& c) {
     QList<CommandInfo> out;
     collectCommands(c.item, QStringLiteral("/menus/item"), &out);
@@ -826,14 +1096,13 @@ QList<CommandInfo> commandList(const Config& c) {
 bool matchesPattern(const QString& pattern, const Item& item) {
     const QString p = pattern.trimmed();
     if(p.isEmpty()) return false;
-    const QRegularExpression re(QRegularExpression::wildcardToRegularExpression(p, QRegularExpression::NonPathWildcardConversion),
-                                QRegularExpression::CaseInsensitiveOption);
-    if(p.contains(QLatin1Char('/'))) {
+    const Glob& g = cachedGlob(p);
+    if(g.mime) {
         for(const auto& m : item.mimes)
-            if(re.match(m).hasMatch()) return true;
+            if(globMatches(g, m)) return true;
         return false;
     }
-    return re.match(item.name).hasMatch();
+    return globMatches(g, item.name);
 }
 
 bool matches(const Entry& e, const Context& ctx) {
@@ -913,12 +1182,18 @@ Invocation buildInvocation(const Command& c, const Context& ctx) {
             if(needAllPaths && it.path.isEmpty()) return fail(tr("Um dos itens não é um arquivo local (%F)."));
             if(needAllUrls && it.url.isEmpty()) return fail(tr("Um dos itens não tem URL (%U)."));
         }
+    // An argument that would START with '-' only because of a file name (-rf, --help, -write) is an OPTION to almost every program: such a name
+    // gets "./" in front (a path that names the same file). The user's own option text (--out=%n) owns the start of its argument and is untouched.
+    const auto guarded = [](const QString& expanded) { return expanded.startsWith(QLatin1Char('-')) ? QStringLiteral("./") + expanded : expanded; };
     QStringList args;
     for(const QString& a : c.args) {
-        if(a == QLatin1String("%F")) { for(const Item& it : ctx.items) args << it.path; }
-        else if(a == QLatin1String("%N")) { for(const Item& it : ctx.items) args << it.name; }
-        else if(a == QLatin1String("%U")) { for(const Item& it : ctx.items) args << it.url; }
-        else args << expandSingle(a, first.path, first.name, ctx.folder, parent, first.url);
+        if(a == QLatin1String("%F")) { for(const Item& it : ctx.items) args << guarded(it.path); }
+        else if(a == QLatin1String("%N")) { for(const Item& it : ctx.items) args << guarded(it.name); }
+        else if(a == QLatin1String("%U")) { for(const Item& it : ctx.items) args << guarded(it.url); }
+        else {
+            const QString v = expandSingle(a, first.path, first.name, ctx.folder, parent, first.url);
+            args << (a.startsWith(QLatin1Char('-')) ? v : guarded(v));
+        }
     }
     QString wd = workDirTemplate.isEmpty() ? ctx.folder : expandSingle(workDirTemplate, first.path, first.name, ctx.folder, parent, first.url);
     inv.workDir = wd;
@@ -938,12 +1213,19 @@ Invocation wrapInTerminal(const Invocation& in, const QString& terminalSetting) 
     const QStringList parts = QProcess::splitCommand(terminalSetting.trimmed());
     if(parts.isEmpty()) { out.error = tr("Nenhum emulador de terminal está configurado (Preferências > Avançado)."); return out; }
     const QString base = QFileInfo(parts.first()).fileName();
+    // How each emulator takes a command VECTOR: "--" (gnome family), "-x" (its -e wants ONE string, which would be re-split and re-interpreted),
+    // plain "-e" (xterm and most others take the rest of the line as the vector). lxterminal only has the one-string form: refused.
     const bool dashDash = base.startsWith(QLatin1String("gnome-terminal")) || base == QLatin1String("tilix") || base == QLatin1String("kgx") || base == QLatin1String("ptyxis");
+    const bool dashX = base == QLatin1String("xfce4-terminal") || base == QLatin1String("mate-terminal") || base == QLatin1String("terminator");
+    if(base == QLatin1String("lxterminal")) {
+        out.error = tr("O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências > Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).");
+        return out;
+    }
     // Fixed script, no user text: it runs "$0" "$@" and waits for Enter so the output stays readable.
     static const QString script = QStringLiteral("\"$0\" \"$@\"; s=$?; printf '\\n[Concluído, código %d. Pressione Enter para fechar]\\n' \"$s\"; read -r _");
     out.program = parts.first();
     out.args = parts.mid(1);
-    out.args << (dashDash ? QStringLiteral("--") : QStringLiteral("-e")) << QStringLiteral("/bin/sh") << QStringLiteral("-c") << script << in.program;
+    out.args << (dashDash ? QStringLiteral("--") : (dashX ? QStringLiteral("-x") : QStringLiteral("-e"))) << QStringLiteral("/bin/sh") << QStringLiteral("-c") << script << in.program;
     out.args += in.args;
     out.shell = false;
     return out;
@@ -1000,7 +1282,12 @@ QList<PlanNode> plan(const Config& cfg, const Context& ctx, const QStringList& b
                     if(out.at(i).type != PlanNode::Type::Separator && out.at(i).id == e.id) { cursor = i + 1; break; }
                 continue;
             }
-            if(e.kind == Kind::Separator && isFactorySeparatorId(e.id)) continue;
+            if(e.kind == Kind::Separator && isFactorySeparatorId(e.id)) {
+                // The factory divider that follows the entry the cursor is behind: whatever comes next in the layout belongs AFTER it. (When the
+                // menu has no divider there - the group before it is empty for this selection - the cursor simply stays.)
+                if(cursor < out.size() && out.at(cursor).type == PlanNode::Type::Separator) ++cursor;
+                continue;
+            }
             PlanNode n;
             if(buildNode(e, ctx, &n)) out.insert(cursor++, n);
         }

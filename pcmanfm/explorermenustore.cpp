@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorermenustore.h"
 #include "application.h"
+#include <QCryptographicHash>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -37,7 +38,43 @@ void statFile(const QString& path, qint64* size, qint64* mtime, bool* exists) {
     *mtime = *exists ? fi.lastModified().toMSecsSinceEpoch() : 0;
 }
 
+constexpr QFileDevice::Permissions kPrivateFile = QFileDevice::ReadOwner | QFileDevice::WriteOwner;
+constexpr QFileDevice::Permissions kPrivateDir = QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner;
+
+// Creates `dir` and the missing folders above it with mode 0700 (only the ones that did not exist; existing folders are not touched).
+bool mkPrivateDirs(const QString& dir) {
+    if(QFileInfo(dir).isDir()) return true;
+    const QString parent = QFileInfo(dir).absolutePath();
+    if(parent != dir && !mkPrivateDirs(parent)) return false;
+    return QDir().mkdir(dir, kPrivateDir) || QFileInfo(dir).isDir();
+}
+
+// Atomic write (temporary + rename) of a file only the owner can read or change: QSaveFile gives it the umask's permissions (and keeps the old
+// file's), so the mode is set explicitly on the temporary file AND checked on the result.
+bool writePrivate(const QString& path, const QByteArray& data, QString* error) {
+    QSaveFile out(path);
+    out.setDirectWriteFallback(false);
+    if(!out.open(QIODevice::WriteOnly)) { *error = out.errorString(); return false; }
+    out.setPermissions(kPrivateFile);
+    if(out.write(data) != data.size()) { *error = out.errorString(); out.cancelWriting(); return false; }
+    if(!out.commit()) { *error = out.errorString(); return false; }
+    if((QFileInfo(path).permissions() & (QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther)) != 0)
+        QFile::setPermissions(path, kPrivateFile);   // QSaveFile kept the permissions of a previous, wider file
+    return true;
+}
+
 }  // namespace
+
+Fingerprint fingerprint(const QString& path) {
+    Fingerprint f;
+    QFile file(path);
+    if(!file.exists() || !file.open(QIODevice::ReadOnly)) return f;
+    f.exists = true;
+    const QByteArray data = file.read(EMC::kMaxFileBytes + 1);
+    f.size = data.size();
+    f.hash = QCryptographicHash::hash(data, QCryptographicHash::Sha256);
+    return f;
+}
 
 QString filePath() {
     if(!overridePath().isEmpty()) return overridePath();
@@ -83,19 +120,25 @@ bool save(const QString& path, const EMC::Config& config, QString* error) {
     const QList<EMC::Problem> problems = EMC::validate(config);
     if(!problems.isEmpty()) return fail(EMC::describe(problems.first()));
     if(path.isEmpty()) return fail(tr("Caminho vazio."));
-    if(!QDir().mkpath(QFileInfo(path).absolutePath())) return fail(tr("Não foi possível criar a pasta de configuração."));
+    // The file holds commands that will run with the user's permissions: it and the folders created for it are private to the user whatever the umask.
+    const QString dir = QFileInfo(path).absolutePath();
+    if(!mkPrivateDirs(dir)) return fail(tr("Não foi possível criar a pasta de configuração."));
     const QByteArray data = EMC::toJson(config);
-    QSaveFile out(path);
-    out.setDirectWriteFallback(false);
-    if(!out.open(QIODevice::WriteOnly)) return fail(out.errorString());
-    if(out.write(data) != data.size()) { out.cancelWriting(); return fail(out.errorString()); }
-    // The previous file becomes the backup right before the new one replaces it.
+
+    // The previous file becomes the backup right before the new one replaces it - but only a file that still parses: a corrupt one must never
+    // overwrite a good backup (it is set aside as .corrupt for the user to recover instead).
     if(QFile::exists(path)) {
-        const QString bak = path + QStringLiteral(".bak");
-        QFile::remove(bak);
-        QFile::copy(path, bak);
+        QFile old(path);
+        if(!old.open(QIODevice::ReadOnly)) return fail(tr("Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1").arg(old.errorString()));
+        const QByteArray previous = old.read(EMC::kMaxFileBytes + 1);
+        old.close();
+        const bool good = previous.size() <= EMC::kMaxFileBytes && EMC::parseJson(previous).ok();
+        QString why;
+        if(!writePrivate(path + (good ? QStringLiteral(".bak") : QStringLiteral(".corrupt")), previous, &why))
+            return fail(tr("Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1").arg(why));
     }
-    if(!out.commit()) return fail(out.errorString());
+    QString why;
+    if(!writePrivate(path, data, &why)) return fail(why);
     return true;
 }
 

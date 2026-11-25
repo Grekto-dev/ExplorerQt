@@ -28,6 +28,9 @@ inline constexpr int kMaxArgs = 64;
 inline constexpr int kMaxArgLength = 4096;
 inline constexpr int kMaxPatterns = 64;
 inline constexpr int kMaxPatternLength = 256;
+inline constexpr int kMaxGlobStars = 4;          // '*' in one pattern (each one multiplies the work of a comparison)
+inline constexpr int kMaxGlobQuestions = 16;
+inline constexpr int kMaxGlobClasses = 8;
 inline constexpr int kMaxSelectionBound = 100000;
 
 enum class Surface { Item, Background };
@@ -143,10 +146,16 @@ Config importInto(const Config& current, const Config& imported, ImportMode mode
 struct CommandInfo {
     QString pointer;
     QString label;
-    QString commandLine;        // for display only (arguments are quoted); never executed from this string
-    bool shell = false;
+    QString commandLine;        // for display only (arguments are quoted/escaped); never executed from this string
+    bool shell = false;         // runs a shell/interpreter script: shell:true, OR an interpreter given inline code (sh -c, python -c, perl -e, node -e...)
+    bool interpreter = false;   // the second case alone (the program is not marked "shell" in the file but behaves like one)
     bool terminal = false;
+    Command command;            // everything the review panel shows IN FULL (nothing is elided)
+    Filter filter;
 };
+// True when `program args...` hands a piece of code to an interpreter (best effort: sh/bash/zsh/... -c, python -c, perl -e, ruby -e, node -e, php -r,
+// lua -e, also behind env/sudo/nohup/timeout...). A heuristic for the warning only; the command itself is always shown in full.
+bool runsInlineCode(const QString& program, const QStringList& args);
 QList<CommandInfo> commandList(const Config& c);
 int countEntries(const QList<Entry>& entries);       // every node, children included
 int countCustom(const Config& c);

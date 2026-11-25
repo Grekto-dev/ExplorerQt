@@ -358,7 +358,8 @@ private Q_SLOTS:
         for(int i = 0; i < n; ++i) QCOMPARE(inv.args.at(1 + i), items.at(i).path);
         QCOMPARE(inv.args.at(1 + n), S("--name"));
         QCOMPARE(inv.args.at(2 + n), nasty.at(0));
-        for(int i = 0; i < n; ++i) QCOMPARE(inv.args.at(3 + n + i), items.at(i).name);
+        // a name that would start with '-' travels as ./name (never as an option): the name still identifies the same file
+        for(int i = 0; i < n; ++i) QCOMPARE(inv.args.at(3 + n + i), items.at(i).name.startsWith(QLatin1Char('-')) ? S("./") + items.at(i).name : items.at(i).name);
         QCOMPARE(inv.args.at(3 + 2 * n), S("--dir"));
         QCOMPARE(inv.args.at(4 + 2 * n), S("/home/u/docs"));
         QCOMPARE(inv.args.at(5 + 2 * n), S("/home/u/docs"));   // parent of the first item
