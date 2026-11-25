@@ -484,8 +484,36 @@ private Q_SLOTS:
             const QPoint buttonAt = b->mapTo(w.get(), QPoint()) * dpr;
             for(int y = 0; y < grab.height(); ++y) for(int x = 0; x < grab.width(); ++x) {
                 if(QRect(bestAt - QPoint(1, 1), glyph.size() + QSize(2, 2)).contains(x, y)) continue;
-                if(isClose && windowCorner.contains(buttonAt + QPoint(x, y))) continue;
+                if(isClose && windowCorner.contains(buttonAt + QPoint(x, y))) continue;   // (checked below, pixel by pixel)
                 QVERIFY2(maxChannelDelta(grab.pixelColor(x, y), plate) <= 3, qPrintable(QStringLiteral("%1/%2 stray pixel at %3,%4").arg(QString::fromLatin1(control), state.name).arg(x).arg(y)));
+            }
+            if(isClose) {
+                // The square the loop above skips is NOT free. Every pixel of it must be: the plate, the window's 1 px ring, a blend of those with
+                // what the window shape paints behind the arc (the strip / window colour: anti-aliasing), or (nearly) transparent (the shape cut
+                // it). Anything else, e.g. the plate or the glyph showing OUTSIDE the arc, is a stray pixel of the button or of an old painter.
+                const QImage fullA = w->grab().toImage().convertToFormat(QImage::Format_ARGB32);
+                const QColor sources[4] = {plate, QColor(QLatin1String(colors.windowBorder)), QColor(QLatin1String(colors.stripBg)), QColor(QLatin1String(colors.window))};
+                const auto hullDistance = [&](const QColor& c) {   // distance from c to the convex hull of the four sources (barycentric grid, 1/16 steps)
+                    double best = 1e9;
+                    for(int a = 0; a <= 16; ++a) for(int b = 0; a + b <= 16; ++b) for(int d = 0; a + b + d <= 16; ++d) {
+                        const int e = 16 - a - b - d;
+                        const double r = (a * sources[0].red() + b * sources[1].red() + d * sources[2].red() + e * sources[3].red()) / 16.0;
+                        const double g = (a * sources[0].green() + b * sources[1].green() + d * sources[2].green() + e * sources[3].green()) / 16.0;
+                        const double bl = (a * sources[0].blue() + b * sources[1].blue() + d * sources[2].blue() + e * sources[3].blue()) / 16.0;
+                        best = qMin(best, std::max({std::fabs(r - c.red()), std::fabs(g - c.green()), std::fabs(bl - c.blue())}));
+                    }
+                    return best;
+                };
+                int cutN = 0, solidN = 0;
+                for(int y = 0; y < windowCorner.height(); ++y) for(int x = 0; x < windowCorner.width(); ++x) {
+                    const QColor px = fullA.pixelColor(windowCorner.left() + x, windowCorner.top() + y);
+                    if(px.alpha() <= 32) { ++cutN; continue; }   // see-through (the part of the anti-aliased edge that is almost fully cut)
+                    ++solidN;
+                    const double off = hullDistance(px);
+                    QVERIFY2(off <= 6.0, qPrintable(QStringLiteral("%1/%2: corner square pixel %3,%4 is %5 (alpha %6): neither plate %7, ring, strip/window colour, a blend of them, nor see-through (off by %8)")
+                        .arg(QString::fromLatin1(control), state.name).arg(x).arg(y).arg(px.name(), QString::number(px.alpha()), plate.name()).arg(off)));
+                }
+                QVERIFY2(cutN > 0 && solidN > 0, "the rounded window shape reaches the close button's corner square: it holds cut and painted pixels");
             }
             if(state.name != QLatin1String("disabled")) {
                 // Legibility on the real plate: the 8 strongest glyph pixels reach at least 3:1 (the 8th is what is reported).
