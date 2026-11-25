@@ -18,6 +18,8 @@
 #include <QFileInfo>
 #include <QHash>
 #include <QHeaderView>
+#include <QIcon>
+#include <QIconEngine>
 #include <QLayout>
 #include <QPainter>
 #include <QPainterPath>
@@ -241,6 +243,24 @@ int firstVisibleLogical(const QHeaderView* h) {
     return 0;
 }
 
+// Wave 6, item 3. QCommonStyle paints the icon of a selected row with QIcon::Selected, which Qt "generates" by tinting the pixmap with the
+// palette's highlight (a yellow folder came out olive/grey). Windows keeps the icon's own colours and only changes the background, so the
+// item is painted with an icon whose Selected mode is the Normal pixmap (Disabled and Active are untouched).
+class NoSelectionTintIconEngine final : public QIconEngine {
+public:
+    explicit NoSelectionTintIconEngine(const QIcon& inner) : inner_(inner) {}
+    static QIcon::Mode plain(QIcon::Mode m) { return m == QIcon::Selected ? QIcon::Normal : m; }
+    void paint(QPainter* p, const QRect& r, QIcon::Mode m, QIcon::State s) override { inner_.paint(p, r, Qt::AlignCenter, plain(m), s); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode m, QIcon::State s) override { return inner_.pixmap(size, plain(m), s); }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode m, QIcon::State s, qreal scale) override {
+        return inner_.pixmap(size, scale, plain(m), s);
+    }
+    QSize actualSize(const QSize& size, QIcon::Mode m, QIcon::State s) override { return inner_.actualSize(size, plain(m), s); }
+    QIconEngine* clone() const override { return new NoSelectionTintIconEngine(inner_); }
+private:
+    QIcon inner_;
+};
+
 void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbstractItemView* view) {
         const bool dark = ExplorerAnimation::darkMode();
     const ExplorerContentTokens t = explorerContentTokens(dark);
@@ -415,6 +435,13 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
         const auto* vo = qstyleoption_cast<const QStyleOptionViewItem*>(option);
         const auto* tree = qobject_cast<const QTreeView*>(widget);
         if(vo && isOurView(widget)) paintRowPill(vo, painter, static_cast<const QAbstractItemView*>(widget));
+        // the background of a selected row is ours (paintRowPill); the icon keeps its colours (no Selected-mode tint)
+        QStyleOptionViewItem plainIcon;
+        if(vo && isOurView(widget) && (vo->state & State_Selected) && !vo->icon.isNull()) {
+            plainIcon = *vo;
+            plainIcon.icon = QIcon(new NoSelectionTintIconEngine(vo->icon));
+            option = &plainIcon; vo = &plainIcon;
+        }
         if(vo && tree && vo->index.column() != Fm::FolderModel::ColumnFileName) {
             QStyleOptionViewItem opt(*vo);
             const ExplorerContentTokens t = explorerContentTokens(ExplorerAnimation::darkMode());
@@ -422,6 +449,10 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
             opt.palette.setColor(QPalette::Text, c);
             opt.palette.setColor(QPalette::HighlightedText, c);
             QProxyStyle::drawControl(element, &opt, painter, widget);
+            return;
+        }
+        if(option == &plainIcon) {   // the local copy dies with this block
+            QProxyStyle::drawControl(element, option, painter, widget);
             return;
         }
     }

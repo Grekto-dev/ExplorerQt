@@ -484,6 +484,61 @@ private Q_SLOTS:
         QCOMPARE(hex(img2.pixelColor(x, t3 + 12)), QStringLiteral("#ffffff"));
     }
 
+    // Wave 6, item 3: the icon of a SELECTED row keeps its own colours (Windows only changes the background). Qt tints the Selected mode with
+    // the highlight (the yellow folder came out olive/grey). The most saturated pixel of the folder icon of a selected row must have the hue and
+    // saturation of the same icon on an unselected row, with the window active (focus) and inactive (blur), light and dark.
+    void selectedFolderIconKeepsItsColour_data() {
+        QTest::addColumn<bool>("dark"); QTest::addColumn<bool>("active");
+        QTest::newRow("light focus") << false << true; QTest::newRow("light blur") << false << false;
+        QTest::newRow("dark focus") << true << true; QTest::newRow("dark blur") << true << false;
+    }
+    void selectedFolderIconKeepsItsColour() {
+        QFETCH(bool, dark); QFETCH(bool, active);
+        auto w = open(fixture_.path(), dark);
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        w.window->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.window.get()));
+        w.tree->setFocus(); QTest::qWait(250);
+        auto* m = w.view->model();
+        // the rows by name (an earlier test of the process may have left the list sorted descending)
+        int rowSel = -1, rowPlain = -1;
+        for(int r = 0; r < m->rowCount(); ++r) {
+            const QString n = m->index(r, 0).data().toString();
+            if(n == QStringLiteral("Imagens")) rowSel = r; else if(n == QStringLiteral("Projetos")) rowPlain = r;
+        }
+        QVERIFY(rowSel >= 0 && rowPlain >= 0);
+        w.tree->selectionModel()->select(m->index(rowSel, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        w.tree->selectionModel()->setCurrentIndex(m->index(rowSel, 0), QItemSelectionModel::NoUpdate);
+        QTest::mouseMove(w.tree->viewport(), QPoint(w.tree->header()->length() + 200, 300));
+        QWidget other; other.setWindowTitle(QStringLiteral("w6l-other")); other.resize(200, 100);
+        if(!active) {
+            other.move(w.window->frameGeometry().bottomRight() + QPoint(20, 20)); other.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&other));
+            other.activateWindow(); QTest::qWait(150);
+            QVERIFY2(!w.window->isActiveWindow(), "the folder window must be inactive for the blur case");
+        }
+        const QImage img = grabSettled(w.tree->viewport()).toImage();
+        const int left = w.tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName);
+        const auto vivid = [&](int row) {
+            const QRect r = w.tree->visualRect(m->index(row, 0));
+            const double d = img.devicePixelRatio() > 1.0 ? img.devicePixelRatio() : double(img.width()) / w.tree->viewport()->width();
+            QColor best; double bestS = -1;
+            // the 16 px icon box (+4..+20 of the column, centred in the 28 px row): not the pill's own border/fill, not the text
+            for(int y = int((r.top() + 6) * d); y < int((r.top() + 22) * d) && y < img.height(); ++y)
+                for(int x = int((left + 4) * d); x < int((left + 20) * d) && x < img.width(); ++x) {
+                    const QColor c = img.pixelColor(x, y);
+                    const double vivid = c.saturationF() * c.valueF();   // not a dark antialiased edge pixel
+                    if(vivid > bestS) { bestS = vivid; best = c; }
+                }
+            return best;
+        };
+        const QColor selected = vivid(rowSel), plain = vivid(rowPlain);
+        QVERIFY2(plain.saturationF() > 0.4 && plain.valueF() > 0.5, qPrintable(hex(plain)));   // the fixture's folder icon is a saturated yellow
+        const double dh = qAbs(selected.hueF() - plain.hueF()) * 360.0;
+        QVERIFY2(dh < 8.0 && qAbs(selected.saturationF() - plain.saturationF()) < 0.12,
+                 qPrintable(QStringLiteral("selected %1 vs unselected %2").arg(hex(selected), hex(plain))));
+    }
+
 private:
     // ---- rubber band (selection rectangle) over selected rows ---------------------------------------------------
     // The band is drawn by libfm's FolderViewTreeView::paintEvent AFTER QTreeView::paintEvent, only inside the dirty
