@@ -1,0 +1,1035 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorermenuconfig.h"
+#include <QCoreApplication>
+#include <functional>
+#include <QFileInfo>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QProcess>
+#include <QRandomGenerator>
+#include <QRegularExpression>
+#include <QSet>
+
+namespace PCManFM {
+namespace ExplorerMenuConfig {
+namespace {
+
+QString tr(const char* s) { return QCoreApplication::translate("ExplorerMenuConfig", s); }
+QString L(const char* s) { return QString::fromUtf8(s); }
+
+constexpr unsigned kFile = 1u << int(TargetType::File), kFolder = 1u << int(TargetType::Folder), kDrive = 1u << int(TargetType::Drive),
+                   kBackground = 1u << int(TargetType::Background);
+
+// The catalogue: every entry of the context menus the application always had. Order = factory order within a surface.
+// Separators of the factory layout sit between the groups marked by "|".
+const QList<BuiltinInfo>& catalog() {
+    static const QList<BuiltinInfo> list = [] {
+        const Surface I = Surface::Item, B = Surface::Background;
+        QList<BuiltinInfo> l;
+        const auto add = [&](const char* id, const char* label, Surface s, unsigned t) { l.push_back(BuiltinInfo{id, label, s, t}); };
+        add("open", "Abrir", I, kFile | kFolder | kDrive);
+        add("openNewTab", "Abrir em nova guia", I, kFolder | kDrive);
+        add("openNewWindow", "Abrir em nova janela", I, kFolder | kDrive);
+        add("pin", "Fixar no Acesso rápido", I, kFolder | kDrive);
+        add("editor", "Editar no editor de texto", I, kFile);
+        add("terminal", "Abrir no Terminal", I, kFolder);
+        add("openWith", "Abrir com", I, kFile | kFolder);
+        add("extractTo", "Extrair Tudo…", I, kFile);
+        add("extractHere", "Extrair aqui", I, kFile);
+        add("copyPath", "Copiar como caminho", I, kFile | kFolder);
+        add("extras", "Outros itens do sistema", I, kFile | kFolder);
+        add("sendTo", "Enviar para", I, kFile | kFolder);
+        add("create", "Novo", I, kFolder);
+        add("cut", "Recortar", I, kFile | kFolder);
+        add("copy", "Copiar", I, kFile | kFolder);
+        add("paste", "Colar", I, kFolder);
+        add("eject", "Ejetar", I, kDrive);
+        add("unTrash", "Restaurar", I, kFile | kFolder);
+        add("shortcut", "Criar atalho", I, kFile | kFolder);
+        add("delete", "Excluir", I, kFile | kFolder);
+        add("rename", "Renomear", I, kFile | kFolder);
+        add("properties", "Propriedades", I, kFile | kFolder | kDrive);
+        add("view", "Exibir", B, kBackground);
+        add("sort", "Classificar por", B, kBackground);
+        add("group", "Agrupar por", B, kBackground);
+        add("refresh", "Atualizar", B, kBackground);
+        add("paste", "Colar", B, kBackground);
+        add("terminal", "Abrir no Terminal", B, kBackground);
+        add("selectAll", "Selecionar tudo", B, kBackground);
+        add("showHidden", "Mostrar arquivos ocultos", B, kBackground);
+        add("extras", "Outros itens do sistema", B, kBackground);
+        add("create", "Novo", B, kBackground);
+        add("addNetwork", "Adicionar um local de rede", B, kBackground);
+        add("properties", "Propriedades", B, kBackground);
+        return l;
+    }();
+    return list;
+}
+
+// Factory groups: ids per group, separators "sep.f1", "sep.f2"... between them.
+QList<QStringList> factoryGroups(Surface s) {
+    if(s == Surface::Item)
+        return {{L("open"), L("openNewTab"), L("openNewWindow"), L("pin"), L("editor"), L("terminal"), L("openWith")},
+                {L("extractTo"), L("extractHere")}, {L("copyPath")}, {L("extras")}, {L("sendTo"), L("create")},
+                {L("cut"), L("copy"), L("paste")}, {L("eject"), L("unTrash"), L("shortcut"), L("delete"), L("rename")}, {L("properties")}};
+    return {{L("view"), L("sort"), L("group"), L("refresh")}, {L("paste"), L("terminal")}, {L("selectAll"), L("showHidden")}, {L("extras")},
+            {L("create"), L("addNetwork")}, {L("properties")}};
+}
+
+unsigned allowedTypeBits(Surface s) { return s == Surface::Item ? (kFile | kFolder | kDrive) : kBackground; }
+
+bool hasControlChars(const QString& s) {
+    for(const QChar c : s)
+        if(c.unicode() < 0x20 || c.unicode() == 0x7f || (c.unicode() >= 0x80 && c.unicode() < 0xa0)) return true;
+    return false;
+}
+
+QString quoteForDisplay(const QString& s) {
+    if(s.isEmpty()) return QStringLiteral("''");
+    static const QRegularExpression safe(QStringLiteral("^[A-Za-z0-9_@%+=:,./-]+$"));
+    if(safe.match(s).hasMatch()) return s;
+    QString q = s;
+    q.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
+    return QLatin1Char('\'') + q + QLatin1Char('\'');
+}
+
+// ---- placeholders ----------------------------------------------------------------------------------------------------------------
+// Empty = fine. `whole`: the template is a complete argument (so %F/%N/%U may expand to several).
+QString checkTemplate(const QString& t, bool allowMulti, bool allowItemPlaceholders = true) {
+    for(int i = 0; i < t.size(); ++i) {
+        if(t.at(i) != QLatin1Char('%')) continue;
+        if(i + 1 >= t.size()) return tr("«%» solto no fim; use %% para um % literal.");
+        const QChar c = t.at(i + 1);
+        if(c == QLatin1Char('%')) { ++i; continue; }
+        const QString name = QStringLiteral("%") + c;
+        if(QStringLiteral("fndpu").contains(c)) {
+            if(!allowItemPlaceholders && c != QLatin1Char('d') && c != QLatin1Char('p')) return tr("%1 não pode ser usado aqui.").arg(name);
+            ++i;
+            continue;
+        }
+        if(QStringLiteral("FNU").contains(c)) {
+            if(!allowMulti || t != name) return tr("%1 expande para vários argumentos e precisa ser um argumento sozinho.").arg(name);
+            ++i;
+            continue;
+        }
+        return tr("Marcador desconhecido %1.").arg(name);
+    }
+    return {};
+}
+
+QString expandSingle(const QString& t, const QString& f, const QString& n, const QString& d, const QString& p, const QString& u) {
+    QString out;
+    for(int i = 0; i < t.size(); ++i) {
+        const QChar c = t.at(i);
+        if(c != QLatin1Char('%') || i + 1 >= t.size()) { out += c; continue; }
+        const QChar k = t.at(++i);
+        switch(k.unicode()) {
+        case 'f': out += f; break;
+        case 'n': out += n; break;
+        case 'd': out += d; break;
+        case 'p': out += p; break;
+        case 'u': out += u; break;
+        case '%': out += QLatin1Char('%'); break;
+        default: out += QLatin1Char('%'); out += k; break;
+        }
+    }
+    return out;
+}
+
+bool lossy(const Item& it) { return it.lossy || it.path.contains(QChar::ReplacementCharacter) || it.name.contains(QChar::ReplacementCharacter); }
+
+// ---- JSON ------------------------------------------------------------------------------------------------------------------------
+QString esc(const QString& s) { QString r = s; r.replace(QLatin1Char('~'), QStringLiteral("~0")); r.replace(QLatin1Char('/'), QStringLiteral("~1")); return r; }
+
+QJsonArray toArray(const QStringList& l) { QJsonArray a; for(const auto& s : l) a.append(s); return a; }
+
+QJsonObject entryToJson(const Entry& e) {
+    QJsonObject o;
+    o.insert(QStringLiteral("id"), e.id);
+    o.insert(QStringLiteral("type"), kindId(e.kind));
+    if(e.kind == Kind::Builtin || e.kind == Kind::Separator) return o;
+    o.insert(QStringLiteral("label"), e.label);
+    if(!e.icon.isEmpty()) o.insert(QStringLiteral("icon"), e.icon);
+    o.insert(QStringLiteral("enabled"), e.enabled);
+    if(e.kind == Kind::Custom) {
+        QJsonObject c;
+        c.insert(QStringLiteral("program"), e.command.program);
+        c.insert(QStringLiteral("args"), toArray(e.command.args));
+        c.insert(QStringLiteral("workDir"), e.command.workDir);
+        c.insert(QStringLiteral("terminal"), e.command.inTerminal);
+        c.insert(QStringLiteral("wait"), e.command.wait);
+        c.insert(QStringLiteral("shell"), e.command.useShell);
+        o.insert(QStringLiteral("command"), c);
+    }
+    QJsonObject f;
+    f.insert(QStringLiteral("types"), toArray(e.filter.types));
+    f.insert(QStringLiteral("include"), toArray(e.filter.include));
+    f.insert(QStringLiteral("exclude"), toArray(e.filter.exclude));
+    f.insert(QStringLiteral("minSelected"), e.filter.minSelected);
+    f.insert(QStringLiteral("maxSelected"), e.filter.maxSelected);
+    QStringList contexts;
+    if(e.filter.classic) contexts << QStringLiteral("classic");
+    if(e.filter.modern) contexts << QStringLiteral("modern");
+    f.insert(QStringLiteral("contexts"), toArray(contexts));
+    o.insert(QStringLiteral("filter"), f);
+    if(e.kind == Kind::Submenu) {
+        QJsonArray ch;
+        for(const auto& c : e.children) ch.append(entryToJson(c));
+        o.insert(QStringLiteral("children"), ch);
+    }
+    return o;
+}
+
+struct Parser {
+    QList<Problem> errors;
+    QList<Problem> warnings;
+    int count = 0;
+
+    void err(const QString& ptr, const QString& msg) { errors.push_back({ptr, msg}); }
+    void warn(const QString& ptr, const QString& msg) { warnings.push_back({ptr, msg}); }
+
+    bool keys(const QJsonObject& o, const QStringList& allowed, const QString& ptr) {
+        bool ok = true;
+        for(auto it = o.begin(); it != o.end(); ++it)
+            if(!allowed.contains(it.key())) { err(ptr + QLatin1Char('/') + esc(it.key()), tr("Chave desconhecida.")); ok = false; }
+        return ok;
+    }
+    bool str(const QJsonObject& o, const QString& key, const QString& ptr, QString* out, bool required = false) {
+        const QJsonValue v = o.value(key);
+        if(v.isUndefined()) { if(required) err(ptr + QLatin1Char('/') + key, tr("Campo obrigatório.")); return !required; }
+        if(!v.isString()) { err(ptr + QLatin1Char('/') + key, tr("Deve ser um texto.")); return false; }
+        *out = v.toString();
+        return true;
+    }
+    bool boolean(const QJsonObject& o, const QString& key, const QString& ptr, bool* out) {
+        const QJsonValue v = o.value(key);
+        if(v.isUndefined()) return true;
+        if(!v.isBool()) { err(ptr + QLatin1Char('/') + key, tr("Deve ser verdadeiro ou falso.")); return false; }
+        *out = v.toBool();
+        return true;
+    }
+    bool integer(const QJsonObject& o, const QString& key, const QString& ptr, int* out) {
+        const QJsonValue v = o.value(key);
+        if(v.isUndefined()) return true;
+        const double d = v.toDouble(-1);
+        if(!v.isDouble() || d != double(qint64(d)) || d < 0 || d > kMaxSelectionBound) {
+            err(ptr + QLatin1Char('/') + key, tr("Deve ser um inteiro entre 0 e %1.").arg(kMaxSelectionBound));
+            return false;
+        }
+        *out = int(d);
+        return true;
+    }
+    bool strings(const QJsonObject& o, const QString& key, const QString& ptr, QStringList* out, int maxItems) {
+        const QJsonValue v = o.value(key);
+        if(v.isUndefined()) return true;
+        if(!v.isArray()) { err(ptr + QLatin1Char('/') + key, tr("Deve ser uma lista de textos.")); return false; }
+        const QJsonArray a = v.toArray();
+        if(a.size() > maxItems) { err(ptr + QLatin1Char('/') + key, tr("Lista longa demais (máximo %1).").arg(maxItems)); return false; }
+        bool ok = true;
+        QStringList l;
+        for(int i = 0; i < a.size(); ++i) {
+            if(!a.at(i).isString()) { err(ptr + QLatin1Char('/') + key + QLatin1Char('/') + QString::number(i), tr("Deve ser um texto.")); ok = false; }
+            else l << a.at(i).toString();
+        }
+        if(ok) *out = l;
+        return ok;
+    }
+
+    void parseFilter(const QJsonValue& v, const QString& ptr, Filter* f) {
+        if(v.isUndefined()) return;
+        if(!v.isObject()) { err(ptr, tr("Deve ser um objeto.")); return; }
+        const QJsonObject o = v.toObject();
+        keys(o, {L("types"), L("include"), L("exclude"), L("minSelected"), L("maxSelected"), L("contexts")}, ptr);
+        strings(o, QStringLiteral("types"), ptr, &f->types, 16);
+        strings(o, QStringLiteral("include"), ptr, &f->include, kMaxPatterns);
+        strings(o, QStringLiteral("exclude"), ptr, &f->exclude, kMaxPatterns);
+        integer(o, QStringLiteral("minSelected"), ptr, &f->minSelected);
+        integer(o, QStringLiteral("maxSelected"), ptr, &f->maxSelected);
+        QStringList contexts;
+        if(!o.value(QStringLiteral("contexts")).isUndefined() && strings(o, QStringLiteral("contexts"), ptr, &contexts, 8)) {
+            f->classic = f->modern = false;
+            for(int i = 0; i < contexts.size(); ++i) {
+                if(contexts.at(i) == QLatin1String("classic")) f->classic = true;
+                else if(contexts.at(i) == QLatin1String("modern")) f->modern = true;
+                else err(ptr + QStringLiteral("/contexts/") + QString::number(i), tr("Contexto desconhecido «%1» (use classic ou modern).").arg(contexts.at(i)));
+            }
+        }
+    }
+
+    void parseCommand(const QJsonValue& v, const QString& ptr, Command* c) {
+        if(v.isUndefined()) { err(ptr, tr("Campo obrigatório.")); return; }
+        if(!v.isObject()) { err(ptr, tr("Deve ser um objeto.")); return; }
+        const QJsonObject o = v.toObject();
+        keys(o, {L("program"), L("args"), L("workDir"), L("terminal"), L("wait"), L("shell")}, ptr);
+        str(o, QStringLiteral("program"), ptr, &c->program, true);
+        strings(o, QStringLiteral("args"), ptr, &c->args, kMaxArgs);
+        str(o, QStringLiteral("workDir"), ptr, &c->workDir);
+        boolean(o, QStringLiteral("terminal"), ptr, &c->inTerminal);
+        boolean(o, QStringLiteral("wait"), ptr, &c->wait);
+        boolean(o, QStringLiteral("shell"), ptr, &c->useShell);
+        if(c->useShell) warn(ptr + QStringLiteral("/shell"), tr("Executa no shell: o texto do programa é interpretado pelo /bin/sh."));
+    }
+
+    void parseEntry(const QJsonValue& v, const QString& ptr, int level, Entry* e) {
+        if(++count > kMaxEntries) { if(count == kMaxEntries + 1) err(ptr, tr("Entradas demais (máximo %1).").arg(kMaxEntries)); return; }
+        if(!v.isObject()) { err(ptr, tr("Deve ser um objeto.")); return; }
+        const QJsonObject o = v.toObject();
+        QString type;
+        str(o, QStringLiteral("id"), ptr, &e->id, true);
+        str(o, QStringLiteral("type"), ptr, &type, true);
+        Kind kind = Kind::Custom;
+        bool kindOk = true;
+        if(type == QLatin1String("builtin")) kind = Kind::Builtin;
+        else if(type == QLatin1String("custom")) kind = Kind::Custom;
+        else if(type == QLatin1String("submenu")) kind = Kind::Submenu;
+        else if(type == QLatin1String("separator")) kind = Kind::Separator;
+        else { kindOk = false; if(!type.isEmpty()) err(ptr + QStringLiteral("/type"), tr("Tipo desconhecido «%1» (builtin, custom, submenu, separator).").arg(type)); }
+        if(!kindOk) return;
+        e->kind = kind;
+        switch(kind) {
+        case Kind::Builtin:
+        case Kind::Separator:
+            keys(o, {L("id"), L("type")}, ptr);
+            break;
+        case Kind::Custom:
+            keys(o, {L("id"), L("type"), L("label"), L("icon"), L("enabled"), L("command"), L("filter")}, ptr);
+            str(o, QStringLiteral("label"), ptr, &e->label, true);
+            str(o, QStringLiteral("icon"), ptr, &e->icon);
+            boolean(o, QStringLiteral("enabled"), ptr, &e->enabled);
+            parseCommand(o.value(QStringLiteral("command")), ptr + QStringLiteral("/command"), &e->command);
+            parseFilter(o.value(QStringLiteral("filter")), ptr + QStringLiteral("/filter"), &e->filter);
+            break;
+        case Kind::Submenu: {
+            keys(o, {L("id"), L("type"), L("label"), L("icon"), L("enabled"), L("filter"), L("children")}, ptr);
+            str(o, QStringLiteral("label"), ptr, &e->label, true);
+            str(o, QStringLiteral("icon"), ptr, &e->icon);
+            boolean(o, QStringLiteral("enabled"), ptr, &e->enabled);
+            parseFilter(o.value(QStringLiteral("filter")), ptr + QStringLiteral("/filter"), &e->filter);
+            if(level + 1 > kMaxSubmenuDepth) { err(ptr, tr("Submenus aninhados demais (máximo %1 níveis).").arg(kMaxSubmenuDepth)); break; }
+            const QJsonValue ch = o.value(QStringLiteral("children"));
+            if(ch.isUndefined()) break;
+            if(!ch.isArray()) { err(ptr + QStringLiteral("/children"), tr("Deve ser uma lista.")); break; }
+            const QJsonArray a = ch.toArray();
+            for(int i = 0; i < a.size() && count <= kMaxEntries; ++i) {
+                Entry child;
+                parseEntry(a.at(i), ptr + QStringLiteral("/children/") + QString::number(i), level + 1, &child);
+                e->children.push_back(child);
+            }
+            break;
+        }
+        }
+    }
+
+    void parseList(const QJsonValue& v, const QString& ptr, QList<Entry>* out) {
+        if(v.isUndefined()) return;
+        if(!v.isArray()) { err(ptr, tr("Deve ser uma lista.")); return; }
+        const QJsonArray a = v.toArray();
+        for(int i = 0; i < a.size() && count <= kMaxEntries; ++i) {
+            Entry e;
+            parseEntry(a.at(i), ptr + QLatin1Char('/') + QString::number(i), 0, &e);
+            out->push_back(e);
+        }
+    }
+};
+
+// Pre-release draft (schemaVersion 0 or absent): "menu" instead of "menus"; the selection bounds were {"selection":{"min","max"}}.
+void migrateEntryV0(QJsonObject* o) {
+    QJsonValue fv = o->value(QStringLiteral("filter"));
+    if(fv.isObject()) {
+        QJsonObject f = fv.toObject();
+        const QJsonValue sel = f.value(QStringLiteral("selection"));
+        if(sel.isObject()) {
+            const QJsonObject s = sel.toObject();
+            if(s.contains(QStringLiteral("min"))) f.insert(QStringLiteral("minSelected"), s.value(QStringLiteral("min")));
+            if(s.contains(QStringLiteral("max"))) f.insert(QStringLiteral("maxSelected"), s.value(QStringLiteral("max")));
+            f.remove(QStringLiteral("selection"));
+            o->insert(QStringLiteral("filter"), f);
+        }
+    }
+    const QJsonValue ch = o->value(QStringLiteral("children"));
+    if(ch.isArray()) {
+        QJsonArray a = ch.toArray();
+        for(int i = 0; i < a.size(); ++i) if(a.at(i).isObject()) { QJsonObject c = a.at(i).toObject(); migrateEntryV0(&c); a.replace(i, c); }
+        o->insert(QStringLiteral("children"), a);
+    }
+}
+QJsonObject migrateV0(QJsonObject root) {
+    if(root.contains(QStringLiteral("menu")) && !root.contains(QStringLiteral("menus"))) {
+        root.insert(QStringLiteral("menus"), root.value(QStringLiteral("menu")));
+        root.remove(QStringLiteral("menu"));
+    }
+    QJsonValue mv = root.value(QStringLiteral("menus"));
+    if(mv.isObject()) {
+        QJsonObject menus = mv.toObject();
+        for(const QString& k : menus.keys()) {
+            if(!menus.value(k).isArray()) continue;
+            QJsonArray a = menus.value(k).toArray();
+            for(int i = 0; i < a.size(); ++i) if(a.at(i).isObject()) { QJsonObject o = a.at(i).toObject(); migrateEntryV0(&o); a.replace(i, o); }
+            menus.insert(k, a);
+        }
+        root.insert(QStringLiteral("menus"), menus);
+    }
+    root.insert(QStringLiteral("schemaVersion"), 1);
+    return root;
+}
+
+QString plainLabelOf(QString s) { s.remove(QLatin1Char('&')); return s; }
+
+QString idFor(const char* prefix) {
+    return QString::fromLatin1(prefix) + QString::number(QRandomGenerator::global()->generate64() & 0xffffffffffffULL, 16).rightJustified(12, QLatin1Char('0'));
+}
+
+void collectIds(const QList<Entry>& l, QSet<QString>* ids) {
+    for(const auto& e : l) { ids->insert(e.id); collectIds(e.children, ids); }
+}
+
+void renewIds(Entry* e, QSet<QString>* used) {
+    if(e->kind == Kind::Custom || e->kind == Kind::Submenu || e->kind == Kind::Separator) {
+        if(used->contains(e->id) || !isValidId(e->id)) {
+            QString id;
+            do id = e->kind == Kind::Separator ? newSeparatorId() : newCustomId(); while(used->contains(id));
+            e->id = id;
+        }
+        used->insert(e->id);
+    }
+    for(auto& c : e->children) renewIds(&c, used);
+}
+
+void collectCommands(const QList<Entry>& l, const QString& ptr, QList<CommandInfo>* out) {
+    for(int i = 0; i < l.size(); ++i) {
+        const Entry& e = l.at(i);
+        const QString p = ptr + QLatin1Char('/') + QString::number(i);
+        if(e.kind == Kind::Custom) out->push_back({p, e.label, commandLineForDisplay(e.command), e.command.useShell, e.command.inTerminal});
+        if(e.kind == Kind::Submenu) collectCommands(e.children, p + QStringLiteral("/children"), out);
+    }
+}
+
+}  // namespace
+
+// ---- ids / names -----------------------------------------------------------------------------------------------------------------
+QString surfaceId(Surface s) { return s == Surface::Item ? L("item") : L("background"); }
+bool surfaceFromId(const QString& id, Surface* out) {
+    if(id == QLatin1String("item")) { if(out) *out = Surface::Item; return true; }
+    if(id == QLatin1String("background")) { if(out) *out = Surface::Background; return true; }
+    return false;
+}
+QString kindId(Kind k) {
+    switch(k) {
+    case Kind::Builtin: return L("builtin");
+    case Kind::Custom: return L("custom");
+    case Kind::Submenu: return L("submenu");
+    case Kind::Separator: return L("separator");
+    }
+    return {};
+}
+QString targetTypeId(TargetType t) {
+    switch(t) {
+    case TargetType::File: return L("file");
+    case TargetType::Folder: return L("folder");
+    case TargetType::Drive: return L("drive");
+    case TargetType::Background: return L("background");
+    }
+    return {};
+}
+bool targetTypeFromId(const QString& id, TargetType* out) {
+    for(TargetType t : {TargetType::File, TargetType::Folder, TargetType::Drive, TargetType::Background})
+        if(targetTypeId(t) == id) { if(out) *out = t; return true; }
+    return false;
+}
+QString newCustomId() { return idFor("custom."); }
+QString newSeparatorId() { return idFor("sep.u"); }
+bool isValidId(const QString& id) {
+    static const QRegularExpression re(QStringLiteral("^[A-Za-z0-9._:-]{1,64}$"));
+    return re.match(id).hasMatch();
+}
+bool isFactorySeparatorId(const QString& id) {
+    static const QRegularExpression re(QStringLiteral("^sep\\.f[0-9]+$"));
+    return re.match(id).hasMatch();
+}
+
+// ---- equality --------------------------------------------------------------------------------------------------------------------
+bool operator==(const Command& a, const Command& b) {
+    return a.program == b.program && a.args == b.args && a.workDir == b.workDir && a.inTerminal == b.inTerminal && a.wait == b.wait && a.useShell == b.useShell;
+}
+bool operator==(const Filter& a, const Filter& b) {
+    return a.types == b.types && a.include == b.include && a.exclude == b.exclude && a.minSelected == b.minSelected && a.maxSelected == b.maxSelected
+           && a.classic == b.classic && a.modern == b.modern;
+}
+bool operator==(const Entry& a, const Entry& b) {
+    return a.id == b.id && a.kind == b.kind && a.label == b.label && a.icon == b.icon && a.enabled == b.enabled && a.command == b.command
+           && a.filter == b.filter && a.children == b.children;
+}
+bool operator==(const Config& a, const Config& b) { return a.schemaVersion == b.schemaVersion && a.item == b.item && a.background == b.background; }
+
+// ---- catalogue -------------------------------------------------------------------------------------------------------------------
+const QList<BuiltinInfo>& builtinCatalog() { return catalog(); }
+const BuiltinInfo* builtinInfo(Surface surface, const QString& id) {
+    for(const auto& b : catalog())
+        if(b.surface == surface && id == QLatin1String(b.id)) return &b;
+    return nullptr;
+}
+
+QList<Entry> defaultLayout(Surface s) {
+    QList<Entry> out;
+    int n = 0;
+    for(const auto& group : factoryGroups(s)) {
+        if(n > 0) { Entry sep; sep.kind = Kind::Separator; sep.id = QStringLiteral("sep.f%1").arg(n); out.push_back(sep); }
+        ++n;
+        for(const auto& id : group) { Entry e; e.kind = Kind::Builtin; e.id = id; out.push_back(e); }
+    }
+    return out;
+}
+Config defaultConfig() {
+    Config c;
+    c.item = defaultLayout(Surface::Item);
+    c.background = defaultLayout(Surface::Background);
+    return c;
+}
+bool isFactoryOrder(const QList<Entry>& layout, Surface s) {
+    QStringList have, want;
+    for(const auto& e : layout)
+        if(e.kind == Kind::Builtin || (e.kind == Kind::Separator && isFactorySeparatorId(e.id))) have << e.id;
+    for(const auto& e : defaultLayout(s)) want << e.id;
+    return have == want;
+}
+
+// ---- validation ------------------------------------------------------------------------------------------------------------------
+QString placeholderHelp() {
+    return tr("Marcadores (cada um vira argumentos separados, nunca texto de shell):\n"
+              "  %f  caminho do primeiro item\n  %F  caminhos de todos os itens (sozinho no argumento)\n"
+              "  %n  nome do primeiro item\n  %N  nomes de todos os itens (sozinho no argumento)\n"
+              "  %d  pasta exibida\n  %p  pasta que contém o primeiro item\n"
+              "  %u  URL do primeiro item\n  %U  URLs de todos os itens (sozinho no argumento)\n  %%  um % literal\n"
+              "No menu do fundo da pasta, «o item» é a própria pasta.");
+}
+
+QString validatePattern(const QString& pattern) {
+    if(pattern.trimmed().isEmpty()) return tr("Padrão vazio.");
+    if(pattern.size() > kMaxPatternLength) return tr("Padrão longo demais (máximo %1).").arg(kMaxPatternLength);
+    if(pattern.contains(QChar(0)) || hasControlChars(pattern)) return tr("Caracteres de controle não são permitidos.");
+    if(pattern.contains(QLatin1Char('/'))) {
+        static const QRegularExpression mime(QStringLiteral("^[A-Za-z0-9!#$&^_.+*?-]+/[A-Za-z0-9!#$&^_.+*?-]+$"));
+        if(!mime.match(pattern).hasMatch()) return tr("Tipo MIME inválido (exemplos: image/*, text/plain).");
+    }
+    return {};
+}
+
+QString checkCommand(const Command& c) {
+    if(c.program.trimmed().isEmpty()) return tr("O programa não pode ficar vazio.");
+    if(c.program.contains(QChar(0))) return tr("O programa contém um caractere nulo.");
+    if(c.useShell) {
+        if(c.program.size() > 4 * kMaxArgLength) return tr("O texto do shell é longo demais.");
+    } else {
+        if(c.program.size() > kMaxArgLength) return tr("O programa é longo demais.");
+        for(int i = 0; i < c.program.size(); ++i) {
+            if(c.program.at(i) != QLatin1Char('%')) continue;
+            if(i + 1 < c.program.size() && c.program.at(i + 1) == QLatin1Char('%')) { ++i; continue; }
+            return tr("O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.");
+        }
+    }
+    if(c.args.size() > kMaxArgs) return tr("Argumentos demais (máximo %1).").arg(kMaxArgs);
+    for(int i = 0; i < c.args.size(); ++i) {
+        const QString& a = c.args.at(i);
+        if(a.size() > kMaxArgLength) return tr("Argumento %1 longo demais.").arg(i + 1);
+        if(a.contains(QChar(0))) return tr("Argumento %1 contém um caractere nulo.").arg(i + 1);
+        const QString r = checkTemplate(a, true);
+        if(!r.isEmpty()) return tr("Argumento %1: %2").arg(i + 1).arg(r);
+    }
+    if(!c.workDir.isEmpty()) {
+        if(c.workDir.size() > kMaxArgLength || c.workDir.contains(QChar(0))) return tr("Diretório de trabalho inválido.");
+        const QString r = checkTemplate(c.workDir, false, false);
+        if(!r.isEmpty()) return tr("Diretório de trabalho: %1").arg(r);
+        if(!c.workDir.startsWith(QLatin1Char('/')) && !c.workDir.startsWith(QLatin1String("%d")) && !c.workDir.startsWith(QLatin1String("%p")))
+            return tr("O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).");
+    }
+    return {};
+}
+
+QString commandLineForDisplay(const Command& c) {
+    QStringList parts;
+    if(c.useShell) parts << QStringLiteral("/bin/sh") << QStringLiteral("-c") << quoteForDisplay(c.program) << QStringLiteral("sh");
+    else parts << quoteForDisplay(c.program);
+    for(const auto& a : c.args) parts << quoteForDisplay(a);
+    QString line = parts.join(QLatin1Char(' '));
+    if(c.inTerminal) line = tr("[em terminal] ") + line;
+    return line;
+}
+
+QString describe(const Problem& p) { return p.pointer.isEmpty() ? p.message : p.pointer + QStringLiteral(": ") + p.message; }
+
+QList<Problem> validateEntry(const Entry& e, Surface s, const QString& ptr, int depth) {
+    QList<Problem> out;
+    const auto add = [&](const QString& sub, const QString& msg) { out.push_back({sub.isEmpty() ? ptr : ptr + QLatin1Char('/') + sub, msg}); };
+    if(!isValidId(e.id)) add(QStringLiteral("id"), tr("Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).").arg(kMaxId));
+    if(e.kind == Kind::Builtin || e.kind == Kind::Separator) {
+        if(!e.children.isEmpty()) add(QStringLiteral("children"), tr("Só submenus têm filhos."));
+        return out;
+    }
+    if(builtinInfo(s, e.id)) add(QStringLiteral("id"), tr("O identificador «%1» é reservado a um item padrão.").arg(e.id));
+    if(isFactorySeparatorId(e.id)) add(QStringLiteral("id"), tr("O identificador «%1» é reservado a um separador padrão.").arg(e.id));
+    if(e.label.trimmed().isEmpty()) add(QStringLiteral("label"), tr("O rótulo não pode ficar vazio."));
+    if(e.label.size() > kMaxLabel) add(QStringLiteral("label"), tr("Rótulo longo demais (máximo %1).").arg(kMaxLabel));
+    if(hasControlChars(e.label)) add(QStringLiteral("label"), tr("Caracteres de controle não são permitidos no rótulo."));
+    if(e.icon.size() > kMaxIcon) add(QStringLiteral("icon"), tr("Nome de ícone longo demais."));
+    if(!e.icon.isEmpty()) {
+        static const QRegularExpression iconRe(QStringLiteral("^[A-Za-z0-9][A-Za-z0-9._-]*$"));
+        if(!iconRe.match(e.icon).hasMatch()) add(QStringLiteral("icon"), tr("Use o nome de um ícone do tema (letras, dígitos, . _ -)."));
+    }
+    // filter
+    const Filter& f = e.filter;
+    for(int i = 0; i < f.types.size(); ++i) {
+        TargetType t;
+        if(!targetTypeFromId(f.types.at(i), &t)) add(QStringLiteral("filter/types/%1").arg(i), tr("Tipo desconhecido «%1» (file, folder, drive, background).").arg(f.types.at(i)));
+        else if(!(allowedTypeBits(s) & typeBit(t))) add(QStringLiteral("filter/types/%1").arg(i), tr("O tipo «%1» não existe neste menu.").arg(f.types.at(i)));
+    }
+    if(f.include.size() > kMaxPatterns || f.exclude.size() > kMaxPatterns) add(QStringLiteral("filter"), tr("Padrões demais (máximo %1 por lista).").arg(kMaxPatterns));
+    for(int i = 0; i < f.include.size() && i < kMaxPatterns; ++i) { const QString r = validatePattern(f.include.at(i)); if(!r.isEmpty()) add(QStringLiteral("filter/include/%1").arg(i), r); }
+    for(int i = 0; i < f.exclude.size() && i < kMaxPatterns; ++i) { const QString r = validatePattern(f.exclude.at(i)); if(!r.isEmpty()) add(QStringLiteral("filter/exclude/%1").arg(i), r); }
+    if(f.minSelected < 0 || f.minSelected > kMaxSelectionBound) add(QStringLiteral("filter/minSelected"), tr("Fora do intervalo permitido."));
+    if(f.maxSelected < 0 || f.maxSelected > kMaxSelectionBound) add(QStringLiteral("filter/maxSelected"), tr("Fora do intervalo permitido."));
+    if(f.maxSelected > 0 && f.minSelected > f.maxSelected) add(QStringLiteral("filter/minSelected"), tr("O mínimo é maior que o máximo."));
+    if(!f.classic && !f.modern) add(QStringLiteral("filter/contexts"), tr("A entrada não apareceria em nenhum menu (classic/modern)."));
+
+    if(e.kind == Kind::Custom) {
+        if(!e.children.isEmpty()) add(QStringLiteral("children"), tr("Só submenus têm filhos."));
+        const QString r = checkCommand(e.command);
+        if(!r.isEmpty()) add(QStringLiteral("command"), r);
+    } else {   // submenu
+        const int level = depth + 1;
+        if(level > kMaxSubmenuDepth) add(QString(), tr("Submenus aninhados demais (máximo %1 níveis).").arg(kMaxSubmenuDepth));
+        for(int i = 0; i < e.children.size(); ++i) {
+            const Entry& c = e.children.at(i);
+            const QString cp = ptr + QStringLiteral("/children/") + QString::number(i);
+            if(c.kind == Kind::Builtin) out.push_back({cp, tr("Itens padrão só podem ficar no nível raiz do menu.")});
+            else out += validateEntry(c, s, cp, level);
+        }
+    }
+    return out;
+}
+
+QList<Problem> validate(const Config& c) {
+    QList<Problem> out;
+    if(c.schemaVersion != kSchemaVersion) out.push_back({QStringLiteral("/schemaVersion"), tr("Versão %1 não é a atual (%2).").arg(c.schemaVersion).arg(kSchemaVersion)});
+    int total = 0;
+    for(Surface s : {Surface::Item, Surface::Background}) {
+        const QList<Entry>& list = c.layout(s);
+        const QString base = QStringLiteral("/menus/") + surfaceId(s);
+        total += countEntries(list);
+        QSet<QString> ids;
+        QSet<QString> seenBuiltin;
+        std::function<void(const QList<Entry>&, const QString&, bool)> walk = [&](const QList<Entry>& l, const QString& p, bool root) {
+            for(int i = 0; i < l.size(); ++i) {
+                const Entry& e = l.at(i);
+                const QString ep = p + QLatin1Char('/') + QString::number(i);
+                if(e.kind == Kind::Builtin) {
+                    if(!root) continue;   // reported by the parent submenu
+                    if(!builtinInfo(s, e.id)) out.push_back({ep + QStringLiteral("/id"), tr("Item padrão desconhecido «%1».").arg(e.id)});
+                    else if(seenBuiltin.contains(e.id)) out.push_back({ep + QStringLiteral("/id"), tr("Item padrão «%1» repetido.").arg(e.id)});
+                    seenBuiltin.insert(e.id);
+                    continue;
+                }
+                if(ids.contains(e.id)) out.push_back({ep + QStringLiteral("/id"), tr("Identificador «%1» duplicado.").arg(e.id)});
+                ids.insert(e.id);
+                if(root) out += validateEntry(e, s, ep, 0);
+                if(e.kind == Kind::Submenu) walk(e.children, ep + QStringLiteral("/children"), false);
+            }
+        };
+        // validateEntry already descends into submenus for its own checks; the walk above only adds the cross-entry rules (unique ids)
+        walk(list, base, true);
+    }
+    if(total > kMaxEntries) out.push_back({QStringLiteral("/menus"), tr("Entradas demais (máximo %1).").arg(kMaxEntries)});
+    return out;
+}
+
+int countEntries(const QList<Entry>& entries) {
+    int n = 0;
+    for(const auto& e : entries) n += 1 + countEntries(e.children);
+    return n;
+}
+int countCustom(const Config& c) {
+    int n = 0;
+    std::function<void(const QList<Entry>&)> walk = [&](const QList<Entry>& l) {
+        for(const auto& e : l) { if(e.kind == Kind::Custom || e.kind == Kind::Submenu) ++n; walk(e.children); }
+    };
+    walk(c.item);
+    walk(c.background);
+    return n;
+}
+
+// ---- parse / serialise -----------------------------------------------------------------------------------------------------------
+ParseResult parseJson(const QByteArray& json) {
+    ParseResult r;
+    if(json.size() > kMaxFileBytes) {
+        r.errors.push_back({QString(), tr("Arquivo grande demais (%1 bytes; máximo %2).").arg(json.size()).arg(kMaxFileBytes)});
+        return r;
+    }
+    QJsonParseError pe;
+    const QJsonDocument doc = QJsonDocument::fromJson(json, &pe);
+    if(pe.error != QJsonParseError::NoError) {
+        r.errors.push_back({QString(), tr("JSON inválido (posição %1): %2").arg(pe.offset).arg(pe.errorString())});
+        return r;
+    }
+    if(!doc.isObject()) { r.errors.push_back({QString(), tr("O documento deve ser um objeto JSON.")}); return r; }
+    QJsonObject root = doc.object();
+    const QJsonValue vv = root.value(QStringLiteral("schemaVersion"));
+    int version = 0;
+    if(vv.isUndefined()) r.warnings.push_back({QStringLiteral("/schemaVersion"), tr("Sem versão: tratado como rascunho (versão 0).")});
+    else {
+        const double d = vv.toDouble(-1);
+        if(!vv.isDouble() || d != double(int(d)) || d < 0) { r.errors.push_back({QStringLiteral("/schemaVersion"), tr("Deve ser um inteiro não negativo.")}); return r; }
+        version = int(d);
+    }
+    r.fileVersion = version;
+    if(version > kSchemaVersion) {
+        r.errors.push_back({QStringLiteral("/schemaVersion"), tr("Versão futura (%1): esta versão do aplicativo entende até a %2.").arg(version).arg(kSchemaVersion)});
+        return r;
+    }
+    if(version < kSchemaVersion) {
+        root = migrateV0(root);
+        r.migrated = true;
+        r.warnings.push_back({QStringLiteral("/schemaVersion"), tr("Documento da versão %1 migrado para a %2.").arg(version).arg(kSchemaVersion)});
+    }
+    Parser p;
+    p.keys(root, {L("schema"), L("schemaVersion"), L("menus")}, QString());
+    const QJsonValue sv = root.value(QStringLiteral("schema"));
+    if(!sv.isUndefined() && sv.toString() != QLatin1String("win11-explorer-qt.context-menu"))
+        p.err(QStringLiteral("/schema"), tr("Esperado «win11-explorer-qt.context-menu»."));
+    const QJsonValue mv = root.value(QStringLiteral("menus"));
+    if(mv.isUndefined()) p.err(QStringLiteral("/menus"), tr("Campo obrigatório."));
+    else if(!mv.isObject()) p.err(QStringLiteral("/menus"), tr("Deve ser um objeto."));
+    else {
+        const QJsonObject menus = mv.toObject();
+        p.keys(menus, {L("item"), L("background")}, QStringLiteral("/menus"));
+        p.parseList(menus.value(QStringLiteral("item")), QStringLiteral("/menus/item"), &r.config.item);
+        p.parseList(menus.value(QStringLiteral("background")), QStringLiteral("/menus/background"), &r.config.background);
+    }
+    r.config.schemaVersion = kSchemaVersion;
+    r.errors = p.errors;
+    r.warnings += p.warnings;
+    if(r.errors.isEmpty()) r.errors = validate(r.config);
+    return r;
+}
+
+QByteArray toJson(const Config& c, ExportScope scope) {
+    QJsonObject root;
+    root.insert(QStringLiteral("schema"), QStringLiteral("win11-explorer-qt.context-menu"));
+    root.insert(QStringLiteral("schemaVersion"), kSchemaVersion);
+    QJsonObject menus;
+    for(Surface s : {Surface::Item, Surface::Background}) {
+        QJsonArray a;
+        for(const auto& e : c.layout(s)) {
+            if(scope == ExportScope::CustomOnly && (e.kind == Kind::Builtin || (e.kind == Kind::Separator && isFactorySeparatorId(e.id)))) continue;
+            a.append(entryToJson(e));
+        }
+        menus.insert(surfaceId(s), a);
+    }
+    root.insert(QStringLiteral("menus"), menus);
+    return QJsonDocument(root).toJson(QJsonDocument::Indented);
+}
+
+// ---- normalise / import ----------------------------------------------------------------------------------------------------------
+QStringList normalize(Config* c) {
+    QStringList notes;
+    c->schemaVersion = kSchemaVersion;
+    for(Surface s : {Surface::Item, Surface::Background}) {
+        QList<Entry>& root = c->layout(s);
+        QSet<QString> seenBuiltin, usedIds;
+        const auto labelOf = [&](const QString& id) { const BuiltinInfo* b = builtinInfo(s, id); return b ? tr(b->label) : id; };
+        std::function<void(QList<Entry>&, bool)> clean = [&](QList<Entry>& list, bool atRoot) {
+            for(int i = 0; i < list.size();) {
+                Entry& e = list[i];
+                if(e.kind == Kind::Builtin) {
+                    if(!builtinInfo(s, e.id)) { notes << tr("Item padrão desconhecido «%1» ignorado.").arg(e.id); list.removeAt(i); continue; }
+                    if(!atRoot) { notes << tr("«%1» é um item padrão e voltou ao nível raiz.").arg(labelOf(e.id)); list.removeAt(i); continue; }
+                    if(seenBuiltin.contains(e.id)) { notes << tr("«%1» estava repetido; a cópia foi ignorada.").arg(labelOf(e.id)); list.removeAt(i); continue; }
+                    seenBuiltin.insert(e.id);
+                    ++i;
+                    continue;
+                }
+                if(e.kind != Kind::Separator || !isFactorySeparatorId(e.id)) {
+                    if(usedIds.contains(e.id) || !isValidId(e.id) || builtinInfo(s, e.id)) {
+                        const QString old = e.id;
+                        QString id;
+                        do id = e.kind == Kind::Separator ? newSeparatorId() : newCustomId(); while(usedIds.contains(id));
+                        e.id = id;
+                        notes << tr("Identificador «%1» repetido ou inválido; renovado.").arg(old);
+                    }
+                    usedIds.insert(e.id);
+                } else if(usedIds.contains(e.id)) { list.removeAt(i); continue; }
+                else usedIds.insert(e.id);
+                if(e.kind == Kind::Submenu) clean(e.children, false);
+                else e.children.clear();
+                ++i;
+            }
+        };
+        clean(root, true);
+        // The factory sequence includes the factory separators: a restored entry goes right after the nearest predecessor (standard entry or
+        // factory separator) that this menu still has, so it lands on the correct side of the dividers.
+        const QList<Entry> factorySeq = defaultLayout(s);
+        QStringList restored;
+        for(int fi = 0; fi < factorySeq.size(); ++fi) {
+            if(factorySeq.at(fi).kind != Kind::Builtin) continue;
+            const QString& id = factorySeq.at(fi).id;
+            if(seenBuiltin.contains(id)) continue;
+            int at = 0;
+            for(int pj = fi - 1; pj >= 0; --pj) {
+                int pos = -1;
+                for(int k = 0; k < root.size(); ++k) if(root.at(k).kind == factorySeq.at(pj).kind && root.at(k).id == factorySeq.at(pj).id) { pos = k; break; }
+                if(pos >= 0) { at = pos + 1; break; }
+            }
+            Entry e;
+            e.kind = Kind::Builtin;
+            e.id = id;
+            root.insert(at, e);
+            seenBuiltin.insert(id);
+            restored << plainLabelOf(labelOf(id));
+        }
+        if(restored.size() == 1) notes << tr("O item padrão «%1» faltava e foi reinserido na posição padrão.").arg(restored.first());
+        else if(restored.size() > 1) notes << tr("%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.").arg(restored.size()).arg(restored.join(QStringLiteral(", ")));
+    }
+    return notes;
+}
+
+Config importInto(const Config& current, const Config& imported, ImportMode mode, QStringList* notes) {
+    Config out;
+    if(mode == ImportMode::Replace) {
+        out = imported;
+    } else {
+        out = current;
+        for(Surface s : {Surface::Item, Surface::Background}) {
+            QSet<QString> used;
+            collectIds(out.layout(s), &used);
+            for(Entry e : imported.layout(s)) {
+                if(e.kind == Kind::Builtin || (e.kind == Kind::Separator && isFactorySeparatorId(e.id))) continue;
+                renewIds(&e, &used);
+                out.layout(s).push_back(e);
+            }
+        }
+    }
+    const QStringList n = normalize(&out);
+    if(notes) *notes += n;
+    return out;
+}
+
+QList<CommandInfo> commandList(const Config& c) {
+    QList<CommandInfo> out;
+    collectCommands(c.item, QStringLiteral("/menus/item"), &out);
+    collectCommands(c.background, QStringLiteral("/menus/background"), &out);
+    return out;
+}
+
+// ---- matching --------------------------------------------------------------------------------------------------------------------
+bool matchesPattern(const QString& pattern, const Item& item) {
+    const QString p = pattern.trimmed();
+    if(p.isEmpty()) return false;
+    const QRegularExpression re(QRegularExpression::wildcardToRegularExpression(p, QRegularExpression::NonPathWildcardConversion),
+                                QRegularExpression::CaseInsensitiveOption);
+    if(p.contains(QLatin1Char('/'))) {
+        for(const auto& m : item.mimes)
+            if(re.match(m).hasMatch()) return true;
+        return false;
+    }
+    return re.match(item.name).hasMatch();
+}
+
+bool matches(const Entry& e, const Context& ctx) {
+    if(e.kind == Kind::Builtin || e.kind == Kind::Separator) return true;
+    if(!e.enabled) return false;
+    const Filter& f = e.filter;
+    if(ctx.classic ? !f.classic : !f.modern) return false;
+    const int n = ctx.count();
+    if(f.minSelected > 0 && n < f.minSelected) return false;
+    if(f.maxSelected > 0 && n > f.maxSelected) return false;
+    if(ctx.items.isEmpty()) return false;
+    unsigned allowed = allowedTypeBits(ctx.surface);
+    if(!f.types.isEmpty()) {
+        allowed = 0;
+        for(const auto& t : f.types) { TargetType tt; if(targetTypeFromId(t, &tt)) allowed |= typeBit(tt); }
+        allowed &= allowedTypeBits(ctx.surface);
+    }
+    for(const Item& it : ctx.items)
+        if(!(allowed & typeBit(it.type))) return false;
+    if(!f.include.isEmpty()) {
+        for(const Item& it : ctx.items) {
+            bool any = false;
+            for(const auto& p : f.include) if(matchesPattern(p, it)) { any = true; break; }
+            if(!any) return false;
+        }
+    }
+    for(const Item& it : ctx.items)
+        for(const auto& p : f.exclude)
+            if(matchesPattern(p, it)) return false;
+    return true;
+}
+
+// ---- commands --------------------------------------------------------------------------------------------------------------------
+Invocation buildInvocation(const Command& c, const Context& ctx) {
+    Invocation inv;
+    inv.wait = c.wait;
+    inv.inTerminal = c.inTerminal;
+    inv.shell = c.useShell;
+    const QString bad = checkCommand(c);
+    if(!bad.isEmpty()) { inv.error = bad; return inv; }
+    const Item first = ctx.items.isEmpty() ? Item() : ctx.items.first();
+    const auto fail = [&](const QString& m) { inv.error = m; return inv; };
+    const QString parent = first.path.isEmpty() ? QString() : QFileInfo(first.path).absolutePath();
+    // Which parts does the command read? A faithful name is required for each of them.
+    bool needFirstPath = false, needFirstName = false, needFirstUrl = false, needParent = false, needAllPaths = false, needAllNames = false,
+         needAllUrls = false, needFolder = false;
+    const auto scan = [&](const QString& t) {
+        for(int i = 0; i + 1 < t.size(); ++i) {
+            if(t.at(i) != QLatin1Char('%')) continue;
+            switch(t.at(i + 1).unicode()) {
+            case 'f': needFirstPath = true; break;
+            case 'n': needFirstName = true; break;
+            case 'u': needFirstUrl = true; break;
+            case 'p': needParent = true; break;
+            case 'd': needFolder = true; break;
+            case 'F': needAllPaths = true; break;
+            case 'N': needAllNames = true; break;
+            case 'U': needAllUrls = true; break;
+            default: break;
+            }
+            ++i;
+        }
+    };
+    for(const auto& a : c.args) scan(a);
+    scan(c.workDir);
+    const QString workDirTemplate = c.workDir;
+    if((needFirstPath || needFirstName || needFirstUrl || needParent) && ctx.items.isEmpty()) return fail(tr("Não há item selecionado."));
+    if((needFirstPath || needFirstName || needFirstUrl || needParent) && lossy(first)) return fail(tr("O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança."));
+    if(needFirstPath && first.path.isEmpty()) return fail(tr("O item não é um arquivo local (%f).") );
+    if(needParent && parent.isEmpty()) return fail(tr("O item não é um arquivo local (%p)."));
+    if(needFirstUrl && first.url.isEmpty()) return fail(tr("O item não tem URL (%u)."));
+    if(needFolder && ctx.folder.isEmpty()) return fail(tr("A pasta atual é desconhecida (%d)."));
+    if(needFolder && ctx.folder.contains(QChar::ReplacementCharacter)) return fail(tr("O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança."));
+    if(needAllPaths || needAllNames || needAllUrls)
+        for(const Item& it : ctx.items) {
+            if(lossy(it)) return fail(tr("O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança."));
+            if(needAllPaths && it.path.isEmpty()) return fail(tr("Um dos itens não é um arquivo local (%F)."));
+            if(needAllUrls && it.url.isEmpty()) return fail(tr("Um dos itens não tem URL (%U)."));
+        }
+    QStringList args;
+    for(const QString& a : c.args) {
+        if(a == QLatin1String("%F")) { for(const Item& it : ctx.items) args << it.path; }
+        else if(a == QLatin1String("%N")) { for(const Item& it : ctx.items) args << it.name; }
+        else if(a == QLatin1String("%U")) { for(const Item& it : ctx.items) args << it.url; }
+        else args << expandSingle(a, first.path, first.name, ctx.folder, parent, first.url);
+    }
+    QString wd = workDirTemplate.isEmpty() ? ctx.folder : expandSingle(workDirTemplate, first.path, first.name, ctx.folder, parent, first.url);
+    inv.workDir = wd;
+    if(c.useShell) {
+        inv.program = QStringLiteral("/bin/sh");
+        inv.args = QStringList{QStringLiteral("-c"), c.program, QStringLiteral("sh")} + args;
+    } else {
+        inv.program = c.program;
+        inv.args = args;
+    }
+    return inv;
+}
+
+Invocation wrapInTerminal(const Invocation& in, const QString& terminalSetting) {
+    Invocation out = in;
+    if(!in.error.isEmpty()) return out;
+    const QStringList parts = QProcess::splitCommand(terminalSetting.trimmed());
+    if(parts.isEmpty()) { out.error = tr("Nenhum emulador de terminal está configurado (Preferências > Avançado)."); return out; }
+    const QString base = QFileInfo(parts.first()).fileName();
+    const bool dashDash = base.startsWith(QLatin1String("gnome-terminal")) || base == QLatin1String("tilix") || base == QLatin1String("kgx") || base == QLatin1String("ptyxis");
+    // Fixed script, no user text: it runs "$0" "$@" and waits for Enter so the output stays readable.
+    static const QString script = QStringLiteral("\"$0\" \"$@\"; s=$?; printf '\\n[Concluído, código %d. Pressione Enter para fechar]\\n' \"$s\"; read -r _");
+    out.program = parts.first();
+    out.args = parts.mid(1);
+    out.args << (dashDash ? QStringLiteral("--") : QStringLiteral("-e")) << QStringLiteral("/bin/sh") << QStringLiteral("-c") << script << in.program;
+    out.args += in.args;
+    out.shell = false;
+    return out;
+}
+
+// ---- plan ------------------------------------------------------------------------------------------------------------------------
+namespace {
+bool buildNode(const Entry& e, const Context& ctx, PlanNode* out) {
+    if(e.kind == Kind::Separator) { out->type = PlanNode::Type::Separator; out->id = e.id; return true; }
+    if(!matches(e, ctx)) return false;
+    out->id = e.id;
+    out->entry = e;
+    if(e.kind == Kind::Custom) { out->type = PlanNode::Type::Custom; return true; }
+    out->type = PlanNode::Type::Submenu;
+    out->entry.children.clear();
+    for(const Entry& c : e.children) {
+        PlanNode child;
+        if(c.kind == Kind::Builtin) continue;
+        if(buildNode(c, ctx, &child)) out->children.push_back(child);
+    }
+    // separators: none first/last/doubled; a submenu with nothing to show disappears
+    QList<PlanNode> clean;
+    for(const auto& n : std::as_const(out->children)) {
+        if(n.type == PlanNode::Type::Separator && (clean.isEmpty() || clean.last().type == PlanNode::Type::Separator)) continue;
+        clean.push_back(n);
+    }
+    while(!clean.isEmpty() && clean.last().type == PlanNode::Type::Separator) clean.removeLast();
+    out->children = clean;
+    return !clean.isEmpty();
+}
+}  // namespace
+
+QList<PlanNode> plan(const Config& cfg, const Context& ctx, const QStringList& base, QStringList* warnings) {
+    Config copy = cfg;
+    const QStringList notes = normalize(&copy);
+    if(warnings) *warnings += notes;
+    const QList<Entry>& layout = copy.layout(ctx.surface);
+    const auto baseNode = [](const QString& id) {
+        PlanNode n;
+        if(id == QLatin1String(kSeparatorMarker)) { n.type = PlanNode::Type::Separator; n.id = QStringLiteral("sep.base"); }
+        else if(id == QLatin1String(kExtrasId)) { n.type = PlanNode::Type::Extras; n.id = id; }
+        else { n.type = PlanNode::Type::Builtin; n.id = id; }
+        return n;
+    };
+    QSet<QString> present;
+    for(const auto& id : base) if(id != QLatin1String(kSeparatorMarker)) present.insert(id);
+    QList<PlanNode> out;
+    if(isFactoryOrder(layout, ctx.surface)) {
+        for(const auto& id : base) out.push_back(baseNode(id));
+        int cursor = 0;
+        for(const Entry& e : layout) {
+            if(e.kind == Kind::Builtin) {
+                for(int i = 0; i < out.size(); ++i)
+                    if(out.at(i).type != PlanNode::Type::Separator && out.at(i).id == e.id) { cursor = i + 1; break; }
+                continue;
+            }
+            if(e.kind == Kind::Separator && isFactorySeparatorId(e.id)) continue;
+            PlanNode n;
+            if(buildNode(e, ctx, &n)) out.insert(cursor++, n);
+        }
+    } else {
+        QSet<QString> emitted;
+        for(const Entry& e : layout) {
+            if(e.kind == Kind::Builtin) {
+                if(!present.contains(e.id)) continue;
+                emitted.insert(e.id);
+                out.push_back(baseNode(e.id));
+                continue;
+            }
+            PlanNode n;
+            if(buildNode(e, ctx, &n)) out.push_back(n);
+        }
+        for(const auto& id : base)   // cannot happen after normalize(): defence in depth
+            if(id != QLatin1String(kSeparatorMarker) && !emitted.contains(id)) {
+                out.push_back(baseNode(id));
+                if(warnings) *warnings += tr("«%1» não estava na ordem e foi anexado ao fim.").arg(id);
+            }
+    }
+    QList<PlanNode> clean;
+    for(const auto& n : std::as_const(out)) {
+        if(n.type == PlanNode::Type::Separator && (clean.isEmpty() || clean.last().type == PlanNode::Type::Separator)) continue;
+        clean.push_back(n);
+    }
+    while(!clean.isEmpty() && clean.last().type == PlanNode::Type::Separator) clean.removeLast();
+    return clean;
+}
+
+}  // namespace ExplorerMenuConfig
+}  // namespace PCManFM

@@ -433,6 +433,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
     }
     else {
         explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
+        ExplorerContextMenu::customizeModernFileMenu(menu, classicParts);   // user order / custom entries (no-op with the factory configuration)
     }
 }
 
@@ -458,7 +459,12 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
             parts.fillViewMenu = [win](QMenu* sub) { win->fillContextViewMenu(sub); };
             parts.refresh = [win] { if(auto* page = win->currentPage()) page->reload(); };
         }
-        ExplorerContextMenu::styleClassicFolderMenu(menu, parts, !app->settings().terminal().isEmpty());
+        ExplorerContextMenu::styleClassicFolderMenu(menu, parts, !app->settings().terminal().isEmpty(), folder ? folder->path() : Fm::FilePath());
+    }
+    else {
+        ExplorerContextMenu::FolderMenuParts parts;
+        parts.terminal = terminalAction;
+        ExplorerContextMenu::customizeModernFolderMenu(menu, parts, folder ? folder->path() : Fm::FilePath());
     }
 }
 

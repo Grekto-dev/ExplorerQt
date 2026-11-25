@@ -5,6 +5,8 @@
 // font scale (TEXTFIT_FONT_SCALE) come from CTest, so the same binary runs the DPR 1/1.5/2 x font 100/120/150 % matrix.
 #include "application.h"
 #include "explorerfolderoptions.h"
+#include "explorermenueditor.h"
+#include "explorermenustore.h"
 #include "explorerproperties.h"
 #include "mainwindow.h"
 #include "textfit.h"
@@ -304,7 +306,7 @@ class TextFitTest : public QObject {
     void closeAll() {
         for(auto* w : QApplication::topLevelWidgets()) {
             const QString n = w->objectName();
-            if(n == QLatin1String("explorerProperties") || n == QLatin1String("explorerFolderOptions")) delete w;
+            if(n == QLatin1String("explorerProperties") || n == QLatin1String("explorerFolderOptions") || n == QLatin1String("explorerMenuEditor")) delete w;
         }
     }
 
@@ -582,6 +584,52 @@ private Q_SLOTS:
         int count = 0;
         const QStringList problems = audit(d, QStringLiteral("Opções de Pasta"), &count);
         d->close();
+        verify(problems, count);
+    }
+
+    // ---- Personalizar menu de contexto (janela dedicada + confirmação de importação)
+    void menuEditor_data() { data(); }
+    void menuEditor() {
+        QFETCH(int, condition);
+        QFETCH(bool, dark);
+        apply(kConditions[condition], dark);
+        namespace EMC = PCManFM::ExplorerMenuConfig;
+        ExplorerMenuStore::setFilePathOverride(p(QStringLiteral("menu-editor/context-menu.json")));
+        EMC::Config seed = EMC::defaultConfig();
+        EMC::Entry sh;
+        sh.id = QStringLiteral("custom.sh"); sh.kind = EMC::Kind::Custom;
+        sh.label = QStringLiteral("Converter a seleção para PNG com um rótulo bem comprido para testar o corte do texto");
+        sh.command.program = QStringLiteral("convert \"$1\" \"$1.png\""); sh.command.useShell = true; sh.command.args = {QStringLiteral("%f")};
+        sh.filter.include = {QStringLiteral("*.jpg"), QStringLiteral("image/*")};
+        EMC::Entry sub;
+        sub.id = QStringLiteral("custom.sub"); sub.kind = EMC::Kind::Submenu; sub.label = QStringLiteral("Mais ações"); sub.children = {sh};
+        seed.item.insert(3, sub);
+        seed.background.insert(1, sh);
+        seed.background[1].id = QStringLiteral("custom.bg");
+        QVERIFY(ExplorerMenuStore::setCurrent(seed));
+        auto* ed = ExplorerMenuEditor::showFor(nullptr);
+        QVERIFY(ed);
+        int count = 0;
+        QStringList problems = audit(ed, QStringLiteral("Editor do menu de contexto"), &count);   // standard entry selected: note only
+        ed->selectEntry(QStringLiteral("custom.sh"));
+        problems += audit(ed, QStringLiteral("Editor do menu de contexto (comando, shell)"), &count);
+        ed->setSurface(EMC::Surface::Background);
+        ed->selectEntry(QStringLiteral("custom.bg"));
+        problems += audit(ed, QStringLiteral("Editor do menu de contexto (fundo)"), &count);
+        ed->setSurface(EMC::Surface::Item);
+        const QString file = p(QStringLiteral("menu-editor/import.json"));
+        QFile f(file);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write(EMC::toJson(seed));
+        f.close();
+        auto* review = ed->importFile(file);
+        QVERIFY(review);
+        problems += audit(review, QStringLiteral("Importar menu de contexto"), &count);
+        review->reject();
+        ed->setAttribute(Qt::WA_DeleteOnClose, false);
+        ed->setConfig(EMC::defaultConfig());   // nothing pending: no discard prompt
+        delete ed;
+        ExplorerMenuStore::setFilePathOverride(QString());
         verify(problems, count);
     }
 

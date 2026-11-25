@@ -6,6 +6,9 @@
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorertokens.h"
+#include "explorermenuengine.h"
+#include <QMimeDatabase>
+#include <QUrl>
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/archiver.h>
 #include <libfm-qt6/core/filepath.h>
@@ -214,6 +217,66 @@ bool isArchiveMime(const Fm::FileInfoPtr& f) {
 // libfm adds its archiver entries with these (untranslated) labels, from tr() in Fm::FileMenu.
 QSet<QString> libfmTexts(const char* source) {
     return {QString::fromUtf8(source), QCoreApplication::translate("Fm::FileMenu", source)};
+}
+
+// ---- context-menu customisation glue (explorermenuconfig.h / explorermenuengine.h) -----------------------------------------------
+namespace EMC = ExplorerMenuConfig;
+
+QString faithfulUtf8(const char* bytes, bool* lossy) {
+    const QByteArray raw(bytes ? bytes : "");
+    const QString s = QString::fromUtf8(raw);
+    if(s.toUtf8() != raw) *lossy = true;
+    return s;
+}
+
+EMC::Item itemFor(const Fm::FileInfoPtr& f) {
+    EMC::Item it;
+    bool lossy = false;
+    it.name = faithfulUtf8(f->path().baseName().get(), &lossy);
+    if(f->path() && f->path().isNative()) it.path = faithfulUtf8(f->path().localPath().get(), &lossy);
+    it.url = faithfulUtf8(f->path().uri().get(), &lossy);
+    it.lossy = lossy;
+    it.type = f->isDir() ? EMC::TargetType::Folder : EMC::TargetType::File;
+    if(f->mimeType()) {
+        const QString mime = QString::fromUtf8(f->mimeType()->name());
+        it.mimes << mime;
+        const QMimeType mt = QMimeDatabase().mimeTypeForName(mime);
+        if(mt.isValid()) { it.mimes << mt.aliases(); it.mimes << mt.allAncestors(); }
+    }
+    return it;
+}
+
+void customizeMenu(QMenu* menu, const QHash<QString, QAction*>& actions, EMC::Context ctx, bool classic) {
+    ctx.classic = classic;
+    ExplorerMenuEngine::Builtins builtins;
+    for(auto it = actions.begin(); it != actions.end(); ++it) if(it.value()) builtins.actions.insert(it.key(), it.value());
+    ExplorerMenuEngine::Options options;
+    if(!classic) options.styleSubmenu = [](QMenu* sub) { ExplorerAnimation::styleMenu(sub); };   // the classic style adopts the submenus itself (applyStyle)
+    ExplorerMenuEngine::apply(menu, ctx, builtins, options);
+}
+
+void customizeFileMenu(Fm::FileMenu* menu, const QHash<QString, QAction*>& actions, bool classic) {
+    EMC::Context ctx;
+    ctx.surface = EMC::Surface::Item;
+    for(const auto& f : menu->files()) ctx.items.push_back(itemFor(f));
+    ctx.folder = nativePath(menu->cwd());
+    customizeMenu(menu, actions, ctx, classic);
+}
+
+void customizeFolderMenu(Fm::FolderMenu* menu, const QHash<QString, QAction*>& actions, const Fm::FilePath& folder, bool classic) {
+    EMC::Context ctx;
+    ctx.surface = EMC::Surface::Background;
+    EMC::Item it;
+    bool lossy = false;
+    it.type = EMC::TargetType::Background;
+    it.name = faithfulUtf8(folder.baseName().get(), &lossy);
+    if(folder && folder.isNative()) it.path = faithfulUtf8(folder.localPath().get(), &lossy);
+    it.url = faithfulUtf8(folder.uri().get(), &lossy);
+    it.lossy = lossy;
+    it.mimes << QStringLiteral("inode/directory");
+    ctx.items.push_back(it);
+    ctx.folder = it.path;
+    customizeMenu(menu, actions, ctx, classic);
 }
 
 // Replaces the content of `menu` with the given groups (separators between non-empty groups) and styles it.
@@ -703,10 +766,19 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
            << QList<QAction*>{menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()}
            << QList<QAction*>{menu->propertiesAction()};
     arrange(menu, groups);
+    // User customisation (order + custom entries); standard entries stay. Before the style so custom submenus are adopted too.
+    customizeFileMenu(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), newWindow},
+                             {QStringLiteral("pin"), pin}, {QStringLiteral("editor"), editor}, {QStringLiteral("terminal"), terminal},
+                             {QStringLiteral("openWith"), menu->openWithMenuAction()}, {QStringLiteral("extractTo"), extractTo},
+                             {QStringLiteral("extractHere"), extractHere}, {QStringLiteral("copyPath"), copyPath}, {QStringLiteral("sendTo"), sendTo},
+                             {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
+                             {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("shortcut"), shortcut},
+                             {QStringLiteral("delete"), menu->deleteAction()}, {QStringLiteral("rename"), menu->renameAction()},
+                             {QStringLiteral("properties"), menu->propertiesAction()}}, true);
     applyStyle(menu);   // last: the submenus (Abrir com, Enviar para, Novo) exist now and get the same style
 }
 
-void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured) {
+void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder) {
     if(!menu || menu->property("explorerClassicStyled").toBool()) return;
     menu->setProperty("explorerClassicStyled", true);
     QAction* terminal = parts.terminal;
@@ -753,7 +825,62 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
         extras,
         {menu->createAction()},
         {menu->propertiesAction()}});
+    customizeFolderMenu(menu, {{QStringLiteral("view"), view}, {QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("refresh"), refresh},
+                               {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), terminal},
+                               {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
+                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, true);
     applyStyle(menu);
+}
+
+void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive) {
+    if(!menu || menu->property("explorerCustomized").toBool()) return;
+    menu->setProperty("explorerCustomized", true);
+    static const QHash<QString, QString> names = {
+        {QStringLiteral("explorerComputerOpen"), QStringLiteral("open")}, {QStringLiteral("explorerComputerNewTab"), QStringLiteral("openNewTab")},
+        {QStringLiteral("explorerComputerNewWindow"), QStringLiteral("openNewWindow")}, {QStringLiteral("explorerComputerPin"), QStringLiteral("pin")},
+        {QStringLiteral("explorerComputerEject"), QStringLiteral("eject")}, {QStringLiteral("explorerComputerProperties"), QStringLiteral("properties")},
+        {QStringLiteral("explorerComputerView"), QStringLiteral("view")}, {QStringLiteral("explorerComputerSort"), QStringLiteral("sort")},
+        {QStringLiteral("explorerComputerGroup"), QStringLiteral("group")}, {QStringLiteral("explorerComputerRefresh"), QStringLiteral("refresh")},
+        {QStringLiteral("explorerComputerPaste"), QStringLiteral("paste")}, {QStringLiteral("explorerComputerAddNetwork"), QStringLiteral("addNetwork")}};
+    QHash<QString, QAction*> actions;
+    for(QAction* a : menu->actions()) {
+        const QString key = a->menu() ? a->menu()->objectName() : a->objectName();
+        if(names.contains(key)) actions.insert(names.value(key), a);
+    }
+    EMC::Item it;
+    it.name = driveName;
+    it.type = drive ? EMC::TargetType::Drive : EMC::TargetType::Background;
+    if(drive) {
+        it.url = driveUri;
+        it.path = driveUri.startsWith(QLatin1String("file:")) ? QUrl(driveUri).toLocalFile() : QString();
+        it.mimes << QStringLiteral("inode/directory");
+    } else {
+        it.name = QObject::tr("Este Computador");
+        it.url = QStringLiteral("computer:///");
+    }
+    EMC::Context ctx;
+    ctx.surface = drive ? EMC::Surface::Item : EMC::Surface::Background;
+    ctx.items.push_back(it);
+    ctx.folder = it.path;
+    customizeMenu(menu, actions, ctx, classicEnabled());
+}
+
+void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts) {
+    if(!menu || menu->property("explorerCustomized").toBool()) return;
+    menu->setProperty("explorerCustomized", true);
+    customizeFileMenu(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), parts.newWindow},
+                             {QStringLiteral("terminal"), parts.terminal}, {QStringLiteral("openWith"), menu->openWithMenuAction()},
+                             {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
+                             {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("delete"), menu->deleteAction()},
+                             {QStringLiteral("rename"), menu->renameAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, false);
+}
+
+void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder) {
+    if(!menu || menu->property("explorerCustomized").toBool()) return;
+    menu->setProperty("explorerCustomized", true);
+    customizeFolderMenu(menu, {{QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), parts.terminal},
+                               {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
+                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, false);
 }
 
 }  // namespace ExplorerContextMenu

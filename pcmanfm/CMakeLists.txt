@@ -9,6 +9,14 @@ set(pcmanfm_CORE_SRCS
     explorerchrome.h
     explorercontextmenu.cpp
     explorercontextmenu.h
+    explorermenuconfig.cpp
+    explorermenuconfig.h
+    explorermenustore.cpp
+    explorermenustore.h
+    explorermenuengine.cpp
+    explorermenuengine.h
+    explorermenueditor.cpp
+    explorermenueditor.h
     explorernavmenu.cpp
     explorernavmenu.h
     explorericons.cpp
