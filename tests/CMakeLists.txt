@@ -60,6 +60,7 @@ add_test(NAME explorer-about COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_ab
 set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 add_subdirectory(options)
 add_subdirectory(ctxmenu)
+add_subdirectory(bars)
 add_subdirectory(navmenu)
 add_subdirectory(computer)
 

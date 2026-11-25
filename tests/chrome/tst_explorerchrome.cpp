@@ -142,20 +142,23 @@ Legibility legibility(const QImage& image, const QRect& region, const QColor& bg
 }
 
 // Sha1 of the pixels of each icon the WS1 seams touch, in the Fluent set, as rendered by the code before the seams existed.
+// Wave 4 (p8-polish-bars, docs/fidelity/bars-alignment.md): the four CommandIcon painters (Details, New, Sort, View) paint their art 2 px lower in the
+// 20x20 pixmap (translate(.., -3) -> (.., -1)) because the command buttons no longer carry the 4 px top padding that pushed glyph and label 2 px low;
+// their four hashes were re-recorded for that shift (tst_bars measures the on-screen centres against the Windows capture).
 QMap<QString, QByteArray> fluentIconHashes() {
     return {
         {QStringLiteral("explorerAdvanced"), QByteArrayLiteral("47835220bd9d6ba8a4d1281273efcb407b1465c6")},
         {QStringLiteral("explorerCopy"), QByteArrayLiteral("c613be5e8552e792d5c2f42972a49658df3fc071")},
         {QStringLiteral("explorerCut"), QByteArrayLiteral("fbcfd367b8969e9de1ee21ad8f8d7f9eb1cebbd0")},
         {QStringLiteral("explorerDelete"), QByteArrayLiteral("d37b4a4b1b96437a4fde51251f396df2cf6fe61a")},
-        {QStringLiteral("explorerDetails"), QByteArrayLiteral("057267e31c951705e21f964257e56550a3d5580c")},
+        {QStringLiteral("explorerDetails"), QByteArrayLiteral("0f54caeec908af7f2f2900e3a077ba54bc19f707")},
         {QStringLiteral("explorerMore"), QByteArrayLiteral("5114420f1e1c48e6d6034863ce57152a273b1247")},
-        {QStringLiteral("explorerNew"), QByteArrayLiteral("7b8e1a3bfd8a9633bbc54d98fb37174bb3a9398b")},
+        {QStringLiteral("explorerNew"), QByteArrayLiteral("0be45ff8aeb039d9208102eefb52201a1e76a528")},
         {QStringLiteral("explorerPaste"), QByteArrayLiteral("527c56db0835642d213266b5fe99284e57cd5eca")},
         {QStringLiteral("explorerRename"), QByteArrayLiteral("9013a18222c98224ac7d8658bb804fdc3688e59b")},
         {QStringLiteral("explorerShare"), QByteArrayLiteral("29b64df57772259058aa335a476bc7406159f5b8")},
-        {QStringLiteral("explorerSort"), QByteArrayLiteral("fb12cb8a29dfdb1ccda82caaa3859ab9a6d918fe")},
-        {QStringLiteral("explorerView"), QByteArrayLiteral("92dcd8e758a333de65b91c0c8e337449df296a92")},
+        {QStringLiteral("explorerSort"), QByteArrayLiteral("9b67b13f6283bc9e8f4fffcfce226084fab6b6cd")},
+        {QStringLiteral("explorerView"), QByteArrayLiteral("14917e57b55a23f8a214a127af81e0b5f39ff7be")},
         {QStringLiteral("more:add-to-favorites"), QByteArrayLiteral("603bc8bc7aa230dca243894a0b3468431e3f097b")},
         {QStringLiteral("more:compress-to-zip"), QByteArrayLiteral("8c3117ad9d45a5f88cfed7ca8eb06bcf792dea4c")},
         {QStringLiteral("more:copy-as-path"), QByteArrayLiteral("93983b93a826969b689ff145b48da0e8039b107f")},

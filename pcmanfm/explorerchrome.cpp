@@ -430,7 +430,7 @@ public:
         p->translate(rect.topLeft());
         p->scale(rect.width() / 20.0, rect.height() / 20.0);
         // Centre the ink in the row; leave the label gap in the icon box.
-        p->translate(glyph_ == CommandGlyph::Sort ? 0 : -1, -3);
+        p->translate(glyph_ == CommandGlyph::Sort ? 0 : -1, -1);   // was -3: the button padding no longer pushes the glyph 2 px down (bars-alignment.md)
         p->setRenderHint(QPainter::Antialiasing);
         p->setBrush(Qt::NoBrush);
         const auto pen = [p](const QColor& color) { p->setPen(QPen(color, 1, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin)); };
@@ -678,8 +678,8 @@ public:
         tabs->installEventFilter(this);
         connect(tabs, &TabBar::activeCardGeometryChanged, this, &TitleBar::updateJoin);
         connect(tabs, &QTabBar::tabMoved, this, &TitleBar::updateJoin);
-        auto* addHost = new QWidget(this); addHost->setFixedSize(40,ExplorerTokens::kStripHeight);   // "+" centred at y=20 like the reference
-        auto* addRow = new QHBoxLayout(addHost); addRow->setContentsMargins(4,4,0,2); addRow->setSpacing(0);
+        auto* addHost = new QWidget(this); addHost->setFixedSize(40,ExplorerTokens::kStripHeight);   // "+" ink centre 24.0 rows below the window top (VM, bars-alignment.md)
+        auto* addRow = new QHBoxLayout(addHost); addRow->setContentsMargins(4,6,0,0); addRow->setSpacing(0);
         auto* add = new QToolButton(addHost); add->setObjectName(QStringLiteral("explorerNewTab"));
         newTab->setIcon(icon("plus")); add->setDefaultAction(newTab); ExplorerAnimation::styleButton(add); add->setAccessibleName(tr("Nova guia")); add->setFixedSize(36,32);
         addRow->addWidget(add);
@@ -1347,7 +1347,7 @@ QToolButton { border:0; background:transparent; border-radius:4px; padding:5px; 
 QToolButton:hover { background:@cmdHover@; }
 QToolButton:pressed, QToolButton:checked { background:@cmdPressed@; }
 QToolButton:disabled { color:@textDisabled@; }
-QToolBar#explorerCommands QToolButton { padding:4px 5px 0 5px; }   /* the plate moved 2 px up (item 12); this keeps glyph and label where the VM measured them */
+QToolBar#explorerCommands QToolButton { padding:0 5px 0 5px; }   /* glyph/label centred on the 36 px plate: VM measured glyph +1 / label +1.5 below the bar centre (bars-alignment.md); was 4px top = 2 px too low */
 QToolBar#explorerCommands QToolButton::menu-indicator { image:url(@chevronDown@); width:@chevronBox@px; height:@chevronBox@px; subcontrol-origin:padding; subcontrol-position:right center; right:@chevronRight@px; }
 QToolBar#explorerCommands QToolButton[popupMode="2"] { padding-right:20px; }
 QToolBar#explorerCommands QToolButton#explorerNew { padding-left:7px; }

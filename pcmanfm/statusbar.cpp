@@ -15,6 +15,7 @@
 */
 
 #include "statusbar.h"
+#include <QEvent>
 #include <QPainter>
 #include <QStyleOption>
 #include <QAction>
@@ -126,14 +127,20 @@ StatusBar::StatusBar(QWidget *parent):
     ll->addWidget(totalLabel_); ll->addSpacing(9); ll->addWidget(separator_); ll->addSpacing(9); ll->addWidget(selectionLabel_); ll->addSpacing(9); ll->addWidget(trailingSeparator_); ll->addStretch(1);
     addWidget(left, 1);
 
-    auto* right = new QWidget(this);
+    // QStatusBar's layout starts its items 3 px below the top (vbox->addSpacing(3)): a 24 px button put there ends 3 px under the bar (clipped by
+    // the window edge) and its glyph sits 3 px low. Windows paints the 24 px button on the bar's full 24 px (VM, bars-alignment.md), so the box is
+    // a free child at y = 0 and only a placeholder of the same width is a permanent widget.
+    auto* right = new QWidget(this); modeBox_ = right;
+    right->setFixedSize(2 * kExplorerStatusButtonSize + 4, kExplorerStatusBarHeight);
     auto* rl = new QHBoxLayout(right); rl->setContentsMargins(0, 0, 4, 0); rl->setSpacing(0);
     detailsButton_ = new ModeButton(ModeButton::Details, right); detailsButton_->setObjectName(QStringLiteral("explorerStatusDetails"));
     largeButton_ = new ModeButton(ModeButton::LargeIcons, right); largeButton_->setObjectName(QStringLiteral("explorerStatusLargeIcons"));
     detailsButton_->setToolTip(tr("Detalhes")); largeButton_->setToolTip(tr("Ícones grandes"));
     detailsButton_->setAccessibleName(tr("Detalhes")); largeButton_->setAccessibleName(tr("Ícones grandes"));
     rl->addWidget(detailsButton_); rl->addWidget(largeButton_);
-    addPermanentWidget(right);
+    modeReserve_ = new QWidget(this); modeReserve_->setFixedSize(right->width(), 1); modeReserve_->installEventFilter(this);
+    addPermanentWidget(modeReserve_);
+    right->raise();
     setStatus(QString(), QString());                       // paints the divider colour before the first folder status arrives
     setSizeGripEnabled(false);
     setFixedHeight(kExplorerStatusBarHeight);
@@ -150,6 +157,14 @@ StatusBar::~StatusBar() {
         messageTimer_->stop();
         delete messageTimer_;
     }
+}
+
+bool StatusBar::eventFilter(QObject* watched, QEvent* event) {
+    if(watched == modeReserve_ && modeBox_ && (event->type() == QEvent::Move || event->type() == QEvent::Resize || event->type() == QEvent::Show)) {
+        modeBox_->setGeometry(modeReserve_->x(), 0, modeBox_->width(), height());
+        modeBox_->raise();
+    }
+    return QStatusBar::eventFilter(watched, event);
 }
 
 void StatusBar::setStatus(const QString& total, const QString& selection) {

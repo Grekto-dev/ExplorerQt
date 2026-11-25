@@ -62,6 +62,9 @@ public Q_SLOTS:
 protected Q_SLOTS:
     void reallyShowMessage();
 
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 private:
     Label* statusLabel_; // for a stable (elided) text
     QLabel* totalLabel_;
@@ -70,6 +73,8 @@ private:
     QLabel* selectionLabel_;
     QToolButton* detailsButton_ = nullptr;
     QToolButton* largeButton_ = nullptr;
+    QWidget* modeBox_ = nullptr;        // the two mode buttons: a free child of the bar (QStatusBar's layout would push them down 3 px)
+    QWidget* modeReserve_ = nullptr;    // keeps their width in the bar's layout; modeBox_ is laid over it
     QTimer* messageTimer_;
     QString lastMessage_;
     int lastTimeOut_;
