@@ -13,6 +13,7 @@
 #include <libfm-qt6/proxyfoldermodel.h>
 
 class QAbstractItemView;
+class QTreeView;
 
 namespace PCManFM {
 
@@ -65,6 +66,11 @@ const ExplorerViewModeSpec* explorerViewModeSpec(const char* id);
 // NOT wired to the menu/shortcuts/status bar: see docs/fidelity/A09_VIEW_MODES_WIRING.md for the exact touch points.
 class TabPage;
 bool explorerApplyViewMode(TabPage* page, const char* id);
+// Wave 6, item 2. Puts the sections of a Details tree in the Windows order (Nome, Data de modificação, Tipo, Tamanho, then the rest) and keeps
+// them there: a model reset (every navigation of the tab) makes QHeaderView forget a moved section, and libfm lays the widths out per VISUAL
+// column right after the reset. Idempotent; the reset hook is installed once per tree.
+void explorerApplyDetailsOrder(QTreeView* tree);
+void explorerKeepDetailsOrder(QTreeView* tree);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);

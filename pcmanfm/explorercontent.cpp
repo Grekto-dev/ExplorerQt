@@ -561,4 +561,28 @@ bool explorerApplyViewMode(TabPage* page, const char* id) {
     return true;
 }
 
+void explorerApplyDetailsOrder(QTreeView* tree) {
+    if(!tree) return;
+    QHeaderView* h = tree->header();
+    QList<int> want{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize};
+    for(int l = 0; l < h->count(); ++l) if(!want.contains(l)) want << l;
+    bool moved = false;
+    for(int v = 0; v < want.size() && v < h->count(); ++v) {
+        const int from = h->visualIndex(want.at(v));
+        if(from >= 0 && from != v) { h->moveSection(from, v); moved = true; }
+    }
+    // libfm keeps the widths per VISUAL column: a layout that ran before the move put them on the wrong columns (a fresh tab, where the
+    // folder's rows may arrive before and after the move). layoutColumns() is libfm's private slot; this is its own idempotent relayout.
+    if(moved) QMetaObject::invokeMethod(tree, "layoutColumns", Qt::QueuedConnection);
+}
+
+void explorerKeepDetailsOrder(QTreeView* tree) {
+    if(!tree || tree->property("explorerOrderKept").toBool()) return;
+    tree->setProperty("explorerOrderKept", true);
+    explorerApplyDetailsOrder(tree);
+    // connected after the view's own slot (setModel() came first), so it runs after QHeaderView::reset() and before libfm's queued layout
+    if(auto* model = tree->model())
+        QObject::connect(model, &QAbstractItemModel::modelReset, tree, [tree] { explorerApplyDetailsOrder(tree); });
+}
+
 } // namespace PCManFM

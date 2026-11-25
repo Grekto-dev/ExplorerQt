@@ -484,6 +484,120 @@ private Q_SLOTS:
         QCOMPARE(hex(img2.pixelColor(x, t3 + 12)), QStringLiteral("#ffffff"));
     }
 
+    // Wave 6, item 2: Detalhes keeps Nome | Data de modificação | Tipo | Tamanho (Windows order) with the measured widths 258/144/120/80 after
+    // navigating in the SAME tab (chdir, back, forward, up), in a new tab and in a new window, and no header title is cut. The model reset of
+    // the navigation made QHeaderView forget the moved section, so the widths (stored per visual column) landed on the wrong columns and
+    // "Data de modificação" got 80 px ("Tama..." / truncated date). Light/dark; the CTest matrix runs it at DPR 1 / 1.5 / 2.
+    static QList<int> visibleOrder(QTreeView* t) {
+        QList<int> order;
+        for(int v = 0; v < t->header()->count(); ++v) { const int l = t->header()->logicalIndex(v); if(!t->header()->isSectionHidden(l)) order << l; }
+        return order;
+    }
+    // the text the header paints (ExplorerContentStyle::CE_Header: left pad 7, right pad 8, first column +8) must fit its section
+    static QString headerTitleFit(QTreeView* t, int logical) {
+        auto* h = t->header();
+        const QString title = t->model()->headerData(logical, Qt::Horizontal).toString();
+        const bool first = h->visualIndex(logical) == 0;
+        const int room = h->sectionSize(logical) - (first ? 16 : 7) - 8;
+        const int need = QFontMetrics(h->font()).horizontalAdvance(title);
+        return need <= room ? QString() : QStringLiteral("%1: needs %2 px, has %3").arg(title).arg(need).arg(room);
+    }
+    QString layoutProblems(QTreeView* tree) {
+        const QList<int> want{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize};
+        if(visibleOrder(tree).mid(0, 4) != want) return QStringLiteral("order %1").arg(QDebug::toString(visibleOrder(tree)));
+        auto* h = tree->header();
+        const QList<int> widths{258, 144, 120, 80};
+        for(int i = 0; i < 4; ++i)
+            if(h->sectionSize(want.at(i)) != widths.at(i)) return QStringLiteral("column %1 is %2 px, want %3").arg(i).arg(h->sectionSize(want.at(i))).arg(widths.at(i));
+        for(const int l : want) { const QString f = headerTitleFit(tree, l); if(!f.isEmpty()) return f; }
+        return {};
+    }
+    void detailsColumnsSurviveNavigation_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void detailsColumnsSurviveNavigation() {
+        QFETCH(bool, dark);
+        QTemporaryDir other; QVERIFY(other.isValid());
+        QVERIFY(QDir(other.path()).mkdir(QStringLiteral("sub")));
+        QVERIFY(writeFile(QDir(other.path()).filePath(QStringLiteral("a.txt")), 10));
+        auto w = open(fixture_.path(), dark);
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* tab = w.window->currentPage();
+        QTRY_VERIFY2(layoutProblems(w.tree).isEmpty(), qPrintable(layoutProblems(w.tree)));
+        const auto otherPath = Fm::FilePath::fromLocalPath(other.path().toUtf8().constData());
+        const auto original = tab->path();
+        const auto settled = [&](const char* what) {
+            auto* tree = qobject_cast<QTreeView*>(tab->folderView()->childView());
+            QVERIFY2(tree, what);
+            QTRY_VERIFY2_WITH_TIMEOUT(layoutProblems(tree).isEmpty(), qPrintable(QStringLiteral("%1: %2").arg(QString::fromLatin1(what), layoutProblems(tree))), 4000);
+        };
+        w.window->chdir(otherPath);
+        QTRY_VERIFY(tab->path() == otherPath);
+        QTRY_COMPARE(tab->folderView()->model()->rowCount(), 2);
+        settled("after chdir");
+        tab->backward();
+        QTRY_VERIFY(tab->path() == original);
+        QTRY_COMPARE(tab->folderView()->model()->rowCount(), 7);
+        settled("after back");
+        tab->forward();
+        QTRY_VERIFY(tab->path() == otherPath);
+        QTRY_COMPARE(tab->folderView()->model()->rowCount(), 2);
+        settled("after forward");
+        tab->chdir(Fm::FilePath::fromLocalPath(QDir(other.path()).filePath(QStringLiteral("sub")).toUtf8().constData()));
+        QTRY_COMPARE(tab->folderView()->model()->rowCount(), 0);
+        settled("after entering an empty folder");
+        tab->chdir(original);
+        QTRY_COMPARE(tab->folderView()->model()->rowCount(), 7);
+        settled("after returning");
+        tab->reload();
+        QTest::qWait(200);
+        settled("after reload");
+        // a new tab and a new window start with the same layout
+        w.window->addTab(otherPath);
+        QTRY_COMPARE(w.window->currentPage()->path() == otherPath, true);
+        {
+            auto* tree = qobject_cast<QTreeView*>(w.window->currentPage()->folderView()->childView());
+            QVERIFY(tree);
+            QTRY_VERIFY2_WITH_TIMEOUT(layoutProblems(tree).isEmpty(), qPrintable(QStringLiteral("new tab: %1").arg(layoutProblems(tree))), 4000);
+        }
+        auto w2 = open(other.path(), dark);
+        QTRY_VERIFY2_WITH_TIMEOUT(layoutProblems(w2.tree).isEmpty(), qPrintable(QStringLiteral("new window: %1").arg(layoutProblems(w2.tree))), 4000);
+    }
+
+    // A width the user dragged is stored by visual column (Settings::CustomColumnWidths, written to settings.conf on exit): it must land on
+    // the SAME column after a navigation, in a new tab and in a new window (before wave 6 it moved to another column after a navigation).
+    void detailsUserWidthsPersistAcrossNavigationAndTabs() {
+        auto& st = static_cast<Application*>(qApp)->settings();
+        const QList<int> original = st.getCustomColumnWidths();
+        const auto restore = qScopeGuard([&] { st.setCustomColumnWidths(original); });
+        QTemporaryDir other; QVERIFY(other.isValid());
+        QVERIFY(QDir(other.path()).mkdir(QStringLiteral("sub")));
+        auto w = open(fixture_.path());
+        QTRY_COMPARE(w.view->model()->rowCount(), 7);
+        auto* tab = w.window->currentPage();
+        QTRY_VERIFY2(layoutProblems(w.tree).isEmpty(), qPrintable(layoutProblems(w.tree)));
+        w.tree->header()->resizeSection(Fm::FolderModel::ColumnFileMTime, 200);   // what a drag of the divider does
+        QCOMPARE(st.getCustomColumnWidths().mid(0, 4), (QList<int>{258, 200, 120, 80}));
+        const auto otherPath = Fm::FilePath::fromLocalPath(other.path().toUtf8().constData());
+        w.window->chdir(otherPath);
+        QTRY_VERIFY(tab->path() == otherPath);
+        QTRY_COMPARE(tab->folderView()->model()->rowCount(), 1);
+        const auto widthsOf = [](QTreeView* t) {
+            QList<int> v; for(const int l : {Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize}) v << t->header()->sectionSize(l);
+            return v;
+        };
+        auto* tree = qobject_cast<QTreeView*>(tab->folderView()->childView());
+        QTRY_COMPARE_WITH_TIMEOUT(widthsOf(tree), (QList<int>{258, 200, 120, 80}), 4000);
+        QCOMPARE(visibleOrder(tree).mid(0, 4), (QList<int>{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize}));
+        w.window->addTab(otherPath);
+        tree = qobject_cast<QTreeView*>(w.window->currentPage()->folderView()->childView());
+        QVERIFY(tree);
+        QTRY_COMPARE_WITH_TIMEOUT(widthsOf(tree), (QList<int>{258, 200, 120, 80}), 4000);
+        auto w2 = open(other.path());
+        QTRY_COMPARE_WITH_TIMEOUT(widthsOf(w2.tree), (QList<int>{258, 200, 120, 80}), 4000);
+    }
+
     // Wave 6, item 3: the icon of a SELECTED row keeps its own colours (Windows only changes the background). Qt tints the Selected mode with
     // the highlight (the yellow folder came out olive/grey). The most saturated pixel of the folder icon of a selected row must have the hue and
     // saturation of the same icon on an unselected row, with the window active (focus) and inactive (blur), light and dark.
