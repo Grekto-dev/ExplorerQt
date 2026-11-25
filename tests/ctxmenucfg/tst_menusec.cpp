@@ -339,7 +339,10 @@ private Q_SLOTS:
         QTest::addColumn<bool>("ok");
         for(const char* l : {"Excluir", "excluir", "  EXCLUIR  ", "&Excluir", "E&xcluir", "Excluír", "Excluir…", "Excluir...", "Excluir:", "Colar", "Co&lar", "Abrir",
                              "Propriedades", "Renomear", "Recortar", "Copiar", "Abrir com", "Copiar como caminho", "Enviar para", "Delete", "Paste", "Open", "Rename", "Properties",
-                             "Ехcluir" /* Cyrillic е, х */, "Ｅｘｃｌｕｉｒ" /* fullwidth */, "Atualizar", "Selecionar tudo"})
+                             "Ехcluir" /* Cyrillic е, х */, "Ｅｘｃｌｕｉｒ" /* fullwidth */, "Atualizar", "Selecionar tudo",
+                             // look-alikes of the UTS #39 skeleton: capital I / digit 1 / pipe for l, digit 0 for o, "rn" for m, Armenian letters
+                             "CoIar", "Co1ar", "Co|ar", "C0lar", "COIAR", "Renornear", "Exc1uir", "ExcIuir", "Pr0priedades", "Prop\u0433iedades" /* Cyrillic U+0433, looks like r */,
+                             "Excl\u057Dir" /* Armenian U+057D, looks like u */, "Re\u0578omear" /* Armenian U+0578, looks like n */ })
             QTest::newRow(l) << S(l) << false;
         for(const char* l : {"Excluir tudo", "Converter para PNG", "Abrir no editor X", "Colar especial", "Copiar nome", "Meu comando"}) QTest::newRow(l) << S(l) << true;
     }

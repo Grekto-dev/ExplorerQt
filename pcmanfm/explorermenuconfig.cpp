@@ -419,12 +419,37 @@ QString plainLabelOf(QString s) { s.remove(QLatin1Char('&')); return s; }
 
 // ---- look-alike labels --------------------------------------------------------------------------------------------------------------
 // The label of a custom entry must not read as a standard one («Excluir», «Colar»...): it would let a command pose as the real item. The
-// comparison ignores case, spacing, punctuation, accents, the '&' mnemonic and the Latin-looking Cyrillic/Greek letters.
-QString labelKey(const QString& label) {
-    static const QHash<char32_t, char32_t> confusable = {
+// comparison uses a simplified confusable SKELETON (Unicode UTS #39): case, spacing, punctuation, accents, the '&' mnemonic and compatibility
+// forms are ignored; capital I, digit 1, '|' and l are one letter, as are O and 0; "rn" reads as m and "vv" as w; Cyrillic, Greek and Armenian
+// letters that look Latin become that letter. It is a denylist of RENDERED look-alikes, not a proof: a rare font or script can still produce one
+// (docs/fidelity/context-menu-customization.md, «Resíduo»). The command line is always shown in full in the tooltip and in the import review.
+char32_t skeletonOf(char32_t cp) {
+    // capital letters first (their lower-case twin may look different: Greek Η is H, η is n)
+    static const QHash<char32_t, char32_t> upper = {
+        {0x0391, U'a'}, {0x0392, U'b'}, {0x0395, U'e'}, {0x0396, U'z'}, {0x0397, U'h'}, {0x0399, U'l'}, {0x039A, U'k'}, {0x039C, U'm'}, {0x039D, U'n'}, {0x039F, U'o'},
+        {0x03A1, U'p'}, {0x03A4, U't'}, {0x03A5, U'y'}, {0x03A7, U'x'},
+        {0x0410, U'a'}, {0x0412, U'b'}, {0x0415, U'e'}, {0x041A, U'k'}, {0x041C, U'm'}, {0x041D, U'h'}, {0x041E, U'o'}, {0x0420, U'p'}, {0x0421, U'c'}, {0x0422, U't'},
+        {0x0425, U'x'}, {0x0406, U'l'}, {0x0408, U'j'}, {0x0405, U's'}, {0x04C0, U'l'},
+        {0x054D, U's'}, {0x0555, U'o'}, {0x053C, U'l'}, {0x0548, U'n'}, {0x054F, U't'}, {0x0531, U'u'}, {0x0545, U'j'}};
+    static const QHash<char32_t, char32_t> lower = {
         {0x0430, U'a'}, {0x0435, U'e'}, {0x043E, U'o'}, {0x0440, U'p'}, {0x0441, U'c'}, {0x0445, U'x'}, {0x0443, U'y'}, {0x0456, U'i'}, {0x0458, U'j'},
-        {0x0455, U's'}, {0x0501, U'd'}, {0x04BB, U'h'}, {0x051B, U'q'}, {0x051D, U'w'}, {0x03BF, U'o'}, {0x03BD, U'v'}, {0x03B1, U'a'}, {0x03B9, U'i'},
-        {0x03BA, U'k'}, {0x03C1, U'p'}, {0x03C5, U'u'}, {0x03C7, U'x'}, {0x03F2, U'c'}, {0x0131, U'i'}, {0x04CF, U'l'}, {0x0406, U'i'}};
+        {0x0455, U's'}, {0x0501, U'd'}, {0x04BB, U'h'}, {0x051B, U'q'}, {0x051D, U'w'}, {0x043A, U'k'}, {0x0442, U't'}, {0x043D, U'h'}, {0x043C, U'm'}, {0x0432, U'b'},
+        {0x0433, U'r'}, {0x03BF, U'o'}, {0x03BD, U'v'}, {0x03B1, U'a'}, {0x03B9, U'i'}, {0x03BA, U'k'}, {0x03C1, U'p'}, {0x03C5, U'u'}, {0x03C7, U'x'}, {0x03F2, U'c'},
+        {0x03B7, U'n'}, {0x03C0, U'n'}, {0x03C4, U't'}, {0x03C9, U'w'}, {0x03B5, U'e'}, {0x03B3, U'y'}, {0x03BC, U'u'},
+        {0x0131, U'i'}, {0x04CF, U'l'}, {0x0570, U'h'}, {0x0578, U'n'}, {0x057C, U'n'}, {0x057D, U'u'}, {0x0585, U'o'}, {0x0581, U'g'}, {0x0575, U'j'}, {0x0566, U'q'},
+        {0x0563, U'q'}, {0x056C, U'l'}, {0x0561, U'a'}, {0x0584, U'p'}, {0x0576, U'u'}, {0x0574, U'u'}, {0x057A, U'n'}};
+    const auto up = upper.constFind(cp);
+    if(up != upper.constEnd()) return up.value();
+    if(cp == U'I' || cp == U'|' || cp == U'1') return U'l';   // capital i, pipe and digit one read as a lower-case L
+    cp = QChar::toCaseFolded(cp);
+    const auto lo = lower.constFind(cp);
+    if(lo != lower.constEnd()) cp = lo.value();
+    if(cp == U'i') return U'l';   // in capitals (EXCLUIR) the i IS a capital I, which is the same sign as l: i and l are one letter here
+    if(cp == U'0') return U'o';
+    return cp;
+}
+
+QString labelKey(const QString& label) {
     QString s = label;
     s.remove(QLatin1Char('&'));
     s = s.normalized(QString::NormalizationForm_KD);
@@ -435,11 +460,11 @@ QString labelKey(const QString& label) {
         if(c.isHighSurrogate() && i + 1 < s.size() && s.at(i + 1).isLowSurrogate()) { cp = QChar::surrogateToUcs4(c, s.at(i + 1)); ++i; }
         const QChar::Category cat = QChar::category(cp);
         if(cat == QChar::Mark_NonSpacing || cat == QChar::Mark_SpacingCombining || cat == QChar::Mark_Enclosing) continue;
-        cp = QChar::toCaseFolded(cp);
-        const auto it = confusable.constFind(cp);
-        if(it != confusable.constEnd()) cp = it.value();
+        cp = skeletonOf(cp);
         if(QChar::isLetterOrNumber(cp)) out += QString::fromUcs4(&cp, 1);
     }
+    out.replace(QStringLiteral("rn"), QStringLiteral("m"));
+    out.replace(QStringLiteral("vv"), QStringLiteral("w"));
     return out;
 }
 
