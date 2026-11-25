@@ -7,7 +7,7 @@ Tudo o que **não** foi observado está marcado **NÃO MEDIDO** — não há val
 
 Código: `pcmanfm/explorertransferdialog.{h,cpp}` (janela e estados), `explorerspeedgraph.{h,cpp}` (gráfico), `explorertransferformat.{h,cpp}` (textos),
 `explorerdialogchrome.{h,cpp}` (cantos, sombra, tema), `explorerconflictdialog.{h,cpp}` (conflito/erro). Testes: `tests/transferdlg/`
-(`explorer-transferdlg`, e o mesmo gráfico em DPR 1,5 e 2), `tests/textfit/` (`transferDialog`), `tests/tst_explorer.cpp` (contrato escuro da fase 3).
+(`explorer-transferdlg`, e o mesmo gráfico em DPR 1,5 e 2), `tests/textfit/` (`transferDialog`: compacto e expandido com nome/contagens longos, conflito de um e de vários arquivos e erro, claro e escuro, fontes 1×/1,2×/1,5×, DPR 1/1,5/2), `tests/tst_explorer.cpp` (contrato escuro da fase 3).
 
 ## 1. Janela
 
@@ -18,8 +18,8 @@ Código: `pcmanfm/explorertransferdialog.{h,cpp}` (janela e estados), `explorers
 | Barra / gráfico | x = 27, largura 395; barra y = 90, 15 px; gráfico y = 90, 80 px |
 | Corpo | escuro `#2C2C2C`, claro `#FFFFFF`; borda de 1 px da janela (escuro `#383838`) |
 | Janela | avulsa, sem moldura do sistema, cantos arredondados (raio 8), título `NN% concluído`, botões minimizar/maximizar/fechar de 46 × 30 |
-| Posição inicial | canto superior esquerdo em (496, 152) numa tela de 1280 × 800; operações simultâneas abrem em cascata (+32, +32) — ver §6 |
-| Preferência | o app lembra Menos/Mais detalhes entre janelas e execuções (`transfer-dialog.conf`); o padrão é Menos detalhes. **NÃO MEDIDO:** se o Windows lembra a escolha entre operações — a persistência é decisão do app (o Windows 11 abriu compacto nas capturas, a cada cópia nova) |
+| Posição inicial | VM (tela 1440 × 900): canto em (496, 152), centralizada na horizontal (496 + 449/2 = 720). **NÃO MEDIDO:** a regra completa; o app centraliza na horizontal da tela disponível e abre operações simultâneas em cascata de 32 px (decisão do app) |
+| Preferência | o Windows **lembra** Menos/Mais detalhes entre operações da mesma sessão (sc10 e sc11 abriram já expandidos, sem clique, depois de sc9). Entre logons: **NÃO MEDIDO**. O app guarda a escolha em `transfer-dialog.conf` (entre execuções também — decisão do app); o padrão é Menos detalhes (as primeiras cópias do Windows abriram compactas) |
 
 Linhas de texto (escuro, deslocamentos a partir da origem da janela): título (28, 6–28); resumo (24, 44–60); porcentagem (24, 62–82);
 rótulo de velocidade (300–420, 118–137, só no modo expandido); `Nome:` (24, 180–196); `Tempo restante:` (24, 196–212); `Itens restantes:` (24, 212–228).
@@ -61,31 +61,53 @@ Retângulo externo 395 × 80: borda de 1 px (escuro `#575757`, claro `#BCBCBC`),
 
 Barra compacta: preenchimento escuro `#60CDFF`, pausado `#FCE100`, trilho `#383838`, borda `#575757`; claro `#0F7B0F`, trilho `#E6E6E6`, borda `#BCBCBC`.
 
-## 4. Conflito e erro (páginas de `ExplorerConflictDialog`)
+## 4. Conflito e erro (páginas de `ExplorerConflictDialog`) — textos transcritos dos quadros
 
-* **Substituir ou Ignorar Arquivos:** `O destino já tem um arquivo chamado "x"` (um arquivo) / `O destino tem N arquivos com os mesmos nomes` (vários);
-  opções de 395 × 40 em x = 27, y = 103 / 144 / 185: `Substituir o arquivo no destino`, `Ignorar este arquivo`, `Comparar informações para ambos os arquivos`
-  (vários: `Substituir os arquivos no destino`, `Ignorar estes arquivos`, `Deixe-me decidir para cada arquivo`). Fechar no X ou Esc cancela a operação.
-* **Comparar informações:** duas colunas (origem/destino) com tamanho e data de modificação e duas caixas; o botão de continuar mapeia
-  (ambas marcadas → manter os dois com ` (2)`, só origem → substituir, só destino → ignorar, nenhuma → cancelar).
-* **Arquivo em Uso** (`bloqueado.txt` aberto em outro processo) e **Permissão** (pasta com ACL negando gravação): título da janela, corpo explicativo,
-  `Tentar novamente` e `Cancelar` (214, 184, 104 × 23) / (330, 184, 92 × 23); altura 268.
-* **NÃO MEDIDO:** a imagem de pré-visualização do arquivo (miniatura) nas páginas de conflito em tamanho real (a VM mostrou ícones genéricos para `.bin`/`.dat`);
-  o diálogo “Você precisa de permissão de administrador” para `C:\Program Files` (a captura sc24/25 caiu na cópia e foi cancelada; **o texto não foi transcrito**).
+* **Substituir ou Ignorar Arquivos** (só botão X ativo; ícone de relógio): resumo `Copiando 1 item de src para dst1`; `O destino já tem um arquivo chamado "grande-2g5.bin"`;
+  opções de 395 × 40 em x = 27, y = 103 / 144 / 185, a primeira com foco (realce azul): `Substituir o arquivo no destino` (✓), `Ignorar este arquivo` (↶), `Comparar informações para ambos os arquivos` (⇄).
+  Vários: `Copiando 40 itens de small para dst1`, `O destino tem 40 arquivos com os mesmos nomes`, `Substituir os arquivos no destino`, `Ignorar estes arquivos`, `Deixe-me decidir para cada arquivo`.
+  Rodapé cinza “Mais detalhes”/“Menos detalhes”: **inerte** nas capturas (sc5: o clique não mudou nada). Fechar no X ou Cancelar cancela a operação inteira (sc7, sc8, sc19).
+* **Conflito de Arquivo 1** (comparar): `Quais arquivos você deseja manter?`, `Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.`, caixas `Arquivos de src` / `Arquivos já em dst1`,
+  nome do arquivo, duas caixas, miniatura, data `25/11/2026 11:14` e tamanho `2,50 GB`; rodapé `Ignorar 1 arquivos com mesma data e tamanho` + `Continuar` / `Cancelar`.
+  O app implementa a página de **um** arquivo; o botão Continuar mapeia (duas versões → manter as duas com ` (2)`, só a de origem → substituir, só a de destino → ignorar, nenhuma → cancelar). **Lacuna:** para “Deixe-me decidir” o Windows mostra
+  **uma única lista rolável** (`40 Conflitos de arquivo no Total`) e o app mostra **uma página por arquivo**; a caixa “Ignorar N arquivos com mesma data e tamanho” **não foi implementada**.
+* **Arquivo em Uso** (449 × ≈ 268): `A ação não pode ser concluída porque o arquivo está aberto em Windows PowerShell.` · `Feche o arquivo e tente novamente.` · ícone, `bloqueado.txt`, `Tipo: Documento de Texto`, `Tamanho: 97,6 KB`,
+  `Data de modificação: 25/11/2026 11:36` · `Tentar novamente` (borda direita em x = 318, y = 184, 104×23 medido; o app alarga o botão para legenda + 7 px por lado quando a fonte é mais larga — contrato do textfit) / `Cancelar` (330,184, 92×23). **Divergência:** o Windows nomeia o programa que segura o arquivo; o app diz “outro programa” (o libfm não informa quem) e não mostra a ficha do arquivo no erro.
+* **Permissão:** o Windows mostrou (sc23) um diálogo **clássico claro** ao abrir a pasta negada: `No momento, você não tem permissão para acessar esta pasta.` / `Clique em Continuar para obter acesso permanente a esta pasta.` com `Continuar` e `Cancelar`.
+  O erro de **gravação negada durante a cópia**: **NÃO MEDIDO** (o app usa a mesma página de erro com o título “Você precisa de permissão” — texto escolhido pelo app, sem captura).
+* **NÃO MEDIDO:** miniaturas reais nas páginas de conflito (só ícone genérico) e o diálogo de administrador para `Program Files`.
 
 ## 5. Quadros usados
 
-dark: sc3/sc9 (grande, expandido), sc10 (arquivo grande + carga de disco, 136 quadros, OCR em `logs/ocr_sc10.json`), sc11 (pausar/retomar/cancelar), sc12/13 (muitos arquivos),
+escuro: sc3/sc9 (grande, expandido), sc10 (arquivo grande + carga de disco, 136 quadros, OCR em `logs/ocr_sc10.json`), sc11 (pausar/retomar/cancelar), sc12/13 (muitos arquivos),
 sc15/16 (60 × 2000 arquivos: “Descobrindo itens” + cancelar), sc4–8 e sc17–19 (conflito, comparar, decidir, fechar), sc20 (mover), sc21 (lixeira), sc22 (em uso), sc23 (permissão).
 light: sc26–sc34 (grande + pausar/retomar, conflito, compacto, duas operações simultâneas).
 
 ## 6. Resumo do que não foi possível medir ou diverge
 
-* **Mover na mesma unidade** (Ctrl+X/Ctrl+V entre pastas do mesmo volume): sc20 gravou 52 quadros (primeiro em +190 ms) e **não foi analisado quadro a quadro**;
-  se o Windows mostra ou não o diálogo nesse caso: **NÃO MEDIDO**. O app usa o diálogo comum.
-* **Excluir/Lixeira:** sc21 registrou 43 quadros, **não analisados**. O app mantém o diálogo existente; **não replicado**.
-* **Operações simultâneas:** o Windows empilha janelas independentes (a segunda abriu 29,3 s depois, sc34); o app abre janelas independentes em cascata de 32 px.
-* **Pausar:** o botão só aparece quando o motor expõe pausa (`ExplorerTransferController::supportsPause()`). Na captura do app real com o overlay `p6-integration`
-  a cópia de uma pasta (1 arquivo grande + 3000 pequenos) não ofereceu pausa; o estado pausado foi capturado nos testes de renderização (`EXPLORER_TEST_ARTIFACTS`).
-* **Animações:** abertura e barra não foram medidas quadro a quadro além dos intervalos das capturas (≈ 215 ms entre quadros); o app usa a animação de expansão existente.
-* Fonte, cantos e sombra seguem `transfer-dialog-measurements.md` / `window-corners`; nenhuma fonte, ícone ou DLL do Windows foi copiado.
+* **Mover na mesma unidade:** o Windows **não mostra diálogo** (sc20: em +442 ms os 40 arquivos já estão no destino e nenhuma janela de progresso aparece em 23 quadros). O app já se comporta assim: o libfm só mostra o diálogo 1 s depois de iniciar
+  (`SHOW_DLG_DELAY`), e um `rename` na mesma unidade termina antes — nada a mudar no motor. O Windows também só mostra o diálogo depois de ≈ 1 s: diferença de quadros na área do diálogo após o Ctrl+V — sc10: sem diálogo em +0,73 s, com diálogo em +1,23 s; sc1: +1,12 s / +1,43 s; sc3: +0,74 s / +1,13 s (quadros a ~0,3 s) — o mesmo atraso do libfm.
+* **Excluir/Lixeira:** sc21 gravou 43 quadros **não analisados** (NÃO MEDIDO); o app mantém o diálogo existente.
+* **Cópia entre unidades:** NÃO MEDIDO (a VM só tem C:).
+* **Operações simultâneas:** o Windows empilhou janelas independentes (a segunda abriu 29,3 s depois, sc34); o app abre janelas independentes em cascata de 32 px.
+* **Pausar:** o botão só aparece quando o motor expõe pausa (`ExplorerTransferController::supportsPause()`); na captura do app real com o overlay `p6-integration` ver `docs/fidelity/transfer-controls-reference.md`.
+* **Animações:** NÃO MEDIDAS (≈ 4–5 quadros/s); o app usa a animação de expansão existente.
+* Fonte, cantos e sombra seguem `transfer-dialog-measurements.md` e `window-corners`; nenhuma fonte, ícone ou DLL do Windows foi copiado.
+
+## 7. Comparação lado a lado no app real (Xephyr privado, I/O limitado) × VM
+
+Folhas em `.state/p8/copydlg-ref/review/cmp-*.png` (esquerda = VM, direita = app) e capturas do app em `app-captures/` (execução real, escuro e claro: compacto, expandido, pausado, retomado,
+conflito de 1 arquivo, página “Conflito de Arquivo 1”, muitos arquivos, conflito múltiplo, duas operações simultâneas) e `app-render/` (estados renderizados pelo teste: pausando, cancelando, erro “Arquivo em Uso”).
+Inspecionado a olho; **igual** na geometria (janela 449 × 287/165, barra/gráfico em y 90–169, botões, rodapé, cores de corpo/borda/área/curva/grade, amarelo de pausa, realce da opção, tooltips “Pausar a operação”/“Retomar a operação”).
+Divergências conhecidas (não corrigidas, em ordem de visibilidade):
+
+1. **Fonte:** a VM usa Segoe UI Variable; o app usa a fonte do sistema (nenhuma fonte do Windows é copiada). Largura do texto: linha da porcentagem 99 px (VM) × 88 px (app); resumo 169 × 154 px; altura de tinta igual (11 px).
+2. **Barra de título:** na VM a faixa é tingida pelo Mica (avermelhada/rosada com o papel de parede da VM, neutra em outros fundos); o app usa cor neutra fixa.
+3. **Linhas Nome / Tempo restante / Itens restantes:** na VM o valor vem separado do rótulo por ≈ 9 px; o app usa um espaço (≈ 4 px).
+4. **Tempo restante:** o app mostra passos que o Windows não mostrou nas capturas (`Cerca de 10 segundos`, `Cerca de 50 segundos`): extrapolação, NÃO MEDIDO.
+5. **Ícone “Comparar informações…”:** a VM desenha duas setas circulares (azul/verde); o app, dois quadrados sobrepostos (azul/verde).
+6. **Rodapé do conflito:** a VM mostrou “Mais detalhes” (sc4–sc6, escuro) e “Menos detalhes” (sc17–sc19, sc22, sc30) sempre esmaecido; o app mostra sempre “Menos detalhes” esmaecido.
+7. **Página de comparação:** a VM tem só o botão X (sem minimizar/maximizar), lista rolável única para “Deixe-me decidir” e a caixa “Ignorar N arquivos com mesma data e tamanho”; o app tem os botões de janela esmaecidos, uma página por arquivo e **não tem** essa caixa. As caixas de seleção e o ícone de página do app são desenhados (um QCheckBox estilizado ficava invisível no escuro — corrigido com um desenho próprio).
+8. **“Pausando”:** a VM mostra o botão de pausa desabilitado e o gráfico ainda com cores/linha de execução até a confirmação; o app não foi comparado quadro a quadro nesse instante.
+9. **Pausa:** só existe para cópia de **um** arquivo regular (limite do overlay do libfm: `FileTransferJob::supportsCooperativePause`); com muitos itens o app não mostra o botão (o Windows pausa qualquer operação — NÃO REPLICADO, motor intocado).
+10. **Erros:** `Arquivo em Uso` não pôde ser provocado no Linux (o libfm não devolve `G_IO_ERROR_BUSY` ao copiar um arquivo aberto) nem o erro de gravação negada (a pasta somente leitura desabilita Colar); só os estados renderizados pelo teste foram vistos.

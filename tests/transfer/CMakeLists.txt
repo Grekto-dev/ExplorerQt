@@ -16,6 +16,13 @@ add_executable(tst_explorertransfercontroller
     tst_explorertransfercontroller.cpp
     ../../pcmanfm/explorertransfercontroller.cpp
     ../../pcmanfm/explorertransferdialog.cpp
+    # the dialog now uses the shared window chrome, the speed graph, the conflict pages and the text formats
+    ../../pcmanfm/explorertransferformat.cpp
+    ../../pcmanfm/explorerspeedgraph.cpp
+    ../../pcmanfm/explorerdialogchrome.cpp
+    ../../pcmanfm/explorerconflictdialog.cpp
+    ../../pcmanfm/explorerwindowshape.cpp
+    ../../pcmanfm/exploreranimation.cpp
 )
 target_include_directories(tst_explorertransfercontroller PRIVATE
     ../../pcmanfm
