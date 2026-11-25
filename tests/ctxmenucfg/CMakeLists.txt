@@ -29,3 +29,11 @@ foreach(_dpr 1.5 2)
     set_tests_properties(menu-config-editor-dpr${_tag} PROPERTIES TIMEOUT 120
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
+
+# Real MainWindow + libfm menus: the stored configuration reaches the classic and the modern file/folder menus.
+add_executable(tst_menuintegration tst_menuintegration.cpp)
+target_compile_options(tst_menuintegration PRIVATE -fexceptions)
+target_include_directories(tst_menuintegration PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_menuintegration PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME menu-config-integration COMMAND tst_menuintegration)
+set_tests_properties(menu-config-integration PROPERTIES TIMEOUT 120 ENVIRONMENT "${_ctxcfg_env}")

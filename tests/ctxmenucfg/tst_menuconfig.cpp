@@ -528,11 +528,12 @@ private Q_SLOTS:
         Config c = EMC::defaultConfig();
         c.item.removeIf([](const Entry& e) { return e.kind == Kind::Builtin && (e.id == S("copy") || e.id == S("properties") || e.id == S("open")); });
         const QStringList notes = EMC::normalize(&c);
-        QCOMPARE(notes.size(), 3);
+        QCOMPARE(notes.size(), 1);   // one summary note, not one per entry
+        QVERIFY(notes.first().contains(QStringLiteral("3 itens padrão")));
         QCOMPARE(builtinSequence(c.item), allBuiltinIds(Surface::Item));
         QVERIFY(EMC::isFactoryOrder(c.item, Surface::Item));   // the factory separators were never touched
         QVERIFY(EMC::validate(c).isEmpty());
-        for(const auto& n : notes) QVERIFY(n.contains(QStringLiteral("reinserido")));
+        QVERIFY(notes.first().contains(QStringLiteral("reinseridos")));
     }
     void normalizeDropsDuplicatesNestedAndUnknownButKeepsEverythingElse() {
         Config c = EMC::defaultConfig();

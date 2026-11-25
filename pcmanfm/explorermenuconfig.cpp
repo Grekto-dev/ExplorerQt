@@ -80,12 +80,6 @@ QList<QStringList> factoryGroups(Surface s) {
             {L("create"), L("addNetwork")}, {L("properties")}};
 }
 
-QStringList factoryBuiltinIds(Surface s) {
-    QStringList out;
-    for(const auto& g : factoryGroups(s)) out << g;
-    return out;
-}
-
 unsigned allowedTypeBits(Surface s) { return s == Surface::Item ? (kFile | kFolder | kDrive) : kBackground; }
 
 bool hasControlChars(const QString& s) {
@@ -382,6 +376,8 @@ QJsonObject migrateV0(QJsonObject root) {
     root.insert(QStringLiteral("schemaVersion"), 1);
     return root;
 }
+
+QString plainLabelOf(QString s) { s.remove(QLatin1Char('&')); return s; }
 
 QString idFor(const char* prefix) {
     return QString::fromLatin1(prefix) + QString::number(QRandomGenerator::global()->generate64() & 0xffffffffffffULL, 16).rightJustified(12, QLatin1Char('0'));
@@ -771,14 +767,18 @@ QStringList normalize(Config* c) {
             }
         };
         clean(root, true);
-        const QStringList factory = factoryBuiltinIds(s);
-        for(int fi = 0; fi < factory.size(); ++fi) {
-            const QString& id = factory.at(fi);
+        // The factory sequence includes the factory separators: a restored entry goes right after the nearest predecessor (standard entry or
+        // factory separator) that this menu still has, so it lands on the correct side of the dividers.
+        const QList<Entry> factorySeq = defaultLayout(s);
+        QStringList restored;
+        for(int fi = 0; fi < factorySeq.size(); ++fi) {
+            if(factorySeq.at(fi).kind != Kind::Builtin) continue;
+            const QString& id = factorySeq.at(fi).id;
             if(seenBuiltin.contains(id)) continue;
             int at = 0;
             for(int pj = fi - 1; pj >= 0; --pj) {
                 int pos = -1;
-                for(int k = 0; k < root.size(); ++k) if(root.at(k).kind == Kind::Builtin && root.at(k).id == factory.at(pj)) { pos = k; break; }
+                for(int k = 0; k < root.size(); ++k) if(root.at(k).kind == factorySeq.at(pj).kind && root.at(k).id == factorySeq.at(pj).id) { pos = k; break; }
                 if(pos >= 0) { at = pos + 1; break; }
             }
             Entry e;
@@ -786,8 +786,10 @@ QStringList normalize(Config* c) {
             e.id = id;
             root.insert(at, e);
             seenBuiltin.insert(id);
-            notes << tr("O item padrão «%1» faltava e foi reinserido na posição padrão.").arg(labelOf(id));
+            restored << plainLabelOf(labelOf(id));
         }
+        if(restored.size() == 1) notes << tr("O item padrão «%1» faltava e foi reinserido na posição padrão.").arg(restored.first());
+        else if(restored.size() > 1) notes << tr("%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.").arg(restored.size()).arg(restored.join(QStringLiteral(", ")));
     }
     return notes;
 }
