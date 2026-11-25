@@ -20,6 +20,8 @@
 #include <libfm-qt6/core/thumbnailjob.h>
 #include <libfm-qt6/folderview.h>
 
+#include <algorithm>
+
 #include <QAbstractItemModel>
 #include <QAbstractItemView>
 #include <QAction>
@@ -32,6 +34,8 @@
 #include <QHelpEvent>
 #include <QImageReader>
 #include <QItemSelectionModel>
+#include <QPointer>
+#include <QRunnable>
 #include <QLinearGradient>
 #include <QMimeDatabase>
 #include <QMimeType>
@@ -42,7 +46,7 @@
 #include <QScrollBar>
 #include <QSignalBlocker>
 #include <QSplitter>
-#include <QStorageInfo>
+#include <QThreadPool>
 #include <QTextLayout>
 #include <QTimer>
 #include <QToolBar>
@@ -77,15 +81,38 @@ QString formatSize(qulonglong bytes, const QLocale& locale) {
     return number + QLatin1Char(' ') + QLatin1String(units[unit]);
 }
 
+int usedPercent(qulonglong total, qulonglong freeBytes) {
+    if(total == 0) return 0;
+    const qulonglong used = total - qMin(total, freeBytes);
+    const DetailsU128 percent = (static_cast<DetailsU128>(used) * 100 + total - 1) / total;   // rounded UP (see the header)
+    return int(qMin<DetailsU128>(percent, 100));
+}
+
+QThreadPool* previewPool() {
+    static QThreadPool* pool = [] { auto* p = new QThreadPool; p->setMaxThreadCount(1); return p; }();
+    return pool;
+}
+QThreadPool* dimensionsPool() {
+    static QThreadPool* pool = [] { auto* p = new QThreadPool; p->setMaxThreadCount(1); return p; }();
+    return pool;
+}
+
 QString formatDate(const QDateTime& when, const QLocale& locale) {
     if(locale.language() == QLocale::Portuguese) return locale.toString(when, QStringLiteral("dd/MM/yyyy HH:mm"));
     return locale.toString(when.date(), QLocale::ShortFormat) + QLatin1Char(' ') + locale.toString(when.time(), QLocale::ShortFormat);
 }
 
 QSize imageDimensions(const QString& path) {
-    if(path.isEmpty() || !QFileInfo(path).isFile()) return {};
+    if(path.isEmpty()) return {};
+    const QFileInfo info(path);
+    if(!info.isFile()) return {};
+    // QtSvg parses the WHOLE document to answer size(): a huge SVG (or a .svgz that inflates a thousand-fold) is never measured
+    const QString suffix = info.suffix().toLower();
+    if(suffix == QLatin1String("svgz") || (suffix == QLatin1String("svg") && info.size() > kMaxSvgBytesForDimensions)) return {};
     QImageReader reader(path);
     if(!reader.canRead()) return {};
+    const QByteArray format = reader.format();   // by content: a big SVG under another name is caught here
+    if((format == "svg" || format == "svgz") && info.size() > kMaxSvgBytesForDimensions) return {};
     return reader.size();   // header only: no pixel is decoded
 }
 
@@ -109,13 +136,6 @@ QString typeName(const Fm::FileInfo& fi) {
     return ext.isEmpty() ? QObject::tr("Arquivo") : QObject::tr("Arquivo %1").arg(ext);
 }
 
-QString driveType(const QStorageInfo& info) {
-    const QByteArray fs = info.fileSystemType();
-    if(fs == "iso9660" || fs == "udf") return QObject::tr("Unidade de CD");
-    if(fs == "nfs" || fs == "nfs4" || fs == "cifs" || fs == "smb3" || fs == "fuse.sshfs") return QObject::tr("Unidade de Rede");
-    return QObject::tr("Disco Local");
-}
-
 QString selectOneHint() {
     return QObject::tr("Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.");
 }
@@ -127,6 +147,14 @@ QIcon fileIcon(const Fm::FileInfo& fi) {
     return QIcon();
 }
 }  // namespace
+
+Content describeMany(int count) {
+    Content c;
+    c.kind = Content::Kind::Multiple;
+    c.title = QObject::tr("%1 itens selecionados").arg(count);
+    c.info = selectOneHint();
+    return c;
+}
 
 Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, int itemCount, const QLocale& locale) {
     Content c;
@@ -147,12 +175,7 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
         c.info = info;
         return c;
     }
-    if(selection.size() > 1) {
-        c.kind = Content::Kind::Multiple;
-        c.title = QObject::tr("%1 itens selecionados").arg(selection.size());
-        c.info = info;
-        return c;
-    }
+    if(selection.size() > 1) return describeMany(int(selection.size()));
     const auto& fi = selection.front();
     c.title = fi->displayName();
     c.icon = fileIcon(*fi);
@@ -161,25 +184,6 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
     const Row where{QObject::tr("Local do arquivo"), localPathOf(parent)};
     const Row when{QObject::tr("Data de modificação"), fi->mtime() ? formatDate(QDateTime::fromSecsSinceEpoch(qint64(fi->mtime())), locale) : QString()};
 
-    // a mount point (computer:///, a symlink to one): the drive rows
-    QString mountPoint;
-    if(!fi->target().empty()) {
-        const Fm::FilePath target = Fm::FilePath::fromUri(fi->target().c_str());
-        if(target && target.isNative()) mountPoint = QString::fromUtf8(target.localPath().get());
-    }
-    if(!mountPoint.isEmpty()) {
-        const QStorageInfo storage(mountPoint);
-        if(storage.isValid() && storage.rootPath() == mountPoint && storage.bytesTotal() > 0) {
-            c.kind = Content::Kind::Drive;
-            const qulonglong total = qulonglong(storage.bytesTotal()), freeBytes = qulonglong(storage.bytesAvailable());
-            c.rows = {{QObject::tr("Tipo"), driveType(storage)},
-                      {QObject::tr("Espaço usado"), QString::number(int((total - qMin(total, freeBytes)) * 100 / total)) + QLatin1Char('%')},
-                      {QObject::tr("Espaço livre"), formatSize(freeBytes, locale)},
-                      {QObject::tr("Tamanho total"), formatSize(total, locale)},
-                      {QObject::tr("Sistema de arquivos"), QString::fromLatin1(storage.fileSystemType()).toUpper()}};
-            return c;
-        }
-    }
     if(fi->isDir()) {
         c.kind = Content::Kind::Folder;
         c.rows = {{QObject::tr("Tipo"), QObject::tr("Pasta de arquivos")}, where, when};
@@ -191,9 +195,9 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
     c.rows = {{QObject::tr("Tipo"), typeName(*fi)}, {QObject::tr("Tamanho"), formatSize(fi->size(), locale)}, where, when};
     if(fi->path().isNative() && fi->isImage()) {
         const QString local = QString::fromUtf8(fi->path().localPath().get());
-        c.imagePath = local;
-        const QSize size = imageDimensions(local);
-        if(size.isValid()) c.rows.append({QObject::tr("Dimensões"), QStringLiteral("%1 x %2").arg(size.width()).arg(size.height())});
+        c.imagePath = local;   // its "Dimensões" row is added by the pane once a worker thread has read the header
+        c.imageMtime = qint64(fi->mtime());
+        c.imageSize = qulonglong(fi->size());
     }
     return c;
 }
@@ -202,12 +206,7 @@ Content describeComputerPage(const ExplorerComputerPage& page, const QLocale& lo
     const QStringList ids = page.selectedIds();
     if(ids.isEmpty()) return describe(Fm::FileInfoList(), Fm::FilePath::fromUri("computer:///"), page.itemCount(), locale);
     Content c;
-    if(ids.size() > 1) {
-        c.kind = Content::Kind::Multiple;
-        c.title = QObject::tr("%1 itens selecionados").arg(ids.size());
-        c.info = selectOneHint();
-        return c;
-    }
+    if(ids.size() > 1) return describeMany(int(ids.size()));
     ExplorerDriveEntry e;
     bool found = false;
     if(page.source()) {
@@ -221,9 +220,10 @@ Content describeComputerPage(const ExplorerComputerPage& page, const QLocale& lo
     c.icon = ExplorerComputerPage::iconForEntry(e);
     c.properties = e.mounted && e.native && !e.uri.isEmpty();   // the same condition as the tile menu's Propriedades
     c.rows.append({QObject::tr("Tipo"), e.typeText()});
-    if(e.total > 0 && e.free >= 0) {
+    if(e.hasCapacity()) {   // the one capacity test of the page (a mounted entry with total 0 / free -1 has none: never "0 bytes")
         const qulonglong total = qulonglong(e.total), freeBytes = qMin(qulonglong(e.free), total);
-        c.rows.append({QObject::tr("Espaço usado"), QString::number(int(qRound((total - freeBytes) * 100.0 / total))) + QLatin1Char('%')});
+        // VM: the CD lists Tipo, Espaço livre, Tamanho total, Sistema de arquivos (no "Espaço usado", as its tile has no bar)
+        if(e.kind != ExplorerDriveEntry::Optical) c.rows.append({QObject::tr("Espaço usado"), QString::number(usedPercent(total, freeBytes)) + QLatin1Char('%')});
         c.rows.append({QObject::tr("Espaço livre"), formatSize(freeBytes, locale)});
         c.rows.append({QObject::tr("Tamanho total"), formatSize(total, locale)});
     }
@@ -239,14 +239,29 @@ public:
         auto* l = bar_->layout();
         if(!l) return;
         // QToolBarLayout applies contentsMargins() transposed on a horizontal bar: "left" is the offset from the top, "top" the offset
-        // from the left, "bottom" the bottom; measured: (6, 8, 14, 5) puts the buttons at x 8, y 6 with 12 px to the right edge.
+        // from the left, "bottom" the bottom. Measured with a probe on Qt 6.8.3 (detailsButtonGeometryMatchesWindows): (6, 8, 14, 5) puts
+        // the buttons at x 8, y 6, 4 px above the border row and 12 px from the right edge. The 14 is NOT the wanted 12 plus a guess: the
+        // layout shows its right margin 2 px smaller than set (the same 2 px the extension-button gap takes from the free width), and 12
+        // was measured to leave 10. The Qt source is not on this machine to cite the line; the test pins the visible 12.
         const QMargins wanted(6, 8, 14, 5);
         if(l->contentsMargins() != wanted) l->setContentsMargins(wanted);
     }
 protected:
     bool eventFilter(QObject* watched, QEvent* e) override {
-        if(watched == bar_ && (e->type() == QEvent::StyleChange || e->type() == QEvent::LayoutRequest || e->type() == QEvent::Show || e->type() == QEvent::Polish))
+        if(watched != bar_) return false;
+        switch(e->type()) {
+        case QEvent::LayoutRequest:   // the filter runs BEFORE the layout handles the request: the pass that follows already uses our margins
+        case QEvent::Show:
+        case QEvent::Polish:
+            apply();
+            break;
+        case QEvent::StyleChange:     // a theme switch: now, and once more after the bar itself has handled the change (no frame with the style's margins)
+            apply();
             QTimer::singleShot(0, this, [this] { apply(); });
+            break;
+        default:
+            break;
+        }
         return false;
     }
 private:
@@ -488,7 +503,7 @@ protected:
         p.fillRect(l.hero, pal.hero);
         // hero: the preview of an image, the stack for several items, the large icon otherwise
         const qreal dpr = devicePixelRatioF();
-        if(!pane_->preview_.isNull() && !c.imagePath.isEmpty() && pane_->previewFor_ == c.imagePath) {
+        if(!pane_->preview_.isNull() && !c.imagePath.isEmpty() && pane_->previewKey_.path == c.imagePath) {
             const QSize box(qRound(l.hero.width() * dpr), qRound(l.hero.height() * dpr));
             QImage scaled = pane_->preview_.scaled(box, Qt::KeepAspectRatio, Qt::SmoothTransformation);
             scaled.setDevicePixelRatio(dpr);
@@ -639,7 +654,7 @@ ExplorerDetailsPane::ExplorerDetailsPane(QWidget* parent) : QWidget(parent) {
     if(parent) parent->installEventFilter(this);   // the window's width bounds the pane
 }
 
-ExplorerDetailsPane::~ExplorerDetailsPane() = default;
+ExplorerDetailsPane::~ExplorerDetailsPane() { cancelPreview(); }
 
 int ExplorerDetailsPane::maximumPaneWidth() const {
     const QWidget* w = window();
@@ -651,15 +666,24 @@ int ExplorerDetailsPane::maximumPaneWidth() const {
 }
 
 void ExplorerDetailsPane::setPaneWidth(int width) {
-    const int clamped = qBound(int(ExplorerDetails::kMinWidth), width, maximumPaneWidth());
-    if(clamped == paneWidth_) return;
-    paneWidth_ = clamped;
-    setFixedWidth(clamped);
-    Q_EMIT paneWidthChanged(clamped);
+    const int wanted = qBound(int(ExplorerDetails::kMinWidth), width, maximumPaneWidth());
+    const bool changed = wanted != desiredWidth_;
+    desiredWidth_ = wanted;
+    clampToWindow();
+    if(changed) Q_EMIT paneWidthChanged(wanted);
 }
 
+void ExplorerDetailsPane::restorePaneWidth(int width) {
+    desiredWidth_ = qMax(int(ExplorerDetails::kMinWidth), width);   // not limited by the window: it is not at its final size yet
+    clampToWindow();
+}
+
+// The shown width is the wanted one limited by the window as it is NOW: a smaller window squeezes the pane, a larger one gives it back.
 void ExplorerDetailsPane::clampToWindow() {
-    if(paneWidth_ > maximumPaneWidth()) { paneWidth_ = maximumPaneWidth(); setFixedWidth(paneWidth_); }
+    const int shown = qBound(int(ExplorerDetails::kMinWidth), desiredWidth_, maximumPaneWidth());
+    if(shown == paneWidth_) return;
+    paneWidth_ = shown;
+    setFixedWidth(shown);
 }
 
 void ExplorerDetailsPane::setPaneVisible(bool visible) {
@@ -667,6 +691,12 @@ void ExplorerDetailsPane::setPaneVisible(bool visible) {
     setVisible(visible);
     if(visible) refresh();
     Q_EMIT paneVisibleChanged(visible);
+}
+
+void ExplorerDetailsPane::hideEvent(QHideEvent* e) {
+    QWidget::hideEvent(e);
+    cancelPreview();          // nobody sees the picture: stop loading it (shown again, it is asked for again)
+    pendingKey_ = ImageKey();
 }
 
 void ExplorerDetailsPane::showEvent(QShowEvent* e) {
@@ -726,7 +756,10 @@ void ExplorerDetailsPane::connectPage(TabPage* page) {
     const auto poke = [this] { scheduleRefresh(); };
     if(selection_) connect(selection_, &QItemSelectionModel::selectionChanged, this, poke);
     if(model_) {
-        connect(model_, &QAbstractItemModel::dataChanged, this, poke);
+        // a folder that keeps changing (loading, thumbnails, sizes) fires dataChanged for rows nobody is looking at: only the selected ones matter
+        connect(model_, &QAbstractItemModel::dataChanged, this, [this](const QModelIndex& topLeft, const QModelIndex& bottomRight) {
+            if(touchesSelection(topLeft, bottomRight)) scheduleRefresh();
+        });
         connect(model_, &QAbstractItemModel::rowsInserted, this, poke);
         connect(model_, &QAbstractItemModel::rowsRemoved, this, poke);
         connect(model_, &QAbstractItemModel::modelReset, this, poke);
@@ -740,32 +773,126 @@ void ExplorerDetailsPane::scheduleRefresh() {
     QTimer::singleShot(0, this, [this] { refreshQueued_ = false; refresh(); });
 }
 
+// Number of selected rows without building the FileInfo list: the ranges of the selection model, merged (the model can hold overlapping
+// ranges while a rubber band is being dragged), counting those that cover column 0 (rows in the list view, column-0 cells in the icon view).
+int ExplorerDetailsPane::selectionCount() const {
+    if(!selection_) return 0;
+    QList<QPair<int, int>> spans;
+    for(const QItemSelectionRange& range : selection_->selection()) {
+        if(range.parent().isValid() || range.left() > 0 || range.right() < 0) continue;
+        spans.append({range.top(), range.bottom()});
+    }
+    std::sort(spans.begin(), spans.end());
+    int count = 0, reached = -1;
+    for(const auto& span : std::as_const(spans)) {
+        const int from = qMax(span.first, reached + 1);
+        if(span.second >= from) count += span.second - from + 1;
+        reached = qMax(reached, span.second);
+    }
+    return count;
+}
+
+bool ExplorerDetailsPane::touchesSelection(const QModelIndex& topLeft, const QModelIndex& bottomRight) const {
+    if(!selection_ || !topLeft.isValid() || !bottomRight.isValid()) return true;   // unknown range: be safe
+    const int top = qMin(topLeft.row(), bottomRight.row()), bottom = qMax(topLeft.row(), bottomRight.row());
+    for(const QItemSelectionRange& range : selection_->selection())
+        if(range.parent() == topLeft.parent() && range.top() <= bottom && range.bottom() >= top) return true;
+    return false;
+}
+
+void ExplorerDetailsPane::cancelPreview() {
+    ++previewSerial_;   // whatever still arrives belongs to a picture nobody asked for
+    if(!previewCancel_) return;
+    g_cancellable_cancel(previewCancel_.get());   // not through the job: it may already be gone (autoDelete) in its worker thread
+    previewCancel_.reset();
+    ++previewCancelled_;
+}
+
+void ExplorerDetailsPane::startPreview(const ImageKey& key, const Fm::FileInfoList& file) {
+    cancelPreview();
+    if(previewKey_.path != key.path) preview_ = QImage();   // another picture: never show the old one meanwhile (the same path keeps its old version until the new one is ready)
+    pendingKey_ = key;
+    const quint64 serial = previewSerial_;
+    auto* job = new Fm::ThumbnailJob(file, 512, false);
+    job->setAutoDelete(true);
+    previewCancel_ = job->cancellable();
+    ++previewStarted_;
+    connect(job, &Fm::ThumbnailJob::thumbnailLoaded, this, [this, serial, key](const std::shared_ptr<const Fm::FileInfo>&, int, QImage image) {
+        if(serial != previewSerial_) return;
+        previewCancel_.reset();   // finished: nothing left to cancel
+        if(image.isNull()) return;   // unreadable: the icon stays, and the same picture is not retried on every refresh
+        preview_ = image; previewKey_ = key; pendingKey_ = ImageKey();
+        body_->update();
+    }, Qt::QueuedConnection);
+    ExplorerDetails::previewPool()->start(job);
+}
+
+namespace {
+// Lives for the whole application in the GUI thread: the workers post their result through it instead of touching the pane directly.
+QObject* resultRelay() {
+    static QObject* relay = new QObject(qApp);
+    return relay;
+}
+}  // namespace
+
+void ExplorerDetailsPane::startDimensions(const ImageKey& key) {
+    dimsPendingKey_ = key;
+    ++dimensionsStarted_;
+    QPointer<ExplorerDetailsPane> self(this);
+    QObject* relay = resultRelay();
+    auto* task = QRunnable::create([self, relay, key] {
+        const QSize size = ExplorerDetails::imageDimensions(key.path);   // blocking I/O, off the GUI thread
+        QMetaObject::invokeMethod(relay, [self, key, size] { if(self) self->onDimensions(key, size); }, Qt::QueuedConnection);
+    });
+    task->setAutoDelete(true);
+    ExplorerDetails::dimensionsPool()->start(task);
+}
+
+void ExplorerDetailsPane::onDimensions(const ImageKey& key, const QSize& size) {
+    if(key != dimsPendingKey_) return;   // the selection moved on while the header was read
+    dimsPendingKey_ = ImageKey();
+    dimsKey_ = key;
+    dims_ = size;
+    if(key == keyOf(content_)) { addDimensionsRow(content_); relayoutBody(); }
+}
+
+// "Dimensões" goes after the rows describe() built, once the header has been read (and again after every refresh of the same picture).
+void ExplorerDetailsPane::addDimensionsRow(ExplorerDetails::Content& content) const {
+    if(dimsKey_.isNull() || !dims_.isValid() || dimsKey_ != keyOf(content)) return;
+    const QString label = QObject::tr("Dimensões");
+    for(const auto& row : std::as_const(content.rows)) if(row.label == label) return;
+    content.rows.append({label, QStringLiteral("%1 x %2").arg(dims_.width()).arg(dims_.height())});
+}
+
 void ExplorerDetailsPane::refresh() {
+    ++refreshCount_;
     Fm::FileInfoList selected;
     Fm::FilePath folder;
-    int count = 0;
+    int count = 0, selectedCount = 0;
     if(page_ && !computer_) {
-        selected = page_->selectedFiles();
+        selectedCount = selectionCount();
+        if(selectedCount == 1) selected = page_->selectedFiles();   // one item is all the pane describes: never the list of a big selection
         folder = page_->path();
         if(model_) count = model_->rowCount();
     }
-    const auto next = computer_ ? ExplorerDetails::describeComputerPage(*computer_, ExplorerDetails::paneLocale())
-                                : ExplorerDetails::describe(selected, folder, count, ExplorerDetails::paneLocale());
-    const bool sameImage = !next.imagePath.isEmpty() && previewFor_ == next.imagePath;
+    const auto locale = ExplorerDetails::paneLocale();
+    auto next = computer_ ? ExplorerDetails::describeComputerPage(*computer_, locale)
+                      : selectedCount > 1 ? ExplorerDetails::describeMany(selectedCount)
+                                          : ExplorerDetails::describe(selected, folder, count, locale);
+    const ImageKey key = keyOf(next);
+    addDimensionsRow(next);
+    // nothing to show differently and no job to (re)start: a refresh caused by a change of the same item costs next to nothing
+    const bool jobsInPlace = key.isNull() || ((key == previewKey_ || key == pendingKey_) && (key == dimsKey_ || key == dimsPendingKey_));
+    if(jobsInPlace && next == content_) return;
     content_ = next;
-    if(content_.imagePath.isEmpty()) { preview_ = QImage(); previewFor_.clear(); ++previewSerial_; }
-    else if(!sameImage) {
-        preview_ = QImage(); previewFor_.clear();
-        const quint64 serial = ++previewSerial_;
-        auto* job = new Fm::ThumbnailJob(selected, 512, false);
-        job->setAutoDelete(true);
-        const QString wanted = content_.imagePath;
-        connect(job, &Fm::ThumbnailJob::thumbnailLoaded, this, [this, serial, wanted](const std::shared_ptr<const Fm::FileInfo>&, int, QImage image) {
-            if(serial != previewSerial_ || image.isNull()) return;
-            preview_ = image; previewFor_ = wanted;
-            body_->update();
-        }, Qt::QueuedConnection);
-        Fm::ThumbnailJob::threadPool()->start(job);
+    if(key.isNull()) {
+        cancelPreview();
+        preview_ = QImage(); previewKey_ = ImageKey(); pendingKey_ = ImageKey();
+        dimsKey_ = ImageKey(); dimsPendingKey_ = ImageKey(); dims_ = QSize();
+    } else {
+        // the same picture (same path, mtime and size) never starts a second job, whether the first one is still running or done
+        if(key != previewKey_ && key != pendingKey_) startPreview(key, selected);
+        if(key != dimsKey_ && key != dimsPendingKey_) startDimensions(key);
     }
     relayoutBody();
 }
@@ -789,7 +916,7 @@ void MainWindow::setupExplorerDetails() {
     row->addWidget(ui.splitter, 1);
     row->addWidget(detailsPane_, 0);
     ui.verticalLayout->insertLayout(0, row, 1);
-    detailsPane_->setPaneWidth(settings.detailsPaneWidth());
+    detailsPane_->restorePaneWidth(settings.detailsPaneWidth());   // the window is not at its final size yet: keep the saved value whole
 
     ExplorerDetails::pinCommandBarMargins(explorerCommands_);
     QAction* action = explorerDetails_;

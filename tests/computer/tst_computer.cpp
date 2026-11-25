@@ -9,6 +9,7 @@
 #include "explorerchrome.h"
 #include "explorercontextmenu.h"
 #include "explorercomputerpage.h"
+#include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
 #include "explorerstyle_nav.h"
@@ -39,6 +40,8 @@ public:
     QString lastOpened, lastEjected;
     bool openSucceeds = true;
     bool openAsync = false;
+    QString failMessage = QStringLiteral("Falha simulada ao montar");   // empty: "already reported / cancelled by the user"
+    QList<bool> activeCalls;
     std::function<void()> pending;
     QList<ExplorerDriveEntry> entries() const override { return list; }
     void refresh() override { ++refreshCalls; Q_EMIT changed(); }
@@ -46,7 +49,7 @@ public:
         ++openCalls;
         lastOpened = id;
         auto finish = [this, id, done] {
-            if(!openSucceeds) { done(QString(), QStringLiteral("Falha simulada ao montar")); return; }
+            if(!openSucceeds) { done(QString(), failMessage); return; }
             for(auto& e : list) if(e.id == id) { e.mounted = true; e.uri = QStringLiteral("file:///tmp/p8c-mnt/") + id; }
             Q_EMIT changed();
             done(QStringLiteral("file:///tmp/p8c-mnt/") + id, QString());
@@ -54,6 +57,7 @@ public:
         if(openAsync) pending = finish; else finish();
     }
     void eject(const QString& id) override { ++ejectCalls; lastEjected = id; }
+    void setActive(bool active) override { activeCalls << active; }
 };
 
 ExplorerDriveEntry make(const QString& id, const QString& name, ExplorerDriveEntry::Kind kind, double totalGiB, double usedFraction, bool mounted = true) {
@@ -143,18 +147,29 @@ private Q_SLOTS:
     // ---- texts -----------------------------------------------------------------------------------------------------
     void sizeTextFollowsTheWindowsFormat() {
         QCOMPARE(explorerComputerSizeText(0), QStringLiteral("0 bytes"));
-        QCOMPARE(explorerComputerSizeText(1), QStringLiteral("1 byte"));
+        QCOMPARE(explorerComputerSizeText(1), QStringLiteral("1 bytes"));                          // VM (details pane): "1 bytes", no singular
         QCOMPARE(explorerComputerSizeText(512), QStringLiteral("512 bytes"));
+        QCOMPARE(explorerComputerSizeText(1000), QStringLiteral("1000 bytes"));                    // no digit grouping ("1.000 bytes")
+        QCOMPARE(explorerComputerSizeText(1023), QStringLiteral("1023 bytes"));                    // VM: 1023 bytes, 1024 = 1,00 KB
+        QCOMPARE(explorerComputerSizeText(1024), QStringLiteral("1,00 KB"));
         QCOMPARE(explorerComputerSizeText(836LL * 1024 * 1024), QStringLiteral("836 MB"));          // frame: "0 bytes livre(s) de 836 MB"
         QCOMPARE(explorerComputerSizeText(qint64(62.85 * kGiB)), QStringLiteral("62,8 GB"));        // truncated, decimal comma
         QCOMPARE(explorerComputerSizeText(qint64(10.39 * kGiB)), QStringLiteral("10,3 GB"));
         QCOMPARE(explorerComputerSizeText(qint64(9.999 * kGiB)), QStringLiteral("9,99 GB"));        // three significant digits
         QCOMPARE(explorerComputerSizeText(qint64(1.5 * 1024)), QStringLiteral("1,50 KB"));
         QCOMPARE(explorerComputerSizeText(qint64(2.0 * 1024 * 1024 * 1024 * 1024)), QStringLiteral("2,00 TB"));
-        QCOMPARE(explorerComputerSizeText(qint64(1000.0 * 1024)), QStringLiteral("0,97 MB"));       // 1000 KB rolls over like the app's size texts
+        QCOMPARE(explorerComputerSizeText(1024LL * 1024), QStringLiteral("1,00 MB"));              // VM: 1 MiB = 1,00 MB
+        QCOMPARE(explorerComputerSizeText(1000LL * 1024), QStringLiteral("1000 KB"));              // NOT MEASURED 1000..1023 KB: the unit changes at 1024
         QCOMPARE(explorerComputerSpaceText(qint64(10.39 * kGiB), qint64(62.85 * kGiB)), QStringLiteral("10,3 GB livre(s) de 62,8 GB"));
         QCOMPARE(explorerComputerSpaceText(0, 836LL * 1024 * 1024), QStringLiteral("0 bytes livre(s) de 836 MB"));
         QCOMPARE(explorerComputerSpaceText(-1, -1), QString());   // no capacity: no text
+    }
+    // the page and the details pane have ONE formatter (they disagreed on "1.000 bytes", on 1 byte and on the KB -> MB limit)
+    void pageAndDetailsPaneFormatSizesIdentically() {
+        const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
+        QList<qint64> values{0, 1, 2, 999, 1000, 1001, 1023, 1024, 1025, 1536, 10239, 10240, 102399, 102400, 1023999, 1024000, 1048575, 1048576,
+                             1073741823, 1073741824, qint64(62.85 * kGiB), qint64(1) << 40, (qint64(1) << 50) + 12345};
+        for(qint64 v : values) QCOMPARE(explorerComputerSizeText(v), ExplorerDetails::formatSize(qulonglong(v), pt));
     }
 
     // ---- geometry (frames pc-page-dark-base / hover / sel) ----------------------------------------------------------
@@ -452,6 +467,122 @@ private Q_SLOTS:
         QCOMPARE(page->lastOpenError(), QStringLiteral("Falha simulada ao montar"));
         page->openEntry(QStringLiteral("bad"));                                // can be tried again
         QCOMPARE(source->openCalls, 2);
+    }
+    // review B/(i): libfm's MountOperation(true) already shows its own error dialog (and nothing when the user cancels the password):
+    // an EMPTY error from the source means "already reported or cancelled": the page must neither open a second dialog nor warn.
+    void aMountTheSourceAlreadyReportedOrTheUserCancelledIsSilent() {
+        show(true);
+        source->list << make(QStringLiteral("bad"), QStringLiteral("RUIM"), ExplorerDriveEntry::Removable, 0, 0, false);
+        Q_EMIT source->changed();
+        source->openSucceeds = false;
+        source->failMessage.clear();
+        QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        page->openEntry(QStringLiteral("bad"));
+        QCOMPARE(source->openCalls, 1);
+        QCOMPARE(opened.size(), 0);
+        QCOMPARE(errors.size(), 0);                                            // no second dialog, no spurious warning on cancel
+        QVERIFY(page->lastOpenError().isEmpty());
+        QVERIFY(!page->viewport()->testAttribute(Qt::WA_SetCursor));            // the busy cursor is gone
+        source->failMessage = QStringLiteral("A unidade não está mais disponível.");   // a failure nobody reported: still shown, once
+        page->openEntry(QStringLiteral("bad"));
+        QCOMPARE(errors.size(), 1);
+    }
+    // review B/(ii): a mount finishing after the tab left the page must not navigate (it hijacked the tab) nor complain
+    void aMountFinishingAfterThePageWasLeftDoesNotNavigate() {
+        show(true);
+        for(const char* id : {"usb1", "usb2", "usb3"}) source->list << make(QString::fromLatin1(id), QStringLiteral("KINGSTON"), ExplorerDriveEntry::Removable, 0, 0, false);
+        Q_EMIT source->changed();
+        source->openAsync = true;
+        QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        page->openEntry(QStringLiteral("usb1"));
+        QCOMPARE(source->openCalls, 1);
+        page->setActive(false);                                                // what TabPage::leaveComputer does
+        QVERIFY(!page->isActive());
+        source->pending();                                                     // the mount ends while the tab shows a folder
+        QCOMPARE(opened.size(), 0);
+        QCOMPARE(errors.size(), 0);
+        // a failure after leaving is silent too
+        source->openSucceeds = false;
+        page->setActive(true);
+        page->openEntry(QStringLiteral("usb2"));
+        page->setActive(false);
+        source->pending();
+        QCOMPARE(errors.size(), 0);
+        // coming back, a new open of a not yet mounted entry works normally
+        source->openSucceeds = true;
+        page->setActive(true);
+        page->openEntry(QStringLiteral("usb3"));
+        source->pending();
+        QCOMPARE(opened.size(), 1);
+        QCOMPARE(opened.at(0).at(0).toString(), QStringLiteral("file:///tmp/p8c-mnt/usb3"));
+    }
+    // review B/(v): the source is told when the page is left / shown again
+    void theSourceIsToldWhenThePageBecomesInactiveAndActive() {
+        show(true);
+        page->setActive(false);
+        page->setActive(false);   // idempotent
+        page->setActive(true);
+        QCOMPARE(source->activeCalls, (QList<bool>{false, true}));
+    }
+    // review B/(vi): a mounted entry whose capacity is unknown (total 0 / free -1) shows NO "0 bytes" in the Detalhes mode
+    void detailsModeShowsSizesOnlyForARealCapacity() {
+        ExplorerDriveEntry empty = make(QStringLiteral("e0"), QStringLiteral("Vazio"), ExplorerDriveEntry::Fixed, 0, 0);
+        empty.total = 0; empty.free = 0;
+        ExplorerDriveEntry unknown = make(QStringLiteral("e1"), QStringLiteral("Sem dado"), ExplorerDriveEntry::Fixed, 0, 0);
+        unknown.total = 1000; unknown.free = -1;
+        QVERIFY(!empty.hasCapacity() && !unknown.hasCapacity());
+        QVERIFY(source->list.first().hasCapacity());                           // Windows (C:)
+        QVERIFY(source->list.at(1).hasCapacity());                             // the CD: 0 bytes free of 836 MB is a real capacity
+        QVERIFY(!source->list.at(2).hasCapacity());                            // disconnected network drive
+        source->list << empty << unknown;
+        Q_EMIT source->changed();
+        show(true);
+        QVERIFY(page->setModeId("details"));
+        const QImage img = grab();
+        const QColor bg = px(img, 5, 600);
+        for(const QString& id : {QStringLiteral("e0"), QStringLiteral("e1")}) {
+            const QRect r = page->tileRect(id);
+            QVERIFY(!r.isEmpty());
+            const int cx = r.x() - kLeftMargin;
+            // the "Tamanho Total" and "Espaço livre" columns (159/359/487/615 in the frame) hold no ink
+            const QRect ink = inkBox(img, QRect(cx + 360, r.y(), 255, r.height()), bg);
+            QVERIFY2(ink.isNull(), qPrintable(id + QStringLiteral(": ink in the size columns ") + QString::number(ink.width()) + QLatin1Char('x') + QString::number(ink.height())));
+        }
+        const QRect c = page->tileRect(QStringLiteral("c"));
+        QVERIFY(!inkBox(img, QRect(c.x() - kLeftMargin + 360, c.y(), 255, c.height()), bg).isNull());   // the real drive does
+    }
+    // review B/(viii): two volumes with the same UUID (btrfs subvolumes, cloned disks) must not share an id
+    void volumeIdsAreUniqueWhenKeysCollide() {
+        QCOMPARE(explorerDedupeIds({QStringLiteral("vol:a"), QStringLiteral("vol:b"), QStringLiteral("vol:a"), QStringLiteral("vol:a")}),
+                 (QStringList{QStringLiteral("vol:a"), QStringLiteral("vol:b"), QStringLiteral("vol:a#2"), QStringLiteral("vol:a#3")}));
+        // a suffixed id never lands on another real key
+        const QStringList ids = explorerDedupeIds({QStringLiteral("vol:a"), QStringLiteral("vol:a"), QStringLiteral("vol:a#2")});
+        QCOMPARE(QSet<QString>(ids.cbegin(), ids.cend()).size(), 3);
+        QCOMPARE(ids.first(), QStringLiteral("vol:a"));
+        QCOMPARE(explorerDedupeIds({}), QStringList());
+    }
+    // review B/(iv)+(v): the GIO source pauses its monitor handlers when the tab leaves the page, and never repeats a capacity query that is
+    // already running or cached. Host-independent: only the handler state and the query counters of the always-present root are asserted.
+    void theGioSourcePausesItsListenersAndDeduplicatesCapacityQueries() {
+        ExplorerGioComputerSource gio;
+        QVERIFY(gio.listening());
+        const int rootQueries = gio.queriesStarted(QStringLiteral("root"));
+        QVERIFY(rootQueries >= 1);
+        for(int i = 0; i < 5; ++i) gio.rescan();                              // scans while the first query is still running
+        QCOMPARE(gio.queriesStarted(QStringLiteral("root")), rootQueries);
+        gio.setActive(false);
+        QVERIFY(!gio.listening());
+        gio.setActive(false);
+        QVERIFY(!gio.listening());
+        gio.setActive(true);
+        QVERIFY(gio.listening());
+        QCOMPARE(gio.queriesStarted(QStringLiteral("root")), rootQueries);    // the capacity is cached: coming back asks nothing again
+        gio.setActive(false);
+        QSignalSpy changes(&gio, &ExplorerComputerSource::changed);
+        QTest::qWait(400);
+        QCOMPARE(changes.size(), 0);                                           // an inactive source reports nothing
     }
     void middleClickAndMenuTargetsOpenInOtherPlaces() {
         show(true);
@@ -829,6 +960,36 @@ private Q_SLOTS:
         tab->reload();
         QCOMPARE(last->refreshCalls, before + 1);
         QCOMPARE(last->openCalls, 0);
+    }
+    // review B/(ii)+(v) with a real tab: a mount that ends after the tab went to a folder must not pull it back to the drive,
+    // and the page's source listens only while the page is shown
+    void aMountEndingAfterLeavingThePageDoesNotHijackTheTab() {
+        MainWindow w(Fm::FilePath::fromUri("computer:///"));
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        TabPage* tab = w.currentPage();
+        QTRY_VERIFY(tab->isComputerPage());
+        FakeSource* src = last;
+        QVERIFY(src);
+        src->openAsync = true;
+        ExplorerDriveEntry usb;
+        usb.id = QStringLiteral("usb"); usb.name = QStringLiteral("KINGSTON"); usb.kind = ExplorerDriveEntry::Removable;
+        src->list << usb;
+        Q_EMIT src->changed();
+        src->activeCalls.clear();
+        tab->computerPage()->openEntry(QStringLiteral("usb"));
+        QVERIFY(src->pending);
+        tab->chdir(Fm::FilePath::fromLocalPath(qPrintable(fixture.path())), true);
+        QTRY_VERIFY(!tab->isComputerPage());
+        QTRY_COMPARE(QString::fromUtf8(tab->path().toString().get()), fixture.path());
+        QCOMPARE(src->activeCalls.value(0, true), false);                      // leaveComputer() paused the source
+        src->pending();                                                        // the mount ends now
+        QTest::qWait(200);
+        QVERIFY(!tab->isComputerPage());
+        QCOMPARE(QString::fromUtf8(tab->path().toString().get()), fixture.path());
+        tab->backward();
+        QTRY_VERIFY(tab->isComputerPage());
+        QCOMPARE(src->activeCalls.last(), true);                               // back on the page: listening again
     }
     void navigatingToTheComputerFromAFolderAndNewTabs() {
         MainWindow w(Fm::FilePath::fromLocalPath(qPrintable(fixture.path())));

@@ -1401,6 +1401,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
     computerPage_->setFilter(QString());
     computerPage_->setModeId(sComputerMode);
     computerPage_->show();
+    computerPage_->setActive(true);   // the source listens to the volumes only while the page is shown
     statusText_[StatusTextFSInfo].clear();
     Q_EMIT statusChanged(StatusTextFSInfo, QString());
     updateComputerStatus();
@@ -1413,6 +1414,7 @@ void TabPage::leaveComputer() {
     computerActive_ = false;
     if(computerPage_) {
         computerPage_->hide();
+        computerPage_->setActive(false);   // pending mounts stop navigating; the GIO source stops listening
     }
     folderView_->childView()->setFocusProxy(nullptr);
     folderView_->show();
