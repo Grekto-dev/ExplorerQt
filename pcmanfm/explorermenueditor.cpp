@@ -19,6 +19,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QFontDatabase>
 #include <QFontMetrics>
 #include <QFormLayout>
 #include <QGridLayout>
@@ -40,6 +41,7 @@
 #include <QScreen>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QTextEdit>
 #include <QSettings>
 #include <QShortcut>
 #include <QSpinBox>
@@ -63,9 +65,11 @@ using EMC::Surface;
 namespace {
 
 constexpr int kIdRole = Qt::UserRole;
+constexpr int kLongLine = 200;      // an argument longer than this is flagged in the review of an import
 constexpr int kKindRole = Qt::UserRole + 1;
 constexpr int kEdgeMargin = 6;
 
+std::function<ExplorerMenuEditor::Conflict(QWidget*)>& conflictHandler() { static std::function<ExplorerMenuEditor::Conflict(QWidget*)> h; return h; }
 std::function<bool(QWidget*, const QString&, const QString&)>& confirmHandler() { static std::function<bool(QWidget*, const QString&, const QString&)> h; return h; }
 
 QString tt(const char* s) { return QCoreApplication::translate("ExplorerMenuEditor", s); }
@@ -304,6 +308,7 @@ QStringList ExplorerMenuEditor::textToArgs(const QString& text) {
     return out;
 }
 
+void ExplorerMenuEditor::setConflictHandler(std::function<Conflict(QWidget*)> handler) { conflictHandler() = std::move(handler); }
 void ExplorerMenuEditor::setConfirmHandler(std::function<bool(QWidget*, const QString&, const QString&)> handler) { confirmHandler() = std::move(handler); }
 
 // ============================================================================================================================
@@ -314,8 +319,14 @@ QPointer<ExplorerMenuEditor>& instance() { static QPointer<ExplorerMenuEditor> p
 QString editorSettingsPath() { return QFileInfo(ExplorerMenuStore::filePath()).absolutePath() + QStringLiteral("/context-menu-editor.conf"); }
 }  // namespace
 
+static QWidget* modalOwnerOf(QWidget* owner);
+
 ExplorerMenuEditor* ExplorerMenuEditor::showFor(QWidget* owner) {
     if(instance() && instance()->isVisible()) {
+        // The editor may have been opened while no modal dialog existed (parentless, independent) and the user now reopens Folder Options and
+        // clicks «Personalizar…» again: the existing window would be raised but stay BLOCKED behind the application-modal dialog. Make it a
+        // transient window of that dialog too.
+        if(QWidget* modal = modalOwnerOf(owner)) instance()->attachToModal(modal);
         instance()->raise();
         instance()->activateWindow();
         return instance();
@@ -363,17 +374,8 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     rebuildTree();
     const QStringList warnings = ExplorerMenuStore::currentWarnings();
     if(!warnings.isEmpty()) { banner_->setText(warnings.join(QLatin1Char('\n'))); banner_->setVisible(true); }
-    if(QWidget* modal = modalOwnerOf(owner)) {
-        winId();   // creates the native window: the transient parent is a property of the QWindow
-        if(windowHandle() && modal->windowHandle()) windowHandle()->setTransientParent(modal->windowHandle());
-        // When the dialog is dismissed the window manager hands the focus (and the stacking order) back to the main window, which would bury the
-        // editor behind it: bring the editor back to the front once the dialog is gone.
-        if(auto* dlg = qobject_cast<QDialog*>(modal)) {
-            connect(dlg, &QDialog::finished, this, [this] {
-                for(const int delay : {0, 150, 400}) QTimer::singleShot(delay, this, [this] { if(isVisible() && !closing_) { raise(); activateWindow(); } });
-            });
-        }
-    }
+    openedFp_ = ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath());
+    if(QWidget* modal = modalOwnerOf(owner)) attachToModal(modal);
     restoreGeometryState();
     if(!geometryRestored_) {
         resize(sizeHint());
@@ -389,6 +391,24 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
             r.moveTop(qBound(avail.top(), r.top(), qMax(avail.top(), avail.bottom() - r.height() + 1)));
             move(r.topLeft());
         }
+    }
+}
+
+void ExplorerMenuEditor::attachToModal(QWidget* modal) {
+    if(!modal || modalOwner_ == modal) return;
+    winId();   // creates the native window: the transient parent is a property of the QWindow
+    if(!windowHandle() || !modal->windowHandle()) return;
+    const bool wasVisible = isVisible();
+    if(wasVisible) hide();   // a visible window re-reads its transient parent only when it is mapped again
+    windowHandle()->setTransientParent(modal->windowHandle());
+    modalOwner_ = modal;
+    if(wasVisible) show();
+    // When the dialog is dismissed the window manager hands the focus (and the stacking order) back to the main window, which would bury the
+    // editor behind it: bring the editor back to the front once the dialog is gone.
+    if(auto* dlg = qobject_cast<QDialog*>(modal)) {
+        connect(dlg, &QDialog::finished, this, [this] {
+            for(const int delay : {0, 150, 400}) QTimer::singleShot(delay, this, [this] { if(isVisible() && !closing_) { raise(); activateWindow(); } });
+        });
     }
 }
 
@@ -1207,17 +1227,50 @@ bool ExplorerMenuEditor::apply() {
         message(tr("Não é possível aplicar: %1").arg(bad.first()));
         return false;
     }
+    // Another window or process may have written the file since this one read it: never overwrite that silently.
+    if(ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath()) != openedFp_) {
+        const Conflict choice = conflictHandler() ? conflictHandler()(this) : askConflict();
+        if(choice == Conflict::Cancel) { message(tr("Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.")); return false; }
+        if(choice == Conflict::Reload) { reloadFromDisk(); return false; }
+    }
     EMC::normalize(&working_);
     QString error;
     if(!ExplorerMenuStore::setCurrent(working_, &error)) {
         message(tr("Não foi possível gravar a configuração: %1").arg(error));
         return false;
     }
+    openedFp_ = ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath());
     applied_ = working_;
     banner_->setVisible(false);
     message(tr("Aplicado. Vale já para o próximo menu de contexto de todas as janelas."), false);
     refreshButtons();
     return true;
+}
+
+ExplorerMenuEditor::Conflict ExplorerMenuEditor::askConflict() {
+    QMessageBox box(QMessageBox::Warning, tr("Personalizar menu de contexto"),
+                    tr("O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.\n\nSe você aplicar agora, essas alterações serão perdidas."),
+                    QMessageBox::NoButton, this);
+    auto* reload = box.addButton(tr("&Recarregar do arquivo (descarta as minhas alterações)"), QMessageBox::AcceptRole);
+    auto* overwrite = box.addButton(tr("&Sobrescrever com o que está aqui"), QMessageBox::DestructiveRole);
+    auto* cancel = box.addButton(tr("Cancelar"), QMessageBox::RejectRole);
+    box.setDefaultButton(cancel);
+    box.exec();
+    if(box.clickedButton() == reload) return Conflict::Reload;
+    if(box.clickedButton() == overwrite) return Conflict::Overwrite;
+    return Conflict::Cancel;
+}
+
+void ExplorerMenuEditor::reloadFromDisk() {
+    ExplorerMenuStore::invalidate();
+    openedFp_ = ExplorerMenuStore::fingerprint(ExplorerMenuStore::filePath());
+    applied_ = ExplorerMenuStore::current();
+    setConfig(applied_);
+    applied_ = working_;   // normalised like the working copy: not "dirty"
+    const QStringList warnings = ExplorerMenuStore::currentWarnings();
+    banner_->setVisible(!warnings.isEmpty());
+    if(!warnings.isEmpty()) banner_->setText(warnings.join(QLatin1Char('\n')));
+    message(tr("Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas."), false);
 }
 
 bool ExplorerMenuEditor::confirm(const QString& title, const QString& text) {
@@ -1602,6 +1655,84 @@ void ExplorerMenuEditor::refreshPreview() {
 // ============================================================================================================================
 // import review dialog
 // ============================================================================================================================
+
+// ---- the review of an import: the WHOLE command, never an elided one ------------------------------------------------------------
+namespace {
+struct ReviewMark { int start = 0, length = 0; const char* kind = ""; };
+
+// Builds the text of the review panel and remembers what must be highlighted: characters outside ASCII (an accent is harmless, a look-alike
+// letter is not), escapes (a line break, a tab, a control character shown as its escape so it cannot pass for layout) and very long lines.
+struct ReviewText {
+    QString text;
+    QList<ReviewMark> marks;
+    QList<int> sections;
+    void plain(const QString& s) { text += s; }
+    void literal(const QString& s, bool keepLineBreaks = false) {
+        for(int i = 0; i < s.size(); ++i) {
+            const QChar c = s.at(i);
+            char32_t cp = c.unicode();
+            int units = 1;
+            if(c.isHighSurrogate() && i + 1 < s.size() && s.at(i + 1).isLowSurrogate()) { cp = QChar::surrogateToUcs4(c, s.at(i + 1)); units = 2; }
+            const int start = int(text.size());
+            if(cp == U'\n' && keepLineBreaks) { text += QLatin1Char('\n'); }
+            else if(cp == U'\n') { text += QStringLiteral("\\n"); marks.push_back({start, 2, "escape"}); }
+            else if(cp == U'\t') { text += QStringLiteral("\\t"); marks.push_back({start, 2, "escape"}); }
+            else if(cp == U'\r') { text += QStringLiteral("\\r"); marks.push_back({start, 2, "escape"}); }
+            else if(cp < 0x20 || (cp >= 0x7f && cp < 0xa0)) { const QString e = QStringLiteral("\\x%1").arg(quint32(cp), 2, 16, QLatin1Char('0')); text += e; marks.push_back({start, int(e.size()), "escape"}); }
+            else if(QChar::category(cp) == QChar::Other_Format || QChar::category(cp) == QChar::Separator_Line || QChar::category(cp) == QChar::Separator_Paragraph) {
+                const QString e = QStringLiteral("\\u{%1}").arg(quint32(cp), 4, 16, QLatin1Char('0')); text += e; marks.push_back({start, int(e.size()), "escape"});
+            }
+            else if(cp > 0x7f) { text += s.mid(i, units); marks.push_back({start, units, "nonascii"}); }
+            else text += c;
+            i += units - 1;
+        }
+    }
+    void note(const QString& s) { const int start = int(text.size()); text += s; marks.push_back({start, int(s.size()), "long"}); text += QLatin1Char('\n'); }
+};
+
+QString yesNo(bool b) { return b ? QObject::tr("sim") : QObject::tr("não"); }
+
+ReviewText buildReview(const QList<EMC::CommandInfo>& list) {
+    ReviewText r;
+    const int n = int(list.size());
+    for(int i = 0; i < n; ++i) {
+        const EMC::CommandInfo& c = list.at(i);
+        r.sections.push_back(int(r.text.size()));
+        r.plain(QStringLiteral("━━ [%1/%2]  %3\n").arg(i + 1).arg(n).arg(c.pointer));
+        r.plain(QObject::tr("Entrada: «"));
+        r.literal(c.label);
+        r.plain(QStringLiteral("»\n"));
+        if(c.command.useShell) r.plain(QObject::tr("[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.\n"));
+        else if(c.interpreter) r.plain(QObject::tr("[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.\n").arg(QFileInfo(c.command.program).fileName()));
+        if(c.command.useShell) { r.plain(QObject::tr("Script do shell:\n")); r.literal(c.command.program, true); r.plain(QStringLiteral("\n")); }
+        else { r.plain(QObject::tr("Programa: ")); r.literal(c.command.program); r.plain(QStringLiteral("\n")); }
+        r.plain(QObject::tr("Argumentos (%1):\n").arg(c.command.args.size()));
+        for(int a = 0; a < c.command.args.size(); ++a) {
+            const QString& arg = c.command.args.at(a);
+            if(arg.size() > kLongLine) r.note(QObject::tr("   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo").arg(a + 1).arg(arg.size()));
+            r.plain(QStringLiteral("  %1: ").arg(a + 1, 2));
+            r.literal(arg);
+            r.plain(QStringLiteral("\n"));
+        }
+        r.plain(QObject::tr("Pasta de trabalho: "));
+        if(c.command.workDir.isEmpty()) r.plain(QObject::tr("(a pasta exibida)")); else r.literal(c.command.workDir);
+        r.plain(QObject::tr("\nEm terminal: %1   Esperar o fim: %2\n").arg(yesNo(c.terminal), yesNo(c.command.wait)));
+        const EMC::Filter& f = c.filter;
+        QStringList types = f.types;
+        r.plain(QObject::tr("Aparece para: %1 · menus: %2%3 · seleção: %4\n")
+                    .arg(types.isEmpty() ? QObject::tr("todos os tipos") : types.join(QStringLiteral(", ")))
+                    .arg(f.classic ? QObject::tr("clássico") : QString(), f.modern ? (f.classic ? QObject::tr(", moderno") : QObject::tr("moderno")) : QString())
+                    .arg(QStringLiteral("%1–%2").arg(f.minSelected > 0 ? QString::number(f.minSelected) : QStringLiteral("1"), f.maxSelected > 0 ? QString::number(f.maxSelected) : QStringLiteral("∞"))));
+        if(!f.include.isEmpty()) { r.plain(QObject::tr("Só para: ")); for(int k = 0; k < f.include.size(); ++k) { if(k) r.plain(QStringLiteral(", ")); r.literal(f.include.at(k)); } r.plain(QStringLiteral("\n")); }
+        if(!f.exclude.isEmpty()) { r.plain(QObject::tr("Nunca para: ")); for(int k = 0; k < f.exclude.size(); ++k) { if(k) r.plain(QStringLiteral(", ")); r.literal(f.exclude.at(k)); } r.plain(QStringLiteral("\n")); }
+        r.plain(QObject::tr("Linha de comando equivalente: "));
+        r.plain(c.commandLine);
+        r.plain(QStringLiteral("\n\n"));
+    }
+    return r;
+}
+}  // namespace
+
 ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, const EMC::ParseResult& parsed, QWidget* parent)
     : QDialog(parent), parsed_(parsed), commandList_(EMC::commandList(parsed.config)) {
     setObjectName(QStringLiteral("menuEditorImportReview"));
@@ -1641,17 +1772,69 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
             QString line = c.commandLine;
             if(c.shell) line = tr("[SHELL] ") + line;
             item->setText(2, line);
-            for(int col = 0; col < 3; ++col) { item->setToolTip(col, item->text(col)); item->setData(col, kTextFitElidableRole, true); }
+            for(int col = 0; col < 3; ++col) {
+                // the list is a summary (its rows are cut to the column); the panel below shows each command in FULL, so the tooltip only points there
+                item->setToolTip(col, item->text(col).size() > 300 ? item->text(col).left(300) + tr("…  (o comando inteiro está no painel abaixo)") : item->text(col));
+                item->setData(col, kTextFitElidableRole, true);
+            }
             if(c.shell) { item->setForeground(2, QColor(0xb3, 0x26, 0x1e)); item->setData(0, Qt::UserRole, true); }
         }
-        commands_->setTextElideMode(Qt::ElideMiddle);   // long commands: the whole text is the tooltip
+        commands_->setTextElideMode(Qt::ElideRight);   // the beginning (program, [SHELL]) stays visible; nothing is hidden in the middle
         commands_->header()->setSectionResizeMode(0, QHeaderView::Interactive);
         commands_->header()->setSectionResizeMode(1, QHeaderView::Interactive);
         commands_->header()->setSectionResizeMode(2, QHeaderView::Stretch);
         commands_->setColumnWidth(0, 190);
         commands_->setColumnWidth(1, 120);
-        commands_->setMinimumHeight(110);
+        commands_->setMinimumHeight(90);
         v->addWidget(commands_, 1);
+        // The whole command of EVERY entry, wrapped, scrollable, with the characters that deserve a second look highlighted.
+        auto* detailTitle = new QLabel(tr("Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):"), this);
+        detailTitle->setObjectName(QStringLiteral("menuEditorImportDetailTitle"));
+        detailTitle->setWordWrap(true);
+        v->addWidget(detailTitle);
+        detail_ = new QPlainTextEdit(this);
+        detail_->setObjectName(QStringLiteral("menuEditorImportDetail"));
+        detail_->setAccessibleName(tr("Comandos por inteiro"));
+        detail_->setReadOnly(true);
+        detail_->setLineWrapMode(QPlainTextEdit::WidgetWidth);
+        detail_->setWordWrapMode(QTextOption::WrapAnywhere);   // a 4000-character argument has no spaces to break at
+        detail_->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+        detail_->setMinimumHeight(150);
+        const ReviewText review = buildReview(commandList_);
+        detail_->setPlainText(review.text);
+        sectionStart_ = review.sections;
+        {
+            QList<QTextEdit::ExtraSelection> marks;
+            for(const ReviewMark& m : review.marks) {
+                QTextEdit::ExtraSelection sel;
+                sel.cursor = QTextCursor(detail_->document());
+                const QString kind = QString::fromLatin1(m.kind);
+                sel.cursor.setPosition(m.start);
+                if(kind == QLatin1String("long")) {
+                    sel.format.setBackground(QColor(255, 150, 0, 60));
+                    sel.format.setProperty(QTextFormat::FullWidthSelection, true);
+                } else {
+                    sel.cursor.setPosition(m.start + m.length, QTextCursor::KeepAnchor);
+                    sel.format.setBackground(kind == QLatin1String("escape") ? QColor(230, 70, 60, 120) : QColor(255, 214, 10, 130));
+                    if(kind == QLatin1String("escape")) sel.format.setFontWeight(QFont::Bold);
+                }
+                sel.format.setProperty(QTextFormat::UserProperty, kind);
+                marks.push_back(sel);
+            }
+            detail_->setExtraSelections(marks);
+        }
+        v->addWidget(detail_, 2);
+        connect(commands_, &QTreeWidget::currentItemChanged, this, [this](QTreeWidgetItem* it) {
+            const int row = it ? commands_->indexOfTopLevelItem(it) : -1;
+            if(row < 0 || row >= sectionStart_.size()) return;
+            QTextCursor c(detail_->document());
+            c.setPosition(sectionStart_.at(row));
+            detail_->setTextCursor(c);
+            detail_->verticalScrollBar()->setValue(c.blockNumber() > 0 ? detail_->verticalScrollBar()->maximum() : 0);   // park at the end, then
+            detail_->setTextCursor(c);
+            detail_->ensureCursorVisible();
+        });
+        commands_->setCurrentItem(commands_->topLevelItem(0));
         understood_ = new QCheckBox(tr("Entendo que estes comandos poderão ser executados e quero importá-los"), this);
         understood_->setObjectName(QStringLiteral("menuEditorImportUnderstood"));
         v->addWidget(understood_);
@@ -1684,7 +1867,7 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
     connect(bb, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(bb, &QDialogButtonBox::rejected, this, &QDialog::reject);
     v->addWidget(bb);
-    resize(760, 480);
+    resize(780, 640);
     adjustToContents();
     // the dialog follows the editor's colours (it is a child of it, so the style sheet cascades)
 }
