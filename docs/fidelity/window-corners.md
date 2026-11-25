@@ -52,8 +52,12 @@ Medidas em capturas já existentes (`.state/reference`, `.state/p5/props-2026112
   (bits 0,2,4,6 = borda ladrilhada), que o Muffin publica (verificado: 170 normal, 85 maximizada, 89 em Super+Esquerda).
   A margem também sai de `contentsMargins` (24+1 → 1) e do tamanho mínimo (+2·24), e o tamanho gravado/restaurado no perfil
   (`LastWindowWidth/Height`, `launcher.cpp`, `autorundialog.cpp`) é o do **quadro visível**: a margem não vaza para a configuração.
-* **Mover/redimensionar/snap**: filhos transparentes ao mouse (`WA_TransparentForMouseEvents`); `FrameController` mede as bordas de 5 px no
-  **quadro visível** e trata a margem de sombra inteira como borda (como uma janela CSD do GTK; o Windows tem 7 px invisíveis);
+* **Mover/redimensionar/snap**: filhos transparentes ao mouse (`WA_TransparentForMouseEvents`); `FrameController` pergunta a
+  `ExplorerWindowShapeController::resizeEdgesAt()`: faixa de **8 px fora** (`kResizeOutside`) até **5 px dentro** (`kResizeInside`) do
+  **quadro visível**. O resto da margem de 24 px deixa o clique passar: no X11 a janela publica a **região de entrada** (extensão Shape,
+  tipo Input, requisição `ShapeRectangles` enviada crua porque os cabeçalhos xcb-shape não fazem parte do build) = quadro visível + 8 px,
+  refeita em Show, Resize, mudança de estado/tela/escala; janela quadrada (maximizada/tela cheia/ladrilhada) volta à área inteira.
+  O Windows tem ~7–8 px invisíveis;
   o arraste de aba para fora da janela (`tabbar.cpp`) usa o quadro visível.
 * **Reversão** (cantos retos se o usuário pedir): um só ponto, a chave de perfil `[Window] RoundedWindowCorners=false` em
   `settings.conf` (padrão = `ExplorerWindowShape::kRoundedByDefault`, hoje `true`; vale para janelas abertas depois). Sem interface de
@@ -98,7 +102,8 @@ Ver o fim deste arquivo (§7) para os números da execução final.
   não há sombra. Um WM que compõe **sem** publicar `_NET_WM_CM_S0` cai nesse modo (lado seguro). Se o usuário ligar/desligar a composição
   com o app aberto, o modo só muda na próxima janela.
 * Wayland (só o caminho "sempre compõe", sem sombra), 125 %/175 %, monitores com escalas diferentes, RTL com a barra de título invertida.
-* A margem de sombra engole cliques (como na janela de Propriedades): clicar nela redimensiona (é tratada como borda); não há região de entrada (XShape input).
+* (Resolvido na onda 6) A margem de sombra já não engole cliques: só a faixa de 8 px redimensiona; o resto é transparente à entrada. A janela de **Propriedades** ainda trata a margem dela (12 px) como antes.
+* Mudança de monitor com escala diferente: reconstrução da sombra/extents coberta por teste unitário (evento `DevicePixelRatioChange` / `screenChanged` com escala simulada); **não** exercitada com dois monitores reais.
 * Sombra de janela inativa, borda escura medida, e o raio a 125–300 % do Windows (não há capturas).
 * A restauração do maximizado/ladrilhado depende de o WM reaplicar `_GTK_FRAME_EXTENTS` (testado só com Muffin e metacity).
 * `Settings` não tem tela de Preferências para a chave `RoundedWindowCorners`.
@@ -124,3 +129,8 @@ release, então o Qt não vê o segundo clique como duplo. Sob **Muffin** maximi
 Capturas (Xephyr+Muffin GL / metacity, `docs/fidelity/window-corners/`): `canto-sup-esq-ampliado-12x.png` (compositor claro/escuro, máscara claro/escuro), `compositor-escuro.png`, `sem-compositor-claro.png`, `maximizada-reta.png`. Inspecionadas a olho: arco liso com antialias e borda contínua no compositor (sombra suave, sem pixel preto ou entalhe); degraus de 1 px e sem canto preto na máscara; maximizada reta, borda de 1 px, sem margem.
 
 **Conflito com `phase8/polish-bars` (9260162)**: `git merge-tree` com este ramo não acusa conflito textual (explorerchrome.cpp, tests/CMakeLists.txt, tst_explorerchrome.cpp tocam trechos distintos). Risco semântico não testado: `tst_bars` mede glifos nas barras em coordenadas da janela (no offscreen a margem é 0, então não deveria mudar) e o teste do botão Fechar de ambos os ramos mexe perto do mesmo laço.
+
+## 8. Onda 6 (polimento)
+* **Região de entrada** (RED→GREEN no verificador X11, Xephyr + Muffin): na base, arrastar a 20 px fora do quadro redimensionava (largura 1230→1250) e a janela estava sob o ponteiro a 20 px; depois, o arraste a 20 px não redimensiona, a 4 px redimensiona, a janela está sob o ponteiro a 4 e 7 px e **não** a 20 px, `input_shape` = [16,16,quadro+16]; maximizada = área inteira; restaurada = quadro + faixa de novo. Sem compositor (metacity) tudo igual ao antes.
+* `makeShadow` não aloca imagem do tamanho da janela com margem 0 (o `Source` transparente que ela fazia, para o repaint parcial começar do vazio, virou `fillRect` transparente no backdrop); `of()` é busca em registro, não varredura dos filhos a cada MouseMove.
+* Botão Fechar: o quadrado de canto da janela deixou de ser ignorado no teste; cada pixel tem de ser placa, anel, mistura com a cor da faixa/janela ou transparente.
