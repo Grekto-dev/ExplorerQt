@@ -282,6 +282,15 @@ private Q_SLOTS:
         QTest::qWait(500);
         QVERIFY(!flyout());
     }
+    void hidingTheBarDismissesTheFlyout() {   // what a tab switch does to the bar of the tab that is left
+        auto w = openAt(dir(QStringLiteral("Alfa")));
+        auto* seg = lastSeg(w.get());
+        QTRY_VERIFY(seg->property("explorerChevron").toBool());
+        openChevron(seg);
+        QTRY_VERIFY(flyout() && itemsOf(flyout()).size() == 2);
+        barOf(w.get())->hide();
+        QTRY_VERIFY(!flyout());
+    }
     void closingTheWindowWhileLoadingIsSafe() {
         BreadcrumbBehavior::setWorkerDelayForTests(500);
         auto w = openAt(dir(QStringLiteral("muitas")));

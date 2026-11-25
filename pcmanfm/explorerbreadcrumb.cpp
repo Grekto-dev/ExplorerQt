@@ -762,6 +762,12 @@ void BreadcrumbBehavior::refresh() {
             segment->style()->unpolish(segment);
             segment->style()->polish(segment);
             segment->updateGeometry();
+            // The probe answers after the first layout: the last crumb gets (or loses) its chevron room later, which pushes it towards the
+            // right edge. Re-lay out and keep the current crumb in view, as PathBar does when it toggles a button.
+            if(i == segs.size() - 1 && segment->isChecked()) {
+                if(content_->layout()) content_->layout()->activate();
+                area_->ensureWidgetVisible(segment, 1);
+            }
         }
     }
     overlay_->update();

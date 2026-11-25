@@ -924,13 +924,14 @@ private:
         area->setObjectName(QStringLiteral("propsPageScroll"));
         area->setFrameShape(QFrame::NoFrame);
         area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-        area->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        area->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);   // sizeBodies() turns it on when the content overflows
         area->viewport()->setAutoFillBackground(false);
         auto* body = new QWidget;
         body->setObjectName(QStringLiteral("propsPageBody"));
         body->resize(pageFrame_->width() - 2, pageFrame_->height() - 2);
         area->setWidget(body);
         area->setGeometry(1, 1, pageFrame_->width() - 2, pageFrame_->height() - 2);
+        area->viewport()->setGeometry(0, 0, area->width(), area->height());   // (a frame-less area still starts with the 1 px frame offset until its first layout: positions measured now must be final)
         area->setVisible(strip_->rowCount() == 0 || pages_.isEmpty());
         pages_ << body;
         scrolls_ << area;
@@ -980,9 +981,13 @@ private:
     // Body height = what its content needs (General/Security know theirs), never less than the area: the excess scrolls.
     void sizeBodies() {
         const int w = pageFrame_->width() - 2, h = pageFrame_->height() - 2;
-        for(QWidget* body : pages_) {
+        for(int i = 0; i < pages_.size(); ++i) {
+            QWidget* body = pages_[i];
             const int need = body == general_ ? generalBottom_ : body == security_ ? securityBottom_ : 0;
             body->resize(w, qMax(h, need));
+            // The bar exists only while the content really overflows: an "as needed" bar left over from a transient state (the page is laid out
+            // before the window has grown to fit it) would take 10 px of the page and move the content for good.
+            scrolls_[i]->setVerticalScrollBarPolicy(need > h ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
         }
     }
     // True when the window was kept inside the screen and a page therefore scrolls (tests, diagnostics).

@@ -286,7 +286,7 @@ private Q_SLOTS:
     // (declared reduction) and its page scrolls, so nothing is cut or unreachable.
     void windowIsCappedToTheScreenAndThePageScrolls() {
         QVERIFY(touch(p("cap.txt"), "x"));
-        struct Restore { QFont font = QApplication::font(); ~Restore() { QApplication::setFont(font); qunsetenv("EXPLORER_PROPS_SCREEN"); } } restore;
+        struct Restore { QFont font = QApplication::font(); ~Restore() { QApplication::setFont(font); qputenv("EXPLORER_PROPS_SCREEN", "3000x2000"); } } restore;
         QFont big = QApplication::font();
         big.setPixelSize(18);   // scale 1.5: the reference window is 545 x 747
         QApplication::setFont(big);
@@ -1089,6 +1089,9 @@ int main(int argc, char** argv) {
     qputenv("DBUS_SESSION_BUS_ADDRESS", QByteArray("unix:path=" + isolated.filePath(QStringLiteral("no-bus")).toUtf8()));
     qputenv("QT_QPA_PLATFORM", QByteArray("offscreen"));
     qputenv("QT_QPA_PLATFORMTHEME", QByteArray());
+    // The offscreen screen is 800x600 physical (400x300 logical at DPR 2) and Properties is now capped to the usable screen; the pixel
+    // suites measure the full-size window, so they run with a pretend big screen. windowIsCappedToTheScreenAndThePageScrolls sets its own.
+    qputenv("EXPLORER_PROPS_SCREEN", "3000x2000");
     qunsetenv("EXPLORER_ICON_SET");
     qunsetenv("GTK_THEME");
     qunsetenv("QT_STYLE_OVERRIDE");
