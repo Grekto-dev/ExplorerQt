@@ -11,7 +11,9 @@
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
+#include <QAction>
 #include <QApplication>
+#include <QPainter>
 #include <QImage>
 #include <QPalette>
 #include <QScopeGuard>
@@ -213,6 +215,59 @@ private Q_SLOTS:
         QVERIFY2(near(run.last, dev(tree->viewport()->width() - 27) - 1), qPrintable(QStringLiteral("last %1 of %2 (viewport - 28 wanted)").arg(run.last).arg(run.imageWidth)));
         QVERIFY2(barLeft >= tree->viewport()->width() - 1 && barLeft < tree->width(), "the bar sits at the right of the viewport");
         QVERIFY2(run.last < dev(barLeft), qPrintable(QStringLiteral("the line must end before the scroll bar: last %1, bar left %2 px, viewport %3, tree %4").arg(run.last).arg(dev(barLeft)).arg(tree->viewport()->width()).arg(tree->width())));
+    }
+
+    // Wave 7, item H1. "Excluir" of the command bar owns the glyph of the ACTIVE icon set (Fluent or clean, light/dark): applying the
+    // settings (OK / Aplicar in the Options) rebuilt it from the system theme ("user-trash" / "edit-delete", the blue bin). The pixels of
+    // the button's icon, and the icon the action carries, must be exactly what they were before, with the trash switch on AND off.
+    static QImage paintIcon(const QIcon& icon, int side) {
+        QImage image(QSize(qRound(side * dpr()), qRound(side * dpr())), QImage::Format_ARGB32_Premultiplied);
+        image.setDevicePixelRatio(dpr());
+        image.fill(Qt::transparent);
+        QPainter painter(&image);
+        icon.paint(&painter, QRect(0, 0, side, side), Qt::AlignCenter, QIcon::Normal, QIcon::Off);
+        return image;
+    }
+    static bool hasInk(const QImage& image) {
+        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(qAlpha(image.pixel(x, y)) > 64) return true;
+        return false;
+    }
+private Q_SLOTS:
+    void deleteIconKeepsTheSetAfterTheOptionsAreApplied_data() {
+        QTest::addColumn<bool>("dark"); QTest::addColumn<bool>("trash");
+        QTest::newRow("light/trash") << false << true; QTest::newRow("light/delete") << false << false;
+        QTest::newRow("dark/trash") << true << true;   QTest::newRow("dark/delete") << true << false;
+    }
+    void deleteIconKeepsTheSetAfterTheOptionsAreApplied() {
+        QFETCH(bool, dark); QFETCH(bool, trash);
+        setScheme(dark);
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const bool originalTrash = settings.useTrash();
+        const auto restore = qScopeGuard([&] { settings.setUseTrash(originalTrash); });
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* button = named<QToolButton>(w, "explorerDelete"); QVERIFY(button);
+        const QIcon before = button->icon();
+        const QImage beforePixels = paintIcon(before, 20);
+        QVERIFY2(hasInk(beforePixels), "the Excluir glyph of the set must be visible to begin with");
+        const qint64 beforeKey = before.cacheKey();
+        const QString setName = ExplorerIcons::iconSetName();
+        for(const bool value : {trash, !trash, trash}) {
+            settings.setUseTrash(value);
+            w.updateFromSettings(settings);   // what OK / Aplicar in the Options does for every window
+            QTest::qWait(30);
+            const QByteArray tag = QByteArray(value ? "trash" : "delete") + (dark ? " dark" : " light") + " " + setName.toLatin1();
+            QCOMPARE(ExplorerIcons::iconSetName(), setName);
+            QVERIFY2(paintIcon(button->icon(), 20) == beforePixels, tag.constData());
+            QVERIFY2(button->icon().cacheKey() == beforeKey, tag.constData());
+            QVERIFY2(paintIcon(w.findChild<QAction*>(QStringLiteral("actionDelete"))->icon(), 20) == beforePixels, tag.constData());
+            QCOMPARE(button->toolTip(), value ? QStringLiteral("Mover para a Lixeira") : QStringLiteral("Excluir"));   // the label still follows the switch
+        }
+        // and the glyph still follows the colour scheme afterwards (the icon engine, not a snapshot of one scheme)
+        setScheme(!dark);
+        const QImage flipped = paintIcon(button->icon(), 20);
+        QVERIFY(hasInk(flipped));
+        QVERIFY2(flipped != beforePixels, "the glyph must change with the scheme");
     }
 
 private:

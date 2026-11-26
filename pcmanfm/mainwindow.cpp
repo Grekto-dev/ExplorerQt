@@ -2607,7 +2607,8 @@ void MainWindow::updateFromSettings(Settings& settings) {
 
     // menu
     ui.actionDelete->setText(settings.useTrash() ? tr("&Move to Trash") : tr("&Delete"));
-    ui.actionDelete->setIcon(settings.useTrash() ? QIcon::fromTheme(QStringLiteral("user-trash")) : QIcon::fromTheme(QStringLiteral("edit-delete")));
+    // No setIcon here: the glyph of Excluir belongs to the command bar (setupExplorerChrome, the active icon set, light/dark through the
+    // icon engine). Rebuilding it from the system theme on every OK / Aplicar swapped it for the theme's blue bin.
     updateExplorerDeleteLabel();
 
     // side pane
