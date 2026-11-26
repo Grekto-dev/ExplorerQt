@@ -824,6 +824,36 @@ private Q_SLOTS:
             delete box;
         }
     }
+    // A Portuguese sentence (accented letters) written as a bare literal reaches the screen in Portuguese whatever the language is: every such
+    // literal of the sources must be an argument of tr()/translate()/QT_TR_NOOP/QT_TRANSLATE_NOOP (or the continuation of one). The two
+    // developer-only tables (why a Windows row is absent from a menu, never shown) are the declared exceptions.
+    void noAccentedLiteralEscapesTheCatalogues() {
+        static const QRegularExpression accented(QStringLiteral("[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]"));
+        static const QRegularExpression marked(QStringLiteral("(?:\\btr\\s*\\(|\\btranslate\\s*\\(\\s*\\x22[^\\x22]*\\x22\\s*,|QT_TR_NOOP\\s*\\(|QT_TRANSLATE_NOOP\\s*\\(\\s*\\x22[^\\x22]*\\x22\\s*,)\\s*$"));   // \x22 = the quote
+        const QDir dir(QStringLiteral(SRC_DIR));
+        QStringList bad;
+        for(const QString& name : dir.entryList({QStringLiteral("*.cpp"), QStringLiteral("*.h")}, QDir::Files)) {
+            if(name == QLatin1String("explorercontextmenu.h") || name == QLatin1String("explorernavmenu.cpp")) continue;   // developer-only omission reasons
+            QFile f(dir.filePath(name));
+            if(!f.open(QIODevice::ReadOnly)) continue;
+            const QString src = QString::fromUtf8(f.readAll());
+            const QString blank = blankedSource(src);   // same length: comments and literal contents blanked
+            qsizetype last = 0; bool lastOk = false;
+            for(qsizetype i = 0; i < src.size();) {
+                if(blank.at(i) != QLatin1Char('"')) { ++i; continue; }
+                const qsizetype end = blank.indexOf(QLatin1Char('"'), i + 1);
+                if(end < 0) break;
+                const QString text = src.mid(i + 1, end - i - 1);
+                const QString gap = blank.mid(last, i - last).trimmed();
+                const bool continuation = last > 0 && gap.isEmpty();
+                const bool ok = continuation ? lastOk : marked.match(blank.left(i).trimmed().right(80)).hasMatch();
+                if(accented.match(text).hasMatch() && !ok && !blank.mid(src.lastIndexOf(QLatin1Char('\n'), i) + 1, 4).trimmed().startsWith(QLatin1String("#")))
+                    bad << name + QStringLiteral(": ") + text.left(50);
+                last = end + 1; lastOk = ok; i = end + 1;
+            }
+        }
+        QVERIFY2(bad.isEmpty(), qPrintable(QString::number(bad.size()) + QStringLiteral(" accented literals outside tr(): ") + bad.mid(0, 12).join(QStringLiteral("\n  "))));
+    }
     // ... and the en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in a string
     // that has no finished English text), over the strings of the source.
     void enCatalogueCoversEveryPortugueseSource() {

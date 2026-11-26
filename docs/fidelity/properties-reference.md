@@ -66,7 +66,7 @@ item em vez de abrir outra: não implementado (não medido).
 
 Valores 1× adicionais (pt-BR): `64,0 KB (65.536 bytes)`, `0 bytes`, `sábado, 14 de novembro de 2026, 16:35:01`
 (testes `formatSizePtBr`, `formatDatePtBr`). Tamanho usa 3 algarismos significativos truncados como o Explorer
-(`2047 → 1,99 KB`). `defaultLocale()` usa a locale do sistema; se for `C`/inglês usa pt-BR porque a UI é em português.
+(`2047 → 1,99 KB`). `defaultLocale()` usa a locale do sistema; só `C` (nenhum idioma escolhido) usa pt-BR, a língua-fonte. Inglês e demais idiomas mantêm a sua própria (onda 10: antes o inglês caía em pt-BR e a janela mostrava legendas em inglês com data em português). Em inglês a data longa é «Saturday, November 14, 2026, 4:35:01 PM» (data longa da locale, vírgula, hora com segundos e sem fuso; o espaço fino U+202F do CLDR vira espaço comum) e os tamanhos usam o ponto decimal («1.99 KB (2,047 bytes)»; testes `formatsEnUs`, `defaultLocaleKeepsEnglishAndMapsOnlyCToPtBr`).
 
 ## Abas
 
