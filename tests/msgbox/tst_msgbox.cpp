@@ -21,6 +21,8 @@
 #include <QLabel>
 #include <QPainter>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QScreen>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -1057,6 +1059,73 @@ private Q_SLOTS:
             QCOMPARE(box.exec(), int(QMessageBox::No));
             QVERIFY2(ExplorerMessageBoxFilter::panelOf(&box)->defaultButton() == ExplorerMessageBoxFilter::panelOf(&box)->buttonForId(QMessageBox::No), qPrintable(QStringLiteral("round %1").arg(round)));
         }
+    }
+
+
+    // F-01: a text that does not fit the screen (a 255-character name without spaces, the output of a custom action: thousands of lines) must
+    // not make the box bigger than the screen: it is capped at ~90 % of the available area, a long word breaks, a long text scrolls, and every
+    // button stays on the screen and clickable.
+    void boxesLargerThanTheScreenAreCappedWrappedAndScrollable() {
+        const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
+        QString longName;   // 255 wide characters, no space: wider than the screen at every font scale of the matrix
+        for(int i = 0; i < 255; ++i) longName += QLatin1Char(i % 2 ? 'M' : 'W');
+        QStringList lines;
+        for(int i = 1; i <= 10000; ++i) lines << QStringLiteral("linha %1 da saída da ação personalizada").arg(i);
+        const QString huge = lines.join(QLatin1Char('\n'));
+        const QString big = QStringList(lines.mid(0, 2000)).join(QLatin1Char('\n'));   // (still 30 000 px tall: 28 screens; 10 000 lines in every cell would cost a minute)
+        struct Case { QString name, text, info; QMessageBox::StandardButtons buttons; bool scrolls; };
+        const QList<Case> cases = {
+            {QStringLiteral("name255"), QStringLiteral("Não foi possível renomear \"%1\".").arg(longName), QString(), QMessageBox::Ok, false},
+            {QStringLiteral("name255-only"), longName, QStringLiteral("Tente outro nome."), QMessageBox::Ok | QMessageBox::Cancel, false},
+            {QStringLiteral("lines10000"), huge, QString(), QMessageBox::Ok, true},
+            {QStringLiteral("info2000"), QStringLiteral("A ação terminou:"), big, QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel, true},
+        };
+        QStringList problems;
+        for(auto profile : {Spec::Profile::Win32, Spec::Profile::Confirm, Spec::Profile::Shell}) {
+            ExplorerMessageBoxFilter::setProfile(profile);
+            for(const Case& c : cases) {
+                const QString tag = QStringLiteral("%1 profile=%2").arg(c.name).arg(int(profile));
+                QMessageBox box(QMessageBox::Information, QStringLiteral("Ação"), c.text, c.buttons);
+                if(!c.info.isEmpty()) box.setInformativeText(c.info);
+                if(!show(&box).isEmpty()) { problems << tag + QStringLiteral(" not exposed"); continue; }
+                auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
+                if(!panel) { problems << tag + QStringLiteral(" not dressed: ") + ExplorerMessageBoxFilter::notDressedReason(&box); box.close(); continue; }
+                const QRect frame = QRect(box.mapToGlobal(panel->frameRect().topLeft()), panel->frameRect().size());
+                if(!avail.contains(frame)) problems << QStringLiteral("%1: frame %2x%3 at %4,%5 outside the %6x%7 screen").arg(tag).arg(frame.width()).arg(frame.height()).arg(frame.x()).arg(frame.y()).arg(avail.width()).arg(avail.height());
+                if(frame.width() > avail.width() * 0.91 || frame.height() > avail.height() * 0.91) problems << QStringLiteral("%1: frame %2x%3 over ~90 % of the screen").arg(tag).arg(frame.width()).arg(frame.height());
+                for(QAbstractButton* b : panel->buttons()) {
+                    const QRect r(b->mapToGlobal(QPoint(0, 0)), b->size());
+                    if(!avail.contains(r) || !QRect(frame).contains(r)) problems << QStringLiteral("%1: button \"%2\" at %3,%4 not inside the screen / frame").arg(tag, b->text()).arg(r.x()).arg(r.y());
+                }
+                const QRect closeR(panel->chrome()->closeButton()->mapToGlobal(QPoint(0, 0)), panel->chrome()->closeButton()->size());
+                if(!avail.contains(closeR)) problems << tag + QStringLiteral(": the title bar's X is off the screen");
+                QLabel* l = panel->textLabel();
+                for(QLabel* label : {panel->textLabel(), panel->informativeLabel()}) {
+                    if(!label->isVisibleTo(panel) || label->text().isEmpty()) continue;
+                    const QRect lr(label->mapTo(panel, QPoint(0, 0)), label->size());
+                    if(lr.right() > panel->frameRect().right() && !c.scrolls) problems << tag + QStringLiteral(": a text label sticks out of the frame (word not broken)");
+                }
+                if(c.scrolls) {
+                    auto* area = panel->findChild<QScrollArea*>();
+                    if(!area || !area->isVisibleTo(panel)) problems << tag + QStringLiteral(": the long text does not scroll");
+                    else {
+                        QScrollBar* sb = area->verticalScrollBar();
+                        if(sb->maximum() <= 0) problems << tag + QStringLiteral(": nothing to scroll");
+                        sb->setValue(sb->maximum());
+                        QLabel* last = c.info.isEmpty() ? l : panel->informativeLabel();
+                        const int bottom = last->mapTo(area->viewport(), QPoint(0, last->height())).y();
+                        if(bottom > area->viewport()->height() + 1) problems << QStringLiteral("%1: the last line is not reachable (bottom %2 > view %3)").arg(tag).arg(bottom).arg(area->viewport()->height());
+                    }
+                }
+                // reachable: a click on the first button answers
+                QAbstractButton* target = panel->defaultButton();
+                QTimer::singleShot(0, &box, [&] { QTest::mouseClick(target, Qt::LeftButton); });
+                const int rc = box.exec();
+                if(rc != panel->idOf(target)) problems << QStringLiteral("%1: clicking the default button gave %2").arg(tag).arg(rc);
+            }
+        }
+        ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
     }
 
     // ---- shadow margin and the opaque fallback -----------------------------------------------------------------------------------

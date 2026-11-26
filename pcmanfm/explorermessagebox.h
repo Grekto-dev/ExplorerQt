@@ -48,6 +48,7 @@ struct ExplorerDialogTheme;
 class QAbstractButton;
 class QKeyEvent;
 class QLabel;
+class QScrollArea;
 
 struct ExplorerMessageBoxSpec {
     enum class Severity { None, Information, Warning, Critical, Question };
@@ -182,6 +183,7 @@ private:
     ExplorerMessageBoxMetrics m_{};
     QLabel* text_ = nullptr;
     QLabel* info_ = nullptr;
+    QScrollArea* scroll_ = nullptr;   // only when the text is taller than ~90 % of the screen: holds the two labels and scrolls them
     QList<QLabel*> dataLabels_;
     QList<QAbstractButton*> buttons_;
     QList<int> ids_;

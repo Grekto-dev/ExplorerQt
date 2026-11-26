@@ -25,6 +25,8 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSvgRenderer>
 #include <QTextDocumentFragment>
 #include <QWindow>
@@ -379,14 +381,66 @@ int longestWord(const QString& text, Qt::TextFormat f, const QFontMetrics& fm) {
     return best;
 }
 
+// The screen a box belongs to (its owner's, else the cursor's, else the primary one).
+const QScreen* screenFor(const QWidget* reference) {
+    const QWidget* owner = reference ? reference->window() : nullptr;
+    const QScreen* screen = owner ? owner->screen() : nullptr;
+    if(!screen) screen = QGuiApplication::screenAt(QCursor::pos());
+    if(!screen) screen = QGuiApplication::primaryScreen();
+    return screen;
+}
+
+// A word that is longer than the text column breaks anywhere: a zero-width space gives QLabel the break opportunity it lacks (it only breaks at
+// spaces and hyphens, so a 255-character name made the box wider than the monitor). Tags and entities of a rich text are left alone.
+QString breakLongWords(const QString& text, bool rich, const QFontMetrics& fm, int maxPx) {
+    if(maxPx <= 0) return text;
+    QString out;
+    out.reserve(text.size() + text.size() / 8);
+    int wordW = 0;
+    bool inTag = false;
+    // Nothing to do unless some run of non-space characters is long enough to reach the limit even at the font's widest glyph (measuring every
+    // character of a 10 000-line text costs a second).
+    const int widest = std::max(1, fm.maxWidth());
+    const int runNeeded = maxPx / widest;
+    int run = 0, longestRun = 0;
+    for(const QChar c : text) { if(c.isSpace() || c == QLatin1Char('-')) run = 0; else longestRun = std::max(longestRun, ++run); }
+    if(longestRun <= runNeeded) return text;
+    for(int i = 0; i < text.size(); ++i) {
+        const QChar c = text.at(i);
+        if(rich) {
+            if(c == QLatin1Char('<')) inTag = true;
+            if(inTag) { out += c; if(c == QLatin1Char('>')) inTag = false; continue; }
+        }
+        if(c.isSpace() || c == QLatin1Char('-')) { out += c; wordW = 0; continue; }
+        QString raw(c), shown(c);
+        if(rich && c == QLatin1Char('&')) {
+            const int semi = text.indexOf(QLatin1Char(';'), i);
+            if(semi > i && semi - i <= 10) { raw = text.mid(i, semi - i + 1); shown = QTextDocumentFragment::fromHtml(raw).toPlainText(); i = semi; }
+        } else if(c.isHighSurrogate() && i + 1 < text.size()) {
+            raw += text.at(i + 1);
+            shown = raw;
+            ++i;
+        }
+        const int w = fm.horizontalAdvance(shown);
+        if(wordW > 0 && wordW + w > maxPx) { out += QChar(0x200B); wordW = 0; }
+        out += raw;
+        wordW += w;
+    }
+    return out;
+}
+
 // `link` colours the anchors of a rich text: QTextDocument takes the link colour of an HTML anchor from the APPLICATION palette (not from the
 // label's), so a box that is white in a dark application would keep the dark theme's pale blue; an own <style> rule is the only way to set it.
-QLabel* makeLabel(QWidget* parent, const QString& text, Qt::TextFormat f, const QString& name, const QColor& link) {
+QString richPrefix(const QColor& link) { return QStringLiteral("<style>a { color: %1; }</style>").arg(link.name()); }
+
+QLabel* makeLabel(QWidget* parent, const QString& text, Qt::TextFormat f, const QString& name, const QColor& link, const QColor& ink) {
     auto* l = new QLabel(parent);
     l->setObjectName(name);
+    // The colour comes first: a stylesheet applied to a label that already holds a 10 000-line text lays it out again.
+    l->setStyleSheet(QStringLiteral("QLabel { color: %1; background: transparent; }").arg(ink.name()));
     if(mightBeRich(text, f)) {
         l->setTextFormat(Qt::RichText);
-        l->setText(QStringLiteral("<style>a { color: %1; }</style>").arg(link.name()) + text);
+        l->setText(richPrefix(link) + text);
     } else {
         l->setTextFormat(f);
         l->setText(text);
@@ -456,6 +510,7 @@ QRect ExplorerMessageBoxPanel::footerRect() const {
 }
 
 QRect ExplorerMessageBoxPanel::textRect() const {
+    if(scroll_) return scroll_->geometry();   // the labels live in its scrolling content
     QRect r;
     for(const QLabel* l : {text_, info_}) if(l && l->isVisibleTo(this) && !l->text().isEmpty()) r = r.united(l->geometry());
     return r;
@@ -473,15 +528,18 @@ QAbstractButton* ExplorerMessageBoxPanel::defaultButton() const { return buttonF
 
 void ExplorerMessageBoxPanel::centerOnScreen(QWidget* host, const QSize& visible, int margin, const QWidget* reference, bool overOwner) {
     const QWidget* owner = reference ? reference->window() : nullptr;
-    const QScreen* screen = nullptr;
-    if(owner) screen = owner->screen();
-    if(!screen) screen = QGuiApplication::screenAt(QCursor::pos());
-    if(!screen) screen = QGuiApplication::primaryScreen();
+    const QScreen* screen = screenFor(reference);
     if(!screen) return;
     QPoint c = screen->geometry().center();
     if(overOwner && owner && owner->isVisible() && !owner->isMinimized()) c = owner->frameGeometry().center();   // M-B: centred on the Explorer window
-    host->move(c.x() - visible.width() / 2 - margin + (visible.width() % 2 ? 1 : 0),
-               c.y() - visible.height() / 2 - margin + (visible.height() % 2 ? 1 : 0));
+    int x = c.x() - visible.width() / 2 - margin + (visible.width() % 2 ? 1 : 0);
+    int y = c.y() - visible.height() / 2 - margin + (visible.height() % 2 ? 1 : 0);
+    // The whole frame (title bar and buttons) stays on the screen, whatever the owner's position or the box's size: a title bar above the top
+    // edge cannot be dragged back by anyone.
+    const QRect avail = screen->availableGeometry();
+    x = std::max(avail.left() - margin, std::min(x, avail.right() + 1 - visible.width() - margin));
+    y = std::max(avail.top() - margin, std::min(y, avail.bottom() + 1 - visible.height() - margin));
+    host->move(x, y);
 }
 
 bool ExplorerMessageBoxPanel::pressMnemonic(const QKeyEvent* e) {
@@ -515,6 +573,8 @@ void ExplorerMessageBoxPanel::build() {
     dataLabels_.clear();
     delete text_; delete info_;
     text_ = info_ = nullptr;
+    delete scroll_;   // (the labels inside it went first)
+    scroll_ = nullptr;
 
     const bool forcedDark = qgetenv("EXPLORER_MSGBOX_THEME") == "dark", forcedLight = qgetenv("EXPLORER_MSGBOX_THEME") == "light";
     dark_ = spec_.appearance == Spec::Appearance::Dark ||
@@ -545,8 +605,8 @@ void ExplorerMessageBoxPanel::build() {
     const QFontMetrics ifm(instructionFont);
     chrome_->setFooter(m_.footerPadTop + m_.buttonHeight + m_.footerPadBottom);
 
-    text_ = makeLabel(this, spec_.text, spec_.textFormat, QStringLiteral("explorerMsgText"), theme.link);
-    info_ = makeLabel(this, spec_.informativeText, spec_.textFormat, QStringLiteral("explorerMsgInformative"), theme.link);
+    text_ = makeLabel(this, spec_.text, spec_.textFormat, QStringLiteral("explorerMsgText"), theme.link, spec_.instruction ? theme.instruction : theme.text);
+    info_ = makeLabel(this, spec_.informativeText, spec_.textFormat, QStringLiteral("explorerMsgInformative"), theme.link, theme.text);
     text_->setWordWrap(true);
     info_->setWordWrap(true);
     info_->setVisible(!spec_.informativeText.isEmpty());
@@ -568,14 +628,12 @@ void ExplorerMessageBoxPanel::build() {
     // `QWidget { color: <the app's text> }` (near white in the dark theme), which cascades into every child window and beats a widget
     // palette. The painted body is the BOX's own (white in Win32, the theme's in Shell / Confirm), so each label states its colour in a
     // stylesheet of its own: the widget's own sheet is always preferred to an inherited one.
-    auto inkCss = [](const QColor& c) { return QStringLiteral("QLabel { color: %1; background: transparent; }").arg(c.name()); };
-    for(QLabel* l : QList<QLabel*>{text_, info_}) { l->setStyleSheet(inkCss(theme.text)); l->setPalette(pal); }
-    for(QLabel* l : dataLabels_) { l->setStyleSheet(inkCss(theme.text)); l->setPalette(pal); }
+    for(QLabel* l : QList<QLabel*>{text_, info_}) l->setPalette(pal);
+    for(QLabel* l : dataLabels_) { l->setStyleSheet(QStringLiteral("QLabel { color: %1; background: transparent; }").arg(theme.text.name())); l->setPalette(pal); }
     if(spec_.instruction) {
         text_->setFont(instructionFont);
         QPalette ip = pal;
         ip.setColor(QPalette::WindowText, theme.instruction);
-        text_->setStyleSheet(inkCss(theme.instruction));
         text_->setPalette(ip);
     }
 
@@ -613,15 +671,33 @@ void ExplorerMessageBoxPanel::build() {
         l->setWordWrap(true);
         return w;
     };
+    // What a box may take of the screen it opens on: ~90 % of the available area (frame + shadow margin), like the stock box.
+    const int mg = chrome_->margin();
+    const int top = mg + m_.titleHeight;
+    int limitW = 1 << 20, limitH = 1 << 20;
+    if(const QScreen* screen = screenFor(host_ ? host_->parentWidget() : nullptr)) {
+        limitW = qRound(screen->availableGeometry().width() * 0.9) - 2 * mg;
+        limitH = qRound(screen->availableGeometry().height() * 0.9) - 2 * mg;
+    }
+    const int colLimit = std::max(120, limitW - textX - textRight);
     int wText = std::min(maxW, std::max(unwrapped(text_), unwrapped(info_)));
     wText = std::max({wText, longestWord(spec_.text, spec_.textFormat, spec_.instruction ? ifm : fm), longestWord(spec_.informativeText, spec_.textFormat, fm)});
+    wText = std::min(wText, colLimit);
+    // A word wider than the column breaks (see breakLongWords).
+    auto breakLabel = [&](QLabel* l, const QString& source, const QFontMetrics& metrics) {
+        const bool rich = mightBeRich(source, spec_.textFormat);
+        const QString broken = breakLongWords(source, rich, metrics, wText);
+        if(broken != source) l->setText(rich ? richPrefix(theme.link) + broken : broken);
+    };
+    breakLabel(text_, spec_.text, spec_.instruction ? ifm : fm);
+    breakLabel(info_, spec_.informativeText, fm);
     int dataNatural = 0;
     for(const QString& line : spec_.dataLines) dataNatural = std::max(dataNatural, fm.horizontalAdvance(line));
     const bool thumb = !spec_.dataPixmap.isNull();
     const int dataOffset = thumb ? m_.dataTextX : 0;
     const int dataAvail = std::max(60, maxW - dataOffset);
     const int wData = std::min(dataNatural, dataAvail);
-    int wCol = std::max(wText, spec_.dataLines.isEmpty() ? 0 : wData + dataOffset);
+    int wCol = std::min(std::max(wText, spec_.dataLines.isEmpty() ? 0 : wData + dataOffset), colLimit);
 
     // Width of the button strip and of the title.
     auto gapBefore = [&](int i) { return m_.buttonGap + (((i - 1) % 2 == 1) ? m_.buttonGapAlt : 0); };
@@ -629,7 +705,7 @@ void ExplorerMessageBoxPanel::build() {
     for(int i = 0; i < buttons_.size(); ++i) buttonsW += buttons_[i]->width() + (i ? gapBefore(i) : 0);
     const int needButtons = buttonsW + m_.buttonLeftMin + m_.buttonRight;
     const int needTitle = 10 + QFontMetrics(f).horizontalAdvance(spec_.title) + 32 + 10;
-    int W = std::max({textX + wCol + textRight, needButtons, needTitle, m_.minWidth});
+    int W = std::max({textX + wCol + textRight, needButtons, std::min(needTitle, std::max(limitW, needButtons)), m_.minWidth});
     if(hasIcon_) W = std::max(W, m_.minWidthWithIcon);
 
     // The wrapped text must fit its label: size the labels, then stack them.
@@ -646,14 +722,47 @@ void ExplorerMessageBoxPanel::build() {
     }
     if(info_->isVisibleTo(this)) { info_->setFixedWidth(colW); infoH = std::max(info_->heightForWidth(colW), lineH); info_->setFixedHeight(infoH); }
     const int textBlock = mainH + (mainH && infoH ? lineH : 0) + infoH;
+    const int footerH = m_.footerPadTop + m_.buttonHeight + m_.footerPadBottom;
+    int H = 0, textCap = -1, sbW = 0;
+    for(int pass = 0;; ++pass) {   // pass 1 only when the text block is taller than the screen allows: it then scrolls in a viewport
     int y = spec_.instruction && !hasIcon_ ? m_.instructionTop : m_.textTop;
     if(hasIcon_ && m_.textTopCentered >= 0 && textBlock <= m_.iconSize) y = m_.iconTop + (m_.iconSize - textBlock) / 2 + m_.textTopCentered;
     const int textTopY = y;
-    const int mg = chrome_->margin();
-    const int top = mg + m_.titleHeight;
     int blockBottom = y;
-    if(mainH) { text_->move(mg + textX, top + y - (mainLabelH - mainH) / 2); y += mainH; blockBottom = y; }
-    if(infoH) { y += mainH ? lineH : 0; info_->move(mg + textX, top + y); y += infoH; blockBottom = y; }
+    if(textCap >= 0 && textCap < textBlock) {
+        if(!scroll_) {
+            scroll_ = new QScrollArea(this);
+            scroll_->setObjectName(QStringLiteral("explorerMsgScroll"));
+            scroll_->setFrameShape(QFrame::NoFrame);
+            scroll_->setFocusPolicy(Qt::NoFocus);
+            scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+            scroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+            scroll_->verticalScrollBar()->setFocusPolicy(Qt::NoFocus);
+            auto* content = new QWidget;
+            content->setAutoFillBackground(false);
+            scroll_->setWidget(content);
+            scroll_->viewport()->setAutoFillBackground(false);
+            QPalette sp;   // the scroll bar is drawn by the application's style from THIS palette: the box's own colours, not the app's
+            sp.setColor(QPalette::Window, theme.body); sp.setColor(QPalette::Base, theme.body); sp.setColor(QPalette::WindowText, theme.text);
+            sp.setColor(QPalette::Text, theme.text); sp.setColor(QPalette::ButtonText, theme.text);
+            sp.setColor(QPalette::Button, theme.msgButtonFill.alpha() ? theme.msgButtonFill : theme.footer);
+            sp.setColor(QPalette::Mid, theme.msgButtonBorder); sp.setColor(QPalette::Dark, theme.msgButtonBorder);
+            scroll_->setPalette(sp);
+            for(QLabel* l : {text_, info_}) { l->setParent(content); l->show(); }
+        }
+        sbW = scroll_->verticalScrollBar()->sizeHint().width();
+        QWidget* content = scroll_->widget();
+        content->resize(colW, textBlock);
+        text_->move(0, 0);
+        info_->move(0, mainH ? mainH + lineH : 0);
+        scroll_->setGeometry(mg + textX, top + y, colW + sbW, textCap);
+        scroll_->show();
+        y += textCap;
+        blockBottom = y;
+    } else {
+        if(mainH) { text_->move(mg + textX, top + y - (mainLabelH - mainH) / 2); y += mainH; blockBottom = y; }
+        if(infoH) { y += mainH ? lineH : 0; info_->move(mg + textX, top + y); y += infoH; blockBottom = y; }
+    }
     dataRect_ = QRect();
     thumbRect_ = QRect();
     if(!spec_.dataLines.isEmpty() || thumb) {
@@ -685,8 +794,11 @@ void ExplorerMessageBoxPanel::build() {
         blockBottom = y + dataH;
     }
     const int body = std::max(hasIcon_ ? m_.minBodyHeight : 0, blockBottom + m_.textBottom);
-    const int footerH = m_.footerPadTop + m_.buttonHeight + m_.footerPadBottom;
-    const int H = m_.titleHeight + body + m_.footerSeparator + footerH + 1;
+    H = m_.titleHeight + body + m_.footerSeparator + footerH + 1;
+    if(pass == 0 && H > limitH && textBlock > 3 * lineH) { textCap = std::max(3 * lineH, textBlock - (H - limitH)); continue; }
+    break;
+    }
+    if(scroll_) W += sbW;   // room for the scroll bar next to the column
     visible_ = QSize(W, H);
     chrome_->setVisibleSize(W, H);
     iconRect_ = hasIcon_ ? QRect(mg + m_.iconX, top + m_.iconTop, m_.iconSlotW ? m_.iconSlotW : m_.iconSize, m_.iconSlotH ? m_.iconSlotH : m_.iconSize) : QRect();
@@ -700,6 +812,7 @@ void ExplorerMessageBoxPanel::build() {
     }
     setGeometry(0, 0, outerSize().width(), outerSize().height());
     for(QWidget* w : QList<QWidget*>{text_, info_}) w->raise();
+    if(scroll_) scroll_->raise();
     for(QWidget* w : QList<QWidget*>(buttons_.begin(), buttons_.end())) w->raise();
     for(QWidget* w : QList<QWidget*>{chrome_->closeButton(), chrome_->minimizeButton()}) w->raise();
     chrome_->closeButton()->raise();
