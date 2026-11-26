@@ -8,6 +8,7 @@
 #include "explorerchrome.h"
 #include <QDialog>
 #include <functional>
+#include <string>
 #include "explorertokens.h"
 #include "explorerwindowshape.h"
 #include "exploreranimation.h"
@@ -846,6 +847,100 @@ private Q_SLOTS:
         QCOMPARE(w->width(), 1104);
         for(qsizetype i = 0; i < buttons.size(); ++i) QCOMPARE(buttons.at(i)->geometry(), wide.at(i));
         QCOMPARE(bar->grab().toImage(), before);
+    }
+    // D3 (capture of the installed app): after a command-bar menu was opened and the pointer left while it was up, «Visualizar» and «···» kept
+    // the grey hover plate. Tried to reproduce offscreen (hover on the button, click, pointer leaves while the popup grabs the mouse, popup closes by
+    // Escape or close()): the hover plate is cleared every time (Qt's closePopup() redelivers Enter/Leave from QCursor::pos()), so these two tests
+    // are NON-REGRESSION guards, not a RED: the stuck plate of the capture is not reproducible without a real X server (see hover-states.md).
+    void commandButtonHoverIsClearedWhenItsMenuClosesElsewhere_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<QString>("name");
+        QTest::addColumn<bool>("viaKeyboard");
+        for(bool dark : {false, true})
+            for(const char* name : {"explorerView", "explorerMore"})
+                for(bool key : {false, true})
+                    QTest::newRow((std::string(dark ? "dark-" : "light-") + name + (key ? "-esc" : "-close")).c_str()) << dark << QString::fromLatin1(name) << key;
+    }
+    void commandButtonHoverIsClearedWhenItsMenuClosesElsewhere() {
+        QFETCH(bool, dark); QFETCH(QString, name); QFETCH(bool, viaKeyboard);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        auto* button = w->findChild<QToolButton*>(name);
+        QVERIFY(button && button->isVisible() && button->menu());
+        parkMouse(w.get());
+        const auto plate = [&] { return button->grab().toImage().convertToFormat(QImage::Format_RGB32).pixel(4, button->height() / 2); };
+        const QRgb rest = plate();
+        QTest::mouseMove(button, button->rect().center());
+        QTest::qWait(60);
+        QVERIFY2(plate() != rest, "the pointer on the button paints the hover plate");
+        auto* menu = button->menu();
+        QTimer timer; timer.setSingleShot(true);
+        bool ran = false;
+        connect(&timer, &QTimer::timeout, menu, [&] {
+            ran = true;
+            // the pointer leaves the button towards the popup / the page, then the popup closes (Escape or a click elsewhere)
+            QCursor::setPos(w->mapToGlobal(QPoint(700, 420)));   // the pointer leaves the button (the popup grabs the mouse: no Leave reaches it)
+            QTest::qWait(30);
+            if(viaKeyboard) QTest::keyClick(menu, Qt::Key_Escape); else menu->close();
+        });
+        timer.start(0);
+        QTest::mouseClick(button, Qt::LeftButton, {}, button->rect().center());
+        if(!ran) QCoreApplication::processEvents();
+        QVERIFY(ran);
+        QTRY_VERIFY(!menu->isVisible());
+        QTest::qWait(80);
+        QVERIFY2(!button->underMouse() || button->rect().contains(button->mapFromGlobal(QCursor::pos())), "the button still claims the pointer that is over the closed popup's area");
+        QVERIFY2(plate() == rest, qPrintable(QStringLiteral("hover plate stuck: %1 vs rest %2").arg(plate(), 0, 16).arg(rest, 0, 16)));
+    }
+    // Same, with the thing the capture did: an item of the popup opens a MODAL dialog under the pointer, the pointer leaves for the desktop while the
+    // dialog is up (the blocked main window gets no Leave) and the dialog closes.
+    void commandButtonHoverIsClearedAfterAModalDialogOpenedFromItsMenu_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<QString>("name");
+        for(bool dark : {false, true})
+            for(const char* name : {"explorerView", "explorerMore"})
+                QTest::newRow((std::string(dark ? "dark-" : "light-") + name).c_str()) << dark << QString::fromLatin1(name);
+    }
+    void commandButtonHoverIsClearedAfterAModalDialogOpenedFromItsMenu() {
+        QFETCH(bool, dark); QFETCH(QString, name);
+        auto w = open(dark ? darkPalette() : lightPalette());
+        auto* button = w->findChild<QToolButton*>(name);
+        QVERIFY(button && button->isVisible() && button->menu());
+        parkMouse(w.get());
+        const auto plate = [&] { return button->grab().toImage().convertToFormat(QImage::Format_RGB32).pixel(4, button->height() / 2); };
+        const QRgb rest = plate();
+        QTest::mouseMove(button, button->rect().center());
+        QTest::qWait(60);
+        QVERIFY(plate() != rest);
+        auto* menu = button->menu();
+        QTimer timer; timer.setSingleShot(true);
+        bool ran = false, dialogShown = false;
+        connect(&timer, &QTimer::timeout, menu, [&] {
+            ran = true;
+            const QPoint onItem = menu->mapToGlobal(menu->rect().center());
+            QCursor::setPos(onItem);                         // down to an item of the popup
+            QTest::qWait(30);
+            menu->close();
+            QTimer::singleShot(0, w.get(), [&] {             // the item's action: a modal dialog opens where the pointer is
+                QDialog dlg(w.get());
+                dlg.setModal(true);
+                dlg.setGeometry(QRect(onItem - QPoint(100, 60), QSize(300, 200)));
+                QTimer::singleShot(80, &dlg, [&] {
+                    dialogShown = dlg.isVisible();
+                    QCursor::setPos(w->mapToGlobal(QPoint(5, 5)) - QPoint(0, 0));   // the pointer goes away (the main window is blocked)
+                    QTimer::singleShot(80, &dlg, &QDialog::accept);
+                });
+                dlg.exec();
+            });
+        });
+        timer.start(0);
+        QTest::mouseClick(button, Qt::LeftButton, {}, button->rect().center());
+        if(!ran) QCoreApplication::processEvents();
+        QVERIFY(ran);
+        QTRY_VERIFY_WITH_TIMEOUT(dialogShown, 3000);
+        QTest::qWait(300);
+        QCursor::setPos(w->mapToGlobal(QPoint(700, 420)));   // and then far from the bar, over the page
+        QTest::qWait(80);
+        QVERIFY2(plate() == rest, qPrintable(QStringLiteral("hover plate stuck: %1 vs rest %2").arg(plate(), 0, 16).arg(rest, 0, 16)));
     }
     void commandMenusOpenAndKeepTheirActionsAtMinimumWidth_data() {
         QTest::addColumn<bool>("dark");
