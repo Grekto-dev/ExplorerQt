@@ -22,6 +22,7 @@
 #include <QHelpEvent>
 #include <QMouseEvent>
 #include <QScrollBar>
+#include <QSet>
 #include <QTimer>
 #include <QToolTip>
 #include <QWheelEvent>
@@ -629,6 +630,7 @@ protected:
         }
     }
     void mousePressEvent(QMouseEvent* e) override {
+        if(e->button() != Qt::LeftButton) { QWidget::mousePressEvent(e); return; }   // only the primary button marks a box
         setFocus();
         const QPoint pos = e->position().toPoint();
         for(int slot = 0; slot < visible_.size(); ++slot) {
@@ -784,6 +786,16 @@ private:
     bool keyboard_ = false;
 };
 
+// The folder the header boxes speak for: its name when every row comes from one folder, else how many folders there are (the first row's
+// name would label the whole column, and the box would look like it only marks that folder's files).
+QString ExplorerConflictListDialog::foldersText(const QVector<Item>& items, bool source) {
+    if(items.isEmpty()) return QString();
+    QSet<QString> folders;
+    for(const Item& it : items) folders.insert(source ? it.source.folder : it.dest.folder);
+    if(folders.size() <= 1) return source ? items.first().source.folder : items.first().dest.folder;
+    return source ? tr("%1 pastas de origem").arg(folders.size()) : tr("%1 pastas de destino").arg(folders.size());
+}
+
 QString ExplorerConflictListDialog::titleFor(int count) {
     return count == 1 ? QStringLiteral("Conflito de Arquivo 1")
                       : QStringLiteral("%1 Conflitos de arquivo no Total").arg(ExplorerTransferFormat::count(quint64(count)));
@@ -806,8 +818,8 @@ ExplorerConflictListDialog::ExplorerConflictListDialog(const QVector<Item>& item
     sub_->setObjectName(QStringLiteral("conflictListSub"));
     sub_->setWordWrap(true);
     sub_->setGeometry(m + 26, m + 64, 470, 36);   // two lines of 12 px text (the text-fit audit asked for 34 px with a wide fallback font)
-    const QString srcFolder = items.isEmpty() ? QString() : items.first().source.folder;
-    const QString dstFolder = items.isEmpty() ? QString() : items.first().dest.folder;
+    const QString srcFolder = foldersText(items, true);
+    const QString dstFolder = foldersText(items, false);
     sourceAll_ = new FlatCheck(QString(), &th, this);
     sourceAll_->setObjectName(QStringLiteral("conflictSourceAll"));
     sourceAll_->setGeometry(m + 26 - 1, m + 119 - 3, 13 + 1 + 5, 19);
@@ -923,8 +935,8 @@ void ExplorerConflictListDialog::layoutHeaderLabels() {
         folder->setText(shown);
         folder->setToolTip(shown != name ? name : QString());
     };
-    const QString src = items_.isEmpty() ? QString() : items_.first().source.folder;
-    const QString dst = items_.isEmpty() ? QString() : items_.first().dest.folder;
+    const QString src = foldersText(items_, true);
+    const QString dst = foldersText(items_, false);
     place(sourcePrefix_, sourceFolder_, 44, 214, src);
     place(destPrefix_, destFolder_, 286, 230, dst);
 }

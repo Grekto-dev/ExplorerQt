@@ -20,6 +20,7 @@
 #include <QLabel>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QAbstractButton>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QPointer>
@@ -29,6 +30,7 @@
 #include <functional>
 #include <gio/gio.h>
 #include <memory>
+#include <sys/stat.h>
 #include <unistd.h>
 
 using ExplorerTransferFormat::count;
@@ -252,6 +254,45 @@ struct EngineRun {
         for(const QString& n : names) list.push_back(Fm::FilePath::fromLocalPath((src + QLatin1Char('/') + n).toLocal8Bit().constData()));
         Fm::FileOperation::setDialogFactory(&createExplorerTransferDialog);
         Fm::FileOperation* op = Fm::FileOperation::copyFiles(list, Fm::FilePath::fromLocalPath(dst.toLocal8Bit().constData()));
+        QSignalSpy spy(op, &Fm::FileOperation::finished);
+        const bool done = spy.count() > 0 || spy.wait(20000);
+        Fm::FileOperation::setDialogFactory(nullptr);
+        return done;
+    }
+};
+// Several sources that carry the SAME file name (a search result: /a/x.txt and /b/x.txt) towards one destination folder that already has
+// that name. Every path is raw bytes: names need not be UTF-8. `sources` are paths relative to `root`.
+struct SameNameRun {
+    QTemporaryDir root;
+    QByteArray dst;
+    QList<QByteArray> sources;
+    SameNameRun() { dst = base() + "/dst"; QDir().mkpath(QString::fromLocal8Bit(dst)); }
+    QByteArray base() const { return root.path().toLocal8Bit(); }
+    bool put(const QByteArray& path, const QByteArray& data) {   // absolute path; creates the folder
+        const int slash = path.lastIndexOf('/');
+        QDir().mkpath(QString::fromLocal8Bit(path.left(slash)));
+        const int fd = ::open(path.constData(), O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC, 0600);
+        if(fd < 0) return false;
+        const bool ok = ::write(fd, data.constData(), size_t(data.size())) == data.size();
+        ::close(fd);
+        return ok;
+    }
+    static QByteArray slurp(const QByteArray& path) {
+        const int fd = ::open(path.constData(), O_RDONLY | O_CLOEXEC);
+        if(fd < 0) return "<missing>";
+        QByteArray out;
+        char buf[256];
+        for(ssize_t n; (n = ::read(fd, buf, sizeof buf)) > 0;) out.append(buf, int(n));
+        ::close(fd);
+        return out;
+    }
+    bool exists(const QByteArray& path) const { struct stat st; return ::lstat(path.constData(), &st) == 0; }
+    bool run(bool move) {
+        Fm::FilePathList list;
+        for(const QByteArray& p : sources) list.push_back(Fm::FilePath::fromLocalPath(p.constData()));
+        Fm::FileOperation::setDialogFactory(&createExplorerTransferDialog);
+        Fm::FileOperation* op = move ? Fm::FileOperation::moveFiles(list, Fm::FilePath::fromLocalPath(dst.constData()))
+                                     : Fm::FileOperation::copyFiles(list, Fm::FilePath::fromLocalPath(dst.constData()));
         QSignalSpy spy(op, &Fm::FileOperation::finished);
         const bool done = spy.count() > 0 || spy.wait(20000);
         Fm::FileOperation::setDialogFactory(nullptr);
@@ -1733,6 +1774,33 @@ private Q_SLOTS:
         ExplorerConflictDialog::setInputShieldMsForTesting(0);
     }
 
+    // ---- L-3 / L-4 -------------------------------------------------------------------------------------------------------------------
+    void onlyTheLeftButtonMarksABoxInTheList() {
+        ExplorerConflictDialog::setInputShieldMsForTesting(0);
+        auto d = listDialog(vmFixture());
+        for(const Qt::MouseButton b : {Qt::RightButton, Qt::MiddleButton, Qt::BackButton})
+            QTest::mouseClick(d->listView(), b, Qt::NoModifier, d->boxRect(0, true).center());
+        QVERIFY(!d->keepSource(0) && !d->keepDestination(0));   // nothing was marked
+        QTest::mouseClick(d->listView(), Qt::LeftButton, Qt::NoModifier, d->boxRect(0, true).center());
+        QVERIFY(d->keepSource(0));                              // control: the primary button does
+    }
+    void theHeaderNamesTheFolderOrCountsThemWhenTheRowsComeFromSeveral() {
+        auto folderText = [](ExplorerConflictListDialog* d, const char* name) { return d->findChild<QLabel*>(QString::fromLatin1(name))->text(); };
+        {
+            auto d = listDialog(vmFixture());   // every row from "srcc" to "dstc"
+            QCOMPARE(folderText(d.get(), "conflictSourceFolder"), QStringLiteral("srcc"));
+            QCOMPARE(folderText(d.get(), "conflictDestinationFolder"), QStringLiteral("dstc"));
+        }
+        {
+            auto items = vmFixture();
+            items[3].source.folder = QStringLiteral("outra");   // a search result: sources from two folders
+            items[5].source.folder = QStringLiteral("terceira");
+            auto d = listDialog(items);
+            QCOMPARE(folderText(d.get(), "conflictSourceFolder"), QStringLiteral("3 pastas de origem"));
+            QCOMPARE(folderText(d.get(), "conflictDestinationFolder"), QStringLiteral("dstc"));   // still one destination
+        }
+    }
+
     // ---- the decision reaches the ENGINE with the right file (real FileOperation, real dialog, scripted pages) ----
     void engineGetsTheDecisionOfEachFileFromTheList() {
         EngineRun run;
@@ -1757,7 +1825,7 @@ private Q_SLOTS:
         QCOMPARE(seen.size(), 5);
         for(int i = 0; i < 5; ++i) {
             QCOMPARE(seen[i].dest.name, run.names[i]);
-            QCOMPARE(seen[i].key, run.dst + QLatin1Char('/') + run.names[i]);
+            QCOMPARE(seen[i].key, ExplorerTransferDialog::conflictKey((run.src + QLatin1Char('/') + run.names[i]).toLocal8Bit(), (run.dst + QLatin1Char('/') + run.names[i]).toLocal8Bit()));
             QCOMPARE(seen[i].source.size, quint64(run.srcData(run.names[i]).size()));
             QCOMPARE(seen[i].dest.size, quint64(run.dstData(run.names[i]).size()));
             QCOMPARE(seen[i].source.folder, QStringLiteral("src"));
@@ -1786,6 +1854,230 @@ private Q_SLOTS:
         for(const QString& n : run.names) QCOMPARE(run.read(n), run.dstData(n));
         QVERIFY(!QFile::exists(run.dst + QStringLiteral("/a (2).dat")));
     }
+    // ---- M-1: the conflict key is (source, destination): same-named sources never share a decision ----------------------------------
+    void theConflictKeyIsTheSourceAndTheDestinationInRawBytes() {
+        using T = ExplorerTransferDialog;
+        QCOMPARE(T::conflictKey("/a//x.txt", "/d//x.txt/"), T::conflictKey("/a/x.txt", "/d/x.txt"));   // the same places
+        QVERIFY(T::conflictKey("/a/x.txt", "/d/x.txt") != T::conflictKey("/b/x.txt", "/d/x.txt"));    // two sources, one destination
+        QVERIFY(T::conflictKey("/a/x.txt", "/d/x.txt") != T::conflictKey("/a/x.txt", "/e/x.txt"));    // one source, two destinations
+        QVERIFY(T::conflictKey("/d/x.txt", "/a/x.txt") != T::conflictKey("/a/x.txt", "/d/x.txt"));    // order matters
+        // names that are not UTF-8 stay distinct (fromUtf8 would turn both into U+FFFD) and distinct from the literal U+FFFD
+        QVERIFY(T::conflictKey("/s/x\xff.txt", "/d/x\xff.txt") != T::conflictKey("/s/x\xfe.txt", "/d/x\xfe.txt"));
+        QVERIFY(T::conflictKey("/s/x\xff.txt", "/d/x.txt") != T::conflictKey("/s/x\xfe.txt", "/d/x.txt"));
+        QVERIFY(T::conflictKey("/s/x\xff.txt", "/d/x.txt") != T::conflictKey("/s/x\xef\xbf\xbd.txt", "/d/x.txt"));
+        QVERIFY(T::conflictKey("/s/x.txt", "/d/ab") != T::conflictKey("/s/x.txtab", "/d/"));          // the boundary is not ambiguous
+        QVERIFY(T::conflictKey("/a/b", "/c") != T::conflictKey("/a", "/b/c"));
+    }
+
+    void twoSourcesWithTheSameNameKeepTheirOwnDecisionThroughTheEngine_data() {
+        QTest::addColumn<bool>("move");
+        QTest::addColumn<int>("first");    // R of the row of /a/x.txt
+        QTest::addColumn<int>("second");   // R of the row of /b/x.txt
+        QTest::addColumn<QByteArray>("dstAfter");
+        QTest::addColumn<bool>("aLeft");   // /a/x.txt still where it was
+        QTest::addColumn<bool>("bLeft");
+        const int S = int(R::Skip), P = int(R::Replace), K = int(R::KeepBoth);
+        // the data-loss case: Ignorar on the first, Substituir on the second, Mover. /a/x.txt must stay in /a
+        QTest::newRow("move Ignorar,Substituir") << true << S << P << QByteArray("B-new") << true << false;
+        QTest::newRow("move Substituir,Ignorar") << true << P << S << QByteArray("A-new") << false << true;
+        QTest::newRow("move Substituir,Substituir") << true << P << P << QByteArray("A-new") << false << true;   // the 2nd is left alone, never over the 1st
+        QTest::newRow("move Ignorar,Ignorar") << true << S << S << QByteArray("DST") << true << true;
+        QTest::newRow("move Manter ambos,Substituir") << true << K << P << QByteArray("B-new") << false << false;
+        QTest::newRow("copy Ignorar,Substituir") << false << S << P << QByteArray("B-new") << true << true;
+        QTest::newRow("copy Substituir,Ignorar") << false << P << S << QByteArray("A-new") << true << true;
+        QTest::newRow("copy Substituir,Substituir") << false << P << P << QByteArray("A-new") << true << true;
+    }
+    void twoSourcesWithTheSameNameKeepTheirOwnDecisionThroughTheEngine() {
+        QFETCH(bool, move);
+        QFETCH(int, first);
+        QFETCH(int, second);
+        QFETCH(QByteArray, dstAfter);
+        QFETCH(bool, aLeft);
+        QFETCH(bool, bLeft);
+        SameNameRun run;
+        const QByteArray a = run.base() + "/a/x.txt", b = run.base() + "/b/x.txt", d = run.dst + "/x.txt";
+        QVERIFY(run.put(a, "A-new") && run.put(b, "B-new") && run.put(d, "DST"));
+        run.sources = {a, b};
+        int lists = 0;
+        QVector<ExplorerConflictDialog::ConflictItem> seen;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) { return k == ExplorerConflictDialog::Kind::Multiple ? R::DecideEach : R::Cancel; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>* out) {
+            ++lists;
+            seen = items;
+            for(int i = 0; i < items.size(); ++i) out->append({items[i].key, i == 0 ? R(first) : R(second)});
+            return ExplorerConflictDialog::ListOutcome::Continue;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const bool done = run.run(move);
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY(done);
+        QCOMPARE(lists, 1);
+        QCOMPARE(seen.size(), 2);                        // two rows, one per source
+        QCOMPARE(seen[0].source.folder, QStringLiteral("a"));
+        QCOMPARE(seen[1].source.folder, QStringLiteral("b"));
+        QCOMPARE(SameNameRun::slurp(d), dstAfter);       // (the data-loss assertions first: they are the behaviour, the key is the means)
+        QCOMPARE(run.exists(a), aLeft);
+        QCOMPARE(run.exists(b), bLeft);
+        if(aLeft) QCOMPARE(SameNameRun::slurp(a), QByteArray("A-new"));   // what stays is untouched
+        if(bLeft) QCOMPARE(SameNameRun::slurp(b), QByteArray("B-new"));
+        if(first == int(R::KeepBoth)) QCOMPARE(SameNameRun::slurp(run.dst + "/x (2).txt"), QByteArray("A-new"));   // numbered, nothing lost
+        QVERIFY(seen[0].key != seen[1].key);
+    }
+
+    void namesThatAreNotUtf8KeepTheirOwnRowAndDecision() {
+        // x\xff.txt and x\xfe.txt both read back as "x\uFFFD.txt": one key for both made the first answer valid for the second
+        SameNameRun run;
+        const QByteArray n1 = "x\xff.txt", n2 = "x\xfe.txt";
+        if(!run.put(run.base() + "/s/" + n1, "S1")) QSKIP("this file system refuses names that are not UTF-8");
+        QVERIFY(run.put(run.base() + "/s/" + n2, "S2"));
+        QVERIFY(run.put(run.dst + "/" + n1, "D1") && run.put(run.dst + "/" + n2, "D2"));
+        run.sources = {run.base() + "/s/" + n1, run.base() + "/s/" + n2};
+        QVector<ExplorerConflictDialog::ConflictItem> seen;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) { return k == ExplorerConflictDialog::Kind::Multiple ? R::DecideEach : R::Cancel; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>* out) {
+            seen = items;
+            for(int i = 0; i < items.size(); ++i) out->append({items[i].key, i == 0 ? R::Skip : R::Replace});
+            return ExplorerConflictDialog::ListOutcome::Continue;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const bool done = run.run(false);
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY(done);
+        QCOMPARE(seen.size(), 2);                        // both are in the list although QFileInfo(QString) cannot find them
+        QVERIFY(seen[0].key != seen[1].key);
+        QCOMPARE(SameNameRun::slurp(run.dst + "/" + n1), QByteArray("D1"));   // Ignorar
+        QCOMPARE(SameNameRun::slurp(run.dst + "/" + n2), QByteArray("S2"));   // Substituir
+    }
+
+    void symbolicLinksAreKeyedByTheLinkNotByWhereTheyPoint() {
+        // /a/l and /b/l are links to the SAME file: the same target must not make them one row (nor the target's path the key)
+        SameNameRun run;
+        const QByteArray target = run.base() + "/target.txt", other = run.base() + "/other.txt";
+        QVERIFY(run.put(target, "T") && run.put(other, "O"));
+        QDir().mkpath(QString::fromLocal8Bit(run.base() + "/a"));
+        QDir().mkpath(QString::fromLocal8Bit(run.base() + "/b"));
+        QVERIFY(::symlink(target.constData(), QByteArray(run.base() + "/a/l").constData()) == 0);
+        QVERIFY(::symlink(target.constData(), QByteArray(run.base() + "/b/l").constData()) == 0);
+        QVERIFY(::symlink(other.constData(), QByteArray(run.dst + "/l").constData()) == 0);
+        run.sources = {run.base() + "/a/l", run.base() + "/b/l"};
+        QVector<ExplorerConflictDialog::ConflictItem> seen;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) { return k == ExplorerConflictDialog::Kind::Multiple ? R::DecideEach : R::Cancel; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>* out) {
+            seen = items;
+            for(int i = 0; i < items.size(); ++i) out->append({items[i].key, R::Skip});   // nothing is replaced
+            return ExplorerConflictDialog::ListOutcome::Continue;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const bool done = run.run(false);
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY(done);
+        QCOMPARE(seen.size(), 2);
+        QVERIFY(seen[0].key != seen[1].key);
+        QCOMPARE(seen[0].key, ExplorerTransferDialog::conflictKey(run.base() + "/a/l", run.dst + "/l"));
+        QCOMPARE(seen[1].key, ExplorerTransferDialog::conflictKey(run.base() + "/b/l", run.dst + "/l"));
+        char buf[512];
+        const ssize_t n = ::readlink(QByteArray(run.dst + "/l").constData(), buf, sizeof buf);
+        QCOMPARE(QByteArray(buf, int(n)), other);       // the destination link was left as it was
+    }
+
+    // ---- M-2: the list of the colliding files is bounded like the count (the window must not freeze on a huge selection) -------------
+    void theListOfCollisionsStopsAtTheEntryLimitAndTheHeadlineSaysAtLeast() {
+        QStringList names;
+        for(int i = 0; i < 12; ++i) names << QStringLiteral("a%1.txt").arg(i, 2, 10, QLatin1Char('0'));
+        {
+            ConflictFixture fx(names, names, names);
+            fx.dialog->setCollisionLimitsForTesting(5, 0);
+            QString headline;
+            drivePage([&headline](ExplorerConflictDialog* d) { headline = d->headline(); press(d, Qt::Key_Escape); });
+            QCOMPARE(fx.ask(names[0]), Fm::FileOperationJob::CANCEL);
+            QCOMPARE(headline, QStringLiteral("Há pelo menos 5 arquivos com os mesmos nomes"));
+        }
+        {
+            ConflictFixture fx(names, names, names);
+            fx.dialog->setCollisionLimitsForTesting(5, 0);
+            int listed = -1;
+            ExplorerConflictDialog::Script script;
+            script.choicePage = [&](ExplorerConflictDialog::Kind) { return R::DecideEach; };
+            script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>*) {
+                listed = int(items.size());
+                return ExplorerConflictDialog::ListOutcome::Cancel;
+            };
+            ExplorerConflictDialog::setScriptForTesting(&script);
+            QCOMPARE(fx.ask(names[0]), Fm::FileOperationJob::CANCEL);
+            ExplorerConflictDialog::setScriptForTesting(nullptr);
+            QCOMPARE(listed, 5);                         // the first 5 sources only; the engine asks about the others one by one
+        }
+        {   // without limits the whole list is there (control)
+            ConflictFixture fx(names, names, names);
+            fx.dialog->setCollisionLimitsForTesting(0, 0);
+            int listed = -1;
+            ExplorerConflictDialog::Script script;
+            script.choicePage = [&](ExplorerConflictDialog::Kind) { return R::DecideEach; };
+            script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>*) {
+                listed = int(items.size());
+                return ExplorerConflictDialog::ListOutcome::Cancel;
+            };
+            ExplorerConflictDialog::setScriptForTesting(&script);
+            fx.ask(names[0]);
+            ExplorerConflictDialog::setScriptForTesting(nullptr);
+            QCOMPARE(listed, 12);
+        }
+    }
+    void aHugeSelectionIsCutByTheTimeBudgetToo() {
+        QStringList names;
+        for(int i = 0; i < 6000; ++i) names << QStringLiteral("f%1.txt").arg(i, 5, 10, QLatin1Char('0'));
+        ConflictFixture fx(names, names, names);
+        fx.dialog->setCollisionLimitsForTesting(0, 1);   // no entry limit, 1 ms
+        int listed = -1;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind) { return R::DecideEach; };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>*) {
+            listed = int(items.size());
+            return ExplorerConflictDialog::ListOutcome::Cancel;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        fx.ask(names[0]);
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY2(listed >= 1 && listed < 6000, qPrintable(QStringLiteral("listed %1").arg(listed)));
+    }
+
+    // ---- L-2: Esc on the one-row list, even after "decidir", goes back to the three-choice page and never cancels the operation ------
+    void escOnAOneRowListAfterContinuarReturnsToTheThreeChoicePageInsteadOfCancelling() {
+        SameNameRun run;
+        const QByteArray s = run.base() + "/s";
+        QVERIFY(run.put(s + "/x.txt", "X-new") && run.put(run.dst + "/x.txt", "X-old"));
+        QVERIFY(run.put(s + "/pasta/in.txt", "IN-new") && run.put(run.dst + "/pasta/in.txt", "IN-old"));
+        QVERIFY(run.put(s + "/y.txt", "Y-new"));
+        run.sources = {s + "/x.txt", s + "/pasta", s + "/y.txt"};
+        int lists = 0, singles = 0;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) {
+            if(k == ExplorerConflictDialog::Kind::Multiple) return R::DecideEach;
+            ++singles;
+            return R::Skip;                              // in.txt: Ignorar
+        };
+        script.list = [&](const QVector<ExplorerConflictDialog::ConflictItem>& items, QVector<ExplorerConflictDialog::Decision>* out) {
+            ++lists;
+            if(lists <= 2) {                             // x.txt (the only file that can be listed), then the folder "pasta" itself: merge it
+                for(const auto& it : items) out->append({it.key, R::Replace});
+                return ExplorerConflictDialog::ListOutcome::Continue;
+            }
+            return ExplorerConflictDialog::ListOutcome::Back;   // Esc on the one-row list of pasta/in.txt (not on the list: it is inside a merged folder)
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const bool done = run.run(false);
+        ExplorerConflictDialog::setScriptForTesting(nullptr);
+        QVERIFY(done);
+        QCOMPARE(lists, 3);
+        QCOMPARE(singles, 1);                            // the three-choice page of in.txt appeared
+        QCOMPARE(SameNameRun::slurp(run.dst + "/x.txt"), QByteArray("X-new"));
+        QCOMPARE(SameNameRun::slurp(run.dst + "/pasta/in.txt"), QByteArray("IN-old"));
+        QCOMPARE(SameNameRun::slurp(run.dst + "/y.txt"), QByteArray("Y-new"));   // the operation went on after the answer
+    }
+
     void closingTheWindowOrCancelOverwritesNothing() {
         for(const int how : {0, 1, 2}) {   // 0: close/Esc on the choice page, 1: Cancelar on the list, 2: the list never returns decisions
             EngineRun run;

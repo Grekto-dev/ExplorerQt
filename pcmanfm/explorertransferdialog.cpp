@@ -19,6 +19,7 @@
 #include <QStandardPaths>
 #include <QVBoxLayout>
 #include <algorithm>
+#include <optional>
 #include <cmath>
 #include <dirent.h>
 #include <gio/gio.h>
@@ -763,9 +764,20 @@ ExplorerConflictDialog::Result runPage(QPointer<ExplorerTransferDialog> owner, E
     delete page.data();
     return r;
 }
-QString keyOf(const Fm::FilePath& path) {
-    if(!path.isValid()) return QString();
-    return path.isNative() ? QDir::cleanPath(QString::fromUtf8(path.localPath().get())) : QString::fromUtf8(path.toString().get());
+// "a//b/" and "a/b" are one place. Bytes, never QString: a name that is not UTF-8 must not be altered on the way (QDir::cleanPath works on text).
+QByteArray cleanBytes(const QByteArray& path) {
+    QByteArray out;
+    out.reserve(path.size());
+    for(const char c : path) {
+        if(c == '/' && !out.isEmpty() && out.back() == '/') continue;
+        out.append(c);
+    }
+    while(out.size() > 1 && out.back() == '/') out.chop(1);
+    return out;
+}
+QByteArray keyBytesOf(const Fm::FilePath& path) {
+    if(!path.isValid()) return QByteArray();
+    return path.isNative() ? cleanBytes(QByteArray(path.localPath().get())) : QByteArray(path.toString().get());
 }
 }  // namespace
 
@@ -781,28 +793,48 @@ ExplorerTransferDialog::CollisionCount ExplorerTransferDialog::countCollisions(c
     return {walk.collisions, walk.visited, walk.truncated};
 }
 
+QString ExplorerTransferDialog::conflictKey(const QByteArray& source, const QByteArray& destination) {
+    return QString::fromLatin1(cleanBytes(source) + '\0' + cleanBytes(destination));   // Latin-1 maps byte <-> char one to one
+}
+
 // Top-level sources that are regular files and already exist as regular files in the (native) destination: the files whose conflict the
 // engine will ask about, in the order it asks. Directories merge (the engine asks about the files inside them one by one).
-QVector<ExplorerConflictDialog::ConflictItem> ExplorerTransferDialog::collectCollisions() const {
+// Raw bytes, like the engine (a name that is not UTF-8 is a file all the same), and bounded like the count: every source read takes one
+// entry of the budget BEFORE anything is asked of the file system, and past the limit the list stops (the engine asks about the rest one by one).
+QVector<ExplorerConflictDialog::ConflictItem> ExplorerTransferDialog::collectCollisions(bool* truncated) const {
     QVector<ExplorerConflictDialog::ConflictItem> out;
+    if(truncated) *truncated = false;
     if(!destinationPath_.isValid() || !destinationPath_.isNative()) return out;
-    const QString dir = QString::fromUtf8(destinationPath_.localPath().get());
-    const QString dstFolder = safeName(QFileInfo(dir).fileName().isEmpty() ? dir : QFileInfo(dir).fileName());
+    const QByteArray dir = cleanBytes(QByteArray(destinationPath_.localPath().get()));
+    const auto lastName = [](const QByteArray& path) {
+        const int slash = path.lastIndexOf('/');
+        return slash >= 0 ? path.mid(slash + 1) : path;
+    };
+    const QString dstFolder = safeName(QString::fromUtf8(lastName(dir).isEmpty() ? dir : lastName(dir)));
+    CollisionWalk walk(collisionMaxVisited_, collisionBudgetMs_);
     for(const auto& source : sourcePaths_) {
         if(!source.isNative()) continue;
-        const QFileInfo from(QString::fromUtf8(source.localPath().get()));
-        const QFileInfo to(QDir(dir).filePath(from.fileName()));
-        if(from.isDir() || !to.exists() || to.isDir()) continue;
+        const QByteArray from = cleanBytes(QByteArray(source.localPath().get()));
+        const QByteArray name = lastName(from);
+        if(name.isEmpty()) continue;
+        if(!walk.take()) { if(truncated) *truncated = true; break; }
+        const QByteArray to = cleanBytes(dir + '/' + name);
+        if(to == from) continue;   // pasting into its own folder: the engine has its own page for that
+        struct stat fs, ts;
+        if(::stat(from.constData(), &fs) != 0 || S_ISDIR(fs.st_mode)) continue;
+        if(::stat(to.constData(), &ts) != 0 || S_ISDIR(ts.st_mode)) continue;
+        const int slash = from.lastIndexOf('/');
+        const QByteArray parent = slash > 0 ? from.left(slash) : QByteArray("/");
         ExplorerConflictDialog::ConflictItem item;
-        item.key = QDir::cleanPath(to.absoluteFilePath());
-        item.source.name = safeName(from.fileName());
-        item.source.folder = safeName(from.dir().dirName());
-        item.source.size = quint64(from.size());
-        item.source.modified = from.lastModified();
-        item.dest.name = safeName(to.fileName());
+        item.key = conflictKey(from, to);
+        item.source.name = safeName(QString::fromUtf8(name));
+        item.source.folder = safeName(QString::fromUtf8(lastName(parent)));
+        item.source.size = quint64(fs.st_size);
+        item.source.modified = QDateTime::fromSecsSinceEpoch(qint64(fs.st_mtim.tv_sec));
+        item.dest.name = item.source.name;
         item.dest.folder = dstFolder;
-        item.dest.size = quint64(to.size());
-        item.dest.modified = to.lastModified();
+        item.dest.size = quint64(ts.st_size);
+        item.dest.modified = QDateTime::fromSecsSinceEpoch(qint64(ts.st_mtim.tv_sec));
         out << item;
     }
     return out;
@@ -868,8 +900,24 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
     if(src.path() == dest.path()) return Fm::FileOperationDialog::askRename(src, dest, newDest);
     if(conflictDefault_ != Job::CANCEL) return conflictDefault_;
     // A decision already taken for this file in the comparison list ("Deixe-me decidir para cada arquivo").
-    const QString destKey = keyOf(dest.path());
-    if(const auto it = planned_.constFind(destKey); it != planned_.constEnd()) return engineAction(int(it.value()), dest, newDest);
+    // The key is (source, destination): two sources with the same name colliding with one destination are two questions, each with its own
+    // answer (keyed by destination alone, the last answer would have been given to both and a "Ignorar" lost to a later "Substituir").
+    const QByteArray destBytes = keyBytesOf(dest.path());
+    const QString destKey = conflictKey(keyBytesOf(src.path()), destBytes);
+    const auto planned = [&]() -> std::optional<Job::FileExistsAction> {
+        const auto it = planned_.find(destKey);
+        if(it == planned_.end()) return std::nullopt;
+        R decision = it.value();
+        planned_.erase(it);   // asked once; if the engine ever asks again, the user is asked
+        // Never overwrite what an earlier planned Replace of ANOTHER source has just written to the same destination: that would destroy
+        // the first file (a move would also remove it from its folder). The repeated one is left alone, the safest answer.
+        if(decision == R::Replace) {
+            if(replacedDestinations_.contains(destBytes)) decision = R::Skip;
+            else replacedDestinations_.insert(destBytes);
+        }
+        return engineAction(int(decision), dest, newDest);
+    };
+    if(const auto answer = planned()) return *answer;
     const auto facts = [](const Fm::FileInfo& f) {
         ExplorerConflictDialog::FileFacts x;
         x.name = safeName(f.displayName());
@@ -899,11 +947,13 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
     if(!conflictAsked_) {
         conflictAsked_ = true;
         const NameCollisions found = countNameCollisions();
-        const QVector<ExplorerConflictDialog::ConflictItem> all = collectCollisions();
+        bool listCut = false;
+        const QVector<ExplorerConflictDialog::ConflictItem> all = collectCollisions(&listCut);
         const int count = std::max(found.count, int(all.size()));
+        const bool atLeast = found.atLeast || listCut;
         if(count >= 2) {
             for(;;) {
-                choice = runPage(self, ExplorerConflictDialog::multiple(html, count, this, found.atLeast));
+                choice = runPage(self, ExplorerConflictDialog::multiple(html, count, this, atLeast));
                 if(!self) return Job::CANCEL;
                 if(choice == R::Replace) { conflictDefault_ = Job::OVERWRITE; return Job::OVERWRITE; }
                 if(choice == R::Skip) { conflictDefault_ = Job::SKIP; return Job::SKIP; }
@@ -920,13 +970,16 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
                 if(outcome != Outcome::Continue) return Job::CANCEL;
                 for(const auto& d : decided) planned_.insert(d.key, d.result);
                 decideEach_ = true;
-                if(const auto it = planned_.constFind(destKey); it != planned_.constEnd()) return engineAction(int(it.value()), dest, newDest);
+                if(const auto answer = planned()) return *answer;
                 return Job::CANCEL;   // unreachable: the current file is always in the list
             }
         }
     }
-    for(;;) {   // one file: the three-choice page (or, after "decidir", the comparison list directly)
-        if(decideEach_) choice = R::DecideEach;
+    // One file: the three-choice page (or, after "decidir" on the many-files page, the comparison list directly). Esc on the list always goes
+    // back to the three-choice page of THIS file (it never cancels the whole operation by accident); nothing is overwritten by going back.
+    bool direct = decideEach_;
+    for(;;) {
+        if(direct) choice = R::DecideEach;
         else {
             choice = runPage(self, ExplorerConflictDialog::single(html, facts(src), facts(dest), this));
             if(!self) return Job::CANCEL;
@@ -935,7 +988,7 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
         QVector<ExplorerConflictDialog::Decision> decided;
         const Outcome outcome = runList({one()}, &decided);
         if(!self) return Job::CANCEL;
-        if(outcome == Outcome::Back && !decideEach_) continue;
+        if(outcome == Outcome::Back) { direct = false; continue; }
         if(outcome != Outcome::Continue || decided.isEmpty()) return Job::CANCEL;
         return engineAction(int(decided.first().result), dest, newDest);
     }

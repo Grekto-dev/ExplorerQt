@@ -15,6 +15,7 @@
 #include "explorerdialogchrome.h"
 #include "explorerconflictdialog.h"
 #include <QHash>
+#include <QSet>
 
 class ExplorerSpeedGraph;
 
@@ -59,6 +60,10 @@ public:
     static CollisionCount countCollisions(const QByteArrayList& sourcePaths, const QByteArray& destinationDir, int maxVisited = 20000, int budgetMs = 150);
     // Test seam: the limits the conflict page uses for the announced count.
     void setCollisionLimitsForTesting(int maxVisited, int budgetMs) { collisionMaxVisited_ = maxVisited; collisionBudgetMs_ = budgetMs; }
+    // Identity of one conflict for the engine: the SOURCE and the destination, as raw path bytes (Latin-1 view of them, so nothing is lost for
+    // names that are not UTF-8 and two different byte strings never share a key). Two sources with the same name that collide with the same
+    // destination (a search result: /a/x.txt and /b/x.txt) are two conflicts, each with its own decision. Paths are cleaned ("//", trailing "/").
+    static QString conflictKey(const QByteArray& source, const QByteArray& destination);
     // Where "Manter ambos" puts the incoming file: the first free "name (N).ext" next to `existing` (byte-exact name, any scheme).
     static Fm::FilePath keepBothTarget(const Fm::FilePath& existing, bool directory);
     // Test seam: replaces the elapsed-time source used by setDataTransferred() (ms since the dialog started).
@@ -105,7 +110,8 @@ private:
     struct NameCollisions { int count = 1; bool atLeast = false; };
     NameCollisions countNameCollisions() const;
     void feedItems(std::uint64_t done, std::uint64_t total, qint64 now);
-    QVector<ExplorerConflictDialog::ConflictItem> collectCollisions() const;
+    // `truncated` (optional): the entry limit / time budget stopped the list short, so it is only the first part of the collisions.
+    QVector<ExplorerConflictDialog::ConflictItem> collectCollisions(bool* truncated = nullptr) const;
     Fm::FileOperationJob::FileExistsAction engineAction(int decision, const Fm::FileInfo& dest, Fm::FilePath& newDest) const;
     QWidget* content_;
     QLabel* summary_;
@@ -144,7 +150,8 @@ private:
     int collisionMaxVisited_ = 20000;
     int collisionBudgetMs_ = 150;
     Fm::FileOperationJob::FileExistsAction conflictDefault_ = Fm::FileOperationJob::CANCEL;
-    QHash<QString, ExplorerConflictDialog::Result> planned_;   // decisions of the comparison list, by destination path
+    QHash<QString, ExplorerConflictDialog::Result> planned_;   // decisions of the comparison list, by conflictKey(source, destination)
+    QSet<QByteArray> replacedDestinations_;                    // destinations a planned Replace already wrote: a second Replace on them is not honoured
     unsigned int percent_ = 0;
     unsigned int remainingSeconds_ = 0;
     bool haveEstimate_ = false;      // libfm has given a non-zero estimate: a later 0 means "almost done", not "calculating"

@@ -169,6 +169,7 @@ public:
     QRect boxRect(int item, bool source) const;
     void hoverRowForTesting(int item);   // sets the tooltip of an elided name (what the pointer does)
     static QString titleFor(int count);
+    static QString foldersText(const QVector<Item>& items, bool source);   // one folder name, or "N pastas de origem/destino"
     static QString dateText(const QDateTime& t);
 
 protected:
