@@ -79,6 +79,30 @@ segunda divisória: mesma regra), `groupDividerKeepsTheMeasuredRightInsetOfAnOdd
 RED no HEAD anterior (`pane 158 light: last 157 want 130`; a DPR 1,5: `last 236 want 196`), GREEN depois. O `tst_nav` não fixa o recuo direito (só mede um
 pixel a x = 40 da linha), então não precisou mudar.
 
+### 1e. Onda 11 (item J) — recuo direito = recuo esquerdo (DESVIO DELIBERADO do usuário, a terceira palavra dele)
+
+Pedido do usuário (2026-11-26), verbatim: «o espaço entre a divisória e a margem (2) é significativamente maior que entre a margem e a divisória (1). vamos
+deixar 2 igual ao 1.» (print com as duas divisórias; 1 = borda esquerda da barra → início da linha, 2 = fim da linha → borda direita da barra).
+
+Histórico do recuo direito, em ordem: **28 px** medido no Windows (§1) → **0** a pedido (§1b, onda 5) → **28** de novo a pedido (§1d, onda 7) → **10** agora, igual
+ao recuo esquerdo. Vale a palavra mais recente: as medidas da VM (10 px à esquerda, 28 px à direita) continuam sendo a referência do *Windows*, mas o app
+**não** a segue mais neste ponto; é um desvio deliberado, registrado aqui.
+
+**Decisão:** `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`, constante única das **duas** divisórias: a de Início/fixadas e a de Este Computador) passou
+a ser definida como `= kExplorerNavDividerLeft` (10): a primeira coluna da linha é a 11ª do painel (10 livres) e a última é `largura − 11` (10 colunas livres
+à direita), em px lógicos, então a 150 % / 200 % são 15 / 20 px de dispositivo dos dois lados. A linha continua acompanhando o splitter (largura do viewport − 20),
+a cor (#d6d6d6 / #383838) e a posição vertical não mudaram; com barra de rolagem visível o recuo vale a partir da borda do viewport.
+
+| painel (lógico) | linha antes (onda 7) | linha agora | livres à esquerda / à direita antes | agora |
+|---|---|---|---|---|
+| 158 | x 10..130 | x 10..147 | 10 / 27 | 10 / 10 |
+| 258 | x 10..230 | x 10..247 | 10 / 27 | 10 / 10 |
+
+Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth`, `firstGroupDividerSitsBetweenInicioAndThePinnedFolders`,
+`groupDividerKeepsTheSymmetricRightInsetOfAnOddPane` (antes `…KeepsTheMeasuredRightInset…`) e `groupDividerStopsBeforeAVisibleScrollBar` agora exigem
+**colunas livres à direita == colunas livres à esquerda** (±1 px de dispositivo) e última coluna = `largura − 11`. RED na base 4e0bcd8 (`pane 158 light: last 130 want 147`;
+a DPR 1,5 `last 196 want 221`), GREEN depois.
+
 ### 1c. Onda 6 (item 1) — a SEGUNDA divisória: entre Início e as pastas fixadas
 
 Pedido do usuário (capturas do app real × Windows): a barra lateral do Windows tem **duas** divisórias horizontais; o app só pintava a de «Este Computador».
