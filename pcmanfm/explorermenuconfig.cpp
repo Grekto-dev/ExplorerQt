@@ -1424,7 +1424,13 @@ Invocation wrapInTerminal(const Invocation& in, const QString& terminalSetting) 
         return out;
     }
     // Fixed script, no user text: it runs "$0" "$@" and waits for Enter so the output stays readable.
-    static const QString script = QStringLiteral("\"$0\" \"$@\"; s=$?; printf '\\n[Concluído, código %d. Pressione Enter para fechar]\\n' \"$s\"; read -r _");
+    // The closing line is shown in the user's language: the translated text goes into the printf format (its %1 becomes the status), escaped for
+    // printf (backslash and percent sign) and for the single quotes around it.
+    const QString message = QCoreApplication::translate("PCManFM::ExplorerMenuConfig", "[Concluído, código %1. Pressione Enter para fechar]");
+    const auto shellFormat = [](QString text) { text.replace(QLatin1Char('\\'), QLatin1String("\\\\")).replace(QLatin1Char('%'), QLatin1String("%%")).replace(QLatin1Char('\''), QLatin1String("'\\''")); return text; };
+    const int status = message.indexOf(QLatin1String("%1"));
+    const QString format = status < 0 ? shellFormat(message) : shellFormat(message.left(status)) + QLatin1String("%d") + shellFormat(message.mid(status + 2));
+    const QString script = QStringLiteral("\"$0\" \"$@\"; s=$?; printf '\\n") + format + QStringLiteral("\\n' \"$s\"; read -r _");
     out.program = parts.first();
     out.args = parts.mid(1);
     out.args << (dashDash ? QStringLiteral("--") : (dashX ? QStringLiteral("-x") : QStringLiteral("-e"))) << QStringLiteral("/bin/sh") << QStringLiteral("-c") << script << in.program;

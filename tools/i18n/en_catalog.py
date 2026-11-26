@@ -1054,3 +1054,8 @@ add("ExplorerSpeedGraph", [
     ("Pausado", "Paused"),
     ("Velocidade: calculando…", "Speed: calculating…"),
 ])
+
+# Closing line of a command run in a terminal window (explorermenuconfig.cpp, wrapInTerminal): INFERRED wording.
+add("PCManFM::ExplorerMenuConfig", [
+    ("[Concluído, código %1. Pressione Enter para fechar]", "[Finished, exit code %1. Press Enter to close]"),
+])

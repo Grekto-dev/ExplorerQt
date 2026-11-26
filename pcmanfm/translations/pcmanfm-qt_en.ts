@@ -3329,6 +3329,10 @@ In the folder background menu, “the item” is the folder itself.</translation
         <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
         <translation>The filters of some custom entries require too much work for this selection; they were hidden in this menu.</translation>
     </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Finished, exit code %1. Press Enter to close]</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuConfig::Parser</name>

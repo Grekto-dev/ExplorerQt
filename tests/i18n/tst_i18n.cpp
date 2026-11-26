@@ -8,6 +8,7 @@
 #include "explorertextfit.h"
 #include "explorertransferdialog.h"
 #include "explorertransferformat.h"
+#include "explorermenuconfig.h"
 #include "explorerspeedgraph.h"
 #include <QtTest>
 #include <QAccessible>
@@ -757,6 +758,39 @@ private Q_SLOTS:
             QCOMPARE(TF::itemsSpeedLabel(1), QStringLiteral("Speed: 1 item/s"));
             QCOMPARE(TF::dataSize(2684354560ULL), QStringLiteral("2.50 GB"));
         }
+    }
+    // The line a command run "in a terminal" prints when it ends is in the session language (it was a fixed Portuguese text in the script),
+    // and a translation with quotes, backslashes or percent signs cannot break the script (it is the printf format, escaped).
+    void terminalClosingLineFollowsTheLanguage() {
+        const auto run = [](const QString& program) {
+            PCManFM::ExplorerMenuConfig::Invocation inv;
+            inv.program = program;
+            const auto wrapped = PCManFM::ExplorerMenuConfig::wrapInTerminal(inv, QStringLiteral("xterm"));
+            const int c = wrapped.args.indexOf(QStringLiteral("-c"));
+            QProcess sh;
+            sh.start(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), wrapped.args.at(c + 1), program});
+            sh.write("\n");
+            sh.closeWriteChannel();
+            [&] { QVERIFY(sh.waitForFinished(20000)); }();
+            return QString::fromUtf8(sh.readAllStandardOutput());
+        };
+        QCOMPARE(run(QStringLiteral("/bin/true")), QStringLiteral("\n[Concluído, código 0. Pressione Enter para fechar]\n"));
+        {
+            Installed en(QStringLiteral("pcmanfm-qt"), QStringLiteral("en"), appQm());
+            QVERIFY(en.ok());
+            QCOMPARE(run(QStringLiteral("/bin/false")), QStringLiteral("\n[Finished, exit code 1. Press Enter to close]\n"));
+        }
+        struct Hostile : QTranslator {
+            QString translate(const char* ctx, const char* src, const char*, int) const override {
+                return QLatin1String(ctx) == QLatin1String("PCManFM::ExplorerMenuConfig") && QLatin1String(src).startsWith(QLatin1String("[Conclu"))
+                    ? QStringLiteral("it's 100% \"done\" \\n %1 ok") : QString();
+            }
+            bool isEmpty() const override { return false; }
+        } hostile;
+        QVERIFY(QCoreApplication::installTranslator(&hostile));
+        const QString out = run(QStringLiteral("/bin/true"));
+        QCoreApplication::removeTranslator(&hostile);
+        QCOMPARE(out, QStringLiteral("\nit's 100% \"done\" \\n 0 ok\n"));
     }
     // ... and the en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in a string
     // that has no finished English text), over the strings of the source.

@@ -178,6 +178,8 @@ QString windowsText(Cmd cmd, const Context& ctx) {
     return {};
 }
 
+// Developer documentation, never shown to the user: why a row of the measured Windows table is absent from the app's menu (the tests and the
+// fidelity tables list them). Deliberately not translated; the row LABELS next to them (windowsText) are.
 const char* omissionReason(Cmd cmd, const Context& c) {
     switch(cmd) {
     case C::Sep: return nullptr;
