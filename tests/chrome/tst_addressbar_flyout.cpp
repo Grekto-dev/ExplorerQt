@@ -11,6 +11,10 @@
 #include "tabpage.h"
 #include <QAccessible>
 #include <QElapsedTimer>
+#include <QProcess>
+#include <QTranslator>
+#include <QSignalSpy>
+#include <QThread>
 #include <QScrollArea>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -24,6 +28,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+Q_DECLARE_METATYPE(PCManFM::CrumbIO::Listing)
 using PCManFM::BreadcrumbBehavior;
 using namespace PCManFM::CrumbIO;
 
@@ -49,6 +54,14 @@ struct Gate {
 };
 Gate& gate() { static Gate g; return g; }
 }
+
+class TagTranslator : public QTranslator {
+public:
+    QString translate(const char* context, const char* source, const char*, int) const override {
+        return QStringLiteral("<%1>%2").arg(QString::fromUtf8(context), QString::fromUtf8(source));
+    }
+    bool isEmpty() const override { return false; }
+};
 
 class AddressFlyoutTest : public QObject {
     Q_OBJECT
@@ -87,6 +100,7 @@ class AddressFlyoutTest : public QObject {
 
 private Q_SLOTS:
     void initTestCase() {
+        qRegisterMetaType<PCManFM::CrumbIO::Listing>();
         QVERIFY(root_.isValid());
         for(const char* n : {"Alfa", "Alfa/sub1", "Alfa/Sub2", "vazia", "outra", "gvfs/sub"}) mk(dir(QString::fromUtf8(n)));
         for(int i = 0; i < 15; ++i) mk(dir(QStringLiteral("muitas/pasta-%1").arg(i, 2, 10, QLatin1Char('0'))));
@@ -98,6 +112,8 @@ private Q_SLOTS:
         setScanHookForTests({});
         setScanTimeoutForTests(0);
         setMaxActiveScansForTests(0);
+        setMaxStuckWorkersForTests(0);
+        setEntriesHookForTests({});
         BreadcrumbBehavior::setWorkerDelayForTests(0);
         BreadcrumbBehavior::setScanLimitForTests(0);
         BreadcrumbBehavior::clearListingCacheForTests();
@@ -459,7 +475,10 @@ private Q_SLOTS:
         // every step of the link resolution is announced before it is touched, the folder itself last
         QVERIFY(QFile::link(dir(QStringLiteral("Alfa")), dir(QStringLiteral("lnk-seen"))));
         QList<QByteArray> places;
-        const Listing ok = scan(u8(dir(QStringLiteral("lnk-seen"))), -1, false, 100, [] { return false; }, [&places](const QByteArray& p) { places << p; return true; });
+        int openMarkers = 0;
+        const Listing ok = scan(u8(dir(QStringLiteral("lnk-seen"))), -1, false, 100, [] { return false; },
+                                [&](const QByteArray& p) { if(p.isEmpty()) ++openMarkers; else places << p; return true; });   // (empty path: "the folder is open")
+        QCOMPARE(openMarkers, 1);
         QCOMPARE(ok.entries.size(), 2);
         QVERIFY(places.contains(u8(dir(QStringLiteral("lnk-seen")))));
         QCOMPARE(places.last(), u8(QFileInfo(dir(QStringLiteral("Alfa"))).canonicalFilePath()));
@@ -534,6 +553,148 @@ private Q_SLOTS:
         QVERIFY2(bar->property("explorerProbing").toBool(), "the probe of the last crumb is waiting for the hung folder");
         QTRY_VERIFY_WITH_TIMEOUT(!bar->property("explorerProbing").toBool(), 4000);   // 'probeBusy_' released by the watchdog
         QVERIFY(!lastSeg(w.get())->property("explorerChevronActive").toBool());       // no chevron for a folder that does not answer
+    }
+
+    // ---- W7R-02: a worker that comes back late from a CANCELLED request brings a partial list; it is neither shown nor cached -----------
+    void aCancelledScanThatComesBackLateIsNeitherShownNorCached() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("canc/aa"))); mk(dir(QStringLiteral("canc/bb")));
+        hangDirs({QStringLiteral("canc")});
+        setScanTimeoutForTests(300);
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);      // (a worker abandoned by an earlier test may still be on its way back)
+        QTest::qWait(100);
+        QSignalSpy late(&lateResults(), &LateResults::arrived);
+        const QByteArray cancDir = u8(dir(QStringLiteral("canc")));
+        const auto lateOf = [&late, &cancDir] { int n = 0; for(const auto& a : late) n += a.at(0).toByteArray() == cancDir; return n; };
+        QFuture<Listing> f = startScan(u8(dir(QStringLiteral("canc"))), -1, false);
+        QTRY_COMPARE_WITH_TIMEOUT(gate().reached.load(), 1, 3000);   // the worker is in the folder (blocked before reading it)
+        f.cancel();                                                  // the flyout was closed
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 1, 3000);      // the watchdog gave up on the worker
+        gate().release();                                            // it comes back, finds the request cancelled, stops reading
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 3000);
+        QTest::qWait(150);
+        QCOMPARE(lateOf(), 0);
+        // control: the same folder, not cancelled, is handed over (a slow but healthy folder)
+        hangDirs({QStringLiteral("canc")});
+        QFuture<Listing> g = startScan(u8(dir(QStringLiteral("canc"))), -1, false);
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 1, 3000);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(lateOf(), 1, 3000);
+        for(const auto& a : late) if(a.at(0).toByteArray() == cancDir) QCOMPARE(a.at(2).value<Listing>().entries.size(), 2);
+    }
+    void aFlyoutClosedWhileLoadingDoesNotLeaveAPartialListInTheCache() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("cancf/aa"))); mk(dir(QStringLiteral("cancf/bb")));
+        hangDirs({QStringLiteral("cancf")});
+        setScanTimeoutForTests(300);
+        auto w = openAt(dir(QStringLiteral("cancf/aa")));
+        openChevron(parentSeg(w.get()));
+        QVERIFY(flyout());
+        QTRY_COMPARE_WITH_TIMEOUT(gate().reached.load(), 1, 3000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);                   // closed while "Carregando…": the request is cancelled
+        QTRY_VERIFY(!flyout());
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 1, 3000);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 3000);
+        QTest::qWait(100);
+        openChevron(parentSeg(w.get()));                             // the folder is read again: not "unchanged" against a partial list
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("aa"), QStringLiteral("bb")}), 4000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+    }
+
+    // ---- W7R-05: the ceiling on lost workers acts WITH a mount table too -----------------------------------------------------------------
+    void theCeilingOnLostWorkersAppliesWithAMountTableToo() {
+        const QString rem = dir(QStringLiteral("remotemnt"));
+        mk(rem);
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / " + u8(rem) + " rw - nfs4 srv:/x rw\n");
+        mk(dir(QStringLiteral("ceilA/in"))); mk(dir(QStringLiteral("ceilB/in")));
+        hangDirs({QStringLiteral("ceilA"), QStringLiteral("ceilB")});
+        setScanTimeoutForTests(250);
+        setMaxStuckWorkersForTests(2);
+        QFuture<Listing> a = startScan(u8(dir(QStringLiteral("ceilA"))), -1, false), b = startScan(u8(dir(QStringLiteral("ceilB"))), -1, false);
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 2, 4000);      // the ceiling is reached (the table was read by the workers)
+        const int reached = gate().reached.load();
+        // a place the table proves local is still served ...
+        QFuture<Listing> ok = startScan(u8(dir(QStringLiteral("Alfa"))), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(ok.isFinished(), 3000);
+        QVERIFY(!ok.result().timedOut);
+        QCOMPARE(ok.result().entries.size(), 2);
+        // ... but one it does not (here a network mount) is refused at once, without a worker
+        QFuture<Listing> net = startScan(u8(rem + QStringLiteral("/pasta")), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(net.isFinished(), 1000);
+        QVERIFY2(net.result().timedOut, "above the ceiling an unproven place must not cost one more worker");
+        QCOMPARE(gate().reached.load(), reached);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        // below the ceiling the same request is answered by a worker (it says: remote), nobody is refused
+        QFuture<Listing> net2 = startScan(u8(rem + QStringLiteral("/pasta")), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(net2.isFinished(), 3000);
+        QVERIFY(net2.result().remote && !net2.result().timedOut);
+    }
+
+    // ---- W7R-06: a slow listing does not condemn the whole mount; when the worker comes back the place is cleared -------------------------
+    void aSlowListingOnAMountMarksTheFolderNotTheMountAndIsClearedWhenItReturns() {
+        const QString mp = dir(QStringLiteral("homemnt"));          // /home on a partition of its own
+        mk(mp + QStringLiteral("/slow/inner")); mk(mp + QStringLiteral("/ok/x"));
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / " + u8(mp) + " rw - ext4 /dev/y rw\n");
+        gate().close({u8(mp + QStringLiteral("/slow"))});
+        setEntriesHookForTests([](const QByteArray& d) { gate().wait(d); });   // the mount opens the folder fine, the entries are slow
+        setScanTimeoutForTests(300);
+        QFuture<Listing> slow = startScan(u8(mp + QStringLiteral("/slow")), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(slow.isFinished(), 3000);
+        QVERIFY(slow.result().timedOut);
+        QCOMPARE(stuckWorkerCount(), 1);
+        QCOMPARE(hungPlaceCount(), 1);                                // the folder only; not the mount point of /home as well
+        QFuture<Listing> ok = startScan(u8(mp + QStringLiteral("/ok")), -1, false);   // another folder on the same mount
+        QTRY_VERIFY_WITH_TIMEOUT(ok.isFinished(), 3000);
+        QVERIFY2(!ok.result().timedOut && ok.result().entries.size() == 1, "a healthy folder next to the slow one answers");
+        QFuture<Listing> below = startScan(u8(mp + QStringLiteral("/slow/inner")), -1, false);   // under the slow folder: told at once
+        QTRY_VERIFY_WITH_TIMEOUT(below.isFinished(), 500);
+        QVERIFY(below.result().timedOut);
+        // the worker comes back: nothing stays marked, and the folder works
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QTRY_COMPARE_WITH_TIMEOUT(hungPlaceCount(), 0, 2000);
+        QFuture<Listing> again = startScan(u8(mp + QStringLiteral("/slow")), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(again.isFinished(), 3000);
+        QVERIFY(!again.result().timedOut);
+        QCOMPARE(again.result().entries.size(), 1);
+    }
+
+    // ---- W7R-07: a worker that comes back after the application is gone must not touch the dead qApp ------------------------------------
+    void aWorkerThatReturnsAfterTheApplicationIsGoneIsHarmless() {
+        QProcess child;
+        child.start(QCoreApplication::applicationFilePath(), {QStringLiteral("--late-after-app-child")});
+        QVERIFY(child.waitForStarted(5000));
+        QVERIFY2(child.waitForFinished(30000), "the child did not finish");
+        QCOMPARE(child.exitStatus(), QProcess::NormalExit);
+        QVERIFY2(child.exitCode() == 0, qPrintable(QStringLiteral("exit %1: %2").arg(child.exitCode()).arg(QString::fromLocal8Bit(child.readAllStandardError()))));
+    }
+
+    // ---- W7R-08: the flyout's own texts go through tr() ------------------------------------------------------------------------------
+    void theFlyoutMessagesGoThroughTr() {
+        TagTranslator tag;
+        QVERIFY(QCoreApplication::installTranslator(&tag));
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("trs/aa")));
+        BreadcrumbBehavior::setWorkerDelayForTests(400);
+        auto w = openAt(dir(QStringLiteral("trs/aa")));
+        openChevron(parentSeg(w.get()));
+        QVERIFY(flyout());
+        QVERIFY2(flyout()->property("explorerMessage").toString() == QStringLiteral("<PCManFM::BreadcrumbBehavior>Carregando…"), qPrintable(flyout()->property("explorerMessage").toString()));
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        BreadcrumbBehavior::setWorkerDelayForTests(0);
+        // the folder that does not answer
+        hangDirs({QStringLiteral("trs")});
+        setScanTimeoutForTests(250);
+        BreadcrumbBehavior::clearListingCacheForTests();
+        openChevron(parentSeg(w.get()));
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString() == QStringLiteral("<PCManFM::BreadcrumbBehavior>A pasta não respondeu (tempo esgotado)"), 3000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QCoreApplication::removeTranslator(&tag);
     }
 
     // ---- the flyout in a real window ---------------------------------------------------------------------------------------------
@@ -830,7 +991,32 @@ private Q_SLOTS:
     }
 };
 
+// W7R-07: the worker is parked in the scan while the QCoreApplication is destroyed, then released. It must finish (the books cleared)
+// without touching the application that no longer exists.
+std::atomic<bool> g_childReached{false}, g_childOpen{false};
+int lateAfterAppChild(int argc, char** argv) {
+    QTemporaryDir tmp;
+    if(!tmp.isValid() || !QDir().mkpath(tmp.path() + QStringLiteral("/a/b"))) return 2;
+    const QByteArray target = (tmp.path() + QStringLiteral("/a")).toUtf8();
+    {
+        QCoreApplication app(argc, argv);
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        setScanTimeoutForTests(100);
+        setScanHookForTests([](const QByteArray&) { g_childReached = true; while(!g_childOpen) QThread::msleep(5); });
+        QFuture<Listing> f = startScan(target, -1, false);
+        QElapsedTimer t; t.start();
+        while(stuckWorkerCount() < 1 && t.elapsed() < 5000) { QCoreApplication::processEvents(QEventLoop::AllEvents, 20); QThread::msleep(5); }
+        if(stuckWorkerCount() != 1 || !g_childReached) return 3;
+    }   // <- the application dies here, with a worker abandoned inside the scan
+    g_childOpen = true;
+    QElapsedTimer t; t.start();
+    while(stuckWorkerCount() > 0 && t.elapsed() < 5000) QThread::msleep(5);
+    QThread::msleep(300);   // (time for the worker to try whatever it does after being released)
+    return stuckWorkerCount() == 0 ? 0 : 4;
+}
+
 int main(int argc, char** argv) {
+    if(argc > 1 && QByteArray(argv[1]) == "--late-after-app-child") return lateAfterAppChild(argc, argv);
     QTemporaryDir config;
     if(!config.isValid()) return 2;
     qputenv("QT_QPA_PLATFORMTHEME", "");

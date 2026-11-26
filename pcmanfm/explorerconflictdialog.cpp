@@ -22,6 +22,7 @@
 #include <QHelpEvent>
 #include <QMouseEvent>
 #include <QScrollBar>
+#include <QSet>
 #include <QTimer>
 #include <QToolTip>
 #include <QWheelEvent>
@@ -193,13 +194,13 @@ void ExplorerConflictDialog::changeEvent(QEvent* e) {
 }
 
 ExplorerConflictDialog* ExplorerConflictDialog::single(const QString& summaryHtml, const FileFacts& src, const FileFacts& dest, QWidget* parent) {
-    auto* d = new ExplorerConflictDialog(Kind::Single, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml,
-                                         QStringLiteral("O destino já tem um arquivo chamado \"%1\"").arg(dest.name), parent);
+    auto* d = new ExplorerConflictDialog(Kind::Single, tr("Substituir ou Ignorar Arquivos"), summaryHtml,
+                                         tr("O destino já tem um arquivo chamado \"%1\"").arg(dest.name), parent);
     d->src_ = src;
     d->dest_ = dest;
-    d->addOption(Result::Replace, QStringLiteral("Substituir o arquivo no destino"), 0);
-    d->addOption(Result::Skip, QStringLiteral("Ignorar este arquivo"), 1);
-    d->addOption(Result::DecideEach, QStringLiteral("Comparar informações para ambos os arquivos"), 2);
+    d->addOption(Result::Replace, tr("Substituir o arquivo no destino"), 0);
+    d->addOption(Result::Skip, tr("Ignorar este arquivo"), 1);
+    d->addOption(Result::DecideEach, tr("Comparar informações para ambos os arquivos"), 2);
     d->focusSafeOption();
     return d;
 }
@@ -209,12 +210,12 @@ ExplorerConflictDialog* ExplorerConflictDialog::multiple(const QString& summaryH
     // ("O destino tem pelo menos 20.000 ..." does not fit the 410 px line at 15 px and would be elided in the middle, losing the figure;
     // "Há pelo menos 20.000 ..." fits, and the summary line above already names the destination.)
     const QString n = ExplorerTransferFormat::count(quint64(count));
-    const QString what = count == 1 ? QStringLiteral("arquivo com o mesmo nome") : QStringLiteral("arquivos com os mesmos nomes");
-    const QString headline = atLeast ? QStringLiteral("Há pelo menos %1 %2").arg(n, what) : QStringLiteral("O destino tem %1 %2").arg(n, what);
-    auto* d = new ExplorerConflictDialog(Kind::Multiple, QStringLiteral("Substituir ou Ignorar Arquivos"), summaryHtml, headline, parent);
-    d->addOption(Result::Replace, QStringLiteral("Substituir os arquivos no destino"), 0);
-    d->addOption(Result::Skip, QStringLiteral("Ignorar estes arquivos"), 1);
-    d->addOption(Result::DecideEach, QStringLiteral("Deixe-me decidir para cada arquivo"), 2);
+    const QString headline = atLeast ? (count == 1 ? tr("Há pelo menos %1 arquivo com o mesmo nome") : tr("Há pelo menos %1 arquivos com os mesmos nomes")).arg(n)
+                                     : (count == 1 ? tr("O destino tem %1 arquivo com o mesmo nome") : tr("O destino tem %1 arquivos com os mesmos nomes")).arg(n);
+    auto* d = new ExplorerConflictDialog(Kind::Multiple, tr("Substituir ou Ignorar Arquivos"), summaryHtml, headline, parent);
+    d->addOption(Result::Replace, tr("Substituir os arquivos no destino"), 0);
+    d->addOption(Result::Skip, tr("Ignorar estes arquivos"), 1);
+    d->addOption(Result::DecideEach, tr("Deixe-me decidir para cada arquivo"), 2);
     d->focusSafeOption();
     return d;
 }
@@ -244,21 +245,21 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         }
         QStringList lines;
         const QString type = mimeName(file.name);
-        if(!type.isEmpty()) lines << QStringLiteral("Tipo: %1").arg(type);
-        lines << QStringLiteral("Tamanho: %1").arg(ExplorerTransferFormat::dataSize(file.size));
-        if(file.modified.isValid()) lines << QStringLiteral("Data de modificação: %1").arg(file.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")));
+        if(!type.isEmpty()) lines << tr("Tipo: %1").arg(type);
+        lines << tr("Tamanho: %1").arg(ExplorerTransferFormat::dataSize(file.size));
+        if(file.modified.isValid()) lines << tr("Data de modificação: %1").arg(file.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")));
         d->facts_->setText(lines.join(QLatin1Char('\n')));
         d->facts_->setGeometry(m + 96, m + 128, 320, 52);
     }
     const bool retry = choices == ErrorChoices::RetryCancel || choices == ErrorChoices::RetrySkipCancel;
     const bool skip = choices == ErrorChoices::RetrySkipCancel || choices == ErrorChoices::SkipCancel;
-    d->cancel_ = new OutlineButton(choices == ErrorChoices::OkOnly ? QStringLiteral("OK") : QStringLiteral("Cancelar"), &d->chrome_->theme(), d);
+    d->cancel_ = new OutlineButton(choices == ErrorChoices::OkOnly ? tr("OK") : tr("Cancelar"), &d->chrome_->theme(), d);
     d->cancel_->setObjectName(QStringLiteral("conflictCancel"));
     d->cancel_->setGeometry(m + 330, m + 184, 92, 23);
     connect(d->cancel_, &QPushButton::clicked, d, [d] { d->finish(Result::Cancel); });   // OK = acknowledge: nothing is retried or skipped
     int left = m + 318;
     if(retry) {
-        d->retry_ = new OutlineButton(QStringLiteral("Tentar novamente"), &d->chrome_->theme(), d);
+        d->retry_ = new OutlineButton(tr("Tentar novamente"), &d->chrome_->theme(), d);
         d->retry_->setObjectName(QStringLiteral("conflictRetry"));
         // measured 104 px; widened to the caption + 7 px each side when the font is wider (the text-fit contract), right edge fixed at 318
         const int w = std::max(104, int(std::ceil(QFontMetricsF(d->retry_->font()).horizontalAdvance(d->retry_->text()))) + 14);
@@ -267,7 +268,7 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         connect(d->retry_, &QPushButton::clicked, d, [d] { d->finish(Result::Retry); });
     }
     if(skip) {   // not measured on Windows: "Ignorar" skips this item and the copy goes on; without "Tentar novamente" it takes that slot
-        d->skip_ = new OutlineButton(QStringLiteral("Ignorar"), &d->chrome_->theme(), d);
+        d->skip_ = new OutlineButton(tr("Ignorar"), &d->chrome_->theme(), d);
         d->skip_->setObjectName(QStringLiteral("conflictSkip"));
         const int w = std::max(92, int(std::ceil(QFontMetricsF(d->skip_->font()).horizontalAdvance(d->skip_->text()))) + 14);
         d->skip_->setGeometry(left - (retry ? 8 : 0) - w, m + 184, w, 23);
@@ -370,7 +371,7 @@ void ExplorerConflictDialog::paintEvent(QPaintEvent*) {
     QFont f = font();
     f.setPixelSize(12);
     p.setFont(f);
-    p.drawText(QRectF(m + 51, cy - 10, 200, 20), Qt::AlignVCenter | Qt::AlignLeft, QStringLiteral("Menos detalhes"));
+    p.drawText(QRectF(m + 51, cy - 10, 200, 20), Qt::AlignVCenter | Qt::AlignLeft, tr("Menos detalhes"));
     if(preview_) {   // page icon: folded corner, drawn
         const QRectF r(preview_->geometry());
         QPainterPath page;
@@ -629,6 +630,7 @@ protected:
         }
     }
     void mousePressEvent(QMouseEvent* e) override {
+        if(e->button() != Qt::LeftButton) { QWidget::mousePressEvent(e); return; }   // only the primary button marks a box
         setFocus();
         const QPoint pos = e->position().toPoint();
         for(int slot = 0; slot < visible_.size(); ++slot) {
@@ -784,9 +786,19 @@ private:
     bool keyboard_ = false;
 };
 
+// The folder the header boxes speak for: its name when every row comes from one folder, else how many folders there are (the first row's
+// name would label the whole column, and the box would look like it only marks that folder's files).
+QString ExplorerConflictListDialog::foldersText(const QVector<Item>& items, bool source) {
+    if(items.isEmpty()) return QString();
+    QSet<QString> folders;
+    for(const Item& it : items) folders.insert(source ? it.source.folder : it.dest.folder);
+    if(folders.size() <= 1) return source ? items.first().source.folder : items.first().dest.folder;
+    return source ? tr("%1 pastas de origem").arg(folders.size()) : tr("%1 pastas de destino").arg(folders.size());
+}
+
 QString ExplorerConflictListDialog::titleFor(int count) {
-    return count == 1 ? QStringLiteral("Conflito de Arquivo 1")
-                      : QStringLiteral("%1 Conflitos de arquivo no Total").arg(ExplorerTransferFormat::count(quint64(count)));
+    return count == 1 ? tr("Conflito de Arquivo 1")
+                      : tr("%1 Conflitos de arquivo no Total").arg(ExplorerTransferFormat::count(quint64(count)));
 }
 QString ExplorerConflictListDialog::dateText(const QDateTime& t) { return t.isValid() ? t.toString(QStringLiteral("dd/MM/yyyy HH:mm")) : QString(); }
 
@@ -799,15 +811,15 @@ ExplorerConflictListDialog::ExplorerConflictListDialog(const QVector<Item>& item
     chrome_->setTitle(titleFor(int(items.size())));
     connect(chrome_, &ExplorerDialogChrome::closeRequested, this, [this] { finish(Outcome::Cancel); });
     const ExplorerDialogTheme& th = chrome_->theme();
-    headline_ = new QLabel(QStringLiteral("Quais arquivos você deseja manter?"), this);
+    headline_ = new QLabel(tr("Quais arquivos você deseja manter?"), this);
     headline_->setObjectName(QStringLiteral("conflictListHeadline"));
     headline_->setGeometry(m + 26, m + 42, 470, 22);
-    sub_ = new QLabel(QStringLiteral("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado."), this);
+    sub_ = new QLabel(tr("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado."), this);
     sub_->setObjectName(QStringLiteral("conflictListSub"));
     sub_->setWordWrap(true);
     sub_->setGeometry(m + 26, m + 64, 470, 36);   // two lines of 12 px text (the text-fit audit asked for 34 px with a wide fallback font)
-    const QString srcFolder = items.isEmpty() ? QString() : items.first().source.folder;
-    const QString dstFolder = items.isEmpty() ? QString() : items.first().dest.folder;
+    const QString srcFolder = foldersText(items, true);
+    const QString dstFolder = foldersText(items, false);
     sourceAll_ = new FlatCheck(QString(), &th, this);
     sourceAll_->setObjectName(QStringLiteral("conflictSourceAll"));
     sourceAll_->setGeometry(m + 26 - 1, m + 119 - 3, 13 + 1 + 5, 19);
@@ -815,31 +827,31 @@ ExplorerConflictListDialog::ExplorerConflictListDialog(const QVector<Item>& item
     destAll_->setObjectName(QStringLiteral("conflictDestinationAll"));
     destAll_->setGeometry(m + 268 - 1, m + 119 - 3, 13 + 1 + 5, 19);
     // "Arquivos de <folder>": the folder name is a link-coloured, middle-elided run of its own
-    sourcePrefix_ = new QLabel(QStringLiteral("Arquivos de"), this);
+    sourcePrefix_ = new QLabel(tr("Arquivos de"), this);
     sourcePrefix_->setObjectName(QStringLiteral("conflictSourceLabel"));
     sourceFolder_ = new ExplorerElidedLabel(this);
     sourceFolder_->setObjectName(QStringLiteral("conflictSourceFolder"));
-    destPrefix_ = new QLabel(QStringLiteral("Arquivos já em"), this);
+    destPrefix_ = new QLabel(tr("Arquivos já em"), this);
     destPrefix_->setObjectName(QStringLiteral("conflictDestinationLabel"));
     destFolder_ = new ExplorerElidedLabel(this);
     destFolder_->setObjectName(QStringLiteral("conflictDestinationFolder"));
     for(QLabel* l : {sourceFolder_, destFolder_}) l->setTextFormat(Qt::PlainText);
     (void)srcFolder;
     (void)dstFolder;
-    sourceAll_->setAccessibleName(QStringLiteral("Arquivos de %1").arg(srcFolder));
-    destAll_->setAccessibleName(QStringLiteral("Arquivos já em %1").arg(dstFolder));
+    sourceAll_->setAccessibleName(tr("Arquivos de %1").arg(srcFolder));
+    destAll_->setAccessibleName(tr("Arquivos já em %1").arg(dstFolder));
     auto* view = new ConflictListView(items, &th, this);
     list_ = view;
     list_->setGeometry(m + 1, m + kListTop, kWidth - 2, kListHeight);
-    list_->setAccessibleName(QStringLiteral("Lista de conflitos de arquivo"));
-    ignore_ = new FlatCheck(QStringLiteral("Ignorar %1 arquivos com mesma data e tamanho").arg(view->identicalCount()), &th, this);
+    list_->setAccessibleName(tr("Lista de conflitos de arquivo"));
+    ignore_ = new FlatCheck(tr("Ignorar %1 arquivos com mesma data e tamanho").arg(view->identicalCount()), &th, this);
     ignore_->setObjectName(QStringLiteral("conflictIgnoreIdentical"));
     ignore_->setGeometry(m + 11, m + 494, int(ignore_->sizeHint().width()) + 4, 18);
     ignore_->setEnabled(view->identicalCount() > 0);   // NOT MEASURED with zero identical pairs: the box stays but cannot be used
-    continue_ = new OutlineButton(QStringLiteral("Continuar"), &th, this);
+    continue_ = new OutlineButton(tr("Continuar"), &th, this);
     continue_->setObjectName(QStringLiteral("conflictContinue"));
     continue_->setGeometry(m + 326, m + 491, 91, 24);
-    cancel_ = new OutlineButton(QStringLiteral("Cancelar"), &th, this);
+    cancel_ = new OutlineButton(tr("Cancelar"), &th, this);
     cancel_->setObjectName(QStringLiteral("conflictListCancel"));
     cancel_->setGeometry(m + 425, m + 491, 91, 24);
     connect(sourceAll_, &QCheckBox::clicked, this, [view](bool) { view->setAll(true, view->state(true) != Qt::Checked); });
@@ -923,8 +935,8 @@ void ExplorerConflictListDialog::layoutHeaderLabels() {
         folder->setText(shown);
         folder->setToolTip(shown != name ? name : QString());
     };
-    const QString src = items_.isEmpty() ? QString() : items_.first().source.folder;
-    const QString dst = items_.isEmpty() ? QString() : items_.first().dest.folder;
+    const QString src = foldersText(items_, true);
+    const QString dst = foldersText(items_, false);
     place(sourcePrefix_, sourceFolder_, 44, 214, src);
     place(destPrefix_, destFolder_, 286, 230, dst);
 }
