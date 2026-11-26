@@ -114,6 +114,7 @@ def main():
         except subprocess.TimeoutExpired:
             p.kill(); return None
         m = re.search(r'RESULT (-?\d+)', out or '')
+        facts['probe-output'] = (out or '').strip()
         return int(m.group(1)) if m else None
 
     # ---- the window as the WM sees it ----
@@ -130,6 +131,7 @@ def main():
         check('WM_TRANSIENT_FOR(WINDOW)' in props and 'window id' in props.split('WM_TRANSIENT_FOR')[1], 'transient for the owner window')
         visual = scr.root.get_geometry()  # noqa: F841
         depth = box.get_geometry().depth
+        facts['xwininfo'] = subprocess.run(['xwininfo', '-id', hex(wid)], capture_output=True, text=True).stdout.strip()
         if args.expect == 'compositor':
             check(depth == 32, 'translucent: 32-bit visual under a compositor')
             check('_GTK_FRAME_EXTENTS(CARDINAL) = 24, 24, 24, 24' in props, 'the shadow margin is published (24 px)')

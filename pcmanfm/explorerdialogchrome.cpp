@@ -149,12 +149,15 @@ ExplorerDialogChrome::ExplorerDialogChrome(QDialog* dialog, int visibleWidth, in
     const QByteArray chromeVar = prefix + QByteArray("_CHROME"), shadowVar = prefix + QByteArray("_SHADOW");
     chrome_ = int(PCManFM::ExplorerWindowShape::chromeFromName(qgetenv(chromeVar.constData()),
                                                                  PCManFM::ExplorerWindowShape::automaticChrome()));
-    dialog->setWindowFlags((mode == Mode::Dialog ? Qt::Dialog : Qt::Window) | Qt::FramelessWindowHint);
-    dialog->setAttribute(Qt::WA_AlwaysShowToolTips);
+    // The alpha attribute goes in BEFORE the flags: a dialog that already has a native window (an existing QMessageBox is dressed when it is
+    // polished, after Qt created its window) is recreated by setWindowFlags(), and only a window recreated with the attribute set gets the
+    // 32-bit visual (X11: black corners / no shadow otherwise).
     if(chrome_ == int(Chrome::Translucent)) {
         dialog->setAttribute(Qt::WA_TranslucentBackground);
         dialog->setAutoFillBackground(false);
     }
+    dialog->setWindowFlags((mode == Mode::Dialog ? Qt::Dialog : Qt::Window) | Qt::FramelessWindowHint);
+    dialog->setAttribute(Qt::WA_AlwaysShowToolTips);
     const QByteArray forced = qgetenv(shadowVar.constData());
     if(forced == "0" || chrome_ != int(Chrome::Translucent)) margin_ = 0;
     else margin_ = (forced == "1" || QGuiApplication::platformName() == QLatin1String("xcb")) ? PCManFM::ExplorerWindowShape::kDialogShadowMargin : 0;

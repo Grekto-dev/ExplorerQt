@@ -27,6 +27,7 @@
 #include <QScreen>
 #include <QSvgRenderer>
 #include <QTextDocumentFragment>
+#include <QWindow>
 #include <algorithm>
 #include <cmath>
 
@@ -996,6 +997,11 @@ bool ExplorerMessageBoxFilter::eventFilter(QObject* watched, QEvent* event) {
         skin->reason_ = unsupportedReason(box);
         if(!skin->reason_.isEmpty()) return false;
         skin->panel_ = new ExplorerMessageBoxPanel(box, specFor(box));   // sets the frameless dialog flags: still before the window exists
+        // Qt creates the window of a QMessageBox before it polishes it; a window made without the alpha attribute keeps its 24-bit visual even
+        // if the attribute is set afterwards (opaque corners and no shadow under a compositor), so it is destroyed here: show() creates it
+        // again with the frameless flags and the attribute the chrome has just set.
+        if(skin->panel_->chrome()->translucent() && !box->isVisible())
+            if(QWindow* w = box->windowHandle()) w->destroy();
         Skin* sk = skin;
         QObject::connect(skin->panel_, &ExplorerMessageBoxPanel::activated, skin, [sk](int id) {
             if(QAbstractButton* b = sk->original_.value(id)) b->click();

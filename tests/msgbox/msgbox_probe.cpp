@@ -8,6 +8,7 @@
 #include <QMessageBox>
 #include <QTimer>
 #include <QWidget>
+#include <QWindow>
 #include <cstdio>
 #include <cstring>
 
@@ -28,6 +29,10 @@ int main(int argc, char** argv) {
         else if(kind == QLatin1String("error")) { box.setIcon(QMessageBox::Critical); box.setStandardButtons(QMessageBox::Ok); }
         else if(kind == QLatin1String("warning")) { box.setIcon(QMessageBox::Warning); box.setStandardButtons(QMessageBox::Yes | QMessageBox::No); }
         else { box.setIcon(QMessageBox::Information); box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel); }
+        QTimer::singleShot(500, &box, [&box] {   // what the window was created with (the script compares it with the X11 visual depth)
+            std::printf("ALPHA %d TRANSLUCENT %d VISIBLE %d CREATED %d WINID %llx\n", box.windowHandle() ? box.windowHandle()->format().alphaBufferSize() : -1, int(box.testAttribute(Qt::WA_TranslucentBackground)), int(box.isVisible()), int(box.testAttribute(Qt::WA_WState_Created)), (unsigned long long)box.winId());
+            std::fflush(stdout);
+        });
         const int r = box.exec();
         std::printf("RESULT %d\n", r);
         std::fflush(stdout);
