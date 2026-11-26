@@ -94,7 +94,7 @@ private Q_SLOTS:
     }
     void init() { qputenv("EXPLORER_MSGBOX_SHADOW", "0"); }
     void cleanup() {
-        for(QWidget* w : QApplication::topLevelWidgets()) if(w->isVisible() && (qobject_cast<QMessageBox*>(w) || qobject_cast<ExplorerMessageBox*>(w))) w->close();
+        for(QWidget* w : QApplication::topLevelWidgets()) if(w->isVisible() && (qobject_cast<QMessageBox*>(w) || qobject_cast<ExplorerMessageBox*>(w))) w->hide();   // close() is ignored by a box without an escape button
     }
 
     // ---- the spec -------------------------------------------------------------------------------------------------------------
@@ -119,10 +119,13 @@ private Q_SLOTS:
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Ok | QMessageBox::Cancel, false).resolvedEscapeId(), int(QMessageBox::Cancel));
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel, false).resolvedEscapeId(), int(QMessageBox::Cancel));
         // Sim / Não: Windows' MessageBox has no Esc and a disabled X (M-A, measured); the Explorer's own boxes (Shell) close with Não.
-        QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false).resolvedEscapeId(), -1);
+        // (baseSpec() leaves the DEFAULT profile of a Spec, Shell: the Win32 rule has to be asked for.)
+        Spec win32 = baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false);
+        win32.profile = Spec::Profile::Win32;
+        QCOMPARE(win32.resolvedEscapeId(), -1);
         Spec shell = baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false);
         shell.profile = Spec::Profile::Shell;
-        QCOMPARE(shell.resolvedEscapeId(), int(QMessageBox::No));
+        QCOMPARE(shell.resolvedEscapeId(), int(QMessageBox::No));   // M-B: Esc / X on \"Excluir Arquivo\" (Sim / Nao) = Nao
         Spec none;
         none.buttons = {{kNamed+0, QStringLiteral("A"), Spec::Role::Accept}, {kNamed+1, QStringLiteral("B"), Spec::Role::Accept}};
         QCOMPARE(none.resolvedEscapeId(), -1);   // two ordinary choices: no Esc, the X is disabled (as the Win32 box)
@@ -459,7 +462,7 @@ private Q_SLOTS:
             QTimer::singleShot(0, &box, [&] { key(&box, Qt::Key_Escape); });
             QCOMPARE(box.exec(), int(QMessageBox::No));
         }
-        {   // a real QMessageBox with Yes / No: same as Qt's own box (no Esc)
+        {   // a real QMessageBox with Yes / No, dressed as the Win32 box: no Esc (stock Qt would close it with No)
             QMessageBox box(QMessageBox::Question, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::Yes | QMessageBox::No);
             QVERIFY(show(&box).isEmpty());
             QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->chrome()->closeEnabled());

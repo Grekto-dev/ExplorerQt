@@ -121,8 +121,9 @@ int Spec::resolvedEscapeId() const {
     if(escapeId != -1 && has(escapeId)) return escapeId;
     if(has(QMessageBox::Cancel)) return QMessageBox::Cancel;
     if(buttons.size() == 1) return buttons.first().id;
-    // A lone negative button (No / Abort ...): the Explorer's own boxes (Profile::Shell, "Renomear Arquivo" has Sim / Não and a working X)
-    // close with it; Windows' MessageBox with Sim / Não does NOT (measured by M-A: X disabled, Esc and Alt+F4 ignored), nor does Qt's.
+    // A lone negative button (No / Abort ...): the Explorer's own boxes (Profile::Shell: "Renomear Arquivo" and "Excluir Arquivo", M-B:
+    // Esc and the X = Não) close with it; Windows' MessageBox with Sim / Não does NOT (measured by M-A: X disabled, Esc and Alt+F4
+    // ignored). Stock Qt closes a Yes / No QMessageBox with No, so the filter enforces the Win32 rule itself.
     if(profile != Profile::Shell) return -1;
     int reject = -1, rejects = 0;
     for(const Button& b : buttons) if(b.role == Role::Reject) { reject = b.id; ++rejects; }
@@ -893,9 +894,10 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
         return -1;
     };
     if(box->defaultButton()) s.defaultId = idOf(box->defaultButton());
-    // Escape: Qt's own detection (explicit, a lone button, a lone Reject, a lone No), declared to the panel so X and Esc agree with
-    // what the QMessageBox itself will do.
-    int esc = -2;   // Qt's own detection (explicit, a lone button, a lone RejectRole such as Cancel): what the QMessageBox itself will do
+    // Escape: the explicit escape button, a lone button or a lone RejectRole (Cancel) -- the cases where Windows' MessageBox also closes.
+    // Anything else (Yes / No) stays -2 = none for Win32: Qt would close it with No, Windows ignores Esc and disables the X (M-A);
+    // the eventFilter enforces it.
+    int esc = -2;
     if(box->escapeButton()) esc = idOf(box->escapeButton());
     else if(list.size() == 1) esc = s.buttons.first().id;
     else {
@@ -904,6 +906,7 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
             if(box->buttonRole(list[i]) == QMessageBox::RejectRole) { ++rejects; rejectId = s.buttons[i].id; }
         if(rejects == 1) esc = rejectId;
     }
+    if(esc == -2 && g_profile == Spec::Profile::Shell) esc = -1;   // the Explorer's own rule (resolvedEscapeId) decides: a lone No closes
     s.escapeId = esc;
     return s;
 }
@@ -937,10 +940,26 @@ QString ExplorerMessageBoxFilter::notDressedReason(const QMessageBox* box) {
 
 bool ExplorerMessageBoxFilter::eventFilter(QObject* watched, QEvent* event) {
     const QEvent::Type t = event->type();
-    if((t != QEvent::Polish && t != QEvent::Show) || !watched->isWidgetType()) return false;
+    if((t != QEvent::Polish && t != QEvent::Show && t != QEvent::KeyPress && t != QEvent::Close) || !watched->isWidgetType()) return false;
     auto* box = qobject_cast<QMessageBox*>(watched);
     if(!box || !enabled()) return false;
     Skin* skin = skinOf(box);
+    if(t == QEvent::KeyPress || t == QEvent::Close) {
+        // Esc and the window's close request follow the PANEL's rule (resolvedEscapeId), not Qt's own detection: Qt closes a Yes / No box
+        // with No (measured on 6.8: result 65536), Windows' MessageBox ignores both (M-A: X disabled, Esc and Alt+F4 do nothing).
+        if(!skin || !skin->panel_ || !skin->reason_.isEmpty() || !box->isVisible()) return false;
+        const int esc = skin->panel_->spec().resolvedEscapeId();
+        if(t == QEvent::KeyPress) {
+            auto* k = static_cast<QKeyEvent*>(event);
+            if(k->key() != Qt::Key_Escape || k->modifiers()) return false;
+            if(esc == -1) return true;               // consumed: nothing happens
+            if(QAbstractButton* b = skin->original_.value(esc)) { b->click(); return true; }
+            return false;
+        }
+        if(esc != -1 || box->result() != 0) return false;
+        event->ignore();
+        return true;
+    }
     if(t == QEvent::Polish) {
         if(skin) return false;
         skin = new Skin(box);
