@@ -27,6 +27,38 @@ O teste falhava com `resolvedEscapeId() == 65536` (Não) onde esperava −1 para
 
 Esc nas demais combinações (MEDIDO, M-A): OK → OK; OK/Cancelar, Sim/Não/Cancelar → Cancelar; Alt+F4 idem. Enter → botão padrão; Espaço → botão com foco; **tecla de uma letra = acelerador** («N» → Não, «S» → Sim, sem Alt; `pressMnemonic`); Tab move o foco (e o «padrão» na Win32).
 
+## 2b. Política do app para as perguntas Sim/Não já existentes (integração w9) — auditoria de Esc
+
+A regra do Win32 («Esc ignorado, X desabilitado» em Sim/Não sem Cancelar) é a medida do `MessageBox()` do Windows. Aplicada às caixas que o app
+já tinha, ela tirava o Esc de perguntas que sempre fecharam com **Não** (o `QMessageBox` do Qt faz isso). Nenhuma delas fazia algo destrutivo no
+Esc — o efeito seria só «Esc não fecha» —, mas o Esc deve continuar sendo a saída segura. Por isso o `Application` liga
+`ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true)`: uma caixa **de dois botões Sim (YesRole) / Não (NoRole), sem Cancelar e sem escape
+declarado**, fecha com **Não** no Esc e no X (e o X fica habilitado). O padrão do filtro (e de qualquer `ExplorerMessageBox` Win32 construído por
+código) continua sendo a regra medida; `setEscapeButton()` do chamador sempre vence; caixas de dois botões comuns (A/B) e as com Cancelar não mudam.
+
+Auditoria (todas as caixas Sim/Não sem Cancelar do app e do overlay libfm; nenhuma delas confirma nada no Esc):
+
+| caixa | onde | antes | agora |
+|---|---|---|---|
+| «Excluir permanentemente?» (itens sem Lixeira) | libfm `fileoperation.cpp` | `setEscapeButton(No)` declarado | igual (declarado) |
+| «Confirm»: excluir / mover para a Lixeira os arquivos selecionados | libfm `FileOperation::deleteFiles/trashFiles` (`warning`, padrão Não) | Esc = Não (Qt) | Esc = Não (política) |
+| «Many files» (abrir mais de 20) | `view.cpp`, libfm `filemenu.cpp` (`question`, padrão Não) | Esc = Não | Esc = Não (política) |
+| «Cleaning Folder Settings» | `mainwindow.cpp` (`question`, padrão Não) | Esc = Não | Esc = Não (política; sem alterar o arquivo) |
+| «Apply changes» (recursivo) | libfm `filepropsdialog.cpp` (`question`, sem padrão) | Esc = Não | Esc = Não (política) |
+| diálogo de arquivo, sobrescrever | libfm `filedialog.cpp` (`warning`, padrão Não) | Esc = Não | Esc = Não (política) |
+| confirmação de Propriedades (Sim/Não nomeados) | `explorerproperties.cpp` | Esc = Não (Qt) | `setEscapeButton(Não)` declarado |
+| confirmação do editor de menu (Sim/Não, padrão Não) | `explorermenueditor.cpp` | Esc = Não | Esc = Não (política; arquivo não tocado) |
+
+As demais caixas do app têm um botão (OK), OK/Cancelar (`Hide menu bar`), Cancelar nomeado (Propriedades, editor de menu, exportar) ou
+OK/Ignorar: o Esc não muda. Testes: `escOnAYesNoDeleteQuestionClosesWithNoAndDeletesNothing` (uma `QMessageBox::warning(Yes|No, No)` como a do
+libfm, Esc e X devolvem Não e o arquivo de teste continua lá; com a política desligada o Esc não faz nada) e
+`dialogChromeKeepsTheTransferListAndTheMessageBoxCaptions`.
+
+**Moldura unificada (integração w9).** `ExplorerDialogChrome::Caption`: `Full` (janelas de transferência: ícone + três botões), `CloseOnly`
+(caixas de mensagem: X de 32 px, título em x = 10) e `ListClose` (página de lista do conflito do w7-copy: sem ícone, X de 46 px, título em
+x = 12; `setCloseOnly(bool)` continua existindo e escolhe `ListClose`). A margem de sombra dos diálogos de transferência passou de 12 para 24 px
+(`ExplorerWindowShape::kDialogShadowMargin`), a mesma da janela principal e das caixas.
+
 ## 3. Win32 (`MessageBox`) — elemento × medida × fonte
 
 | elemento | valor | status / fonte | no código |
