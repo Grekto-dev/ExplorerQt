@@ -11,6 +11,28 @@
 //    real QMessageBox (exec(), open(), buttons, clickedButton(), escapeButton() and the result codes keep working); only what is
 //    painted, the window flags and the keyboard handling of the visible buttons change.
 //  * ExplorerMessageBoxPanel — the widget both of them share (frame + content), exposed for the tests.
+//
+// API for the next batches (L2 delete confirmations, L3 rename, L4 errors, L5, L7, L8, L9) -- details and the measurements in
+// docs/fidelity/message-boxes.md:
+//   1. Pick the profile of the box you want:
+//        Profile::Win32    Windows' MessageBox() (errors, warnings, information, "Sim/Não" questions): 75 x 23 buttons, light even in a dark app,
+//                          centred on the monitor, first button = default, Sim/Não without Cancelar cannot be closed with Esc / X.
+//        Profile::Confirm  "Excluir Arquivo / Pasta / Vários Arquivos" (482 px wide, icon slot 37 x 39, data block with a 60 x 60 thumbnail, 89 x 26
+//                          buttons, body = strip colour, follows the dark theme, centred on the owner): Esc / X = Não.
+//        Profile::Shell    "Renomear" / "Renomear Arquivo" TaskDialogs (66 x 21 buttons, strip with a line, optional 12 pt instruction): Esc / X = Não.
+//   2. Build with the builder (ExplorerMessageBox box(parent); box.setProfile(...); setSeverity / setIconPixmap / setTitle / setText /
+//      setInformativeText / setDataLines(lines, thumbnail) / setStandardButtons or addButton(text, Role, id) / setDefaultButton(id) /
+//      setEscapeButton(id) / setInstruction(bool) / exec()) or with the QMessageBox-like statics (information / warning / critical / question /
+//      about: Profile::Shell, default Esc rules of the spec). exec() returns the id of the clicked button: the QMessageBox::StandardButton for the
+//      standard ones, the id addButton() returned (>= ExplorerMessageBoxSpec::kFirstNamedId) for the named ones.
+//   3. ALWAYS declare the default of a destructive box (setDefaultButton): a declared default is honoured whatever it is (Windows' "Excluir
+//      Arquivo" defaults to Sim, measured). An undeclared one is the first button for Win32 and the negative one for Shell / Confirm with the
+//      Warning / Critical icon (setSafeDefault(false) turns that off).
+//   4. Existing QMessageBox call sites need nothing: ExplorerMessageBoxFilter (installed by Application, kEnabledByDefault) dresses them as
+//      Profile::Win32 when they are first shown; a box opts out with setProperty("explorerNativeMessageBox", true); EXPLORER_MSGBOX_SKIN=0 switches
+//      the whole filter off. Boxes with detailed text or a custom check box are left alone (reason via notDressedReason()).
+//   5. Tests for a new batch: ExplorerMessageBoxPanel exposes frameRect / iconRect / textRect / dataRect / footerRect / buttons() for geometry
+//      assertions (see tests/msgbox/tst_msgbox.cpp, confirmProfileMatchesTheMeasuredDeleteBoxes), and tests/msgbox has the Xephyr harness.
 #include <QDialog>
 #include <QList>
 #include <QMessageBox>

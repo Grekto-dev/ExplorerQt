@@ -485,6 +485,11 @@ void ExplorerMessageBoxPanel::focusDefaultButton() {
 
 void ExplorerMessageBoxPanel::build() {
     rebuilding_ = true;
+    // A rebuild (the platform delivers font / palette changes while the window is being shown) deletes the focused button, and Qt then hands
+    // the window's focus to whichever neighbour it finds: it has to go back to the same button (or, if the box was shown, to the default one).
+    int focusedId = -1;
+    if(QWidget* w = window() ? window()->focusWidget() : nullptr) focusedId = idOf(qobject_cast<QAbstractButton*>(w));
+    const bool wasVisible = isVisible();
     for(QWidget* w : QList<QWidget*>(buttons_.begin(), buttons_.end())) delete w;
     buttons_.clear();
     ids_.clear();
@@ -677,6 +682,8 @@ void ExplorerMessageBoxPanel::build() {
     updateGeometry();
     update();
     rebuilding_ = false;
+    if(QAbstractButton* b = focusedId != -1 ? buttonForId(focusedId) : nullptr) b->setFocus(Qt::OtherFocusReason);
+    else if(wasVisible) focusDefaultButton();
 }
 
 void ExplorerMessageBoxPanel::paintEvent(QPaintEvent*) {
@@ -936,7 +943,10 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
         for(int i = 0; i < list.size(); ++i) if(list[i] == b) return s.buttons[i].id;
         return -1;
     };
-    if(box->defaultButton()) s.defaultId = idOf(box->defaultButton());
+    // QMessageBox::defaultButton() is also "whichever stock button Qt's own auto-default logic made default" (on X11 that is a different button on
+    // about one box in twenty, before anything was declared); setDefaultButton() also gives that button the window's focus, which the
+    // auto-default does not: only a default that holds the focus is a declared one.
+    if(box->defaultButton() && box->focusWidget() == box->defaultButton()) s.defaultId = idOf(box->defaultButton());
     // Escape: the explicit escape button, a lone button or a lone RejectRole (Cancel) -- the cases where Windows' MessageBox also closes.
     // Anything else (Yes / No) stays -2 = none for Win32: Qt would close it with No, Windows ignores Esc and disables the X (M-A);
     // the eventFilter enforces it.

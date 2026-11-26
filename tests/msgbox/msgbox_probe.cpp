@@ -14,8 +14,19 @@
 
 int main(int argc, char** argv) {
     QApplication app(argc, argv);
-    QString kind = QStringLiteral("question");
-    for(int i = 1; i < argc; ++i) if(!std::strncmp(argv[i], "--kind=", 7)) kind = QString::fromLocal8Bit(argv[i] + 7);
+    QString kind = QStringLiteral("question"), icon, buttons;
+    bool dark = false;
+    for(int i = 1; i < argc; ++i) {
+        if(!std::strncmp(argv[i], "--kind=", 7)) kind = QString::fromLocal8Bit(argv[i] + 7);
+        else if(!std::strncmp(argv[i], "--icon=", 7)) icon = QString::fromLocal8Bit(argv[i] + 7);          // info | warning | error | question (the matrix mode)
+        else if(!std::strncmp(argv[i], "--buttons=", 10)) buttons = QString::fromLocal8Bit(argv[i] + 10);   // ok | okcancel | yesno | yesnocancel
+        else if(!std::strcmp(argv[i], "--dark")) dark = true;
+    }
+    if(dark) {   // a dark application palette: the Win32 box must stay light
+        QPalette pal;
+        pal.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); pal.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        app.setPalette(pal);
+    }
     ExplorerMessageBoxFilter::install(&app);
     QWidget owner;
     owner.setWindowTitle(QStringLiteral("Dono"));
@@ -31,8 +42,18 @@ int main(int argc, char** argv) {
         else { box.setIcon(QMessageBox::Information); box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel); }
         QTimer::singleShot(500, &box, [&box] {   // what the window was created with (the script compares it with the X11 visual depth)
             std::printf("ALPHA %d TRANSLUCENT %d VISIBLE %d CREATED %d WINID %llx\n", box.windowHandle() ? box.windowHandle()->format().alphaBufferSize() : -1, int(box.testAttribute(Qt::WA_TranslucentBackground)), int(box.isVisible()), int(box.testAttribute(Qt::WA_WState_Created)), (unsigned long long)box.winId());
+            std::printf("FOCUS %s\n", box.focusWidget() ? qPrintable(box.focusWidget()->objectName()) : "none");
             std::fflush(stdout);
         });
+        if(!icon.isEmpty()) {
+            box.setIcon(icon == QLatin1String("warning") ? QMessageBox::Warning : icon == QLatin1String("error") ? QMessageBox::Critical
+                        : icon == QLatin1String("question") ? QMessageBox::Question : QMessageBox::Information);
+            box.setText(QStringLiteral("Texto curto."));
+            box.setStandardButtons(buttons == QLatin1String("okcancel") ? QMessageBox::Ok | QMessageBox::Cancel
+                                   : buttons == QLatin1String("yesno") ? QMessageBox::Yes | QMessageBox::No
+                                   : buttons == QLatin1String("yesnocancel") ? QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel : QMessageBox::Ok);
+            box.setDefaultButton(QMessageBox::NoButton);
+        }
         const int r = box.exec();
         std::printf("RESULT %d\n", r);
         std::fflush(stdout);

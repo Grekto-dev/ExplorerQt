@@ -34,4 +34,8 @@ if(EXPLORER_X11_TESTS)
         set_tests_properties(msgbox-x11-${_wm} PROPERTIES LABELS "x11;optional" TIMEOUT 300 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
             ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endforeach()
+    # The 4 icons x 4 button sets x light / dark application on a compositor: captures + the initial-focus check of every box.
+    add_test(NAME msgbox-x11-matrix COMMAND ${PROJECT_SOURCE_DIR}/tests/run_msgbox_x11.sh $<TARGET_FILE:msgbox_probe> compositor ${CMAKE_BINARY_DIR}/msgbox-x11-matrix)
+    set_tests_properties(msgbox-x11-matrix PROPERTIES LABELS "x11;optional" TIMEOUT 600 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
+        ENVIRONMENT "MSGBOX_MATRIX=1;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()

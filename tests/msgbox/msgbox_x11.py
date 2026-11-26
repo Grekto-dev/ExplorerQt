@@ -52,6 +52,7 @@ def main():
     ap.add_argument('--expect', choices=('compositor', 'none', 'any'), default='any')
     ap.add_argument('--no-input-phases', action='store_true')
     ap.add_argument('--scale', default='1')
+    ap.add_argument('--matrix', action='store_true', help='capture the 4 icons x 4 button sets (light and dark app) instead of the behaviour checks')
     args, _ = ap.parse_known_args()
     target = os.environ.get('DISPLAY', '')
     guard_display(target)
@@ -103,10 +104,10 @@ def main():
             time.sleep(.2)
         return None
 
-    def run_box(kind):
+    def run_box(kind, *extra):
         env = dict(os.environ, NO_AT_BRIDGE='1', QT_QPA_PLATFORM='xcb', QT_SCALE_FACTOR=args.scale, EXPLORER_ICON_SET='fluent')
         env.pop('WAYLAND_DISPLAY', None)
-        return subprocess.Popen([str(args.binary), '--kind=' + kind], stdout=subprocess.PIPE, text=True, env=env)
+        return subprocess.Popen([str(args.binary), '--kind=' + kind] + list(extra), stdout=subprocess.PIPE, text=True, env=env)
 
     def result(p, seconds=6):
         try:
@@ -117,6 +118,33 @@ def main():
         facts['probe-output'] = (out or '').strip()
         return int(m.group(1)) if m else None
 
+    if args.matrix:
+        margin = 24 if args.expect == 'compositor' else 0
+        for dark in (False, True):
+            for icon in ('info', 'warning', 'error', 'question'):
+                for buttons in ('ok', 'okcancel', 'yesno', 'yesnocancel'):
+                    p = run_box('question', '--icon=' + icon, '--buttons=' + buttons, *(['--dark'] if dark else []))
+                    box = find('Título')
+                    name = '%s-%s-%s' % ('dark' if dark else 'light', icon, buttons)
+                    check(box is not None, 'matrix box %s appeared' % name)
+                    if box is None:
+                        p.kill(); continue
+                    time.sleep(.7)
+                    im = shot('matrix-' + name)
+                    abs_ = box.translate_coords(scr.root, 0, 0); g = box.get_geometry()
+                    x0, y0 = -abs_.x, -abs_.y
+                    im.crop((x0 + margin, y0 + margin, x0 + g.width - margin, y0 + g.height - margin)).save(args.out / ('cell-' + name + '.png'))
+                    p.kill()
+                    out = (p.communicate()[0] or '').strip()
+                    facts['probe-' + name] = out.replace('\n', ' | ')
+                    # the first button (OK / Sim) is the default of every combination, every time (the focus used to land on another button now
+                    # and then: QMessageBox::defaultButton() is not a declaration)
+                    want = 'explorerMsgButton_1024' if buttons.startswith('ok') else 'explorerMsgButton_16384'
+                    check(('FOCUS ' + want) in out, 'matrix %s: initial focus on the first button (%s)' % (name, out.split('FOCUS')[-1].strip()))
+                    time.sleep(.2)
+        facts['failures'] = failures
+        (args.out / ('facts-%s.json' % args.label)).write_text(json.dumps(facts, indent=1, default=str))
+        sys.exit(1 if (args.verify and failures) else 0)
     # ---- the window as the WM sees it ----
     p = run_box('question')
     box = find('Título')

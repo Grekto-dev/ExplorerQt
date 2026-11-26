@@ -975,7 +975,7 @@ private Q_SLOTS:
         for(bool dark : {false, true})
             for(Sev sev : {Sev::Critical, Sev::Warning, Sev::Information, Sev::Question})
                 for(const QString& text : texts)
-                    for(auto profile : {Spec::Profile::Shell, Spec::Profile::Win32}) {
+                    for(auto profile : {Spec::Profile::Shell, Spec::Profile::Win32, Spec::Profile::Confirm}) {
                         const auto buttons = sets.at(audited % sets.size());
                         ExplorerMessageBox box;
                         box.setProfile(profile);
