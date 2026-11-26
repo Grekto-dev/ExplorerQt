@@ -77,6 +77,35 @@ Mudanças de código (`pcmanfm/explorercontent.cpp|h`, gancho mínimo em `view.c
 * **Cores do tooltip claro e da dica em geral** vêm do token da barra (`#f9f9f9`/`#e9e9e9`), não de captura.
 * Durante a 1ª passada da VM o foco de teclado do Explorer ficou num item de teste e contaminou o hover (retângulo preto num item): essa passada foi descartada e preservada em `vm/v1-contaminated-focus/`; todas as medidas acima vêm da 2ª passada (foco no item 3 não selecionado, mapeado em `tools/pass.py`).
 
+## Leitura a olho das folhas de contato (retomada da onda 7)
+
+Folhas `sheets/cmp-{claro,escuro}-{xl,l,m,s,list,details}-{clean,fluent}.png` (VM à esquerda, app à direita), conferidas por inspeção visual e por recorte ampliado
+(xl claro/clean, selecionado). Cor, borda, raio e estados batem com a VM em todos os modos e nos dois temas; sem texto cortado pela placa. Diferenças **reais** que restam:
+
+| Diferença | Onde | Motivo / decisão |
+|---|---|---|
+| Placa dos modos de ícones 264×277 px (VM 270×275 no xl); vizinhas encostadas | xl, l, m | a grade da libfm-qt fixa a célula (já listado acima); **DIVERGÊNCIA**, fora de `explorercontent*` |
+| Ícones pequenos em coluna única, de cima para baixo, placa na largura da coluna da libfm | s | idem; Windows flui da esquerda para a direita |
+| Rótulo de «médios» quebra em outro ponto (`foto-azul.p/ng` na VM, uma linha no app) | m | largura da célula da libfm; **DIVERGÊNCIA** |
+| Miniatura da imagem diferente (sem sombra de 1 px da VM; fixture da VM tinha gradiente, a do app é azul liso) | xl, l, m | conteúdo do arquivo de teste e miniatura, não é hover; fora de escopo |
+| Retângulo de foco branco/preto num item não selecionado (VM, `arquivo.zip`, após clique) | todos | decisão A07 anterior mantida (já listado) |
+| Dica: «PNG File», «Compressed folder», «909 bytes» nas folhas | todos | as capturas do app rodam em `LC_ALL=C` (sem tradução pt-BR carregada) e com fixture de outro tamanho; o texto vem de `ctr()` e do mesmo formatador (`infoTipSizeText`, testado) |
+| Blocos e Conteúdo ausentes das folhas | — | o app não tem esses layouts (libfm-qt); nada a comparar |
+
+Nenhuma diferença de cor/geometria dentro de `explorercontent*` foi encontrada, então não houve correção de cor nesta retomada.
+
+### Próxima sessão de VM (ações exatas, **NÃO MEDIDO**)
+1. Tema **claro**: abrir a dica de item em Detalhes (mover 3 px dentro do item, esperar 2 s) e medir fundo/borda/texto; hoje herda o token da barra.
+2. Dica de **pasta não vazia** (o Windows lista o conteúdo): capturar uma pasta com 3 arquivos e uma com subpasta.
+3. Ativar «Itens com caixas de seleção» (Exibir → Mostrar) em Detalhes e Ícones médios; capturar hover, selecionado e selecionado+hover; **restaurar** a opção.
+4. Ícones médios: capturar um item que **não** esteja na 1ª linha para medir a altura inteira da placa.
+5. Animação: gravar com o gravador do guest (≥ 30 quadros/s) o hover entrando e saindo; hoje o app pinta sem fade.
+6. Blocos e Conteúdo: medir e só então decidir se vale um layout próprio (requer trabalho na libfm-qt).
+7. DPR 150 %/200 %: repetir hover/selecionado com a escala da VM em 150 %.
+
+### Gate
+O único vermelho do último gate fluent foi `explorer-about` por **timeout de 30 s sob carga** (3 frações em paralelo, `gvfsd` lento na ativação); isolado, com ambiente privado, passa em 1,7 s. Não tem relação com o hover.
+
 ## Testes
 
 `tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 44 casos por execução.
