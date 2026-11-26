@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QEvent>
+#include <QFocusEvent>
 #include <QFileInfo>
 #include <QFontMetrics>
 #include <QKeyEvent>
@@ -18,6 +19,13 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QShowEvent>
+#include <QHelpEvent>
+#include <QMouseEvent>
+#include <QScrollBar>
+#include <QTimer>
+#include <QToolTip>
+#include <QWheelEvent>
+#include <QAccessible>
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -90,72 +98,6 @@ protected:
     }
 private:
     int glyph_;
-    const ExplorerDialogTheme* theme_;
-};
-
-// Check box of the comparison page: a 16 x 16 square with a 1 px border and a check mark (the style-sheet driven native indicator
-// disappears on the dark palette; the Windows one is a plain outlined square, filled with the accent colour when checked).
-class ChoiceBox final : public QCheckBox {
-public:
-    ChoiceBox(const QString& text, const ExplorerDialogTheme* theme, QWidget* parent) : QCheckBox(text, parent), theme_(theme) {
-        setFocusPolicy(Qt::StrongFocus);
-        setCursor(Qt::ArrowCursor);
-    }
-    QSize sizeHint() const override {
-        const QFontMetrics fm(font());
-        return {16 + 8 + fm.horizontalAdvance(text()), 18};
-    }
-protected:
-    void paintEvent(QPaintEvent*) override {
-        QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
-        const QRectF box(0.5, (height() - 16) / 2.0 + 0.5, 15, 15);
-        p.setPen(QPen(isChecked() ? theme_->barFill : theme_->glyph, 1));
-        if(isChecked()) p.setBrush(theme_->barFill);
-        else p.setBrush(Qt::NoBrush);
-        p.drawRoundedRect(box, 2.5, 2.5);
-        if(isChecked()) {
-            p.setPen(QPen(theme_->dark ? QColor(0, 0, 0) : QColor(255, 255, 255), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-            p.drawPolyline(QPolygonF({QPointF(box.left() + 3.6, box.center().y()), QPointF(box.left() + 6.4, box.center().y() + 3), QPointF(box.right() - 3.2, box.top() + 4)}));
-        }
-        if(hasFocus()) {
-            p.setBrush(Qt::NoBrush);
-            p.setPen(QPen(theme_->focusRing, 1, Qt::DotLine));
-            p.drawRect(QRectF(box).adjusted(-2, -2, 2, 2));
-        }
-        p.setPen(theme_->text);
-        QFont f = font();
-        f.setPixelSize(12);
-        p.setFont(f);
-        p.drawText(QRectF(24, 0, width() - 24, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
-    }
-private:
-    const ExplorerDialogTheme* theme_;
-};
-
-// Generic file-page icon (white page with a folded corner), drawn: the VM showed the same blank page for every unknown type.
-class PageIcon final : public QWidget {
-public:
-    PageIcon(const ExplorerDialogTheme* theme, QWidget* parent) : QWidget(parent), theme_(theme) { setAttribute(Qt::WA_TransparentForMouseEvents); }
-protected:
-    void paintEvent(QPaintEvent*) override {
-        QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
-        const QRectF r = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
-        QPainterPath page;
-        page.moveTo(r.left(), r.top());
-        page.lineTo(r.right() - 12, r.top());
-        page.lineTo(r.right(), r.top() + 12);
-        page.lineTo(r.right(), r.bottom());
-        page.lineTo(r.left(), r.bottom());
-        page.closeSubpath();
-        p.setPen(QPen(theme_->dark ? QColor(160, 160, 160) : QColor(140, 140, 140), 1));
-        p.setBrush(theme_->dark ? QColor(250, 250, 250) : QColor(252, 252, 252));
-        p.drawPath(page);
-        p.setBrush(theme_->dark ? QColor(214, 214, 214) : QColor(228, 228, 228));
-        p.drawPolygon(QPolygonF({QPointF(r.right() - 12, r.top()), QPointF(r.right() - 12, r.top() + 12), QPointF(r.right(), r.top() + 12)}));
-    }
-private:
     const ExplorerDialogTheme* theme_;
 };
 
@@ -472,94 +414,649 @@ void ExplorerConflictDialog::setCompareChoiceForTesting(bool keepSource, bool ke
     keepDestination_ = keepDestination;
 }
 
-// "Conflito de Arquivo 1": which versions to keep. Both -> keep both (numbered), only the new one -> replace, only the old one -> skip.
-ExplorerConflictDialog::Result ExplorerConflictDialog::compare() {
-    const auto decide = [](bool s, bool d) { return s && d ? Result::KeepBoth : s ? Result::Replace : d ? Result::Skip : Result::Cancel; };
-    if(haveCompareTestChoice_) return decide(keepSource_, keepDestination_);
-    // The window is heap-allocated and watched: it is a child of this page, so it dies with it, and the page dies with the progress window
-    // (a destroyed owner inside the nested loop below). Nothing of `this` or of the child widgets is touched after exec() unless both are
-    // still alive, and the dialog is deleted exactly once, here.
-    QPointer<ExplorerConflictDialog> self(this);
-    QPointer<QDialog> guard(new QDialog(this));
-    QDialog& dlg = *guard;
-    dlg.setObjectName(QStringLiteral("explorerTransferCompare"));
-    dlg.setModal(true);
-    auto* chrome = new ExplorerDialogChrome(&dlg, 527, 525);
-    const ExplorerDialogTheme th = ExplorerDialogTheme::of(ExplorerDialogTheme::paletteIsDark());
-    chrome->setTheme(th);
-    chrome->setTitle(QStringLiteral("Conflito de Arquivo 1"));
-    const int m = chrome->margin();
-    const QString css = QStringLiteral("QLabel,QCheckBox{background:transparent;color:%1;font-size:12px;}").arg(th.text.name());
-    dlg.setStyleSheet(css);
-    auto* head = new QLabel(QStringLiteral("Quais arquivos você deseja manter?"), &dlg);
-    head->setStyleSheet(QStringLiteral("QLabel{background:transparent;color:%1;font-size:15px;}").arg(th.link.name()));
-    head->setGeometry(m + 26, m + 42, 470, 22);
-    auto* sub = new QLabel(QStringLiteral("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado."), &dlg);
-    sub->setWordWrap(true);
-    sub->setGeometry(m + 26, m + 64, 470, 32);
-    auto* srcAll = new ChoiceBox(QStringLiteral("Arquivos de %1").arg(src_.folder), &th, &dlg);
-    srcAll->setGeometry(m + 26, m + 117, 230, 18);
-    auto* dstAll = new ChoiceBox(QStringLiteral("Arquivos já em %1").arg(dest_.folder), &th, &dlg);
-    dstAll->setGeometry(m + 267, m + 117, 230, 18);
-    auto* name = new QLabel(dest_.name, &dlg);
-    name->setGeometry(m + 26, m + 150, 470, 16);
-    auto* srcOne = new ChoiceBox(QString(), &th, &dlg);
-    srcOne->setGeometry(m + 26, m + 180, 18, 18);
-    auto* dstOne = new ChoiceBox(QString(), &th, &dlg);
-    dstOne->setGeometry(m + 267, m + 180, 18, 18);
-    for(const int x : {m + 54, m + 294}) {
-        auto* icon = new PageIcon(&th, &dlg);
-        icon->setGeometry(x, m + 174, 42, 54);
+namespace {
+const ExplorerConflictDialog::Script* g_script = nullptr;
+
+// 13 x 13 check box (measured: 1 px #AAAAAA border, rounded 3 px; checked = accent fill with a dark tick; partial = accent fill with a dash)
+// with the caption at +18 px. Replaces the style-sheet driven native indicator that disappears on the dark palette.
+class FlatCheck final : public QCheckBox {
+public:
+    FlatCheck(const QString& text, const ExplorerDialogTheme* theme, QWidget* parent) : QCheckBox(text, parent), theme_(theme) {
+        setFocusPolicy(Qt::StrongFocus);
+        setCursor(Qt::ArrowCursor);
+        QFont f = font();
+        f.setPixelSize(12);
+        setFont(f);
     }
-    const auto facts = [&](const FileFacts& f, int x) {
-        auto* l = new QLabel(QStringLiteral("%1\n%2").arg(f.modified.isValid() ? f.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")) : QString(),
-                                                           ExplorerTransferFormat::dataSize(f.size)), &dlg);
-        l->setGeometry(m + x, m + 174, 150, 40);
-    };
-    facts(src_, 112);
-    facts(dest_, 354);
-    connect(srcAll, &QCheckBox::toggled, srcOne, &QCheckBox::setChecked);
-    connect(dstAll, &QCheckBox::toggled, dstOne, &QCheckBox::setChecked);
-    auto* go = new OutlineButton(QStringLiteral("Continuar"), &th, &dlg);
-    go->setGeometry(m + 325, m + 491, 91, 23);
-    auto* no = new OutlineButton(QStringLiteral("Cancelar"), &th, &dlg);
-    no->setGeometry(m + 424, m + 491, 91, 23);
-    go->setEnabled(false);
-    const auto refresh = [&] { go->setEnabled(srcOne->isChecked() || dstOne->isChecked()); go->update(); };
-    connect(srcOne, &QCheckBox::toggled, &dlg, refresh);
-    connect(dstOne, &QCheckBox::toggled, &dlg, refresh);
-    connect(go, &QPushButton::clicked, &dlg, &QDialog::accept);
-    connect(no, &QPushButton::clicked, &dlg, &QDialog::reject);
-    connect(chrome, &ExplorerDialogChrome::closeRequested, &dlg, &QDialog::reject);
-    // Paint the chrome through an event filter-free approach: a child painter widget would be overkill; QDialog::paintEvent is not virtual-
-    // overridable on a local dialog, so the body is drawn by a transparent overlay widget lowered under the controls.
-    class Backdrop final : public QWidget {
-    public:
-        Backdrop(ExplorerDialogChrome* c, QWidget* parent) : QWidget(parent), chrome_(c) { setAttribute(Qt::WA_TransparentForMouseEvents); }
-    protected:
-        void paintEvent(QPaintEvent*) override {
-            QPainter p(this);
-            chrome_->paint(p);
-            const auto& t = chrome_->theme();
-            const int m = chrome_->margin();
-            p.fillRect(QRect(m + 1, m + 143, 525, 1), t.separator);
-            p.fillRect(QRect(m + 1, m + 481, 525, 1), t.separator);
+    void setTheme(const ExplorerDialogTheme* t) { theme_ = t; update(); }
+    QSize sizeHint() const override { return {18 + fontMetrics().horizontalAdvance(text()) + 2, 18}; }
+    QSize minimumSizeHint() const override { return sizeHint(); }
+protected:
+    void focusInEvent(QFocusEvent* e) override {
+        // the first focus given while the window opens is not a keyboard action: no ring until the user tabs
+        keyboardFocus_ = window()->property("conflictSettled").toBool() &&
+                         (e->reason() == Qt::TabFocusReason || e->reason() == Qt::BacktabFocusReason || e->reason() == Qt::ShortcutFocusReason);
+        QCheckBox::focusInEvent(e);
+    }
+    void nextCheckState() override { setCheckState(checkState() == Qt::Checked ? Qt::Unchecked : Qt::Checked); }
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF box(0.5, (height() - 13) / 2.0 + 0.5, 12, 12);
+        const bool on = checkState() != Qt::Unchecked;
+        const QColor edge = theme_->dark ? QColor(170, 170, 170) : QColor(96, 96, 96);
+        p.setPen(QPen(on ? theme_->barFill : edge, 1));
+        p.setBrush(on ? QBrush(theme_->barFill) : QBrush(Qt::NoBrush));
+        if(!isEnabled()) p.setOpacity(0.5);
+        p.drawRoundedRect(box, 3, 3);
+        const QColor tick = theme_->dark ? QColor(0, 0, 0) : QColor(255, 255, 255);
+        p.setBrush(Qt::NoBrush);
+        p.setPen(QPen(tick, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        if(checkState() == Qt::Checked)
+            p.drawPolyline(QPolygonF({QPointF(box.left() + 3, box.center().y() + 0.3), QPointF(box.left() + 5.2, box.center().y() + 2.6), QPointF(box.right() - 2.6, box.top() + 3.4)}));
+        else if(checkState() == Qt::PartiallyChecked)
+            p.drawLine(QPointF(box.left() + 3, box.center().y()), QPointF(box.right() - 3, box.center().y()));
+        if(hasFocus() && keyboardFocus_) {   // the ring shows for keyboard focus only (the dialog opens without one, as on Windows)
+            p.setBrush(Qt::NoBrush);
+            p.setPen(QPen(theme_->focusRing, 1, Qt::DotLine));
+            p.drawRect(QRectF(0, 0, width() - 1, height() - 1));
         }
-    private:
-        ExplorerDialogChrome* chrome_;
-    };
-    auto* back = new Backdrop(chrome, &dlg);
-    back->setGeometry(0, 0, dlg.width(), dlg.height());
-    back->lower();
-    dlg.move(pos());
-    chrome->placeInitially(0);
-    QPointer<QCheckBox> keepSrc(srcOne), keepDst(dstOne);
-    const int code = dlg.exec();
-    if(!self || !guard || !keepSrc || !keepDst) {   // the owner went away while the page was open
-        delete guard.data();
-        return Result::Cancel;
+        p.setPen(isEnabled() ? theme_->text : theme_->textDim);
+        QFont f = font();
+        f.setPixelSize(12);
+        p.setFont(f);
+        p.setOpacity(1);
+        p.drawText(QRectF(18, 0, width() - 18, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
     }
-    const Result r = code == QDialog::Accepted ? decide(keepSrc->isChecked(), keepDst->isChecked()) : Result::Cancel;
-    delete guard.data();
-    return r;
+private:
+    const ExplorerDialogTheme* theme_;
+    bool keyboardFocus_ = false;
+};
+}  // namespace
+
+// The scrolling list of the comparison page: virtual rows painted here (a transfer can conflict on thousands of files), 104 px apart.
+class ConflictListView final : public QWidget, public PCManFM::TextFitProvider {
+public:
+    struct Row {
+        ExplorerConflictDialog::ConflictItem item;
+        bool keepSource = false, keepDest = false, identical = false;
+        QString srcDate, dstDate, srcSize, dstSize;
+        bool srcDateBold = false, dstDateBold = false, srcSizeBold = false, dstSizeBold = false;
+    };
+    static constexpr int kSrcBoxX = 26, kDstBoxX = 268, kBoxY = 30, kBox = 13, kSrcIconX = 56, kDstIconX = 298, kIconY = 31, kSrcFactX = 113, kDstFactX = 356;
+
+    ConflictListView(const QVector<ExplorerConflictDialog::ConflictItem>& items, const ExplorerDialogTheme* theme, ExplorerConflictListDialog* owner)
+        : QWidget(owner), owner_(owner), theme_(theme) {
+        setObjectName(QStringLiteral("conflictList"));
+        setFocusPolicy(Qt::StrongFocus);
+        setMouseTracking(true);
+        setCursor(Qt::ArrowCursor);
+        rows_.reserve(items.size());
+        for(const auto& it : items) {
+            Row r;
+            r.item = it;
+            r.identical = it.source.size == it.dest.size && it.source.modified.toSecsSinceEpoch() == it.dest.modified.toSecsSinceEpoch();
+            r.srcDate = ExplorerConflictListDialog::dateText(it.source.modified);
+            r.dstDate = ExplorerConflictListDialog::dateText(it.dest.modified);
+            r.srcSize = ExplorerTransferFormat::dataSize(it.source.size);
+            r.dstSize = ExplorerTransferFormat::dataSize(it.dest.size);
+            // The newer date and the larger size of a pair are bold (only when the shown texts differ), on either side.
+            if(r.srcDate != r.dstDate) { (it.source.modified > it.dest.modified ? r.srcDateBold : r.dstDateBold) = true; }
+            if(r.srcSize != r.dstSize) { (it.source.size > it.dest.size ? r.srcSizeBold : r.dstSizeBold) = true; }
+            rows_.append(r);
+        }
+        rebuildVisible();
+        QFont f = font();
+        f.setPixelSize(12);
+        setFont(f);
+    }
+    void setTheme(const ExplorerDialogTheme* t) { theme_ = t; update(); }
+    int rowCount() const { return int(rows_.size()); }
+    const Row& row(int i) const { return rows_[i]; }
+    Row& row(int i) { return rows_[i]; }
+    int visibleCount() const { return int(visible_.size()); }
+    int identicalCount() const { int n = 0; for(const Row& r : rows_) n += r.identical; return n; }
+    bool ignoreIdentical() const { return ignore_; }
+    void setIgnoreIdentical(bool on) {
+        if(ignore_ == on) return;
+        ignore_ = on;
+        rebuildVisible();
+        setOffset(offset_);
+        update();
+    }
+    bool hidden(int i) const { return ignore_ && rows_[i].identical; }
+    int offset() const { return offset_; }
+    int maxOffset() const { return std::max(0, int(visible_.size()) * ExplorerConflictListDialog::kRowPitch + 1 - height()); }
+    void setOffset(int v) { offset_ = std::clamp(v, 0, maxOffset()); update(); }
+    // Row of `item` inside the visible list, -1 when hidden.
+    int slotOf(int item) const { return int(visible_.indexOf(item)); }
+    QRect boxRect(int item, bool source) const {
+        const int slot = slotOf(item);
+        if(slot < 0) return QRect();
+        return QRect(source ? kSrcBoxX : kDstBoxX, slot * ExplorerConflictListDialog::kRowPitch - offset_ + kBoxY, kBox, kBox);
+    }
+    void hoverRow(int item) {
+        const Row& r = rows_[item];
+        const QString shown = elide(r.item.dest.name);
+        setToolTip(shown != r.item.dest.name ? r.item.dest.name : QString());
+    }
+    void toggle(int item, bool source) {
+        Row& r = rows_[item];
+        (source ? r.keepSource : r.keepDest) = !(source ? r.keepSource : r.keepDest);
+        changed();
+    }
+    void setAll(bool source, bool on) {
+        for(int i : visible_) (source ? rows_[i].keepSource : rows_[i].keepDest) = on;
+        changed();
+    }
+    void changed() { update(); owner_->syncHeaders(); }
+    Qt::CheckState state(bool source) const {
+        int on = 0;
+        for(int i : visible_) on += (source ? rows_[i].keepSource : rows_[i].keepDest);
+        if(on == 0) return Qt::Unchecked;
+        return on == int(visible_.size()) ? Qt::Checked : Qt::PartiallyChecked;
+    }
+    QList<PCManFM::TextFitCell> textFitCells() const override {
+        QList<PCManFM::TextFitCell> out;
+        const int h = height();
+        for(int slot = 0; slot < visible_.size(); ++slot) {
+            const int top = slot * ExplorerConflictListDialog::kRowPitch - offset_;
+            if(top < 0 || top + ExplorerConflictListDialog::kRowPitch > h + 1) continue;   // only the rows fully inside the viewport
+            const Row& r = rows_[visible_[slot]];
+            const QString shown = elide(r.item.dest.name);
+            PCManFM::TextFitCell c;
+            c.text = shown;
+            c.rect = nameRect(top);
+            if(shown != r.item.dest.name) c.fullText = r.item.dest.name;
+            out << c;
+            out << PCManFM::TextFitCell{r.srcDate, factRect(top, true, 0), false, QString(), false};
+            out << PCManFM::TextFitCell{r.srcSize, factRect(top, true, 1), false, QString(), false};
+            out << PCManFM::TextFitCell{r.dstDate, factRect(top, false, 0), false, QString(), false};
+            out << PCManFM::TextFitCell{r.dstSize, factRect(top, false, 1), false, QString(), false};
+        }
+        return out;
+    }
+    QSize sizeHint() const override { return {526, ExplorerConflictListDialog::kListHeight}; }
+
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        const ExplorerDialogTheme& t = *theme_;
+        QFont f = font();
+        f.setPixelSize(12);
+        p.setFont(f);
+        const QFontMetrics fm(f);
+        const int pitch = ExplorerConflictListDialog::kRowPitch;
+        const int contentW = scrollbarVisible() ? width() - 14 : width();
+        for(int slot = 0; slot < visible_.size(); ++slot) {
+            const int top = slot * pitch - offset_;
+            if(top + pitch < 0) continue;
+            if(top > height()) break;
+            const Row& r = rows_[visible_[slot]];
+            p.fillRect(QRect(0, top, contentW, 1), t.separator);
+            p.setPen(t.dark ? QColor(206, 206, 206) : QColor(96, 96, 96));
+            p.setFont(f);
+            p.drawText(nameRect(top), Qt::AlignVCenter | Qt::AlignLeft, elide(r.item.dest.name));
+            for(const bool source : {true, false}) {
+                const QRect box(source ? kSrcBoxX : kDstBoxX, top + kBoxY, kBox, kBox);
+                drawBox(p, box, source ? r.keepSource : r.keepDest);
+                if(hasFocus() && keyboard_ && cur_ == visible_[slot] && curSource_ == source) {
+                    p.setPen(QPen(t.focusRing, 1, Qt::DotLine));
+                    p.setBrush(Qt::NoBrush);
+                    p.drawRect(box.adjusted(-3, -3, 3, 3));
+                }
+                drawPage(p, QRectF(source ? kSrcIconX : kDstIconX, top + kIconY, 42, 55));
+                p.setPen(t.text);
+                QFont b = f;
+                for(int line = 0; line < 2; ++line) {
+                    const bool bold = line == 0 ? (source ? r.srcDateBold : r.dstDateBold) : (source ? r.srcSizeBold : r.dstSizeBold);
+                    b.setBold(bold);
+                    p.setFont(b);
+                    p.drawText(factRect(top, source, line), Qt::AlignVCenter | Qt::AlignLeft,
+                               line == 0 ? (source ? r.srcDate : r.dstDate) : (source ? r.srcSize : r.dstSize));
+                }
+            }
+        }
+        const int endTop = int(visible_.size()) * pitch - offset_;
+        if(endTop >= 0 && endTop < height()) p.fillRect(QRect(0, endTop, contentW, 1), t.separator);
+        if(scrollbarVisible()) {   // thin overlay scroll bar: a 3 px thumb in a 14 px track
+            const int track = height();
+            const int total = int(visible_.size()) * pitch;
+            const int thumbH = std::max(24, track * track / std::max(total, 1));
+            const int thumbY = maxOffset() ? int(double(track - thumbH) * offset_ / maxOffset()) : 0;
+            p.fillRect(QRect(width() - 14, 0, 14, track), t.dark ? QColor(38, 38, 38) : QColor(240, 240, 240));
+            p.fillRect(QRect(width() - 8, thumbY, 3, thumbH), t.dark ? QColor(160, 160, 160) : QColor(130, 130, 130));
+        }
+    }
+    void mousePressEvent(QMouseEvent* e) override {
+        setFocus();
+        const QPoint pos = e->position().toPoint();
+        for(int slot = 0; slot < visible_.size(); ++slot) {
+            const int item = visible_[slot];
+            for(const bool source : {true, false}) {
+                if(boxRect(item, source).adjusted(-3, -3, 3, 3).contains(pos)) { cur_ = item; curSource_ = source; toggle(item, source); return; }
+            }
+        }
+    }
+    void mouseMoveEvent(QMouseEvent* e) override {
+        const int slot = (e->position().toPoint().y() + offset_) / ExplorerConflictListDialog::kRowPitch;
+        if(slot >= 0 && slot < visible_.size()) hoverRow(visible_[slot]);
+        else setToolTip(QString());
+        QWidget::mouseMoveEvent(e);
+    }
+    void wheelEvent(QWheelEvent* e) override {
+        // measured: 3 notches moved the list by 92 px
+        wheelCarry_ += e->angleDelta().y() / 120.0 * 30.67;
+        const int step = int(wheelCarry_);
+        wheelCarry_ -= step;
+        setOffset(offset_ - step);
+        e->accept();
+    }
+    // Focus == what is drawn == what a key acts on: the dotted ring marks the cell Space toggles. A key that finds the ring hidden (focus
+    // arrived by the mouse, the row was hidden by "Ignorar N arquivos...", the cell was scrolled out of view) only brings the ring back
+    // (and the cell into view); it never acts on a cell the user cannot see. Enter is not handled here: it presses buttons, it does not
+    // mark boxes.
+    void keyPressEvent(QKeyEvent* e) override {
+        const int key = e->key();
+        const bool ours = key == Qt::Key_Down || key == Qt::Key_Up || key == Qt::Key_Left || key == Qt::Key_Right || key == Qt::Key_PageDown ||
+                          key == Qt::Key_PageUp || key == Qt::Key_Home || key == Qt::Key_End || key == Qt::Key_Space;
+        if(!ours || visible_.isEmpty()) { QWidget::keyPressEvent(e); return; }
+        if(!ringShown()) {   // reveal first, act on the next key
+            keyboard_ = true;
+            if(cur_ < 0 || slotOf(cur_) < 0) { cur_ = visible_.first(); curSource_ = true; }
+            scrollToCurrent();
+            update();
+            return;
+        }
+        int slot = slotOf(cur_);
+        switch(key) {
+        case Qt::Key_Down: slot = std::min(slot + 1, int(visible_.size()) - 1); break;
+        case Qt::Key_Up: slot = std::max(slot - 1, 0); break;
+        case Qt::Key_Left: curSource_ = true; break;
+        case Qt::Key_Right: curSource_ = false; break;
+        case Qt::Key_PageDown: setOffset(offset_ + height() - ExplorerConflictListDialog::kRowPitch); update(); return;
+        case Qt::Key_PageUp: setOffset(offset_ - height() + ExplorerConflictListDialog::kRowPitch); update(); return;
+        case Qt::Key_Home: slot = 0; break;
+        case Qt::Key_End: slot = int(visible_.size()) - 1; break;
+        case Qt::Key_Space:
+            if(!e->isAutoRepeat()) toggle(cur_, curSource_);   // a held Space does not flip the box back and forth
+            return;
+        default: return;
+        }
+        cur_ = visible_[slot];
+        scrollToCurrent();
+        update();
+    }
+    void resizeEvent(QResizeEvent* e) override { QWidget::resizeEvent(e); setOffset(offset_); }
+    void focusInEvent(QFocusEvent* e) override {
+        keyboard_ = window()->property("conflictSettled").toBool() &&
+                    (e->reason() == Qt::TabFocusReason || e->reason() == Qt::BacktabFocusReason || e->reason() == Qt::ShortcutFocusReason);
+        if(keyboard_ && !visible_.isEmpty() && (cur_ < 0 || slotOf(cur_) < 0)) { cur_ = visible_.first(); curSource_ = true; }
+        if(keyboard_) scrollToCurrent();
+        QWidget::focusInEvent(e);
+        update();
+    }
+    void focusOutEvent(QFocusEvent* e) override { QWidget::focusOutEvent(e); update(); }
+    bool event(QEvent* e) override {
+        if(e->type() == QEvent::ToolTip) {
+            auto* h = static_cast<QHelpEvent*>(e);
+            const int slot = (h->pos().y() + offset_) / ExplorerConflictListDialog::kRowPitch;
+            if(slot >= 0 && slot < visible_.size()) hoverRow(visible_[slot]);
+        }
+        return QWidget::event(e);
+    }
+
+private:
+    // The ring is drawn (so the cell is the one Space would toggle) only for a focused list, keyboard focus, a visible row, fully in view.
+    bool ringShown() const {
+        if(!hasFocus() || !keyboard_ || cur_ < 0) return false;
+        const int slot = slotOf(cur_);
+        if(slot < 0) return false;
+        const int top = slot * ExplorerConflictListDialog::kRowPitch - offset_;
+        return top >= 0 && top + ExplorerConflictListDialog::kRowPitch <= height() + 1;
+    }
+    void scrollToCurrent() {
+        const int slot = slotOf(cur_);
+        if(slot < 0) return;
+        const int top = slot * ExplorerConflictListDialog::kRowPitch;
+        if(top < offset_) setOffset(top);
+        else if(top + ExplorerConflictListDialog::kRowPitch > offset_ + height()) setOffset(top + ExplorerConflictListDialog::kRowPitch - height());
+    }
+    bool scrollbarVisible() const { return maxOffset() > 0; }
+    int nameWidth() const { return (scrollbarVisible() ? width() - 14 : width()) - 27 - 8; }
+    QRectF nameRect(int top) const { return QRectF(27, top + 5, nameWidth(), 18); }
+    QRectF factRect(int top, bool source, int line) const { return QRectF(source ? kSrcFactX : kDstFactX, top + 28 + line * 15, 150, 16); }
+    QString elide(const QString& name) const {
+        QFont f = font();
+        f.setPixelSize(12);
+        return QFontMetrics(f).elidedText(name, Qt::ElideMiddle, nameWidth(), Qt::TextSingleLine);
+    }
+    void rebuildVisible() {
+        visible_.clear();
+        for(int i = 0; i < rows_.size(); ++i)
+            if(!hidden(i)) visible_.append(i);
+    }
+    void drawBox(QPainter& p, const QRect& box, bool on) const {
+        const ExplorerDialogTheme& t = *theme_;
+        p.save();
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF b = QRectF(box).adjusted(0.5, 0.5, -0.5, -0.5);
+        const QColor edge = t.dark ? QColor(170, 170, 170) : QColor(96, 96, 96);
+        p.setPen(QPen(on ? t.barFill : edge, 1));
+        p.setBrush(on ? QBrush(t.barFill) : QBrush(Qt::NoBrush));
+        p.drawRoundedRect(b, 3, 3);
+        if(on) {
+            p.setBrush(Qt::NoBrush);
+            p.setPen(QPen(t.dark ? QColor(0, 0, 0) : QColor(255, 255, 255), 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.drawPolyline(QPolygonF({QPointF(b.left() + 3, b.center().y() + 0.3), QPointF(b.left() + 5.2, b.center().y() + 2.6), QPointF(b.right() - 2.6, b.top() + 3.4)}));
+        }
+        p.restore();
+    }
+    void drawPage(QPainter& p, const QRectF& rect) const {
+        p.save();
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF r = rect.adjusted(0.5, 0.5, -0.5, -0.5);
+        QPainterPath page;
+        page.moveTo(r.left(), r.top());
+        page.lineTo(r.right() - 12, r.top());
+        page.lineTo(r.right(), r.top() + 12);
+        page.lineTo(r.right(), r.bottom());
+        page.lineTo(r.left(), r.bottom());
+        page.closeSubpath();
+        const bool dark = theme_->dark;
+        p.setPen(QPen(dark ? QColor(160, 160, 160) : QColor(140, 140, 140), 1));
+        p.setBrush(dark ? QColor(250, 250, 250) : QColor(252, 252, 252));
+        p.drawPath(page);
+        p.setBrush(dark ? QColor(214, 214, 214) : QColor(228, 228, 228));
+        p.drawPolygon(QPolygonF({QPointF(r.right() - 12, r.top()), QPointF(r.right() - 12, r.top() + 12), QPointF(r.right(), r.top() + 12)}));
+        p.restore();
+    }
+
+    ExplorerConflictListDialog* owner_;
+    const ExplorerDialogTheme* theme_;
+    QVector<Row> rows_;
+    QVector<int> visible_;
+    bool ignore_ = false;
+    int offset_ = 0;
+    int cur_ = -1;
+    bool curSource_ = true;
+    double wheelCarry_ = 0;
+    bool keyboard_ = false;
+};
+
+QString ExplorerConflictListDialog::titleFor(int count) {
+    return count == 1 ? QStringLiteral("Conflito de Arquivo 1")
+                      : QStringLiteral("%1 Conflitos de arquivo no Total").arg(ExplorerTransferFormat::count(quint64(count)));
+}
+QString ExplorerConflictListDialog::dateText(const QDateTime& t) { return t.isValid() ? t.toString(QStringLiteral("dd/MM/yyyy HH:mm")) : QString(); }
+
+ExplorerConflictListDialog::ExplorerConflictListDialog(const QVector<Item>& items, QWidget* parent)
+    : QDialog(parent), items_(items), chrome_(new ExplorerDialogChrome(this, kWidth, kHeight)) {
+    setObjectName(QStringLiteral("explorerTransferCompare"));
+    setModal(true);
+    const int m = chrome_->margin();
+    chrome_->setCloseOnly(true);
+    chrome_->setTitle(titleFor(int(items.size())));
+    connect(chrome_, &ExplorerDialogChrome::closeRequested, this, [this] { finish(Outcome::Cancel); });
+    const ExplorerDialogTheme& th = chrome_->theme();
+    headline_ = new QLabel(QStringLiteral("Quais arquivos você deseja manter?"), this);
+    headline_->setObjectName(QStringLiteral("conflictListHeadline"));
+    headline_->setGeometry(m + 26, m + 42, 470, 22);
+    sub_ = new QLabel(QStringLiteral("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado."), this);
+    sub_->setObjectName(QStringLiteral("conflictListSub"));
+    sub_->setWordWrap(true);
+    sub_->setGeometry(m + 26, m + 64, 470, 36);   // two lines of 12 px text (the text-fit audit asked for 34 px with a wide fallback font)
+    const QString srcFolder = items.isEmpty() ? QString() : items.first().source.folder;
+    const QString dstFolder = items.isEmpty() ? QString() : items.first().dest.folder;
+    sourceAll_ = new FlatCheck(QString(), &th, this);
+    sourceAll_->setObjectName(QStringLiteral("conflictSourceAll"));
+    sourceAll_->setGeometry(m + 26 - 1, m + 119 - 3, 13 + 1 + 5, 19);
+    destAll_ = new FlatCheck(QString(), &th, this);
+    destAll_->setObjectName(QStringLiteral("conflictDestinationAll"));
+    destAll_->setGeometry(m + 268 - 1, m + 119 - 3, 13 + 1 + 5, 19);
+    // "Arquivos de <folder>": the folder name is a link-coloured, middle-elided run of its own
+    sourcePrefix_ = new QLabel(QStringLiteral("Arquivos de"), this);
+    sourcePrefix_->setObjectName(QStringLiteral("conflictSourceLabel"));
+    sourceFolder_ = new ExplorerElidedLabel(this);
+    sourceFolder_->setObjectName(QStringLiteral("conflictSourceFolder"));
+    destPrefix_ = new QLabel(QStringLiteral("Arquivos já em"), this);
+    destPrefix_->setObjectName(QStringLiteral("conflictDestinationLabel"));
+    destFolder_ = new ExplorerElidedLabel(this);
+    destFolder_->setObjectName(QStringLiteral("conflictDestinationFolder"));
+    for(QLabel* l : {sourceFolder_, destFolder_}) l->setTextFormat(Qt::PlainText);
+    (void)srcFolder;
+    (void)dstFolder;
+    sourceAll_->setAccessibleName(QStringLiteral("Arquivos de %1").arg(srcFolder));
+    destAll_->setAccessibleName(QStringLiteral("Arquivos já em %1").arg(dstFolder));
+    auto* view = new ConflictListView(items, &th, this);
+    list_ = view;
+    list_->setGeometry(m + 1, m + kListTop, kWidth - 2, kListHeight);
+    list_->setAccessibleName(QStringLiteral("Lista de conflitos de arquivo"));
+    ignore_ = new FlatCheck(QStringLiteral("Ignorar %1 arquivos com mesma data e tamanho").arg(view->identicalCount()), &th, this);
+    ignore_->setObjectName(QStringLiteral("conflictIgnoreIdentical"));
+    ignore_->setGeometry(m + 11, m + 494, int(ignore_->sizeHint().width()) + 4, 18);
+    ignore_->setEnabled(view->identicalCount() > 0);   // NOT MEASURED with zero identical pairs: the box stays but cannot be used
+    continue_ = new OutlineButton(QStringLiteral("Continuar"), &th, this);
+    continue_->setObjectName(QStringLiteral("conflictContinue"));
+    continue_->setGeometry(m + 326, m + 491, 91, 24);
+    cancel_ = new OutlineButton(QStringLiteral("Cancelar"), &th, this);
+    cancel_->setObjectName(QStringLiteral("conflictListCancel"));
+    cancel_->setGeometry(m + 425, m + 491, 91, 24);
+    connect(sourceAll_, &QCheckBox::clicked, this, [view](bool) { view->setAll(true, view->state(true) != Qt::Checked); });
+    connect(destAll_, &QCheckBox::clicked, this, [view](bool) { view->setAll(false, view->state(false) != Qt::Checked); });
+    connect(static_cast<QCheckBox*>(ignore_), &QCheckBox::toggled, this, [this, view](bool on) { view->setIgnoreIdentical(on); syncHeaders(); });
+    connect(continue_, &QPushButton::clicked, this, [this] { finish(Outcome::Continue); });
+    connect(cancel_, &QPushButton::clicked, this, [this] { finish(Outcome::Cancel); });
+    applyTheme();
+    setTabOrder(sourceAll_, destAll_);
+    setTabOrder(destAll_, list_);
+    setTabOrder(list_, ignore_);
+    setTabOrder(ignore_, continue_);
+    setTabOrder(continue_, cancel_);
+    syncHeaders();
+    // This page opens by itself and a decision on it is a decision about overwriting: it opens on the non-destructive "Cancelar" (nothing
+    // is marked, Continuar would skip everything), never on a box. See inputShielded() for the clicks/keys aimed at the previous page.
+    cancel_->setFocus(Qt::OtherFocusReason);
+    for(QWidget* w : {static_cast<QWidget*>(sourceAll_), static_cast<QWidget*>(destAll_), static_cast<QWidget*>(ignore_), list_,
+                      static_cast<QWidget*>(continue_), static_cast<QWidget*>(cancel_), static_cast<QWidget*>(this)})
+        w->installEventFilter(this);
+}
+
+// A click or Enter/Space aimed at the page that was here a moment ago (the second click of a double click on "Deixe-me decidir", a held
+// Enter) must not mark a box or press a button of this one: for kDefaultInputShieldMs after it is shown, presses, double clicks and
+// Enter/Return/Space are swallowed. Esc, the close button and keyboard navigation (Tab, arrows) are never held back: giving up is always possible.
+bool ExplorerConflictListDialog::inputShielded() const {
+    const int ms = ExplorerConflictDialog::inputShieldMs();
+    return ms > 0 && shownAt_.isValid() && shownAt_.elapsed() < ms;
+}
+
+bool ExplorerConflictListDialog::eventFilter(QObject* watched, QEvent* e) {
+    if(inputShielded()) {
+        switch(e->type()) {
+        case QEvent::MouseButtonPress:
+        case QEvent::MouseButtonRelease:
+        case QEvent::MouseButtonDblClick:
+            if(watched != this) return true;
+            break;
+        case QEvent::KeyPress:
+        case QEvent::KeyRelease: {
+            const int k = static_cast<QKeyEvent*>(e)->key();
+            if(k == Qt::Key_Return || k == Qt::Key_Enter || k == Qt::Key_Space) return true;
+            break;
+        }
+        default: break;
+        }
+    }
+    return QDialog::eventFilter(watched, e);
+}
+
+void ExplorerConflictListDialog::applyTheme() {
+    const ExplorerDialogTheme t = ExplorerDialogTheme::of(ExplorerDialogTheme::paletteIsDark());
+    chrome_->setTheme(t);
+    const QString css = QStringLiteral("QLabel{background:transparent;color:%1;font-size:12px;}").arg(t.text.name());
+    sub_->setStyleSheet(css);
+    sourcePrefix_->setStyleSheet(css);
+    destPrefix_->setStyleSheet(css);
+    const QString linkCss = QStringLiteral("QLabel{background:transparent;color:%1;font-size:12px;}").arg(t.link.name());
+    sourceFolder_->setStyleSheet(linkCss);
+    destFolder_->setStyleSheet(linkCss);
+    headline_->setStyleSheet(QStringLiteral("QLabel{background:transparent;color:%1;font-size:15px;}").arg(t.link.name()));
+    layoutHeaderLabels();
+    for(QAbstractButton* b : {sourceAll_, destAll_, ignore_}) static_cast<FlatCheck*>(b)->setTheme(&chrome_->theme());
+    static_cast<ConflictListView*>(list_)->setTheme(&chrome_->theme());
+    update();
+}
+
+// "Arquivos de <pasta>" / "Arquivos já em <pasta>": the prefix keeps its width, the folder name takes (and is elided to) what is left of the
+// column; the full name stays in the tooltip.
+void ExplorerConflictListDialog::layoutHeaderLabels() {
+    const int m = chrome_->margin();
+    QFont f = font();
+    f.setPixelSize(12);
+    const QFontMetrics fm(f);
+    const auto place = [&](QLabel* prefix, QLabel* folder, int x, int width, const QString& name) {
+        const int pw = fm.horizontalAdvance(prefix->text()) + 4;
+        prefix->setGeometry(m + x, m + 117, pw, 18);
+        const int room = std::max(20, width - pw);
+        folder->setGeometry(m + x + pw, m + 117, room, 18);
+        const QString shown = fm.elidedText(name, Qt::ElideMiddle, room, Qt::TextSingleLine);
+        folder->setText(shown);
+        folder->setToolTip(shown != name ? name : QString());
+    };
+    const QString src = items_.isEmpty() ? QString() : items_.first().source.folder;
+    const QString dst = items_.isEmpty() ? QString() : items_.first().dest.folder;
+    place(sourcePrefix_, sourceFolder_, 44, 214, src);
+    place(destPrefix_, destFolder_, 286, 230, dst);
+}
+
+void ExplorerConflictListDialog::changeEvent(QEvent* e) {
+    QDialog::changeEvent(e);
+    if(e->type() == QEvent::PaletteChange || e->type() == QEvent::ApplicationPaletteChange) applyTheme();
+}
+
+void ExplorerConflictListDialog::syncHeaders() {
+    auto* view = static_cast<ConflictListView*>(list_);
+    const QSignalBlocker a(sourceAll_), b(destAll_);
+    static_cast<QCheckBox*>(sourceAll_)->setTristate(true);
+    static_cast<QCheckBox*>(destAll_)->setTristate(true);
+    static_cast<QCheckBox*>(sourceAll_)->setCheckState(view->state(true));
+    static_cast<QCheckBox*>(destAll_)->setCheckState(view->state(false));
+    sourceAll_->update();
+    destAll_->update();
+}
+
+int ExplorerConflictListDialog::visibleItemCount() const { return static_cast<ConflictListView*>(list_)->visibleCount(); }
+int ExplorerConflictListDialog::identicalCount() const { return static_cast<ConflictListView*>(list_)->identicalCount(); }
+bool ExplorerConflictListDialog::keepSource(int i) const { return static_cast<ConflictListView*>(list_)->row(i).keepSource; }
+bool ExplorerConflictListDialog::keepDestination(int i) const { return static_cast<ConflictListView*>(list_)->row(i).keepDest; }
+void ExplorerConflictListDialog::setKeep(int i, bool s, bool d) {
+    auto* view = static_cast<ConflictListView*>(list_);
+    view->row(i).keepSource = s;
+    view->row(i).keepDest = d;
+    view->changed();
+}
+bool ExplorerConflictListDialog::ignoreIdentical() const { return static_cast<ConflictListView*>(list_)->ignoreIdentical(); }
+void ExplorerConflictListDialog::setIgnoreIdentical(bool on) { static_cast<QCheckBox*>(ignore_)->setChecked(on); }
+Qt::CheckState ExplorerConflictListDialog::sourceHeaderState() const { return static_cast<QCheckBox*>(sourceAll_)->checkState(); }
+Qt::CheckState ExplorerConflictListDialog::destinationHeaderState() const { return static_cast<QCheckBox*>(destAll_)->checkState(); }
+int ExplorerConflictListDialog::scrollOffset() const { return static_cast<ConflictListView*>(list_)->offset(); }
+void ExplorerConflictListDialog::scrollTo(int offset) { static_cast<ConflictListView*>(list_)->setOffset(offset); }
+QRect ExplorerConflictListDialog::boxRect(int item, bool source) const { return static_cast<ConflictListView*>(list_)->boxRect(item, source); }
+void ExplorerConflictListDialog::hoverRowForTesting(int item) { static_cast<ConflictListView*>(list_)->hoverRow(item); }
+
+QVector<ExplorerConflictDialog::Decision> ExplorerConflictListDialog::decisions() const {
+    using R = ExplorerConflictDialog::Result;
+    auto* view = static_cast<ConflictListView*>(list_);
+    QVector<ExplorerConflictDialog::Decision> out;
+    out.reserve(items_.size());
+    for(int i = 0; i < items_.size(); ++i) {
+        ExplorerConflictDialog::Decision d;
+        d.key = items_[i].key;
+        const auto& r = view->row(i);
+        // The destination is never overwritten unless the source box is the only one ticked; nothing ticked (or hidden by the
+        // "Ignorar ... mesma data e tamanho" box) keeps what is there. Observed on the VM.
+        if(view->hidden(i)) d.result = R::Skip;
+        else if(r.keepSource && r.keepDest) d.result = R::KeepBoth;
+        else if(r.keepSource) d.result = R::Replace;
+        else d.result = R::Skip;
+        out << d;
+    }
+    return out;
+}
+
+void ExplorerConflictListDialog::finish(Outcome o) {
+    outcome_ = o;
+    QDialog::done(o == Outcome::Continue ? Accepted : Rejected);
+}
+void ExplorerConflictListDialog::reject() { finish(Outcome::Cancel); }
+
+void ExplorerConflictListDialog::keyPressEvent(QKeyEvent* e) {
+    if(e->key() == Qt::Key_Escape) { finish(Outcome::Back); return; }   // observed: Esc goes back to the three-choice page
+    if(e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) {
+        // Enter presses the FOCUSED button and nothing else (there is no default button: Continuar is never pressed by an Enter that was
+        // aimed elsewhere); a held key does not repeat it.
+        if(!e->isAutoRepeat())
+            if(auto* b = qobject_cast<QPushButton*>(focusWidget()); b && b->isEnabled() && b->isVisible()) b->click();
+        return;
+    }
+    QDialog::keyPressEvent(e);
+}
+
+void ExplorerConflictListDialog::showEvent(QShowEvent* e) {
+    QDialog::showEvent(e);
+    chrome_->onShow();
+    shownAt_.start();
+    if(!testAttribute(Qt::WA_Moved)) chrome_->placeInitially(0);
+    QTimer::singleShot(0, this, [this] { setProperty("conflictSettled", true); });
+}
+void ExplorerConflictListDialog::resizeEvent(QResizeEvent* e) { QDialog::resizeEvent(e); chrome_->onResize(); }
+
+void ExplorerConflictListDialog::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    chrome_->paint(p);
+    const ExplorerDialogTheme& t = chrome_->theme();
+    const int m = chrome_->margin();
+    p.setRenderHint(QPainter::Antialiasing, false);
+    // footer strip (measured #202020 in the dark theme) under a 1 px separator at y = 481
+    p.fillRect(QRect(m + 1, m + 482, kWidth - 2, kHeight - 483), t.dark ? QColor(32, 32, 32) : QColor(243, 243, 243));
+    p.fillRect(QRect(m + 1, m + 481, kWidth - 2, 1), t.separator);
+}
+
+// "Conflito de Arquivo 1": which versions to keep. Both -> keep both (numbered), only the new one -> replace, only the old one -> skip.
+void ExplorerConflictDialog::setScriptForTesting(const Script* script) { g_script = script; }
+
+ExplorerConflictDialog::ListOutcome ExplorerConflictDialog::decideEach(const QVector<ConflictItem>& items, QVector<Decision>* decisions, QWidget* parent) {
+    if(g_script && g_script->list) return g_script->list(items, decisions);
+    // Heap-allocated and watched, like every page: it is a child of `parent` (the progress window), and if that window is destroyed inside the
+    // nested loop the destructor deletes this page too. Nothing of it is read afterwards unless it is still alive, and it is deleted exactly once.
+    QPointer<ExplorerConflictListDialog> dlg(new ExplorerConflictListDialog(items, parent));
+    dlg->exec();
+    if(!dlg) return ListOutcome::Cancel;
+    const ListOutcome outcome = dlg->outcome();
+    if(outcome == ListOutcome::Continue && decisions) *decisions = dlg->decisions();
+    delete dlg.data();
+    return outcome;
+}
+
+void ExplorerConflictDialog::run() {
+    if(g_script && g_script->choicePage) {
+        result_ = g_script->choicePage(kind_);
+        return;
+    }
+    exec();
+}
+
+ExplorerConflictDialog::Result ExplorerConflictDialog::compare() {
+    ConflictItem item;
+    item.key = dest_.name;
+    item.source = src_;
+    item.dest = dest_;
+    if(haveCompareTestChoice_) {
+        return keepSource_ && keepDestination_ ? Result::KeepBoth : keepSource_ ? Result::Replace : keepDestination_ ? Result::Skip : Result::Cancel;
+    }
+    QVector<Decision> d;
+    const ListOutcome o = decideEach({item}, &d, this);
+    if(o == ListOutcome::Back) return Result::Back;
+    if(o == ListOutcome::Cancel || d.isEmpty()) return Result::Cancel;
+    return d.first().result;
 }

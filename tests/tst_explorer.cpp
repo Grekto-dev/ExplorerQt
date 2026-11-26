@@ -946,7 +946,7 @@ private Q_SLOTS:
 
     void transferDialogKeepsVerbsAndNoPauseForNonCopyOperations() {
         const struct { Fm::FileOperation::Type type; const char* verb; } cases[] = {
-            {Fm::FileOperation::Move, "Movendo"}, {Fm::FileOperation::Trash, "Movendo para a lixeira"},
+            {Fm::FileOperation::Move, "Movendo"}, {Fm::FileOperation::Trash, "Reciclando"},
             {Fm::FileOperation::Delete, "Excluindo"}, {Fm::FileOperation::Copy, "Copiando"}};
         for(const auto& c : cases) {
             TransferDialogFixture fx(c.type);

@@ -50,6 +50,9 @@ public:
     const ExplorerDialogTheme& theme() const { return theme_; }
     void setTitle(const QString& title);
     void setCloseEnabled(bool enabled);
+    // The comparison list page of the VM has ONLY the close button and no title icon (the title starts at x = 12).
+    void setCloseOnly(bool on);
+    bool closeOnly() const { return closeOnly_; }
 
     // Called from the dialog's paintEvent (before the children paint) and from showEvent / resizeEvent.
     void paint(QPainter& painter);
@@ -79,6 +82,7 @@ private:
     QWidget* minimize_ = nullptr;
     QWidget* maximize_ = nullptr;
     QWidget* close_ = nullptr;
+    bool closeOnly_ = false;
 };
 
 // One-line label whose text may be elided in the middle (long file names). The shown (elided) text is text(), the full text is the tooltip;
