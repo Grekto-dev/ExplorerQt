@@ -96,14 +96,14 @@ ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
         t.focusRing = QColor(255, 255, 255);
         t.optionFill = QColor(22, 100, 165);  t.optionBorder = QColor(255, 255, 255);
         t.buttonFill = QColor(44, 44, 44);    t.buttonBorder = QColor(140, 140, 140);
-        // "Excluir Arquivo" (dark, VM): strip == body, push buttons #333333 with a #9B9B9B border, the default one #CCCCCC, dotted focus
-        // rectangle in white 2 px outside the border. Hover/pressed/accent are INFERRED (not captured in dark).
+        // "Excluir Arquivo" (dark, VM, M-B): strip == body, push buttons #333333 with a #9B9B9B border and a #8B8B8B bottom row, the default one
+        // #FFFFFF (bottom row #E5E5E5) with a dotted #CCCCCC focus rectangle 2 px inside the border. Hover/pressed/accent are INFERRED (not captured in dark).
         t.footer = QColor(44, 44, 44);        t.footerSeparator = QColor(Qt::transparent);
         t.accent = QColor(96, 205, 255);      t.accentDark = QColor(96, 205, 255);
-        t.msgButtonFill = QColor(51, 51, 51); t.msgButtonBorder = QColor(155, 155, 155); t.msgButtonBorderBottom = QColor(155, 155, 155);
+        t.msgButtonFill = QColor(51, 51, 51); t.msgButtonBorder = QColor(155, 155, 155); t.msgButtonBorderBottom = QColor(139, 139, 139);
         t.msgButtonHover = QColor(61, 61, 61); t.msgButtonHoverBorder = QColor(155, 155, 155);
         t.msgButtonPressed = QColor(38, 38, 38); t.msgButtonPressedBorder = QColor(110, 110, 110);
-        t.msgDefaultBorder = QColor(204, 204, 204); t.msgFocusDots = QColor(255, 255, 255); t.msgDisabledText = QColor(121, 121, 121);
+        t.msgDefaultBorder = QColor(255, 255, 255); t.msgFocusDots = QColor(204, 204, 204); t.msgDisabledText = QColor(121, 121, 121);
         t.instruction = QColor(96, 205, 255);
     } else {     // pixels of the light copy dialog
         t.body = QColor(255, 255, 255);       t.border = QColor(173, 173, 173);

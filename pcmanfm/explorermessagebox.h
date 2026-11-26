@@ -35,7 +35,9 @@ struct ExplorerMessageBoxSpec {
     // Shell: the Explorer's own boxes ("Renomear", "Excluir Arquivo": 66 x 21 buttons, 40 px strip, measured; they follow the dark
     // theme). Win32: the classic MessageBox() (75 x 23 slots, 42 px strip, no line; measured by the M-A session, IDENTICAL in light and
     // dark: Windows does not darken it).
-    enum class Profile { Shell, Win32 };
+    // Confirm: the Explorer's "Excluir Arquivo / Pasta / Vários Arquivos" family (M-B: 482 px wide, body and button strip the same #F0F0F0 /
+    // #2C2C2C, 89 x 26 buttons 12 px apart, 61 px text column, 60 x 60 thumbnail): same rules as Shell (Esc / X = No), another layout.
+    enum class Profile { Shell, Win32, Confirm };
     // FollowApp: dark when the application palette is dark, EXCEPT for Profile::Win32, which is light like Windows' own. Light / Dark force.
     enum class Appearance { FollowApp, Light, Dark };
 
@@ -78,6 +80,10 @@ struct ExplorerMessageBoxSpec {
 
 // Logical pixels at 100 % and 96 dpi, from the VM captures (docs/fidelity/message-boxes.md has the table with the source of each).
 struct ExplorerMessageBoxMetrics {
+    int iconSlotW, iconSlotH;   // box reserved for the icon (0 = iconSize); a severity icon is drawn iconSize wide, centred in it
+    bool fixedLines;          // one text line and the data lines take dataLinePitch (Segoe UI's 15 px) even where the font is taller (Selawik: 17)
+    int dataGap;              // gap between the texts and the data block
+    int thumbW, thumbH;       // the thumbnail fits this box (aspect kept)
     int titleHeight, iconSize, iconX, iconTop, textX, textXNoIcon, textTop, textRight, textRightNoIcon, textBottom, minBodyHeight;
     int instructionTop;       // y of the instruction line under the strip when the main text is an instruction
     int footerPadTop, footerPadBottom, buttonHeight, buttonMinWidth, buttonGap, buttonRight, buttonLeftMin, buttonTextPad;
@@ -124,8 +130,9 @@ public:
     QList<QLabel*> dataLabels() const { return dataLabels_; }
     void focusDefaultButton();
     bool pressMnemonic(const QKeyEvent* event);   // a bare letter that is a button's mnemonic clicks it (Windows dialogs do)
-    // Moves `host` so that the visible frame is centred on the available area of the screen of `reference` (or of the cursor).
-    static void centerOnScreen(QWidget* host, const QSize& visible, int margin, const QWidget* reference);
+    // Moves `host` so that the visible frame is centred on the screen of `reference` (or of the cursor) -- Windows' MessageBox -- or, with
+    // `overOwner`, on the owner's window when it is visible (the Explorer's own boxes, M-B).
+    static void centerOnScreen(QWidget* host, const QSize& visible, int margin, const QWidget* reference, bool overOwner = false);
     // Paints a severity icon (the hand-drawn SVG, or `custom`) into `target` of `painter`.
     static void paintIcon(QPainter* painter, const QRectF& target, Spec::Severity severity, const QPixmap& custom, qreal dpr);
     static QPixmap severityPixmap(Spec::Severity severity, int logicalSize, qreal dpr);

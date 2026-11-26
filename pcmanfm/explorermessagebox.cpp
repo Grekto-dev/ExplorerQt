@@ -124,7 +124,7 @@ int Spec::resolvedEscapeId() const {
     // A lone negative button (No / Abort ...): the Explorer's own boxes (Profile::Shell: "Renomear Arquivo" and "Excluir Arquivo", M-B:
     // Esc and the X = Não) close with it; Windows' MessageBox with Sim / Não does NOT (measured by M-A: X disabled, Esc and Alt+F4
     // ignored). Stock Qt closes a Yes / No QMessageBox with No, so the filter enforces the Win32 rule itself.
-    if(profile != Profile::Shell) return -1;
+    if(profile == Profile::Win32) return -1;
     int reject = -1, rejects = 0;
     for(const Button& b : buttons) if(b.role == Role::Reject) { reject = b.id; ++rejects; }
     return rejects == 1 ? reject : -1;
@@ -155,6 +155,20 @@ ExplorerMessageBoxMetrics ExplorerMessageBoxMetrics::of(Spec::Profile profile) {
     ExplorerMessageBoxMetrics m{};
     m.titleHeight = 31;
     m.iconSize = 32;
+    m.iconSlotW = m.iconSlotH = 0;
+    m.dataGap = 12; m.thumbW = 40; m.thumbH = 52; m.fixedLines = false;
+    if(profile == Spec::Profile::Confirm) {
+        // "Excluir Arquivo" (M-B, frame px = measured px; the strip is part of the body): icon slot 37 x 39 at (12, 42), the question at
+        // (61, 42) 410 px wide, the 60 x 60 thumbnail at (61, 68) and the data lines at x = 132 with a 15 px pitch, the buttons 89 x 26 (87 x 24
+        // drawn) with their top 15 px under the content: 482 x 182 with four data lines, 482 x 212 with six, 482 x 111 without any.
+        m.iconSlotW = 37; m.iconSlotH = 39;
+        m.iconX = 12; m.iconTop = 11; m.textX = 61; m.textXNoIcon = 61; m.textTop = 11; m.textRight = 11; m.textRightNoIcon = 11; m.textBottom = 15;
+        m.instructionTop = 11; m.minBodyHeight = 0; m.footerPadTop = 0; m.footerPadBottom = 12; m.buttonHeight = 26; m.buttonMinWidth = 89; m.buttonGap = 12;
+        m.buttonRight = 16; m.buttonLeftMin = 16; m.buttonTextPad = 14; m.footerSeparator = 0; m.maxTextWidth = 410; m.minWidth = 482;
+        m.buttonInset = 1; m.buttonGapAlt = 0; m.minWidthWithIcon = 0; m.textTopCentered = -1; m.multiLineAtIconTop = false;
+        m.dataThumbX = 0; m.dataTextX = 71; m.dataLinePitch = 15; m.dataGap = 11; m.thumbW = 60; m.thumbH = 60; m.fixedLines = true;
+        return m;
+    }
     if(profile == Spec::Profile::Win32) {
         // MessageBox() of Windows 11 (VM, session M-A, .state/p8/w8-ref/M-A/RESUMO.md). Client coordinates + the 1 px border = frame:
         // icon 32 x 32 at client (21, 23); text at x = 62 (one line: y = 33, centred on the icon; taller than the icon: y = 23), at most
@@ -188,21 +202,21 @@ const char* kSvgHead = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 
 const char* kSvgCritical =
     "<defs><linearGradient id=\"d\" x1=\"0\" y1=\"0\" x2=\"0.15\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ea6322\"/><stop offset=\"1\" stop-color=\"#d94106\"/></linearGradient></defs>"
     "<circle cx=\"16\" cy=\"16\" r=\"15.6\" fill=\"url(#d)\"/>"
-    "<path d=\"M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8\" stroke=\"#fafafa\" stroke-width=\"2.7\" stroke-linecap=\"butt\" fill=\"none\"/>";
+    "<path d=\"M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8\" stroke=\"#fafafa\" stroke-width=\"2.3\" stroke-linecap=\"butt\" fill=\"none\"/>";
 const char* kSvgWarning =
     "<defs><linearGradient id=\"y\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe000\"/><stop offset=\"1\" stop-color=\"#ffbc00\"/></linearGradient></defs>"
     "<path d=\"M16 1.2 C16.8 1.2 17.4 1.6 17.8 2.3 L31 26.6 C31.9 28.3 30.8 30.2 28.9 30.2 H3.1 C1.2 30.2 0.1 28.3 1 26.6 L14.2 2.3 C14.6 1.6 15.2 1.2 16 1.2 Z\" fill=\"url(#y)\" stroke=\"#dc9506\" stroke-width=\"0.9\" stroke-linejoin=\"round\"/>"
-    "<rect x=\"14.7\" y=\"9\" width=\"2.6\" height=\"12\" rx=\"0.4\" fill=\"#1b1b1b\"/>"
-    "<rect x=\"14.7\" y=\"23.2\" width=\"2.6\" height=\"2.6\" rx=\"0.5\" fill=\"#1b1b1b\"/>";
+    "<rect x=\"14.9\" y=\"9\" width=\"2.2\" height=\"12\" rx=\"0.3\" fill=\"#1b1b1b\"/>"
+    "<rect x=\"14.8\" y=\"23.4\" width=\"2.4\" height=\"2.4\" rx=\"0.4\" fill=\"#1b1b1b\"/>";
 const char* kBlueDisc =
     "<defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0.15\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1798e1\"/><stop offset=\"1\" stop-color=\"#047dd5\"/></linearGradient></defs>"
     "<circle cx=\"16\" cy=\"16\" r=\"15.6\" fill=\"url(#b)\"/>";
 const char* kMarkInfo =
-    "<rect x=\"14.6\" y=\"7.6\" width=\"2.8\" height=\"3\" rx=\"0.4\" fill=\"#ffffff\"/>"
-    "<rect x=\"14.6\" y=\"12.6\" width=\"2.8\" height=\"12\" rx=\"0.4\" fill=\"#ffffff\"/>";
+    "<rect x=\"14.9\" y=\"7.8\" width=\"2.2\" height=\"2.6\" rx=\"0.3\" fill=\"#ffffff\"/>"
+    "<rect x=\"14.9\" y=\"12.6\" width=\"2.2\" height=\"11.8\" rx=\"0.3\" fill=\"#ffffff\"/>";
 const char* kMarkQuestion =
-    "<path d=\"M11.6 12 C11.6 9.3 13.4 7.9 16.1 7.9 C18.7 7.9 20.5 9.4 20.5 11.6 C20.5 13.5 19.4 14.4 18.2 15.3 C17.2 16.1 16.9 16.7 16.9 18.4\" stroke=\"#ffffff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"butt\"/>"
-    "<rect x=\"15.6\" y=\"21.4\" width=\"2.8\" height=\"3\" rx=\"0.4\" fill=\"#ffffff\"/>";
+    "<path d=\"M11.6 12 C11.6 9.3 13.4 7.9 16.1 7.9 C18.7 7.9 20.5 9.4 20.5 11.6 C20.5 13.5 19.4 14.4 18.2 15.3 C17.2 16.1 16.9 16.7 16.9 18.4\" stroke=\"#ffffff\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"butt\"/>"
+    "<rect x=\"15.4\" y=\"21.6\" width=\"2.4\" height=\"2.6\" rx=\"0.3\" fill=\"#ffffff\"/>";
 
 QByteArray svgFor(Spec::Severity s) {
     QByteArray b(kSvgHead);
@@ -284,7 +298,7 @@ protected:
         const bool pressed = on && isDown();
         const bool hot = on && !pressed && underMouse();
         QColor fill = theme_->msgButtonFill, border = theme_->msgButtonBorder, bottom = theme_->msgButtonBorderBottom;
-        if(on && default_) { border = theme_->msgDefaultBorder; bottom = theme_->dark ? theme_->msgDefaultBorder : theme_->accentDark; }
+        if(on && default_) { border = theme_->msgDefaultBorder; bottom = theme_->dark ? QColor(229, 229, 229) : theme_->accentDark; }
         if(pressed) { fill = theme_->msgButtonPressed; border = bottom = theme_->msgButtonPressedBorder; }
         else if(hot) { fill = theme_->msgButtonHover; border = bottom = theme_->msgButtonHoverBorder; }
         const QRectF box = QRectF(rect()).adjusted(inset_, inset_, -inset_, -inset_);
@@ -297,7 +311,7 @@ protected:
             p.drawLine(QPointF(r.left() + 3, r.bottom()), QPointF(r.right() - 3, r.bottom()));
         }
         p.setPen(on ? theme_->text : theme_->msgDisabledText);
-        p.drawText(QRectF(rect()), Qt::AlignCenter | Qt::TextHideMnemonic, text());
+        p.drawText(QRectF(rect()), Qt::AlignCenter | Qt::TextShowMnemonic, text());   // "&Sim": the S is underlined (M-A and M-B captures)
         if(on && hasFocus()) {   // dotted focus rectangle 2 px inside the border
             QPen dots(theme_->msgFocusDots, px, Qt::DotLine);
             p.setPen(dots);
@@ -426,15 +440,17 @@ int ExplorerMessageBoxPanel::idOf(const QAbstractButton* b) const {
 }
 QAbstractButton* ExplorerMessageBoxPanel::defaultButton() const { return buttonForId(spec_.resolvedDefaultId()); }
 
-void ExplorerMessageBoxPanel::centerOnScreen(QWidget* host, const QSize& visible, int margin, const QWidget* reference) {
+void ExplorerMessageBoxPanel::centerOnScreen(QWidget* host, const QSize& visible, int margin, const QWidget* reference, bool overOwner) {
+    const QWidget* owner = reference ? reference->window() : nullptr;
     const QScreen* screen = nullptr;
-    if(reference && reference->window()) screen = reference->window()->screen();
+    if(owner) screen = owner->screen();
     if(!screen) screen = QGuiApplication::screenAt(QCursor::pos());
     if(!screen) screen = QGuiApplication::primaryScreen();
     if(!screen) return;
-    const QRect area = screen->geometry();
-    host->move(area.center().x() - visible.width() / 2 - margin + (visible.width() % 2 ? 1 : 0),
-               area.center().y() - visible.height() / 2 - margin + (visible.height() % 2 ? 1 : 0));
+    QPoint c = screen->geometry().center();
+    if(overOwner && owner && owner->isVisible() && !owner->isMinimized()) c = owner->frameGeometry().center();   // M-B: centred on the Explorer window
+    host->move(c.x() - visible.width() / 2 - margin + (visible.width() % 2 ? 1 : 0),
+               c.y() - visible.height() / 2 - margin + (visible.height() % 2 ? 1 : 0));
 }
 
 bool ExplorerMessageBoxPanel::pressMnemonic(const QKeyEvent* e) {
@@ -472,6 +488,7 @@ void ExplorerMessageBoxPanel::build() {
     ExplorerDialogTheme theme = ExplorerDialogTheme::of(dark_);
     m_ = ExplorerMessageBoxMetrics::of(spec_.profile);
     if(!m_.footerSeparator) theme.footerSeparator = QColor(Qt::transparent);
+    if(spec_.profile == Spec::Profile::Confirm) theme.body = theme.footer;   // M-B: one uniform #F0F0F0 / #2C2C2C below the title strip
     chrome_->setTheme(theme);
     chrome_->setTitle(spec_.title);
     chrome_->setTitleFont(font());
@@ -577,7 +594,14 @@ void ExplorerMessageBoxPanel::build() {
     const int lineH = fm.lineSpacing();
     const int colW = std::max(wText, 1);
     int mainH = 0, infoH = 0;
-    if(text_->isVisibleTo(this)) { text_->setFixedWidth(colW); mainH = std::max(text_->heightForWidth(colW), spec_.instruction ? ifm.lineSpacing() : lineH); text_->setFixedHeight(mainH); }
+    int mainLabelH = 0;   // the label may be taller than the slot it takes (one line in a fixedLines profile)
+    if(text_->isVisibleTo(this)) {
+        text_->setFixedWidth(colW);
+        mainLabelH = std::max(text_->heightForWidth(colW), spec_.instruction ? ifm.lineSpacing() : lineH);
+        mainH = mainLabelH;
+        if(m_.fixedLines && !spec_.instruction && mainLabelH <= lineH) mainH = std::min(mainLabelH, m_.dataLinePitch);
+        text_->setFixedHeight(mainLabelH);
+    }
     if(info_->isVisibleTo(this)) { info_->setFixedWidth(colW); infoH = std::max(info_->heightForWidth(colW), lineH); info_->setFixedHeight(infoH); }
     const int textBlock = mainH + (mainH && infoH ? lineH : 0) + infoH;
     int y = spec_.instruction && !hasIcon_ ? m_.instructionTop : m_.textTop;
@@ -586,19 +610,19 @@ void ExplorerMessageBoxPanel::build() {
     const int mg = chrome_->margin();
     const int top = mg + m_.titleHeight;
     int blockBottom = y;
-    if(mainH) { text_->move(mg + textX, top + y); y += mainH; blockBottom = y; }
+    if(mainH) { text_->move(mg + textX, top + y - (mainLabelH - mainH) / 2); y += mainH; blockBottom = y; }
     if(infoH) { y += mainH ? lineH : 0; info_->move(mg + textX, top + y); y += infoH; blockBottom = y; }
     dataRect_ = QRect();
     thumbRect_ = QRect();
     if(!spec_.dataLines.isEmpty() || thumb) {
-        y = blockBottom + (blockBottom > textTopY ? 12 : 0);
+        y = blockBottom + (blockBottom > textTopY ? m_.dataGap : 0);
         const int lines = int(dataLabels_.size());
-        const int pitch = std::max(m_.dataLinePitch, fm.lineSpacing());
+        const int pitch = m_.fixedLines ? m_.dataLinePitch : std::max(m_.dataLinePitch, fm.lineSpacing());
         int dataH = std::max(lines * pitch, 0);
         QSize ts;
         if(thumb) {
             const QSizeF lg = QSizeF(spec_.dataPixmap.size()) / std::max<qreal>(1.0, spec_.dataPixmap.devicePixelRatio());
-            ts = lg.scaled(QSizeF(40, 52), Qt::KeepAspectRatio).toSize();
+            ts = lg.scaled(QSizeF(m_.thumbW, m_.thumbH), Qt::KeepAspectRatio).toSize();
             dataH = std::max(dataH, ts.height());
         }
         const int linesTop = y + (thumb && lines * pitch < dataH ? (dataH - lines * pitch) / 2 : 0);
@@ -609,8 +633,9 @@ void ExplorerMessageBoxPanel::build() {
             const QString shown = fm.horizontalAdvance(spec_.dataLines[i]) <= w ? spec_.dataLines[i] : fm.elidedText(spec_.dataLines[i], Qt::ElideMiddle, w);   // elidedText also elides a text that exactly fits
             l->setText(shown);
             l->setToolTip(shown != spec_.dataLines[i] ? spec_.dataLines[i] : QString());
-            l->setFixedSize(w, std::max(pitch, fm.height() + 1));
-            l->move(mg + textX + dataOffset, top + linesTop + i * pitch);
+            const int lh = std::max(pitch, fm.height() + 1);
+            l->setFixedSize(w, lh);
+            l->move(mg + textX + dataOffset, top + linesTop + i * pitch - (lh - pitch) / 2);   // a taller font is centred on its 15 px line
             l->show();
         }
         dataRect_ = QRect(mg + textX + (thumb ? m_.dataThumbX : 0), top + y, wData + dataOffset - (thumb ? m_.dataThumbX : 0), dataH);
@@ -622,7 +647,7 @@ void ExplorerMessageBoxPanel::build() {
     const int H = m_.titleHeight + body + m_.footerSeparator + footerH + 1;
     visible_ = QSize(W, H);
     chrome_->setVisibleSize(W, H);
-    iconRect_ = hasIcon_ ? QRect(mg + m_.iconX, top + m_.iconTop, m_.iconSize, m_.iconSize) : QRect();
+    iconRect_ = hasIcon_ ? QRect(mg + m_.iconX, top + m_.iconTop, m_.iconSlotW ? m_.iconSlotW : m_.iconSize, m_.iconSlotH ? m_.iconSlotH : m_.iconSize) : QRect();
     // Buttons: right aligned inside the strip.
     const int stripTop = mg + H - 1 - footerH;
     int x = mg + W - m_.buttonRight - buttonsW;
@@ -645,7 +670,12 @@ void ExplorerMessageBoxPanel::paintEvent(QPaintEvent*) {
     QPainter p(this);
     chrome_->paint(p);
     p.setClipping(false);
-    if(hasIcon_) paintIcon(&p, QRectF(iconRect_), spec_.severity, spec_.iconPixmap, devicePixelRatioF());
+    if(hasIcon_) {
+        QRectF at(iconRect_);
+        if(spec_.iconPixmap.isNull() && at.width() > m_.iconSize)   // a severity icon keeps its 32 px inside a bigger slot
+            at = QRectF(at.x() + (at.width() - m_.iconSize) / 2.0, at.y() + (at.height() - m_.iconSize) / 2.0, m_.iconSize, m_.iconSize);
+        paintIcon(&p, at, spec_.severity, spec_.iconPixmap, devicePixelRatioF());
+    }
     if(!thumbRect_.isNull() && !spec_.dataPixmap.isNull()) {
         p.setRenderHint(QPainter::SmoothPixmapTransform);
         p.drawPixmap(thumbRect_, spec_.dataPixmap);
@@ -751,7 +781,7 @@ void ExplorerMessageBox::finish(int id) {
 
 void ExplorerMessageBox::showEvent(QShowEvent* e) {
     ensureBuilt();
-    if(!keepPosition_) ExplorerMessageBoxPanel::centerOnScreen(this, panel_->visibleSize(), panel_->chrome()->margin(), parentWidget());
+    if(!keepPosition_) ExplorerMessageBoxPanel::centerOnScreen(this, panel_->visibleSize(), panel_->chrome()->margin(), parentWidget(), spec_.profile != Profile::Win32);
     panel_->chrome()->onShow();
     QDialog::showEvent(e);
     panel_->focusDefaultButton();
@@ -906,7 +936,7 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
             if(box->buttonRole(list[i]) == QMessageBox::RejectRole) { ++rejects; rejectId = s.buttons[i].id; }
         if(rejects == 1) esc = rejectId;
     }
-    if(esc == -2 && g_profile == Spec::Profile::Shell) esc = -1;   // the Explorer's own rule (resolvedEscapeId) decides: a lone No closes
+    if(esc == -2 && g_profile != Spec::Profile::Win32) esc = -1;   // the Explorer's own rule (resolvedEscapeId) decides: a lone No closes
     s.escapeId = esc;
     return s;
 }
@@ -1001,7 +1031,7 @@ bool ExplorerMessageBoxFilter::eventFilter(QObject* watched, QEvent* event) {
     skin->panel_->show();
     box->setFixedSize(skin->panel_->outerSize());
     if(!box->property("explorerKeepPosition").toBool())
-        ExplorerMessageBoxPanel::centerOnScreen(box, skin->panel_->visibleSize(), skin->panel_->chrome()->margin(), box->parentWidget());
+        ExplorerMessageBoxPanel::centerOnScreen(box, skin->panel_->visibleSize(), skin->panel_->chrome()->margin(), box->parentWidget(), skin->panel_->spec().profile != Spec::Profile::Win32);
     skin->panel_->chrome()->onShow();
     skin->panel_->focusDefaultButton();
     return false;

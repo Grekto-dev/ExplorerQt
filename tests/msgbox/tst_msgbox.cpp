@@ -45,6 +45,23 @@ Spec baseSpec(Sev sev, QMessageBox::StandardButtons buttons, bool dark, const QS
     return s;
 }
 
+void fillConfirm(ExplorerMessageBox& b, bool dark, bool fromBin) {
+    b.setProfile(Spec::Profile::Confirm);
+    b.setAppearance(dark ? Spec::Appearance::Dark : Spec::Appearance::Light);
+    b.setTitle(QStringLiteral("Excluir Arquivo"));
+    b.setSeverity(fromBin ? Sev::Warning : Sev::Question);
+    b.setText(fromBin ? QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?")
+                      : QStringLiteral("Tem certeza de que deseja mover este arquivo para a Lixeira?"));
+    QPixmap thumb(60, 60);
+    thumb.fill(QColor(235, 235, 235));
+    QStringList lines = {QStringLiteral("documento.txt"), QStringLiteral("Tipo: Documento de Texto"), QStringLiteral("Tamanho: 1,87 KB"),
+                         QStringLiteral("Data de modificação: 25/11/2026 22:46")};
+    if(fromBin) lines << QStringLiteral("Local original:") << QStringLiteral("C:\\Users\\Public\\ExplorerFidelityPhase5\\task-owned\\pass2");
+    b.setDataLines(lines, thumb);
+    b.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+    b.setDefaultButton(QMessageBox::Yes);   // measured: Sim is the default of "Excluir Arquivo" (documented in message-boxes.md)
+}
+
 QPixmap shotOf(QWidget* w) { return w->grab(); }
 
 // Pixel of a logical point of the grabbed window.
@@ -314,6 +331,7 @@ private Q_SLOTS:
         owner.show();
         QVERIFY(QTest::qWaitForWindowExposed(&owner));
         ExplorerMessageBox box(Sev::Information, QStringLiteral("T"), QStringLiteral("Ok."), QMessageBox::Ok, &owner);
+        box.setProfile(Spec::Profile::Win32);
         QVERIFY(show(&box).isEmpty());
         const QRect screen = owner.screen()->geometry();
         const QRect visible(box.pos() + box.panel()->frameRect().topLeft(), box.panel()->visibleSize());
@@ -787,28 +805,93 @@ private Q_SLOTS:
                 QVERIFY(show(&b).isEmpty());
                 save(shotOf(&b), dark ? QStringLiteral("renomear-dark") : QStringLiteral("renomear-light"));
             }
-            {   // "Excluir Arquivo": its own layout (icon 17,13; text 62; 24 px buttons)
+            {   // "Excluir Arquivo" (Profile::Confirm, M-B), the permanent-deletion variant of a Recycle Bin item: 482 x 212
                 ExplorerMessageBox b;
-                b.setProfile(Spec::Profile::Shell);
+                fillConfirm(b, dark, true);
+                QVERIFY(show(&b).isEmpty());
+                save(shotOf(&b), dark ? QStringLiteral("excluir-dark") : QStringLiteral("excluir-light"));
+            }
+            {   // 1 file, moved to the Recycle Bin: 482 x 182
+                ExplorerMessageBox b;
+                fillConfirm(b, dark, false);
+                QVERIFY(show(&b).isEmpty());
+                save(shotOf(&b), dark ? QStringLiteral("excluir1-dark") : QStringLiteral("excluir1-light"));
+            }
+            {   // several items: no data block, 482 x 111
+                ExplorerMessageBox b;
+                b.setProfile(Spec::Profile::Confirm);
                 b.setAppearance(dark ? Spec::Appearance::Dark : Spec::Appearance::Light);
-                b.setTitle(QStringLiteral("Excluir Arquivo"));
+                b.setTitle(QStringLiteral("Excluir Vários Arquivos"));
                 b.setSeverity(Sev::Warning);
-                b.setLayoutOverrides(17, 13, 62, 24);
-                b.setMinimumButtonWidth(87);
-                b.setText(QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?"));
-                QPixmap thumb(40, 52);
-                thumb.fill(QColor(240, 240, 240));
-                b.setDataLines({QStringLiteral("lixo-teste.txt"), QStringLiteral("Tipo: Documento de Texto"), QStringLiteral("Tamanho: 41 bytes"),
-                                QStringLiteral("Data de modificação: 21/11/2026 22:14"), QStringLiteral("Local original:"),
-                                QStringLiteral("C:\\Users\\Public\\ExplorerFidelityPhase5\\task-owned\\pass2")}, thumb);
+                b.setText(QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
                 b.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
                 b.setDefaultButton(QMessageBox::Yes);
                 QVERIFY(show(&b).isEmpty());
-                QCOMPARE(b.panel()->iconRect().topLeft() - b.panel()->frameRect().topLeft(), QPoint(17, 31 + 13));
-                QCOMPARE(b.panel()->buttons()[0]->size(), QSize(87, 24));
-                save(shotOf(&b), dark ? QStringLiteral("excluir-dark") : QStringLiteral("excluir-light"));
+                save(shotOf(&b), dark ? QStringLiteral("excluir3-dark") : QStringLiteral("excluir3-light"));
             }
         }
+    }
+    void confirmProfileMatchesTheMeasuredDeleteBoxes() {   // M-B: frame px, geometry identical in light and dark
+        for(bool dark : {false, true}) {
+            struct Case { bool fromBin; int h; };
+            for(const Case c : {Case{false, 182}, Case{true, 212}}) {
+                ExplorerMessageBox b;
+                fillConfirm(b, dark, c.fromBin);
+                QVERIFY(show(&b).isEmpty());
+                auto* p = b.panel();
+                const QPoint o = p->frameRect().topLeft();
+                QCOMPARE(p->visibleSize(), QSize(482, c.h));
+                QCOMPARE(p->iconRect(), QRect(o + QPoint(12, 42), QSize(37, 39)));
+                QCOMPARE(p->textLabel()->geometry().center().y() - o.y(), 42 + 7);   // the 15 px line at y = 42 (the label may be taller than 15)
+                QCOMPARE(p->textLabel()->x() - o.x(), 61);
+                QCOMPARE(p->dataLabels()[0]->x() - o.x(), 132);
+                QCOMPARE(p->dataLabels()[0]->geometry().center().y() - o.y(), 68 + 7);   // lines of 15 px from y = 68
+                QCOMPARE(p->dataLabels()[1]->geometry().center().y() - o.y(), 83 + 7);
+                QCOMPARE(p->dataRect().united(QRect()).top() - o.y(), 68);
+                QCOMPARE(p->buttons().size(), 2);
+                QCOMPARE(p->buttons()[0]->geometry(), QRect(o + QPoint(276, c.h - 39), QSize(89, 26)));
+                QCOMPARE(p->buttons()[1]->geometry(), QRect(o + QPoint(377, c.h - 39), QSize(89, 26)));
+                QCOMPARE(p->defaultButton(), p->buttonForId(QMessageBox::Yes));
+                const QPixmap pm = shotOf(&b);
+                const ExplorerDialogTheme t = ExplorerDialogTheme::of(dark);
+                const QColor body = dark ? QColor(0x2c, 0x2c, 0x2c) : QColor(0xf0, 0xf0, 0xf0);
+                QVERIFY(near(px(pm, o.x() + 8.5, o.y() + 100.5), body));          // body: #F0F0F0 / #2C2C2C
+                QVERIFY(near(px(pm, o.x() + 240.5, o.y() + c.h - 5.5), body));    // and the button area is the same colour (no strip)
+                QVERIFY(near(px(pm, o.x() + 400, o.y() + c.h - 39 + 12), t.msgButtonFill));   // the "Nao" slot: #FDFDFD / #333333
+                // the "Nao" border is the plain one, "Sim" (default) draws #0078D4 / #FFFFFF
+                QVERIFY2(lineNear(pm, o.x() + 320, o.y() + c.h - 39 + 0.5, o.y() + c.h - 39 + 2.5, t.msgDefaultBorder), "Sim: default border on its slot's 2nd row");
+            }
+        }
+        {   // several items: 482 x 111, buttons at y = 72
+            ExplorerMessageBox b;
+            b.setProfile(Spec::Profile::Confirm);
+            b.setSeverity(Sev::Warning);
+            b.setText(QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
+            b.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&b).isEmpty());
+            QCOMPARE(b.panel()->visibleSize(), QSize(482, 111));
+            QCOMPARE(b.panel()->buttons()[0]->y() - b.panel()->frameRect().y(), 72);
+        }
+        {   // Esc and the X are "Nao" (M-B), unlike the Win32 box
+            ExplorerMessageBox b;
+            fillConfirm(b, false, false);
+            QVERIFY(show(&b).isEmpty());
+            QVERIFY(b.panel()->chrome()->closeEnabled());
+            QTimer::singleShot(0, &b, [&] { key(&b, Qt::Key_Escape); });
+            QCOMPARE(b.exec(), int(QMessageBox::No));
+        }
+    }
+    void confirmBoxIsCentredOverItsOwner() {
+        QWidget owner;
+        owner.setGeometry(150, 120, 700, 500);
+        owner.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner));
+        ExplorerMessageBox b(&owner);
+        fillConfirm(b, false, false);
+        QVERIFY(show(&b).isEmpty());
+        const QRect visible(b.pos() + b.panel()->frameRect().topLeft(), b.panel()->visibleSize());
+        QVERIFY2(std::abs(visible.center().x() - owner.frameGeometry().center().x()) <= 1 && std::abs(visible.center().y() - owner.frameGeometry().center().y()) <= 1,
+                 qPrintable(QStringLiteral("box centre %1,%2 owner centre %3,%4").arg(visible.center().x()).arg(visible.center().y()).arg(owner.frameGeometry().center().x()).arg(owner.frameGeometry().center().y())));
     }
 
     // ---- text fit (the CTest matrix sets DPR and the font scale) -----------------------------------------------------------------
