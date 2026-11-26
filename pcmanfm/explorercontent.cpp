@@ -21,6 +21,12 @@
 #include <QIcon>
 #include <QIconEngine>
 #include <QLayout>
+#include <QDir>
+#include <QImageReader>
+#include <QListView>
+#include <QSet>
+#include <libfm-qt6/folderitemdelegate.h>
+#include <QRegion>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPointer>
@@ -36,6 +42,7 @@ QString ctr(const char* source) { return QCoreApplication::translate("ExplorerCo
 constexpr int kRowHeight = 28;      // measured
 constexpr int kPillInsetY = 2;      // measured (24 px pill in a 28 px row)
 constexpr int kPillShortRight = 4;  // measured: pill ends 4 px before the last column edge
+constexpr qreal kHoverRadius = 2.0;  // w7h: the hover plate's corner pixel is ~35 % covered in every mode == radius 2 (fit error < 1e-3)
 constexpr qreal kPillRadius = 1.0;  // R2: A03/A05/A07 corner = ONE blended pixel (radius ~1); the previous 4 px was a guess
 constexpr int kListIndent = 15;     // A03: list area starts at x=160, header/rows at x=175
 constexpr int kIconBoxLeft = 4;     // B00: row starts 343, folder ink 347 (16 px box at +4), file ink 349 (12 px glyph in the box)
@@ -122,8 +129,9 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.secondaryText = QColor(0x6d, 0x6d, 0x6d);
         t.selectedActive = QColor(0xcc, 0xe8, 0xff);
         t.selectedHover = QColor(0xcc, 0xe8, 0xff);   // measured: hover+selected == selected
+        t.selectedNonCurrent = QColor(0xcc, 0xe8, 0xff);   // w7h: light non-current rows have the same fill, only the border differs
         t.selectedInactive = QColor(0xd9, 0xd9, 0xd9);
-        t.hover = QColor(0xd9, 0xee, 0xff);
+        t.hover = QColor(0xe5, 0xf3, 0xff);   // w7h (VM 2026-11-25, every mode): #e5f3ff; the older #d9eeff was not reproducible
         t.focusRect = QColor(0x00, 0x00, 0x00);   // R2: A07 pixel read #000000 (was #1b1b1b)
         t.selectedBorder = QColor(0x00, 0x78, 0xd4);
         t.selectedBorderCurrent = QColor(0x00, 0x00, 0x00);
@@ -138,18 +146,20 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
     }
     else {
         // 2026-11-18, vm-dark-{details,selected}.png: base, active selection, current border, header divider.
-        // Ink, hover/inactive states, standalone keyboard focus and non-current selection borders are unmeasured.
+        // w7h (VM 2026-11-25, .state/p8/w7h-ref): hover #4d4d4d, selected current #505050 + #c3c3c3, selected non-current #626262 + #60cdff,
+        // inactive window #333333 + #2a2a2a, hovered selection == current look. Ink and standalone keyboard focus remain unmeasured.
         t.background = QColor(0x19, 0x19, 0x19);
         t.text = QColor(0xff, 0xff, 0xff);
         t.secondaryText = QColor(0xa0, 0xa0, 0xa0);
         t.selectedActive = QColor(0x50, 0x50, 0x50);
-        t.selectedHover = t.selectedActive;  // same fill as selected; dark hover was not captured
-        t.selectedInactive = QColor(0x3a, 0x3a, 0x3a);
-        t.hover = QColor(0x2e, 0x3a, 0x48);
+        t.selectedHover = t.selectedActive;  // measured (w7h): hover over a selected item == the current look
+        t.selectedNonCurrent = QColor(0x62, 0x62, 0x62);
+        t.selectedInactive = QColor(0x33, 0x33, 0x33);
+        t.hover = QColor(0x4d, 0x4d, 0x4d);
         t.focusRect = QColor(0xff, 0xff, 0xff);
-        t.selectedBorder = QColor(0x4c, 0xc2, 0xff);
+        t.selectedBorder = QColor(0x60, 0xcd, 0xff);
         t.selectedBorderCurrent = QColor(0xc3, 0xc3, 0xc3);
-        t.selectedBorderInactive = QColor(0x70, 0x70, 0x70);
+        t.selectedBorderInactive = QColor(0x2a, 0x2a, 0x2a);
         t.editorBorder = QColor(0x4c, 0xc2, 0xff);
         t.headerDivider = QColor(0x63, 0x63, 0x63);
         t.headerHover = QColor(0x33, 0x3d, 0x4a);
@@ -192,6 +202,14 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
 
 QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     const int col = index.column();
+    if(index.isValid() && role == Qt::ToolTipRole) {
+        // Explorer's infotip (w7): Tipo / Tamanho / Data de modificação, on any cell of the row
+        if(auto info = fileInfoFromIndex(index)) {
+            const auto local = info->path().localPath();
+            return explorerInfoTipText(QString::fromStdString(info->name()), info->isDir(), quint64(info->size()), qint64(info->mtime()),
+                                       qint64(info->crtime()), local ? QString::fromUtf8(local.get()) : QString());
+        }
+    }
     if(index.isValid() && (role == Qt::DisplayRole || role == Qt::TextAlignmentRole)) {
         if(role == Qt::TextAlignmentRole) {
             if(col == Fm::FolderModel::ColumnFileSize) return int(Qt::AlignRight | Qt::AlignVCenter);
@@ -285,26 +303,32 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
     const QRect pill = rect.adjusted(0, kPillInsetY, 0, -kPillInsetY);
     const bool selected = vo->state & QStyle::State_Selected;
     const int row = vo->index.row();
-    const bool hover = tree ? view->property("explorerHoverRow").toInt() == row + 1  // 1-based, 0 = none
-                            : bool(vo->state & QStyle::State_MouseOver);
+    // Hover follows the REAL cursor (View::eventFilter keeps explorerHoverRow); never Qt's State_MouseOver, which the item views keep
+    // from a pointer position that is long gone (a window opened under the old cursor lit an item that nobody was hovering).
+    const bool hover = view->property("explorerHoverRow").toInt() == row + 1;   // 1-based, 0/unset = none; Qt's State_MouseOver can be stale
     QColor fill, border;
     const bool active = vo->state & QStyle::State_Active;
     // "current" = the view's current ROW while the view has focus. State_HasFocus is only set on the cell of
     // currentIndex() (one column), so a click in Data/Tipo/Tamanho would otherwise lose the black border of column 0.
     const bool current = view->hasFocus() && view->currentIndex().isValid() && view->currentIndex().row() == row
                          && view->currentIndex().parent() == vo->index.parent();
+    qreal radius = kPillRadius;
     if(selected) {
-        fill = active ? t.selectedActive : t.selectedInactive;
-        border = !active ? t.selectedBorderInactive : (current ? t.selectedBorderCurrent : t.selectedBorder);
+        // w7h, measured in every mode: the current item OR a hovered one has the emphasised look (fill of the active selection and
+        // the strong border); a selected item that is neither keeps its own fill and the accent border; an inactive window greys
+        // the selection out, EXCEPT under the pointer (hover wakes it up, even in an inactive window).
+        if(hover || (active && current)) { fill = t.selectedActive; border = t.selectedBorderCurrent; }
+        else if(!active) { fill = t.selectedInactive; border = t.selectedBorderInactive; }
+        else { fill = t.selectedNonCurrent; border = t.selectedBorder; }
     }
-    else if(hover) fill = t.hover;
+    else if(hover) { fill = t.hover; radius = kHoverRadius; }
     painter->save();
     if(sliceToCell) painter->setClipRect(vo->rect, Qt::IntersectClip);
     painter->setRenderHint(QPainter::Antialiasing, true);
     if(fill.isValid()) {
         painter->setPen(Qt::NoPen);
         painter->setBrush(fill);
-        painter->drawRoundedRect(QRectF(pill), kPillRadius, kPillRadius);
+        painter->drawRoundedRect(QRectF(pill), radius, radius);
     }
     if(border.isValid()) {   // 1 px border drawn inside the 24 px pill
         painter->setPen(QPen(border, 1));
@@ -344,12 +368,9 @@ void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleO
         // Details: the pill is painted from CE_ItemViewItem (a QSS ::item rule of an ancestor would otherwise win).
         // Icon/compact/thumbnail: libfm's FolderItemDelegate never calls CE_ItemViewItem; it asks this primitive for the
         // selection/hover background of the LABEL rectangle only (the icon is not highlighted: libfm exposes no item rect).
-        // Horizontal modes (compact/list: decoration Left/Right) reach here from QCommonStyle's CE_ItemViewItem, which our
-        // drawControl already painted the pill for: only the vertical layouts (decoration Top/Bottom) paint it here.
-        if(!isTree && element == PE_PanelItemViewItem)
-            if(const auto* vo = qstyleoption_cast<const QStyleOptionViewItem*>(option))
-                if((vo->decorationPosition == QStyleOptionViewItem::Top || vo->decorationPosition == QStyleOptionViewItem::Bottom)
-                   && (vo->state & (State_Selected | State_MouseOver))) paintRowPill(vo, painter, view);
+        // w7: the vertical layouts (icon modes) no longer paint a label-only pill here. Explorer lights the whole item, so the view paints
+        // the plate under the delegate (explorerPaintCellPlates, driven by View::eventFilter). Horizontal modes (compact/list) reach
+        // CE_ItemViewItem, whose pill is painted by drawControl.
         return;
     }
     if(element == PE_IndicatorHeaderArrow && qobject_cast<const QHeaderView*>(widget)) {
@@ -528,6 +549,101 @@ void explorerInstallScrollBarHover() {
     }
 }
 
+
+// ---- wave 7 (hover): icon-mode plates and infotips ------------------------------------------------------------------------
+QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index) {
+    const QRect cell = list->visualRect(index);
+    QSize margins(3, 3);   // libfm's FolderItemDelegate margins (its default); the delegate is libfm's own class, queried when present
+    if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
+    const QFontMetrics fm(list->font());
+    const int textW = qMax(10, cell.width() - 2 * margins.width() - 4);
+    const QString text = index.data(Qt::DisplayRole).toString();
+    // libfm: the label starts below the icon, its selection rectangle is the wrapped text +/- 2 px, at most 3 lines
+    const int textH = qMin(fm.boundingRect(QRect(0, 0, textW, fm.lineSpacing() * 8), Qt::AlignHCenter | Qt::TextWrapAnywhere, text).height(),
+                           fm.lineSpacing() * 3);
+    const int h = margins.height() + list->iconSize().height() + 2 + textH + 2;
+    return QRect(cell.left(), cell.top(), cell.width(), qMin(h, cell.height()));
+}
+
+int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos) {
+    if(!view) return 0;
+    if(auto* list = qobject_cast<QListView*>(view); list && list->viewMode() == QListView::IconMode) {
+        const QModelIndex idx = list->QListView::indexAt(pos);   // the cell, not libfm's icon+label hit test
+        return (idx.isValid() && explorerCellPlateRect(list, idx).contains(pos)) ? idx.row() + 1 : 0;
+    }
+    const QModelIndex idx = view->indexAt(pos);
+    return idx.isValid() ? idx.row() + 1 : 0;
+}
+
+void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& clip) {
+    if(!list || !painter || list->viewMode() != QListView::IconMode || !list->model()) return;   // libfm Icon and Thumbnail modes
+    QSet<int> rows;
+    if(auto* sm = list->selectionModel())
+        for(const QModelIndex& i : sm->selectedIndexes())
+            if(i.column() == Fm::FolderModel::ColumnFileName) rows.insert(i.row());
+    const int hoverRow = list->property("explorerHoverRow").toInt() - 1;
+    if(hoverRow >= 0) rows.insert(hoverRow);
+    const QModelIndex cur = list->currentIndex();
+    if(cur.isValid() && list->hasFocus() && list->property("explorerKeyboardFocus").toBool()) rows.insert(cur.row());
+    painter->save();
+    painter->setClipRegion(clip);
+    for(const int r : rows) {
+        const QModelIndex idx = list->model()->index(r, Fm::FolderModel::ColumnFileName);
+        if(!idx.isValid()) continue;
+        QStyleOptionViewItem vo;
+        vo.initFrom(list->viewport());
+        vo.widget = list;
+        vo.index = idx;
+        const QRect plate = explorerCellPlateRect(list, idx);
+        if(!clip.intersects(plate.adjusted(-1, -1, 1, 1))) continue;
+        vo.rect = plate.adjusted(0, -kPillInsetY, 0, kPillInsetY);   // paintRowPill insets its rectangle by kPillInsetY: the pill IS the plate
+        vo.state = QStyle::State_Enabled | (list->window()->isActiveWindow() ? QStyle::State_Active : QStyle::State_None);
+        if(list->selectionModel() && list->selectionModel()->isSelected(idx)) vo.state |= QStyle::State_Selected;
+        paintRowPill(&vo, painter, list);
+    }
+    painter->restore();
+}
+
+QString explorerInfoTipSize(quint64 bytes, const QLocale& locale) {
+    // StrFormatByteSize: "N bytes" below 1 KB, then 3 significant digits TRUNCATED (4,885 KB -> "4,88 KB", measured), binary units
+    if(bytes < 1024) return QStringLiteral("%1 bytes").arg(bytes);
+    static const char* units[] = {"KB", "MB", "GB", "TB", "PB"};
+    double v = double(bytes) / 1024.0;
+    int u = 0;
+    while(v >= 1024.0 && u < 4) { v /= 1024.0; ++u; }
+    const int decimals = v < 10 ? 2 : (v < 100 ? 1 : 0);
+    const double scale = std::pow(10.0, decimals);
+    const double t = std::floor(v * scale + 1e-9) / scale;
+    return QLocale(locale).toString(t, 'f', decimals) + QLatin1Char(' ') + QLatin1String(units[u]);
+}
+
+QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath) {
+    // Measured on the VM (dark-tip-type-*.png, pt-BR). Folder: creation date (+ "Pasta vazia" for an empty one; the listing of a
+    // non-empty folder was NOT captured). Documents: Tipo / Tamanho / Data de modificação. Images and media: "Tipo de item",
+    // (images: Dimensões), Tamanho, no date.
+    const QString nl = QStringLiteral("\n");
+    if(isDir) {
+        QString t = QStringLiteral("Data da criação: ") + explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs);
+        if(!localPath.isEmpty() && QDir(localPath).isEmpty(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System)) t += nl + QStringLiteral("Pasta vazia");
+        return t;
+    }
+    const QString ext = QFileInfo(fileName).suffix().toLower();
+    static const QSet<QString> images{QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg"), QStringLiteral("gif"), QStringLiteral("bmp"),
+                                      QStringLiteral("webp"), QStringLiteral("tif"), QStringLiteral("tiff"), QStringLiteral("ico")};
+    static const QSet<QString> media{QStringLiteral("mp3"), QStringLiteral("wav"), QStringLiteral("flac"), QStringLiteral("m4a"), QStringLiteral("ogg"),
+                                     QStringLiteral("wma"), QStringLiteral("aac"), QStringLiteral("mp4"), QStringLiteral("mkv"), QStringLiteral("avi"),
+                                     QStringLiteral("mov"), QStringLiteral("wmv"), QStringLiteral("webm")};
+    const bool isImage = images.contains(ext), isMedia = isImage || media.contains(ext);
+    QStringList lines;
+    lines << (isMedia ? QStringLiteral("Tipo de item: ") : QStringLiteral("Tipo: ")) + explorerTypeText(fileName, false);
+    if(isImage && !localPath.isEmpty()) {
+        const QSize dim = QImageReader(localPath).size();
+        if(dim.isValid()) lines << QStringLiteral("Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
+    }
+    lines << QStringLiteral("Tamanho: ") + explorerInfoTipSize(sizeBytes, QLocale(QLocale::Portuguese, QLocale::Brazil));
+    if(!isMedia) lines << QStringLiteral("Data de modificação: ") + explorerDateText(mtimeSecs);
+    return lines.join(nl);
+}
 
 // ---- A09 view modes ------------------------------------------------------------------------------
 // Pitches: UIA distinct item origins of /tmp A09 fixture (xl 303x277, l 116x132, m 77x84, s 309x31, list 33 rows, details

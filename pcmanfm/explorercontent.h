@@ -14,6 +14,9 @@
 
 class QAbstractItemView;
 class QTreeView;
+class QListView;
+class QPainter;
+class QRegion;
 
 namespace PCManFM {
 
@@ -30,13 +33,31 @@ QString explorerTypeText(const QString& fileName, bool isDir);
 struct ExplorerContentTokens {
     QColor background, text, secondaryText;
     QColor selectedActive, selectedHover, selectedInactive, hover, focusRect;
-    // 1 px border of a selected row: A05 non-current rows #0078d4, the current row #000000 (A03/A05), inactive window #949494 (A06)
+    // Fill of a selected item that is neither current nor hovered (light: same as selectedActive; dark #626262, measured w7h).
+    QColor selectedNonCurrent;
+    // 1 px border of a selected row: non-current rows #0078d4 (dark #60cdff), the current OR hovered row #000000 (dark #c3c3c3),
+    // inactive window #949494 (dark #2a2a2a) -- all measured in the VM (hover-states.md)
     QColor selectedBorder, selectedBorderCurrent, selectedBorderInactive;
     QColor editorBorder;    // in-line rename editor border (UNMEASURED: accent)
     QColor headerDivider, headerHover, headerArrow;
     QColor scrollTrack, scrollThumb, scrollThumbHover;
 };
 ExplorerContentTokens explorerContentTokens(bool dark);
+
+// Wave 7 (hover). Icon modes (libfm IconMode/ThumbnailMode, Windows: extra large/large/medium icons): Explorer lights the WHOLE item
+// (icon + label), libfm's delegate only asks the style for the label rectangle. The view paints the plates of the hovered, selected
+// and current items UNDER the delegate (View::eventFilter, QEvent::Paint of the viewport) with the same colours as the row pill.
+// `clip` is the region of the paint event. Safe to call for any QListView; it paints nothing outside the vertical (icon) modes.
+void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& clip);
+// 1-based row under `pos` (viewport coordinates) that Explorer would light, 0 = none. In the icon modes the whole plate counts (libfm's
+// own indexAt() only answers on the icon and the label), elsewhere it is indexAt().
+int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos);
+// The plate rectangle of one item of an icon-mode QListView (cell width, icon + wrapped label height), in viewport coordinates.
+QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index);
+// Explorer's infotip text (pt-BR) for one file: "Tipo: ..." / "Tamanho: ..." / "Data de modificação: ..." (measured, see hover-states.md).
+QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath);
+// Explorer's byte size in infotips: "N bytes" below 1 KB, else 3 significant digits ("13,1 KB", "4,00 KB", "602 bytes").
+QString explorerInfoTipSize(quint64 bytes, const QLocale& locale = QLocale());
 
 // QSS for scrollbars (16 px track, thin thumb, no arrows) and the file-list views. Scoped by the
 // property explorerContent=true on the views; scroll bar rules are generic so the navigation pane
