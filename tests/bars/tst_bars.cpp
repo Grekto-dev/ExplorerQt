@@ -100,9 +100,10 @@ private Q_SLOTS:
         QApplication::setPalette(original_);
     }
 
-    // Item 1 (+ wave 5, item E). The 1 px group divider starts kExplorerNavDividerLeft (10 px, Windows measured) right of the pane edge and
-    // follows the pane width. Windows leaves 28 px free at the right (VM, p8/polish-ref); the USER asked for the vertical edge, so the right
-    // inset is the single constant kExplorerNavDividerRight = 0 and the last column of the line is the last useful column of the pane.
+    // Item 1 (+ wave 7, item G). The 1 px group divider starts kExplorerNavDividerLeft (10 px, Windows measured) right of the pane edge and
+    // follows the pane width. Windows leaves 28 px free at the right (VM, p8/polish-ref: the line ends at width - 28). Wave 5 took the line to
+    // the vertical edge on request; the user did not like it and asked to revert (wave 7): the single constant kExplorerNavDividerRight is back
+    // at 27 and the last column of the line is `pane width - 28` at every width (it still grows with the pane: only the right inset is fixed).
     // Colour #d6d6d6 light / #383838 dark.
     void groupDividerFollowsThePaneWidth_data() {
         QTest::addColumn<bool>("dark");
@@ -117,7 +118,7 @@ private Q_SLOTS:
         show(w);
         auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
         const QColor colour = explorerNavTokens(dark).divider;
-        QCOMPARE(kExplorerNavDividerRight, 0);   // the single, reversible constant
+        QCOMPARE(kExplorerNavDividerRight, 27);   // the single constant: Windows measured, last column = width - 28
         for(const int paneW : {158, 258, 358, 458}) {
             split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
             QTest::qWait(120);
@@ -127,14 +128,15 @@ private Q_SLOTS:
             const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
             QVERIFY2(run.row >= 0, tag.constData());
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
-            // the last column of the line IS the last column of the pane (exact: not a device pixel short of it, not beyond it)
+            // the last column of the line is the one 28 logical px before the pane's right edge (width - 28), not the edge
             QCOMPARE(run.imageWidth, dev(paneW));
-            QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3 (the pane's last column)").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1), qPrintable(QStringLiteral("%1: last %2 want %3 (width - 28)").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 27) - 1)));
+            QVERIFY2(run.last < run.imageWidth - dev(20), qPrintable(QStringLiteral("%1: the line must stop well short of the vertical edge (last %2 of %3)").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth)));
         }
     }
     // Wave 6, item 1. Windows paints a SECOND divider after Início/Galeria/OneDrive, above the pinned folders (VM: same colour, same 10 px left
     // inset, same 33 px gap, line at +16 of the gap; .state/p8/polish-ref/full/nav-*-w0-default.png y=294 and y=614). The app has no Galeria/OneDrive,
-    // so it sits between Início and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight).
+    // so it sits between Início and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight = 27: ends at width - 28).
     void firstGroupDividerSitsBetweenInicioAndThePinnedFolders_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("light") << false; QTest::newRow("dark") << true;
@@ -162,7 +164,7 @@ private Q_SLOTS:
             QVERIFY2(run.row >= 0, tag.constData());
             QCOMPARE(run.row, dev(tree->visualRect(dl).top() + kExplorerNavDividerExtra / 2));
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
-            QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1), qPrintable(QStringLiteral("%1: last %2 want %3 (width - 28)").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 27) - 1)));
             // no divider inside the group: neither above the other pinned folders nor above Início
             QCOMPARE(dividerRun(tree, colour, QStringLiteral("Documentos")).row, -1);
             QCOMPARE(dividerRun(tree, colour, QStringLiteral("Início")).row, -1);
@@ -170,8 +172,8 @@ private Q_SLOTS:
             QVERIFY(dividerRun(tree, colour).row >= 0);
         }
     }
-    // An odd width (a fractional device width at 150 %): still the last useful column, to the device pixel.
-    void groupDividerReachesTheEdgeOfAnOddPane() {
+    // An odd width (a fractional device width at 150 %): still width - 28, to the device pixel.
+    void groupDividerKeepsTheMeasuredRightInsetOfAnOddPane() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
@@ -185,11 +187,12 @@ private Q_SLOTS:
             QCOMPARE(tree->width(), paneW);
             const Run run = dividerRun(tree, colour);
             QVERIFY2(run.row >= 0, qPrintable(QString::number(paneW)));
-            QVERIFY2(near(run.last, run.imageWidth - 1, dpr() == 1.0 ? 0 : 1), qPrintable(QStringLiteral("pane %1: last %2 of %3 columns").arg(paneW).arg(run.last).arg(run.imageWidth)));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1, dpr() == 1.0 ? 0 : 1), qPrintable(QStringLiteral("pane %1: last %2 of %3 columns, want %4").arg(paneW).arg(run.last).arg(run.imageWidth).arg(dev(paneW - 27) - 1)));
         }
     }
-    // With a vertical scroll bar the pane's useful columns end where the bar starts: the line stops there and never paints under the bar.
-    void groupDividerStopsAtAVisibleScrollBar() {
+    // With a vertical scroll bar the pane's useful columns end where the bar starts: the line keeps its 28 px inset from THAT edge and never
+    // paints under the bar.
+    void groupDividerStopsBeforeAVisibleScrollBar() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
@@ -207,7 +210,7 @@ private Q_SLOTS:
         const Run run = dividerRun(tree, explorerNavTokens(false).divider);
         QVERIFY(run.row >= 0);
         QCOMPARE(run.imageWidth, dev(tree->viewport()->width()));
-        QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("last %1 of %2").arg(run.last).arg(run.imageWidth)));
+        QVERIFY2(near(run.last, dev(tree->viewport()->width() - 27) - 1), qPrintable(QStringLiteral("last %1 of %2 (viewport - 28 wanted)").arg(run.last).arg(run.imageWidth)));
         QVERIFY2(barLeft >= tree->viewport()->width() - 1 && barLeft < tree->width(), "the bar sits at the right of the viewport");
         QVERIFY2(run.last < dev(barLeft), qPrintable(QStringLiteral("the line must end before the scroll bar: last %1, bar left %2 px, viewport %3, tree %4").arg(run.last).arg(dev(barLeft)).arg(tree->viewport()->width()).arg(tree->width())));
     }

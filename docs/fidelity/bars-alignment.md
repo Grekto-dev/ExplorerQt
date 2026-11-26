@@ -42,7 +42,9 @@ Antes/depois no app real (Xephyr privado, DPR 1, `app/before|after/*-10-larga*.p
 Teste RED/GREEN: `BarsTest::groupDividerFollowsThePaneWidth` (offscreen; alarga o splitter para 158/258/358/458 e mede primeira/última coluna da linha
 na grab da árvore, claro e escuro, DPR 1/1,5/2). RED na base (`pane 258: last 130 want 230`), GREEN depois.
 
-### 1b. Onda 5 (item E) — a linha vai até a borda vertical da barra lateral (desvio deliberado do Windows medido)
+### 1b. Onda 5 (item E) — a linha vai até a borda vertical da barra lateral (desvio deliberado do Windows medido) — **REVERTIDO na onda 7, ver §1d**
+
+> Histórico. O valor atual é o da §1d (recuo direito 27, a medida do Windows); o texto abaixo descreve o que existiu nas ondas 5 e 6.
 
 Pedido do usuário (2026-11-25): «queremos que o divisor horizontal da barra lateral esquerda (…) se estenda até a borda vertical da barra (atualmente,
 parece haver um padding ou algo do tipo)». O «padding» era o recuo direito medido na VM (28 px, tabela acima): o Windows para a linha 28 px antes da borda
@@ -59,6 +61,23 @@ barra visível a linha termina na última coluna antes da barra e nunca é pinta
 Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (painel de 158/258/358/458 px, claro e
 escuro: primeira coluna = 10 px, **última coluna = última coluna do painel, exata**), `groupDividerReachesTheEdgeOfAnOddPane` (201/257/333 px) e
 `groupDividerStopsAtAVisibleScrollBar` (barra de rolagem visível). RED na base (`last 366 want 387` a DPR 1,5: a linha parava 28 px antes), GREEN depois.
+
+### 1d. Onda 7 (item G) — o desvio da §1b foi REVERTIDO a pedido do usuário
+
+Pedido do usuário (2026-11-25), verbatim: «antes pedi para que o divisor horizontal da barra lateral esquerda se estendesse até a borda vertical da barra, mas
+não gostei do resultado, então pode reverter».
+
+**Decisão:** `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`, constante única das **duas** divisórias: a de Este Computador e a de Início/fixadas da §1c)
+volta a **27**: a linha termina em **largura − 28** (última coluna, inclusive), a medida da VM da tabela da §1. O recuo esquerdo continua 10
+(`kExplorerNavDividerLeft`). **Esta é de novo a medida atual e a única regra**; não há mais desvio do Windows aqui. A largura continua proporcional ao painel
+(pedido da onda 4): `largura do viewport − 10 − 27`, então alargar o splitter alarga a linha, só o recuo direito é fixo. Com barra de rolagem vertical
+visível o recuo vale a partir da borda do viewport (a linha nunca passa sob a barra).
+
+Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (painel de 158/258/358/458 px, claro e escuro:
+primeira coluna = 10, **última coluna = largura − 28** ±1 px de dispositivo, e bem antes da borda), `firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (a
+segunda divisória: mesma regra), `groupDividerKeepsTheMeasuredRightInsetOfAnOddPane` (201/257/333 px) e `groupDividerStopsBeforeAVisibleScrollBar`.
+RED no HEAD anterior (`pane 158 light: last 157 want 130`; a DPR 1,5: `last 236 want 196`), GREEN depois. O `tst_nav` não fixa o recuo direito (só mede um
+pixel a x = 40 da linha), então não precisou mudar.
 
 ### 1c. Onda 6 (item 1) — a SEGUNDA divisória: entre Início e as pastas fixadas
 
@@ -82,13 +101,13 @@ primeira pasta fixada** (Downloads): a linha existe se a linha anterior da árvo
 (`NavDelegate::startsPinnedGroup`, `pcmanfm/explorerstyle_nav.cpp`). Sem pastas fixadas (home sem pastas XDG) não há linha, e «Este Computador» continua com a sua.
 Mesma geometria da existente: a linha da pasta ganha o espaço `kExplorerNavDividerExtra = 33` px acima dos seus 32 px (passo 65 = 32 + 33, igual ao de Este
 Computador), linha de 1 px a 16 px do topo da folga, primeira coluna `kExplorerNavDividerLeft = 10`, última coluna = última coluna útil do painel
-(`kExplorerNavDividerRight = 0`, a regra pedida na §1b, uma só constante para as duas linhas), cor `explorerNavTokens().divider`. A folga é fundo (não recebe
+(`kExplorerNavDividerRight`, uma só constante para as duas linhas: 0 na onda 6, **27 desde a onda 7**, §1d), cor `explorerNavTokens().divider`. A folga é fundo (não recebe
 hover, clique, cursor de mão) como a de Este Computador, porque `extraTop()` já trata qualquer linha com `startsGroup`.
 
 **No app real** (Xephyr privado, DPR 1, claro, `clean`): linhas 1 px em y = 210 e y = 467 (janela em y = 20), x = 31..178 em ambas (borda do painel em 21: recuo 10, última coluna 178 = painel de 158 px).
 
 Teste: `BarsTest::firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (claro/escuro × painel 158/258 × DPR 1/1,5/2 × Fluent/clean): passo 65 entre Início e
-Downloads, 32 entre as demais fixadas, linha na linha `top + 16`, primeira coluna = 10, última = última do painel, **nenhuma** linha acima de Documentos nem de Início, a de Este
+Downloads, 32 entre as demais fixadas, linha na linha `top + 16`, primeira coluna = 10, última = largura − 28 (§1d; na onda 6 era a última do painel), **nenhuma** linha acima de Documentos nem de Início, a de Este
 Computador continua. RED na base (`Actual 32 Expected 65`), GREEN depois. Os testes de `tst_nav` que usavam o retângulo inteiro da linha Downloads
 (altura 32, centro) passaram a medir os 32 px de conteúdo (`bottom() + 1 − 32`).
 
