@@ -86,6 +86,15 @@ int Spec::standardRank(int id) {
     }
 }
 
+// The mnemonics Windows' MessageBox shows (M-A / M-B captures): "&Sim" and "&Nao" are underlined, "OK" and "Cancelar" are not. Qt's text of a
+// standard button depends on the platform theme ("&Yes", "_Yes" -> "&Yes", a bare "Cancel" or an underlined "&Cancel"), so the four measured
+// ones are normalised; the others keep the theme's text.
+static QString windowsMnemonic(int id, QString text) {
+    if(id == QMessageBox::Ok || id == QMessageBox::Cancel) return stripMnemonic(text);
+    if((id == QMessageBox::Yes || id == QMessageBox::No) && !text.contains(QLatin1Char('&')) && !text.isEmpty()) return QLatin1Char('&') + text;
+    return text;
+}
+
 Spec::Button Spec::standard(QMessageBox::StandardButton button, const QString& text) {
     Button b;
     b.id = int(button);
@@ -97,6 +106,7 @@ Spec::Button Spec::standard(QMessageBox::StandardButton button, const QString& t
         QDialogButtonBox box(flag);
         if(QAbstractButton* real = box.button(QDialogButtonBox::StandardButton(int(button)))) b.text = real->text();
     }
+    b.text = windowsMnemonic(b.id, b.text);
     return b;
 }
 
@@ -914,7 +924,7 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
         Spec::Button sb;
         const QMessageBox::StandardButton std = box->standardButton(b);
         sb.id = std != QMessageBox::NoButton ? int(std) : kFirstNamed + index;
-        sb.text = b->text();
+        sb.text = std != QMessageBox::NoButton ? windowsMnemonic(int(std), b->text()) : b->text();
         sb.role = std != QMessageBox::NoButton ? roleOfStandard(std) : mapRole(box->buttonRole(b));
         sb.enabled = b->isEnabled();
         s.buttons.append(sb);

@@ -172,6 +172,16 @@ private Q_SLOTS:
         d.buttons = {{kNamed+0, QStringLiteral("Excluir"), Spec::Role::Destructive}, {kNamed+1, QStringLiteral("Cancelar"), Spec::Role::Reject}};
         QCOMPARE(d.resolvedDefaultId(), kNamed+1);
     }
+    void standardButtonMnemonicsMatchWindows() {   // M-A / M-B: "&Sim" "&Nao" underlined; "OK" and "Cancelar" are not
+        for(auto b : {QMessageBox::Ok, QMessageBox::Cancel}) QVERIFY2(!Spec::standard(b).text.contains(QLatin1Char('&')), qPrintable(Spec::standard(b).text));
+        for(auto b : {QMessageBox::Yes, QMessageBox::No}) QCOMPARE(Spec::standard(b).text.count(QLatin1Char('&')), 1);
+        QMessageBox box(QMessageBox::Question, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
+        QVERIFY(show(&box).isEmpty());
+        auto* p = ExplorerMessageBoxFilter::panelOf(&box);
+        QVERIFY(p);
+        QCOMPARE(p->buttonForId(QMessageBox::Cancel)->text().count(QLatin1Char('&')), 0);
+        QCOMPARE(p->buttonForId(QMessageBox::No)->text().count(QLatin1Char('&')), 1);
+    }
     void standardButtonsAreTranslatedByQt() {
         const Spec::Button ok = Spec::standard(QMessageBox::Ok);
         QVERIFY(!ok.text.isEmpty());
