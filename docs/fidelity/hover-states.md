@@ -61,7 +61,9 @@ Mudanças de código (`pcmanfm/explorercontent.cpp|h`, gancho mínimo em `view.c
 * `paintRowPill`: regra única «atual **ou** sob o ponteiro ⇒ olhar enfatizado; senão janela inativa ⇒ cinza; senão não atual»; o hover vem **só** de `explorerHoverRow` (o `State_MouseOver` do Qt ficava velho: uma janela aberta sob o cursor antigo acendia um item que ninguém apontava);
 * modos de ícones: a libfm só pede ao estilo o retângulo do rótulo. `explorerPaintCellPlates` pinta, antes do delegate, as placas dos itens selecionados/sob o ponteiro/atual (`View::eventFilter`, `QEvent::Paint` da viewport); `explorerHoverRowAt` acende pela placa inteira (o `indexAt` da libfm só responde sobre ícone e rótulo);
 * `Leave` limpa o hover mesmo antes da primeira propriedade;
-* dica: `ExplorerFolderProxy::data(ToolTipRole)` → `explorerInfoTipText` (pt-BR, mesmo texto/ordem da VM); tooltip escuro `#2b2b2b` + `#767676`, cantos retos (o claro herda o canto reto — **inferido**).
+* **o hover acompanha o item, não só o ponteiro (F-04):** a linha sob o cursor REAL é recalculada em todo `Paint` da viewport (`syncHoverRow` em `view.cpp`), só quando o cursor está de fato sobre ela (não sob um menu): rolagem com a roda, refluxo da grade ao redimensionar e troca de modo com o mouse parado deixavam a placa no item que ocupou a linha velha;
+* **repintura proporcional ao visível (F-01):** `explorerPaintCellPlates` percorre os intervalos da seleção e testa `visualRect` contra o clip antes de calcular o rótulo (50 000 itens selecionados: 1011 ms → 9 ms por repintura, medido offscreen);
+* dica: `ExplorerFolderProxy::data(ToolTipRole)` → `explorerInfoTipText` (pt-BR, mesmo texto/ordem da VM; as palavras e «bytes» passam por `tr()` no contexto `ExplorerContent`, fonte em português, inglês em `en`/`en_GB` via `tools/i18n/en_catalog.py`; o separador decimal segue o `QLocale` do usuário, pt-BR sob o locale C). **Nunca bloqueia a GUI (F-02):** só lê o cabeçalho de arquivo REGULAR (`stat` + `open(O_NONBLOCK)` + `fstat`, até 256 MiB) e só pergunta a uma pasta se tem uma primeira entrada (`readdir` para na primeira), num trabalhador que a GUI espera por no máximo 100 ms (no máximo 8 presos); um FIFO/dispositivo/socket com nome `.png`, uma montagem travada ou uma pasta de 100 000 entradas ficam sem a linha «Dimensões»/«Pasta vazia» em vez de travar a janela; tooltip escuro `#2b2b2b` + `#767676`, cantos retos (o claro herda o canto reto — **inferido**).
 
 ## NÃO MEDIDO / inferido / diferenças conhecidas (honestamente)
 
@@ -108,11 +110,15 @@ O único vermelho do último gate fluent foi `explorer-about` por **timeout de 3
 
 ## Testes
 
-`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 44 casos por execução.
+`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 53 casos por execução.
 * `hoverPlateInEveryMode` (claro/escuro × xl, l, m, s, lista, detalhes): repouso sem placa, hover = token medido, vizinho e área vazia sem placa, canto mesclado (sem borda no hover), cursor em seta;
 * `iconModePlateCoversIconAndLabel`: a placa cobre o ícone **e** o rótulo e para abaixo dele;
 * `selectedStates`: não atual, atual, hover em selecionado, hover em não selecionado com dois selecionados, janela inativa (outra janela ativa), hover em janela inativa — cor de preenchimento **e** borda;
 * `detailsHoverIsTheWholeRow`: o hover em qualquer coluna acende as outras; nada além da última coluna;
-* `infoTipSizeText`, `infoTipTextMatchesTheVm`, `modelServesTheInfoTip`: textos da dica iguais aos da VM.
+* `infoTipSizeText`, `infoTipTextMatchesTheVm`, `modelServesTheInfoTip`: textos da dica iguais aos da VM;
+* `infoTipIgnoresSpecialFilesAndHugeFolders`, `helpEventOverAFifoReturnsAtOnce` (F-02): FIFO `.png`/`.txt`, link para FIFO, `/dev/zero`, arquivo de 300 MiB e pasta de 100 000 entradas voltam em < 200 ms (um escritor-vigia solta o leitor após 1,5 s: o código antigo media 1,5 s em vez de travar o teste); o evento de ajuda real sobre o item também;
+* `selectAllRepaintCostsTheVisibleItems` (F-01): 50 000 itens selecionados, repintura < 120 ms;
+* `hoverFollowsAWheelScroll` (Detalhes, Médios, Grandes), `hoverFollowsAResize`, `hoverFollowsAModeChange` (F-04; cursor parado, só DPR 1: pulam em 1,5×/2×); a troca de modo já acompanhava antes da correção;
+* `infoTipIsTranslated` (F-03): as palavras da dica em inglês com o catálogo `en`.
 Em DPR 1 o ponteiro é real (`QTest::mouseMove` → `QCursor::pos` → filtro da view). A tela do plugin `offscreen` tem 800×600 pixels de **dispositivo**: em 1,5×/2× a maior parte da janela fica fora dela e a plataforma não entrega eventos de ponteiro, então nessas execuções o teste fixa o mesmo estado (`explorerHoverRow`) e exercita a parte que depende do DPR, a pintura.
 O contrato de contraste 3:1 do projeto (texto sobre a placa) e o `textfit` seguem verdes (`textfit-*`, `explorer-content*`); testes antigos que liam `#d9eeff` ou fixavam estados sintéticos com o ponteiro parado numa linha foram atualizados para a regra medida.

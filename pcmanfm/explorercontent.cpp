@@ -23,6 +23,17 @@
 #include <QLayout>
 #include <QDir>
 #include <QImageReader>
+#include <QFile>
+#include <QMutex>
+#include <QWaitCondition>
+#include <atomic>
+#include <memory>
+#include <dirent.h>
+#include <fcntl.h>
+#include <pthread.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <QItemSelectionModel>
 #include <QListView>
 #include <QSet>
 #include <libfm-qt6/folderitemdelegate.h>
@@ -577,14 +588,24 @@ int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos) {
 
 void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& clip) {
     if(!list || !painter || list->viewMode() != QListView::IconMode || !list->model()) return;   // libfm Icon and Thumbnail modes
+    // Only the cells that touch the clip are worth a text layout. The selection can be every item of a 50 000-item folder (Ctrl+A) and
+    // this runs on EVERY repaint: walk the selected ranges (no list of 50 000 indexes) and test the cheap visualRect against the clip
+    // first; the plate (visualRect + wrapped label metrics) is computed only for the few cells that remain.
+    const QRect bounds = clip.boundingRect().adjusted(-2, -2, 2, 2);
     QSet<int> rows;
-    if(auto* sm = list->selectionModel())
-        for(const QModelIndex& i : sm->selectedIndexes())
-            if(i.column() == Fm::FolderModel::ColumnFileName) rows.insert(i.row());
+    const auto consider = [&](const QModelIndex& idx) {
+        if(idx.isValid() && list->visualRect(idx).intersects(bounds)) rows.insert(idx.row());
+    };
+    if(auto* sm = list->selectionModel()) {
+        for(const QItemSelectionRange& range : sm->selection()) {
+            if(!range.isValid() || range.left() > Fm::FolderModel::ColumnFileName || range.right() < Fm::FolderModel::ColumnFileName) continue;
+            for(int r = range.top(); r <= range.bottom(); ++r) consider(range.model()->index(r, Fm::FolderModel::ColumnFileName, range.parent()));
+        }
+    }
     const int hoverRow = list->property("explorerHoverRow").toInt() - 1;
-    if(hoverRow >= 0) rows.insert(hoverRow);
+    if(hoverRow >= 0) consider(list->model()->index(hoverRow, Fm::FolderModel::ColumnFileName));
     const QModelIndex cur = list->currentIndex();
-    if(cur.isValid() && list->hasFocus() && list->property("explorerKeyboardFocus").toBool()) rows.insert(cur.row());
+    if(cur.isValid() && list->hasFocus() && list->property("explorerKeyboardFocus").toBool()) consider(cur.siblingAtColumn(Fm::FolderModel::ColumnFileName));
     painter->save();
     painter->setClipRegion(clip);
     for(const int r : rows) {
@@ -604,9 +625,15 @@ void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& 
     painter->restore();
 }
 
+QLocale explorerInfoTipLocale() {
+    // the decimal separator follows the user's locale; the C locale ("no language chosen") keeps the app's source language, pt-BR
+    const QLocale l;
+    return l.language() == QLocale::C ? QLocale(QLocale::Portuguese, QLocale::Brazil) : l;
+}
+
 QString explorerInfoTipSize(quint64 bytes, const QLocale& locale) {
     // StrFormatByteSize: "N bytes" below 1 KB, then 3 significant digits TRUNCATED (4,885 KB -> "4,88 KB", measured), binary units
-    if(bytes < 1024) return QStringLiteral("%1 bytes").arg(bytes);
+    if(bytes < 1024) return QCoreApplication::translate("ExplorerContent", "%1 bytes").arg(bytes);
     static const char* units[] = {"KB", "MB", "GB", "TB", "PB"};
     double v = double(bytes) / 1024.0;
     int u = 0;
@@ -617,14 +644,101 @@ QString explorerInfoTipSize(quint64 bytes, const QLocale& locale) {
     return QLocale(locale).toString(t, 'f', decimals) + QLatin1Char(' ') + QLatin1String(units[u]);
 }
 
+namespace {
+// The infotip is built in the GUI thread, but what it asks of the file system is not the GUI thread's to wait for: a FIFO named
+// "foto.png" blocks open(2) until a writer comes, a stale network or FUSE mount blocks stat/open/readdir for minutes, and a folder
+// of a million entries is not ours to list. Every probe therefore (1) only touches what lstat/stat proves to be a regular file or a
+// directory, (2) opens without waiting (O_NONBLOCK) and re-checks the descriptor, (3) reads the least it needs (the header of an
+// image under a size cap; the first entry of a folder) and (4) runs in a worker the GUI waits for at most kProbeWaitMs. A worker
+// that outlives the wait is left to finish on its own (the result is dropped); at most kMaxStuckProbes can be left that way.
+constexpr int kProbeWaitMs = 100;
+constexpr int kMaxStuckProbes = 8;
+constexpr qint64 kMaxImageBytesForTip = 256LL * 1024 * 1024;   // larger files do not get a "Dimensions" line
+std::atomic<int> g_probesRunning{0};
+
+struct ProbeJob {
+    QByteArray path;
+    bool folder = false;
+    QMutex mutex;
+    QWaitCondition done;
+    bool finished = false;
+    bool ok = false;      // the probe could tell
+    QSize size;           // image
+    bool empty = false;   // folder
+};
+
+void runProbe(ProbeJob* job) {
+    if(job->folder) {
+        struct stat st {};
+        if(::stat(job->path.constData(), &st) == 0 && S_ISDIR(st.st_mode)) {
+            if(DIR* d = ::opendir(job->path.constData())) {
+                bool any = false;
+                while(const dirent* e = ::readdir(d)) {
+                    if(qstrcmp(e->d_name, ".") != 0 && qstrcmp(e->d_name, "..") != 0) { any = true; break; }
+                }
+                ::closedir(d);
+                job->ok = true;
+                job->empty = !any;
+            }
+        }
+        return;
+    }
+    struct stat st {};
+    if(::stat(job->path.constData(), &st) != 0 || !S_ISREG(st.st_mode)) return;   // FIFO, socket, device, folder: never opened
+    const int fd = ::open(job->path.constData(), O_RDONLY | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
+    if(fd < 0) return;
+    struct stat fst {};
+    if(::fstat(fd, &fst) != 0 || !S_ISREG(fst.st_mode) || fst.st_size > kMaxImageBytesForTip) { ::close(fd); return; }   // swapped after the stat
+    QFile file;
+    if(!file.open(fd, QIODevice::ReadOnly, QFile::AutoCloseHandle)) { ::close(fd); return; }
+    QImageReader reader(&file);
+    job->size = reader.size();
+    job->ok = job->size.isValid();
+}
+
+void* probeMain(void* arg) {
+    auto* holder = static_cast<std::shared_ptr<ProbeJob>*>(arg);
+    const std::shared_ptr<ProbeJob> job = *holder;
+    delete holder;
+    runProbe(job.get());
+    {
+        QMutexLocker lock(&job->mutex);
+        job->finished = true;
+        job->done.wakeAll();
+    }
+    --g_probesRunning;
+    return nullptr;
+}
+
+// Runs the probe; false when it could not tell (refused, still running after kProbeWaitMs, or the file is not what the name says)
+std::shared_ptr<ProbeJob> probe(const QString& localPath, bool folder) {
+    if(localPath.isEmpty() || g_probesRunning.load() >= kMaxStuckProbes) return nullptr;
+    auto job = std::make_shared<ProbeJob>();
+    job->path = QFile::encodeName(localPath);
+    job->folder = folder;
+    auto* holder = new std::shared_ptr<ProbeJob>(job);
+    ++g_probesRunning;
+    pthread_t th;
+    if(pthread_create(&th, nullptr, probeMain, holder) != 0) {
+        --g_probesRunning;
+        delete holder;
+        return nullptr;
+    }
+    pthread_detach(th);
+    QMutexLocker lock(&job->mutex);
+    if(!job->finished) job->done.wait(&job->mutex, QDeadlineTimer(kProbeWaitMs));
+    return (job->finished && job->ok) ? job : nullptr;
+}
+}
+
 QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath) {
     // Measured on the VM (dark-tip-type-*.png, pt-BR). Folder: creation date (+ "Pasta vazia" for an empty one; the listing of a
     // non-empty folder was NOT captured). Documents: Tipo / Tamanho / Data de modificação. Images and media: "Tipo de item",
     // (images: Dimensões), Tamanho, no date.
     const QString nl = QStringLiteral("\n");
     if(isDir) {
-        QString t = QStringLiteral("Data da criação: ") + explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs);
-        if(!localPath.isEmpty() && QDir(localPath).isEmpty(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System)) t += nl + QStringLiteral("Pasta vazia");
+        QString t = QCoreApplication::translate("ExplorerContent", "Data da criação: %1").arg(explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs));
+        if(const auto job = probe(localPath, true); job && job->empty) t += nl + QCoreApplication::translate("ExplorerContent", "Pasta vazia");
         return t;
     }
     const QString ext = QFileInfo(fileName).suffix().toLower();
@@ -635,13 +749,15 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
                                      QStringLiteral("mov"), QStringLiteral("wmv"), QStringLiteral("webm")};
     const bool isImage = images.contains(ext), isMedia = isImage || media.contains(ext);
     QStringList lines;
-    lines << (isMedia ? QStringLiteral("Tipo de item: ") : QStringLiteral("Tipo: ")) + explorerTypeText(fileName, false);
-    if(isImage && !localPath.isEmpty()) {
-        const QSize dim = QImageReader(localPath).size();
-        if(dim.isValid()) lines << QStringLiteral("Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
+    lines << (isMedia ? QCoreApplication::translate("ExplorerContent", "Tipo de item: %1") : QCoreApplication::translate("ExplorerContent", "Tipo: %1")).arg(explorerTypeText(fileName, false));
+    if(isImage) {
+        if(const auto job = probe(localPath, false)) {
+            const QSize dim = job->size;
+            lines << QCoreApplication::translate("ExplorerContent", "Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
+        }
     }
-    lines << QStringLiteral("Tamanho: ") + explorerInfoTipSize(sizeBytes, QLocale(QLocale::Portuguese, QLocale::Brazil));
-    if(!isMedia) lines << QStringLiteral("Data de modificação: ") + explorerDateText(mtimeSecs);
+    lines << QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(sizeBytes, explorerInfoTipLocale()));
+    if(!isMedia) lines << QCoreApplication::translate("ExplorerContent", "Data de modificação: %1").arg(explorerDateText(mtimeSecs));
     return lines.join(nl);
 }
 

@@ -33,6 +33,7 @@
 #include "explorercleanicon.h"
 #include "explorercontextmenu.h"
 #include <QAction>
+#include <QApplication>
 #include <QPainter>
 #include <QProxyStyle>
 #include <QStyleOption>
@@ -166,24 +167,41 @@ void View::setViewMode(Fm::FolderView::ViewMode mode) {
     applyRubberBandStyle();
 }
 
+namespace {
+// The row under the REAL cursor (QCursor::pos mapped to the viewport), never from an event: events are queued, so on a fast move the
+// event position lags behind the pointer (the row would blink off), and a stale/synthetic hover event must not light a row when the
+// pointer is not over the viewport. `atPaint`: called with no pointer event; then only a pointer that really is over this viewport
+// (not under a menu or another window) re-resolves the row; the Leave events keep deciding when it is elsewhere.
+void syncHoverRow(QAbstractItemView* child, bool atPaint) {
+    QWidget* vp = child->viewport();
+    const QPoint global = QCursor::pos();
+    const QPoint pos = vp->mapFromGlobal(global);
+    const bool real = vp->rect().contains(pos);
+    if(atPaint) {
+        if(!real) return;
+        const QWidget* top = QApplication::widgetAt(global);
+        if(top && top != vp && !vp->isAncestorOf(top)) return;
+    }
+    const int row = real ? explorerHoverRowAt(child, pos) : 0;
+    if(child->property("explorerHoverRow").toInt() != row) {
+        child->setProperty("explorerHoverRow", row);
+        vp->update();
+    }
+}
+}
+
 bool View::eventFilter(QObject* watched, QEvent* event) {
     if(auto* child = childView()) {
         if(watched == child->viewport()) {
             switch(event->type()) {
-            case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
-                // The row comes from the REAL cursor (QCursor::pos mapped to the viewport), never from the event: events are queued,
-                // so on a fast move the event position lags behind the pointer (the row would blink off), and a stale/synthetic
-                // hover event must not light a row when the pointer is not over the viewport.
-                const QPoint pos = child->viewport()->mapFromGlobal(QCursor::pos());
-                const bool real = child->viewport()->rect().contains(pos);
-                const int row = real ? explorerHoverRowAt(child, pos) : 0;
-                if(child->property("explorerHoverRow").toInt() != row) {
-                    child->setProperty("explorerHoverRow", row);
-                    child->viewport()->update();
-                }
+            case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:
+                syncHoverRow(child, false);
                 break;
-            }
             case QEvent::Paint:
+                // The hovered item is a ROW NUMBER and only pointer events moved it: after a wheel scroll, a layout change (mode, window
+                // size, grid reflow) or a model change with the pointer parked, the number named an item that is no longer under the
+                // cursor. Every such change ends in a repaint of the viewport, so the row is resolved again before painting.
+                syncHoverRow(child, true);
                 // w7: Explorer lights the whole item in the icon modes; paint the plates under the delegate's icon and label
                 if(auto* list = qobject_cast<QListView*>(child)) {
                     if(list->viewMode() == QListView::IconMode) {

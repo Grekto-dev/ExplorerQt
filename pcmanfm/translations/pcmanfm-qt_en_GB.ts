@@ -857,9 +857,49 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>ExplorerContent</name>
     <message>
-        <location filename="../view.cpp" line="+144"/>
+        <location filename="../view.cpp" line="+145"/>
         <source>This folder is empty.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../explorercontent.cpp" line="+636"/>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <location line="+104"/>
+        <source>Data da criação: %1</source>
+        <translation>Date created: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pasta vazia</source>
+        <translation>Empty folder</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Tipo de item: %1</source>
+        <translation>Item type: %1</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensions: %1 x %2</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Tamanho: %1</source>
+        <translation>Size: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de modificação: %1</source>
+        <translation>Date modified: %1</translation>
     </message>
 </context>
 <context>
@@ -5137,7 +5177,7 @@ They might be useful if those folders are created again.</translation>
 <context>
     <name>PCManFM::View</name>
     <message>
-        <location filename="../view.cpp" line="+169"/>
+        <location filename="../view.cpp" line="+186"/>
         <source>Many files</source>
         <translation>Many files</translation>
     </message>

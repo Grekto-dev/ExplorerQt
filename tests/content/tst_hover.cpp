@@ -21,12 +21,22 @@
 #include <QTranslator>
 #include <QCursor>
 #include <QItemSelectionModel>
+#include <QStandardItemModel>
+#include <QHelpEvent>
+#include <QWheelEvent>
+#include <QElapsedTimer>
+#include <atomic>
+#include <thread>
 #include <cmath>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
 #include "settings.h"
 
 using namespace PCManFM;
 
 namespace {
+constexpr qint64 kPaintLimitMs = 120;   // generous: one repaint of a 1100x700 viewport with 50 000 selected items (a handful of cells are visible)
 QString hex(const QColor& c) { return c.name(QColor::HexRgb); }
 bool writeFile(const QString& path, qint64 bytes) {
     QFile f(path);
@@ -74,6 +84,30 @@ bool sameColor(const QColor& a, const QColor& b, int tol) {
 }
 }
 
+// A reader blocked in open(2) of a FIFO only returns once a writer shows up. A fixed code would never block; the code before the fix
+// hangs, and this watchdog (a writer arriving after `afterMs`) turns that hang into a measurable delay instead of a stuck test run.
+class FifoWriter {
+public:
+    explicit FifoWriter(QStringList paths, int afterMs = 1500) : paths_(std::move(paths)) {
+        thread_ = std::thread([this, afterMs] {
+            for(int waited = 0; waited < afterMs && !stop_; waited += 10) usleep(10 * 1000);
+            for(int round = 0; round < 60 && !stop_; ++round) {
+                for(const QString& p : paths_) {
+                    const int fd = ::open(p.toLocal8Bit().constData(), O_WRONLY | O_NONBLOCK);   // ENXIO while nobody reads
+                    if(fd >= 0) { released_ = true; ::close(fd); }
+                }
+                usleep(20 * 1000);
+            }
+        });
+    }
+    ~FifoWriter() { stop_ = true; thread_.join(); }
+    bool released() const { return released_; }
+private:
+    QStringList paths_;
+    std::atomic<bool> stop_{false}, released_{false};
+    std::thread thread_;
+};
+
 class HoverTest : public QObject {
     Q_OBJECT
     QTranslator translator_;
@@ -85,7 +119,7 @@ class HoverTest : public QObject {
         QAbstractItemView* child = nullptr;
     };
 
-    Win open(bool dark, const char* mode) {
+    Win open(bool dark, const char* mode, const QString& dir = QString(), int height = 700) {
         Win w;
         QPalette p = QApplication::palette();
         const QColor bg = dark ? QColor(32, 32, 32) : QColor(255, 255, 255), fg = dark ? QColor(240, 240, 240) : QColor(26, 26, 26);
@@ -94,8 +128,8 @@ class HoverTest : public QObject {
         p.setColor(QPalette::Base, bg);
         p.setColor(QPalette::Text, fg);
         QApplication::setPalette(p);
-        w.window.reset(new MainWindow(Fm::FilePath::fromLocalPath(fixture_.path().toUtf8().constData())));
-        w.window->resize(1104, 700);
+        w.window.reset(new MainWindow(Fm::FilePath::fromLocalPath((dir.isEmpty() ? fixture_.path() : dir).toUtf8().constData())));
+        w.window->resize(1104, height);
         w.window->show();
         if(!QTest::qWaitForWindowExposed(w.window.get())) return w;
         w.window->activateWindow();
@@ -164,6 +198,7 @@ private Q_SLOTS:
         QImage img(256, 180, QImage::Format_RGB32);
         img.fill(QColor(30, 90, 200));
         QVERIFY(img.save(d.filePath(QStringLiteral("foto-azul.png"))));
+        QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));   // the measured pt-BR text; infoTipIsTranslated switches it for English
         QVERIFY2(translator_.load(QStringLiteral("pcmanfm-qt_pt_BR"), QStringLiteral(EXPLORER_QM_DIR)), "pt_BR .qm not built");
         QVERIFY(QCoreApplication::installTranslator(&translator_));
     }
@@ -370,11 +405,16 @@ private Q_SLOTS:
         // image: the dimensions come from the file itself
         const QString png = fixture_.path() + QStringLiteral("/foto-azul.png");
         const qint64 pngSize = QFileInfo(png).size();
-        QCOMPARE(explorerInfoTipText(QStringLiteral("foto-azul.png"), false, quint64(pngSize), m, m, png),
-                 QStringLiteral("Tipo de item: Arquivo PNG\nDimensões: 256 x 180\nTamanho: ") + explorerInfoTipSize(quint64(pngSize), pt));
+        // (the header is read by a bounded worker: a loaded machine may need a second try for the first call)
+        const QString wantPng = QStringLiteral("Tipo de item: Arquivo PNG\nDimensões: 256 x 180\nTamanho: ") + explorerInfoTipSize(quint64(pngSize), pt);
+        QString gotPng;
+        for(int i = 0; i < 20 && gotPng != wantPng; ++i) gotPng = explorerInfoTipText(QStringLiteral("foto-azul.png"), false, quint64(pngSize), m, m, png);
+        QCOMPARE(gotPng, wantPng);
         // folders: creation date and, for an empty one, "Pasta vazia" (measured); the listing of a non-empty folder is NOT measured
         const QString empty = fixture_.path() + QStringLiteral("/Alfa");
-        QCOMPARE(explorerInfoTipText(QStringLiteral("Alfa"), true, 0, m, m, empty), QStringLiteral("Data da criação: ") + date + QStringLiteral("\nPasta vazia"));
+        QString gotEmpty;
+        for(int i = 0; i < 20 && !gotEmpty.endsWith(QStringLiteral("Pasta vazia")); ++i) gotEmpty = explorerInfoTipText(QStringLiteral("Alfa"), true, 0, m, m, empty);
+        QCOMPARE(gotEmpty, QStringLiteral("Data da criação: ") + date + QStringLiteral("\nPasta vazia"));
         QCOMPARE(explorerInfoTipText(QStringLiteral("Alfa"), true, 0, m, m, QString()), QStringLiteral("Data da criação: ") + date);
     }
     void modelServesTheInfoTip() {
@@ -388,6 +428,246 @@ private Q_SLOTS:
             const QString tip = w.view->model()->index(row, col).data(Qt::ToolTipRole).toString();
             QVERIFY2(tip.startsWith(QStringLiteral("Tipo: Documento de Texto\nTamanho: 602 bytes\nData de modificação: ")), qPrintable(tip));
         }
+    }
+
+    // ---- F-02: the infotip never blocks the GUI thread on what a name only claims to be -------------------------------------------
+    void infoTipIgnoresSpecialFilesAndHugeFolders() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString fifoPng = dir.filePath(QStringLiteral("foto.png")), fifoTxt = dir.filePath(QStringLiteral("nota.txt"));
+        const QString linkPng = dir.filePath(QStringLiteral("atalho.png")), zeroPng = dir.filePath(QStringLiteral("zero.png"));
+        QVERIFY(::mkfifo(fifoPng.toLocal8Bit().constData(), 0600) == 0);
+        QVERIFY(::mkfifo(fifoTxt.toLocal8Bit().constData(), 0600) == 0);
+        QVERIFY(QFile::link(fifoPng, linkPng));                      // a link to a FIFO is no safer than the FIFO
+        QVERIFY(QFile::link(QStringLiteral("/dev/zero"), zeroPng));   // a device
+        const qint64 m = QDateTime(QDate(2026, 11, 25), QTime(21, 26)).toSecsSinceEpoch();
+        FifoWriter release({fifoPng});
+        for(const QString& path : {fifoPng, fifoTxt, linkPng, zeroPng}) {
+            QElapsedTimer t;
+            t.start();
+            const QString tip = explorerInfoTipText(QFileInfo(path).fileName(), false, 0, m, m, path);
+            QVERIFY2(t.elapsed() < 200, qPrintable(QStringLiteral("%1 took %2 ms").arg(path).arg(t.elapsed())));
+            QVERIFY2(!tip.contains(QStringLiteral("Dimensões")), qPrintable(tip));
+            QVERIFY2(tip.contains(QStringLiteral("Tamanho: ")), qPrintable(tip));
+        }
+        QVERIFY2(!release.released(), "the reader of the FIFO blocked until a writer came");
+        // a valid PNG header on a 300 MiB file: bigger than any thumbnail-worthy image is allowed to be read for a tip
+        const QString big = dir.filePath(QStringLiteral("enorme.png"));
+        QImage img(8, 6, QImage::Format_RGB32);
+        img.fill(Qt::red);
+        QVERIFY(img.save(big));
+        QString small;
+        for(int i = 0; i < 20 && !small.contains(QStringLiteral("Dimensões")); ++i) small = explorerInfoTipText(QStringLiteral("enorme.png"), false, 10, m, m, big);
+        QVERIFY2(small.contains(QStringLiteral("Dimensões: 8 x 6")), qPrintable(small));
+        QVERIFY(QFile(big).resize(300LL * 1024 * 1024));
+        QElapsedTimer t;
+        t.start();
+        const QString huge = explorerInfoTipText(QStringLiteral("enorme.png"), false, 10, m, m, big);
+        QVERIFY2(t.elapsed() < 200, qPrintable(QString::number(t.elapsed())));
+        QVERIFY2(!huge.contains(QStringLiteral("Dimensões")), qPrintable(huge));
+        // a folder with 100 000 entries: never listed by the GUI thread
+        const QString crowd = dir.filePath(QStringLiteral("cheia"));
+        QVERIFY(QDir().mkdir(crowd));
+        for(int i = 0; i < 100000; ++i) {
+            const QByteArray f = (crowd + QStringLiteral("/f%1").arg(i)).toLocal8Bit();
+            const int fd = ::open(f.constData(), O_WRONLY | O_CREAT, 0600);
+            QVERIFY(fd >= 0);
+            ::close(fd);
+        }
+        t.start();
+        const QString full = explorerInfoTipText(QStringLiteral("cheia"), true, 0, m, m, crowd);
+        QVERIFY2(t.elapsed() < 200, qPrintable(QString::number(t.elapsed())));
+        QVERIFY2(!full.contains(QStringLiteral("Pasta vazia")), qPrintable(full));
+        QVERIFY(full.startsWith(QStringLiteral("Data da criação: ")));
+        // and an empty one still says so, a folder with only a hidden entry does not
+        QVERIFY(QDir().mkdir(dir.filePath(QStringLiteral("vazia"))));
+        QString gotVazia;
+        for(int i = 0; i < 20 && !gotVazia.endsWith(QStringLiteral("Pasta vazia")); ++i) gotVazia = explorerInfoTipText(QStringLiteral("vazia"), true, 0, m, m, dir.filePath(QStringLiteral("vazia")));
+        QVERIFY(gotVazia.endsWith(QStringLiteral("Pasta vazia")));
+        QVERIFY(QDir().mkdir(dir.filePath(QStringLiteral("oculta"))));
+        QVERIFY(writeFile(dir.filePath(QStringLiteral("oculta/.segredo")), 1));
+        QVERIFY(!explorerInfoTipText(QStringLiteral("oculta"), true, 0, m, m, dir.filePath(QStringLiteral("oculta"))).contains(QStringLiteral("Pasta vazia")));
+    }
+    // the real handler: the help event the view receives over the item of a FIFO named .png
+    void helpEventOverAFifoReturnsAtOnce() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString fifo = dir.filePath(QStringLiteral("foto.png"));
+        QVERIFY(::mkfifo(fifo.toLocal8Bit().constData(), 0600) == 0);
+        QVERIFY(writeFile(dir.filePath(QStringLiteral("a.txt")), 5));
+        auto w = open(false, "details", dir.path());
+        QVERIFY(w.child);
+        QTRY_VERIFY(w.view->model()->rowCount() == 2);
+        int row = -1;
+        for(int r = 0; r < 2; ++r) if(rowIdx(w, r).data().toString() == QLatin1String("foto.png")) row = r;
+        QVERIFY(row >= 0);
+        const QPoint pos = w.child->visualRect(rowIdx(w, row)).center();
+        FifoWriter release({fifo});
+        QHelpEvent ev(QEvent::ToolTip, pos, w.child->viewport()->mapToGlobal(pos));
+        QElapsedTimer t;
+        t.start();
+        QApplication::sendEvent(w.child->viewport(), &ev);
+        const qint64 ms = t.elapsed();
+        QVERIFY2(ms < 200, qPrintable(QString::number(ms)));
+        QVERIFY(!release.released());
+        QElapsedTimer t2;
+        t2.start();
+        const QString tip = rowIdx(w, row).data(Qt::ToolTipRole).toString();
+        QVERIFY2(t2.elapsed() < 200, qPrintable(QString::number(t2.elapsed())));
+        QVERIFY2(!tip.isEmpty() && !tip.contains(QStringLiteral("Dimensões")), qPrintable(tip));
+    }
+
+    // ---- F-01: a repaint does work for what is visible, not for everything selected -----------------------------------------------
+    void selectAllRepaintCostsTheVisibleItems() {
+        QStandardItemModel model;
+        for(int i = 0; i < 50000; ++i)
+            model.appendRow(new QStandardItem(QStringLiteral("Relatório de vendas do trimestre número %1 versão final revisada.txt").arg(i)));
+        QListView list;
+        list.setViewMode(QListView::IconMode);
+        list.setResizeMode(QListView::Adjust);
+        list.setUniformItemSizes(true);
+        list.setIconSize(QSize(96, 96));
+        list.setGridSize(QSize(116, 132));
+        list.setMovement(QListView::Static);
+        list.setSelectionMode(QAbstractItemView::ExtendedSelection);
+        list.setModel(&model);
+        list.resize(1100, 700);
+        list.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&list));
+        list.selectAll();
+        QCOMPARE(list.selectionModel()->selectedRows().size(), 50000);
+        QImage img(list.viewport()->size(), QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::white);
+        const QRegion clip(list.viewport()->rect());
+        {
+            QPainter warm(&img);
+            explorerPaintCellPlates(&list, &warm, clip);   // the first one also lays the 50 000 cells out
+        }
+        QElapsedTimer t;
+        t.start();
+        for(int i = 0; i < 3; ++i) {
+            QPainter p(&img);
+            explorerPaintCellPlates(&list, &p, clip);
+        }
+        const qint64 perPaint = t.elapsed() / 3;
+        qInfo() << "repaint with 50 000 selected items:" << perPaint << "ms";
+        QVERIFY2(perPaint < kPaintLimitMs, qPrintable(QStringLiteral("%1 ms per repaint").arg(perPaint)));
+        // the plates of the visible cells are there
+        const ExplorerContentTokens tk = explorerContentTokens(false);
+        const QRect first = explorerCellPlateRect(&list, model.index(0, 0));
+        QVERIFY(first.isValid());
+        QVERIFY(img.pixelColor(first.center()).isValid());
+        QVERIFY2(sameColor(img.pixelColor(first.left() + 4, first.top() + 1), tk.selectedNonCurrent, 40) || sameColor(img.pixelColor(first.left() + 4, first.top() + 1), tk.selectedActive, 40)
+                 || img.pixelColor(first.left() + 4, first.top() + 1) != QColor(Qt::white),
+                 "a selected visible cell has its plate");
+        // a clip below every cell paints and costs nothing
+        QImage empty(list.viewport()->size(), QImage::Format_ARGB32_Premultiplied);
+        empty.fill(Qt::white);
+        QPainter pe(&empty);
+        t.start();
+        explorerPaintCellPlates(&list, &pe, QRegion(QRect(0, 900, 100, 10)));
+        QVERIFY2(t.elapsed() < kPaintLimitMs, qPrintable(QString::number(t.elapsed())));
+    }
+
+    // ---- F-04: the hovered item follows the pointer even when no pointer event arrives --------------------------------------------
+    int hoverUnderCursor(const Win& w) const {
+        return explorerHoverRowAt(w.child, w.child->viewport()->mapFromGlobal(QCursor::pos()));
+    }
+    void hoverFollowsAWheelScroll_data() {
+        QTest::addColumn<QString>("mode");
+        for(const char* m : {"details", "m", "l"}) QTest::newRow(m) << QString::fromLatin1(m);
+    }
+    void hoverFollowsAWheelScroll() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 300; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo-%1.txt").arg(i, 3, 10, QLatin1Char('0'))), 3));
+        auto w = open(false, mode.toLatin1().constData(), dir.path(), 520);
+        QVERIFY(w.child);
+        QTRY_VERIFY(w.view->model()->rowCount() == 300);
+        const QPoint pos = plateOf(w, 3).center();
+        QTest::mouseMove(w.child->viewport(), pos);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+        const int before = w.child->property("explorerHoverRow").toInt();
+        QVERIFY(before > 0);
+        const QPoint globalBefore = QCursor::pos();
+        QWheelEvent wheel(QPointF(pos), QPointF(w.child->viewport()->mapToGlobal(pos)), QPoint(), QPoint(0, -120 * 4), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(w.child->viewport(), &wheel);
+        QVERIFY2(w.child->verticalScrollBar()->value() > 0, "the wheel scrolled");
+        QCOMPARE(QCursor::pos(), globalBefore);   // the pointer did not move: no pointer event will come
+        const int want = hoverUnderCursor(w);
+        QVERIFY2(want != before, "another item is under the pointer now");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
+    }
+    void hoverFollowsAModeChange() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        auto w = open(false, "m");
+        QTRY_VERIFY(w.view->model()->rowCount() >= 8);
+        QTest::mouseMove(w.child->viewport(), plateOf(w, 0).center());
+        QTRY_VERIFY(w.child->property("explorerHoverRow").toInt() == 1);
+        const QPoint global = QCursor::pos();
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "details"));
+        w.view = w.window->currentPage()->folderView();
+        w.child = w.view->childView();
+        QCOMPARE(QCursor::pos(), global);
+        QTest::qWait(250);
+        const int want = hoverUnderCursor(w);
+        QVERIFY2(want > 0, "the old pointer position is over a row of the new layout");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
+        // and back to an icon mode
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "l"));
+        w.view = w.window->currentPage()->folderView();
+        w.child = w.view->childView();
+        QTest::qWait(250);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+    }
+    void hoverFollowsAResize() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 60; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo-%1.txt").arg(i, 2, 10, QLatin1Char('0'))), 3));
+        auto w = open(false, "m", dir.path(), 700);
+        QTRY_VERIFY(w.view->model()->rowCount() == 60);
+        auto* list = qobject_cast<QListView*>(w.child);
+        QVERIFY(list);
+        int perLine = 1;   // cells on the first grid line
+        while(perLine < 60 && list->visualRect(rowIdx(w, perLine)).top() == list->visualRect(rowIdx(w, 0)).top()) ++perLine;
+        QVERIFY2(perLine >= 4 && perLine < 59, qPrintable(QString::number(perLine)));
+        // third item of the SECOND grid line
+        QModelIndex target = rowIdx(w, perLine + 2);
+        QTest::mouseMove(w.child->viewport(), plateOf(w, perLine + 2).center());
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), target.row() + 1);
+        const QPoint global = QCursor::pos();
+        w.window->resize(420, 700);   // fewer cells per line: the grid reflows under the parked pointer
+        QTest::qWait(250);
+        QCOMPARE(QCursor::pos(), global);
+        const int want = hoverUnderCursor(w);
+        QVERIFY2(want != target.row() + 1, "the grid reflowed under the pointer");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
+    }
+
+    // ---- F-03: the infotip's words and units go through tr() --------------------------------------------------------------------------
+    void infoTipIsTranslated() {
+        QCoreApplication::removeTranslator(&translator_);
+        QTranslator en;
+        QVERIFY2(en.load(QStringLiteral("pcmanfm-qt_en"), QStringLiteral(EXPLORER_QM_DIR)), "en .qm not built");
+        QVERIFY(QCoreApplication::installTranslator(&en));
+        const QLocale previous = QLocale();
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        const qint64 m = QDateTime(QDate(2026, 11, 25), QTime(21, 26)).toSecsSinceEpoch();
+        const QString png = fixture_.path() + QStringLiteral("/foto-azul.png");
+        const QString doc = explorerInfoTipText(QStringLiteral("notas.txt"), false, 602, m, m, QString());
+        const QString pic = explorerInfoTipText(QStringLiteral("foto-azul.png"), false, 5002, m, m, png);
+        const QString dir = explorerInfoTipText(QStringLiteral("Alfa"), true, 0, m, m, fixture_.path() + QStringLiteral("/Alfa"));
+        const QString med = explorerInfoTipText(QStringLiteral("musica.mp3"), false, 4096, m, m, QString());
+        QLocale::setDefault(previous);
+        QCoreApplication::removeTranslator(&en);
+        QVERIFY(QCoreApplication::installTranslator(&translator_));
+        QCOMPARE(doc, QStringLiteral("Type: Text Document\nSize: 602 bytes\nDate modified: 25/11/2026 21:26"));
+        QCOMPARE(pic, QStringLiteral("Item type: PNG File\nDimensions: 256 x 180\nSize: 4.88 KB"));
+        QCOMPARE(dir, QStringLiteral("Date created: 25/11/2026 21:26\nEmpty folder"));
+        QCOMPARE(med, QStringLiteral("Item type: MP3 File\nSize: 4.00 KB"));
     }
 };
 
