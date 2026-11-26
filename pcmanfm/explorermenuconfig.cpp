@@ -1074,7 +1074,7 @@ QStringList normalize(Config* c) {
     for(Surface s : {Surface::Item, Surface::Background}) {
         QList<Entry>& root = c->layout(s);
         QSet<QString> seenBuiltin, usedIds;
-        const auto labelOf = [&](const QString& id) { const BuiltinInfo* b = builtinInfo(s, id); return b ? tr(b->label) : id; };
+        const auto labelOf = [&](const QString& id) { const BuiltinInfo* b = builtinInfo(s, id); return b ? QCoreApplication::translate("PCManFM::ExplorerMenuEditor", b->label) : id; };
         std::function<void(QList<Entry>&, bool)> clean = [&](QList<Entry>& list, bool atRoot) {
             for(int i = 0; i < list.size();) {
                 Entry& e = list[i];

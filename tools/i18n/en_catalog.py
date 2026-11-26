@@ -897,3 +897,17 @@ add("PCManFM::ExplorerMenuEditor", [
     ("Adicionar um local de rede", "Add a network location"),
     ("Fechar", "Close"),
 ])
+# This PC page: view and sort menus, column titles (explorercomputerpage.cpp, QT_TR_NOOP)
+add("PCManFM::ExplorerComputerPage", [
+    ("Ícones extra grandes", "Extra large icons"),
+    ("Ícones grandes", "Large icons"),
+    ("Ícones médios", "Medium icons"),
+    ("Ícones pequenos", "Small icons"),
+    ("Lista", "List"),
+    ("Detalhes", "Details"),
+    ("Blocos", "Tiles"),
+    ("Conteúdo", "Content"),
+    ("Nome", "Name"),
+    ("Tamanho Total", "Total size"),
+    ("Espaço livre", "Free space"),
+])

@@ -2835,6 +2835,50 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>Nenhum item corresponde à sua pesquisa.</source>
         <translation>No items match your search.</translation>
     </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra large icons</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Large icons</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Medium icons</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Small icons</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>List</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Tiles</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Content</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Total size</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Free space</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerDetailsPane</name>

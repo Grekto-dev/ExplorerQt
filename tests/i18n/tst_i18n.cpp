@@ -213,6 +213,32 @@ QString withoutOwnTrClasses(const QString& raw) {
     return out;
 }
 
+// tr(variable) / translate("Ctx", variable) looks the TEXT up at run time, but lupdate only extracts literals: unless the literals are marked
+// with QT_TR_NOOP / QT_TRANSLATE_NOOP where the table is written, they never reach a catalogue. A file with such a call and no marker at all is
+// suspect ("file: n dynamic calls"). Parameters of the forwarding helpers (const char* s) are the helper itself, not a call site.
+QStringList filesTranslatingVariablesWithoutMarkers() {
+    static const QRegularExpression param(QStringLiteral("const char\\s*\\*\\s*(\\w+)"));
+    static const QRegularExpression dyn(QStringLiteral("(?<![\\w.>:])(?:tr\\(\\s*|translate\\(\\s*\"[^\"]*\"\\s*,\\s*)([A-Za-z_][\\w.>\\-\\[\\]]*)\\s*[,)]"));
+    QStringList out;
+    const QDir dir(QStringLiteral(SRC_DIR));
+    for(const QString& name : dir.entryList({QStringLiteral("*.cpp")}, QDir::Files)) {
+        QFile f(dir.filePath(name));
+        if(!f.open(QIODevice::ReadOnly)) continue;
+        const QString raw = QString::fromUtf8(f.readAll());
+        const QString s = blankedSource(raw);
+        QSet<QString> params;
+        for(auto it = param.globalMatch(s); it.hasNext();) params.insert(it.next().captured(1));
+        int calls = 0;
+        for(auto it = dyn.globalMatch(s); it.hasNext();) {
+            const QString arg = it.next().captured(1);
+            if(!params.contains(arg) && arg != QLatin1String("nullptr")) ++calls;
+        }
+        if(calls && !raw.contains(QStringLiteral("QT_TR_NOOP")) && !raw.contains(QStringLiteral("QT_TRANSLATE_NOOP")))
+            out << name + QStringLiteral(": %1 dynamic calls").arg(calls);
+    }
+    return out;
+}
+
 QString plain(QString s) { s.remove(QLatin1Char('&')); return s; }
 
 // Portuguese that must not be visible in an English session: accented letters (the English wording of the Windows UI has none) and the
@@ -620,6 +646,11 @@ private Q_SLOTS:
     void everyClassThatTranslatesHasItsOwnContext() {
         const QStringList bad = classesTranslatingWithoutAContext();
         QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("tr() without Q_OBJECT / Q_DECLARE_TR_FUNCTIONS (the sentences stay Portuguese in en): ") + bad.join(QStringLiteral(", "))));
+    }
+
+    void dynamicTranslationsAreMarkedForLupdate() {
+        const QStringList bad = filesTranslatingVariablesWithoutMarkers();
+        QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("tr(variable) in files without QT_TR_NOOP / QT_TRANSLATE_NOOP (the texts never reach the catalogues): ") + bad.join(QStringLiteral(", "))));
     }
 
     // The window itself, in an en_US session with the real .qm files (a relocated prefix, as installed): no visible text of the main window
