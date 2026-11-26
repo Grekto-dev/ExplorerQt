@@ -568,6 +568,84 @@ private Q_SLOTS:
         QVERIFY2(t.elapsed() < kPaintLimitMs, qPrintable(QString::number(t.elapsed())));
     }
 
+    // ---- F-04: the hovered item follows the pointer even when no pointer event arrives --------------------------------------------
+    int hoverUnderCursor(const Win& w) const {
+        return explorerHoverRowAt(w.child, w.child->viewport()->mapFromGlobal(QCursor::pos()));
+    }
+    void hoverFollowsAWheelScroll_data() {
+        QTest::addColumn<QString>("mode");
+        for(const char* m : {"details", "m", "l"}) QTest::newRow(m) << QString::fromLatin1(m);
+    }
+    void hoverFollowsAWheelScroll() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 300; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo-%1.txt").arg(i, 3, 10, QLatin1Char('0'))), 3));
+        auto w = open(false, mode.toLatin1().constData(), dir.path(), 520);
+        QVERIFY(w.child);
+        QTRY_VERIFY(w.view->model()->rowCount() == 300);
+        const QPoint pos = plateOf(w, 3).center();
+        QTest::mouseMove(w.child->viewport(), pos);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+        const int before = w.child->property("explorerHoverRow").toInt();
+        QVERIFY(before > 0);
+        const QPoint globalBefore = QCursor::pos();
+        QWheelEvent wheel(QPointF(pos), QPointF(w.child->viewport()->mapToGlobal(pos)), QPoint(), QPoint(0, -120 * 4), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(w.child->viewport(), &wheel);
+        QVERIFY2(w.child->verticalScrollBar()->value() > 0, "the wheel scrolled");
+        QCOMPARE(QCursor::pos(), globalBefore);   // the pointer did not move: no pointer event will come
+        const int want = hoverUnderCursor(w);
+        QVERIFY2(want != before, "another item is under the pointer now");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
+    }
+    void hoverFollowsAModeChange() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        auto w = open(false, "m");
+        QTRY_VERIFY(w.view->model()->rowCount() >= 8);
+        QTest::mouseMove(w.child->viewport(), plateOf(w, 0).center());
+        QTRY_VERIFY(w.child->property("explorerHoverRow").toInt() == 1);
+        const QPoint global = QCursor::pos();
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "details"));
+        w.view = w.window->currentPage()->folderView();
+        w.child = w.view->childView();
+        QCOMPARE(QCursor::pos(), global);
+        QTest::qWait(250);
+        const int want = hoverUnderCursor(w);
+        QVERIFY2(want > 0, "the old pointer position is over a row of the new layout");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
+        // and back to an icon mode
+        QVERIFY(explorerApplyViewMode(w.window->currentPage(), "l"));
+        w.view = w.window->currentPage()->folderView();
+        w.child = w.view->childView();
+        QTest::qWait(250);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+    }
+    void hoverFollowsAResize() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 60; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo-%1.txt").arg(i, 2, 10, QLatin1Char('0'))), 3));
+        auto w = open(false, "m", dir.path(), 700);
+        QTRY_VERIFY(w.view->model()->rowCount() == 60);
+        auto* list = qobject_cast<QListView*>(w.child);
+        QVERIFY(list);
+        int perLine = 1;   // cells on the first grid line
+        while(perLine < 60 && list->visualRect(rowIdx(w, perLine)).top() == list->visualRect(rowIdx(w, 0)).top()) ++perLine;
+        QVERIFY2(perLine >= 4 && perLine < 59, qPrintable(QString::number(perLine)));
+        // third item of the SECOND grid line
+        QModelIndex target = rowIdx(w, perLine + 2);
+        QTest::mouseMove(w.child->viewport(), plateOf(w, perLine + 2).center());
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), target.row() + 1);
+        const QPoint global = QCursor::pos();
+        w.window->resize(420, 700);   // fewer cells per line: the grid reflows under the parked pointer
+        QTest::qWait(250);
+        QCOMPARE(QCursor::pos(), global);
+        const int want = hoverUnderCursor(w);
+        QVERIFY2(want != target.row() + 1, "the grid reflowed under the pointer");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
+    }
+
 };
 
 int main(int argc, char** argv) {
