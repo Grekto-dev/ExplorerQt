@@ -111,6 +111,17 @@ public:
     static QString normalizeTypedPath(const QString& typed);
     // Translation directories, relocatable ones (<bin>/../share/...) before PCMANFM_DATA_DIR.
     static QStringList translationDirs();
+    // The same list for an explicit binary directory (translationDirs() uses the running one).
+    static QStringList translationDirs(const QString& appDir);
+    // Loads "<base>_<locale>.qm" (a locale like pt_BR falls back to pt) from the first directory that has it.
+    static bool loadCatalogue(QTranslator& translator, const QString& base, const QString& locale, const QStringList& dirs);
+    // Catalogue directories for Qt's own strings (standard buttons, file dialog...): Qt's TranslationsPath first (empty in a relocated
+    // prefix), then the install's own translation directories, where CMake installs the qtbase catalogues.
+    static QStringList qtTranslationDirs(const QString& appDir);
+    // libfm-qt (context menu: Open, Create New, Sorting...) loads libfm-qt_<locale>.qm only from the absolute data directory it was
+    // built with, which does not exist in a relocated install, and then keeps an empty translator. When the translator is empty, load the
+    // catalogue from the install's own directories (where CMake installs the libfm-qt catalogues). True when it has translations.
+    static bool ensureLibfmCatalogue(QTranslator& libfmTranslator, const QString& locale, const QStringList& dirs);
 
     // Persist the settings soon (debounced) so a crash does not lose the window state.
     void scheduleSettingsSave();

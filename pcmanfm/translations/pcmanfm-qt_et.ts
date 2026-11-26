@@ -902,7 +902,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
-        <source>Show &amp;Hidden</source>
+        <source>&amp;Itens ocultos</source>
         <translation>Kuva &amp;peidetud failid</translation>
     </message>
     <message>
@@ -1042,57 +1042,57 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="538"/>
-        <source>&amp;Ascending</source>
+        <source>&amp;Crescente</source>
         <translation>&amp;Kasvav</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
-        <source>&amp;Descending</source>
+        <source>&amp;Decrescente</source>
         <translation>&amp;Kahanev</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
-        <source>&amp;By File Name</source>
+        <source>&amp;Nome</source>
         <translation>&amp;Failinime alusel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
-        <source>By &amp;Modification Time</source>
+        <source>Data de &amp;modificação</source>
         <translation>&amp;Muutmise aja alusel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
-        <source>By C&amp;reation Time</source>
+        <source>Data de c&amp;riação</source>
         <translation>&amp;Loomise aja alusel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
-        <source>By Deletio&amp;n Time</source>
+        <source>Hora da e&amp;xclusão</source>
         <translation>&amp;Kustutamise aja alusel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
-        <source>By File &amp;Type</source>
+        <source>&amp;Tipo</source>
         <translation>Faili&amp;tüübi alusel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
-        <source>By &amp;Owner</source>
+        <source>&amp;Proprietário</source>
         <translation>&amp;Omaniku järgi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
-        <source>By &amp;Group</source>
+        <source>&amp;Grupo</source>
         <translation>&amp;Rühma alusel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
-        <source>&amp;Folder First</source>
+        <source>Pastas pr&amp;imeiro</source>
         <translation>&amp;Kaustad ees</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
-        <source>&amp;Hidden Last</source>
+        <source>&amp;Ocultos por último</source>
         <translation>&amp;Peidetud failid lõpus</translation>
     </message>
     <message>
@@ -1127,12 +1127,12 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>&amp;Case Sensitive</source>
+        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
         <translation>&amp;Tõstutundlik</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>By File &amp;Size</source>
+        <source>Ta&amp;manho</source>
         <translation>Faili &amp;suuruse alusel</translation>
     </message>
     <message>
@@ -1207,12 +1207,12 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
-        <source>Show Thumb&amp;nails</source>
+        <source>Mi&amp;niaturas</source>
         <translation>&amp;Näita pisipilte</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
-        <source>Show Thumbnails</source>
+        <source>Miniaturas</source>
         <translation>Näita pisipilte</translation>
     </message>
     <message>
@@ -1429,7 +1429,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="774"/>
-        <source>Open &amp;Terminal</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation>Ava &amp;terminal</translation>
     </message>
     <message>
@@ -2013,18 +2013,18 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
     </message>
     <message>
         <location filename="../view.cpp" line="133"/>
-        <source>Open in New T&amp;ab</source>
+        <source>Abrir em nova &amp;guia</source>
         <translation>Ava uuel &amp;kaardil</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
-        <source>Open in New Win&amp;dow</source>
+        <source>Abrir em nova &amp;janela</source>
         <translation>Ava uues &amp;aknas</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
-        <source>Open in Termina&amp;l</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation>Ava uues termina&amp;lis</translation>
     </message>
     <message>

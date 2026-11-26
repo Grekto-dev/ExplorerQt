@@ -895,7 +895,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
-        <source>Show &amp;Hidden</source>
+        <source>&amp;Itens ocultos</source>
         <translation>&amp;Rejtett elemek megjelenítése</translation>
     </message>
     <message>
@@ -1035,57 +1035,57 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     </message>
     <message>
         <location filename="../main-win.ui" line="538"/>
-        <source>&amp;Ascending</source>
+        <source>&amp;Crescente</source>
         <translation>&amp;Növekvő</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
-        <source>&amp;Descending</source>
+        <source>&amp;Decrescente</source>
         <translation>&amp;Csökkenő</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
-        <source>&amp;By File Name</source>
+        <source>&amp;Nome</source>
         <translation>Fájlnév szerint (&amp;B)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
-        <source>By &amp;Modification Time</source>
+        <source>Data de &amp;modificação</source>
         <translation>&amp;Módosítási idő szerint</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
-        <source>By C&amp;reation Time</source>
+        <source>Data de c&amp;riação</source>
         <translation>Létrehozási idő szerint (&amp;r)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
-        <source>By Deletio&amp;n Time</source>
+        <source>Hora da e&amp;xclusão</source>
         <translation>Tö&amp;rlés ideje szerint</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
-        <source>By File &amp;Type</source>
+        <source>&amp;Tipo</source>
         <translation>Fájl &amp;Típus Szerint</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
-        <source>By &amp;Owner</source>
+        <source>&amp;Proprietário</source>
         <translation>&amp;Tulajdonos szerint</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
-        <source>By &amp;Group</source>
+        <source>&amp;Grupo</source>
         <translation>Cs&amp;oport szerint</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
-        <source>&amp;Folder First</source>
+        <source>Pastas pr&amp;imeiro</source>
         <translation>M&amp;appák előre</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
-        <source>&amp;Hidden Last</source>
+        <source>&amp;Ocultos por último</source>
         <translation>R&amp;ejtettek hátra</translation>
     </message>
     <message>
@@ -1120,12 +1120,12 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>&amp;Case Sensitive</source>
+        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
         <translation>Na&amp;gybetűérzékeny</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>By File &amp;Size</source>
+        <source>Ta&amp;manho</source>
         <translation>Fájl Méret &amp;Szerint</translation>
     </message>
     <message>
@@ -1200,12 +1200,12 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
-        <source>Show Thumb&amp;nails</source>
+        <source>Mi&amp;niaturas</source>
         <translation>&amp;Bélyegképek megjelenítése</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
-        <source>Show Thumbnails</source>
+        <source>Miniaturas</source>
         <translation>Bélyegképek megjelenítése</translation>
     </message>
     <message>
@@ -1422,7 +1422,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     </message>
     <message>
         <location filename="../main-win.ui" line="774"/>
-        <source>Open &amp;Terminal</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation>&amp;Terminál megnyitása</translation>
     </message>
     <message>
@@ -2000,18 +2000,18 @@ They might be useful if those folders are created again.</source>
     </message>
     <message>
         <location filename="../view.cpp" line="133"/>
-        <source>Open in New T&amp;ab</source>
+        <source>Abrir em nova &amp;guia</source>
         <translation>Megnyi&amp;tás új lapon</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
-        <source>Open in New Win&amp;dow</source>
+        <source>Abrir em nova &amp;janela</source>
         <translation>Megnyitás új a&amp;blakban</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
-        <source>Open in Termina&amp;l</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation>Megnyitás terminá&amp;lban</translation>
     </message>
     <message>

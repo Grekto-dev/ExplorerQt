@@ -886,7 +886,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
-        <source>Show &amp;Hidden</source>
+        <source>&amp;Itens ocultos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1026,57 +1026,57 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     </message>
     <message>
         <location filename="../main-win.ui" line="538"/>
-        <source>&amp;Ascending</source>
+        <source>&amp;Crescente</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
-        <source>&amp;Descending</source>
+        <source>&amp;Decrescente</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
-        <source>&amp;By File Name</source>
+        <source>&amp;Nome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
-        <source>By &amp;Modification Time</source>
+        <source>Data de &amp;modificação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
-        <source>By C&amp;reation Time</source>
+        <source>Data de c&amp;riação</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
-        <source>By Deletio&amp;n Time</source>
+        <source>Hora da e&amp;xclusão</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
-        <source>By File &amp;Type</source>
+        <source>&amp;Tipo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
-        <source>By &amp;Owner</source>
+        <source>&amp;Proprietário</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
-        <source>By &amp;Group</source>
+        <source>&amp;Grupo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
-        <source>&amp;Folder First</source>
+        <source>Pastas pr&amp;imeiro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
-        <source>&amp;Hidden Last</source>
+        <source>&amp;Ocultos por último</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1111,12 +1111,12 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>&amp;Case Sensitive</source>
+        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>By File &amp;Size</source>
+        <source>Ta&amp;manho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1191,12 +1191,12 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
-        <source>Show Thumb&amp;nails</source>
+        <source>Mi&amp;niaturas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
-        <source>Show Thumbnails</source>
+        <source>Miniaturas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1413,7 +1413,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     </message>
     <message>
         <location filename="../main-win.ui" line="774"/>
-        <source>Open &amp;Terminal</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1996,18 +1996,18 @@ They might be useful if those folders are created again.</source>
     </message>
     <message>
         <location filename="../view.cpp" line="133"/>
-        <source>Open in New T&amp;ab</source>
+        <source>Abrir em nova &amp;guia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
-        <source>Open in New Win&amp;dow</source>
+        <source>Abrir em nova &amp;janela</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
-        <source>Open in Termina&amp;l</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

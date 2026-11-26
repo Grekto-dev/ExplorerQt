@@ -21,6 +21,7 @@
 #ifndef PCMANFM_LAUNCHER_H
 #define PCMANFM_LAUNCHER_H
 
+#include <QCoreApplication>
 #include <libfm-qt6/filelauncher.h>
 
 namespace Fm {
@@ -33,6 +34,9 @@ namespace PCManFM {
 class MainWindow;
 
 class Launcher : public Fm::FileLauncher {
+    // Launcher is not a QObject: its messages used QObject::tr(), the shared catch-all context, which kept them out of the
+    // translation catalogues. A context of its own ("PCManFM::Launcher") keeps them findable.
+    Q_DECLARE_TR_FUNCTIONS(PCManFM::Launcher)
 public:
     Launcher(MainWindow* mainWindow = nullptr);
     ~Launcher();

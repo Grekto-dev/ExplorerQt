@@ -837,7 +837,7 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
-        <source>Show &amp;Hidden</source>
+        <source>&amp;Itens ocultos</source>
         <translation>Sken u&amp;ffir</translation>
     </message>
     <message>
@@ -957,57 +957,57 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="526"/>
-        <source>&amp;Ascending</source>
+        <source>&amp;Crescente</source>
         <translation>&amp;Amizzwer yettalin</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="538"/>
-        <source>&amp;Descending</source>
+        <source>&amp;Decrescente</source>
         <translation>Amizzwer yettadren (&amp;D)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
-        <source>&amp;By File Name</source>
+        <source>&amp;Nome</source>
         <translation>&amp;S yisem n ufaylu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="558"/>
-        <source>By &amp;Modification Time</source>
+        <source>Data de &amp;modificação</source>
         <translation>S &amp;wakud n ubeddel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="566"/>
-        <source>By C&amp;reation Time</source>
+        <source>Data de c&amp;riação</source>
         <translation>S wakud n tmerna</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="574"/>
-        <source>By Deletio&amp;n Time</source>
+        <source>Hora da e&amp;xclusão</source>
         <translation>S tukksa &amp;n wakud</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="582"/>
-        <source>By File &amp;Type</source>
+        <source>&amp;Tipo</source>
         <translation>&amp;S wanaw n ufaylu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="590"/>
-        <source>By &amp;Owner</source>
+        <source>&amp;Proprietário</source>
         <translation>S &amp;Bab</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="598"/>
-        <source>By &amp;Group</source>
+        <source>&amp;Grupo</source>
         <translation>S u&amp;graw</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="606"/>
-        <source>&amp;Folder First</source>
+        <source>Pastas pr&amp;imeiro</source>
         <translation>A&amp;karam amezwaru</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="614"/>
-        <source>&amp;Hidden Last</source>
+        <source>&amp;Ocultos por último</source>
         <translation>Uffir aneggaru (&amp;H)</translation>
     </message>
     <message>
@@ -1042,12 +1042,12 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="728"/>
-        <source>&amp;Case Sensitive</source>
+        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
         <translation>&amp;yettḥulfu i tejrut n usekkil</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="736"/>
-        <source>By File &amp;Size</source>
+        <source>Ta&amp;manho</source>
         <translation>S &amp;tiddi n ufaylu</translation>
     </message>
     <message>
@@ -1122,12 +1122,12 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="975"/>
-        <source>Show Thumb&amp;nails</source>
+        <source>Mi&amp;niaturas</source>
         <translation>Sken ti&amp;nfulin</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="978"/>
-        <source>Show Thumbnails</source>
+        <source>Miniaturas</source>
         <translation>Sken tinfulin</translation>
     </message>
     <message>
@@ -1344,7 +1344,7 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="762"/>
-        <source>Open &amp;Terminal</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation>Ldi &amp;Tadiwent</translation>
     </message>
     <message>
@@ -1926,18 +1926,18 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
     </message>
     <message>
         <location filename="../view.cpp" line="122"/>
-        <source>Open in New T&amp;ab</source>
+        <source>Abrir em nova &amp;guia</source>
         <translation>Ldi deg yi&amp;ccer amaynut</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="126"/>
-        <source>Open in New Win&amp;dow</source>
+        <source>Abrir em nova &amp;janela</source>
         <translation>Ldi deg us&amp;faylu amaynut</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="134"/>
         <location filename="../view.cpp" line="152"/>
-        <source>Open in Termina&amp;l</source>
+        <source>Abrir no &amp;Terminal</source>
         <translation>Ldi deg yi&amp;xef</translation>
     </message>
 </context>

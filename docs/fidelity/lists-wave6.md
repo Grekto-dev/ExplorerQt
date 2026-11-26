@@ -77,7 +77,7 @@ dependendo do catálogo (a tabela de tipos é inteira em inglês na fonte); a li
 Palavras escolhidas do Windows pt-BR (Crescente/Decrescente medidas em `this-computer-page.md`): Crescente, Decrescente, Itens ocultos, Miniaturas, Nome, Data de modificação, Tipo, Tamanho,
 Abrir em nova guia/janela, Abrir no Terminal. A tradução das entradas do `.ts` das demais línguas deixa de casar com estas fontes (voltam ao português); o `pcmanfm-qt_pt_BR.ts` mantém as entradas antigas (teste `ptBrTermsAreConsistent` as lê).
 
-**LACUNA AMBIENTAL (não corrigida, por pedido): libfm-qt sem catálogo.** `libfm-qt_pt_BR.qm` existe no SDK (`.deps/prefix/share/libfm-qt6/translations/`, contém «Show Hidden», «Create &New»…),
+**LACUNA AMBIENTAL (corrigida na onda 8 / L6: ver `i18n-l6.md`; texto da época abaixo): libfm-qt sem catálogo.** `libfm-qt_pt_BR.qm` existe no SDK (`.deps/prefix/share/libfm-qt6/translations/`, contém «Show Hidden», «Create &New»…),
 mas o libfm-qt procura em `LIBFM_QT_DATA_DIR/translations` — no overlay privado é `<overlay>/share/libfm-qt6` (sem `translations/`) e o prefixo portátil instalado
 (`~/.local/opt/win11-explorer-qt/share`: `doc icons win11-explorer-qt`) não traz `share/libfm-qt6/translations`. Por isso Open, Open With…, Create New, Paste, Select All, Sorting, Show Hidden,
 Folder Properties, Compress e Properties do menu de contexto moderno aparecem em inglês **mesmo em pt_BR** no app instalado. Corrigir é empacotamento (copiar os `.qm` do libfm-qt) ou

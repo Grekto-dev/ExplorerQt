@@ -82,6 +82,28 @@ lxqt_translate_ts(QM_FILES
     INSTALL_DIR "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt/translations"
 )
 
+# Catalogues of the libraries whose strings the UI shows (libfm-qt: context menu "Open", "Create New", "Sorting"...; Qt: standard buttons,
+# file dialog). Neither finds its own in a relocated install: libfm-qt looks in an absolute data directory it was built with, and the
+# qt.conf of the portable prefix has no translations/. They are installed next to the app's own catalogues, one per language the app has, and found by
+# Application::translationDirs(). Licenses: libfm-qt LGPL-2.1-or-later (the library shipped with the app), Qt translations
+# "LicenseRef-Qt-Commercial OR BSD-3-Clause" (qttranslations SBOM of the SDK), so both may be redistributed.
+set(EXPLORER_LIBFM_QM_DIR "${LIBFMQT_OVERLAY_PREFIX}/share/libfm-qt6/translations" CACHE INTERNAL "libfm-qt catalogues")
+set(EXPLORER_QT_QM_DIR "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}" CACHE INTERNAL "Qt catalogues")
+file(GLOB _explorer_ts "${CMAKE_CURRENT_SOURCE_DIR}/translations/pcmanfm-qt_*.ts")
+foreach(_ts IN LISTS _explorer_ts)
+    get_filename_component(_name "${_ts}" NAME_WE)
+    string(REPLACE "pcmanfm-qt_" "" _locale "${_name}")
+    foreach(_spec IN ITEMS "libfm-qt|${EXPLORER_LIBFM_QM_DIR}" "qtbase|${EXPLORER_QT_QM_DIR}")
+        string(REPLACE "|" ";" _spec "${_spec}")
+        list(GET _spec 0 _base)
+        list(GET _spec 1 _dir)
+        if(EXISTS "${_dir}/${_base}_${_locale}.qm")
+            install(FILES "${_dir}/${_base}_${_locale}.qm"
+                DESTINATION "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt/translations")
+        endif()
+    endforeach()
+endforeach()
+
 add_library(pcmanfm-core STATIC
     ${pcmanfm_CORE_SRCS}
     ${pcmanfm_DBUS_SRCS}
