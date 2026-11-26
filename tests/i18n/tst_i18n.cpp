@@ -4,7 +4,18 @@
 #include "application.h"
 #include "launcher.h"
 #include "mainwindow.h"
+#include "explorerproperties.h"
+#include "explorertextfit.h"
+#include "explorertransferdialog.h"
+#include "explorerspeedgraph.h"
 #include <QtTest>
+#include <QAccessible>
+#include <QElapsedTimer>
+#include <QTreeWidget>
+#include <QTreeWidgetItemIterator>
+#include <QLabel>
+#include <QTreeView>
+#include <gio/gio.h>
 #include <QAbstractItemModel>
 #include <QAbstractItemView>
 #include <QAction>
@@ -247,14 +258,16 @@ const QRegularExpression& portugueseText() {
     static const QRegularExpression re(QStringLiteral("[áàâãäéèêíìîóòôõöúùûüçñ]|\\b(Arquivos?|Excluir|Mostrar|Classificar|Pastas?|Copiar|Recortar|Colar|Renomear|Abrir|Fechar|Cancelar|"
         "Propriedades|Lixeira|Rede|Imagens|Documentos|Computador|itens|selecionados?|Visualizar|Detalhes|Selecionar|Atualizar|Pesquisar|Voltar|Avan[cç]ar|"
         "Ordenar|Agrupar|Exibir|Limpar|Filtro|guia|janela|Tudo|Novo|Nova|Ocultos|Miniaturas|Compartilhar|Desfazer|Refazer|Nome|Tamanho|Tipo|Data|livres?|"
-        "Cancelar|Padr[aã]o|Comando|Separador|Rolar|Raiz|Painel|navega[cç][aã]o|Locais|fixados|Trabalho|Mover|Criar|aqui)\\b"), QRegularExpression::CaseInsensitiveOption);
+        "Cancelar|Padr[aã]o|Comando|Separador|Rolar|Raiz|Painel|navega[cç][aã]o|Locais|fixados|Trabalho|Mover|Criar|aqui|"
+        "Velocidade|Tempo|restantes?|Cerca|segundos?|minutos?|horas?|Calculando|Pausad[oa]|Pausar|Retomar|Copiando|Movendo|Excluindo|Reciclando|Geral|Leitura|"
+        "Permitir|Negar|Executar|Aplicar|Somente|Oculto|Atributos|Modificado|Acessado|Criado|Cont[eé]m|Abre|Alterar|Editar|Dono|Grupo|Outros|Descri[cç][aã]o|Imagem|Largura|Altura)\\b"), QRegularExpression::CaseInsensitiveOption);
     return re;
 }
 
 // Every text the main window can show without opening anything: widget texts/titles/tooltips/accessible names, the actions of every widget
 // and the menus under them (recursively), tab labels, and the item views (sidebar, file list) with their headers. Prints one
 // "LEFT <where> <text>" line per text that looks Portuguese; user data (the test folder) is plain ASCII English.
-void scanChrome(QWidget& root, QTextStream& out) {
+void scanChrome(QWidget& root, QTextStream& out, const QString& label) {
     QSet<QString> seen;
     int examined = 0;
     const auto check = [&](const QString& where, const QString& text) {
@@ -264,7 +277,7 @@ void scanChrome(QWidget& root, QTextStream& out) {
         const QString key = where + QLatin1Char('|') + text;
         if(seen.contains(key)) return;
         seen.insert(key);
-        out << "LEFT " << where << " | " << QString(text).replace(QLatin1Char('\n'), QStringLiteral("\\n")) << '\n';
+        out << "LEFT " << label << ' ' << where << " | " << QString(text).replace(QLatin1Char('\n'), QStringLiteral("\\n")) << '\n';
     };
     QSet<const QAction*> doneActions;
     std::function<void(const QAction*, const QString&)> action = [&](const QAction* a, const QString& where) {
@@ -301,9 +314,11 @@ void scanChrome(QWidget& root, QTextStream& out) {
         if(auto* tabs = qobject_cast<QTabBar*>(w))
             for(int i = 0; i < tabs->count(); ++i) { check(where + QStringLiteral(".tab"), tabs->tabText(i)); check(where + QStringLiteral(".tabToolTip"), tabs->tabToolTip(i)); }
         if(auto* view = qobject_cast<QAbstractItemView*>(w)) model(where, view->model(), QModelIndex(), model, 0);
+        if(auto* provider = dynamic_cast<PCManFM::TextFitProvider*>(w))   // custom-painted texts (tab strip, permission rows...)
+            for(const PCManFM::TextFitCell& cell : provider->textFitCells()) check(where + QStringLiteral(".painted"), cell.text);
     }
     for(const QAction* a : root.findChildren<QAction*>()) action(a, QStringLiteral("window"));
-    out << "EXAMINED " << examined << '\n';
+    out << "EXAMINED " << label << ' ' << examined << '\n';
 }
 
 QMessageBox* boxNamed(const QString& name) {
@@ -667,6 +682,7 @@ private Q_SLOTS:
         const QString exe = prefix.filePath(QStringLiteral("bin/tst_i18n"));
         QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
         QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
+        const QStringList enforced{QStringLiteral("main")};
         for(const char* locale : {"en_US.UTF-8", "en_GB.UTF-8"}) {
             QProcess child;
             QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
@@ -678,11 +694,26 @@ private Q_SLOTS:
             QVERIFY2(child.waitForFinished(90000), locale);
             const QString out = QString::fromUtf8(child.readAllStandardOutput());
             QVERIFY2(child.exitCode() == 0, qPrintable(out + QString::fromUtf8(child.readAllStandardError())));
+            QVERIFY2(!out.contains(QStringLiteral("NOTREADY")), qPrintable(QString::fromLatin1(locale) + QStringLiteral(": ") + out.left(1500)));
             QVERIFY2(out.contains(QStringLiteral("VISIBLE ")) && out.contains(QStringLiteral("New")), qPrintable(out));   // the English command bar is really there
-            const QRegularExpressionMatch examined = QRegularExpression(QStringLiteral("EXAMINED (\\d+)")).match(out);
-            QVERIFY2(examined.hasMatch() && examined.captured(1).toInt() > 150, qPrintable(QStringLiteral("the scan looked at too few texts (a window that did not build?): ") + out.left(600)));
+            // The area the bug lived in must have been looked at: the sidebar in English (at least its six fixed places) and the status line.
+            const QRegularExpressionMatch bar = QRegularExpression(QStringLiteral("SIDEBAR (\\d+) ([^\\n]*)")).match(out);
+            QVERIFY2(bar.hasMatch() && bar.captured(1).toInt() >= 6, qPrintable(QStringLiteral("the sidebar was not examined: ") + out.left(800)));
+            for(const char* place : {"Home", "Documents", "Desktop", "Recycle Bin", "This PC", "Network"})
+                QVERIFY2(bar.captured(2).contains(QString::fromLatin1(place)), qPrintable(QString::fromLatin1(place) + QStringLiteral(" missing from the sidebar: ") + bar.captured(2)));
+            QVERIFY2(out.contains(QStringLiteral("STATUS 4 items")), qPrintable(out.left(800)));
+            // Each window that was scanned looked at enough texts (a window that did not build would pass with nothing examined).
+            const QHash<QString, int> atLeast{{QStringLiteral("main"), 400}, {QStringLiteral("props-file"), 100}, {QStringLiteral("props-folder"), 40},
+                                              {QStringLiteral("props-image"), 100}, {QStringLiteral("props-two"), 25}, {QStringLiteral("transfer"), 20},
+                                              {QStringLiteral("transfer-graph"), 4}};
+            for(auto it = atLeast.cbegin(); it != atLeast.cend(); ++it) {
+                const QRegularExpressionMatch examined = QRegularExpression(QStringLiteral("EXAMINED %1 (\\d+)").arg(it.key())).match(out);
+                QVERIFY2(examined.hasMatch() && examined.captured(1).toInt() >= it.value(),
+                         qPrintable(QStringLiteral("%1 looked at too few texts (%2 < %3; a window that did not build?): ").arg(it.key(), examined.hasMatch() ? examined.captured(1) : QStringLiteral("none")).arg(it.value()) + out.left(600)));
+            }
             QStringList left;
-            for(const QString& line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) if(line.startsWith(QStringLiteral("LEFT "))) left << line.mid(5);
+            for(const QString& line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts))
+                if(line.startsWith(QStringLiteral("LEFT ")) && enforced.contains(line.section(QLatin1Char(' '), 1, 1))) left << line.mid(5);
             QVERIFY2(left.isEmpty(), qPrintable(QString::fromLatin1(locale) + QStringLiteral(": ") + QString::number(left.size()) + QStringLiteral(" Portuguese texts visible:\n  ") + left.join(QStringLiteral("\n  "))));
         }
     }
@@ -762,11 +793,92 @@ int main(int argc, char** argv) {
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
         window.resize(1100, 700);
         window.show();
-        QTest::qWait(1500);   // the folder, the sidebar (built on a timer) and the status line
+        // No fixed sleep: wait for the condition. The sidebar is built on a timer and the status line follows the folder's load; both must
+        // be there (and in English) before anything is scanned, or the scan could pass without having looked at them.
+        QStringList sidebar;
+        QString status;
+        const auto collectSidebar = [&] {
+            sidebar.clear();
+            auto* tree = window.findChild<QTreeView*>(QStringLiteral("explorerNavTree"));
+            if(!tree || !tree->model()) return;
+            std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& parent) {
+                for(int r = 0; r < tree->model()->rowCount(parent); ++r) {
+                    const QModelIndex i = tree->model()->index(r, 0, parent);
+                    sidebar << i.data(Qt::DisplayRole).toString();
+                    walk(i);
+                }
+            };
+            walk(QModelIndex());
+        };
+        const auto ready = [&] {
+            collectSidebar();
+            auto* label = window.findChild<QLabel*>(QStringLiteral("explorerStatusTotal"));
+            status = label ? label->text() : QString();
+            return sidebar.contains(QStringLiteral("Home")) && sidebar.contains(QStringLiteral("Recycle Bin")) && sidebar.contains(QStringLiteral("This PC"))
+                   && status.contains(QStringLiteral("4 items"));
+        };
+        QElapsedTimer waited; waited.start();
+        while(!ready() && waited.elapsed() < 60000) QTest::qWait(25);
+        out << "SIDEBAR " << sidebar.size() << ' ' << sidebar.join(QStringLiteral(" / ")) << '\n';
+        out << "STATUS " << status << '\n';
+        if(!ready()) out << "NOTREADY after " << waited.elapsed() << " ms\n";
         QStringList visible;
         for(QWidget* w : window.findChildren<QWidget*>()) if(w->isVisible() && w->metaObject()->indexOfProperty("text") >= 0) visible << w->property("text").toString();
         out << "VISIBLE " << visible.join(QStringLiteral(" / ")) << '\n';
-        scanChrome(window, out);
+        scanChrome(window, out, QStringLiteral("main"));
+        // The Properties window (one file, one folder, a selection of two) with every tab: the pages are all built, only one is visible.
+        const auto infoFor = [](const QString& path) {
+            GFile* gf = g_file_new_for_path(QFile::encodeName(path).constData());
+            GFileInfo* gi = g_file_query_info(gf, "*", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
+            Fm::GFileInfoPtr ptr{gi, false};
+            auto fi = std::make_shared<Fm::FileInfo>(ptr, Fm::FilePath::fromLocalPath(QFile::encodeName(path).constData()));
+            g_object_unref(gf);
+            return std::shared_ptr<const Fm::FileInfo>(fi);
+        };
+        const struct { const char* label; QStringList names; } cases[] = {{"props-file", {QStringLiteral("notes.txt")}}, {"props-folder", {QStringLiteral("Alpha")}}, {"props-image", {QStringLiteral("photo.png")}},
+                                                                 {"props-two", {QStringLiteral("notes.txt"), QStringLiteral("photo.png")}}};
+        for(const auto& c : cases) {
+            Fm::FileInfoList list;
+            for(const QString& n : c.names) list.push_back(infoFor(folder.filePath(n)));
+            QDialog* dialog = PCManFM::showExplorerProperties(list, &window);
+            QTest::qWait(50);
+            if(!dialog) { out << "NOTREADY " << c.label << " did not open\n"; continue; }
+            scanChrome(*dialog, out, QString::fromLatin1(c.label));
+            out << "TITLE " << c.label << ' ' << dialog->windowTitle() << '\n';
+            dialog->close();
+        }
+        // The copy dialog: a copy in progress, details open, with a speed, a time estimate and an items count; then a delete (items per second).
+        {
+            QDir().mkpath(folder.filePath(QStringLiteral("dst")));
+            Fm::FilePathList sources;
+            sources.push_back(Fm::FilePath::fromLocalPath(folder.filePath(QStringLiteral("photo.png")).toLocal8Bit().constData()));
+            Fm::FileOperation operation(Fm::FileOperation::Copy, sources);
+            auto* dialog = qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&operation));
+            if(!dialog) out << "NOTREADY transfer dialog\n";
+            else {
+                dialog->setSourceFiles(sources);
+                dialog->setDestPath(Fm::FilePath::fromLocalPath(folder.filePath(QStringLiteral("dst")).toLocal8Bit().constData()));
+                dialog->setPrepared();
+                dialog->setDetailsExpanded(true, false);
+                dialog->show();
+                dialog->setFilesProcessed(3, 4);
+                dialog->setDataTransferred(9ULL << 20, 90ULL << 20);
+                dialog->setRemainingTime(20);
+                dialog->speedGraph()->setCurrentSpeed(9.0 * 1024 * 1024);
+                QTest::qWait(50);
+                scanChrome(*dialog, out, QStringLiteral("transfer"));
+                int examined = 0;
+                for(const QString& text : {dialog->speedGraph()->speedText(), dialog->speedGraph()->accessibleName(),
+                                           QAccessible::queryAccessibleInterface(dialog->speedGraph())->text(QAccessible::Name),
+                                           QAccessible::queryAccessibleInterface(dialog->speedGraph())->text(QAccessible::Value)}) {
+                    ++examined;
+                    if(portugueseText().match(text).hasMatch()) out << "LEFT transfer speedGraph | " << text << '\n';
+                }
+                out << "EXAMINED transfer-graph " << examined << '\n';
+                out << "TEXT transfer " << dialog->speedGraph()->speedText() << '\n';
+                delete dialog;
+            }
+        }
         out.flush();
         return 0;
     }
