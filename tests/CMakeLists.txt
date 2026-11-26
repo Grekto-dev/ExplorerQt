@@ -277,4 +277,5 @@ endif()
 
 # Rounded corners of the main window (offscreen pixel tests; the optional X11 verifier is registered there too).
 add_subdirectory(windowshape)
+add_subdirectory(msgbox)
 add_subdirectory(transferdlg)

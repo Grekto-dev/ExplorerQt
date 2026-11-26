@@ -33,6 +33,7 @@ list(PREPEND CMAKE_PREFIX_PATH "${LIBFMQT_OVERLAY_PREFIX}")
 find_package(Qt6DBus ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6LinguistTools ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
+find_package(Qt6Svg ${QT_MINIMUM_VERSION} REQUIRED)   # explorermessagebox.cpp renders its hand-drawn severity icons
 include(PrivateLibfm)
 find_package(lxqt2-build-tools ${LXQTBT_MINIMUM_VERSION} REQUIRED)
 

@@ -1,0 +1,175 @@
+# Caixas de mensagem do Windows 11 — motor `ExplorerMessageBox` (Onda 8, lote L1)
+
+Autor: Grekto. Código: `pcmanfm/explorermessagebox.{h,cpp}` (motor, painel, filtro), `pcmanfm/explorerdialogchrome.{h,cpp}` (moldura: faixa de título, X, borda, sombra, botões).
+Testes: `tests/msgbox/` (`tst_msgbox`, 12 entradas CTest `msgbox-dpr-*` (3) e `msgbox-textfit-*` (9) + 3 opcionais `msgbox-x11-*` em Xephyr PRIVADO).
+Medições da VM (Windows 11 pt-BR, 100 %, DPI 96), fora do Git em `.state/p8/w8-ref/`:
+- **M-A** — `MessageBox()` 4 ícones × 4 conjuntos de botões × claro/escuro, comportamento de teclado (`light/_behavior/behavior.tsv`).
+- **M-B** — confirmações de exclusão «Excluir Arquivo / Pasta / Vários Arquivos».
+- refs antigas (`.state/p7/ref`, copydlg) para «Renomear» / «Renomear Arquivo» (perfil `Shell`).
+
+Convenção da coluna **status**: **MEDIDO** (capturado na VM: M-A, M-B ou ref antiga) · **INFERIDO** (derivado de uma medida vizinha, ou escolha de projeto) · **NÃO MEDIDO** (sem dado; o valor usado é suposição declarada).
+Todas as coordenadas em px lógicos a 100 %, relativas ao canto superior esquerdo do **quadro visível** (sem a margem de sombra); «cliente» = abaixo da faixa de título (cliente = quadro − 31 px em y, −2 em x).
+
+## 1. Perfis
+
+| perfil | o que é | botões | cor | posição | Esc / X | botão padrão sem declaração |
+|---|---|---|---|---|---|---|
+| `Win32` | `MessageBox()` — erros, avisos, informações, perguntas Sim/Não. É o que o **filtro** aplica a todo `QMessageBox` existente | 75×23 (desenho 73×21) | **igual claro e escuro** (a MessageBox do Windows não escurece; MEDIDO) | centrada no **monitor**, não no dono (MEDIDO: o dono se moveu, a caixa não) | OK sozinho: fecha como OK · OK/Cancelar, Sim/Não/Cancelar: Cancelar · **Sim/Não sem Cancelar: nada fecha, X desabilitado** | **primeiro botão** (Sim), qualquer ícone |
+| `Confirm` | «Excluir Arquivo / Pasta / Vários Arquivos» | 89×26 (desenho 87×24), 12 px entre eles | corpo e rodapé iguais: `#F0F0F0` / `#2C2C2C`; segue o tema do app | centrada sobre a janela dona (MEDIDO) | **Esc e X = Não** (MEDIDO, `*.answer.txt`) | o declarado; **Sim** em «Excluir Arquivo» (MEDIDO) |
+| `Shell` | «Renomear» / «Renomear Arquivo» (TaskDialog) | 66×21 | segue o tema; rodapé com linha `#DFDFDF` | sobre o dono | Esc / X = Não (X funciona; ref antiga) | o seguro: Não em Warning/Critical com Sim |
+
+## 2. Regra de Esc / X — diagnóstico do teste `escapeButtonRules`
+
+O teste falhava com `resolvedEscapeId() == 65536` (Não) onde esperava −1 para `Question` Sim/Não. Duas causas distintas, as duas corrigidas:
+
+1. **O teste estava errado quanto ao perfil.** `baseSpec()` devolve o `Spec` com o perfil *padrão* (`Shell`), e a regra «Sim/Não não fecha» é só do **Win32**: o código já distinguia (`profile == Win32 → -1`), mas o `Shell` fecha com o único botão negativo (Renomear Arquivo tem X funcional; M-B mede Esc = Não em Excluir Arquivo). O teste agora pede o perfil explicitamente (`Win32` → −1, `Shell` → Não) — a asserção do Win32 **não foi relaxada**.
+2. **Bug real, escondido atrás do teste: o `QMessageBox` do Qt fecha Sim/Não com Não.** Medido aqui (Qt 6.8.3, sonda isolada): `QMessageBox(Yes|No)` + Esc → fecha, `result()==65536`. O Windows (M-A, `behavior.tsv`: `b-YesNo-Esc`, `b-YesNo-AltF4` → «janela ainda aberta», X desabilitado) **não** fecha. O painel já desabilitava o X, mas a tecla Esc e o `close()` chegavam ao `QMessageBox` real, que fechava. O filtro agora intercepta `KeyPress(Esc)` e o `Close` **espontâneo** (pedido do gerenciador de janelas: Alt+F4) da caixa vestida e aplica `Spec::resolvedEscapeId()`: −1 → consome (nada acontece); id → clica o botão correspondente. Um `close()`/`reject()` vindo de código **não** é bloqueado (a primeira versão bloqueava e travou 12 testes `textfit-*` e alguns `*-ui` do gate, cujo `withModal` dispensa o `QMessageBox` Sim/Não com `reject()`; teste `codeCanAlwaysDismissABoxWithoutAnEscapeButton`). Teste: `yesNoHasNoEscapeInTheWin32BoxButAShellBoxClosesWithNo` (caixa Qt real) e `msgbox-x11-*` (Esc **e Alt+F4** numa caixa Sim/Não em janela X11 real: continua aberta; Enter → Sim).
+
+Esc nas demais combinações (MEDIDO, M-A): OK → OK; OK/Cancelar, Sim/Não/Cancelar → Cancelar; Alt+F4 idem. Enter → botão padrão; Espaço → botão com foco; **tecla de uma letra = acelerador** («N» → Não, «S» → Sim, sem Alt; `pressMnemonic`); Tab move o foco (e o «padrão» na Win32).
+
+## 2b. Política do app para as perguntas Sim/Não já existentes (integração w9) — auditoria de Esc
+
+A regra do Win32 («Esc ignorado, X desabilitado» em Sim/Não sem Cancelar) é a medida do `MessageBox()` do Windows. Aplicada às caixas que o app
+já tinha, ela tirava o Esc de perguntas que sempre fecharam com **Não** (o `QMessageBox` do Qt faz isso). Nenhuma delas fazia algo destrutivo no
+Esc — o efeito seria só «Esc não fecha» —, mas o Esc deve continuar sendo a saída segura. Por isso o `Application` liga
+`ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true)`: uma caixa **de dois botões Sim (YesRole) / Não (NoRole), sem Cancelar e sem escape
+declarado**, fecha com **Não** no Esc e no X (e o X fica habilitado). O padrão do filtro (e de qualquer `ExplorerMessageBox` Win32 construído por
+código) continua sendo a regra medida; `setEscapeButton()` do chamador sempre vence; caixas de dois botões comuns (A/B) e as com Cancelar não mudam.
+
+Auditoria (todas as caixas Sim/Não sem Cancelar do app e do overlay libfm; nenhuma delas confirma nada no Esc):
+
+| caixa | onde | antes | agora |
+|---|---|---|---|
+| «Excluir permanentemente?» (itens sem Lixeira) | libfm `fileoperation.cpp` | `setEscapeButton(No)` declarado | igual (declarado) |
+| «Confirm»: excluir / mover para a Lixeira os arquivos selecionados | libfm `FileOperation::deleteFiles/trashFiles` (`warning`, padrão Não) | Esc = Não (Qt) | Esc = Não (política) |
+| «Many files» (abrir mais de 20) | `view.cpp`, libfm `filemenu.cpp` (`question`, padrão Não) | Esc = Não | Esc = Não (política) |
+| «Cleaning Folder Settings» | `mainwindow.cpp` (`question`, padrão Não) | Esc = Não | Esc = Não (política; sem alterar o arquivo) |
+| «Apply changes» (recursivo) | libfm `filepropsdialog.cpp` (`question`, sem padrão) | Esc = Não | Esc = Não (política) |
+| diálogo de arquivo, sobrescrever | libfm `filedialog.cpp` (`warning`, padrão Não) | Esc = Não | Esc = Não (política) |
+| confirmação de Propriedades (Sim/Não nomeados) | `explorerproperties.cpp` | Esc = Não (Qt) | `setEscapeButton(Não)` declarado |
+| confirmação do editor de menu (Sim/Não, padrão Não) | `explorermenueditor.cpp` | Esc = Não | Esc = Não (política; arquivo não tocado) |
+
+As demais caixas do app têm um botão (OK), OK/Cancelar (`Hide menu bar`), Cancelar nomeado (Propriedades, editor de menu, exportar) ou
+OK/Ignorar: o Esc não muda. Testes: `escOnAYesNoDeleteQuestionClosesWithNoAndDeletesNothing` (uma `QMessageBox::warning(Yes|No, No)` como a do
+libfm, Esc e X devolvem Não e o arquivo de teste continua lá; com a política desligada o Esc não faz nada) e
+`dialogChromeKeepsTheTransferListAndTheMessageBoxCaptions`.
+
+**Moldura unificada (integração w9).** `ExplorerDialogChrome::Caption`: `Full` (janelas de transferência: ícone + três botões), `CloseOnly`
+(caixas de mensagem: X de 32 px, título em x = 10) e `ListClose` (página de lista do conflito do w7-copy: sem ícone, X de 46 px, título em
+x = 12; `setCloseOnly(bool)` continua existindo e escolhe `ListClose`). A margem de sombra dos diálogos de transferência passou de 12 para 24 px
+(`ExplorerWindowShape::kDialogShadowMargin`), a mesma da janela principal e das caixas.
+
+## 3. Win32 (`MessageBox`) — elemento × medida × fonte
+
+| elemento | valor | status / fonte | no código |
+|---|---|---|---|
+| quadro visível | cliente + 2 em L, + 31 em A | MEDIDO M-A | `chrome` |
+| faixa de título | 30 px + 1 px de borda; texto 9 pt, x=10, cap 8 px | MEDIDO M-A | `kTitleHeight = 31` |
+| cor da faixa | `#F9F0F1` com este papel de parede (Mica); neutro `#F3F3F3` | MEDIDO só o tingido; **o neutro é INFERIDO** (de memória) | `titleBar = #F3F3F3` |
+| botão X | glifo 10×10, a 12 px da borda direita, topo em y=10; **desabilitado (cinza claro) sem Cancelar** | MEDIDO M-A | `setCompact`, `closeEnabled` |
+| borda | 1 px translúcida ≈ preto α 0,4 (sobre o fundo do teste: `#885C65`) | cor exata **NÃO MEDIDA**; usamos `#ADADAD` | `theme.border` |
+| raio | 8 px | MEDIDO | `kRadius` |
+| corpo | `#FFFFFF`, de y=31 até o rodapé | MEDIDO | `theme.body` |
+| rodapé | 42 px, `#F0F0F0`, sem linha | MEDIDO | `footerPadTop 10 + 23 + footerPadBottom 9` |
+| ícone | 32×32 em cliente (21, 23) | MEDIDO | `iconX 22, iconTop 23` (+1 da borda) |
+| texto | x=62 (cliente), 1 linha: y=33 (centrado ao ícone, bloco 15 px); mais alto que o ícone: y=23; largura máx. **320 px**; 28 px de ar à direita; 20–21 px até o rodapé | MEDIDO | `textX 63`, `maxTextWidth 320`, `textBottom 21` |
+| texto sem ícone | x=11, y=23 | MEDIDO | `textXNoIcon 12` |
+| corpo (altura) | 23 + máx(32, texto) + 21; com ícone e 1 linha = 78 | MEDIDO | `minBodyHeight 78` |
+| botão | caixa 75×23, desenho 73×21; y = topo do rodapé + 10 | MEDIDO | `buttonInset 1` |
+| botão normal | fundo `#FDFDFD`, borda `#D0D0D0`, linha inferior `#BABABA`, r≈4 | MEDIDO | `theme.msgButton*` |
+| botão padrão / com foco | borda `#0078D4` (inferior `#006BBE`) + retângulo pontilhado preto 2 px por dentro | MEDIDO | `msgDefaultBorder`, `accentDark` |
+| hover / pressionado | `#E0EEFB` borda `#0078D4` / `#CCE4F7` borda `#005499` | **INFERIDO** (estados do botão clássico do Windows 11) | `msgButtonHover/Pressed` |
+| botão desabilitado | texto `#A0A0A0` | **INFERIDO** | `msgDisabledText` |
+| espaço entre botões | 8, 9, 8 (alternado por arredondamento) | MEDIDO | `buttonGap 8 + buttonGapAlt 1` |
+| alinhamento | à direita, 15 px (da caixa) da borda; fila ≥ 27 px da esquerda | MEDIDO | `buttonRight 16, buttonLeftMin 28` |
+| larguras mínimas (com ícone) | 152 / 200 / 284 de cliente para 1 / 2 / 3 botões; máx. 410 | MEDIDO | `minWidthWithIcon 154`; teste `win32FramesMatchTheVmMeasurements` |
+| acelerador | «&Sim» «&Não» sublinhados; OK e Cancelar sem | MEDIDO | `windowsMnemonic()`, `TextShowMnemonic` |
+| fonte | Segoe UI 9 pt (LOGFONT −11), x-height 6 px, maiúscula 8 px | MEDIDO | o app usa **Selawik** 9 pt (OFL, clean room): ver «Diferenças» |
+| posição inicial | centro do monitor (área de trabalho), +8/+30,5 px em relação ao centro geométrico por causa da barra de tarefas | MEDIDO | `centerOnScreen`: centro do **monitor** (geometria cheia, sem descontar painéis) — **diferença de ≤ 24 px declarada** |
+| claro = escuro | pixel a pixel | MEDIDO | teste `win32BoxInADarkAppIsPixelIdenticalToTheLightOne` |
+| sombra | alcance 36 esq/dir, 22 topo, 68 baixo (limiar Δ>3); ≈ 30 % logo abaixo da borda → ≈ 11 % a 35 px | MEDIDO (depende do fundo) | margem de 24 px transparente com compositor (`kShadowMargin`); sem compositor: máscara opaca |
+| animação/atraso de abertura, hover/pressed reais, título longo (elipse), DPI ≠ 100 % da VM, som | — | **NÃO MEDIDO** | elipse do título e DPI 1/1,5/2 cobertos só por teste de ajuste de texto (`textfit`) |
+
+## 4. Confirm («Excluir …») — elemento × medida × fonte
+
+| elemento | valor | status / fonte | no código |
+|---|---|---|---|
+| quadro | 482×182 (1 arquivo/pasta, 4 linhas de dados), 482×212 (com «Local original:»), 482×111 (vários itens, sem dados) | MEDIDO M-B | `minWidth 482` |
+| corpo | uniforme `#F0F0F0` (claro) / `#2C2C2C` (escuro) até a borda inferior, sem rodapé separado | MEDIDO | `theme.body = theme.footer` |
+| faixa de título | 30 px; claro `#F9F0F1` (Mica tingido), escuro `#281C23` (tingido) | tingidos MEDIDOS; **neutros INFERIDOS** (`#F3F3F3` / `#202020`) | `titleBar` |
+| borda | 1 px: claro `#BABABA` topo, `#ACACAC` laterais; escuro `#3B3B3B` / `#383838` | MEDIDO | usamos `#ADADAD` / `#3D3D3D` (≤ 8 níveis) |
+| ícone | slot 37×39 em (12, 42); ícones de **lixeira/folha/pasta** do Windows: **não reproduzidos** — o app passa `setIconPixmap()` (lote L2) ou cai no ícone de gravidade de 32 px centrado no slot | slot MEDIDO | `iconSlotW/H` |
+| pergunta | (61, 42), 410 px de largura, 15 px de altura, 9 pt | MEDIDO | `textX 61` |
+| miniatura | 60×60 em (61, 68) | MEDIDO | `thumbW/H 60` |
+| dados | x=132, linhas de 15 px a partir de y=68 (nome, Tipo, Tamanho, Data, «Local original:» + caminho em outra linha) | MEDIDO | `dataTextX 71 (+61)`, `fixedLines` |
+| botões | «Sim» (276, y) e «Não» (377, y) 89×26 (87×24 visíveis); y = altura − 39; 12 px entre; margem direita 16, inferior 13 | MEDIDO | `buttonHeight 26`, `footerPadBottom 12` |
+| botão (claro) | `#FDFDFD`, borda `#D0D0D0`, base `#BABABA`; padrão: borda `#0078D4` + base `#006BBE` + foco pontilhado | MEDIDO | |
+| botão (escuro) | `#333333`, borda `#9B9B9B`, base `#8B8B8B`; padrão: borda `#FFFFFF` (base `#E5E5E5`) + foco pontilhado `#CCCCCC` | MEDIDO (esta sessão corrigiu a cor que a ref antiga inferia errada) | `msgDefaultBorder`, `msgFocusDots` |
+| anel de foco | só quando aberta por **teclado** (aberta por clique o foco está em Sim sem anel) | MEDIDO | **NÃO reproduzido**: o anel aparece sempre (o app não sabe como abriu). Lacuna declarada |
+| padrão / Esc / Enter | Enter → **Sim** (padrão e foco inicial); Esc e X → **Não** | MEDIDO | `setDefaultButton(Yes)` declarado pelo chamador |
+| posição | centrada sobre o dono | MEDIDO | `centerOnScreen(..., overOwner)` |
+| aceleradores | Alt+S / Alt+N | MEDIDO (UIA) | |
+| barra de progresso «Excluindo…», arquivo maior que a Lixeira (449×253, canto superior esquerdo, ícone de relógio) | — | MEDIDO só a descrição; **não implementado em L1** (janela `OperationStatusWindow`, lote L2/transferência) | |
+
+**Padrão destrutivo — decisão documentada.** Em «Excluir Arquivo» o botão padrão medido é **Sim** (Enter exclui). O motor segue o medido: `Confirm` e `Win32` honram o padrão **declarado** e, sem declaração, o `Win32` usa o primeiro botão. O padrão «seguro» (Não) só entra para `Shell`/`Confirm` com ícone Warning/Critical e **sem** padrão declarado, e `setSafeDefault(false)` o desliga. Quem monta uma caixa de exclusão (L2) deve declarar `setDefaultButton(Yes)` para reproduzir o Windows, ou `No` por escolha própria; o filtro nunca torna padrão um botão `Destructive` sem declaração.
+
+## 5. Ícones de gravidade (desenhados à mão, SVG inline)
+
+Sem ativos da Microsoft: quatro desenhos próprios no `viewBox` 32×32, cores ajustadas **a olho** contra `M-A/icons/*-32px.png` (medidos) — círculo `#EA6322→#D94106` com X branco fino (Erro); triângulo `#FFE000→#FFBC00` com contorno `#DC9506` e «!» `#1B1B1B` (Aviso); disco `#1798E1→#047DD5` com «i» / «?» branco (Informação / Pergunta). Rasterizados no DPR do monitor (nítidos a 1/1,5/2). Diferenças vistas a olho (folha 2×): o «!» e o «i» da VM são ligeiramente mais finos e o triângulo da VM tem a base mais baixa; o resto coincide em forma e cor.
+
+## 6. Moldura (`ExplorerDialogChrome`)
+
+- Janela sem moldura do gerenciador (`FramelessWindowHint`), `Qt::Dialog` (modal e transiente do dono pelo gerenciador).
+- Com compositor (X11): `WA_TranslucentBackground` + margem transparente de 24 px (a mesma da janela principal, `ExplorerWindowShape::kDialogShadowMargin`; a família de transferência usava 12 — agora uma só) + `_GTK_FRAME_EXTENTS`. Sem compositor: janela opaca com máscara arredondada (sem cantos pretos).
+- **Armadilha corrigida:** o `QMessageBox` do Qt cria a janela nativa *antes* do polimento; uma janela criada sem `WA_TranslucentBackground` fica com visual de 24 bits para sempre (cantos opacos, sem sombra), mesmo ligando o atributo depois. O filtro destrói a janela nativa ainda não exibida; o `show()` a cria de novo já com o visual ARGB (`msgbox-x11-compositor` verifica profundidade 32).
+- Só o botão X (`Caption::CloseOnly`), alvo 32×30, glifo 10×10 (`setCompact`).
+- O arrasto pela faixa de título move a caixa (verificado em X11 real).
+
+## 7. Como o filtro veste um `QMessageBox` existente
+
+Opt-in global (`ExplorerMessageBoxFilter::install` no construtor de `Application`; `kEnabledByDefault`, `setEnabled()`, `EXPLORER_MSGBOX_SKIN=0|1`). No `Polish` instancia o painel (mesma `QMessageBox`: `exec()`, `open()`, `clickedButton()`, `escapeButton()`, códigos de retorno intactos); no `Show` relê o estado final, esconde o conteúdo de fábrica e dimensiona pelo painel. Fora do alcance (ficam como o Qt desenha, `notDressedReason()`): caixas com texto detalhado ou `QCheckBox` próprio, e as que têm a propriedade `explorerNativeMessageBox`.
+O **botão padrão** só conta como declarado se tiver o foco (`QMessageBox::defaultButton()` também devolve o «auto-default» do Qt, que em ~1 de 20 aberturas no X11 apontava outro botão — pego pela matriz Xephyr).
+
+## 8. API para os próximos lotes (L2, L3, L4, L5, L7, L8, L9)
+
+Resumo também no cabeçalho `explorermessagebox.h`. Exemplo L2:
+
+```cpp
+ExplorerMessageBox box(parentWindow);
+box.setProfile(ExplorerMessageBox::Profile::Confirm);
+box.setTitle(tr("Excluir Arquivo"));
+box.setIconPixmap(recycleBinIcon);                          // slot 37×39; sem pixmap: ícone de gravidade
+box.setText(tr("Tem certeza de que deseja mover este arquivo para a Lixeira?"));
+box.setDataLines({name, tr("Tipo: %1").arg(type), tr("Tamanho: %1").arg(size), tr("Data de modificação: %1").arg(date)}, thumbnail60);
+box.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+box.setDefaultButton(QMessageBox::Yes);                     // medido
+if(box.exec() == QMessageBox::Yes) { ... }
+```
+
+| necessidade | chamada |
+|---|---|
+| erro / aviso / informação / pergunta simples | `ExplorerMessageBox::critical/warning/information/question(parent, title, text, buttons, default)` (perfil `Shell`) ou o builder com `setProfile(Win32)`; ou deixe o `QMessageBox` existente — o filtro veste |
+| botões nomeados | `int id = box.addButton(tr("Substituir"), Role::Accept)`; o retorno de `exec()` é esse `id` (≥ `ExplorerMessageBoxSpec::kFirstNamedId`) |
+| Esc diferente do padrão | `setEscapeButton(id)`; `-2` = nenhum |
+| renomear (TaskDialog) | `Profile::Shell` + `setInstruction(true)` (12 pt `#003399`) + `setInformativeText` |
+| manter posição escolhida | `setKeepPosition(true)` |
+| forçar aparência | `setAppearance(Light/Dark)`; `Win32` ignora o tema (claro sempre) a menos que se peça `Dark` |
+| ajustes finos de layout | `setLayoutOverrides(iconX, iconTop, textX, buttonHeight)` |
+| testes | `box.ensureBuilt(); box.panel()->frameRect()/iconRect()/textRect()/dataRect()/footerRect()/buttons()`; `MSGBOX_SHOTS=<dir>` grava capturas |
+
+## 9. Verificação
+
+- `tst_msgbox` (45 casos): regras do `Spec` (ordem, Esc, padrão), tamanhos medidos 152/200/284×120, geometria Win32 e Confirm (482×182/212/111; botões em (276,143)/(377,143)), cores por pixel, ícones, teclado (Enter, Esc, Tab/setas, Espaço, letra = acelerador), filtro sobre `QMessageBox` reais (não perde `exec`/botões/papéis), claro = escuro pixel a pixel, centralização (monitor × dono), `textFitMatrix` (7 textos em 4 línguas/escritas × 5 conjuntos × 3 perfis × claro/escuro; auditor `tests/textfit`) em DPR 1/1,5/2 × fonte 100/120/150 %.
+- `msgbox-x11-none` (metacity, sem compositor: opaca + máscara), `msgbox-x11-compositor` (muffin: 32 bits + 24 px de margem + arrasto + Enter/Esc/X), `msgbox-x11-matrix` (16 combinações × claro/escuro, foco inicial de cada uma): opcionais (`-DEXPLORER_X11_TESTS=ON`, `ctest -L x11`), em Xephyr PRIVADO (`:71`–`:99`, nunca `:0/:1`; a tela hospedeira só abre a janela aninhada). `MSGBOX_MATRIX=1 tests/run_msgbox_x11.sh <msgbox_probe> compositor <dir>` salva as células.
+- Comparação a olho contra a VM (folha de contato lado a lado, 4 gravidades × 4 conjuntos × claro/escuro, offscreen e Xephyr): tamanhos idênticos nas combinações com 2 e 3 botões (202×152, 286×152) e nos três «Excluir …»; igual: posição do ícone, dos botões, anel de foco no primeiro botão, X desabilitado no Sim/Não, sublinhados.
+
+## 10. Diferenças reais que restam (a olho) e lacunas
+
+1. **Fonte.** O app usa Selawik 9 pt (Noto Sans no Xephyr sem fontes embutidas); o Windows usa Segoe UI. O texto é ≈ 7–10 % mais largo: a caixa de um botão sai 159 px (offscreen, Selawik) / 164 px (X11) de largura em vez de 154; com 2 e 3 botões a largura vem dos botões e coincide (202, 286).
+2. **Faixa de título e borda.** A VM tem Mica tingido pelo papel de parede (`#F9F0F1`) e borda translúcida; o app usa o neutro `#F3F3F3` / `#202020` e uma borda opaca (`#ADADAD` / `#3D3D3D`). Cor neutra do Mica: NÃO MEDIDA.
+3. **Glifo X** do app é um pouco mais escuro/grosso que o da VM; o estado desabilitado coincide.
+4. **Ícones**: «!» e «i» marginalmente mais grossos que os da VM (ajustados a olho; sem ativos da Microsoft).
+5. **Ícone de lixeira/folha com X laranja** das caixas «Excluir» não é desenhado aqui (L2 fornece o pixmap).
+6. **Anel de foco** do `Confirm` aparece sempre (no Windows só se aberta pelo teclado).
+7. **Centro do monitor** sem descontar a barra de tarefas (diferença ≤ 24 px vertical em relação à VM).
+8. Não medidos: hover/pressionado reais, animação de abertura, som, DPI ≠ 100 % na VM, título longo, janela de progresso «Excluindo…».

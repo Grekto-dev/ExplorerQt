@@ -312,7 +312,8 @@ Prompts& prompts() {
         d.confirm = [](QWidget* parent, const QString& title, const QString& text) {
             QMessageBox box(QMessageBox::Question, title, text, QMessageBox::NoButton, parent);
             auto* yes = box.addButton(QStringLiteral("Sim"), QMessageBox::YesRole);
-            box.addButton(QStringLiteral("Não"), QMessageBox::NoRole);
+            auto* no = box.addButton(QStringLiteral("Não"), QMessageBox::NoRole);
+            box.setEscapeButton(no);   // Esc / X = Não (never the confirmed answer); declared here, not left to the box's own detection
             box.exec();
             return box.clickedButton() == yes;
         };
