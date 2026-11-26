@@ -773,3 +773,52 @@ add("QObject", [
     ("Nunca para: ", "Never for: "),
     ("Linha de comando equivalente: ", "Equivalent command line: "),
 ])
+# Conflict / error pages of the transfer dialog (explorerconflictdialog.cpp). The wording is the Windows 11 en-US one of the same pages
+# (docs/fidelity/transfer-dialog.md §4 transcribes the Portuguese frames). Two titles of the list page have no English frame to copy
+# («Conflito de Arquivo 1», «N Conflitos de arquivo no Total») and follow the Windows capitalisation of the Portuguese ones.
+add("ExplorerConflictDialog", [
+    ("Substituir ou Ignorar Arquivos", "Replace or Skip Files"),
+    ("O destino já tem um arquivo chamado \"%1\"", "The destination already has a file named \"%1\""),
+    ("Substituir o arquivo no destino", "Replace the file in the destination"),
+    ("Ignorar este arquivo", "Skip this file"),
+    ("Comparar informações para ambos os arquivos", "Compare info for both files"),
+    ("Há pelo menos %1 arquivo com o mesmo nome", "There is at least %1 file with the same name"),
+    ("Há pelo menos %1 arquivos com os mesmos nomes", "There are at least %1 files with the same names"),
+    ("O destino tem %1 arquivo com o mesmo nome", "The destination has %1 file with the same name"),
+    ("O destino tem %1 arquivos com os mesmos nomes", "The destination has %1 files with the same names"),
+    ("Substituir os arquivos no destino", "Replace the files in the destination"),
+    ("Ignorar estes arquivos", "Skip these files"),
+    ("Deixe-me decidir para cada arquivo", "Let me decide for each file"),
+    ("Tipo: %1", "Type: %1"),
+    ("Tamanho: %1", "Size: %1"),
+    ("Data de modificação: %1", "Date modified: %1"),
+    ("OK", "OK"),
+    ("Cancelar", "Cancel"),
+    ("Tentar novamente", "Try Again"),
+    ("Ignorar", "Skip"),
+    ("Menos detalhes", "Fewer details"),
+])
+add("ExplorerConflictListDialog", [
+    ("%1 pastas de origem", "%1 source folders"),
+    ("%1 pastas de destino", "%1 destination folders"),
+    ("Conflito de Arquivo 1", "1 File Conflict"),
+    ("%1 Conflitos de arquivo no Total", "%1 File Conflicts in Total"),
+    ("Quais arquivos você deseja manter?", "Which files do you want to keep?"),
+    ("Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.",
+     "If you select both versions, a number will be added to the name of the copied file."),
+    ("Arquivos de", "Files from"),
+    ("Arquivos já em", "Files already in"),
+    ("Arquivos de %1", "Files from %1"),
+    ("Arquivos já em %1", "Files already in %1"),
+    ("Lista de conflitos de arquivo", "File conflict list"),
+    ("Ignorar %1 arquivos com mesma data e tamanho", "Skip %1 files with the same date and size"),
+    ("Continuar", "Continue"),
+    ("Cancelar", "Cancel"),
+])
+# Flyout of the address-bar chevrons (explorerbreadcrumb.cpp)
+add("PCManFM::BreadcrumbBehavior", [
+    ("Carregando…", "Loading…"),
+    ("Mais pastas não listadas (limite de %1)", "More folders not listed (limit of %1)"),
+    ("Não foi possível abrir a pasta", "Could not open the folder"),
+    ("A pasta não respondeu (tempo esgotado)", "The folder did not respond (timed out)"),
+])

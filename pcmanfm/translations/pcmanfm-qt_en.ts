@@ -626,7 +626,7 @@ are left clicked, even when it is not the default file manager.</source>
 <context>
     <name>ExplorerComputer</name>
     <message>
-        <location filename="../explorercomputerpage.cpp" line="+41"/>
+        <location filename="../explorercomputerpage.cpp" line="+42"/>
         <source>Disco Local</source>
         <translation>Local Disk</translation>
     </message>
@@ -669,9 +669,186 @@ are left clicked, even when it is not the default file manager.</source>
     </message>
 </context>
 <context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <location filename="../explorerconflictdialog.cpp" line="+197"/>
+        <location line="+18"/>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Replace or Skip Files</translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>The destination already has a file named &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Replace the file in the destination</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ignorar este arquivo</source>
+        <translation>Skip this file</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Compare info for both files</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>There is at least %1 file with the same name</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>There are at least %1 files with the same names</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>The destination has %1 file with the same name</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>The destination has %1 files with the same names</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Replace the files in the destination</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ignorar estes arquivos</source>
+        <translation>Skip these files</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Let me decide for each file</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamanho: %1</source>
+        <translation>Size: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de modificação: %1</source>
+        <translation>Date modified: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Tentar novamente</source>
+        <translation>Try Again</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Ignorar</source>
+        <translation>Skip</translation>
+    </message>
+    <message>
+        <location line="+103"/>
+        <source>Menos detalhes</source>
+        <translation>Fewer details</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <location line="+422"/>
+        <source>%1 pastas de origem</source>
+        <translation>%1 source folders</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 pastas de destino</source>
+        <translation>%1 destination folders</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 File Conflict</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 File Conflicts in Total</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Which files do you want to keep?</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>If you select both versions, a number will be added to the name of the copied file.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Arquivos de</source>
+        <translation>Files from</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Arquivos já em</source>
+        <translation>Files already in</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Arquivos de %1</source>
+        <translation>Files from %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arquivos já em %1</source>
+        <translation>Files already in %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>File conflict list</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Skip %1 files with the same date and size</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Continuar</source>
+        <translation>Continue</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+</context>
+<context>
     <name>ExplorerContent</name>
     <message>
-        <location filename="../view.cpp" line="+142"/>
+        <location filename="../view.cpp" line="+144"/>
         <source>This folder is empty.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1087,8 +1264,8 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>ExplorerTransferDialog</name>
     <message>
-        <location filename="../explorertransferdialog.cpp" line="+193"/>
-        <location filename="../explorertransferdialog.h" line="+129"/>
+        <location filename="../explorertransferdialog.cpp" line="+194"/>
+        <location filename="../explorertransferdialog.h" line="+135"/>
         <source>Copiando</source>
         <translation>Copying</translation>
     </message>
@@ -1260,7 +1437,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Resume the operation</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+363"/>
         <source>Erro</source>
         <translation>Error</translation>
     </message>
@@ -1298,7 +1475,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>Fm::FileMenu</name>
     <message>
-        <location filename="../application.cpp" line="+449"/>
+        <location filename="../application.cpp" line="+463"/>
         <source>Output</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2187,7 +2364,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::Application</name>
     <message>
-        <location filename="../application.cpp" line="-244"/>
+        <location filename="../application.cpp" line="-258"/>
         <source>Name of configuration profile</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2273,7 +2450,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+592"/>
+        <location line="+606"/>
         <location line="+6"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
@@ -2295,6 +2472,29 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="+93"/>
         <source>Removable Disk</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <location filename="../explorerbreadcrumb.cpp" line="+1471"/>
+        <source>Carregando…</source>
+        <translation>Loading…</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>More folders not listed (limit of %1)</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Could not open the folder</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>The folder did not respond (timed out)</translation>
     </message>
 </context>
 <context>
@@ -2586,7 +2786,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Add a network &amp;location</translation>
     </message>
     <message>
-        <location line="+253"/>
+        <location line="+254"/>
         <source>Esta pasta está vazia.</source>
         <translation>This folder is empty.</translation>
     </message>
@@ -4197,7 +4397,7 @@ If you apply now, those changes will be lost.</translation>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
     <message>
-        <location filename="../explorernavmenu.cpp" line="+134"/>
+        <location filename="../explorernavmenu.cpp" line="+135"/>
         <source>Recol&amp;her</source>
         <translation>Colla&amp;pse</translation>
     </message>
@@ -4927,7 +5127,7 @@ They might be useful if those folders are created again.</source>
 <context>
     <name>PCManFM::View</name>
     <message>
-        <location filename="../view.cpp" line="+159"/>
+        <location filename="../view.cpp" line="+169"/>
         <source>Many files</source>
         <translation type="unfinished"></translation>
     </message>
