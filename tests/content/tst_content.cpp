@@ -328,7 +328,7 @@ private Q_SLOTS:
         // hover on row 2
         QTest::mouseMove(vp, QPoint(xDate, rowTop(2) + 14));
         img = grabSettled(vp).toImage();
-        QCOMPARE(hex(img.pixelColor(xDate, rowTop(2) + 14)), QStringLiteral("#d9eeff"));
+        QCOMPARE(hex(img.pixelColor(xDate, rowTop(2) + 14)), QStringLiteral("#e5f3ff"));
         QCOMPARE(hex(img.pixelColor(xDate, rowTop(1) + 14)), QStringLiteral("#ffffff"));
         // selection of row 1 covers every column
         w.tree->selectionModel()->select(w.view->model()->index(1, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
@@ -346,7 +346,9 @@ private Q_SLOTS:
         QTest::mouseMove(vp, QPoint(xDate, y));
         img = grabSettled(vp).toImage();
         QCOMPARE(hex(img.pixelColor(xDate, y)), QStringLiteral("#cce8ff"));
-        // inactive window: grey pill (draw through the real style with the Active flag removed)
+        // inactive window: grey pill (draw through the real style with the Active flag removed). w7: a HOVERED selected item wakes up even in an
+        // inactive window (measured), so the pointer must have left the row first.
+        w.tree->setProperty("explorerHoverRow", 0);
         {
             QStyleOptionViewItem opt;
             opt.initFrom(w.tree);
@@ -403,6 +405,8 @@ private:
         else {
             w.tree->clearFocus();
         }
+        // the synthetic state is drawn with the pointer elsewhere (w7: hover changes the look of a selected item; tst_hover covers that)
+        w.tree->setProperty("explorerHoverRow", 0);
         QStyleOptionViewItem opt;
         opt.initFrom(w.tree);
         opt.widget = w.tree;
@@ -692,7 +696,10 @@ private:
                     const QPoint pt(x, y);
                     if(outer.isValid() && outer.contains(pt) && !inner.contains(pt)) continue;   // band outline / AA edge
                     const bool inBand = inner.isValid() && inner.contains(pt);
-                    const QColor base = (dy == 4 && selected) ? t.selectedActive : t.background;
+                    // w7: a selected row that is not the current one has its own fill (dark #626262); the current row (view focus) the active one
+                    const bool current = (tree->hasFocus() && tree->currentIndex().isValid() && tree->currentIndex().row() == row)
+                                         || tree->property("explorerHoverRow").toInt() == row + 1;   // the row under the pointer has the emphasised look too
+                    const QColor base = (dy == 4 && selected) ? (current ? t.selectedActive : t.selectedNonCurrent) : t.background;
                     const QColor want = inBand ? overBand(base) : base;
                     const QColor got = img.pixelColor(pt);
                     if(!closeTo(got, want))
@@ -816,7 +823,7 @@ private Q_SLOTS:
         // the real pointer does hover it
         QTest::mouseMove(vp, QPoint(x, y));
         img = grabSettled(vp).toImage();
-        QCOMPARE(hex(img.pixelColor(x, y)), QStringLiteral("#d9eeff"));
+        QCOMPARE(hex(img.pixelColor(x, y)), QStringLiteral("#e5f3ff"));
         // after a sort the hover follows the pointer, not the old row number
         QTest::mouseMove(vp, QPoint(x, w.tree->visualRect(w.view->model()->index(5, 0)).top() + 14));
         img = grabSettled(vp).toImage();
@@ -861,11 +868,11 @@ private Q_SLOTS:
         const int yLag = w.tree->visualRect(w.view->model()->index(4, 0)).top() + 14;
         QTest::mouseMove(vp, QPoint(x, yReal));
         QImage img = grabSettled(vp).toImage();
-        QCOMPARE(hex(img.pixelColor(x, yReal)), QStringLiteral("#d9eeff"));
+        QCOMPARE(hex(img.pixelColor(x, yReal)), QStringLiteral("#e5f3ff"));
         QHoverEvent lag(QEvent::HoverMove, QPointF(x, yLag), vp->mapToGlobal(QPointF(x, yLag)), QPointF(x, yReal));
         QCoreApplication::sendEvent(vp, &lag);
         img = grabSettled(vp).toImage();
-        QCOMPARE(hex(img.pixelColor(x, yReal)), QStringLiteral("#d9eeff"));   // the row under the cursor stays lit
+        QCOMPARE(hex(img.pixelColor(x, yReal)), QStringLiteral("#e5f3ff"));   // the row under the cursor stays lit
         QCOMPARE(hex(img.pixelColor(x, yLag)), QStringLiteral("#ffffff"));    // the stale row is not lit
     }
     // Review fix: a scroll bar hidden under the pointer must not stay in the 6 px hover state.
@@ -1826,13 +1833,15 @@ private Q_SLOTS:
             p.end();
             return img;
         };
+        // w7: the vertical layouts no longer paint a label-only pill through the primitive (the view paints the whole-item plate under
+        // the delegate: tst_hover); the horizontal layouts paint ONE pill through CE_ItemViewItem.
         const QImage once = render(false), viaControl = render(true);
-        // the primitive really painted something (positive control: not both blank)
-        QVERIFY2(once.pixelColor(60, 20) != QColor(Qt::white), "reference render is blank");
+        QVERIFY2(once.pixelColor(60, 20) == QColor(Qt::white), "the primitive must not paint a label-only pill in a vertical layout");
         QVERIFY2(viaControl.pixelColor(60, 20) != QColor(Qt::white), "CE_ItemViewItem painted no pill");
-        for(int y = 4; y < 12; ++y)
-            for(int x = 6; x < 14; ++x)
-                QVERIFY2(viaControl.pixel(x, y) == once.pixel(x, y), qPrintable(QStringLiteral("corner (%1,%2) %3 != %4").arg(x).arg(y).arg(hex(viaControl.pixelColor(x, y)), hex(once.pixelColor(x, y)))));
+        // painted once: the interior is the plain fill (a second translucent/antialiased pass would not change it, but the corner pixel
+        // of one pass is the blend of the border colour with white, never darker than the border itself)
+        const QColor corner = viaControl.pixelColor(8, 8);
+        QVERIFY2(corner.lightness() >= QColor(0x00, 0x78, 0xd4).lightness() - 1, qPrintable(hex(corner)));
     }
 
     // ---- R2: long names in the icon modes + "current" item without highlight ------------------------------

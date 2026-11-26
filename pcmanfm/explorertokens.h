@@ -54,8 +54,8 @@ inline constexpr Chrome kDark{
     // Hover/pressed/edit states, focus accent, command-group separators, ink and outer border remain UNMEASURED.
     "#191919", "#000c19", "#000b17", "#1a2126", "#262626", "#1a2128", "#3a3a3a", "#272d34", "#383838", "#1f1f1f",
     "#4a4a4a", "#60cdff", "#191919", "#3a3a3a", "#3d3d3d", "#363636", "#404040", "#323232", "#3a3a3a", "#3b3b3b",
-    // vm-dark-context-full.png did not show a popup: dark menu and tooltip colours remain UNMEASURED.
-    "#c42b1c", "#c43e30", "#f0f0f0", "#a6a6a6", "#7d7d7d", "#2b2b2b", "#454545", "#3a3a3a", "#3a3a3a", "#3a3a3a", "#3d3d3d", "#2b2b2b", "#454545", "#60cdff"};
+    // vm-dark-context-full.png did not show a popup: dark menu colours remain UNMEASURED. Dark tooltip (w7h, dark-tip-type-*.png): fill #2b2b2b, 1 px border #767676, square corners.
+    "#c42b1c", "#c43e30", "#f0f0f0", "#a6a6a6", "#7d7d7d", "#2b2b2b", "#454545", "#3a3a3a", "#3a3a3a", "#3a3a3a", "#3d3d3d", "#2b2b2b", "#767676", "#60cdff"};
 
 inline constexpr const Chrome& chrome(bool dark) { return dark ? kDark : kLight; }
 

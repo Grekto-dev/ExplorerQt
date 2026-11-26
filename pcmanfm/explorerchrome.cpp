@@ -1384,7 +1384,7 @@ QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@field
 QLineEdit#explorerSearch { background:@field@; border:1px solid @field@; border-radius:4px; padding:0 6px 0 10px; color:@text@; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch:hover { background:@fieldHover@; border-color:@fieldHover@; }
 QLineEdit#explorerSearch:focus { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; }
-QToolTip { background:@tipBg@; color:@text@; border:1px solid @tipBorder@; border-radius:4px; padding:4px 8px; }
+QToolTip { background:@tipBg@; color:@text@; border:1px solid @tipBorder@; border-radius:0; padding:2px 4px; }
 QMenu { background:@menuBg@; color:@text@; border:1px solid @menuBorder@; border-radius:8px; padding:4px; }
 QMenu::item { min-height:22px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }
 QMenu::item:selected { background:@menuHover@; }

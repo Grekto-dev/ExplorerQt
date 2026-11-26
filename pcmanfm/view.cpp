@@ -46,6 +46,8 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QTreeView>
+#include <QListView>
+#include <QPaintEvent>
 #include "explorercontent.h"
 #include "exploreranimation.h"
 #include <QMimeData>
@@ -174,15 +176,25 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
                 // hover event must not light a row when the pointer is not over the viewport.
                 const QPoint pos = child->viewport()->mapFromGlobal(QCursor::pos());
                 const bool real = child->viewport()->rect().contains(pos);
-                const int row = (real && child->indexAt(pos).isValid()) ? child->indexAt(pos).row() + 1 : 0;
+                const int row = real ? explorerHoverRowAt(child, pos) : 0;
                 if(child->property("explorerHoverRow").toInt() != row) {
                     child->setProperty("explorerHoverRow", row);
                     child->viewport()->update();
                 }
                 break;
             }
+            case QEvent::Paint:
+                // w7: Explorer lights the whole item in the icon modes; paint the plates under the delegate's icon and label
+                if(auto* list = qobject_cast<QListView*>(child)) {
+                    if(list->viewMode() == QListView::IconMode) {
+                        QPainter p(child->viewport());
+                        explorerPaintCellPlates(list, &p, static_cast<QPaintEvent*>(event)->region());
+                    }
+                }
+                break;
             case QEvent::Leave: case QEvent::HoverLeave:
-                if(child->property("explorerHoverRow").toInt() != 0) {
+                // also when the property was never set: the item views' own State_MouseOver (fallback) must not outlive the pointer
+                if(!child->property("explorerHoverRow").isValid() || child->property("explorerHoverRow").toInt() != 0) {
                     child->setProperty("explorerHoverRow", 0);
                     child->viewport()->update();
                 }

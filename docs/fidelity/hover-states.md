@@ -1,0 +1,118 @@
+# Hover e estados do item — onda 7
+
+Pedido do usuário: *"replicar o comportamento no windows explorer quando passamos o mouse sobre um item em cada um dos modos de visualização"*.
+Referência: só capturas (clean room) da VM Windows 11 pt-BR, 1440×900, **100 %**, `virsh screenshot` + entrada via QEMU (sem faixa do Windows-MCP),
+medidas com Python/PIL nos PNGs originais. Evidência: `.state/p8/w7h-ref/` (`vm/`, `app/`, `sheets/`, `tools/`, `MANIFEST.md`, `MANIFEST.sha256`,
+`measurements-{light,dark}.json`, `measurements-tooltip-dark.json`). Fixture da VM: 12 itens (`Alfa`, `Beta`, `arquivo.zip`, `codigo.py`, `documento.pdf`,
+`foto-azul.png`, `foto-verde.png`, `musica.mp3`, `notas.txt`, `planilha.csv`, `relatorio.txt`, nome longo), criada e apagada nesta rodada.
+Sequência de estados por modo (`tools/pass.py`): repouso → hover (item 5) → selecionado → selecionado+hover → hover em outro item com um selecionado → Ctrl+clique
+(2 selecionados) → hover no selecionado / no não selecionado → janela inativa (clique na barra de tarefas) → hover no selecionado / no não selecionado inativo.
+Tema claro **e** escuro, cada modo (xl, l, m, s, lista, detalhes, blocos, conteúdo).
+
+## O que o Windows faz (medido)
+
+| Estado | Claro | Escuro |
+|---|---|---|
+| Hover em item **não selecionado** | placa `#e5f3ff`, **sem borda**, canto suave (1 pixel mesclado, raio ajustado = 2) | `#4d4d4d`, sem borda |
+| Selecionado, **atual** (último clicado, janela ativa) | `#cce8ff` + borda 1 px `#000000` | `#505050` + `#c3c3c3` |
+| Selecionado, **não atual** (outro item selecionado é o atual) | `#cce8ff` + borda 1 px `#0078d4` | **`#626262` + `#60cdff`** |
+| Selecionado + **hover** (também o não atual) | olhar do atual: `#cce8ff` + `#000000` | `#505050` + `#c3c3c3` |
+| Janela **inativa**, selecionado (atual ou não) | `#d9d9d9` + `#949494` | `#333333` + `#2a2a2a` |
+| Janela inativa, hover em selecionado | olhar **ativo** (`#cce8ff` + `#000000`): o hover acorda a seleção | `#505050` + `#c3c3c3` |
+| Janela inativa, hover em não selecionado | `#e5f3ff` (igual ao ativo) | `#4d4d4d` |
+| Hover em área vazia / fora do item | nada | nada |
+| Hover com vários selecionados | só o item sob o ponteiro muda (os outros mantêm o próprio olhar) | idem |
+| Foco de teclado em item não selecionado | retângulo 1 px preto (visto depois de Ctrl+clique) | retângulo claro |
+
+Extensão da placa (hover, mesmo em claro e escuro; `measurements-*.json`):
+
+| Modo | Placa medida | Observação |
+|---|---|---|
+| Ícones extra grandes | 271×276 px (passo 308×277) | ícone **e** rótulo dentro da placa |
+| Ícones grandes | 105×116 (passo 113×132) | idem |
+| Ícones médios | 74 px de largura; altura ≥ 74 (a máscara do item de 1ª linha cortou o topo) | idem; **altura não medida por inteiro** |
+| Ícones pequenos | 207×28 (largura da coluna, passo vertical 31) | Windows flui da esquerda para a direita |
+| Lista | 328×32 (largura da coluna, passo 33) | |
+| Detalhes | **linha inteira**, todas as colunas (598×24 numa linha de 28; 2 px de folga em cima/embaixo; termina 4 px antes do último divisor) | o hover sobre Data/Tipo/Tamanho ou além do texto acende a mesma linha; sobre a área vazia da lista, nada |
+| Blocos | 186×52 (passo 56) | |
+| Conteúdo | 818×40 (linha de 48) | |
+
+Outros fatos medidos:
+* **Caixas de seleção:** `AutoCheckSelect=0` na VM (padrão do Windows 11): o hover **não** mostra caixa nenhuma em nenhum modo. A opção «Itens com caixas de seleção» ligada **não foi capturada** (não alterei a configuração do Explorer).
+* **Cursor:** seta normal sobre o item, em todos os modos (o `virsh screenshot` desenha o cursor).
+* **Dica de item (tooltip), escuro, Detalhes:** só aparece depois de um pequeno movimento dentro do item (um único salto absoluto do ponteiro não a abre). Aparece entre ~1,0 e 1,4 s depois (capturas a ~3 quadros/s: resolução de ~0,3 s) e entra com *fade* (um quadro intermediário). Caixa `#2b2b2b`, borda 1 px `#767676`, **cantos retos**, texto branco, canto superior esquerdo 1 px à direita e 19 px abaixo do ponteiro. Conteúdo, uma linha por propriedade:
+  * documento: `Tipo: Arquivo PY` / `Tamanho: 10 bytes` / `Data de modificação: 25/11/2026 21:26` (`Documento de Texto`, `Pasta compactada`, `Arquivo CSV`, `Microsoft Edge PDF Document`);
+  * imagem: `Tipo de item: Arquivo PNG` / `Dimensões: 256 x 180` / `Tamanho: 13,1 KB` (sem data); áudio: `Tipo de item: Arquivo MP3` / `Tamanho: 4,00 KB`;
+  * pasta vazia: `Data da criação: 25/11/2026 21:26` / `Pasta vazia`;
+  * tamanho: «N bytes» abaixo de 1 KB, depois 3 algarismos significativos **truncados** (`4,885` → `4,88 KB`), vírgula decimal;
+  * nome longo: a primeira linha repete o nome inteiro.
+
+## O que o app faz agora (implementado)
+
+| Modo | Hover | Selecionado / atual / hover / inativo | Dica | Testes |
+|---|---|---|---|---|
+| Ícones extra grandes, grandes, médios | placa do **item inteiro** (ícone + rótulo), sob o delegate; todo o retângulo da placa acende (não só o rótulo) | todos os estados da tabela acima | sim | `hoverPlateInEveryMode`, `iconModePlateCoversIconAndLabel`, `selectedStates` |
+| Ícones pequenos / Lista | linha do item (`CE_ItemViewItem`) | idem | sim | idem |
+| Detalhes | linha inteira (já era assim; agora com as cores medidas) | idem | sim | idem + `detailsHoverIsTheWholeRow` |
+| Blocos, Conteúdo | **não existem** no app (a libfm-qt não tem esses layouts; o menu os mostra desabilitados) | — | — | `viewModeTableMatchesTheMeasuredWindowsModes` |
+
+Mudanças de código (`pcmanfm/explorercontent.cpp|h`, gancho mínimo em `view.cpp`, `explorertokens.h`/`explorerchrome.cpp` para o tooltip):
+* tokens: hover `#e5f3ff` / `#4d4d4d` (antes `#d9eeff` / `#2e3a48`, que não se reproduziram), `selectedNonCurrent` (escuro `#626262`), bordas escuras `#60cdff` / `#2a2a2a`, inativo escuro `#333333`; raio do hover 2;
+* `paintRowPill`: regra única «atual **ou** sob o ponteiro ⇒ olhar enfatizado; senão janela inativa ⇒ cinza; senão não atual»; o hover vem **só** de `explorerHoverRow` (o `State_MouseOver` do Qt ficava velho: uma janela aberta sob o cursor antigo acendia um item que ninguém apontava);
+* modos de ícones: a libfm só pede ao estilo o retângulo do rótulo. `explorerPaintCellPlates` pinta, antes do delegate, as placas dos itens selecionados/sob o ponteiro/atual (`View::eventFilter`, `QEvent::Paint` da viewport); `explorerHoverRowAt` acende pela placa inteira (o `indexAt` da libfm só responde sobre ícone e rótulo);
+* `Leave` limpa o hover mesmo antes da primeira propriedade;
+* dica: `ExplorerFolderProxy::data(ToolTipRole)` → `explorerInfoTipText` (pt-BR, mesmo texto/ordem da VM); tooltip escuro `#2b2b2b` + `#767676`, cantos retos (o claro herda o canto reto — **inferido**).
+
+## NÃO MEDIDO / inferido / diferenças conhecidas (honestamente)
+
+* **Animação/fade do hover:** a placa já está na cor final no primeiro quadro (< 0,2–0,3 s depois do ponteiro); o `virsh screenshot` (~3 quadros/s) não resolve um fade curto. O app pinta sem fade. Não gravei com o gravador do guest (exigiria a faixa do Windows-MCP).
+* **DPR 150 %/200 %:** a VM só tem 100 %; os testes comparam as mesmas cores em px lógicos e leem o pixel do dispositivo (DPR 1, 1,5 e 2, ver abaixo).
+* **Dica no tema claro**, dica de **pasta não vazia** (o Windows lista o conteúdo; o app mostra só «Data da criação»), atraso exato da dica (±0,3 s), dica em Blocos/Conteúdo.
+* **Caixas de seleção** ligadas («Itens com caixas de seleção»): não capturado.
+* **Ícones médios**: altura da placa; **hover sobre cabeçalho de coluna** já estava medido (`#d9ebf9`) e não mudou.
+* **Retângulo de foco** em item não selecionado depois de um clique/Ctrl+clique: o Windows mostra, o app só depois de usar o teclado (decisão A07 anterior, não alterada).
+* **Ícones pequenos** fluem de cima para baixo na libfm (Windows: da esquerda para a direita); a placa tem a largura da coluna da libfm, não os 207 px do Windows.
+* **Placas vizinhas** dos modos de ícones encostam (a grade da libfm não tem o vão de 37 px do Windows); clicar na folga da placa (fora do ícone e do rótulo) ainda inicia o retângulo de seleção (comportamento da libfm), embora a placa acenda.
+* **Cantos:** selecionado mantém o raio 1 (já medido); só o hover passou a raio 2.
+* **Cores do tooltip claro e da dica em geral** vêm do token da barra (`#f9f9f9`/`#e9e9e9`), não de captura.
+* Durante a 1ª passada da VM o foco de teclado do Explorer ficou num item de teste e contaminou o hover (retângulo preto num item): essa passada foi descartada e preservada em `vm/v1-contaminated-focus/`; todas as medidas acima vêm da 2ª passada (foco no item 3 não selecionado, mapeado em `tools/pass.py`).
+
+## Leitura a olho das folhas de contato (retomada da onda 7)
+
+Folhas `sheets/cmp-{claro,escuro}-{xl,l,m,s,list,details}-{clean,fluent}.png` (VM à esquerda, app à direita), conferidas por inspeção visual e por recorte ampliado
+(xl claro/clean, selecionado). Cor, borda, raio e estados batem com a VM em todos os modos e nos dois temas; sem texto cortado pela placa. Diferenças **reais** que restam:
+
+| Diferença | Onde | Motivo / decisão |
+|---|---|---|
+| Placa dos modos de ícones 264×277 px (VM 270×275 no xl); vizinhas encostadas | xl, l, m | a grade da libfm-qt fixa a célula (já listado acima); **DIVERGÊNCIA**, fora de `explorercontent*` |
+| Ícones pequenos em coluna única, de cima para baixo, placa na largura da coluna da libfm | s | idem; Windows flui da esquerda para a direita |
+| Rótulo de «médios» quebra em outro ponto (`foto-azul.p/ng` na VM, uma linha no app) | m | largura da célula da libfm; **DIVERGÊNCIA** |
+| Miniatura da imagem diferente (sem sombra de 1 px da VM; fixture da VM tinha gradiente, a do app é azul liso) | xl, l, m | conteúdo do arquivo de teste e miniatura, não é hover; fora de escopo |
+| Retângulo de foco branco/preto num item não selecionado (VM, `arquivo.zip`, após clique) | todos | decisão A07 anterior mantida (já listado) |
+| Dica: «PNG File», «Compressed folder», «909 bytes» nas folhas | todos | as capturas do app rodam em `LC_ALL=C` (sem tradução pt-BR carregada) e com fixture de outro tamanho; o texto vem de `ctr()` e do mesmo formatador (`infoTipSizeText`, testado) |
+| Blocos e Conteúdo ausentes das folhas | — | o app não tem esses layouts (libfm-qt); nada a comparar |
+
+Nenhuma diferença de cor/geometria dentro de `explorercontent*` foi encontrada, então não houve correção de cor nesta retomada.
+
+### Próxima sessão de VM (ações exatas, **NÃO MEDIDO**)
+1. Tema **claro**: abrir a dica de item em Detalhes (mover 3 px dentro do item, esperar 2 s) e medir fundo/borda/texto; hoje herda o token da barra.
+2. Dica de **pasta não vazia** (o Windows lista o conteúdo): capturar uma pasta com 3 arquivos e uma com subpasta.
+3. Ativar «Itens com caixas de seleção» (Exibir → Mostrar) em Detalhes e Ícones médios; capturar hover, selecionado e selecionado+hover; **restaurar** a opção.
+4. Ícones médios: capturar um item que **não** esteja na 1ª linha para medir a altura inteira da placa.
+5. Animação: gravar com o gravador do guest (≥ 30 quadros/s) o hover entrando e saindo; hoje o app pinta sem fade.
+6. Blocos e Conteúdo: medir e só então decidir se vale um layout próprio (requer trabalho na libfm-qt).
+7. DPR 150 %/200 %: repetir hover/selecionado com a escala da VM em 150 %.
+
+### Gate
+O único vermelho do último gate fluent foi `explorer-about` por **timeout de 30 s sob carga** (3 frações em paralelo, `gvfsd` lento na ativação); isolado, com ambiente privado, passa em 1,7 s. Não tem relação com o hover.
+
+## Testes
+
+`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 44 casos por execução.
+* `hoverPlateInEveryMode` (claro/escuro × xl, l, m, s, lista, detalhes): repouso sem placa, hover = token medido, vizinho e área vazia sem placa, canto mesclado (sem borda no hover), cursor em seta;
+* `iconModePlateCoversIconAndLabel`: a placa cobre o ícone **e** o rótulo e para abaixo dele;
+* `selectedStates`: não atual, atual, hover em selecionado, hover em não selecionado com dois selecionados, janela inativa (outra janela ativa), hover em janela inativa — cor de preenchimento **e** borda;
+* `detailsHoverIsTheWholeRow`: o hover em qualquer coluna acende as outras; nada além da última coluna;
+* `infoTipSizeText`, `infoTipTextMatchesTheVm`, `modelServesTheInfoTip`: textos da dica iguais aos da VM.
+Em DPR 1 o ponteiro é real (`QTest::mouseMove` → `QCursor::pos` → filtro da view). A tela do plugin `offscreen` tem 800×600 pixels de **dispositivo**: em 1,5×/2× a maior parte da janela fica fora dela e a plataforma não entrega eventos de ponteiro, então nessas execuções o teste fixa o mesmo estado (`explorerHoverRow`) e exercita a parte que depende do DPR, a pintura.
+O contrato de contraste 3:1 do projeto (texto sobre a placa) e o `textfit` seguem verdes (`textfit-*`, `explorer-content*`); testes antigos que liam `#d9eeff` ou fixavam estados sintéticos com o ponteiro parado numa linha foram atualizados para a regra medida.
