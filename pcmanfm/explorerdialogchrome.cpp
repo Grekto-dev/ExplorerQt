@@ -33,6 +33,9 @@ public:
         setCursor(Qt::ArrowCursor);
     }
     void setRadius(qreal r) { radius_ = r; update(); }
+    // Caption::CloseOnly: a 32 x 30 target with the glyph 16 px from the right border column and 14.5 px from the strip's top (M-A: glyph x 133..142,
+    // y 10..19 in a 154 px frame).
+    void setCompact(bool on) { compact_ = on; setFixedSize(on ? 32 : 46, 30); update(); }
 protected:
     void enterEvent(QEnterEvent*) override { update(); }
     void leaveEvent(QEvent*) override { update(); }
@@ -52,14 +55,15 @@ protected:
             p.fillPath(path, red ? QColor(0xc4, 0x2b, 0x1c) : (isDown() ? theme_->pressed : theme_->hover));
         }
         const QColor ink = red ? QColor(Qt::white) : (isEnabled() ? theme_->titleText : theme_->glyphDim);
-        p.setPen(QPen(ink, 1));
-        const QPointF c(width() / 2.0, height() / 2.0);
+        p.setPen(QPen(ink, compact_ ? 1.25 : 1));   // the 10 x 10 X of the dialogs is a touch heavier than the 11 x 11 of a full caption
+        const QPointF c(compact_ ? std::floor(width() / 2.0) + 0.5 : width() / 2.0, compact_ ? 14.5 : height() / 2.0);
         switch(kind_) {
         case Minimize: p.drawLine(QPointF(c.x() - 5, c.y() + 0.5), QPointF(c.x() + 5, c.y() + 0.5)); break;
         case Maximize: p.setBrush(Qt::NoBrush); p.drawRect(QRectF(c.x() - 4.5, c.y() - 4.5, 9, 9)); break;
         case Close:
-            p.drawLine(c + QPointF(-5, -5), c + QPointF(5, 5));
-            p.drawLine(c + QPointF(-5, 5), c + QPointF(5, -5));
+            { const qreal r = compact_ ? 4.5 : 5;
+              p.drawLine(c + QPointF(-r, -r), c + QPointF(r, r));
+              p.drawLine(c + QPointF(-r, r), c + QPointF(r, -r)); }
             break;
         }
     }
@@ -67,6 +71,7 @@ private:
     Kind kind_;
     const ExplorerDialogTheme* theme_;
     qreal radius_;
+    bool compact_ = false;
 };
 
 }  // namespace
@@ -76,7 +81,7 @@ ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
     t.dark = dark;
     for(QColor* c : {&t.footer, &t.footerSeparator, &t.accent, &t.accentDark, &t.msgButtonFill, &t.msgButtonBorder, &t.msgButtonBorderBottom,
                      &t.msgButtonHover, &t.msgButtonHoverBorder, &t.msgButtonPressed, &t.msgButtonPressedBorder, &t.msgDefaultBorder,
-                     &t.msgFocusDots, &t.msgDisabledText})
+                     &t.msgFocusDots, &t.msgDisabledText, &t.instruction})
         *c = QColor(Qt::transparent);   // an invalid QColor reports alpha 255
 
     if(dark) {   // pixels of the Windows 11 dark copy dialog (VM, 100 %)
@@ -99,6 +104,7 @@ ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
         t.msgButtonHover = QColor(61, 61, 61); t.msgButtonHoverBorder = QColor(155, 155, 155);
         t.msgButtonPressed = QColor(38, 38, 38); t.msgButtonPressedBorder = QColor(110, 110, 110);
         t.msgDefaultBorder = QColor(204, 204, 204); t.msgFocusDots = QColor(255, 255, 255); t.msgDisabledText = QColor(121, 121, 121);
+        t.instruction = QColor(96, 205, 255);
     } else {     // pixels of the light copy dialog
         t.body = QColor(255, 255, 255);       t.border = QColor(173, 173, 173);
         t.titleBar = QColor(243, 243, 243);   t.titleText = QColor(0, 0, 0);
@@ -120,6 +126,7 @@ ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
         t.msgButtonHover = QColor(224, 238, 251); t.msgButtonHoverBorder = QColor(0, 120, 212);
         t.msgButtonPressed = QColor(204, 228, 247); t.msgButtonPressedBorder = QColor(0, 84, 153);
         t.msgDefaultBorder = QColor(0, 120, 212); t.msgFocusDots = QColor(0, 0, 0); t.msgDisabledText = QColor(160, 160, 160);
+        t.instruction = QColor(0, 51, 153);
     }
     return t;
 }
@@ -180,10 +187,11 @@ void ExplorerDialogChrome::setVisibleSize(int width, int height) {
 
 void ExplorerDialogChrome::layoutButtons() {
     const int right = margin_ + visible_.width() - 1;   // inside the right border
-    close_->move(right - 46, margin_ + 1);
+    const bool full = caption_ == Caption::Full;
+    static_cast<CaptionButton*>(close_)->setCompact(!full);
+    close_->move(right - close_->width(), margin_ + 1);
     maximize_->move(right - 92, margin_ + 1);
     minimize_->move(right - 138, margin_ + 1);
-    const bool full = caption_ == Caption::Full;
     minimize_->setVisible(full);
     maximize_->setVisible(full);
     for(QWidget* b : {minimize_, maximize_, close_}) b->raise();
@@ -256,7 +264,7 @@ void ExplorerDialogChrome::paint(QPainter& p) {
     p.setFont(f);
     p.setPen(theme_.titleText);
     const qreal left = full ? 31 : 10;
-    const qreal reserve = full ? 138 : 46;
+    const qreal reserve = full ? 138 : 32;
     const QRectF textRect(fr.x() + left, fr.y() + 1, fr.width() - left - reserve, 30);
     p.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, QFontMetrics(f).elidedText(title_, Qt::ElideRight, int(textRect.width())));
 }

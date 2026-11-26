@@ -22,3 +22,16 @@ foreach(_dpr IN ITEMS 1 1.5 2)
             ENVIRONMENT "${_msgbox_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};TEXTFIT_FONT_SCALE=${_font}")
     endforeach()
 endforeach()
+
+# Optional: a dressed QMessageBox on a PRIVATE nested Xephyr with a real window manager (`-DEXPLORER_X11_TESTS=ON`, `ctest -L x11`): metacity without a
+# compositor (opaque + mask) and muffin with one (ARGB + the 24 px shadow margin). The probe is a throwaway executable. Absent tools => skipped (77).
+if(EXPLORER_X11_TESTS)
+    add_executable(msgbox_probe msgbox_probe.cpp)
+    target_include_directories(msgbox_probe PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+    target_link_libraries(msgbox_probe PRIVATE pcmanfm-core)
+    foreach(_wm none compositor)
+        add_test(NAME msgbox-x11-${_wm} COMMAND ${PROJECT_SOURCE_DIR}/tests/run_msgbox_x11.sh $<TARGET_FILE:msgbox_probe> ${_wm} ${CMAKE_BINARY_DIR}/msgbox-x11-${_wm})
+        set_tests_properties(msgbox-x11-${_wm} PROPERTIES LABELS "x11;optional" TIMEOUT 300 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
+            ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+    endforeach()
+endif()

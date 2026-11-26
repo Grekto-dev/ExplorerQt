@@ -5,6 +5,7 @@
 #include "application.h"
 #include "explorerdialogchrome.h"
 #include "explorermessagebox.h"
+#include "explorerwindowshape.h"
 #include "settings.h"
 #include "textfit.h"
 
@@ -27,6 +28,7 @@
 
 using Spec = ExplorerMessageBoxSpec;
 using Sev = Spec::Severity;
+using Role = Spec::Role;
 constexpr int kNamed = 0x10000000;
 
 namespace {
@@ -116,7 +118,11 @@ private Q_SLOTS:
         QCOMPARE(baseSpec(Sev::Information, QMessageBox::Ok, false).resolvedEscapeId(), int(QMessageBox::Ok));            // a lone button
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Ok | QMessageBox::Cancel, false).resolvedEscapeId(), int(QMessageBox::Cancel));
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel, false).resolvedEscapeId(), int(QMessageBox::Cancel));
-        QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false).resolvedEscapeId(), int(QMessageBox::No));   // a lone No / Reject
+        // Sim / Não: Windows' MessageBox has no Esc and a disabled X (M-A, measured); the Explorer's own boxes (Shell) close with Não.
+        QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false).resolvedEscapeId(), -1);
+        Spec shell = baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false);
+        shell.profile = Spec::Profile::Shell;
+        QCOMPARE(shell.resolvedEscapeId(), int(QMessageBox::No));
         Spec none;
         none.buttons = {{kNamed+0, QStringLiteral("A"), Spec::Role::Accept}, {kNamed+1, QStringLiteral("B"), Spec::Role::Accept}};
         QCOMPARE(none.resolvedEscapeId(), -1);   // two ordinary choices: no Esc, the X is disabled (as the Win32 box)
@@ -190,7 +196,7 @@ private Q_SLOTS:
         // The X is the only caption button and it is a 46 x 30 target in the strip's right end.
         QVERIFY(panel->chrome()->closeButton()->isVisible());
         QVERIFY(!panel->chrome()->minimizeButton()->isVisible());
-        QCOMPARE(panel->chrome()->closeButtonRect().size(), QSize(46, 30));
+        QCOMPARE(panel->chrome()->closeButtonRect().size(), QSize(32, 30));
         QCOMPARE(panel->chrome()->caption(), ExplorerDialogChrome::Caption::CloseOnly);
     }
     void buttonMetricsShell() { buttonMetrics(Spec::Profile::Shell, QSize(66, 21), 8, 40); }
@@ -232,6 +238,84 @@ private Q_SLOTS:
         QVERIFY(longBox.panel()->visibleSize().height() > shortBox.panel()->visibleSize().height() + 30);   // it wrapped
         QVERIFY(show(&longBox).isEmpty());
         QVERIFY(longBox.width() < QGuiApplication::primaryScreen()->availableGeometry().width());
+    }
+
+    void win32FramesMatchTheVmMeasurements() {
+        // M-A (frame = client + 2 wide, + 32 high): 1 / 2 / 3 buttons with an icon and a short text: 154 / 202 / 286 x 152; no icon, OK: 119 x 133.
+        struct Case { QMessageBox::StandardButtons buttons; Sev sev; int w, h; const char* name; };
+        const QList<Case> cases = {
+            {QMessageBox::Ok, Sev::Critical, 154, 152, "OK"}, {QMessageBox::Ok | QMessageBox::Cancel, Sev::Warning, 202, 152, "OK/Cancel"},
+            {QMessageBox::Yes | QMessageBox::No, Sev::Question, 202, 152, "Yes/No"},
+            {QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel, Sev::Information, 286, 152, "Yes/No/Cancel"},
+            {QMessageBox::Ok, Sev::None, 119, 133, "no icon"}};
+        for(const Case& c : cases) {
+            ExplorerMessageBox box;
+            box.setProfile(Spec::Profile::Win32);
+            box.setSeverity(c.sev);
+            box.setText(QStringLiteral("Ok."));
+            box.setStandardButtons(c.buttons);
+            box.ensureBuilt();
+            QCOMPARE_NE(box.panel(), nullptr);
+            const int h = c.sev == Sev::None ? 31 + 23 + box.panel()->textLabel()->height() + 21 + 42 + 1 : c.h;   // no icon: body = 23 + text + 21 (133 with Segoe's 15 px line)
+            QVERIFY2(box.panel()->visibleSize() == QSize(c.w, h), qPrintable(QStringLiteral("%1: %2x%3").arg(QLatin1String(c.name)).arg(box.panel()->visibleSize().width()).arg(box.panel()->visibleSize().height())));
+        }
+        // Geometry of the 1-button box: icon (22, 54) 32 x 32, OK slot 75 x 23 at (63, 119), strip from y = 109.
+        ExplorerMessageBox box;
+        box.setProfile(Spec::Profile::Win32);
+        box.setSeverity(Sev::Critical);
+        box.setText(QStringLiteral("Ok."));
+        box.setStandardButtons(QMessageBox::Ok);
+        QVERIFY(show(&box).isEmpty());
+        const QPoint o = box.panel()->frameRect().topLeft();
+        QCOMPARE(box.panel()->iconRect(), QRect(o + QPoint(22, 54), QSize(32, 32)));
+        QCOMPARE(box.panel()->buttons()[0]->geometry(), QRect(o + QPoint(63, 119), QSize(75, 23)));
+        QCOMPARE(box.panel()->footerRect().top() - o.y(), 109);
+        QCOMPARE(box.panel()->textLabel()->x() - o.x(), 63);
+        const QPixmap pm = shotOf(&box);
+        const ExplorerDialogTheme t = ExplorerDialogTheme::of(false);
+        QVERIFY(near(px(pm, o.x() + 63.4, o.y() + 119.4), t.footer));                    // the 1 px of the slot outside the drawn button
+        QVERIFY2(lineNear(pm, o.x() + 100, o.y() + 119.5, o.y() + 121.5, t.msgDefaultBorder), "default button border (#0078D4) at y = 120");
+        QVERIFY(near(px(pm, o.x() + 100, o.y() + 125), t.msgButtonFill));                // 73 x 21 drawn
+    }
+    void win32TextWrapsAt320AndTheBoxStopsAt412() {
+        ExplorerMessageBox box;
+        box.setProfile(Spec::Profile::Win32);
+        box.setSeverity(Sev::Critical);
+        box.setText(QStringLiteral("Não foi possível concluir a operação porque o arquivo está sendo usado por outro processo. Feche o programa que está usando o arquivo e tente novamente. Se o problema persistir, reinicie o computador ou entre em contato com o administrador do sistema para obter ajuda adicional sobre este assunto."));
+        box.setStandardButtons(QMessageBox::Ok);
+        box.ensureBuilt();
+        auto* p = box.panel();
+        const qreal scale = std::max<qreal>(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0);
+        QCOMPARE(p->visibleSize().width(), 63 + qRound(320 * scale) + 29);   // 412 at 100 %
+        QVERIFY(p->textLabel()->width() <= qRound(320 * scale));
+        QCOMPARE(p->textLabel()->y() - p->frameRect().y(), 31 + 23);            // taller than the icon: the text starts at the icon's top
+        // body = 23 + text + 21, strip 42, border 1
+        QCOMPARE(p->visibleSize().height(), 31 + 23 + p->textLabel()->height() + 21 + 42 + 1);
+    }
+    void win32BoxIsLightEvenInADarkApp() {
+        const QPalette old = QApplication::palette();
+        QPalette dark;
+        dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+        QApplication::setPalette(dark);
+        ExplorerMessageBox win32, shell;
+        win32.setProfile(Spec::Profile::Win32);
+        shell.setProfile(Spec::Profile::Shell);
+        for(ExplorerMessageBox* b : {&win32, &shell}) { b->setText(QStringLiteral("x")); b->setStandardButtons(QMessageBox::Ok); b->ensureBuilt(); }
+        QVERIFY(!win32.panel()->dark());   // measured: identical in light and dark
+        QVERIFY(shell.panel()->dark());    // Explorer's own boxes follow the theme ("Excluir Arquivo" is dark)
+        QApplication::setPalette(old);
+    }
+    void boxesAreCentredOnTheMonitorNotOnTheirOwner() {
+        QWidget owner;
+        owner.setGeometry(10, 10, 300, 200);
+        owner.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner));
+        ExplorerMessageBox box(Sev::Information, QStringLiteral("T"), QStringLiteral("Ok."), QMessageBox::Ok, &owner);
+        QVERIFY(show(&box).isEmpty());
+        const QRect screen = owner.screen()->geometry();
+        const QRect visible(box.pos() + box.panel()->frameRect().topLeft(), box.panel()->visibleSize());
+        QVERIFY2(std::abs(visible.center().x() - screen.center().x()) <= 1 && std::abs(visible.center().y() - screen.center().y()) <= 1,
+                 qPrintable(QStringLiteral("box %1,%2 %3x%4 screen centre %5,%6").arg(visible.x()).arg(visible.y()).arg(visible.width()).arg(visible.height()).arg(screen.center().x()).arg(screen.center().y())));
     }
 
     // ---- severity icons ---------------------------------------------------------------------------------------------------
@@ -349,6 +433,49 @@ private Q_SLOTS:
         key(&box, Qt::Key_Left);
         QCOMPARE(box.focusWidget(), p->buttonForId(QMessageBox::No));
         QTimer::singleShot(0, &box, [&] { key(&box, Qt::Key_Space); });
+        QCOMPARE(box.exec(), int(QMessageBox::No));
+    }
+    void yesNoHasNoEscapeInTheWin32BoxButAShellBoxClosesWithNo() {
+        {   // measured (M-A): Sim / Não, Esc and Alt+F4 are ignored and the X is disabled
+            ExplorerMessageBox box;
+            box.setProfile(Spec::Profile::Win32);
+            box.setText(QStringLiteral("Salvar?"));
+            box.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY(!box.panel()->chrome()->closeEnabled());
+            key(&box, Qt::Key_Escape);
+            box.close();
+            QVERIFY(box.isVisible());
+            QTimer::singleShot(0, &box, [&] { box.panel()->buttonForId(QMessageBox::Yes)->click(); });
+            QCOMPARE(box.exec(), int(QMessageBox::Yes));
+        }
+        {   // the Explorer's own "Renomear Arquivo" has a working X
+            ExplorerMessageBox box;
+            box.setProfile(Spec::Profile::Shell);
+            box.setText(QStringLiteral("Renomear?"));
+            box.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY(box.panel()->chrome()->closeEnabled());
+            QTimer::singleShot(0, &box, [&] { key(&box, Qt::Key_Escape); });
+            QCOMPARE(box.exec(), int(QMessageBox::No));
+        }
+        {   // a real QMessageBox with Yes / No: same as Qt's own box (no Esc)
+            QMessageBox box(QMessageBox::Question, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->chrome()->closeEnabled());
+            key(&box, Qt::Key_Escape);
+            QVERIFY(box.isVisible());
+            box.close();
+        }
+    }
+    void bareMnemonicLetterFiresTheButton() {   // "tecla N -> Não" (M-A)
+        ExplorerMessageBox box;
+        box.setText(QStringLiteral("Salvar?"));
+        box.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+        box.addButton(QStringLiteral("&Talvez"), Role::Normal);
+        QVERIFY(show(&box).isEmpty());
+        QVERIFY(!QKeySequence::mnemonic(box.panel()->buttonForId(QMessageBox::No)->text()).isEmpty());
+        QTimer::singleShot(0, &box, [&] { QTest::keyClick(&box, Qt::Key_N); });
         QCOMPARE(box.exec(), int(QMessageBox::No));
     }
     void staticApiReturnsTheClickedStandardButton() {
@@ -500,11 +627,21 @@ private Q_SLOTS:
         QVERIFY(dressed);
         QCOMPARE(r, QMessageBox::No);
     }
-    void filterFollowsTheLightAndDarkPalette() {
+    void filterFollowsThePaletteForShellBoxesAndKeepsWin32BoxesLight() {
+        QCOMPARE(ExplorerMessageBoxFilter::profile(), Spec::Profile::Win32);   // the default of the filter (kDefaultProfile)
         const QPalette old = QApplication::palette();
         QPalette dark;
         dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
         QApplication::setPalette(dark);
+        {   // Win32 profile: white even in a dark app (Windows' MessageBox is)
+            QMessageBox box(QMessageBox::Information, QStringLiteral("T"), QStringLiteral("claro no escuro"), QMessageBox::Ok);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->dark());
+            const QPixmap pm = shotOf(&box);
+            const QRect fr = ExplorerMessageBoxFilter::panelOf(&box)->frameRect();
+            QVERIFY(near(px(pm, fr.right() - 6, fr.y() + 60), QColor(255, 255, 255)));
+        }
+        ExplorerMessageBoxFilter::setProfile(Spec::Profile::Shell);
         {
             QMessageBox box(QMessageBox::Information, QStringLiteral("T"), QStringLiteral("escuro"), QMessageBox::Ok);
             QVERIFY(show(&box).isEmpty());
@@ -520,10 +657,8 @@ private Q_SLOTS:
             QMessageBox box(QMessageBox::Information, QStringLiteral("T"), QStringLiteral("claro"), QMessageBox::Ok);
             QVERIFY(show(&box).isEmpty());
             QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->dark());
-            const QPixmap pm = shotOf(&box);
-            const QRect fr = ExplorerMessageBoxFilter::panelOf(&box)->frameRect();
-            QVERIFY(near(px(pm, fr.right() - 6, fr.y() + 60), QColor(255, 255, 255)));
         }
+        ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
         QApplication::setPalette(old);
     }
 
@@ -534,12 +669,14 @@ private Q_SLOTS:
         box.setText(QStringLiteral("Sombra."));
         box.setStandardButtons(QMessageBox::Ok);
         QVERIFY(show(&box).isEmpty());
-        QCOMPARE(box.panel()->chrome()->margin(), 12);
-        QCOMPARE(box.size(), box.panel()->visibleSize() + QSize(24, 24));
-        QCOMPARE(box.panel()->frameRect().topLeft(), QPoint(12, 12));
+        const int mg = ExplorerDialogChrome::kShadowMargin;
+        QCOMPARE(mg, PCManFM::ExplorerWindowShape::kShadowMargin);   // one shadow for the window and its dialogs (M-A: same DWM shadow)
+        QCOMPARE(box.panel()->chrome()->margin(), mg);
+        QCOMPARE(box.size(), box.panel()->visibleSize() + QSize(2 * mg, 2 * mg));
+        QCOMPARE(box.panel()->frameRect().topLeft(), QPoint(mg, mg));
         const QPixmap pm = shotOf(&box);
         QVERIFY(px(pm, 1, box.height() / 2).alpha() < 40);                        // outside the frame: shadow only (faint)
-        QVERIFY(px(pm, 12 + 40, 12 + 12).alpha() == 255);                         // inside the frame
+        QVERIFY(px(pm, mg + 40, mg + 12).alpha() == 255);                         // inside the frame
         qputenv("EXPLORER_MSGBOX_SHADOW", "0");
     }
 
@@ -595,6 +732,79 @@ private Q_SLOTS:
             QVERIFY(box.panel()->dataRect().bottom() < box.panel()->footerRect().top());
             QVERIFY(box.panel()->dataLabels()[0]->x() > box.panel()->textLabel()->x());
             save(shotOf(&box), dark ? QStringLiteral("rich-dark") : QStringLiteral("rich-light"));
+        }
+    }
+
+    void taskDialogInstructionLooksLikeRenomearArquivo() {
+        ExplorerMessageBox box;
+        box.setProfile(Spec::Profile::Shell);
+        box.setAppearance(Spec::Appearance::Light);
+        box.setTitle(QStringLiteral("Renomear Arquivo"));
+        box.setSeverity(Sev::None);
+        box.setText(QStringLiteral("Deseja renomear \"doc.txt\" como \"existe (2).txt\"?"));
+        box.setInformativeText(QStringLiteral("Já há um arquivo com o mesmo nome neste local."));
+        box.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+        box.setDefaultButton(QMessageBox::Yes);
+        auto spec = box.spec();
+        QVERIFY(!spec.instruction);
+        box.setInstruction(true);
+        QVERIFY(show(&box).isEmpty());
+        auto* p = box.panel();
+        const QPoint o = p->frameRect().topLeft();
+        QCOMPARE(p->textLabel()->x() - o.x(), 11);                  // no icon: text at x = 11 (measured)
+        QCOMPARE(p->textLabel()->y() - o.y(), 31 + 10);             // the instruction line 10 px under the strip
+        QVERIFY(QFontInfo(p->textLabel()->font()).pixelSize() > QFontInfo(p->informativeLabel()->font()).pixelSize());   // 12 pt over 9 pt
+        QVERIFY(!p->iconRect().isValid() || p->iconRect().isNull());
+        QCOMPARE(p->visibleSize().width() - (p->textLabel()->x() - o.x() + p->textLabel()->width()), 15);   // 15 px of air to the right
+        const QPixmap pm = shotOf(&box);
+        save(pm, QStringLiteral("renomear-arquivo-light"));
+        // The instruction is painted in #003399: some pixel of its label is close to it.
+        bool blue = false;
+        const QRect r = p->textLabel()->geometry();
+        for(int y = r.top(); y < r.bottom() && !blue; ++y) for(int x = r.left(); x < r.right() && !blue; ++x) blue = near(px(pm, x, y), QColor(0, 51, 153), 18);
+        QVERIFY(blue);
+        // ... and the secondary text is black.
+        bool black = false;
+        const QRect r2 = p->informativeLabel()->geometry();
+        for(int y = r2.top(); y < r2.bottom() && !black; ++y) for(int x = r2.left(); x < r2.right() && !black; ++x) black = near(px(pm, x, y), QColor(0, 0, 0), 30);
+        QVERIFY(black);
+    }
+    void captureShellReferences() {
+        for(bool dark : {false, true}) {
+            {   // "Renomear": warning, two paragraphs, Sim / Não
+                ExplorerMessageBox b;
+                b.setProfile(Spec::Profile::Shell);
+                b.setAppearance(dark ? Spec::Appearance::Dark : Spec::Appearance::Light);
+                b.setTitle(QStringLiteral("Renomear"));
+                b.setSeverity(Sev::Warning);
+                b.setText(QStringLiteral("Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável."));
+                b.setInformativeText(QStringLiteral("Tem certeza de que deseja alterá-la?"));
+                b.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+                b.setDefaultButton(QMessageBox::Yes);
+                QVERIFY(show(&b).isEmpty());
+                save(shotOf(&b), dark ? QStringLiteral("renomear-dark") : QStringLiteral("renomear-light"));
+            }
+            {   // "Excluir Arquivo": its own layout (icon 17,13; text 62; 24 px buttons)
+                ExplorerMessageBox b;
+                b.setProfile(Spec::Profile::Shell);
+                b.setAppearance(dark ? Spec::Appearance::Dark : Spec::Appearance::Light);
+                b.setTitle(QStringLiteral("Excluir Arquivo"));
+                b.setSeverity(Sev::Warning);
+                b.setLayoutOverrides(17, 13, 62, 24);
+                b.setMinimumButtonWidth(87);
+                b.setText(QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?"));
+                QPixmap thumb(40, 52);
+                thumb.fill(QColor(240, 240, 240));
+                b.setDataLines({QStringLiteral("lixo-teste.txt"), QStringLiteral("Tipo: Documento de Texto"), QStringLiteral("Tamanho: 41 bytes"),
+                                QStringLiteral("Data de modificação: 21/11/2026 22:14"), QStringLiteral("Local original:"),
+                                QStringLiteral("C:\\Users\\Public\\ExplorerFidelityPhase5\\task-owned\\pass2")}, thumb);
+                b.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+                b.setDefaultButton(QMessageBox::Yes);
+                QVERIFY(show(&b).isEmpty());
+                QCOMPARE(b.panel()->iconRect().topLeft() - b.panel()->frameRect().topLeft(), QPoint(17, 31 + 13));
+                QCOMPARE(b.panel()->buttons()[0]->size(), QSize(87, 24));
+                save(shotOf(&b), dark ? QStringLiteral("excluir-dark") : QStringLiteral("excluir-light"));
+            }
         }
     }
 

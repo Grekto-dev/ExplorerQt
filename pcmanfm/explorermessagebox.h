@@ -24,6 +24,7 @@
 class ExplorerDialogChrome;
 struct ExplorerDialogTheme;
 class QAbstractButton;
+class QKeyEvent;
 class QLabel;
 
 struct ExplorerMessageBoxSpec {
@@ -31,14 +32,15 @@ struct ExplorerMessageBoxSpec {
     // Accept: affirmative (OK, Yes, Retry...); Reject: negative / cancelling (No, Cancel, Abort...); Destructive: the button that
     // does the irreversible thing (never the automatic default); Normal: anything else.
     enum class Role { Accept, Reject, Destructive, Normal };
-    // Shell: the Explorer's own boxes ("Renomear", "Excluir Arquivo": 66 x 21 buttons, 40 px strip, measured). Win32: the classic
-    // MessageBox() (75 x 23 buttons, 42 px strip, no line; measured by the M-A session).
+    // Shell: the Explorer's own boxes ("Renomear", "Excluir Arquivo": 66 x 21 buttons, 40 px strip, measured; they follow the dark
+    // theme). Win32: the classic MessageBox() (75 x 23 slots, 42 px strip, no line; measured by the M-A session, IDENTICAL in light and
+    // dark: Windows does not darken it).
     enum class Profile { Shell, Win32 };
-    // FollowApp: dark when the application palette is dark. Light: always light (what the Win32 MessageBox does even in dark mode).
+    // FollowApp: dark when the application palette is dark, EXCEPT for Profile::Win32, which is light like Windows' own. Light / Dark force.
     enum class Appearance { FollowApp, Light, Dark };
 
     struct Button {
-        int id = 0;               // QMessageBox::StandardButton value for the standard ones, any other int (>= 0x10000) for named ones
+        int id = 0;               // QMessageBox::StandardButton value for the standard ones, any other int (>= kFirstNamedId) for named ones
         QString text;             // may carry a '&' mnemonic (Alt+key works; no underline is painted, like Windows without keyboard cues)
         Role role = Role::Normal;
         bool enabled = true;
@@ -57,6 +59,11 @@ struct ExplorerMessageBoxSpec {
     // (Qt's own rule would pick the first Accept, i.e. "Yes"). A DECLARED default is always honoured, whatever it is.
     bool safeDefault = true;
     int minButtonWidth = 0;       // 0 = the profile's (66 / 75)
+    // TaskDialog look of the main text (Windows' "Renomear Arquivo": 12 pt, #003399 in light): the secondary text stays 9 pt black.
+    bool instruction = false;
+    // Layout overrides in frame px (-1 = the profile's): for boxes whose measured layout differs from the profile ("Excluir Arquivo":
+    // iconX 17, iconTop 13, textX 62, buttonHeight 24).
+    int iconX = -1, iconTop = -1, textX = -1, buttonHeight = -1;
     Profile profile = Profile::Shell;
     Appearance appearance = Appearance::FollowApp;
 
@@ -64,14 +71,21 @@ struct ExplorerMessageBoxSpec {
     QList<Button> orderedButtons() const;
     int resolvedEscapeId() const;     // -1 = none: the X is disabled and Esc does nothing (Windows with only Yes / No)
     int resolvedDefaultId() const;    // -1 only when there is no button
+    static constexpr int kFirstNamedId = 0x10000000;   // above every QMessageBox::StandardButton value
     static int standardRank(int id);
     static Button standard(QMessageBox::StandardButton button, const QString& text = QString());
 };
 
 // Logical pixels at 100 % and 96 dpi, from the VM captures (docs/fidelity/message-boxes.md has the table with the source of each).
 struct ExplorerMessageBoxMetrics {
-    int titleHeight, iconSize, iconX, iconTop, textX, textXNoIcon, textTop, textRight, textBottom, minBodyHeight;
+    int titleHeight, iconSize, iconX, iconTop, textX, textXNoIcon, textTop, textRight, textRightNoIcon, textBottom, minBodyHeight;
+    int instructionTop;       // y of the instruction line under the strip when the main text is an instruction
     int footerPadTop, footerPadBottom, buttonHeight, buttonMinWidth, buttonGap, buttonRight, buttonLeftMin, buttonTextPad;
+    int buttonInset;          // the visible button is the slot minus this on every side (Win32: 73 x 21 drawn in a 75 x 23 slot)
+    int buttonGapAlt;         // every second gap is this much wider (Win32: 8, 9, 8, ... by rounding)
+    int minWidthWithIcon;     // frame width below which a box with an icon never goes (Win32: 154)
+    int textTopCentered;      // one line next to the icon: centred on it plus this bias (Win32: 33 for a 15 px line); else textTop
+    bool multiLineAtIconTop;  // text taller than the icon starts at iconTop (Win32) instead of textTop
     int footerSeparator;      // 1 = a line over the strip (Shell light), 0 = none
     int maxTextWidth, minWidth;
     int dataThumbX, dataTextX, dataLinePitch;
@@ -109,6 +123,9 @@ public:
     QLabel* informativeLabel() const { return info_; }
     QList<QLabel*> dataLabels() const { return dataLabels_; }
     void focusDefaultButton();
+    bool pressMnemonic(const QKeyEvent* event);   // a bare letter that is a button's mnemonic clicks it (Windows dialogs do)
+    // Moves `host` so that the visible frame is centred on the available area of the screen of `reference` (or of the cursor).
+    static void centerOnScreen(QWidget* host, const QSize& visible, int margin, const QWidget* reference);
     // Paints a severity icon (the hand-drawn SVG, or `custom`) into `target` of `painter`.
     static void paintIcon(QPainter* painter, const QRectF& target, Spec::Severity severity, const QPixmap& custom, qreal dpr);
     static QPixmap severityPixmap(Spec::Severity severity, int logicalSize, qreal dpr);
@@ -170,10 +187,15 @@ public:
     void setEscapeButton(int id);
     void setSafeDefault(bool safe);
     void setMinimumButtonWidth(int px);
+    void setInstruction(bool instruction);                                  // TaskDialog look of the main text
+    void setLayoutOverrides(int iconX, int iconTop, int textX, int buttonHeight);   // -1 keeps the profile's
     void setProfile(Profile profile);
     void setAppearance(Appearance appearance);
     const ExplorerMessageBoxSpec& spec() const { return spec_; }
 
+    // Windows centres a message box on the MONITOR, not on its owner (M-A: the box stayed put when the owner moved). Set to keep the
+    // position the caller chose.
+    void setKeepPosition(bool keep) { keepPosition_ = keep; }
     int clickedId() const { return clicked_; }
     QAbstractButton* button(int id) const;
     QAbstractButton* clickedButton() const;
@@ -211,8 +233,9 @@ private:
     ExplorerMessageBoxSpec spec_;
     ExplorerMessageBoxPanel* panel_ = nullptr;
     int clicked_ = 0;
-    int nextId_ = 0x10000;
+    int nextId_ = 0x10000000;
     bool dirty_ = true;
+    bool keepPosition_ = false;
 };
 
 // Application-wide, opt-in: dress every QMessageBox that does not opt out. Install once (Application's constructor does it).
@@ -223,6 +246,8 @@ class ExplorerMessageBoxFilter : public QObject {
     Q_OBJECT
 public:
     static constexpr bool kEnabledByDefault = true;
+    // What an existing QMessageBox is dressed as: Windows' MessageBox (measured by M-A). The L2/L3 builders ask for Profile::Shell.
+    static constexpr ExplorerMessageBoxSpec::Profile kDefaultProfile = ExplorerMessageBoxSpec::Profile::Win32;
     static void install(QObject* application);          // idempotent
     static bool enabled();
     static void setEnabled(bool enabled);                // ignored while EXPLORER_MSGBOX_SKIN is set

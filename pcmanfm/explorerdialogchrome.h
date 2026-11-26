@@ -34,6 +34,7 @@ struct ExplorerDialogTheme {
     QColor msgButtonFill, msgButtonBorder, msgButtonBorderBottom;   // ordinary push button
     QColor msgButtonHover, msgButtonHoverBorder, msgButtonPressed, msgButtonPressedBorder;
     QColor msgDefaultBorder, msgFocusDots, msgDisabledText;
+    QColor instruction;   // TaskDialog main instruction ("Deseja renomear ...?"): #003399 measured in light, the dark one is INFERRED
     // Measured palettes (dark #2C2C2C body, light white body), see the doc.
     static ExplorerDialogTheme of(bool dark);
     // Decided from the application palette (like the rest of the app); EXPLORER_TRANSFER_THEME=dark|light forces it.
@@ -44,7 +45,7 @@ class ExplorerDialogChrome : public QObject {
     Q_OBJECT
 public:
     static constexpr int kTitleHeight = 31;      // 1 px border + 30 px strip (y 152..182 on the VM)
-    static constexpr int kShadowMargin = 12;     // transparent margin around the frame when composited on X11 (ExplorerWindowShape::kDialogShadowMargin)
+    static constexpr int kShadowMargin = 24;     // transparent margin around the frame when composited on X11 (= ExplorerWindowShape::kDialogShadowMargin)
     // Window: an independent top-level (the transfer family). Dialog: Qt::Dialog, so the window manager keeps it transient for, and
     // centred over, its parent and the modality of QDialog::exec() works (message boxes).
     enum class Mode { Window, Dialog };
