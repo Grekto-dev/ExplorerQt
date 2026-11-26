@@ -4,29 +4,24 @@
 <context>
     <name>AboutDialog</name>
     <message>
-        <location filename="../about.ui" line="14"/>
+        <location filename="../about.ui" line="+14"/>
         <source>About</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../about.ui" line="25"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;PCManFM-Qt&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../about.ui" line="48"/>
+        <location line="+45"/>
         <source>Lightweight file manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../about.ui" line="122"/>
+        <location line="+81"/>
         <source>Programming:
 * Hong Jen Yee (PCMan) &lt;pcman.tw@gmail.com&gt;
 </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../about.ui" line="144"/>
+        <location line="+22"/>
         <source>PCManFM-Qt File Manager
 
 Copyright (C) 2009 - 2014 洪任諭 (Hong Jen Yee)
@@ -47,50 +42,65 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <translation></translation>
     </message>
     <message>
-        <location filename="../about.ui" line="113"/>
+        <location line="-31"/>
         <source>Authors</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../about.ui" line="58"/>
+        <location line="-82"/>
+        <source>Grekto and contributors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt&quot;&gt;https://github.com/lxqt/pcmanfm-qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt&quot;&gt;https://github.com/lxqt/pcmanfm-qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../about.ui" line="74"/>
+        <location line="+16"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wiki: &lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt/wiki&quot;&gt;https://github.com/lxqt/pcmanfm-qt/wiki&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wiki: &lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt/wiki&quot;&gt;https://github.com/lxqt/pcmanfm-qt/wiki&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../about.ui" line="135"/>
+        <location line="+61"/>
         <source>License</source>
         <translation>Licence</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Third-party notices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
     <message>
-        <location filename="../autorun.ui" line="14"/>
+        <location filename="../autorun.ui" line="+14"/>
         <source>Removable medium is inserted</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../autorun.ui" line="33"/>
+        <location line="+18"/>
         <source>&lt;b&gt;Removable medium is inserted&lt;/b&gt;</source>
         <translation>&lt;b&gt;Removable device is inserted&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../autorun.ui" line="40"/>
+        <location line="+7"/>
         <source>Type of medium:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../autorun.ui" line="47"/>
+        <location line="+7"/>
         <source>Detecting...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../autorun.ui" line="56"/>
+        <location line="+9"/>
         <source>Please select the action you want to perform:</source>
         <translation></translation>
     </message>
@@ -98,72 +108,72 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
 <context>
     <name>BulkRenameDialog</name>
     <message>
-        <location filename="../bulk-rename.ui" line="6"/>
+        <location filename="../bulk-rename.ui" line="+6"/>
         <source>Bulk Rename</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="12"/>
+        <location line="+6"/>
         <source>Serial Renaming</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="36"/>
+        <location line="+24"/>
         <source># will be replaced by numbers starting with:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="68"/>
+        <location line="+32"/>
         <source>Pad numbers with zero if possible</source>
         <translation>Pad numbers with zero if possible</translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="75"/>
+        <location line="+7"/>
         <source>Use localized numbers</source>
         <translation>Use localised numbers</translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="85"/>
+        <location line="+10"/>
         <source>Replacement</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="97"/>
+        <location line="+12"/>
         <source>Find in names:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="107"/>
+        <location line="+10"/>
         <source>Replace with:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="117"/>
+        <location line="+10"/>
         <source>Case-sensitive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="124"/>
+        <location line="+7"/>
         <source>Regular expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="134"/>
+        <location line="+10"/>
         <source>Change Case</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="146"/>
+        <location line="+12"/>
         <source>To upper case</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="156"/>
+        <location line="+10"/>
         <source>To lower case</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulk-rename.ui" line="27"/>
+        <location line="-129"/>
         <source>Name#</source>
         <translation></translation>
     </message>
@@ -171,42 +181,42 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
 <context>
     <name>ConnectServerDialog</name>
     <message>
-        <location filename="../connect.ui" line="14"/>
+        <location filename="../connect.ui" line="+14"/>
         <source>Connect to remote server</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="80"/>
+        <location line="+66"/>
         <source>Anonymous &amp;login</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="90"/>
+        <location line="+10"/>
         <source>Login as &amp;user:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="29"/>
+        <location line="-61"/>
         <source>Specify remote folder to connect</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="36"/>
+        <location line="+7"/>
         <source>Type:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="56"/>
+        <location line="+20"/>
         <source>Port:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="70"/>
+        <location line="+14"/>
         <source>Path:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connect.ui" line="46"/>
+        <location line="-24"/>
         <source>Host:</source>
         <translation></translation>
     </message>
@@ -214,27 +224,27 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
 <context>
     <name>DesktopEntryDialog</name>
     <message>
-        <location filename="../desktopentrydialog.ui" line="14"/>
+        <location filename="../desktopentrydialog.ui" line="+14"/>
         <source>Create Launcher</source>
         <translation>Create Launcher</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="38"/>
+        <location line="+23"/>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="45"/>
+        <location line="+7"/>
         <source>Specific name of this launcher.</source>
         <translation>Specific name of this launcher.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="58"/>
+        <location line="+13"/>
         <source>Description:</source>
         <translation>Description:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="65"/>
+        <location line="+7"/>
         <source>A short description or generic name, like &quot;Web Browser&quot; or &quot;Home Directory&quot;.
 
 It can be left empty.</source>
@@ -243,12 +253,12 @@ It can be left empty.</source>
 It can be left empty.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="77"/>
+        <location line="+12"/>
         <source>Comment:</source>
         <translation>Comment:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="84"/>
+        <location line="+7"/>
         <source>A short comment.
 
 It can be left empty.</source>
@@ -257,79 +267,79 @@ It can be left empty.</source>
 It can be left empty.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="117"/>
+        <location line="+33"/>
         <source>Command:</source>
         <translation>Command:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="133"/>
-        <location filename="../desktopentrydialog.ui" line="164"/>
+        <location line="+16"/>
+        <location line="+31"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="142"/>
+        <location line="-22"/>
         <source>Icon:</source>
         <translation>Icon:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="151"/>
+        <location line="+9"/>
         <source>Icon to display in file manager, menus, etc.</source>
         <translation>Icon to display in file manager, menus, etc.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="173"/>
-        <location filename="../desktopentrydialog.ui" line="183"/>
+        <location line="+22"/>
+        <location line="+10"/>
         <source>Run in terminal?</source>
         <translation>Run in terminal?</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="176"/>
+        <location line="-7"/>
         <source>Terminal:</source>
         <translation>Terminal:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="186"/>
+        <location line="+10"/>
         <source>Whether the launched program should run in a terminal window.</source>
         <translation>Whether the launched program should run in a terminal window.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="190"/>
+        <location line="+4"/>
         <source>No</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="195"/>
+        <location line="+5"/>
         <source>Yes</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="203"/>
+        <location line="+8"/>
         <source>Type:</source>
         <translation>Type:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="210"/>
+        <location line="+7"/>
         <source>Whether this is a link or executes a command.</source>
         <translation>Whether this is a link or executes a command.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="214"/>
+        <location line="+4"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="219"/>
+        <location line="+5"/>
         <source>Link</source>
         <translation>Link</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="96"/>
+        <location line="-123"/>
         <source>Categories:</source>
         <translation>Categories:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.ui" line="103"/>
+        <location line="+7"/>
         <source>Semicolon separated categories in which the entry should be shown if it is used by the DE&apos;s main menu (e.g., when put inside ~/.local/share/applications).
 
 It is needed only when you want to use the created file in the main menu. Otherwise, you could leave it empty.
@@ -345,32 +355,32 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
 <context>
     <name>DesktopFolder</name>
     <message>
-        <location filename="../desktop-folder.ui" line="14"/>
+        <location filename="../desktop-folder.ui" line="+14"/>
         <source>Form</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-folder.ui" line="23"/>
+        <location line="+9"/>
         <source>Desktop</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-folder.ui" line="29"/>
+        <location line="+6"/>
         <source>Desktop folder:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-folder.ui" line="36"/>
+        <location line="+7"/>
         <source>Image file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-folder.ui" line="42"/>
+        <location line="+6"/>
         <source>Folder path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-folder.ui" line="49"/>
+        <location line="+7"/>
         <source>&amp;Browse</source>
         <translation></translation>
     </message>
@@ -378,408 +388,1073 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
 <context>
     <name>DesktopPreferencesDialog</name>
     <message>
-        <location filename="../desktop-preferences.ui" line="14"/>
+        <location filename="../desktop-preferences.ui" line="+14"/>
         <source>Desktop Preferences</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="338"/>
-        <location filename="../desktop-preferences.ui" line="344"/>
+        <location line="+324"/>
+        <location line="+6"/>
         <source>Background</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="385"/>
+        <location line="+41"/>
         <source>Wallpaper mode:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="408"/>
+        <location line="+23"/>
         <source>Wallpaper image file:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="350"/>
+        <location line="-58"/>
         <source>Select background color:</source>
         <translation>Select background colour:</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="417"/>
+        <location line="+67"/>
         <source>Image file</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="423"/>
+        <location line="+6"/>
         <source>Image file path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="430"/>
+        <location line="+7"/>
         <source>&amp;Browse</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="30"/>
+        <location line="-400"/>
         <source>Icons</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="36"/>
+        <location line="+6"/>
         <source>Icon size:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="49"/>
+        <location line="+13"/>
         <source>Label Text</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="113"/>
+        <location line="+64"/>
         <source>Select shadow color:</source>
         <translation>Select shadow colour:</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="61"/>
+        <location line="-52"/>
         <source>Select font:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="24"/>
+        <location line="-37"/>
         <source>General</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="87"/>
+        <location line="+63"/>
         <source>Select text color:</source>
         <translation>Select text colour:</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="136"/>
+        <location line="+49"/>
         <source>Spacing</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="145"/>
+        <location line="+9"/>
         <source>Minimum item margins:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="152"/>
+        <location line="+7"/>
         <source>3 px by default.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="155"/>
-        <location filename="../desktop-preferences.ui" line="179"/>
-        <location filename="../desktop-preferences.ui" line="237"/>
-        <location filename="../desktop-preferences.ui" line="249"/>
-        <location filename="../desktop-preferences.ui" line="275"/>
-        <location filename="../desktop-preferences.ui" line="287"/>
+        <location line="+3"/>
+        <location line="+24"/>
+        <location line="+58"/>
+        <location line="+12"/>
+        <location line="+26"/>
+        <location line="+12"/>
         <source> px</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="168"/>
+        <location line="-119"/>
         <source>x</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="175"/>
+        <location line="+7"/>
         <source>1 px by default.
 A space is also reserved for 3 lines of text.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="192"/>
+        <location line="+17"/>
         <source>Lock</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="230"/>
+        <location line="+38"/>
         <source>Margins of work area:</source>
         <translation>Margins of work area:</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="303"/>
+        <location line="+73"/>
         <source>By default, desktop folders will be opened in PCManFM-Qt if they
 are left clicked, even when it is not the default file manager.</source>
         <translation>By default, desktop folders will be opened in PCManFM-Qt if they
 are left clicked, even when it is not the default file manager.</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="307"/>
+        <location line="+4"/>
         <source>Open desktop folders in default file manager by left clicking</source>
         <translation>Open desktop folders in default file manager by left clicking</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="314"/>
+        <location line="+7"/>
         <source>Make all items stick to their positions</source>
         <translation>Make all items stick to their positions</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="373"/>
+        <location line="+59"/>
         <source>Wallpaper</source>
         <translation>Wallpaper</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="439"/>
+        <location line="+66"/>
         <source>Transform image based on EXIF data</source>
         <translation>Transform image based on EXIF data</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="446"/>
+        <location line="+7"/>
         <source>Individual wallpaper for each monitor</source>
         <translation>Individual wallpaper for each monitor</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="473"/>
+        <location line="+27"/>
         <source>Slide Show</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="479"/>
+        <location line="+6"/>
         <source>Enable Slide Show</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="491"/>
+        <location line="+12"/>
         <source>Wallpaper image folder:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="505"/>
+        <location line="+14"/>
         <source>Browse</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="512"/>
+        <location line="+7"/>
         <source> hour(s)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="522"/>
+        <location line="+10"/>
         <source>and</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="535"/>
+        <location line="+13"/>
         <source>Intervals less than 5min will be ignored</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="538"/>
+        <location line="+3"/>
         <source>Interval:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="545"/>
+        <location line="+7"/>
         <source> minute(s)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="669"/>
+        <location line="+121"/>
         <source>Do not show file tooltips</source>
         <translation type="unfinished">Do not show file tooltips</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="498"/>
+        <location line="-168"/>
         <source>Wallpaper folder</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="587"/>
+        <location line="+89"/>
         <source>Randomize the slide show</source>
         <translation>Randomise the slide show</translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="620"/>
+        <location line="+33"/>
         <source>Visible Shortcuts</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="626"/>
+        <location line="+6"/>
         <source>Home</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="637"/>
+        <location line="+10"/>
         <source>Trash</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="648"/>
+        <location line="+10"/>
         <source>Computer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="659"/>
+        <location line="+10"/>
         <source>Network</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktop-preferences.ui" line="614"/>
+        <location line="-42"/>
         <source>Advanced</source>
         <translation></translation>
     </message>
 </context>
 <context>
+    <name>ExplorerComputer</name>
+    <message>
+        <location filename="../explorercomputerpage.cpp" line="+41"/>
+        <source>Disco Local</source>
+        <translation>Local Disk</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Disco Removível</source>
+        <translation>Removable Disk</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../explorercomputersource.cpp" line="+213"/>
+        <location line="+17"/>
+        <source>Unidade de CD</source>
+        <translation>CD Drive</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Unidade de Rede</source>
+        <translation>Network Drive</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Disconnected Network Drive</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 free of %2</translation>
+    </message>
+    <message>
+        <location filename="../explorercomputersource.cpp" line="-57"/>
+        <source>Sistema de arquivos</source>
+        <translation>File system</translation>
+    </message>
+    <message>
+        <location line="+147"/>
+        <source>A unidade não está mais disponível.</source>
+        <translation>The drive is no longer available.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <location filename="../view.cpp" line="+142"/>
+        <source>This folder is empty.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <location filename="../explorerfolderoptions.cpp" line="+118"/>
+        <location line="+499"/>
+        <source>Opções de Pasta</source>
+        <translation>Folder Options</translation>
+    </message>
+    <message>
+        <location line="-456"/>
+        <location line="+1"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Geral</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Modo de Exibição</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pesquisar</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Aplicar</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <location line="+125"/>
+        <source>Restaurar Padrões</source>
+        <translation>Restore Defaults</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Open File Explorer to:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Open File Explorer to</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pasta pessoal</source>
+        <translation>Home folder</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>The Windows Home and This PC pages are not startup options in this application.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Navegar nas pastas</source>
+        <translation>Browse folders</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Open each folder in the same window</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Open each folder in its own window</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>When opening a folder item in the list. The address bar, the sidebar, Open in new tab and the Open item of the context menu do not follow this option.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Click items as follows</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Single-click to open an item</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>The delay for selecting on hover is set in Preferences.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Underline icon titles when I point at them</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Selecting on hover can be configured, but underlining titles is not supported.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Double-click to open an item</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Privacidade</source>
+        <translation>Privacy</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>A lista de arquivos recentes é configurada nas Preferências deste aplicativo.</source>
+        <translation>The recent files list is configured in this application's Preferences.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Show frequently used folders</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Este aplicativo não mantém uma lista das pastas mais usadas.</source>
+        <translation>This application does not keep a list of the most used folders.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Show account-based recommendations</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive and Microsoft account recommendations are not available.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Clear recent files and searches</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+217"/>
+        <source>Limpar</source>
+        <translation>Clear</translation>
+    </message>
+    <message>
+        <location line="-216"/>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Clears the application's recent files and searches. Clearing is confirmed when you click Apply or OK; it does not affect the system history.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Usar ícones estilo Windows (redesenhados)</source>
+        <translation>Use Windows-style icons (redrawn)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Liga os ícones desenhados à mão no estilo do Windows 11. Desmarcado, usa os ícones Fluent. Ícones ainda sem desenho usam o Fluent automaticamente. Vale para todas as janelas abertas.</source>
+        <translation>Turns on the hand-drawn Windows 11 style icons. When cleared, the Fluent icons are used. Icons not yet drawn use Fluent automatically. Applies to all open windows.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Esta compilação não inclui os ícones redesenhados.</source>
+        <translation>This build does not include the redrawn icons.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção.</source>
+        <translation>The EXPLORER_ICON_SET environment variable is set and takes precedence over this option.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Show item count and free space in the status bar</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Shows, centered in the status bar, the number of items in the folder and the free space of the drive it is on (for example, “9 items, 52.5 GB free”). When cleared, the bar shows only the item count, on the left. Virtual folders, such as This PC, do not show free space.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Use classic context menus
+(Windows 10 style)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Personalizar…</source>
+        <translation>Customize…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Customize context menu…
+Reorder, add entries and subentries with your own commands, export and import.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Personalizar menu de contexto</source>
+        <translation>Customize context menu</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Opens the classic menu directly on right-click, instead of the Windows 11 menu. Applies to all open windows.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Modos de exibição de pasta</source>
+        <translation>Folder views</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use o modo atual nas pastas sem exibição personalizada. Não apaga a classificação nem as colunas salvas.</source>
+        <translation>Use the current view for folders without a custom view. It does not erase the saved sorting or columns.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Aplicar às Pastas</source>
+        <translation>Apply to Folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Redefinir Pastas</source>
+        <translation>Reset Folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restaura o modo de exibição padrão sem apagar configurações salvas para pastas específicas.</source>
+        <translation>Restores the default view without erasing settings saved for specific folders.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Configurações avançadas:</source>
+        <translation>Advanced settings:</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Arquivos e Pastas</source>
+        <translation>Files and Folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Show encrypted or compressed NTFS files in color</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>The option depends on Windows NTFS integration.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Show sync provider notifications</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive and other Windows cloud providers are not integrated.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Hide protected operating system files</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows system file protection is not configured here.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Hidden files and folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Show hidden files and folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Don't show hidden files and folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Sets the default for folders without a custom view.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Always show icons, never thumbnails</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Restore previous folder windows at logon</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>The application does not control logon; reopening its own tabs is an option in Preferences.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Show Windows libraries</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows libraries are not available.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Como pesquisar</source>
+        <translation>How to search</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>The box in the bar filters by name in the current folder only. Use Find Files (Ctrl+F) for a separate search.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Use the Windows Search index</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>The application uses neither Windows Search nor the Windows indexer.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>When searching for files (no index)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Also search subfolders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Include hidden files and folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Search inside compressed files (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Search does not read inside compressed files.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Search with Cortana and OneDrive</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Search does not use Cortana, OneDrive or cloud account services.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Pendente</source>
+        <translation>Pending</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Could not save the settings. The changes only apply to this session; check the permissions of the configuration folder and try Apply again.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerMenuEditor</name>
+    <message>
+        <location filename="../explorermenueditor.cpp" line="+154"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <location filename="../explorertransferdialog.cpp" line="+193"/>
+        <location filename="../explorertransferdialog.h" line="+125"/>
+        <source>Copiando</source>
+        <translation>Copying</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Movendo</source>
+        <translation>Moving</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Criando links para</source>
+        <translation>Creating links to</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Movendo para a lixeira</source>
+        <translation>Moving to the Recycle Bin</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Excluindo</source>
+        <translation>Deleting</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restaurando</source>
+        <translation>Restoring</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Alterando atributos de</source>
+        <translation>Changing attributes of</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Descobrindo itens</source>
+        <translation>Discovering items</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>0% concluído</source>
+        <translation>0% complete</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <location line="+153"/>
+        <source>Mais detalhes</source>
+        <translation>More details</translation>
+    </message>
+    <message>
+        <location line="-151"/>
+        <location line="+378"/>
+        <source>Pausar</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <location line="-377"/>
+        <location line="+378"/>
+        <source>Pausar a operação</source>
+        <translation>Pause the operation</translation>
+    </message>
+    <message>
+        <location line="-375"/>
+        <location line="+1"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="+146"/>
+        <source>Menos detalhes</source>
+        <translation>Fewer details</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <location line="+4"/>
+        <location line="+15"/>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 from %3 to %4</translation>
+    </message>
+    <message>
+        <location line="-12"/>
+        <location line="+2"/>
+        <location line="+11"/>
+        <source>%1 %2: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <source>%1 %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+108"/>
+        <source>Nome: %1</source>
+        <translation>Name: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Tempo restante:</source>
+        <translation>Time remaining:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Items remaining: %1 (%2)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Itens restantes: %1</source>
+        <translation>Items remaining: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1% concluído</source>
+        <translation>%1% complete</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancelando - %1</source>
+        <translation>Canceling - %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pausado - %1</source>
+        <translation>Paused - %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pausando - %1</source>
+        <translation>Pausing - %1</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+1"/>
+        <source>Pausando…</source>
+        <translation>Pausing…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Retomar</source>
+        <translation>Resume</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Retomar a operação</source>
+        <translation>Resume the operation</translation>
+    </message>
+    <message>
+        <location line="+239"/>
+        <source>Erro</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>The operation could not be completed.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Arquivo em Uso</source>
+        <translation>File In Use</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>The action can't be completed because the file is open in another program.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Close the file and try again.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Você precisa de permissão</source>
+        <translation>You need permission</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>You need permission to perform this action.</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <location filename="../application.cpp" line="+448"/>
+        <source>Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <location line="+1"/>
+        <source>Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>HiddenShortcutsDialog</name>
     <message>
-        <location filename="../shortcuts.ui" line="14"/>
+        <location filename="../shortcuts.ui" line="+14"/>
         <source>Hidden Shortcuts</source>
         <translation>Hidden Shortcuts</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="21"/>
+        <location line="+7"/>
         <source>Shortcut</source>
         <translation>Shortcut</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="26"/>
+        <location line="+5"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="31"/>
+        <location line="+5"/>
         <source>Esc</source>
         <translation>Esc</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="34"/>
+        <location line="+3"/>
         <source>Focus view, clear filter bar</source>
         <translation>Focus view, clear filter bar</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="39"/>
+        <location line="+5"/>
         <source>Ctrl+Esc</source>
         <translation>Ctrl+Esc</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="42"/>
+        <location line="+3"/>
         <source>Focus side-pane</source>
         <translation>Focus side-pane</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="47"/>
+        <location line="+5"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="50"/>
-        <location filename="../shortcuts.ui" line="58"/>
+        <location line="+3"/>
+        <location line="+8"/>
         <source>Focus path entry</source>
         <translation>Focus path entry</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="55"/>
+        <location line="-3"/>
         <source>Alt+D</source>
         <translation>Alt+D</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="63"/>
+        <location line="+8"/>
         <source>Ctrl+Tab</source>
         <translation>Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="66"/>
-        <location filename="../shortcuts.ui" line="82"/>
+        <location line="+3"/>
+        <location line="+16"/>
         <source>Next tab</source>
         <translation>Next tab</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="71"/>
+        <location line="-11"/>
         <source>Ctrl+Shift+Tab</source>
         <translation>Ctrl+Shift+Tab</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="74"/>
-        <location filename="../shortcuts.ui" line="90"/>
+        <location line="+3"/>
+        <location line="+16"/>
         <source>Previous tab</source>
         <translation>Previous tab</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="79"/>
+        <location line="-11"/>
         <source>Ctrl+PageDown</source>
         <translation>Ctrl+PageDown</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="87"/>
+        <location line="+8"/>
         <source>Ctrl+PageUp</source>
         <translation>Ctrl+PageUp</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="95"/>
+        <location line="+8"/>
         <source>Ctrl+Number</source>
         <translation>Ctrl+Number</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="98"/>
-        <location filename="../shortcuts.ui" line="106"/>
+        <location line="+3"/>
+        <location line="+8"/>
         <source>Jump to tab</source>
         <translation>Jump to tab</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="103"/>
+        <location line="-3"/>
         <source>Alt+Number</source>
         <translation>Alt+Number</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="111"/>
+        <location line="+8"/>
         <source>Backspace</source>
         <translation>Backspace</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="114"/>
+        <location line="+3"/>
         <source>Go up</source>
         <translation>Go up</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="119"/>
+        <location line="+5"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="122"/>
+        <location line="+3"/>
         <source>Search dialog</source>
         <translation>Search dialogue</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="127"/>
+        <location line="+5"/>
         <source>Shift+Insert</source>
         <translation>Shift+Insert</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="130"/>
+        <location line="+3"/>
         <source>Paste into transient filter bar</source>
         <translation>Paste into transient filter bar</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="135"/>
+        <location line="+5"/>
         <source>Drop+Shift</source>
         <translation>Drop+Shift</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="143"/>
+        <location line="+8"/>
         <source>Drop+Ctrl</source>
         <translation>Drop+Ctrl</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="151"/>
+        <location line="+8"/>
         <source>Drop+Shift+Ctrl</source>
         <translation>Drop+Shift+Ctrl</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="138"/>
+        <location line="-13"/>
         <source>Move file on dropping</source>
         <translation>Move file on dropping</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="146"/>
+        <location line="+8"/>
         <source>Copy file on dropping</source>
         <translation>Copy file on dropping</translation>
     </message>
     <message>
-        <location filename="../shortcuts.ui" line="154"/>
+        <location line="+8"/>
         <source>Make a symlink on dropping</source>
         <translation>Make a symlink on dropping</translation>
     </message>
@@ -787,705 +1462,710 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../main-win.ui" line="14"/>
+        <location filename="../main-win.ui" line="+14"/>
         <source>File Manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="81"/>
+        <location line="+66"/>
         <source>Recent F&amp;iles</source>
         <translation>Recent F&amp;iles</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="143"/>
+        <location line="+55"/>
+        <source>Mostrar</source>
+        <translation>Show</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>&amp;Toolbars</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="150"/>
+        <location line="+7"/>
         <source>Path &amp;Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="157"/>
+        <location line="+7"/>
         <source>&amp;Filtering</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="232"/>
+        <location line="+72"/>
         <source>&amp;Tools</source>
         <translation>&amp;Tools</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="291"/>
+        <location line="+58"/>
         <source>Go &amp;Up</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="294"/>
+        <location line="+3"/>
         <source>Go Up</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="297"/>
+        <location line="+3"/>
         <source>Alt+Up</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="306"/>
+        <location line="+8"/>
         <source>&amp;Home</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="309"/>
+        <location line="+3"/>
         <source>Alt+Home</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="318"/>
+        <location line="+8"/>
         <source>&amp;Reload</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="321"/>
+        <location line="+3"/>
         <source>F5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="330"/>
+        <location line="+8"/>
         <source>Go</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="339"/>
+        <location line="+8"/>
         <source>Quit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="348"/>
+        <location line="+8"/>
         <source>&amp;About</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="357"/>
+        <location line="+8"/>
         <source>&amp;New Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="360"/>
+        <location line="+3"/>
         <source>New Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="363"/>
+        <location line="+3"/>
         <source>Ctrl+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="371"/>
-        <source>Show &amp;Hidden</source>
-        <translation></translation>
+        <location line="+8"/>
+        <source>&amp;Itens ocultos</source>
+        <translation>Hidden &amp;items</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="374"/>
+        <location line="+3"/>
         <source>Ctrl+H</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="383"/>
+        <location line="+8"/>
         <source>&amp;Computer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="392"/>
+        <location line="+8"/>
         <source>&amp;Trash</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="397"/>
+        <location line="+5"/>
         <source>&amp;Network</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="406"/>
+        <location line="+8"/>
         <source>&amp;Desktop</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="415"/>
+        <location line="+8"/>
         <source>&amp;Add to Bookmarks</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="420"/>
+        <location line="+5"/>
         <source>&amp;Applications</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="425"/>
+        <location line="+5"/>
         <source>Reload</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="433"/>
+        <location line="+8"/>
         <source>&amp;Icon View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="436"/>
+        <location line="+3"/>
         <source>Ctrl+Shift+1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="444"/>
+        <location line="+8"/>
         <source>&amp;Compact View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="447"/>
+        <location line="+3"/>
         <source>Ctrl+Shift+3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="455"/>
+        <location line="+8"/>
         <source>&amp;Detailed List</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="458"/>
+        <location line="+3"/>
         <source>Ctrl+Shift+4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="466"/>
+        <location line="+8"/>
         <source>&amp;Thumbnail View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="469"/>
+        <location line="+3"/>
         <source>Ctrl+Shift+2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="478"/>
+        <location line="+8"/>
         <source>Cu&amp;t</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="481"/>
+        <location line="+3"/>
         <source>Ctrl+X</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="490"/>
+        <location line="+8"/>
         <source>&amp;Copy</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="493"/>
+        <location line="+3"/>
         <source>Ctrl+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="502"/>
+        <location line="+8"/>
         <source>&amp;Paste</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="505"/>
+        <location line="+3"/>
         <source>Ctrl+V</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="514"/>
+        <location line="+8"/>
         <source>Select &amp;All</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="517"/>
+        <location line="+3"/>
         <source>Ctrl+A</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="522"/>
+        <location line="+5"/>
         <source>De&amp;select All</source>
         <translation>De&amp;select All</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="525"/>
+        <location line="+3"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="530"/>
+        <location line="+5"/>
         <source>Pr&amp;eferences</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="538"/>
-        <source>&amp;Ascending</source>
-        <translation></translation>
+        <location line="+3"/>
+        <source>Ctrl+,</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="550"/>
-        <source>&amp;Descending</source>
-        <translation></translation>
+        <location line="+8"/>
+        <source>&amp;Crescente</source>
+        <translation>&amp;Ascending</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="562"/>
-        <source>&amp;By File Name</source>
-        <translation>By File Name</translation>
+        <location line="+11"/>
+        <source>&amp;Decrescente</source>
+        <translation>&amp;Descending</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="570"/>
-        <source>By &amp;Modification Time</source>
-        <translation>By Modification Time</translation>
+        <location line="+11"/>
+        <source>&amp;Nome</source>
+        <translation>&amp;Name</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="578"/>
-        <source>By C&amp;reation Time</source>
-        <translation>By Creation Time</translation>
+        <location line="+8"/>
+        <source>Data de &amp;modificação</source>
+        <translation>Date &amp;modified</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="586"/>
-        <source>By Deletio&amp;n Time</source>
-        <translation>By Deletio&amp;n Time</translation>
+        <location line="+8"/>
+        <source>Data de c&amp;riação</source>
+        <translation>Date c&amp;reated</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="594"/>
-        <source>By File &amp;Type</source>
-        <translation>By File Type</translation>
+        <location line="+8"/>
+        <source>Hora da e&amp;xclusão</source>
+        <translation>Dele&amp;tion time</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="602"/>
-        <source>By &amp;Owner</source>
-        <translation></translation>
+        <location line="+8"/>
+        <source>&amp;Tipo</source>
+        <translation>T&amp;ype</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="610"/>
-        <source>By &amp;Group</source>
-        <translation>By &amp;Group</translation>
+        <location line="+8"/>
+        <source>&amp;Proprietário</source>
+        <translation>&amp;Owner</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="618"/>
-        <source>&amp;Folder First</source>
-        <translation></translation>
+        <location line="+8"/>
+        <source>&amp;Grupo</source>
+        <translation>&amp;Group</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="626"/>
-        <source>&amp;Hidden Last</source>
-        <translation>&amp;Hidden Last</translation>
+        <location line="+8"/>
+        <source>Pastas pr&amp;imeiro</source>
+        <translation>Folders &amp;first</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="939"/>
+        <location line="+8"/>
+        <source>&amp;Ocultos por último</source>
+        <translation>Hidden &amp;last</translation>
+    </message>
+    <message>
+        <location line="+296"/>
         <source>Shift+F2</source>
         <translation>Shift+F2</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1027"/>
+        <location line="+84"/>
         <source>Preserve Settings Recursively from &amp;Here</source>
         <translation>Preserve Settings Recursively from &amp;Here</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1032"/>
+        <location line="+5"/>
         <source>&amp;Go to Source of Inherited Settings</source>
         <translation>&amp;Go to Source of Inherited Settings</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1037"/>
+        <location line="+5"/>
         <source>&amp;Remove Settings of Nonexistent Folders</source>
         <translation>&amp;Remove Settings of Nonexistent Folders</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1045"/>
+        <location line="+8"/>
         <source>&amp;Clear</source>
         <translation>&amp;Clear</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="679"/>
+        <location line="-348"/>
         <source>Ctrl+Shift+A</source>
         <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="740"/>
-        <source>&amp;Case Sensitive</source>
-        <translation></translation>
+        <location line="+57"/>
+        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <translation>Case-&amp;sensitive</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="748"/>
-        <source>By File &amp;Size</source>
-        <translation>By File Size</translation>
+        <location line="+8"/>
+        <source>Ta&amp;manho</source>
+        <translation>Si&amp;ze</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="757"/>
+        <location line="+8"/>
         <source>&amp;Close Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="760"/>
+        <location line="+3"/>
         <source>Ctrl+Q</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="782"/>
+        <location line="+21"/>
         <source>Open Tab in &amp;Root Instance</source>
         <translation>Open Tab in &amp;Root Instance</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="796"/>
+        <location line="+13"/>
         <source>&amp;Folder</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="808"/>
+        <location line="+11"/>
         <source>&amp;Blank File</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="899"/>
+        <location line="+87"/>
         <source>Preserve Settings for &amp;This Folder</source>
         <translation>Preserve Settings for &amp;This Folder</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="944"/>
+        <location line="+43"/>
         <source>&amp;Show/Focus Filter Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="947"/>
+        <location line="+3"/>
         <source>Show Filter Bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="950"/>
+        <location line="+3"/>
         <source>Ctrl+I</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="958"/>
+        <location line="+8"/>
         <source>S&amp;plit View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="961"/>
+        <location line="+3"/>
         <source>Split View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="964"/>
-        <source>F6</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="969"/>
+        <location line="+5"/>
         <source>&amp;Copy Full Path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="976"/>
+        <location line="+6"/>
         <source>Ctrl+Shift+C</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="987"/>
-        <source>Show Thumb&amp;nails</source>
-        <translation>Show Thumb&amp;nails</translation>
+        <location line="+11"/>
+        <source>Mi&amp;niaturas</source>
+        <translation>Thumb&amp;nails</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="990"/>
-        <source>Show Thumbnails</source>
-        <translation>Show Thumbnails</translation>
+        <location line="+3"/>
+        <source>Miniaturas</source>
+        <translation>Thumbnails</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="998"/>
+        <location line="+8"/>
         <source>S&amp;ide Pane</source>
         <translation>S&amp;ide Pane</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1001"/>
+        <location line="+3"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1006"/>
+        <location line="+5"/>
         <source>Hidden &amp;Shortcuts</source>
         <translation>Hidden &amp;Shortcuts</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1011"/>
+        <location line="+5"/>
         <source>Open Tab in &amp;Admin Mode</source>
         <translation>Open Tab in &amp;Admin Mode</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="1016"/>
-        <location filename="../main-win.ui" line="1019"/>
+        <location line="+5"/>
+        <location line="+3"/>
         <source>Create Launcher</source>
         <translation>Create Launcher</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="834"/>
+        <location line="-176"/>
         <source>Ctrl+B</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="839"/>
+        <location line="+5"/>
         <source>&amp;Clear All Filters</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="842"/>
+        <location line="+3"/>
         <source>Ctrl+Shift+K</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="851"/>
+        <location line="+8"/>
         <source>Close &amp;previous tabs</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="860"/>
+        <location line="+8"/>
         <source>Close &amp;next tabs</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="908"/>
+        <location line="+46"/>
         <source>Connect to &amp;Server</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="916"/>
+        <location line="+8"/>
         <source>&amp;Location</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="924"/>
+        <location line="+8"/>
         <source>&amp;Path Buttons</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="929"/>
+        <location line="+5"/>
         <source>&amp;Bulk Rename</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="936"/>
+        <location line="+6"/>
         <source>Bulk Rename</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="865"/>
+        <location line="-68"/>
         <source>Close &amp;other tabs</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="831"/>
+        <location line="-32"/>
         <source>Permanent &amp;filter bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="873"/>
+        <location line="+40"/>
         <source>&amp;Menu bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="876"/>
+        <location line="+3"/>
         <source>Menu bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="879"/>
+        <location line="+3"/>
         <source>Ctrl+M</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="888"/>
-        <location filename="../main-win.ui" line="891"/>
+        <location line="+8"/>
+        <location line="+3"/>
         <source>Menu</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="635"/>
+        <location line="-242"/>
         <source>New &amp;Tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="164"/>
+        <location line="-453"/>
         <source>&amp;Customized View Settings</source>
         <translation>&amp;Customised View Settings</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="638"/>
+        <location line="+456"/>
         <source>New Tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="641"/>
+        <location line="+3"/>
         <source>Ctrl+T</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="650"/>
+        <location line="+8"/>
         <source>Go &amp;Back</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="653"/>
+        <location line="+3"/>
         <source>Go Back</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="656"/>
+        <location line="+3"/>
         <source>Alt+Left</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="665"/>
+        <location line="+8"/>
         <source>Go &amp;Forward</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="668"/>
+        <location line="+3"/>
         <source>Go Forward</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="671"/>
+        <location line="+3"/>
         <source>Alt+Right</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="676"/>
+        <location line="+5"/>
         <source>&amp;Invert Selection</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="688"/>
+        <location line="+11"/>
         <source>&amp;Delete</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="691"/>
+        <location line="+3"/>
         <source>Del</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="696"/>
+        <location line="+5"/>
         <source>&amp;Rename</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="703"/>
+        <location line="+6"/>
         <source>F2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="712"/>
+        <location line="+8"/>
         <source>C&amp;lose Tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="715"/>
+        <location line="+3"/>
         <source>Ctrl+W</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="724"/>
+        <location line="+8"/>
         <source>File &amp;Properties</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="727"/>
+        <location line="+3"/>
         <source>Alt+Return</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="732"/>
+        <location line="+5"/>
         <source>&amp;Folder Properties</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="765"/>
+        <location line="+32"/>
         <source>Edit Bookmarks</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="774"/>
-        <source>Open &amp;Terminal</source>
-        <translation></translation>
+        <location line="+8"/>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Open in &amp;Terminal</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="777"/>
+        <location line="+3"/>
         <source>F4</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="787"/>
+        <location line="+10"/>
         <source>&amp;Edit Bookmarks</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="799"/>
+        <location line="+11"/>
         <source>Ctrl+Shift+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="811"/>
+        <location line="+11"/>
         <source>Ctrl+Alt+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="816"/>
+        <location line="+5"/>
         <source>&amp;Find Files</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="823"/>
+        <location line="+6"/>
         <source>F3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="70"/>
+        <location line="-726"/>
         <source>&amp;File</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="74"/>
+        <location line="+4"/>
         <source>C&amp;reate New</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="102"/>
+        <location line="+27"/>
         <source>&amp;Help</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="109"/>
-        <location filename="../main-win.ui" line="133"/>
+        <location line="+7"/>
+        <location line="+24"/>
         <source>&amp;View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="113"/>
+        <location line="-20"/>
         <source>&amp;Sorting</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="189"/>
+        <location line="+77"/>
         <source>&amp;Edit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="208"/>
+        <location line="+18"/>
         <source>&amp;Bookmarks</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="215"/>
+        <location line="+7"/>
         <source>&amp;Go</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="257"/>
+        <location line="+42"/>
         <source>Main Toolbar</source>
         <translation></translation>
     </message>
@@ -1493,101 +2173,99 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::Application</name>
     <message>
-        <location filename="../application.cpp" line="190"/>
+        <location filename="../application.cpp" line="-243"/>
         <source>Name of configuration profile</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="190"/>
+        <location line="+0"/>
         <source>PROFILE</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="193"/>
+        <location line="+3"/>
         <source>Run PCManFM-Qt as a daemon</source>
         <translation>Run PCManFM-Qt as a daemon</translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="196"/>
+        <location line="+3"/>
         <source>Quit PCManFM-Qt</source>
         <translation>Quit PCManFM-Qt</translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="199"/>
+        <location line="+3"/>
         <source>Launch desktop manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="202"/>
+        <location line="+3"/>
         <source>Turn off desktop manager if it&apos;s running</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="205"/>
+        <location line="+3"/>
         <source>Open desktop preference dialog on the page with the specified name</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="205"/>
-        <location filename="../application.cpp" line="205"/>
-        <location filename="../application.cpp" line="220"/>
-        <location filename="../application.cpp" line="220"/>
+        <location line="+0"/>
+        <location line="+15"/>
         <source>NAME</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="208"/>
+        <location line="-12"/>
         <source>Open new window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="211"/>
+        <location line="+3"/>
         <source>Open Find Files utility</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="214"/>
+        <location line="+3"/>
         <source>Set desktop wallpaper from image FILE</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="214"/>
+        <location line="+0"/>
         <source>FILE</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="217"/>
+        <location line="+3"/>
         <source>MODE</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="217"/>
+        <location line="+0"/>
         <source>Set mode of desktop wallpaper. MODE=(%1)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="220"/>
+        <location line="+3"/>
         <source>Open Preferences dialog on the page with the specified name</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="223"/>
+        <location line="+3"/>
         <source>Files or directories to open</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="223"/>
+        <location line="+0"/>
         <source>[FILE1, FILE2,...]</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="661"/>
-        <location filename="../application.cpp" line="666"/>
+        <location line="+591"/>
+        <location line="+6"/>
         <source>Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../application.cpp" line="666"/>
+        <location line="+0"/>
         <source>Terminal emulator is not set.</source>
         <translation></translation>
     </message>
@@ -1595,12 +2273,12 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::AutoRunDialog</name>
     <message>
-        <location filename="../autorundialog.cpp" line="44"/>
+        <location filename="../autorundialog.cpp" line="+45"/>
         <source>Open in file manager</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../autorundialog.cpp" line="137"/>
+        <location line="+93"/>
         <source>Removable Disk</source>
         <translation></translation>
     </message>
@@ -1608,32 +2286,32 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
     <message>
-        <location filename="../connectserverdialog.cpp" line="9"/>
+        <location filename="../connectserverdialog.cpp" line="+9"/>
         <source>SSH</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connectserverdialog.cpp" line="10"/>
+        <location line="+1"/>
         <source>FTP</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connectserverdialog.cpp" line="11"/>
+        <location line="+1"/>
         <source>WebDav</source>
         <translation>WebDAV</translation>
     </message>
     <message>
-        <location filename="../connectserverdialog.cpp" line="12"/>
+        <location line="+1"/>
         <source>Secure WebDav</source>
         <translation>Secure WebDAV</translation>
     </message>
     <message>
-        <location filename="../connectserverdialog.cpp" line="13"/>
+        <location line="+1"/>
         <source>HTTP</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../connectserverdialog.cpp" line="14"/>
+        <location line="+1"/>
         <source>HTTPS</source>
         <translation></translation>
     </message>
@@ -1641,42 +2319,42 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::DesktopEntryDialog</name>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="35"/>
+        <location filename="../desktopentrydialog.cpp" line="+35"/>
         <source>Command:</source>
         <translation>Command:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="36"/>
+        <location line="+1"/>
         <source>The command to execute.</source>
         <translation>The command to execute.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="39"/>
+        <location line="+3"/>
         <source>URL:</source>
         <translation>URL:</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="40"/>
+        <location line="+1"/>
         <source>The URL to access.</source>
         <translation>The URL to access.</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="67"/>
+        <location line="+27"/>
         <source>Select an icon</source>
         <translation>Select an icon</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="69"/>
+        <location line="+2"/>
         <source>Images (*.png *.xpm *.svg *.svgz )</source>
         <translation>Images (*.png *.xpm *.svg *.svgz )</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="91"/>
+        <location line="+22"/>
         <source>Select an executable file</source>
         <translation>Select an executable file</translation>
     </message>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="99"/>
+        <location line="+8"/>
         <source>Select a file</source>
         <translation>Select a file</translation>
     </message>
@@ -1684,47 +2362,47 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::DesktopPreferencesDialog</name>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="55"/>
+        <location filename="../desktoppreferencesdialog.cpp" line="+55"/>
         <source>Fill with background color only</source>
         <translation>Fill with background colour only</translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="56"/>
+        <location line="+1"/>
         <source>Stretch to fill the entire screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="57"/>
+        <location line="+1"/>
         <source>Stretch to fit the screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="58"/>
+        <location line="+1"/>
         <source>Center on the screen</source>
         <translation>Centre on the screen</translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="59"/>
+        <location line="+1"/>
         <source>Tile the image to fill the entire screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="60"/>
+        <location line="+1"/>
         <source>Zoom the image to fill the entire screen</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="278"/>
+        <location line="+218"/>
         <source>Select Wallpaper</source>
         <translation>Select Wallpaper</translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="282"/>
+        <location line="+4"/>
         <source>Image Files</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktoppreferencesdialog.cpp" line="324"/>
+        <location line="+42"/>
         <source>Select Wallpaper Folder</source>
         <translation>Select Wallpaper Folder</translation>
     </message>
@@ -1732,12 +2410,12 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::DesktopWindow</name>
     <message>
-        <location filename="../desktopwindow.cpp" line="327"/>
+        <location filename="../desktopwindow.cpp" line="+337"/>
         <source>Trash (One item)</source>
         <translation></translation>
     </message>
     <message numerus="yes">
-        <location filename="../desktopwindow.cpp" line="330"/>
+        <location line="+3"/>
         <source>Trash (%Ln items)</source>
         <translation>
             <numerusform>Trash (%Ln item)</numerusform>
@@ -1745,56 +2423,1975 @@ are left clicked, even when it is not the default file manager.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="334"/>
+        <location line="+4"/>
         <source>Trash (Empty)</source>
         <translation>Wastebasket (Empty)</translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="369"/>
+        <location line="+35"/>
         <source>Computer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="383"/>
+        <location line="+14"/>
         <source>Network</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="1046"/>
+        <location line="+663"/>
         <source>Open</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="1052"/>
-        <location filename="../desktopwindow.cpp" line="1092"/>
+        <location line="+6"/>
+        <location line="+40"/>
         <source>Stic&amp;k to Current Position</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="1060"/>
+        <location line="-32"/>
         <source>Empty Trash</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="1126"/>
+        <location line="+66"/>
         <source>Hide Desktop Items</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="1132"/>
+        <location line="+6"/>
         <source>Create Launcher</source>
         <translation>Create Launcher</translation>
     </message>
     <message>
-        <location filename="../desktopwindow.cpp" line="1135"/>
+        <location line="+3"/>
         <source>Desktop Preferences</source>
         <translation></translation>
     </message>
 </context>
 <context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <location filename="../explorercomputerpage.cpp" line="+222"/>
+        <source>Dispositivos e unidades</source>
+        <translation>Devices and drives</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Locais de rede</source>
+        <translation>Network locations</translation>
+    </message>
+    <message>
+        <location line="+730"/>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Open</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Open in new &amp;tab</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Open in new &amp;window</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Unpin from Quick access</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pin to &amp;Quick access</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Disconnect</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Eject</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roperties</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>E&amp;xibir</source>
+        <translation>&amp;View</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;ort by</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Crescente</source>
+        <translation>Ascending</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Decrescente</source>
+        <translation>Descending</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&amp;Agrupar por</source>
+        <translation>Gro&amp;up by</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>(Nenhum)</source>
+        <translation>(None)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Atuali&amp;zar</source>
+        <translation>Re&amp;fresh</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>C&amp;olar</source>
+        <translation>&amp;Paste</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Add a network &amp;location</translation>
+    </message>
+    <message>
+        <location line="+253"/>
+        <source>Esta pasta está vazia.</source>
+        <translation>This folder is empty.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>No items match your search.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <location filename="../explorerdetailspane.cpp" line="+636"/>
+        <source>Painel de detalhes</source>
+        <translation>Details pane</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <location filename="../explorermenuconfig.cpp" line="+143"/>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Stray «%» at the end; use %% for a literal %.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 cannot be used here.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 expands to several arguments and must be an argument on its own.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Unknown placeholder %1.</translation>
+    </message>
+    <message>
+        <location line="+612"/>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Placeholders (each becomes separate arguments, never shell text):
+  %f  path of the first item
+  %F  paths of all items (alone in the argument)
+  %n  name of the first item
+  %N  names of all items (alone in the argument)
+      (a name at the start of the argument is passed as ./name, so it is never read as an option, command or options file)
+  %d  displayed folder
+  %p  folder that contains the first item
+  %u  URL of the first item
+  %U  URLs of all items (alone in the argument)
+  %%  a literal %
+In the folder background menu, “the item” is the folder itself.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Padrão vazio.</source>
+        <translation>Empty pattern.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Pattern too long (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Control or invisible characters are not allowed.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Too many asterisks in the pattern (maximum %1): each «*» multiplies the work of matching the name.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Too many question marks in the pattern (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Too many «[...]» classes in the pattern (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Invalid MIME type (examples: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>The program cannot be empty.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>The program contains a null character.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>The program contains a control or invisible character (for example, a text direction one), which could hide what it does.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O texto do shell é longo demais.</source>
+        <translation>The shell text is too long.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O programa é longo demais.</source>
+        <translation>The program is too long.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>The program must be an absolute path (/usr/bin/x) or just the name (x, looked up in PATH): a relative path such as «%1» would depend on the current folder.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>The program cannot contain placeholders (a path never becomes the executable); use %% for a literal %.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Too many arguments (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argument %1 is too long.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argument %1 contains a null character.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argument %1 contains a control or invisible character (for example, a text direction one).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Argumento %1: %2</source>
+        <translation>Argument %1: %2</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Invalid working directory.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Working directory: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>The working directory must be an absolute path (or start with %d or %p).</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>[em terminal] </source>
+        <translation>[in terminal] </translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Invalid identifier (use letters, digits and . _ : -, up to %1 characters).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+31"/>
+        <source>Só submenus têm filhos.</source>
+        <translation>Only submenus have children.</translation>
+    </message>
+    <message>
+        <location line="-28"/>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>The identifier «%1» is reserved for a standard item.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>The identifier «%1» is reserved for a standard separator.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>The label cannot be empty.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Label too long (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Control or invisible characters (including text direction ones) are not allowed in the label.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>The label «%1» is the same as a standard menu item; choose another one so as not to confuse people using the menu.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Icon name too long.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Use the name of a theme icon (letters, digits, . _ -).</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Unknown type «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>The type «%1» does not exist in this menu.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Too many patterns (maximum %1 per list).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+1"/>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Out of the allowed range.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>The minimum is greater than the maximum.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>The entry would not appear in any menu (classic/modern).</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenus nested too deeply (maximum %1 levels).</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standard items can only be at the root level of the menu.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Version %1 is not the current one (%2).</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Unknown standard item «%1».</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Standard item «%1» repeated.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Duplicate identifier «%1».</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Too many entries (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Entry «%1» disabled (fix it in the editor): %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>File too large (%1 bytes; maximum %2).</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Invalid JSON (position %1): %2</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>The document must be a JSON object.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>No version: treated as a draft (version 0).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Must be a non-negative integer.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Future version (%1): this version of the application understands up to %2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Document of version %1 migrated to %2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Esperado «win11-explorer-qt.context-menu».</source>
+        <translation>Expected «win11-explorer-qt.context-menu».</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Campo obrigatório.</source>
+        <translation>Required field.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Deve ser um objeto.</source>
+        <translation>Must be an object.</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Unknown standard item «%1» ignored.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» is a standard item and went back to the root level.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» was repeated; the copy was ignored.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifier «%1» repeated or invalid; renewed.</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>The standard item «%1» was missing and was reinserted at its default position.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 standard items were missing and were reinserted at their default position: %2.</translation>
+    </message>
+    <message>
+        <location line="+241"/>
+        <source>Não há item selecionado.</source>
+        <translation>No item is selected.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>The item name is not valid UTF-8 and cannot be passed to the command safely.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>The item is not a local file (%f).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>The item is not a local file (%p).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O item não tem URL (%u).</source>
+        <translation>The item has no URL (%u).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>The current folder is unknown (%d).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>The folder name is not valid UTF-8 and cannot be passed to the command safely.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>The name of one of the items is not valid UTF-8 and cannot be passed to the command safely.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>One of the items is not a local file (%F).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>One of the items has no URL (%U).</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>The program «%1» must be an absolute path to run in the terminal.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>No terminal emulator is configured (Preferences &gt; Advanced).</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal only receives the command as a single text (-e), which is not safe with file names. Choose another emulator in Preferences &gt; Advanced (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <location line="+88"/>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» was not in the order and was appended to the end.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>The filters of some custom entries require too much work for this selection; they were hidden in this menu.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <location line="-1277"/>
+        <source>Chave desconhecida.</source>
+        <translation>Unknown key.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location line="+61"/>
+        <source>Campo obrigatório.</source>
+        <translation>Required field.</translation>
+    </message>
+    <message>
+        <location line="-60"/>
+        <location line="+31"/>
+        <source>Deve ser um texto.</source>
+        <translation>Must be a string.</translation>
+    </message>
+    <message>
+        <location line="-24"/>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Must be true or false.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Must be an integer between 0 and %1.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Must be a list of strings.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>List too long (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+21"/>
+        <location line="+14"/>
+        <source>Deve ser um objeto.</source>
+        <translation>Must be an object.</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Unknown context «%1» (use classic or modern).</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Runs in the shell: the program text is interpreted by /bin/sh.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Too many entries (maximum %1).</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Unknown type «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenus nested too deeply (maximum %1 levels).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+14"/>
+        <source>Deve ser uma lista.</source>
+        <translation>Must be a list.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <location filename="../explorermenueditor.cpp" line="+206"/>
+        <location line="+77"/>
+        <location line="+563"/>
+        <location line="+254"/>
+        <source>Personalizar menu de contexto</source>
+        <translation>Customize context menu</translation>
+    </message>
+    <message>
+        <location line="-798"/>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Warnings about the configuration file</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Menu a personalizar</source>
+        <translation>Menu to customize</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Files, folders and drives</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+77"/>
+        <location line="+219"/>
+        <location line="+264"/>
+        <source>Fundo da pasta</source>
+        <translation>Folder background</translation>
+    </message>
+    <message>
+        <location line="-545"/>
+        <source>&amp;Subir</source>
+        <translation>Move &amp;Up</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Moves the entry up one position (Alt+Up)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Descer</source>
+        <translation>Move &amp;Down</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Moves the entry down one position (Alt+Down)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Recuar</source>
+        <translation>Ou&amp;tdent</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Takes the entry out of the submenu (Alt+Left)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Indent</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Puts the entry inside the previous submenu (Alt+Right)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Add &amp;entry</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>New entry with a command (Ctrl+N)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Add sub&amp;menu</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+634"/>
+        <source>Novo submenu</source>
+        <translation>New submenu</translation>
+    </message>
+    <message>
+        <location line="-633"/>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Add su&amp;bentry</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>New entry inside the selected submenu</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Add sepa&amp;rator</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Linha separadora</source>
+        <translation>Separator line</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>D&amp;uplicar</source>
+        <translation>D&amp;uplicate</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Copy of the custom entry (Ctrl+D)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Re&amp;mover</source>
+        <translation>Re&amp;move</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Removes the custom entry (Delete). Standard items cannot be removed.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Undo</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Undoes the last change (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Re&amp;fazer</source>
+        <translation>Re&amp;do</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Redoes the undone change (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Entradas do menu</source>
+        <translation>Menu entries</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>List of the context menu entries. Items with a padlock are standard and can only be reordered.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+181"/>
+        <source>Entrada</source>
+        <translation>Entry</translation>
+    </message>
+    <message>
+        <location line="-181"/>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Properties and preview</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Properties</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Pré-visualizar para</source>
+        <translation>Preview for</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+216"/>
+        <location line="+272"/>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location line="-487"/>
+        <location line="+217"/>
+        <location line="+271"/>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <location line="-487"/>
+        <location line="+218"/>
+        <location line="+270"/>
+        <source>Unidade</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <location line="-484"/>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Number of selected items</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Um item</source>
+        <translation>One item</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vários itens (3)</source>
+        <translation>Several items (3)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Estilo do menu</source>
+        <translation>Menu style</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clássico</source>
+        <translation>Classic</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Moderno</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Nome de exemplo</source>
+        <translation>Sample name</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>The MIME type comes from the extension of the sample name.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menu of:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Selection:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Estilo:</source>
+        <translation>S&amp;tyle:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Sample &amp;name:</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Menu resultante</source>
+        <translation>Resulting menu</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>The preview uses the same engine as the real menu and shows what appears for this kind of item.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Pré-&amp;visualização</source>
+        <translation>Pre&amp;view</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Mensagem</source>
+        <translation>Message</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Restore &amp;default…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Goes back to the factory menu (asks for confirmation)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Import…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Reads a JSON file. Shows what will be imported and asks for confirmation before any change.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;xport…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Saves the menu to a JSON file</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+648"/>
+        <location line="+58"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="-703"/>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Apply</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>pasta</source>
+        <translation>folder</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Disco local</source>
+        <translation>Local disk</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+394"/>
+        <source>pasta atual</source>
+        <translation>current folder</translation>
+    </message>
+    <message>
+        <location line="-394"/>
+        <location line="+394"/>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <location line="-346"/>
+        <source>Rótulo</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Text of the entry. Use &amp; before the shortcut letter.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Ícone</source>
+        <translation>Icon</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>name in the icon theme (optional)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>Ena&amp;bled (appears in the menu)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Label:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Icon:</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Comando</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>e.g. /usr/bin/convert or eog</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Argumentos, um por linha</source>
+        <translation>Arguments, one per line</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>one argument per line, e.g.:
+%f</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Each line is one argument (no quotes, no shell). Use \n for a line break and \\ for a backslash.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Placeholders: %f %F file(s) · %n %N name(s) · %d folder · %p item's folder · %u %U URL(s) · %% = %</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Pasta de trabalho</source>
+        <translation>Working folder</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>empty = the displayed folder; absolute path, %d or %p</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Executar em &amp;terminal</source>
+        <translation>Run in &amp;terminal</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Wait for it to finish and show failures</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>When cleared, the program is started and released (it does not block and no exit error appears).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Run in the &amp;shell (dangerous)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>The text of the Program field becomes a /bin/sh script; the arguments arrive as $1, $2… (use &quot;$@&quot;). Do not build commands with %f inside the script.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Warning: in shell mode the program text is interpreted by /bin/sh. The files still arrive as parameters ($1, $@), never inside the text.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;uments:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Wor&amp;king folder:</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Onde aparece</source>
+        <translation>Where it appears</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Only for (names and MIME types)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>e.g. *.png; *.jpg; image/*  (empty = all)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Patterns separated by ;. Names (*.png, report*) or MIME types (image/*, text/plain). With several items selected, all of them must match.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Never for (names and MIME types)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>e.g. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>If any selected item matches one of these patterns, the entry does not appear.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Minimum number of selected items</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>sem mínimo</source>
+        <translation>no minimum</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Máximo de itens selecionados</source>
+        <translation>Maximum number of selected items</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>sem máximo</source>
+        <translation>no maximum</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Menu clássico</source>
+        <translation>Classic menu</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Menu moderno</source>
+        <translation>Modern menu</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Types:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Only for:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Nunca para:</source>
+        <translation>Ne&amp;ver for:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>M&amp;inimum items:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ximum items:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Estilo do menu:</source>
+        <translation>Menu style:</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Problemas da entrada</source>
+        <translation>Problems with the entry</translation>
+    </message>
+    <message>
+        <location line="+177"/>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Discard the changes that have not been applied yet?</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standard items can only be at the root level of the menu.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>An entry cannot be moved inside itself.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenus nested too deeply (maximum %1 levels).</translation>
+    </message>
+    <message>
+        <location line="+50"/>
+        <source>Nova entrada</source>
+        <translation>New entry</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Nova subentrada</source>
+        <translation>New subentry</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>%1 (cópia)</source>
+        <translation>%1 (copy)</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <location line="+262"/>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standard items cannot be removed; only reordered.</translation>
+    </message>
+    <message>
+        <location line="-248"/>
+        <source>Restaurar padrão</source>
+        <translation>Restore default</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Remove all custom entries and go back to the factory order of the context menu? The change only takes effect after Apply, and can be undone before that.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Default menu restored (not applied yet).</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Cannot apply: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Apply canceled: the menu file was changed by another window or program since this editor read it.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Could not save the configuration: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Applied. It takes effect from the next context menu in all windows.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>The context menu file was changed by another window or program after this editor opened it.
+
+If you apply now, those changes will be lost.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Reload from the file (discards my changes)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Overwrite with what is here</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Reloaded from the file: the changes made outside this editor were loaded and yours were discarded.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Sim</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Could not export: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Exportado para %1</source>
+        <translation>Exported to %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Exportar menu</source>
+        <translation>Export menu</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>O que exportar?</source>
+        <translation>What to export?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Everything (standard + custom)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Só entradas personalizadas</source>
+        <translation>Custom entries only</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Exportar menu de contexto</source>
+        <translation>Export context menu</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+6"/>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Context menu (*.json);;All files (*)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Importar menu de contexto</source>
+        <translation>Import context menu</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Could not read %1: %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: file too large (maximum %2 KiB).</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Importação recusada</source>
+        <translation>Import refused</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>The file %1 was not imported: it did not pass validation. Nothing was changed.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Erros por caminho</source>
+        <translation>Errors by path</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Importação recusada: %1</source>
+        <translation>Import refused: %1</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Imported (%1 custom entries in total); not applied yet.</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standard menu item: it can be reordered, but not removed or changed.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>──────  separador  ──────</source>
+        <translation>──────  separator  ──────</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standard separator: it can be moved or removed.</translation>
+    </message>
+    <message>
+        <location line="+50"/>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Removes the custom entry (Delete).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Select an entry in the list, or use Add entry.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» is a standard context menu item. It can be moved (Move Up, Move Down, drag), but cannot be removed, renamed or changed.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Separator: a line between groups of entries. It can be moved, duplicated or removed.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+96"/>
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problem to fix before applying. First: %1</numerusform><numerusform>%n problems to fix before applying. First: %1</numerusform></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>exemplo</source>
+        <translation>example</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>(outros itens do sistema)</source>
+        <translation>(other system items)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <location filename="../explorermenuengine.cpp" line="+83"/>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Program «%1» not found in PATH (relative entries, such as «.» or empty, are ignored).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>The program «%1» is not an absolute path; a relative path would depend on the working folder.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» does not exist or is not executable.</translation>
+    </message>
+    <message>
+        <location line="+77"/>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>The standard entry «%1» was not in the plan and was put back at the end.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Menu de contexto: %1</source>
+        <translation>Context menu: %1</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>The working folder «%1» does not exist.</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <location line="+20"/>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Could not start: %1</translation>
+    </message>
+    <message>
+        <location line="-12"/>
+        <source>O comando terminou com código %1.</source>
+        <translation>The command finished with code %1.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>O comando foi interrompido.</source>
+        <translation>The command was interrupted.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <location filename="../explorermenueditor.cpp" line="+105"/>
+        <source>Importar menu de contexto</source>
+        <translation>Import context menu</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Arquivo: %1
+%2</source>
+        <translation>File: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+12"/>
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>WARNING: this file brings %n command. It stays in the menu and runs with your permissions when you trigger it. Nothing is run now, but only import files from people you trust. Check the list below.</numerusform><numerusform>WARNING: this file brings %n commands. They stay in the menu and run with your permissions when you trigger them. Nothing is run now, but only import files from people you trust. Check the list below.</numerusform></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Comandos que serão importados</source>
+        <translation>Commands that will be imported</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Local</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Entrada</source>
+        <translation>Entry</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Comando</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>[NÃO ASCII] </source>
+        <translation>[NON-ASCII] </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>[LINHA LONGA] </source>
+        <translation>[LONG LINE] </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>[SHELL] </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Each command in full (nothing is abbreviated; highlights: non-ASCII characters, line breaks and escapes, long lines):</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Comandos por inteiro</source>
+        <translation>Commands in full</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>I understand that these commands may be run and I want to import them</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Como importar</source>
+        <translation>How to import</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Merge</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Adds the custom entries of the file to the existing ones. The order of the standard items stays as it is.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Replace</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Uses the order and the entries of the file. The standard items stay in the menu: they never disappear.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>&amp;Importar</source>
+        <translation>&amp;Import</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 command(s), %2 submenu(s), %3 own separator(s); position of %4 standard item(s).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 command(s) use the shell.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <location filename="../explorermenustore.cpp" line="+91"/>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>The file is a symbolic link and is not used (nor changed); put a regular file here.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Could not read the file: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>The path is not a regular file (folder, pipe or device) and is not used.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>The file belongs to another user (uid %1) and is not used, not even by the administrator.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>The file can be changed by other users and it could not be restricted (%1).</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>The file's folder can be changed by other users and it could not be restricted.</translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>The context menu customization file could not be used; the default menu is in use. The file was kept so you can recover it: %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Arquivo grande demais.</source>
+        <translation>File too large.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Caminho vazio.</source>
+        <translation>Empty path.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Could not create the configuration folder.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>The configuration file is a symbolic link; remove it or replace it with a regular file to apply.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>The configuration file path is not a regular file; remove it to apply.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Could not read the current file for the backup: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Could not create the backup of the current file: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <location filename="../explorernavmenu.cpp" line="+134"/>
+        <source>Recol&amp;her</source>
+        <translation>Colla&amp;pse</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Expan&amp;dir</source>
+        <translation>Expa&amp;nd</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Open in new &amp;process</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Open in new &amp;tab</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Open in new &amp;window</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Pin current folder to Quick access</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>Unpin from &amp;Quick access</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pin to Quick access</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pin to &amp;Quick access</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Remo&amp;ve from Quick access</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Open in &amp;Terminal</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Open Power&amp;Shell window here</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Scan with Microsoft Defender...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Turn on BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Gi&amp;ve access to</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Restore pre&amp;vious versions</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Include in library</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Pin to &amp;Start</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Cop&amp;y as path</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>E&amp;nviar para</source>
+        <translation>Se&amp;nd to</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rec&amp;ortar</source>
+        <translation>Cu&amp;t</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copy</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Delete</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Renomear</source>
+        <translation>Rena&amp;me</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No&amp;vo</source>
+        <translation>Ne&amp;w</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;roperties</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Forma&amp;tar...</source>
+        <translation>For&amp;mat...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Eject</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Disconnect</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Gerenciar</source>
+        <translation>Mana&amp;ge</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Map network &amp;drive...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Disconnect network d&amp;rive...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Add a network &amp;location</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Empty Recycle &amp;Bin</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Restore default libraries</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Don't show in navigation pane</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Show &amp;libraries</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Expand &amp;all folders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Expand to current &amp;folder</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Montar</source>
+        <translation>&amp;Mount</translation>
+    </message>
+</context>
+<context>
     <name>PCManFM::FilterBar</name>
     <message>
-        <location filename="../tabpage.cpp" line="95"/>
+        <location filename="../tabpage.cpp" line="+102"/>
         <source>Filter:</source>
         <translation></translation>
     </message>
@@ -1802,190 +4399,527 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>PCManFM::FilterEdit</name>
     <message>
-        <location filename="../tabpage.cpp" line="65"/>
+        <location line="-30"/>
         <source>Clear text (Ctrl+K or Esc)</source>
         <translation>Clear text (Ctrl+K or Esc)</translation>
     </message>
 </context>
 <context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <location filename="../launcher.cpp" line="+187"/>
+        <source>No application associated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No application is associated with this file type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Application chooser unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+92"/>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+86"/>
+        <source>Choose an application</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PCManFM::MainWindow</name>
     <message>
-        <location filename="../mainwindow.cpp" line="142"/>
+        <location filename="../mainwindow.cpp" line="+156"/>
         <source>Root Instance</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="776"/>
+        <location line="+755"/>
         <source>Hide menu bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="777"/>
+        <location line="+1"/>
         <source>This will hide the menu bar completely, use Ctrl+M to show it again.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1223"/>
+        <location line="+448"/>
         <source>Version: %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="175"/>
-        <location filename="../mainwindow.cpp" line="2193"/>
+        <location line="-1168"/>
+        <location line="+2417"/>
         <source>&amp;Move to Trash</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="175"/>
-        <location filename="../mainwindow.cpp" line="2193"/>
+        <location line="-2417"/>
+        <location line="+2417"/>
         <source>&amp;Delete</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2029"/>
+        <location line="-2400"/>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+575"/>
+        <source>Barra de endereços</source>
+        <translation>Address bar</translation>
+    </message>
+    <message>
+        <location line="+577"/>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Ícones extra grandes</source>
+        <translation>Extra large icons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ícones grandes</source>
+        <translation>Large icons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ícones médios</source>
+        <translation>Medium icons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ícones pequenos</source>
+        <translation>Small icons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lista</source>
+        <translation>List</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Blocos</source>
+        <translation>Tiles</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Conteúdo</source>
+        <translation>Content</translation>
+    </message>
+    <message>
+        <location line="+976"/>
         <source>Customized View Settings</source>
         <translation>Customised View Settings</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2300"/>
-        <location filename="../mainwindow.cpp" line="2308"/>
+        <location line="+317"/>
+        <location line="+9"/>
         <source>Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2308"/>
+        <location line="+0"/>
         <source>Switch user command is not set.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2399"/>
+        <location line="+91"/>
         <source>Cleaning Folder Settings</source>
         <translation>Cleaning Folder Settings</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2400"/>
+        <location line="+1"/>
         <source>Do you want to remove settings of nonexistent folders?
 They might be useful if those folders are created again.</source>
         <translation>Do you want to remove settings of nonexistent folders?
 They might be useful if those folders are created again.</translation>
     </message>
+    <message>
+        <location filename="../explorerchrome.cpp" line="+581"/>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Could not create the ZIP file</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>The zip program was not found.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Select local items from the same folder.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>One of the selected names cannot be represented in the local process.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Já existe um item em %1.</source>
+        <translation>An item already exists at %1.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Could not create a temporary file in %1.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>The zip program finished without creating the file.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Could not write %1 without replacing an existing item.</translation>
+    </message>
+    <message>
+        <location line="+770"/>
+        <location line="+79"/>
+        <source>Pesquisar em %1</source>
+        <translation>Search %1</translation>
+    </message>
+    <message>
+        <location line="-70"/>
+        <location line="+117"/>
+        <source>Mover para a Lixeira</source>
+        <translation>Move to Recycle Bin</translation>
+    </message>
+    <message>
+        <location line="-117"/>
+        <source>Excluir</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location line="+59"/>
+        <source>Voltar</source>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Avançar</source>
+        <translation>Forward</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uma pasta acima</source>
+        <translation>Up one level</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Atualizar</source>
+        <translation>Refresh</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>esta pasta</source>
+        <translation>this folder</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filter files in this folder</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Local filter by name in this folder. For a recursive search, use Find files in the advanced menu.</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Novo</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Recortar</source>
+        <translation>Cut</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Colar</source>
+        <translation>Paste</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+1"/>
+        <source>Compartilhar</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Share (not available in this version)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Classificar</source>
+        <translation>Sort</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Visualizar</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Mais</source>
+        <translation>More</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Menu avançado</source>
+        <translation>Advanced menu</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Compress to ZIP file</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pin to Quick access</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Adicionar a favoritos</source>
+        <translation>Add to favorites</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>File favorites are not available yet.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copiar caminho</source>
+        <translation>Copy path</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Selecionar tudo</source>
+        <translation>Select all</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Limpar seleção</source>
+        <translation>Select none</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Inverter seleção</source>
+        <translation>Invert selection</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Propriedades</source>
+        <translation>Properties</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Opções</source>
+        <translation>Options</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+3"/>
+        <location filename="../mainwindow.cpp" line="-1396"/>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location filename="../explorerdetailspane.cpp" line="+291"/>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Show or hide the details pane.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
     <message>
-        <location filename="../preferencesdialog.cpp" line="218"/>
+        <location filename="../preferencesdialog.cpp" line="+95"/>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+91"/>
         <source>Icon View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferencesdialog.cpp" line="219"/>
+        <location line="+1"/>
         <source>Compact View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferencesdialog.cpp" line="220"/>
+        <location line="+1"/>
         <source>Thumbnail View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferencesdialog.cpp" line="221"/>
+        <location line="+1"/>
         <source>Detailed List View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferencesdialog.cpp" line="314"/>
+        <location line="+50"/>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Automatic mounting and media autorun remain the responsibility of the system, not of this application.</translation>
+    </message>
+    <message>
+        <location line="+47"/>
         <source>Remove if added by user</source>
         <translation>Remove if added by user</translation>
     </message>
     <message>
-        <location filename="../preferencesdialog.cpp" line="338"/>
+        <location line="+24"/>
         <source>Open user-defined list</source>
         <translation>Open user-defined list</translation>
     </message>
 </context>
 <context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <location filename="../statusbar.cpp" line="+139"/>
+        <location line="+1"/>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <location line="+1"/>
+        <source>Ícones grandes</source>
+        <translation>Large icons</translation>
+    </message>
+</context>
+<context>
     <name>PCManFM::TabPage</name>
     <message>
-        <location filename="../tabpage.cpp" line="453"/>
+        <location filename="../tabpage.cpp" line="+389"/>
         <source>Search Results</source>
         <translation>Search Results</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="456"/>
+        <location line="+3"/>
         <source>Applications</source>
         <translation>Applications</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="460"/>
+        <location line="+4"/>
         <source>Computer</source>
         <translation>Computer</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="463"/>
+        <location line="+3"/>
         <source>Network</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="466"/>
+        <location line="+3"/>
         <source>Trash</source>
         <translation>Wastebasket</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="472"/>
+        <location line="+6"/>
         <source>Desktop</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="564"/>
+        <location line="+122"/>
         <source>Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="573"/>
+        <location line="+13"/>
         <source>Free space: %1 (Total: %2)</source>
         <translation></translation>
     </message>
-    <message numerus="yes">
-        <location filename="../tabpage.cpp" line="590"/>
-        <source>%n item(s)</source>
-        <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <location line="+159"/>
+        <location line="+582"/>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../tabpage.cpp" line="592"/>
-        <source> (%n hidden)</source>
-        <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <location filename="../explorerchrome.cpp" line="-950"/>
+        <source>Nova guia</source>
+        <translation>New tab</translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="597"/>
-        <location filename="../tabpage.cpp" line="798"/>
-        <location filename="../tabpage.cpp" line="812"/>
-        <source>Link to</source>
-        <translation></translation>
+        <location line="+8"/>
+        <source>Minimizar</source>
+        <translation>Minimize</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../tabpage.cpp" line="824"/>
-        <source>%n item(s) selected</source>
-        <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <location line="+2"/>
+        <location line="+51"/>
+        <source>Maximizar</source>
+        <translation>Maximize</translation>
+    </message>
+    <message>
+        <location line="-49"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Restaurar</source>
+        <translation>Restore</translation>
     </message>
 </context>
 <context>
     <name>PCManFM::View</name>
     <message>
-        <location filename="../view.cpp" line="59"/>
+        <location filename="../view.cpp" line="+159"/>
         <source>Many files</source>
         <translation>Many files</translation>
     </message>
     <message numerus="yes">
-        <location filename="../view.cpp" line="60"/>
+        <location line="+1"/>
         <source>Do you want to open these %1 files?</source>
         <translation>
             <numerusform>Do you want to open these %1 files?</numerusform>
@@ -1993,28 +4927,28 @@ They might be useful if those folders are created again.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../view.cpp" line="133"/>
-        <source>Open in New T&amp;ab</source>
-        <translation></translation>
+        <location line="+88"/>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Open in new &amp;tab</translation>
     </message>
     <message>
-        <location filename="../view.cpp" line="137"/>
-        <source>Open in New Win&amp;dow</source>
-        <translation></translation>
+        <location line="+5"/>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Open in new &amp;window</translation>
     </message>
     <message>
-        <location filename="../view.cpp" line="145"/>
-        <location filename="../view.cpp" line="174"/>
-        <source>Open in Termina&amp;l</source>
-        <translation></translation>
+        <location line="+9"/>
+        <location line="+41"/>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Open in &amp;Terminal</translation>
     </message>
     <message>
-        <location filename="../view.cpp" line="160"/>
+        <location line="-25"/>
         <source>Show in New T&amp;ab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../view.cpp" line="164"/>
+        <location line="+4"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2022,299 +4956,299 @@ They might be useful if those folders are created again.</translation>
 <context>
     <name>PreferencesDialog</name>
     <message>
-        <location filename="../preferences.ui" line="14"/>
+        <location filename="../preferences.ui" line="+14"/>
         <source>Preferences</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="45"/>
+        <location line="+31"/>
         <source>User Interface</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="35"/>
+        <location line="-10"/>
         <source>Behavior</source>
         <translation>Behaviour</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="50"/>
-        <location filename="../preferences.ui" line="642"/>
+        <location line="+15"/>
+        <location line="+592"/>
         <source>Thumbnail</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="55"/>
+        <location line="-587"/>
         <source>Volume</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="60"/>
+        <location line="+5"/>
         <source>Advanced</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="222"/>
+        <location line="+162"/>
         <source>Select newly created files</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="296"/>
+        <location line="+74"/>
         <source>Icons</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="328"/>
+        <location line="+32"/>
         <source>Size of big icons:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="345"/>
+        <location line="+17"/>
         <source>Size of small icons:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="362"/>
+        <location line="+17"/>
         <source>Size of thumbnails:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="376"/>
+        <location line="+14"/>
         <source>Size of side pane icons:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="308"/>
+        <location line="-68"/>
         <source>Icon theme:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="546"/>
+        <location line="+238"/>
         <source>Window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="559"/>
+        <location line="+13"/>
         <source>Always show the tab bar</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="566"/>
+        <location line="+7"/>
         <source>Show &apos;Close&apos; buttons on tabs	</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="580"/>
+        <location line="+14"/>
         <source>Remember the size of the last closed window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="587"/>
+        <location line="+7"/>
         <source>Default width of new windows:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="601"/>
+        <location line="+14"/>
         <source>Default height of new windows:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="81"/>
+        <location line="-520"/>
         <source>Browsing</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="93"/>
+        <location line="+12"/>
         <source>Open files with single click</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="162"/>
+        <location line="+69"/>
         <source>Default view mode:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="119"/>
+        <location line="-43"/>
         <source> sec</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="175"/>
+        <location line="+56"/>
         <source>File Operations</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="181"/>
+        <location line="+6"/>
         <source>Confirm before deleting files</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="188"/>
+        <location line="+7"/>
         <source>Move deleted files to &quot;trash bin&quot; instead of erasing from disk.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="651"/>
+        <location line="+463"/>
         <source>Show thumbnails of files</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="658"/>
+        <location line="+7"/>
         <source>Only show thumbnails for local files</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="40"/>
+        <location line="-618"/>
         <source>Display</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="90"/>
+        <location line="+50"/>
         <source>If this is unchecked, the DE setting will be used.</source>
         <translation>If this is unchecked, the DE setting will be used.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="103"/>
-        <location filename="../preferences.ui" line="116"/>
+        <location line="+13"/>
+        <location line="+13"/>
         <source>Set to zero to disable auto-selection.</source>
         <translation>Set to zero to disable auto-selection.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="106"/>
+        <location line="-10"/>
         <source>Delay of auto-selection in single click mode:</source>
         <translation>Delay of auto-selection in single click mode:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="144"/>
+        <location line="+38"/>
         <source>Open in current tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="149"/>
+        <location line="+5"/>
         <source>Open in new tab</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="154"/>
+        <location line="+5"/>
         <source>Open in new window</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="195"/>
+        <location line="+41"/>
         <source>Erase files on removable media instead of &quot;trash can&quot; creation</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="202"/>
+        <location line="+7"/>
         <source>Confirm before moving files into &quot;trash can&quot;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="209"/>
-        <location filename="../preferences.ui" line="409"/>
-        <location filename="../preferences.ui" line="419"/>
+        <location line="+7"/>
+        <location line="+200"/>
+        <location line="+10"/>
         <source>Requires application restart to take effect completely</source>
         <translation>Requires application restart to fully take effect</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="212"/>
+        <location line="-207"/>
         <source>Launch executable files without prompt</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="219"/>
+        <location line="+7"/>
         <source>Renamed files will also be selected</source>
         <translation>Renamed files will also be selected</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="244"/>
+        <location line="+25"/>
         <source>Number of recent files:</source>
         <translation>Number of recent files:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="325"/>
-        <location filename="../preferences.ui" line="335"/>
+        <location line="+81"/>
+        <location line="+10"/>
         <source>Used by Icon View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="342"/>
-        <location filename="../preferences.ui" line="352"/>
+        <location line="+7"/>
+        <location line="+10"/>
         <source>Used by Compact View and Detailed List View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="359"/>
-        <location filename="../preferences.ui" line="369"/>
+        <location line="+7"/>
+        <location line="+10"/>
         <source>Used by Thumbnail View</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="389"/>
+        <location line="+20"/>
         <source>User interface</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="402"/>
+        <location line="+13"/>
         <source>Treat backup files as hidden</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="422"/>
+        <location line="+20"/>
         <source>Show icons of hidden files shadowed</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="459"/>
+        <location line="+37"/>
         <source>Minimum item margins in icon view:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="466"/>
+        <location line="+7"/>
         <source>3 px by default.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="469"/>
-        <location filename="../preferences.ui" line="493"/>
+        <location line="+3"/>
+        <location line="+24"/>
         <source> px</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="482"/>
+        <location line="-11"/>
         <source>x</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="489"/>
+        <location line="+7"/>
         <source>3 px by default.
 A space is also reserved for 3 lines of text.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="506"/>
+        <location line="+17"/>
         <source>Lock</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="555"/>
+        <location line="+49"/>
         <source>When unchecked, the tab bar will be shown
 only if there are more than one tab.</source>
         <translation>When unchecked, the tab bar will be shown
 only if there is more than one tab.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="573"/>
+        <location line="+18"/>
         <source>Switch to newly opened tab</source>
         <translation>Switch to newly opened tab</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="615"/>
+        <location line="+42"/>
         <source>Reopen last window tabs in a new window</source>
         <translation>Reopen last window tabs in a new window</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="665"/>
-        <location filename="../preferences.ui" line="677"/>
+        <location line="+50"/>
+        <location line="+12"/>
         <source>The built-in thumbnailer makes thumbnails of images that are supported by Qt.
 
 Usually, most image types are supported. The default size limit is 4 MiB.</source>
@@ -2323,19 +5257,19 @@ Usually, most image types are supported. The default size limit is 4 MiB.</sourc
 Usually, most image types are supported. The default size limit is 4 MiB.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="670"/>
+        <location line="-7"/>
         <source>Image size limit for built-in thumbnailer:</source>
         <translation>Image size limit for built-in thumbnailer:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="682"/>
-        <location filename="../preferences.ui" line="718"/>
+        <location line="+12"/>
+        <location line="+36"/>
         <source> MiB</source>
         <translation> MiB</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="698"/>
-        <location filename="../preferences.ui" line="710"/>
+        <location line="-20"/>
+        <location line="+12"/>
         <source>If existing, external thumbnailers are used for videos, PDF documents, etc.
 
 A value of -1 means that there is no limit for the file size (the default).</source>
@@ -2344,39 +5278,39 @@ A value of -1 means that there is no limit for the file size (the default).</sou
 A value of -1 means that there is no limit for the file size (the default).</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="703"/>
+        <location line="-7"/>
         <source>File size limit for external thumbnailers:</source>
         <translation>File size limit for external thumbnailers:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="715"/>
+        <location line="+12"/>
         <source>No limit</source>
         <translation>No limit</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="833"/>
+        <location line="+118"/>
         <source>Terminal emulator</source>
         <translation>Terminal emulator</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="842"/>
+        <location line="+9"/>
         <source>Command:</source>
         <translation>Command:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="849"/>
+        <location line="+7"/>
         <source>Example: qterminal
 It is the name of the executable file.</source>
         <translation>Example: qterminal
 It is the name of the executable file.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="860"/>
+        <location line="+11"/>
         <source>Execution option:</source>
         <translation>Execution option:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="867"/>
+        <location line="+7"/>
         <source>Example: -e
 It can be left empty if the terminal is already supported
 or does not have such an option; required otherwise.</source>
@@ -2385,156 +5319,156 @@ It can be left empty if the terminal is already supported
 or does not have such an option; required otherwise.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="879"/>
+        <location line="+12"/>
         <source>Custom option(s):</source>
         <translation>Custom option(s):</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="886"/>
+        <location line="+7"/>
         <source>This is optional, depends on the terminal,
 and can be any group of custom options.</source>
         <translation>This is optional, depends on the terminal,
 and can be any group of custom options.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="964"/>
+        <location line="+78"/>
         <source>Search</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="979"/>
+        <location line="+15"/>
         <source>Maximum search history:</source>
         <translation>Maximum search history:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="993"/>
+        <location line="+14"/>
         <source>Clear search history</source>
         <translation>Clear search history</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1028"/>
+        <location line="+35"/>
         <source>Application restart is needed for changes to take effect.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="136"/>
+        <location line="-892"/>
         <source>Bookmarks menu:</source>
         <translation>Bookmarks menu:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="129"/>
+        <location line="-7"/>
         <source>Show folder context menu with Ctrl + right click</source>
         <translation>Show folder context menu with Ctrl + right click</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="229"/>
+        <location line="+100"/>
         <source>Open folders in new tabs as far as possible</source>
         <translation>Open folders in new tabs as far as possible</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="232"/>
+        <location line="+3"/>
         <source>Single window mode</source>
         <translation>Single window mode</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="412"/>
+        <location line="+180"/>
         <source>Always show real file names</source>
         <translation>Always show real file names</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="429"/>
+        <location line="+17"/>
         <source>Do not show file tooltips</source>
         <translation>Do not show file tooltips</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="436"/>
+        <location line="+7"/>
         <source>Disable smooth scrolling</source>
         <translation>Disable smooth scrolling</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="648"/>
+        <location line="+212"/>
         <source>Needs ffmpegthumbnailer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="754"/>
+        <location line="+106"/>
         <source>Auto Mount</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="760"/>
+        <location line="+6"/>
         <source>Mount mountable volumes automatically on program startup</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="767"/>
+        <location line="+7"/>
         <source>Mount removable media automatically when they are inserted</source>
         <translation>Mount removable media automatically when inserted</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="774"/>
+        <location line="+7"/>
         <source>Show available options for removable media when they are inserted</source>
         <translation>Show available options for removable media when inserted</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="784"/>
+        <location line="+10"/>
         <source>When removable medium unmounted:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="790"/>
+        <location line="+6"/>
         <source>Close &amp;tab containing removable medium</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="797"/>
+        <location line="+7"/>
         <source>Chan&amp;ge folder in the tab to home folder</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="824"/>
+        <location line="+27"/>
         <source>Programs</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="900"/>
+        <location line="+76"/>
         <source>Switch &amp;user command:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="910"/>
+        <location line="+10"/>
         <source>Example:
 lxsudo dbus-run-session -- %s</source>
         <translation>Example:
 lxsudo dbus-run-session -- %s</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="918"/>
+        <location line="+8"/>
         <source>Archiver in&amp;tegration:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="934"/>
+        <location line="+16"/>
         <source>Templates</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="940"/>
+        <location line="+6"/>
         <source>Show only user defined templates in menu</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="947"/>
+        <location line="+7"/>
         <source>Show only one template for each MIME type</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="954"/>
+        <location line="+7"/>
         <source>Run default application after creation from template</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="395"/>
+        <location line="-559"/>
         <source>Use SI decimal prefixes instead of IEC binary prefixes</source>
         <translation></translation>
     </message>
@@ -2542,74 +5476,534 @@ lxsudo dbus-run-session -- %s</translation>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../bulkrename.cpp" line="185"/>
-        <location filename="../bulkrename.cpp" line="247"/>
-        <location filename="../bulkrename.cpp" line="288"/>
+        <location filename="../bulkrename.cpp" line="+185"/>
+        <location line="+62"/>
+        <location line="+41"/>
         <source>Renaming files...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="185"/>
-        <location filename="../bulkrename.cpp" line="247"/>
-        <location filename="../bulkrename.cpp" line="288"/>
+        <location line="-103"/>
+        <location line="+62"/>
+        <location line="+41"/>
         <source>Abort</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="194"/>
-        <location filename="../bulkrename.cpp" line="254"/>
-        <location filename="../bulkrename.cpp" line="295"/>
+        <location line="-94"/>
+        <location line="+60"/>
+        <location line="+41"/>
         <source>Warning</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="194"/>
-        <location filename="../bulkrename.cpp" line="254"/>
-        <location filename="../bulkrename.cpp" line="295"/>
+        <location line="-101"/>
+        <location line="+60"/>
+        <location line="+41"/>
         <source>Renaming is aborted.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="220"/>
-        <location filename="../bulkrename.cpp" line="224"/>
-        <location filename="../bulkrename.cpp" line="234"/>
-        <location filename="../bulkrename.cpp" line="243"/>
-        <location filename="../bulkrename.cpp" line="277"/>
-        <location filename="../bulkrename.cpp" line="281"/>
-        <location filename="../bulkrename.cpp" line="318"/>
-        <location filename="../bulkrename.cpp" line="322"/>
-        <location filename="../tabpage.cpp" line="1152"/>
+        <location line="-75"/>
+        <location line="+4"/>
+        <location line="+10"/>
+        <location line="+9"/>
+        <location line="+34"/>
+        <location line="+4"/>
+        <location line="+37"/>
+        <location line="+4"/>
+        <location filename="../tabpage.cpp" line="-42"/>
         <source>Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="220"/>
-        <location filename="../bulkrename.cpp" line="277"/>
-        <location filename="../bulkrename.cpp" line="318"/>
+        <location line="-102"/>
+        <location line="+57"/>
+        <location line="+41"/>
         <source>No file could be renamed.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="224"/>
-        <location filename="../bulkrename.cpp" line="281"/>
-        <location filename="../bulkrename.cpp" line="322"/>
+        <location line="-94"/>
+        <location line="+57"/>
+        <location line="+41"/>
         <source>Some files could not be renamed.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="234"/>
+        <location line="-88"/>
         <source>Nothing to find.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../bulkrename.cpp" line="243"/>
+        <location line="+9"/>
         <source>Invalid regular expression.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tabpage.cpp" line="1152"/>
+        <location filename="../tabpage.cpp" line="+0"/>
         <source>Cannot open as Admin.</source>
         <translation>Cannot open as Admin.</translation>
+    </message>
+    <message>
+        <location filename="../exploreraddressicon.cpp" line="+211"/>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>File system root</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location filename="../explorercontextmenu.cpp" line="+890"/>
+        <location filename="../explorerdetailspane.cpp" line="-757"/>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <location filename="../explorerchrome.cpp" line="-462"/>
+        <source>Limpar</source>
+        <translation>Clear</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Limpar filtro</source>
+        <translation>Clear filter</translation>
+    </message>
+    <message>
+        <location line="+627"/>
+        <source>Recortar</source>
+        <translation>Cut</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Excluir</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location line="+150"/>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Hidden parent folders</translation>
+    </message>
+    <message>
+        <location line="+246"/>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Scroll to the end of the path</translation>
+    </message>
+    <message>
+        <location filename="../explorercontextmenu.cpp" line="-769"/>
+        <source>Criar atalho</source>
+        <translation>Create shortcut</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Could not create the shortcut to: %1</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Desktop (create shortcut)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Documentos</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Pasta compactada</source>
+        <translation>Compressed folder</translation>
+    </message>
+    <message>
+        <location line="+468"/>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Shortcut</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../explorerdetailspane.cpp" line="+3"/>
+        <source>%1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Open</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Abrir co&amp;m</source>
+        <translation>Open wit&amp;h</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Open in new &amp;tab</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+19"/>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Open in new &amp;window</translation>
+    </message>
+    <message>
+        <location line="-18"/>
+        <location line="+23"/>
+        <location line="+112"/>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Open in &amp;Terminal</translation>
+    </message>
+    <message>
+        <location line="-133"/>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Extract &amp;All…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extrair a&amp;qui</source>
+        <translation>Extract h&amp;ere</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rec&amp;ortar</source>
+        <translation>Cu&amp;t</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Copy</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+128"/>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Paste</translation>
+    </message>
+    <message>
+        <location line="-127"/>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Delete</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Restore</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Re&amp;nomear</source>
+        <translation>Rena&amp;me</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+128"/>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roperties</translation>
+    </message>
+    <message>
+        <location line="-127"/>
+        <location line="+126"/>
+        <source>N&amp;ovo</source>
+        <translation>Ne&amp;w</translation>
+    </message>
+    <message>
+        <location line="-98"/>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Unpin from Quick access</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Pin to &amp;Quick access</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Editar no editor de &amp;texto</source>
+        <translation>Edit in &amp;text editor</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Opens in the default text editor: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copy as pat&amp;h</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>En&amp;viar para</source>
+        <translation>Se&amp;nd to</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Criar atal&amp;ho</source>
+        <translation>Create &amp;shortcut</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;ort by</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mostrar arquivos o&amp;cultos</source>
+        <translation>Show hidden files and fol&amp;ders</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selecionar &amp;tudo</source>
+        <translation>Select &amp;all</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>E&amp;xibir</source>
+        <translation>&amp;View</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&amp;Atualizar</source>
+        <translation>Re&amp;fresh</translation>
+    </message>
+    <message>
+        <location filename="../explorerdetailspane.cpp" line="-46"/>
+        <source>Atalho</source>
+        <translation>Shortcut</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Arquivo %1</source>
+        <translation>%1 file</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Select a single file to get more information and share its cloud content.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>1 item</source>
+        <translation>1 item</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>%1 itens selecionados</source>
+        <translation>%1 items selected</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Local do arquivo</source>
+        <translation>File location</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de modificação</source>
+        <translation>Date modified</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+6"/>
+        <location line="+27"/>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location line="-33"/>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Tamanho</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Espaço usado</source>
+        <translation>Used space</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Espaço livre</source>
+        <translation>Free space</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamanho total</source>
+        <translation>Total size</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Sistema de arquivos</source>
+        <translation>File system</translation>
+    </message>
+    <message>
+        <location line="+189"/>
+        <source>Compartilhar</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Propriedades</source>
+        <translation>Properties</translation>
+    </message>
+    <message>
+        <location line="+102"/>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Share (not available in this version)</translation>
+    </message>
+    <message>
+        <location line="+311"/>
+        <source>Dimensões</source>
+        <translation>Dimensions</translation>
+    </message>
+    <message>
+        <location filename="../explorermenueditor.cpp" line="-213"/>
+        <source>sim</source>
+        <translation>yes</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>não</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Entrada: «</source>
+        <translation>Entry: «</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] the «Program» field is a shell script (/bin/sh -c): it is interpreted, not just run.
+</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» receives embedded code (-c, -e...) and interprets it as a script.
+</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Script do shell:
+</source>
+        <translation>Shell script:
+</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Argumentos (%1):
+</source>
+        <translation>Arguments (%1):
+</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argument %1 has %2 characters (long line): shown in full below</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Pasta de trabalho: </source>
+        <translation>Working folder: </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>(a pasta exibida)</source>
+        <translation>(the displayed folder)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+In terminal: %1   Wait for the end: %2
+</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Appears for: %1 · menus: %2%3 · selection: %4
+</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>todos os tipos</source>
+        <translation>all types</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>clássico</source>
+        <translation>classic</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>, moderno</source>
+        <translation>, modern</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>moderno</source>
+        <translation>modern</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Só para: </source>
+        <translation>Only for: </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Nunca para: </source>
+        <translation>Never for: </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Linha de comando equivalente: </source>
+        <translation>Equivalent command line: </translation>
     </message>
 </context>
 </TS>
