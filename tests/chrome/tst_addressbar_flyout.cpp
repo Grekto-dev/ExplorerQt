@@ -25,6 +25,7 @@
 #include <QtTest>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/pathbar.h>
+#include <csignal>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -671,6 +672,19 @@ private Q_SLOTS:
         QVERIFY2(child.exitCode() == 0, qPrintable(QStringLiteral("exit %1: %2").arg(child.exitCode()).arg(QString::fromLocal8Bit(child.readAllStandardError()))));
     }
 
+    // ---- W9-C: SIGTERM stops a test process; it does not delete the windows the test still holds ---------------------------------------
+    // The Application closes every MainWindow (WA_DeleteOnClose) and quits on SIGTERM: right for the product, but a test holds its window in a
+    // unique_ptr. A harness that stopped a run with SIGTERM (a timeout, an interrupted gate) therefore got a double delete in ~unique_ptr<MainWindow>
+    // or a findChild() on a window that was gone: SIGSEGV, core dumped, a "crash" of the code under test that no loop reproduces. The child sets
+    // itself up exactly as main() does, gets a SIGTERM with a window open and must die BY the signal (shell status 128 + 15).
+    void sigtermStopsTheTestProcessInsteadOfDeletingItsWindows() {
+        QProcess child;
+        child.start(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), QStringLiteral("\"$0\" --sigterm-child >/dev/null 2>&1; echo rc=$?"), QCoreApplication::applicationFilePath()});
+        QVERIFY(child.waitForStarted(5000));
+        QVERIFY2(child.waitForFinished(60000), "the child did not finish");
+        QCOMPARE(QString::fromLocal8Bit(child.readAllStandardOutput()).trimmed(), QStringLiteral("rc=143"));   // 139 = SIGSEGV, 134 = SIGABRT, 0 = it survived
+    }
+
     // ---- W7R-08: the flyout's own texts go through tr() ------------------------------------------------------------------------------
     void theFlyoutMessagesGoThroughTr() {
         TagTranslator tag;
@@ -1015,6 +1029,20 @@ int lateAfterAppChild(int argc, char** argv) {
     return stuckWorkerCount() == 0 ? 0 : 4;
 }
 
+// The child of sigtermStopsTheTestProcessInsteadOfDeletingItsWindows: runs inside the Application that main() has set up.
+int sigtermChild() {
+    QTemporaryDir tmp;
+    if(!tmp.isValid()) return 2;
+    auto w = std::make_unique<PCManFM::MainWindow>(Fm::FilePath::fromLocalPath(tmp.path().toUtf8().constData()));
+    w->resize(1000, 600); w->show();
+    (void)QTest::qWaitForWindowExposed(w.get());
+    QTest::qWait(200);
+    ::kill(::getpid(), SIGTERM);
+    QTest::qWait(1500);   // an Application with the product's handler closes (and deletes) the window in here
+    w.reset();            // <- the line that crashed
+    return 0;             // (the process was not stopped by the signal)
+}
+
 int main(int argc, char** argv) {
     if(argc > 1 && QByteArray(argv[1]) == "--late-after-app-child") return lateAfterAppChild(argc, argv);
     QTemporaryDir config;
@@ -1031,9 +1059,15 @@ int main(int argc, char** argv) {
     qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
     PCManFM::Application app(argc, argv);
     app.init();
+    // The Application's SIGTERM handler closes every MainWindow (WA_DeleteOnClose) and quits: right for the product, wrong for a test that holds its
+    // windows in a unique_ptr / raw pointer. A harness that stops the run with SIGTERM (a timeout, an interrupted gate) got a double delete in
+    // ~unique_ptr<MainWindow> or a findChild() on a window that was gone: a SIGSEGV that looked like a crash of the code under test (docs/fidelity/
+    // test-sigterm-segfaults.md). A test stops when it is told to stop.
+    std::signal(SIGTERM, SIG_DFL);
     app.settings().load(QStringLiteral("addressflyout-test"));
     Fm::FolderConfig::init((config.path() + QStringLiteral("/folders.conf")).toUtf8().constData());
     app.setQuitOnLastWindowClosed(false);
+    if(argc > 1 && QByteArray(argv[1]) == "--sigterm-child") return sigtermChild();
     AddressFlyoutTest t;
     return QTest::qExec(&t, argc, argv);
 }
