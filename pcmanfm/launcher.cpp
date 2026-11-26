@@ -184,11 +184,11 @@ bool Launcher::appChooserAvailable() {
 }
 
 void Launcher::showNoAppMessage(QWidget* parent) {
-    auto* box = new QMessageBox(QMessageBox::Information, QObject::tr("No application associated"),
-                                QObject::tr("No application is associated with this file type."),
+    auto* box = new QMessageBox(QMessageBox::Information, tr("No application associated"),
+                                tr("No application is associated with this file type."),
                                 QMessageBox::Ok, parent);
     box->setTextFormat(Qt::PlainText);
-    box->setInformativeText(QObject::tr("Use \"Open with\" to choose an application."));
+    box->setInformativeText(tr("Use \"Open with\" to choose an application."));
     box->setAttribute(Qt::WA_DeleteOnClose);
     box->setObjectName(QStringLiteral("explorerNoAppMessage"));
     box->setWindowModality(Qt::NonModal);
@@ -196,10 +196,10 @@ void Launcher::showNoAppMessage(QWidget* parent) {
 }
 
 void Launcher::showChooserUnavailableMessage(QWidget* parent, const QString& text) {
-    auto* box = new QMessageBox(QMessageBox::Information, QObject::tr("Application chooser unavailable"),
+    auto* box = new QMessageBox(QMessageBox::Information, tr("Application chooser unavailable"),
                                 !text.isEmpty() ? text
-                                : QObject::tr("The application chooser is not available in this environment "
-                                              "(the libmenu-cache helper \"menu-cached\" was not found)."),
+                                : tr("The application chooser is not available in this environment "
+                                     "(the libmenu-cache helper \"menu-cached\" was not found)."),
                                 QMessageBox::Ok, parent);
     box->setTextFormat(Qt::PlainText);
     box->setAttribute(Qt::WA_DeleteOnClose);
@@ -290,8 +290,8 @@ bool Launcher::isMenuCacheText(const QString& text) {
 
 void Launcher::showMenuUnavailableMessage(QWidget* parent) {
     showChooserUnavailableMessage(parent,
-        QObject::tr("The Applications view is not available in this environment "
-                    "(the libmenu-cache helper \"menu-cached\" was not found)."));
+        tr("The Applications view is not available in this environment "
+           "(the libmenu-cache helper \"menu-cached\" was not found)."));
 }
 
 bool Launcher::forwardPathEditText(Fm::PathEdit* edit, const QString& text, const char* slot) {
@@ -376,7 +376,7 @@ void Launcher::guardFileMenu(Fm::FileMenu* menu, QWidget* parent) {
 }
 
 Fm::GAppInfoPtr Launcher::pickApplicationWithoutMenuCache(QWidget* parent) {
-    const QString exe = QFileDialog::getOpenFileName(parent, QObject::tr("Choose an application"),
+    const QString exe = QFileDialog::getOpenFileName(parent, tr("Choose an application"),
                                                      QStringLiteral("/usr/bin"));
     if(exe.isEmpty()) {
         return Fm::GAppInfoPtr{};

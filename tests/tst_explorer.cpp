@@ -1205,15 +1205,17 @@ private Q_SLOTS:
     }
     void ptBrTermsAreConsistent() {
         const auto messages = readPtBrTs();
+        // The Classificar/Mostrar terms are the SOURCE now (wave 6; L6 removed their old English-keyed entries from this catalogue): the
+        // English keys must be gone, otherwise a stale translation could contradict the source (e.g. "Pela Data de Modificação").
+        const QStringList retired{QStringLiteral("&Hidden Last"), QStringLiteral("By File &Size"), QStringLiteral("By File &Type"),
+                                  QStringLiteral("&By File Name"), QStringLiteral("Show &Hidden"), QStringLiteral("&Ascending"),
+                                  QStringLiteral("&Descending"), QStringLiteral("Open &Terminal"), QStringLiteral("Show Thumbnails")};
         const QHash<QString,QString> expected{
-            {QStringLiteral("&Hidden Last"), QStringLiteral("&Ocultos por último")},
-            {QStringLiteral("By File &Size"), QStringLiteral("Por &Tamanho")},
-            {QStringLiteral("By File &Type"), QStringLiteral("Por &Tipo")},
-            {QStringLiteral("&By File Name"), QStringLiteral("Por &nome")},
             {QStringLiteral("&Move to Trash"), QStringLiteral("&Mover para a Lixeira")},
             {QStringLiteral("Empty Trash"), QStringLiteral("Esvaziar Lixeira")}};
         QStringList bad; QSet<QString> found;
         for(const auto& m : messages) {
+            if(retired.contains(m.source)) bad << QStringLiteral("stale key ") + m.source;
             if(expected.contains(m.source)) { found.insert(m.source); if(m.translation != expected.value(m.source)) bad << m.source + QStringLiteral(" -> ") + m.translation; }
             if(m.translation.contains(QStringLiteral("Por Arquivo")) || (m.translation.contains(QStringLiteral("Mostrar")) && m.translation.contains(QStringLiteral("ocultos"), Qt::CaseInsensitive)))
                 bad << m.source + QStringLiteral(" -> ") + m.translation;

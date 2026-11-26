@@ -654,6 +654,20 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
     </message>
 </context>
 <context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Saída</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Saída</translation>
+    </message>
+</context>
+<context>
     <name>HiddenShortcutsDialog</name>
     <message>
         <location filename="../shortcuts.ui" line="14"/>
@@ -908,11 +922,6 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <translation></translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="371"/>
-        <source>Show &amp;Hidden</source>
-        <translation>Exibir &amp;ocultos</translation>
-    </message>
-    <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
@@ -1014,61 +1023,6 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <translation>Pr&amp;eferências</translation>
     </message>
     <message>
-        <location filename="../main-win.ui" line="538"/>
-        <source>&amp;Ascending</source>
-        <translation>&amp;Ascendente</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="550"/>
-        <source>&amp;Descending</source>
-        <translation>&amp;Descendente</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="562"/>
-        <source>&amp;By File Name</source>
-        <translation>Por &amp;nome</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="570"/>
-        <source>By &amp;Modification Time</source>
-        <translation>Pela &amp;Data de Modificação</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="578"/>
-        <source>By C&amp;reation Time</source>
-        <translation>Pela data da criação</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="586"/>
-        <source>By Deletio&amp;n Time</source>
-        <translation>Pela &amp;hora da exclusão</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="594"/>
-        <source>By File &amp;Type</source>
-        <translation>Por &amp;Tipo</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="602"/>
-        <source>By &amp;Owner</source>
-        <translation>Pelo proprietári&amp;o</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="610"/>
-        <source>By &amp;Group</source>
-        <translation>Pelo &amp;grupo</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="618"/>
-        <source>&amp;Folder First</source>
-        <translation>&amp;Pastas primeiro</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="626"/>
-        <source>&amp;Hidden Last</source>
-        <translation>&amp;Ocultos por último</translation>
-    </message>
-    <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
         <translation>Shift+F2</translation>
@@ -1112,16 +1066,6 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <location filename="../main-win.ui" line="696"/>
         <source>&amp;Rename</source>
         <translation>&amp;Renomear</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="740"/>
-        <source>&amp;Case Sensitive</source>
-        <translation>Diferenciar maiús&amp;culas e minúsculas</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="748"/>
-        <source>By File &amp;Size</source>
-        <translation>Por &amp;Tamanho</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1182,16 +1126,6 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
         <translation>Ctrl+Shift+C</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="987"/>
-        <source>Show Thumb&amp;nails</source>
-        <translation>Exibir mi&amp;niaturas</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="990"/>
-        <source>Show Thumbnails</source>
-        <translation>Exibir miniaturas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1454,11 +1388,6 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <location filename="../main-win.ui" line="765"/>
         <source>Edit Bookmarks</source>
         <translation>Editar favoritos</translation>
-    </message>
-    <message>
-        <location filename="../main-win.ui" line="774"/>
-        <source>Open &amp;Terminal</source>
-        <translation>Abrir &amp;terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1840,6 +1769,37 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
     </message>
 </context>
 <context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>No application associated</source>
+        <translation>Nenhum aplicativo associado</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Nenhum aplicativo está associado a este tipo de arquivo.</translation>
+    </message>
+    <message>
+        <source>Use "Open with" to choose an application.</source>
+        <translation>Use “Abrir com” para escolher um aplicativo.</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Seletor de aplicativos indisponível</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper "menu-cached" was not found).</source>
+        <translation>O seletor de aplicativos não está disponível neste ambiente (o auxiliar “menu-cached” da libmenu-cache não foi encontrado).</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper "menu-cached" was not found).</source>
+        <translation>A exibição de Aplicativos não está disponível neste ambiente (o auxiliar “menu-cached” da libmenu-cache não foi encontrado).</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Escolher um aplicativo</translation>
+    </message>
+</context>
+<context>
     <name>PCManFM::MainWindow</name>
     <message>
         <location filename="../mainwindow.cpp" line="142"/>
@@ -2027,22 +1987,6 @@ Eles podem ser úteis se essas pastas forem criadas novamente.</translation>
             <numerusform>Deseja abrir esse %1 arquivo?</numerusform>
             <numerusform>Deseja abrir esses %1 arquivos?</numerusform>
         </translation>
-    </message>
-    <message>
-        <location filename="../view.cpp" line="133"/>
-        <source>Open in New T&amp;ab</source>
-        <translation>Abrir em nova &amp;aba</translation>
-    </message>
-    <message>
-        <location filename="../view.cpp" line="137"/>
-        <source>Open in New Win&amp;dow</source>
-        <translation>Abrir em &amp;nova janela</translation>
-    </message>
-    <message>
-        <location filename="../view.cpp" line="145"/>
-        <location filename="../view.cpp" line="174"/>
-        <source>Open in Termina&amp;l</source>
-        <translation>Abrir no termina&amp;l</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
