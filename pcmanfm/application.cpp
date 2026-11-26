@@ -400,22 +400,60 @@ void Application::init() {
     ExplorerIcons::installTheme();
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [] { ExplorerIcons::installTheme(); });
 
-    // install the translations built-into Qt itself
-    if(qtTranslator.load(QStringLiteral("qt_") + QLocale::system().name(), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
+    const QString locale = QLocale::system().name();
+    const QString appDir = QCoreApplication::applicationDirPath();
+
+    // install the translations built-into Qt itself: the strings of the standard buttons ("Yes", "Cancel"), the file dialog... are in
+    // qtbase_<locale>.qm. Loaded by name (not through the qt_<locale>.qm meta catalogue) so that the copy CMake installs next to the
+    // app's own catalogues is enough in a relocated prefix, whose qt.conf has no translations/.
+    if(loadCatalogue(qtTranslator, QStringLiteral("qtbase"), locale, qtTranslationDirs(appDir))) {
         installTranslator(&qtTranslator);
     }
 
-    // install libfm-qt translator
+    // install libfm-qt translator (its own data directory first; our install's directories when that one is missing)
+    ensureLibfmCatalogue(*libFm_.translator(), locale, translationDirs(appDir));
     installTranslator(libFm_.translator());
 
-    // install our own tranlations
-    const QString translationFile = QStringLiteral("pcmanfm-qt_") + QLocale::system().name();
-    for(const QString& dir : translationDirs()) {
-        if(translator.load(translationFile, dir)) {
-            installTranslator(&translator);
-            break;
+    // install our own translations, last: it wins over libfm-qt's (see the "Output" override below)
+    if(loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, translationDirs(appDir))) {
+        installTranslator(&translator);
+    }
+}
+
+// Directories searched for translations: relocatable ones first, the build-time prefix last.
+QStringList Application::translationDirs(const QString& appDir) {
+    return {
+        QDir::cleanPath(appDir + QStringLiteral("/../share/win11-explorer-qt/translations")),
+        QDir::cleanPath(appDir + QStringLiteral("/../share/pcmanfm-qt/translations")),
+        QStringLiteral(PCMANFM_DATA_DIR) + QStringLiteral("/translations")};
+}
+
+bool Application::loadCatalogue(QTranslator& translator, const QString& base, const QString& locale, const QStringList& dirs) {
+    const QString file = base + QLatin1Char('_') + locale;
+    for(const QString& dir : dirs) {
+        if(translator.load(file, dir)) {
+            return true;
         }
     }
+    return false;
+}
+
+QStringList Application::qtTranslationDirs(const QString& appDir) {
+    return QStringList{QLibraryInfo::path(QLibraryInfo::TranslationsPath)} + translationDirs(appDir);
+}
+
+// Sources for the "Output" override in pcmanfm-qt_pt_BR.ts / pcmanfm-qt_pt.ts (lupdate reads these): libfm-qt's own pt and pt_BR
+// catalogues translate the title of the box that shows the output of a custom action as "Destino" (destination). Our translator is
+// installed after libfm-qt's, so an entry with libfm-qt's context wins; the libfm-qt catalogue itself is not ours to change.
+[[maybe_unused]] static const char* const kLibfmQtOverrides[] = {
+    QT_TRANSLATE_NOOP("Fm::FileMenu", "Output"),
+    QT_TRANSLATE_NOOP("Fm::FolderMenu", "Output")};
+
+bool Application::ensureLibfmCatalogue(QTranslator& libfmTranslator, const QString& locale, const QStringList& dirs) {
+    if(!libfmTranslator.isEmpty()) {
+        return true;
+    }
+    return loadCatalogue(libfmTranslator, QStringLiteral("libfm-qt"), locale, dirs);
 }
 
 int Application::exec() {
@@ -692,13 +730,8 @@ QString Application::normalizeTypedPath(const QString& typed) {
     return expandUserPath(trimmed);
 }
 
-// Directories searched for translations: relocatable ones first, the build-time prefix last.
 QStringList Application::translationDirs() {
-    const QString appDir = QCoreApplication::applicationDirPath();
-    return {
-        QDir::cleanPath(appDir + QStringLiteral("/../share/win11-explorer-qt/translations")),
-        QDir::cleanPath(appDir + QStringLiteral("/../share/pcmanfm-qt/translations")),
-        QStringLiteral(PCMANFM_DATA_DIR) + QStringLiteral("/translations")};
+    return translationDirs(QCoreApplication::applicationDirPath());
 }
 
 void Application::launchFiles(const QString& cwd, const QStringList& paths, bool inNewWindow, bool reopenLastTabs) {

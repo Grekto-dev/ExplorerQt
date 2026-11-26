@@ -196,6 +196,7 @@ endforeach()
 add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
 add_subdirectory(properties)
 add_subdirectory(textfit)
+add_subdirectory(i18n)
 add_subdirectory(details)
 add_subdirectory(integration)
 
