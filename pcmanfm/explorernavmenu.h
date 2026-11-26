@@ -99,6 +99,12 @@ QString plain(const QString& text);
 // Windows height of a menu of the given rows (REPORT §3.1: 24 px rows, 7 px separators, +10 for border and padding).
 int windowsHeight(const QList<Cmd>& rows);
 
+// One access key ('&' before a letter) per row of a menu. The first row with a letter keeps it; a later row that repeats it moves its '&' to
+// another letter of its own text (word starts first, avoiding the keys the rows after it keep), or loses it when no letter is free. Also applied to
+// a QMenu and its submenus, for the menus of the app that are not these tables (Este Computador).
+void uniqueAccessKeys(const QList<QString*>& texts);
+void uniqueAccessKeys(QMenu* menu);
+
 struct Hooks {
     std::function<void(Cmd)> run;                         // called when a row is triggered
     std::function<QMenu*(QMenu* parent)> sendTo;          // builds "Enviar para ▸"; null result drops the row

@@ -2,7 +2,8 @@
 # Phase 8 item 5: navigation-pane context menu tables per node type (REPORT §3.3 transcribed independently in the test).
 add_executable(tst_navmenu tst_navmenu.cpp)
 target_compile_options(tst_navmenu PRIVATE -fexceptions)
-target_include_directories(tst_navmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_include_directories(tst_navmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+target_compile_definitions(tst_navmenu PRIVATE APP_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
 target_link_libraries(tst_navmenu PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-navmenu COMMAND tst_navmenu)
 set_tests_properties(explorer-navmenu PROPERTIES TIMEOUT 120

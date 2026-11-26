@@ -2,8 +2,9 @@
 # Classic (Windows 10) context menus: layout, actions, pixels vs .state/p5/classic-ctx-20261121/*.png, persistence, keyboard.
 add_executable(tst_ctxmenu tst_ctxmenu.cpp)
 target_compile_options(tst_ctxmenu PRIVATE -fexceptions)
-target_include_directories(tst_ctxmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_include_directories(tst_ctxmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
 target_compile_definitions(tst_ctxmenu PRIVATE
+    APP_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"
     CTXMENU_REFERENCE_DIR="${PROJECT_SOURCE_DIR}/.state/p5/classic-ctx-20261121"
     CTXMENU_REFERENCE_ALT="${PROJECT_SOURCE_DIR}/../../p5/classic-ctx-20261121"
     CTXMENU_SIDEBAR_REFERENCE_DIR="${PROJECT_SOURCE_DIR}/.state/p8/ref/menus"

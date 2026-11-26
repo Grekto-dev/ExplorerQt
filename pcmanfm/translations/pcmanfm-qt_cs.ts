@@ -1102,12 +1102,12 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>&amp;Rozlišovat malá/VELKÁ písmena</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Podle veliko&amp;sti souboru</translation>
     </message>
     <message>

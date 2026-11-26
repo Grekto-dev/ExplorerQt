@@ -28,7 +28,7 @@ done
 [[ -x "$prefix/bin/win11-explorer-qt" && -f "$prefix/share/win11-explorer-qt/win11-explorer-qt.desktop.in" ]] || {
     printf 'Not a prefix from make-portable-prefix.sh: %s\n' "$prefix" >&2; exit 1; }
 docs="$prefix/share/doc/win11-explorer-qt"
-for d in LICENSE LICENSE.libfm-qt.LGPL-2.1 LICENSE.Qt-LGPL-3.0 LICENSE.Qt-GPL-3.0 LICENSE.ICU LICENSE.Fluent-MIT LICENSE.Selawik-OFL THIRD_PARTY_NOTICES.md; do
+for d in LICENSE LICENSE.libfm-qt.LGPL-2.1 LICENSE.Qt-LGPL-3.0 LICENSE.Qt-GPL-3.0 LICENSE.ICU LICENSE.Fluent-MIT LICENSE.Selawik-OFL LICENSE.Qt-translations-BSD-3-Clause THIRD_PARTY_NOTICES.md; do
     [[ -s "$docs/$d" ]] || { printf 'The prefix lacks the license document %s (redistributing Qt/ICU without it is not allowed); rebuild the prefix\n' "$d" >&2; exit 1; }
 done
 # The prefix may be old or hand-edited: re-impose the pinned ICU text (same constant the assembler checks).

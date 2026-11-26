@@ -1127,12 +1127,12 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>K&amp;irjainkokoerotus</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>&amp;Koko</translation>
     </message>
     <message>

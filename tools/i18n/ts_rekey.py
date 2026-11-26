@@ -42,6 +42,15 @@ REKEY = [
     ("PCManFM::View", "Open in New T&ab", "Abrir em nova &guia"),
     ("PCManFM::View", "Open in New Win&dow", "Abrir em nova &janela"),
     ("PCManFM::View", "Open in Termina&l", "Abrir no &Terminal"),
+    # Later, the mnemonic letters of the sort menu and of the classic context menus were made unique (14b1897): the sources changed
+    # again. Chained after the steps above, so a catalogue at either stage ends on the current source.
+    ("MainWindow", "Ta&manho", "Tam&anho"),
+    ("MainWindow", "Diferenciar mai&úsculas e minúsculas", "Di&ferenciar maiúsculas e minúsculas"),
+    ("QObject", "Rec&ortar", "R&ecortar"),
+    ("QObject", "&Desafixar do Acesso rápido", "De&safixar do Acesso rápido"),
+    ("QObject", "Editar no editor de &texto", "Editar no e&ditor de texto"),
+    ("QObject", "Mostrar arquivos o&cultos", "Mostrar arq&uivos ocultos"),
+    ("QObject", "Selecionar &tudo", "&Selecionar tudo"),
 ]
 
 MSG = re.compile(r"[ \t]*<message[^>]*>.*?</message>\n", re.S)

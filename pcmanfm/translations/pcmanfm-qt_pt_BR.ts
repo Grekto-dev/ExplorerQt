@@ -96,6 +96,10 @@ Foundation: Inc., 51 Franklin Street, 5º Andar, Boston, MA  02110-1301, EUA.</t
         <source>Third-party notices</source>
         <translation>Avisos de terceiros</translation>
     </message>
+    <message>
+        <source>&lt;a href="https://github.com/lxqt/libfm-qt"&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href="https://github.com/microsoft/fluentui-system-icons"&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href="https://github.com/microsoft/Selawik"&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href="https://github.com/lxqt/libfm-qt"&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href="https://github.com/microsoft/fluentui-system-icons"&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href="https://github.com/microsoft/Selawik"&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -1450,6 +1454,10 @@ clicadas com o botão esquerdo, mesmo quando não for o gerenciador de arquivos 
         <source>&amp;Go</source>
         <translation>&amp;Ir</translation>
     </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::Application</name>
@@ -1865,6 +1873,10 @@ They might be useful if those folders are created again.</source>
         <translation>Você deseja remover as configurações de pastas inexistentes?
 Eles podem ser úteis se essas pastas forem criadas novamente.</translation>
     </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper "menu-cached" was not found</source>
+        <translation>Indisponível: o auxiliar “menu-cached” da libmenu-cache não foi encontrado</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1897,6 +1909,18 @@ Eles podem ser úteis se essas pastas forem criadas novamente.</translation>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Abrir lista definida pelo usuário</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Estilo Windows, redesenhados (integrado, segue o esquema claro/escuro; Fluent para os ícones ainda não redesenhados)</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (integrado, segue o esquema claro/escuro)</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>O tema de ícones integrado é sempre usado e não pode ser alterado aqui. Escolha entre os ícones no estilo Windows e Fluent em Opções de Pasta &gt; Geral.</translation>
     </message>
 </context>
 <context>
@@ -2592,6 +2616,10 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Cannot open as Admin.</source>
         <translation>Não foi possível abrir como Admin.</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerContent</name>
@@ -2634,6 +2662,38 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>This folder is empty.</source>
         <translation>Esta pasta está vazia.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
     </message>
 </context>
 </TS>

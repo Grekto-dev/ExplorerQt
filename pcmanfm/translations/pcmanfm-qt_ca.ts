@@ -1129,12 +1129,12 @@ el gestor de fitxers predeterminat.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>Distin&amp;ció de majúscules i minúscules</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Per &amp;la mida del fitxer</translation>
     </message>
     <message>

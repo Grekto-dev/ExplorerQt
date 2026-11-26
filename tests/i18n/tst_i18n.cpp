@@ -36,6 +36,50 @@ struct Installed {
 
 QString T(const char* ctx, const char* src) { return QCoreApplication::translate(ctx, src); }  // not tr(): QObject::tr would shadow it
 
+// A catalogue as {context \x1f source -> state}: only messages that are live (obsolete/vanished ones are not in the .qm either).
+struct Msg { bool finished = false; };
+using Catalogue = QHash<QString, Msg>;
+
+QString show(const QString& key) { QString k = key; k.replace(QLatin1Char('\x1f'), QStringLiteral("::")); return k.left(70); }
+
+Catalogue parseTs(const QString& path) {
+    Catalogue out;
+    QFile f(path);
+    if(!f.open(QIODevice::ReadOnly)) return out;
+    QXmlStreamReader xml(&f);
+    QString ctx, src; bool inMessage = false;
+    while(!xml.atEnd()) {
+        xml.readNext();
+        if(xml.isEndElement() && xml.name() == QLatin1String("message")) inMessage = false;
+        if(!xml.isStartElement()) continue;
+        if(xml.name() == QLatin1String("message")) { inMessage = true; src.clear(); }
+        else if(xml.name() == QLatin1String("name") && !inMessage) ctx = xml.readElementText();
+        else if(xml.name() == QLatin1String("source")) src = xml.readElementText();
+        else if(xml.name() == QLatin1String("translation")) {
+            const auto type = xml.attributes().value(QStringLiteral("type"));
+            const QString text = xml.readElementText(QXmlStreamReader::IncludeChildElements);
+            if(type == QLatin1String("vanished") || type == QLatin1String("obsolete")) continue;
+            out[ctx + QLatin1Char('\x1f') + src].finished = type != QLatin1String("unfinished") && !text.isEmpty();
+        }
+    }
+    if(xml.hasError()) qWarning("%s: %s line %lld", qPrintable(path), qPrintable(xml.errorString()), xml.lineNumber());
+    return out;
+}
+
+Catalogue readTs(const QString& name) { return parseTs(QDir(QStringLiteral(TS_DIR)).filePath(name)); }
+
+// What the source says, as lupdate sees it (tr(), QT_TR_NOOP, .ui): extracted into <out>, which is in a scratch directory.
+Catalogue extractSource(const QString& out) {
+    const QDir dir(QStringLiteral(SRC_DIR));
+    QStringList args{QStringLiteral("-no-obsolete"), QStringLiteral("-locations"), QStringLiteral("none")};
+    for(const QString& f : dir.entryList({QStringLiteral("*.cpp"), QStringLiteral("*.h"), QStringLiteral("*.ui")}, QDir::Files)) args << dir.filePath(f);
+    args << QStringLiteral("-ts") << out;
+    QProcess p;
+    p.start(QStringLiteral(LUPDATE_EXE), args);
+    if(!p.waitForFinished(120000) || p.exitCode() != 0) { qWarning("lupdate failed: %s", qPrintable(QString::fromUtf8(p.readAllStandardError()))); return {}; }
+    return parseTs(out);
+}
+
 QString plain(QString s) { s.remove(QLatin1Char('&')); return s; }
 
 QMessageBox* boxNamed(const QString& name) {
@@ -44,7 +88,7 @@ QMessageBox* boxNamed(const QString& name) {
     return nullptr;
 }
 
-// The 20 sources wave 6 changed from English to Portuguese, with what the German catalogue (upstream, keyed on the old English text)
+// The 20 sources wave 6 changed (and the two whose mnemonic letter was changed later: Tam&anho, Di&ferenciar...) from English to Portuguese, with what the German catalogue (upstream, keyed on the old English text)
 // said and must say again, plus the English the new en catalogue gives and the Portuguese the source itself is.
 struct Rekeyed { const char* ctx; const char* source; const char* de; const char* en; };
 const Rekeyed kRekeyed[] = {
@@ -60,14 +104,30 @@ const Rekeyed kRekeyed[] = {
     {"MainWindow", "&Grupo", "Nach &Gruppe", "&Group"},
     {"MainWindow", "Pastas pr&imeiro", "&Ordner zuerst", "Folders &first"},
     {"MainWindow", "&Ocultos por último", "Versteckte Dateien zuletzt", "Hidden &last"},
-    {"MainWindow", "Diferenciar mai&úsculas e minúsculas", "Groß- /Kleinschreibung bea&chten", "Case-&sensitive"},
-    {"MainWindow", "Ta&manho", "Nach Datei&größe", "Si&ze"},
+    {"MainWindow", "Di&ferenciar maiúsculas e minúsculas", "Groß- /Kleinschreibung bea&chten", "Case-&sensitive"},
+    {"MainWindow", "Tam&anho", "Nach Datei&größe", "Si&ze"},
     {"MainWindow", "Abrir no &Terminal", "&Terminal öffnen", "Open in &Terminal"},
     {"MainWindow", "Mi&niaturas", "Vorschaubilder a&nzeigen", "Thumb&nails"},
     {"MainWindow", "Miniaturas", "Vorschaubilder anzeigen", "Thumbnails"},
-    {"PCManFM::View", "Abrir em nova &guia", "Öffnen in neuem &Reiter", "Open in new &tab"},
+    {"PCManFM::View", "Abrir em nova &guia", "Öffnen in neuem &Reiter", "Open in new ta&b"},
     {"PCManFM::View", "Abrir em nova &janela", "In neuem &Fenster öffnen", "Open in new &window"},
-    {"PCManFM::View", "Abrir no &Terminal", "Im Termina&l öffnen", "Open in &Terminal"},
+    {"PCManFM::View", "Abrir no &Terminal", "Im Termina&l öffnen", "Open in Termina&l"},
+};
+
+// Portuguese sources added or reworded after the catalogues were first filled (mnemonic letters, the transfer dialog's verbs): the
+// English the en and en_GB catalogues must give, keyed on the CURRENT source text.
+struct Reworded { const char* ctx; const char* source; const char* en; };
+const Reworded kReworded[] = {
+    {"QObject", "R&ecortar", "Cu&t"},
+    {"QObject", "De&safixar do Acesso rápido", "&Unpin from Quick access"},
+    {"QObject", "Editar no e&ditor de texto", "Ed&it in text editor"},
+    {"QObject", "Mostrar arq&uivos ocultos", "Show hidden files and fol&ders"},
+    {"QObject", "&Selecionar tudo", "Select &all"},
+    {"ExplorerTransferDialog", "Reciclando", "Recycling"},
+    {"ExplorerTransferDialog", "reciclar", "recycle"},
+    {"ExplorerTransferDialog", "excluir", "delete"},
+    {"ExplorerTransferDialog", "Preparando-se para %1 de %2", "Preparing to %1 from %2"},
+    {"ExplorerTransferDialog", "%1 %2 de %3", "%1 %2 from %3"},
 };
 
 struct Launcher7 { const char* source; const char* ptBr; };
@@ -213,6 +273,13 @@ private Q_SLOTS:
             for(const auto& r : kRekeyed) QCOMPARE(T(r.ctx, r.source), QString::fromUtf8(r.en));
         }
     }
+    void rewordedSourcesAreEnglishInEn() {
+        for(const char* loc : {"en", "en_GB"}) {
+            Installed t(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(loc), appQm());
+            QVERIFY2(t.ok(), loc);
+            for(const auto& r : kReworded) QCOMPARE(T(r.ctx, r.source), QString::fromUtf8(r.en));
+        }
+    }
     void rewrittenSourcesAreGermanAgainInDe() {
         Installed t(QStringLiteral("pcmanfm-qt"), QStringLiteral("de"), appQm());
         QVERIFY(t.ok());
@@ -274,11 +341,19 @@ private Q_SLOTS:
             {"pt_BR.UTF-8", {"libfm.open=Abrir", "libfm.openwith=Abrir com...", "libfm.createnew=Criar &Novo(a)", "libfm.selectall=Selecionar &Tudo",
                               "libfm.sorting=Classificação", "libfm.showhidden=Mostrar Ocultos", "libfm.folderprops=Pr&opriedades da Pasta",
                               "libfm.compress=Comprimir", "libfm.properties=Propriedades", "libfm.output=Saída", "qt.cancel=Cancelar", "qt.yes=&Sim",
-                              "app.ascending=Crescente", "app.sortbyname=Nome", "app.noapp=Nenhum aplicativo associado"}},
+                              "app.ascending=Crescente", "app.sortbyname=Nome", "app.noapp=Nenhum aplicativo associado", "app.show=Mostrar", "app.recycling=Reciclando"}},
             {"en_US.UTF-8", {"libfm.open=Open", "libfm.showhidden=Show Hidden", "libfm.output=Output", "qt.cancel=Cancel", "qt.yes=&Yes",
-                             "app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated"}},
+                             "app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated", "app.show=Show", "app.recycling=Recycling"}},
             {"de_DE.UTF-8", {"libfm.open=Öffnen", "libfm.showhidden=Versteckte anzeigen", "libfm.output=Ausgabe", "qt.cancel=Abbrechen", "qt.yes=&Ja",
-                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname", "app.noapp=No application associated"}},
+                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname", "app.noapp=No application associated",
+                             "app.show=Show", "app.recycling=Recycling"}},     // German where de has the string, English (not Portuguese) where it has not
+            // W7R-04: no app catalogue for the locale (fr has no pcmanfm-qt .qm in this prefix; sv_SE neither): the app's own strings in English, never
+            // Portuguese (libfm-qt and Qt may still find their own fr catalogues in the SDK).
+            {"fr_FR.UTF-8", {"app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated",
+                             "app.show=Show", "app.recycling=Recycling"}},
+            {"sv_SE.UTF-8", {"app.ascending=Ascending", "app.show=Show", "app.recycling=Recycling"}},
+            // The C/POSIX locale (no language at all: the tests, scripts) keeps the source language, as documented.
+            {"C", {"app.ascending=Crescente", "app.show=Mostrar", "app.recycling=Reciclando"}},
         };
         for(const auto& e : expect) {
             QProcess child;
@@ -299,30 +374,43 @@ private Q_SLOTS:
         }
     }
 
-    // The en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in an unfinished message).
+    // The catalogues follow the SOURCE, not themselves: every tr()/QT_TR_NOOP/.ui string lupdate finds in pcmanfm/ (extracted into a scratch
+    // file, -no-obsolete) must be in pcmanfm-qt_en.ts and _en_GB.ts, and an English-source string must be in pcmanfm-qt_pt_BR.ts. A source
+    // text edited or added without re-keying the catalogues (the old key stays, the new one is absent) fails here, naming the string.
+    void everyStringOfTheSourceIsInTheCatalogues() {
+        QTemporaryDir scratch; QVERIFY(scratch.isValid());
+        const Catalogue source = extractSource(scratch.filePath(QStringLiteral("source.ts")));
+        QVERIFY2(source.size() > 1000, qPrintable(QString::number(source.size())));
+        const Catalogue en = readTs(QStringLiteral("pcmanfm-qt_en.ts"));
+        const Catalogue enGB = readTs(QStringLiteral("pcmanfm-qt_en_GB.ts"));
+        const Catalogue ptBR = readTs(QStringLiteral("pcmanfm-qt_pt_BR.ts"));
+        QStringList absentEn, absentGB, absentPt;
+        for(auto it = source.cbegin(); it != source.cend(); ++it) {
+            if(!en.contains(it.key())) absentEn << show(it.key());
+            if(!enGB.contains(it.key())) absentGB << show(it.key());
+            // English source = en does not translate it (a Portuguese source has a finished English text): pt_BR must know it.
+            const auto e = en.constFind(it.key());
+            if((e == en.cend() || !e->finished) && !ptBR.contains(it.key())) absentPt << show(it.key());
+        }
+        QVERIFY2(absentEn.isEmpty(), qPrintable(QStringLiteral("en: %1 strings of the source are not in the catalogue, e.g. ").arg(absentEn.size()) + absentEn.mid(0, 6).join(QStringLiteral(" | "))));
+        QVERIFY2(absentGB.isEmpty(), qPrintable(QStringLiteral("en_GB: %1 strings of the source are not in the catalogue, e.g. ").arg(absentGB.size()) + absentGB.mid(0, 6).join(QStringLiteral(" | "))));
+        QVERIFY2(absentPt.isEmpty(), qPrintable(QStringLiteral("pt_BR: %1 English-source strings are not in the catalogue, e.g. ").arg(absentPt.size()) + absentPt.mid(0, 6).join(QStringLiteral(" | "))));
+    }
+    // ... and the en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in a string
+    // that has no finished English text), over the strings of the source.
     void enCatalogueCoversEveryPortugueseSource() {
+        QTemporaryDir scratch; QVERIFY(scratch.isValid());
+        const Catalogue source = extractSource(scratch.filePath(QStringLiteral("source.ts")));
+        const QRegularExpression pt(QStringLiteral("[áàâãéêíóôõúç]|\\b(não|você|para|uma|arquivo|pasta|menu de|esta|este)\\b"),
+                                    QRegularExpression::CaseInsensitiveOption);
         for(const char* name : {"pcmanfm-qt_en.ts", "pcmanfm-qt_en_GB.ts"}) {
-            QFile f(QDir(QStringLiteral(TS_DIR)).filePath(QString::fromLatin1(name)));
-            QVERIFY2(f.open(QIODevice::ReadOnly), name);
-            QXmlStreamReader xml(&f);
-            const QRegularExpression pt(QStringLiteral("[áàâãéêíóôõúç]|\\b(não|você|para|uma|arquivo|pasta|menu de|esta|este)\\b"),
-                                        QRegularExpression::CaseInsensitiveOption);
-            QString ctx, src; bool unfinished = false; QStringList bad; int finished = 0;
-            while(!xml.atEnd()) {
-                xml.readNext();
-                if(!xml.isStartElement()) continue;
-                if(xml.name() == QLatin1String("name")) ctx = xml.readElementText();
-                else if(xml.name() == QLatin1String("source")) src = xml.readElementText();
-                else if(xml.name() == QLatin1String("translation")) {
-                    const auto type = xml.attributes().value(QStringLiteral("type"));
-                    unfinished = type == QLatin1String("unfinished");
-                    const QString text = xml.readElementText(QXmlStreamReader::IncludeChildElements);
-                    if(!unfinished && !text.isEmpty()) ++finished;
-                    if((unfinished || text.isEmpty()) && type != QLatin1String("vanished") && type != QLatin1String("obsolete") && pt.match(src).hasMatch())
-                        bad << ctx + QStringLiteral(": ") + src.left(60);
-                }
+            const Catalogue cat = readTs(QString::fromLatin1(name));
+            QStringList bad; int finished = 0;
+            for(auto it = source.cbegin(); it != source.cend(); ++it) {
+                const auto c = cat.constFind(it.key());
+                if(c != cat.cend() && c->finished) ++finished;
+                if((c == cat.cend() || !c->finished) && pt.match(it.key().section(QLatin1Char('\x1f'), 1)).hasMatch()) bad << show(it.key());
             }
-            QVERIFY2(!xml.hasError(), qPrintable(QString::fromLatin1(name) + QStringLiteral(": ") + xml.errorString() + QStringLiteral(" line %1").arg(xml.lineNumber())));
             QVERIFY2(bad.isEmpty(), qPrintable(QString::fromLatin1(name) + QStringLiteral(": ") + QString::number(bad.size()) + QStringLiteral(" untranslated, e.g. ") + bad.mid(0, 5).join(QStringLiteral(" | "))));
             QVERIFY2(finished > 600, name);
         }
@@ -363,6 +451,8 @@ int main(int argc, char** argv) {
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
         line("app.ascending", plain(window.findChild<QAction*>(QStringLiteral("actionAscending"))->text()));
         line("app.sortbyname", plain(window.findChild<QAction*>(QStringLiteral("actionByFileName"))->text()));
+        line("app.show", T("MainWindow", "Mostrar"));                         // a Portuguese source that no upstream catalogue (de, fr...) has
+        line("app.recycling", T("ExplorerTransferDialog", "Reciclando"));      // and one of the dialogs
         PCManFM::Launcher::showNoAppMessage(nullptr);
         line("app.noapp", boxNamed(QStringLiteral("explorerNoAppMessage"))->windowTitle());
         out.flush();

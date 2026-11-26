@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Phase 8 / wave 4 (polish-bars): (1) the group divider of the navigation pane follows the pane width, (2) the glyphs of the bars sit
 // on the vertical centre measured on Windows 11 (docs/fidelity/bars-alignment.md). Run at DPR 1 / 1.5 / 2 and with both icon sets.
+#include "appcatalogue.h"
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -299,15 +300,21 @@ private:
     }
 private Q_SLOTS:
     void mnemonicsAreUniqueInEveryMenuOfTheWindow() {
-        setScheme(false);
-        QTemporaryDir fx; QVERIFY(fx.isValid());
-        MainWindow w(fp(fx.path())); startWindow(w);
-        QStringList report; int menus = 0;
-        const auto check = [&](const QString& name, const QList<QAction*>& actions) { ++menus; for(const QString& c : mnemonicClashes(actions)) report << name + QStringLiteral(": ") + c; };
-        for(QMenu* menu : w.findChildren<QMenu*>()) check(menu->objectName().isEmpty() ? menu->title() : menu->objectName(), menu->actions());
-        for(QMenuBar* bar : w.findChildren<QMenuBar*>()) check(QStringLiteral("menubar"), bar->actions());
-        QVERIFY2(menus >= 10, "the window's menus must be found");
-        QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated mnemonics:\n") + report.join(QLatin1Char('\n'))));
+        // pt-BR (the source) and English (W7R-09: Classificar read "Tam&anho" against "&Ascending" in en before the catalogue followed the source)
+        for(const QString& locale : {QString(), QStringLiteral("en")}) {
+            AppCatalogue catalogue(locale);
+            QVERIFY2(catalogue.ok(), qPrintable(locale));
+            setScheme(false);
+            QTemporaryDir fx; QVERIFY(fx.isValid());
+            MainWindow w(fp(fx.path())); startWindow(w);
+            QStringList report; int menus = 0;
+            const QString tag = locale.isEmpty() ? QStringLiteral("pt_BR/") : locale + QLatin1Char('/');
+            const auto check = [&](const QString& name, const QList<QAction*>& actions) { ++menus; for(const QString& c : mnemonicClashes(actions)) report << tag + name + QStringLiteral(": ") + c; };
+            for(QMenu* menu : w.findChildren<QMenu*>()) check(menu->objectName().isEmpty() ? menu->title() : menu->objectName(), menu->actions());
+            for(QMenuBar* bar : w.findChildren<QMenuBar*>()) check(QStringLiteral("menubar"), bar->actions());
+            QVERIFY2(menus >= 10, "the window's menus must be found");
+            QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated mnemonics:\n") + report.join(QLatin1Char('\n'))));
+        }
     }
     // Classificar: every entry has a mnemonic and it is a plain letter (the Alt+key of a pt-BR keyboard), not an accented one.
     void sortMenuMnemonicsAreDistinctPlainLetters() {

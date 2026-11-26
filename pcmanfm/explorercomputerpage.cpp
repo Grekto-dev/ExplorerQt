@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorercomputerpage.h"
+#include "explorernavmenu.h"
 
 #include "exploreranimation.h"
 #include "explorercontextmenu.h"
@@ -1106,6 +1107,7 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
     }
     // User customisation (docs/fidelity/context-menu-customization.md): order + custom entries; the standard entries stay.
     ExplorerContextMenu::customizeComputerMenu(menu, isDrive ? driveEntry.name : QString(), isDrive ? driveEntry.uri : QString(), isDrive);
+    ExplorerNavMenu::uniqueAccessKeys(menu);   // "Abrir em nova jan&ela"/"&Ejetar", "&Abrir"/"Fixar no &Acesso rápido"...: one key per row
     if(ExplorerContextMenu::classicEnabled()) ExplorerContextMenu::applyClassicStyle(menu);
     else ExplorerAnimation::styleMenu(menu);
     return menu;

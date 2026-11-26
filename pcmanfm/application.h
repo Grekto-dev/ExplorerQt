@@ -115,6 +115,8 @@ public:
     static QStringList translationDirs(const QString& appDir);
     // Loads "<base>_<locale>.qm" (a locale like pt_BR falls back to pt) from the first directory that has it.
     static bool loadCatalogue(QTranslator& translator, const QString& base, const QString& locale, const QStringList& dirs);
+    // True for the locales that need no English base catalogue: pt* (the source language), en* (own catalogue), C/POSIX.
+    static bool usesSourceLanguageOrEnglish(const QString& locale);
     // Catalogue directories for Qt's own strings (standard buttons, file dialog...): Qt's TranslationsPath first (empty in a relocated
     // prefix), then the install's own translation directories, where CMake installs the qtbase catalogues.
     static QStringList qtTranslationDirs(const QString& appDir);
@@ -210,6 +212,7 @@ private:
     QPointer<DesktopPreferencesDialog> desktopPreferencesDialog_;
     QPointer<Fm::EditBookmarksDialog> editBookmarksialog_;
     QTranslator translator;
+    QTranslator fallbackTranslator;   // pcmanfm-qt_en under the locale's own catalogue (see init())
     QTranslator qtTranslator;
     GVolumeMonitor* volumeMonitor_;
 
