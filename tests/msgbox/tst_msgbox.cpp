@@ -450,8 +450,7 @@ private Q_SLOTS:
         QVERIFY(show(&box).isEmpty());
         QVERIFY(!box.panel()->chrome()->closeEnabled());
         key(&box, Qt::Key_Escape);
-        box.close();
-        QVERIFY(box.isVisible());
+        QVERIFY(box.isVisible());   // (Alt+F4, a spontaneous close, is ignored too: msgbox_x11.py presses it in a real window)
         QTimer::singleShot(0, &box, [&] { box.panel()->buttonForId(box.spec().buttons.at(1).id)->click(); });
         QCOMPARE(box.exec(), box.spec().buttons.at(1).id);
     }
@@ -481,7 +480,6 @@ private Q_SLOTS:
             QVERIFY(show(&box).isEmpty());
             QVERIFY(!box.panel()->chrome()->closeEnabled());
             key(&box, Qt::Key_Escape);
-            box.close();
             QVERIFY(box.isVisible());
             QTimer::singleShot(0, &box, [&] { box.panel()->buttonForId(QMessageBox::Yes)->click(); });
             QCOMPARE(box.exec(), int(QMessageBox::Yes));
@@ -503,6 +501,25 @@ private Q_SLOTS:
             key(&box, Qt::Key_Escape);
             QVERIFY(box.isVisible());
             box.close();
+        }
+    }
+    void codeCanAlwaysDismissABoxWithoutAnEscapeButton() {   // reject() / close() from code (tests, shutdown) must never hang on the Win32 rule
+        {
+            ExplorerMessageBox box;
+            box.setProfile(Spec::Profile::Win32);
+            box.setText(QStringLiteral("Salvar?"));
+            box.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            box.close();
+            QVERIFY(!box.isVisible());
+        }
+        {
+            QMessageBox box(QMessageBox::Question, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->chrome()->closeEnabled());
+            QTimer::singleShot(0, &box, [&] { box.reject(); });
+            box.exec();                                  // returns: the test would hang here otherwise
+            QVERIFY(!box.isVisible());
         }
     }
     void bareMnemonicLetterFiresTheButton() {   // "tecla N -> Não" (M-A)

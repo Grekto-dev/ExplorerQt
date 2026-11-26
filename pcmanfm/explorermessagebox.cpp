@@ -838,7 +838,11 @@ void ExplorerMessageBox::keyPressEvent(QKeyEvent* e) {
 
 void ExplorerMessageBox::closeEvent(QCloseEvent* e) {
     const int esc = spec_.resolvedEscapeId();
-    if(esc == -1) { e->ignore(); return; }
+    if(esc == -1) {
+        if(e->spontaneous()) { e->ignore(); return; }   // Alt+F4 / the window manager: no Esc button, nothing happens (M-A); code may still close it
+        e->accept();
+        return;
+    }
     if(isVisible() && result() == 0 && clicked_ == 0) finish(esc);
     e->accept();
 }
@@ -1009,7 +1013,9 @@ bool ExplorerMessageBoxFilter::eventFilter(QObject* watched, QEvent* event) {
             if(QAbstractButton* b = skin->original_.value(esc)) { b->click(); return true; }
             return false;
         }
-        if(esc != -1 || box->result() != 0) return false;
+        // The window manager's close request (Alt+F4, the title bar of a bare window) is spontaneous: ignored, like Windows. A programmatic
+        // close() / reject() (a test, the application shutting its windows) is NOT: dismissing a box from code must never hang.
+        if(esc != -1 || box->result() != 0 || !event->spontaneous()) return false;
         event->ignore();
         return true;
     }

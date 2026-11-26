@@ -216,6 +216,12 @@ def main():
             time.sleep(.5); key('Escape'); time.sleep(.5)
             still = find('Título', 1.5) is not None
             check(still, 'Sim/Não without Cancelar: Esc does nothing (the box stays open)')
+            # Alt+F4: the window manager's close request (a spontaneous QCloseEvent) is ignored as well (M-A: b-YesNo-AltF4)
+            altc = conn.keysym_to_keycode(XK.string_to_keysym('Alt_L'))
+            xtest.fake_input(conn, X.KeyPress, altc); conn.sync()
+            key('F4', .2)
+            xtest.fake_input(conn, X.KeyRelease, altc); conn.sync(); time.sleep(.8)
+            check(find('Título', 1.5) is not None, 'Sim/Não without Cancelar: Alt+F4 does nothing either')
             key('Return'); r = result(p)
             check(r == 16384, 'Sim/Não: Enter fires Sim (16384, the first button, as the measured Windows box), got %r' % (r,))
         else:
