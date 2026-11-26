@@ -6975,4 +6975,78 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Owner</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Transfer speed graph</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Paused</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Speed: calculating…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Speed: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Speed: %1 item/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Speed: %1 items/s</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 second</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 seconds</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minute</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutes</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 hour</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 hours</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 and %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Time remaining: Calculating…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Time remaining: About %1</translation>
+    </message>
+</context>
 </TS>

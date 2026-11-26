@@ -7,6 +7,7 @@
 #include "explorerproperties.h"
 #include "explorertextfit.h"
 #include "explorertransferdialog.h"
+#include "explorertransferformat.h"
 #include "explorerspeedgraph.h"
 #include <QtTest>
 #include <QAccessible>
@@ -682,7 +683,8 @@ private Q_SLOTS:
         const QString exe = prefix.filePath(QStringLiteral("bin/tst_i18n"));
         QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
         QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
-        const QStringList enforced{QStringLiteral("main"), QStringLiteral("props-file"), QStringLiteral("props-folder"), QStringLiteral("props-image"), QStringLiteral("props-two")};
+        const QStringList enforced{QStringLiteral("main"), QStringLiteral("props-file"), QStringLiteral("props-folder"), QStringLiteral("props-image"), QStringLiteral("props-two"),
+                                   QStringLiteral("transfer")};
         for(const char* locale : {"en_US.UTF-8", "en_GB.UTF-8"}) {
             QProcess child;
             QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
@@ -713,8 +715,47 @@ private Q_SLOTS:
             }
             QStringList left;
             for(const QString& line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts))
-                if(line.startsWith(QStringLiteral("LEFT ")) && enforced.contains(line.section(QLatin1Char(' '), 1, 1))) left << line.mid(5);
+                if(line.startsWith(QStringLiteral("LEFT ")) && enforced.contains(line.section(QLatin1Char(' '), 1, 1))
+                   && !line.contains(QStringLiteral("#transferClose."))) left << line.mid(5);   // KNOWN GAP: the "Fechar" of the shared dialog chrome (explorerdialogchrome.cpp) belongs to the message-box work
             QVERIFY2(left.isEmpty(), qPrintable(QString::fromLatin1(locale) + QStringLiteral(": ") + QString::number(left.size()) + QStringLiteral(" Portuguese texts visible:\n  ") + left.join(QStringLiteral("\n  "))));
+        }
+    }
+    // The copy dialog's formats (speed, time left, item counts) come from the catalogue, and the separators from the session language:
+    // "Speed: 9.00 MB/s" in en-US, the measured Windows pt-BR text ("Velocidade: 9,00 MB/s") in pt-BR and C.
+    void transferFormatsFollowTheSessionLanguage() {
+        namespace TF = ExplorerTransferFormat;
+        constexpr double MiB = 1024.0 * 1024.0;
+        struct Restore { QLocale before; ~Restore() { QLocale::setDefault(before); } } restore{QLocale()};
+        for(const QLocale& pt : {QLocale(QLocale::Portuguese, QLocale::Brazil), QLocale::c()}) {   // the source language, no catalogue installed
+            QLocale::setDefault(pt);
+            QCOMPARE(TF::speedLabel(9 * MiB), QStringLiteral("Velocidade: 9,00 MB/s"));
+            QCOMPARE(TF::remainingLine(20), QStringLiteral("Tempo restante: Cerca de 20 segundos"));
+            QCOMPARE(TF::remainingLine(75), QStringLiteral("Tempo restante: Cerca de 1 minuto e 15 segundos"));
+            QCOMPARE(TF::items(4), QStringLiteral("4 itens"));
+            QCOMPARE(TF::items(4021), QStringLiteral("4.021 itens"));
+            QCOMPARE(TF::itemsSpeedLabel(1234), QStringLiteral("Velocidade: 1.234 itens/s"));
+        }
+        for(const char* name : {"en", "en_GB"}) {
+            Installed en(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(name), appQm());
+            QVERIFY(en.ok());
+            QLocale::setDefault(QLatin1String(name) == QLatin1String("en") ? QLocale(QLocale::English, QLocale::UnitedStates) : QLocale(QLocale::English, QLocale::UnitedKingdom));
+            QCOMPARE(TF::speedLabel(9 * MiB), QStringLiteral("Speed: 9.00 MB/s"));
+            QCOMPARE(TF::speedLabel(420 * MiB), QStringLiteral("Speed: 420 MB/s"));
+            QCOMPARE(TF::remainingLine(20), QStringLiteral("Time remaining: About 20 seconds"));
+            QCOMPARE(TF::remainingLine(0), QStringLiteral("Time remaining: Calculating…"));
+            QCOMPARE(TF::remainingLine(1), QStringLiteral("Time remaining: About 5 seconds"));
+            QCOMPARE(TF::remainingLine(60), QStringLiteral("Time remaining: About 60 seconds"));
+            QCOMPARE(TF::remainingLine(75), QStringLiteral("Time remaining: About 1 minute and 15 seconds"));
+            QCOMPARE(TF::remainingLine(900), QStringLiteral("Time remaining: About 15 minutes"));
+            QCOMPARE(TF::remainingLine(3600), QStringLiteral("Time remaining: About 1 hour"));
+            QCOMPARE(TF::remainingLine(8700), QStringLiteral("Time remaining: About 2 hours and 25 minutes"));
+            QCOMPARE(TF::items(1), QStringLiteral("1 item"));
+            QCOMPARE(TF::items(4), QStringLiteral("4 items"));
+            QCOMPARE(TF::items(4021), QStringLiteral("4,021 items"));                 // the thousands separator is the language's
+            QCOMPARE(TF::count(4021), QStringLiteral("4,021"));
+            QCOMPARE(TF::itemsSpeedLabel(123.4), QStringLiteral("Speed: 123 items/s"));
+            QCOMPARE(TF::itemsSpeedLabel(1), QStringLiteral("Speed: 1 item/s"));
+            QCOMPARE(TF::dataSize(2684354560ULL), QStringLiteral("2.50 GB"));
         }
     }
     // ... and the en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in a string

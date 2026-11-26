@@ -1030,3 +1030,27 @@ add("PCManFM::ExplorerProperties", [
     ("%1 Pasta", "%1 Folder"),
     ("%1 Pastas", "%1 Folders"),
 ])
+
+# Copy dialog formats (explorertransferformat.cpp) and speed graph (explorerspeedgraph.cpp). The wording of "Speed:", "Time remaining: About ...", "N items"
+# is the Windows 11 en-US copy dialog; singular and plural are separate strings (the source is Portuguese). The graph names are INFERRED.
+add("ExplorerTransferFormat", [
+    ("Velocidade: %1", "Speed: %1"),
+    ("Velocidade: %1 item/s", "Speed: %1 item/s"),
+    ("Velocidade: %1 itens/s", "Speed: %1 items/s"),
+    ("%1 item", "%1 item"),
+    ("%1 itens", "%1 items"),
+    ("%1 segundo", "%1 second"),
+    ("%1 segundos", "%1 seconds"),
+    ("%1 minuto", "%1 minute"),
+    ("%1 minutos", "%1 minutes"),
+    ("%1 hora", "%1 hour"),
+    ("%1 horas", "%1 hours"),
+    ("%1 e %2", "%1 and %2"),
+    ("Tempo restante: Calculando…", "Time remaining: Calculating…"),
+    ("Tempo restante: Cerca de %1", "Time remaining: About %1"),
+])
+add("ExplorerSpeedGraph", [
+    ("Gráfico de velocidade da transferência", "Transfer speed graph"),
+    ("Pausado", "Paused"),
+    ("Velocidade: calculando…", "Speed: calculating…"),
+])

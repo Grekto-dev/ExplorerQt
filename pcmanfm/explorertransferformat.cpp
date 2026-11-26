@@ -2,19 +2,31 @@
 // Copyright (C) 2026 Grekto
 #include "explorertransferformat.h"
 
+#include <QCoreApplication>
+#include <QLocale>
+
 #include <algorithm>
 #include <cmath>
 
 namespace ExplorerTransferFormat {
 
 namespace {
+// Pt-BR (the source language) and C (no language chosen) keep the Windows pt-BR separators, whatever the process locale says: decimal comma,
+// thousands dot. Every other language (English included) uses its own, so "9,00 MB/s" becomes "9.00 MB/s" in en-US.
+bool usesLocaleSeparators() {
+    const QLocale::Language language = QLocale().language();
+    return language != QLocale::Portuguese && language != QLocale::C;
+}
+QString decimalPoint() { return usesLocaleSeparators() ? QLocale().decimalPoint() : QStringLiteral(","); }
+QString groupSeparator() { return usesLocaleSeparators() ? QLocale().groupSeparator() : QStringLiteral("."); }
+
 // Value with two decimals as an integer ("hundredths") -> "1,93" / "11,4" / "117": three significant digits, truncated.
 QString figure(unsigned __int128 hundredths) {
     const auto whole = static_cast<std::uint64_t>(hundredths / 100);
     const auto frac = static_cast<unsigned>(hundredths % 100);
     if(whole >= 100) return QString::number(whole);
-    if(whole >= 10) return QStringLiteral("%1,%2").arg(whole).arg(frac / 10);
-    return QStringLiteral("%1,%2").arg(whole).arg(frac, 2, 10, QLatin1Char('0'));
+    if(whole >= 10) return QStringLiteral("%1%2%3").arg(whole).arg(decimalPoint()).arg(frac / 10);
+    return QStringLiteral("%1%2%3").arg(whole).arg(decimalPoint()).arg(frac, 2, 10, QLatin1Char('0'));
 }
 
 QString withUnit(std::uint64_t bytes, bool perSecond) {
@@ -39,21 +51,26 @@ QString speed(double bytesPerSecond) {
     return withUnit(static_cast<std::uint64_t>(capped), true);
 }
 
-QString speedLabel(double bytesPerSecond) { return QStringLiteral("Velocidade: %1").arg(speed(bytesPerSecond)); }
+QString speedLabel(double bytesPerSecond) { return QCoreApplication::translate("ExplorerTransferFormat", "Velocidade: %1").arg(speed(bytesPerSecond)); }
 
 QString count(std::uint64_t n);
 QString itemsSpeedLabel(double itemsPerSecond) {
     const std::uint64_t n = itemsPerSecond > 0 ? static_cast<std::uint64_t>(std::min(itemsPerSecond, 1.0e15)) : 0;
-    return QStringLiteral("Velocidade: %1 %2/s").arg(count(n), n == 1 ? QStringLiteral("item") : QStringLiteral("itens"));
+    // two strings, not %n: the source is Portuguese, and its form with n = 1 would read "1 itens"
+    return (n == 1 ? QCoreApplication::translate("ExplorerTransferFormat", "Velocidade: %1 item/s")
+                   : QCoreApplication::translate("ExplorerTransferFormat", "Velocidade: %1 itens/s")).arg(count(n));
 }
 
 QString count(std::uint64_t n) {
     QString digits = QString::number(n);
-    for(int i = digits.size() - 3; i > 0; i -= 3) digits.insert(i, QLatin1Char('.'));
+    const QString group = groupSeparator();
+    for(int i = digits.size() - 3; i > 0; i -= 3) digits.insert(i, group);
     return digits;
 }
 
-QString items(std::uint64_t n) { return n == 1 ? QStringLiteral("1 item") : QStringLiteral("%1 itens").arg(count(n)); }
+QString items(std::uint64_t n) {
+    return (n == 1 ? QCoreApplication::translate("ExplorerTransferFormat", "%1 item") : QCoreApplication::translate("ExplorerTransferFormat", "%1 itens")).arg(count(n));
+}
 
 QString remaining(unsigned int secondsIn) {
     // Windows 11 "Cerca de ..." (observed on the VM, docs/fidelity/transfer-dialog.md section 2): the estimate is shown on a coarse grid
@@ -64,33 +81,42 @@ QString remaining(unsigned int secondsIn) {
     // 30 s step turns into whole minutes (10 min here) and the hour wording of 1 h / exact hours.
     if(secondsIn == 0) return QString();
     const std::uint64_t seconds = secondsIn;   // 64-bit arithmetic: the rounding below must not wrap near 2^32
-    const auto plural = [](std::uint64_t v, const char* one, const char* many) {
-        return QStringLiteral("%1 %2").arg(v).arg(QString::fromLatin1(v == 1 ? one : many));
+    // singular and plural are separate strings (the source language is Portuguese: no %n)
+    enum Unit { Second, Minute, Hour };
+    const auto plural = [](std::uint64_t v, Unit unit) {
+        const bool one = v == 1;
+        switch(unit) {
+        case Second: return (one ? QCoreApplication::translate("ExplorerTransferFormat", "%1 segundo") : QCoreApplication::translate("ExplorerTransferFormat", "%1 segundos")).arg(v);
+        case Minute: return (one ? QCoreApplication::translate("ExplorerTransferFormat", "%1 minuto") : QCoreApplication::translate("ExplorerTransferFormat", "%1 minutos")).arg(v);
+        case Hour: break;
+        }
+        return (one ? QCoreApplication::translate("ExplorerTransferFormat", "%1 hora") : QCoreApplication::translate("ExplorerTransferFormat", "%1 horas")).arg(v);
     };
+    const auto joined = [](const QString& big, const QString& small) { return QCoreApplication::translate("ExplorerTransferFormat", "%1 e %2").arg(big, small); };
     const auto ceilTo = [](std::uint64_t v, std::uint64_t step) { return (v + step - 1) / step * step; };
     std::uint64_t s = seconds;
-    if(s <= 30) return plural(std::max<std::uint64_t>(5, ceilTo(s, 5)), "segundo", "segundos");
-    if(s <= 60) return plural(ceilTo(s, 15), "segundo", "segundos");
+    if(s <= 30) return plural(std::max<std::uint64_t>(5, ceilTo(s, 5)), Second);
+    if(s <= 60) return plural(ceilTo(s, 15), Second);
     if(s <= 180) s = ceilTo(s, 15);
     else if(s <= 600) s = ceilTo(s, 30);
     else if(s < 3600) {
         const std::uint64_t minutes = (s + 59) / 60;
-        if(minutes < 60) return plural(minutes, "minuto", "minutos");
+        if(minutes < 60) return plural(minutes, Minute);
         s = 3600;
     } else s = ceilTo(s, 300);
     if(s >= 3600) {
         const std::uint64_t hours = s / 3600, minutes = s % 3600 / 60;
-        if(minutes == 0) return plural(hours, "hora", "horas");
-        return QStringLiteral("%1 e %2").arg(plural(hours, "hora", "horas"), plural(minutes, "minuto", "minutos"));
+        if(minutes == 0) return plural(hours, Hour);
+        return joined(plural(hours, Hour), plural(minutes, Minute));
     }
     const std::uint64_t minutes = s / 60, rest = s % 60;
-    if(rest == 0) return plural(minutes, "minuto", "minutos");
-    return QStringLiteral("%1 e %2").arg(plural(minutes, "minuto", "minutos"), plural(rest, "segundo", "segundos"));
+    if(rest == 0) return plural(minutes, Minute);
+    return joined(plural(minutes, Minute), plural(rest, Second));
 }
 
 QString remainingLine(unsigned int seconds) {
-    if(seconds == 0) return QStringLiteral("Tempo restante: Calculando…");
-    return QStringLiteral("Tempo restante: Cerca de %1").arg(remaining(seconds));
+    if(seconds == 0) return QCoreApplication::translate("ExplorerTransferFormat", "Tempo restante: Calculando…");
+    return QCoreApplication::translate("ExplorerTransferFormat", "Tempo restante: Cerca de %1").arg(remaining(seconds));
 }
 
 }  // namespace ExplorerTransferFormat

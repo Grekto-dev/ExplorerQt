@@ -5,6 +5,7 @@
 
 #include <QAccessible>
 #include <QAccessibleWidget>
+#include <QCoreApplication>
 #include <QEvent>
 #include <QFont>
 #include <QFontMetrics>
@@ -47,12 +48,12 @@ public:
         switch(t) {
         case QAccessible::Name: {
             const QString name = g->accessibleName();
-            return name.isEmpty() ? QStringLiteral("Gráfico de velocidade da transferência") : name;
+            return name.isEmpty() ? QCoreApplication::translate("ExplorerSpeedGraph", "Gráfico de velocidade da transferência") : name;
         }
         case QAccessible::Value: {
             const QString text = g->speedText();
             if(!text.isEmpty()) return text;
-            return g->state() == ExplorerSpeedGraph::State::Paused ? QStringLiteral("Pausado") : QStringLiteral("Velocidade: calculando…");
+            return g->state() == ExplorerSpeedGraph::State::Paused ? QCoreApplication::translate("ExplorerSpeedGraph", "Pausado") : QCoreApplication::translate("ExplorerSpeedGraph", "Velocidade: calculando…");
         }
         case QAccessible::Description: return g->accessibleDescription();
         default: return QAccessibleWidget::text(t);
@@ -78,7 +79,7 @@ ExplorerSpeedGraph::ExplorerSpeedGraph(QWidget* parent) : QWidget(parent), ring_
     setFixedSize(kWidth, kHeight);
     setAttribute(Qt::WA_OpaquePaintEvent);
     setFocusPolicy(Qt::NoFocus);
-    setAccessibleName(QStringLiteral("Gráfico de velocidade da transferência"));
+    setAccessibleName(QCoreApplication::translate("ExplorerSpeedGraph", "Gráfico de velocidade da transferência"));
 }
 
 void ExplorerSpeedGraph::setDark(bool dark) { if(dark_ != dark) { dark_ = dark; update(); } }
