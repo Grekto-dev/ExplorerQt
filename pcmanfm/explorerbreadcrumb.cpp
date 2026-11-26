@@ -39,7 +39,10 @@
 #include <algorithm>
 #include <atomic>
 #include <memory>
-#include <thread>
+#include <deque>
+#include <pthread.h>
+#include <climits>
+#include <unistd.h>
 #include <cstdlib>
 #include <dirent.h>
 #include <sys/stat.h>
@@ -120,9 +123,19 @@ std::atomic<int> g_workerDelayMs{0};
 std::atomic<int> g_scanLimit{kDefaultScanLimit};
 std::atomic<int> g_mountParses{0};
 std::atomic<int> g_scanTimeoutMs{0};
-QMutex g_stuckMutex;
-int g_stuck = 0;                    // abandoned workers that have not returned yet (guarded by g_stuckMutex)
-QHash<QByteArray, int> g_hung;      // folder -> abandoned workers still inside it (guarded by g_stuckMutex)
+struct ScanJob;
+// Scheduler books, shared by the GUI thread and every worker. Never destroyed: a worker that is stuck may come back during (or after) the
+// static destruction at exit.
+struct SchedState {
+    QMutex mutex;
+    int stuck = 0;                            // abandoned workers that have not returned yet
+    int active = 0;                           // started scans that were not abandoned (the ones that count against kMaxActiveScans)
+    QHash<QByteArray, int> hungText;          // path -> abandoned workers that were in it: it and everything below it fails at once
+    QHash<QByteArray, int> hungMount;         // mount point -> abandoned workers that were in it: everything on it fails at once
+    std::deque<std::shared_ptr<ScanJob>> queue;
+};
+SchedState& sched() { static SchedState* s = new SchedState; return *s; }
+std::atomic<int> g_maxActiveScans{0};
 QMutex g_hookMutex;
 std::function<void(const QByteArray&)> g_scanHook;
 
@@ -138,7 +151,7 @@ struct MountCache {
     bool useText = false;
     QByteArray text;
 };
-MountCache& mountCache() { static MountCache c; return c; }
+MountCache& mountCache() { static MountCache* c = new MountCache; return *c; }   // (never destroyed: a late worker may still use it at exit)
 
 QSharedPointer<const MountTable> refreshMountTable() {
     MountCache& c = mountCache();
@@ -159,6 +172,22 @@ QSharedPointer<const MountTable> workerMountTable() {
     { QMutexLocker l(&c.mutex); if(!mountTableStale(c)) return c.table; }
     return refreshMountTable();
 }
+// A detached thread that reports failure instead of throwing (the build has no exceptions; std::thread would terminate).
+bool spawnDetached(std::function<void()> fn) {
+    auto* f = new std::function<void()>(std::move(fn));
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    pthread_t id;
+    const int rc = pthread_create(&id, &attr, [](void* arg) -> void* {
+        std::unique_ptr<std::function<void()>> job(static_cast<std::function<void()>*>(arg));
+        (*job)();
+        return nullptr;
+    }, f);
+    pthread_attr_destroy(&attr);
+    if(rc != 0) { delete f; return false; }
+    return true;
+}
 // GUI side: whatever is there; a missing/stale table is refreshed by a short-lived thread (at most one at a time).
 QSharedPointer<const MountTable> guiMountTable() {
     MountCache& c = mountCache();
@@ -167,7 +196,7 @@ QSharedPointer<const MountTable> guiMountTable() {
     { QMutexLocker l(&c.mutex); t = c.table; stale = mountTableStale(c); }
     bool expected = false;
     if(stale && c.refreshing.compare_exchange_strong(expected, true)) {
-        std::thread([] { refreshMountTable(); mountCache().refreshing = false; }).detach();
+        if(!spawnDetached([] { refreshMountTable(); mountCache().refreshing = false; })) c.refreshing = false;
     }
     return t;
 }
@@ -241,7 +270,9 @@ void clearMountInfoForTests() {
     c.useText = false; c.text.clear(); c.table.reset();
 }
 void setScanTimeoutForTests(int ms) { g_scanTimeoutMs = ms; }
-int stuckWorkerCount() { QMutexLocker l(&g_stuckMutex); return g_stuck; }
+int stuckWorkerCount() { SchedState& st = sched(); QMutexLocker l(&st.mutex); return st.stuck; }
+int hungPlaceCount() { SchedState& st = sched(); QMutexLocker l(&st.mutex); return int(st.hungText.size() + st.hungMount.size()); }
+void setMaxActiveScansForTests(int n) { g_maxActiveScans = n; }
 void setMountTableMaxAgeForTests(int ms) { mountCache().maxAgeMs = ms > 0 ? ms : kDefaultMaxAgeMs; }
 void prewarmMountTable() { guiMountTable(); }
 
@@ -259,14 +290,24 @@ MountTable MountTable::parse(const QByteArray& mountInfo) {
     return t;
 }
 
+QByteArray MountTable::mountPointOf(const QByteArray& path) const {
+    const Entry* e = topEntry(path);
+    return e ? e->mountPoint : QByteArray();
+}
+
 QByteArray MountTable::fsTypeOf(const QByteArray& path) const {
-    if(path.isEmpty() || path[0] != '/') return {};
+    const Entry* e = topEntry(path);
+    return e ? e->fsType : QByteArray();
+}
+
+const MountTable::Entry* MountTable::topEntry(const QByteArray& path) const {
+    if(path.isEmpty() || path[0] != '/') return nullptr;
     QByteArray p = path;
     while(p.size() > 1 && p.endsWith('/')) p.chop(1);
     for(;;) {   // the path itself, then each parent: the first mount point found is the longest one
         const auto it = std::upper_bound(entries_.begin(), entries_.end(), p, [](const QByteArray& key, const Entry& e) { return key < e.mountPoint; });
-        if(it != entries_.begin() && std::prev(it)->mountPoint == p) return std::prev(it)->fsType;
-        if(p == "/") return {};
+        if(it != entries_.begin() && std::prev(it)->mountPoint == p) return &*std::prev(it);
+        if(p == "/") return nullptr;
         const qsizetype slash = p.lastIndexOf('/');
         p = slash <= 0 ? QByteArray("/") : p.left(slash);
     }
@@ -288,21 +329,74 @@ bool isRemoteMountCached(const QByteArray& path) {
     return table && table->isRemote(path);
 }
 
-Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled) {
+namespace {
+enum class Resolved { Ok, Remote, Failed, Vetoed };
+
+// Follows the links of an absolute path one component at a time (what realpath() does in one call), telling `touching` each place before it
+// is touched and stopping at a remote mount before any IO on it: the first lstat() on a dead mount is where a worker would be lost, and
+// knowing where it was is what lets the watchdog mark the right mount.
+Resolved resolveReal(const QByteArray& dir, const MountTable& table, const std::function<bool(const QByteArray&)>& touching, QByteArray& out) {
+    QByteArray cur("/");
+    std::deque<QByteArray> todo;
+    for(const QByteArray& part : dir.split('/')) if(!part.isEmpty()) todo.push_back(part);
+    int links = 0;
+    while(!todo.empty()) {
+        const QByteArray c = todo.front();
+        todo.pop_front();
+        if(c == ".") continue;
+        if(c == "..") {
+            const qsizetype slash = cur.lastIndexOf('/');
+            cur = slash <= 0 ? QByteArray("/") : cur.left(slash);
+            continue;
+        }
+        QByteArray next = cur == "/" ? QByteArray("/") : QByteArray(cur).append('/');
+        next.append(c);
+        if(table.isRemote(next)) return Resolved::Remote;
+        if(touching && !touching(next)) return Resolved::Vetoed;
+        struct stat st {};
+        if(::lstat(next.constData(), &st) != 0) return Resolved::Failed;
+        if(S_ISLNK(st.st_mode)) {
+            char buf[PATH_MAX];
+            const ssize_t n = ++links > 40 ? -1 : ::readlink(next.constData(), buf, sizeof buf - 1);
+            if(n < 0) return Resolved::Failed;
+            const QByteArray target(buf, int(n));
+            if(target.startsWith('/')) cur = "/";
+            const QList<QByteArray> parts = target.split('/');
+            for(qsizetype i = parts.size() - 1; i >= 0; --i) if(!parts[i].isEmpty()) todo.push_front(parts[i]);
+            continue;
+        }
+        cur = next;
+    }
+    out = cur;
+    return Resolved::Ok;
+}
+}  // namespace
+
+Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled,
+             const std::function<bool(const QByteArray&)>& touching) {
     Listing r;
     const auto table = workerMountTable();
     if(table->isRemote(dir)) { r.remote = true; return r; }
-    std::function<void(const QByteArray&)> hook;
-    { QMutexLocker l(&g_hookMutex); hook = g_scanHook; }
-    if(hook) hook(dir);
-    // The text of the path can hide a remote mount (a link to a NFS/FUSE folder): judge the real place. realpath() itself may have to ask
-    // the hung server; that is why this runs on a worker that the watchdog can abandon, never on the GUI thread.
+    // The text of the path can hide a remote mount (a link to a NFS/FUSE folder): judge the real place. Resolving it may have to ask a hung
+    // server; that is why this runs on a worker that the watchdog can abandon, never on the GUI thread.
     QByteArray target = dir;
-    if(char* real = ::realpath(dir.constData(), nullptr)) {
+    if(dir.startsWith('/')) {
+        switch(resolveReal(dir, *table, touching, target)) {
+        case Resolved::Ok: break;
+        case Resolved::Remote: r.remote = true; return r;
+        case Resolved::Failed: r.unreadable = true; return r;
+        case Resolved::Vetoed: r.timedOut = true; return r;
+        }
+    }
+    else if(char* real = ::realpath(dir.constData(), nullptr)) {
         target = QByteArray(real);
         ::free(real);
         if(target != dir && table->isRemote(target)) { r.remote = true; return r; }
     }
+    if(touching && !touching(target)) { r.timedOut = true; return r; }
+    std::function<void(const QByteArray&)> hook;
+    { QMutexLocker l(&g_hookMutex); hook = g_scanHook; }
+    if(hook) hook(dir);
     struct stat st {};
     if(::stat(target.constData(), &st) != 0) { r.unreadable = true; return r; }
     r.mtimeNs = qint64(st.st_mtim.tv_sec) * 1000000000LL + st.st_mtim.tv_nsec;
@@ -341,67 +435,173 @@ Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int lim
     });
     return r;
 }
-}  // namespace CrumbIO
 
 namespace {
-// The pool is leaked on purpose: a worker stuck in opendir() on a hung mount must not block the application's exit. It is larger than
-// the number of workers that may be stuck at once, so ordinary folders are still served while some are lost.
-QThreadPool* pool() {
-    static QThreadPool* p = [] { auto* q = new QThreadPool; q->setMaxThreadCount(CrumbIO::kMaxStuckWorkers + 3); return q; }();
-    return p;
-}
+Listing timedOutListing() { Listing r; r.timedOut = true; return r; }
+}  // namespace
 
-// One request: the promise is completed by whoever wins the state change, the worker (answer) or the GUI-side watchdog (timeout).
+namespace {
+// One request. It is queued, then started on a thread of its own; its promise is completed exactly once by whoever wins the state change:
+// the worker (answer), the GUI-side watchdog (timeout) or the queue-wait limit (never started).
 struct ScanJob {
-    QPromise<CrumbIO::Listing> promise;
-    std::atomic<int> state{0};   // 0 running, 1 answered, 2 abandoned
+    QPromise<Listing> promise;
+    QByteArray dir;
+    qint64 known = -1;
+    bool probeOnly = false;
+    int limit = 0, timeoutMs = 0;
+    std::atomic<int> state{0};   // 0 queued / running, 1 answered, 2 abandoned (it had started), 3 gave up waiting in the queue
+    // guarded by sched().mutex:
+    bool started = false;
+    QByteArray touching;                                 // the place the worker is in (updated before every step)
+    std::vector<std::pair<bool, QByteArray>> marks;      // what the watchdog marked as hung for this job: (is a mount point, key)
 };
 
-CrumbIO::Listing timedOutListing() { CrumbIO::Listing r; r.timedOut = true; return r; }
-
-// startScan runs on the GUI thread; the future is already started and is completed exactly once.
-QFuture<CrumbIO::Listing> startScan(const QByteArray& dir, qint64 known, bool probeOnly) {
-    auto job = std::make_shared<ScanJob>();
-    QFuture<CrumbIO::Listing> future = job->promise.future();
-    job->promise.start();
-    {   // a folder whose worker is still stuck, or too many stuck workers: fail now instead of queueing behind them / adding another one
-        QMutexLocker lock(&CrumbIO::g_stuckMutex);
-        if(CrumbIO::g_stuck >= CrumbIO::kMaxStuckWorkers || CrumbIO::g_hung.contains(dir)) {
-            job->state = 1;
-            job->promise.addResult(timedOutListing());
-            job->promise.finish();
-            return future;
-        }
+bool pathUnder(const QByteArray& path, const QByteArray& base) {
+    return path == base || (path.size() > base.size() && path.startsWith(base) && path[base.size()] == '/');
+}
+// Is `path` in a place that is known to hang (the path or an ancestor was marked, or its mount point was)? Needs the mutex.
+bool hungHit(const SchedState& st, const QByteArray& path, const MountTable* table) {
+    for(auto it = st.hungText.cbegin(); it != st.hungText.cend(); ++it) if(pathUnder(path, it.key())) return true;
+    if(table && !st.hungMount.isEmpty()) {
+        const QByteArray mp = table->mountPointOf(path);
+        if(!mp.isEmpty() && st.hungMount.contains(mp)) return true;
     }
-    const int limit = CrumbIO::g_scanLimit.load();
-    pool()->start([job, dir, known, probeOnly, limit] {
-        const CrumbIO::Listing r = CrumbIO::scan(dir, known, probeOnly, limit, [job] { return job->promise.isCanceled() || job->state.load() == 2; });
-        QMutexLocker lock(&CrumbIO::g_stuckMutex);
-        int running = 0;
-        if(job->state.compare_exchange_strong(running, 1)) {
-            lock.unlock();
-            if(!job->promise.isCanceled()) job->promise.addResult(r);
-            job->promise.finish();
-            return;
+    return false;
+}
+void unmark(SchedState& st, const std::vector<std::pair<bool, QByteArray>>& marks) {
+    for(const auto& m : marks) {
+        QHash<QByteArray, int>& h = m.first ? st.hungMount : st.hungText;
+        if(auto it = h.find(m.second); it != h.end() && --it.value() <= 0) h.erase(it);
+    }
+}
+void complete(const std::shared_ptr<ScanJob>& job, const Listing& r) {
+    if(!job->promise.isCanceled()) job->promise.addResult(r);
+    job->promise.finish();
+}
+
+void runJob(const std::shared_ptr<ScanJob>& job);
+void armWatchdog(const std::shared_ptr<ScanJob>& job);
+
+// Starts queued jobs while there are free slots. Needs the mutex; runs on the GUI thread and on workers.
+void pumpLocked(SchedState& st) {
+    const int max = g_maxActiveScans.load() > 0 ? g_maxActiveScans.load() : kMaxActiveScans;
+    while(st.active < max && !st.queue.empty()) {
+        const auto job = st.queue.front();
+        st.queue.pop_front();
+        if(job->state.load() != 0) continue;
+        if(job->promise.isCanceled()) { job->state = 1; job->promise.finish(); continue; }
+        job->started = true;
+        ++st.active;
+        if(!spawnDetached([job] { runJob(job); })) {   // no thread to be had: say so now instead of waiting for a watchdog
+            --st.active;
+            job->state = 1;
+            complete(job, timedOutListing());
+            continue;
         }
-        // abandoned by the watchdog meanwhile: nobody wants the answer, but the worker is back
-        --CrumbIO::g_stuck;
-        if(auto it = CrumbIO::g_hung.find(dir); it != CrumbIO::g_hung.end() && --it.value() <= 0) CrumbIO::g_hung.erase(it);
-    });
-    const int timeout = CrumbIO::g_scanTimeoutMs.load() > 0 ? CrumbIO::g_scanTimeoutMs.load() : CrumbIO::kDefaultScanTimeoutMs;
-    QTimer::singleShot(timeout, qApp, [job, dir] {
-        QMutexLocker lock(&CrumbIO::g_stuckMutex);
-        int running = 0;
-        if(!job->state.compare_exchange_strong(running, 2)) return;   // answered in time
-        ++CrumbIO::g_stuck;
-        ++CrumbIO::g_hung[dir];
+        armWatchdog(job);
+    }
+}
+
+// The clock of a scan starts here, when it starts; it is read on the GUI thread (QTimer), so the arming is posted there.
+void armWatchdog(const std::shared_ptr<ScanJob>& job) {
+    QMetaObject::invokeMethod(qApp, [job] {
+        QTimer::singleShot(job->timeoutMs, qApp, [job] {
+            const auto table = guiMountTable();
+            SchedState& st = sched();
+            QMutexLocker lock(&st.mutex);
+            int running = 0;
+            if(!job->started || !job->state.compare_exchange_strong(running, 2)) return;   // answered in time
+            --st.active;
+            ++st.stuck;
+            // Mark the place, not just the text that was asked for: the mount the worker was in (never "/": that would be every folder),
+            // and the paths it was touching; whatever is under them fails at once from now on.
+            const QByteArray where = job->touching.isEmpty() ? job->dir : job->touching;
+            QList<QByteArray> paths{job->dir};
+            if(where != job->dir) paths << where;
+            for(const QByteArray& path : paths) {
+                if(path == "/") continue;
+                ++st.hungText[path];
+                job->marks.push_back({false, path});
+            }
+            const QByteArray mp = table ? table->mountPointOf(where) : QByteArray();
+            if(!mp.isEmpty() && mp != "/") { ++st.hungMount[mp]; job->marks.push_back({true, mp}); }
+            pumpLocked(st);
+            lock.unlock();
+            complete(job, timedOutListing());
+        });
+    }, Qt::QueuedConnection);
+}
+
+void runJob(const std::shared_ptr<ScanJob>& job) {
+    const auto table = workerMountTable();
+    SchedState& st = sched();
+    // Told before each step: where the worker is, and whether that place is known to hang (then: no IO at all).
+    const auto touching = [job, table, &st](const QByteArray& path) {
+        QMutexLocker l(&st.mutex);
+        if(job->state.load() != 0) return false;
+        job->touching = path;
+        return !hungHit(st, path, table.data());
+    };
+    const Listing r = scan(job->dir, job->known, job->probeOnly, job->limit, [job] { return job->promise.isCanceled(); }, touching);
+    QMutexLocker lock(&st.mutex);
+    int running = 0;
+    if(job->state.compare_exchange_strong(running, 1)) {
+        --st.active;
+        pumpLocked(st);
         lock.unlock();
-        if(!job->promise.isCanceled()) job->promise.addResult(timedOutListing());
-        job->promise.finish();
+        complete(job, r);
+        return;
+    }
+    // Abandoned by the watchdog meanwhile: the worker is back, so the place is not hung after all.
+    --st.stuck;
+    unmark(st, job->marks);
+    job->marks.clear();
+    lock.unlock();
+    // Nobody is waiting on the promise any more, but a valid answer (a slow, healthy folder) is still worth showing / caching.
+    if(r.timedOut || r.unreadable || r.remote || r.unchanged) return;
+    QMetaObject::invokeMethod(qApp, [dir = job->dir, probe = job->probeOnly, r] { Q_EMIT lateResults().arrived(dir, probe, r); }, Qt::QueuedConnection);
+}
+}  // namespace
+
+LateResults& lateResults() { static LateResults* l = new LateResults; return *l; }
+
+QFuture<Listing> startScan(const QByteArray& dir, qint64 known, bool probeOnly) {
+    auto job = std::make_shared<ScanJob>();
+    QFuture<Listing> future = job->promise.future();
+    job->promise.start();
+    job->dir = dir;
+    job->known = known;
+    job->probeOnly = probeOnly;
+    job->limit = g_scanLimit.load();
+    job->timeoutMs = g_scanTimeoutMs.load() > 0 ? g_scanTimeoutMs.load() : kDefaultScanTimeoutMs;
+    const auto table = guiMountTable();
+    SchedState& st = sched();
+    bool refuse = false;
+    {   // a place that is known to hang answers at once; nothing else is refused (only, with the stuck workers at their limit, what the mount table cannot vouch for)
+        QMutexLocker lock(&st.mutex);
+        if(hungHit(st, dir, table.data()) || (st.stuck >= kMaxStuckWorkers && !table)) refuse = true;
+        else { st.queue.push_back(job); pumpLocked(st); }
+    }
+    if(refuse) {
+        job->state = 1;
+        complete(job, timedOutListing());
+        return future;
+    }
+    // A request that never gets a thread (every slot busy) gives up after a longer wait; unlike a started scan it is not a stuck worker.
+    QTimer::singleShot(job->timeoutMs * 3, qApp, [job] {
+        SchedState& s = sched();
+        QMutexLocker lock(&s.mutex);
+        int waiting = 0;
+        if(job->started || !job->state.compare_exchange_strong(waiting, 3)) return;
+        std::erase(s.queue, job);
+        lock.unlock();
+        complete(job, timedOutListing());
     });
     return future;
 }
+}  // namespace CrumbIO
 
+namespace {
 // Listings by (directory, mtime): a re-open shows the cached list at once and a worker only revalidates it. Bounded by entry count.
 struct Cache {
     QList<QPair<QByteArray, QSharedPointer<const CrumbIO::Listing>>> lru;   // most recent first
@@ -770,6 +970,7 @@ void CrumbFlyout::hideEvent(QHideEvent* e) {
 // ---------------------------------------------------------------------------------------------------------------------------
 BreadcrumbBehavior::BreadcrumbBehavior(Fm::PathBar* bar, QScrollArea* area, QWidget* overlay)
     : QObject(overlay), bar_(bar), area_(area), viewport_(area->viewport()), content_(area->widget()), overlay_(overlay) {
+    connect(&CrumbIO::lateResults(), &CrumbIO::LateResults::arrived, this, &BreadcrumbBehavior::lateArrived);
     turn_ = new QVariantAnimation(this);
     connect(turn_, &QVariantAnimation::valueChanged, this, [this](const QVariant& v) {
         angle_ = v.toDouble();
@@ -949,7 +1150,7 @@ void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
         probedAge_.restart();
         refresh();
     });
-    watcher->setFuture(startScan(dir, probedKnown_ ? probedMtime_ : -1, true));
+    watcher->setFuture(CrumbIO::startScan(dir, probedKnown_ ? probedMtime_ : -1, true));
 }
 
 BreadcrumbBehavior::Zone BreadcrumbBehavior::zoneAt(QToolButton* segment, const QPoint& local) const {
@@ -1254,7 +1455,7 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
         watcher->deleteLater();
         if(answered && generation == generation_) listingArrived(dir, r);
     });
-    watcher->setFuture(startScan(dir, cached && !cached->entries.isEmpty() ? cached->mtimeNs : -1, false));
+    watcher->setFuture(CrumbIO::startScan(dir, cached && !cached->entries.isEmpty() ? cached->mtimeNs : -1, false));
 }
 
 // Shows `listing` (minus dot folders unless "show hidden" is on). False when there is nothing to show.
@@ -1294,6 +1495,23 @@ void BreadcrumbBehavior::listingArrived(const QByteArray& dir, const CrumbIO::Li
     }
     cache().put(dir, listing);
     if(!fillFlyout(listing)) closeFlyout();   // no sub-folders (or only dot folders): nothing to list
+}
+
+// A worker that the watchdog had given up on came back with a real answer (the folder was only slow): the flyout that is still waiting on
+// that folder shows it, the cache keeps it for the next open, and the last crumb gets (or loses) its chevron.
+void BreadcrumbBehavior::lateArrived(const QByteArray& dir, bool probeOnly, const CrumbIO::Listing& listing) {
+    if(probeOnly) {
+        if(dir != probedDir_ || probeBusy_) return;
+        probedHas_ = listing.hasSubfolder;
+        probedHasHidden_ = listing.hasHiddenSubfolder;
+        probedMtime_ = listing.mtimeNs;
+        probedKnown_ = true;
+        probedAge_.restart();
+        refresh();
+        return;
+    }
+    cache().put(dir, listing);
+    if(flyout_ && dir == flyoutDir_) listingArrived(dir, listing);
 }
 
 void BreadcrumbBehavior::closeFlyout() {

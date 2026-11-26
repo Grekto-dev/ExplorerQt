@@ -31,12 +31,18 @@ namespace {
 QByteArray u8(const QString& s) { return s.toUtf8(); }
 // A stand-in for a dead NFS/FUSE mount: the worker that reaches a gated directory blocks in the kernel's place until the gate opens.
 struct Gate {
-    QMutex m; QWaitCondition c; bool open = true; QList<QByteArray> hung; std::atomic<int> reached{0};
-    void close(const QList<QByteArray>& dirs) { QMutexLocker l(&m); open = false; hung = dirs; reached = 0; }
+    QMutex m; QWaitCondition c; bool open = true; QList<QByteArray> hung, trees; std::atomic<int> reached{0};
+    // `dirs` hang by exact path; `trees` hang with everything below them (a dead mount).
+    void close(const QList<QByteArray>& dirs, const QList<QByteArray>& below = {}) { QMutexLocker l(&m); open = false; hung = dirs; trees = below; reached = 0; }
     void release() { QMutexLocker l(&m); open = true; c.wakeAll(); }
+    bool blocks(const QByteArray& dir) const {
+        if(hung.contains(dir)) return true;
+        for(const QByteArray& t : trees) if(dir == t || dir.startsWith(QByteArray(t).append('/'))) return true;
+        return false;
+    }
     void wait(const QByteArray& dir) {
         QMutexLocker l(&m);
-        if(open || !hung.contains(dir)) return;
+        if(open || !blocks(dir)) return;
         ++reached;
         while(!open) c.wait(&m, 20);
     }
@@ -91,6 +97,7 @@ private Q_SLOTS:
         setMountTableMaxAgeForTests(0);
         setScanHookForTests({});
         setScanTimeoutForTests(0);
+        setMaxActiveScansForTests(0);
         BreadcrumbBehavior::setWorkerDelayForTests(0);
         BreadcrumbBehavior::setScanLimitForTests(0);
         BreadcrumbBehavior::clearListingCacheForTests();
@@ -278,6 +285,7 @@ private Q_SLOTS:
         setScanHookForTests([](const QByteArray& d) { gate().wait(d); });
     }
     void aHungFolderTimesOutAndNeverStarvesTheOtherFlyouts() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");   // (every path is on the root: the places are told apart by their path)
         QStringList hung;
         for(int i = 1; i <= 3; ++i) { hung << QStringLiteral("hung%1").arg(i); mk(dir(QStringLiteral("hung%1/inner").arg(i))); }
         hangDirs(hung);
@@ -303,7 +311,7 @@ private Q_SLOTS:
         QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("sub1"), QStringLiteral("Sub2")}));
         QTest::keyClick(flyout(), Qt::Key_Escape);
         QTRY_VERIFY(!flyout());
-        // a fourth hung folder times out like the others and brings the stuck workers to the limit ...
+        // a fourth hung folder times out like the others (four places are lost now) ...
         mk(dir(QStringLiteral("hung4/inner")));
         hangDirs(hung << QStringLiteral("hung4"));
         {
@@ -311,21 +319,19 @@ private Q_SLOTS:
             openChevron(parentSeg(w4.get()));
             QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), 4000);
             QTest::keyClick(flyout(), Qt::Key_Escape);
-            QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), kMaxStuckWorkers, 2000);
+            QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 4, 2000);
         }
-        // ... and then a fifth spawns nothing more: it is told at once (well before the watchdog's 400 ms) that the folder is not answering
-        mk(dir(QStringLiteral("hung5/inner")));
-        hangDirs(hung << QStringLiteral("hung5"));
+        // ... and asking for that same place again spawns nothing: it is told at once (well before the watchdog's 400 ms)
         const int reachedBefore = gate().reached.load();
         QElapsedTimer quick; quick.start();
-        auto w5 = openAt(dir(QStringLiteral("hung5/inner")));
+        auto w5 = openAt(dir(QStringLiteral("hung4/inner")));
         QTest::qWait(0);
         openChevron(parentSeg(w5.get()));
         QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), 4000);
-        QVERIFY2(quick.elapsed() < 1500, "the fifth request waited for its own watchdog instead of failing at once");   // (opening the window takes the most of it)
+        QVERIFY2(quick.elapsed() < 1500, "the repeated request waited for its own watchdog instead of failing at once");   // (opening the window takes the most of it)
         QTest::qWait(150);
         QCOMPARE(gate().reached.load(), reachedBefore);   // no worker was started for it
-        QCOMPARE(stuckWorkerCount(), kMaxStuckWorkers);
+        QCOMPARE(stuckWorkerCount(), 4);
         QTest::keyClick(flyout(), Qt::Key_Escape);
         // the stuck workers leave when the mount comes back, the books are cleared and the folder works again
         gate().release();
@@ -335,7 +341,191 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("inner")}), 4000);
         QTest::keyClick(flyout(), Qt::Key_Escape);
     }
+    // P-01: the limit on lost workers must never turn healthy folders into "does not respond".
+    void aHealthyFolderIsServedWhileSeveralPlacesAreStuck() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        constexpr int kPlaces = 6;   // more than the four that used to be the limit
+        QStringList hung;
+        for(int i = 1; i <= kPlaces; ++i) { hung << QStringLiteral("stk%1").arg(i); mk(dir(QStringLiteral("stk%1/inner").arg(i))); }
+        hangDirs(hung);
+        setScanTimeoutForTests(300);
+        // every flyout of a distinct hung place gives up on its own and leaves one worker lost: more than the limit that used to exist
+        for(int i = 1; i <= kPlaces; ++i) {
+            auto w = openAt(dir(QStringLiteral("stk%1/inner").arg(i)));
+            openChevron(parentSeg(w.get()));
+            QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), 3000);
+            QTest::keyClick(flyout(), Qt::Key_Escape);
+            QTRY_VERIFY(!flyout());
+            if(i == 4 || i == kPlaces) {
+                QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), i, 2000);
+                // an ordinary folder lists at once (its flyout and the last crumb's chevron) although `i` workers are lost
+                auto h = openAt(dir(QStringLiteral("Alfa/sub1")));
+                QTRY_VERIFY_WITH_TIMEOUT(lastSeg(h.get())->property("explorerChevron").isValid(), 2000);
+                openChevron(parentSeg(h.get()));
+                QTRY_VERIFY_WITH_TIMEOUT(flyout() && !itemsOf(flyout()).isEmpty(), 3000);
+                QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("sub1"), QStringLiteral("Sub2")}));
+                QTest::keyClick(flyout(), Qt::Key_Escape);
+                QTRY_VERIFY(!flyout());
+                auto alfa = openAt(dir(QStringLiteral("Alfa")));
+                QTRY_VERIFY_WITH_TIMEOUT(lastSeg(alfa.get())->property("explorerChevron").toBool(), 3000);   // the probe is answered too
+            }
+        }
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+    }
+    // P-02: the stuck thing is the mount, not the text of one path: going deeper inside it costs no further worker.
+    void goingFiveLevelsDeepInAStuckMountSpendsOneWorker() {
+        const QString mp = dir(QStringLiteral("stuckmnt"));
+        mk(mp + QStringLiteral("/l1/l2/l3/l4/l5"));
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / " + u8(mp) + " rw - ext4 /dev/y rw\n");
+        gate().close({}, {u8(mp)});
+        setScanHookForTests([](const QByteArray& d) { gate().wait(d); });
+        setScanTimeoutForTests(1500);
+        auto first = openAt(mp + QStringLiteral("/l1"));   // the probe of the last crumb is the first to hang
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 1, 5000);
+        const int reached = gate().reached.load();
+        QCOMPARE(reached, 1);
+        for(int level = 2; level <= 5; ++level) {
+            QString rel = mp; for(int i = 1; i <= level; ++i) rel += QStringLiteral("/l%1").arg(i);
+            auto w = openAt(rel);
+            QElapsedTimer t; t.start();
+            openChevron(parentSeg(w.get()));
+            QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), 1200);
+            QVERIFY2(t.elapsed() < 1000, "a folder inside the stuck mount waited for its own watchdog");
+            QTest::keyClick(flyout(), Qt::Key_Escape);
+            QTRY_VERIFY(!flyout());
+        }
+        QTest::qWait(100);
+        QCOMPARE(stuckWorkerCount(), 1);
+        QCOMPARE(gate().reached.load(), reached);   // not one more worker went into the mount
+        QVERIFY(hungPlaceCount() >= 1);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QTRY_COMPARE_WITH_TIMEOUT(hungPlaceCount(), 0, 2000);   // the books are clean again
+        // back: the mount is not remembered as stuck
+        auto w = openAt(mp + QStringLiteral("/l1/l2"));
+        openChevron(parentSeg(w.get()));
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("l2")}), 4000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+    }
+    // P-03: the clock of a request starts when its scan starts: waiting for a free slot is not being stuck, and nothing is read for a request
+    // that gave up in the queue.
+    void aQueuedRequestIsNotAStuckWorker() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        for(const char* n : {"qa", "qb"}) mk(dir(QString::fromUtf8(n)));
+        hangDirs({QStringLiteral("qa"), QStringLiteral("qb")});
+        setScanTimeoutForTests(400);
+        setMaxActiveScansForTests(2);
+        QFuture<Listing> a = startScan(u8(dir(QStringLiteral("qa"))), -1, false), b = startScan(u8(dir(QStringLiteral("qb"))), -1, false);
+        QTRY_COMPARE_WITH_TIMEOUT(gate().reached.load(), 2, 3000);   // both slots are taken by workers that do not come back
+        QFuture<Listing> c = startScan(u8(dir(QStringLiteral("Alfa"))), -1, false);
+        QTest::qWait(200);
+        QVERIFY2(!c.isFinished(), "the request waits for a slot");
+        // the two workers are abandoned (400 ms after THEY started) and free the slots; the waiting request only then starts its own clock
+        QTRY_VERIFY_WITH_TIMEOUT(a.isFinished() && b.isFinished(), 3000);
+        QVERIFY(a.result().timedOut && b.result().timedOut);
+        QTRY_VERIFY_WITH_TIMEOUT(c.isFinished(), 3000);
+        QVERIFY2(!c.result().timedOut, "a request that had not started was counted as stuck");
+        QCOMPARE(c.result().entries.size(), 2);
+        QCOMPARE(stuckWorkerCount(), 2);   // (the two that really were stuck, not three)
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+    }
+    void aRequestThatGivesUpInTheQueueReadsNothing() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        QList<QFuture<Listing>> fs;
+        QStringList names;
+        for(int i = 1; i <= 5; ++i) { names << QStringLiteral("qg%1").arg(i); mk(dir(names.last())); }
+        hangDirs(names);
+        setScanTimeoutForTests(400);
+        setMaxActiveScansForTests(1);
+        for(const QString& n : names) fs << startScan(u8(dir(n)), -1, false);
+        // one slot, each owner is abandoned after 400 ms: the fifth would only start at ~1600 ms but gives up after 3 x 400 ms
+        QTRY_VERIFY_WITH_TIMEOUT(fs[4].isFinished(), 3000);
+        QVERIFY(fs[4].result().timedOut);
+        QVERIFY2(stuckWorkerCount() <= 3, "a request that never started was counted as a stuck worker");
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QVERIFY2(gate().reached.load() <= 4, "the request that gave up in the queue still read its folder");
+        for(auto& f : fs) QTRY_VERIFY_WITH_TIMEOUT(f.isFinished(), 3000);
+    }
+    void aHungPlaceVetoesTheScanBeforeAnyIO() {
+        std::atomic<int> hooks{0};
+        setScanHookForTests([&hooks](const QByteArray&) { ++hooks; });
+        std::function<bool(const QByteArray&)> veto = [](const QByteArray&) { return false; };
+        const Listing r = scan(u8(dir(QStringLiteral("Alfa"))), -1, false, 100, [] { return false; }, veto);
+        QVERIFY(r.timedOut && r.entries.isEmpty());
+        QCOMPARE(hooks.load(), 0);
+        // every step of the link resolution is announced before it is touched, the folder itself last
+        QVERIFY(QFile::link(dir(QStringLiteral("Alfa")), dir(QStringLiteral("lnk-seen"))));
+        QList<QByteArray> places;
+        const Listing ok = scan(u8(dir(QStringLiteral("lnk-seen"))), -1, false, 100, [] { return false; }, [&places](const QByteArray& p) { places << p; return true; });
+        QCOMPARE(ok.entries.size(), 2);
+        QVERIFY(places.contains(u8(dir(QStringLiteral("lnk-seen")))));
+        QCOMPARE(places.last(), u8(QFileInfo(dir(QStringLiteral("Alfa"))).canonicalFilePath()));
+    }
+    void theMountPointOfAPathIsTheLongestOneAbove() {
+        const MountTable t = MountTable::parse("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / /mnt/a rw - ext4 /dev/y rw\n3 2 0:3 / /mnt/a/b rw - nfs4 s:/ rw\n");
+        QCOMPARE(t.mountPointOf("/mnt/a/b/c/d"), QByteArray("/mnt/a/b"));
+        QCOMPARE(t.mountPointOf("/mnt/a/x"), QByteArray("/mnt/a"));
+        QCOMPARE(t.mountPointOf("/mnt/ab"), QByteArray("/"));
+        QCOMPARE(t.mountPointOf("/mnt/a/"), QByteArray("/mnt/a"));
+        QVERIFY(t.mountPointOf("relative").isEmpty());
+    }
+    // P-04: a folder that is slow but healthy still shows its list, late, in the flyout that is still open; and it fills the cache.
+    void aSlowButHealthyFolderShowsItsLateResult() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("slow/aa"))); mk(dir(QStringLiteral("slow/bb")));
+        hangDirs({QStringLiteral("slow")});
+        setScanTimeoutForTests(300);
+        {
+            auto w = openAt(dir(QStringLiteral("slow/aa")));
+            openChevron(parentSeg(w.get()));
+            QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), 3000);
+            QVERIFY(itemsOf(flyout()).isEmpty());
+            gate().release();   // the folder answered after all
+            QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("aa"), QStringLiteral("bb")}), 4000);
+            QVERIFY(!flyoutObj()->isLoading());
+            QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 2000);
+            QTest::keyClick(flyout(), Qt::Key_Escape);
+            QTRY_VERIFY(!flyout());
+        }
+        // The flyout was closed before the answer came: nothing pops up, but the next open is served from the cache at once.
+        BreadcrumbBehavior::clearListingCacheForTests();
+        BreadcrumbBehavior::setWorkerDelayForTests(0);
+        hangDirs({QStringLiteral("slow")});
+        {
+            auto w = openAt(dir(QStringLiteral("slow/aa")));
+            openChevron(parentSeg(w.get()));
+            QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), 3000);
+            QTest::keyClick(flyout(), Qt::Key_Escape);
+            QTRY_VERIFY(!flyout());
+            gate().release();
+            QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+            QTest::qWait(50);
+            QVERIFY2(!flyout(), "a late answer must not open a flyout the user closed");
+            BreadcrumbBehavior::setWorkerDelayForTests(2000);   // (a fresh read would show the placeholder)
+            openChevron(parentSeg(w.get()));
+            QVERIFY(flyout());
+            QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("aa"), QStringLiteral("bb")}));
+            QVERIFY(!flyoutObj()->isLoading());
+            QTest::keyClick(flyout(), Qt::Key_Escape);
+        }
+    }
+    void aSlowFolderGetsItsChevronWhenTheLateProbeArrives() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("slowP/x")));
+        hangDirs({QStringLiteral("slowP")});
+        setScanTimeoutForTests(300);
+        auto w = openAt(dir(QStringLiteral("slowP")));
+        auto* bar = barOf(w.get());
+        QTRY_VERIFY_WITH_TIMEOUT(!bar->property("explorerProbing").toBool(), 4000);
+        QVERIFY(!lastSeg(w.get())->property("explorerChevronActive").toBool());
+        gate().release();
+        QTRY_VERIFY_WITH_TIMEOUT(lastSeg(w.get())->property("explorerChevronActive").toBool(), 4000);
+    }
     void aHungFolderFreesTheProbeOfTheLastCrumb() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
         mk(dir(QStringLiteral("hungP/x")));
         hangDirs({QStringLiteral("hungP")});
         setScanTimeoutForTests(400);
