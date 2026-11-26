@@ -20,7 +20,7 @@ namespace ExplorerMenuStore {
 namespace EMC = ExplorerMenuConfig;
 namespace {
 
-QString tr(const char* s) { return QCoreApplication::translate("ExplorerMenuStore", s); }
+QString tr(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerMenuStore", s); }
 
 QString& overridePath() { static QString p; return p; }
 

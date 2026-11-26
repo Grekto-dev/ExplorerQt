@@ -97,7 +97,7 @@ inline bool operator!=(const Config& a, const Config& b) { return !(a == b); }
 constexpr unsigned typeBit(TargetType t) { return 1u << int(t); }
 struct BuiltinInfo {
     const char* id;
-    const char* label;          // pt-BR, untranslated (the editor passes it through tr())
+    const char* label;          // pt-BR source (QT_TRANSLATE_NOOP, context PCManFM::ExplorerMenuEditor; translate() it to show it)
     Surface surface;
     unsigned types;             // targets where it can appear (used by the preview; the real menu decides what is applicable)
 };

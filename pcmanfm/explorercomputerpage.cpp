@@ -1047,8 +1047,8 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
         else {
             auto* group = new QActionGroup(view);
             static const struct { const char* id; const char* label; } rows[] = {
-                {"xl", "Ícones extra grandes"}, {"l", "Ícones grandes"}, {"m", "Ícones médios"}, {"s", "Ícones pequenos"},
-                {"list", "Lista"}, {"details", "Detalhes"}, {"tiles", "Blocos"}, {"content", "Conteúdo"}};
+                {"xl", QT_TR_NOOP("Ícones extra grandes")}, {"l", QT_TR_NOOP("Ícones grandes")}, {"m", QT_TR_NOOP("Ícones médios")}, {"s", QT_TR_NOOP("Ícones pequenos")},
+                {"list", QT_TR_NOOP("Lista")}, {"details", QT_TR_NOOP("Detalhes")}, {"tiles", QT_TR_NOOP("Blocos")}, {"content", QT_TR_NOOP("Conteúdo")}};
             for(const auto& r : rows) {
                 QAction* a = view->addAction(tr(r.label));
                 a->setCheckable(true);
@@ -1062,7 +1062,7 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
         sort->setObjectName(QStringLiteral("explorerComputerSort"));
         {
             auto* keys = new QActionGroup(sort);
-            const struct { Sort s; const char* label; } rows[] = {{Sort::Name, "Nome"}, {Sort::Type, "Tipo"}, {Sort::TotalSize, "Tamanho Total"}, {Sort::FreeSpace, "Espaço livre"}};
+            const struct { Sort s; const char* label; } rows[] = {{Sort::Name, QT_TR_NOOP("Nome")}, {Sort::Type, QT_TR_NOOP("Tipo")}, {Sort::TotalSize, QT_TR_NOOP("Tamanho Total")}, {Sort::FreeSpace, QT_TR_NOOP("Espaço livre")}};
             for(const auto& r : rows) {
                 QAction* a = sort->addAction(tr(r.label));
                 a->setCheckable(true);
@@ -1292,7 +1292,7 @@ void ExplorerComputerPage::paintColumnHeader(QPainter& p, const QRect& r, const 
     const int base = r.y() + (r.height() + fm.ascent() - fm.descent()) / 2;
     const int hs = horizontalScrollBar()->value();
     const struct { int left; int right; const char* title; } cols[] = {
-        {kLeftMargin, 159, "Nome"}, {159, 359, "Tipo"}, {359, 487, "Tamanho Total"}, {487, 615, "Espaço livre"}};
+        {kLeftMargin, 159, QT_TR_NOOP("Nome")}, {159, 359, QT_TR_NOOP("Tipo")}, {359, 487, QT_TR_NOOP("Tamanho Total")}, {487, 615, QT_TR_NOOP("Espaço livre")}};
     for(const auto& c : cols) {
         p.drawText(QPoint(c.left - hs + (c.left == kLeftMargin ? 16 : 7), base), tr(c.title));
         p.fillRect(QRect(c.right - hs, r.y(), 1, r.height()), t.divider);

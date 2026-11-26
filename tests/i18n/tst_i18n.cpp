@@ -5,7 +5,11 @@
 #include "launcher.h"
 #include "mainwindow.h"
 #include <QtTest>
+#include <QAbstractItemModel>
+#include <QAbstractItemView>
 #include <QAction>
+#include <QMenu>
+#include <QTabBar>
 #include <QDir>
 #include <QFile>
 #include <QLibraryInfo>
@@ -16,6 +20,7 @@
 #include <QTranslator>
 #include <QXmlStreamReader>
 #include <libfm-qt6/core/folderconfig.h>
+#include <functional>
 #include <memory>
 
 namespace {
@@ -80,7 +85,226 @@ Catalogue extractSource(const QString& out) {
     return parseTs(out);
 }
 
+// ---- what the source says through calls lupdate cannot follow ----------------------------------------------------------------------
+// lupdate extracts tr("..."), QObject::tr, QCoreApplication::translate("Ctx", "...") and the NOOP macros, but NOT a literal passed to a local
+// helper that forwards its `const char*` to QCoreApplication::translate (QString trNav(const char* s) { return translate("Ctx", s); }): the
+// catalogue never got those sentences (the sidebar and the status bar showed Portuguese in an English session) and the check above could not
+// notice, because it only compares what lupdate finds. This parses the source itself.
+struct Literal { QString file, ctx, text; };
+
+QString unescapeCpp(const QString& body) {
+    QString out;
+    for(int i = 0; i < body.size(); ++i) {
+        if(body.at(i) != QLatin1Char('\\') || i + 1 >= body.size()) { out += body.at(i); continue; }
+        const QChar c = body.at(++i);
+        out += c == QLatin1Char('n') ? QLatin1Char('\n') : c == QLatin1Char('t') ? QLatin1Char('\t') : c;
+    }
+    return out;
+}
+
+// The adjacent string literals of one argument ("a" "b") joined; empty when `arg` is not made only of literals.
+QString literalsOf(const QString& arg, bool* ok) {
+    static const QRegularExpression one(QStringLiteral("\"((?:[^\"\\\\]|\\\\.)*)\""));
+    QString text; qsizetype used = 0;
+    for(auto it = one.globalMatch(arg); it.hasNext();) {
+        const auto m = it.next();
+        if(!arg.mid(used, m.capturedStart() - used).trimmed().isEmpty()) { *ok = false; return {}; }
+        text += unescapeCpp(m.captured(1));
+        used = m.capturedEnd();
+    }
+    *ok = used > 0 && arg.mid(used).trimmed().isEmpty();
+    return text;
+}
+
+QString withoutOwnTrClasses(const QString& raw);
+
+QList<Literal> literalsPassedToTranslate() {
+    static const QRegularExpression helperDef(QStringLiteral("QString\\s+(\\w+)\\(const char\\s*\\*\\s*\\w+\\)\\s*\\{\\s*return\\s+QCoreApplication::translate\\(\"([^\"]+)\""));
+    static const QRegularExpression direct(QStringLiteral("QCoreApplication::translate\\(\\s*\"([^\"]+)\"\\s*,\\s*((?:\"(?:[^\"\\\\]|\\\\.)*\"\\s*)+)\\)"));
+    QList<Literal> out;
+    const QDir dir(QStringLiteral(SRC_DIR));
+    for(const QString& name : dir.entryList({QStringLiteral("*.cpp"), QStringLiteral("*.h")}, QDir::Files)) {
+        QFile f(dir.filePath(name));
+        if(!f.open(QIODevice::ReadOnly)) continue;
+        const QString whole = QString::fromUtf8(f.readAll());
+        const QString src = withoutOwnTrClasses(whole);
+        for(auto it = direct.globalMatch(whole); it.hasNext();) {
+            const auto m = it.next(); bool ok = false;
+            const QString text = literalsOf(m.captured(2), &ok);
+            if(ok) out.push_back({name, m.captured(1), text});
+        }
+        for(auto h = helperDef.globalMatch(src); h.hasNext();) {
+            const auto hm = h.next();
+            // calls of the helper: NAME("literal") not preceded by an identifier character, '.', '>' or ':' (member calls, QObject::tr)
+            const QRegularExpression call(QStringLiteral("(?<![\\w.>:])") + QRegularExpression::escape(hm.captured(1)) + QStringLiteral("\\(\\s*((?:\"(?:[^\"\\\\]|\\\\.)*\"\\s*)+)\\)"));
+            for(auto it = call.globalMatch(src); it.hasNext();) {
+                const auto m = it.next(); bool ok = false;
+                const QString text = literalsOf(m.captured(1), &ok);
+                if(ok) out.push_back({name, hm.captured(2), text});
+            }
+        }
+    }
+    return out;
+}
+
+// The source with comments and string/char literals blanked (same length), so braces and identifiers can be matched without surprises.
+QString blankedSource(const QString& src) {
+    QString out = src;
+    const qsizetype n = src.size();
+    const auto blank = [&](qsizetype from, qsizetype to) { for(qsizetype k = from; k < to && k < n; ++k) if(out[k] != QLatin1Char('\n')) out[k] = QLatin1Char(' '); };
+    for(qsizetype i = 0; i < n;) {
+        const QChar c = src.at(i);
+        if(c == QLatin1Char('/') && i + 1 < n && src.at(i + 1) == QLatin1Char('/')) { qsizetype j = src.indexOf(QLatin1Char('\n'), i); if(j < 0) j = n; blank(i, j); i = j; }
+        else if(c == QLatin1Char('/') && i + 1 < n && src.at(i + 1) == QLatin1Char('*')) { qsizetype j = src.indexOf(QStringLiteral("*/"), i + 2); j = j < 0 ? n : j + 2; blank(i, j); i = j; }
+        else if(c == QLatin1Char('"') || c == QLatin1Char('\'')) {
+            qsizetype j = i + 1;
+            while(j < n && src.at(j) != c) j += src.at(j) == QLatin1Char('\\') ? 2 : 1;
+            blank(i + 1, j); i = j + 1;
+        } else ++i;
+    }
+    return out;
+}
+
+struct ClassSpan { qsizetype begin, end; QString name; bool ownTr; int trCalls; };
+
+// The classes/structs of a source (on its blanked text), with whether each declares its own tr() context (Q_OBJECT / Q_DECLARE_TR_FUNCTIONS) and how
+// many tr() calls its own text (nested classes excluded) makes.
+QList<ClassSpan> classSpans(const QString& blanked) {
+    static const QRegularExpression head(QStringLiteral("\\b(?:class|struct)\\s+(\\w+)\\s*(?:final\\s*)?(?::[^;{]*)?\\{"));
+    static const QRegularExpression trCall(QStringLiteral("(?<![\\w.>:])tr\\("));
+    static const QRegularExpression has(QStringLiteral("Q_OBJECT|Q_DECLARE_TR_FUNCTIONS"));
+    QList<ClassSpan> spans;
+    for(auto it = head.globalMatch(blanked); it.hasNext();) {
+        const auto m = it.next();
+        int depth = 1; qsizetype i = m.capturedEnd();
+        for(; i < blanked.size() && depth; ++i) depth += (blanked.at(i) == QLatin1Char('{')) - (blanked.at(i) == QLatin1Char('}'));
+        spans.push_back({m.capturedEnd(), i, m.captured(1), false, 0});
+    }
+    for(ClassSpan& a : spans) {
+        QString own = blanked.mid(a.begin, a.end - a.begin);
+        for(const ClassSpan& b : std::as_const(spans)) if(b.begin > a.begin && b.end <= a.end) own.replace(b.begin - a.begin, b.end - b.begin, QString(b.end - b.begin, QLatin1Char(' ')));
+        a.ownTr = has.match(own).hasMatch();
+        for(auto it = trCall.globalMatch(own); it.hasNext(); it.next()) ++a.trCalls;
+    }
+    return spans;
+}
+
+// A class that calls tr() but declares neither Q_OBJECT nor Q_DECLARE_TR_FUNCTIONS: lupdate files the sentence under the class name, but at run
+// time tr() is the one of the base class (QWidget::tr -> context "QWidget") or of the enclosing namespace helper, so the catalogue entry is
+// never found and the sentence stays Portuguese. Returns "file: Class (n calls)".
+QStringList classesTranslatingWithoutAContext() {
+    QStringList out;
+    const QDir dir(QStringLiteral(SRC_DIR));
+    for(const QString& name : dir.entryList({QStringLiteral("*.cpp"), QStringLiteral("*.h")}, QDir::Files)) {
+        QFile f(dir.filePath(name));
+        if(!f.open(QIODevice::ReadOnly)) continue;
+        for(const ClassSpan& a : classSpans(blankedSource(QString::fromUtf8(f.readAll()))))
+            if(a.trCalls && !a.ownTr) out << name + QStringLiteral(": ") + a.name + QStringLiteral(" (%1 calls)").arg(a.trCalls);
+    }
+    return out;
+}
+
+// `raw` with the text of every class that has its own tr() context blanked: a call of a namespace-level helper named tr() inside such a class
+// is NOT the helper (the class member hides it).
+QString withoutOwnTrClasses(const QString& raw) {
+    QString out = raw;
+    for(const ClassSpan& a : classSpans(blankedSource(raw)))
+        if(a.ownTr) for(qsizetype k = a.begin; k < a.end && k < out.size(); ++k) if(out[k] != QLatin1Char('\n')) out[k] = QLatin1Char(' ');
+    return out;
+}
+
+// tr(variable) / translate("Ctx", variable) looks the TEXT up at run time, but lupdate only extracts literals: unless the literals are marked
+// with QT_TR_NOOP / QT_TRANSLATE_NOOP where the table is written, they never reach a catalogue. A file with such a call and no marker at all is
+// suspect ("file: n dynamic calls"). Parameters of the forwarding helpers (const char* s) are the helper itself, not a call site.
+QStringList filesTranslatingVariablesWithoutMarkers() {
+    static const QRegularExpression param(QStringLiteral("const char\\s*\\*\\s*(\\w+)"));
+    static const QRegularExpression dyn(QStringLiteral("(?<![\\w.>:])(?:tr\\(\\s*|translate\\(\\s*\"[^\"]*\"\\s*,\\s*)([A-Za-z_][\\w.>\\-\\[\\]]*)\\s*[,)]"));
+    QStringList out;
+    const QDir dir(QStringLiteral(SRC_DIR));
+    for(const QString& name : dir.entryList({QStringLiteral("*.cpp")}, QDir::Files)) {
+        QFile f(dir.filePath(name));
+        if(!f.open(QIODevice::ReadOnly)) continue;
+        const QString raw = QString::fromUtf8(f.readAll());
+        const QString s = blankedSource(raw);
+        QSet<QString> params;
+        for(auto it = param.globalMatch(s); it.hasNext();) params.insert(it.next().captured(1));
+        int calls = 0;
+        for(auto it = dyn.globalMatch(s); it.hasNext();) {
+            const QString arg = it.next().captured(1);
+            if(!params.contains(arg) && arg != QLatin1String("nullptr")) ++calls;
+        }
+        if(calls && !raw.contains(QStringLiteral("QT_TR_NOOP")) && !raw.contains(QStringLiteral("QT_TRANSLATE_NOOP")))
+            out << name + QStringLiteral(": %1 dynamic calls").arg(calls);
+    }
+    return out;
+}
+
 QString plain(QString s) { s.remove(QLatin1Char('&')); return s; }
+
+// Portuguese that must not be visible in an English session: accented letters (the English wording of the Windows UI has none) and the
+// Portuguese words of the chrome. Matches are reported with where they were found.
+const QRegularExpression& portugueseText() {
+    static const QRegularExpression re(QStringLiteral("[áàâãäéèêíìîóòôõöúùûüçñ]|\\b(Arquivos?|Excluir|Mostrar|Classificar|Pastas?|Copiar|Recortar|Colar|Renomear|Abrir|Fechar|Cancelar|"
+        "Propriedades|Lixeira|Rede|Imagens|Documentos|Computador|itens|selecionados?|Visualizar|Detalhes|Selecionar|Atualizar|Pesquisar|Voltar|Avan[cç]ar|"
+        "Ordenar|Agrupar|Exibir|Limpar|Filtro|guia|janela|Tudo|Novo|Nova|Ocultos|Miniaturas|Compartilhar|Desfazer|Refazer|Nome|Tamanho|Tipo|Data|livres?|"
+        "Cancelar|Padr[aã]o|Comando|Separador|Rolar|Raiz|Painel|navega[cç][aã]o|Locais|fixados|Trabalho|Mover|Criar|aqui)\\b"), QRegularExpression::CaseInsensitiveOption);
+    return re;
+}
+
+// Every text the main window can show without opening anything: widget texts/titles/tooltips/accessible names, the actions of every widget
+// and the menus under them (recursively), tab labels, and the item views (sidebar, file list) with their headers. Prints one
+// "LEFT <where> <text>" line per text that looks Portuguese; user data (the test folder) is plain ASCII English.
+void scanChrome(QWidget& root, QTextStream& out) {
+    QSet<QString> seen;
+    int examined = 0;
+    const auto check = [&](const QString& where, const QString& text) {
+        if(text.isEmpty()) return;
+        ++examined;
+        if(!portugueseText().match(text).hasMatch()) return;
+        const QString key = where + QLatin1Char('|') + text;
+        if(seen.contains(key)) return;
+        seen.insert(key);
+        out << "LEFT " << where << " | " << QString(text).replace(QLatin1Char('\n'), QStringLiteral("\\n")) << '\n';
+    };
+    QSet<const QAction*> doneActions;
+    std::function<void(const QAction*, const QString&)> action = [&](const QAction* a, const QString& where) {
+        if(!a || doneActions.contains(a)) return;
+        doneActions.insert(a);
+        const QString w = where + QStringLiteral("/action:") + a->objectName();
+        check(w + QStringLiteral(".text"), a->text()); check(w + QStringLiteral(".toolTip"), a->toolTip());
+        check(w + QStringLiteral(".statusTip"), a->statusTip()); check(w + QStringLiteral(".iconText"), a->iconText());
+        if(const QMenu* m = a->menu()) {
+            check(w + QStringLiteral(".menuTitle"), m->title());
+            for(const QAction* sub : m->actions()) action(sub, w);
+        }
+    };
+    const auto model = [&](const QString& where, QAbstractItemModel* m, const QModelIndex& parent, auto&& self, int depth) -> void {
+        if(!m || depth > 3) return;
+        for(int c = 0; c < m->columnCount(parent) && depth == 0; ++c)
+            check(where + QStringLiteral(".header"), m->headerData(c, Qt::Horizontal).toString());
+        for(int r = 0; r < m->rowCount(parent) && r < 200; ++r)
+            for(int c = 0; c < m->columnCount(parent) && c < 8; ++c) {
+                const QModelIndex i = m->index(r, c, parent);
+                check(where + QStringLiteral(".item"), i.data(Qt::DisplayRole).toString());
+                check(where + QStringLiteral(".itemToolTip"), i.data(Qt::ToolTipRole).toString());
+                check(where + QStringLiteral(".itemAccessible"), i.data(Qt::AccessibleTextRole).toString());
+                if(c == 0) self(where, m, i, self, depth + 1);
+            }
+    };
+    QList<QWidget*> widgets{&root};
+    widgets << root.findChildren<QWidget*>();
+    for(QWidget* w : widgets) {
+        const QString where = QString::fromLatin1(w->metaObject()->className()) + QLatin1Char('#') + w->objectName();
+        for(const char* prop : {"text", "title", "windowTitle", "placeholderText", "toolTip", "statusTip", "accessibleName", "accessibleDescription", "currentText"})
+            if(w->metaObject()->indexOfProperty(prop) >= 0) check(where + QLatin1Char('.') + QLatin1String(prop), w->property(prop).toString());
+        for(const QAction* a : w->actions()) action(a, where);
+        if(auto* tabs = qobject_cast<QTabBar*>(w))
+            for(int i = 0; i < tabs->count(); ++i) { check(where + QStringLiteral(".tab"), tabs->tabText(i)); check(where + QStringLiteral(".tabToolTip"), tabs->tabToolTip(i)); }
+        if(auto* view = qobject_cast<QAbstractItemView*>(w)) model(where, view->model(), QModelIndex(), model, 0);
+    }
+    for(const QAction* a : root.findChildren<QAction*>()) action(a, QStringLiteral("window"));
+    out << "EXAMINED " << examined << '\n';
+}
 
 QMessageBox* boxNamed(const QString& name) {
     for(QWidget* w : QApplication::topLevelWidgets())
@@ -396,6 +620,72 @@ private Q_SLOTS:
         QVERIFY2(absentGB.isEmpty(), qPrintable(QStringLiteral("en_GB: %1 strings of the source are not in the catalogue, e.g. ").arg(absentGB.size()) + absentGB.mid(0, 6).join(QStringLiteral(" | "))));
         QVERIFY2(absentPt.isEmpty(), qPrintable(QStringLiteral("pt_BR: %1 English-source strings are not in the catalogue, e.g. ").arg(absentPt.size()) + absentPt.mid(0, 6).join(QStringLiteral(" | "))));
     }
+    // The literals the check above cannot see (it compares what lupdate extracts): every sentence passed to a local helper that forwards
+    // to QCoreApplication::translate(), or to translate() directly, must be in the catalogues. A Portuguese source needs a finished English
+    // text in en and en_GB; a sentence that pt_BR translates is an English source (nothing to add in en).
+    void everyLiteralPassedToTranslateIsInTheCatalogues() {
+        const QList<Literal> lits = literalsPassedToTranslate();
+        QVERIFY2(lits.size() > 150, qPrintable(QString::number(lits.size())));
+        const Catalogue ptBR = readTs(QStringLiteral("pcmanfm-qt_pt_BR.ts"));
+        for(const char* name : {"pcmanfm-qt_en.ts", "pcmanfm-qt_en_GB.ts"}) {
+            const Catalogue cat = readTs(QString::fromLatin1(name));
+            QStringList bad;
+            for(const Literal& l : lits) {
+                const QString key = l.ctx + QLatin1Char('\x1f') + l.text;
+                if(ptBR.contains(key)) continue;                       // English source: pt_BR translates it, en shows the source
+                const auto c = cat.constFind(key);
+                if(c == cat.cend() || !c->finished) bad << l.file + QStringLiteral(": ") + show(key);
+            }
+            bad.removeDuplicates();
+            QVERIFY2(bad.isEmpty(), qPrintable(QString::fromLatin1(name) + QStringLiteral(": ") + QString::number(bad.size())
+                                               + QStringLiteral(" sentences reach translate() without a catalogue entry (shown in Portuguese), e.g.\n  ") + bad.mid(0, 400).join(QStringLiteral("\n  "))));
+        }
+    }
+
+    // The other way a sentence misses its catalogue entry: tr() in a class that has no context of its own (see classesTranslatingWithoutAContext).
+    void everyClassThatTranslatesHasItsOwnContext() {
+        const QStringList bad = classesTranslatingWithoutAContext();
+        QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("tr() without Q_OBJECT / Q_DECLARE_TR_FUNCTIONS (the sentences stay Portuguese in en): ") + bad.join(QStringLiteral(", "))));
+    }
+
+    void dynamicTranslationsAreMarkedForLupdate() {
+        const QStringList bad = filesTranslatingVariablesWithoutMarkers();
+        QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("tr(variable) in files without QT_TR_NOOP / QT_TRANSLATE_NOOP (the texts never reach the catalogues): ") + bad.join(QStringLiteral(", "))));
+    }
+
+    // The window itself, in an en_US session with the real .qm files (a relocated prefix, as installed): no visible text of the main window
+    // (sidebar, status bar, command bar, menus, tooltips, headers, accessible names) may be Portuguese. Failure lists every leftover.
+    void mainWindowShowsNoPortugueseInEnglish() {
+        QTemporaryDir prefix; QVERIFY(prefix.isValid());
+        const QString share = prefix.filePath(QStringLiteral("share/win11-explorer-qt/translations"));
+        QVERIFY(QDir().mkpath(share));
+        QVERIFY(QDir().mkpath(prefix.filePath(QStringLiteral("bin"))));
+        const QString qtDir = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
+        for(const QString& qm : QStringList{appQm() + QStringLiteral("/pcmanfm-qt_en.qm"), appQm() + QStringLiteral("/pcmanfm-qt_en_GB.qm"),
+                                            libfmQm() + QStringLiteral("/libfm-qt_en.qm"), qtDir + QStringLiteral("/qtbase_en.qm")})
+            if(QFileInfo::exists(qm)) QVERIFY(QFile::copy(qm, share + QLatin1Char('/') + QFileInfo(qm).fileName()));
+        const QString exe = prefix.filePath(QStringLiteral("bin/tst_i18n"));
+        QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
+        QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
+        for(const char* locale : {"en_US.UTF-8", "en_GB.UTF-8"}) {
+            QProcess child;
+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+            env.insert(QStringLiteral("LC_ALL"), QString::fromLatin1(locale));
+            env.insert(QStringLiteral("LANGUAGE"), QString::fromLatin1(locale).section(QLatin1Char('.'), 0, 0));
+            env.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
+            child.setProcessEnvironment(env);
+            child.start(exe, {QStringLiteral("--i18n-scan")});
+            QVERIFY2(child.waitForFinished(90000), locale);
+            const QString out = QString::fromUtf8(child.readAllStandardOutput());
+            QVERIFY2(child.exitCode() == 0, qPrintable(out + QString::fromUtf8(child.readAllStandardError())));
+            QVERIFY2(out.contains(QStringLiteral("VISIBLE ")) && out.contains(QStringLiteral("New")), qPrintable(out));   // the English command bar is really there
+            const QRegularExpressionMatch examined = QRegularExpression(QStringLiteral("EXAMINED (\\d+)")).match(out);
+            QVERIFY2(examined.hasMatch() && examined.captured(1).toInt() > 150, qPrintable(QStringLiteral("the scan looked at too few texts (a window that did not build?): ") + out.left(600)));
+            QStringList left;
+            for(const QString& line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) if(line.startsWith(QStringLiteral("LEFT "))) left << line.mid(5);
+            QVERIFY2(left.isEmpty(), qPrintable(QString::fromLatin1(locale) + QStringLiteral(": ") + QString::number(left.size()) + QStringLiteral(" Portuguese texts visible:\n  ") + left.join(QStringLiteral("\n  "))));
+        }
+    }
     // ... and the en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in a string
     // that has no finished English text), over the strings of the source.
     void enCatalogueCoversEveryPortugueseSource() {
@@ -455,6 +745,28 @@ int main(int argc, char** argv) {
         line("app.recycling", T("ExplorerTransferDialog", "Reciclando"));      // and one of the dialogs
         PCManFM::Launcher::showNoAppMessage(nullptr);
         line("app.noapp", boxNamed(QStringLiteral("explorerNoAppMessage"))->windowTitle());
+        out.flush();
+        return 0;
+    }
+    if(app.arguments().contains(QStringLiteral("--i18n-scan"))) {  // child of mainWindowShowsNoPortugueseInEnglish
+        QTextStream out(stdout);
+        out.setEncoding(QStringConverter::Utf8);
+        for(const char* dir : {"Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos"})   // the sidebar pins the XDG folders that exist
+            QDir().mkpath(QDir::homePath() + QLatin1Char('/') + QLatin1String(dir));
+        QTemporaryDir folder;
+        for(const char* name : {"Alpha", "Beta", "notes.txt", "photo.png"}) {
+            const QString path = folder.filePath(QString::fromLatin1(name));
+            if(path.endsWith(QLatin1String("Alpha")) || path.endsWith(QLatin1String("Beta"))) QDir().mkpath(path);
+            else { QFile f(path); f.open(QIODevice::WriteOnly); f.write("x"); }
+        }
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
+        window.resize(1100, 700);
+        window.show();
+        QTest::qWait(1500);   // the folder, the sidebar (built on a timer) and the status line
+        QStringList visible;
+        for(QWidget* w : window.findChildren<QWidget*>()) if(w->isVisible() && w->metaObject()->indexOfProperty("text") >= 0) visible << w->property("text").toString();
+        out << "VISIBLE " << visible.join(QStringLiteral(" / ")) << '\n';
+        scanChrome(window, out);
         out.flush();
         return 0;
     }

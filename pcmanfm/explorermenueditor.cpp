@@ -72,7 +72,6 @@ constexpr int kEdgeMargin = 6;
 std::function<ExplorerMenuEditor::Conflict(QWidget*)>& conflictHandler() { static std::function<ExplorerMenuEditor::Conflict(QWidget*)> h; return h; }
 std::function<bool(QWidget*, const QString&, const QString&)>& confirmHandler() { static std::function<bool(QWidget*, const QString&, const QString&)> h; return h; }
 
-QString tt(const char* s) { return QCoreApplication::translate("ExplorerMenuEditor", s); }
 
 QString plainLabel(QString s) {   // accelerator marks out
     s.replace(QLatin1String("&&"), QStringLiteral("\x01"));
@@ -151,7 +150,7 @@ QIcon lockIcon(const QColor& color, qreal dpr) {
 
 class CloseButton final : public QAbstractButton {
 public:
-    explicit CloseButton(QWidget* parent) : QAbstractButton(parent) { setFixedSize(46, 30); setFocusPolicy(Qt::NoFocus); setAccessibleName(QCoreApplication::translate("ExplorerMenuEditor", "Fechar")); }
+    explicit CloseButton(QWidget* parent) : QAbstractButton(parent) { setFixedSize(46, 30); setFocusPolicy(Qt::NoFocus); setAccessibleName(QCoreApplication::translate("PCManFM::ExplorerMenuEditor", "Fechar")); }
     QColor ink = Qt::black;
     qreal radius = 0;
 protected:
@@ -178,10 +177,10 @@ protected:
 
 QString kindText(const Entry& e) {
     switch(e.kind) {
-    case Kind::Builtin: return tt("Padrão");
-    case Kind::Custom: return tt("Comando");
-    case Kind::Submenu: return tt("Submenu");
-    case Kind::Separator: return tt("Separador");
+    case Kind::Builtin: return QCoreApplication::translate("PCManFM::ExplorerMenuEditor", "Padrão");
+    case Kind::Custom: return QCoreApplication::translate("PCManFM::ExplorerMenuEditor", "Comando");
+    case Kind::Submenu: return QCoreApplication::translate("PCManFM::ExplorerMenuEditor", "Submenu");
+    case Kind::Separator: return QCoreApplication::translate("PCManFM::ExplorerMenuEditor", "Separador");
     }
     return {};
 }
@@ -1399,7 +1398,7 @@ void ExplorerMenuEditor::rebuildTree(const QString& selectId) {
             switch(e.kind) {
             case Kind::Builtin: {
                 const auto* info = EMC::builtinInfo(surface_, e.id);
-                item->setText(0, info ? QCoreApplication::translate("ExplorerMenuEditor", info->label) : e.id);
+                item->setText(0, info ? QCoreApplication::translate("PCManFM::ExplorerMenuEditor", info->label) : e.id);
                 item->setIcon(0, lock);
                 item->setToolTip(1, tr("Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado."));
                 break;
@@ -1483,7 +1482,7 @@ void ExplorerMenuEditor::refreshPanel() {
     else if(e->kind == Kind::Builtin) {
         const auto* info = EMC::builtinInfo(surface_, e->id);
         P.note->setText(tr("«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.")
-                            .arg(info ? plainLabel(QCoreApplication::translate("ExplorerMenuEditor", info->label)) : e->id));
+                            .arg(info ? plainLabel(QCoreApplication::translate("PCManFM::ExplorerMenuEditor", info->label)) : e->id));
     } else if(e->kind == Kind::Separator) P.note->setText(tr("Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido."));
     if(editable) {
         P.label->setText(e->label);
@@ -1637,7 +1636,7 @@ void ExplorerMenuEditor::refreshPreview() {
             case EMC::PlanNode::Type::Extras: item->setText(0, tr("(outros itens do sistema)")); item->setForeground(0, dim); break;
             case EMC::PlanNode::Type::Builtin: {
                 const auto* info = EMC::builtinInfo(ctx.surface, n.id);
-                item->setText(0, info ? plainLabel(QCoreApplication::translate("ExplorerMenuEditor", info->label)) : n.id);
+                item->setText(0, info ? plainLabel(QCoreApplication::translate("PCManFM::ExplorerMenuEditor", info->label)) : n.id);
                 item->setIcon(0, lock);
                 break;
             }

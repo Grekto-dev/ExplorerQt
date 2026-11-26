@@ -1454,6 +1454,47 @@ private Q_SLOTS:
     }
 
     // ---- status bar ----
+    // D2 (capture of the installed app: «a 1 px almost-white line after "15 itens" in the dark scheme»). The reference measurement says that is
+    // what Windows draws: in the dark VM captures (.state/p5/visual-20261118/vm-dark-selected-full.png, .state/p5/annotated-20261119/
+    // guest-dark-closed-full.png, 1440x900, 96 DPI) the status divider is a 1x12 column of #f7f7f7 on the #1c1c1c bar, at x=233 after "14 itens"
+    // (and at x=397 after the selection size); in the light captures it is the same #f7f7f7 on #ffffff, which is why it vanishes there. So the
+    // token is MEASURED for both schemes and the test pins the painted pixels (not only the token) for both: the bar colour, the divider colour, 1x12.
+    void statusDividerIsTheMeasuredF7F7F7InBothSchemes() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(bool dark : {false, true}) {
+            QPalette pal = original;
+            if(dark) {
+                pal.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); pal.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
+                pal.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); pal.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0));
+            } else {
+                pal.setColor(QPalette::Window, QColor(0xf3, 0xf3, 0xf3)); pal.setColor(QPalette::WindowText, QColor(0x1b, 0x1b, 0x1b));
+                pal.setColor(QPalette::Base, QColor(0xff, 0xff, 0xff)); pal.setColor(QPalette::Text, QColor(0x1b, 0x1b, 0x1b));
+            }
+            QApplication::setPalette(pal);
+            QCOMPARE(ExplorerAnimation::darkMode(), dark);
+            QCOMPARE(explorerNavTokens(dark).statusSeparator, QColor(0xf7, 0xf7, 0xf7));
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));
+            auto* div = w.findChild<QWidget*>(QStringLiteral("explorerStatusDivider")); QVERIFY(div);
+            auto* sb = w.findChild<QStatusBar*>(); QVERIFY(sb);
+            QTRY_VERIFY_WITH_TIMEOUT(div->isVisible(), 4000);
+            QTest::qWait(150);
+            const QString scheme = dark ? QStringLiteral("dark") : QStringLiteral("light");
+            const QImage img = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+            const int top = sb->mapTo(&w, QPoint(0, 0)).y();
+            const QPoint at = div->mapTo(&w, QPoint(0, 0));
+            QCOMPARE(div->size(), QSize(1, 12));
+            QCOMPARE(hex(img.pixel(img.width() / 2, top + 12)), dark ? QStringLiteral("#1c1c1c") : QStringLiteral("#ffffff"));   // the bar, as measured
+            for(int y = 0; y < 12; ++y)
+                QVERIFY2(hex(img.pixel(at.x(), at.y() + y)) == QStringLiteral("#f7f7f7"), qPrintable(scheme + QStringLiteral(" divider row %1: ").arg(y) + hex(img.pixel(at.x(), at.y() + y))));
+            QCOMPARE(hex(img.pixel(at.x() - 1, at.y() + 6)), dark ? QStringLiteral("#1c1c1c") : QStringLiteral("#ffffff"));     // 1 px wide
+            QCOMPARE(hex(img.pixel(at.x() + 1, at.y() + 6)), dark ? QStringLiteral("#1c1c1c") : QStringLiteral("#ffffff"));
+            QCOMPARE(hex(img.pixel(at.x(), at.y() - 1)), dark ? QStringLiteral("#1c1c1c") : QStringLiteral("#ffffff"));         // 12 px tall
+            QCOMPARE(hex(img.pixel(at.x(), at.y() + 12)), dark ? QStringLiteral("#1c1c1c") : QStringLiteral("#ffffff"));
+        }
+    }
+
     void statusBarIs24PxWhiteWithNoFreeSpace() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); QVERIFY(showAndFocusPane(w, placesView(w)));

@@ -22,7 +22,7 @@ namespace {
 
 constexpr qsizetype kOutputTailBytes = 16 * 1024;   // what is kept of the output of a command that is waited for
 
-QString tr(const char* s) { return QCoreApplication::translate("ExplorerMenuEngine", s); }
+QString tr(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerMenuEngine", s); }
 
 std::function<QString()>& terminalProvider() { static std::function<QString()> f; return f; }
 std::function<void(const QString&, const QString&)>& errorSink() { static std::function<void(const QString&, const QString&)> f; return f; }

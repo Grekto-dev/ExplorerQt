@@ -2844,6 +2844,50 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>Nenhum item corresponde à sua pesquisa.</source>
         <translation>No items match your search.</translation>
     </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra large icons</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Large icons</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Medium icons</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Small icons</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>List</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Tiles</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Content</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Total size</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Free space</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerDetailsPane</name>
@@ -4204,6 +4248,138 @@ If you apply now, those changes will be lost.</translation>
         <location line="+40"/>
         <source>(outros itens do sistema)</source>
         <translation>(other system items)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Open in new tab</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Open in new window</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pin to Quick access</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Edit in text editor</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Open in Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Open with</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Extract All…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Extract here</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Copy as path</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Other system items</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Send to</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Cut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Paste</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Eject</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restore</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Create shortcut</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properties</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Sort by</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Group by</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Refresh</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Select all</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Show hidden files</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Add a network location</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Submenu</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Separator</translation>
     </message>
 </context>
 <context>
@@ -6267,6 +6443,93 @@ In terminal: %1   Wait for the end: %2
         <location line="+1"/>
         <source>Linha de comando equivalente: </source>
         <translation>Equivalent command line: </translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Copiar aqui</source>
+        <translation>Copy here</translation>
+    </message>
+    <message>
+        <source>Mover aqui</source>
+        <translation>Move here</translation>
+    </message>
+    <message>
+        <source>Criar link simbólico aqui</source>
+        <translation>Create symbolic link here</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigation pane</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Pinned locations, This PC and Network</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Music</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 item</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 item selected</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 items selected</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 free</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
     </message>
 </context>
 </TS>

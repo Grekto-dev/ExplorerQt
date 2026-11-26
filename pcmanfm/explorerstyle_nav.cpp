@@ -66,7 +66,6 @@ constexpr int kTextLeft = 55;                    // measured: label ink starts a
 constexpr int kLabelRightPad = 4;
 constexpr int kPinWidth = 18;
 
-QString trNav(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerNav", s); }
 
 // True when the clean set is in effect AND has its own drawing of `name` (other names fall back to Fluent in
 // ExplorerIcons::icon(); this surface keeps its painter for them).
@@ -92,11 +91,11 @@ const ExplorerNavTokens kDark{
 // "Copiar aqui / Mover aqui / Criar link simbólico aqui / Cancelar" (libfm's DndActionMenu is not exported, so this is our own).
 Qt::DropAction askDropAction(Qt::DropActions possible, const QPoint& pos, QWidget* parent) {
     QMenu menu(parent);
-    QAction* copy = possible.testFlag(Qt::CopyAction) ? menu.addAction(trNav("Copiar aqui")) : nullptr;
-    QAction* move = possible.testFlag(Qt::MoveAction) ? menu.addAction(trNav("Mover aqui")) : nullptr;
-    QAction* link = possible.testFlag(Qt::LinkAction) ? menu.addAction(trNav("Criar link simbólico aqui")) : nullptr;
+    QAction* copy = possible.testFlag(Qt::CopyAction) ? menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Copiar aqui")) : nullptr;
+    QAction* move = possible.testFlag(Qt::MoveAction) ? menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Mover aqui")) : nullptr;
+    QAction* link = possible.testFlag(Qt::LinkAction) ? menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Criar link simbólico aqui")) : nullptr;
     menu.addSeparator();
-    menu.addAction(trNav("Cancelar"));
+    menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Cancelar"));
     const QAction* chosen = menu.exec(pos);
     if(chosen && chosen == copy) return Qt::CopyAction;
     if(chosen && chosen == move) return Qt::MoveAction;
@@ -351,8 +350,8 @@ class NavTree final : public QTreeView {
 public:
     explicit NavTree(QWidget* parent) : QTreeView(parent), model_(new QStandardItemModel(this)), timer_(new QTimer(this)) {
         setObjectName(QStringLiteral("explorerNavTree"));
-        setAccessibleName(trNav("Painel de navegação"));
-        setAccessibleDescription(trNav("Locais fixados, Este Computador e Rede"));
+        setAccessibleName(QCoreApplication::translate("PCManFM::ExplorerNav", "Painel de navegação"));
+        setAccessibleDescription(QCoreApplication::translate("PCManFM::ExplorerNav", "Locais fixados, Este Computador e Rede"));
         setModel(model_);
         setHeaderHidden(true);
         setIndentation(0);                       // indentation is painted by the delegate (8 px for children, measured in A10)
@@ -980,20 +979,20 @@ void installItems(Fm::PlacesModel* model) {
         if(!item || item->data(kRoleKey).isValid()) continue;
         const QString uri = item->path() ? QString::fromUtf8(item->path().toString().get()) : QString();
         const QString local = item->path() && item->path().isNative() ? QString::fromUtf8(item->path().localPath().get()) : QString();
-        if(i == 0) { item->setText(trNav("Início")); item->setData(QStringLiteral("home"), kRoleKey); }
-        else if(uri == QLatin1String("trash:///")) { item->setText(trNav("Lixeira")); item->setData(QStringLiteral("trash"), kRoleKey); }
-        else if(uri == QLatin1String("computer:///")) { item->setText(trNav("Este Computador")); item->setData(QStringLiteral("computer"), kRoleKey); }
-        else if(uri == QLatin1String("network:///")) { item->setText(trNav("Rede")); item->setData(QStringLiteral("network"), kRoleKey); }
+        if(i == 0) { item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Início")); item->setData(QStringLiteral("home"), kRoleKey); }
+        else if(uri == QLatin1String("trash:///")) { item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Lixeira")); item->setData(QStringLiteral("trash"), kRoleKey); }
+        else if(uri == QLatin1String("computer:///")) { item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Este Computador")); item->setData(QStringLiteral("computer"), kRoleKey); }
+        else if(uri == QLatin1String("network:///")) { item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Rede")); item->setData(QStringLiteral("network"), kRoleKey); }
         else if(uri.startsWith(QLatin1String("menu:"))) { item->setData(QStringLiteral("hidden"), kRoleKey); }
         else if(!local.isEmpty() && local == QStandardPaths::writableLocation(QStandardPaths::DesktopLocation)) {
-            item->setText(trNav("Área de Trabalho")); item->setData(QStringLiteral("desktop"), kRoleKey); item->setData(true, kPinnedKey);
+            item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Área de Trabalho")); item->setData(QStringLiteral("desktop"), kRoleKey); item->setData(true, kPinnedKey);
         }
     }
     // pinned XDG folders (only those that exist and are not the home itself), right after "Início"
     static const Pinned pins[] = {
-        {QStandardPaths::DownloadLocation, "downloads", "Downloads"}, {QStandardPaths::DocumentsLocation, "documents", "Documentos"},
-        {QStandardPaths::PicturesLocation, "pictures", "Imagens"}, {QStandardPaths::MusicLocation, "music", "Músicas"},
-        {QStandardPaths::MoviesLocation, "videos", "Vídeos"}};
+        {QStandardPaths::DownloadLocation, "downloads", "Downloads"}, {QStandardPaths::DocumentsLocation, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Documentos")},
+        {QStandardPaths::PicturesLocation, "pictures", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Imagens")}, {QStandardPaths::MusicLocation, "music", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Músicas")},
+        {QStandardPaths::MoviesLocation, "videos", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Vídeos")}};
     const QString home = QDir::homePath();
     int at = 1;
     for(const Pinned& pin : pins) {
@@ -1005,7 +1004,7 @@ void installItems(Fm::PlacesModel* model) {
             if(it && it->data(kRoleKey).toString() == QLatin1String(pin.role)) { have = true; break; }
         }
         if(have) { ++at; continue; }
-        auto* item = new Fm::PlacesModelItem(QIcon(), trNav(pin.label), Fm::FilePath::fromLocalPath(dir.toLocal8Bit().constData()));
+        auto* item = new Fm::PlacesModelItem(QIcon(), QCoreApplication::translate("PCManFM::ExplorerNav", pin.label), Fm::FilePath::fromLocalPath(dir.toLocal8Bit().constData()));
         item->setData(QString::fromLatin1(pin.role), kRoleKey); item->setData(true, kPinnedKey);
         root->insertRow(at++, item);
     }
@@ -1155,8 +1154,8 @@ QList<ExplorerMountEntry> explorerParseMountInfo(const QByteArray& text) {
 }
 
 QString explorerStatusTotalText(int items) {
-    if(items == 1) return trNav("1 item");
-    return trNav("%1 itens").arg(QLocale().toString(items));
+    if(items == 1) return QCoreApplication::translate("PCManFM::ExplorerNav", "1 item");
+    return QCoreApplication::translate("PCManFM::ExplorerNav", "%1 itens").arg(QLocale().toString(items));
 }
 
 namespace {
@@ -1166,7 +1165,7 @@ const QString& selectionSizeSeparator() { static const QString s = QStringLitera
 
 QString explorerStatusSelectionText(int selected, qint64 bytes, bool sizeKnown) {
     if(selected <= 0) return {};
-    QString text = selected == 1 ? trNav("1 item selecionado") : trNav("%1 itens selecionados").arg(QLocale().toString(selected));
+    QString text = selected == 1 ? QCoreApplication::translate("PCManFM::ExplorerNav", "1 item selecionado") : QCoreApplication::translate("PCManFM::ExplorerNav", "%1 itens selecionados").arg(QLocale().toString(selected));
     if(sizeKnown) text += selectionSizeSeparator() + explorerFormatSize(bytes);
     return text;
 }
@@ -1178,7 +1177,7 @@ QString explorerStatusCenteredText(const QString& total, const QString& selectio
         text = cut < 0 ? selection : selection.left(cut) + QStringLiteral(" (") + selection.mid(cut + selectionSizeSeparator().size()).trimmed() + QLatin1Char(')');
     }
     if(freeBytes >= 0) {
-        const QString free = trNav("%1 livres").arg(ExplorerDetails::formatSize(qulonglong(freeBytes), QLocale()));
+        const QString free = QCoreApplication::translate("PCManFM::ExplorerNav", "%1 livres").arg(ExplorerDetails::formatSize(qulonglong(freeBytes), QLocale()));
         text = text.isEmpty() ? free : text + QStringLiteral(", ") + free;
     }
     return text;
@@ -1186,7 +1185,7 @@ QString explorerStatusCenteredText(const QString& total, const QString& selectio
 
 QString explorerFormatSize(qint64 bytes) {
     // Windows shows three significant digits with binary units: 90,0 KB / 1,50 MB / 130 KB; below 1 KB "512 bytes".
-    if(bytes < 1024) return trNav("%1 bytes").arg(QLocale().toString(bytes));
+    if(bytes < 1024) return QCoreApplication::translate("PCManFM::ExplorerNav", "%1 bytes").arg(QLocale().toString(bytes));
     static const char* units[] = {"KB", "MB", "GB", "TB"};
     double v = bytes / 1024.0; int u = 0;
     while(v >= 1000.0 && u < 3) { v /= 1024.0; ++u; }
