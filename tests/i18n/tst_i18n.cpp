@@ -682,7 +682,7 @@ private Q_SLOTS:
         const QString exe = prefix.filePath(QStringLiteral("bin/tst_i18n"));
         QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
         QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
-        const QStringList enforced{QStringLiteral("main")};
+        const QStringList enforced{QStringLiteral("main"), QStringLiteral("props-file"), QStringLiteral("props-folder"), QStringLiteral("props-image"), QStringLiteral("props-two")};
         for(const char* locale : {"en_US.UTF-8", "en_GB.UTF-8"}) {
             QProcess child;
             QProcessEnvironment env = QProcessEnvironment::systemEnvironment();

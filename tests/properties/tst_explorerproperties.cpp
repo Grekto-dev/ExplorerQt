@@ -227,6 +227,23 @@ private Q_SLOTS:
     void formatDatePtBr() {
         QCOMPARE(formatDate(QDateTime(QDate(2026, 11, 14), QTime(16, 35, 1)), kBr), QStringLiteral("sábado, 14 de novembro de 2026, 16:35:01"));
     }
+    // ---- English: the window follows the session language, dates and numbers included (no Portuguese date under English captions)
+    void formatsEnUs() {
+        const QLocale us(QLocale::English, QLocale::UnitedStates);
+        QCOMPARE(formatSize(2047, us), QStringLiteral("1.99 KB (2,047 bytes)"));
+        QCOMPARE(formatSize(123456789, us), QStringLiteral("117 MB (123,456,789 bytes)"));
+        QCOMPARE(formatDate(QDateTime(QDate(2026, 11, 14), QTime(16, 35, 1)), us), QStringLiteral("Saturday, November 14, 2026, 4:35:01 PM"));
+    }
+    void defaultLocaleKeepsEnglishAndMapsOnlyCToPtBr() {
+        const QLocale before;
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QCOMPARE(defaultLocale().language(), QLocale::English);
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
+        QCOMPARE(defaultLocale().language(), QLocale::German);
+        QLocale::setDefault(QLocale::c());
+        QCOMPARE(defaultLocale().language(), QLocale::Portuguese);   // C: no language chosen, the source language
+        QLocale::setDefault(before);
+    }
     void tabRowsLikeReference() {
         // reference widths (px) of Geral, Compartilhamento, Segurança, Versões Anteriores, Personalizado in a 347px strip
         const QList<int> w{50, 120, 100, 130, 100};
