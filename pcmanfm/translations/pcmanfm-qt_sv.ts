@@ -1127,12 +1127,12 @@ vänsterklickas, även när den inte är standard filhanterare.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>&amp;Skiftlägeskänsliga</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Efter Fil &amp;Storlek</translation>
     </message>
     <message>

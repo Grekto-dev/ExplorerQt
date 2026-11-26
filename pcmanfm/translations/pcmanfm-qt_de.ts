@@ -1104,12 +1104,12 @@ geöffnet, selbst wenn es nicht der Standard-Dateimanager ist.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>Groß- /Kleinschreibung bea&amp;chten</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Nach Datei&amp;größe</translation>
     </message>
     <message>

@@ -1127,12 +1127,12 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>&amp;Case Sensitive</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>După Fișier și &amp;Mărime</translation>
     </message>
     <message>

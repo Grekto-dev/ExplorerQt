@@ -1125,12 +1125,12 @@ PCManFM-Qt에서 열립니다.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>대소문자 구분(&amp;C)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>파일 크기순(&amp;S)</translation>
     </message>
     <message>

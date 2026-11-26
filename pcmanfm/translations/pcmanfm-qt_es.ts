@@ -1189,12 +1189,12 @@ es el gestor de archivos predeterminado.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>Distinguir mayús&amp;culas y minúsculas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Por ta&amp;maño de archivo</translation>
     </message>
     <message>

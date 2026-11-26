@@ -1127,12 +1127,12 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>&amp;Forskjell på STORE og små bokstaver</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Etter fil&amp;størrelse</translation>
     </message>
     <message>

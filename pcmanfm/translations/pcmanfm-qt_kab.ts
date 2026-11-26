@@ -1042,12 +1042,12 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="728"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>&amp;yettḥulfu i tejrut n usekkil</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="736"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>S &amp;tiddi n ufaylu</translation>
     </message>
     <message>

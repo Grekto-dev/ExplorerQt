@@ -1104,12 +1104,12 @@ avec un clic gauche, même si aucun gestionnaire de fichiers n&apos;est défini 
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>Sensible à la &amp;casse</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Par taille de &amp;fichier</translation>
     </message>
     <message>

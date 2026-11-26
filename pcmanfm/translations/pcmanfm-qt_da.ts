@@ -1127,12 +1127,12 @@ venstreklikkes på dem, selv hvis den ikke er defineret som standardfilhåndteri
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>&amp;Forskel på store og små bogstaver</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Efter fil&amp;størrelse</translation>
     </message>
     <message>

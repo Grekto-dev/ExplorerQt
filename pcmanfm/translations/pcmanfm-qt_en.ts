@@ -1088,7 +1088,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
     <name>ExplorerTransferDialog</name>
     <message>
         <location filename="../explorertransferdialog.cpp" line="+193"/>
-        <location filename="../explorertransferdialog.h" line="+125"/>
+        <location filename="../explorertransferdialog.h" line="+129"/>
         <source>Copiando</source>
         <translation>Copying</translation>
     </message>
@@ -1103,12 +1103,13 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Creating links to</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Movendo para a lixeira</source>
-        <translation>Moving to the Recycle Bin</translation>
+        <location line="+2"/>
+        <location line="+209"/>
+        <source>Reciclando</source>
+        <translation>Recycling</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-208"/>
         <source>Excluindo</source>
         <translation>Deleting</translation>
     </message>
@@ -1123,7 +1124,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Changing attributes of</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Descobrindo itens</source>
         <translation>Discovering items</translation>
     </message>
@@ -1140,18 +1141,18 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="-151"/>
-        <location line="+378"/>
+        <location line="+405"/>
         <source>Pausar</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location line="-377"/>
-        <location line="+378"/>
+        <location line="-404"/>
+        <location line="+405"/>
         <source>Pausar a operação</source>
         <translation>Pause the operation</translation>
     </message>
     <message>
-        <location line="-375"/>
+        <location line="-402"/>
         <location line="+1"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
@@ -1162,26 +1163,48 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Fewer details</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+16"/>
+        <source>reciclar</source>
+        <translation>recycle</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>excluir</source>
+        <translation>delete</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Preparing to %1 from %2</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <location line="+4"/>
-        <location line="+15"/>
+        <location line="+20"/>
         <source>%1 %2 de %3 para %4</source>
         <translation>%1 %2 from %3 to %4</translation>
     </message>
     <message>
-        <location line="-12"/>
+        <location line="-17"/>
         <location line="+2"/>
-        <location line="+11"/>
+        <location line="+16"/>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 from %3</translation>
+    </message>
+    <message>
+        <location line="-13"/>
+        <location line="+2"/>
+        <location line="+12"/>
         <source>%1 %2: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-10"/>
         <source>%1 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+108"/>
+        <location line="+126"/>
         <source>Nome: %1</source>
         <translation>Name: %1</translation>
     </message>
@@ -1237,7 +1260,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Resume the operation</translation>
     </message>
     <message>
-        <location line="+239"/>
+        <location line="+311"/>
         <source>Erro</source>
         <translation>Error</translation>
     </message>
@@ -1275,7 +1298,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>Fm::FileMenu</name>
     <message>
-        <location filename="../application.cpp" line="+448"/>
+        <location filename="../application.cpp" line="+449"/>
         <source>Output</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1905,12 +1928,12 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+8"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>Case-&amp;sensitive</translation>
     </message>
     <message>
         <location line="+8"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Si&amp;ze</translation>
     </message>
     <message>
@@ -2164,7 +2187,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::Application</name>
     <message>
-        <location filename="../application.cpp" line="-243"/>
+        <location filename="../application.cpp" line="-244"/>
         <source>Name of configuration profile</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2250,7 +2273,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+591"/>
+        <location line="+592"/>
         <location line="+6"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
@@ -4733,7 +4756,7 @@ If you apply now, those changes will be lost.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+317"/>
+        <location line="+318"/>
         <location line="+9"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
@@ -5648,7 +5671,7 @@ lxsudo dbus-run-session -- %s</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Rec&amp;ortar</source>
+        <source>R&amp;ecortar</source>
         <translation>Cu&amp;t</translation>
     </message>
     <message>
@@ -5691,7 +5714,7 @@ lxsudo dbus-run-session -- %s</source>
     </message>
     <message>
         <location line="-98"/>
-        <source>&amp;Desafixar do Acesso rápido</source>
+        <source>De&amp;safixar do Acesso rápido</source>
         <translation>&amp;Unpin from Quick access</translation>
     </message>
     <message>
@@ -5701,7 +5724,7 @@ lxsudo dbus-run-session -- %s</source>
     </message>
     <message>
         <location line="+21"/>
-        <source>Editar no editor de &amp;texto</source>
+        <source>Editar no e&amp;ditor de texto</source>
         <translation>Edit in &amp;text editor</translation>
     </message>
     <message>
@@ -5731,12 +5754,12 @@ lxsudo dbus-run-session -- %s</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Mostrar arquivos o&amp;cultos</source>
+        <source>Mostrar arq&amp;uivos ocultos</source>
         <translation>Show hidden files and fol&amp;ders</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Selecionar &amp;tudo</source>
+        <source>&amp;Selecionar tudo</source>
         <translation>Select &amp;all</translation>
     </message>
     <message>

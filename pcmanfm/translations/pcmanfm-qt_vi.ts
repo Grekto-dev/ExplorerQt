@@ -1127,12 +1127,12 @@ are left clicked, even when it is not the default file manager.</source>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
-        <source>Diferenciar mai&amp;úsculas e minúsculas</source>
+        <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
         <translation>Phân biệt chữ hoa/thường (&amp;C)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
-        <source>Ta&amp;manho</source>
+        <source>Tam&amp;anho</source>
         <translation>Theo Kích thước Tập tin (&amp;S)</translation>
     </message>
     <message>
