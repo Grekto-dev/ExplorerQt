@@ -189,7 +189,7 @@ def main():
             still = find('Título', 1.5) is not None
             check(still, 'Sim/Não without Cancelar: Esc does nothing (the box stays open)')
             key('Return'); r = result(p)
-            check(r == 65536, 'Sim/Não: Enter fires the SAFE default Não (65536), got %r' % (r,))
+            check(r == 16384, 'Sim/Não: Enter fires Sim (16384, the first button, as the measured Windows box), got %r' % (r,))
         else:
             p.kill(); check(False, 'warning box did not appear')
     facts['failures'] = failures

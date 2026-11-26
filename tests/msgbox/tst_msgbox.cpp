@@ -160,6 +160,12 @@ private Q_SLOTS:
             Spec s = baseSpec(sev, QMessageBox::Yes | QMessageBox::No, false);
             QCOMPARE(s.resolvedDefaultId(), int(QMessageBox::No));
         }
+        // Win32 (measured, M-A): the first button whatever the icon, even Yes / No with the error icon.
+        for(Sev sev : {Sev::Warning, Sev::Critical}) {
+            Spec w = baseSpec(sev, QMessageBox::Yes | QMessageBox::No, false);
+            w.profile = Spec::Profile::Win32;
+            QCOMPARE(w.resolvedDefaultId(), int(QMessageBox::Yes));
+        }
         // Not declared, plain information / question: the first button (Windows), i.e. the Accept.
         QCOMPARE(baseSpec(Sev::Information, QMessageBox::Ok | QMessageBox::Cancel, false).resolvedDefaultId(), int(QMessageBox::Ok));
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false).resolvedDefaultId(), int(QMessageBox::Yes));
@@ -578,13 +584,30 @@ private Q_SLOTS:
             box.close();
         }
     }
-    void filterNeverMakesAnUndeclaredDefaultDestructive() {
-        QMessageBox box(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("Tem certeza?"), QMessageBox::Yes | QMessageBox::No);   // no default declared
-        QVERIFY(show(&box).isEmpty());
-        auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
-        QVERIFY(panel);
-        QCOMPARE(panel->defaultButton(), panel->buttonForId(QMessageBox::No));
-        box.close();
+    void filterFollowsTheMeasuredDefaultAndKeepsTheSafeOneForTheExplorerProfiles() {
+        {   // Windows' MessageBox (the filter's default profile): the first button, Sim, even with the warning icon (M-A) -- what stock Qt does too
+            QMessageBox box(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("Tem certeza?"), QMessageBox::Yes | QMessageBox::No);   // no default declared
+            QVERIFY(show(&box).isEmpty());
+            auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
+            QVERIFY(panel);
+            QCOMPARE(panel->defaultButton(), panel->buttonForId(QMessageBox::Yes));
+            box.close();
+        }
+        {   // a DECLARED default is honoured whatever the profile
+            QMessageBox box(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("Tem certeza?"), QMessageBox::Yes | QMessageBox::No);
+            box.setDefaultButton(QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            QCOMPARE(ExplorerMessageBoxFilter::panelOf(&box)->defaultButton(), ExplorerMessageBoxFilter::panelOf(&box)->buttonForId(QMessageBox::No));
+            box.close();
+        }
+        ExplorerMessageBoxFilter::setProfile(Spec::Profile::Shell);
+        {   // the Explorer's own profiles: an undeclared default is never the Yes of a warning
+            QMessageBox box(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("Tem certeza?"), QMessageBox::Yes | QMessageBox::No);
+            QVERIFY(show(&box).isEmpty());
+            QCOMPARE(ExplorerMessageBoxFilter::panelOf(&box)->defaultButton(), ExplorerMessageBoxFilter::panelOf(&box)->buttonForId(QMessageBox::No));
+            box.close();
+        }
+        ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
     }
     void filterKeepsButtonOrderCustomButtonsAndTextFormat() {
         QMessageBox box(QMessageBox::Question, QStringLiteral("Exportar menu"), QStringLiteral("O que exportar?"));
@@ -709,6 +732,36 @@ private Q_SLOTS:
         QVERIFY(px(pm, 1, box.height() / 2).alpha() < 40);                        // outside the frame: shadow only (faint)
         QVERIFY(px(pm, mg + 40, mg + 12).alpha() == 255);                         // inside the frame
         qputenv("EXPLORER_MSGBOX_SHADOW", "0");
+    }
+
+    void win32BoxInADarkAppIsPixelIdenticalToTheLightOne() {   // M-A: "a MessageBox e IDENTICA no tema claro e no escuro"
+        const QList<QMessageBox::StandardButtons> sets = {QMessageBox::Ok, QMessageBox::Ok | QMessageBox::Cancel, QMessageBox::Yes | QMessageBox::No,
+                                                          QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel};
+        const QPalette old = QApplication::palette();
+        auto grab = [&](bool darkApp, Sev sev, QMessageBox::StandardButtons b) {
+            QPalette pal;
+            pal.setColor(QPalette::Window, darkApp ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
+            pal.setColor(QPalette::WindowText, darkApp ? QColor(0xf0, 0xf0, 0xf0) : QColor(Qt::black));
+            QApplication::setPalette(pal);
+            ExplorerMessageBox box;
+            box.setProfile(Spec::Profile::Win32);
+            box.setSeverity(sev);
+            box.setTitle(QStringLiteral("Título"));
+            box.setText(QStringLiteral("Texto curto."));
+            box.setStandardButtons(b);
+            show(&box);
+            return shotOf(&box).toImage();
+        };
+        const QStringList setNames = {QStringLiteral("ok"), QStringLiteral("okcancel"), QStringLiteral("yesno"), QStringLiteral("yesnocancel")};
+        const QList<QPair<Sev, QString>> sevs = {{Sev::Information, QStringLiteral("info")}, {Sev::Warning, QStringLiteral("warning")},
+                                                 {Sev::Critical, QStringLiteral("error")}, {Sev::Question, QStringLiteral("question")}};
+        for(const auto& sv : sevs)
+            for(int i = 0; i < sets.size(); ++i) {
+                const QImage light = grab(false, sv.first, sets[i]), dark = grab(true, sv.first, sets[i]);
+                QVERIFY2(light == dark, "Win32 box differs between a light and a dark application");
+                save(QPixmap::fromImage(dark), QStringLiteral("darkapp-%1-%2-win32").arg(sv.second, setNames[i]));
+            }
+        QApplication::setPalette(old);
     }
 
     // ---- captures: 4 severities x 4 button sets x light/dark -----------------------------------------------------------------------

@@ -146,7 +146,9 @@ int Spec::resolvedDefaultId() const {
     auto has = [&](int id) { return std::any_of(buttons.begin(), buttons.end(), [&](const Button& b) { return b.id == id; }); };
     if(defaultId != -1 && has(defaultId)) return defaultId;
     const QList<Button> ordered = orderedButtons();
-    if(safeDefault && (severity == Severity::Warning || severity == Severity::Critical)) {
+    // Windows' MessageBox (Win32) defaults to its FIRST button whatever the icon (M-A: Sim in Yes / No with the warning and error icons too),
+    // as stock Qt does; the safe default is the Explorer's own boxes' rule.
+    if(safeDefault && profile != Profile::Win32 && (severity == Severity::Warning || severity == Severity::Critical)) {
         // A "Yes / No" style question with something irreversible behind Yes: the default is the negative answer.
         const bool risky = std::any_of(buttons.begin(), buttons.end(), [](const Button& b) {
             return b.role == Role::Destructive || b.id == QMessageBox::Yes || b.id == QMessageBox::YesToAll; });

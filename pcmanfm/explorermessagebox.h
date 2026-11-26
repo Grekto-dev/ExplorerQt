@@ -58,7 +58,8 @@ struct ExplorerMessageBoxSpec {
     int defaultId = -1;           // -1: not declared (see safeDefault)
     int escapeId = -1;            // -1: derived (Cancel, a lone Reject/No, a lone button)
     // Not declared default + a Reject button + Warning/Critical severity: the Reject button is the default, never an Accept one
-    // (Qt's own rule would pick the first Accept, i.e. "Yes"). A DECLARED default is always honoured, whatever it is.
+    // (Qt's own rule would pick the first Accept, i.e. "Yes"). A DECLARED default is always honoured, whatever it is. Profile::Win32 never
+    // applies it: Windows' MessageBox (and stock Qt) default to the first button, measured with every icon (M-A).
     bool safeDefault = true;
     int minButtonWidth = 0;       // 0 = the profile's (66 / 75)
     // TaskDialog look of the main text (Windows' "Renomear Arquivo": 12 pt, #003399 in light): the secondary text stays 9 pt black.
