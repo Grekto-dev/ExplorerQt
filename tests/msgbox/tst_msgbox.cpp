@@ -18,7 +18,9 @@
 #include <QDir>
 #include <QGuiApplication>
 #include <QImage>
+#include <QGridLayout>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPainter>
 #include <QPushButton>
 #include <QScrollArea>
@@ -1126,6 +1128,31 @@ private Q_SLOTS:
         }
         ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
+
+    // F-04: a link of a rich text still opens and the text can be selected. F-05: a widget added to the layout by hand makes the box stay native
+    // (it would vanish under the panel); the panel is a snapshot taken at Show, which message-boxes.md documents.
+    void linksOpenAndHandMadeLayoutsStayNative() {
+        {
+            QMessageBox box(QMessageBox::Information, QStringLiteral("Ajuda"), QStringLiteral("Veja <a href=\"https://example.org/ajuda\">a ajuda</a>."), QMessageBox::Ok);
+            box.setTextFormat(Qt::RichText);
+            QVERIFY(show(&box).isEmpty());
+            QLabel* l = ExplorerMessageBoxFilter::panelOf(&box)->textLabel();
+            QVERIFY(l->openExternalLinks());
+            QVERIFY(l->textInteractionFlags().testFlag(Qt::LinksAccessibleByMouse));
+            QVERIFY(l->textInteractionFlags().testFlag(Qt::TextSelectableByMouse));
+            QVERIFY(l->text().contains(QStringLiteral("href=\"https://example.org/ajuda\"")));
+        }
+        {
+            QMessageBox box(QMessageBox::Question, QStringLiteral("Nome"), QStringLiteral("Digite o nome:"), QMessageBox::Ok | QMessageBox::Cancel);
+            auto* field = new QLineEdit(&box);
+            static_cast<QGridLayout*>(box.layout())->addWidget(field, 3, 0, 1, -1);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY2(!ExplorerMessageBoxFilter::panelOf(&box), "a box with a hand-made field stays native");
+            QVERIFY(ExplorerMessageBoxFilter::notDressedReason(&box).contains(QStringLiteral("custom widget")));
+            QVERIFY(field->isVisible());
+        }
     }
 
     // ---- shadow margin and the opaque fallback -----------------------------------------------------------------------------------

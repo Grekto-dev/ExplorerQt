@@ -1039,6 +1039,12 @@ QString unsupportedReason(const QMessageBox* box) {
     if(box->property("explorerNativeMessageBox").toBool()) return QStringLiteral("opted out (explorerNativeMessageBox)");
     if(!box->detailedText().isEmpty()) return QStringLiteral("detailed text is not supported by the panel");
     if(box->checkBox()) return QStringLiteral("custom check box is not supported by the panel");
+    // A widget the caller put into the box's layout by hand (a text field, a progress bar) has no place in the panel and would vanish: Qt draws it.
+    if(const QLayout* l = box->layout())
+        for(int i = 0; i < l->count(); ++i)
+            if(const QWidget* w = l->itemAt(i) ? l->itemAt(i)->widget() : nullptr)
+                if(!w->objectName().startsWith(QLatin1String("qt_msg")) && w->objectName() != QLatin1String("explorerMessageBoxPanel"))
+                    return QStringLiteral("a custom widget in the layout is not supported by the panel");
     return QString();
 }
 
