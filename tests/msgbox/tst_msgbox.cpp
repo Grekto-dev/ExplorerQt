@@ -3,6 +3,7 @@
 // Windows 11 message-box engine: spec rules (order, default, Esc), frame / strip / button pixels per DPR, hand-drawn severity icons,
 // keyboard, the opt-in application filter over real QMessageBox objects, light/dark, and text fit. DPR comes from QT_SCALE_FACTOR.
 #include "application.h"
+#include "explorerchrome.h"
 #include "explorerdialogchrome.h"
 #include "explorermessagebox.h"
 #include "explorerwindowshape.h"
@@ -12,6 +13,8 @@
 #include <libfm-qt6/core/folderconfig.h>
 
 #include <QAbstractButton>
+#include <QCheckBox>
+#include <QTextEdit>
 #include <QDir>
 #include <QGuiApplication>
 #include <QImage>
@@ -89,6 +92,45 @@ QString show(QWidget* w) {
 void key(QWidget* box, Qt::Key k) {
     QWidget* target = box->focusWidget() ? box->focusWidget() : box;
     QTest::keyClick(target, k);
+}
+
+// ---- legibility measured on pixels (WCAG contrast ratio) --------------------------------------------------------------------------
+double linear(double c) { c /= 255.0; return c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }
+double luminance(const QColor& c) { return 0.2126 * linear(c.red()) + 0.7152 * linear(c.green()) + 0.0722 * linear(c.blue()); }
+double contrastOf(const QColor& a, const QColor& b) {
+    const double x = luminance(a), y = luminance(b);
+    return (std::max(x, y) + 0.05) / (std::min(x, y) + 0.05);
+}
+// The background of a logical rect of a grab (its commonest colour) and the ink on it (the pixel farthest from the background).
+struct Ink { QColor bg, fg; double ratio = 0; int distinct = 0; };
+Ink inkOf(const QPixmap& pm, QRect logical) {
+    const QImage img = pm.toImage().convertToFormat(QImage::Format_ARGB32);
+    const qreal dpr = pm.devicePixelRatio();
+    const QRect r = QRect(QPoint(int(std::floor(logical.left() * dpr)), int(std::floor(logical.top() * dpr))),
+                          QPoint(int(std::ceil((logical.right() + 1) * dpr)) - 1, int(std::ceil((logical.bottom() + 1) * dpr)) - 1)).intersected(img.rect());
+    QHash<QRgb, int> hist;
+    for(int y = r.top(); y <= r.bottom(); ++y)
+        for(int x = r.left(); x <= r.right(); ++x) ++hist[img.pixel(x, y)];
+    Ink ink;
+    int best = -1;
+    for(auto it = hist.constBegin(); it != hist.constEnd(); ++it) if(it.value() > best) { best = it.value(); ink.bg = QColor::fromRgba(it.key()); }
+    ink.fg = ink.bg;
+    for(auto it = hist.constBegin(); it != hist.constEnd(); ++it) {
+        const double c = contrastOf(QColor::fromRgba(it.key()), ink.bg);
+        if(c > ink.ratio) { ink.ratio = c; ink.fg = QColor::fromRgba(it.key()); }
+    }
+    ink.distinct = int(hist.size());
+    return ink;
+}
+QPalette appPalette(bool dark) {
+    QPalette p;
+    const QColor window = dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf3, 0xf3, 0xf3), text = dark ? QColor(0xf5, 0xf5, 0xf5) : QColor(Qt::black);
+    const QColor base = dark ? QColor(0x2b, 0x2b, 0x2b) : QColor(Qt::white), button = dark ? QColor(0x33, 0x33, 0x33) : QColor(0xfd, 0xfd, 0xfd);
+    p.setColor(QPalette::Window, window); p.setColor(QPalette::WindowText, text); p.setColor(QPalette::Base, base); p.setColor(QPalette::AlternateBase, base);
+    p.setColor(QPalette::Text, text); p.setColor(QPalette::Button, button); p.setColor(QPalette::ButtonText, text); p.setColor(QPalette::BrightText, Qt::white);
+    p.setColor(QPalette::Link, dark ? QColor(0x60, 0xcd, 0xff) : QColor(0, 0x67, 0xb8)); p.setColor(QPalette::ToolTipBase, base); p.setColor(QPalette::ToolTipText, text);
+    p.setColor(QPalette::PlaceholderText, dark ? QColor(0xa0, 0xa0, 0xa0) : QColor(0x60, 0x60, 0x60));
+    return p;
 }
 }  // namespace
 
@@ -832,6 +874,134 @@ private Q_SLOTS:
         }
         ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
         QApplication::setPalette(old);
+    }
+
+
+    // ---- legibility: text and controls against the box's REAL background, in a light and a dark application (pixels of a grab) ------------
+    // The dressed box paints its own body (white in Win32, the theme's in Shell / Confirm); every label and button must be readable on THAT,
+    // whatever the application's palette says: text >= 4.5:1, controls (the close X, the button text, the boundary of a dark button) >= 3:1.
+    void dressedBoxesAreLegibleInEveryProfileAndAppTheme() {
+        struct Case { QString name; QMessageBox::Icon icon; QMessageBox::StandardButtons buttons; QString text, info; bool custom; };
+        const QList<Case> cases = {
+            {QStringLiteral("question-simnao"), QMessageBox::Question, QMessageBox::Yes | QMessageBox::No, QStringLiteral("Deseja excluir o arquivo selecionado?"), QString(), false},
+            {QStringLiteral("warning-info"), QMessageBox::Warning, QMessageBox::Ok | QMessageBox::Cancel, QStringLiteral("Não foi possível abrir a pasta."), QStringLiteral("Verifique as permissões e tente de novo."), false},
+            {QStringLiteral("critical"), QMessageBox::Critical, QMessageBox::Ok, QStringLiteral("Erro ao copiar: sem permissão."), QString(), false},
+            {QStringLiteral("information-custom"), QMessageBox::Information, QMessageBox::NoButton, QStringLiteral("O que exportar?"), QStringLiteral("As entradas padrão não são alteradas."), true},
+        };
+        const QPalette old = QApplication::palette();
+        QStringList problems;
+        int measured = 0;
+        for(bool darkApp : {true, false})
+            for(auto profile : {Spec::Profile::Win32, Spec::Profile::Confirm, Spec::Profile::Shell}) {
+                QApplication::setPalette(appPalette(darkApp));
+                const QString appName = darkApp ? QStringLiteral("dark") : QStringLiteral("light");
+                ExplorerMessageBoxFilter::setProfile(profile);
+                for(const Case& c : cases) {
+                    // The owner carries the main window's real stylesheet (`QWidget { color: ... }`), which cascades into every child window: in the
+                    // app a QMessageBox is the child of the main window, and that rule used to override the labels' own palette.
+                    QWidget owner;
+                    owner.setStyleSheet(PCManFM::explorerStyleSheet(darkApp));
+                    QMessageBox box(c.icon, QStringLiteral("Confirmar"), c.text, c.buttons, &owner);
+                    if(!c.info.isEmpty()) box.setInformativeText(c.info);
+                    if(c.custom) {
+                        box.addButton(QStringLiteral("Tudo (padrão + personalizadas)"), QMessageBox::AcceptRole);
+                        box.addButton(QStringLiteral("Só entradas personalizadas"), QMessageBox::ActionRole);
+                        box.addButton(QMessageBox::Cancel);
+                    }
+                    if(!show(&box).isEmpty()) { problems << c.name + QStringLiteral(": not exposed"); continue; }
+                    auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
+                    if(!panel) { problems << c.name + QStringLiteral(": not dressed: ") + ExplorerMessageBoxFilter::notDressedReason(&box); continue; }
+                    const QPixmap pm = shotOf(&box);
+                    const QString tag = QStringLiteral("%1 app=%2 profile=%3").arg(c.name, appName).arg(int(profile));
+                    save(pm, QStringLiteral("legible-%1-app%2-p%3").arg(c.name, appName).arg(int(profile)));
+                    auto text = [&](const QString& what, const QRect& r, double min) {
+                        const Ink i = inkOf(pm, r);
+                        ++measured;
+                        if(i.ratio < min) problems << QStringLiteral("%1 %2: %3 on %4 = %5:1 < %6").arg(tag, what, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2).arg(min);
+                    };
+                    text(QStringLiteral("text"), panel->textLabel()->geometry(), 4.5);
+                    if(panel->informativeLabel()->isVisibleTo(panel)) text(QStringLiteral("informative text"), panel->informativeLabel()->geometry(), 4.5);
+                    const QRect fr = panel->frameRect();
+                    text(QStringLiteral("title"), QRect(fr.x() + 8, fr.y() + 6, 80, 18), 4.5);
+                    if(panel->chrome()->closeEnabled())   // a disabled X (a Win32 Sim / Não box: M-A) is dimmed on purpose, like any disabled control
+                        text(QStringLiteral("close X"), panel->chrome()->closeButton()->geometry().adjusted(12, 8, -12, -8), 3.0);
+                    const QColor strip = inkOf(pm, panel->footerRect().adjusted(2, 4, -2, -2)).bg;
+                    for(QAbstractButton* b : panel->buttons()) {
+                        if(!b->isEnabled()) continue;
+                        text(QStringLiteral("button \"%1\"").arg(b->text()), b->geometry().adjusted(5, 5, -5, -5), 4.5);
+                        if(panel->dark()) {   // a dark push button must stand out of its strip (its border row at the top, 3:1)
+                            const QRect top(b->x() + 8, b->y(), b->width() - 16, 3);
+                            const double edge = std::max(contrastOf(inkOf(pm, top).fg, strip), contrastOf(inkOf(pm, top).bg, strip));
+                            ++measured;
+                            if(edge < 3.0) problems << QStringLiteral("%1 button \"%2\" boundary %3:1 < 3 against the strip %4").arg(tag, b->text(), QString::number(edge, 'f', 2), strip.name());
+                        }
+                    }
+                }
+            }
+        QApplication::setPalette(old);
+        ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
+        QVERIFY(measured > 100);
+        QVERIFY2(problems.isEmpty(), qPrintable(QStringLiteral("%1 measurements, %2 illegible:\n").arg(measured).arg(problems.size()) + problems.join(QLatin1Char('\n'))));
+    }
+
+
+    // Links and the boxes the filter leaves to Qt (custom check box, detailed text): the same rule on the same pixels.
+    void linksAndNativeBoxesAreLegibleInEveryAppTheme() {
+        const QPalette old = QApplication::palette();
+        QStringList problems;
+        int measured = 0;
+        for(bool darkApp : {true, false})
+            for(auto profile : {Spec::Profile::Win32, Spec::Profile::Confirm, Spec::Profile::Shell}) {
+                QApplication::setPalette(appPalette(darkApp));
+                ExplorerMessageBoxFilter::setProfile(profile);
+                const QString tag = QStringLiteral("app=%1 profile=%2").arg(darkApp ? QStringLiteral("dark") : QStringLiteral("light")).arg(int(profile));
+                QWidget owner;
+                owner.setStyleSheet(PCManFM::explorerStyleSheet(darkApp));
+                auto check = [&](const QPixmap& pm, const QString& what, const QRect& r, double min) {
+                    const Ink i = inkOf(pm, r);
+                    ++measured;
+                    if(i.ratio < min) problems << QStringLiteral("%1 %2: %3 on %4 = %5:1 < %6").arg(tag, what, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2).arg(min);
+                };
+                {   // a link (rich text): its colour is the theme's link colour, on the box's body
+                    QMessageBox box(QMessageBox::Information, QStringLiteral("Ajuda"), QStringLiteral("<a href=\"https://example.org\">Abrir a ajuda online</a>"), QMessageBox::Ok, &owner);
+                    box.setTextFormat(Qt::RichText);
+                    QVERIFY(show(&box).isEmpty());
+                    auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
+                    if(!panel) { problems << tag + QStringLiteral(" link box not dressed: ") + ExplorerMessageBoxFilter::notDressedReason(&box); }
+                    else {
+                        const QPixmap pm = shotOf(&box);
+                        save(pm, QStringLiteral("legible-link-app%1-p%2").arg(darkApp ? QStringLiteral("dark") : QStringLiteral("light")).arg(int(profile)));
+                        check(pm, QStringLiteral("link"), panel->textLabel()->geometry(), 4.5);
+                    }
+                }
+                {   // a custom check box + detailed text: native, drawn by Qt from the application's palette
+                    QMessageBox box(QMessageBox::Warning, QStringLiteral("Confirmar"), QStringLiteral("Deseja continuar com a operação?"), QMessageBox::Yes | QMessageBox::No, &owner);
+                    auto* check1 = new QCheckBox(QStringLiteral("Não perguntar novamente"));
+                    box.setCheckBox(check1);
+                    box.setInformativeText(QStringLiteral("Nada será alterado até a confirmação."));
+                    box.setDetailedText(QStringLiteral("Linha 1 do texto detalhado\nLinha 2 do texto detalhado\nLinha 3 do texto detalhado"));
+                    QVERIFY(show(&box).isEmpty());
+                    QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box));
+                    for(QAbstractButton* b : box.buttons()) if(box.buttonRole(b) == QMessageBox::ActionRole) b->click();   // "Show Details..."
+                    QCoreApplication::processEvents();
+                    const QPixmap pm = shotOf(&box);
+                    save(pm, QStringLiteral("legible-native-app%1-p%2").arg(darkApp ? QStringLiteral("dark") : QStringLiteral("light")).arg(int(profile)));
+                    auto region = [&](QWidget* w, const QMargins& m = QMargins()) { return QRect(w->mapTo(&box, QPoint(0, 0)), w->size()).marginsAdded(m); };
+                    if(auto* l = box.findChild<QLabel*>(QStringLiteral("qt_msgbox_label"))) check(pm, QStringLiteral("native text"), region(l), 4.5);
+                    if(auto* l = box.findChild<QLabel*>(QStringLiteral("qt_msgbox_informativelabel"))) check(pm, QStringLiteral("native informative text"), region(l), 4.5);
+                    check(pm, QStringLiteral("native check box label"), region(check1, QMargins(-20, 0, 0, 0)), 4.5);
+                    if(auto* t = box.findChild<QTextEdit*>()) check(pm, QStringLiteral("native detailed text"), region(t->viewport(), QMargins(0, 0, -20, 0)), 4.5);
+                    else problems << tag + QStringLiteral(" no detailed text edit");
+                    for(QAbstractButton* b : box.buttons()) {
+                        if(!b->isVisible() || !b->isEnabled()) continue;
+                        check(pm, QStringLiteral("native button \"%1\"").arg(b->text()), region(b, QMargins(-6, -5, -6, -5)), 4.5);
+                    }
+                }
+            }
+        QApplication::setPalette(old);
+        ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
+        QVERIFY(measured > 30);
+        QVERIFY2(problems.isEmpty(), qPrintable(QStringLiteral("%1 measurements, %2 illegible:\n").arg(measured).arg(problems.size()) + problems.join(QLatin1Char('\n'))));
     }
 
     // ---- shadow margin and the opaque fallback -----------------------------------------------------------------------------------

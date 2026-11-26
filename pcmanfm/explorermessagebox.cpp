@@ -314,15 +314,24 @@ protected:
         if(on && default_) { border = theme_->msgDefaultBorder; bottom = theme_->dark ? QColor(229, 229, 229) : theme_->accentDark; }
         if(pressed) { fill = theme_->msgButtonPressed; border = bottom = theme_->msgButtonPressedBorder; }
         else if(hot) { fill = theme_->msgButtonHover; border = bottom = theme_->msgButtonHoverBorder; }
-        const QRectF box = QRectF(rect()).adjusted(inset_, inset_, -inset_, -inset_);
-        const QRectF r = box.adjusted(px / 2, px / 2, -px / 2, -px / 2);
-        p.setPen(QPen(border, px));
+        // The outline is snapped to the DEVICE pixel grid (at 150 % a logical 1 px line at an odd offset straddles two device rows and blurs to
+        // half its contrast: the border of a dark button then drops under 3:1 against its strip): the button's edges in window device pixels
+        // are rounded, and the fill / border / bottom row are drawn in device units.
+        const qreal dpr = std::max<qreal>(1.0, devicePixelRatioF());
+        const QPointF origin = QPointF(mapTo(window(), QPoint(0, 0))) * dpr;
+        auto snap = [&](qreal logical, qreal o) { return std::round(o + logical * dpr) - o; };
+        const QRectF dbox(QPointF(snap(inset_, origin.x()), snap(inset_, origin.y())), QPointF(snap(width() - inset_, origin.x()), snap(height() - inset_, origin.y())));
+        const QRectF r = dbox.adjusted(0.5, 0.5, -0.5, -0.5);
+        p.save();
+        p.scale(1.0 / dpr, 1.0 / dpr);
+        p.setPen(QPen(border, 1));
         p.setBrush(fill);
-        p.drawRoundedRect(r, 3, 3);
+        p.drawRoundedRect(r, 3 * dpr, 3 * dpr);
         if(bottom != border) {   // the 1 px darker bottom row of the Windows 11 push button
-            p.setPen(QPen(bottom, px));
-            p.drawLine(QPointF(r.left() + 3, r.bottom()), QPointF(r.right() - 3, r.bottom()));
+            p.setPen(QPen(bottom, 1));
+            p.drawLine(QPointF(r.left() + 3 * dpr, r.bottom()), QPointF(r.right() - 3 * dpr, r.bottom()));
         }
+        p.restore();
         p.setPen(on ? theme_->text : theme_->msgDisabledText);
         p.drawText(QRectF(rect()), Qt::AlignCenter | Qt::TextShowMnemonic, text());   // "&Sim": the S is underlined (M-A and M-B captures)
         if(on && hasFocus()) {   // dotted focus rectangle 2 px inside the border
@@ -330,7 +339,7 @@ protected:
             p.setPen(dots);
             p.setBrush(Qt::NoBrush);
             p.setRenderHint(QPainter::Antialiasing, false);
-            p.drawRect(box.adjusted(2.5, 2.5, -2.5, -2.5));
+            p.drawRect(QRectF(rect()).adjusted(inset_, inset_, -inset_, -inset_).adjusted(2.5, 2.5, -2.5, -2.5));
         }
     }
     void keyPressEvent(QKeyEvent* e) override {
@@ -369,16 +378,24 @@ int longestWord(const QString& text, Qt::TextFormat f, const QFontMetrics& fm) {
     return best;
 }
 
-QLabel* makeLabel(QWidget* parent, const QString& text, Qt::TextFormat f, const QString& name) {
+// `link` colours the anchors of a rich text: QTextDocument takes the link colour of an HTML anchor from the APPLICATION palette (not from the
+// label's), so a box that is white in a dark application would keep the dark theme's pale blue; an own <style> rule is the only way to set it.
+QLabel* makeLabel(QWidget* parent, const QString& text, Qt::TextFormat f, const QString& name, const QColor& link) {
     auto* l = new QLabel(parent);
     l->setObjectName(name);
-    l->setTextFormat(f);
-    l->setText(text);
+    if(mightBeRich(text, f)) {
+        l->setTextFormat(Qt::RichText);
+        l->setText(QStringLiteral("<style>a { color: %1; }</style>").arg(link.name()) + text);
+    } else {
+        l->setTextFormat(f);
+        l->setText(text);
+    }
     l->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     l->setMargin(0);
     l->setIndent(0);
     l->setContentsMargins(0, 0, 0, 0);
-    l->setOpenExternalLinks(false);
+    l->setOpenExternalLinks(true);   // as the stock box does: a link in a rich text opens
+    l->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::TextSelectableByMouse);
     l->setAttribute(Qt::WA_TransparentForMouseEvents, false);
     return l;
 }
@@ -527,8 +544,8 @@ void ExplorerMessageBoxPanel::build() {
     const QFontMetrics ifm(instructionFont);
     chrome_->setFooter(m_.footerPadTop + m_.buttonHeight + m_.footerPadBottom);
 
-    text_ = makeLabel(this, spec_.text, spec_.textFormat, QStringLiteral("explorerMsgText"));
-    info_ = makeLabel(this, spec_.informativeText, spec_.textFormat, QStringLiteral("explorerMsgInformative"));
+    text_ = makeLabel(this, spec_.text, spec_.textFormat, QStringLiteral("explorerMsgText"), theme.link);
+    info_ = makeLabel(this, spec_.informativeText, spec_.textFormat, QStringLiteral("explorerMsgInformative"), theme.link);
     text_->setWordWrap(true);
     info_->setWordWrap(true);
     info_->setVisible(!spec_.informativeText.isEmpty());
@@ -546,12 +563,18 @@ void ExplorerMessageBoxPanel::build() {
     pal.setColor(QPalette::WindowText, theme.text);
     pal.setColor(QPalette::Text, theme.text);
     pal.setColor(QPalette::Link, theme.link);
-    for(QLabel* l : QList<QLabel*>{text_, info_}) l->setPalette(pal);
-    for(QLabel* l : dataLabels_) l->setPalette(pal);
+    // The palette alone is not enough: a QMessageBox is a child of the main window in the app, and that window's stylesheet carries
+    // `QWidget { color: <the app's text> }` (near white in the dark theme), which cascades into every child window and beats a widget
+    // palette. The painted body is the BOX's own (white in Win32, the theme's in Shell / Confirm), so each label states its colour in a
+    // stylesheet of its own: the widget's own sheet is always preferred to an inherited one.
+    auto inkCss = [](const QColor& c) { return QStringLiteral("QLabel { color: %1; background: transparent; }").arg(c.name()); };
+    for(QLabel* l : QList<QLabel*>{text_, info_}) { l->setStyleSheet(inkCss(theme.text)); l->setPalette(pal); }
+    for(QLabel* l : dataLabels_) { l->setStyleSheet(inkCss(theme.text)); l->setPalette(pal); }
     if(spec_.instruction) {
         text_->setFont(instructionFont);
         QPalette ip = pal;
         ip.setColor(QPalette::WindowText, theme.instruction);
+        text_->setStyleSheet(inkCss(theme.instruction));
         text_->setPalette(ip);
     }
 
