@@ -23,6 +23,16 @@
 #include <QLayout>
 #include <QDir>
 #include <QImageReader>
+#include <QFile>
+#include <QMutex>
+#include <QWaitCondition>
+#include <atomic>
+#include <memory>
+#include <dirent.h>
+#include <fcntl.h>
+#include <pthread.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #include <QListView>
 #include <QSet>
 #include <libfm-qt6/folderitemdelegate.h>
@@ -617,6 +627,93 @@ QString explorerInfoTipSize(quint64 bytes, const QLocale& locale) {
     return QLocale(locale).toString(t, 'f', decimals) + QLatin1Char(' ') + QLatin1String(units[u]);
 }
 
+namespace {
+// The infotip is built in the GUI thread, but what it asks of the file system is not the GUI thread's to wait for: a FIFO named
+// "foto.png" blocks open(2) until a writer comes, a stale network or FUSE mount blocks stat/open/readdir for minutes, and a folder
+// of a million entries is not ours to list. Every probe therefore (1) only touches what lstat/stat proves to be a regular file or a
+// directory, (2) opens without waiting (O_NONBLOCK) and re-checks the descriptor, (3) reads the least it needs (the header of an
+// image under a size cap; the first entry of a folder) and (4) runs in a worker the GUI waits for at most kProbeWaitMs. A worker
+// that outlives the wait is left to finish on its own (the result is dropped); at most kMaxStuckProbes can be left that way.
+constexpr int kProbeWaitMs = 100;
+constexpr int kMaxStuckProbes = 8;
+constexpr qint64 kMaxImageBytesForTip = 256LL * 1024 * 1024;   // larger files do not get a "Dimensions" line
+std::atomic<int> g_probesRunning{0};
+
+struct ProbeJob {
+    QByteArray path;
+    bool folder = false;
+    QMutex mutex;
+    QWaitCondition done;
+    bool finished = false;
+    bool ok = false;      // the probe could tell
+    QSize size;           // image
+    bool empty = false;   // folder
+};
+
+void runProbe(ProbeJob* job) {
+    if(job->folder) {
+        struct stat st {};
+        if(::stat(job->path.constData(), &st) == 0 && S_ISDIR(st.st_mode)) {
+            if(DIR* d = ::opendir(job->path.constData())) {
+                bool any = false;
+                while(const dirent* e = ::readdir(d)) {
+                    if(qstrcmp(e->d_name, ".") != 0 && qstrcmp(e->d_name, "..") != 0) { any = true; break; }
+                }
+                ::closedir(d);
+                job->ok = true;
+                job->empty = !any;
+            }
+        }
+        return;
+    }
+    struct stat st {};
+    if(::stat(job->path.constData(), &st) != 0 || !S_ISREG(st.st_mode)) return;   // FIFO, socket, device, folder: never opened
+    const int fd = ::open(job->path.constData(), O_RDONLY | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
+    if(fd < 0) return;
+    struct stat fst {};
+    if(::fstat(fd, &fst) != 0 || !S_ISREG(fst.st_mode) || fst.st_size > kMaxImageBytesForTip) { ::close(fd); return; }   // swapped after the stat
+    QFile file;
+    if(!file.open(fd, QIODevice::ReadOnly, QFile::AutoCloseHandle)) { ::close(fd); return; }
+    QImageReader reader(&file);
+    job->size = reader.size();
+    job->ok = job->size.isValid();
+}
+
+void* probeMain(void* arg) {
+    auto* holder = static_cast<std::shared_ptr<ProbeJob>*>(arg);
+    const std::shared_ptr<ProbeJob> job = *holder;
+    delete holder;
+    runProbe(job.get());
+    {
+        QMutexLocker lock(&job->mutex);
+        job->finished = true;
+        job->done.wakeAll();
+    }
+    --g_probesRunning;
+    return nullptr;
+}
+
+// Runs the probe; false when it could not tell (refused, still running after kProbeWaitMs, or the file is not what the name says)
+std::shared_ptr<ProbeJob> probe(const QString& localPath, bool folder) {
+    if(localPath.isEmpty() || g_probesRunning.load() >= kMaxStuckProbes) return nullptr;
+    auto job = std::make_shared<ProbeJob>();
+    job->path = QFile::encodeName(localPath);
+    job->folder = folder;
+    auto* holder = new std::shared_ptr<ProbeJob>(job);
+    ++g_probesRunning;
+    pthread_t th;
+    if(pthread_create(&th, nullptr, probeMain, holder) != 0) {
+        --g_probesRunning;
+        delete holder;
+        return nullptr;
+    }
+    pthread_detach(th);
+    QMutexLocker lock(&job->mutex);
+    if(!job->finished) job->done.wait(&job->mutex, QDeadlineTimer(kProbeWaitMs));
+    return (job->finished && job->ok) ? job : nullptr;
+}
+}
+
 QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath) {
     // Measured on the VM (dark-tip-type-*.png, pt-BR). Folder: creation date (+ "Pasta vazia" for an empty one; the listing of a
     // non-empty folder was NOT captured). Documents: Tipo / Tamanho / Data de modificação. Images and media: "Tipo de item",
@@ -624,7 +721,7 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
     const QString nl = QStringLiteral("\n");
     if(isDir) {
         QString t = QStringLiteral("Data da criação: ") + explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs);
-        if(!localPath.isEmpty() && QDir(localPath).isEmpty(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System)) t += nl + QStringLiteral("Pasta vazia");
+        if(const auto job = probe(localPath, true); job && job->empty) t += nl + QStringLiteral("Pasta vazia");
         return t;
     }
     const QString ext = QFileInfo(fileName).suffix().toLower();
@@ -636,9 +733,11 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
     const bool isImage = images.contains(ext), isMedia = isImage || media.contains(ext);
     QStringList lines;
     lines << (isMedia ? QStringLiteral("Tipo de item: ") : QStringLiteral("Tipo: ")) + explorerTypeText(fileName, false);
-    if(isImage && !localPath.isEmpty()) {
-        const QSize dim = QImageReader(localPath).size();
-        if(dim.isValid()) lines << QStringLiteral("Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
+    if(isImage) {
+        if(const auto job = probe(localPath, false)) {
+            const QSize dim = job->size;
+            lines << QStringLiteral("Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
+        }
     }
     lines << QStringLiteral("Tamanho: ") + explorerInfoTipSize(sizeBytes, QLocale(QLocale::Portuguese, QLocale::Brazil));
     if(!isMedia) lines << QStringLiteral("Data de modificação: ") + explorerDateText(mtimeSecs);
