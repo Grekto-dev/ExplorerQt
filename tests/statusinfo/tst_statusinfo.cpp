@@ -172,6 +172,7 @@ private Q_SLOTS:
         QTest::qWait(30);
         QApplication::setPalette(original_);
         ExplorerFreeSpace::setQueryOverride(nullptr);
+        ExplorerFreeSpace::resumeDelivering();
         ExplorerFreeSpace::setTimings(0, 0, 0);
     }
 
@@ -504,6 +505,50 @@ private Q_SLOTS:
         }
         QTest::qWait(400);                                   // long enough for a lingering worker to look back
         QCOMPARE(g_hungAfterDeath.load(), 0);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // Events of a stuck query, in every order against its owner: the worker returns after the owner window is gone (nothing is delivered to a dead
+    // object, the worker slot comes back) ...
+    void aWorkerThatReturnsAfterItsOwnerIsGoneFreesItsSlotAndDeliversToNobody() {
+        HungDrives hung;
+        hung.hungAnswersValid = true;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        const int before = ExplorerFreeSpace::workersOut();
+        auto* gone = new ExplorerFreeSpace;
+        gone->setActive(true);
+        gone->setLocation(QStringLiteral("/hung/owner-gone"));
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/owner-gone")) == 1, 3000);
+        QCOMPARE(ExplorerFreeSpace::workersOut(), before + 1);
+        delete gone;                                         // the window closes while its query is stuck in the mount
+        hung.release();
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerFreeSpace::workersOut(), before, 3000);
+        QTest::qWait(60);                                    // the queued hand-over runs now, against nobody
+        ExplorerFreeSpace healthy;
+        healthy.setActive(true);
+        healthy.setLocation(QStringLiteral("/fast/after-owner-gone"));
+        QTRY_VERIFY_WITH_TIMEOUT(healthy.info().valid, 3000);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // ... and after the application began to be destroyed: the late worker posts nothing to the application object (it may be mid-destruction).
+    void aWorkerThatReturnsAfterShutdownBeganPostsNothing() {
+        HungDrives hung;
+        hung.hungAnswersValid = true;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        const int before = ExplorerFreeSpace::workersOut();
+        ExplorerFreeSpace space;
+        QList<Info> seen;
+        connect(&space, &ExplorerFreeSpace::changed, this, [&](const Info& i) { seen << i; });
+        space.setActive(true);
+        space.setLocation(QStringLiteral("/hung/shutdown"));
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/shutdown")) == 1, 3000);
+        ExplorerFreeSpace::stopDelivering();                 // what the application's post routine does when it starts to go away
+        hung.release();
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerFreeSpace::workersOut(), before, 3000);
+        QTest::qWait(100);
+        ExplorerFreeSpace::resumeDelivering();
+        QVERIFY2(seen.isEmpty() && !space.info().valid, "a worker that came back after the shutdown began still delivered its answer");
         ExplorerFreeSpace::setQueryOverride(nullptr);
     }
     void aHungQueryIsGivenUpOnAndNeverQueuedTwiceForTheSamePath() {
