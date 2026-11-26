@@ -29,6 +29,11 @@ inline constexpr int kRadius = 8;
 // Transparent margin (logical px) a composited window keeps around its visible frame for the shadow; `_GTK_FRAME_EXTENTS` tells the window
 // manager about it. Fitted to the Windows 11 shadow of the same capture (about 30 px reach, strongest at the sides).
 inline constexpr int kShadowMargin = 24;
+// The same margin for the small dialog windows (transfer family, message boxes, framed dialogs): half of the main window's. The two
+// constants differ ON PURPOSE and the dialog value is a DECISION, not a measurement (the VM captures have a wallpaper behind the dialog
+// that does not allow fitting its shadow): a 24 px blank ring around a 160 px box is mostly empty, and a compositor-less shaped window
+// has none (docs/fidelity/message-boxes.md, "Sombra"). ExplorerDialogChrome::kShadowMargin is this value.
+inline constexpr int kDialogShadowMargin = 12;
 // The only part of that margin that still takes the pointer: a band this wide outside the visible frame resizes the window (the Windows 11
 // invisible border); the rest of the margin is click-through. Inside the frame the resize band is kResizeInside wide.
 inline constexpr int kResizeOutside = 8;

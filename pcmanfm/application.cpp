@@ -58,6 +58,7 @@
 #include "preferencesdialog.h"
 
 #include "launcher.h"
+#include "explorermessagebox.h"
 #include "explorericons.h"
 #include "explorerproperties.h"
 #include <QStyleHints>
@@ -118,6 +119,9 @@ Application::Application(int& argc, char** argv):
     setWindowIcon(QIcon::fromTheme(QStringLiteral("win11-explorer-qt")));
 
     Launcher::installAppChooserGuard(this); // D-02: Properties -> Open with -> Customize
+    // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:
+    // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.
+    ExplorerMessageBoxFilter::install(this);
     underWayland_ = QGuiApplication::platformName() == QStringLiteral("wayland");
 
     // QDBusConnection::sessionBus().registerObject("/org/pcmanfm/Application", this);

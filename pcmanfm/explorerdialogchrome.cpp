@@ -74,6 +74,11 @@ private:
 ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
     ExplorerDialogTheme t;
     t.dark = dark;
+    for(QColor* c : {&t.footer, &t.footerSeparator, &t.accent, &t.accentDark, &t.msgButtonFill, &t.msgButtonBorder, &t.msgButtonBorderBottom,
+                     &t.msgButtonHover, &t.msgButtonHoverBorder, &t.msgButtonPressed, &t.msgButtonPressedBorder, &t.msgDefaultBorder,
+                     &t.msgFocusDots, &t.msgDisabledText})
+        *c = QColor(Qt::transparent);   // an invalid QColor reports alpha 255
+
     if(dark) {   // pixels of the Windows 11 dark copy dialog (VM, 100 %)
         t.body = QColor(44, 44, 44);          t.border = QColor(61, 61, 61);
         t.titleBar = QColor(32, 32, 32);      t.titleText = QColor(255, 255, 255);
@@ -86,6 +91,14 @@ ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
         t.focusRing = QColor(255, 255, 255);
         t.optionFill = QColor(22, 100, 165);  t.optionBorder = QColor(255, 255, 255);
         t.buttonFill = QColor(44, 44, 44);    t.buttonBorder = QColor(140, 140, 140);
+        // "Excluir Arquivo" (dark, VM): strip == body, push buttons #333333 with a #9B9B9B border, the default one #CCCCCC, dotted focus
+        // rectangle in white 2 px outside the border. Hover/pressed/accent are INFERRED (not captured in dark).
+        t.footer = QColor(44, 44, 44);        t.footerSeparator = QColor(Qt::transparent);
+        t.accent = QColor(96, 205, 255);      t.accentDark = QColor(96, 205, 255);
+        t.msgButtonFill = QColor(51, 51, 51); t.msgButtonBorder = QColor(155, 155, 155); t.msgButtonBorderBottom = QColor(155, 155, 155);
+        t.msgButtonHover = QColor(61, 61, 61); t.msgButtonHoverBorder = QColor(155, 155, 155);
+        t.msgButtonPressed = QColor(38, 38, 38); t.msgButtonPressedBorder = QColor(110, 110, 110);
+        t.msgDefaultBorder = QColor(204, 204, 204); t.msgFocusDots = QColor(255, 255, 255); t.msgDisabledText = QColor(121, 121, 121);
     } else {     // pixels of the light copy dialog
         t.body = QColor(255, 255, 255);       t.border = QColor(173, 173, 173);
         t.titleBar = QColor(243, 243, 243);   t.titleText = QColor(0, 0, 0);
@@ -98,6 +111,15 @@ ExplorerDialogTheme ExplorerDialogTheme::of(bool dark) {
         t.focusRing = QColor(0, 0, 0);
         t.optionFill = QColor(204, 228, 247); t.optionBorder = QColor(0, 0, 0);
         t.buttonFill = QColor(255, 255, 255); t.buttonBorder = QColor(110, 110, 110);
+        // "Renomear" / "Renomear Arquivo" (light, VM): strip #F0F0F0 under a #DFDFDF line, push buttons #FDFDFD with a #D0D0D0 border and
+        // a #BABABA bottom row, the default one with a #0078D4 border (bottom row #006BBE), black dotted focus rectangle 2 px inside.
+        // Hover / pressed fills are INFERRED (the classic Windows 11 button states).
+        t.footer = QColor(240, 240, 240);     t.footerSeparator = QColor(223, 223, 223);
+        t.accent = QColor(0, 120, 212);       t.accentDark = QColor(0, 107, 190);
+        t.msgButtonFill = QColor(253, 253, 253); t.msgButtonBorder = QColor(208, 208, 208); t.msgButtonBorderBottom = QColor(186, 186, 186);
+        t.msgButtonHover = QColor(224, 238, 251); t.msgButtonHoverBorder = QColor(0, 120, 212);
+        t.msgButtonPressed = QColor(204, 228, 247); t.msgButtonPressedBorder = QColor(0, 84, 153);
+        t.msgDefaultBorder = QColor(0, 120, 212); t.msgFocusDots = QColor(0, 0, 0); t.msgDisabledText = QColor(160, 160, 160);
     }
     return t;
 }
@@ -114,19 +136,21 @@ bool ExplorerDialogTheme::paletteIsDark() {
     return scheme != Qt::ColorScheme::Light;   // ambiguous: the previous behaviour (dark)
 }
 
-ExplorerDialogChrome::ExplorerDialogChrome(QDialog* dialog, int visibleWidth, int visibleHeight)
+ExplorerDialogChrome::ExplorerDialogChrome(QDialog* dialog, int visibleWidth, int visibleHeight, Mode mode, const char* envPrefix)
     : QObject(dialog), dialog_(dialog), visible_(visibleWidth, visibleHeight), theme_(ExplorerDialogTheme::of(true)) {
-    chrome_ = int(PCManFM::ExplorerWindowShape::chromeFromName(qgetenv("EXPLORER_TRANSFER_CHROME"),
+    const QByteArray prefix(envPrefix ? envPrefix : "EXPLORER_TRANSFER");
+    const QByteArray chromeVar = prefix + QByteArray("_CHROME"), shadowVar = prefix + QByteArray("_SHADOW");
+    chrome_ = int(PCManFM::ExplorerWindowShape::chromeFromName(qgetenv(chromeVar.constData()),
                                                                  PCManFM::ExplorerWindowShape::automaticChrome()));
-    dialog->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+    dialog->setWindowFlags((mode == Mode::Dialog ? Qt::Dialog : Qt::Window) | Qt::FramelessWindowHint);
     dialog->setAttribute(Qt::WA_AlwaysShowToolTips);
     if(chrome_ == int(Chrome::Translucent)) {
         dialog->setAttribute(Qt::WA_TranslucentBackground);
         dialog->setAutoFillBackground(false);
     }
-    const QByteArray forced = qgetenv("EXPLORER_TRANSFER_SHADOW");
+    const QByteArray forced = qgetenv(shadowVar.constData());
     if(forced == "0" || chrome_ != int(Chrome::Translucent)) margin_ = 0;
-    else margin_ = (forced == "1" || QGuiApplication::platformName() == QLatin1String("xcb")) ? kShadowMargin : 0;
+    else margin_ = (forced == "1" || QGuiApplication::platformName() == QLatin1String("xcb")) ? PCManFM::ExplorerWindowShape::kDialogShadowMargin : 0;
     const qreal radius = chrome_ == int(Chrome::Plain) ? 0 : PCManFM::ExplorerWindowShape::kRadius;
     minimize_ = new CaptionButton(CaptionButton::Minimize, &theme_, radius, dialog);
     maximize_ = new CaptionButton(CaptionButton::Maximize, &theme_, radius, dialog);
@@ -159,8 +183,21 @@ void ExplorerDialogChrome::layoutButtons() {
     close_->move(right - 46, margin_ + 1);
     maximize_->move(right - 92, margin_ + 1);
     minimize_->move(right - 138, margin_ + 1);
+    const bool full = caption_ == Caption::Full;
+    minimize_->setVisible(full);
+    maximize_->setVisible(full);
     for(QWidget* b : {minimize_, maximize_, close_}) b->raise();
 }
+
+void ExplorerDialogChrome::setCaption(Caption caption) {
+    caption_ = caption;
+    layoutButtons();
+    if(dialog_) dialog_->update();
+}
+
+bool ExplorerDialogChrome::closeEnabled() const { return close_->isEnabled(); }
+
+QRect ExplorerDialogChrome::closeButtonRect() const { return close_->geometry(); }
 
 void ExplorerDialogChrome::setTheme(const ExplorerDialogTheme& theme) {
     theme_ = theme;
@@ -188,24 +225,39 @@ void ExplorerDialogChrome::paint(QPainter& p) {
     p.setClipPath(PCManFM::ExplorerWindowShape::roundedPath(fr, r));
     p.fillRect(fr, theme_.body);
     p.fillRect(QRectF(fr.x(), fr.y(), fr.width(), kTitleHeight), theme_.titleBar);
+    if(footerHeight_ > 0) {   // button strip: [separator][footer][bottom border]
+        const qreal bottom = fr.bottom() - 1;   // the last row is the border
+        const qreal dpr = crisp_ && dialog_ ? std::max<qreal>(1.0, dialog_->devicePixelRatioF()) : 1.0;
+        const qreal dev = 1.0 / dpr;
+        const qreal top = crisp_ ? std::round((bottom - footerHeight_) * dpr) / dpr : bottom - footerHeight_;   // whole device pixels at 150 %
+        const QRectF strip(fr.x(), top, fr.width(), bottom + 1 - top);
+        p.fillRect(strip, theme_.footer);
+        if(theme_.footerSeparator.alpha() > 0) p.fillRect(QRectF(fr.x(), strip.y() - dev, fr.width(), dev), theme_.footerSeparator);
+    }
     p.setClipping(false);
-    p.setPen(QPen(theme_.border, 1));
+    const qreal px = crisp_ && dialog_ ? 1.0 / std::max<qreal>(1.0, dialog_->devicePixelRatioF()) : 1.0;
+    p.setPen(QPen(theme_.border, px));
     p.setBrush(Qt::NoBrush);
-    p.drawPath(PCManFM::ExplorerWindowShape::roundedPath(fr.adjusted(0.5, 0.5, -0.5, -0.5), std::max<qreal>(0, r - 0.5)));
+    p.drawPath(PCManFM::ExplorerWindowShape::roundedPath(fr.adjusted(px / 2, px / 2, -px / 2, -px / 2), std::max<qreal>(0, r - px / 2)));
     // Icon (own drawing of a round clock face: no Windows asset) and title.
     p.setRenderHint(QPainter::Antialiasing);
-    const QPointF c(fr.x() + 17.5, fr.y() + 16);
-    p.setPen(Qt::NoPen);
-    p.setBrush(theme_.dark ? QColor(225, 225, 225) : QColor(120, 120, 120));
-    p.drawEllipse(c, 7.5, 7.5);
-    p.setPen(QPen(theme_.dark ? QColor(80, 80, 80) : QColor(240, 240, 240), 1.2));
-    p.drawLine(c, c + QPointF(0, -4.5));
-    p.drawLine(c, c + QPointF(3.2, 1.2));
-    QFont f = p.font();
-    f.setPixelSize(12);
+    const bool full = caption_ == Caption::Full;
+    if(full) {
+        const QPointF c(fr.x() + 17.5, fr.y() + 16);
+        p.setPen(Qt::NoPen);
+        p.setBrush(theme_.dark ? QColor(225, 225, 225) : QColor(120, 120, 120));
+        p.drawEllipse(c, 7.5, 7.5);
+        p.setPen(QPen(theme_.dark ? QColor(80, 80, 80) : QColor(240, 240, 240), 1.2));
+        p.drawLine(c, c + QPointF(0, -4.5));
+        p.drawLine(c, c + QPointF(3.2, 1.2));
+    }
+    QFont f = titleFontSet_ ? titleFont_ : p.font();
+    if(!titleFontSet_) f.setPixelSize(12);
     p.setFont(f);
     p.setPen(theme_.titleText);
-    const QRectF textRect(fr.x() + 31, fr.y() + 1, fr.width() - 31 - 138, 30);
+    const qreal left = full ? 31 : 10;
+    const qreal reserve = full ? 138 : 46;
+    const QRectF textRect(fr.x() + left, fr.y() + 1, fr.width() - left - reserve, 30);
     p.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, QFontMetrics(f).elidedText(title_, Qt::ElideRight, int(textRect.width())));
 }
 

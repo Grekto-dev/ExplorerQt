@@ -29,6 +29,7 @@ set(pcmanfm_CORE_SRCS
     explorertransferformat.cpp
     explorerspeedgraph.cpp
     explorerdialogchrome.cpp
+    explorermessagebox.cpp
     explorerconflictdialog.cpp
     tabpage.cpp
     tabbar.cpp
@@ -165,6 +166,7 @@ target_include_directories(pcmanfm-core
 
 target_link_libraries(pcmanfm-core PUBLIC
     Qt6::Widgets
+    Qt6::Svg
     Qt6::DBus
     fm-qt6
 )
