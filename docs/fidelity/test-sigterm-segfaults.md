@@ -69,5 +69,8 @@ RED determinístico: `AddressFlyoutTest::sigtermStopsTheTestProcessInsteadOfDele
 Antes da correção: `rc=139` (SIGSEGV) **10/10**. Depois: `rc=143` **150/150** (sob carga) e, com SIGTERM em instante aleatório nos binários completos,
 **32/32 mortos por SIGTERM** (antes: 25 SEGV + 7 sem morrer em 32).
 
-Lacuna: os demais binários de teste que criam `PCManFM::Application` (`tst_statusinfo`, `tst_msgbox`, …) têm a mesma exposição; só estes dois foram
+Laços completos depois da correção (mesma carga extrema): flyout 80 execuções (fluent 40 + clean 40), chrome 71 (fluent 40 + clean 31, laço interrompido):
+**0 sinais fatais**; as únicas falhas funcionais são as 5 do `aCancelledScan…` (linha 564) já listadas acima, sem relação com o sinal.
+
+Lacuna: não há registro de quem enviou o SIGTERM no gate original; a atribuição vem da assinatura idêntica nos cores de 14:05 e da reprodução. Lacuna: os demais binários de teste que criam `PCManFM::Application` (`tst_statusinfo`, `tst_msgbox`, …) têm a mesma exposição; só estes dois foram
 corrigidos aqui. Tests que seguram janelas em `unique_ptr` são os mais sujeitos.
