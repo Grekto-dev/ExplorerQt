@@ -516,6 +516,58 @@ private Q_SLOTS:
         QVERIFY2(!tip.isEmpty() && !tip.contains(QStringLiteral("Dimensões")), qPrintable(tip));
     }
 
+    // ---- F-01: a repaint does work for what is visible, not for everything selected -----------------------------------------------
+    void selectAllRepaintCostsTheVisibleItems() {
+        QStandardItemModel model;
+        for(int i = 0; i < 50000; ++i)
+            model.appendRow(new QStandardItem(QStringLiteral("Relatório de vendas do trimestre número %1 versão final revisada.txt").arg(i)));
+        QListView list;
+        list.setViewMode(QListView::IconMode);
+        list.setResizeMode(QListView::Adjust);
+        list.setUniformItemSizes(true);
+        list.setIconSize(QSize(96, 96));
+        list.setGridSize(QSize(116, 132));
+        list.setMovement(QListView::Static);
+        list.setSelectionMode(QAbstractItemView::ExtendedSelection);
+        list.setModel(&model);
+        list.resize(1100, 700);
+        list.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&list));
+        list.selectAll();
+        QCOMPARE(list.selectionModel()->selectedRows().size(), 50000);
+        QImage img(list.viewport()->size(), QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::white);
+        const QRegion clip(list.viewport()->rect());
+        {
+            QPainter warm(&img);
+            explorerPaintCellPlates(&list, &warm, clip);   // the first one also lays the 50 000 cells out
+        }
+        QElapsedTimer t;
+        t.start();
+        for(int i = 0; i < 3; ++i) {
+            QPainter p(&img);
+            explorerPaintCellPlates(&list, &p, clip);
+        }
+        const qint64 perPaint = t.elapsed() / 3;
+        qInfo() << "repaint with 50 000 selected items:" << perPaint << "ms";
+        QVERIFY2(perPaint < kPaintLimitMs, qPrintable(QStringLiteral("%1 ms per repaint").arg(perPaint)));
+        // the plates of the visible cells are there
+        const ExplorerContentTokens tk = explorerContentTokens(false);
+        const QRect first = explorerCellPlateRect(&list, model.index(0, 0));
+        QVERIFY(first.isValid());
+        QVERIFY(img.pixelColor(first.center()).isValid());
+        QVERIFY2(sameColor(img.pixelColor(first.left() + 4, first.top() + 1), tk.selectedNonCurrent, 40) || sameColor(img.pixelColor(first.left() + 4, first.top() + 1), tk.selectedActive, 40)
+                 || img.pixelColor(first.left() + 4, first.top() + 1) != QColor(Qt::white),
+                 "a selected visible cell has its plate");
+        // a clip below every cell paints and costs nothing
+        QImage empty(list.viewport()->size(), QImage::Format_ARGB32_Premultiplied);
+        empty.fill(Qt::white);
+        QPainter pe(&empty);
+        t.start();
+        explorerPaintCellPlates(&list, &pe, QRegion(QRect(0, 900, 100, 10)));
+        QVERIFY2(t.elapsed() < kPaintLimitMs, qPrintable(QString::number(t.elapsed())));
+    }
+
 };
 
 int main(int argc, char** argv) {

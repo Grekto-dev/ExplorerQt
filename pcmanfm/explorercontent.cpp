@@ -33,6 +33,7 @@
 #include <pthread.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <QItemSelectionModel>
 #include <QListView>
 #include <QSet>
 #include <libfm-qt6/folderitemdelegate.h>
@@ -587,14 +588,24 @@ int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos) {
 
 void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& clip) {
     if(!list || !painter || list->viewMode() != QListView::IconMode || !list->model()) return;   // libfm Icon and Thumbnail modes
+    // Only the cells that touch the clip are worth a text layout. The selection can be every item of a 50 000-item folder (Ctrl+A) and
+    // this runs on EVERY repaint: walk the selected ranges (no list of 50 000 indexes) and test the cheap visualRect against the clip
+    // first; the plate (visualRect + wrapped label metrics) is computed only for the few cells that remain.
+    const QRect bounds = clip.boundingRect().adjusted(-2, -2, 2, 2);
     QSet<int> rows;
-    if(auto* sm = list->selectionModel())
-        for(const QModelIndex& i : sm->selectedIndexes())
-            if(i.column() == Fm::FolderModel::ColumnFileName) rows.insert(i.row());
+    const auto consider = [&](const QModelIndex& idx) {
+        if(idx.isValid() && list->visualRect(idx).intersects(bounds)) rows.insert(idx.row());
+    };
+    if(auto* sm = list->selectionModel()) {
+        for(const QItemSelectionRange& range : sm->selection()) {
+            if(!range.isValid() || range.left() > Fm::FolderModel::ColumnFileName || range.right() < Fm::FolderModel::ColumnFileName) continue;
+            for(int r = range.top(); r <= range.bottom(); ++r) consider(range.model()->index(r, Fm::FolderModel::ColumnFileName, range.parent()));
+        }
+    }
     const int hoverRow = list->property("explorerHoverRow").toInt() - 1;
-    if(hoverRow >= 0) rows.insert(hoverRow);
+    if(hoverRow >= 0) consider(list->model()->index(hoverRow, Fm::FolderModel::ColumnFileName));
     const QModelIndex cur = list->currentIndex();
-    if(cur.isValid() && list->hasFocus() && list->property("explorerKeyboardFocus").toBool()) rows.insert(cur.row());
+    if(cur.isValid() && list->hasFocus() && list->property("explorerKeyboardFocus").toBool()) consider(cur.siblingAtColumn(Fm::FolderModel::ColumnFileName));
     painter->save();
     painter->setClipRegion(clip);
     for(const int r : rows) {
