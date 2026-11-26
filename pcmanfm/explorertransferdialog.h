@@ -13,6 +13,8 @@
 #include <functional>
 #include "explorertransfercontroller.h"
 #include "explorerdialogchrome.h"
+#include "explorerconflictdialog.h"
+#include <QHash>
 
 class ExplorerSpeedGraph;
 
@@ -102,7 +104,9 @@ private:
     QString summaryHtml() const;
     struct NameCollisions { int count = 1; bool atLeast = false; };
     NameCollisions countNameCollisions() const;
-    Fm::FileOperationJob::FileExistsAction conflictDecision(const Fm::FileInfo& src, const Fm::FileInfo& dest, Fm::FilePath& newDest);
+    void feedItems(std::uint64_t done, std::uint64_t total, qint64 now);
+    QVector<ExplorerConflictDialog::ConflictItem> collectCollisions() const;
+    Fm::FileOperationJob::FileExistsAction engineAction(int decision, const Fm::FileInfo& dest, Fm::FilePath& newDest) const;
     QWidget* content_;
     QLabel* summary_;
     QLabel* progressText_;
@@ -134,11 +138,13 @@ private:
     bool prepared_ = false;
     bool dark_ = true;
     bool placed_ = false;
+    bool itemsMode_ = false;   // delete / recycle: graph and rate in items per second
     bool conflictAsked_ = false;
     bool decideEach_ = false;
     int collisionMaxVisited_ = 20000;
     int collisionBudgetMs_ = 150;
     Fm::FileOperationJob::FileExistsAction conflictDefault_ = Fm::FileOperationJob::CANCEL;
+    QHash<QString, ExplorerConflictDialog::Result> planned_;   // decisions of the comparison list, by destination path
     unsigned int percent_ = 0;
     unsigned int remainingSeconds_ = 0;
     bool haveEstimate_ = false;      // libfm has given a non-zero estimate: a later 0 means "almost done", not "calculating"

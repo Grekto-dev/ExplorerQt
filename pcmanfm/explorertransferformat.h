@@ -15,10 +15,11 @@ QString dataSize(std::uint64_t bytes);
 QString speed(double bytesPerSecond);
 // "Velocidade: 216 MB/s".
 QString speedLabel(double bytesPerSecond);
-// Rounded wording of the remaining time, WITHOUT the prefix "Cerca de ": observed "5 segundos", "15 segundos", "1 minuto e 15 segundos",
-// "6 minutos", "11 minutos". Below one minute the value is rounded UP to a multiple of 5 s (never 0: the observed text sat at "5 segundos"
-// until the end); 60..119 s -> "1 minuto e N segundos"; from 2 min on whole minutes rounded up; from 1 h "1 hora e N minutos" / "N horas"
-// (the hour wording was NOT observed on the VM). 0 means "no estimate yet" and gives an empty string.
+// The rate of a delete / recycle operation: "Velocidade: 123 itens/s" (items per second, observed on the VM).
+QString itemsSpeedLabel(double itemsPerSecond);
+// Wording of the remaining time, WITHOUT the prefix "Cerca de ": the grid of the Windows dialog (5 s steps to 30 s, 45 and "60 segundos",
+// 15 s steps to 3 min, 30 s steps to 10 min, whole minutes, then "N horas e M minutos" in 5-minute steps), rounded up; the table of observed
+// values is in docs/fidelity/transfer-dialog.md section 2. 0 means "no estimate yet" and gives an empty string.
 QString remaining(unsigned int seconds);
 // "Cerca de 15 segundos" or "Calculando…" when there is no estimate.
 QString remainingLine(unsigned int seconds);

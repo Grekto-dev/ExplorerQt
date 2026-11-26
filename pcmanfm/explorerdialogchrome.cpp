@@ -154,6 +154,13 @@ void ExplorerDialogChrome::setVisibleSize(int width, int height) {
     layoutButtons();
 }
 
+void ExplorerDialogChrome::setCloseOnly(bool on) {
+    closeOnly_ = on;
+    minimize_->setVisible(!on);
+    maximize_->setVisible(!on);
+    if(dialog_) dialog_->update();
+}
+
 void ExplorerDialogChrome::layoutButtons() {
     const int right = margin_ + visible_.width() - 1;   // inside the right border
     close_->move(right - 46, margin_ + 1);
@@ -195,17 +202,20 @@ void ExplorerDialogChrome::paint(QPainter& p) {
     // Icon (own drawing of a round clock face: no Windows asset) and title.
     p.setRenderHint(QPainter::Antialiasing);
     const QPointF c(fr.x() + 17.5, fr.y() + 16);
-    p.setPen(Qt::NoPen);
-    p.setBrush(theme_.dark ? QColor(225, 225, 225) : QColor(120, 120, 120));
-    p.drawEllipse(c, 7.5, 7.5);
-    p.setPen(QPen(theme_.dark ? QColor(80, 80, 80) : QColor(240, 240, 240), 1.2));
-    p.drawLine(c, c + QPointF(0, -4.5));
-    p.drawLine(c, c + QPointF(3.2, 1.2));
+    if(!closeOnly_) {
+        p.setPen(Qt::NoPen);
+        p.setBrush(theme_.dark ? QColor(225, 225, 225) : QColor(120, 120, 120));
+        p.drawEllipse(c, 7.5, 7.5);
+        p.setPen(QPen(theme_.dark ? QColor(80, 80, 80) : QColor(240, 240, 240), 1.2));
+        p.drawLine(c, c + QPointF(0, -4.5));
+        p.drawLine(c, c + QPointF(3.2, 1.2));
+    }
     QFont f = p.font();
     f.setPixelSize(12);
     p.setFont(f);
     p.setPen(theme_.titleText);
-    const QRectF textRect(fr.x() + 31, fr.y() + 1, fr.width() - 31 - 138, 30);
+    const int textX = closeOnly_ ? 12 : 31;
+    const QRectF textRect(fr.x() + textX, fr.y() + 1, fr.width() - textX - (closeOnly_ ? 46 : 138), 30);
     p.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, QFontMetrics(f).elidedText(title_, Qt::ElideRight, int(textRect.width())));
 }
 

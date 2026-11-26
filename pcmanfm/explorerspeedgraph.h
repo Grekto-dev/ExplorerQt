@@ -57,6 +57,9 @@ public:
     double axisMax() const { return axisMax_; }
     double lineFraction() const;
     double peakFraction() const;
+    // Delete / recycle: the samples are items per second ("Velocidade: 123 itens/s").
+    void setItemsMode(bool on) { itemsMode_ = on; }
+    bool itemsMode() const { return itemsMode_; }
     QString speedText() const;                   // "Velocidade: 212 MB/s", empty without a speed
 
     QSize sizeHint() const override { return {kWidth, kHeight}; }
@@ -77,6 +80,7 @@ private:
     QVector<Sample> ring_;
     int head_ = 0, size_ = 0;
     bool dark_ = true;
+    bool itemsMode_ = false;
     State state_ = State::Running;
     double progress_ = 0;
     double axisMax_ = 0;

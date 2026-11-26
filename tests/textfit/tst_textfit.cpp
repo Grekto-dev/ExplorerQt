@@ -491,6 +491,47 @@ private Q_SLOTS:
         problems += audit(many.get(), QStringLiteral("Conflito(vários)"), &count);
         std::unique_ptr<ExplorerConflictDialog> atLeast(ExplorerConflictDialog::multiple(link, 20000, nullptr, true));   // the walk's own limit: "pelo menos 20.000"
         problems += audit(atLeast.get(), QStringLiteral("Conflito(pelo menos N)"), &count);
+        {   // the comparison list: 12 rows (the VM's), one with a very long name, folders with long names, then the one-row page
+            QVector<ExplorerConflictDialog::ConflictItem> rows;
+            for(int i = 0; i < 12; ++i) {
+                ExplorerConflictDialog::ConflictItem it;
+                it.key = QStringLiteral("/d/%1").arg(i);
+                const QString n = i == 1 ? longName : QStringLiteral("arq-%1.dat").arg(i, 2, 10, QLatin1Char('0'));
+                it.source = {n, QStringLiteral("origem-com-nome-bem-comprido-para-testar-o-corte"), quint64(2684354560ULL) + quint64(i), QDateTime(QDate(2026, 11, 25), QTime(11, 14))};
+                it.dest = {n, QStringLiteral("destino-com-nome-ainda-mais-comprido-para-o-corte"), quint64(1100) * i, QDateTime(QDate(2026, 12, 31), QTime(23, 59))};
+                rows << it;
+            }
+            ExplorerConflictListDialog list(rows);
+            list.show();
+            list.hoverRowForTesting(1);   // the elided long name carries its tooltip (what the pointer does)
+            problems += audit(&list, QStringLiteral("Conflito(lista de 12)"), &count);
+            list.setIgnoreIdentical(false);
+            list.scrollTo(104);
+            list.hoverRowForTesting(1);
+            problems += audit(&list, QStringLiteral("Conflito(lista rolada)"), &count);
+            ExplorerConflictListDialog onlyOne({rows.first()});
+            onlyOne.show();
+            problems += audit(&onlyOne, QStringLiteral("Conflito(lista de 1)"), &count);
+        }
+        for(const auto type : {Fm::FileOperation::Trash, Fm::FileOperation::Delete}) {   // recycle / delete: items per second
+            for(const bool expanded : {false, true}) {
+                Fm::FileOperation op(type, list);
+                std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+                QVERIFY(d);
+                d->setDarkTheme(dark);
+                d->setSourceFiles(list);
+                d->setCurFile(f.fileName());
+                d->setFilesProcessed(0, 1234567);
+                qint64 now = 0;
+                d->setClockForTesting([&now] { return now; });
+                for(int i = 1; i <= 5; ++i) { now += 1000; d->setFilesProcessed(quint64(i) * 12345678, 1234567890123ULL); }
+                d->setPercent(33);
+                d->setRemainingTime(8700);
+                d->setDetailsExpanded(expanded, false);
+                problems += audit(d.get(), QStringLiteral("%1(%2)").arg(type == Fm::FileOperation::Trash ? QStringLiteral("Reciclar") : QStringLiteral("Excluir"),
+                                                                       expanded ? QStringLiteral("mais detalhes") : QStringLiteral("menos detalhes")), &count);
+            }
+        }
         std::unique_ptr<ExplorerConflictDialog> err(ExplorerConflictDialog::error(QStringLiteral("Arquivo em Uso"),
             QStringLiteral("A ação não pode ser concluída porque o arquivo está aberto em outro programa. Feche o arquivo e tente novamente."), a));
         problems += audit(err.get(), QStringLiteral("Erro(arquivo em uso)"), &count);
