@@ -14,6 +14,7 @@
 #include "exploreranimation.h"
 #include "explorericons.h"
 #include <QtTest>
+#include <csignal>
 #include <QPainter>
 #include <QRegularExpression>
 #include <cmath>
@@ -3429,6 +3430,11 @@ int main(int argc, char** argv) {
     qputenv("XDG_STATE_HOME", (config.path() + QStringLiteral("/state")).toUtf8());
     PCManFM::Application app(argc, argv);
     app.init();
+    // The Application's SIGTERM handler closes every MainWindow (WA_DeleteOnClose) and quits: right for the product, wrong for a test that holds its
+    // windows in a unique_ptr / raw pointer. A harness that stops the run with SIGTERM (a timeout, an interrupted gate) got a double delete in
+    // ~unique_ptr<MainWindow> or a findChild() on a window that was gone: a SIGSEGV that looked like a crash of the code under test (docs/fidelity/
+    // test-sigterm-segfaults.md). A test stops when it is told to stop.
+    std::signal(SIGTERM, SIG_DFL);
     app.settings().load(QStringLiteral("chrome-test"));
     Fm::FolderConfig::init((config.path() + QStringLiteral("/folders.conf")).toUtf8().constData());
     app.setQuitOnLastWindowClosed(false);
