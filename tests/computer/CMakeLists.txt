@@ -2,7 +2,8 @@
 # "Este Computador" page (explorercomputerpage.*): measured geometry/colours/texts, behaviour, integration with the tab/history/search.
 add_executable(tst_computer tst_computer.cpp)
 target_compile_options(tst_computer PRIVATE -fexceptions)
-target_include_directories(tst_computer PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_include_directories(tst_computer PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+target_compile_definitions(tst_computer PRIVATE APP_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
 target_link_libraries(tst_computer PRIVATE pcmanfm-core Qt6::Test)
 set(_computer_env "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 # Fluent-pinned (also the only set of the Fluent-only build) and, when compiled in, the clean set.

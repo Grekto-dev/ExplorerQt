@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Phase 8 item 5: the navigation-pane context menu tables. The scenes below are typed from .state/p8/ref/REPORT.md §3.2/§3.3 (rows,
 // order, separators, heights, access keys), independently of the tables in explorernavmenu.cpp.
+#include "appcatalogue.h"
 #include "explorercontextmenu.h"
 #include "explorernavmenu.h"
 #include "exploreranimation.h"
@@ -11,6 +12,7 @@
 #include <QDir>
 #include <QFont>
 #include <QMenu>
+#include <QSet>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -103,6 +105,47 @@ private Q_SLOTS:
             NM::Context a = ctxOf(k), b = ctxOf(k, true); a.hasChildren = b.hasChildren = true;
             QCOMPARE(NM::windowsRows(a), NM::windowsRows(b));
         }
+    }
+    // W7R-09: the rows the app SHOWS (after the omissions) have one access key each in a menu, in pt-BR and in English, for every node type, Shift or
+    // not and every state flag. The measured Windows tables (windowsText) keep Windows' own keys, which repeat some letters: Alt+key cycles there.
+    static QChar keyOf(const QString& text) {
+        for(int i = 0; i + 1 < text.size(); ++i) {
+            if(text.at(i) != QLatin1Char('&')) continue;
+            if(text.at(i + 1) == QLatin1Char('&')) { ++i; continue; }
+            return QString(text.at(i + 1)).normalized(QString::NormalizationForm_D).at(0).toLower();
+        }
+        return QChar();
+    }
+    void accessKeysAreUniqueInEveryMenuTheAppShows() {
+        QStringList report;
+        for(const QString& locale : {QString(), QStringLiteral("en")}) {
+            AppCatalogue catalogue(locale);
+            QVERIFY2(catalogue.ok(), qPrintable(locale));
+            QSet<QString> seen; int menus = 0;
+            for(int kind = int(K::Home); kind <= int(K::Background); ++kind)
+                for(int shift = 0; shift < 2; ++shift)
+                    for(int bits = 0; bits < (1 << 12); ++bits) {
+                        NM::Context c = ctxOf(K(kind), shift);
+                        c.hasChildren = bits & 1; c.expanded = bits & 2; c.pinned = bits & 4; c.openable = bits & 8; c.native = bits & 16; c.pinnable = bits & 32;
+                        c.currentFolderPinnable = bits & 64; c.terminalConfigured = bits & 128; c.unmounted = bits & 256; c.removable = bits & 512;
+                        c.canEject = bits & 1024; c.canDisconnect = bits & 2048;
+                        QStringList texts;
+                        for(const NM::Entry& e : NM::entries(c)) if(!e.isSeparator()) texts << e.text;
+                        const QString signature = texts.join(QLatin1Char('|'));
+                        if(seen.contains(signature)) continue;
+                        seen.insert(signature); ++menus;
+                        QHash<QChar, QString> byKey;
+                        for(const QString& t : std::as_const(texts)) {
+                            const QChar k = keyOf(t);
+                            if(k.isNull()) continue;
+                            if(byKey.contains(k)) { report << QStringLiteral("%1 kind %2%3: '%4' in \"%5\" and \"%6\"").arg(locale.isEmpty() ? QStringLiteral("pt_BR") : locale).arg(kind).arg(shift ? QStringLiteral(" +Shift") : QString()).arg(k).arg(byKey.value(k), t); break; }
+                            byKey.insert(k, t);
+                        }
+                    }
+            QVERIFY2(menus > 40, qPrintable(QString::number(menus)));
+        }
+        report.removeDuplicates();
+        QVERIFY2(report.isEmpty(), qPrintable(QString::number(report.size()) + QStringLiteral(" menus with a repeated access key, e.g.\n") + report.mid(0, 12).join(QLatin1Char('\n'))));
     }
     void accessKeysAreTheWindowsOnes() {
         const QList<QPair<C, QChar>> keys{{C::NewProcess, QLatin1Char('p')}, {C::NewTab, QLatin1Char('g')}, {C::NewWindow, QLatin1Char('e')}, {C::Pin, QLatin1Char('a')},

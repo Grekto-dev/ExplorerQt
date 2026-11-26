@@ -109,9 +109,9 @@ const Rekeyed kRekeyed[] = {
     {"MainWindow", "Abrir no &Terminal", "&Terminal öffnen", "Open in &Terminal"},
     {"MainWindow", "Mi&niaturas", "Vorschaubilder a&nzeigen", "Thumb&nails"},
     {"MainWindow", "Miniaturas", "Vorschaubilder anzeigen", "Thumbnails"},
-    {"PCManFM::View", "Abrir em nova &guia", "Öffnen in neuem &Reiter", "Open in new &tab"},
+    {"PCManFM::View", "Abrir em nova &guia", "Öffnen in neuem &Reiter", "Open in new ta&b"},
     {"PCManFM::View", "Abrir em nova &janela", "In neuem &Fenster öffnen", "Open in new &window"},
-    {"PCManFM::View", "Abrir no &Terminal", "Im Termina&l öffnen", "Open in &Terminal"},
+    {"PCManFM::View", "Abrir no &Terminal", "Im Termina&l öffnen", "Open in Termina&l"},
 };
 
 // Portuguese sources added or reworded after the catalogues were first filled (mnemonic letters, the transfer dialog's verbs): the
@@ -120,7 +120,7 @@ struct Reworded { const char* ctx; const char* source; const char* en; };
 const Reworded kReworded[] = {
     {"QObject", "R&ecortar", "Cu&t"},
     {"QObject", "De&safixar do Acesso rápido", "&Unpin from Quick access"},
-    {"QObject", "Editar no e&ditor de texto", "Edit in &text editor"},
+    {"QObject", "Editar no e&ditor de texto", "Ed&it in text editor"},
     {"QObject", "Mostrar arq&uivos ocultos", "Show hidden files and fol&ders"},
     {"QObject", "&Selecionar tudo", "Select &all"},
     {"ExplorerTransferDialog", "Reciclando", "Recycling"},

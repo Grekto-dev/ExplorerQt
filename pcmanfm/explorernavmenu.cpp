@@ -9,6 +9,7 @@
 #include <QFont>
 #include <QMenu>
 #include <QPointer>
+#include <QSet>
 #include <algorithm>
 
 namespace PCManFM {
@@ -246,7 +247,59 @@ Entry entryFor(Cmd cmd, const Context& c) {
     return e;
 }
 
+// The access key ('&' before a letter) of a text and its position; -1 when there is none ("&&" is a literal ampersand).
+int markOf(const QString& t) {
+    for(int i = 0; i + 1 < t.size(); ++i) {
+        if(t.at(i) != QLatin1Char('&')) continue;
+        if(t.at(i + 1) == QLatin1Char('&')) { ++i; continue; }
+        return i;
+    }
+    return -1;
+}
+QChar letterOf(QChar c) {     // the key a keyboard types: case and accent folded ("Ç" is C)
+    const QChar f = QString(c).normalized(QString::NormalizationForm_D).at(0).toLower();
+    return f >= QLatin1Char('a') && f <= QLatin1Char('z') ? f : QChar();
+}
+
 }  // namespace
+
+// One access key per row of a menu. The measured Windows tables repeat a letter in some menus ("Abrir em nova jan&ela" and "&Ejetar" in the
+// drive menus, "Expan&dir"/"&Desconectar-se"; in English "Open in new &tab"/"Open in &Terminal"...): Alt+key would reach the first row only. The
+// first row keeps its key; a later row with a taken key moves the '&' to another letter of its own text, preferring the start of a word and
+// avoiding the keys the rows after it keep. The Windows tables themselves (windowsText) are not touched, so the measured keys stay testable.
+void uniqueAccessKeys(const QList<QString*>& rows) {
+    QSet<QChar> taken;
+    for(int r = 0; r < rows.size(); ++r) {
+        QString& text = *rows[r];
+        const int mark = markOf(text);
+        if(mark < 0) continue;
+        const QChar key = letterOf(text.at(mark + 1));
+        if(!key.isNull() && !taken.contains(key)) { taken.insert(key); continue; }
+        QSet<QChar> later;
+        for(int n = r + 1; n < rows.size(); ++n) {
+            const int m = markOf(*rows[n]);
+            if(m >= 0) later.insert(letterOf(rows[n]->at(m + 1)));
+        }
+        QString plainText = text; plainText.remove(mark, 1);
+        int pick = -1;
+        for(const bool avoidLater : {true, false}) {
+            for(const bool wordStart : {true, false}) {
+                for(int i = 0; i < plainText.size() && pick < 0; ++i) {
+                    const QChar l = letterOf(plainText.at(i));
+                    const bool starts = i == 0 || !plainText.at(i - 1).isLetter();
+                    if(l.isNull() || taken.contains(l) || (avoidLater && later.contains(l)) || (wordStart && !starts)) continue;
+                    pick = i;
+                }
+                if(pick >= 0) break;
+            }
+            if(pick >= 0) break;
+        }
+        if(pick < 0) { text = plainText; continue; }      // no free letter at all: no access key rather than a repeated one
+        taken.insert(letterOf(plainText.at(pick)));
+        plainText.insert(pick, QLatin1Char('&'));
+        text = plainText;
+    }
+}
 
 QList<Entry> entries(const Context& ctx) {
     QList<Entry> out;
@@ -261,7 +314,23 @@ QList<Entry> entries(const Context& ctx) {
         const int sep = [&] { for(int i = 0; i < out.size(); ++i) if(out[i].isSeparator()) return i; return -1; }();
         out.insert(eject >= 0 ? eject : (sep >= 0 ? sep + 1 : out.size()), entryFor(C::Mount, ctx));    // next to Ejetar when there is one
     }
+    QList<QString*> texts;
+    for(Entry& e : out) if(!e.isSeparator()) texts << &e.text;
+    uniqueAccessKeys(texts);
     return normalised(out);
+}
+
+void uniqueAccessKeys(QMenu* menu) {
+    if(!menu) return;
+    QList<QAction*> acts; QStringList texts;
+    for(QAction* a : menu->actions()) if(!a->isSeparator()) { acts << a; texts << a->text(); }
+    QList<QString*> ptrs;
+    for(QString& t : texts) ptrs << &t;
+    uniqueAccessKeys(ptrs);
+    for(int i = 0; i < acts.size(); ++i) {
+        if(acts[i]->text() != texts[i]) acts[i]->setText(texts[i]);
+        if(acts[i]->menu()) uniqueAccessKeys(acts[i]->menu());
+    }
 }
 
 QList<Omitted> omitted(const Context& ctx) {

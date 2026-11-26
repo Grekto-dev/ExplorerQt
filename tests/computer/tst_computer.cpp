@@ -3,6 +3,7 @@
 // "Este Computador" page: layout, texts, colours and behaviour against the Windows 11 reference measured in the VM
 // (.state/p8/ref/REPORT.md item 4; frames full/pc-page-*.png), with simulated volumes (no host hardware involved).
 // Measures are physical px at 100 % = logical px; every pixel assertion states the frame it comes from.
+#include "appcatalogue.h"
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -693,6 +694,47 @@ private Q_SLOTS:
         QCOMPARE(page->visibleIds().first(), QStringLiteral("c"));            // the system unit first, then by name
         page->setSort(ExplorerComputerPage::Sort::TotalSize, Qt::DescendingOrder);
         QCOMPARE(page->visibleIds().first(), QStringLiteral("a"));
+    }
+
+    // W7R-09: one access key per row in the menus of Este Computador (drive, unmounted/network drive, empty area), in pt-BR and in English.
+    // "Abrir em nova jan&ela" and "&Ejetar", "&Abrir" and "Fixar no &Acesso rápido", "&Desafixar" and "&Desconectar-se" shared a letter.
+    static void keyClashes(QMenu* m, const QString& where, QStringList& report, int& menus) {
+        ++menus;
+        QHash<QChar, QString> seen;
+        for(QAction* a : m->actions()) {
+            if(a->isSeparator()) continue;
+            const QString t = a->text();
+            for(int i = 0; i + 1 < t.size(); ++i) {
+                if(t.at(i) != QLatin1Char('&')) continue;
+                if(t.at(i + 1) == QLatin1Char('&')) { ++i; continue; }
+                const QChar k = QString(t.at(i + 1)).normalized(QString::NormalizationForm_D).at(0).toLower();
+                if(seen.contains(k)) report << QStringLiteral("%1: '%2' in \"%3\" and \"%4\"").arg(where).arg(k).arg(seen.value(k), t);
+                else seen.insert(k, t);
+                break;
+            }
+            if(a->menu()) keyClashes(a->menu(), where + QLatin1Char('/') + t, report, menus);
+        }
+    }
+    void accessKeysAreUniqueInTheComputerMenus() {
+        show(true);
+        page->togglePin = [](const QString&) {};
+        page->showProperties = [](const QString&) {};
+        QStringList report; int menus = 0;
+        for(const QString& locale : {QString(), QStringLiteral("en")}) {
+            AppCatalogue catalogue(locale);
+            QVERIFY2(catalogue.ok(), qPrintable(locale));
+            for(const bool pinned : {false, true}) {
+                page->isPinned = [pinned](const QString&) { return pinned; };
+                for(const QString& id : {QStringLiteral("c"), QStringLiteral("d"), QStringLiteral("z"), QString()}) {
+                    QMenu* m = page->buildContextMenu(id);
+                    keyClashes(m, QStringLiteral("%1 %2%3").arg(locale.isEmpty() ? QStringLiteral("pt_BR") : locale, id.isEmpty() ? QStringLiteral("background") : id, pinned ? QStringLiteral(" pinned") : QString()), report, menus);
+                    delete m;
+                }
+            }
+        }
+        QVERIFY2(menus >= 24, qPrintable(QString::number(menus)));
+        report.removeDuplicates();
+        QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated access keys:\n") + report.join(QLatin1Char('\n'))));
     }
 
     // ---- context menus (texts measured: REPORT 4.3 / scenes pcbg, pc-c, pc-cd, pc-net) -------------------------------------

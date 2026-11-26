@@ -4952,7 +4952,7 @@ They might be useful if those folders are created again.</translation>
     <message>
         <location line="+88"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Open in new &amp;tab</translation>
+        <translation>Open in new ta&amp;b</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -4963,7 +4963,7 @@ They might be useful if those folders are created again.</translation>
         <location line="+9"/>
         <location line="+41"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Open in &amp;Terminal</translation>
+        <translation>Open in Termina&amp;l</translation>
     </message>
     <message>
         <location line="-25"/>
@@ -5669,7 +5669,7 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <location line="+1"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Open in new &amp;tab</translation>
+        <translation>Open in new ta&amp;b</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5682,12 +5682,12 @@ lxsudo dbus-run-session -- %s</translation>
         <location line="+23"/>
         <location line="+112"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Open in &amp;Terminal</translation>
+        <translation>Open in Termina&amp;l</translation>
     </message>
     <message>
         <location line="-133"/>
         <source>Extrair T&amp;udo…</source>
-        <translation>Extract &amp;All…</translation>
+        <translation>E&amp;xtract All…</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5735,7 +5735,7 @@ lxsudo dbus-run-session -- %s</translation>
         <location line="-127"/>
         <location line="+126"/>
         <source>N&amp;ovo</source>
-        <translation>Ne&amp;w</translation>
+        <translation>N&amp;ew</translation>
     </message>
     <message>
         <location line="-98"/>
@@ -5750,7 +5750,7 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <location line="+21"/>
         <source>Editar no e&amp;ditor de texto</source>
-        <translation>Edit in &amp;text editor</translation>
+        <translation>Ed&amp;it in text editor</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -5760,7 +5760,7 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <location line="+4"/>
         <source>Copiar como &amp;caminho</source>
-        <translation>Copy as pat&amp;h</translation>
+        <translation>Copy &amp;as path</translation>
     </message>
     <message>
         <location line="+11"/>
