@@ -138,6 +138,8 @@ SchedState& sched() { static SchedState* s = new SchedState; return *s; }
 std::atomic<int> g_maxActiveScans{0};
 QMutex g_hookMutex;
 std::function<void(const QByteArray&)> g_scanHook;
+std::function<void(const QByteArray&)> g_entriesHook;
+std::atomic<int> g_maxStuck{0};
 
 // The table the UI and the workers share: interpreted once, kept for kDefaultMaxAge (the mounts change rarely), refreshed by whoever finds it
 // stale on a worker thread. The GUI never reads /proc and never waits for a worker: it uses what is there.
@@ -258,6 +260,8 @@ int compareKeys(const QString& x, const QString& y) {
 
 int mountTableParseCount() { return g_mountParses.load(); }
 void setScanHookForTests(const std::function<void(const QByteArray&)>& hook) { QMutexLocker l(&g_hookMutex); g_scanHook = hook; }
+void setEntriesHookForTests(const std::function<void(const QByteArray&)>& hook) { QMutexLocker l(&g_hookMutex); g_entriesHook = hook; }
+void setMaxStuckWorkersForTests(int n) { g_maxStuck = n; }
 void setMountInfoForTests(const QByteArray& text, bool dropTable) {
     MountCache& c = mountCache();
     QMutexLocker l(&c.mutex);
@@ -404,6 +408,12 @@ Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int lim
     for(int waited = 0; waited < g_workerDelayMs.load() && !canceled(); waited += 5) QThread::msleep(5);
     DIR* d = ::opendir(target.constData());
     if(!d) { r.unreadable = true; return r; }
+    if(touching) touching(QByteArray());   // the folder answered: from here on a delay is a slow listing, not a mount that does not answer
+    {   // (test seam: a listing that is slow in its entries)
+        std::function<void(const QByteArray&)> entriesHook;
+        { QMutexLocker l(&g_hookMutex); entriesHook = g_entriesHook; }
+        if(entriesHook) entriesHook(dir);
+    }
     const int fd = ::dirfd(d);
     while(const dirent* e = ::readdir(d)) {
         if(canceled()) break;
@@ -453,6 +463,7 @@ struct ScanJob {
     // guarded by sched().mutex:
     bool started = false;
     QByteArray touching;                                 // the place the worker is in (updated before every step)
+    bool readingEntries = false;                         // the folder is open and its entries are being read: slow, but the mount answered
     std::vector<std::pair<bool, QByteArray>> marks;      // what the watchdog marked as hung for this job: (is a mount point, key)
 };
 
@@ -479,6 +490,13 @@ void complete(const std::shared_ptr<ScanJob>& job, const Listing& r) {
     job->promise.finish();
 }
 
+// Where the work posted by a worker is delivered. A worker can come back at any time, even after the QApplication is gone (a mount that
+// answers only at exit): qApp would then be null, and posting to a null context is not defined. This object is created on the GUI thread
+// (startScan) and never destroyed, like the books above, so a late post only ever finds a live object: with the loop gone the event is
+// simply never delivered. (No check of qApp: it could die between the check and the post.)
+QObject* guiContext() { static QObject* c = new QObject; return c; }
+void postToGui(std::function<void()> fn) { QMetaObject::invokeMethod(guiContext(), std::move(fn), Qt::QueuedConnection); }
+
 void runJob(const std::shared_ptr<ScanJob>& job);
 void armWatchdog(const std::shared_ptr<ScanJob>& job);
 
@@ -504,8 +522,8 @@ void pumpLocked(SchedState& st) {
 
 // The clock of a scan starts here, when it starts; it is read on the GUI thread (QTimer), so the arming is posted there.
 void armWatchdog(const std::shared_ptr<ScanJob>& job) {
-    QMetaObject::invokeMethod(qApp, [job] {
-        QTimer::singleShot(job->timeoutMs, qApp, [job] {
+    postToGui([job] {
+        QTimer::singleShot(job->timeoutMs, guiContext(), [job] {
             const auto table = guiMountTable();
             SchedState& st = sched();
             QMutexLocker lock(&st.mutex);
@@ -523,13 +541,15 @@ void armWatchdog(const std::shared_ptr<ScanJob>& job) {
                 ++st.hungText[path];
                 job->marks.push_back({false, path});
             }
-            const QByteArray mp = table ? table->mountPointOf(where) : QByteArray();
+            // The mount is marked only when the worker was stuck BEFORE the folder answered (link resolution, stat, opendir). One that is
+            // slow inside the entries is a big or slow folder on a mount that works: marking the mount would refuse every other folder on it.
+            const QByteArray mp = table && !job->readingEntries ? table->mountPointOf(where) : QByteArray();
             if(!mp.isEmpty() && mp != "/") { ++st.hungMount[mp]; job->marks.push_back({true, mp}); }
             pumpLocked(st);
             lock.unlock();
             complete(job, timedOutListing());
         });
-    }, Qt::QueuedConnection);
+    });
 }
 
 void runJob(const std::shared_ptr<ScanJob>& job) {
@@ -539,10 +559,17 @@ void runJob(const std::shared_ptr<ScanJob>& job) {
     const auto touching = [job, table, &st](const QByteArray& path) {
         QMutexLocker l(&st.mutex);
         if(job->state.load() != 0) return false;
+        if(path.isEmpty()) { job->readingEntries = true; return true; }   // (the folder is open; see scan())
         job->touching = path;
         return !hungHit(st, path, table.data());
     };
-    const Listing r = scan(job->dir, job->known, job->probeOnly, job->limit, [job] { return job->promise.isCanceled(); }, touching);
+    // A listing that was cut because the request was cancelled is partial: it must not be taken for the folder's content.
+    std::atomic<bool> sawCancel{false};
+    const Listing r = scan(job->dir, job->known, job->probeOnly, job->limit, [job, &sawCancel] {
+        const bool c = job->promise.isCanceled();
+        if(c) sawCancel = true;
+        return c;
+    }, touching);
     QMutexLocker lock(&st.mutex);
     int running = 0;
     if(job->state.compare_exchange_strong(running, 1)) {
@@ -559,7 +586,9 @@ void runJob(const std::shared_ptr<ScanJob>& job) {
     lock.unlock();
     // Nobody is waiting on the promise any more, but a valid answer (a slow, healthy folder) is still worth showing / caching.
     if(r.timedOut || r.unreadable || r.remote || r.unchanged) return;
-    QMetaObject::invokeMethod(qApp, [dir = job->dir, probe = job->probeOnly, r] { Q_EMIT lateResults().arrived(dir, probe, r); }, Qt::QueuedConnection);
+    // Cancelled while it was away: what it brings is the part of the folder it read before it noticed, never the folder.
+    if(sawCancel.load()) return;
+    postToGui([dir = job->dir, probe = job->probeOnly, r] { Q_EMIT lateResults().arrived(dir, probe, r); });
 }
 }  // namespace
 
@@ -575,11 +604,14 @@ QFuture<Listing> startScan(const QByteArray& dir, qint64 known, bool probeOnly) 
     job->limit = g_scanLimit.load();
     job->timeoutMs = g_scanTimeoutMs.load() > 0 ? g_scanTimeoutMs.load() : kDefaultScanTimeoutMs;
     const auto table = guiMountTable();
+    guiContext();   // (created here, on the GUI thread, before any worker can need it)
     SchedState& st = sched();
     bool refuse = false;
-    {   // a place that is known to hang answers at once; nothing else is refused (only, with the stuck workers at their limit, what the mount table cannot vouch for)
+    {   // a place that is known to hang answers at once; with the stuck workers at their ceiling, so does whatever the mount table cannot vouch for
         QMutexLocker lock(&st.mutex);
-        if(hungHit(st, dir, table.data()) || (st.stuck >= kMaxStuckWorkers && !table)) refuse = true;
+        const int ceiling = g_maxStuck.load() > 0 ? g_maxStuck.load() : kMaxStuckWorkers;
+        const bool provenLocal = table && !table->isRemote(dir) && !table->mountPointOf(dir).isEmpty();
+        if(hungHit(st, dir, table.data()) || (st.stuck >= ceiling && !provenLocal)) refuse = true;
         else { st.queue.push_back(job); pumpLocked(st); }
     }
     if(refuse) {

@@ -82,14 +82,17 @@ int mountTableParseCount();                           // how many times a mount 
 // `timedOut` and the worker stays counted as stuck until it returns. What is marked as hung is the PLACE: the mount point the worker was in
 // (never "/") and the paths it was touching, so going deeper into the same mount fails at once instead of costing one more worker per level.
 // Scans run on dedicated threads (at most kMaxActiveScans at once; lost workers do not count), so lost workers never starve other folders;
-// a healthy folder is served whatever the number of stuck workers. When an abandoned worker comes back the place is cleared, and a valid
+// a folder the mount table proves local is served whatever the number of stuck workers. When an abandoned worker comes back the place is cleared, and a valid
 // answer is handed to the flyout that is still waiting for it / the listing cache (LateResults).
-constexpr int kMaxStuckWorkers = 32;      // beyond this, a request is only served when the mount table proves it local
+constexpr int kMaxStuckWorkers = 32;      // ceiling on lost workers: beyond it a request is only served when the mount table proves its place local
+                                          // (a lost worker is a thread; the places already known to hang are refused whatever the count)
 constexpr int kMaxActiveScans = 8;        // simultaneous scans that are not abandoned; the rest waits in a queue
 constexpr int kDefaultScanTimeoutMs = 6000;
 void setScanHookForTests(const std::function<void(const QByteArray&)>& hook);   // runs on the worker right before the directory IO
 void setScanTimeoutForTests(int ms);                                   // 0 = the default
 void setMaxActiveScansForTests(int n);                                 // 0 = kMaxActiveScans
+void setMaxStuckWorkersForTests(int n);                                // 0 = kMaxStuckWorkers
+void setEntriesHookForTests(const std::function<void(const QByteArray&)>& hook);   // runs on the worker once the folder is open, before its entries are read
 int stuckWorkerCount();                                                // abandoned workers that have not returned yet
 int hungPlaceCount();                                                  // places (mount points / paths) currently marked as hung
 // GUI thread: reads the sub-folders of `dir` on a worker (see above). The future is already started and is completed exactly once.
@@ -102,7 +105,8 @@ Q_SIGNALS:
 };
 LateResults& lateResults();
 // The directory's sub-folders (symlinks to folders included). `probeOnly` stops at the first one. Runs off the GUI thread.
-// `touching` (optional) is told every path before it is touched (each step of the link resolution, then the folder): it records where the
+// `touching` (optional) is told every path before it is touched (each step of the link resolution, then the folder; an EMPTY path says the
+// folder is open and its entries are being read: a slow listing is not a mount that does not answer): it records where the
 // worker is for the watchdog, and returning false (that place is known to hang) ends the scan with `timedOut` before any IO.
 Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled,
              const std::function<bool(const QByteArray&)>& touching = {});
