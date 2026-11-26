@@ -1047,6 +1047,18 @@ private Q_SLOTS:
         }
     }
 
+
+    // F-03: the declared default (No) survives a second exec() of the same box: Enter must still answer No, never Yes.
+    void declaredDefaultSurvivesAShowingTheSameBoxTwice() {
+        QMessageBox box(QMessageBox::Warning, QStringLiteral("Excluir"), QStringLiteral("Excluir o arquivo?"), QMessageBox::Yes | QMessageBox::No);
+        box.setDefaultButton(QMessageBox::No);
+        for(int round = 1; round <= 3; ++round) {
+            QTimer::singleShot(80, &box, [&] { QVERIFY(ExplorerMessageBoxFilter::panelOf(&box)); key(&box, Qt::Key_Return); });
+            QCOMPARE(box.exec(), int(QMessageBox::No));
+            QVERIFY2(ExplorerMessageBoxFilter::panelOf(&box)->defaultButton() == ExplorerMessageBoxFilter::panelOf(&box)->buttonForId(QMessageBox::No), qPrintable(QStringLiteral("round %1").arg(round)));
+        }
+    }
+
     // ---- shadow margin and the opaque fallback -----------------------------------------------------------------------------------
     void shadowMarginIsTransparentAndShapeIsKept() {
         qputenv("EXPLORER_MSGBOX_SHADOW", "1");

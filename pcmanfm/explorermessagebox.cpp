@@ -914,6 +914,7 @@ public:
     QString reason_;
     QHash<int, QPointer<QAbstractButton>> original_;
     QList<QPointer<QAbstractButton>> originalOrder_;
+    int declaredDefault_ = -1;   // the default the caller declared before the FIRST Show: later Shows find the focus on a panel button, not on the original
 };
 
 Skin* skinOf(const QMessageBox* box) {
@@ -1082,7 +1083,11 @@ bool ExplorerMessageBoxFilter::eventFilter(QObject* watched, QEvent* event) {
     if(!skin || !skin->panel_) return false;
     skin->reason_ = unsupportedReason(box);
     if(!skin->reason_.isEmpty()) return false;
-    const Spec spec = specFor(box);
+    Spec spec = specFor(box);
+    // F-03: the first Show moves the focus to a button of the panel, so a second Show of the SAME box no longer sees the declared default
+    // (setDefaultButton() puts the focus on the original button) and would fall back to the Win32 rule (Yes): remember what was declared.
+    if(spec.defaultId != -1) skin->declaredDefault_ = spec.defaultId;
+    else spec.defaultId = skin->declaredDefault_;
     skin->original_.clear();
     const QList<QAbstractButton*> list = box->buttons();
     for(int i = 0; i < list.size() && i < spec.buttons.size(); ++i) skin->original_.insert(spec.buttons[i].id, list[i]);
