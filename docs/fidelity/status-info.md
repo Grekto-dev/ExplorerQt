@@ -51,3 +51,11 @@ centro da janela ≤ 1,5 px lógico (bearing do primeiro/último glifo), a barra
 Variante com a margem de sombra do X11 composto (`EXPLORER_WINDOW_CHROME=translucent EXPLORER_WINDOW_SHADOW=1`, CTest `statusinfo-shadow-dpr1/2`): o centro medido é o da janela
 **visível** (`ExplorerWindowShapeController::visibleFrame`), com a margem de sombra comprovadamente ativa. `aBarWithARightMarginKeepsTheElidedTextClearOfTheButtons`: com margem direita de
 12/24 px o texto elidido continua ≥ 8 px antes dos botões (antes da correção, com a largura dos botões, a borda do rótulo chegava em 195 contra o botão em 196).
+
+## Divisória «quase branca» no escuro (captura do app real, onda 9, D2): é a medida da referência
+A captura do app instalado mostra, no escuro, uma linha de 1 px #f7f7f7 depois de «15 itens» (no claro ela some no fundo branco). A referência da VM tem **exatamente isso**:
+`.state/p5/visual-20261118/vm-dark-selected-full.png` (1440×900, 96 DPI): coluna de 12 px #f7f7f7 sobre a barra #1c1c1c em x=233 (depois de «14 itens») e em x=397 (depois do tamanho da seleção);
+`.state/p5/annotated-20261119/guest-dark-closed-full.png`: a mesma coluna em x=233, sem seleção. No claro (A03/A14) é o mesmo #f7f7f7 sobre #ffffff. Ou seja, o token `statusSeparator`
+(#f7f7f7) é **medido nos dois temas**, não inferido, e o app já pinta o mesmo pixel que o Windows. Nenhuma mudança de cor: trocar o valor afastaria o app da referência.
+Teste `statusDividerIsTheMeasuredF7F7F7InBothSchemes` (`tests/nav/tst_nav.cpp`, roda nos dois sabores): claro e escuro, barra #ffffff/#1c1c1c, divisória 1×12 #f7f7f7 com vizinhos da cor da barra.
+Se o produto preferir uma divisória discreta no escuro, é uma escolha deliberada contra a referência (o valor está em `kDark.statusSeparator`, `explorerstyle_nav.cpp`), a decidir pelo coordenador.
