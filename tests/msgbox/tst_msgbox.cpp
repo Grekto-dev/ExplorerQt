@@ -34,6 +34,15 @@ using Sev = Spec::Severity;
 using Role = Spec::Role;
 constexpr int kNamed = 0x10000000;
 
+// libfm's MountOperationQuestionDialog in miniature: a QMessageBox subclass whose buttons are all AcceptRole and whose closeEvent is the only way out.
+class AbortingBox : public QMessageBox {
+public:
+    using QMessageBox::QMessageBox;
+    int closeEvents = 0;
+protected:
+    void closeEvent(QCloseEvent* e) override { ++closeEvents; e->accept(); }
+};
+
 namespace {
 qreal dprNow() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble(); }
 
@@ -1002,6 +1011,40 @@ private Q_SLOTS:
         ExplorerMessageBoxFilter::setProfile(ExplorerMessageBoxFilter::kDefaultProfile);
         QVERIFY(measured > 30);
         QVERIFY2(problems.isEmpty(), qPrintable(QStringLiteral("%1 measurements, %2 illegible:\n").arg(measured).arg(problems.size()) + problems.join(QLatin1Char('\n'))));
+    }
+
+
+    // F-02: a QMessageBox subclass keeps the X / Alt+F4 / Esc it handles itself (the GVfs mount question aborts the operation on close).
+    void subclassOfQMessageBoxKeepsItsXAndAltF4() {
+        for(const bool altF4 : {false, true}) {
+            AbortingBox box;
+            box.setText(QStringLiteral("Montar o volume?"));
+            box.addButton(QStringLiteral("Anônimo"), QMessageBox::AcceptRole);
+            box.addButton(QStringLiteral("Usuário registrado"), QMessageBox::AcceptRole);
+            QVERIFY(show(&box).isEmpty());
+            auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
+            QVERIFY2(panel, "a subclass is still dressed");
+            QVERIFY2(panel->chrome()->closeEnabled(), "the X of a subclass stays enabled");
+            if(altF4) {   // the window manager's request is spontaneous
+                QVERIFY(box.windowHandle());
+                box.windowHandle()->close();   // QWindow::close() -> the platform's close request -> a SPONTANEOUS QCloseEvent, like Alt+F4
+            } else {
+                QTest::mouseClick(panel->chrome()->closeButton(), Qt::LeftButton);
+            }
+            QCOMPARE(box.closeEvents, 1);
+            QVERIFY2(!box.isVisible(), altF4 ? "Alt+F4 closes the subclass" : "the X closes the subclass");
+        }
+        {   // the exact QMessageBox with the same buttons keeps the Win32 rule: nothing closes it
+            QMessageBox box;
+            box.setText(QStringLiteral("Escolha"));
+            box.addButton(QStringLiteral("A"), QMessageBox::AcceptRole);
+            box.addButton(QStringLiteral("B"), QMessageBox::AcceptRole);
+            QVERIFY(show(&box).isEmpty());
+            QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->chrome()->closeEnabled());
+            QVERIFY(box.windowHandle());
+            box.windowHandle()->close();
+            QVERIFY(box.isVisible());
+        }
     }
 
     // ---- shadow margin and the opaque fallback -----------------------------------------------------------------------------------

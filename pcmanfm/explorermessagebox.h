@@ -91,6 +91,9 @@ struct ExplorerMessageBoxSpec {
     int iconX = -1, iconTop = -1, textX = -1, buttonHeight = -1;
     Profile profile = Profile::Shell;
     Appearance appearance = Appearance::FollowApp;
+    // A SUBCLASS of QMessageBox (libfm's mount-operation question: every button AcceptRole, a closeEvent that answers "aborted") owns the
+    // close request: the X stays enabled and Esc / Alt+F4 / the X reach the subclass untouched instead of following the Win32 rule above.
+    bool hostOwnsClose = false;
 
     // Windows order of the buttons (OK / Yes / ... / No / ... / Cancel / Help), stable for the named ones.
     QList<Button> orderedButtons() const;

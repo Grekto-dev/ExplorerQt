@@ -30,6 +30,7 @@
 #include <QWindow>
 #include <algorithm>
 #include <cmath>
+#include <typeinfo>
 
 using Spec = ExplorerMessageBoxSpec;
 
@@ -418,7 +419,7 @@ bool sameSpec(const Spec& a, const Spec& b) {
     if(a.severity != b.severity || a.iconPixmap.cacheKey() != b.iconPixmap.cacheKey() || a.title != b.title || a.text != b.text ||
        a.informativeText != b.informativeText || a.textFormat != b.textFormat || a.dataLines != b.dataLines ||
        a.dataPixmap.cacheKey() != b.dataPixmap.cacheKey() || a.defaultId != b.defaultId || a.escapeId != b.escapeId ||
-       a.safeDefault != b.safeDefault || a.instruction != b.instruction || a.iconX != b.iconX || a.iconTop != b.iconTop || a.textX != b.textX || a.buttonHeight != b.buttonHeight || a.minButtonWidth != b.minButtonWidth || a.profile != b.profile || a.appearance != b.appearance ||
+       a.safeDefault != b.safeDefault || a.hostOwnsClose != b.hostOwnsClose || a.instruction != b.instruction || a.iconX != b.iconX || a.iconTop != b.iconTop || a.textX != b.textX || a.buttonHeight != b.buttonHeight || a.minButtonWidth != b.minButtonWidth || a.profile != b.profile || a.appearance != b.appearance ||
        a.buttons.size() != b.buttons.size())
         return false;
     for(int i = 0; i < a.buttons.size(); ++i) {
@@ -528,7 +529,7 @@ void ExplorerMessageBoxPanel::build() {
     chrome_->setTitle(spec_.title);
     chrome_->setTitleFont(font());
     const int escape = spec_.resolvedEscapeId();
-    chrome_->setCloseEnabled(escape != -1);
+    chrome_->setCloseEnabled(escape != -1 || spec_.hostOwnsClose);
 
     const QFont f = font();
     const QFontMetrics fm(f);
@@ -955,6 +956,7 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
     s.textFormat = box->textFormat();
     s.profile = g_profile;
     s.appearance = g_appearance;
+    s.hostOwnsClose = typeid(*box) != typeid(QMessageBox);   // (typeid, not metaObject(): a subclass without Q_OBJECT reports its base's) a subclass keeps its own close handling (F-02)
     int index = 0;
     const QList<QAbstractButton*> list = box->buttons();
     for(QAbstractButton* b : list) {
@@ -1042,6 +1044,7 @@ bool ExplorerMessageBoxFilter::eventFilter(QObject* watched, QEvent* event) {
         // Esc and the window's close request follow the PANEL's rule (resolvedEscapeId), not Qt's own detection: Qt closes a Yes / No box
         // with No (measured on 6.8: result 65536), Windows' MessageBox ignores both (M-A: X disabled, Esc and Alt+F4 do nothing).
         if(!skin || !skin->panel_ || !skin->reason_.isEmpty() || !box->isVisible()) return false;
+        if(skin->panel_->spec().hostOwnsClose) return false;   // a QMessageBox subclass decides what Esc / the X / Alt+F4 mean
         const int esc = skin->panel_->spec().resolvedEscapeId();
         if(t == QEvent::KeyPress) {
             auto* k = static_cast<QKeyEvent*>(event);
