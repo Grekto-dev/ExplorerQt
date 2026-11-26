@@ -1059,3 +1059,10 @@ add("ExplorerSpeedGraph", [
 add("PCManFM::ExplorerMenuConfig", [
     ("[Concluído, código %1. Pressione Enter para fechar]", "[Finished, exit code %1. Press Enter to close]"),
 ])
+
+# Folder that cannot be opened (tabpage.cpp, onFolderError). The Windows 11 en-US wording ("Location is not available" / "... is not accessible. Access is denied.");
+# the pt-BR source is the same wording INFERRED (not measured: p8/dialogs-audit lists the exact text as unknown).
+add("PCManFM::TabPage", [
+    ("Local não disponível", "Location is not available"),
+    ("%1 não está acessível.\nAcesso negado.", "%1 is not accessible.\nAccess is denied."),
+])

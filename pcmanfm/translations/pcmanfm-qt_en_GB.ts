@@ -5324,6 +5324,16 @@ They might be useful if those folders are created again.</translation>
         <source>Este Computador</source>
         <translation>This PC</translation>
     </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Location is not available</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.
+Acesso negado.</source>
+        <translation>%1 is not accessible.
+Access is denied.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TitleBar</name>

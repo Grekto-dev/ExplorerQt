@@ -599,7 +599,15 @@ void TabPage::onFolderError(const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity sev
 
         // D-04: never nest an event loop here (this runs inside job/D-Bus driven code):
         // show the error without blocking.
-        auto* box = new QMessageBox(QMessageBox::Critical, tr("Error"), err.message(), QMessageBox::Ok, this);
+        // The permission case is worded here, in the session language: GIO's message ("Error opening directory '...': ...") is English even in a
+        // pt-BR session (GLib's catalogue has no entry for its msgid). The other errors keep GIO's text.
+        QString title = tr("Error");
+        QString message = err.message();
+        if(err.domain() == G_IO_ERROR && err.code() == G_IO_ERROR_PERMISSION_DENIED) {
+            title = tr("Local não disponível");
+            message = tr("%1 não está acessível.\nAcesso negado.").arg(QString::fromUtf8(folder_->path().displayName().get()));
+        }
+        auto* box = new QMessageBox(QMessageBox::Critical, title, message, QMessageBox::Ok, this);
         box->setTextFormat(Qt::PlainText); // messages/names from remote shares are not rich text
         box->setAttribute(Qt::WA_DeleteOnClose);
         box->setWindowModality(Qt::NonModal);

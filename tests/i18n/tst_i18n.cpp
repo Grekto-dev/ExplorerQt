@@ -35,6 +35,7 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <functional>
 #include <memory>
+#include <unistd.h>
 
 namespace {
 
@@ -791,6 +792,37 @@ private Q_SLOTS:
         const QString out = run(QStringLiteral("/bin/true"));
         QCoreApplication::removeTranslator(&hostile);
         QCOMPARE(out, QStringLiteral("\nit's 100% \"done\" \\n 0 ok\n"));
+    }
+    // Opening a folder the user may not read: the box said "Error opening directory '/x/y': Permissão negada" in pt-BR, the prefix being GIO's
+    // message, which GLib's own pt-BR catalogue does not translate (its msgid has ASCII quotes there, the catalogue's has curly ones). The app now
+    // words the permission case itself, in the session language (the other errors keep GIO's text: see docs/fidelity/i18n-l6.md, Onda 10).
+    void folderWithoutPermissionIsExplainedInTheSessionLanguage() {
+        if(geteuid() == 0) QSKIP("root can read any folder");
+        QTemporaryDir root; QVERIFY(root.isValid());
+        const QString denied = root.filePath(QStringLiteral("semperm"));
+        QVERIFY(QDir().mkpath(denied));
+        QVERIFY(QFile::setPermissions(denied, QFileDevice::Permissions()));
+        struct Restore { QString path; ~Restore() { QFile::setPermissions(path, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner); } } restore{denied};
+        const auto criticalBox = []() -> QMessageBox* {
+            for(QWidget* w : QApplication::topLevelWidgets())
+                if(auto* b = qobject_cast<QMessageBox*>(w); b && b->icon() == QMessageBox::Critical && b->isVisible()) return b;
+            return nullptr;
+        };
+        struct Case { const char* locale; const char* title; QString text; };
+        for(const Case& c : {Case{"", "Local não disponível", denied + QStringLiteral(" não está acessível.\nAcesso negado.")},
+                             Case{"en", "Location is not available", denied + QStringLiteral(" is not accessible.\nAccess is denied.")}}) {
+            std::unique_ptr<Installed> en;
+            if(*c.locale) { en = std::make_unique<Installed>(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(c.locale), appQm()); QVERIFY(en->ok()); }
+            PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
+            window.show();
+            window.chdir(Fm::FilePath::fromLocalPath(denied.toUtf8().constData()));
+            QMessageBox* box = nullptr;
+            QTRY_VERIFY_WITH_TIMEOUT((box = criticalBox()) != nullptr, 20000);
+            QCOMPARE(box->text(), c.text);
+            QCOMPARE(box->windowTitle(), QString::fromUtf8(c.title));
+            box->close();
+            delete box;
+        }
     }
     // ... and the en catalogue leaves no Portuguese source untranslated (accented letters or Portuguese function words in a string
     // that has no finished English text), over the strings of the source.
