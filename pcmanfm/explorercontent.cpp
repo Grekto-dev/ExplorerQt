@@ -625,9 +625,15 @@ void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& 
     painter->restore();
 }
 
+QLocale explorerInfoTipLocale() {
+    // the decimal separator follows the user's locale; the C locale ("no language chosen") keeps the app's source language, pt-BR
+    const QLocale l;
+    return l.language() == QLocale::C ? QLocale(QLocale::Portuguese, QLocale::Brazil) : l;
+}
+
 QString explorerInfoTipSize(quint64 bytes, const QLocale& locale) {
     // StrFormatByteSize: "N bytes" below 1 KB, then 3 significant digits TRUNCATED (4,885 KB -> "4,88 KB", measured), binary units
-    if(bytes < 1024) return QStringLiteral("%1 bytes").arg(bytes);
+    if(bytes < 1024) return QCoreApplication::translate("ExplorerContent", "%1 bytes").arg(bytes);
     static const char* units[] = {"KB", "MB", "GB", "TB", "PB"};
     double v = double(bytes) / 1024.0;
     int u = 0;
@@ -731,8 +737,8 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
     // (images: Dimensões), Tamanho, no date.
     const QString nl = QStringLiteral("\n");
     if(isDir) {
-        QString t = QStringLiteral("Data da criação: ") + explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs);
-        if(const auto job = probe(localPath, true); job && job->empty) t += nl + QStringLiteral("Pasta vazia");
+        QString t = QCoreApplication::translate("ExplorerContent", "Data da criação: %1").arg(explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs));
+        if(const auto job = probe(localPath, true); job && job->empty) t += nl + QCoreApplication::translate("ExplorerContent", "Pasta vazia");
         return t;
     }
     const QString ext = QFileInfo(fileName).suffix().toLower();
@@ -743,15 +749,15 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
                                      QStringLiteral("mov"), QStringLiteral("wmv"), QStringLiteral("webm")};
     const bool isImage = images.contains(ext), isMedia = isImage || media.contains(ext);
     QStringList lines;
-    lines << (isMedia ? QStringLiteral("Tipo de item: ") : QStringLiteral("Tipo: ")) + explorerTypeText(fileName, false);
+    lines << (isMedia ? QCoreApplication::translate("ExplorerContent", "Tipo de item: %1") : QCoreApplication::translate("ExplorerContent", "Tipo: %1")).arg(explorerTypeText(fileName, false));
     if(isImage) {
         if(const auto job = probe(localPath, false)) {
             const QSize dim = job->size;
-            lines << QStringLiteral("Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
+            lines << QCoreApplication::translate("ExplorerContent", "Dimensões: %1 x %2").arg(dim.width()).arg(dim.height());
         }
     }
-    lines << QStringLiteral("Tamanho: ") + explorerInfoTipSize(sizeBytes, QLocale(QLocale::Portuguese, QLocale::Brazil));
-    if(!isMedia) lines << QStringLiteral("Data de modificação: ") + explorerDateText(mtimeSecs);
+    lines << QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(sizeBytes, explorerInfoTipLocale()));
+    if(!isMedia) lines << QCoreApplication::translate("ExplorerContent", "Data de modificação: %1").arg(explorerDateText(mtimeSecs));
     return lines.join(nl);
 }
 

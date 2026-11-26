@@ -822,3 +822,14 @@ add("PCManFM::BreadcrumbBehavior", [
     ("Não foi possível abrir a pasta", "Could not open the folder"),
     ("A pasta não respondeu (tempo esgotado)", "The folder did not respond (timed out)"),
 ])
+# Item infotip (explorercontent.cpp, explorerInfoTipText): Windows 11 en-US wording
+add("ExplorerContent", [
+    ("Tipo: %1", "Type: %1"),
+    ("Tipo de item: %1", "Item type: %1"),
+    ("Dimensões: %1 x %2", "Dimensions: %1 x %2"),
+    ("Tamanho: %1", "Size: %1"),
+    ("Data de modificação: %1", "Date modified: %1"),
+    ("Data da criação: %1", "Date created: %1"),
+    ("Pasta vazia", "Empty folder"),
+    ("%1 bytes", "%1 bytes"),
+])

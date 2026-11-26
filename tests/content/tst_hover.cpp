@@ -198,6 +198,7 @@ private Q_SLOTS:
         QImage img(256, 180, QImage::Format_RGB32);
         img.fill(QColor(30, 90, 200));
         QVERIFY(img.save(d.filePath(QStringLiteral("foto-azul.png"))));
+        QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));   // the measured pt-BR text; infoTipIsTranslated switches it for English
         QVERIFY2(translator_.load(QStringLiteral("pcmanfm-qt_pt_BR"), QStringLiteral(EXPLORER_QM_DIR)), "pt_BR .qm not built");
         QVERIFY(QCoreApplication::installTranslator(&translator_));
     }
@@ -646,6 +647,28 @@ private Q_SLOTS:
         QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
     }
 
+    // ---- F-03: the infotip's words and units go through tr() --------------------------------------------------------------------------
+    void infoTipIsTranslated() {
+        QCoreApplication::removeTranslator(&translator_);
+        QTranslator en;
+        QVERIFY2(en.load(QStringLiteral("pcmanfm-qt_en"), QStringLiteral(EXPLORER_QM_DIR)), "en .qm not built");
+        QVERIFY(QCoreApplication::installTranslator(&en));
+        const QLocale previous = QLocale();
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        const qint64 m = QDateTime(QDate(2026, 11, 25), QTime(21, 26)).toSecsSinceEpoch();
+        const QString png = fixture_.path() + QStringLiteral("/foto-azul.png");
+        const QString doc = explorerInfoTipText(QStringLiteral("notas.txt"), false, 602, m, m, QString());
+        const QString pic = explorerInfoTipText(QStringLiteral("foto-azul.png"), false, 5002, m, m, png);
+        const QString dir = explorerInfoTipText(QStringLiteral("Alfa"), true, 0, m, m, fixture_.path() + QStringLiteral("/Alfa"));
+        const QString med = explorerInfoTipText(QStringLiteral("musica.mp3"), false, 4096, m, m, QString());
+        QLocale::setDefault(previous);
+        QCoreApplication::removeTranslator(&en);
+        QVERIFY(QCoreApplication::installTranslator(&translator_));
+        QCOMPARE(doc, QStringLiteral("Type: Text Document\nSize: 602 bytes\nDate modified: 25/11/2026 21:26"));
+        QCOMPARE(pic, QStringLiteral("Item type: PNG File\nDimensions: 256 x 180\nSize: 4.88 KB"));
+        QCOMPARE(dir, QStringLiteral("Date created: 25/11/2026 21:26\nEmpty folder"));
+        QCOMPARE(med, QStringLiteral("Item type: MP3 File\nSize: 4.00 KB"));
+    }
 };
 
 int main(int argc, char** argv) {

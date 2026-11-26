@@ -56,6 +56,8 @@ int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos);
 QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index);
 // Explorer's infotip text (pt-BR) for one file: "Tipo: ..." / "Tamanho: ..." / "Data de modificação: ..." (measured, see hover-states.md).
 QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath);
+// Locale of the infotip numbers: the user's; pt-BR (the source language) under the C locale.
+QLocale explorerInfoTipLocale();
 // Explorer's byte size in infotips: "N bytes" below 1 KB, else 3 significant digits ("13,1 KB", "4,00 KB", "602 bytes").
 QString explorerInfoTipSize(quint64 bytes, const QLocale& locale = QLocale());
 
