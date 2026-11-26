@@ -714,7 +714,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Diferenciar mai&amp;úsculas e minúsculas</string>
+    <string>Di&amp;ferenciar maiúsculas e minúsculas</string>
    </property>
   </action>
   <action name="actionByFileSize">
@@ -722,7 +722,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Ta&amp;manho</string>
+    <string>Tam&amp;anho</string>
    </property>
   </action>
   <action name="actionCloseWindow">

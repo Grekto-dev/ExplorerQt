@@ -692,7 +692,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     if(parts.terminal) parts.terminal->setVisible(terminalConfigured);
     relabel(extractTo, QObject::tr("Extrair T&udo…"));
     relabel(extractHere, QObject::tr("Extrair a&qui"));
-    relabel(menu->cutAction(), QObject::tr("Rec&ortar"));
+    relabel(menu->cutAction(), QObject::tr("R&ecortar"));
     relabel(menu->copyAction(), QObject::tr("Cop&iar"));
     relabel(menu->pasteAction(), QObject::tr("Co&lar"));
     relabel(menu->deleteAction(), QObject::tr("E&xcluir"));
@@ -727,7 +727,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     if(!dirs.empty() && !trash && (allDirs || mixed)) {
         const Fm::FilePath first = dirs.front()->path();
         const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
-        pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("&Desafixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [dirs] {
+        pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("De&safixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [dirs] {
             auto bookmarks = Fm::Bookmarks::globalInstance();
             for(const auto& f : dirs) {
                 const auto& path = f->path();
@@ -748,7 +748,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     if(!trash && !plainFiles.empty() && !defaultTextEditorName().isEmpty()) {
         QStringList paths;
         for(const auto& f : plainFiles) paths << nativePath(f->path());
-        editor = makeAction(menu, QObject::tr("Editar no editor de &texto"), menu, [paths] { launchInTextEditor(paths); });
+        editor = makeAction(menu, QObject::tr("Editar no e&ditor de texto"), menu, [paths] { launchInTextEditor(paths); });
         editor->setIcon(QIcon::fromTheme(QStringLiteral("accessories-text-editor")));
         editor->setObjectName(QStringLiteral("explorerClassicEditor"));
         editor->setToolTip(QObject::tr("Abre no editor de texto padrão: %1").arg(defaultTextEditorName()));
@@ -820,8 +820,8 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     for(QAction* a : menu->actions())
         if(!a->isSeparator() && !named.contains(a)) extras << a;
     relabel(menu->sortAction(), QObject::tr("&Classificar por"));
-    relabel(menu->showHiddenAction(), QObject::tr("Mostrar arquivos o&cultos"));
-    relabel(menu->selectAllAction(), QObject::tr("Selecionar &tudo"));
+    relabel(menu->showHiddenAction(), QObject::tr("Mostrar arq&uivos ocultos"));
+    relabel(menu->selectAllAction(), QObject::tr("&Selecionar tudo"));
     relabel(menu->pasteAction(), QObject::tr("Co&lar"));
     relabel(terminal, QObject::tr("Abrir no &Terminal"), true);
     if(terminal) terminal->setVisible(terminalConfigured);

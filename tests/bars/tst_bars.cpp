@@ -13,6 +13,8 @@
 #include <QtTest>
 #include <QAction>
 #include <QApplication>
+#include <QMenu>
+#include <QMenuBar>
 #include <QPainter>
 #include <QImage>
 #include <QPalette>
@@ -268,6 +270,63 @@ private Q_SLOTS:
         const QImage flipped = paintIcon(button->icon(), 20);
         QVERIFY(hasInk(flipped));
         QVERIFY2(flipped != beforePixels, "the glyph must change with the scheme");
+    }
+
+private:
+    // Wave 7, L-01. Two entries of one menu must not share a mnemonic (Alt+letter would only ever reach the first): "Data de &modificação"
+    // and "Ta&manho" both used M in Classificar, and "mai&úsculas" needed a key a pt-BR keyboard does not have. Letters compare case- and
+    // accent-insensitively, as the user types them.
+    static QChar mnemonicOf(const QString& text, bool fold = true) {
+        for(int i = 0; i + 1 < text.size(); ++i) {
+            if(text.at(i) != QLatin1Char('&')) continue;
+            if(text.at(i + 1) == QLatin1Char('&')) { ++i; continue; }   // "&&" is a literal ampersand
+            if(!fold) return text.at(i + 1);
+            const QString folded = QString(text.at(i + 1)).normalized(QString::NormalizationForm_D);
+            return folded.at(0).toLower();
+        }
+        return QChar();
+    }
+    static QStringList mnemonicClashes(const QList<QAction*>& actions) {
+        QHash<QChar, QString> seen; QStringList clashes;
+        for(QAction* a : actions) {
+            if(a->isSeparator()) continue;
+            const QChar m = mnemonicOf(a->text());
+            if(m.isNull()) continue;
+            if(seen.contains(m)) clashes << QStringLiteral("'%1': \"%2\" and \"%3\"").arg(m).arg(seen.value(m), a->text());
+            else seen.insert(m, a->text());
+        }
+        return clashes;
+    }
+private Q_SLOTS:
+    void mnemonicsAreUniqueInEveryMenuOfTheWindow() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        QStringList report; int menus = 0;
+        const auto check = [&](const QString& name, const QList<QAction*>& actions) { ++menus; for(const QString& c : mnemonicClashes(actions)) report << name + QStringLiteral(": ") + c; };
+        for(QMenu* menu : w.findChildren<QMenu*>()) check(menu->objectName().isEmpty() ? menu->title() : menu->objectName(), menu->actions());
+        for(QMenuBar* bar : w.findChildren<QMenuBar*>()) check(QStringLiteral("menubar"), bar->actions());
+        QVERIFY2(menus >= 10, "the window's menus must be found");
+        QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated mnemonics:\n") + report.join(QLatin1Char('\n'))));
+    }
+    // Classificar: every entry has a mnemonic and it is a plain letter (the Alt+key of a pt-BR keyboard), not an accented one.
+    void sortMenuMnemonicsAreDistinctPlainLetters() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* sorting = w.findChild<QMenu*>(QStringLiteral("menuSorting")); QVERIFY(sorting);
+        QSet<QChar> letters; int entries = 0;
+        for(QAction* a : sorting->actions()) {
+            if(a->isSeparator()) continue;
+            ++entries;
+            const QChar raw = mnemonicOf(a->text(), false), m = mnemonicOf(a->text());
+            QVERIFY2(!m.isNull(), qPrintable(a->text()));
+            QVERIFY2(raw.toLower() >= QLatin1Char('a') && raw.toLower() <= QLatin1Char('z'), qPrintable(QStringLiteral("not a plain letter: ") + a->text()));
+            QVERIFY2(!QKeySequence::mnemonic(a->text()).isEmpty(), qPrintable(a->text()));
+            QVERIFY2(!letters.contains(m), qPrintable(QStringLiteral("repeated: ") + a->text()));
+            letters.insert(m);
+        }
+        QVERIFY2(entries >= 12, "Classificar lists the sort fields and options");
     }
 
 private:

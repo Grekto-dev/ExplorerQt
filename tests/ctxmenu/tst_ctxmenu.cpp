@@ -586,6 +586,39 @@ private Q_SLOTS:
         QTRY_COMPARE(w.findChildren<TabPage*>().size(), 2);
     }
 
+    // Wave 7, L-01: no two entries of one context menu (or of a submenu of it) share a mnemonic; letters compare case/accent-insensitively.
+    static void collectMnemonicClashes(QMenu* m, const QString& path, QStringList& report, int& menus) {
+        ++menus;
+        QHash<QChar, QString> seen;
+        for(QAction* a : m->actions()) {
+            if(a->isSeparator()) continue;
+            const QString t = a->text();
+            for(int i = 0; i + 1 < t.size(); ++i) {
+                if(t.at(i) != QLatin1Char('&')) continue;
+                if(t.at(i + 1) == QLatin1Char('&')) { ++i; continue; }
+                const QChar k = QString(t.at(i + 1)).normalized(QString::NormalizationForm_D).at(0).toLower();
+                if(seen.contains(k)) report << QStringLiteral("%1: '%2' in \"%3\" and \"%4\"").arg(path).arg(k).arg(seen.value(k), t);
+                else seen.insert(k, t);
+                break;
+            }
+            if(a->menu()) collectMnemonicClashes(a->menu(), path + QLatin1Char('/') + plain(t), report, menus);
+        }
+    }
+    void mnemonicsAreUniqueInTheClassicMenus() {
+        settings().setClassicContextMenu(true);
+        MainWindow w(path(root_->path()));
+        w.show();
+        QStringList report; int menus = 0;
+        const auto inspect = [&](const QString& name) { return [&, name](QMenu* m) { collectMnemonicClashes(m, name, report, menus); }; };
+        rightClick(w, QStringLiteral("Documentos"), inspect(QStringLiteral("pasta")));
+        rightClick(w, QStringLiteral("a.txt"), inspect(QStringLiteral("arquivo")));
+        rightClick(w, QStringLiteral("pacote.zip"), inspect(QStringLiteral("zip")));
+        rightClickMany(w, {QStringLiteral("a.txt"), QStringLiteral("Documentos")}, inspect(QStringLiteral("selecao mista")));
+        rightClick(w, QString(), inspect(QStringLiteral("fundo")));
+        QVERIFY2(menus >= 8, "the menus and their submenus must be inspected");
+        QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated mnemonics:\n") + report.join(QLatin1Char('\n'))));
+    }
+
     void keyboardArrowsEscapeMnemonics() {
         settings().setClassicContextMenu(true);
         MainWindow w(path(root_->path()));
