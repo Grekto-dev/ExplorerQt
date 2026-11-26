@@ -111,6 +111,7 @@ private Q_SLOTS:
     }
     void init() { qputenv("EXPLORER_MSGBOX_SHADOW", "0"); }
     void cleanup() {
+        ExplorerMessageBoxFilter::setYesNoEscapeIsNo(false);
         for(QWidget* w : QApplication::topLevelWidgets()) if(w->isVisible() && (qobject_cast<QMessageBox*>(w) || qobject_cast<ExplorerMessageBox*>(w))) w->hide();   // close() is ignored by a box without an escape button
     }
 
@@ -502,6 +503,106 @@ private Q_SLOTS:
             QVERIFY(box.isVisible());
             box.close();
         }
+    }
+    // The app's policy (Application turns it on): an EXISTING Yes / No question without Cancel (libfm's "delete the selected file(s)?",
+    // the app's own confirmations) closes with No on Esc / X -- as before the boxes were dressed -- and never answers Yes. The Windows rule
+    // (Esc ignored, X disabled) stays the default of the filter and of every other kind of box.
+    void escOnAYesNoDeleteQuestionClosesWithNoAndDeletesNothing() {
+        ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString victim = dir.filePath(QStringLiteral("a.txt"));
+        QFile f(victim);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("x");
+        f.close();
+        // exactly what libfm's FileOperation::deleteFiles(prompt = true) does: a static warning(), Yes | No, default No
+        auto prompt = [&] {
+            return QMessageBox::warning(nullptr, QStringLiteral("Confirm"), QStringLiteral("Do you want to delete the selected file(s)?"),
+                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+        };
+        bool closedByEsc = false;
+        QTimer::singleShot(100, qApp, [&] {
+            auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            QVERIFY(box);
+            auto* panel = ExplorerMessageBoxFilter::panelOf(box);
+            QVERIFY(panel);
+            QVERIFY(panel->chrome()->closeEnabled());   // the X works too
+            closedByEsc = true;
+            key(box, Qt::Key_Escape);
+        });
+        const int answer = prompt();
+        QVERIFY(closedByEsc);
+        QCOMPARE(answer, int(QMessageBox::No));
+        if(answer == QMessageBox::Yes) QFile::remove(victim);   // the call site's own logic
+        QVERIFY(QFile::exists(victim));
+        // the X (close request of the window manager) too
+        QTimer::singleShot(100, qApp, [&] {
+            auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            QVERIFY(box);
+            QTest::mouseClick(ExplorerMessageBoxFilter::panelOf(box)->chrome()->closeButton(), Qt::LeftButton);
+        });
+        QCOMPARE(prompt(), int(QMessageBox::No));
+        // a box that declares its own escape button is not touched by the policy; Yes stays reachable by click / Enter on it
+        QMessageBox own(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::Yes | QMessageBox::No);
+        own.setDefaultButton(QMessageBox::Yes);
+        own.setEscapeButton(QMessageBox::No);
+        QVERIFY(show(&own).isEmpty());
+        QCOMPARE(ExplorerMessageBoxFilter::panelOf(&own)->spec().resolvedEscapeId(), int(QMessageBox::No));
+        own.hide();
+        // named Sim / Nao buttons (YesRole / NoRole), as the Properties window builds them, close with Nao
+        QMessageBox named(QMessageBox::Question, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::NoButton);
+        auto* yes = named.addButton(QStringLiteral("Sim"), QMessageBox::YesRole);
+        auto* no = named.addButton(QStringLiteral("Não"), QMessageBox::NoRole);
+        QVERIFY(show(&named).isEmpty());
+        QTimer::singleShot(0, &named, [&] { key(&named, Qt::Key_Escape); });
+        named.exec();
+        QCOMPARE(named.clickedButton(), no);
+        QVERIFY(named.clickedButton() != yes);
+        // not Yes / No: two plain choices keep the Windows rule even with the policy on
+        QMessageBox two;
+        two.setText(QStringLiteral("Escolha"));
+        two.addButton(QStringLiteral("A"), QMessageBox::AcceptRole);
+        two.addButton(QStringLiteral("B"), QMessageBox::AcceptRole);
+        QVERIFY(show(&two).isEmpty());
+        QVERIFY(!ExplorerMessageBoxFilter::panelOf(&two)->chrome()->closeEnabled());
+        key(&two, Qt::Key_Escape);
+        QVERIFY(two.isVisible());
+        two.hide();
+        // and with the policy off (the measured Windows rule) Esc on the same delete question does nothing at all
+        ExplorerMessageBoxFilter::setYesNoEscapeIsNo(false);
+        QMessageBox off(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::Yes | QMessageBox::No);
+        off.setDefaultButton(QMessageBox::No);
+        QVERIFY(show(&off).isEmpty());
+        key(&off, Qt::Key_Escape);
+        QVERIFY(off.isVisible());
+        off.hide();
+        QVERIFY(QFile::exists(victim));
+    }
+    // The merged chrome keeps BOTH close-only looks: the message boxes' (32 x 30 X, title at x = 10) and the conflict comparison list's (46 x 30 X,
+    // title at x = 12, setCloseOnly(true)); the transfer windows' Full caption is the default; one 24 px shadow margin for all of them.
+    void dialogChromeKeepsTheTransferListAndTheMessageBoxCaptions() {
+        QDialog d;
+        auto* chrome = new ExplorerDialogChrome(&d, 500, 300);
+        QCOMPARE(chrome->caption(), ExplorerDialogChrome::Caption::Full);
+        QCOMPARE(chrome->closeButtonRect().size(), QSize(46, 30));
+        QVERIFY(chrome->minimizeButton()->isVisibleTo(&d));
+        QVERIFY(!chrome->closeOnly());
+        QVERIFY(chrome->margin() == 0 || chrome->margin() == ExplorerDialogChrome::kShadowMargin);   // 24 under a compositor (xcb), 0 elsewhere
+        chrome->setCloseOnly(true);   // the list page of the conflict dialog
+        QCOMPARE(chrome->caption(), ExplorerDialogChrome::Caption::ListClose);
+        QVERIFY(chrome->closeOnly());
+        QCOMPARE(chrome->closeButtonRect().size(), QSize(46, 30));
+        QVERIFY(!chrome->minimizeButton()->isVisibleTo(&d));
+        QCOMPARE(chrome->closeButtonRect().right(), chrome->margin() + 500 - 2);   // ends on the column inside the right border
+        chrome->setCaption(ExplorerDialogChrome::Caption::CloseOnly);   // a message box
+        QVERIFY(!chrome->closeOnly());
+        QCOMPARE(chrome->closeButtonRect().size(), QSize(32, 30));
+        chrome->setCloseOnly(false);
+        QCOMPARE(chrome->caption(), ExplorerDialogChrome::Caption::Full);
+        QCOMPARE(chrome->closeButtonRect().size(), QSize(46, 30));
+        QVERIFY(chrome->minimizeButton()->isVisibleTo(&d));
+        QCOMPARE(ExplorerDialogChrome::kShadowMargin, PCManFM::ExplorerWindowShape::kDialogShadowMargin);
     }
     void codeCanAlwaysDismissABoxWithoutAnEscapeButton() {   // reject() / close() from code (tests, shutdown) must never hang on the Win32 rule
         {

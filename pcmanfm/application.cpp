@@ -122,6 +122,7 @@ Application::Application(int& argc, char** argv):
     // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:
     // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.
     ExplorerMessageBoxFilter::install(this);
+    ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);   // existing Yes / No questions (libfm's delete / trash prompts too): Esc = No, never a destructive answer
     underWayland_ = QGuiApplication::platformName() == QStringLiteral("wayland");
 
     // QDBusConnection::sessionBus().registerObject("/org/pcmanfm/Application", this);

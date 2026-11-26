@@ -283,6 +283,11 @@ public:
     static void setEnabled(bool enabled);                // ignored while EXPLORER_MSGBOX_SKIN is set
     static void setProfile(ExplorerMessageBoxSpec::Profile profile);
     static ExplorerMessageBoxSpec::Profile profile();
+    // App policy for the EXISTING Yes / No questions without Cancel (libfm's \"Confirm\" prompts, the app's own): Esc / X answer No -- the safe
+    // answer, as before the boxes were dressed -- instead of Windows' MessageBox rule (Esc ignored, X disabled). Default off (the measured
+    // rule); Application turns it on. A box that declares its own escape button (setEscapeButton) is never affected.
+    static void setYesNoEscapeIsNo(bool on);
+    static bool yesNoEscapeIsNo();
     static void setAppearance(ExplorerMessageBoxSpec::Appearance appearance);
     // After a box has been shown: the panel dressing it (null when it was left alone) and why not.
     static ExplorerMessageBoxPanel* panelOf(const QMessageBox* box);

@@ -878,6 +878,7 @@ namespace {
 bool g_enabled = ExplorerMessageBoxFilter::kEnabledByDefault;
 Spec::Profile g_profile = ExplorerMessageBoxFilter::kDefaultProfile;
 Spec::Appearance g_appearance = Spec::Appearance::FollowApp;
+bool g_yesNoEscapeIsNo = false;
 QPointer<ExplorerMessageBoxFilter> g_filter;
 
 // The record a dressed (or deliberately left alone) QMessageBox carries.
@@ -962,6 +963,17 @@ Spec ExplorerMessageBoxFilter::specFor(const QMessageBox* box) {
         for(int i = 0; i < list.size(); ++i)
             if(box->buttonRole(list[i]) == QMessageBox::RejectRole) { ++rejects; rejectId = s.buttons[i].id; }
         if(rejects == 1) esc = rejectId;
+        // The app's own policy (ExplorerMessageBoxFilter::setYesNoEscapeIsNo): a Yes / No question without Cancel closes with No on Esc / X,
+        // as it did before the boxes were dressed; the Win32 rule (nothing happens) stays for every other box.
+        if(esc == -2 && g_yesNoEscapeIsNo) {
+            int yes = 0, no = 0, noId = -2;
+            for(int i = 0; i < list.size(); ++i) {
+                const QMessageBox::ButtonRole r = box->buttonRole(list[i]);
+                if(r == QMessageBox::YesRole) ++yes;
+                if(r == QMessageBox::NoRole) { ++no; noId = s.buttons[i].id; }
+            }
+            if(yes == 1 && no == 1 && list.size() == 2) esc = noId;
+        }
     }
     if(esc == -2 && g_profile != Spec::Profile::Win32) esc = -1;   // the Explorer's own rule (resolvedEscapeId) decides: a lone No closes
     s.escapeId = esc;
@@ -984,6 +996,8 @@ bool ExplorerMessageBoxFilter::enabled() {
 void ExplorerMessageBoxFilter::setEnabled(bool on) { g_enabled = on; }
 void ExplorerMessageBoxFilter::setProfile(Spec::Profile p) { g_profile = p; }
 Spec::Profile ExplorerMessageBoxFilter::profile() { return g_profile; }
+void ExplorerMessageBoxFilter::setYesNoEscapeIsNo(bool on) { g_yesNoEscapeIsNo = on; }
+bool ExplorerMessageBoxFilter::yesNoEscapeIsNo() { return g_yesNoEscapeIsNo; }
 void ExplorerMessageBoxFilter::setAppearance(Spec::Appearance a) { g_appearance = a; }
 
 ExplorerMessageBoxPanel* ExplorerMessageBoxFilter::panelOf(const QMessageBox* box) {
