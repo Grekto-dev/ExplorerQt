@@ -676,7 +676,11 @@ void ExplorerMessageBoxPanel::build() {
     const int top = mg + m_.titleHeight;
     int limitW = 1 << 20, limitH = 1 << 20;
     if(const QScreen* screen = screenFor(host_ ? host_->parentWidget() : nullptr)) {
-        limitW = qRound(screen->availableGeometry().width() * 0.9) - 2 * mg;
+        const int sw = screen->availableGeometry().width();
+        // QMessageBox::showEvent runs its own sizing AFTER ours and clips the window to a hard limit (QMessageBoxPrivate::updateSize: the
+        // screen width - 480, at most 1000 px; the whole screen below 1025 px): a wider panel would be cropped, so it never asks for more.
+        const int qtHardLimit = sw <= 1024 ? sw : std::min(sw - 480, 1000);
+        limitW = std::min(qRound(sw * 0.9), qtHardLimit) - 2 * mg;
         limitH = qRound(screen->availableGeometry().height() * 0.9) - 2 * mg;
     }
     const int colLimit = std::max(120, limitW - textX - textRight);

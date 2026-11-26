@@ -1092,6 +1092,8 @@ private Q_SLOTS:
                 if(!show(&box).isEmpty()) { problems << tag + QStringLiteral(" not exposed"); continue; }
                 auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
                 if(!panel) { problems << tag + QStringLiteral(" not dressed: ") + ExplorerMessageBoxFilter::notDressedReason(&box); box.close(); continue; }
+                // the WINDOW is as big as the panel needs: Qt's own sizing of a QMessageBox (hard limit 1000 px wide) must not crop the frame
+                if(box.size() != panel->outerSize()) problems << QStringLiteral("%1: the window is %2x%3 but the panel needs %4x%5 (cropped)").arg(tag).arg(box.width()).arg(box.height()).arg(panel->outerSize().width()).arg(panel->outerSize().height());
                 const QRect frame = QRect(box.mapToGlobal(panel->frameRect().topLeft()), panel->frameRect().size());
                 if(!avail.contains(frame)) problems << QStringLiteral("%1: frame %2x%3 at %4,%5 outside the %6x%7 screen").arg(tag).arg(frame.width()).arg(frame.height()).arg(frame.x()).arg(frame.y()).arg(avail.width()).arg(avail.height());
                 if(frame.width() > avail.width() * 0.91 || frame.height() > avail.height() * 0.91) problems << QStringLiteral("%1: frame %2x%3 over ~90 % of the screen").arg(tag).arg(frame.width()).arg(frame.height());
@@ -1119,6 +1121,7 @@ private Q_SLOTS:
                         if(bottom > area->viewport()->height() + 1) problems << QStringLiteral("%1: the last line is not reachable (bottom %2 > view %3)").arg(tag).arg(bottom).arg(area->viewport()->height());
                     }
                 }
+                save(shotOf(&box), QStringLiteral("oversize-%1-p%2").arg(c.name).arg(int(profile)));
                 // reachable: a click on the first button answers
                 QAbstractButton* target = panel->defaultButton();
                 QTimer::singleShot(0, &box, [&] { QTest::mouseClick(target, Qt::LeftButton); });
