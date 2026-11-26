@@ -14,6 +14,7 @@
 #include "explorerwindowshape.h"
 #include <QFontDatabase>
 #include <QApplication>
+#include <QCoreApplication>
 #include <QClipboard>
 #include <QDir>
 #include <QFile>
@@ -665,6 +666,7 @@ void compressSelectionToZip(QWidget* parent, const Fm::FilePath& folder, const F
 }
 
 class TitleBar : public QWidget {
+    Q_DECLARE_TR_FUNCTIONS(PCManFM::TitleBar)
 public:
     TitleBar(QWidget* parent, TabBar* tabs, QAction* newTab) : QWidget(parent), tabs_(tabs) {
         setObjectName(QStringLiteral("explorerTitleBar")); setFixedHeight(ExplorerTokens::kStripHeight + 1);   // 38 + 1px divider (painted below)

@@ -18,7 +18,7 @@ namespace PCManFM {
 namespace ExplorerMenuConfig {
 namespace {
 
-QString tr(const char* s) { return QCoreApplication::translate("ExplorerMenuConfig", s); }
+QString tr(const char* s) { return QCoreApplication::translate("PCManFM::ExplorerMenuConfig", s); }
 QString L(const char* s) { return QString::fromUtf8(s); }
 
 constexpr unsigned kFile = 1u << int(TargetType::File), kFolder = 1u << int(TargetType::Folder), kDrive = 1u << int(TargetType::Drive),
@@ -31,40 +31,40 @@ const QList<BuiltinInfo>& catalog() {
         const Surface I = Surface::Item, B = Surface::Background;
         QList<BuiltinInfo> l;
         const auto add = [&](const char* id, const char* label, Surface s, unsigned t) { l.push_back(BuiltinInfo{id, label, s, t}); };
-        add("open", "Abrir", I, kFile | kFolder | kDrive);
-        add("openNewTab", "Abrir em nova guia", I, kFolder | kDrive);
-        add("openNewWindow", "Abrir em nova janela", I, kFolder | kDrive);
-        add("pin", "Fixar no Acesso rápido", I, kFolder | kDrive);
-        add("editor", "Editar no editor de texto", I, kFile);
-        add("terminal", "Abrir no Terminal", I, kFolder);
-        add("openWith", "Abrir com", I, kFile | kFolder);
-        add("extractTo", "Extrair Tudo…", I, kFile);
-        add("extractHere", "Extrair aqui", I, kFile);
-        add("copyPath", "Copiar como caminho", I, kFile | kFolder);
-        add("extras", "Outros itens do sistema", I, kFile | kFolder);
-        add("sendTo", "Enviar para", I, kFile | kFolder);
-        add("create", "Novo", I, kFolder);
-        add("cut", "Recortar", I, kFile | kFolder);
-        add("copy", "Copiar", I, kFile | kFolder);
-        add("paste", "Colar", I, kFolder);
-        add("eject", "Ejetar", I, kDrive);
-        add("unTrash", "Restaurar", I, kFile | kFolder);
-        add("shortcut", "Criar atalho", I, kFile | kFolder);
-        add("delete", "Excluir", I, kFile | kFolder);
-        add("rename", "Renomear", I, kFile | kFolder);
-        add("properties", "Propriedades", I, kFile | kFolder | kDrive);
-        add("view", "Exibir", B, kBackground);
-        add("sort", "Classificar por", B, kBackground);
-        add("group", "Agrupar por", B, kBackground);
-        add("refresh", "Atualizar", B, kBackground);
-        add("paste", "Colar", B, kBackground);
-        add("terminal", "Abrir no Terminal", B, kBackground);
-        add("selectAll", "Selecionar tudo", B, kBackground);
-        add("showHidden", "Mostrar arquivos ocultos", B, kBackground);
-        add("extras", "Outros itens do sistema", B, kBackground);
-        add("create", "Novo", B, kBackground);
-        add("addNetwork", "Adicionar um local de rede", B, kBackground);
-        add("properties", "Propriedades", B, kBackground);
+        add("open", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir"), I, kFile | kFolder | kDrive);
+        add("openNewTab", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir em nova guia"), I, kFolder | kDrive);
+        add("openNewWindow", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir em nova janela"), I, kFolder | kDrive);
+        add("pin", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Fixar no Acesso rápido"), I, kFolder | kDrive);
+        add("editor", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Editar no editor de texto"), I, kFile);
+        add("terminal", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir no Terminal"), I, kFolder);
+        add("openWith", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir com"), I, kFile | kFolder);
+        add("extractTo", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Extrair Tudo…"), I, kFile);
+        add("extractHere", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Extrair aqui"), I, kFile);
+        add("copyPath", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Copiar como caminho"), I, kFile | kFolder);
+        add("extras", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Outros itens do sistema"), I, kFile | kFolder);
+        add("sendTo", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Enviar para"), I, kFile | kFolder);
+        add("create", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Novo"), I, kFolder);
+        add("cut", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Recortar"), I, kFile | kFolder);
+        add("copy", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Copiar"), I, kFile | kFolder);
+        add("paste", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Colar"), I, kFolder);
+        add("eject", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Ejetar"), I, kDrive);
+        add("unTrash", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Restaurar"), I, kFile | kFolder);
+        add("shortcut", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Criar atalho"), I, kFile | kFolder);
+        add("delete", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Excluir"), I, kFile | kFolder);
+        add("rename", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Renomear"), I, kFile | kFolder);
+        add("properties", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Propriedades"), I, kFile | kFolder | kDrive);
+        add("view", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Exibir"), B, kBackground);
+        add("sort", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Classificar por"), B, kBackground);
+        add("group", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Agrupar por"), B, kBackground);
+        add("refresh", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Atualizar"), B, kBackground);
+        add("paste", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Colar"), B, kBackground);
+        add("terminal", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir no Terminal"), B, kBackground);
+        add("selectAll", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Selecionar tudo"), B, kBackground);
+        add("showHidden", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Mostrar arquivos ocultos"), B, kBackground);
+        add("extras", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Outros itens do sistema"), B, kBackground);
+        add("create", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Novo"), B, kBackground);
+        add("addNetwork", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Adicionar um local de rede"), B, kBackground);
+        add("properties", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Propriedades"), B, kBackground);
         return l;
     }();
     return list;
@@ -223,6 +223,8 @@ QJsonObject entryToJson(const Entry& e) {
 }
 
 struct Parser {
+    Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerMenuConfig::Parser)   // its own context: a bare tr() would reach the namespace helper below
+public:
     QList<Problem> errors;
     QList<Problem> warnings;
     int count = 0;
@@ -475,8 +477,7 @@ bool impersonatesStandardLabel(const QString& label) {
         const auto add = [&](const QString& l) { const QString k = labelKey(l); if(!k.isEmpty()) keys.insert(k); };
         for(const auto& b : catalog()) {
             add(L(b.label));
-            add(QCoreApplication::translate("ExplorerMenuEditor", b.label));
-            add(QCoreApplication::translate("ExplorerMenuConfig", b.label));
+            add(QCoreApplication::translate("PCManFM::ExplorerMenuEditor", b.label));
         }
         for(const char* en : {"Open", "Open in new tab", "Open in new window", "Pin to Quick access", "Open in Terminal", "Open with", "Extract All", "Extract here",
                               "Copy as path", "Send to", "New", "Cut", "Copy", "Paste", "Eject", "Restore", "Create shortcut", "Delete", "Rename", "Properties", "View", "Sort by",
