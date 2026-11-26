@@ -56,10 +56,12 @@ class MountTable {
 public:
     static MountTable parse(const QByteArray& mountInfo);                // /proc/self/mountinfo text
     QByteArray fsTypeOf(const QByteArray& path) const;                   // file system of the longest mount point above `path` (empty: unknown)
+    QByteArray mountPointOf(const QByteArray& path) const;               // that mount point itself (empty: unknown)
     bool isRemote(const QByteArray& path) const;                         // the gvfs path shape, or a remote / user-space file system
     int size() const { return int(entries_.size()); }
 private:
     struct Entry { QByteArray mountPoint, fsType; };
+    const Entry* topEntry(const QByteArray& path) const;
     std::vector<Entry> entries_;
 };
 // Whether `path` lies on a file system that must not be touched from the UI (FUSE, gvfs, sshfs, nfs, cifs...), given /proc/self/mountinfo.
@@ -75,16 +77,35 @@ void setMountInfoForTests(const QByteArray& text, bool dropTable = true);   // u
 void clearMountInfoForTests();
 void setMountTableMaxAgeForTests(int ms);             // 0 = the default (10 s)
 int mountTableParseCount();                           // how many times a mount table text was interpreted
-// A worker that does not answer (a dead NFS/FUSE reached through a symlink, invisible to the textual check) is abandoned after a timeout:
-// the request gets an answer with `timedOut`, the worker stays counted as stuck until it returns, and at most kMaxStuckWorkers may be stuck
-// at once (the pool is larger, so ordinary folders keep being served); beyond that, and for a folder already known to hang, requests fail at once.
-constexpr int kMaxStuckWorkers = 4;
+// A worker that does not answer (a dead NFS/FUSE or a yanked disk reached through a symlink, invisible to the textual check) is abandoned after
+// a timeout counted from the moment its scan STARTS (a request that waits in the queue is not stuck): the request gets an answer with
+// `timedOut` and the worker stays counted as stuck until it returns. What is marked as hung is the PLACE: the mount point the worker was in
+// (never "/") and the paths it was touching, so going deeper into the same mount fails at once instead of costing one more worker per level.
+// Scans run on dedicated threads (at most kMaxActiveScans at once; lost workers do not count), so lost workers never starve other folders;
+// a healthy folder is served whatever the number of stuck workers. When an abandoned worker comes back the place is cleared, and a valid
+// answer is handed to the flyout that is still waiting for it / the listing cache (LateResults).
+constexpr int kMaxStuckWorkers = 32;      // beyond this, a request is only served when the mount table proves it local
+constexpr int kMaxActiveScans = 8;        // simultaneous scans that are not abandoned; the rest waits in a queue
 constexpr int kDefaultScanTimeoutMs = 6000;
 void setScanHookForTests(const std::function<void(const QByteArray&)>& hook);   // runs on the worker right before the directory IO
 void setScanTimeoutForTests(int ms);                                   // 0 = the default
+void setMaxActiveScansForTests(int n);                                 // 0 = kMaxActiveScans
 int stuckWorkerCount();                                                // abandoned workers that have not returned yet
+int hungPlaceCount();                                                  // places (mount points / paths) currently marked as hung
+// GUI thread: reads the sub-folders of `dir` on a worker (see above). The future is already started and is completed exactly once.
+QFuture<Listing> startScan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly);
+// What an abandoned worker found after all (a slow but healthy folder): emitted on the GUI thread, only for a valid listing.
+class LateResults : public QObject {
+    Q_OBJECT
+Q_SIGNALS:
+    void arrived(const QByteArray& dir, bool probeOnly, const PCManFM::CrumbIO::Listing& listing);
+};
+LateResults& lateResults();
 // The directory's sub-folders (symlinks to folders included). `probeOnly` stops at the first one. Runs off the GUI thread.
-Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled);
+// `touching` (optional) is told every path before it is touched (each step of the link resolution, then the folder): it records where the
+// worker is for the watchdog, and returning false (that place is known to hang) ends the scan with `timedOut` before any IO.
+Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled,
+             const std::function<bool(const QByteArray&)>& touching = {});
 }  // namespace CrumbIO
 
 // The sub-folder list that opens under a chevron: text only, rounded, anchored to the chevron box, at most kMaxRows visible.
@@ -225,6 +246,8 @@ public:
     static void clearListingCacheForTests();
     bool flyoutLoading() const { return flyout_ && flyout_->isLoading(); }
     bool probeBusyForTests() const { return probeBusy_; }
+private:
+    void lateArrived(const QByteArray& dir, bool probeOnly, const CrumbIO::Listing& listing);
 };
 
 }  // namespace PCManFM
