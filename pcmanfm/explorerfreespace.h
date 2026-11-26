@@ -55,6 +55,14 @@ public:
     static int debounceMs();
     static int periodMs();
     static int minIntervalMs();
+    // Threads still out (a stuck one included): the number of worker slots in use. For tests and diagnostics.
+    static int workersOut();
+    // Hand-over gate. The application object is where late workers post their answer; once the application starts to be destroyed (a post routine
+    // closes the gate for good) a worker that comes back finds it shut and drops its answer, instead of posting to an object that is going away.
+    // resumeDelivering() is the test seam that opens it again.
+    static void stopDelivering();
+    static void resumeDelivering();
+
     // Test seam: shorter timings (0/negative = the default of that one).
     static void setTimings(int debounce, int period, int minInterval);
     // How long a query may run before its answer is given up on (ms; 0/negative = the default, 5000). Test seam as well.

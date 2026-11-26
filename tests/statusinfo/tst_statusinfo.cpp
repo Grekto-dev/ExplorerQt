@@ -26,6 +26,7 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <memory>
 #include <mutex>
 #include <sys/resource.h>
 
@@ -69,17 +70,42 @@ struct FakeDrives {
 };
 
 // A drive that never answers (a dead NFS/FUSE mount): every path under /hung blocks until released; anything else answers at once.
+// The worker that waits here is a detached thread of the code under test: it must be GONE from this object before the object dies (the tests keep it
+// on their stack), so the destructor releases and waits for every worker still inside answer(). Without that the worker woke up in a mutex/condition
+// variable whose stack slot the next test step already reused (SIGSEGV / glibc "mutex->__data.__owner == 0" abort, about one run in ten under load).
+std::atomic<int> g_hungAfterDeath{0};   // workers that were still running in answer() when their HungDrives was gone (must stay 0)
 struct HungDrives {
     std::mutex m;
     std::condition_variable cv;
     bool released = false;
+    bool hungAnswersValid = false;      // a released stuck call answers with a real capacity (to prove a late answer is not delivered)
+    int inside = 0;                     // workers currently in answer()
+    int lingerMs = 0;                   // test knob: how long a woken worker keeps running before it leaves answer()
     QHash<QString, int> calls;
+    const std::shared_ptr<std::atomic<bool>> alive = std::make_shared<std::atomic<bool>>(true);
+    ~HungDrives() {
+        release();
+        { std::unique_lock<std::mutex> lock(m); cv.wait(lock, [&] { return inside == 0; }); }
+        alive->store(false);
+    }
     Info answer(const QString& where) {
         std::unique_lock<std::mutex> lock(m);
         ++calls[where];
-        if(where.startsWith(QStringLiteral("/hung"))) cv.wait_for(lock, std::chrono::seconds(25), [&] { return released; });
+        ++inside;
+        const bool hungPath = where.startsWith(QStringLiteral("/hung"));
+        const auto stillThere = alive;                  // the one thing a worker may look at once this object is gone
+        const int linger = lingerMs;
+        if(hungPath) cv.wait_for(lock, std::chrono::seconds(25), [&] { return released; });
+        if(hungPath && linger > 0) {
+            lock.unlock();
+            QThread::msleep(unsigned(linger));
+            if(!stillThere->load()) { ++g_hungAfterDeath; return Info(); }   // the object is gone: touch nothing of it
+            lock.lock();
+        }
         Info out;
-        if(!where.startsWith(QStringLiteral("/hung"))) { out.valid = true; out.freeBytes = kGiB; out.totalBytes = 2 * kGiB; }
+        if(!hungPath || hungAnswersValid) { out.valid = true; out.freeBytes = kGiB; out.totalBytes = 2 * kGiB; }
+        --inside;
+        cv.notify_all();
         return out;
     }
     int count(const QString& where) { std::lock_guard<std::mutex> lock(m); return calls.value(where); }
@@ -146,6 +172,7 @@ private Q_SLOTS:
         QTest::qWait(30);
         QApplication::setPalette(original_);
         ExplorerFreeSpace::setQueryOverride(nullptr);
+        ExplorerFreeSpace::resumeDelivering();
         ExplorerFreeSpace::setTimings(0, 0, 0);
     }
 
@@ -458,6 +485,70 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(healthy.info().valid, 3000);                            // one stuck thread must not starve the others
         QCOMPARE(healthy.info().freeBytes, kGiB);
         hung.release();
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // The crash this suite used to show (one run in ten under load): the test returned while the stuck worker was still waking up inside its own
+    // helper. Forced here with a worker that keeps running 150 ms after it was released: the helper must wait for it before it dies, so the worker is
+    // never left running in an object that is gone. (Before the helper waited, this counted one such worker, every time.)
+    void aStuckWorkerIsGoneFromTheTestStateBeforeThatStateDies() {
+        g_hungAfterDeath = 0;
+        {
+            HungDrives hung;
+            hung.lingerMs = 150;
+            ExplorerFreeSpace::setTimings(20, 0, 60);
+            ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+            ExplorerFreeSpace dead;
+            dead.setActive(true);
+            dead.setLocation(QStringLiteral("/hung/late"));
+            QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/late")) == 1, 3000);
+            hung.release();                                  // the worker wakes up and lingers; the scope ends right now
+        }
+        QTest::qWait(400);                                   // long enough for a lingering worker to look back
+        QCOMPARE(g_hungAfterDeath.load(), 0);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // Events of a stuck query, in every order against its owner: the worker returns after the owner window is gone (nothing is delivered to a dead
+    // object, the worker slot comes back) ...
+    void aWorkerThatReturnsAfterItsOwnerIsGoneFreesItsSlotAndDeliversToNobody() {
+        HungDrives hung;
+        hung.hungAnswersValid = true;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        const int before = ExplorerFreeSpace::workersOut();
+        auto* gone = new ExplorerFreeSpace;
+        gone->setActive(true);
+        gone->setLocation(QStringLiteral("/hung/owner-gone"));
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/owner-gone")) == 1, 3000);
+        QCOMPARE(ExplorerFreeSpace::workersOut(), before + 1);
+        delete gone;                                         // the window closes while its query is stuck in the mount
+        hung.release();
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerFreeSpace::workersOut(), before, 3000);
+        QTest::qWait(60);                                    // the queued hand-over runs now, against nobody
+        ExplorerFreeSpace healthy;
+        healthy.setActive(true);
+        healthy.setLocation(QStringLiteral("/fast/after-owner-gone"));
+        QTRY_VERIFY_WITH_TIMEOUT(healthy.info().valid, 3000);
+        ExplorerFreeSpace::setQueryOverride(nullptr);
+    }
+    // ... and after the application began to be destroyed: the late worker posts nothing to the application object (it may be mid-destruction).
+    void aWorkerThatReturnsAfterShutdownBeganPostsNothing() {
+        HungDrives hung;
+        hung.hungAnswersValid = true;
+        ExplorerFreeSpace::setTimings(20, 0, 60);
+        ExplorerFreeSpace::setQueryOverride([&hung](const QString& w) { return hung.answer(w); });
+        const int before = ExplorerFreeSpace::workersOut();
+        ExplorerFreeSpace space;
+        QList<Info> seen;
+        connect(&space, &ExplorerFreeSpace::changed, this, [&](const Info& i) { seen << i; });
+        space.setActive(true);
+        space.setLocation(QStringLiteral("/hung/shutdown"));
+        QTRY_VERIFY_WITH_TIMEOUT(hung.count(QStringLiteral("/hung/shutdown")) == 1, 3000);
+        ExplorerFreeSpace::stopDelivering();                 // what the application's post routine does when it starts to go away
+        hung.release();
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerFreeSpace::workersOut(), before, 3000);
+        QTest::qWait(100);
+        ExplorerFreeSpace::resumeDelivering();
+        QVERIFY2(seen.isEmpty() && !space.info().valid, "a worker that came back after the shutdown began still delivered its answer");
         ExplorerFreeSpace::setQueryOverride(nullptr);
     }
     void aHungQueryIsGivenUpOnAndNeverQueuedTwiceForTheSamePath() {

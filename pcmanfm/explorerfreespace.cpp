@@ -30,6 +30,11 @@ std::atomic<int> g_workers{0};
 std::atomic<bool> g_limitReported{false};    // the "limit reached" warning is logged once per episode, not at every tick
 std::atomic<int> g_timeout{5000};
 
+// The gate a worker passes to post its answer: closed when the application object starts to be destroyed (see stopDelivering()).
+// Leaked on purpose, like the override: a worker may come back after static destruction.
+std::mutex& deliveryMutex() { static std::mutex& m = *new std::mutex; return m; }
+bool& deliveryClosed() { static bool& closed = *new bool(false); return closed; }
+
 qint64 nowMs() {
     static QElapsedTimer clock = [] { QElapsedTimer t; t.start(); return t; }();
     return clock.elapsed();
@@ -50,6 +55,17 @@ void ExplorerFreeSpace::setTimings(int debounce, int period, int minInterval) {
 
 void ExplorerFreeSpace::setQueryTimeout(int ms) { g_timeout = ms > 0 ? ms : 5000; }
 int ExplorerFreeSpace::queryTimeoutMs() { return g_timeout; }
+
+int ExplorerFreeSpace::workersOut() { return g_workers.load(); }
+
+void ExplorerFreeSpace::stopDelivering() {
+    std::lock_guard<std::mutex> lock(deliveryMutex());   // waits for a post that is under way: after this returns nothing new is posted
+    deliveryClosed() = true;
+}
+void ExplorerFreeSpace::resumeDelivering() {
+    std::lock_guard<std::mutex> lock(deliveryMutex());
+    deliveryClosed() = false;
+}
 
 bool ExplorerFreeSpace::isVirtualLocation(const QString& where) {
     if(where.isEmpty()) return true;
@@ -138,6 +154,8 @@ void ExplorerFreeSpace::setQueryOverride(std::function<Info(const QString&)> fn)
 }
 
 ExplorerFreeSpace::ExplorerFreeSpace(QObject* parent) : QObject(parent) {
+    static std::once_flag registered;
+    std::call_once(registered, [] { qAddPostRoutine([] { ExplorerFreeSpace::stopDelivering(); }); });   // runs first thing when the application object is destroyed
     qRegisterMetaType<PCManFM::ExplorerFreeSpace::Info>();
     debounce_ = new QTimer(this);
     debounce_->setSingleShot(true);
@@ -216,8 +234,13 @@ void ExplorerFreeSpace::start() {
         info = hook ? hook(where) : ExplorerFreeSpace::query(where);
         --g_workers;
         g_limitReported = false;
-        if(QCoreApplication* app = QCoreApplication::instance())
-            QMetaObject::invokeMethod(app, [owner, generation, where, info] { if(owner) { owner->deliver(generation, info); owner->onQueryEnded(where); } }, Qt::QueuedConnection);
+        // The gate is held while posting: the application's post routine (stopDelivering) waits for a post under way and closes it, so the
+        // application object is never posted to once its destruction has begun (a stuck mount can send this worker back at exit, any time).
+        std::lock_guard<std::mutex> gate(deliveryMutex());
+        if(!deliveryClosed()) {
+            if(QCoreApplication* app = QCoreApplication::instance())
+                QMetaObject::invokeMethod(app, [owner, generation, where, info] { if(owner) { owner->deliver(generation, info); owner->onQueryEnded(where); } }, Qt::QueuedConnection);
+        }
     });
     // pthread_create (not std::thread: this library is built without exceptions, and std::thread reports a failure by throwing): a failure to start
     // (the per-user process limit, memory) gives back the slot taken above, otherwise the path would look "still running" and the worker count taken
