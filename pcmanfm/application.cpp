@@ -414,10 +414,24 @@ void Application::init() {
     ensureLibfmCatalogue(*libFm_.translator(), locale, translationDirs(appDir));
     installTranslator(libFm_.translator());
 
+    // Safety net (owner's decision, docs/fidelity/i18n-l6.md): the ~650 strings the app writes in Portuguese in its source have no entry in the
+    // upstream catalogues (de, fr, es...), and a locale without any catalogue of the app would show them in Portuguese in the middle of a foreign
+    // window. Every locale that is neither Portuguese, English nor C/POSIX gets the English catalogue as the base, installed BEFORE its own: the
+    // locale's translations win where they exist, English fills the rest. C/POSIX (no language: scripts, tests) and pt* keep the source language.
+    if(!usesSourceLanguageOrEnglish(locale) && loadCatalogue(fallbackTranslator, QStringLiteral("pcmanfm-qt"), QStringLiteral("en"), translationDirs(appDir))) {
+        installTranslator(&fallbackTranslator);
+    }
+
     // install our own translations, last: it wins over libfm-qt's (see the "Output" override below)
     if(loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, translationDirs(appDir))) {
         installTranslator(&translator);
     }
+}
+
+// pt* is the source language of the app's own strings, en* has its own catalogue, C/POSIX means "no language chosen".
+bool Application::usesSourceLanguageOrEnglish(const QString& locale) {
+    return locale == QLatin1String("C") || locale == QLatin1String("POSIX") || locale.startsWith(QLatin1String("pt"))
+           || locale.startsWith(QLatin1String("en"));
 }
 
 // Directories searched for translations: relocatable ones first, the build-time prefix last.

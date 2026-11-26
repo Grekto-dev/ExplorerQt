@@ -341,11 +341,19 @@ private Q_SLOTS:
             {"pt_BR.UTF-8", {"libfm.open=Abrir", "libfm.openwith=Abrir com...", "libfm.createnew=Criar &Novo(a)", "libfm.selectall=Selecionar &Tudo",
                               "libfm.sorting=Classificação", "libfm.showhidden=Mostrar Ocultos", "libfm.folderprops=Pr&opriedades da Pasta",
                               "libfm.compress=Comprimir", "libfm.properties=Propriedades", "libfm.output=Saída", "qt.cancel=Cancelar", "qt.yes=&Sim",
-                              "app.ascending=Crescente", "app.sortbyname=Nome", "app.noapp=Nenhum aplicativo associado"}},
+                              "app.ascending=Crescente", "app.sortbyname=Nome", "app.noapp=Nenhum aplicativo associado", "app.show=Mostrar", "app.recycling=Reciclando"}},
             {"en_US.UTF-8", {"libfm.open=Open", "libfm.showhidden=Show Hidden", "libfm.output=Output", "qt.cancel=Cancel", "qt.yes=&Yes",
-                             "app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated"}},
+                             "app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated", "app.show=Show", "app.recycling=Recycling"}},
             {"de_DE.UTF-8", {"libfm.open=Öffnen", "libfm.showhidden=Versteckte anzeigen", "libfm.output=Ausgabe", "qt.cancel=Abbrechen", "qt.yes=&Ja",
-                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname", "app.noapp=No application associated"}},
+                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname", "app.noapp=No application associated",
+                             "app.show=Show", "app.recycling=Recycling"}},     // German where de has the string, English (not Portuguese) where it has not
+            // W7R-04: no app catalogue for the locale (fr has no pcmanfm-qt .qm in this prefix; sv_SE neither): the app's own strings in English, never
+            // Portuguese (libfm-qt and Qt may still find their own fr catalogues in the SDK).
+            {"fr_FR.UTF-8", {"app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated",
+                             "app.show=Show", "app.recycling=Recycling"}},
+            {"sv_SE.UTF-8", {"app.ascending=Ascending", "app.show=Show", "app.recycling=Recycling"}},
+            // The C/POSIX locale (no language at all: the tests, scripts) keeps the source language, as documented.
+            {"C", {"app.ascending=Crescente", "app.show=Mostrar", "app.recycling=Reciclando"}},
         };
         for(const auto& e : expect) {
             QProcess child;
@@ -443,6 +451,8 @@ int main(int argc, char** argv) {
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
         line("app.ascending", plain(window.findChild<QAction*>(QStringLiteral("actionAscending"))->text()));
         line("app.sortbyname", plain(window.findChild<QAction*>(QStringLiteral("actionByFileName"))->text()));
+        line("app.show", T("MainWindow", "Mostrar"));                         // a Portuguese source that no upstream catalogue (de, fr...) has
+        line("app.recycling", T("ExplorerTransferDialog", "Reciclando"));      // and one of the dialogs
         PCManFM::Launcher::showNoAppMessage(nullptr);
         line("app.noapp", boxNamed(QStringLiteral("explorerNoAppMessage"))->windowTitle());
         out.flush();
