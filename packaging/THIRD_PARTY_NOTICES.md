@@ -5,12 +5,13 @@ components below. The exact list for a given build is in `share/win11-explorer-q
 
 | Component | Version | License | Where |
 |---|---|---|---|
-| Win11 Explorer Qt (fork of PCManFM-Qt) | 2.4.1-based | GPL-2.0-or-later (`LICENSE`) | `libexec/win11-explorer-qt` |
-| libfm-qt (patched, private overlay) | 2.4.0 + project patches | LGPL-2.1-or-later (`LICENSE.libfm-qt.LGPL-2.1`) | `lib/libfm-qt6.so.17` |
+| Win11 Explorer Qt (fork of PCManFM-Qt) | 2.4.1-based | GPL-2.0-or-later (`LICENSE`) | `libexec/win11-explorer-qt`; the application catalogues `share/win11-explorer-qt/translations/pcmanfm-qt_*.qm` |
+| libfm-qt (patched, private overlay) | 2.4.0 + project patches | LGPL-2.1-or-later (`LICENSE.libfm-qt.LGPL-2.1`) | `lib/libfm-qt6.so.17`; its translation catalogues `share/win11-explorer-qt/translations/libfm-qt_*.qm` (compiled from the libfm-qt translations, same project and license) |
 | Qt 6.8.3: Core, DBus, Gui, Network, Svg, Widgets, XcbQpa + platform/imageformat/iconengine/theme plugins | 6.8.3 (official Qt binaries; only their RPATH is rewritten, see below) | LGPL-3.0-only (`LICENSE.Qt-LGPL-3.0`); also available under GPL-3.0 (`LICENSE.Qt-GPL-3.0`) | `lib/libQt6*.so.6`, `plugins/` |
 | ICU (libicuuc, libicui18n, libicudata) | 73.2 (as shipped inside the Qt binaries) | Unicode/ICU license (MIT style) with the BSD notices for the Lao/Burmese dictionaries and Google double-conversion; the complete upstream `icu4c/LICENSE` of release-73-2 is `LICENSE.ICU` | `lib/libicu*.so.73` |
 | Fluent UI System Icons (subset of 66 SVGs, recoloured; the light folder is composed from the filled and regular glyphs) | 1.1.346 (`microsoft/fluentui-system-icons` @ `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`) | MIT, Copyright (c) 2020 Microsoft Corporation (`LICENSE.Fluent-MIT`) | embedded in `libexec/win11-explorer-qt` (Qt resource); sources in `icons/fluent/` |
 | Selawik (Regular, Bold, Semibold TTF, as released) | 1.01 (`microsoft/Selawik` tag 1.01 @ `b65ff9ce7c4673e75ec5c622924a6b6f61f2f876`) | SIL Open Font License 1.1, Copyright 2015 Microsoft Corporation, Reserved Font Name "Selawik" (`LICENSE.Selawik-OFL`) | embedded in `libexec/win11-explorer-qt` (Qt resource); sources in `fonts/selawik/` (sha256 in `manifest.json`, fetched by `scripts/fetch_selawik.py`) |
+| Qt 6.8.3 translations (qttranslations: the `qtbase_*.qm` catalogues of the standard buttons and the file dialog) | 6.8.3 (official Qt binaries) | "Commercial OR BSD-3-Clause" (`LicenseRef-Qt-Commercial OR BSD-3-Clause` in the qttranslations SBOM of the Qt SDK); this distribution uses the **BSD-3-Clause** option, Copyright (C) The Qt Company Ltd. and other contributors, whose notice and conditions are reproduced in `LICENSE.Qt-translations-BSD-3-Clause` | `share/win11-explorer-qt/translations/qtbase_*.qm` |
 | libmenu-cache | 1.1.0 | GPL-2.0-or-later / LGPL-2.1-or-later (see `copyright.libmenu-cache3`) | `lib/libmenu-cache.so.3` in the user prefix only; the `.deb` depends on the system `libmenu-cache3` instead |
 
 Everything else (glibc, libstdc++, GLib, X11/xcb, GL, fontconfig, freetype, GTK3 ...) comes from the
@@ -27,6 +28,7 @@ under the "or later" option, i.e. GPL-3.0 for the combined binary. libfm-qt is L
   (also https://code.qt.io/cgit/qt/qtbase.git, tag `v6.8.3`). The shipped libraries are the official binaries; the only binary change is the dynamic-section
   RPATH (`$ORIGIN`-relative), rewritten with `patchelf` so that they load from the private prefix. Qt itself bundles
   third-party code (e.g. PCRE2, double-conversion, md4c) under its own licenses; see the Qt source above.
+* Qt translations (qtbase_*.qm): source of the `qttranslations` module in the same Qt 6.8.3 archive above.
 * ICU 73.2 source: https://github.com/unicode-org/icu/releases/tag/release-73-2
 * Fluent UI System Icons source: https://github.com/microsoft/fluentui-system-icons (commit above); the file list and sha256 of each glyph are in `icons/fluent/manifest.json` of the application source. Segoe Fluent Icons / Segoe UI Variable and Windows-extracted icons are not used.
 * libmenu-cache 1.1.0 source: https://github.com/lxde/menu-cache (Ubuntu source package `menu-cache`).

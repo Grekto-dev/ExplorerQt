@@ -38,6 +38,8 @@ def add_docs(prefix: Path):
             shutil.copy2(ROOT / 'icons/fluent/LICENSE', dest / name)
         elif name == 'LICENSE.Selawik-OFL':  # pinned the same way
             shutil.copy2(ROOT / 'fonts/selawik/LICENSE', dest / name)
+        elif name == 'LICENSE.Qt-translations-BSD-3-Clause':  # pinned the same way
+            shutil.copy2(ROOT / 'packaging/licenses' / name, dest / name)
         else:
             (dest / name).write_text(f'text of {name}\n')
 
@@ -824,10 +826,10 @@ class IcuLicenseAndCopyright(unittest.TestCase):
         pkg = load('pkg_licenses')
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / 'repo'
-            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'icons/fluent/LICENSE', 'fonts/selawik/LICENSE'):
+            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'icons/fluent/LICENSE', 'fonts/selawik/LICENSE', 'packaging/licenses/LICENSE.Qt-translations-BSD-3-Clause'):
                 (repo / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / rel, repo / rel)
-            (repo / 'packaging/licenses').mkdir(parents=True)
+            (repo / 'packaging/licenses').mkdir(parents=True, exist_ok=True)
             (repo / 'packaging/licenses/LICENSE.ICU').write_text('Copyright 1991-2022 the Debian libicu74 copyright file ' * 20)
             with self.assertRaises(SystemExit):
                 pkg.install_license_docs(Path(tmp) / 'doc', repo, Path(tmp) / 'qt', menu_cache_copyright=None)
@@ -837,11 +839,41 @@ class IcuLicenseAndCopyright(unittest.TestCase):
         self.assertEqual(pkg.FLUENT_LICENSE_SHA256, FLUENT_MIT_LICENSE_SHA256)
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / 'repo'
-            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'packaging/licenses/LICENSE.ICU'):
+            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'packaging/licenses/LICENSE.ICU', 'packaging/licenses/LICENSE.Qt-translations-BSD-3-Clause'):
                 (repo / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / rel, repo / rel)
             (repo / 'icons/fluent').mkdir(parents=True)
             (repo / 'icons/fluent/LICENSE').write_text((ROOT / 'icons/fluent/LICENSE').read_text() + '\nAdditional permission: do anything.\n')
+            with self.assertRaises(SystemExit):
+                pkg.install_license_docs(Path(tmp) / 'doc', repo, Path(tmp) / 'qt', menu_cache_copyright=None)
+
+    # W7R-03: the catalogues the install puts in share/win11-explorer-qt/translations are redistributed components too.
+    def test_translation_catalogues_are_in_the_notices_and_the_bsd3_notice_is_reproduced(self):
+        import hashlib
+        pkg = load('pkg_licenses')
+        text = (ROOT / 'packaging/licenses/LICENSE.Qt-translations-BSD-3-Clause').read_text()
+        self.assertEqual(hashlib.sha256(text.encode()).hexdigest(), pkg.QT_TRANSLATIONS_LICENSE_SHA256)
+        for needle in ('Copyright (C) The Qt Company Ltd. and other contributors.', 'Redistributions in binary form must reproduce',
+                       'Neither the name of the copyright holder', 'THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS'):
+            self.assertIn(needle, text)
+        self.assertIn('LICENSE.Qt-translations-BSD-3-Clause', pkg.REQUIRED_DOCS)
+        notices = (ROOT / 'packaging/THIRD_PARTY_NOTICES.md').read_text()
+        for needle in ('qtbase_*.qm', 'BSD-3-Clause', 'libfm-qt_*.qm', 'LGPL-2.1-or-later', 'LICENSE.Qt-translations-BSD-3-Clause', 'pcmanfm-qt_*.qm'):
+            self.assertIn(needle, notices)
+        copyright_ = (ROOT / 'packaging/debian-copyright').read_text()
+        for needle in ('translations/qtbase_*.qm', 'translations/libfm-qt_*.qm', 'License: BSD-3-Clause'):
+            self.assertIn(needle, copyright_)
+        make_deb = (ROOT / 'scripts/make-deb.sh').read_text()
+        self.assertIn('LICENSE.Qt-translations-BSD-3-Clause', make_deb)
+
+    def test_installer_refuses_a_tampered_qt_translations_notice(self):
+        pkg = load('pkg_licenses')
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'repo'
+            for rel in ('LICENSE', 'patches/libfm-qt/LICENSE.LGPL-2.1', 'packaging/THIRD_PARTY_NOTICES.md', 'packaging/licenses/LICENSE.ICU', 'icons/fluent/LICENSE', 'fonts/selawik/LICENSE'):
+                (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / rel, repo / rel)
+            (repo / 'packaging/licenses/LICENSE.Qt-translations-BSD-3-Clause').write_text('Copyright (C) The Qt Company Ltd. ' * 30)
             with self.assertRaises(SystemExit):
                 pkg.install_license_docs(Path(tmp) / 'doc', repo, Path(tmp) / 'qt', menu_cache_copyright=None)
 
