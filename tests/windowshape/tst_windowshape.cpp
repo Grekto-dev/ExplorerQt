@@ -393,6 +393,29 @@ private Q_SLOTS:
         QCOMPARE(shape->inputRect(), w->rect());
     }
 
+    // P-05: the raw Shape request is sent only when the X server answered QueryExtension("SHAPE") with present = 1 (xcb closes the whole
+    // connection on a request for an extension the server lacks). The decision, without a server.
+    void theRawShapeRequestNeedsTheExtensionOnTheServer_data() {
+        QTest::addColumn<bool>("onX11"); QTest::addColumn<bool>("known"); QTest::addColumn<bool>("present"); QTest::addColumn<bool>("allowed");
+        QTest::newRow("x11, server has SHAPE") << true << true << true << true;
+        QTest::newRow("x11, server lacks SHAPE") << true << true << false << false;
+        QTest::newRow("x11, no answer from the server") << true << false << false << false;
+        QTest::newRow("x11, no answer yet but present set") << true << false << true << false;
+        QTest::newRow("not X11 (offscreen, Wayland)") << false << true << true << false;
+        QTest::newRow("not X11, nothing known") << false << false << false << false;
+    }
+    void theRawShapeRequestNeedsTheExtensionOnTheServer() {
+        QFETCH(bool, onX11); QFETCH(bool, known); QFETCH(bool, present); QFETCH(bool, allowed);
+        QCOMPARE(ExplorerWindowShape::shapeRequestAllowed(onX11, known, present), allowed);
+    }
+    // Off X11 (this run is offscreen) setInputRect is a quiet no-op and the window keeps taking input in its whole rect.
+    void setInputRectIsANoOpOffX11() {
+        auto w = open();
+        QTest::qWait(50);
+        ExplorerWindowShape::setInputRect(w.get(), QRect(0, 0, 10, 10));
+        QVERIFY(w->isVisible());
+    }
+
     // ---- cost: no window-sized image without a margin, one lookup of the controller per window ---------------------------------------
     void withoutAMarginNoShadowImageIsAllocated() {
         {

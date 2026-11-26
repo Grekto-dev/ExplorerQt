@@ -1,6 +1,6 @@
 # Listas — onda 6 (colunas de Detalhes, ícone selecionado, textos em inglês)
 
-Pedido do usuário (capturas do app real × Windows). Item 1 (segunda divisória da barra lateral) está em `bars-alignment.md` §1c.
+Pedido do usuário (capturas do app real × Windows). Item 1 (segunda divisória da barra lateral) está em `bars-alignment.md` §1c. O recuo direito das duas divisórias foi revertido na onda 7 ao valor medido (largura − 28), a pedido do usuário: `bars-alignment.md` §1d.
 Material de referência: só capturas (clean room), `.state/p5/visual-20261118/vm-{dark,light}-details-full.png` (1440×900, 100 %, claro/escuro),
 `.state/p8/polish-ref/full/`, `.state/p7/ref/` e `.state/p8/w6l-ref/` (capturas novas da VM desta onda e do app).
 

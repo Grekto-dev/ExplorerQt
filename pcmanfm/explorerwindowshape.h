@@ -55,6 +55,9 @@ void publishFrameExtents(QWidget* window, int left, int right, int top, int bott
 // X11 (Shape extension, kind Input): the window takes pointer events only inside `rectDevicePx` (window coordinates in device pixels);
 // everything outside it, e.g. a transparent shadow margin, lets clicks through to what is below. No-op off X11.
 void setInputRect(QWidget* window, const QRect& rectDevicePx);
+// Whether the raw Shape request may be sent: an X11 connection, and the server answered QueryExtension("SHAPE") with `present`. Without it
+// the request is skipped (sending it would make xcb close the connection). Pure decision, no server needed.
+bool shapeRequestAllowed(bool onX11, bool extensionKnown, bool extensionPresent);
 
 }  // namespace ExplorerWindowShape
 

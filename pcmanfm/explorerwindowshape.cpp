@@ -87,6 +87,10 @@ void applyRoundedMask(QWidget* window, qreal radius) {
     window->setMask(QRegion(bitmap));
 }
 
+bool shapeRequestAllowed(bool onX11, bool extensionKnown, bool extensionPresent) {
+    return onX11 && extensionKnown && extensionPresent;
+}
+
 // The window's INPUT region (X Shape extension, kind Input): where the server delivers pointer events to the window; elsewhere they go to
 // whatever lies below. Independent of the bounding shape (setMask), which only decides what is painted. `rect` in device pixels. The
 // request is sent raw (opcode 1, ShapeRectangles) because the xcb-shape development headers are not part of the build.
@@ -94,6 +98,11 @@ void setInputRect(QWidget* window, const QRect& rect) {
     xcb_connection_t* c = x11Connection();
     if(!c || !window->windowHandle()) return;
     static xcb_extension_t shapeExtension = {"SHAPE", 0};
+    // xcb itself shuts the whole connection down when a request names an extension the server lacks (XCB_CONN_CLOSED_EXT_NOTSUPPORTED),
+    // and Qt then aborts: ask first. xcb_get_extension_data runs QueryExtension once per connection and caches the answer in the
+    // connection for this xcb_extension_t, so asking again on every resize costs nothing.
+    const xcb_query_extension_reply_t* extension = xcb_get_extension_data(c, &shapeExtension);
+    if(!shapeRequestAllowed(true, extension != nullptr, extension && extension->present)) return;
     struct Request {
         uint8_t major, minor; uint16_t length;
         uint8_t op, kind, ordering, pad;

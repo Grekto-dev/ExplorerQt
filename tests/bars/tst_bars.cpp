@@ -11,7 +11,11 @@
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
+#include <QAction>
 #include <QApplication>
+#include <QMenu>
+#include <QMenuBar>
+#include <QPainter>
 #include <QImage>
 #include <QPalette>
 #include <QScopeGuard>
@@ -100,9 +104,10 @@ private Q_SLOTS:
         QApplication::setPalette(original_);
     }
 
-    // Item 1 (+ wave 5, item E). The 1 px group divider starts kExplorerNavDividerLeft (10 px, Windows measured) right of the pane edge and
-    // follows the pane width. Windows leaves 28 px free at the right (VM, p8/polish-ref); the USER asked for the vertical edge, so the right
-    // inset is the single constant kExplorerNavDividerRight = 0 and the last column of the line is the last useful column of the pane.
+    // Item 1 (+ wave 7, item G). The 1 px group divider starts kExplorerNavDividerLeft (10 px, Windows measured) right of the pane edge and
+    // follows the pane width. Windows leaves 28 px free at the right (VM, p8/polish-ref: the line ends at width - 28). Wave 5 took the line to
+    // the vertical edge on request; the user did not like it and asked to revert (wave 7): the single constant kExplorerNavDividerRight is back
+    // at 27 and the last column of the line is `pane width - 28` at every width (it still grows with the pane: only the right inset is fixed).
     // Colour #d6d6d6 light / #383838 dark.
     void groupDividerFollowsThePaneWidth_data() {
         QTest::addColumn<bool>("dark");
@@ -117,7 +122,7 @@ private Q_SLOTS:
         show(w);
         auto* split = w.findChild<QSplitter*>(QStringLiteral("splitter")); QVERIFY(split);
         const QColor colour = explorerNavTokens(dark).divider;
-        QCOMPARE(kExplorerNavDividerRight, 0);   // the single, reversible constant
+        QCOMPARE(kExplorerNavDividerRight, 27);   // the single constant: Windows measured, last column = width - 28
         for(const int paneW : {158, 258, 358, 458}) {
             split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
             QTest::qWait(120);
@@ -127,14 +132,15 @@ private Q_SLOTS:
             const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
             QVERIFY2(run.row >= 0, tag.constData());
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
-            // the last column of the line IS the last column of the pane (exact: not a device pixel short of it, not beyond it)
+            // the last column of the line is the one 28 logical px before the pane's right edge (width - 28), not the edge
             QCOMPARE(run.imageWidth, dev(paneW));
-            QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3 (the pane's last column)").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1), qPrintable(QStringLiteral("%1: last %2 want %3 (width - 28)").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 27) - 1)));
+            QVERIFY2(run.last < run.imageWidth - dev(20), qPrintable(QStringLiteral("%1: the line must stop well short of the vertical edge (last %2 of %3)").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth)));
         }
     }
     // Wave 6, item 1. Windows paints a SECOND divider after Início/Galeria/OneDrive, above the pinned folders (VM: same colour, same 10 px left
     // inset, same 33 px gap, line at +16 of the gap; .state/p8/polish-ref/full/nav-*-w0-default.png y=294 and y=614). The app has no Galeria/OneDrive,
-    // so it sits between Início and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight).
+    // so it sits between Início and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight = 27: ends at width - 28).
     void firstGroupDividerSitsBetweenInicioAndThePinnedFolders_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("light") << false; QTest::newRow("dark") << true;
@@ -162,7 +168,7 @@ private Q_SLOTS:
             QVERIFY2(run.row >= 0, tag.constData());
             QCOMPARE(run.row, dev(tree->visualRect(dl).top() + kExplorerNavDividerExtra / 2));
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
-            QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("%1: last %2 want %3").arg(QString::fromLatin1(tag)).arg(run.last).arg(run.imageWidth - 1)));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1), qPrintable(QStringLiteral("%1: last %2 want %3 (width - 28)").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 27) - 1)));
             // no divider inside the group: neither above the other pinned folders nor above Início
             QCOMPARE(dividerRun(tree, colour, QStringLiteral("Documentos")).row, -1);
             QCOMPARE(dividerRun(tree, colour, QStringLiteral("Início")).row, -1);
@@ -170,8 +176,8 @@ private Q_SLOTS:
             QVERIFY(dividerRun(tree, colour).row >= 0);
         }
     }
-    // An odd width (a fractional device width at 150 %): still the last useful column, to the device pixel.
-    void groupDividerReachesTheEdgeOfAnOddPane() {
+    // An odd width (a fractional device width at 150 %): still width - 28, to the device pixel.
+    void groupDividerKeepsTheMeasuredRightInsetOfAnOddPane() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
@@ -185,11 +191,12 @@ private Q_SLOTS:
             QCOMPARE(tree->width(), paneW);
             const Run run = dividerRun(tree, colour);
             QVERIFY2(run.row >= 0, qPrintable(QString::number(paneW)));
-            QVERIFY2(near(run.last, run.imageWidth - 1, dpr() == 1.0 ? 0 : 1), qPrintable(QStringLiteral("pane %1: last %2 of %3 columns").arg(paneW).arg(run.last).arg(run.imageWidth)));
+            QVERIFY2(near(run.last, dev(paneW - 27) - 1, dpr() == 1.0 ? 0 : 1), qPrintable(QStringLiteral("pane %1: last %2 of %3 columns, want %4").arg(paneW).arg(run.last).arg(run.imageWidth).arg(dev(paneW - 27) - 1)));
         }
     }
-    // With a vertical scroll bar the pane's useful columns end where the bar starts: the line stops there and never paints under the bar.
-    void groupDividerStopsAtAVisibleScrollBar() {
+    // With a vertical scroll bar the pane's useful columns end where the bar starts: the line keeps its 28 px inset from THAT edge and never
+    // paints under the bar.
+    void groupDividerStopsBeforeAVisibleScrollBar() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
@@ -207,9 +214,119 @@ private Q_SLOTS:
         const Run run = dividerRun(tree, explorerNavTokens(false).divider);
         QVERIFY(run.row >= 0);
         QCOMPARE(run.imageWidth, dev(tree->viewport()->width()));
-        QVERIFY2(run.last == run.imageWidth - 1, qPrintable(QStringLiteral("last %1 of %2").arg(run.last).arg(run.imageWidth)));
+        QVERIFY2(near(run.last, dev(tree->viewport()->width() - 27) - 1), qPrintable(QStringLiteral("last %1 of %2 (viewport - 28 wanted)").arg(run.last).arg(run.imageWidth)));
         QVERIFY2(barLeft >= tree->viewport()->width() - 1 && barLeft < tree->width(), "the bar sits at the right of the viewport");
         QVERIFY2(run.last < dev(barLeft), qPrintable(QStringLiteral("the line must end before the scroll bar: last %1, bar left %2 px, viewport %3, tree %4").arg(run.last).arg(dev(barLeft)).arg(tree->viewport()->width()).arg(tree->width())));
+    }
+
+    // Wave 7, item H1. "Excluir" of the command bar owns the glyph of the ACTIVE icon set (Fluent or clean, light/dark): applying the
+    // settings (OK / Aplicar in the Options) rebuilt it from the system theme ("user-trash" / "edit-delete", the blue bin). The pixels of
+    // the button's icon, and the icon the action carries, must be exactly what they were before, with the trash switch on AND off.
+    static QImage paintIcon(const QIcon& icon, int side) {
+        QImage image(QSize(qRound(side * dpr()), qRound(side * dpr())), QImage::Format_ARGB32_Premultiplied);
+        image.setDevicePixelRatio(dpr());
+        image.fill(Qt::transparent);
+        QPainter painter(&image);
+        icon.paint(&painter, QRect(0, 0, side, side), Qt::AlignCenter, QIcon::Normal, QIcon::Off);
+        return image;
+    }
+    static bool hasInk(const QImage& image) {
+        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(qAlpha(image.pixel(x, y)) > 64) return true;
+        return false;
+    }
+private Q_SLOTS:
+    void deleteIconKeepsTheSetAfterTheOptionsAreApplied_data() {
+        QTest::addColumn<bool>("dark"); QTest::addColumn<bool>("trash");
+        QTest::newRow("light/trash") << false << true; QTest::newRow("light/delete") << false << false;
+        QTest::newRow("dark/trash") << true << true;   QTest::newRow("dark/delete") << true << false;
+    }
+    void deleteIconKeepsTheSetAfterTheOptionsAreApplied() {
+        QFETCH(bool, dark); QFETCH(bool, trash);
+        setScheme(dark);
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const bool originalTrash = settings.useTrash();
+        const auto restore = qScopeGuard([&] { settings.setUseTrash(originalTrash); });
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* button = named<QToolButton>(w, "explorerDelete"); QVERIFY(button);
+        const QIcon before = button->icon();
+        const QImage beforePixels = paintIcon(before, 20);
+        QVERIFY2(hasInk(beforePixels), "the Excluir glyph of the set must be visible to begin with");
+        const qint64 beforeKey = before.cacheKey();
+        const QString setName = ExplorerIcons::iconSetName();
+        for(const bool value : {trash, !trash, trash}) {
+            settings.setUseTrash(value);
+            w.updateFromSettings(settings);   // what OK / Aplicar in the Options does for every window
+            QTest::qWait(30);
+            const QByteArray tag = QByteArray(value ? "trash" : "delete") + (dark ? " dark" : " light") + " " + setName.toLatin1();
+            QCOMPARE(ExplorerIcons::iconSetName(), setName);
+            QVERIFY2(paintIcon(button->icon(), 20) == beforePixels, tag.constData());
+            QVERIFY2(button->icon().cacheKey() == beforeKey, tag.constData());
+            QVERIFY2(paintIcon(w.findChild<QAction*>(QStringLiteral("actionDelete"))->icon(), 20) == beforePixels, tag.constData());
+            QCOMPARE(button->toolTip(), value ? QStringLiteral("Mover para a Lixeira") : QStringLiteral("Excluir"));   // the label still follows the switch
+        }
+        // and the glyph still follows the colour scheme afterwards (the icon engine, not a snapshot of one scheme)
+        setScheme(!dark);
+        const QImage flipped = paintIcon(button->icon(), 20);
+        QVERIFY(hasInk(flipped));
+        QVERIFY2(flipped != beforePixels, "the glyph must change with the scheme");
+    }
+
+private:
+    // Wave 7, L-01. Two entries of one menu must not share a mnemonic (Alt+letter would only ever reach the first): "Data de &modificação"
+    // and "Ta&manho" both used M in Classificar, and "mai&úsculas" needed a key a pt-BR keyboard does not have. Letters compare case- and
+    // accent-insensitively, as the user types them.
+    static QChar mnemonicOf(const QString& text, bool fold = true) {
+        for(int i = 0; i + 1 < text.size(); ++i) {
+            if(text.at(i) != QLatin1Char('&')) continue;
+            if(text.at(i + 1) == QLatin1Char('&')) { ++i; continue; }   // "&&" is a literal ampersand
+            if(!fold) return text.at(i + 1);
+            const QString folded = QString(text.at(i + 1)).normalized(QString::NormalizationForm_D);
+            return folded.at(0).toLower();
+        }
+        return QChar();
+    }
+    static QStringList mnemonicClashes(const QList<QAction*>& actions) {
+        QHash<QChar, QString> seen; QStringList clashes;
+        for(QAction* a : actions) {
+            if(a->isSeparator()) continue;
+            const QChar m = mnemonicOf(a->text());
+            if(m.isNull()) continue;
+            if(seen.contains(m)) clashes << QStringLiteral("'%1': \"%2\" and \"%3\"").arg(m).arg(seen.value(m), a->text());
+            else seen.insert(m, a->text());
+        }
+        return clashes;
+    }
+private Q_SLOTS:
+    void mnemonicsAreUniqueInEveryMenuOfTheWindow() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        QStringList report; int menus = 0;
+        const auto check = [&](const QString& name, const QList<QAction*>& actions) { ++menus; for(const QString& c : mnemonicClashes(actions)) report << name + QStringLiteral(": ") + c; };
+        for(QMenu* menu : w.findChildren<QMenu*>()) check(menu->objectName().isEmpty() ? menu->title() : menu->objectName(), menu->actions());
+        for(QMenuBar* bar : w.findChildren<QMenuBar*>()) check(QStringLiteral("menubar"), bar->actions());
+        QVERIFY2(menus >= 10, "the window's menus must be found");
+        QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated mnemonics:\n") + report.join(QLatin1Char('\n'))));
+    }
+    // Classificar: every entry has a mnemonic and it is a plain letter (the Alt+key of a pt-BR keyboard), not an accented one.
+    void sortMenuMnemonicsAreDistinctPlainLetters() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); startWindow(w);
+        auto* sorting = w.findChild<QMenu*>(QStringLiteral("menuSorting")); QVERIFY(sorting);
+        QSet<QChar> letters; int entries = 0;
+        for(QAction* a : sorting->actions()) {
+            if(a->isSeparator()) continue;
+            ++entries;
+            const QChar raw = mnemonicOf(a->text(), false), m = mnemonicOf(a->text());
+            QVERIFY2(!m.isNull(), qPrintable(a->text()));
+            QVERIFY2(raw.toLower() >= QLatin1Char('a') && raw.toLower() <= QLatin1Char('z'), qPrintable(QStringLiteral("not a plain letter: ") + a->text()));
+            QVERIFY2(!QKeySequence::mnemonic(a->text()).isEmpty(), qPrintable(a->text()));
+            QVERIFY2(!letters.contains(m), qPrintable(QStringLiteral("repeated: ") + a->text()));
+            letters.insert(m);
+        }
+        QVERIFY2(entries >= 12, "Classificar lists the sort fields and options");
     }
 
 private:
