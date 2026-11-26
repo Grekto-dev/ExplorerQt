@@ -23,6 +23,7 @@
 #include <QAbstractButton>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QTranslator>
 #include <QPointer>
 #include <QTest>
 #include <QTimer>
@@ -42,6 +43,15 @@ using ExplorerTransferFormat::speed;
 
 namespace {
 constexpr double KiB = 1024.0, MiB = 1024.0 * 1024.0, GiB = 1024.0 * 1024.0 * 1024.0;
+
+// A translator that tags every message it is asked about with its context: what reaches the screen through tr() carries the tag.
+class TagTranslator : public QTranslator {
+public:
+    QString translate(const char* context, const char* source, const char*, int) const override {
+        return QStringLiteral("<%1>%2").arg(QString::fromUtf8(context), QString::fromUtf8(source));
+    }
+    bool isEmpty() const override { return false; }
+};
 
 struct DialogFixture {
     QTemporaryDir root;
@@ -1772,6 +1782,43 @@ private Q_SLOTS:
             QVERIFY(focusName(d.get()) != QStringLiteral("conflictListCancel"));
         }
         ExplorerConflictDialog::setInputShieldMsForTesting(0);
+    }
+
+    // ---- W7R-08: the texts of the conflict pages go through tr() (a catalogue can translate them) -----------------------------------
+    void theConflictPagesTextsGoThroughTr() {
+        TagTranslator tag;
+        QVERIFY(QCoreApplication::installTranslator(&tag));
+        const auto texts = [](QWidget* w) {
+            QStringList out;
+            for(auto* l : w->findChildren<QLabel*>()) if(l->objectName() != QLatin1String("conflictSourceFolder") && l->objectName() != QLatin1String("conflictDestinationFolder") && !l->text().isEmpty()) out << l->text();
+            for(auto* b : w->findChildren<QAbstractButton*>()) if(!b->text().isEmpty()) out << b->text();
+            return out;
+        };
+        const auto untagged = [&](QWidget* w, const QString& ctx) {
+            QStringList bad;
+            for(const QString& t : texts(w)) if(t != QStringLiteral("x") && !t.startsWith(QStringLiteral("<") + ctx + QStringLiteral(">"))) bad << t;   // ("x": the summary the caller passes in)
+            return bad;
+        };
+        {
+            std::unique_ptr<ExplorerConflictDialog> d(ExplorerConflictDialog::multiple(QStringLiteral("x"), 3, nullptr, true));
+            QVERIFY2(d->headline().startsWith(QStringLiteral("<ExplorerConflictDialog>")), qPrintable(d->headline()));
+            const QStringList bad = untagged(d.get(), QStringLiteral("ExplorerConflictDialog"));
+            QVERIFY2(bad.isEmpty(), qPrintable(bad.join(QLatin1Char('|'))));
+        }
+        {
+            ExplorerConflictDialog::FileFacts f{QStringLiteral("a.txt"), QStringLiteral("src"), 10, QDateTime(QDate(2026, 1, 2), QTime(3, 4))};
+            std::unique_ptr<ExplorerConflictDialog> d(ExplorerConflictDialog::single(QStringLiteral("x"), f, f, nullptr));
+            QVERIFY2(d->headline().startsWith(QStringLiteral("<ExplorerConflictDialog>")), qPrintable(d->headline()));
+            std::unique_ptr<ExplorerConflictDialog> e(ExplorerConflictDialog::error(QStringLiteral("t"), QStringLiteral("m"), f, nullptr, ExplorerConflictDialog::ErrorChoices::RetrySkipCancel));
+            for(QAbstractButton* b : e->findChildren<QAbstractButton*>()) if(!b->text().isEmpty()) QVERIFY2(b->text().startsWith(QStringLiteral("<ExplorerConflictDialog>")), qPrintable(b->text()));
+        }
+        {
+            auto d = listDialog(vmFixture());
+            const QStringList bad = untagged(d.get(), QStringLiteral("ExplorerConflictListDialog"));
+            QVERIFY2(bad.isEmpty(), qPrintable(bad.join(QLatin1Char('|'))));
+            QVERIFY(!texts(d.get()).isEmpty());
+        }
+        QCoreApplication::removeTranslator(&tag);
     }
 
     // ---- L-3 / L-4 -------------------------------------------------------------------------------------------------------------------

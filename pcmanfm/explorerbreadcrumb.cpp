@@ -1468,7 +1468,7 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
     const auto cached = cache().get(dir);
     bool shown = false;
     if(cached && !cached->entries.isEmpty()) shown = fillFlyout(*cached);
-    if(!shown) flyout->setMessage(QStringLiteral("Carregando…"));
+    if(!shown) flyout->setMessage(tr("Carregando…"));
     const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
     const QRect box(segment->mapToGlobal(QPoint(rtl ? 0 : segment->width() - kChevronWidth, 0)), QSize(kChevronWidth, segment->height()));
     const int top = bar_->mapToGlobal(QPoint(0, bar_->height())).y() + 1;   // f92: the flyout starts ~1 px under the bar
@@ -1505,7 +1505,7 @@ bool BreadcrumbBehavior::fillFlyout(const CrumbIO::Listing& listing) {
     }
     if(names.isEmpty()) return false;
     flyout_->setItems(names, raws);
-    flyout_->setNote(listing.truncated ? QStringLiteral("Mais pastas não listadas (limite de %1)").arg(listing.entries.size()) : QString());
+    flyout_->setNote(listing.truncated ? tr("Mais pastas não listadas (limite de %1)").arg(listing.entries.size()) : QString());
     if(flyoutByKeyboard_ && flyout_->currentRow() < 0) flyout_->setCurrentRow(0);
     return true;
 }
@@ -1514,11 +1514,11 @@ void BreadcrumbBehavior::listingArrived(const QByteArray& dir, const CrumbIO::Li
     if(!flyout_ || dir != flyoutDir_) return;
     if(listing.remote) { closeFlyout(); return; }
     if(listing.unreadable) {
-        flyout_->setMessage(QStringLiteral("Não foi possível abrir a pasta"), false);
+        flyout_->setMessage(tr("Não foi possível abrir a pasta"), false);
         return;
     }
     if(listing.timedOut) {   // a hung folder: the wait is over (the worker was abandoned), say so
-        flyout_->setMessage(QStringLiteral("A pasta não respondeu (tempo esgotado)"), false);
+        flyout_->setMessage(tr("A pasta não respondeu (tempo esgotado)"), false);
         return;
     }
     if(listing.unchanged) {

@@ -12,6 +12,7 @@
 #include <QAccessible>
 #include <QElapsedTimer>
 #include <QProcess>
+#include <QTranslator>
 #include <QSignalSpy>
 #include <QThread>
 #include <QScrollArea>
@@ -53,6 +54,14 @@ struct Gate {
 };
 Gate& gate() { static Gate g; return g; }
 }
+
+class TagTranslator : public QTranslator {
+public:
+    QString translate(const char* context, const char* source, const char*, int) const override {
+        return QStringLiteral("<%1>%2").arg(QString::fromUtf8(context), QString::fromUtf8(source));
+    }
+    bool isEmpty() const override { return false; }
+};
 
 class AddressFlyoutTest : public QObject {
     Q_OBJECT
@@ -660,6 +669,32 @@ private Q_SLOTS:
         QVERIFY2(child.waitForFinished(30000), "the child did not finish");
         QCOMPARE(child.exitStatus(), QProcess::NormalExit);
         QVERIFY2(child.exitCode() == 0, qPrintable(QStringLiteral("exit %1: %2").arg(child.exitCode()).arg(QString::fromLocal8Bit(child.readAllStandardError()))));
+    }
+
+    // ---- W7R-08: the flyout's own texts go through tr() ------------------------------------------------------------------------------
+    void theFlyoutMessagesGoThroughTr() {
+        TagTranslator tag;
+        QVERIFY(QCoreApplication::installTranslator(&tag));
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("trs/aa")));
+        BreadcrumbBehavior::setWorkerDelayForTests(400);
+        auto w = openAt(dir(QStringLiteral("trs/aa")));
+        openChevron(parentSeg(w.get()));
+        QVERIFY(flyout());
+        QVERIFY2(flyout()->property("explorerMessage").toString() == QStringLiteral("<PCManFM::BreadcrumbBehavior>Carregando…"), qPrintable(flyout()->property("explorerMessage").toString()));
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        BreadcrumbBehavior::setWorkerDelayForTests(0);
+        // the folder that does not answer
+        hangDirs({QStringLiteral("trs")});
+        setScanTimeoutForTests(250);
+        BreadcrumbBehavior::clearListingCacheForTests();
+        openChevron(parentSeg(w.get()));
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && flyout()->property("explorerMessage").toString() == QStringLiteral("<PCManFM::BreadcrumbBehavior>A pasta não respondeu (tempo esgotado)"), 3000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QCoreApplication::removeTranslator(&tag);
     }
 
     // ---- the flyout in a real window ---------------------------------------------------------------------------------------------
