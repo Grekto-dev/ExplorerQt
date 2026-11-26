@@ -3338,6 +3338,10 @@ In the folder background menu, “the item” is the folder itself.</translation
         <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
         <translation>The filters of some custom entries require too much work for this selection; they were hidden in this menu.</translation>
     </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Finished, exit code %1. Press Enter to close]</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuConfig::Parser</name>
@@ -5320,6 +5324,16 @@ They might be useful if those folders are created again.</translation>
         <source>Este Computador</source>
         <translation>This PC</translation>
     </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Location is not available</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.
+Acesso negado.</source>
+        <translation>%1 is not accessible.
+Access is denied.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TitleBar</name>
@@ -6530,6 +6544,543 @@ In terminal: %1   Wait for the end: %2
     <message>
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>%1: não é possível alterar permissões (link simbólico ou inexistente)</source>
+        <translation>%1: can't change permissions (symbolic link or item does not exist)</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Couldn't read the item's information.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>A symbolic link has no permissions of its own: open the properties of the target file.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Folders are not run as programs. For a folder, the system execute permission is access to it (Edit…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Only regular files can be run as a program.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>This item's file system is read-only.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Only the owner or an administrator can change permissions.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>it is a symbolic link; the permission belongs to the target file</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>it is not a regular file</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>the file system accepted the change but did not apply the execute permission (common on vfat, ntfs and some FUSE file systems, which have one fixed mode for all files)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>couldn't change the permission: /proc is not mounted (it is needed to change the file without following symbolic links)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>The file name can't be empty or contain “/”.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>An item named “%1” already exists in this folder.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Couldn't rename: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Confirmar Alterações de Atributos</source>
+        <translation>Confirm Attribute Changes</translation>
+    </message>
+    <message>
+        <source>Você escolheu alterar os atributos desta pasta.
+Deseja aplicar a alteração somente a esta pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>You have chosen to change the attributes of this folder.
+Do you want to apply this change to this folder only, or to all subfolders and files as well?</translation>
+    </message>
+    <message>
+        <source>Aplicar alterações somente a esta pasta</source>
+        <translation>Apply changes to this folder only</translation>
+    </message>
+    <message>
+        <source>Aplicar alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Apply changes to this folder, subfolders and files</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properties</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Type of file:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Opens with:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Size on disk:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Modified:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Accessed:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Created:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Attributes:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Contains:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 Properties</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Security</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Change…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Location:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Size:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Read-only</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Hidden</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>On Linux, hiding an item is a matter of its name (starting with a dot). Rename the item to change it.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>All of type %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Multiple types</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>All in %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Multiple locations</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Calculating…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Attributes can only be changed on local items.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 File</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 Files</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 Folder</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 Folders</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(no application)</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Open with</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo para abrir arquivos %1</source>
+        <translation>Choose an app to open this type of file: %1</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>No installed application declares support for this type of file.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Couldn't set the default application.</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Execute</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Allow executing file as program</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>None of the selected items allows changing execution as a program.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Checked: the owner, the group and others who can read the file will also be able to run it. Unchecked: nobody will be able to run it.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+The items have different states: nothing changes until you check or uncheck.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 of %2 items will not be changed (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Multiple items selected: the owner, group and others permissions are edited one item at a time. The option below applies to all regular files in the selection.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Object name:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Group or user names:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Owner)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Group)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Others</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Edit…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>To change permissions, click Edit.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Permissions for
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Allow</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Deny</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>The permissions above are the file system access bits (owner, group and others). “Deny” means the bit is not set.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Read</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Write</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Access folder (execute)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Execute</translation>
+    </message>
+    <message>
+        <source>Permissões</source>
+        <translation>Permissions</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Change permissions</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Change the permissions of “%1” from %2 to %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Property</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Subject</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Rating</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Comments</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensions</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Width</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Height</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horizontal resolution</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertical resolution</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bit depth</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Item type</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Folder path</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Date created</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Date modified</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Date accessed</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Attributes</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Owner</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Transfer speed graph</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Paused</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Speed: calculating…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Speed: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Speed: %1 item/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Speed: %1 items/s</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 second</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 seconds</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minute</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutes</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 hour</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 hours</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 and %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Time remaining: Calculating…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Time remaining: About %1</translation>
     </message>
 </context>
 </TS>

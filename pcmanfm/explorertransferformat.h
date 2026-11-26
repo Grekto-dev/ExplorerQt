@@ -4,8 +4,9 @@
 #include <QString>
 #include <cstdint>
 
-// pt-BR text of the transfer dialog: the formats observed on the Windows 11 copy dialog (VM, 2026-11-25, see docs/fidelity/transfer-dialog.md).
-// Pure functions, independent of the process locale (the UI is pt-BR: decimal comma, thousands dot).
+// Text of the transfer dialog (pt-BR source, English in the catalogue): the formats observed on the Windows 11 copy dialog (VM, 2026-11-25, see docs/fidelity/transfer-dialog.md).
+// Texts go through the catalogue (context ExplorerTransferFormat). Separators: decimal comma and thousands dot in pt-BR and C (the source language),
+// the session language's own otherwise (en-US: "9.00 MB/s", "4,021").
 namespace ExplorerTransferFormat {
 
 // Size the way the Windows shell prints it: base 1024, units bytes/KB/MB/GB/TB, three significant digits TRUNCATED (not rounded):

@@ -10,6 +10,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QCheckBox>
+#include <QCoreApplication>
 #include "explorertextfit.h"
 #include "explorerwindowshape.h"
 
@@ -36,6 +37,7 @@
 #include <QPainter>
 #include <QPointer>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QStackedWidget>
 #include <QTreeWidget>
 #include <QWindow>
@@ -62,7 +64,9 @@ namespace ExplorerProps {
 // =================================================================== pure helpers ===================================
 QLocale defaultLocale() {
     const QLocale sys = QLocale();   // the application's default locale (the system one unless the app/test changed it)
-    if(sys.language() == QLocale::C || sys.language() == QLocale::English) {
+    // C/POSIX = no language chosen: the source language, pt-BR. English (and every other language) keeps its own conventions
+    // (dates, decimal separator): the texts come from the catalogue, so Portuguese dates under English labels would be a mix.
+    if(sys.language() == QLocale::C) {
         return QLocale(QLocale::Portuguese, QLocale::Brazil);
     }
     return sys;
@@ -93,7 +97,13 @@ QString formatDate(const QDateTime& when, const QLocale& locale) {
     if(locale.language() == QLocale::Portuguese) {
         return locale.toString(when, QStringLiteral("dddd, d 'de' MMMM 'de' yyyy, HH:mm:ss"));
     }
-    return locale.toString(when, QLocale::LongFormat);
+    // Windows en-US: "Thursday, November 26, 2026, 6:25:00 PM" (long date, comma, time with seconds and no zone); every non-Portuguese
+    // locale builds it from its own long date and long time formats.
+    QString timeFormat = locale.timeFormat(QLocale::LongFormat);
+    timeFormat.remove(QRegularExpression(QStringLiteral("\\s*\\bt+\\b")));   // the zone name ("t")
+    // CLDR puts a narrow no-break space (U+202F) before AM/PM; the Windows property sheet has a plain space.
+    QString text = locale.toString(when.date(), QLocale::LongFormat) + QStringLiteral(", ") + locale.toString(when.time(), timeFormat);
+    return text.replace(QChar(0x202F), QLatin1Char(' '));
 }
 
 QList<QList<int>> layoutTabRows(const QList<int>& widths, int available, int current) {
@@ -143,7 +153,7 @@ bool changeMode(const QString& path, mode_t newMode, QString* error) {
     const QByteArray raw = QFile::encodeName(path);
     struct stat st;
     if(lstat(raw.constData(), &st) != 0 || S_ISLNK(st.st_mode)) {   // never chmod through a symlink
-        if(error) *error = QStringLiteral("%1: não é possível alterar permissões (link simbólico ou inexistente)").arg(path);
+        if(error) *error = QCoreApplication::translate("PCManFM::ExplorerProperties", "%1: não é possível alterar permissões (link simbólico ou inexistente)").arg(path);
         return false;
     }
     if(chmod(raw.constData(), newMode & 07777) != 0) {
@@ -219,12 +229,12 @@ ExecState execAggregate(const QList<ExecState>& states) {
 
 ExecEligibility execEligibility(const StatInfo& st, uid_t euid, bool readOnlyFilesystem) {
     ExecEligibility out;
-    if(!st.valid) out.reason = QStringLiteral("Não foi possível ler as informações do item.");
-    else if(st.isLink) out.reason = QStringLiteral("Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.");
-    else if(st.isDir) out.reason = QStringLiteral("Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).");
-    else if(!S_ISREG(st.mode)) out.reason = QStringLiteral("Somente arquivos comuns podem ser executados como programa.");
-    else if(readOnlyFilesystem) out.reason = QStringLiteral("O sistema de arquivos deste item é somente leitura.");
-    else if(euid != 0 && euid != st.uid) out.reason = QStringLiteral("Somente o dono ou o administrador pode alterar permissões.");
+    if(!st.valid) out.reason = QCoreApplication::translate("PCManFM::ExplorerProperties", "Não foi possível ler as informações do item.");
+    else if(st.isLink) out.reason = QCoreApplication::translate("PCManFM::ExplorerProperties", "Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.");
+    else if(st.isDir) out.reason = QCoreApplication::translate("PCManFM::ExplorerProperties", "Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).");
+    else if(!S_ISREG(st.mode)) out.reason = QCoreApplication::translate("PCManFM::ExplorerProperties", "Somente arquivos comuns podem ser executados como programa.");
+    else if(readOnlyFilesystem) out.reason = QCoreApplication::translate("PCManFM::ExplorerProperties", "O sistema de arquivos deste item é somente leitura.");
+    else if(euid != 0 && euid != st.uid) out.reason = QCoreApplication::translate("PCManFM::ExplorerProperties", "Somente o dono ou o administrador pode alterar permissões.");
     else out.ok = true;
     return out;
 }
@@ -261,8 +271,8 @@ bool setExecutable(const QString& path, bool allow, QString* error) {
         close(fd);
         return fail(why);
     }
-    if(S_ISLNK(st.st_mode)) { close(fd); return fail(QStringLiteral("é um link simbólico; a permissão pertence ao arquivo de destino")); }
-    if(!S_ISREG(st.st_mode)) { close(fd); return fail(QStringLiteral("não é um arquivo comum")); }
+    if(S_ISLNK(st.st_mode)) { close(fd); return fail(QCoreApplication::translate("PCManFM::ExplorerProperties", "é um link simbólico; a permissão pertence ao arquivo de destino")); }
+    if(!S_ISREG(st.st_mode)) { close(fd); return fail(QCoreApplication::translate("PCManFM::ExplorerProperties", "não é um arquivo comum")); }
     const mode_t next = execApply(st.st_mode & 07777, allow);
     bool ok = true;
     int err = 0;
@@ -275,7 +285,7 @@ bool setExecutable(const QString& path, bool allow, QString* error) {
             struct stat after;
             if(fstat(fd, &after) == 0 && (after.st_mode & 0111) != (next & 0111)) {
                 close(fd);
-                return fail(QStringLiteral("o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, "
+                return fail(QCoreApplication::translate("PCManFM::ExplorerProperties", "o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, "
                                            "que têm um modo fixo para todos os arquivos)"));
             }
         }
@@ -283,22 +293,22 @@ bool setExecutable(const QString& path, bool allow, QString* error) {
     close(fd);
     if(ok) return true;
     if(err == ENOENT && access(procFdDir().constData(), F_OK) != 0)
-        return fail(QStringLiteral("não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)"));
+        return fail(QCoreApplication::translate("PCManFM::ExplorerProperties", "não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)"));
     return fail(QString::fromLocal8Bit(strerror(err)));
 }
 
 bool renameEntry(const QString& path, const QString& newName, QString* newPath, QString* error) {
     if(newName.isEmpty() || newName == QLatin1String(".") || newName == QLatin1String("..") || newName.contains(QLatin1Char('/'))
        || newName.contains(QChar(0))) {
-        if(error) *error = QStringLiteral("O nome do arquivo não pode ser vazio nem conter “/”.");
+        if(error) *error = QCoreApplication::translate("PCManFM::ExplorerProperties", "O nome do arquivo não pode ser vazio nem conter “/”.");
         return false;
     }
     const QFileInfo fi(path);
     const QString target = fi.absoluteDir().filePath(newName);
     if(renameat2(AT_FDCWD, QFile::encodeName(path).constData(), AT_FDCWD, QFile::encodeName(target).constData(), RENAME_NOREPLACE) != 0) {
         if(error) {
-            *error = errno == EEXIST ? QStringLiteral("Já existe um item chamado “%1” nesta pasta.").arg(newName)
-                                     : QStringLiteral("Não foi possível renomear: %1").arg(QString::fromLocal8Bit(strerror(errno)));
+            *error = errno == EEXIST ? QCoreApplication::translate("PCManFM::ExplorerProperties", "Já existe um item chamado “%1” nesta pasta.").arg(newName)
+                                     : QCoreApplication::translate("PCManFM::ExplorerProperties", "Não foi possível renomear: %1").arg(QString::fromLocal8Bit(strerror(errno)));
         }
         return false;
     }
@@ -311,26 +321,26 @@ Prompts& prompts() {
         Prompts d;
         d.confirm = [](QWidget* parent, const QString& title, const QString& text) {
             QMessageBox box(QMessageBox::Question, title, text, QMessageBox::NoButton, parent);
-            auto* yes = box.addButton(QStringLiteral("Sim"), QMessageBox::YesRole);
-            auto* no = box.addButton(QStringLiteral("Não"), QMessageBox::NoRole);
+            auto* yes = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Sim"), QMessageBox::YesRole);
+            auto* no = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Não"), QMessageBox::NoRole);
             box.setEscapeButton(no);   // Esc / X = Não (never the confirmed answer); declared here, not left to the box's own detection
             box.exec();
             return box.clickedButton() == yes;
         };
         d.recursiveChoice = [](QWidget* parent) {
-            QMessageBox box(QMessageBox::Question, QStringLiteral("Confirmar Alterações de Atributos"),
-                            QStringLiteral("Você escolheu alterar os atributos desta pasta.\nDeseja aplicar a alteração somente a esta pasta "
+            QMessageBox box(QMessageBox::Question, QCoreApplication::translate("PCManFM::ExplorerProperties", "Confirmar Alterações de Atributos"),
+                            QCoreApplication::translate("PCManFM::ExplorerProperties", "Você escolheu alterar os atributos desta pasta.\nDeseja aplicar a alteração somente a esta pasta "
                                            "ou também a todas as subpastas e arquivos?"), QMessageBox::NoButton, parent);
-            auto* only = box.addButton(QStringLiteral("Aplicar alterações somente a esta pasta"), QMessageBox::AcceptRole);
-            auto* all = box.addButton(QStringLiteral("Aplicar alterações a esta pasta, subpastas e arquivos"), QMessageBox::AcceptRole);
-            box.addButton(QStringLiteral("Cancelar"), QMessageBox::RejectRole);
+            auto* only = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Aplicar alterações somente a esta pasta"), QMessageBox::AcceptRole);
+            auto* all = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Aplicar alterações a esta pasta, subpastas e arquivos"), QMessageBox::AcceptRole);
+            box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Cancelar"), QMessageBox::RejectRole);
             // two long command-style choices: stacked, so the box is as wide as the longest one instead of the sum of all three
             if(auto* buttons = box.findChild<QDialogButtonBox*>()) buttons->setOrientation(Qt::Vertical);
             box.exec();
             return box.clickedButton() == only ? 1 : (box.clickedButton() == all ? 2 : 0);
         };
         d.error = [](QWidget* parent, const QString& text) {
-            QMessageBox box(QMessageBox::Warning, QStringLiteral("Propriedades"), text, QMessageBox::Ok, parent);
+            QMessageBox box(QMessageBox::Warning, QCoreApplication::translate("PCManFM::ExplorerProperties", "Propriedades"), text, QMessageBox::Ok, parent);
             // D6 `dialog-warning`: Clean art only while that set is active and has it; otherwise the style's Warning icon stays.
             // Question/Critical have no captured art. The pixmap takes the box's own device pixel ratio (physical 32 x DPR).
             if(const QIcon art = ExplorerCleanIcon::cleanArt(QStringLiteral("dialog-warning")); !art.isNull()) {
@@ -463,13 +473,14 @@ int linesFor(const QFontMetricsF& fm, const QString& text, double width) {
 // A one-line value that may be longer than its column (paths, application names). It is painted with a middle ellipsis; the full
 // text is the label's text(), its tooltip, and what "Copiar" (context menu, Ctrl+C) puts on the clipboard.
 class ElidedLabel final : public QLabel, public TextFitProvider {
+    Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerProperties)
 public:
     explicit ElidedLabel(QWidget* parent) : QLabel(parent) {
         setFocusPolicy(Qt::ClickFocus);
         setContextMenuPolicy(Qt::CustomContextMenu);
         connect(this, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
             QMenu menu(this);
-            menu.addAction(QStringLiteral("Copiar"), this, [this] { copyFull(); });
+            menu.addAction(tr("Copiar"), this, [this] { copyFull(); });
             menu.exec(mapToGlobal(pos));
         });
     }
@@ -775,14 +786,15 @@ QFont propsFont() {
 }
 
 QString kindText(const Fm::FileInfo& fi) {
-    if(fi.isDir()) return QStringLiteral("Pasta de arquivos");
+    if(fi.isDir()) return QCoreApplication::translate("PCManFM::ExplorerProperties", "Pasta de arquivos");
     QString desc = QString::fromUtf8(fi.mimeType() ? fi.mimeType()->desc() : "");
-    if(desc.isEmpty()) desc = QStringLiteral("Arquivo");
+    if(desc.isEmpty()) desc = QCoreApplication::translate("PCManFM::ExplorerProperties", "Arquivo");
     const QString suffix = QFileInfo(fi.displayName()).suffix();
     return suffix.isEmpty() ? desc : QStringLiteral("%1 (.%2)").arg(desc, suffix.toLower());
 }
 
 class PropertiesDialog final : public QDialog {
+    Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerProperties)
 public:
     PropertiesDialog(const Fm::FileInfoList& files, QWidget* owner) :
         // A top-level window of its own: no parent, so the window manager lists it, moves it independently of the file manager's
@@ -921,8 +933,8 @@ private:
     // Columns: caption column wide enough for its longest word; dialog wide enough for the longest date the General tab will show.
     void measureColumns() {
         capW_ = S(70);
-        for(const QString& caption : {QStringLiteral("Tipo de arquivo:"), QStringLiteral("Abre com:"), QStringLiteral("Tamanho em disco:"), QStringLiteral("Modificado em:"),
-                                      QStringLiteral("Acessado em:"), QStringLiteral("Criado em:"), QStringLiteral("Atributos:"), QStringLiteral("Contém:")}) {
+        for(const QString& caption : {tr("Tipo de arquivo:"), tr("Abre com:"), tr("Tamanho em disco:"), tr("Modificado em:"),
+                                      tr("Acessado em:"), tr("Criado em:"), tr("Atributos:"), tr("Contém:")}) {
             for(const QString& word : caption.split(QLatin1Char(' '))) capW_ = qMax(capW_, int(std::ceil(advance(word))) + 2);
         }
         valueX_ = qMax(S(87), S(15) + capW_ + S(2));
@@ -969,8 +981,8 @@ private:
         auto* close = new CloseButton(title_, s_, qMax<qreal>(0, radius() - 1));
         close->move(title_->width() - close->width(), 0);
         close->setObjectName(QStringLiteral("propsClose"));
-        close->setToolTip(QStringLiteral("Fechar"));
-        close->setAccessibleName(QStringLiteral("Fechar"));
+        close->setToolTip(tr("Fechar"));
+        close->setAccessibleName(tr("Fechar"));
         connect(close, &QAbstractButton::clicked, this, &QDialog::reject);
         auto* text = new ElidedLabel(title_);
         text->setObjectName(QStringLiteral("propsTitleText"));
@@ -991,8 +1003,8 @@ private:
     void updateTitle() {
         QString name;
         if(single_) name = files_.front()->displayName();
-        else name = QStringLiteral("%1 itens").arg(files_.size());
-        const QString text = QStringLiteral("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name);
+        else name = tr("%1 itens").arg(files_.size());
+        const QString text = tr("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name);
         setWindowTitle(text);
         static_cast<ElidedLabel*>(titleText_)->setValue(text);
     }
@@ -1027,14 +1039,14 @@ private:
         pageFrame_->setObjectName(QStringLiteral("propsPage"));
         pageFrame_->setFrameShape(QFrame::NoFrame);
         pageFrame_->setGeometry(S(7), S(58), pageW(), S(461 - 58));
-        general_ = addPage(QStringLiteral("Geral"));
+        general_ = addPage(tr("Geral"));
         buildGeneral(general_);
         if(local_) {
             // One item: owner/group/others + "Executar". Several: only "Executar" (a tri-state over the selection); the per-class editor is per item.
-            security_ = addPage(QStringLiteral("Segurança"));
+            security_ = addPage(tr("Segurança"));
             buildSecurity(security_);
             if(single_ && !files_.front()->isDir()) {
-                details_ = addPage(QStringLiteral("Detalhes"));
+                details_ = addPage(tr("Detalhes"));
                 buildDetails(details_);
             }
         }
@@ -1089,8 +1101,8 @@ private:
     void buildFooter() {
         const int apply = w_ - S(82);
         ok_ = footerButton(QStringLiteral("OK"), apply - 2 * S(81), QStringLiteral("propsOk"));
-        auto* cancel = footerButton(QStringLiteral("Cancelar"), apply - S(81), QStringLiteral("propsCancel"));
-        apply_ = footerButton(QStringLiteral("Aplicar"), apply, QStringLiteral("propsApply"));
+        auto* cancel = footerButton(tr("Cancelar"), apply - S(81), QStringLiteral("propsCancel"));
+        apply_ = footerButton(tr("Aplicar"), apply, QStringLiteral("propsApply"));
         ok_->setDefault(true);
         apply_->setEnabled(false);
         connect(ok_, &QPushButton::clicked, this, &QDialog::accept);
@@ -1238,25 +1250,25 @@ private:
         nameEdit_->setGeometry(nameX, S(19), rightEdge() - nameX, S(23));
         separator(page, 54);
         const bool isDir = single_ && files_.front()->isDir();
-        type_ = row(page, isDir || !single_ ? QStringLiteral("Tipo:") : QStringLiteral("Tipo de arquivo:"), QStringLiteral("propsType"), 72, single_ && !isDir ? 2 : 1);
+        type_ = row(page, isDir || !single_ ? tr("Tipo:") : tr("Tipo de arquivo:"), QStringLiteral("propsType"), 72, single_ && !isDir ? 2 : 1);
         int y = 98;
         if(single_ && !isDir) {   // "Abre com:" with its Alterar… button
-            change_ = new QPushButton(QStringLiteral("Alterar…"), page);
+            change_ = new QPushButton(tr("Alterar…"), page);
             change_->setObjectName(QStringLiteral("propsChange"));
             change_->setGeometry(S(246) + (w_ - S(kRefWidth)), S(84), S(75), S(23));
             change_->setAutoDefault(false);
             connect(change_, &QPushButton::clicked, this, &PropertiesDialog::changeOpensWith);
-            opens_ = row(page, QStringLiteral("Abre com:"), QStringLiteral("propsOpensWith"), 98, 1, true, change_->x() - S(9));
+            opens_ = row(page, tr("Abre com:"), QStringLiteral("propsOpensWith"), 98, 1, true, change_->x() - S(9));
             grid_.back().button = change_;
             y = 122;
         }
         const int top = y;
-        location_ = row(page, QStringLiteral("Local:"), QStringLiteral("propsLocation"), top, 1, true);
-        size_ = row(page, QStringLiteral("Tamanho:"), QStringLiteral("propsSize"), top + 27);
-        disk_ = row(page, QStringLiteral("Tamanho em disco:"), QStringLiteral("propsDisk"), top + 55, 2);
+        location_ = row(page, tr("Local:"), QStringLiteral("propsLocation"), top, 1, true);
+        size_ = row(page, tr("Tamanho:"), QStringLiteral("propsSize"), top + 27);
+        disk_ = row(page, tr("Tamanho em disco:"), QStringLiteral("propsDisk"), top + 55, 2);
         int next = top + 80;
         if(!single_ || isDir) {
-            contains_ = row(page, QStringLiteral("Contém:"), QStringLiteral("propsContains"), next);
+            contains_ = row(page, tr("Contém:"), QStringLiteral("propsContains"), next);
             next += 20;
         }
         sepDates_ = next;
@@ -1271,10 +1283,10 @@ private:
             next += advance;
         };
         if(st.valid) {
-            dateRow(QStringLiteral("Criado em:"), QStringLiteral("propsCreated"), st.btime, isDir ? 20 : 30);
+            dateRow(tr("Criado em:"), QStringLiteral("propsCreated"), st.btime, isDir ? 20 : 30);
             if(!isDir) {
-                dateRow(QStringLiteral("Modificado em:"), QStringLiteral("propsModified"), st.mtime, 31, 2);
-                dateRow(QStringLiteral("Acessado em:"), QStringLiteral("propsAccessed"), st.atime, 20);
+                dateRow(tr("Modificado em:"), QStringLiteral("propsModified"), st.mtime, 31, 2);
+                dateRow(tr("Acessado em:"), QStringLiteral("propsAccessed"), st.atime, 20);
             }
         }
         const int dateEnd = next;
@@ -1286,10 +1298,10 @@ private:
         attrY_ = next + 18;
         GRow attrs;
         attrs.kind = GRow::Attributes;
-        attrs.cap = captionLabel(page, QStringLiteral("Atributos:"));
-        readOnly_ = new ClassicCheck(QStringLiteral("Somente leitura"), page);
+        attrs.cap = captionLabel(page, tr("Atributos:"));
+        readOnly_ = new ClassicCheck(tr("Somente leitura"), page);
         readOnly_->setObjectName(QStringLiteral("propsReadOnly"));
-        hidden_ = new ClassicCheck(QStringLiteral("Oculto"), page);
+        hidden_ = new ClassicCheck(tr("Oculto"), page);
         hidden_->setObjectName(QStringLiteral("propsHidden"));
         attrs.a = readOnly_;
         attrs.b = hidden_;
@@ -1298,7 +1310,7 @@ private:
         grid_.push_back(attrs);
         // Linux has no hidden attribute; the app has no ".hidden"/rename-to-dot function either, so it only mirrors the state.
         hidden_->setEnabled(false);
-        hidden_->setToolTip(QStringLiteral("No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar."));
+        hidden_->setToolTip(tr("No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar."));
         connect(nameEdit_, &QLineEdit::textChanged, this, [this] { updateDirty(); });
         connect(readOnly_, &QCheckBox::stateChanged, this, [this] { updateDirty(); });
         reflowGeneral();
@@ -1335,8 +1347,8 @@ private:
                 if((files_[i]->mimeType() ? QString::fromUtf8(files_[i]->mimeType()->name()) : QString()) != mime || files_[i]->isDir() != files_.front()->isDir()) same = false;
                 if(local_ && QFileInfo(paths_[i]).absolutePath() != firstParent) sameDir = false;
             }
-            type_->setText(same ? QStringLiteral("Todos de tipo %1").arg(kindText(*files_.front())) : QStringLiteral("Vários tipos"));
-            setValue(location_, local_ ? (sameDir ? QStringLiteral("Todos em %1").arg(firstParent) : QStringLiteral("Vários locais")) : QString());
+            type_->setText(same ? tr("Todos de tipo %1").arg(kindText(*files_.front())) : tr("Vários tipos"));
+            setValue(location_, local_ ? (sameDir ? tr("Todos em %1").arg(firstParent) : tr("Vários locais")) : QString());
         }
         // sizes
         if(single_ && !isDir) {
@@ -1345,9 +1357,9 @@ private:
             size_->setText(formatSize(bytes, locale_));
             disk_->setText(local_ ? formatSize(st.disk, locale_) : QString());
         } else if(local_) {
-            size_->setText(QStringLiteral("Calculando…"));
-            disk_->setText(QStringLiteral("Calculando…"));
-            if(contains_) contains_->setText(QStringLiteral("Calculando…"));
+            size_->setText(tr("Calculando…"));
+            disk_->setText(tr("Calculando…"));
+            if(contains_) contains_->setText(tr("Calculando…"));
             counter_ = new TreeCounter(paths_, !single_, this);
             connect(counter_, &TreeCounter::progress, this, [this](Totals t) { showTotals(t, false); });
             connect(counter_, &TreeCounter::done, this, [this](Totals t, bool canceled) { if(!canceled) showTotals(t, true); });
@@ -1362,7 +1374,7 @@ private:
             readOnly_->setCheckState(initialReadOnly_);
         } else {
             readOnly_->setEnabled(false);
-            readOnly_->setToolTip(QStringLiteral("Atributos só podem ser alterados em itens locais."));
+            readOnly_->setToolTip(tr("Atributos só podem ser alterados em itens locais."));
         }
         updateTitle();
         dirtyReset();
@@ -1374,8 +1386,10 @@ private:
         size_->setText(formatSize(t.bytes, locale_));
         disk_->setText(formatSize(t.disk, locale_));
         if(contains_) {
-            contains_->setText(QStringLiteral("%1 %2, %3 %4").arg(locale_.toString(t.files), t.files == 1 ? QStringLiteral("Arquivo") : QStringLiteral("Arquivos"),
-                locale_.toString(t.dirs), t.dirs == 1 ? QStringLiteral("Pasta") : QStringLiteral("Pastas")));
+            // pt-BR is the source language, so the singular and the plural are two strings (no %n: its source form would read "1 Arquivos")
+            const QString files = (t.files == 1 ? tr("%1 Arquivo") : tr("%1 Arquivos")).arg(locale_.toString(t.files));
+            const QString dirs = (t.dirs == 1 ? tr("%1 Pasta") : tr("%1 Pastas")).arg(locale_.toString(t.dirs));
+            contains_->setText(QStringLiteral("%1, %2").arg(files, dirs));
         }
         reflowGeneral();
         Q_UNUSED(final);
@@ -1395,7 +1409,7 @@ private:
     QString mimeName() const { return files_.front()->mimeType() ? QString::fromUtf8(files_.front()->mimeType()->name()) : QString(); }
     void updateOpensWith() {
         GAppInfo* app = g_app_info_get_default_for_type(mimeName().toUtf8().constData(), FALSE);
-        setValue(opens_, app ? QString::fromUtf8(g_app_info_get_display_name(app)) : QStringLiteral("(nenhum aplicativo)"));
+        setValue(opens_, app ? QString::fromUtf8(g_app_info_get_display_name(app)) : tr("(nenhum aplicativo)"));
         if(app) g_object_unref(app);
     }
     void changeOpensWith() {
@@ -1403,10 +1417,10 @@ private:
         GList* all = g_app_info_get_all_for_type(mime.constData());
         QDialog chooser(this, Qt::Dialog | Qt::FramelessWindowHint);
         chooser.setObjectName(QStringLiteral("explorerPropertiesChooser"));
-        chooser.setWindowTitle(QStringLiteral("Abrir com"));
+        chooser.setWindowTitle(tr("Abrir com"));
         chooser.setFont(font());
         const int cw = S(300);
-        const QString captionText = QStringLiteral("Escolha um aplicativo para abrir arquivos %1").arg(kindText(*files_.front()));
+        const QString captionText = tr("Escolha um aplicativo para abrir arquivos %1").arg(kindText(*files_.front()));
         const int captionH = qMax(S(24), lines(captionText, cw - S(20)) * lineH());
         const int listTop = S(8) + captionH + S(4);
         chooser.setFixedSize(cw, listTop + S(210) + S(10) + S(23) + S(10));
@@ -1420,7 +1434,7 @@ private:
         const int by = listTop + S(210) + S(10);
         auto* ok = new QPushButton(QStringLiteral("OK"), &chooser);
         ok->setGeometry(cw - S(167), by, S(75), S(23));
-        auto* cancel = new QPushButton(QStringLiteral("Cancelar"), &chooser);
+        auto* cancel = new QPushButton(tr("Cancelar"), &chooser);
         cancel->setGeometry(cw - S(86), by, S(75), S(23));
         std::vector<GAppInfo*> apps;
         for(GList* l = all; l; l = l->next) {
@@ -1433,7 +1447,7 @@ private:
             apps.push_back(app);
         }
         if(apps.empty()) {
-            prompts().error(this, QStringLiteral("Nenhum aplicativo instalado declara suporte a este tipo de arquivo."));
+            prompts().error(this, tr("Nenhum aplicativo instalado declara suporte a este tipo de arquivo."));
         } else {
             list->setCurrentRow(0);
             connect(ok, &QPushButton::clicked, &chooser, &QDialog::accept);
@@ -1443,7 +1457,7 @@ private:
                 GError* err = nullptr;
                 auto* app = apps[list->currentItem()->data(Qt::UserRole).toInt()];
                 if(!g_app_info_set_as_default_for_type(app, mime.constData(), &err)) {
-                    prompts().error(this, QString::fromUtf8(err ? err->message : "Não foi possível definir o aplicativo padrão."));
+                    prompts().error(this, err ? QString::fromUtf8(err->message) : tr("Não foi possível definir o aplicativo padrão."));
                     if(err) g_error_free(err);
                 }
                 updateOpensWith();
@@ -1472,8 +1486,8 @@ private:
 
     // "Executar": caption + rule + one check box (object names propsExecuteCaption / propsExecuteRule / propsExecute). Returns the bottom.
     int buildExecuteGroup(QWidget* page, int top) {
-        auto* caption = plainLabel(page, QStringLiteral("Executar"), QRect(12, 0, 60, 16), QStringLiteral("propsExecuteCaption"));
-        const int capW = int(std::ceil(advance(QStringLiteral("Executar")))) + S(4);
+        auto* caption = plainLabel(page, tr("Executar"), QRect(12, 0, 60, 16), QStringLiteral("propsExecuteCaption"));
+        const int capW = int(std::ceil(advance(tr("Executar")))) + S(4);
         caption->setWordWrap(false);
         caption->setGeometry(S(12), top, capW, lineH());
         auto* rule = new QFrame(page);
@@ -1481,7 +1495,7 @@ private:
         rule->setStyleSheet(QStringLiteral("background:#d5d5d5;"));
         const int ruleX = S(12) + capW + S(4);
         rule->setGeometry(ruleX, top + lineH() / 2, qMax(S(10), bodyRight() - ruleX), 1);
-        exec_ = new ClassicCheck(QStringLiteral("Permitir execução do arquivo como um programa"), page);
+        exec_ = new ClassicCheck(tr("Permitir execução do arquivo como um programa"), page);
         exec_->setObjectName(QStringLiteral("propsExecute"));
         const int x = S(12) + S(8), width = bodyRight() - x;
         static_cast<ClassicCheck*>(exec_)->setWrapWidth(width);
@@ -1519,11 +1533,11 @@ private:
         const bool usable = !execPaths_.isEmpty();
         exec_->setEnabled(usable);
         QString tip;
-        if(!usable) tip = reasons.size() == 1 ? reasons.first() : QStringLiteral("Nenhum dos itens selecionados permite alterar a execução como programa.");
+        if(!usable) tip = reasons.size() == 1 ? reasons.first() : tr("Nenhum dos itens selecionados permite alterar a execução como programa.");
         else {
-            tip = QStringLiteral("Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.");
-            if(shown == Qt::PartiallyChecked) tip += QStringLiteral("\nOs itens têm estados diferentes: nada muda até você marcar ou desmarcar.");
-            if(ignored) tip += QStringLiteral("\n%1 de %2 itens não serão alterados (%3)").arg(ignored).arg(paths_.size()).arg(reasons.join(QStringLiteral("; ")));
+            tip = tr("Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.");
+            if(shown == Qt::PartiallyChecked) tip += tr("\nOs itens têm estados diferentes: nada muda até você marcar ou desmarcar.");
+            if(ignored) tip += tr("\n%1 de %2 itens não serão alterados (%3)").arg(ignored).arg(paths_.size()).arg(reasons.join(QStringLiteral("; ")));
         }
         exec_->setToolTip(tip);
         block.unblock();
@@ -1553,7 +1567,7 @@ private:
     }
 
     void buildSecurityMultiple(QWidget* page) {
-        auto* note = plainLabel(page, QStringLiteral("Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. "
+        auto* note = plainLabel(page, tr("Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. "
                                                      "A opção abaixo vale para todos os arquivos comuns da seleção."),
                                 QRect(12, 9, 320, 48), QStringLiteral("propsPermissionsNote"));
         note->setGeometry(S(12), S(9), bodyRight() - S(12), S(48));
@@ -1566,54 +1580,54 @@ private:
         const StatInfo st = statPath(paths_.front());
         securityMode_ = st.mode;
         int dy = 0;
-        const int captionW = qMax(S(100), int(std::ceil(advance(QStringLiteral("Nome do objeto:")))) + S(4));
-        plainLabel(page, QStringLiteral("Nome do objeto:"), QRect(12, 9, 100, 16))->setFixedWidth(captionW);
+        const int captionW = qMax(S(100), int(std::ceil(advance(tr("Nome do objeto:")))) + S(4));
+        plainLabel(page, tr("Nome do objeto:"), QRect(12, 9, 100, 16))->setFixedWidth(captionW);
         auto* object = new ElidedLabel(page);
         object->setObjectName(QStringLiteral("propsObjectName"));
         object->setGeometry(S(12) + captionW, S(9), bodyRight() - (S(12) + captionW), qMax(S(16), lineH()));
         object->setValue(paths_.front());
-        plainLabel(page, QStringLiteral("Nomes de grupo ou de usuário:"), QRect(12, 40, 300, 16));
+        plainLabel(page, tr("Nomes de grupo ou de usuário:"), QRect(12, 40, 300, 16));
         classes_ = new QListWidget(page);
         classes_->setObjectName(QStringLiteral("propsClasses"));
         classes_->setGeometry(S(13), S(58), bodyRight() - S(13), S(88));
         classes_->setIconSize({S(16), S(16)});
         classes_->setTextElideMode(Qt::ElideMiddle);
         const QIcon users = QIcon::fromTheme(QStringLiteral("system-users"), QIcon::fromTheme(QStringLiteral("user-info")));
-        for(const auto& text : {QStringLiteral("%1 (Dono)").arg(ownerName(st.uid)), QStringLiteral("%1 (Grupo)").arg(groupName(st.gid)), QStringLiteral("Outros")}) {
+        for(const auto& text : {tr("%1 (Dono)").arg(ownerName(st.uid)), tr("%1 (Grupo)").arg(groupName(st.gid)), tr("Outros")}) {
             auto* item = new QListWidgetItem(users, text, classes_);
             item->setSizeHint({0, qMax(S(17), lineH() + 1)});
             item->setToolTip(text);
             item->setData(kTextFitElidableRole, true);
         }
-        edit_ = new QPushButton(QStringLiteral("Editar…"), page);
+        edit_ = new QPushButton(tr("Editar…"), page);
         edit_->setObjectName(QStringLiteral("propsEditPermissions"));
         edit_->setGeometry(bodyRight() - S(75), S(148), S(75), S(23));
         edit_->setAutoDefault(false);
-        auto* hint = plainLabel(page, QStringLiteral("Para alterar permissões, clique em Editar."), QRect(12, 151, 0, 16));
+        auto* hint = plainLabel(page, tr("Para alterar permissões, clique em Editar."), QRect(12, 151, 0, 16));
         hint->setGeometry(S(12), S(151), edit_->x() - S(12) - S(6), S(16));
         const int hintExtra = growToText(hint);
         dy += hintExtra;
         edit_->move(edit_->x(), edit_->y() + hintExtra / 2);
         const bool mayEdit = geteuid() == 0 || geteuid() == st.uid;
         edit_->setEnabled(mayEdit);
-        if(!mayEdit) edit_->setToolTip(QStringLiteral("Somente o dono ou o administrador pode alterar permissões."));
+        if(!mayEdit) edit_->setToolTip(tr("Somente o dono ou o administrador pode alterar permissões."));
         connect(edit_, &QPushButton::clicked, this, &PropertiesDialog::editPermissions);
         // "Permissões para <nome>": two lines (the name may be long and wrap)
         permFor_ = plainLabel(page, {}, QRect(12, 178, 170, 32), QStringLiteral("propsPermissionsFor"));
         int nameLines = 2;
-        for(int i = 0; i < classes_->count(); ++i) nameLines = qMax(nameLines, lines(QStringLiteral("Permissões para\n%1").arg(classes_->item(i)->text()), permFor_->width()));
+        for(int i = 0; i < classes_->count(); ++i) nameLines = qMax(nameLines, lines(tr("Permissões para\n%1").arg(classes_->item(i)->text()), permFor_->width()));
         permFor_->setGeometry(S(12), S(178) + dy, permFor_->width(), nameLines * lineH());
         const int forExtra = permFor_->height() - S(32);
         const int headY = permFor_->y() + permFor_->height() - lineH() - S(4);
         perms_ = new PermissionView(page);
         const int permsTop = permFor_->y() + permFor_->height() - S(2);
         perms_->setGeometry(S(13), permsTop, bodyRight() - S(13), perms_->totalHeight());
-        auto* allow = plainLabel(page, QStringLiteral("Permitir"), QRect(0, 0, 60, 16));
-        auto* deny = plainLabel(page, QStringLiteral("Negar"), QRect(0, 0, 60, 16));
-        allow->setGeometry(S(13) + perms_->allowX() - int(advance(QStringLiteral("Permitir"))) / 2, headY, int(std::ceil(advance(QStringLiteral("Permitir")))) + S(2), lineH());
-        deny->setGeometry(S(13) + perms_->denyX() - int(advance(QStringLiteral("Negar"))) / 2, headY, int(std::ceil(advance(QStringLiteral("Negar")))) + S(2), lineH());
+        auto* allow = plainLabel(page, tr("Permitir"), QRect(0, 0, 60, 16));
+        auto* deny = plainLabel(page, tr("Negar"), QRect(0, 0, 60, 16));
+        allow->setGeometry(S(13) + perms_->allowX() - int(advance(tr("Permitir"))) / 2, headY, int(std::ceil(advance(tr("Permitir")))) + S(2), lineH());
+        deny->setGeometry(S(13) + perms_->denyX() - int(advance(tr("Negar"))) / 2, headY, int(std::ceil(advance(tr("Negar")))) + S(2), lineH());
         Q_UNUSED(forExtra);
-        auto* note = plainLabel(page, QStringLiteral("As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente."),
+        auto* note = plainLabel(page, tr("As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente."),
                                 QRect(12, 280, 320, 48), QStringLiteral("propsPermissionsNote"));
         note->setGeometry(S(12), perms_->y() + perms_->height() + S(12), bodyRight() - S(12), S(48));
         growToText(note, 3);
@@ -1629,19 +1643,19 @@ private:
         const bool dir = files_.front()->isDir();
         const mode_t m = securityMode_;
         const QString name = classes_->currentItem()->text();
-        permFor_->setText(QStringLiteral("Permissões para\n%1").arg(name));
-        perms_->setRows({{QStringLiteral("Leitura"), bool((m >> shift) & 4)},
-                         {QStringLiteral("Gravação"), bool((m >> shift) & 2)},
-                         {dir ? QStringLiteral("Acessar a pasta (execução)") : QStringLiteral("Execução"), bool((m >> shift) & 1)}});
+        permFor_->setText(tr("Permissões para\n%1").arg(name));
+        perms_->setRows({{tr("Leitura"), bool((m >> shift) & 4)},
+                         {tr("Gravação"), bool((m >> shift) & 2)},
+                         {dir ? tr("Acessar a pasta (execução)") : tr("Execução"), bool((m >> shift) & 1)}});
     }
 
     void editPermissions() {
         QDialog dlg(this, Qt::Dialog | Qt::FramelessWindowHint);
         dlg.setObjectName(QStringLiteral("explorerPropertiesPermissions"));
-        dlg.setWindowTitle(QStringLiteral("Permissões"));
+        dlg.setWindowTitle(tr("Permissões"));
         dlg.setFont(font());
-        const QStringList names{QStringLiteral("Dono"), QStringLiteral("Grupo"), QStringLiteral("Outros")};
-        const QStringList bits{QStringLiteral("Leitura"), QStringLiteral("Gravação"), QStringLiteral("Execução")};
+        const QStringList names{tr("Dono"), tr("Grupo"), tr("Outros")};
+        const QStringList bits{tr("Leitura"), tr("Gravação"), tr("Execução")};
         int nameW = 0, boxW = 0;
         for(const auto& n : names) nameW = qMax(nameW, int(std::ceil(advance(n))) + S(4));
         ClassicCheck* box[3][3];
@@ -1666,7 +1680,7 @@ private:
         }
         auto* ok = new QPushButton(QStringLiteral("OK"), &dlg);
         ok->setGeometry(dlg.width() - S(161), buttonsY, S(75), S(23));
-        auto* cancel = new QPushButton(QStringLiteral("Cancelar"), &dlg);
+        auto* cancel = new QPushButton(tr("Cancelar"), &dlg);
         cancel->setGeometry(dlg.width() - S(80), buttonsY, S(75), S(23));
         connect(ok, &QPushButton::clicked, &dlg, &QDialog::accept);
         connect(cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
@@ -1674,8 +1688,8 @@ private:
         mode_t mode = securityMode_ & ~mode_t(0777);
         for(int c = 0; c < 3; ++c) for(int b = 0; b < 3; ++b) if(box[c][b]->isChecked()) mode |= mode_t((4 >> b) << ((2 - c) * 3));
         if(mode == securityMode_) return;
-        if(!prompts().confirm(this, QStringLiteral("Alterar permissões"),
-                              QStringLiteral("Alterar as permissões de “%1” de %2 para %3?").arg(QFileInfo(paths_.front()).fileName(),
+        if(!prompts().confirm(this, tr("Alterar permissões"),
+                              tr("Alterar as permissões de “%1” de %2 para %3?").arg(QFileInfo(paths_.front()).fileName(),
                                   QString::number(securityMode_ & 0777, 8), QString::number(mode & 0777, 8)))) return;
         QString err;
         if(!changeMode(paths_.front(), mode, &err)) {
@@ -1693,7 +1707,7 @@ private:
         tree->setObjectName(QStringLiteral("propsDetails"));
         tree->setGeometry(S(8), S(8), pageW() - 2 - S(15), page->height() - S(16));
         tree->setColumnCount(2);
-        tree->setHeaderLabels({QStringLiteral("Propriedade"), QStringLiteral("Valor")});
+        tree->setHeaderLabels({tr("Propriedade"), tr("Valor")});
         tree->setRootIsDecorated(false);
         tree->setIndentation(0);
         tree->setUniformRowHeights(true);
@@ -1722,8 +1736,8 @@ private:
             }
             g->setExpanded(true);
         };
-        group(QStringLiteral("Descrição"), {{QStringLiteral("Título"), {}}, {QStringLiteral("Assunto"), {}}, {QStringLiteral("Classificação"), {}},
-                                            {QStringLiteral("Marcas"), {}}, {QStringLiteral("Comentários"), {}}});
+        group(tr("Descrição"), {{tr("Título"), {}}, {tr("Assunto"), {}}, {tr("Classificação"), {}},
+                                            {tr("Marcas"), {}}, {tr("Comentários"), {}}});
         QImageReader reader(paths_.front());
         if(fi->mimeType() && fi->mimeType()->isImage() && reader.canRead()) {
             const QSize sz = reader.size();
@@ -1737,25 +1751,25 @@ private:
                     depth = QString::number(img.depth());
                 }
             }
-            group(QStringLiteral("Imagem"), {{QStringLiteral("Dimensões"), sz.isValid() ? QStringLiteral("%1 x %2").arg(sz.width()).arg(sz.height()) : QString()},
-                                             {QStringLiteral("Largura"), sz.isValid() ? QStringLiteral("%1 pixels").arg(sz.width()) : QString()},
-                                             {QStringLiteral("Altura"), sz.isValid() ? QStringLiteral("%1 pixels").arg(sz.height()) : QString()},
-                                             {QStringLiteral("Resolução horizontal"), hdpi}, {QStringLiteral("Resolução vertical"), vdpi},
-                                             {QStringLiteral("Profundidade de bits"), depth}});
+            group(tr("Imagem"), {{tr("Dimensões"), sz.isValid() ? QStringLiteral("%1 x %2").arg(sz.width()).arg(sz.height()) : QString()},
+                                             {tr("Largura"), sz.isValid() ? QStringLiteral("%1 pixels").arg(sz.width()) : QString()},
+                                             {tr("Altura"), sz.isValid() ? QStringLiteral("%1 pixels").arg(sz.height()) : QString()},
+                                             {tr("Resolução horizontal"), hdpi}, {tr("Resolução vertical"), vdpi},
+                                             {tr("Profundidade de bits"), depth}});
         }
-        QList<QPair<QString, QString>> file{{QStringLiteral("Nome"), fi->displayName()}, {QStringLiteral("Tipo de item"), kindText(*fi)},
-                                            {QStringLiteral("Caminho da pasta"), QFileInfo(paths_.front()).absolutePath()}};
-        if(st.btime >= 0) file.append({QStringLiteral("Data de criação"), shortDate(st.btime)});
-        file.append({{QStringLiteral("Data de modificação"), shortDate(st.mtime)},
-                     {QStringLiteral("Último acesso"), shortDate(st.atime)},
-                     {QStringLiteral("Tamanho"), formatSize(st.size, locale_)},
-                     {QStringLiteral("Atributos"), isReadOnlyMode(st.mode) ? QStringLiteral("Somente leitura") : QStringLiteral("Normal")},
-                     {QStringLiteral("Proprietário"), ownerName(st.uid)}, {QStringLiteral("Grupo"), groupName(st.gid)}});
-        group(QStringLiteral("Arquivo"), file, {QStringLiteral("Nome"), QStringLiteral("Tipo de item"), QStringLiteral("Caminho da pasta")});
+        QList<QPair<QString, QString>> file{{tr("Nome"), fi->displayName()}, {tr("Tipo de item"), kindText(*fi)},
+                                            {tr("Caminho da pasta"), QFileInfo(paths_.front()).absolutePath()}};
+        if(st.btime >= 0) file.append({tr("Data de criação"), shortDate(st.btime)});
+        file.append({{tr("Data de modificação"), shortDate(st.mtime)},
+                     {tr("Último acesso"), shortDate(st.atime)},
+                     {tr("Tamanho"), formatSize(st.size, locale_)},
+                     {tr("Atributos"), isReadOnlyMode(st.mode) ? tr("Somente leitura") : QStringLiteral("Normal")},
+                     {tr("Proprietário"), ownerName(st.uid)}, {tr("Grupo"), groupName(st.gid)}});
+        group(tr("Arquivo"), file, {tr("Nome"), tr("Tipo de item"), tr("Caminho da pasta")});
         // first column: as wide as the longest property name (and the header), never narrower than the reference
         int col0 = S(135);
         for(const auto& r : keys) col0 = qMax(col0, int(std::ceil(advance(r.first))) + S(14));
-        col0 = qMax(col0, int(std::ceil(advance(QStringLiteral("Propriedade")))) + S(14));
+        col0 = qMax(col0, int(std::ceil(advance(tr("Propriedade")))) + S(14));
         tree->setColumnWidth(0, col0);
         // Copiar: Ctrl+C copies the selected rows with the FULL values (what is painted may be elided in the middle)
         auto* copy = new QShortcut(QKeySequence::Copy, tree);

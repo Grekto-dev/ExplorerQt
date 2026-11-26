@@ -653,16 +653,16 @@ private Q_SLOTS:
             auto* provider = dynamic_cast<TextFitProvider*>(strip);
             QVERIFY(provider);
             for(const auto& cell : provider->textFitCells()) {
-                if(cell.text == QStringLiteral("Segurança")) QTest::mouseClick(strip, Qt::LeftButton, {}, cell.rect.center().toPoint());
+                if(cell.text == QCoreApplication::translate("PCManFM::ExplorerProperties", "Segurança")) QTest::mouseClick(strip, Qt::LeftButton, {}, cell.rect.center().toPoint());
             }
             QCoreApplication::processEvents();
             auto* box = d->findChild<QCheckBox*>(QStringLiteral("propsExecute"));
             auto* caption = d->findChild<QLabel*>(QStringLiteral("propsExecuteCaption"));
             QVERIFY2(box && caption, qPrintable(QStringLiteral("selection %1: the Executar group is missing").arg(index)));
             QVERIFY2(box->isVisible() && caption->isVisible(), "the group is not on the page of the Segurança tab");
-            QCOMPARE(box->text(), QStringLiteral("Permitir execução do arquivo como um programa"));
+            QCOMPARE(box->text(), QCoreApplication::translate("PCManFM::ExplorerProperties", "Permitir execução do arquivo como um programa"));   // the session language
             QCOMPARE(box->isEnabled(), index != 2);                                  // a folder: disabled, with the reason as tooltip
-            if(index == 2) QVERIFY(box->toolTip().contains(QStringLiteral("Pastas")));
+            if(index == 2) QCOMPARE(box->toolTip(), QCoreApplication::translate("PCManFM::ExplorerProperties", "Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…)."));
             // every line of the wrapped caption has room (the box's own width minus the 19 px box + text gap, scaled like the dialog)
             const double k = qMax(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0);
             const QFontMetricsF fm(box->font(), box);
