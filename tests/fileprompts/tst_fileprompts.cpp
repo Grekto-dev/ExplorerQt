@@ -386,6 +386,21 @@ private Q_SLOTS:
         }));
         QVERIFY2(!nested, "a second box confirmed while the first was open");
     }
+    void anOwnerDestroyedWhileTheBoxIsOpenAnswersNoWithoutCrashing() {
+        const QString f = makeFile();
+        auto* owner = new QWidget;
+        owner->show();
+        QVERIFY(QTest::qWaitForWindowExposed(owner));
+        Driver d([&](ExplorerMessageBox*) { delete owner; QTest::qWait(30); });     // Qt deletes the child box with its parent
+        Fm::FileOperation* op = Prompts::deleteFiles({fp(f)}, true, owner);
+        QVERIFY(d.seen());
+        QVERIFY(!op);
+        QVERIFY(ops_.isEmpty());
+        QVERIFY(QFileInfo::exists(f));
+        QVERIFY(!QApplication::activeModalWidget());
+        // and the next prompt works (the "one at a time" guard was released)
+        QVERIFY(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));
+    }
     void withoutPromptLibfmIsCalledAtOnceAndNoBoxAppears() {
         const QString f = makeFile();
         QVERIFY(!QApplication::activeModalWidget());

@@ -317,12 +317,15 @@ bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
     const qreal dpr = top ? top->devicePixelRatioF() : qApp->devicePixelRatio();
     int answer = 0;
     {
-        ExplorerMessageBox box(top);
-        configure(box, plan, dpr);
-        ConfirmShield shield(&box);
+        // on the heap behind a QPointer: if the owner window goes away while the box is open Qt deletes the box with it (a stack box would be
+        // destroyed twice); the answer is then "not Sim"
+        QPointer<ExplorerMessageBox> box = new ExplorerMessageBox(top);
+        configure(*box, plan, dpr);
+        ConfirmShield shield(box);
         qApp->installEventFilter(&shield);
-        answer = box.exec();
+        answer = box->exec();
         qApp->removeEventFilter(&shield);
+        if(box) delete box;
     }
     g_open = false;
     return answer == QMessageBox::Yes;
