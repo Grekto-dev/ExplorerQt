@@ -773,6 +773,16 @@ public:
         confirmTrash_ = value;
     }
 
+    // Which button the delete / Recycle Bin confirmations (ExplorerFilePrompts) focus and Enter presses. false (the default) = "Não",
+    // the safe answer; true = "Sim", as Windows does.
+    bool confirmDeleteYesDefault() const {
+        return confirmDeleteYesDefault_;
+    }
+
+    void setConfirmDeleteYesDefault(bool value) {
+        confirmDeleteYesDefault_ = value;
+    }
+
     bool quickExec() const {
         return quickExec_;
     }
@@ -1207,6 +1217,7 @@ private:
     bool confirmDelete_;
     bool noUsbTrash_; // do not trash files on usb removable devices
     bool confirmTrash_; // Confirm before moving files into "trash can"
+    bool confirmDeleteYesDefault_; // the delete / trash confirmations default to "Sim" instead of "Não"
     bool quickExec_; // Don't ask options on launch executable file
     bool selectNewFiles_;
 

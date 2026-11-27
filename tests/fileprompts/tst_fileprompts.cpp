@@ -8,6 +8,7 @@
 #include "explorerfileprompts.h"
 #include "explorermessagebox.h"
 #include "mainwindow.h"
+#include "preferencesdialog.h"
 #include "settings.h"
 #include "tabpage.h"
 #include "textfit.h"
@@ -20,6 +21,9 @@
 #include <libfm-qt6/proxyfoldermodel.h>
 
 #include <QAbstractButton>
+#include <QCheckBox>
+#include <QPointer>
+#include <QSettings>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
@@ -593,6 +597,104 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(f));
     }
 
+    // ---- the option that makes Sim the default button (message-boxes.md §11.4): off by default, saved, read again ---------------------
+    void theOptionIsOffInAFreshConfigurationAndIsSavedAndReloaded() {
+        QCOMPARE(Settings().confirmDeleteYesDefault(), false);          // a brand-new Settings: the safe answer is the default
+        const QString profile = QStringLiteral("fileprompts-option");
+        Settings fresh;
+        fresh.load(profile);                                              // no file yet
+        QVERIFY(!fresh.confirmDeleteYesDefault());
+        const QString file = fresh.profileDir(profile) + QStringLiteral("/settings.conf");
+        QVERIFY(QDir().mkpath(fresh.profileDir(profile)));
+        // an older file that never heard of the key reads as off
+        { QSettings raw(file, QSettings::IniFormat); raw.setValue(QStringLiteral("Behavior/ConfirmDelete"), true); raw.sync(); }
+        Settings old; old.load(profile);
+        QVERIFY(!old.confirmDeleteYesDefault());
+        old.setConfirmDeleteYesDefault(true);
+        QVERIFY(old.save(profile));
+        QSettings raw(file, QSettings::IniFormat);
+        QVERIFY(raw.contains(QStringLiteral("Behavior/ConfirmDeleteYesDefault")));
+        QCOMPARE(raw.value(QStringLiteral("Behavior/ConfirmDeleteYesDefault")).toString(), QStringLiteral("true"));
+        Settings again; again.load(profile);
+        QVERIFY(again.confirmDeleteYesDefault());
+        again.setConfirmDeleteYesDefault(false);
+        QVERIFY(again.save(profile));
+        raw.sync();
+        QCOMPARE(raw.value(QStringLiteral("Behavior/ConfirmDeleteYesDefault")).toString(), QStringLiteral("false"));
+        Settings third; third.load(profile);
+        QVERIFY(!third.confirmDeleteYesDefault());
+        QFile::remove(file);
+    }
+    void thePreferencesWindowOffersTheOptionOffByDefaultSavesItAndShowsItAgain() {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const bool before = settings.confirmDeleteYesDefault();
+        const auto restore = qScopeGuard([&] { settings.setConfirmDeleteYesDefault(before); settings.save(); });
+        settings.setConfirmDeleteYesDefault(false);
+        const QString diskKey = QStringLiteral("Behavior/ConfirmDeleteYesDefault");
+        const auto onDisk = [&] {
+            QSettings raw(settings.profileDir(settings.profileName()) + QStringLiteral("/settings.conf"), QSettings::IniFormat);
+            return raw.value(diskKey, false).toBool();
+        };
+        const auto open = [&]() {
+            QPointer<PreferencesDialog> dlg = new PreferencesDialog(QStringLiteral("behavior"));
+            dlg->show();
+            if(!QTest::qWaitForWindowExposed(dlg.data())) { delete dlg.data(); return QPointer<PreferencesDialog>(); }
+            return dlg;
+        };
+        {
+            QPointer<PreferencesDialog> dlg = open();
+            QVERIFY(dlg);
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            auto* option = dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+            QVERIFY2(option, "the option is not in the Preferences window");
+            QVERIFY(option->isVisible() && option->isEnabled());
+            QVERIFY2(!option->isChecked(), "the option must be OFF in a fresh configuration");
+            QCOMPARE(option->text(), QStringLiteral("Usar \"Sim\" como botão padrão nas confirmações de exclusão"));
+            QVERIFY(option->toolTip().contains(QStringLiteral("padrão seguro")) && option->toolTip().contains(QStringLiteral("\"Não\"")));
+            QVERIFY2(option->sizeHint().width() <= option->width(), "the option text is clipped");
+            // beside the other confirmation options, in the same group
+            auto* confirmDelete = dlg->findChild<QCheckBox*>(QStringLiteral("configmDelete"));
+            auto* confirmTrash = dlg->findChild<QCheckBox*>(QStringLiteral("confirmTrash"));
+            QVERIFY(confirmDelete && confirmTrash);
+            QCOMPARE(option->parentWidget(), confirmDelete->parentWidget());
+            QCOMPARE(option->parentWidget(), confirmTrash->parentWidget());
+            option->click();
+            QVERIFY(option->isChecked());
+            QVERIFY2(!settings.confirmDeleteYesDefault(), "the option took effect before OK / Apply");
+            dlg->accept();
+        }
+        QVERIFY(settings.confirmDeleteYesDefault());
+        QVERIFY2(onDisk(), "the option was not written to the settings file");
+        {   // reopened: it shows the saved value; turn it off again
+            QPointer<PreferencesDialog> dlg = open();
+            QVERIFY(dlg);
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            auto* option = dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+            QVERIFY(option && option->isChecked());
+            option->click();
+            dlg->accept();
+        }
+        QVERIFY(!settings.confirmDeleteYesDefault());
+        QVERIFY(!onDisk());
+        {
+            QPointer<PreferencesDialog> dlg = open();
+            QVERIFY(dlg);
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            QVERIFY(!dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"))->isChecked());
+        }
+    }
+    void theOptionIsTranslatedAndLeavesNoPortugueseInEnglish() {
+        useEnglish(true);
+        const auto remove = qScopeGuard([&] { useEnglish(false); });
+        PreferencesDialog dlg(QStringLiteral("behavior"));
+        auto* option = dlg.findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+        QVERIFY(option);
+        QCOMPARE(option->text(), QStringLiteral("Use \"Yes\" as the default button in delete confirmations"));
+        QVERIFY(option->toolTip().contains(QStringLiteral("safe default")) && option->toolTip().contains(QStringLiteral("\"No\"")));
+        static const QRegularExpression pt(QStringLiteral("\\bUsar\\b|bot[ãa]o|padr[ãa]o|confirma[çc]|exclus[ãa]o|Desligado|\\bLigado|\\bfoco\\b|\\bN[ãa]o\\b|\\bSim\\b"));
+        QVERIFY2(!pt.match(option->text() + option->toolTip()).hasMatch(), qPrintable(option->text() + option->toolTip()));
+    }
+
     // ---- text fit (the CTest matrix sets DPR and the font scale) ------------------------------------------------------------------
     void textFit() {
         Prompts::Facts file; file.valid = true; file.name = QStringLiteral("relatorio-trimestral-final-revisado-2026-versao-definitiva-do-ano-com-um-nome-absurdamente-comprido.txt");
@@ -629,6 +731,22 @@ private Q_SLOTS:
                     ++n;
                 }
             }
+        }
+        // the Preferences window, behaviour page, where the option lives (pt-BR and English: the option text is the longest of its group)
+        for(const bool english : {false, true}) {
+            useEnglish(english);
+            const auto remove = qScopeGuard([&] { useEnglish(false); });
+            QPointer<PreferencesDialog> dlg = new PreferencesDialog(QStringLiteral("behavior"));
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            dlg->show();
+            QVERIFY(QTest::qWaitForWindowExposed(dlg.data()));
+            auto* option = dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+            QVERIFY(option && option->isVisible());
+            if(option->sizeHint().width() > option->width()) problems << QStringLiteral("preferences option %1 clipped").arg(english);
+            TextFit::Audit a(QStringLiteral("preferences(%1)").arg(english));
+            a.run(dlg.data());
+            for(const auto& i : a.issues()) problems << i.str();
+            checked += a.checked();
         }
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
         QVERIFY(checked > n * 3);
