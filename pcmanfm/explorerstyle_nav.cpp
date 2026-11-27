@@ -5,6 +5,7 @@
 #include "explorercontent.h"
 #include "explorercontextmenu.h"
 #include "explorernavmenu.h"
+#include "explorerfileprompts.h"
 #include "explorerproperties.h"
 #include "explorerdetailspane.h"
 #include "explorericons.h"
@@ -646,7 +647,7 @@ private:
         case Cmd::Cut: if(path) Fm::cutFilesToClipboard(Fm::FilePathList{path}); break;
         case Cmd::NewFolder: if(sp && path) Q_EMIT sp->createNewFolderRequested(path); break;
         case Cmd::Properties: if(const auto info = fileInfoOf(path)) showExplorerProperties(info, window()); break;
-        case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { Fm::FileOperation::trashFiles(Fm::FilePathList{path}, true, w); }); break;
+        case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { ExplorerFilePrompts::trashFiles(Fm::FilePathList{path}, true, w); }); break;
         case Cmd::Rename: if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
         case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }); break;
         case Cmd::Eject:
@@ -661,12 +662,10 @@ private:
             break;
         case Cmd::EmptyTrash:
             // a nested loop (the confirmation) must not run inside this slot (same precaution as libfm's PlacesView)
-            QTimer::singleShot(0, this, [] {
-                Fm::FilePathList files;
+            QTimer::singleShot(0, this, [w = QPointer<QWidget>(window())] {
                 QString target = QStringLiteral("trash:///");
                 if(emptyTrashTargetHook()) target = emptyTrashTargetHook()(target);      // tests only: a disposable stand-in for the real bin
-                files.push_back(Fm::FilePath::fromUri(target.toUtf8().constData()));
-                Fm::FileOperation::deleteFiles(std::move(files), true);
+                ExplorerFilePrompts::emptyTrash(Fm::FilePath::fromUri(target.toUtf8().constData()), w);   // L2: counts, asks, then deletes
             });
             break;
         case Cmd::AddNetworkPlace:

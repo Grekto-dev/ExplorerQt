@@ -109,7 +109,7 @@ x = 12; `setCloseOnly(bool)` continua existindo e escolhe `ListClose`). A margem
 | padrão / Esc / Enter | Enter → **Sim** (padrão e foco inicial); Esc e X → **Não** | MEDIDO | `setDefaultButton(Yes)` declarado pelo chamador |
 | posição | centrada sobre o dono | MEDIDO | `centerOnScreen(..., overOwner)` |
 | aceleradores | Alt+S / Alt+N | MEDIDO (UIA) | |
-| barra de progresso «Excluindo…», arquivo maior que a Lixeira (449×253, canto superior esquerdo, ícone de relógio) | — | MEDIDO só a descrição; **não implementado em L1** (janela `OperationStatusWindow`, lote L2/transferência) | |
+| barra de progresso «Excluindo…», arquivo maior que a Lixeira (449×253, canto superior esquerdo, ícone de relógio) | — | MEDIDO só a descrição; **não implementado** (janela `OperationStatusWindow`; fora do L2, ver §11.6) | |
 
 **Padrão destrutivo — decisão documentada.** Em «Excluir Arquivo» o botão padrão medido é **Sim** (Enter exclui). O motor segue o medido: `Confirm` e `Win32` honram o padrão **declarado** e, sem declaração, o `Win32` usa o primeiro botão. O padrão «seguro» (Não) só entra para `Shell`/`Confirm` com ícone Warning/Critical e **sem** padrão declarado, e `setSafeDefault(false)` o desliga. Quem monta uma caixa de exclusão (L2) deve declarar `setDefaultButton(Yes)` para reproduzir o Windows, ou `No` por escolha própria; o filtro nunca torna padrão um botão `Destructive` sem declaração.
 
@@ -179,7 +179,68 @@ if(box.exec() == QMessageBox::Yes) { ... }
 2. **Faixa de título e borda.** A VM tem Mica tingido pelo papel de parede (`#F9F0F1`) e borda translúcida; o app usa o neutro `#F3F3F3` / `#202020` e uma borda opaca (`#ADADAD` / `#3D3D3D`). Cor neutra do Mica: NÃO MEDIDA.
 3. **Glifo X** do app é um pouco mais escuro/grosso que o da VM; o estado desabilitado coincide.
 4. **Ícones**: «!» e «i» marginalmente mais grossos que os da VM (ajustados a olho; sem ativos da Microsoft).
-5. **Ícone de lixeira/folha com X laranja** das caixas «Excluir» não é desenhado aqui (L2 fornece o pixmap).
+5. ~~Ícone de lixeira/folha com X laranja~~ — desenhados no lote L2 (§11).
 6. **Anel de foco** do `Confirm` aparece sempre (no Windows só se aberta pelo teclado).
 7. **Centro do monitor** sem descontar a barra de tarefas (diferença ≤ 24 px vertical em relação à VM).
 8. Não medidos: hover/pressionado reais, animação de abertura, som, DPI ≠ 100 % na VM, título longo, janela de progresso «Excluindo…».
+
+## 11. Confirmações de exclusão e Esvaziar Lixeira (lote L2)
+
+Código: `pcmanfm/explorerfileprompts.{h,cpp}`. Testes: `tests/fileprompts/tst_fileprompts.cpp` (12 entradas CTest: `fileprompts-dpr-{1,1.5,2}` e `fileprompts-textfit-dpr*-font*`) + `tst_nav` (lê a caixa nova). Capturas: `docs/fidelity/delete-prompts/{light,dark}-{pt,en}-dpr1.png` e `{light,dark}-pt-dpr2.png` (folha com as 9 caixas; conjunto de ícones *clean*, offscreen; geradas por `FILEPROMPTS_SHOTS=<dir> tst_fileprompts captures`).
+
+### 11.1 Como o app passou a perguntar (o overlay do libfm não muda)
+
+`Fm::FileOperation::deleteFiles(paths, prompt, parent)` e `trashFiles(...)` do overlay só abrem a `QMessageBox` do libfm quando `prompt == true` (fonte em `.state/overlay-source/libfm-qt/src/fileoperation.cpp`: `if(prompt && !srcFiles.empty()) { QMessageBox::warning(..., Yes|No, No) ... }`; com `prompt == false` vai direto ao `FileOperation::run()`). Portanto o app **pergunta ele mesmo antes** (`ExplorerFilePrompts::trashFiles / deleteFiles / emptyTrash`, caixa `Profile::Confirm` do motor) e chama o libfm **sempre com `prompt = false`**: só um «Sim» explícito chega ao libfm (um Não/Esc/X/Alt+F4 devolve `nullptr` sem tocar no libfm; teste `simIsTheOnlyAnswerThatReachesLibfm`), e a pergunta nunca aparece duas vezes (`libfmReallyDeletesOnlyAfterSimAndNeverAsksAgain`). Pontos de chamada trocados (hunks mínimos): `mainwindow.cpp` `on_actionDelete_triggered` (2 linhas + `#include`), `explorerstyle_nav.cpp` (Excluir da lateral; Esvaziar Lixeira; + `#include`). **Não** trocados: `desktopwindow.cpp` (modo área de trabalho, 5 chamadas: continuam com a caixa do libfm, vestida pelo filtro como Win32).
+
+### 11.2 Quando pergunta (configurações inalteradas)
+
+| gatilho | configuração | pergunta? |
+|---|---|---|
+| Delete, `UseTrash` ligado | `ConfirmTrash` (padrão **desligado**, como o Windows) | só se ligado: «mover para a Lixeira» |
+| Shift+Delete, ou Delete com `UseTrash` desligado, ou Delete num item da Lixeira | `ConfirmDelete` (padrão **ligado**) | só se ligado: «excluir … permanentemente» |
+| «Excluir» no menu da lateral (item fixado) | — (o código já perguntava sempre: `prompt = true`) | sempre (mantido; teste `deleteAndRenameAskFirst…`) |
+| «Esvaziar Lixeira» (lateral) | — | sempre; Lixeira vazia: nem pergunta nem executa |
+
+Teste `theMainWindowHonoursConfirmTrashConfirmDeleteAndUseTrash`: percorre a janela principal real com as quatro combinações.
+
+### 11.3 Textos (pt-BR) e fonte
+
+| situação | título | texto | linhas de dados | ícone | status |
+|---|---|---|---|---|---|
+| mover 1 arquivo | Excluir Arquivo | Tem certeza de que deseja mover este arquivo para a Lixeira? | nome / Tipo / Tamanho / Data de modificação | lixeira | MEDIDO (M-B) |
+| mover 1 pasta | Excluir Pasta | …mover esta pasta para a Lixeira? | nome / Data da criação | lixeira | MEDIDO |
+| mover N | Excluir Vários Arquivos | …mover estes N itens para a Lixeira? | — | lixeira | MEDIDO (N=3) |
+| excluir 1 arquivo | Excluir Arquivo | …excluir este arquivo permanentemente? | como o 1º | folha com X | MEDIDO |
+| excluir 1 pasta | Excluir Pasta | …excluir a pasta permanentemente? | como a 2ª | pasta com X | MEDIDO |
+| excluir N | Excluir Vários Arquivos | …excluir permanentemente estes N itens? | — | triângulo amarelo | MEDIDO (N=3) |
+| item da Lixeira (Delete / Esvaziar com 1) | Excluir Arquivo | …excluir este arquivo permanentemente? | + `Local original:` e o caminho na linha seguinte (482×212) | folha com X | MEDIDO |
+| Esvaziar Lixeira, N ≥ 2 | Excluir Vários Arquivos | …excluir permanentemente estes N itens? | — | triângulo amarelo | MEDIDO (N=3 e 50); **N=2 INFERIDO** (mesmo modelo) |
+| 1 pasta na Lixeira | Excluir Pasta | …excluir a pasta permanentemente? | nome / Data da criação / Local original | pasta com X | INFERIDO (combinação não medida) |
+| pasta num sistema de arquivos sem data de criação | — | — | «Data de modificação: …» no lugar de «Data da criação» | — | INFERIDO (nunca rotular errado) |
+| contagem da Lixeira desconhecida (consulta falhou) | Excluir Vários Arquivos | …excluir permanentemente todos os itens da Lixeira? | — | triângulo amarelo | INFERIDO |
+| en-US (todas) | Delete File / Delete Folder / Delete Multiple Items | «Are you sure you want to move this file to the Recycle Bin?», «…permanently delete this file?», «Original location:», «Type / Size / Date modified / Date created» | | | NÃO MEDIDO (redação do Windows 11 de memória) |
+
+Pasta **não mostra tamanho** (medido: só nome e data da criação), por isso não há soma recursiva e nada a limitar por orçamento. Tipo = `explorerTypeText`, tamanho = `explorerInfoTipSize` (3 dígitos significativos truncados, «1,87 KB»), data = `explorerDateText` (`dd/MM/yyyy HH:mm`; em en-US o Windows usa `MM/dd/yyyy h:mm tt`: **NÃO aplicado**). Local original = atributo GIO `trash::orig-path` (caminho POSIX, não o do Windows). Miniatura 60×60 = ícone do tipo de arquivo do próprio app (o do Windows é a miniatura real: lacuna).
+
+Leitura das propriedades: um trabalhador (pthread) lê o item com `g_file_query_info(NOFOLLOW_SYMLINKS)`; a GUI espera no máximo `kQueryBudgetMs = 1200 ms` e, vencido o prazo, cancela e abre a caixa só com o nome (o mesmo esquema das sondas do infotip: uma montagem pendurada não congela a janela). A contagem da Lixeira usa `trash::item-count` (O(1)); sem o atributo, enumera até `kMaxCounted = 200000`. Vários itens não consultam nada (só a quantidade). Um link simbólico é tratado como arquivo (é o link que sai).
+
+### 11.4 Decisão de comportamento: **Sim é o botão padrão** (+ escudo de entrada)
+
+Antes: a caixa do libfm tinha **Não** como padrão (decisão de segurança do overlay). Agora a confirmação **segue o medido** (M-B: Enter → Sim, foco inicial em Sim; o anel pontilhado do botão padrão). Para que um Enter «de reflexo» não confirme por engano:
+
+- **escudo de entrada de 400 ms** (`kInputShieldMs`): enquanto a caixa tem menos de 400 ms de aberta, todo `KeyPress`/`KeyRelease`/`Shortcut` dirigido a ela é descartado, **exceto Esc** (que responde Não: sempre seguro). Aplica-se ao Enter, Espaço, letras aceleradoras e Alt+tecla. O mouse não é blindado (é deliberado). Implementado como filtro de eventos do aplicativo vivo só durante a caixa (`ConfirmShield`), sem tocar no motor. Teste `enterOrSpaceTypedBeforeTheBoxIsUpDoNotConfirm`: Enter, Enter do teclado numérico, Espaço, Alt+S, S e as mesmas teclas direto no botão Sim, dentro do prazo, não confirmam; depois do prazo as mesmas teclas confirmam.
+- **Esc, X e Alt+F4 = Não** (`setEscapeButton(No)`; Alt+F4 = fechamento espontâneo da janela). Fechar por código também = Não.
+- **uma pergunta por vez**: um segundo pedido com a caixa aberta (ou sendo preparada) responde Não (`aSecondPromptWhileOneIsOpenAnswersNo`). Enquanto o trabalhador lê as propriedades a GUI não processa eventos: teclas digitadas ficam na fila e chegam à caixa já aberta (dentro do escudo), não à janela de trás.
+- **Inverter**: `ExplorerFilePrompts::kYesIsDefault = false` em `explorerfileprompts.h` faz **Não** o padrão e o foco inicial (Enter cancela); nada mais muda. O teste `theDefaultButtonIsTheMeasuredOneAndHasTheFocus` lê a constante (e trava a decisão documentada com `QVERIFY(kYesIsDefault)`: ao inverter, atualize-o junto com esta seção).
+
+### 11.5 Ícones
+
+Desenhados à mão (SVG inline, `viewBox` 37×39 = o slot medido) a partir de `.state/p8/w8-ref/M-B/`: lixeira translúcida com o emblema azul de reciclagem, folha com cantinho dobrado e X laranja, pasta amarela com X laranja; o triângulo amarelo é o ícone Warning do motor. Iguais no claro e no escuro (como no Windows). A olho: proporções e cores próximas; o emblema de reciclagem é mais fino que o da VM e a lixeira tem menos textura.
+
+### 11.6 Fora do lote / lacunas
+
+- **«Este arquivo é muito grande para a Lixeira. Deseja excluí-lo permanentemente?»** (janela `OperationStatusWindow` 449×253, não centralizada, ícone de relógio): não implementada. O app continua com a pergunta do patch 0003 do overlay («Excluir permanentemente?», padrão Não, só vestida pelo filtro Win32) para itens sem Lixeira; a janela de progresso «Excluindo…» para volumes grandes: NÃO MEDIDA.
+- `desktopwindow.cpp` (5 chamadas) e qualquer outra chamada com `prompt = true` do libfm continuam com a caixa do libfm.
+- Anel de foco: aparece sempre (o Windows só o mostra quando a caixa foi aberta pelo teclado).
+- Miniatura = ícone do tipo (não a miniatura real de imagens); texto en-US de memória; data sem o formato en-US.
+- Arrastar para a Lixeira (`explorerstyle_nav.cpp`, `trashFiles(sources, false)`) continua sem pergunta, como o Windows.

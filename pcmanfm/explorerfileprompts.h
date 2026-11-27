@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#pragma once
+// Windows 11 confirmations of "Excluir Arquivo / Pasta / Vários Arquivos" and of "Esvaziar Lixeira" (wave 8, batch L2;
+// docs/fidelity/message-boxes.md §11, measurements M-B in .state/p8/w8-ref/M-B/RESUMO.md).
+//
+// The overlay libfm used to ask by itself inside FileOperation::deleteFiles / trashFiles (a stock QMessageBox, "Do you want to delete the
+// selected file(s)?", default Não). The overlay cannot change, but both functions take `prompt = false`: the app now asks FIRST, with
+// the engine's Confirm box (ExplorerMessageBox), and only a "Sim" reaches libfm -- called with prompt = false, so libfm never asks twice.
+//
+// Safety policy (the reason this file exists, not just the looks):
+//   * nothing is deleted or trashed without an explicit "Sim": Não, Esc, the X and Alt+F4 all answer Não and libfm is not called;
+//   * "Sim" is the default button (what Windows does, measured) -- see kYesIsDefault to turn it round;
+//   * a 400 ms input shield (kInputShieldMs) swallows every key but Esc that reaches the box right after it opens, so the Enter / Space
+//     of a user who typed ahead (Delete, then Enter for something else) cannot confirm by accident;
+//   * the settings stay as they were: Delete -> Lixeira asks only with ConfirmTrash (default off, like Windows), Shift+Delete and the
+//     permanent deletion ask with ConfirmDelete (default on); the sidebar's Excluir and Esvaziar Lixeira always ask.
+#include <QCoreApplication>
+#include <QIcon>
+#include <QList>
+#include <QPixmap>
+#include <QString>
+#include <QStringList>
+#include <functional>
+#include <libfm-qt6/core/filepath.h>
+#include <libfm-qt6/core/gioptrs.h>
+
+#include "explorermessagebox.h"
+
+class QWidget;
+namespace Fm { class FileOperation; }
+
+namespace PCManFM {
+
+class ExplorerFilePrompts {
+    Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerFilePrompts)
+public:
+    enum class Kind { MoveToTrash, DeletePermanently, EmptyTrash };
+    enum class IconKind { RecycleBin, FileX, FolderX, Warning };
+
+    // DECISION (message-boxes.md §11): the Windows box defaults to Sim (measured, M-B). Set to false and "Não" becomes the default
+    // button instead (Enter then cancels); nothing else changes.
+    static constexpr bool kYesIsDefault = true;
+    // Keys that reach the box in this long after it is shown (except Esc) are dropped: the user typed them for the window that was there.
+    static constexpr int kInputShieldMs = 400;
+    // The properties of ONE item (name, type, size, date, original location) are read by a worker the GUI waits for at most this long.
+    static constexpr int kQueryBudgetMs = 1200;
+    // An empty-trash count that has to enumerate (no "trash::item-count" attribute) stops at this many entries.
+    static constexpr int kMaxCounted = 200000;
+
+    // What one item looks like to the box. `valid` is false when the properties could not be read in time (the box then names it by its path).
+    struct Facts {
+        bool valid = false;
+        bool isDir = false;
+        QString name;
+        quint64 size = 0;
+        qint64 modified = 0, created = 0;   // seconds since the epoch, 0 = unknown
+        QString originalPath;               // "trash::orig-path" of an item of the Lixeira
+        QIcon icon;
+    };
+    // Pure description of a box (no widget): what the tests and the captures check. `count` = how many items the box is about.
+    struct Plan {
+        QString title, text;
+        QStringList dataLines;              // empty for several items
+        IconKind icon = IconKind::RecycleBin;
+        bool thumbnail = false;
+        int count = 1;
+        Facts facts;
+    };
+    // count == 1 uses `single` (file or folder box, with the original location of an item that comes from the Lixeira); count > 1 is the
+    // "Vários Arquivos" box; count < 0 (unknown) is the generic empty-the-Lixeira text.
+    static Plan plan(Kind kind, int count, const Facts& single);
+
+    static Facts factsOf(const Fm::FilePath& path, int budgetMs = kQueryBudgetMs);
+    // Items of the Lixeira (trash:///): the count ("trash::item-count", else counted up to kMaxCounted) and, when exactly one, its facts.
+    static int trashItemCount(const Fm::FilePath& trashRoot, Facts* only, int budgetMs = kQueryBudgetMs);
+    static QPixmap iconPixmap(IconKind kind, qreal dpr);   // 37 x 39 logical px, the slot of the measured box
+
+    // The question. true only for "Sim". One prompt at a time: a second call while one is open (or being prepared) answers false.
+    static bool ask(const Plan& plan, QWidget* owner);
+
+    // Same contract as Fm::FileOperation::trashFiles / deleteFiles, minus libfm's own prompt: with prompt == false the operation starts at
+    // once, with prompt == true the box decides. nullptr when the user said Não (libfm was not called) or nothing was selected.
+    static Fm::FileOperation* trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent = nullptr);
+    static Fm::FileOperation* deleteFiles(Fm::FilePathList paths, bool prompt, QWidget* parent = nullptr);
+    // "Esvaziar Lixeira": always asks (1 item: the file box with its original location; N: "estes N itens"), then deletes the whole root.
+    static Fm::FileOperation* emptyTrash(const Fm::FilePath& trashRoot, QWidget* owner = nullptr);
+
+    // Tests and captures only.
+    using OperationHook = std::function<void(Kind, const Fm::FilePathList&)>;
+    static void setOperationHook(OperationHook hook);              // replaces the libfm call (receives what would be run)
+    static void setAppearance(ExplorerMessageBoxSpec::Appearance appearance);   // FollowApp by default
+    // The box as the user would see it (not shown): for the captures.
+    static void configure(ExplorerMessageBox& box, const Plan& plan, qreal dpr);
+};
+
+}  // namespace PCManFM

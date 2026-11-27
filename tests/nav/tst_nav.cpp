@@ -9,6 +9,7 @@
 #include "explorerstyle_nav.h"
 #include "explorericons.h"
 #include "explorernavmenu.h"
+#include "explorermessagebox.h"
 #include "explorercontextmenu.h"
 #include "explorerproperties.h"
 #include <QClipboard>
@@ -2503,7 +2504,10 @@ public:
             a->seen = true;
             a->cls = QString::fromLatin1(m->metaObject()->className()); a->title = m->windowTitle();
             if(auto* le = m->findChild<QLineEdit*>()) { a->edit = le->text(); if(!newName.isEmpty()) le->setText(newName); }
-            if(auto* box = qobject_cast<QMessageBox*>(m)) {
+            if(auto* eb = qobject_cast<ExplorerMessageBox*>(m)) {      // the delete / Lixeira confirmations (L2): the engine's own box, not a QMessageBox
+                a->text = eb->spec().text;
+                if(QAbstractButton* b = eb->button(accept ? QMessageBox::Yes : QMessageBox::No)) b->click(); else eb->done(accept ? QMessageBox::Yes : QMessageBox::No);
+            } else if(auto* box = qobject_cast<QMessageBox*>(m)) {
                 a->text = box->text();
                 if(QAbstractButton* b = box->button(accept ? QMessageBox::Yes : QMessageBox::No)) b->click(); else box->done(accept ? QMessageBox::Yes : QMessageBox::No);
             } else if(auto* d = qobject_cast<QDialog*>(m)) { if(accept) d->accept(); else d->reject(); }
@@ -2541,7 +2545,7 @@ private Q_SLOTS:
         // Excluir -> asks (and says it is the Lixeira), "No" leaves everything; "Yes" takes only the clicked folder away
         DialogAnswer a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Delete, node("victim"), false);
         QVERIFY2(a.seen, "Excluir did not ask for a confirmation");
-        QCOMPARE(a.cls, QStringLiteral("QMessageBox"));
+        QCOMPARE(a.cls, QStringLiteral("ExplorerMessageBox"));
         QVERIFY2(a.text.contains(QStringLiteral("trash"), Qt::CaseInsensitive) || a.text.contains(QStringLiteral("lixeira"), Qt::CaseInsensitive), qPrintable(a.text));
         QVERIFY(QFileInfo::exists(victim + QStringLiteral("/inside.txt"))); QVERIFY(QFileInfo::exists(bystander));
         a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Delete, node("victim"), true);
@@ -2578,7 +2582,7 @@ private Q_SLOTS:
         // "No": the real confirmation appears and nothing is deleted
         DialogAnswer a = runAndAnswer(tree, ExplorerNavMenu::Cmd::EmptyTrash, trash, false);
         QVERIFY2(a.seen, "Esvaziar Lixeira did not ask for a confirmation");
-        QCOMPARE(a.cls, QStringLiteral("QMessageBox"));
+        QCOMPARE(a.cls, QStringLiteral("ExplorerMessageBox"));
         QVERIFY2(a.text.contains(QStringLiteral("delete"), Qt::CaseInsensitive) || a.text.contains(QStringLiteral("exclu"), Qt::CaseInsensitive), qPrintable(a.text));
         QCOMPARE(asked, QStringList{QStringLiteral("trash:///")});             // it acts on the bin node (the trash:/// place), nothing else
         QTest::qWait(300);
