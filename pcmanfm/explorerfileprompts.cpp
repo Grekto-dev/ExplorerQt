@@ -474,10 +474,19 @@ void ExplorerFilePrompts::interceptFileMenu(Fm::FileMenu* menu, QWidget* owner) 
 
 void ExplorerFilePrompts::interceptFolderMenu(Fm::FolderMenu* menu, const Fm::FilePath& folder, QWidget* owner) {
     // The folder menu of the Lixeira starts with libfm's "Empty Trash" entry (added by its constructor, before anything else), wired to
-    // deleteFiles(trash:///, prompt = true).
+    // deleteFiles(trash:///, prompt = true) -- but ONLY when the folder is not empty at the moment the menu is built. With the Lixeira empty
+    // or still loading the first action is one of libfm's own typed entries ("Select All" in the multi-selection views): that one must keep
+    // its handler. libfm exposes its entries by pointer, so the entry is recognised by what it is NOT, and by the separator libfm adds
+    // right after it, never by its position alone (or by its text, which a translation changes).
     if(!menu || !folder.isValid() || !folder.hasUriScheme("trash")) return;
-    QAction* empty = menu->actions().value(0);
+    const QList<QAction*> actions = menu->actions();
+    QAction* empty = actions.value(0);
     if(!empty || empty->isSeparator() || empty->menu() || empty->property("explorerEmptyIntercepted").toBool()) return;
+    for(const QAction* typed : {menu->createAction(), menu->pasteAction(), menu->selectAllAction(), menu->invertSelectionAction(), menu->sortAction(),
+                                menu->showHiddenAction(), menu->propertiesAction()}) {
+        if(typed && typed == empty) return;
+    }
+    if(QAction* next = actions.value(1); !next || !next->isSeparator()) return;
     empty->setProperty("explorerEmptyIntercepted", true);
     QObject::disconnect(empty, &QAction::triggered, nullptr, nullptr);
     QPointer<QWidget> win(owner);

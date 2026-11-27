@@ -21,6 +21,7 @@
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/foldermenu.h>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 
@@ -469,6 +470,96 @@ private Q_SLOTS:
             Prompts::emptyTrash(Fm::FilePath::fromUri("trash:///"));
         }
         QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(Fm::FilePath::fromUri("trash:///"), nullptr), 0, 10000);
+    }
+
+    // ---- (N1) the first entry of the folder menu of the Lixeira is \"Empty Trash\" ONLY when libfm made it: otherwise it is \"Select All\" ----------------
+    // libfm adds \"Empty Trash\" only when the folder is not empty at the moment the menu is built: with the bin empty, or still loading, the first
+    // action is \"Select All\" and must keep selecting (it used to be rewired to emptyTrash).
+    void theSelectAllEntryOfTheLixeiraMenuIsNeverRewiredToEmptyTrash() {
+        if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
+        const Fm::FilePath bin = Fm::FilePath::fromUri("trash:///");
+        auto emptyForReal = [&] {
+            Prompts::setOperationHook({});
+            if(Prompts::trashItemCount(bin, nullptr) > 0) { Driver d(kSim); Prompts::emptyTrash(bin); }
+            QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(bin, nullptr), 0, 10000);
+            resetHooks(true);
+        };
+        emptyForReal();
+        bool wiredEmpty = false;
+        // (1) the bin is empty and loaded: right click on the background
+        {
+            MainWindow w(bin);
+            w.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&w));
+            w.activateWindow();
+            QTest::qWait(600);
+            if(!w.currentPage()->folderView()->folderInfo()) QSKIP("trash:/// is not served in this session (GVfs missing)");
+            ops_.clear();
+            Driver d(kNao);
+            bool inspected = false, wired = false;
+            rightClick(w, QString(), [&](QMenu* m) {
+                auto* fm = qobject_cast<Fm::FolderMenu*>(m);
+                if(!fm || !fm->selectAllAction()) return;
+                inspected = true;
+                wired = fm->selectAllAction()->property("explorerEmptyIntercepted").toBool();
+                fm->selectAllAction()->trigger();
+            });
+            QVERIFY2(inspected, "the folder menu of the Lixeira has no Select All");
+            QTest::qWait(400);
+            wiredEmpty = wired;
+            QVERIFY2(!d.seen(), "\"Selecionar tudo\" opened a question"); QVERIFY(ops_.isEmpty());
+        }
+        // (2) the menu is built while the folder is still loading (libfm sees an empty folder) but the bin has items
+        const QString dir = makeFixture(QStringLiteral("selall"), {QStringLiteral("sel-um.txt"), QStringLiteral("sel-dois.txt")});
+        for(const char* n : {"sel-um.txt", "sel-dois.txt"}) {
+            GFile* g = g_file_new_for_path((dir + QLatin1Char('/') + QLatin1String(n)).toUtf8().constData());
+            GError* err = nullptr;
+            const bool ok = g_file_trash(g, nullptr, &err);
+            if(err) g_error_free(err);
+            g_object_unref(g);
+            if(!ok) QSKIP("this session cannot trash a file (no home trash on this file system)");
+        }
+        {
+            MainWindow w(bin);
+            Fm::FolderView* fv = w.currentPage()->folderView();
+            auto* menu = new Fm::FolderMenu(fv, &w);     // built before the event loop ran: the folder has not been listed yet
+            if(!menu->selectAllAction() || menu->actions().value(0) != menu->selectAllAction()) QSKIP("the folder was already listed (no loading window to test)");
+            Prompts::interceptFolderMenu(menu, bin, &w);
+            w.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&w));
+            auto* model = fv->model();
+            QTRY_VERIFY_WITH_TIMEOUT(model->rowCount() >= 2, 8000);
+            ops_.clear();
+            Driver d(kNao);
+            menu->selectAllAction()->trigger();
+            QTRY_COMPARE_WITH_TIMEOUT(fv->childView()->selectionModel()->selectedIndexes().size() >= 2, true, 3000);
+            QTest::qWait(400);
+            QVERIFY2(!d.seen(), "\"Selecionar tudo\" opened the Esvaziar question"); QVERIFY(ops_.isEmpty());
+            delete menu;
+        }
+        // (3) the bin has items when the menu is built: the first entry IS libfm's Empty Trash (not Select All) and asks with the app's box
+        {
+            MainWindow w(bin);
+            w.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&w));
+            w.activateWindow();
+            QTRY_VERIFY_WITH_TIMEOUT(w.currentPage()->folderView()->model()->rowCount() >= 2, 8000);
+            ops_.clear();
+            Driver d(kNao);
+            bool found = false;
+            rightClick(w, QString(), [&](QMenu* m) {
+                auto* fm = qobject_cast<Fm::FolderMenu*>(m);
+                QAction* first = m->actions().value(0);
+                if(!fm || !first || first == fm->selectAllAction() || first->isSeparator()) return;
+                found = first->property("explorerEmptyIntercepted").toBool();
+                first->trigger();
+            });
+            QVERIFY2(found, "the Empty Trash entry of a Lixeira with items was not taken over");
+            QTRY_VERIFY_WITH_TIMEOUT(d.seen(), 4000);
+            QVERIFY(ops_.isEmpty());
+        }
+        emptyForReal();
+        QVERIFY2(!wiredEmpty, "\"Selecionar tudo\" of an empty Lixeira was rewired to Empty Trash");
     }
 
     // ---- the guard: libfm's delete / trash are called from ONE place -----------------------------------------------------------------------
