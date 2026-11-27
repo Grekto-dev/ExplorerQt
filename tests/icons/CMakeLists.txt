@@ -46,6 +46,21 @@ if(TARGET pcmanfm-core)
         add_test(NAME windows-theme COMMAND tst_windowstheme)
         set_tests_properties(windows-theme PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        # The popup at the three device pixel ratios: text fit and contrast measured on the pixels of the real window.
+        foreach(_dpr IN ITEMS 1.5 2)
+            set(_cfg "${CMAKE_CURRENT_BINARY_DIR}/offscreen-dpr${_dpr}.json")
+            set(_w_1.5 2880)
+            set(_w_2 3840)
+            set(_h_1.5 1620)
+            set(_h_2 2160)
+            set(_w ${_w_${_dpr}})
+            set(_h ${_h_${_dpr}})
+            file(WRITE "${_cfg}" "{\"screens\": [{\"name\": \"w15\", \"x\": 0, \"y\": 0, \"width\": ${_w}, \"height\": ${_h}, \"logicalDpi\": 96, \"logicalBaseDpi\": 96, \"dpr\": 1}]}\n")
+            add_test(NAME windows-theme-popup-dpr-${_dpr} COMMAND tst_windowstheme
+                theDisclaimerSaysWhatTheUserMustKnowInPortuguese theDisclaimerIsLegibleAndFitsInLightAndDark cancelIsTheDefaultAndEscCancels anEnterInTheFirst400MillisecondsIsSwallowed)
+            set_tests_properties(windows-theme-popup-dpr-${_dpr} PROPERTIES TIMEOUT 120
+                ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${_cfg};QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        endforeach()
     endif()
 endif()
 find_package(Python3 COMPONENTS Interpreter)
