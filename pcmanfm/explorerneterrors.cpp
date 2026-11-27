@@ -5,6 +5,7 @@
 #include <libfm-qt6/mountoperation.h>
 
 #include "explorerdialogchrome.h"
+#include "explorersafetext.h"
 
 #include <QAbstractButton>
 #include <QCoreApplication>
@@ -118,7 +119,14 @@ QString kindName(Kind kind) {
     return QString();
 }
 
-BoxSpec boxFor(const Input& in) {
+BoxSpec boxFor(const Input& raw) {
+    // What the user typed and the names the servers give are attacker-controlled text: bidi / control characters are neutralised (the box shows
+    // them as plain text, see present()).
+    Input in = raw;
+    in.typedText = ExplorerSafeText::safeName(in.typedText);
+    in.location = ExplorerSafeText::safeName(in.location);
+    in.name = ExplorerSafeText::safeName(in.name);
+    in.message = ExplorerSafeText::safeName(in.message);
     const Verdict v = classify(in);
     BoxSpec b;
     b.kind = v.kind;

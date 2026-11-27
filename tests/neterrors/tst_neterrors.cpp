@@ -251,6 +251,23 @@ private Q_SLOTS:
         QVERIFY(!b.key.isEmpty());
     }
 
+    // Review M3/M4: what the user typed and the names of remote shares are text: the box is built PlainText and bidi / control characters are neutralised.
+    void namesInTheBoxesAreNeutralisedAndPlain() {
+        NE::Input in;
+        in.code = G_IO_ERROR_NOT_FOUND;
+        in.typedText = QStringLiteral("fdp\u202Etxt.exe <b>x</b>\u2066");
+        NE::BoxSpec b = NE::boxFor(in);
+        QVERIFY2(!b.text.contains(QChar(0x202E)) && !b.text.contains(QChar(0x2066)), qPrintable(b.text));
+        QVERIFY(b.text.contains(QStringLiteral("<b>x</b>")));              // literal: the box shows it as text
+        in = NE::Input();
+        in.code = G_IO_ERROR_PERMISSION_DENIED;
+        in.name = QStringLiteral("share\u202Egpj.exe");
+        in.location = QStringLiteral("smb://h/share\u202Egpj.exe");
+        b = NE::boxFor(in);
+        const QString all = b.title + b.text + b.informative + b.details.join(QLatin1Char('|'));
+        QVERIFY2(!all.contains(QChar(0x202E)), qPrintable(all));
+    }
+
     // ---- the measured texts, pt-BR (the source language) --------------------------------------------------------------------------
     void measuredPortugueseTexts() {
         NE::Input in;
