@@ -55,12 +55,14 @@ public:
 
     // `envPrefix` names the diagnosis overrides read at construction: <prefix>_CHROME = plain|mask|translucent, <prefix>_SHADOW = 0|1.
     ExplorerDialogChrome(QDialog* dialog, int visibleWidth, int visibleHeight, Mode mode = Mode::Window,
-                         const char* envPrefix = "EXPLORER_TRANSFER");
+                         const char* envPrefix = "EXPLORER_TRANSFER", bool resizable = false);
 
     // Visible frame (what Windows reports as the window), without the shadow margin.
     void setVisibleSize(int width, int height);
     QSize visibleSize() const { return visible_; }
     int margin() const { return margin_; }
+    // A resizable chrome never fixes the size of the dialog: setVisibleSize() only follows it (explorerdialogskin.* keeps it in step with resizeEvent).
+    bool resizable() const { return resizable_; }
     bool translucent() const;
     QRect frameRect() const { return QRect(margin_, margin_, visible_.width(), visible_.height()); }
 
@@ -113,6 +115,7 @@ private:
     Caption caption_ = Caption::Full;
     int footerHeight_ = 0;
     bool crisp_ = false;
+    bool resizable_ = false;
     int margin_ = 0;
     int chrome_ = 0;   // ExplorerWindowShape::Chrome
     QWidget* minimize_ = nullptr;

@@ -58,6 +58,7 @@
 #include "preferencesdialog.h"
 
 #include "launcher.h"
+#include "explorerdialogskin.h"
 #include "explorermessagebox.h"
 #include "explorertransient.h"
 #include "explorericons.h"
@@ -124,6 +125,7 @@ Application::Application(int& argc, char** argv):
     // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.
     ExplorerMessageBoxFilter::install(this);
     ExplorerTransient::install(this);   // L7: libfm's drop menu, tooltips of the command bar, suggestion popup of the address bar
+    ExplorerDialogSkin::install(this);   // generic QDialogs (About, Preferences, Open/Save, colour, font ...): same frame + controls; EXPLORER_DIALOG_SKIN=0 off
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);   // existing Yes / No questions (libfm's delete / trash prompts too): Esc = No, never a destructive answer
     underWayland_ = QGuiApplication::platformName() == QStringLiteral("wayland");
 

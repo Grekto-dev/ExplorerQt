@@ -1186,3 +1186,8 @@ add("PCManFM::ExplorerNetErrors", [
     ("%1 não está acessível.", "%1 is not accessible."),
     ("O Windows não pode acessar '%1'.", "Windows can't access '%1'."),
 ])
+
+# Close button of the generic dialogs dressed by ExplorerDialogSkin (pcmanfm/explorerdialogskin.cpp): tooltip and accessible name of the X.
+add("ExplorerDialogSkin", [
+    ("Fechar", "Close"),
+])
