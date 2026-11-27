@@ -7208,6 +7208,18 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>Não foi possível definir o aplicativo padrão.</source>
         <translation>Could not set the default app.</translation>
     </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Select a default app for %1 files</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>This file is of a generic type (%1): choosing a default app would change the app of every file of that type. Use &quot;Just once&quot;.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Applies to all files of the type %1</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

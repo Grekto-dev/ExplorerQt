@@ -59,6 +59,12 @@ public:
 
     static ExplorerDialogTheme chooserTheme(bool dark);
 
+    // What "Sempre" / "Definir padrão" would record: the association is for the WHOLE MIME type. `tip` names that type (tooltip of the button).
+    // `locked` (a generic type such as application/octet-stream: every unknown file would change its application) disables the button for good,
+    // with `tip` as the reason; "Só uma vez" is then the only way to choose.
+    void setAssociationNote(const QString& tip, bool locked);
+    bool associationLocked() const { return associationLocked_; }
+
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -82,6 +88,8 @@ private:
     std::function<QList<Entry>()> moreProvider_;
     std::function<Entry()> browseProvider_;
     int headingHeight_ = 0;
+    bool associationLocked_ = false;
+    QString associationTip_;
 };
 
 namespace ExplorerChooser {
@@ -94,9 +102,15 @@ struct Result {
     QString error;               // why recording it failed (the app is still returned for "Sempre": it just is not the default)
 };
 
-// The heading of the window: "Selecione um aplicativo para abrir este .zzz arquivo" (Mode::AlwaysOrOnce / OnceOnly) or
-// "Selecione um aplicativo padrão para arquivos .zzz" (SetDefault). `extension` without the dot ("zzz"); empty when the file has none.
-QString headingFor(ExplorerAppChooser::Mode mode, const QString& extension, bool multiple);
+// The heading of the window: "Selecione um aplicativo para abrir este .zzz arquivo" (Mode::AlwaysOrOnce / OnceOnly) or, for SetDefault,
+// "Selecione um aplicativo padrão para arquivos do tipo <typeDescription>" (the association is of the MIME type, not of the extension: a .txt
+// is "Documento de texto", and "arquivos .txt" would not tell that every plain text file changes) or, without a type, "... para este tipo de arquivo".
+// `extension` without the dot ("zzz"); empty when the file has none.
+QString headingFor(ExplorerAppChooser::Mode mode, const QString& extension, bool multiple, const QString& typeDescription = QString());
+// application/octet-stream and inode/*: "the type of every file nobody knows": never recorded as the default of a single file.
+bool isGenericMime(const QString& mimeName);
+// Human description of a MIME type as GIO knows it (the type name itself when it has none).
+QString mimeDescription(const QString& mimeName);
 // Shows the chooser for `mimeName` (empty: nothing to remember, Mode::OnceOnly is forced) and blocks until it closes.
 Result choose(QWidget* parent, const QString& mimeName, const QString& extension, ExplorerAppChooser::Mode mode, bool multiple = false);
 // Applications that declare support for the MIME type (the preferred first) and every other installed application, as GIO reports them.

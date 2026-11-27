@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerchooser.h"
 #include "explorertextfit.h"
+#include "explorersafetext.h"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -303,11 +304,19 @@ void ExplorerAppChooser::appended(const QList<Entry>& entries, int selectRow) {
 
 void ExplorerAppChooser::updateButtons() {
     const bool chosen = selectedIndex() >= 0;
-    for(QPushButton* b : {always_, once_, setDefault_}) if(b) b->setEnabled(chosen);
+    for(QPushButton* b : {always_, once_, setDefault_}) if(b) b->setEnabled(chosen && !(associationLocked_ && b != once_));
+}
+
+void ExplorerAppChooser::setAssociationNote(const QString& tip, bool locked) {
+    associationTip_ = tip;
+    associationLocked_ = locked;
+    for(QPushButton* b : {always_, setDefault_}) if(b) b->setToolTip(tip);
+    updateButtons();
 }
 
 void ExplorerAppChooser::finish(Choice choice) {
     if(selectedIndex() < 0) return;
+    if(associationLocked_ && choice != Choice::Once) return;   // a double click / Enter in "Definir padrão" mode must not record it either
     choice_ = choice;
     accept();
 }
@@ -375,8 +384,22 @@ ExplorerAppChooser::Entry entryOf(GAppInfo* app) {
 }
 }  // namespace
 
-QString headingFor(ExplorerAppChooser::Mode mode, const QString& extension, bool multiple) {
+bool isGenericMime(const QString& mimeName) {
+    return mimeName == QLatin1String("application/octet-stream") || mimeName.startsWith(QLatin1String("inode/"));
+}
+
+QString mimeDescription(const QString& mimeName) {
+    if(mimeName.isEmpty()) return QString();
+    char* desc = g_content_type_get_description(mimeName.toUtf8().constData());
+    const QString text = desc ? QString::fromUtf8(desc) : QString();
+    g_free(desc);
+    return text.isEmpty() ? mimeName : text;
+}
+
+QString headingFor(ExplorerAppChooser::Mode mode, const QString& extension, bool multiple, const QString& typeDescription) {
     const QString dotted = extension.isEmpty() ? QString() : QStringLiteral(".") + extension;
+    if(mode == ExplorerAppChooser::Mode::SetDefault && !typeDescription.isEmpty())
+        return QCoreApplication::translate("ExplorerAppChooser", "Selecione um aplicativo padrão para arquivos do tipo %1").arg(ExplorerSafeText::safeName(typeDescription));
     if(mode == ExplorerAppChooser::Mode::SetDefault)
         return dotted.isEmpty() ? QCoreApplication::translate("ExplorerAppChooser", "Selecione um aplicativo padrão para este tipo de arquivo")
                                 : QCoreApplication::translate("ExplorerAppChooser", "Selecione um aplicativo padrão para arquivos %1").arg(dotted);
@@ -438,7 +461,14 @@ Result choose(QWidget* parent, const QString& mimeName, const QString& extension
     if(mimeName.isEmpty() && mode == Mode::AlwaysOrOnce) mode = Mode::OnceOnly;
     QList<AppPtr> apps = appsForType(mimeName);
     const bool dark = ExplorerDialogTheme::paletteIsDark();
-    ExplorerAppChooser dlg(parent, headingFor(mode, extension, multiple), mode, dark);
+    const QString typeText = mimeDescription(mimeName);
+    const bool generic = isGenericMime(mimeName);
+    ExplorerAppChooser dlg(parent, headingFor(mode, ExplorerSafeText::safeName(extension), multiple, typeText), mode, dark);
+    if(!mimeName.isEmpty()) {
+        dlg.setAssociationNote(generic ? QCoreApplication::translate("ExplorerAppChooser", "Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use \"Só uma vez\".").arg(typeText)
+                                       : QCoreApplication::translate("ExplorerAppChooser", "Vale para todos os arquivos do tipo %1").arg(typeText),
+                               generic);
+    }
     QList<ExplorerAppChooser::Entry> entries;
     for(const AppPtr& a : apps) entries.push_back(entryOf(a.get()));
     dlg.setApps(entries);
@@ -465,7 +495,7 @@ Result choose(QWidget* parent, const QString& mimeName, const QString& extension
     if(index < 0 || index >= apps.size()) return r;
     r.app = apps.at(index);
     const auto choice = dlg.choice();
-    if((choice == ExplorerAppChooser::Choice::Always || choice == ExplorerAppChooser::Choice::SetDefault) && !mimeName.isEmpty()) {
+    if((choice == ExplorerAppChooser::Choice::Always || choice == ExplorerAppChooser::Choice::SetDefault) && !mimeName.isEmpty() && !generic) {
         GError* err = nullptr;
         if(g_app_info_set_as_default_for_type(r.app.get(), mimeName.toUtf8().constData(), &err)) r.remembered = true;
         else {
