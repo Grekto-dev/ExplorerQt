@@ -10,6 +10,7 @@
 #include "explorericons.h"
 #include "explorernavmenu.h"
 #include "explorermessagebox.h"
+#include "explorerfileprompts.h"
 #include "explorercontextmenu.h"
 #include "explorerproperties.h"
 #include <QClipboard>
@@ -1060,6 +1061,49 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(!QFile::exists(src), 6000);
         const QString trashFiles = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/Trash/files");
         QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(trashFiles + QStringLiteral("/a.txt")), 4000);
+    }
+
+    // w13-del: a drop on the Lixeira of an item that has no Lixeira (a medium the trash job refuses) must not reach libfm's trash job, which would ask
+    // "delete them instead?" by itself afterwards: the app's own box asks to delete PERMANENTLY, Não (the default) keeps the file.
+    void droppingOnTheTrashAnItemWithNoLixeiraAsksWithTheAppBoxInsteadOfLibfm() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto pm = Fm::PlacesModel::globalInstance();
+        const bool had = pm->showTrash();
+        const auto restore = qScopeGuard([&] { pm->setShowTrash(had); });
+        pm->setShowTrash(true);
+        if(!pm->showTrash()) QSKIP("this session has no trash:/// (GVfs missing)");
+        QTRY_VERIFY(findRow(tree, QStringLiteral("Lixeira")).isValid());
+        const QString src = fx.filePath(QStringLiteral("a.txt"));
+        QStringList ops;
+        ExplorerFilePrompts::setOperationHook([&](ExplorerFilePrompts::Kind k, const Fm::FilePathList& paths) {
+            for(const auto& p : paths) ops << QString::number(int(k)) + QLatin1Char(':') + QString::fromUtf8(p.toString().get());
+        });
+        ExplorerFilePrompts::setCanTrashHook([](const Fm::FilePath&) { return false; });       // the medium has no Lixeira
+        const auto unhook = qScopeGuard([] { ExplorerFilePrompts::setOperationHook({}); ExplorerFilePrompts::setCanTrashHook({}); });
+        bool yes = false; int boxes = 0, libfmBoxes = 0; QString text;
+        QTimer answer;
+        QObject::connect(&answer, &QTimer::timeout, &answer, [&] {
+            if(auto* eb = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget())) {
+                ++boxes; text = eb->spec().text;
+                if(auto* b = eb->button(yes ? QMessageBox::Yes : QMessageBox::No)) { if(yes) QTest::qWait(450); b->click(); }
+            }
+            for(QWidget* t : QApplication::topLevelWidgets()) if(auto* d = qobject_cast<QMessageBox*>(t); d && d->isVisible()) { ++libfmBoxes; d->close(); }
+        });
+        answer.start(30);
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Lixeira")), &mime, 0, &n)); }       // "Mover aqui"
+        QTRY_COMPARE_WITH_TIMEOUT(boxes, 1, 4000);
+        QVERIFY2(text.contains(QStringLiteral("permanentemente")), qPrintable(text));
+        QVERIFY(ops.isEmpty()); QVERIFY(QFile::exists(src));                                         // Não: nothing happened
+        yes = true;
+        { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Lixeira")), &mime, 0, &n)); }
+        QTRY_COMPARE_WITH_TIMEOUT(boxes, 2, 4000);
+        QTRY_COMPARE_WITH_TIMEOUT(ops.size(), 1, 4000);
+        QCOMPARE(ops.value(0).left(2), QString::number(int(ExplorerFilePrompts::Kind::DeletePermanently)) + QLatin1Char(':'));      // never the trash job
+        QCOMPARE(libfmBoxes, 0);
     }
 
     void aFolderDroppedIntoItselfOrADescendantLosesNothing() {

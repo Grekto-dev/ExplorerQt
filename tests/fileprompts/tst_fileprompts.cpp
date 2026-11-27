@@ -138,6 +138,7 @@ class FilePromptsTest : public QObject {
     static void yesDefault(bool on) { static_cast<Application*>(qApp)->settings().setConfirmDeleteYesDefault(on); }
     void resetHook() {
         ops_.clear();
+        Prompts::setCanTrashHook([](const Fm::FilePath&) { return true; });   // these tests are about the box, not about the file system of the scratch dir (w13-del: tests/delpaths)
         Prompts::setOperationHook([this](Kind k, const Fm::FilePathList& paths) {
             QStringList l;
             for(const auto& p : paths) l << QString::fromUtf8(p.toString().get());
@@ -168,7 +169,7 @@ private Q_SLOTS:
     }
     void cleanupTestCase() { yesDefault(false); QCoreApplication::removeTranslator(&ptTranslator_); }
     void init() { yesDefault(false); resetHook(); Prompts::setAppearance(ExplorerMessageBoxSpec::Appearance::FollowApp); }
-    void cleanup() { yesDefault(false); Prompts::setOperationHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
+    void cleanup() { yesDefault(false); Prompts::setOperationHook({}); Prompts::setCanTrashHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
 
     // ---- texts (M-B RESUMO.md, pt-BR) ---------------------------------------------------------------------------------------------
     void plansMatchTheMeasuredTexts() {
