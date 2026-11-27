@@ -536,7 +536,7 @@ private Q_SLOTS:
                 if(!fd) { problems << QStringLiteral("not framed"); return; }
                 if(fd->windowTitle() != QStringLiteral("Confirmar Alterações de Atributo")) problems << QStringLiteral("title ") + fd->windowTitle();
                 auto* radioAll = fd->findChild<QRadioButton*>(QStringLiteral("attrAll"));
-                const int expectedW = std::max(388, 2 + 50 + (radioAll ? radioAll->width() : 0) + 20);   // MEASURED 388; the font's wider text may need more
+                const int expectedW = std::max(388, 2 + 54 + (radioAll ? radioAll->width() : 0) + 20);   // MEASURED 388; the font's wider text may need more
                 if(fd->visibleFrame().width() != expectedW) problems << QStringLiteral("width %1, expected %2").arg(fd->visibleFrame().width()).arg(expectedW);
                 const int line = QFontMetrics(fd->font()).height();
                 if(fd->visibleFrame().height() < 247 || fd->visibleFrame().height() > 247 + 6 * std::max(0, line - 15) + 40) problems << QStringLiteral("height %1").arg(fd->visibleFrame().height());

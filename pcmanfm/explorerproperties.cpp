@@ -377,7 +377,7 @@ int askRecursiveAttributes(QWidget* parent, bool makeReadOnly) {
     const int line = qMax(15, fm.height());
     const double k = qMax(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0);
     const int pad = 10;
-    const int indentX = 56, radioX = 50;
+    const int indentX = 56, radioX = 54;
     const QString what = makeReadOnly ? QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "definir como somente leitura") : QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "remover definição somente leitura");
     const QString lead = QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Você optou por fazer as seguintes alterações de atributo:");
     const QString ask = QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?");
