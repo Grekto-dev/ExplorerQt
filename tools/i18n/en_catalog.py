@@ -1066,3 +1066,8 @@ add("PCManFM::TabPage", [
     ("Local não disponível", "Location is not available"),
     ("%1 não está acessível.\nAcesso negado.", "%1 is not accessible.\nAccess is denied."),
 ])
+
+# Close button of the generic dialogs dressed by ExplorerDialogSkin (pcmanfm/explorerdialogskin.cpp): tooltip and accessible name of the X.
+add("ExplorerDialogSkin", [
+    ("Fechar", "Close"),
+])

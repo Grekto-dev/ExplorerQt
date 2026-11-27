@@ -47,8 +47,6 @@ constexpr int kGrabOutside = 6;    // px outside the frame (the transparent shad
 constexpr int kGrabInside = 5;     // px inside the frame
 constexpr int kStripPad = 8;       // px above a bottom button box that belong to the button strip (Win32: 10, boxes carry their own margin)
 
-QString translate(const char* source) { return QCoreApplication::translate("ExplorerDialogSkin", source); }
-
 // ---- colours: the measured palettes of ExplorerDialogTheme where there is one, declared extras otherwise (INFERRED, docs/fidelity/dialog-skin.md)
 struct Colors {
     QColor body, footer, text, textDim, disabled, disabledBorder, field, fieldBorder, accent, accentOn, sep, selBg, selFg, link;
@@ -125,7 +123,7 @@ QCheckBox::indicator:indeterminate { background:@accent@; border-color:@accent@;
 QRadioButton::indicator:checked { @dotImage@ }
 QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color:@disabledBorder@; background:transparent; }
 QPushButton { color:@text@; background:@btnFill@; border:1px solid @btnBorder@; border-bottom-color:@btnBottom@; border-radius:4px; min-height:21px; padding:0 12px; }
-QDialogButtonBox QPushButton { min-width:75px; }
+QDialogButtonBox QPushButton { min-width:49px; }   /* QSS min-width is the CONTENT box: 49 + 2 x 12 padding + 2 border = the measured 75 */
 QPushButton:hover { background:@btnHover@; border-color:@btnHoverBorder@; }
 QPushButton:pressed { background:@btnPressed@; border-color:@btnPressedBorder@; }
 QPushButton:default { border-color:@btnDefault@; border-bottom-color:@btnDefaultBottom@; }
@@ -249,6 +247,7 @@ public:
     void scheduleFileColumns();
     void fitFileColumns();
     bool columnsPending_ = false;
+    bool sizedOnce_ = false;
     QSize extra() const { return QSize(2 * chrome_->margin() + 2, 2 * chrome_->margin() + ExplorerDialogChrome::kTitleHeight + 1); }
     Qt::Edges edgesAt(const QPoint& pos) const;
     void updateCursor(Qt::Edges edges);
@@ -311,9 +310,19 @@ void Skin::applyLook() {
     const QString mode = d->property("explorerDialogLook").toString();
     light_ = mode == QLatin1String("light") || (mode.isEmpty() && ExplorerDialogSkin::alwaysLight(d));
     dark_ = mode == QLatin1String("dark") ? true : (light_ ? false : ExplorerDialogTheme::paletteIsDark());
-    chrome_->setTheme(ExplorerDialogTheme::of(dark_));
+    ExplorerDialogTheme theme = ExplorerDialogTheme::of(dark_);
+    QString extra;
+    if(qobject_cast<QFileDialog*>(d)) {
+        // Abrir / Salvar como (M-E): 86 x 24 buttons; dark: list #191919, column header #333333, fields + button strip #383838 (light: as the others).
+        extra = QStringLiteral("QFileDialog QDialogButtonBox QPushButton { min-width:60px; max-width:60px; min-height:22px; }");
+        if(dark_) {
+            extra += QStringLiteral("QFileDialog QAbstractItemView { background:#191919; } QFileDialog QHeaderView { background:#333333; } QFileDialog QHeaderView::section { background:#333333; }");
+            theme.footer = QColor(0x38, 0x38, 0x38);
+        }
+    }
+    chrome_->setTheme(theme);
     d->setPalette(ExplorerDialogSkin::paletteFor(dark_));
-    d->setStyleSheet(baseSheet_ + ExplorerDialogSkin::styleSheetFor(dark_));
+    d->setStyleSheet(baseSheet_ + ExplorerDialogSkin::styleSheetFor(dark_) + extra);
     if(underlay_) underlay_->update();
 }
 
@@ -357,8 +366,9 @@ void Skin::dress() {
     underlay_->show();
     underlay_->lower();
     chrome_->setTitle(d->windowTitle().isEmpty() ? QGuiApplication::applicationDisplayName() : d->windowTitle());   // a bare dialog (QProgressDialog) is named after the app
-    chrome_->closeButton()->setToolTip(translate("Fechar"));
-    chrome_->closeButton()->setAccessibleName(translate("Fechar"));
+    const QString close = QCoreApplication::translate("ExplorerDialogSkin", "Fechar");   // lupdate follows only a literal passed to translate()
+    chrome_->closeButton()->setToolTip(close);
+    chrome_->closeButton()->setAccessibleName(close);
     QObject::connect(chrome_, &ExplorerDialogChrome::closeRequested, d, [d] { d->close(); });
     d->installEventFilter(this);
     applyLook();
@@ -498,6 +508,12 @@ bool Skin::eventFilter(QObject* watched, QEvent* event) {
         if(underlay_) underlay_->update();
         break;
     case QEvent::Show:
+        // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473. QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
+        // its constructor), so the measured size goes in at the first show.
+        if(resizable_ && !sizedOnce_ && qobject_cast<QFileDialog*>(d)) {
+            sizedOnce_ = true;
+            d->resize(QSize(706, 473) + QSize(2 * chrome_->margin(), 2 * chrome_->margin()));
+        }
         if(underlay_) { underlay_->setGeometry(d->rect()); underlay_->lower(); }
         chrome_->onShow();
         if(progress_) relayoutProgress();

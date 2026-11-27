@@ -21,6 +21,8 @@
 #include <libfm-qt6/core/folderconfig.h>
 
 #include <QAbstractButton>
+#include <QAbstractItemModel>
+#include <QAbstractItemView>
 #include <QCheckBox>
 #include <QColorDialog>
 #include <QComboBox>
@@ -284,12 +286,16 @@ class DialogSkinTest : public QObject {
                 check(what + QStringLiteral(" title"), QRect(w->mapTo(d, QPoint(10, 0)), QSize(fm.horizontalAdvance(g->title()) + 4, fm.height())), 4.5);
             } else if(auto* tb = qobject_cast<QTabBar*>(w)) {
                 for(int i = 0; i < tb->count(); ++i) check(what + QStringLiteral(" tab \"%1\"").arg(tb->tabText(i)), QRect(tb->mapTo(d, tb->tabRect(i).topLeft()), tb->tabRect(i).size()).adjusted(5, 4, -5, -4), 4.5);
-            } else if(auto* v = qobject_cast<QListWidget*>(w)) {
-                for(int i = 0; i < v->count(); ++i) {
-                    if(!v->item(i)->icon().isNull() || v->item(i)->text().isEmpty()) continue;
-                    const QRect ir = v->visualItemRect(v->item(i));
+            } else if(auto* v = qobject_cast<QAbstractItemView*>(w)) {
+                QAbstractItemModel* m = v->model();
+                for(int r = 0; m && r < std::min(m->rowCount(v->rootIndex()), 8); ++r) {
+                    const QModelIndex ix = m->index(r, 0, v->rootIndex());
+                    const QString text = ix.data(Qt::DisplayRole).toString();
+                    if(text.trimmed().isEmpty()) continue;
+                    const QRect ir = v->visualRect(ix);
                     if(!v->viewport()->rect().contains(ir)) continue;
-                    check(what + QStringLiteral(" row \"%1\"").arg(v->item(i)->text()), QRect(v->viewport()->mapTo(d, ir.topLeft()), ir.size()).adjusted(4, 2, -4, -2), 4.5);
+                    const int left = ix.data(Qt::DecorationRole).isNull() ? 4 : 26;
+                    check(what + QStringLiteral(" row \"%1\"").arg(text.left(24)), QRect(v->viewport()->mapTo(d, ir.topLeft()), ir.size()).adjusted(left, 2, -4, -2), 4.5);
                 }
             }
         }
@@ -515,8 +521,8 @@ private Q_SLOTS:
         QVERIFY2(near(pixelAt(img, dpr, 3, boxPos.y() - 40), QColor(255, 255, 255), 4), qPrintable(pixelAt(img, dpr, 3, boxPos.y() - 40).name()));
         // a push button is at least the Windows 75 x 23
         QPushButton* ok = d.box->button(QDialogButtonBox::Ok);
-        QVERIFY2(ok->width() >= 75, qPrintable(QString::number(ok->width())));
-        QVERIFY2(ok->height() >= 21 && ok->height() <= 27, qPrintable(QString::number(ok->height())));
+        QVERIFY2(ok->width() >= 75 && ok->width() <= 78, qPrintable(QString::number(ok->width())));   // Win32 button: 75 x 23
+        QVERIFY2(ok->height() >= 22 && ok->height() <= 25, qPrintable(QString::number(ok->height())));
         QVERIFY(ok->isDefault());
         const QPoint op = ok->mapTo(&d, QPoint(0, 0));
         QVERIFY2(near(pixelAt(img, dpr, op.x() + ok->width() / 2, op.y()), QColor(0x00, 0x78, 0xd4), 10), qPrintable(pixelAt(img, dpr, op.x() + ok->width() / 2, op.y()).name()));
@@ -556,6 +562,31 @@ private Q_SLOTS:
         QCOMPARE(ExplorerDialogSkin::edgesAt(&f, QPoint(2, 60)), Qt::Edges());
         QVERIFY(f.findChild<QLabel*>()->geometry().top() >= ExplorerDialogChrome::kTitleHeight);
         QVERIFY(f.findChild<QDialogButtonBox*>()->geometry().bottom() < f.height());
+    }
+
+    void theFileDialogFollowsTheMeasuredCommonDialog() {
+        for(bool darkApp : {false, true}) {
+            QApplication::setPalette(appPalette(darkApp));
+            QFileDialog f(nullptr, QStringLiteral("Abrir"), QDir::rootPath());
+            f.setOption(QFileDialog::DontUseNativeDialog);
+            QVERIFY(showAndWait(&f));
+            ExplorerDialogChrome* c = ExplorerDialogSkin::chromeOf(&f);
+            QVERIFY(c);
+            // M-E: frame 706 x 473; buttons 86 x 24 (the visible size of the frame, without the shadow margin)
+            QCOMPARE(c->visibleSize(), QSize(706, 473));
+            QDialogButtonBox* box = f.findChild<QDialogButtonBox*>();
+            QVERIFY(box);
+            QPushButton* open = box->button(QDialogButtonBox::Open);
+            QVERIFY(open);
+            QVERIFY2(open->width() >= 86 && open->width() <= 88 && open->height() >= 23 && open->height() <= 25, qPrintable(QStringLiteral("%1x%2").arg(open->width()).arg(open->height())));
+            if(darkApp) {   // the dark list is #191919
+                auto* tv = f.findChild<QTreeView*>(QStringLiteral("treeView"));
+                QVERIFY(tv);
+                const QImage img = f.grab().toImage().convertToFormat(QImage::Format_ARGB32);
+                const QPoint p = tv->viewport()->mapTo(&f, QPoint(tv->viewport()->width() - 30, tv->viewport()->height() - 6));
+                QVERIFY2(near(pixelAt(img, f.grab().devicePixelRatio(), p.x(), p.y()), QColor(0x19, 0x19, 0x19), 4), qPrintable(pixelAt(img, f.grab().devicePixelRatio(), p.x(), p.y()).name()));
+            }
+        }
     }
 
     void theShadowMarginMovesTheContentAndTheEdges() {

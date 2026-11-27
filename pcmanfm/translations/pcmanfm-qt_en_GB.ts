@@ -7083,4 +7083,11 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Time remaining: About %1</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+</context>
 </TS>
