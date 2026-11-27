@@ -718,7 +718,9 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
             // factsOf (like libfm's isDir) follows links: a link to a folder looks like a folder. Merging is for a real folder on BOTH sides (lstat, no
             // link followed); a link on either side, pending or not, only gets the taken-name box (never merged, never replaced).
             const bool sourceIsLink = !isRealDirectory(path);
-            existing.isDir = existing.isDir && isRealDirectory(target);
+            const bool existingLooksLikeAFolder = existing.isDir;                       // what the user sees: a link to a folder is a folder (the box's wording)
+            const bool existingIsRealFolder = existing.isDir && isRealDirectory(target);
+            existing.isDir = existingIsRealFolder;
             if(isDir && !sourceIsLink && existing.isDir) {
                 FileFacts moving = factsOf(path);
                 if(!askYesNo(mergeFolderBox(dialogParent, existing, moving))) return CommitResult::KeepEditing;
@@ -727,7 +729,7 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
                 return CommitResult::Done;
             }
             const QString suggested = suggestFreeName(typed, isDir, [&](const QString& n) { return pathExists(parent, n.toUtf8()); });
-            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir && !sourceIsLink, existing.isDir))) return CommitResult::KeepEditing;
+            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir && !sourceIsLink, existingLooksLikeAFolder))) return CommitResult::KeepEditing;
             typed = suggested;
             bytes = suggested.toUtf8();
             continue;   // never replaces: the suggestion is renamed with the same no-replace call

@@ -875,6 +875,33 @@ private Q_SLOTS:
         QVERIFY2(no.title != QStringLiteral("Confirmar substituição de pasta"), "a link must never reach the merge box");
         QCOMPARE(snapshot(d.path()), before);
     }
+    // (N8) the text of the taken-name box says what the existing name LOOKS like to the user: a link to a folder is a folder, a link to a file
+    // (or a dangling link) is a file -- it never merges, but it must not be called by the wrong word.
+    void theTakenNameBoxNamesTheKindOfTheLinkItCollidesWith_data() {
+        QTest::addColumn<QString>("from");
+        QTest::addColumn<QString>("to");
+        QTest::addColumn<bool>("isDir");
+        QTest::addColumn<QString>("info");
+        const QString pasta = QStringLiteral("Já há uma pasta com o mesmo nome neste local.");
+        const QString arquivo = QStringLiteral("Já há um arquivo com o mesmo nome neste local.");
+        QTest::newRow("real folder onto a link to a folder") << "origem" << "alvo" << true << pasta;
+        QTest::newRow("link to a folder onto a link to a folder") << "lnk" << "alvo" << true << pasta;
+        QTest::newRow("real folder onto a link to a file") << "origem" << "lf" << true << arquivo;
+        QTest::newRow("real folder onto a dangling link") << "origem" << "pend" << true << arquivo;
+        QTest::newRow("link to a folder onto a real folder") << "lnk" << "existente" << false << pasta;
+    }
+    void theTakenNameBoxNamesTheKindOfTheLinkItCollidesWith() {
+        QFETCH(QString, from);
+        QFETCH(QString, to);
+        QFETCH(bool, isDir);
+        QFETCH(QString, info);
+        QTemporaryDir d;
+        linkFixture(d.path());
+        Seen no;
+        QCOMPARE(commitIn(d.path(), from, to, isDir, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QVERIFY(no.shown);
+        QCOMPARE(no.info, info);
+    }
     void twoRealFoldersStillMerge() {   // the fix must not take the measured merge box away from real folders
         QTemporaryDir d;
         linkFixture(d.path());
