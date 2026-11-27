@@ -84,6 +84,8 @@ OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName 
 // the flag), g_file_set_display_name elsewhere. The name is checked with nameProblem().
 OpResult renameEntry(const Fm::FilePath& path, const QByteArray& newName);
 bool pathExists(const Fm::FilePath& dir, const QByteArray& name);
+// A real folder: lstat / G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS says directory (a symbolic link to a folder, pending or not, is NOT one).
+bool isRealDirectory(const Fm::FilePath& path);
 // Test seam: replaces the rename call made by commitRename (to inject EBUSY / EACCES, which a test cannot provoke on a plain directory).
 using RenameFn = std::function<OpResult(const Fm::FilePath&, const QByteArray&)>;
 void setRenameOverrideForTests(RenameFn fn);

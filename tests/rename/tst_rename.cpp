@@ -21,6 +21,8 @@
 #include <QAction>
 #include <QClipboard>
 #include <QDir>
+#include <QDirIterator>
+#include <QFileInfo>
 #include <QFile>
 #include <QGuiApplication>
 #include <QLabel>
@@ -55,6 +57,7 @@ constexpr int kCancelId = ExplorerMessageBoxSpec::kFirstNamedId + 1;
 struct Seen {
     bool shown = false;
     QString title, text, info;
+    Qt::TextFormat textFormat = Qt::AutoText;   // of the main label as it is built (w13: file names are never rich text)
     QSize size;
     int defaultId = -1;
     QStringList buttons;
@@ -73,6 +76,22 @@ void writeFile(const QString& path, const QByteArray& data) {
     QFile f(path);
     QVERIFY2(f.open(QIODevice::WriteOnly), qPrintable(path));
     f.write(data);
+}
+
+// Every entry under `dir` (links NOT followed) with its type and content / link target: what a merge or a replace would change.
+QStringList snapshot(const QString& dir) {
+    QStringList out;
+    QDirIterator it(dir, QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System, QDirIterator::Subdirectories);
+    while(it.hasNext()) {
+        const QString path = it.next();
+        const QFileInfo fi(path);
+        const QString rel = path.mid(dir.size());
+        if(fi.isSymLink()) out << rel + QStringLiteral(" -> ") + fi.symLinkTarget();
+        else if(fi.isDir()) out << rel + QLatin1Char('/');
+        else out << rel + QLatin1Char('=') + QString::fromLatin1(readAll(path));
+    }
+    out.sort();
+    return out;
 }
 }  // namespace
 
@@ -153,6 +172,7 @@ class RenameTest : public QObject {
             seen->shown = true;
             seen->title = b->windowTitle().isEmpty() ? b->spec().title : b->windowTitle();
             seen->text = b->spec().text;
+            if(auto* l = b->findChild<QLabel*>(QStringLiteral("explorerMsgText"))) seen->textFormat = l->textFormat();
             seen->info = b->spec().informativeText;
             seen->size = b->panel()->visibleSize();
             seen->defaultId = b->spec().resolvedDefaultId();
@@ -754,6 +774,211 @@ private Q_SLOTS:
         QVERIFY(editorOf(w) == e);
         QTest::keyClick(e, Qt::Key_Escape);
         QTRY_VERIFY(!editorOf(w));
+    }
+
+
+    // ======================================================================== a LINK is never merged (review A1) / the destination link is never followed
+    // Renames `from` to `to` in `dir` through commitRename, `isDir` as libfm reports it (a link to a folder follows the link: true), and answers
+    // the box that opens with `answer`.
+    R::CommitResult commitIn(const QString& dir, const QString& from, const QString& to, bool isDir, int answer, Seen* seen, Fm::FilePath* finalPath = nullptr) {
+        const Fm::FilePath base = Fm::FilePath::fromLocalPath(dir.toUtf8().constData());
+        answerNext(answer, seen);
+        return R::commitRename(nullptr, base.child(from.toUtf8().constData()), isDir, from, to, finalPath);
+    }
+    // dir/{a.txt,b.txt}, lnk -> dir, existente/dono.txt, origem/novo.txt, alvo -> dir, pend -> (nothing), lf -> a.txt
+    static void linkFixture(const QString& root) {
+        QVERIFY(QDir(root).mkdir(QStringLiteral("dir")));
+        writeFile(root + QStringLiteral("/dir/a.txt"), "A");
+        writeFile(root + QStringLiteral("/dir/b.txt"), "B");
+        QVERIFY(QFile::link(QStringLiteral("dir"), root + QStringLiteral("/lnk")));
+        QVERIFY(QDir(root).mkdir(QStringLiteral("existente")));
+        writeFile(root + QStringLiteral("/existente/dono.txt"), "dono");
+        QVERIFY(QDir(root).mkdir(QStringLiteral("origem")));
+        writeFile(root + QStringLiteral("/origem/novo.txt"), "novo");
+        QVERIFY(QFile::link(QStringLiteral("dir"), root + QStringLiteral("/alvo")));
+        QVERIFY(QFile::link(QStringLiteral("/nonexistent-target-w13"), root + QStringLiteral("/pend")));
+        QVERIFY(QFile::link(QStringLiteral("dir/a.txt"), root + QStringLiteral("/lf")));
+    }
+    void renamingASymlinkToAFolderOntoAnExistingFolderNeverMerges() {
+        QTemporaryDir d;
+        QVERIFY(d.isValid());
+        linkFixture(d.path());
+        const QStringList before = snapshot(d.path());
+        auto w = open(d.path());
+        QWidget* e = beginRename(w, QStringLiteral("lnk"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("existente"));
+        Seen no;
+        answerNext(QMessageBox::No, &no);
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(no.shown);
+        QCOMPARE(no.title, QStringLiteral("Renomear Arquivo"));                       // the taken-name box, not the folder merge
+        QCOMPARE(no.info, QStringLiteral("Já há uma pasta com o mesmo nome neste local."));
+        QCOMPARE(snapshot(d.path()), before);                                          // Não: nothing moved, the link is still there
+        QVERIFY(QFileInfo(d.filePath(QStringLiteral("lnk"))).isSymLink());
+        QVERIFY(editorOf(w) == e);
+        Seen yes;
+        answerNext(QMessageBox::Yes, &yes);
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(yes.shown);
+        QCOMPARE(yes.title, QStringLiteral("Renomear Arquivo"));
+        QTRY_VERIFY(!editorOf(w));
+        QTest::qWait(300);                                                             // a (wrong) merge runs through the transfer engine, later
+        // Sim renames to the suggestion: the link, nothing else, and the content of the folder it points at is the same
+        QVERIFY(QFileInfo(d.filePath(QStringLiteral("existente (2)"))).isSymLink());
+        QCOMPARE(QFileInfo(d.filePath(QStringLiteral("existente (2)"))).symLinkTarget(), d.filePath(QStringLiteral("dir")));
+        QVERIFY(!QFileInfo::exists(d.filePath(QStringLiteral("lnk"))));
+        QCOMPARE(snapshot(d.filePath(QStringLiteral("dir"))), (QStringList{QStringLiteral("/a.txt=A"), QStringLiteral("/b.txt=B")}));
+        QCOMPARE(snapshot(d.filePath(QStringLiteral("existente"))), (QStringList{QStringLiteral("/dono.txt=dono")}));
+    }
+    void aFolderNeverMergesIntoASymlinkDestination() {
+        QTemporaryDir d;
+        linkFixture(d.path());
+        const QStringList before = snapshot(d.path());
+        Seen no;
+        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("alvo"), true, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QVERIFY(no.shown);
+        QCOMPARE(no.title, QStringLiteral("Renomear Pasta"));                          // not "Confirmar substituição de pasta"
+        QCOMPARE(snapshot(d.path()), before);
+        Seen yes;
+        Fm::FilePath done;
+        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("alvo"), true, QMessageBox::Yes, &yes, &done), R::CommitResult::Done);
+        QTest::qWait(300);
+        QCOMPARE(yes.title, QStringLiteral("Renomear Pasta"));
+        QVERIFY(QFileInfo(d.filePath(QStringLiteral("alvo"))).isSymLink());            // the link survives
+        QVERIFY(QFileInfo(d.filePath(QStringLiteral("alvo (2)"))).isDir() && !QFileInfo(d.filePath(QStringLiteral("alvo (2)"))).isSymLink());
+        QCOMPARE(readAll(d.filePath(QStringLiteral("alvo (2)/novo.txt"))), QByteArray("novo"));
+        QCOMPARE(snapshot(d.filePath(QStringLiteral("dir"))), (QStringList{QStringLiteral("/a.txt=A"), QStringLiteral("/b.txt=B")}));   // the folder behind the link is untouched
+    }
+    void aLinkOrADanglingLinkOntoAnExistingNameAsksTheTakenNameBox_data() {
+        QTest::addColumn<QString>("from");
+        QTest::addColumn<QString>("to");
+        QTest::addColumn<bool>("isDir");
+        QTest::newRow("link to a folder onto a dangling link") << "lnk" << "pend" << true;
+        QTest::newRow("real folder onto a dangling link") << "origem" << "pend" << true;
+        QTest::newRow("link to a file onto a real folder") << "lf" << "existente" << false;
+        QTest::newRow("dangling link onto a real folder") << "pend" << "existente" << false;
+        QTest::newRow("link to a folder onto a link to a folder") << "lnk" << "alvo" << true;
+        QTest::newRow("link to a folder onto a real folder (libfm says: not a folder)") << "lnk" << "existente" << false;
+    }
+    void aLinkOrADanglingLinkOntoAnExistingNameAsksTheTakenNameBox() {
+        QFETCH(QString, from);
+        QFETCH(QString, to);
+        QFETCH(bool, isDir);
+        QTemporaryDir d;
+        linkFixture(d.path());
+        const QStringList before = snapshot(d.path());
+        Seen no;
+        QCOMPARE(commitIn(d.path(), from, to, isDir, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QVERIFY(no.shown);
+        QVERIFY2(no.title == QStringLiteral("Renomear Arquivo") || no.title == QStringLiteral("Renomear Pasta"), qPrintable(no.title));
+        QVERIFY2(no.title != QStringLiteral("Confirmar substituição de pasta"), "a link must never reach the merge box");
+        QCOMPARE(snapshot(d.path()), before);
+    }
+    void twoRealFoldersStillMerge() {   // the fix must not take the measured merge box away from real folders
+        QTemporaryDir d;
+        linkFixture(d.path());
+        Seen no;
+        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("existente"), true, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QCOMPARE(no.title, QStringLiteral("Confirmar substituição de pasta"));
+    }
+
+    // ======================================================================== file names are text, never HTML (review M3)
+    static QStringList hostileNames() {
+        return {QStringLiteral("<b>x</b>"), QStringLiteral("<a href=\"file:///etc\">x</a>"), QStringLiteral("&amp;"), QStringLiteral("&lt;i&gt;"),
+                QStringLiteral("fdp\u202Etxt.exe"), QStringLiteral("a\nb\u2066c")};
+    }
+    void boxesShowFileNamesAsPlainTextWithoutBidiOrControls_data() {
+        QTest::addColumn<int>("which");
+        for(int i = 0; i < hostileNames().size(); ++i) QTest::addRow("name %d", i) << i;
+    }
+    void boxesShowFileNamesAsPlainTextWithoutBidiOrControls() {
+        QFETCH(int, which);
+        const QString name = hostileNames().at(which);
+        R::FileFacts item;
+        item.name = name;
+        item.type = name;
+        item.created = item.modified = QStringLiteral("01/01/2026");
+        item.size = 3;
+        R::FileFacts folder = item;
+        folder.isDir = true;
+        std::vector<std::unique_ptr<ExplorerMessageBox>> boxes;
+        boxes.push_back(R::renameExistsBox(nullptr, name, name, false, false));
+        boxes.push_back(R::renameExistsBox(nullptr, name, name, true, true));
+        boxes.push_back(R::mergeFolderBox(nullptr, folder, folder));
+        boxes.push_back(R::inUseBox(nullptr, item, name));
+        boxes.push_back(R::inUseBox(nullptr, folder, name));
+        boxes.push_back(R::accessDeniedBox(nullptr, item, false));
+        boxes.push_back(R::failureBox(nullptr, R::Outcome::Other, name, false));
+        int labels = 0;
+        for(auto& b : boxes) {
+            b->ensureBuilt();
+            for(QLabel* l : b->findChildren<QLabel*>()) {
+                if(l->objectName() != QLatin1String("explorerMsgText") && l->objectName() != QLatin1String("explorerMsgInformative") && l->objectName() != QLatin1String("explorerMsgData")) continue;
+                ++labels;
+                const QString where = b->spec().title + QStringLiteral(" / ") + l->objectName() + QStringLiteral(": ") + l->text();
+                QVERIFY2(l->textFormat() == Qt::PlainText, qPrintable(where));
+                for(const QChar c : l->text()) {   // (the engine itself puts a ZWSP, U+200B, where a long word may wrap)
+                    QVERIFY2((c.category() != QChar::Other_Format && c.category() != QChar::Other_Control) || c == QLatin1Char('\n') || c.unicode() == 0x200B, qPrintable(where));
+                }
+            }
+            const QString all = b->spec().text + b->spec().dataLines.join(QLatin1Char('|'));
+            QVERIFY2(!all.contains(QChar(0x202E)) && !all.contains(QChar(0x2066)), qPrintable(b->spec().title));
+        }
+        QVERIFY(labels > 20);
+        // the text is literal: what the user typed in the name is what the label shows
+        auto* exists = boxes.front().get();
+        const QString shown = exists->findChild<QLabel*>(QStringLiteral("explorerMsgText"))->text();
+        if(name == QStringLiteral("<b>x</b>") || name == QStringLiteral("&amp;")) QVERIFY2(shown.contains(name), qPrintable(shown));
+    }
+    void aHostileOldNameInTheRealRenameFlowIsShownLiterally() {
+        QTemporaryDir d;
+        writeFile(d.filePath(QStringLiteral("<b>x&amp;.txt")), "1");
+        writeFile(d.filePath(QStringLiteral("b.txt")), "2");
+        auto w = open(d.path());
+        QWidget* e = beginRename(w, QStringLiteral("<b>x&amp;.txt"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("b.txt"));
+        Seen no;
+        answerNext(QMessageBox::No, &no);
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(no.shown);
+        QCOMPARE(no.textFormat, Qt::PlainText);
+        QVERIFY2(no.text.contains(QStringLiteral("<b>x&amp;.txt")), qPrintable(no.text));
+        QTest::keyClick(e, Qt::Key_Escape);
+    }
+
+    // ======================================================================== review B3 / B4
+    void createRefusesANameThatWouldLeaveTheFolder() {
+        QTemporaryDir d;
+        const Fm::FilePath dir = Fm::FilePath::fromLocalPath(d.path().toUtf8().constData());
+        writeFile(d.filePath(QStringLiteral("model.txt")), "template");
+        const Fm::FilePath templ = dir.child("model.txt");
+        QVERIFY(QDir(d.path()).mkdir(QStringLiteral("sub")));
+        const QStringList before = snapshot(d.path());
+        QCOMPARE(R::createEntry(R::CreateKind::FromTemplate, dir, QStringLiteral("sub/x"), QStringLiteral(".txt"), templ).outcome, R::Outcome::InvalidName);
+        QCOMPARE(R::createEntry(R::CreateKind::Folder, dir, QStringLiteral("sub/y")).outcome, R::Outcome::InvalidName);
+        QCOMPARE(R::createEntry(R::CreateKind::Folder, dir, QStringLiteral("..")).outcome, R::Outcome::InvalidName);
+        QCOMPARE(R::createEntry(R::CreateKind::Folder, dir, QString(300, QLatin1Char('x'))).outcome, R::Outcome::NameTooLong);
+        QCOMPARE(snapshot(d.path()), before);
+        QVERIFY(R::createEntry(R::CreateKind::Folder, dir, QStringLiteral("ok")).ok());
+    }
+    void aNameOver255BytesIsToldAsTooLongNotWithTheCharacterBalloon() {
+        QTemporaryDir d;
+        writeFile(d.filePath(QStringLiteral("f.txt")), "x");
+        auto w = open(d.path());
+        QWidget* e = beginRename(w, QStringLiteral("f.txt"));
+        QVERIFY(e);
+        setTextOf(e, QString(300, QLatin1Char('a')) + QStringLiteral(".txt"));
+        Seen box;
+        answerNext(QMessageBox::Ok, &box);
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY2(box.shown, "the 'too long' box did not open");
+        QCOMPARE(box.text, QStringLiteral("O nome do arquivo é muito longo."));
+        QVERIFY(!R::balloonOf(e) || !R::balloonOf(e)->isVisible());                    // the "\\ / : * ? ..." balloon says something else
+        QVERIFY(editorOf(w) == e);
+        QCOMPARE(names(d.path()), QStringList{QStringLiteral("f.txt")});
+        QTest::keyClick(e, Qt::Key_Escape);
     }
 
     // ======================================================================== names are bytes

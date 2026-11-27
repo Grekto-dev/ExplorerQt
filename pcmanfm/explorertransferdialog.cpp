@@ -21,6 +21,8 @@
 #include <algorithm>
 #include <optional>
 #include <cmath>
+#include "explorersafetext.h"
+
 #include <dirent.h>
 #include <gio/gio.h>
 #include <sys/stat.h>
@@ -143,18 +145,7 @@ protected:
 
 // File names are attacker-controlled. Control characters, line breaks and bidi/format characters (U+202A..202E,
 // U+2066..2069, U+200E/F, U+061C, ... BMP only; astral tag characters are not handled) are replaced by U+FFFD so they cannot reorder or hide the text around them.
-QString safeName(const QString& name) {
-    QString out = name;
-    for(QChar& c : out) {
-        // ZWNJ/ZWJ (U+200C/200D) are Cf but legitimate (composed emoji, Persian/Indic scripts) and cannot reorder text.
-        if(c.unicode() == 0x200C || c.unicode() == 0x200D) continue;
-        const auto cat = c.category();
-        if(cat == QChar::Other_Control || cat == QChar::Other_Format || cat == QChar::Separator_Line
-           || cat == QChar::Separator_Paragraph)
-            c = QChar(0xFFFD);
-    }
-    return out;
-}
+QString safeName(const QString& name) { return ExplorerSafeText::safeName(name); }   // shared: explorersafetext.h
 
 // Qt treats ToolTip text as rich text whenever it looks like HTML (QLabel::setTextFormat does not apply to it),
 // so a tooltip carrying a file name must be escaped explicitly.
