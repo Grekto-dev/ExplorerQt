@@ -36,6 +36,7 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QScopeGuard>
 #include <QScreen>
 #include <QScrollBar>
 #include <QSignalSpy>
@@ -593,6 +594,8 @@ private Q_SLOTS:
     }
     void readOnlyOnAFolderAsksThroughTheFramedDialog() {
         // Propriedades de uma pasta > Somente leitura > OK: the confirmation is the framed dialog and its answer decides what changes.
+        // the folder ends up read-only: give it back its write bit however the test ends (the temporary directory must be removable)
+        const auto restore = qScopeGuard([&] { QFile::setPermissions(p(QStringLiteral("pasta")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner); });
         auto* d = openProps({p(QStringLiteral("pasta"))});
         QVERIFY(d);
         d->show();
@@ -611,7 +614,6 @@ private Q_SLOTS:
         QVERIFY(framed);
         QVERIFY(parentSeen == d);
         QVERIFY(QFileInfo(p(QStringLiteral("pasta/sub/x.txt"))).permissions() & QFile::WriteOwner);   // "apenas esta pasta": the contents keep their mode
-        QFile::setPermissions(p(QStringLiteral("pasta")), QFileDevice::Permissions(0755));
         delete d;
     }
 
