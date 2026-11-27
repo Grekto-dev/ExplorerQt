@@ -430,7 +430,8 @@ private Q_SLOTS:
         MainWindow w(Fm::FilePath::fromUri("trash:///"));
         showWindow(w);
         if(w.currentPage()->folderView()->model()->rowCount() < 1) QSKIP("trash:/// is not served in this session (GVfs missing)");
-        const QString name = w.currentPage()->folderView()->model()->index(0, 0).data().toString();
+        const QString name = QStringLiteral("na-lixeira.txt");      // by name: the bin of this session may hold what earlier tests of the same shard left
+        QTRY_VERIFY_WITH_TIMEOUT(childIndex(w.currentPage(), name).isValid(), 5000);
         policy(true, false, true);
         for(const bool classic : {false, true}) {
             settings().setClassicContextMenu(classic);
@@ -461,10 +462,13 @@ private Q_SLOTS:
               QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::EmptyTrash); }
             QCOMPARE(g_libfmBoxes, 0);
         }
-        // leave the (private) bin empty
+        // leave the (private) bin empty: the tests of the same shard share it (tst_fileprompts counts its items)
         Prompts::setOperationHook({});
-        Driver d(kSim);
-        Prompts::emptyTrash(Fm::FilePath::fromUri("trash:///"));
+        {
+            Driver d(kSim);
+            Prompts::emptyTrash(Fm::FilePath::fromUri("trash:///"));
+        }
+        QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(Fm::FilePath::fromUri("trash:///"), nullptr), 0, 10000);
     }
 
     // ---- the guard: libfm's delete / trash are called from ONE place -----------------------------------------------------------------------
