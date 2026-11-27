@@ -668,7 +668,7 @@ void ExplorerMessageBoxPanel::build() {
 
     // ---- geometry (logical px) ----
     const qreal scale = std::max<qreal>(1.0, QFontInfo(f).pixelSize() / 12.0);
-    const int maxW = qRound(m_.maxTextWidth * scale);
+    const int maxW = qRound((spec_.maxTextWidth > 0 ? spec_.maxTextWidth : m_.maxTextWidth) * scale);
     const int textX = hasIcon_ ? m_.textX : m_.textXNoIcon;
     const int textRight = hasIcon_ ? m_.textRight : m_.textRightNoIcon;
     auto unwrapped = [&](QLabel* l) {
@@ -898,6 +898,7 @@ void ExplorerMessageBox::setSafeDefault(bool safe) { EMB_SET(spec_.safeDefault =
 void ExplorerMessageBox::setMinimumButtonWidth(int px) { EMB_SET(spec_.minButtonWidth = px); }
 void ExplorerMessageBox::setProfile(Profile p) { EMB_SET(spec_.profile = p); }
 void ExplorerMessageBox::setInstruction(bool on) { EMB_SET(spec_.instruction = on); }
+void ExplorerMessageBox::setMaxTextWidth(int px) { EMB_SET(spec_.maxTextWidth = px); }
 void ExplorerMessageBox::setLayoutOverrides(int iconX, int iconTop, int textX, int buttonHeight) { EMB_SET((spec_.iconX = iconX, spec_.iconTop = iconTop, spec_.textX = textX, spec_.buttonHeight = buttonHeight)); }
 void ExplorerMessageBox::setAppearance(Appearance a) { EMB_SET(spec_.appearance = a); }
 #undef EMB_SET

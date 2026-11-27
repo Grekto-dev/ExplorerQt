@@ -92,6 +92,7 @@ struct ExplorerMessageBoxSpec {
     // Layout overrides in frame px (-1 = the profile's): for boxes whose measured layout differs from the profile ("Excluir Arquivo":
     // iconX 17, iconTop 13, textX 62, buttonHeight 24).
     int iconX = -1, iconTop = -1, textX = -1, buttonHeight = -1;
+    int maxTextWidth = 0;         // 0 = the profile's; a narrower text column wraps earlier (the permission box wraps its 352 px frame, L4)
     Profile profile = Profile::Shell;
     Appearance appearance = Appearance::FollowApp;
     // A SUBCLASS of QMessageBox (libfm's mount-operation question: every button AcceptRole, a closeEvent that answers "aborted") owns the
@@ -226,6 +227,7 @@ public:
     void setSafeDefault(bool safe);
     void setMinimumButtonWidth(int px);
     void setInstruction(bool instruction);                                  // TaskDialog look of the main text
+    void setMaxTextWidth(int px);                                           // text column limit at 100 % (0 = the profile's)
     void setLayoutOverrides(int iconX, int iconTop, int textX, int buttonHeight);   // -1 keeps the profile's
     void setProfile(Profile profile);
     void setAppearance(Appearance appearance);

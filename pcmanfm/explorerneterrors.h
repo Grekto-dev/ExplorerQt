@@ -67,6 +67,7 @@ struct BoxSpec {
     QString windowsCode;      // "0x80070043": the Windows error the GIO error stands for; empty when the box has none
     QList<ButtonSpec> buttons;
     int minButtonWidth = 0;
+    int maxTextWidth = 0;     // text column limit (px at 100 %); 0 = the profile's
     QString key;              // identifies "the same error" (kind + texts): a second identical report is dropped
 };
 

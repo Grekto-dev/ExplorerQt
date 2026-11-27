@@ -127,6 +127,7 @@ BoxSpec boxFor(const Input& in) {
         b.severity = Spec::Severity::Critical;
         b.title = baseTitle();
         b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente.").arg(shown);
+        b.maxTextWidth = 600;   // Windows keeps it on ONE line (527 px frame); Selawik is ~8 % wider than Segoe UI, so the column is wider than the profile's 480
         b.buttons = {okButton()};
         // Not measured: GIO codes other than NOT_FOUND that stand for "that is not a folder I can open" (not a directory, invalid name) reuse it.
         b.inferred = in.code != G_IO_ERROR_NOT_FOUND && in.code != G_IO_ERROR_INVALID_FILENAME && in.code != G_IO_ERROR_INVALID_ARGUMENT;
@@ -142,6 +143,7 @@ BoxSpec boxFor(const Input& in) {
         b.buttons = {ButtonSpec{QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Continuar"), ButtonSpec::Action::Dismiss, true, false, true},
                      ButtonSpec{QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Cancelar"), ButtonSpec::Action::Dismiss, false, true, false}};
         b.minButtonWidth = 87;
+        b.maxTextWidth = 280;   // the 352 px frame: the instruction wraps after "permissão" and the text after "permanente a" (measured)
         break;
     case Kind::NetworkError:
         // MEDIDO (M-D): "Erro de rede", instruction, text, "Código de erro: 0x80070043 / O nome da rede não foi encontrado.", Diagnosticar / Cancelar.
@@ -276,6 +278,7 @@ ExplorerMessageBox* createBox(const BoxSpec& s, QWidget* parent, std::function<v
     box->setInstruction(s.instruction);
     if(!s.details.isEmpty()) box->setDataLines(s.details);
     if(s.minButtonWidth > 0) box->setMinimumButtonWidth(s.minButtonWidth);
+    if(s.maxTextWidth > 0) box->setMaxTextWidth(s.maxTextWidth);
     int retryId = -1;
     for(const ButtonSpec& b : s.buttons) {
         const int id = box->addButton(b.text, b.isEscape ? ExplorerMessageBox::Role::Reject : ExplorerMessageBox::Role::Accept);
