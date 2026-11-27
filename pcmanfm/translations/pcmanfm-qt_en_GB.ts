@@ -7083,4 +7083,39 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Time remaining: About %1</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Copy here</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Move here</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Create &amp;shortcuts here</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>C&amp;ancel</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Close tab</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Close other tabs</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Close tabs to the right</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duplicate tab</translation>
+    </message>
+</context>
 </TS>

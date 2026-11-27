@@ -104,6 +104,8 @@ constexpr int classicMenuWidthFor(int widestTextAdvance) { return kTextOffset + 
 int classicMenuWidth(const QMenu* menu);
 // Applies the classic style (QSS, shadow, rounded corners, content-driven width) to a menu and every submenu it owns.
 void applyClassicStyle(QMenu* menu);
+// True when translucent top-levels composite (rounded corners/shadow possible): the test the menus use; reused by the other transient popups.
+bool popupCompositingAvailable();
 // Measured palette (docs/fidelity/context-menu-reference.md).
 struct Palette { const char* bg; const char* border; const char* sep; const char* hover; const char* ink; const char* disabled; };
 Palette palette(bool dark);

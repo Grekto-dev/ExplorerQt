@@ -22,6 +22,8 @@ set(pcmanfm_CORE_SRCS
     explorericons.cpp
     exploreranimation.cpp
     explorerstyle_nav.cpp
+    explorertransient.cpp
+    explorertransient.h
     explorercomputerpage.cpp
     explorercomputersource.cpp
     explorertransfercontroller.cpp

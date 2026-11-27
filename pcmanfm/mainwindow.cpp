@@ -52,6 +52,7 @@
 #include "explorercontent.h"
 #include "explorericons.h"
 #include "explorertokens.h"
+#include "explorertransient.h"
 #include "explorerwindowshape.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/bookmarkaction.h>
@@ -2379,38 +2380,17 @@ void MainWindow::tabContextMenu(const QPoint& pos) {
             return;
         }
 
-        QMenu menu(this);
-
-        // tab closing actions
-        if(rightClickIndex_ > 0) {
-            menu.addAction(ui.actionCloseLeft);
-        }
-        if(rightClickIndex_ < tabNum - 1) {
-            menu.addAction(ui.actionCloseRight);
-            if(rightClickIndex_ > 0) {
-                menu.addSeparator();
-                menu.addAction(ui.actionCloseOther);
-            }
-        }
-
-        // per-folder actions for the current tab
-        if(viewFrame->getTabBar()->currentIndex() == rightClickIndex_) {
-            menu.addSeparator();
-            QWidgetAction* labelAction = new QWidgetAction(&menu);
-            QLabel *label = new QLabel(QStringLiteral("<center><b>")
-                                    + tr("Customized View Settings")
-                                    + QStringLiteral("</b></center>"));
-            label->setMargin(5);
-            labelAction->setDefaultWidget(label);
-            menu.addAction(labelAction);
-            menu.addAction(ui.actionPreserveView);
-            menu.addAction(ui.actionPreserveViewRecursive);
-            menu.addSeparator();
-            menu.addAction(ui.actionGoToCustomizedViewSource);
-            menu.addAction(ui.actionCleanPerFolderConfig);
-        }
-
-        menu.exec(viewFrame->getTabBar()->mapToGlobal(pos));
+        // L7: the Windows 11 tab menu (Fechar guia / Fechar outras guias / Fechar guias à direita / Duplicar guia), see ExplorerTransient.
+        const int clickedIndex = rightClickIndex_;
+        const auto tabMenu = ExplorerTransient::buildTabMenu(this, tabNum, clickedIndex);
+        connect(tabMenu.close, &QAction::triggered, this, [this, viewFrame, clickedIndex] { closeTab(clickedIndex, viewFrame); });
+        connect(tabMenu.closeOthers, &QAction::triggered, this, &MainWindow::closeOtherTabs);
+        connect(tabMenu.closeRight, &QAction::triggered, this, &MainWindow::closeRightTabs);
+        connect(tabMenu.duplicate, &QAction::triggered, this, [this, viewFrame, clickedIndex] {
+            if(auto* page = qobject_cast<TabPage*>(viewFrame->getStackedWidget()->widget(clickedIndex))) addTab(page->path(), viewFrame);
+        });
+        tabMenu.menu->exec(viewFrame->getTabBar()->mapToGlobal(pos));
+        tabMenu.menu->deleteLater();
     }
 }
 
