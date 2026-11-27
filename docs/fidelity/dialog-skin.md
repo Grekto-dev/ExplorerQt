@@ -55,11 +55,11 @@ Fora do alcance (`notDressedReason`): `QMessageBox`; janela já frameless; `WA_D
 | item | valor | status | no código |
 |---|---|---|---|
 | Abrir / Salvar como: quadro | 706×473 | MEDIDO | `Skin::dress` (só `QFileDialog`) |
-| botões Abrir/Salvar/Cancelar | 86×24 | MEDIDO | `min-width:86px; min-height:22px` (+ borda) |
+| botões Abrir/Salvar/Cancelar | 86×24 | MEDIDO | `min-width/max-width:60px` (+ padding e borda = 86), altura = texto + padding 3 px + borda (24 a 100 %) |
 | dark: lista / cabeçalho / campos+rodapé | `#191919` / `#333333` / `#383838` | MEDIDO | folha extra do `QFileDialog` |
 | light: lista / rodapé | `#FFFFFF` / `#F0F0F0` (campos `#F9F9F9`) | MEDIDO | corpo e rodapé do tema; a faixa de campos `#F9F9F9` fica `#F0F0F0` (uma faixa só): INFERIDO |
 | barra de endereço, barra de comandos (Organizar / Nova pasta), painel de navegação do Windows | — | **NÃO reproduzido** | o `QFileDialog` do Qt tem «Procurar em»/barra de ferramentas/lateral próprias |
-| botões comuns (demais diálogos) | 75×23, vão 8–9 | MEDIDO (M-A, `Win32`) | `QDialogButtonBox QPushButton { min-width:75px }` |
+| botões comuns (demais diálogos) | 75×23, vão 8–9 | MEDIDO (M-A, `Win32`) | `QDialogButtonBox QPushButton { min-width:49px }` (a `min-width` do QSS é a caixa de CONTEÚDO: 49 + 2×12 de padding + 2 de borda = 75); altura = texto + padding 2 px + borda (23 a 100 %; sem `min-height`, que vira o mínimo real do widget e espreme o texto a 150 %) |
 | botão padrão | borda `#0078D4` (escuro: branco) | MEDIDO (M-A/M-B) | `QPushButton:default`; o retângulo pontilhado de foco **não** é desenhado (QSS não tem) |
 | corpo / faixa de título / borda / raio | tokens do `ExplorerDialogTheme` | MEDIDO (claro) / neutros INFERIDOS (faixa `#F3F3F3`/`#202020`, como no L1) | `ExplorerDialogChrome` |
 | campos de texto (borda `#7A7A7A`, foco `#0078D4`; escuro `#9B9B9B`/`#60CDFF`, fundo `#1F1F1F`) | — | INFERIDO (controles clássicos do Windows 11) | `sheetOf()` |
