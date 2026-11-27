@@ -36,7 +36,7 @@ public:
     struct Entry {
         QString name;
         QIcon icon;
-        QString toolTip;   // the full name / the command; empty = the name
+        QString toolTip;   // must be exactly the full name when set (the text-fit audit reads it as the declared elision); empty = the name
     };
     // Measured size (M-G): 448 x 371 with two rows; each further row (up to five visible) adds 52 px.
     static constexpr int kWidth = 448;

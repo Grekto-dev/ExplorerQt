@@ -370,8 +370,7 @@ ExplorerAppChooser::Entry entryOf(GAppInfo* app) {
     e.name = QString::fromUtf8(g_app_info_get_display_name(app));
     if(GIcon* gicon = g_app_info_get_icon(app)) e.icon = Fm::IconInfo::fromGIcon(gicon)->qicon();
     if(e.icon.isNull()) e.icon = QIcon::fromTheme(QStringLiteral("application-x-executable"));
-    const char* cmd = g_app_info_get_commandline(app);
-    e.toolTip = cmd && *cmd ? QStringLiteral("%1\n%2").arg(e.name, QString::fromUtf8(cmd)) : e.name;
+    e.toolTip = e.name;   // text-fit contract: an elided name is declared by a tooltip that is exactly the full name
     return e;
 }
 }  // namespace

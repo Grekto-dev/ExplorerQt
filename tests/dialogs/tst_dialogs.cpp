@@ -526,6 +526,19 @@ private Q_SLOTS:
         QCOMPARE(defaultId(), QString::fromUtf8(g_app_info_get_id(always.app.get())));
     }
 
+    void chooserEntriesFromGioDeclareTheirElision() {
+        // the text-fit audit reads an elided name as declared only when its tooltip is exactly the full name (textfit-dpr*-font1.5 failed on this)
+        bool ok = false;
+        QVERIFY(driveModal([&](QWidget* m) {
+            auto* list = m->findChild<QListWidget*>(QStringLiteral("chooserList"));
+            QVERIFY(list && list->count() >= 2);
+            ok = true;
+            for(int i = 0; i < list->count(); ++i)
+                if(list->item(i)->toolTip() != list->item(i)->text() || !list->item(i)->data(PCManFM::kTextFitElidableRole).toBool()) ok = false;
+        }, [&] { ExplorerChooser::choose(nullptr, QStringLiteral("text/plain"), QStringLiteral("txt"), ExplorerAppChooser::Mode::AlwaysOrOnce); }));
+        QVERIFY2(ok, "every GIO row must have toolTip == name and the elidable role");
+    }
+
     // =================================================================== Confirmar Alterações de Atributo ========================================
     void attributesDialogHasTheMeasuredTextsAndFrame() {
         for(bool set : {true, false}) {
