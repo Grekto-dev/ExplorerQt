@@ -251,7 +251,7 @@ não tem lógica de overflow dependente dele (só o passo dos seis botões de í
 | barra de endereço | x 202..831 | **idêntica** (a barra expande; o espaço que a pesquisa cedeu foi para o botão, que ficou onde terminava a pesquisa) |
 
 Folgas da linha: endereço→pesquisa 8, pesquisa→chevron 8, chevron→borda direita 11 (igual à da pesquisa antes). Limites mantidos: margens da janela, linha de 48 px, endereço ≥ 160 px
-(a 760 px, o mínimo da janela, o endereço fica com ≥ 230 px; pedidos de 700 px são limitados pela janela a 760 px), campos de 32 px.
+(verificado a 760 px, o mínimo da janela; pedidos de 700 px são limitados pela janela a 760 px), campos de 32 px.
 
 **Comportamento preservado:** tooltip e nome acessível «Menu avançado»; `focusPolicy` StrongFocus; objectName `explorerAdvanced`. **Ordem de Tab** = ordem visual da esquerda para a
 direita: … barra de endereço, **pesquisa, chevron**, depois a barra de comandos (`setTabOrder(explorerSearch_, advanced)`). O menu abre ancorado no botão **pelo canto direito**
