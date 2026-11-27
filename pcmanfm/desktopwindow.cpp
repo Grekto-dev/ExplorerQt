@@ -50,6 +50,8 @@
 
 #include "./application.h"
 #include "mainwindow.h"
+#include "explorerfileprompts.h"
+#include <QPointer>
 #include <libfm-qt6/foldermenu.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/folderitemdelegate.h>
@@ -319,7 +321,8 @@ void DesktopWindow::updateShortcutsFromSettings(Settings& settings, bool allowSh
 
     // WARNING: QFile::remove() is not compatible with libfm-qt and should not be used.
     if(!paths.empty()) {
-        Fm::FileOperation::deleteFiles(paths, false);
+        // the app's own shortcuts (computer / network .desktop) that the user turned off in the preferences: no question, like before
+        ExplorerFilePrompts::deleteFiles(paths, false);
     }
 }
 
@@ -1078,10 +1081,9 @@ void DesktopWindow::onFileClicked(int type, const std::shared_ptr<const Fm::File
                         }
                         g_key_file_free(kf);
                         // empty Trash on clicking the item
-                        connect(action, &QAction::triggered, this, [this, &settings] {
-                            Fm::FilePathList files;
-                            files.push_back(Fm::FilePath::fromUri("trash:///"));
-                            Fm::FileOperation::deleteFiles(std::move(files), settings.confirmDelete(), this);
+                        connect(action, &QAction::triggered, this, [win = QPointer<DesktopWindow>(this)] {
+                            // the app's box (it always asks, counts, shows the original place); later: the box is a nested loop inside the menu's slot
+                            QTimer::singleShot(0, qApp, [win] { ExplorerFilePrompts::emptyTrash(Fm::FilePath::fromUri("trash:///"), win.data()); });
                         });
                     }
                     menu->exec(QCursor::pos());
@@ -1716,14 +1718,8 @@ void DesktopWindow::onDeleteActivated() {
     }
     auto paths = selectedFilePaths();
     if(!paths.empty()) {
-        Settings& settings = static_cast<Application*>(qApp)->settings();
-        bool shiftPressed = (qApp->keyboardModifiers() & Qt::ShiftModifier ? true : false);
-        if(settings.useTrash() && !shiftPressed) {
-            Fm::FileOperation::trashFiles(paths, settings.confirmTrash(), this);
-        }
-        else {
-            Fm::FileOperation::deleteFiles(paths, settings.confirmDelete(), this);
-        }
+        const bool shiftPressed = (qApp->keyboardModifiers() & Qt::ShiftModifier ? true : false);
+        ExplorerFilePrompts::deleteSelection(paths, shiftPressed, this);   // the app's box; Lixeira or permanent per the settings, as the main window
     }
 }
 
@@ -2092,7 +2088,7 @@ void DesktopWindow::childDropEvent(QDropEvent* e) {
                             if(!paths.empty()) {
                                 e->accept();
                                 Settings& settings = static_cast<Application*>(qApp)->settings();
-                                Fm::FileOperation::trashFiles(paths, settings.confirmTrash(), this);
+                                ExplorerFilePrompts::trashFiles(paths, settings.confirmTrash(), this);
                                 // remove the drop indicator after the drop is finished
                                 QTimer::singleShot(0, listView_, [this] {
                                     dropRect_ = QRect();
@@ -2206,7 +2202,7 @@ void DesktopWindow::childDropEvent(QDropEvent* e) {
                 if(!paths.empty()) {
                     e->accept();
                     Settings& settings = static_cast<Application*>(qApp)->settings();
-                    Fm::FileOperation::trashFiles(paths, settings.confirmTrash(), this);
+                    ExplorerFilePrompts::trashFiles(paths, settings.confirmTrash(), this);
                     // remove the drop indicator after the drop is finished
                     QTimer::singleShot(0, listView_, [this] {
                         dropRect_ = QRect();

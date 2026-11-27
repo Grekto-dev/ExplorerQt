@@ -29,7 +29,7 @@
 #include "explorermessagebox.h"
 
 class QWidget;
-namespace Fm { class FileOperation; }
+namespace Fm { class FileOperation; class FileMenu; class FolderMenu; }
 
 namespace PCManFM {
 
@@ -81,16 +81,36 @@ public:
     // The question. true only for "Sim". One prompt at a time: a second call while one is open (or being prepared) answers false.
     static bool ask(const Plan& plan, QWidget* owner);
 
+    // Can every item go to the Lixeira? Read from GIO (ACCESS_CAN_TRASH of the item itself, links not followed; a removable medium too when
+    // libfm is configured not to trash there) by a worker the GUI waits for at most `budgetMs`. No = at least one item cannot (libfm would then
+    // ask by itself, after the fact, with its own box); Unknown = the answer could not be had in time / the item could not be read (the trash
+    // route is taken and libfm reports the real error).
+    enum class TrashSupport { Yes, No, Unknown };
+    static TrashSupport trashSupport(const Fm::FilePathList& paths, int budgetMs = kQueryBudgetMs);
+
     // Same contract as Fm::FileOperation::trashFiles / deleteFiles, minus libfm's own prompt: with prompt == false the operation starts at
     // once, with prompt == true the box decides. nullptr when the user said Não (libfm was not called) or nothing was selected.
+    // trashFiles NEVER hands libfm an item that cannot go to the Lixeira (libfm would ask "delete them instead?" itself): when trashSupport()
+    // says No, the app's own box asks to delete PERMANENTLY (always, whatever `prompt` and ConfirmDelete say: the user asked for the
+    // Lixeira, not for this) and only a Sim runs deleteFiles(prompt = false) on ALL the items.
     static Fm::FileOperation* trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent = nullptr);
     static Fm::FileOperation* deleteFiles(Fm::FilePathList paths, bool prompt, QWidget* parent = nullptr);
+    // The Delete command of every surface that has no key state of its own (context menus, the desktop): the Lixeira when UseTrash is on and the
+    // items are not already in it, else the permanent deletion; `permanent` (Shift) forces the second. Questions per the settings, as above.
+    static Fm::FileOperation* deleteSelection(Fm::FilePathList paths, bool permanent, QWidget* parent = nullptr);
+    // The menus of the views and of the side pane are libfm's: take the delete action (and the "Empty Trash" entry of the folder menu of the
+    // Lixeira) away from libfm's own handler, which asks in English with no shield, and give them to the functions above.
+    static void interceptFileMenu(Fm::FileMenu* menu, QWidget* owner);
+    static void interceptFolderMenu(Fm::FolderMenu* menu, const Fm::FilePath& folder, QWidget* owner);
     // "Esvaziar Lixeira": always asks (1 item: the file box with its original location; N: "estes N itens"), then deletes the whole root.
     static Fm::FileOperation* emptyTrash(const Fm::FilePath& trashRoot, QWidget* owner = nullptr);
 
     // Tests and captures only.
     using OperationHook = std::function<void(Kind, const Fm::FilePathList&)>;
     static void setOperationHook(OperationHook hook);              // replaces the libfm call (receives what would be run)
+    // Replaces the GIO answer "can this item be trashed?" (a file system without a Lixeira, simulated).
+    using CanTrashHook = std::function<bool(const Fm::FilePath&)>;
+    static void setCanTrashHook(CanTrashHook hook);
     static void setAppearance(ExplorerMessageBoxSpec::Appearance appearance);   // FollowApp by default
     // The box as the user would see it (not shown): for the captures.
     static void configure(ExplorerMessageBox& box, const Plan& plan, qreal dpr);

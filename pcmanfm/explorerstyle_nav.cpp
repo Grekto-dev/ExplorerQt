@@ -537,7 +537,7 @@ protected:
         e->setDropAction(Qt::CopyAction); e->accept();
         QTimer::singleShot(0, this, [this, dest, sources, where] {      // the menu runs a nested loop: leave the event first
             if(strcmp(dest.toString().get(), "trash:///") == 0) {
-                if(askDropAction(Qt::MoveAction, where, viewport()) == Qt::MoveAction) Fm::FileOperation::trashFiles(sources, false);
+                if(askDropAction(Qt::MoveAction, where, viewport()) == Qt::MoveAction) ExplorerFilePrompts::trashFiles(sources, false, window());   // a medium with no Lixeira gets the app's permanent-deletion box
                 return;
             }
             switch(askDropAction(Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, where, viewport())) {
