@@ -4,13 +4,17 @@
 #include "application.h"
 #include "settings.h"
 #include "explorercontent.h"
+#include "explorersafetext.h"
 
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QEvent>
 #include <QFile>
 #include <QImage>
+#include <QAction>
 #include <QKeyEvent>
+#include <QMenu>
+#include <QTimer>
 #include <QMutex>
 #include <QPainter>
 #include <QPointer>
@@ -22,6 +26,9 @@
 #include <memory>
 #include <pthread.h>
 #include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/foldermenu.h>
+#include <libfm-qt6/core/legacy/fm-config.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/iconinfo.h>
 #include <gio/gio.h>
@@ -33,6 +40,7 @@ namespace {
 using Sev = ExplorerMessageBoxSpec::Severity;
 
 ExplorerFilePrompts::OperationHook& hook() { static ExplorerFilePrompts::OperationHook h; return h; }
+ExplorerFilePrompts::CanTrashHook& canTrashHook() { static ExplorerFilePrompts::CanTrashHook h; return h; }
 ExplorerMessageBoxSpec::Appearance g_appearance = ExplorerMessageBoxSpec::Appearance::FollowApp;
 bool g_open = false;        // a box is on screen
 bool g_preparing = false;   // the properties of the items are being read / the box is being built
@@ -53,6 +61,10 @@ struct Job {
     bool finished = false;
     Fm::FilePath path;
     bool countTrash = false;
+    Fm::FilePathList paths;      // checkTrash: every item to be asked about
+    bool checkTrash = false;
+    bool noUsbTrash = false;     // libfm's configuration: no Lixeira on removable media (its trash job refuses them)
+    ExplorerFilePrompts::TrashSupport support = ExplorerFilePrompts::TrashSupport::Unknown;
     Fm::GCancellablePtr cancel{g_cancellable_new(), false};
     Fm::GFileInfoPtr info;       // the item (or the only child of the trash)
     Fm::FilePath infoPath;       // where `info` lives
@@ -63,6 +75,28 @@ void runJob(Job* job) {
     GCancellable* c = job->cancel.get();
     GFile* file = job->path.gfile().get();
     GError* err = nullptr;
+    if(job->checkTrash) {
+        using TS = ExplorerFilePrompts::TrashSupport;
+        bool unknown = false;
+        for(const Fm::FilePath& p : job->paths) {
+            GFile* gf = p.gfile().get();
+            GFileInfo* info = g_file_query_info(gf, "access::can-trash", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, c, &err);
+            if(!info) { unknown = true; g_clear_error(&err); if(g_cancellable_is_cancelled(c)) break; continue; }
+            // GIO answers for local files; a backend that does not (GVfs sftp, ...) cannot trash either: g_file_trash would fail with NOT_SUPPORTED
+            bool can = g_file_info_has_attribute(info, "access::can-trash") ? bool(g_file_info_get_attribute_boolean(info, "access::can-trash")) : false;
+            if(!can && !g_file_info_has_attribute(info, "access::can-trash") && p.isNative()) { can = true; unknown = true; }
+            g_object_unref(info);
+            if(can && job->noUsbTrash) {
+                if(GMount* mnt = g_file_find_enclosing_mount(gf, c, nullptr)) {
+                    if(g_mount_can_unmount(mnt)) can = false;      // removable medium: libfm's trash job refuses it (unsupportedFiles)
+                    g_object_unref(mnt);
+                }
+            }
+            if(!can) { job->support = TS::No; return; }
+        }
+        job->support = unknown ? TS::Unknown : TS::Yes;
+        return;
+    }
     if(!job->countTrash) {
         if(GFileInfo* info = g_file_query_info(file, kAttrs, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, c, &err)) {
             job->info = Fm::GFileInfoPtr(info, false);
@@ -263,19 +297,19 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
         if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
         else p.text = dir ? tr("Tem certeza de que deseja excluir a pasta permanentemente?") : tr("Tem certeza de que deseja excluir este arquivo permanentemente?");
         p.icon = !permanent ? IconKind::RecycleBin : (dir ? IconKind::FolderX : IconKind::FileX);
-        p.dataLines << single.name;
+        p.dataLines << explorerSafeText(single.name);           // a name is attacker-controlled text: bidi / control characters never reach the box
         if(single.valid) {
             if(dir) {
                 // Windows shows the creation date of a folder; a file system that does not keep one gets the modification date, under its own name
                 if(single.created > 0) p.dataLines << tr("Data da criação: %1").arg(explorerDateText(single.created));
                 else if(single.modified > 0) p.dataLines << tr("Data de modificação: %1").arg(explorerDateText(single.modified));
             } else {
-                p.dataLines << tr("Tipo: %1").arg(explorerTypeText(single.name, false));
+                p.dataLines << tr("Tipo: %1").arg(explorerTypeText(explorerSafeText(single.name), false));
                 p.dataLines << tr("Tamanho: %1").arg(explorerInfoTipSize(single.size, explorerInfoTipLocale()));
                 if(single.modified > 0) p.dataLines << tr("Data de modificação: %1").arg(explorerDateText(single.modified));
             }
         }
-        if(!single.originalPath.isEmpty()) p.dataLines << tr("Local original:") << single.originalPath;
+        if(!single.originalPath.isEmpty()) p.dataLines << tr("Local original:") << explorerSafeText(single.originalPath);
         return p;
     }
     p.title = tr("Excluir Vários Arquivos");
@@ -340,6 +374,22 @@ bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
 }
 
 void ExplorerFilePrompts::setOperationHook(OperationHook h) { hook() = std::move(h); }
+void ExplorerFilePrompts::setCanTrashHook(CanTrashHook h) { canTrashHook() = std::move(h); }
+
+ExplorerFilePrompts::TrashSupport ExplorerFilePrompts::trashSupport(const Fm::FilePathList& paths, int budgetMs) {
+    if(paths.empty()) return TrashSupport::Yes;
+    if(canTrashHook()) {                                       // tests: a file system with no Lixeira, simulated
+        for(const auto& p : paths) if(!canTrashHook()(p)) return TrashSupport::No;
+        return TrashSupport::Yes;
+    }
+    auto job = std::make_shared<Job>();
+    job->paths = paths;
+    job->checkTrash = true;
+    job->noUsbTrash = fm_config && fm_config->no_usb_trash;
+    const auto done = runWithBudget(job, budgetMs);
+    return done ? done->support : TrashSupport::Unknown;
+}
+
 void ExplorerFilePrompts::setAppearance(ExplorerMessageBoxSpec::Appearance a) { g_appearance = a; }
 
 namespace {
@@ -370,6 +420,13 @@ bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths,
 
 Fm::FileOperation* ExplorerFilePrompts::trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent) {
     if(paths.empty()) return nullptr;
+    // An item that cannot go to the Lixeira must never reach libfm's trash job: it would ask "delete them instead?" itself, afterwards, with
+    // its own box (no 400 ms shield, not the option of the user). The question is ours, up front, and it is about the PERMANENT deletion of
+    // every item (the box says so: "excluir permanentemente estes N itens"), whatever `prompt` and ConfirmDelete say.
+    if(trashSupport(paths) == TrashSupport::No) {
+        if(!confirmPaths(Kind::DeletePermanently, paths, parent)) return nullptr;
+        return runOperation(Kind::DeletePermanently, std::move(paths), parent);
+    }
     if(prompt && !confirmPaths(Kind::MoveToTrash, paths, parent)) return nullptr;
     return runOperation(Kind::MoveToTrash, std::move(paths), parent);
 }
@@ -389,6 +446,44 @@ Fm::FileOperation* ExplorerFilePrompts::emptyTrash(const Fm::FilePath& trashRoot
     if(count == 0) return nullptr;                                      // nothing to empty: no question, no job
     if(!ask(plan(Kind::EmptyTrash, count, only), owner)) return nullptr;
     return runOperation(Kind::EmptyTrash, Fm::FilePathList{trashRoot}, nullptr);
+}
+
+Fm::FileOperation* ExplorerFilePrompts::deleteSelection(Fm::FilePathList paths, bool permanent, QWidget* parent) {
+    if(paths.empty()) return nullptr;
+    auto* app = qobject_cast<Application*>(qApp);
+    if(!app) return nullptr;
+    Settings& settings = app->settings();
+    const bool inTrash = paths.front().hasUriScheme("trash");       // what is in the Lixeira is deleted, not trashed again
+    if(settings.useTrash() && !permanent && !inTrash) return trashFiles(std::move(paths), settings.confirmTrash(), parent);
+    return deleteFiles(std::move(paths), settings.confirmDelete(), parent);
+}
+
+void ExplorerFilePrompts::interceptFileMenu(Fm::FileMenu* menu, QWidget* owner) {
+    QAction* del = menu ? menu->deleteAction() : nullptr;
+    if(!del || del->property("explorerDeleteIntercepted").toBool()) return;
+    del->setProperty("explorerDeleteIntercepted", true);
+    // libfm's handler (Fm::FileMenu::onDeleteTriggered) asks in English, with no shield and no option: it is cut off, the command is ours.
+    QObject::disconnect(del, &QAction::triggered, menu, nullptr);
+    const Fm::FilePathList paths = menu->files().paths();
+    QPointer<QWidget> win(owner);
+    // later, from the event loop: the box is a nested loop and must not run inside the slot of the menu (the menu is deleted after exec())
+    QObject::connect(del, &QAction::triggered, del, [paths, win] {
+        QTimer::singleShot(0, qApp, [paths, win] { deleteSelection(paths, false, win.data()); });
+    });
+}
+
+void ExplorerFilePrompts::interceptFolderMenu(Fm::FolderMenu* menu, const Fm::FilePath& folder, QWidget* owner) {
+    // The folder menu of the Lixeira starts with libfm's "Empty Trash" entry (added by its constructor, before anything else), wired to
+    // deleteFiles(trash:///, prompt = true).
+    if(!menu || !folder.isValid() || !folder.hasUriScheme("trash")) return;
+    QAction* empty = menu->actions().value(0);
+    if(!empty || empty->isSeparator() || empty->menu() || empty->property("explorerEmptyIntercepted").toBool()) return;
+    empty->setProperty("explorerEmptyIntercepted", true);
+    QObject::disconnect(empty, &QAction::triggered, nullptr, nullptr);
+    QPointer<QWidget> win(owner);
+    QObject::connect(empty, &QAction::triggered, empty, [win] {
+        QTimer::singleShot(0, qApp, [win] { emptyTrash(Fm::FilePath::fromUri("trash:///"), win.data()); });
+    });
 }
 
 }  // namespace PCManFM

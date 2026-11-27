@@ -30,6 +30,7 @@
 #include "explorerchrome.h"
 #include "explorerrenameprompts.h"
 #include "explorerproperties.h"
+#include "explorerfileprompts.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorercontextmenu.h"
@@ -477,6 +478,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
+    ExplorerFilePrompts::interceptFolderMenu(menu, path(), window());   // the "Empty Trash" entry of the Lixeira asks with the app's box
     ExplorerRename::rewireCreateNewMenu(menu, this);   // L3: "Novo" creates at once and edits the name in the list
     auto folder = folderInfo();
     explorerInterceptProperties(menu, folder, window());

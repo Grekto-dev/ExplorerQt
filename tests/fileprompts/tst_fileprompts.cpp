@@ -138,6 +138,7 @@ class FilePromptsTest : public QObject {
     static void yesDefault(bool on) { static_cast<Application*>(qApp)->settings().setConfirmDeleteYesDefault(on); }
     void resetHook() {
         ops_.clear();
+        Prompts::setCanTrashHook([](const Fm::FilePath&) { return true; });   // these tests are about the box, not about the file system of the scratch dir (w13-del: tests/delpaths)
         Prompts::setOperationHook([this](Kind k, const Fm::FilePathList& paths) {
             QStringList l;
             for(const auto& p : paths) l << QString::fromUtf8(p.toString().get());
@@ -168,7 +169,7 @@ private Q_SLOTS:
     }
     void cleanupTestCase() { yesDefault(false); QCoreApplication::removeTranslator(&ptTranslator_); }
     void init() { yesDefault(false); resetHook(); Prompts::setAppearance(ExplorerMessageBoxSpec::Appearance::FollowApp); }
-    void cleanup() { yesDefault(false); Prompts::setOperationHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
+    void cleanup() { yesDefault(false); Prompts::setOperationHook({}); Prompts::setCanTrashHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
 
     // ---- texts (M-B RESUMO.md, pt-BR) ---------------------------------------------------------------------------------------------
     void plansMatchTheMeasuredTexts() {
@@ -583,6 +584,14 @@ private Q_SLOTS:
     void theItemOfTheRealBinShowsItsOriginalLocation() {
         // the GVfs trash backend is needed for trash:/// ; skipped where the session has none, or is not a private one (the real bin is never touched)
         if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
+        // the bin of this session is shared with the other tests of the shard (nav, delpaths): start from an empty one, as the count below needs
+        const Fm::FilePath bin0 = Fm::FilePath::fromUri("trash:///");
+        if(Prompts::trashItemCount(bin0, nullptr) > 0) {
+            Prompts::setOperationHook({});
+            { Driver d([](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }); Prompts::emptyTrash(bin0); }
+            QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(bin0, nullptr), 0, 10000);
+            resetHook();
+        }
         const QString f = makeFile(QStringLiteral("para-a-lixeira.txt"));
         GError* err = nullptr;
         GFile* g = g_file_new_for_path(f.toUtf8().constData());

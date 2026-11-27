@@ -43,6 +43,7 @@
 #include "explorerwindowshape.h"
 #include "application.h"
 #include "explorerchooser.h"
+#include "explorerfileprompts.h"
 #include <libfm-qt6/core/filepath.h>
 
 namespace PCManFM {
@@ -376,6 +377,8 @@ void Launcher::guardFileMenu(Fm::FileMenu* menu, QWidget* parent) {
     if(!menu) {
         return;
     }
+    // "Excluir" / "Mover para a Lixeira" of every FileMenu (views, desktop, side pane tree) asks with the app's box, not libfm's (explorerfileprompts.*)
+    ExplorerFilePrompts::interceptFileMenu(menu, parent);
     // "Other Applications": libfm-qt's own entry opens its AppChooserDialog (a libmenu-cache view that aborts without the helper, English text, no
     // frame of this app). Take its place with the Windows 11 chooser (explorerchooser.*); the application list is GIO's, no menu-cache involved.
     if(QAction* openWith = menu->openWithAction()) {

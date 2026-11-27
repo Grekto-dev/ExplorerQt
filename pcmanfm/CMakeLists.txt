@@ -36,6 +36,7 @@ set(pcmanfm_CORE_SRCS
     explorerchooser.cpp
     explorermessagebox.cpp
     explorerfileprompts.cpp
+    explorersafetext.cpp
     explorerrenameprompts.cpp
     explorerneterrors.cpp
     explorerneterrors.h
