@@ -38,6 +38,10 @@ if(TARGET pcmanfm-core)
         add_executable(tst_windowsicons tst_windowsicons.cpp)
         target_include_directories(tst_windowsicons PRIVATE ${REPO_ROOT}/pcmanfm ${REPO_ROOT}/tests/common)
         target_link_libraries(tst_windowsicons PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
+        # Local table of the three layers (not a test, not installed): dump_role_table <roles.json> <out> <icons-windows dir>
+        add_executable(dump_role_table dump_role_table.cpp)
+        target_include_directories(dump_role_table PRIVATE ${REPO_ROOT}/pcmanfm)
+        target_link_libraries(dump_role_table PRIVATE pcmanfm-core)
         add_test(NAME windows-icons COMMAND tst_windowsicons)
         set_tests_properties(windows-icons PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
