@@ -26,6 +26,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
+#include <QPainter>
 #include <QPointer>
 #include <QTemporaryDir>
 #include <QTextEdit>
@@ -101,6 +102,8 @@ class RenameTest : public QObject {
         if(!QTest::qWaitForWindowExposed(w.window.get())) return w;
         w.window->activateWindow();
         w.view = w.window->currentPage()->folderView();
+        // "Novo" is enabled once the folder is loaded and known to be writable
+        for(int i = 0; i < 150 && !w.window->findChild<QAction*>(QStringLiteral("actionNewFolder"))->isEnabled(); ++i) QTest::qWait(20);
         return w;
     }
 
@@ -975,6 +978,44 @@ private Q_SLOTS:
     }
 
     // ======================================================================== looks: light / dark, DPR, text fit
+    void editorIsAsWideAsItsTextAndLooksLikeTheMeasuredOne_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void editorIsAsWideAsItsTextAndLooksLikeTheMeasuredOne() {
+        QFETCH(bool, dark);
+        QTemporaryDir d;
+        auto w = open(d.path(), Fm::FolderView::DetailedListMode, dark);
+        action(w, "actionNewFolder")->trigger();
+        QWidget* e = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);
+        QTRY_COMPARE(selectedOf(e), QStringLiteral("Nova pasta"));
+        // M-C: 96 px wide for "Nova pasta" (not the whole column), growing with what is typed, never wider than the column
+        QCOMPARE(e->width(), 96);
+        QCOMPARE(e->height(), 20);                           // M-C: 96 x 20
+        const int column = w.cv()->visualRect(w.cv()->currentIndex()).width();
+        QVERIFY(e->width() < column);
+        QTest::keyClicks(e, QStringLiteral(" com um nome bastante comprido para crescer"));
+        QVERIFY2(e->width() > 96, qPrintable(QString::number(e->width())));
+        QVERIFY(e->width() <= column + 20);                  // the list lets its editor run a little past the column
+        setTextOf(e, QStringLiteral("Nova pasta"));
+        QTRY_COMPARE(e->width(), 96);
+        // the measured colours: border #000 (light) / #fff (dark), box #fff / #212121, selection #0078d4 with white ink
+        QTest::keyClick(e, Qt::Key_Home);
+        QTest::keyClick(e, Qt::Key_End, Qt::ShiftModifier);
+        QTest::qWait(30);
+        if(!shotsDir().isEmpty()) { QDir().mkpath(shotsDir()); w.window->grab().save(shotsDir() + QStringLiteral("/editor-%1.png").arg(QLatin1String(dark ? "dark" : "light"))); }
+        const QImage img = e->grab().toImage();
+        const qreal dpr = img.devicePixelRatio();
+        auto px = [&](int x, int y) { return img.pixelColor(int(x * dpr), int(y * dpr)).name(); };
+        QCOMPARE(px(0, e->height() / 2), dark ? QStringLiteral("#ffffff") : QStringLiteral("#000000"));
+        QCOMPARE(px(e->width() - 1, e->height() / 2), dark ? QStringLiteral("#ffffff") : QStringLiteral("#000000"));
+        QCOMPARE(px(e->width() - 8, e->height() / 2), dark ? QStringLiteral("#212121") : QStringLiteral("#ffffff"));
+        QCOMPARE(px(4, e->height() / 2 - 6), QStringLiteral("#0078d4"));                                  // the selection starts 4 px in
+        QCOMPARE(px(3, e->height() / 2 - 6), dark ? QStringLiteral("#212121") : QStringLiteral("#ffffff"));
+        QTest::keyClick(e, Qt::Key_Escape);
+    }
     void balloonLooksTheSameInLightAndDark() {
         QImage shots[2];
         for(int dark = 0; dark < 2; ++dark) {
@@ -1002,12 +1043,42 @@ private Q_SLOTS:
             if(!shotsDir().isEmpty()) {
                 QDir().mkpath(shotsDir());
                 shots[dark].save(shotsDir() + QStringLiteral("/balloon-%1.png").arg(QLatin1String(dark ? "dark" : "light")));
-                w.window->grab().save(shotsDir() + QStringLiteral("/window-balloon-%1.png").arg(QLatin1String(dark ? "dark" : "light")));
+                QPixmap shot = w.window->grab();   // the balloon is a window of its own: composed onto the main window where it really is
+                QPainter p(&shot);
+                p.drawPixmap(w.window->mapFromGlobal(b->mapToGlobal(QPoint(0, 0))), b->grab());
+                p.end();
+                shot.save(shotsDir() + QStringLiteral("/window-balloon-%1.png").arg(QLatin1String(dark ? "dark" : "light")));
             }
             QTest::keyClick(e, Qt::Key_Escape);
         }
         QCOMPARE(shots[0].size(), shots[1].size());
         QVERIFY(shots[0] == shots[1]);                                   // M-C: "claro × escuro: idêntico"
+    }
+    void boxesAsShippedFollowTheMeasuredThemes_data() { editorIsAsWideAsItsTextAndLooksLikeTheMeasuredOne_data(); }
+    void boxesAsShippedFollowTheMeasuredThemes() {
+        // M-C: "Renomear" and "Renomear Arquivo" are identical in light and dark (white body, #F0F0F0 footer); "Arquivo em Uso" & co. follow the
+        // system theme (#2C2C2C dark / #F0F0F0 light). The app palette is what decides.
+        QFETCH(bool, dark);
+        QTemporaryDir d;
+        writeFile(d.filePath(QStringLiteral("f.txt")), "x");
+        auto w = open(d.path(), Fm::FolderView::DetailedListMode, dark);
+        const auto facts = R::factsOf(Fm::FilePath::fromLocalPath(d.filePath(QStringLiteral("f.txt")).toUtf8().constData()));
+        auto bodyColour = [&](ExplorerMessageBox* b) {
+            b->ensureBuilt();
+            b->show();
+            QTest::qWait(40);
+            const QImage img = b->grab().toImage();
+            const QRect fr = b->panel()->frameRect();
+            const qreal dpr = img.devicePixelRatio();
+            // the empty corner of the body, under the title strip and left of the icon
+            return img.pixelColor(int((fr.left() + 6) * dpr), int((fr.top() + 40) * dpr)).name();
+        };
+        auto ext = R::extensionChangeBox(w.window.get());
+        auto exists = R::renameExistsBox(w.window.get(), QStringLiteral("a"), QStringLiteral("a (2)"), false, false);
+        auto inUse = R::inUseBox(w.window.get(), facts, QString());
+        QCOMPARE(bodyColour(ext.get()), QStringLiteral("#ffffff"));
+        QCOMPARE(bodyColour(exists.get()), QStringLiteral("#ffffff"));
+        QCOMPARE(bodyColour(inUse.get()), dark ? QStringLiteral("#2c2c2c") : QStringLiteral("#f0f0f0"));
     }
     void englishHasNoPortuguese() {
         QTranslator en;

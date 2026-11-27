@@ -784,7 +784,11 @@ EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(edit
     editor->setProperty("explorerRenameFilter", true);
     editor->installEventFilter(this);
     previous_ = text();
-    if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); });
+    fullWidth_ = editor->width();
+    fullHeight_ = editor->height();
+    fullTop_ = editor->y();
+    fitWidth();
+    if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
     else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); });
 }
 
@@ -806,6 +810,22 @@ QString EditorFilter::text() const {
     if(auto* le = qobject_cast<QLineEdit*>(editor_.data())) return le->text();
     if(auto* te = qobject_cast<QTextEdit*>(editor_.data())) return te->toPlainText();
     return QString();
+}
+
+void EditorFilter::fitWidth() {
+    // MEASURED (M-C): the editor of "Nova pasta" is 96 x 20 px in a taller row, with the text starting 4 px inside the border. The growth rule is
+    // INFERIDO: the text plus ~34 px (4 px at the start, room to type at the end), never narrower than 96 px and never wider than the space the list
+    // gave it; 20 px high (more when the font is taller), centred in the row.
+    auto* le = qobject_cast<QLineEdit*>(editor_.data());
+    if(!le || fullWidth_ <= 0 || fullHeight_ <= 0 || le->parentWidget() == nullptr) return;
+    const QFontMetrics fm(le->font());
+    const int want = qMin(fullWidth_, qMax(96, fm.horizontalAdvance(le->text()) + 34));
+    const int high = qMin(fullHeight_, qMax(20, fm.height() + 4));
+    const QRect target(le->x(), fullTop_ + (fullHeight_ - high) / 2, want, high);
+    if(le->geometry() == target) return;
+    fitting_ = true;
+    le->setGeometry(target);
+    fitting_ = false;
 }
 
 void EditorFilter::refuse() {
@@ -913,6 +933,14 @@ bool EditorFilter::eventFilter(QObject* watched, QEvent* event) {
         }
         break;
     }
+    case QEvent::Move: case QEvent::Resize:
+        if(!fitting_ && editor_) {   // the list placed the editor again (scroll, layout): that width is the column's
+            fullWidth_ = editor_->width();
+            fullHeight_ = editor_->height();
+            fullTop_ = editor_->y();
+            fitWidth();
+        }
+        break;
     case QEvent::FocusOut: {
         if(busy_ || closing_) return true;   // a box of ours is up / the editor is leaving: the list must not commit behind our back
         auto* fe = static_cast<QFocusEvent*>(event);

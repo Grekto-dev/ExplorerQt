@@ -162,10 +162,13 @@ private:
     void closeEditor();
     void sanitize();
     void refuse();
+    void fitWidth();                      // Windows' editor is as wide as its text (96 px for "Nova pasta"), not as the column
     QPointer<Fm::FolderView> view_;
     QPointer<QWidget> editor_;
     QPersistentModelIndex index_;
     QString previous_;
+    int fullWidth_ = 0, fullHeight_ = 0, fullTop_ = 0;   // the box the list gave the editor (the column, the row)
+    bool fitting_ = false;
     bool busy_ = false, sanitizing_ = false, closing_ = false;   // closing_: the editor is on its way out (Esc / our own close): no commit
 };
 

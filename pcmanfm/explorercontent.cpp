@@ -147,7 +147,7 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.selectedBorder = QColor(0x00, 0x78, 0xd4);
         t.selectedBorderCurrent = QColor(0x00, 0x00, 0x00);
         t.selectedBorderInactive = QColor(0x94, 0x94, 0x94);
-        t.editorBorder = QColor(0x00, 0x78, 0xd4);
+        t.editorBorder = QColor(0x00, 0x00, 0x00);   // L3, measured (M-C): the rename editor's border is black on light
         t.headerDivider = QColor(0xe5, 0xe5, 0xe5);
         t.headerHover = QColor(0xd9, 0xeb, 0xf9);
         t.headerArrow = QColor(0x7f, 0x7f, 0x7f);
@@ -171,7 +171,7 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.selectedBorder = QColor(0x60, 0xcd, 0xff);
         t.selectedBorderCurrent = QColor(0xc3, 0xc3, 0xc3);
         t.selectedBorderInactive = QColor(0x2a, 0x2a, 0x2a);
-        t.editorBorder = QColor(0x4c, 0xc2, 0xff);
+        t.editorBorder = QColor(0xff, 0xff, 0xff);   // L3, measured (M-C): white on dark
         t.headerDivider = QColor(0x63, 0x63, 0x63);
         t.headerHover = QColor(0x33, 0x3d, 0x4a);
         t.headerArrow = QColor(0xa0, 0xa0, 0xa0);
