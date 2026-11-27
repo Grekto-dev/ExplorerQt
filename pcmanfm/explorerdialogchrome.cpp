@@ -143,8 +143,8 @@ bool ExplorerDialogTheme::paletteIsDark() {
     return scheme != Qt::ColorScheme::Light;   // ambiguous: the previous behaviour (dark)
 }
 
-ExplorerDialogChrome::ExplorerDialogChrome(QDialog* dialog, int visibleWidth, int visibleHeight, Mode mode, const char* envPrefix)
-    : QObject(dialog), dialog_(dialog), visible_(visibleWidth, visibleHeight), theme_(ExplorerDialogTheme::of(true)) {
+ExplorerDialogChrome::ExplorerDialogChrome(QDialog* dialog, int visibleWidth, int visibleHeight, Mode mode, const char* envPrefix, bool resizable)
+    : QObject(dialog), dialog_(dialog), visible_(visibleWidth, visibleHeight), theme_(ExplorerDialogTheme::of(true)), resizable_(resizable) {
     const QByteArray prefix(envPrefix ? envPrefix : "EXPLORER_TRANSFER");
     const QByteArray chromeVar = prefix + QByteArray("_CHROME"), shadowVar = prefix + QByteArray("_SHADOW");
     chrome_ = int(PCManFM::ExplorerWindowShape::chromeFromName(qgetenv(chromeVar.constData()),
@@ -184,7 +184,7 @@ bool ExplorerDialogChrome::translucent() const { return chrome_ == int(Chrome::T
 
 void ExplorerDialogChrome::setVisibleSize(int width, int height) {
     visible_ = QSize(width, height);
-    if(dialog_) dialog_->setFixedSize(width + 2 * margin_, height + 2 * margin_);
+    if(dialog_ && !resizable_) dialog_->setFixedSize(width + 2 * margin_, height + 2 * margin_);
     layoutButtons();
 }
 
