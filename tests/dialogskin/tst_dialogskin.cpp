@@ -60,6 +60,7 @@
 
 namespace {
 qreal dprNow() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble(); }
+qreal fontScaleNow() { return qEnvironmentVariable("TEXTFIT_FONT_SCALE", QStringLiteral("1")).toDouble(); }
 
 double linear(double c) { c /= 255.0; return c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }
 double luminance(const QColor& c) { return 0.2126 * linear(c.red()) + 0.7152 * linear(c.green()) + 0.0722 * linear(c.blue()); }
@@ -527,10 +528,14 @@ private Q_SLOTS:
         // a push button is at least the Windows 75 x 23
         QPushButton* ok = d.box->button(QDialogButtonBox::Ok);
         QVERIFY2(ok->width() >= 75 && ok->width() <= 78, qPrintable(QString::number(ok->width())));   // Win32 button: 75 x 23
-        QVERIFY2(ok->height() >= 22 && ok->height() <= 25, qPrintable(QString::number(ok->height())));
+        // the height follows the font (padding 2 + border 1, no min-height that would squeeze the text at 150 %): 23 at the measured 100 %
+        QVERIFY2(std::abs(ok->height() - (QFontMetrics(ok->font()).height() + 6)) <= 1, qPrintable(QString::number(ok->height())));
+        if(fontScaleNow() == 1.0) QVERIFY2(ok->height() >= 22 && ok->height() <= 25, qPrintable(QString::number(ok->height())));
         QVERIFY(ok->isDefault());
         const QPoint op = ok->mapTo(&d, QPoint(0, 0));
-        QVERIFY2(near(pixelAt(img, dpr, op.x() + ok->width() / 2, op.y()), QColor(0x00, 0x78, 0xd4), 10), qPrintable(pixelAt(img, dpr, op.x() + ok->width() / 2, op.y()).name()));
+        bool accent = false;   // the 1 px border may sit on a fractional logical row at 150 %: look at the rows around the top edge
+        for(qreal y = op.y() - 1; y <= op.y() + 3 && !accent; y += 0.25) accent = near(pixelAt(img, dpr, op.x() + ok->width() / 2, y), QColor(0x00, 0x78, 0xd4), 10);
+        QVERIFY2(accent, qPrintable(pixelAt(img, dpr, op.x() + ok->width() / 2, op.y()).name()));
     }
 
     // ---- resizing ----------------------------------------------------------------------------------------------------------
@@ -583,13 +588,15 @@ private Q_SLOTS:
             QVERIFY(box);
             QPushButton* open = box->button(QDialogButtonBox::Open);
             QVERIFY(open);
-            QVERIFY2(open->width() >= 86 && open->width() <= 88 && open->height() >= 23 && open->height() <= 25, qPrintable(QStringLiteral("%1x%2").arg(open->width()).arg(open->height())));
+            QVERIFY2(open->width() >= 86 && open->width() <= 88 && std::abs(open->height() - (QFontMetrics(open->font()).height() + 8)) <= 1, qPrintable(QStringLiteral("%1x%2").arg(open->width()).arg(open->height())));
+            if(fontScaleNow() == 1.0) QVERIFY2(open->height() >= 23 && open->height() <= 25, qPrintable(QString::number(open->height())));   // M-E: 86 x 24
             if(darkApp) {   // the dark list is #191919
                 auto* tv = f.findChild<QTreeView*>(QStringLiteral("treeView"));
                 QVERIFY(tv);
-                const QImage img = f.grab().toImage().convertToFormat(QImage::Format_ARGB32);
-                const QPoint p = tv->viewport()->mapTo(&f, QPoint(tv->viewport()->width() - 30, tv->viewport()->height() - 6));
-                QVERIFY2(near(pixelAt(img, f.grab().devicePixelRatio(), p.x(), p.y()), QColor(0x19, 0x19, 0x19), 4), qPrintable(pixelAt(img, f.grab().devicePixelRatio(), p.x(), p.y()).name()));
+                const QPixmap pm = f.grab();
+                const QImage img = pm.toImage().convertToFormat(QImage::Format_ARGB32);
+                const Ink list = inkOf(img, pm.devicePixelRatio(), QRect(tv->viewport()->mapTo(&f, QPoint(0, 0)), tv->viewport()->size()));   // its commonest colour = the list background
+                QVERIFY2(near(list.bg, QColor(0x19, 0x19, 0x19), 4), qPrintable(list.bg.name()));
             }
         }
     }

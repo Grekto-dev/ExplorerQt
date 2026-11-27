@@ -122,7 +122,7 @@ QCheckBox::indicator:checked { background:@accent@; border-color:@accent@; @chec
 QCheckBox::indicator:indeterminate { background:@accent@; border-color:@accent@; @dashImage@ }
 QRadioButton::indicator:checked { @dotImage@ }
 QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color:@disabledBorder@; background:transparent; }
-QPushButton { color:@text@; background:@btnFill@; border:1px solid @btnBorder@; border-bottom-color:@btnBottom@; border-radius:4px; min-height:21px; padding:0 12px; }
+QPushButton { color:@text@; background:@btnFill@; border:1px solid @btnBorder@; border-bottom-color:@btnBottom@; border-radius:4px; padding:2px 12px; }
 QDialogButtonBox QPushButton { min-width:49px; }   /* QSS min-width is the CONTENT box: 49 + 2 x 12 padding + 2 border = the measured 75 */
 QPushButton:hover { background:@btnHover@; border-color:@btnHoverBorder@; }
 QPushButton:pressed { background:@btnPressed@; border-color:@btnPressedBorder@; }
@@ -136,7 +136,7 @@ QToolButton:hover { background:@btnHover@; }
 QToolButton:pressed, QToolButton:checked { background:@btnPressed@; }
 QToolButton:disabled { color:@disabled@; }
 QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox, QPlainTextEdit, QTextEdit, QTextBrowser { color:@text@; background:@field@; border:1px solid @fieldBorder@; border-radius:4px; selection-background-color:@selBg@; selection-color:@selFg@; }
-QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox { min-height:21px; padding:0 6px; }
+QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox { padding:2px 6px; }   /* padding, not min-height: a QSS min-height becomes the real minimum size of the widget and squeezes the text at 150 % */
 QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QTextEdit:focus, QTextBrowser:focus { border-color:@accent@; }
 QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled, QPlainTextEdit:disabled, QTextEdit:disabled { color:@disabled@; background:transparent; border-color:@disabledBorder@; }
 QComboBox::drop-down { subcontrol-origin:padding; subcontrol-position:center right; width:22px; border:0; background:transparent; }
@@ -171,7 +171,7 @@ QScrollBar::handle:horizontal { background:@scroll@; min-width:24px; border-radi
 QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover { background:@scrollHover@; }
 QScrollBar::add-line, QScrollBar::sub-line { width:0; height:0; border:0; background:transparent; }
 QScrollBar::add-page, QScrollBar::sub-page { background:transparent; }
-QProgressBar { color:@text@; background:@barTrack@; border:0; border-radius:3px; text-align:center; min-height:15px; }
+QProgressBar { color:@text@; background:@barTrack@; border:0; border-radius:3px; text-align:center; }
 QProgressBar::chunk { background:@barChunk@; border-radius:3px; }
 QSplitter::handle { background:transparent; }
 QMenu { color:@text@; background:@menuBg@; border:1px solid @menuBorder@; padding:3px; }
@@ -314,7 +314,7 @@ void Skin::applyLook() {
     QString extra;
     if(qobject_cast<QFileDialog*>(d)) {
         // Abrir / Salvar como (M-E): 86 x 24 buttons; dark: list #191919, column header #333333, fields + button strip #383838 (light: as the others).
-        extra = QStringLiteral("QFileDialog QDialogButtonBox QPushButton { min-width:60px; max-width:60px; min-height:22px; }");
+        extra = QStringLiteral("QFileDialog QDialogButtonBox QPushButton { min-width:60px; max-width:60px; padding-top:3px; padding-bottom:3px; }");
         if(dark_) {
             extra += QStringLiteral("QFileDialog QAbstractItemView { background:#191919; } QFileDialog QHeaderView { background:#333333; } QFileDialog QHeaderView::section { background:#333333; }");
             theme.footer = QColor(0x38, 0x38, 0x38);
@@ -417,9 +417,17 @@ void Skin::relayoutProgress() {
         else continue;
         w->installEventFilter(this);   // Qt lays them out again when the text or the size changes: catch that
     }
-    const QRect r = d->contentsRect();
     const int side = 14, top = 12, gap = 10;
     inRelayout_ = true;
+    {   // the label (its text grows with the font or setLabelText) and the controls must fit: grow the dialog, never squeeze the text
+        const QRect cr = d->contentsRect();
+        int needW = 200, needH = 2 * top;
+        if(label) { needW = std::max(needW, label->sizeHint().width() + 2 * side); needH += std::max(16, label->sizeHint().height()); }
+        if(bar) { needW = std::max(needW, bar->sizeHint().width() + 2 * side); needH += gap + std::max(bar->sizeHint().height(), 15); }
+        if(cancel && !cancel->isHidden()) { const QSize cs = cancel->sizeHint().expandedTo(QSize(75, 23)); needW = std::max(needW, cs.width() + 2 * side); needH += gap + cs.height(); }
+        if(cr.width() < needW || cr.height() < needH) d->resize(d->width() + std::max(0, needW - cr.width()), d->height() + std::max(0, needH - cr.height()));
+    }
+    const QRect r = d->contentsRect();
     int y = r.bottom() + 1 - top;
     if(cancel && !cancel->isHidden()) {
         const QSize s = cancel->sizeHint().expandedTo(QSize(75, 23));
