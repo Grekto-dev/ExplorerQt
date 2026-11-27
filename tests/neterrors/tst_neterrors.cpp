@@ -627,6 +627,41 @@ private Q_SLOTS:
         QCOMPARE(source->ejects, 2);
     }
 
+    // The "Erro de rede" box opens COLLAPSED (520 x 164 in the VM) with "Ver detalhes" at the left of the footer; the lines come with the click.
+    void detailsExpanderOpensAndClosesLikeTheMeasuredBox() {
+        NE::Input in;
+        in.code = G_IO_ERROR_HOST_NOT_FOUND;
+        in.scheme = QStringLiteral("smb");
+        in.typedText = QStringLiteral("\\\\servidor-inexistente\\x");
+        QPointer<ExplorerMessageBox> box = NE::createBox(NE::boxFor(in), nullptr);
+        QVERIFY(show(box).isEmpty());
+        auto* panel = box->panel();
+        auto* toggle = panel->findChild<QAbstractButton*>(QStringLiteral("explorerMsgDetailsToggle"));
+        QVERIFY(toggle);
+        QCOMPARE(toggle->text(), QStringLiteral("Ver detalhes"));
+        QVERIFY(panel->dataLabels().isEmpty());
+        const int collapsedH = box->height();
+        save(box->grab(), QStringLiteral("network-name-collapsed"));
+        QVERIFY(panel->footerRect().contains(toggle->geometry()));
+        QVERIFY(toggle->geometry().right() < panel->buttons().first()->geometry().left());   // the corner opposite the buttons
+        QTest::mouseClick(toggle, Qt::LeftButton);
+        QCOMPARE(toggle->text(), QStringLiteral("Ocultar detalhes"));
+        QCOMPARE(panel->dataLabels().size(), 2);
+        QCOMPARE(panel->dataLabels().at(0)->text(), QStringLiteral("Código de erro: 0x80070043"));
+        QCOMPARE(panel->dataLabels().at(1)->text(), QStringLiteral("O nome da rede não foi encontrado."));
+        const int expandedH = box->height();
+        save(box->grab(), QStringLiteral("network-name-expanded"));
+        QVERIFY2(expandedH - collapsedH >= 40 && expandedH - collapsedH <= 90, qPrintable(QStringLiteral("grew %1 px (the VM: 65)").arg(expandedH - collapsedH)));
+        QVERIFY(panel->footerRect().contains(toggle->geometry()));   // it followed the footer down
+        toggle->setFocus();
+        QTest::keyClick(toggle, Qt::Key_Space);                      // the keyboard closes it again
+        QCOMPARE(toggle->text(), QStringLiteral("Ver detalhes"));
+        QVERIFY(panel->dataLabels().isEmpty());
+        QCOMPARE(box->height(), collapsedH);
+        QTest::keyClick(box, Qt::Key_Escape);                        // Esc still answers Cancelar
+        QVERIFY(!box || !box->isVisible());
+    }
+
     // ---- pixels: contrast with the REAL style sheet of the app, light and dark -------------------------------------------------------------
     void boxesAreLegibleInLightAndDarkApps() {
         const QPalette old = QApplication::palette();
@@ -659,6 +694,7 @@ private Q_SLOTS:
                 text(QStringLiteral("title"), QRect(fr.x() + 8, fr.y() + 6, 80, 18), 4.5);
                 if(panel->chrome()->closeEnabled()) text(QStringLiteral("close X"), panel->chrome()->closeButton()->geometry().adjusted(12, 8, -12, -8), 3.0);
                 for(QAbstractButton* b : panel->buttons()) text(QStringLiteral("button \"%1\"").arg(b->text()), b->geometry().adjusted(5, 5, -5, -5), 4.5);
+                if(auto* t = panel->findChild<QAbstractButton*>(QStringLiteral("explorerMsgDetailsToggle"))) text(QStringLiteral("expander"), t->geometry().adjusted(2, 2, -2, -2), 4.5);
                 // the instruction of a TaskDialog is blue (#003399) on white in the light boxes: read from the label's own colour
                 if(spec.instruction && !panel->dark()) {
                     const Ink i = inkOf(pm, panel->textLabel()->geometry());
@@ -721,6 +757,14 @@ private Q_SLOTS:
                 a.run(box);
                 for(const auto& i : a.issues()) problems << i.str();
                 checked += a.checked();
+                if(auto* t = box->panel()->findChild<QAbstractButton*>(QStringLiteral("explorerMsgDetailsToggle"))) {   // the details open: audit that state too
+                    t->click();
+                    QCoreApplication::processEvents();
+                    TextFit::Audit open(QStringLiteral("neterrors(%1,%2,details)").arg(QLatin1String(s.name)).arg(dark));
+                    open.run(box);
+                    for(const auto& i : open.issues()) problems << i.str();
+                    checked += open.checked();
+                }
                 const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
                 if(box->width() > avail.width() || box->height() > avail.height()) problems << QStringLiteral("%1 larger than the screen").arg(QLatin1String(s.name));
                 auto* l = box->panel()->textLabel();

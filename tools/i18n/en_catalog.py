@@ -1087,6 +1087,8 @@ add("PCManFM::ExplorerNetErrors", [
     ("O nome da rede não foi encontrado.", "The network name cannot be found."),
     ("O caminho da rede não foi encontrado.", "The network path was not found."),
     ("Diagnosticar", "Diagnose"),
+    ("Ver detalhes", "See details"),
+    ("Ocultar detalhes", "Hide details"),
     ("Pasta em Uso", "Folder In Use"),
     ("A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.", "The action can't be completed because the folder or a file in it is open in another program."),
     ("Feche o arquivo ou a pasta e tente novamente.", "Close the folder or file and try again."),

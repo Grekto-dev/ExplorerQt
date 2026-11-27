@@ -7177,5 +7177,13 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>O Windows não pode acessar '%1'.</source>
         <translation>Windows can't access '%1'.</translation>
     </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>See details</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Hide details</translation>
+    </message>
 </context>
 </TS>

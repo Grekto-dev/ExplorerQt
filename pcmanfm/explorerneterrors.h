@@ -64,6 +64,7 @@ struct BoxSpec {
     bool instruction = false; // the main text is a TaskDialog instruction (12 pt, #003399)
     QString title, text, informative;
     QStringList details;      // lines under the texts ("Código de erro: 0x80070043", "O nome da rede não foi encontrado.")
+    bool detailsCollapsed = false;   // the lines are behind the "Ver detalhes" expander of the footer (collapsed when the box opens, measured)
     QString windowsCode;      // "0x80070043": the Windows error the GIO error stands for; empty when the box has none
     QList<ButtonSpec> buttons;
     int minButtonWidth = 0;

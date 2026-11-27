@@ -4,9 +4,15 @@
 
 #include <libfm-qt6/mountoperation.h>
 
+#include "explorerdialogchrome.h"
+
+#include <QAbstractButton>
 #include <QCoreApplication>
+#include <QEvent>
+#include <QFontMetrics>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPolygonF>
 #include <QIconEngine>
 #include <QTimer>
 #include <QPixmap>
@@ -153,6 +159,7 @@ BoxSpec boxFor(const Input& in) {
         b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O Windows não pode acessar %1").arg(shown);
         b.informative = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.");
         b.windowsCode = QString::fromLatin1(v.windowsCode);
+        b.detailsCollapsed = true;
         b.details = {QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Código de erro: %1").arg(b.windowsCode),
                      qstrcmp(v.windowsCode, kNameNotFound) == 0 ? QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O nome da rede não foi encontrado.") : QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O caminho da rede não foi encontrado.")};
         b.buttons = {ButtonSpec{QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Diagnosticar"), ButtonSpec::Action::Dismiss, true, false, false},
@@ -263,6 +270,69 @@ public:
 
 QIcon shieldIcon() { return QIcon(new ShieldEngine); }
 
+// ---- the "Ver detalhes" expander ---------------------------------------------------------------------------------------------------------
+// The footer's left corner of the measured "Erro de rede" box (M-D): a chevron and "Ver detalhes" / "Ocultar detalhes"; the box opens collapsed
+// (520 x 164) and grows to 520 x 229 with "Código de erro: ..." and its description. The engine has no expander, so the box rebuilds itself with
+// or without the lines (setDataLines) and this button, a child of the panel, follows the footer.
+namespace {
+class DetailsToggle final : public QAbstractButton {
+public:
+    DetailsToggle(const QString& show, const QString& hide, ExplorerMessageBoxPanel* panel) : QAbstractButton(panel), show_(show), hide_(hide), panel_(panel) {
+        setObjectName(QStringLiteral("explorerMsgDetailsToggle"));
+        setCheckable(true);
+        setFocusPolicy(Qt::StrongFocus);
+        setCursor(Qt::ArrowCursor);
+        setAttribute(Qt::WA_Hover);
+        setAccessibleName(show);
+        sync(false);
+        panel->installEventFilter(this);
+    }
+    void sync(bool expanded) {
+        setChecked(expanded);
+        setText(expanded ? hide_ : show_);
+        const QFontMetrics fm(font());
+        setFixedSize(kPad + kChevron + kGap + std::max(fm.horizontalAdvance(show_), fm.horizontalAdvance(hide_)) + kPad, std::max(fm.height() + 8, 22));
+        place();
+        update();
+    }
+    void place() {
+        const QRect footer = panel_->footerRect();
+        move(footer.x() + 4, footer.y() + (footer.height() - height()) / 2 + 1);
+        show();
+        raise();
+    }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(watched == panel_ && (event->type() == QEvent::Resize || event->type() == QEvent::LayoutRequest)) place();
+        return QAbstractButton::eventFilter(watched, event);
+    }
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QColor ink = panel_->chrome()->theme().text;
+        const qreal dpr = std::max<qreal>(1.0, devicePixelRatioF());
+        p.setPen(QPen(ink, 1.3));
+        const qreal cx = kPad + kChevron / 2.0, cy = height() / 2.0;
+        const qreal d = checked_() ? 1.5 : -1.5;   // "v" closed, "^" open
+        p.drawPolyline(QPolygonF({QPointF(cx - 4, cy + d), QPointF(cx, cy - d), QPointF(cx + 4, cy + d)}));
+        p.setPen(ink);
+        p.drawText(QRectF(kPad + kChevron + kGap, 0, width() - kPad - kChevron - kGap, height()), Qt::AlignLeft | Qt::AlignVCenter, text());
+        if(hasFocus()) {
+            p.setRenderHint(QPainter::Antialiasing, false);
+            p.setPen(QPen(panel_->chrome()->theme().msgFocusDots, 1.0 / dpr, Qt::DotLine));
+            p.drawRect(QRectF(rect()).adjusted(1.5, 1.5, -1.5, -1.5));
+        }
+    }
+    void focusInEvent(QFocusEvent* e) override { QAbstractButton::focusInEvent(e); update(); }
+    void focusOutEvent(QFocusEvent* e) override { QAbstractButton::focusOutEvent(e); update(); }
+private:
+    bool checked_() const { return isChecked(); }
+    static constexpr int kPad = 8, kChevron = 10, kGap = 8;
+    QString show_, hide_;
+    ExplorerMessageBoxPanel* panel_;
+};
+}  // namespace
+
 // ---- widgets ----------------------------------------------------------------------------------------------------------------------
 ExplorerMessageBox* createBox(const BoxSpec& s, QWidget* parent, std::function<void()> onRetry) {
     auto* box = new ExplorerMessageBox(parent);
@@ -276,7 +346,8 @@ ExplorerMessageBox* createBox(const BoxSpec& s, QWidget* parent, std::function<v
     box->setText(s.text);
     box->setInformativeText(s.informative);
     box->setInstruction(s.instruction);
-    if(!s.details.isEmpty()) box->setDataLines(s.details);
+    const bool collapsible = s.detailsCollapsed && !s.details.isEmpty();
+    if(!s.details.isEmpty() && !collapsible) box->setDataLines(s.details);
     if(s.minButtonWidth > 0) box->setMinimumButtonWidth(s.minButtonWidth);
     if(s.maxTextWidth > 0) box->setMaxTextWidth(s.maxTextWidth);
     int retryId = -1;
@@ -286,6 +357,15 @@ ExplorerMessageBox* createBox(const BoxSpec& s, QWidget* parent, std::function<v
         if(b.isEscape) box->setEscapeButton(id);
         if(b.shield) box->setButtonIcon(id, shieldIcon());
         if(b.action == ButtonSpec::Action::Retry) retryId = id;
+    }
+    if(collapsible) {
+        box->ensureBuilt();
+        auto* toggle = new DetailsToggle(QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Ver detalhes"), QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Ocultar detalhes"), box->panel());
+        QObject::connect(toggle, &QAbstractButton::clicked, box, [box, toggle, lines = s.details](bool open) {
+            box->setDataLines(open ? lines : QStringList());
+            box->ensureBuilt();
+            toggle->sync(open);
+        });
     }
     if(retryId >= 0 && onRetry)
         QObject::connect(box, &QDialog::finished, box, [retryId, onRetry](int result) { if(result == retryId) QTimer::singleShot(0, onRetry); });
