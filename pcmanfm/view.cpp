@@ -28,6 +28,7 @@
 #include "tabpage.h"
 #include "launcher.h"
 #include "explorerchrome.h"
+#include "explorerrenameprompts.h"
 #include "explorerproperties.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
@@ -228,6 +229,7 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
                 // which is empty for a dotfile ('.bashrc'); Windows selects the whole name. Wait two event-loop turns: libfm applies its
                 // own selection from a queued 0 ms timer created after this child.
                 QPointer<QObject> editor = static_cast<QChildEvent*>(event)->child();
+                ExplorerRename::EditorFilter::attach(this, editor.data());   // L3: invalid-character balloon, extension / name-taken boxes
                 QTimer::singleShot(0, this, [editor] {
                     if(!editor) return;   // the editor may already be gone: a null timer context would run the lambda anyway
                     QTimer::singleShot(0, editor.data(), [editor] {
@@ -402,6 +404,13 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
     // process when its helper is missing; fall back to an executable picker in that case.
     Launcher::guardFileMenu(menu, window());
 
+    // L3: "Renomear" edits the name in the list like F2 (the main window's action), not libfm's name dialog
+    if(QAction* rename = menu->renameAction(); rename && window() && window()->metaObject()->indexOfMethod("on_actionRename_triggered()") >= 0) {
+        QObject::disconnect(rename, &QAction::triggered, menu, nullptr);
+        QPointer<QWidget> win(window());
+        connect(rename, &QAction::triggered, this, [win] { if(win) QMetaObject::invokeMethod(win, "on_actionRename_triggered", Qt::QueuedConnection); });
+    }
+
     // add some more menu items for dirs
     bool all_native = true;
     bool all_directory = true;
@@ -468,6 +477,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
+    ExplorerRename::rewireCreateNewMenu(menu, this);   // L3: "Novo" creates at once and edits the name in the list
     auto folder = folderInfo();
     explorerInterceptProperties(menu, folder, window());
     QAction* terminalAction = nullptr;

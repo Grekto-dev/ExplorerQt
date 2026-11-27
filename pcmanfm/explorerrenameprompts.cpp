@@ -1,0 +1,996 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorerrenameprompts.h"
+
+#include "explorermessagebox.h"
+#include "explorerwindowshape.h"
+
+#include <libfm-qt6/core/templates.h>
+#include <libfm-qt6/createnewmenu.h>
+#include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/folderview.h>
+#include <libfm-qt6/foldermenu.h>
+#include <libfm-qt6/foldermodel.h>
+#include <libfm-qt6/proxyfoldermodel.h>
+#include <libfm-qt6/core/folder.h>
+#include <libfm-qt6/core/fileinfo.h>
+
+#include <QAbstractItemDelegate>
+#include <QAbstractItemView>
+#include <QItemSelectionModel>
+#include <QAction>
+#include <QApplication>
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFontMetrics>
+#include <QGuiApplication>
+#include <QIcon>
+#include <QKeyEvent>
+#include <QLineEdit>
+#include <QLocale>
+#include <QMimeDatabase>
+#include <QPainter>
+#include <QPainterPath>
+#include <QPixmap>
+#include <QRegularExpression>
+#include <QScreen>
+#include <QTextCursor>
+#include <QTextEdit>
+#include <QWindow>
+
+#include <fcntl.h>
+#include <gio/gio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <cerrno>
+#include <cstdio>
+#include <cstring>
+#include <strings.h>
+
+namespace {
+// lupdate sees these literals through Tx::tr (Q_DECLARE_TR_FUNCTIONS with an explicit context).
+struct Tx {
+    Q_DECLARE_TR_FUNCTIONS(ExplorerRenamePrompts)
+};
+
+constexpr int kMaxNameBytes = 255;
+}  // namespace
+
+namespace ExplorerRename {
+
+// ================================================================== names
+QString invalidCharacters() { return QStringLiteral("\\/:*?\"<>|"); }
+
+bool containsInvalidCharacter(const QString& text) {
+    const QString bad = invalidCharacters();
+    for(const QChar c : text) {
+        if(bad.contains(c)) return true;
+    }
+    return false;
+}
+
+QString withoutInvalidCharacters(const QString& text) {
+    const QString bad = invalidCharacters();
+    QString out;
+    out.reserve(text.size());
+    for(const QChar c : text) {
+        if(!bad.contains(c)) out += c;
+    }
+    return out;
+}
+
+NameProblem nameProblem(const QByteArray& name) {
+    if(name.isEmpty()) return NameProblem::Empty;
+    if(name == "." || name == "..") return NameProblem::Dots;
+    if(name.contains('/')) return NameProblem::Separator;
+    if(name.contains('\0')) return NameProblem::Nul;
+    if(name.size() > kMaxNameBytes) return NameProblem::TooLong;
+    return NameProblem::None;
+}
+
+QString numberedName(const QString& base, const QString& extension, int n) {
+    if(n < 2) return base + extension;
+    return QStringLiteral("%1 (%2)%3").arg(base).arg(n).arg(extension);
+}
+
+QString defaultFolderName(int n) { return numberedName(Tx::tr("Nova pasta"), QString(), n); }
+
+QString defaultTextFileName(int n) { return numberedName(Tx::tr("Novo(a) Documento de Texto"), QStringLiteral(".txt"), n); }
+
+QString extensionOf(const QString& name) {
+    const int i = name.lastIndexOf(QLatin1Char('.'));
+    if(i <= 0 || i == name.size() - 1) return QString();   // none, a dotfile, or a trailing dot
+    return name.mid(i);
+}
+
+bool extensionChangeNeedsWarning(const QString& oldName, const QString& newName, bool isDir) {
+    if(isDir) return false;
+    const QString before = extensionOf(oldName);
+    if(before.isEmpty()) return false;   // INFERIDO: adding an extension to a file that had none does not ask (not measured)
+    return before.compare(extensionOf(newName), Qt::CaseInsensitive) != 0;
+}
+
+QString suggestFreeName(const QString& typed, bool isDir, const std::function<bool(const QString&)>& exists) {
+    const QString ext = isDir ? QString() : extensionOf(typed);
+    QString base = typed.left(typed.size() - ext.size());
+    static const QRegularExpression trailing(QStringLiteral("\\s\\(\\d+\\)$"));
+    base.remove(trailing);
+    for(int n = 2; n < 10000; ++n) {
+        const QString candidate = numberedName(base, ext, n);
+        if(!exists(candidate)) return candidate;
+    }
+    return typed;
+}
+
+// ================================================================== errors
+Outcome outcomeForErrno(int err) {
+    switch(err) {
+    case 0: return Outcome::Ok;
+    case EEXIST: case ENOTEMPTY: return Outcome::Exists;
+    case EBUSY: case ETXTBSY: case EXDEV: return Outcome::InUse;
+    case EACCES: case EPERM: case EROFS: return Outcome::AccessDenied;
+    case ENAMETOOLONG: return Outcome::NameTooLong;
+    case ENOENT: case ENOTDIR: return Outcome::NotFound;
+    case ENOSPC: case EDQUOT: return Outcome::NoSpace;
+    case EINVAL: return Outcome::InvalidName;
+    default: return Outcome::Other;
+    }
+}
+
+Outcome outcomeForGError(int domainIsGio, int code) {
+    if(!domainIsGio) return Outcome::Other;
+    switch(code) {
+    case G_IO_ERROR_EXISTS: case G_IO_ERROR_WOULD_MERGE: case G_IO_ERROR_WOULD_RECURSE: case G_IO_ERROR_NOT_EMPTY: return Outcome::Exists;
+    case G_IO_ERROR_BUSY: return Outcome::InUse;
+    case G_IO_ERROR_PERMISSION_DENIED: case G_IO_ERROR_READ_ONLY: return Outcome::AccessDenied;
+    case G_IO_ERROR_FILENAME_TOO_LONG: return Outcome::NameTooLong;
+    case G_IO_ERROR_INVALID_FILENAME: return Outcome::InvalidName;
+    case G_IO_ERROR_NOT_FOUND: case G_IO_ERROR_NOT_DIRECTORY: return Outcome::NotFound;
+    case G_IO_ERROR_NO_SPACE: return Outcome::NoSpace;
+    default: return Outcome::Other;
+    }
+}
+
+static OpResult fromGError(GError* err) {
+    OpResult r;
+    if(!err) { r.outcome = Outcome::Other; return r; }
+    r.outcome = outcomeForGError(err->domain == G_IO_ERROR ? 1 : 0, err->code);
+    r.message = QString::fromUtf8(err->message);
+    g_error_free(err);
+    return r;
+}
+
+// ================================================================== file operations
+bool pathExists(const Fm::FilePath& dir, const QByteArray& name) {
+    const Fm::FilePath child = dir.child(name.constData());
+    if(!child) return false;
+    GError* err = nullptr;
+    GFileInfo* info = g_file_query_info(child.gfile().get(), "standard::type", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, &err);
+    if(err) g_error_free(err);
+    if(!info) return false;
+    g_object_unref(info);
+    return true;
+}
+
+OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName, QString extension, const Fm::FilePath& templ) {
+    OpResult r;
+    if(kind == CreateKind::Folder && baseName.isEmpty()) baseName = Tx::tr("Nova pasta");
+    if(kind == CreateKind::TextFile) {
+        if(baseName.isEmpty()) baseName = Tx::tr("Novo(a) Documento de Texto");
+        if(extension.isEmpty()) extension = QStringLiteral(".txt");
+    }
+    if(!dir) { r.outcome = Outcome::Other; return r; }
+    for(int n = 1; n < 10000; ++n) {
+        const QByteArray name = numberedName(baseName, extension, n).toUtf8();
+        const Fm::FilePath child = dir.child(name.constData());
+        if(!child) { r.outcome = Outcome::Other; return r; }
+        GError* err = nullptr;
+        bool ok = false;
+        switch(kind) {
+        case CreateKind::Folder:
+            ok = g_file_make_directory(child.gfile().get(), nullptr, &err);
+            break;
+        case CreateKind::TextFile:
+            if(GFileOutputStream* stream = g_file_create(child.gfile().get(), G_FILE_CREATE_NONE, nullptr, &err)) {
+                g_output_stream_close(G_OUTPUT_STREAM(stream), nullptr, nullptr);
+                g_object_unref(stream);
+                ok = true;
+            }
+            break;
+        case CreateKind::FromTemplate:
+            // No G_FILE_COPY_OVERWRITE: an existing name fails with G_IO_ERROR_EXISTS and the next number is tried.
+            ok = templ && g_file_copy(templ.gfile().get(), child.gfile().get(), G_FILE_COPY_TARGET_DEFAULT_PERMS, nullptr, nullptr, nullptr, &err);
+            break;
+        }
+        if(ok) {
+            r.name = name;
+            r.path = child;
+            return r;
+        }
+        if(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_EXISTS) {
+            g_error_free(err);
+            continue;
+        }
+        return fromGError(err);
+    }
+    r.outcome = Outcome::Exists;
+    return r;
+}
+
+OpResult renameEntry(const Fm::FilePath& path, const QByteArray& newName) {
+    OpResult r;
+    const NameProblem problem = nameProblem(newName);
+    if(problem != NameProblem::None) {
+        r.outcome = problem == NameProblem::TooLong ? Outcome::NameTooLong : Outcome::InvalidName;
+        return r;
+    }
+    const Fm::FilePath parent = path.parent();
+    const Fm::FilePath dest = parent ? parent.child(newName.constData()) : Fm::FilePath();
+    if(!dest) { r.outcome = Outcome::Other; return r; }
+    if(path.isNative()) {
+        const auto from = path.localPath();
+        const auto to = dest.localPath();
+        int rc = -1;
+#ifdef RENAME_NOREPLACE
+        rc = renameat2(AT_FDCWD, from.get(), AT_FDCWD, to.get(), RENAME_NOREPLACE);
+#else
+        errno = EINVAL;
+#endif
+        int err = rc == 0 ? 0 : errno;
+        struct stat a, b;
+        const bool sameInode = rc != 0 && lstat(from.get(), &a) == 0 && lstat(to.get(), &b) == 0 && a.st_dev == b.st_dev && a.st_ino == b.st_ino;
+        const bool caseOnly = sameInode && QString::fromUtf8(path.baseName().get()).compare(QString::fromUtf8(newName), Qt::CaseInsensitive) == 0;
+        if(rc != 0 && (err == EINVAL || err == ENOSYS || err == EOPNOTSUPP || (err == EEXIST && caseOnly))) {
+            // A file system without RENAME_NOREPLACE: refuse an existing target ourselves (lstat, narrow race window) -- except the same
+            // entry under another case, which is the case-only rename of a case-insensitive file system.
+            if(caseOnly || lstat(to.get(), &b) != 0) {
+                rc = ::rename(from.get(), to.get());
+                err = rc == 0 ? 0 : errno;
+            }
+            else {
+                err = EEXIST;
+            }
+        }
+        if(rc == 0) {
+            r.name = newName;
+            r.path = dest;
+            return r;
+        }
+        r.err = err;
+        r.outcome = outcomeForErrno(err);
+        r.message = QString::fromLocal8Bit(strerror(err));
+        return r;
+    }
+    GError* err = nullptr;
+    GFile* renamed = g_file_set_display_name(path.gfile().get(), newName.constData(), nullptr, &err);
+    if(renamed) {
+        g_object_unref(renamed);
+        r.name = newName;
+        r.path = dest;
+        return r;
+    }
+    return fromGError(err);
+}
+
+static RenameFn gRenameOverride;
+void setRenameOverrideForTests(RenameFn fn) { gRenameOverride = std::move(fn); }
+static OpResult performRename(const Fm::FilePath& path, const QByteArray& name) { return gRenameOverride ? gRenameOverride(path, name) : renameEntry(path, name); }
+
+// ================================================================== boxes
+FileFacts factsOf(const Fm::FilePath& path) {
+    FileFacts f;
+    if(!path) return f;
+    GError* err = nullptr;
+    GFileInfo* info = g_file_query_info(path.gfile().get(),
+        "standard::display-name,standard::type,standard::size,standard::content-type,time::modified,time::created", G_FILE_QUERY_INFO_NONE, nullptr, &err);
+    if(err) g_error_free(err);
+    f.name = info ? QString::fromUtf8(g_file_info_get_display_name(info)) : QString::fromUtf8(path.baseName().get());
+    if(!info) return f;
+    f.isDir = g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY;
+    f.size = f.isDir ? -1 : qint64(g_file_info_get_size(info));
+    if(const char* ct = g_file_info_get_content_type(info)) {
+        char* desc = g_content_type_get_description(ct);
+        f.type = f.isDir ? Tx::tr("Pasta de arquivos") : QString::fromUtf8(desc);
+        g_free(desc);
+    }
+    auto when = [&](const char* attr) {
+        if(!g_file_info_has_attribute(info, attr)) return QString();
+        const QDateTime dt = QDateTime::fromSecsSinceEpoch(qint64(g_file_info_get_attribute_uint64(info, attr)));
+        return QLocale().toString(dt, QLocale::ShortFormat);
+    };
+    f.modified = when("time::modified");
+    f.created = when("time::created");
+    if(f.created.isEmpty()) f.created = f.modified;   // INFERIDO: a file system without a birth time shows the modification time
+    g_object_unref(info);
+    QIcon icon;
+    if(const auto local = path.localPath()) {
+        const QMimeType mime = QMimeDatabase().mimeTypeForFile(QString::fromLocal8Bit(local.get()), QMimeDatabase::MatchDefault);
+        icon = QIcon::fromTheme(f.isDir ? QStringLiteral("folder") : mime.iconName(), QIcon::fromTheme(f.isDir ? QStringLiteral("folder") : QStringLiteral("text-x-generic")));
+    }
+    if(!icon.isNull()) f.icon = icon.pixmap(QSize(60, 60));
+    return f;
+}
+
+QString processHolding(const Fm::FilePath& path) {
+    if(!path || !path.isNative()) return QString();
+    const QByteArray target = QByteArray(path.localPath().get());
+    if(target.isEmpty()) return QString();
+    const QByteArray inside = target + '/';
+    const pid_t self = getpid();
+    const uid_t me = getuid();
+    int pids = 0;
+    const QStringList entries = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for(const QString& entry : entries) {
+        bool numeric = false;
+        const int pid = entry.toInt(&numeric);
+        if(!numeric || pid == self || ++pids > 4000) continue;
+        struct stat st;
+        const QByteArray proc = "/proc/" + entry.toLatin1();
+        if(stat(proc.constData(), &st) != 0 || st.st_uid != me) continue;
+        auto holds = [&](const QByteArray& link, bool prefixOk) {
+            char buf[4096];
+            const ssize_t n = readlink(link.constData(), buf, sizeof(buf) - 1);
+            if(n <= 0) return false;
+            const QByteArray dest(buf, int(n));
+            return dest == target || (prefixOk && dest.startsWith(inside));
+        };
+        bool found = holds(proc + "/cwd", true) || holds(proc + "/exe", false);
+        if(!found) {
+            const QStringList fds = QDir(QString::fromLatin1(proc + "/fd")).entryList(QDir::NoDotAndDotDot | QDir::System);
+            int count = 0;
+            for(const QString& fd : fds) {
+                if(++count > 256) break;
+                if(holds(proc + "/fd/" + fd.toLatin1(), false)) { found = true; break; }
+            }
+        }
+        if(found) {
+            QFile comm(QString::fromLatin1(proc + "/comm"));
+            if(comm.open(QIODevice::ReadOnly)) return QString::fromLocal8Bit(comm.readAll()).trimmed();
+        }
+    }
+    return QString();
+}
+
+static ExplorerMessageBox* newBox(QWidget* parent, ExplorerMessageBox::Profile profile, ExplorerMessageBox::Severity sev, const QString& title) {
+    auto* box = new ExplorerMessageBox(parent);
+    box->setProfile(profile);
+    box->setSeverity(sev);
+    box->setTitle(title);
+    return box;
+}
+
+// Sim (default, Alt+S) / Não (Alt+N): explicit texts, ids = the QMessageBox ones so exec() answers QMessageBox::Yes / No.
+static void yesNo(ExplorerMessageBox* box, bool escapeIsNo) {
+    box->addButton(Tx::tr("&Sim"), ExplorerMessageBox::Role::Accept, QMessageBox::Yes);
+    box->addButton(Tx::tr("&Não"), ExplorerMessageBox::Role::Reject, QMessageBox::No);
+    box->setDefaultButton(QMessageBox::Yes);
+    box->setEscapeButton(escapeIsNo ? int(QMessageBox::No) : -2);   // -2: none (M-C: Esc does not close the Sim / Não boxes, the X is disabled)
+}
+
+std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent) {
+    // MEDIDO (M-C, 544 x 148): the same box for a changed and for a removed extension; Sim (default) / Não; Esc does not close it.
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Shell, ExplorerMessageBox::Severity::Warning, Tx::tr("Renomear")));
+    box->setAppearance(ExplorerMessageBox::Appearance::Light);   // measured: white body even in the dark theme
+    box->setText(Tx::tr("Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável."));
+    box->setInformativeText(Tx::tr("Tem certeza de que deseja alterá-la?"));
+    yesNo(box.get(), false);
+    return box;
+}
+
+// Greedy word wrap with hard line breaks: the engine would let the instruction run up to its 480 px column, Windows' box is 352 px wide and wraps
+// it at ~326 px (M-C: three lines). The engine sizes the box from the longest line.
+static QString wrapped(const QString& text, qreal pointScale, int widthPx) {
+    QFont f = QApplication::font();
+    f.setPointSizeF(f.pointSizeF() * pointScale);
+    const QFontMetrics fm(f);
+    QStringList lines;
+    QString line;
+    for(const QString& word : text.split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
+        const QString trial = line.isEmpty() ? word : line + QLatin1Char(' ') + word;
+        if(!line.isEmpty() && fm.horizontalAdvance(trial) > widthPx) {
+            lines << line;
+            line = word;
+        }
+        else {
+            line = trial;
+        }
+    }
+    if(!line.isEmpty()) lines << line;
+    return lines.join(QLatin1Char('\n'));
+}
+
+std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QString& oldName, const QString& suggested, bool isDir, bool targetIsDir) {
+    // MEDIDO (M-C, 352 x 191) for a file: "Renomear Arquivo", blue instruction + "Já há um arquivo com o mesmo nome neste local.", Sim (default) / Não.
+    // INFERIDO: the folder title and the wording when the name taken is a folder.
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Shell, ExplorerMessageBox::Severity::None,
+                                                   isDir ? Tx::tr("Renomear Pasta") : Tx::tr("Renomear Arquivo")));
+    box->setAppearance(ExplorerMessageBox::Appearance::Light);   // measured: identical in light and dark
+    box->setInstruction(true);
+    box->setText(wrapped(Tx::tr("Deseja renomear \"%1\" como \"%2\"?").arg(oldName, suggested), 4.0 / 3.0, 326));
+    box->setInformativeText(targetIsDir ? Tx::tr("Já há uma pasta com o mesmo nome neste local.") : Tx::tr("Já há um arquivo com o mesmo nome neste local."));
+    yesNo(box.get(), false);
+    return box;
+}
+
+std::unique_ptr<ExplorerMessageBox> mergeFolderBox(QWidget* parent, const FileFacts& existing, const FileFacts& moving) {
+    // MEDIDO (M-C, 482 x 358, TaskDialog of the shell): both folders with their creation date. The engine draws ONE thumbnail: the second folder is
+    // a text block under "por este?" (lacuna declared in docs/fidelity/rename-inline.md).
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning, Tx::tr("Confirmar substituição de pasta")));
+    box->setText(Tx::tr("Este destino já contém uma pasta chamada '%1'.").arg(existing.name));
+    box->setInformativeText(Tx::tr("Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.\n\nAinda deseja mesclar esta pasta"));
+    box->setDataLines({existing.name, Tx::tr("Data da criação: %1").arg(existing.created), Tx::tr("por este?"), moving.name,
+                       Tx::tr("Data da criação: %1").arg(moving.created)}, existing.icon);
+    yesNo(box.get(), true);   // measured: the X is enabled
+    return box;
+}
+
+static void retryCancel(ExplorerMessageBox* box) {
+    const int retry = box->addButton(Tx::tr("&Tentar novamente"), ExplorerMessageBox::Role::Accept, ExplorerMessageBoxSpec::kFirstNamedId);
+    const int cancel = box->addButton(Tx::tr("Cancelar"), ExplorerMessageBox::Role::Reject, ExplorerMessageBoxSpec::kFirstNamedId + 1);
+    box->setDefaultButton(retry);
+    box->setEscapeButton(cancel);
+}
+
+std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& item, const QString& holder) {
+    // MEDIDO (M-C, 482 x 227): "Arquivo em Uso" / "Pasta em Uso", Tentar novamente (default) / Cancelar (Esc), data of the item.
+    // The holder's name is what Windows prints ("aberto em Windows PowerShell"); without one (not found in /proc) the wording of the folder box is used.
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning,
+                                                   item.isDir ? Tx::tr("Pasta em Uso") : Tx::tr("Arquivo em Uso")));
+    if(item.isDir) {
+        box->setText(Tx::tr("A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa."));
+        box->setInformativeText(Tx::tr("Feche o arquivo ou a pasta e tente novamente."));
+        box->setDataLines({item.name, Tx::tr("Data da criação: %1").arg(item.created)}, item.icon);
+    }
+    else {
+        box->setText(holder.isEmpty() ? Tx::tr("A ação não pode ser concluída porque o arquivo está aberto em outro programa.")
+                                      : Tx::tr("A ação não pode ser concluída porque o arquivo está aberto em %1.").arg(holder));
+        box->setInformativeText(Tx::tr("Feche o arquivo e tente novamente."));
+        box->setDataLines({item.name, Tx::tr("Tipo: %1").arg(item.type),
+                           Tx::tr("Tamanho: %1").arg(item.size == 1 ? Tx::tr("1 byte") : Tx::tr("%1 bytes").arg(QLocale().toString(item.size))),
+                           Tx::tr("Data de modificação: %1").arg(item.modified)}, item.icon);
+    }
+    retryCancel(box.get());
+    return box;
+}
+
+std::unique_ptr<ExplorerMessageBox> accessDeniedBox(QWidget* parent, const FileFacts& item, bool creating) {
+    // MEDIDO (M-D): "Acesso Negado à Pasta de Destino" / "Você precisa de permissão para executar esta ação" / name + creation date / Tentar novamente,
+    // Cancelar. For renaming the title is INFERIDO (the measured one is the destination folder of a copy).
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning,
+                                                   creating ? Tx::tr("Acesso Negado à Pasta de Destino")
+                                                            : (item.isDir ? Tx::tr("Acesso à Pasta Negado") : Tx::tr("Acesso ao Arquivo Negado"))));
+    box->setText(Tx::tr("Você precisa de permissão para executar esta ação"));
+    box->setDataLines({item.name, Tx::tr("Data da criação: %1").arg(item.created)}, item.icon);
+    retryCancel(box.get());
+    return box;
+}
+
+std::unique_ptr<ExplorerMessageBox> failureBox(QWidget* parent, Outcome outcome, const QString& detail, bool creating) {
+    // INFERIDO (not measured): Windows' own wording is used where it is known, a single OK button.
+    QString text;
+    switch(outcome) {
+    case Outcome::NameTooLong: text = Tx::tr("O nome do arquivo é muito longo."); break;
+    case Outcome::NotFound: text = Tx::tr("O item não foi encontrado. Verifique o local do item e tente novamente."); break;
+    case Outcome::NoSpace: text = Tx::tr("Não há espaço suficiente no disco para concluir esta operação."); break;
+    default: text = detail.isEmpty() ? Tx::tr("Não foi possível concluir a operação.") : detail; break;
+    }
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Win32, ExplorerMessageBox::Severity::Warning,
+                                                   creating ? Tx::tr("Novo") : Tx::tr("Renomear")));
+    box->setText(text);
+    box->addButton(Tx::tr("OK"), ExplorerMessageBox::Role::Accept, QMessageBox::Ok);
+    box->setDefaultButton(QMessageBox::Ok);
+    box->setEscapeButton(QMessageBox::Ok);
+    return box;
+}
+
+// ================================================================== balloon
+static int gBalloonDurationMs = NameBalloon::kDefaultDurationMs;
+void NameBalloon::setDurationMs(int ms) { gBalloonDurationMs = ms > 0 ? ms : kDefaultDurationMs; }
+int NameBalloon::durationMs() { return gBalloonDurationMs; }
+
+NameBalloon::NameBalloon(QWidget* editor)
+    : QWidget(editor, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus | Qt::NoDropShadowWindowHint) {
+    setObjectName(QStringLiteral("explorerNameBalloon"));
+    setAttribute(Qt::WA_ShowWithoutActivating);
+    setAttribute(Qt::WA_TransparentForMouseEvents);
+    setFocusPolicy(Qt::NoFocus);
+    composited_ = PCManFM::ExplorerWindowShape::compositorPresent();
+    if(composited_) setAttribute(Qt::WA_TranslucentBackground);
+    editor_ = editor;
+    timer_.setSingleShot(true);
+    connect(&timer_, &QTimer::timeout, this, &QWidget::hide);
+    if(editor) editor->installEventFilter(this);
+}
+
+NameBalloon::~NameBalloon() = default;
+
+QStringList NameBalloon::lines() const {
+    return {Tx::tr("Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:"),
+            QStringLiteral("\\ / : * ? \" < > |")};
+}
+
+QSize NameBalloon::bodySize() const {
+    const QFontMetrics fm(font());
+    int w = kBodyWidth;
+    for(const QString& l : lines()) w = qMax(w, fm.horizontalAdvance(l) + 24);   // textfit: the body grows with a wider font / translation
+    return QSize(w, qMax(kBodyHeight, 2 * linePitch() + 16));
+}
+
+int NameBalloon::linePitch() const {
+    const int h = QFontMetrics(font()).height();
+    return h <= 17 ? 15 : h;   // Segoe UI's 15 px lines (46 px body) as long as the font is not taller than Selawik's 17
+}
+
+QMargins NameBalloon::margins() const {
+    return composited_ ? QMargins(10, kArrow + 4, 10, 10) : QMargins(0, kArrow, 0, 0);
+}
+
+QRect NameBalloon::bodyRect() const {
+    const QMargins m = margins();
+    const QSize s = bodySize();
+    // Window coordinates: the body sits under the arrow (below) or above it (flipped).
+    const int y = above_ ? (composited_ ? 4 : 0) : m.top();
+    return QRect(mapToGlobal(QPoint(m.left(), y)), s);
+}
+
+QPoint NameBalloon::arrowTip() const {
+    const QRect b = bodyRect();
+    return above_ ? QPoint(b.left() + kArrowX, b.bottom() + 1 + kArrow) : QPoint(b.left() + kArrowX, b.top() - kArrow);
+}
+
+void NameBalloon::place() {
+    if(!editor_) return;
+    const QMargins m = margins();
+    const QSize body = bodySize();
+    const QRect e(editor_->mapToGlobal(QPoint(0, 0)), editor_->size());
+    QScreen* screen = editor_->screen() ? editor_->screen() : QGuiApplication::primaryScreen();
+    const QRect avail = screen ? screen->availableGeometry() : QRect(0, 0, 4000, 4000);
+    int bodyLeft = e.left() + kOffsetX;
+    above_ = false;
+    int bodyTop = e.bottom() + 1 + kGapBelowEditor;
+    if(bodyTop + body.height() > avail.bottom() + 1) {   // no room under the editor: above it, the arrow points down
+        above_ = true;
+        bodyTop = e.top() - kGapBelowEditor - body.height();
+    }
+    bodyLeft = qBound(avail.left(), bodyLeft, qMax(avail.left(), avail.right() + 1 - body.width()));
+    const int winW = m.left() + body.width() + m.right();
+    const int winH = (above_ ? 0 : m.top()) + body.height() + (above_ ? kArrow + 4 : 0) + m.bottom();
+    const int originY = above_ ? bodyTop - (composited_ ? 4 : 0) : bodyTop - m.top();
+    setFixedSize(winW, winH);
+    move(bodyLeft - m.left(), originY);
+    // The arrow always points at x = editor.x + 50 (body.x + 16) unless the body had to be shifted to stay on the screen.
+    if(!composited_) {
+        QPainterPath p;
+        const qreal x0 = m.left(), y0 = above_ ? 0 : m.top();
+        p.addRoundedRect(QRectF(x0, y0, body.width(), body.height()), kRadius, kRadius);
+        QPainterPath arrow;
+        if(above_) arrow.addPolygon(QPolygonF({QPointF(x0 + kArrowX, y0 + body.height() - 1), QPointF(x0 + kArrowX, y0 + body.height() + kArrow), QPointF(x0 + kArrowX + kArrow, y0 + body.height() - 1)}));
+        else arrow.addPolygon(QPolygonF({QPointF(x0 + kArrowX, y0 + 1), QPointF(x0 + kArrowX, y0 - kArrow), QPointF(x0 + kArrowX + kArrow, y0 + 1)}));
+        setMask(QRegion((p | arrow).toFillPolygon().toPolygon()));
+    }
+}
+
+void NameBalloon::showUnder(QWidget* editor) {
+    if(editor) editor_ = editor;
+    place();
+    show();
+    raise();
+    timer_.start(gBalloonDurationMs);
+    update();
+}
+
+bool NameBalloon::eventFilter(QObject* watched, QEvent* event) {
+    if(watched == editor_) {
+        switch(event->type()) {
+        case QEvent::Move: case QEvent::Resize:
+            if(isVisible()) place();
+            break;
+        case QEvent::Hide: case QEvent::Close: case QEvent::DeferredDelete:
+            hide();
+            break;
+        default: break;
+        }
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
+void NameBalloon::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    const QMargins m = margins();
+    const QSize body = bodySize();
+    const qreal x0 = m.left(), y0 = above_ ? (composited_ ? 4 : 0) : m.top();
+    const QRectF rect(x0, y0, body.width(), body.height());
+    QPainterPath shape;
+    shape.addRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), kRadius, kRadius);
+    QPainterPath arrow;
+    if(above_) {
+        arrow.addPolygon(QPolygonF({QPointF(x0 + kArrowX + 0.5, rect.bottom() - 1), QPointF(x0 + kArrowX + 0.5, rect.bottom() + kArrow - 0.5), QPointF(x0 + kArrowX + kArrow, rect.bottom() - 1)}));
+    }
+    else {
+        arrow.addPolygon(QPolygonF({QPointF(x0 + kArrowX + 0.5, rect.top() + 1), QPointF(x0 + kArrowX + 0.5, rect.top() - kArrow + 0.5), QPointF(x0 + kArrowX + kArrow, rect.top() + 1)}));
+    }
+    shape = shape.united(arrow);
+    if(composited_) {   // ~5 px of shadow under the body (measured: #0E0E0E .. #191919 on the dark background)
+        for(int i = 5; i >= 1; --i) {
+            QPainterPath s = shape.translated(0, i);
+            p.fillPath(s, QColor(0, 0, 0, 14));
+        }
+    }
+    p.setPen(QPen(Qt::black, 1));
+    p.setBrush(Qt::white);
+    p.drawPath(shape);
+    p.setPen(Qt::black);
+    const QStringList text = lines();
+    const int pitch = linePitch();
+    const QRectF l1(x0 + 12, y0 + 9, body.width() - 24, pitch);
+    p.drawText(l1, Qt::AlignLeft | Qt::AlignVCenter, text.value(0));
+    const QRectF l2(x0 + 12, y0 + 9 + pitch, body.width() - 24, pitch);
+    p.drawText(l2, Qt::AlignHCenter | Qt::AlignVCenter, text.value(1));
+}
+
+NameBalloon* balloonOf(QWidget* editor) { return editor ? editor->findChild<NameBalloon*>() : nullptr; }
+
+// ================================================================== commit
+static bool askYesNo(std::unique_ptr<ExplorerMessageBox> box) { return box->exec() == QMessageBox::Yes; }
+
+namespace {
+// Moves the content of the folder being renamed into the existing folder with the same name (through the transfer engine: its conflict dialog asks
+// before anything is replaced), then removes the emptied source. g_file_delete refuses a folder that still has something in it.
+void startMerge(const Fm::FilePath& source, const Fm::FilePath& target, QWidget* parent) {
+    Fm::FilePathList children;
+    GError* err = nullptr;
+    GFileEnumerator* en = g_file_enumerate_children(source.gfile().get(), "standard::name", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, &err);
+    if(err) g_error_free(err);
+    if(en) {
+        while(GFileInfo* info = g_file_enumerator_next_file(en, nullptr, nullptr)) {
+            children.push_back(source.child(g_file_info_get_name(info)));
+            g_object_unref(info);
+        }
+        g_object_unref(en);
+    }
+    GFile* src = G_FILE(g_object_ref(source.gfile().get()));
+    auto removeSource = [src] {
+        GError* e = nullptr;
+        g_file_delete(src, nullptr, &e);
+        if(e) g_error_free(e);
+        g_object_unref(src);
+    };
+    if(children.empty()) {
+        removeSource();
+        return;
+    }
+    Fm::FileOperation* op = Fm::FileOperation::moveFiles(children, target, parent);
+    if(op) QObject::connect(op, &Fm::FileOperation::finished, op, removeSource);
+    else removeSource();
+}
+}  // namespace
+
+CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool isDir, const QString& oldName, const QString& newName,
+                          Fm::FilePath* finalPath, NameProblem* problemOut) {
+    if(problemOut) *problemOut = NameProblem::None;
+    if(newName == oldName) return CommitResult::Unchanged;
+    QByteArray bytes = newName.toUtf8();
+    const NameProblem problem = nameProblem(bytes);
+    if(problem != NameProblem::None) {
+        if(problemOut) *problemOut = problem;
+        return problem == NameProblem::Empty ? CommitResult::Cancelled : CommitResult::KeepEditing;
+    }
+    if(extensionChangeNeedsWarning(oldName, newName, isDir) && !askYesNo(extensionChangeBox(dialogParent))) return CommitResult::KeepEditing;
+    const Fm::FilePath parent = path.parent();
+    QString typed = newName;
+    for(int attempt = 0; attempt < 8; ++attempt) {
+        const OpResult r = performRename(path, bytes);
+        switch(r.outcome) {
+        case Outcome::Ok:
+            if(finalPath) *finalPath = r.path;
+            return CommitResult::Done;
+        case Outcome::Exists: {
+            const Fm::FilePath target = parent.child(bytes.constData());
+            const FileFacts existing = factsOf(target);
+            if(isDir && existing.isDir) {
+                FileFacts moving = factsOf(path);
+                if(!askYesNo(mergeFolderBox(dialogParent, existing, moving))) return CommitResult::KeepEditing;
+                startMerge(path, target, dialogParent);
+                if(finalPath) *finalPath = target;
+                return CommitResult::Done;
+            }
+            const QString suggested = suggestFreeName(typed, isDir, [&](const QString& n) { return pathExists(parent, n.toUtf8()); });
+            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir, existing.isDir))) return CommitResult::KeepEditing;
+            typed = suggested;
+            bytes = suggested.toUtf8();
+            continue;   // never replaces: the suggestion is renamed with the same no-replace call
+        }
+        case Outcome::InUse: {
+            const FileFacts facts = factsOf(path);
+            auto box = inUseBox(dialogParent, facts, processHolding(path));
+            if(box->exec() == ExplorerMessageBoxSpec::kFirstNamedId) continue;   // Tentar novamente
+            return CommitResult::KeepEditing;                                     // Cancelar: the editor stays open (measured)
+        }
+        case Outcome::AccessDenied: {
+            auto box = accessDeniedBox(dialogParent, factsOf(path), false);
+            if(box->exec() == ExplorerMessageBoxSpec::kFirstNamedId) continue;
+            return CommitResult::Cancelled;
+        }
+        case Outcome::NameTooLong:
+            failureBox(dialogParent, r.outcome, r.message, false)->exec();
+            return CommitResult::KeepEditing;
+        case Outcome::InvalidName:
+            if(problemOut) *problemOut = NameProblem::Separator;
+            return CommitResult::KeepEditing;
+        default:
+            failureBox(dialogParent, r.outcome, r.message, false)->exec();
+            return CommitResult::Cancelled;
+        }
+    }
+    return CommitResult::KeepEditing;
+}
+
+// ================================================================== editor filter
+namespace {
+class ListWatcher : public QObject {
+public:
+    ListWatcher(Fm::FolderView* view, const Fm::FilePath& path, bool edit) : QObject(view), view_(view), edit_(edit) {
+        name_ = std::string(path.baseName().get());
+        connect(&timer_, &QTimer::timeout, this, &QObject::deleteLater);
+        timer_.setSingleShot(true);
+        timer_.start(4000);
+        if(auto* m = model()) {
+            connect(m, &QAbstractItemModel::rowsInserted, this, [this] { check(); });
+            connect(m, &QAbstractItemModel::modelReset, this, [this] { check(); });
+            connect(m, &QAbstractItemModel::layoutChanged, this, [this] { check(); });
+            connect(m, &QAbstractItemModel::dataChanged, this, [this] { check(); });
+        }
+        QTimer::singleShot(0, this, [this] { check(); });
+    }
+private:
+    QAbstractItemModel* model() const { return view_ && view_->childView() ? view_->childView()->model() : nullptr; }
+    void check() {
+        auto* m = model();
+        if(!m || !view_) { deleteLater(); return; }
+        QAbstractItemView* cv = view_->childView();
+        for(int row = 0; row < m->rowCount(); ++row) {
+            const QModelIndex idx = m->index(row, 0);
+            const auto info = idx.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>();
+            if(!info || info->name() != name_) continue;
+            deleteLater();
+            cv->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            cv->scrollTo(idx);
+            if(edit_) {
+                cv->setFocus();
+                cv->edit(idx);
+            }
+            return;
+        }
+    }
+    QPointer<Fm::FolderView> view_;
+    std::string name_;
+    bool edit_;
+    QTimer timer_;
+};
+}  // namespace
+
+void editWhenListed(Fm::FolderView* view, const Fm::FilePath& path) {
+    if(view && path) new ListWatcher(view, path, true);
+}
+
+static void selectWhenListed(Fm::FolderView* view, const Fm::FilePath& path) {
+    if(view && path) new ListWatcher(view, path, false);
+}
+
+EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(editor), view_(view), editor_(editor) {
+    if(view_ && view_->childView()) index_ = view_->childView()->currentIndex();
+    editor->setProperty("explorerRenameFilter", true);
+    editor->installEventFilter(this);
+    previous_ = text();
+    if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); });
+    else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); });
+}
+
+void EditorFilter::attach(Fm::FolderView* view, QObject* candidate) {
+    if(!view || !candidate) return;
+    // Called from the ChildAdded event, i.e. from inside the editor's QObject constructor: it is not a QLineEdit / QTextEdit YET (qobject_cast
+    // fails), and the delegate has not installed itself as the editor's event filter. One turn of the event loop later both are true, and this
+    // filter, installed last, is called first: it sees Enter / focus loss before the list's own handling does.
+    QPointer<Fm::FolderView> v(view);
+    QPointer<QObject> c(candidate);
+    QTimer::singleShot(0, candidate, [v, c] {
+        auto* w = qobject_cast<QWidget*>(c.data());
+        if(!v || !w || !(qobject_cast<QLineEdit*>(w) || qobject_cast<QTextEdit*>(w)) || w->property("explorerRenameFilter").toBool()) return;
+        new EditorFilter(v, w);
+    });
+}
+
+QString EditorFilter::text() const {
+    if(auto* le = qobject_cast<QLineEdit*>(editor_.data())) return le->text();
+    if(auto* te = qobject_cast<QTextEdit*>(editor_.data())) return te->toPlainText();
+    return QString();
+}
+
+void EditorFilter::refuse() {
+    if(!editor_) return;
+    NameBalloon* b = balloonOf(editor_);
+    if(!b) b = new NameBalloon(editor_);
+    b->showUnder(editor_);
+}
+
+void EditorFilter::sanitize() {
+    if(sanitizing_ || !editor_) return;
+    const QString now = text();
+    const QString before = previous_;
+    previous_ = now;
+    // Only what was INSERTED is filtered (a name that already holds one of the characters keeps it until the user removes it).
+    int prefix = 0;
+    while(prefix < before.size() && prefix < now.size() && before.at(prefix) == now.at(prefix)) ++prefix;
+    int suffix = 0;
+    while(suffix < before.size() - prefix && suffix < now.size() - prefix && before.at(before.size() - 1 - suffix) == now.at(now.size() - 1 - suffix)) ++suffix;
+    const QString inserted = now.mid(prefix, now.size() - prefix - suffix);
+    QString cleaned = withoutInvalidCharacters(inserted);
+    const bool hadInvalid = cleaned.size() != inserted.size();
+    cleaned.remove(QLatin1Char('\n')).remove(QLatin1Char('\r'));
+    if(cleaned == inserted) return;
+    const QString fixed = now.left(prefix) + cleaned + now.right(suffix);
+    sanitizing_ = true;
+    const int cursor = prefix + cleaned.size();
+    if(auto* le = qobject_cast<QLineEdit*>(editor_.data())) {
+        le->setText(fixed);
+        le->setCursorPosition(cursor);
+    }
+    else if(auto* te = qobject_cast<QTextEdit*>(editor_.data())) {
+        te->setPlainText(fixed);
+        QTextCursor c = te->textCursor();
+        c.setPosition(cursor);
+        te->setTextCursor(c);
+    }
+    previous_ = fixed;
+    sanitizing_ = false;
+    if(hadInvalid) refuse();
+}
+
+void EditorFilter::closeEditor() {
+    if(!view_ || !editor_ || !view_->childView()) return;
+    closing_ = true;   // closing moves the focus to the list: the FocusOut that follows must not commit again
+    QAbstractItemView* cv = view_->childView();
+    QAbstractItemDelegate* d = index_.isValid() ? cv->itemDelegateForIndex(index_) : cv->itemDelegateForColumn(0);
+    if(!d) d = cv->itemDelegateForColumn(0);
+    if(d) Q_EMIT d->closeEditor(editor_, QAbstractItemDelegate::RevertModelCache);   // a hint other than NoHint: the list does not rename again
+    if(NameBalloon* b = balloonOf(editor_)) b->hide();
+}
+
+bool EditorFilter::commit() {
+    if(busy_ || closing_ || !view_ || !editor_) return false;
+    QAbstractItemView* cv = view_->childView();
+    QModelIndex idx = index_.isValid() ? QModelIndex(index_) : cv->currentIndex();
+    const auto info = idx.isValid() ? idx.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>() : nullptr;
+    if(!info) {
+        closeEditor();
+        return true;
+    }
+    // The name the editor was filled with: the same "edit name" the list used (it handles invalid encodings).
+    QString oldName = QString::fromUtf8(g_file_info_get_edit_name(info->gFileInfo().get()));
+    if(oldName.isEmpty()) oldName = QString::fromStdString(info->name());
+    const QString newName = text();
+    busy_ = true;
+    Fm::FilePath finalPath;
+    NameProblem problem = NameProblem::None;
+    QPointer<QWidget> guard(editor_);
+    const CommitResult result = commitRename(view_->window(), info->path(), info->isDir(), oldName, newName, &finalPath, &problem);
+    busy_ = false;
+    if(!guard) return true;
+    switch(result) {
+    case CommitResult::Unchanged:
+    case CommitResult::Cancelled:
+        closeEditor();
+        return true;
+    case CommitResult::Done:
+        Q_EMIT view_->inlineRenamed(oldName, newName);
+        closeEditor();
+        selectWhenListed(view_, finalPath);
+        return true;
+    case CommitResult::KeepEditing:
+        if(problem != NameProblem::None) refuse();
+        editor_->setFocus();
+        return false;
+    }
+    return true;
+}
+
+bool EditorFilter::eventFilter(QObject* watched, QEvent* event) {
+    if(watched != editor_.data()) return QObject::eventFilter(watched, event);
+    switch(event->type()) {
+    case QEvent::KeyPress: {
+        auto* ke = static_cast<QKeyEvent*>(event);
+        if(busy_) return true;
+        if(ke->key() == Qt::Key_Escape) closing_ = true;   // the list drops the edit; the focus change that follows must not commit it
+        if((ke->key() == Qt::Key_Return || ke->key() == Qt::Key_Enter) && !(ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
+            commit();
+            return true;
+        }
+        if(!(ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) && !ke->text().isEmpty() && containsInvalidCharacter(ke->text())) {
+            refuse();   // the character is NOT inserted (measured: "a" "/" "b" gives "ab")
+            return true;
+        }
+        break;
+    }
+    case QEvent::FocusOut: {
+        if(busy_ || closing_) return true;   // a box of ours is up / the editor is leaving: the list must not commit behind our back
+        auto* fe = static_cast<QFocusEvent*>(event);
+        if(fe->reason() == Qt::PopupFocusReason) break;
+        QWidget* focus = QApplication::focusWidget();
+        for(QWidget* w = focus; w; w = w->parentWidget()) {
+            if(w == editor_.data()) return false;
+        }
+        if(QApplication::activeModalWidget() && !QApplication::activeModalWidget()->isAncestorOf(editor_)) break;   // as the list's own rule
+        if(editor_->isVisible()) {
+            commit();
+            return true;
+        }
+        break;
+    }
+    default: break;
+    }
+    return QObject::eventFilter(watched, event);
+}
+
+// ================================================================== entry points
+bool createAndEdit(Fm::FolderView* view, CreateKind kind, const Fm::FilePath& dir, const QString& baseName, const QString& extension, const Fm::FilePath& templ) {
+    QWidget* parent = view ? view->window() : nullptr;
+    for(;;) {
+        const OpResult r = createEntry(kind, dir, baseName, extension, templ);
+        if(!r.ok()) {
+            // "Acesso Negado à Pasta de Destino" (measured box): Tentar novamente tries again; anything else is told once.
+            if(r.outcome == Outcome::AccessDenied) {
+                FileFacts facts = factsOf(dir);
+                if(accessDeniedBox(parent, facts, true)->exec() == ExplorerMessageBoxSpec::kFirstNamedId) continue;
+            }
+            else {
+                failureBox(parent, r.outcome, r.message, true)->exec();
+            }
+            return false;
+        }
+        // like libfm: reload a folder that is shown without a file monitor
+        if(auto folder = Fm::Folder::findByPath(dir)) {
+            if(folder->isValid() && folder->isLoaded() && !folder->hasFileMonitor()) folder->reload();
+        }
+        if(view && view->path() == dir) editWhenListed(view, r.path);
+        return true;
+    }
+}
+
+void rewireCreateNewMenu(Fm::FolderMenu* menu, Fm::FolderView* view) {
+    if(!menu || !view || !menu->createAction()) return;
+    auto* cnm = qobject_cast<Fm::CreateNewMenu*>(menu->createAction()->menu());
+    if(!cnm) return;
+    QPointer<Fm::FolderView> v(view);
+    const Fm::FilePath dir = view->path();
+    const QList<QAction*> actions = cnm->actions();
+    int index = 0;
+    for(QAction* action : actions) {
+        if(action->isSeparator()) continue;
+        QObject::disconnect(action, &QAction::triggered, cnm, nullptr);   // libfm's: a modal name dialog
+        if(index == 0) {
+            QObject::connect(action, &QAction::triggered, cnm, [v, dir] { createAndEdit(v, CreateKind::Folder, dir); });
+        }
+        else if(index == 1) {
+            QObject::connect(action, &QAction::triggered, cnm, [v, dir] { createAndEdit(v, CreateKind::TextFile, dir); });
+        }
+        else {
+            const QString text = action->text();
+            std::shared_ptr<const Fm::TemplateItem> found;
+            Fm::Templates::globalInstance()->forEachItem([&](const std::shared_ptr<const Fm::TemplateItem>& item) {
+                if(!found && QStringLiteral("%1 (%2)").arg(item->displayName(), QString::fromUtf8(item->mimeType()->desc())) == text) found = item;
+            });
+            if(found) {
+                const QString fileName = QString::fromStdString(found->name());
+                const QString ext = extensionOf(fileName);
+                const QString base = Tx::tr("Novo(a) %1").arg(found->displayName());   // INFERIDO: Windows names every template "Novo(a) <tipo>"
+                const Fm::FilePath src = found->filePath();
+                QObject::connect(action, &QAction::triggered, cnm, [v, dir, base, ext, src] { createAndEdit(v, CreateKind::FromTemplate, dir, base, ext, src); });
+            }
+        }
+        ++index;
+    }
+}
+
+}  // namespace ExplorerRename
