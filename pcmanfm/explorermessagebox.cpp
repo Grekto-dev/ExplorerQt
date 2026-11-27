@@ -288,6 +288,7 @@ void ExplorerMessageBoxPanel::paintIcon(QPainter* painter, const QRectF& target,
 namespace {
 class MsgButton final : public QAbstractButton, public PCManFM::TextFitProvider {
 public:
+    static constexpr int kGlyph = 16, kGlyphGap = 4;
     MsgButton(const QString& text, const ExplorerDialogTheme* theme, QWidget* parent) : QAbstractButton(parent), theme_(theme) {
         setText(text);
         setFocusPolicy(Qt::StrongFocus);
@@ -301,7 +302,8 @@ public:
     }
     QSize naturalSize(int minWidth, int minHeight, int pad) const {
         const QFontMetrics fm(font());
-        return QSize(std::max(minWidth, fm.horizontalAdvance(stripMnemonic(text())) + 2 * pad), std::max(minHeight, fm.height() + 4));
+        const int glyph = icon().isNull() ? 0 : kGlyph + kGlyphGap;   // a button with a glyph (the UAC shield of "Continuar") is that much wider
+        return QSize(std::max(minWidth, fm.horizontalAdvance(stripMnemonic(text())) + glyph + 2 * pad), std::max(minHeight, fm.height() + 4));
     }
     QSize sizeHint() const override { return size().isEmpty() ? naturalSize(66, 21, 14) : size(); }
 
@@ -336,7 +338,14 @@ protected:
         }
         p.restore();
         p.setPen(on ? theme_->text : theme_->msgDisabledText);
-        p.drawText(QRectF(rect()), Qt::AlignCenter | Qt::TextShowMnemonic, text());   // "&Sim": the S is underlined (M-A and M-B captures)
+        if(icon().isNull()) {
+            p.drawText(QRectF(rect()), Qt::AlignCenter | Qt::TextShowMnemonic, text());   // "&Sim": the S is underlined (M-A and M-B captures)
+        } else {   // glyph + text centred as one block (L4: the shield of "Continuar")
+            const qreal tw = QFontMetricsF(font()).horizontalAdvance(stripMnemonic(text()));
+            const qreal x0 = std::floor((width() - (kGlyph + kGlyphGap + tw)) / 2);
+            icon().paint(&p, QRect(int(x0), (height() - kGlyph) / 2, kGlyph, kGlyph), Qt::AlignCenter, on ? QIcon::Normal : QIcon::Disabled);
+            p.drawText(QRectF(x0 + kGlyph + kGlyphGap, 0, tw + 4, height()), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextShowMnemonic, text());
+        }
         if(on && hasFocus()) {   // dotted focus rectangle 2 px inside the border
             QPen dots(theme_->msgFocusDots, px, Qt::DotLine);
             p.setPen(dots);
@@ -645,6 +654,7 @@ void ExplorerMessageBoxPanel::build() {
         auto* btn = new MsgButton(b.text, &chrome_->theme(), this);
         btn->setObjectName(QStringLiteral("explorerMsgButton_%1").arg(b.id));
         btn->setEnabled(b.enabled);
+        if(!b.icon.isNull()) btn->setIcon(b.icon);
         btn->setDefaultLook(b.id == defId);
         btn->setAccessibleName(stripMnemonic(b.text));
         btn->setInset(m_.buttonInset);
@@ -911,6 +921,10 @@ int ExplorerMessageBox::addStandardButton(QMessageBox::StandardButton button) {
     dirty_ = true;
     if(panel_ && isVisible()) rebuild();
     return int(button);
+}
+
+void ExplorerMessageBox::setButtonIcon(int id, const QIcon& icon) {
+    for(auto& b : spec_.buttons) if(b.id == id) { b.icon = icon; dirty_ = true; if(panel_ && isVisible()) rebuild(); return; }
 }
 
 void ExplorerMessageBox::setStandardButtons(QMessageBox::StandardButtons buttons) {

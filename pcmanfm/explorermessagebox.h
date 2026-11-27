@@ -34,6 +34,7 @@
 //   5. Tests for a new batch: ExplorerMessageBoxPanel exposes frameRect / iconRect / textRect / dataRect / footerRect / buttons() for geometry
 //      assertions (see tests/msgbox/tst_msgbox.cpp, confirmProfileMatchesTheMeasuredDeleteBoxes), and tests/msgbox has the Xephyr harness.
 #include <QDialog>
+#include <QIcon>
 #include <QList>
 #include <QMessageBox>
 #include <QObject>
@@ -69,6 +70,7 @@ struct ExplorerMessageBoxSpec {
         QString text;             // may carry a '&' mnemonic (Alt+key works; no underline is painted, like Windows without keyboard cues)
         Role role = Role::Normal;
         bool enabled = true;
+        QIcon icon;               // optional 16 px glyph left of the text (the UAC shield of "Continuar", L4)
     };
 
     Severity severity = Severity::None;
@@ -217,6 +219,7 @@ public:
     // Returns the id: the standard one for addStandardButton, `id` (or the next free one >= 0x10000) for named buttons.
     int addButton(const QString& text, Role role = Role::Normal, int id = -1);
     int addStandardButton(QMessageBox::StandardButton button);
+    void setButtonIcon(int id, const QIcon& icon);   // glyph left of the text of a button already added (L4)
     void setStandardButtons(QMessageBox::StandardButtons buttons);
     void setDefaultButton(int id);            // declared default (honoured whatever it is)
     void setEscapeButton(int id);
