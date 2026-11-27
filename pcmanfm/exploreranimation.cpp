@@ -71,6 +71,17 @@ QString ExplorerAnimation::menuStyleSheet() {
         "QMenu::separator { height:1px; background:%6; margin:4px 8px; }")
         .arg(QLatin1String(c.menuBg), QLatin1String(c.text), QLatin1String(c.menuBorder), QLatin1String(c.menuHover), QLatin1String(c.textDisabled), QLatin1String(c.menuSep));
 }
+QString ExplorerAnimation::commandMenuStyleSheet() {
+    // QSS centres the icon in a column that grows with `margin-left` (the icon box moves by half of it): twice the shift moves the box by the
+    // shift. The label column moves by `padding-left` 12 -> 12 + shift, so the 17 px between the icon box and the label are kept.
+    return menuStyleSheet() + QStringLiteral("QMenu::icon { margin-left:%1px; } QMenu::item { padding-left:%2px; }")
+        .arg(2 * kCommandMenuIconShift).arg(12 + kCommandMenuIconShift);
+}
+void ExplorerAnimation::styleCommandMenu(QMenu* menu) {
+    if(!menu) return;
+    menu->setProperty("explorerCommandMenu", true);
+    menu->setStyleSheet(commandMenuStyleSheet());
+}
 QString ExplorerAnimation::buttonStyleSheet() {
     const auto& c = ExplorerTokens::chrome(darkMode());
     return QStringLiteral(

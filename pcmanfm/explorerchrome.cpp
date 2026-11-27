@@ -1456,6 +1456,7 @@ void MainWindow::applyExplorerTheme() {
     }
     for(auto* menu : findChildren<QMenu*>()) {
         if(menu->objectName() == QLatin1String("explorerMoreMenu")) static_cast<ExplorerMoreMenu*>(menu)->applyStyle();
+        else if(menu->property("explorerCommandMenu").toBool()) ExplorerAnimation::styleCommandMenu(menu);
         else if(!menu->styleSheet().isEmpty()) ExplorerAnimation::styleMenu(menu);
     }
     if(explorerSearch_) { syncSearchActions(explorerSearch_); explorerSearch_->update(); }
@@ -1536,8 +1537,8 @@ void MainWindow::setupExplorerChrome() {
         b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b);
         commands->addOperationButton(b);
     };
-    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true) {
-        if(standardStyle) ExplorerAnimation::styleMenu(menu);
+    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true, bool iconColumn = true) {
+        if(standardStyle) { if(iconColumn) ExplorerAnimation::styleCommandMenu(menu); else ExplorerAnimation::styleMenu(menu); }
         auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(glyph);
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
@@ -1563,7 +1564,7 @@ void MainWindow::setupExplorerChrome() {
     more->setFixedWidth(42);
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
-    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", seamIcon("chevron-down", icon("chevron-down"), kCleanChevronScale * 16 / 20), tr("Menu avançado"), 32);
+    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", seamIcon("chevron-down", icon("chevron-down"), kCleanChevronScale * 16 / 20), tr("Menu avançado"), 32, true, false);   // no icons in it: nothing to shift
     advanced->setToolButtonStyle(Qt::ToolButtonIconOnly);
     advanced->setFixedWidth(32);
     advanced->setFocusPolicy(Qt::StrongFocus);

@@ -1472,7 +1472,7 @@ void MainWindow::setupExplorerViewMenu() {
         // column for the action icon. The ordinary hover keeps priority. "Mostrar" (menuViewShow) is a submenu with its own
         // checkable rows (Itens ocultos carries an icon in the clean set, which replaces Qt's check mark under QSS): same cue.
         const auto& colors = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
-        const QString css = ExplorerAnimation::menuStyleSheet() + QStringLiteral(
+        const QString css = ExplorerAnimation::commandMenuStyleSheet() + QStringLiteral(
             "QMenu#menu_View_2::item:checked:!selected, QMenu#menuViewShow::item:checked:!selected { background-color: %1; }")
             .arg(QLatin1String(colors.menuBorder));
         if(menu->styleSheet() != css) menu->setStyleSheet(css);

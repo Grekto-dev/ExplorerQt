@@ -202,6 +202,34 @@ linha da barra + centros 12,5/11,5 + texto 11,0), `columnHeaderLabelAndArrowSitO
 Claro e escuro × Fluent e clean × DPR 1/1,5/2. Prova RED: com `pcmanfm/` revertido para a base, 8 dos 12 casos do DPR 1 falham (log `.state/bars-red-clean-dpr1.log`:
 divisor 130 ≠ 230; rótulo Novo 115,0 ≠ 113,5; botões de modo fora da barra; cabeçalho 14,0 ≠ 12,0).
 
+## 2b. Onda 11 — três ajustes pedidos pelo usuário (a palavra mais recente vale sobre as medidas)
+
+### K. Ícones dos dropdowns da barra de comandos 5 px mais à direita (DESVIO DELIBERADO do usuário)
+
+Pedido (2026-11-26), verbatim: «os ícones do dropdown de visualizar estão muito à esquerda, colados à margem do botão, o que fica esteticamente feio; vamos delocá-los
+alguns pixel para a direita (uns 5px acho que será suficiente)».
+
+**Antes** (print de 1920 px: placa de hover começando em x≈521, tinta do ícone em x≈524–540): a caixa de 16 px do ícone começava **exatamente na borda esquerda da
+placa** (QSS: `padding-left:12px` do item + 2 de margem; no retrato do menu: caixa do ícone a 7 px da borda externa do menu, placa a partir de 7 − 0), com a arte dos
+ícones 1–3 px dentro da caixa. O rótulo começava 17 px depois da caixa do ícone.
+
+**Depois:** a caixa do ícone começa **5 px lógicos** dentro da placa (escala com o DPR, porque é QSS em px lógicos) e o rótulo acompanha os mesmos 5 px, então o
+espaço ícone→texto continua 17 px; o menu fica 5 px mais largo (a largura vem da própria QSS; sem texto cortado). Implementação: `ExplorerAnimation::commandMenuStyleSheet()`
+(`pcmanfm/exploreranimation.cpp`) = `menuStyleSheet()` + `QMenu::icon { margin-left:10px; } QMenu::item { padding-left:17px; }` (o QSS centra o ícone numa coluna que cresce com
+`margin-left`: a caixa se move por metade da margem, por isso 2 × 5), constante `kCommandMenuIconShift = 5`.
+
+| menu | caixa do ícone (a partir do retângulo do item) antes → depois | rótulo antes → depois | largura do menu (DPR 1) |
+|---|---|---|---|
+| Visualizar | 2 → 7 | 39–40 → 44–45 | 188 → 193 |
+| Novo (Pasta) | 2 → 7 | 39 → 44 | 204 → 209 |
+| Classificar (Crescente/Decrescente) | 2 → 7 | 39 → 44 | 268 → 273 |
+
+**Consistência:** Novo, Classificar e Visualizar (e o submenu «Mostrar» de Visualizar, por herança) usam a mesma folha e tinham o mesmo defeito: todos mudaram. O menu avançado (o
+chevron; sem ícones) e o **menu de contexto do clique direito (medido) não mudaram**: continuam em `menuStyleSheet()` / na folha própria do `explorercontextmenu`.
+
+Teste: `BarsTest::commandBarMenuIconsSitFiveLogicalPxFurtherRight` (`tests/bars/tst_bars.cpp`; abre os três menus, mede por pixels a caixa do ícone e o rótulo de cada linha com ícone,
+claro e escuro, DPR 1/1,5/2, Fluent e clean). RED na base (`explorerNew / &Folder: icon box 2 px inside the plate, want 7`), GREEN depois.
+
 ## 3. NÃO MEDIDO / em aberto
 * **Windows a 150 %/200 %**: a VM só foi capturada a 100 %; nesses DPR a conferência é o mesmo valor em px lógicos (os testes passam a 1,5 e 2).
 * **✕ de limpar da busca** (aparece só com texto) e o **chevron da árvore de pastas** em todas as linhas: sem captura de referência da VM dedicada (o chevron foi medido 0,0 contra +0,5 de um só ponto).

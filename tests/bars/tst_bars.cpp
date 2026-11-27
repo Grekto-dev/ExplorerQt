@@ -574,6 +574,79 @@ private Q_SLOTS:
         }
         QVERIFY2(misses_.isEmpty(), qPrintable(misses_.join(QLatin1Char('\n'))));
     }
+
+private:
+    // ---- wave 11, item K ----
+    struct RowInk { QString text; QRect row; double iconBoxLeft = -1, textLeft = -1; };   // logical px, relative to the menu
+    // Where the icon BOX (the 16 px the engine paints into) and the label start in a grab of the open menu: the icon box left is the first
+    // inked column minus the left offset of the ink inside the icon's own pixmap (so art with gaps or a narrow glyph does not matter).
+    static QList<RowInk> menuRowInk(QMenu* menu) {
+        QList<RowInk> out;
+        const qreal r = menu->devicePixelRatioF();
+        const QImage im = menu->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const auto inkAt = [&](const QImage& img, int x, int y0, int y1, const QColor& bg) {
+            for(int y = y0; y < y1 && y < img.height(); ++y) {
+                const QColor c(img.pixel(x, y));
+                if(qAbs(c.red() - bg.red()) + qAbs(c.green() - bg.green()) + qAbs(c.blue() - bg.blue()) > 60) return true;
+            }
+            return false;
+        };
+        for(QAction* a : menu->actions()) {
+            if(a->isSeparator() || !a->isVisible()) continue;
+            RowInk row; row.text = a->text(); row.row = menu->actionGeometry(a);
+            const QColor bg(im.pixel(qRound((row.row.right() - 2) * r), qRound((row.row.top() + row.row.height() / 2.0) * r)));   // the row's own fill, away from the rounded corners
+            const int y0 = qRound((row.row.top() + 4) * r), y1 = qRound((row.row.bottom() - 3) * r), x0 = qRound((row.row.left() + 3) * r);   // the plate itself starts 2 px inside actionGeometry (item margin)
+            int first = -1;
+            for(int x = x0; x < x0 + qRound(37 * r) && first < 0; ++x) if(inkAt(im, x, y0, y1, bg)) first = x;
+            if(first >= 0 && !a->icon().isNull()) {
+                const QImage art = a->icon().pixmap(QSize(16, 16), r).toImage().convertToFormat(QImage::Format_ARGB32);
+                int artLeft = -1;
+                for(int x = 0; x < art.width() && artLeft < 0; ++x) for(int y = 0; y < art.height(); ++y) if(qAlpha(art.pixel(x, y)) > 60) { artLeft = x; break; }
+                row.iconBoxLeft = (first - qMax(0, artLeft)) / r;
+            }
+            // label: first inked column right of the icon box (16 px) and a gap
+            const int from = qRound(((row.iconBoxLeft >= 0 ? row.iconBoxLeft : row.row.left() + 3) + 18) * r);
+            for(int x = from; x < im.width() - 4; ++x) if(inkAt(im, x, y0, y1, bg)) { row.textLeft = x / r; break; }
+            out << row;
+        }
+        return out;
+    }
+private Q_SLOTS:
+    // Wave 11, item K. User: "os ícones do dropdown de visualizar estão muito à esquerda, colados à margem do botão (...) uns 5px". The icon box
+    // of the dropdown rows of the command bar (Novo, Classificar, Visualizar) started exactly at the left edge of the hover plate (2 px from the menu item rect; the plate starts there); it now starts 7 px from the item rect = 5 px inside the plate
+    // (+5 logical px, scaling with the DPR) and the label moves with it (same 17 px between the icon box and the label, the menu is 5 px wider).
+    void commandBarMenuIconsSitFiveLogicalPxFurtherRight_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void commandBarMenuIconsSitFiveLogicalPxFurtherRight() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        int withIcon = 0;
+        for(const char* name : {"explorerNew", "explorerSort", "explorerView"}) {
+            auto* button = named<QToolButton>(w, name); QVERIFY(button);
+            QMenu* menu = button->menu(); QVERIFY(menu);
+            menu->popup(button->mapToGlobal(QPoint(0, button->height())));
+            QVERIFY(QTest::qWaitForWindowExposed(menu)); QTest::qWait(100);
+            QTest::mouseMove(menu, QPoint(menu->width() - 2, 2));
+            if(qEnvironmentVariableIsSet("SHOTS")) menu->grab().save(QStringLiteral("/home/pedro/.hermes/cache/scratch/w11u-%1-%2-%3.png").arg(QLatin1String(name), QLatin1String(dark ? "dark" : "light")).arg(dpr()));
+            const double tolerance = 1.0;
+            for(const RowInk& r : menuRowInk(menu)) {
+                qInfo("MENU %s %-24s plate x%d..%d iconBox %.1f text %.1f (menu width %d)", name, qPrintable(r.text), r.row.left(), r.row.right(), r.iconBoxLeft, r.textLeft, menu->width());
+                if(r.iconBoxLeft < 0) continue;
+                ++withIcon;
+                QVERIFY2(qAbs(r.iconBoxLeft - r.row.left() - 7.0) <= tolerance, qPrintable(QStringLiteral("%1 / %2: icon box %3 px inside the plate, want 7 (2 + 5)").arg(QLatin1String(name), r.text).arg(r.iconBoxLeft - r.row.left())));
+                QVERIFY2(qAbs(r.textLeft - (r.iconBoxLeft + 16) - 17.0) <= tolerance, qPrintable(QStringLiteral("%1 / %2: icon-label gap %3, want 17").arg(QLatin1String(name), r.text).arg(r.textLeft - (r.iconBoxLeft + 16))));
+            }
+            menu->close();
+        }
+        QVERIFY2(withIcon >= 6, "the Novo/Classificar/Visualizar menus must show icons");
+    }
+
 };
 
 int main(int argc, char** argv) {
