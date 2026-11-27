@@ -35,7 +35,10 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPointer>
+#include <QElapsedTimer>
 #include <QRegularExpression>
+#include <QScopeGuard>
+#include <QThread>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QTranslator>
@@ -107,6 +110,13 @@ private:
 };
 const auto kSim = [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); };
 const auto kNao = [](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); };
+
+struct Heartbeat {
+    QTimer timer; QElapsedTimer clock; qint64 last = 0, maxGap = 0; int beats = 0;
+    Heartbeat() { QObject::connect(&timer, &QTimer::timeout, &timer, [this] { const qint64 now = clock.elapsed(); maxGap = qMax(maxGap, now - last); last = now; ++beats; }); }
+    void start() { clock.start(); last = 0; maxGap = 0; beats = 0; timer.start(10); }
+    void stop() { timer.stop(); maxGap = qMax(maxGap, clock.elapsed() - last); }
+};
 
 }  // namespace
 
@@ -350,13 +360,70 @@ private Q_SLOTS:
         QCOMPARE(g_libfmBoxes, 0);
     }
 
-    void unknownTrashSupportKeepsTheTrashRouteAndLetsLibfmReportTheError() {
+    // (N4) Unknown ("could not be verified": a hung mount, a failed query) is NOT the trash route: libfm would ask by itself, in English, with Sim
+    // as the default and no shield. The app's box asks (Não default, shield on), and only a Sim reaches libfm -- as a deletion.
+    void unknownTrashSupportAsksWithTheAppBoxAndNeverReachesLibfmWithoutSim() {
         const QString dir = makeFixture(QStringLiteral("unknown"), {});
         Fm::FilePathList gone{fp(dir + QStringLiteral("/nao-existe.txt"))};
         Prompts::setCanTrashHook({});                   // the real GIO answer
         QCOMPARE(Prompts::trashSupport(gone, 1200), Prompts::TrashSupport::Unknown);
-        Prompts::trashFiles(gone, false);
-        QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
+        for(const bool prompt : {false, true}) {
+            ops_.clear();
+            { Driver d(kNao); QVERIFY(!Prompts::trashFiles(gone, prompt)); QVERIFY2(d.seen(), "no app box for an item whose Lixeira could not be verified");
+              QVERIFY2(d.text_.startsWith(QStringLiteral("Não foi possível verificar se")), qPrintable(d.text_));
+              QVERIFY(d.text_.contains(QStringLiteral("Lixeira")) && d.text_.contains(QStringLiteral("permanentemente"))); }
+            QVERIFY2(ops_.isEmpty(), "libfm was called without a Sim");
+            { Driver d(kSim); Prompts::trashFiles(gone, prompt); QVERIFY(d.seen()); }
+            QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+        }
+        QCOMPARE(g_libfmBoxes, 0);
+    }
+
+    // (N5 / M5) a hung mount never freezes the window: the wait for the properties / the can-trash answer is a nested event loop (heartbeat keeps
+    // beating) and ends in 150 ms; then the app's box opens at once. The probe hook makes every worker sleep 5 s, like a dead NFS / SMB mount.
+    void aHungMountNeverFreezesTheWindowAndTheDeleteKeyFallsToTheAppBox() {
+        const QString dir = makeFixture(QStringLiteral("hung"), {QStringLiteral("a.txt")});
+        Prompts::setCanTrashHook({});                   // the real worker, not the hook
+        Prompts::setProbeHook([] { QThread::msleep(5000); });
+        auto restore = qScopeGuard([] { Prompts::setProbeHook({}); });
+        MainWindow w(fp(dir));
+        showWindow(w);
+        w.currentPage()->selectAll();
+        QTest::qWait(450);
+        policy(true, false, true);                      // Delete -> Lixeira with no confirmation: the default of the app
+        w.activateWindow(); QTRY_VERIFY(w.isActiveWindow());
+        ops_.clear();
+        Heartbeat hb; QElapsedTimer t;
+        { Driver d(kNao); hb.start(); t.start(); QTest::keyClick(&w, Qt::Key_Delete);
+          QTRY_VERIFY_WITH_TIMEOUT(d.seen(), 3000); const qint64 toBox = t.elapsed(); hb.stop();
+          QVERIFY2(toBox < 1000, qPrintable(QStringLiteral("the box took %1 ms").arg(toBox)));
+          QVERIFY2(hb.maxGap < 500, qPrintable(QStringLiteral("the event loop stood still for %1 ms").arg(hb.maxGap)));
+          QVERIFY2(hb.beats >= 5, qPrintable(QString::number(hb.beats)));
+          QVERIFY2(d.text_.startsWith(QStringLiteral("Não foi possível verificar se")), qPrintable(d.text_)); }
+        QTest::qWait(300);
+        QVERIFY2(ops_.isEmpty(), "libfm was called without a Sim"); QVERIFY(QFileInfo::exists(dir + QStringLiteral("/a.txt")));
+        QCOMPARE(g_libfmBoxes, 0);
+        w.activateWindow(); QTRY_VERIFY(w.isActiveWindow());
+        { Driver d(kSim); QTest::keyClick(&w, Qt::Key_Delete); QTRY_VERIFY_WITH_TIMEOUT(d.seen(), 3000); }
+        QTRY_COMPARE_WITH_TIMEOUT(ops_.size(), 1, 3000); QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+        QCOMPARE(g_libfmBoxes, 0);
+    }
+    void theBoxOfAPermanentDeletionAndOfEmptyingOpensWithoutWaitingForAHungMount() {
+        const QString dir = makeFixture(QStringLiteral("hung2"), {QStringLiteral("b.txt")});
+        Prompts::setProbeHook([] { QThread::msleep(5000); });
+        auto restore = qScopeGuard([] { Prompts::setProbeHook({}); });
+        const Fm::FilePath file = fp(dir + QStringLiteral("/b.txt"));
+        ops_.clear();
+        Heartbeat hb; QElapsedTimer t;
+        { Driver d(kNao); hb.start(); t.start(); Prompts::deleteFiles({file}, true); hb.stop();
+          QVERIFY(d.seen()); QVERIFY2(t.elapsed() < 1000, qPrintable(QString::number(t.elapsed()))); QVERIFY2(hb.maxGap < 500, qPrintable(QString::number(hb.maxGap)));
+          QCOMPARE(d.title_, QStringLiteral("Excluir Arquivo"));
+          QCOMPARE(d.lines_.value(0), QStringLiteral("b.txt")); }                     // the properties did not arrive: the item is named by its path
+        QVERIFY(ops_.isEmpty());
+        { Driver d(kNao); hb.start(); t.start(); Prompts::emptyTrash(Fm::FilePath::fromUri("trash:///")); hb.stop();
+          QVERIFY(d.seen()); QVERIFY2(t.elapsed() < 1000, qPrintable(QString::number(t.elapsed()))); QVERIFY2(hb.maxGap < 500, qPrintable(QString::number(hb.maxGap))); }
+        QVERIFY(ops_.isEmpty());
+        QCOMPARE(g_libfmBoxes, 0);
     }
 
     // ---- (M1) the context menu of the views --------------------------------------------------------------------------------------------

@@ -9,6 +9,8 @@
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QEvent>
+#include <QEventLoop>
+#include <QThread>
 #include <QFile>
 #include <QImage>
 #include <QAction>
@@ -41,9 +43,11 @@ using Sev = ExplorerMessageBoxSpec::Severity;
 
 ExplorerFilePrompts::OperationHook& hook() { static ExplorerFilePrompts::OperationHook h; return h; }
 ExplorerFilePrompts::CanTrashHook& canTrashHook() { static ExplorerFilePrompts::CanTrashHook h; return h; }
+ExplorerFilePrompts::ProbeHook& probeHook() { static ExplorerFilePrompts::ProbeHook h; return h; }
 ExplorerMessageBoxSpec::Appearance g_appearance = ExplorerMessageBoxSpec::Appearance::FollowApp;
 bool g_open = false;        // a box is on screen
 bool g_preparing = false;   // the properties of the items are being read / the box is being built
+bool g_deciding = false;    // the can-trash answer of a trashFiles is being awaited
 
 // ------------------------------------------------------------------------------------------------------------------------------
 // Reading the items: a worker thread (never the GUI thread: a hung mount or a trash of a million files must not freeze the window) the
@@ -59,10 +63,12 @@ struct Job {
     QMutex mutex;
     QWaitCondition done;
     bool finished = false;
+    QEventLoop* loop = nullptr;  // the GUI thread's wait (set and cleared under `mutex`): the worker wakes it
     Fm::FilePath path;
     bool countTrash = false;
     Fm::FilePathList paths;      // checkTrash: every item to be asked about
     bool checkTrash = false;
+    ExplorerFilePrompts::ProbeHook probe;   // tests: runs first, in the worker
     bool noUsbTrash = false;     // libfm's configuration: no Lixeira on removable media (its trash job refuses them)
     ExplorerFilePrompts::TrashSupport support = ExplorerFilePrompts::TrashSupport::Unknown;
     Fm::GCancellablePtr cancel{g_cancellable_new(), false};
@@ -72,6 +78,7 @@ struct Job {
 };
 
 void runJob(Job* job) {
+    if(job->probe) job->probe();
     GCancellable* c = job->cancel.get();
     GFile* file = job->path.gfile().get();
     GError* err = nullptr;
@@ -149,13 +156,15 @@ void* jobMain(void* arg) {
     {
         QMutexLocker lock(&job->mutex);
         job->finished = true;
+        if(job->loop) QMetaObject::invokeMethod(job->loop, &QEventLoop::quit, Qt::QueuedConnection);   // posted: safe from any thread
         job->done.wakeAll();
     }
     --g_running;
     return nullptr;
 }
 
-// null when the worker could not start or did not finish within the budget
+// null when the worker could not start or did not finish within the budget. The GUI thread does not sleep while it waits: a nested event loop that
+// skips user input runs (timers, repaints, queued work of the rest of the app), so a hung mount costs the budget but never freezes the window.
 std::shared_ptr<Job> runWithBudget(std::shared_ptr<Job> job, int budgetMs) {
     if(g_running.load() >= kMaxStuck) return nullptr;
     auto* holder = new std::shared_ptr<Job>(job);
@@ -167,9 +176,36 @@ std::shared_ptr<Job> runWithBudget(std::shared_ptr<Job> job, int budgetMs) {
         return nullptr;
     }
     pthread_detach(th);
-    QMutexLocker lock(&job->mutex);
+    QCoreApplication* app = QCoreApplication::instance();
+    if(app && QThread::currentThread() == app->thread()) {
+        QEventLoop loop;
+        QTimer timer;
+        timer.setSingleShot(true);
+        QObject::connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
+        bool already = false;
+        {
+            QMutexLocker lock(&job->mutex);
+            already = job->finished;
+            if(!already) job->loop = &loop;
+        }
+        if(!already) {
+            timer.start(qMax(1, budgetMs));
+            loop.exec(QEventLoop::ExcludeUserInputEvents);
+        }
+        QMutexLocker lock(&job->mutex);
+        job->loop = nullptr;
+        if(!job->finished) { g_cancellable_cancel(job->cancel.get()); return nullptr; }
+        return job;
+    }
+    QMutexLocker lock(&job->mutex);       // no event loop to run (not the GUI thread): plain wait
     if(!job->finished) job->done.wait(&job->mutex, QDeadlineTimer(budgetMs));
     if(!job->finished) { g_cancellable_cancel(job->cancel.get()); return nullptr; }
+    return job;
+}
+
+std::shared_ptr<Job> newJob() {
+    auto job = std::make_shared<Job>();
+    job->probe = probeHook();      // a copy: the worker never reads the global
     return job;
 }
 
@@ -267,7 +303,7 @@ QPixmap ExplorerFilePrompts::iconPixmap(IconKind kind, qreal dpr) {
 ExplorerFilePrompts::Facts ExplorerFilePrompts::factsOf(const Fm::FilePath& path, int budgetMs) {
     Facts none;
     if(!path.isValid()) return none;
-    auto job = std::make_shared<Job>();
+    auto job = newJob();
     job->path = path;
     if(const auto done = runWithBudget(job, budgetMs); done && done->info) return factsFromInfo(done->infoPath, done->info);
     return none;
@@ -276,7 +312,7 @@ ExplorerFilePrompts::Facts ExplorerFilePrompts::factsOf(const Fm::FilePath& path
 int ExplorerFilePrompts::trashItemCount(const Fm::FilePath& trashRoot, Facts* only, int budgetMs) {
     if(only) *only = Facts();
     if(!trashRoot.isValid()) return -1;
-    auto job = std::make_shared<Job>();
+    auto job = newJob();
     job->path = trashRoot;
     job->countTrash = true;
     const auto done = runWithBudget(job, budgetMs);
@@ -285,16 +321,19 @@ int ExplorerFilePrompts::trashItemCount(const Fm::FilePath& trashRoot, Facts* on
     return done->count;
 }
 
-ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const Facts& single) {
+ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const Facts& single, bool uncertain) {
     Plan p;
     p.count = count;
     p.facts = single;
     const bool permanent = kind != Kind::MoveToTrash;
+    p.uncertain = uncertain && kind == Kind::DeletePermanently;
     if(count == 1) {
         const bool dir = single.valid && single.isDir;
         p.thumbnail = true;
         p.title = dir ? tr("Excluir Pasta") : tr("Excluir Arquivo");
         if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
+        else if(p.uncertain) p.text = dir ? tr("Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?")
+                                          : tr("Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?");
         else p.text = dir ? tr("Tem certeza de que deseja excluir a pasta permanentemente?") : tr("Tem certeza de que deseja excluir este arquivo permanentemente?");
         p.icon = !permanent ? IconKind::RecycleBin : (dir ? IconKind::FolderX : IconKind::FileX);
         p.dataLines << explorerSafeText(single.name);           // a name is attacker-controlled text: bidi / control characters never reach the box
@@ -317,7 +356,8 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
         p.text = tr("Tem certeza de que deseja mover estes %1 itens para a Lixeira?").arg(count);
         p.icon = IconKind::RecycleBin;
     } else {
-        p.text = count > 1 ? tr("Tem certeza de que deseja excluir permanentemente estes %1 itens?").arg(count)
+        p.text = p.uncertain ? tr("Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?").arg(count)
+               : count > 1 ? tr("Tem certeza de que deseja excluir permanentemente estes %1 itens?").arg(count)
                            : tr("Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?");    // INFERIDO: count unknown
         p.icon = IconKind::Warning;
     }
@@ -375,6 +415,7 @@ bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
 
 void ExplorerFilePrompts::setOperationHook(OperationHook h) { hook() = std::move(h); }
 void ExplorerFilePrompts::setCanTrashHook(CanTrashHook h) { canTrashHook() = std::move(h); }
+void ExplorerFilePrompts::setProbeHook(ProbeHook h) { probeHook() = std::move(h); }
 
 ExplorerFilePrompts::TrashSupport ExplorerFilePrompts::trashSupport(const Fm::FilePathList& paths, int budgetMs) {
     if(paths.empty()) return TrashSupport::Yes;
@@ -382,7 +423,7 @@ ExplorerFilePrompts::TrashSupport ExplorerFilePrompts::trashSupport(const Fm::Fi
         for(const auto& p : paths) if(!canTrashHook()(p)) return TrashSupport::No;
         return TrashSupport::Yes;
     }
-    auto job = std::make_shared<Job>();
+    auto job = newJob();
     job->paths = paths;
     job->checkTrash = true;
     job->noUsbTrash = fm_config && fm_config->no_usb_trash;
@@ -401,18 +442,19 @@ Fm::FileOperation* runOperation(ExplorerFilePrompts::Kind kind, Fm::FilePathList
 }
 
 // Reads what the box needs and asks; true only for "Sim".
-bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths, QWidget* owner) {
+bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths, QWidget* owner, bool uncertain = false) {
     if(g_preparing || g_open) return false;
     g_preparing = true;
     ExplorerFilePrompts::Facts facts;
     if(paths.size() == 1) {
-        facts = ExplorerFilePrompts::factsOf(paths.front());
+        // a person waits for the properties at most kInteractiveBudgetMs (a hung mount must not hold the box back): then the box names the item by its path
+        facts = ExplorerFilePrompts::factsOf(paths.front(), ExplorerFilePrompts::kInteractiveBudgetMs);
         if(!facts.valid) {
             const Fm::CStrPtr base = paths.front().baseName();
             facts.name = base ? QString::fromUtf8(base.get()) : QString();
         }
     }
-    const auto plan = ExplorerFilePrompts::plan(kind, int(paths.size()), facts);
+    const auto plan = ExplorerFilePrompts::plan(kind, int(paths.size()), facts, uncertain);
     g_preparing = false;
     return ExplorerFilePrompts::ask(plan, owner);
 }
@@ -421,14 +463,22 @@ bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths,
 Fm::FileOperation* ExplorerFilePrompts::trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent) {
     if(paths.empty()) return nullptr;
     // An item that cannot go to the Lixeira must never reach libfm's trash job: it would ask "delete them instead?" itself, afterwards, with
-    // its own box (no 400 ms shield, not the option of the user). The question is ours, up front, and it is about the PERMANENT deletion of
-    // every item (the box says so: "excluir permanentemente estes N itens"), whatever `prompt` and ConfirmDelete say.
-    if(trashSupport(paths) == TrashSupport::No) {
-        if(!confirmPaths(Kind::DeletePermanently, paths, parent)) return nullptr;
-        return runOperation(Kind::DeletePermanently, std::move(paths), parent);
+    // its own box (English, Sim as the default, no 400 ms shield, not the option of the user). The question is ours, up front, and it is about the
+    // PERMANENT deletion of every item (the box says so: "excluir permanentemente estes N itens"), whatever `prompt` and ConfirmDelete say.
+    // The same when the answer could not be had (Unknown: the query did not finish in kInteractiveBudgetMs -- a hung mount -- or failed): not
+    // being sure is not a reason to let libfm ask; the box says that the Lixeira could not be verified. Não is the default, Esc / X are Não.
+    if(g_deciding) return nullptr;                   // re-entered while the answer is awaited (no user input is dispatched meanwhile): do nothing
+    QPointer<QWidget> owner(parent);
+    g_deciding = true;
+    const TrashSupport support = trashSupport(paths, kInteractiveBudgetMs);
+    g_deciding = false;
+    if(parent && !owner) return nullptr;             // the window went away while the answer was awaited: nothing is deleted behind its back
+    if(support != TrashSupport::Yes) {
+        if(!confirmPaths(Kind::DeletePermanently, paths, owner.data(), support == TrashSupport::Unknown)) return nullptr;
+        return runOperation(Kind::DeletePermanently, std::move(paths), owner.data());
     }
-    if(prompt && !confirmPaths(Kind::MoveToTrash, paths, parent)) return nullptr;
-    return runOperation(Kind::MoveToTrash, std::move(paths), parent);
+    if(prompt && !confirmPaths(Kind::MoveToTrash, paths, owner.data())) return nullptr;
+    return runOperation(Kind::MoveToTrash, std::move(paths), owner.data());
 }
 
 Fm::FileOperation* ExplorerFilePrompts::deleteFiles(Fm::FilePathList paths, bool prompt, QWidget* parent) {
@@ -441,7 +491,7 @@ Fm::FileOperation* ExplorerFilePrompts::emptyTrash(const Fm::FilePath& trashRoot
     if(!trashRoot.isValid() || g_preparing || g_open) return nullptr;
     g_preparing = true;
     Facts only;
-    const int count = trashItemCount(trashRoot, &only);
+    const int count = trashItemCount(trashRoot, &only, kInteractiveBudgetMs);
     g_preparing = false;
     if(count == 0) return nullptr;                                      // nothing to empty: no question, no job
     if(!ask(plan(Kind::EmptyTrash, count, only), owner)) return nullptr;

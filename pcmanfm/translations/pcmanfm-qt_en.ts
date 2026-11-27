@@ -7149,6 +7149,18 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>&amp;Não</source>
         <translation>&amp;No</translation>
     </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Couldn't verify that this folder can be moved to the Recycle Bin. Are you sure you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Couldn't verify that this file can be moved to the Recycle Bin. Are you sure you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Couldn't verify that these %1 items can be moved to the Recycle Bin. Are you sure you want to permanently delete them?</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAppChooser</name>

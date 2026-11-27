@@ -45,8 +45,13 @@ public:
     static bool yesIsDefault();
     // Keys that reach the box in this long after it is shown (except Esc) are dropped: the user typed them for the window that was there.
     static constexpr int kInputShieldMs = 400;
-    // The properties of ONE item (name, type, size, date, original location) are read by a worker the GUI waits for at most this long.
+    // The properties of ONE item (name, type, size, date, original location) are read by a worker; the budget of the functions below when the
+    // caller names none. A wait is NEVER a frozen window: the GUI thread waits in a nested event loop that skips user input (timers, repaints and
+    // the heartbeat of the rest of the app keep running).
     static constexpr int kQueryBudgetMs = 1200;
+    // What a person waits for before a confirmation box (the properties of the item, \"can it go to the Lixeira?\", the count of the Lixeira): at most
+    // this long, then the box opens without what is still missing (named by its path) and \"can it go to the Lixeira?\" is treated as Unknown.
+    static constexpr int kInteractiveBudgetMs = 150;
     // An empty-trash count that has to enumerate (no "trash::item-count" attribute) stops at this many entries.
     static constexpr int kMaxCounted = 200000;
 
@@ -62,6 +67,7 @@ public:
     };
     // Pure description of a box (no widget): what the tests and the captures check. `count` = how many items the box is about.
     struct Plan {
+        bool uncertain = false;             // permanent deletion asked because the Lixeira could not be verified (TrashSupport::Unknown)
         QString title, text;
         QStringList dataLines;              // empty for several items
         IconKind icon = IconKind::RecycleBin;
@@ -71,7 +77,8 @@ public:
     };
     // count == 1 uses `single` (file or folder box, with the original location of an item that comes from the Lixeira); count > 1 is the
     // "Vários Arquivos" box; count < 0 (unknown) is the generic empty-the-Lixeira text.
-    static Plan plan(Kind kind, int count, const Facts& single);
+    // `uncertain` (permanent kinds, count >= 1): the question is \"could not verify that it can go to the Lixeira; delete it permanently?\".
+    static Plan plan(Kind kind, int count, const Facts& single, bool uncertain = false);
 
     static Facts factsOf(const Fm::FilePath& path, int budgetMs = kQueryBudgetMs);
     // Items of the Lixeira (trash:///): the count ("trash::item-count", else counted up to kMaxCounted) and, when exactly one, its facts.
@@ -83,16 +90,17 @@ public:
 
     // Can every item go to the Lixeira? Read from GIO (ACCESS_CAN_TRASH of the item itself, links not followed; a removable medium too when
     // libfm is configured not to trash there) by a worker the GUI waits for at most `budgetMs`. No = at least one item cannot (libfm would then
-    // ask by itself, after the fact, with its own box); Unknown = the answer could not be had in time / the item could not be read (the trash
-    // route is taken and libfm reports the real error).
+    // ask by itself, after the fact, with its own box); Unknown = the answer could not be had in time / the item could not be read.
     enum class TrashSupport { Yes, No, Unknown };
     static TrashSupport trashSupport(const Fm::FilePathList& paths, int budgetMs = kQueryBudgetMs);
 
     // Same contract as Fm::FileOperation::trashFiles / deleteFiles, minus libfm's own prompt: with prompt == false the operation starts at
     // once, with prompt == true the box decides. nullptr when the user said Não (libfm was not called) or nothing was selected.
-    // trashFiles NEVER hands libfm an item that cannot go to the Lixeira (libfm would ask "delete them instead?" itself): when trashSupport()
-    // says No, the app's own box asks to delete PERMANENTLY (always, whatever `prompt` and ConfirmDelete say: the user asked for the
-    // Lixeira, not for this) and only a Sim runs deleteFiles(prompt = false) on ALL the items.
+    // trashFiles NEVER hands libfm an item that cannot go to the Lixeira (libfm would ask "delete them instead?" itself, in English, with Sim as
+    // the default and no shield): when trashSupport() says No -- or Unknown (the answer did not come in kInteractiveBudgetMs: a hung mount, a
+    // query that failed) -- the app's own box asks to delete PERMANENTLY (always, whatever `prompt` and ConfirmDelete say: the user asked for the
+    // Lixeira, not for this; Não is the default, the shield is on; for Unknown the text says that the Lixeira could not be verified) and only a
+    // Sim runs deleteFiles(prompt = false) on ALL the items. The wait for the answer never freezes the window (see kInteractiveBudgetMs).
     static Fm::FileOperation* trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent = nullptr);
     static Fm::FileOperation* deleteFiles(Fm::FilePathList paths, bool prompt, QWidget* parent = nullptr);
     // The Delete command of every surface that has no key state of its own (context menus, the desktop): the Lixeira when UseTrash is on and the
@@ -111,6 +119,9 @@ public:
     // Replaces the GIO answer "can this item be trashed?" (a file system without a Lixeira, simulated).
     using CanTrashHook = std::function<bool(const Fm::FilePath&)>;
     static void setCanTrashHook(CanTrashHook hook);
+    // Runs at the start of every worker (in the worker thread): the test of a hung mount makes it sleep. Copied into each job when it is created.
+    using ProbeHook = std::function<void()>;
+    static void setProbeHook(ProbeHook hook);
     static void setAppearance(ExplorerMessageBoxSpec::Appearance appearance);   // FollowApp by default
     // The box as the user would see it (not shown): for the captures.
     static void configure(ExplorerMessageBox& box, const Plan& plan, qreal dpr);

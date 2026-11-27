@@ -231,6 +231,36 @@ private Q_SLOTS:
         QCOMPARE(p.dataLines, QStringList{QStringLiteral("x.bin")});
     }
 
+    // (N4) the Lixeira could not be verified: the same permanent-deletion box, with a text that says what happened (Não stays the default)
+    void theUncertainPlanSaysTheLixeiraCouldNotBeVerified() {
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("documento.txt"); file.size = 1917;
+        Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("Pasta");
+        auto p = Prompts::plan(Kind::DeletePermanently, 1, file, true);
+        QVERIFY(p.uncertain);
+        QCOMPARE(p.title, QStringLiteral("Excluir Arquivo"));
+        QCOMPARE(p.text, QStringLiteral("Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?"));
+        QCOMPARE(p.icon, Prompts::IconKind::FileX);
+        QCOMPARE(p.dataLines.value(0), QStringLiteral("documento.txt"));
+        p = Prompts::plan(Kind::DeletePermanently, 1, dir, true);
+        QCOMPARE(p.text, QStringLiteral("Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?"));
+        QCOMPARE(p.icon, Prompts::IconKind::FolderX);
+        p = Prompts::plan(Kind::DeletePermanently, 3, {}, true);
+        QCOMPARE(p.title, QStringLiteral("Excluir Vários Arquivos"));
+        QCOMPARE(p.text, QStringLiteral("Não foi possível verificar se estes 3 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?"));
+        QCOMPARE(p.icon, Prompts::IconKind::Warning);
+        // the flag means nothing for the other kinds and is off by default
+        QVERIFY(!Prompts::plan(Kind::DeletePermanently, 1, file).uncertain);
+        QVERIFY(!Prompts::plan(Kind::MoveToTrash, 1, file, true).uncertain);
+        QVERIFY(!Prompts::plan(Kind::EmptyTrash, 3, {}, true).uncertain);
+        QCOMPARE(Prompts::plan(Kind::EmptyTrash, 3, {}, true).text, QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
+        // the box built from it: Não is the default (focus and Enter), Esc answers Não
+        ExplorerMessageBox box;
+        Prompts::configure(box, Prompts::plan(Kind::DeletePermanently, 1, file, true), 1.0);
+        box.ensureBuilt();
+        QCOMPARE(box.spec().defaultId, int(QMessageBox::No));
+        QCOMPARE(box.spec().escapeId, int(QMessageBox::No));
+    }
+
     void englishTextsFollowWindowsAndLeaveNoPortuguese() {
         useEnglish(true);
         const auto remove = qScopeGuard([&] { useEnglish(false); });
@@ -242,6 +272,10 @@ private Q_SLOTS:
         add(Prompts::plan(Kind::MoveToTrash, 1, file)); add(Prompts::plan(Kind::MoveToTrash, 1, dir)); add(Prompts::plan(Kind::MoveToTrash, 3, {}));
         add(Prompts::plan(Kind::DeletePermanently, 1, file)); add(Prompts::plan(Kind::DeletePermanently, 1, dir)); add(Prompts::plan(Kind::DeletePermanently, 3, {}));
         add(Prompts::plan(Kind::EmptyTrash, 1, file)); add(Prompts::plan(Kind::EmptyTrash, 50, {})); add(Prompts::plan(Kind::EmptyTrash, -1, {}));
+        add(Prompts::plan(Kind::DeletePermanently, 1, file, true)); add(Prompts::plan(Kind::DeletePermanently, 1, dir, true)); add(Prompts::plan(Kind::DeletePermanently, 3, {}, true));
+        QCOMPARE(Prompts::plan(Kind::DeletePermanently, 1, file, true).text, QStringLiteral("Couldn't verify that this file can be moved to the Recycle Bin. Are you sure you want to permanently delete it?"));
+        QCOMPARE(Prompts::plan(Kind::DeletePermanently, 1, dir, true).text, QStringLiteral("Couldn't verify that this folder can be moved to the Recycle Bin. Are you sure you want to permanently delete it?"));
+        QCOMPARE(Prompts::plan(Kind::DeletePermanently, 3, {}, true).text, QStringLiteral("Couldn't verify that these 3 items can be moved to the Recycle Bin. Are you sure you want to permanently delete them?"));
         QCOMPARE(Prompts::plan(Kind::MoveToTrash, 1, file).title, QStringLiteral("Delete File"));
         QCOMPARE(Prompts::plan(Kind::MoveToTrash, 1, dir).title, QStringLiteral("Delete Folder"));
         QCOMPARE(Prompts::plan(Kind::MoveToTrash, 3, {}).title, QStringLiteral("Delete Multiple Items"));
