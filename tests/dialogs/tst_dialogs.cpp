@@ -11,6 +11,9 @@
 #include "explorerchrome.h"
 #include "explorerdialogchrome.h"
 #include "explorerframeddialog.h"
+#include "explorermenuconfig.h"
+#include "explorermenueditor.h"
+#include "explorermenustore.h"
 #include "explorermessagebox.h"
 #include "explorerproperties.h"
 #include "explorertextfit.h"
@@ -24,7 +27,10 @@
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
+#include <QDialogButtonBox>
 #include <QLabel>
+#include <QPlainTextEdit>
+#include <QTreeWidget>
 #include <QListWidget>
 #include <QMessageBox>
 #include <QPointer>
@@ -44,6 +50,7 @@
 
 using namespace PCManFM;
 using ExplorerProps::prompts;
+namespace EMC = PCManFM::ExplorerMenuConfig;
 
 namespace {
 
@@ -671,6 +678,233 @@ private Q_SLOTS:
 
 
     // =================================================================== L9: the context-menu editor's boxes and import windows ===================
+private:
+    // A configuration with a shell command that would leave a marker file if anything ever ran it, a long non-ASCII argument and a plain command.
+    EMC::Config importSeed(const QString& marker) {
+        EMC::Config c = EMC::defaultConfig();
+        EMC::Entry sh;
+        sh.id = QStringLiteral("custom.sh"); sh.kind = EMC::Kind::Custom; sh.label = QStringLiteral("Marcar (shell)");
+        sh.command.program = QStringLiteral("touch \"%1\"; echo fim").arg(marker);
+        sh.command.useShell = true;
+        sh.command.args = {QStringLiteral("%f")};
+        EMC::Entry odd;
+        odd.id = QStringLiteral("custom.odd"); odd.kind = EMC::Kind::Custom; odd.label = QStringLiteral("Convers\u00e3o");
+        odd.command.program = QStringLiteral("convert");
+        odd.command.args = {QStringLiteral("%f"), QStringLiteral("a\u00e7\u00e3o-") + QString(900, QLatin1Char('x')) + QStringLiteral("FIM-DO-ARGUMENTO-LONGO")};
+        c.item.insert(2, sh);
+        c.item.insert(3, odd);
+        return c;
+    }
+    struct EditorGuard {
+        PCManFM::ExplorerMenuEditor* ed = nullptr;
+        ~EditorGuard() { if(ed) { ed->setAttribute(Qt::WA_DeleteOnClose, false); ed->setConfig(EMC::defaultConfig()); delete ed; } ExplorerMenuStore::setFilePathOverride(QString()); }
+    };
+    // The dressed box: the QMessageBox the editor opened, its panel, and every text / button of it measured on pixels.
+    static void inspectBox(QWidget* m, const QString& tag, QStringList& problems, int& measured, bool wantDressed = true) {
+        auto* box = qobject_cast<QMessageBox*>(m);
+        if(!box) { problems << tag + QStringLiteral(": not a QMessageBox (") + QString::fromLatin1(m->metaObject()->className()) + QLatin1Char(')'); return; }
+        auto* panel = ExplorerMessageBoxFilter::panelOf(box);
+        if(!panel) { if(wantDressed) problems << tag + QStringLiteral(": not dressed with the L1 frame: ") + ExplorerMessageBoxFilter::notDressedReason(box); return; }
+        QCoreApplication::processEvents();
+        const QPixmap pm = box->grab();
+        auto check = [&](const QString& what, const QRect& r, double min) {
+            const Ink i = inkOf(pm, r);
+            ++measured;
+            if(i.ratio < min) problems << QStringLiteral("%1 %2: %3 on %4 = %5:1 < %6").arg(tag, what, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2).arg(min);
+        };
+        check(QStringLiteral("text"), panel->textRect(), 4.5);
+        for(QAbstractButton* b : panel->buttons()) check(QStringLiteral("button '%1'").arg(b->text().left(24)), rectIn(box, b).adjusted(4, 4, -4, -4), 4.5);
+        check(QStringLiteral("title"), QRect(panel->frameRect().left() + 10, panel->frameRect().top() + 6, 100, 18), 4.5);
+    }
+private Q_SLOTS:
+    void menuEditorBoxesAreDressedAndLegible_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("dark") << true;
+        QTest::newRow("light") << false;
+    }
+    void menuEditorBoxesAreDressedAndLegible() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(appPalette(dark));
+        ExplorerMenuStore::setFilePathOverride(p(QStringLiteral("menu-editor-%1/context-menu.json").arg(dark)));
+        QVERIFY(ExplorerMenuStore::setCurrent(EMC::defaultConfig()));
+        EditorGuard g;
+        g.ed = PCManFM::ExplorerMenuEditor::showFor(nullptr);
+        QVERIFY(g.ed);
+        QStringList problems;
+        int measured = 0;
+        // "Restaurar padrão…": Sim / Não
+        QVERIFY(driveModal([&](QWidget* m) { inspectBox(m, QStringLiteral("restore"), problems, measured); save(m->grab(), QStringLiteral("editor-restore-") + (dark ? QStringLiteral("dark") : QStringLiteral("light"))); },
+                           [&] { QTest::mouseClick(g.ed->findChild<QPushButton*>(QStringLiteral("menuEditorRestore")), Qt::LeftButton); }));
+        // "Exportar…": what to export (named buttons)
+        QVERIFY(driveModal([&](QWidget* m) { inspectBox(m, QStringLiteral("export"), problems, measured); save(m->grab(), QStringLiteral("editor-export-") + (dark ? QStringLiteral("dark") : QStringLiteral("light"))); },
+                           [&] { QTest::mouseClick(g.ed->findChild<QPushButton*>(QStringLiteral("menuEditorExport")), Qt::LeftButton); }));
+        // Aplicar after the file changed under the editor: Recarregar / Sobrescrever / Cancelar
+        EMC::Config other = EMC::defaultConfig();
+        EMC::Entry e;
+        e.id = QStringLiteral("custom.other"); e.kind = EMC::Kind::Custom; e.label = QStringLiteral("Outra janela");
+        e.command.program = QStringLiteral("true");
+        other.item.insert(2, e);
+        QVERIFY(ExplorerMenuStore::setCurrent(other));
+        QVERIFY(driveModal([&](QWidget* m) { inspectBox(m, QStringLiteral("conflict"), problems, measured); save(m->grab(), QStringLiteral("editor-conflict-") + (dark ? QStringLiteral("dark") : QStringLiteral("light"))); },
+                           [&] { g.ed->apply(); }));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        QVERIFY(measured >= 12);
+    }
+
+    void importReviewWindowIsFramedAndKeepsItsSecurityRules_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("dark") << true;
+        QTest::newRow("light") << false;
+    }
+    void importReviewWindowIsFramedAndKeepsItsSecurityRules() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(appPalette(dark));
+        const QString tag = dark ? QStringLiteral("dark") : QStringLiteral("light");
+        const QString marker = p(QStringLiteral("marker-%1").arg(tag));
+        ExplorerMenuStore::setFilePathOverride(p(QStringLiteral("menu-import-%1/context-menu.json").arg(tag)));
+        QVERIFY(ExplorerMenuStore::setCurrent(EMC::defaultConfig()));
+        EditorGuard g;
+        g.ed = PCManFM::ExplorerMenuEditor::showFor(nullptr);
+        QVERIFY(g.ed);
+        const EMC::Config before = g.ed->config();
+        const EMC::Config seed = importSeed(marker);
+        const QString file = p(QStringLiteral("import-%1.json").arg(tag));
+        QVERIFY(touch(file, EMC::toJson(seed)));
+        {
+            const EMC::ParseResult pr = EMC::parseJson(EMC::toJson(seed));
+            QStringList why;
+            for(const auto& e : pr.errors) why << EMC::describe(e);
+            QVERIFY2(pr.ok(), qPrintable(why.join(QLatin1Char('\n'))));
+        }
+        QPointer<PCManFM::ExplorerMenuImportDialog> review = g.ed->importFile(file);
+        QVERIFY(review);
+        QVERIFY(QTest::qWaitForWindowExposed(review.data()));
+        QCoreApplication::processEvents();
+        // frame: title, X, border, shadow margin, drag
+        auto* fd = static_cast<ExplorerFramedDialog*>(review.data());
+        QCOMPARE(review->windowTitle(), QStringLiteral("Importar menu de contexto"));
+        QVERIFY(review->windowFlags() & Qt::FramelessWindowHint);
+        QVERIFY(fd->chrome()->closeButton()->isVisible());
+        const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
+        QVERIFY2(fd->visibleFrame().width() <= avail.width() && fd->visibleFrame().height() <= avail.height(), "the review fits the screen");
+        // EVERY command in full, nothing abbreviated: the detail pane has the whole text of each, the list flags the dangerous ones
+        const QString detail = review->detailPane()->toPlainText();
+        QVERIFY2(detail.contains(QStringLiteral("touch \"%1\"; echo fim").arg(marker)), "the whole shell command is shown");
+        QVERIFY2(detail.contains(QStringLiteral("FIM-DO-ARGUMENTO-LONGO")), "the end of a very long argument is shown");
+        QVERIFY(detail.contains(QStringLiteral("x")) && detail.count(QLatin1Char('x')) >= 900);
+        bool sawShell = false, sawLong = false, sawNonAscii = false;
+        for(int i = 0; i < review->commandTree()->topLevelItemCount(); ++i) {
+            const QString t = review->commandTree()->topLevelItem(i)->text(2);
+            sawShell = sawShell || t.contains(QStringLiteral("[SHELL]"));
+            sawLong = sawLong || t.contains(QStringLiteral("[LINHA LONGA]"));
+            sawNonAscii = sawNonAscii || t.contains(QStringLiteral("[NÃO ASCII]"));
+        }
+        QVERIFY2(sawShell && sawLong && sawNonAscii, "the [SHELL] / [LINHA LONGA] / [NÃO ASCII] marks");
+        // explicit confirmation before accepting a command: Importar is off until the box is ticked; Cancelar is the default
+        auto* cancel = review->findChild<QPushButton*>(QStringLiteral("menuEditorImportCancel"));
+        QVERIFY(cancel && cancel->isDefault());
+        QVERIFY(review->understood() && !review->understood()->isChecked());
+        QVERIFY2(!review->importButton()->isEnabled(), "Importar must be disabled until the user confirms the commands");
+        // legibility with the editor's real sheet, in this theme
+        {
+            const QPixmap pm = review->grab();
+            QStringList problems;
+            int measured = 0;
+            // 4.5:1 everywhere; the editor's secondary text (#6D6D6D, 4.66:1 on its #F3F3F3 by construction) is thin at 100 % and its anti-aliased
+            // strokes never reach the full colour, so the pixel measure of those notes allows 4.0.
+            auto check = [&](const QString& what, const QRect& r, double min = 4.5) {
+                const Ink i = inkOf(pm, r);
+                ++measured;
+                if(i.ratio < min) problems << QStringLiteral("%1: %2 on %3 = %4:1").arg(what, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2);
+            };
+            const QRect frame = fd->visibleFrame();
+            check(QStringLiteral("title"), QRect(frame.left() + 10, frame.top() + 6, 180, 18));
+            for(QLabel* l : review->findChildren<QLabel*>()) if(l->isVisible() && !l->text().isEmpty())
+                check(QStringLiteral("label '%1'").arg(l->text().left(24)), rectIn(review, l), l->objectName() == QStringLiteral("menuEditorNote") ? 4.0 : 4.5);
+            check(QStringLiteral("detail text"), rectIn(review, review->detailPane()).adjusted(8, 8, -24, -8));
+            check(QStringLiteral("command list"), rectIn(review, review->commandTree()).adjusted(4, 26, -4, -4));
+            check(QStringLiteral("understood"), rectIn(review, review->understood()).adjusted(24, 0, 0, 0));
+            for(QPushButton* b : review->findChildren<QPushButton*>()) if(b->isVisible() && b->isEnabled()) check(QStringLiteral("button %1").arg(b->text()), rectIn(review, b).adjusted(5, 5, -5, -5));
+            for(QRadioButton* r : review->findChildren<QRadioButton*>()) check(QStringLiteral("mode %1").arg(r->text()), rectIn(review, r).adjusted(22, 0, 0, 0));
+            QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+            QVERIFY(measured >= 8);
+            save(pm, QStringLiteral("import-review-") + tag);
+        }
+        // the strip drags the window
+        const int mg = fd->chrome()->margin();
+        const QPoint at = review->pos();
+        QTest::mousePress(review.data(), Qt::LeftButton, {}, QPoint(mg + 200, mg + 12));
+        QTest::mouseMove(review.data(), QPoint(mg + 230, mg + 32));
+        QTest::mouseRelease(review.data(), Qt::LeftButton, {}, QPoint(mg + 230, mg + 32));
+        QVERIFY2(review->pos() != at, "the import window cannot be moved");
+        // Esc closes without importing anything; nothing ran
+        QTest::keyClick(review.data(), Qt::Key_Escape);
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QVERIFY(!review);
+        QCOMPARE(g.ed->config(), before);
+        QVERIFY(!QFileInfo::exists(marker));
+        // Alt+F4 / the X reach the same Cancelar
+        for(int how = 0; how < 2; ++how) {
+            QPointer<PCManFM::ExplorerMenuImportDialog> again = g.ed->importFile(file);
+            QVERIFY(again);
+            QVERIFY(QTest::qWaitForWindowExposed(again.data()));
+            if(how == 0) QTest::mouseClick(static_cast<ExplorerFramedDialog*>(again.data())->chrome()->closeButton(), Qt::LeftButton);
+            else again->close();
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+            QVERIFY2(!again, "closed");
+            QCOMPARE(g.ed->config(), before);
+        }
+        // confirm and import: the commands land in the menu and STILL nothing is executed
+        QPointer<PCManFM::ExplorerMenuImportDialog> ok = g.ed->importFile(file);
+        QVERIFY(ok);
+        QVERIFY(QTest::qWaitForWindowExposed(ok.data()));
+        ok->understood()->setChecked(true);
+        QVERIFY(ok->importButton()->isEnabled());
+        QTest::mouseClick(ok->importButton(), Qt::LeftButton);
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QVERIFY(g.ed->config() != before);
+        QVERIFY2(!QFileInfo::exists(marker), "importing must never execute a command");
+    }
+
+    void importRefusedWindowIsFramed() {
+        for(bool dark : {true, false}) {
+            QApplication::setPalette(appPalette(dark));
+            ExplorerMenuStore::setFilePathOverride(p(QStringLiteral("menu-refused/context-menu.json")));
+            QVERIFY(ExplorerMenuStore::setCurrent(EMC::defaultConfig()));
+            EditorGuard g;
+            g.ed = PCManFM::ExplorerMenuEditor::showFor(nullptr);
+            QVERIFY(g.ed);
+            const QString bad = p(QStringLiteral("bad.json"));
+            QVERIFY(touch(bad, "{ \"item\": [ { \"kind\": \"custom\" } ], \"oops\": }"));
+            QVERIFY(!g.ed->importFile(bad));
+            QDialog* win = nullptr;
+            for(QWidget* w : QApplication::topLevelWidgets()) if(w->isVisible() && w->objectName() == QStringLiteral("menuEditorImportErrors")) win = qobject_cast<QDialog*>(w);
+            QVERIFY2(win, "the refusal window did not open");
+            auto* fd = qobject_cast<ExplorerFramedDialog*>(win);
+            QVERIFY2(fd, "the refusal window has no frame");
+            QCOMPARE(fd->windowTitle(), QStringLiteral("Importação recusada"));
+            QVERIFY(fd->chrome()->closeButton()->isVisible());
+            QCoreApplication::processEvents();
+            const QPixmap pm = fd->grab();
+            const QRect frame = fd->visibleFrame();
+            QStringList problems;
+            auto check = [&](const QString& what, const QRect& r) {
+                const Ink i = inkOf(pm, r);
+                if(i.ratio < 4.5) problems << QStringLiteral("%1: %2 on %3 = %4:1").arg(what, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2);
+            };
+            check(QStringLiteral("title"), QRect(frame.left() + 10, frame.top() + 6, 150, 18));
+            for(QLabel* l : fd->findChildren<QLabel*>()) if(l->isVisible() && !l->text().isEmpty()) check(QStringLiteral("label"), rectIn(fd, l));
+            check(QStringLiteral("error list"), rectIn(fd, fd->findChild<QPlainTextEdit*>()).adjusted(8, 8, -24, -8));
+            for(QPushButton* b : fd->findChildren<QPushButton*>()) check(QStringLiteral("button"), rectIn(fd, b).adjusted(5, 5, -5, -5));
+            QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+            save(pm, QStringLiteral("import-refused-") + (dark ? QStringLiteral("dark") : QStringLiteral("light")));
+            QPointer<QDialog> guard(win);
+            QTest::keyClick(win, Qt::Key_Escape);
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+            QVERIFY(!guard);
+        }
+    }
+
     // =================================================================== text fit =================================================================
     void textFitMatrix() {
         QStringList problems;
@@ -697,6 +931,21 @@ private Q_SLOTS:
         }
         for(bool set : {true, false}) {
             QVERIFY(driveModal([&](QWidget* m) { audit(QStringLiteral("attributes(%1)").arg(set), m); }, [&] { prompts().recursiveChoice(nullptr, set); }));
+        }
+        {   // the editor's import windows
+            ExplorerMenuStore::setFilePathOverride(p(QStringLiteral("menu-textfit/context-menu.json")));
+            QVERIFY(ExplorerMenuStore::setCurrent(EMC::defaultConfig()));
+            EditorGuard g;
+            g.ed = PCManFM::ExplorerMenuEditor::showFor(nullptr);
+            QVERIFY(g.ed);
+            const QString file = p(QStringLiteral("import-textfit.json"));
+            QVERIFY(touch(file, EMC::toJson(importSeed(p(QStringLiteral("marker-textfit"))))));
+            auto* review = g.ed->importFile(file);
+            QVERIFY(review);
+            QVERIFY(QTest::qWaitForWindowExposed(review));
+            audit(QStringLiteral("import review"), review);
+            review->reject();
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
         }
         auto* d = openProps({p(QStringLiteral("ro.txt"))});
         d->show();

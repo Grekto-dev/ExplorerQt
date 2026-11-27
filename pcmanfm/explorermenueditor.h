@@ -8,6 +8,7 @@
 //   * every change is an undoable step on a working copy; nothing reaches the disk before Aplicar/OK;
 //   * standard entries (padlock) can be moved but never removed or edited; custom entries/submenus/separators are free;
 //   * Importar validates first and asks for confirmation (listing every command it brings) before anything is changed; nothing is executed.
+#include "explorerframeddialog.h"
 #include "explorermenuconfig.h"
 #include "explorermenustore.h"
 #include "explorerwindowshape.h"
@@ -169,7 +170,7 @@ private:
 };
 
 // The confirmation step of an import: what the file holds, a warning, every command it would add, the mode. Nothing has been changed yet.
-class ExplorerMenuImportDialog : public QDialog {
+class ExplorerMenuImportDialog : public ExplorerFramedDialog {
     Q_OBJECT
 public:
     ExplorerMenuImportDialog(const QString& fileName, const ExplorerMenuConfig::ParseResult& parsed, QWidget* parent);
