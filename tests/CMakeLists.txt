@@ -8,10 +8,8 @@ target_compile_options(tst_explorer PRIVATE -fexceptions)
 target_include_directories(tst_explorer PRIVATE ${X11_INCLUDE_DIR})
 target_link_libraries(tst_explorer PRIVATE pcmanfm-core Qt6::Test ${X11_LIBRARIES})
 add_test(NAME explorer-ui COMMAND tst_explorer)
-# Both icon sets are in the binary and clean is the default of this branch. These suites measure pixels/theme names of the Fluent
-# glyphs (folder colour, "Fluent dark theme installed", legibility thresholds tuned on Fluent art), so they pin the Fluent set
-# through the environment (which wins over Appearance/IconSet); the clean set is covered by clean-app, clean-icons and the
-# folder-options/ctxmenu suites. Which of their asserts the clean art does not meet is listed in docs/fidelity/icons-clean.md.
+# These suites measure pixels/theme names of the Fluent glyphs (folder colour, "Fluent dark theme installed", legibility thresholds
+# tuned on Fluent art), so they pin the Fluent set through the environment (EXPLORER_ICON_SET=fluent wins over Appearance/IconTheme).
 set_tests_properties(explorer-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 90)
 # Phase 5 / content front: pixel checks of the file list against the measured Windows 11 light reference.
 add_executable(tst_content content/tst_content.cpp)
@@ -20,7 +18,7 @@ target_compile_definitions(tst_content PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY
 target_link_libraries(tst_content PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-content COMMAND tst_content)
 set_tests_properties(explorer-content PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
-# Wave 7 (hover): the item plate / infotip of every view mode and state, light and dark, at DPR 1, 1.5 and 2 (both icon sets).
+# Wave 7 (hover): the item plate / infotip of every view mode and state, light and dark, at DPR 1, 1.5 and 2 .
 add_executable(tst_hover content/tst_hover.cpp)
 target_compile_options(tst_hover PRIVATE -fexceptions)
 target_compile_definitions(tst_hover PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
@@ -37,29 +35,8 @@ target_include_directories(tst_nav PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_nav PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME nav-ui COMMAND tst_nav)
 set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
-# The same two suites with the clean set forced (WS2: status-bar mode buttons, header sort arrows, tree chevron/pin, View menu icons).
-# Both icon sets must be compiled in; the Fluent-pinned runs above keep the painters/legacy icons under test.
-if(EXPLORER_ICON_THEME STREQUAL "clean")
-    add_test(NAME explorer-content-clean COMMAND tst_content)
-    set_tests_properties(explorer-content-clean PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
-    add_test(NAME explorer-hover-clean COMMAND tst_hover)
-    set_tests_properties(explorer-hover-clean PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 150)
-    foreach(_dpr IN ITEMS 1.5 2)
-        add_test(NAME explorer-hover-clean-dpr-${_dpr} COMMAND tst_hover)
-        set_tests_properties(explorer-hover-clean-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
-    endforeach()
-    add_test(NAME nav-ui-clean COMMAND tst_nav)
-    set_tests_properties(nav-ui-clean PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
-    # Header sort arrows (pixel oracle), tree chevron/pin and status-bar glyphs at a fractional and a 2x device pixel ratio.
-    foreach(_dpr IN ITEMS 1.5 2)
-        add_test(NAME explorer-content-clean-dpr-${_dpr} COMMAND tst_content sortArrowsMatchTheCleanArtPixelForPixelInBothSchemes sortArrowsStayLegibleInBothSchemes detailsColumnsSurviveNavigation detailsUserWidthsPersistAcrossNavigationAndTabs selectedFolderIconKeepsItsColour)
-        set_tests_properties(explorer-content-clean-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 150)
-        add_test(NAME nav-ui-clean-dpr-${_dpr} COMMAND tst_nav statusAndTreeGlyphsFollowTheDevicePixelRatio)
-        set_tests_properties(nav-ui-clean-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 60)
-    endforeach()
-endif()
 # Wave 6 (lists): Details column order/widths after navigation and the colour of a selected folder icon, with the Fluent set at 1.5x / 2x
-# (DPR 1 is covered by explorer-content; the clean set at 1.5x / 2x by explorer-content-clean-dpr-*).
+# (DPR 1 is covered by explorer-content).
 foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-content-lists-fluent-dpr-${_dpr} COMMAND tst_content detailsColumnsSurviveNavigation detailsUserWidthsPersistAcrossNavigationAndTabs selectedFolderIconKeepsItsColour)
     set_tests_properties(explorer-content-lists-fluent-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 150)
@@ -193,23 +170,6 @@ target_include_directories(tst_addressbar_flyout PRIVATE ${PROJECT_SOURCE_DIR}/p
 target_link_libraries(tst_addressbar_flyout PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-addressbar-flyout COMMAND tst_addressbar_flyout)
 set_tests_properties(explorer-addressbar-flyout PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
-# Address-bar root silhouette (clean-room family d7, docs/fidelity/icons-clean-d7.md): icon pixels per location type, light/dark, hover,
-# DPR 1 / 1.5 / 2, in the Fluent set (silhouette decision) and in the Clean set (only in the dual build).
-add_executable(tst_addressicon chrome/tst_addressicon.cpp)
-target_include_directories(tst_addressicon PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
-target_link_libraries(tst_addressicon PRIVATE pcmanfm-core Qt6::Test)
-set(_addressicon_sets fluent)
-if(EXPLORER_ICON_THEME STREQUAL "clean")
-    list(APPEND _addressicon_sets clean)
-endif()
-foreach(_set IN LISTS _addressicon_sets)
-    add_test(NAME explorer-addressicon-${_set} COMMAND tst_addressicon)
-    set_tests_properties(explorer-addressicon-${_set} PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=${_set};${_chrome_test_env};QT_SCALE_FACTOR=1")
-    foreach(_dpr IN ITEMS 1.5 2)
-        add_test(NAME explorer-addressicon-${_set}-dpr-${_dpr} COMMAND tst_addressicon firstCrumbPaintsTheSilhouette)
-        set_tests_properties(explorer-addressicon-${_set}-dpr-${_dpr} PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=${_set};${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
-    endforeach()
-endforeach()
 add_test(NAME selawik-manifest COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/fetch_selawik.py --check)
 add_subdirectory(properties)
 add_subdirectory(textfit)
@@ -217,53 +177,6 @@ add_subdirectory(transient)
 add_subdirectory(i18n)
 add_subdirectory(details)
 add_subdirectory(integration)
-
-# WS1 (clean chrome wiring): the same pixel-test binary with the clean set forced from the first line (environment wins over
-# Appearance/IconSet). Only the dual build embeds the clean resources. explorer-chrome above keeps pinning Fluent; the WS1 tests
-# switch sets themselves (IconSetScope), so they also run there. The list is the clean-specific subset plus the pre-existing
-# caption ink test, which must hold with the clean art too (10x10 / 10x1 ink in the unchanged 46x30 button).
-if(EXPLORER_ICON_THEME STREQUAL "clean")
-    add_test(NAME explorer-chrome-clean COMMAND tst_explorerchrome
-        cleanArtSeamFollowsTheActiveSetAndTheMapping captionGlyphsHaveMeasuredInkWithoutShrinkingTheirHitAreas
-        cleanCaptionButtonsPaintTheD5SvgsInEveryState cleanSearchSwapsTheNativeClearButtonForTheSearchClearAction
-        searchClearFollowsTheIconSetLiveAndKeepsTheText cleanCommandGlyphsKeepBothColoursInEveryDprAndScheme
-        cleanCommandAndMenuGlyphsAreLegibleOnTheirRealBackgrounds cleanMoreMenuUsesTheD6IconsAndKeepsItsActions
-        cleanDetailsButtonUsesPanelDetailsAndIsEnabled modernMenusDrawTheCleanChevronOnlyInTheCleanSet
-        modernMenuChevronFollowsTheIconSetLive fileContextMenuInheritsTheCleanChevronFromTheWindow
-        wiredControlsRepaintLiveWhenTheIconSetChanges annotatedCommandPixmapDpr fluentIconsOfTheWiredControlsAreUnchanged
-        searchClearVisibilityFollowsTheTextWhateverSetsIt searchClearActionReproducesTheNativeButtonSemantics classicMenuKeepsItsOwnArrowWhateverTheIconSet
-        cleanDropdownChevronsHaveTheMeasuredSizeAndContrast)
-    set_tests_properties(explorer-chrome-clean PROPERTIES TIMEOUT 120 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=1")
-    foreach(_dpr IN ITEMS 1.5 2)
-        add_test(NAME explorer-chrome-clean-dpr-${_dpr} COMMAND tst_explorerchrome cleanCaptionButtonsPaintTheD5SvgsInEveryState annotatedCommandWidgetDpr
-            cleanDropdownChevronsHaveTheMeasuredSizeAndContrast modernMenusDrawTheCleanChevronOnlyInTheCleanSet fileContextMenuInheritsTheCleanChevronFromTheWindow)
-        set_tests_properties(explorer-chrome-clean-dpr-${_dpr} PROPERTIES TIMEOUT 90 ENVIRONMENT "EXPLORER_ICON_SET=clean;${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
-    endforeach()
-endif()
-
-# WS3 (D5/D6): caixas Clean, aviso Clean e ícones dos menus modernos. Só existem num build com o conjunto Clean compilado
-# (EXPLORER_ICON_THEME=clean): num build só-Fluent QSKIP termina com exit 0 e o teste "passaria" sem rodar nada.
-# O main() das suites de Opções/Propriedades faz qunsetenv("EXPLORER_ICON_SET"); quem seleciona o Clean é a preferência padrão
-# (g_preferClean) e cada teste fixa também a variável por conta própria (qputenv/qunsetenv restaurados), então EXPLORER_ICON_SET
-# no ambiente do CTest não é o que escolhe o conjunto. As variantes de DPR (1,5 e 2) usam QT_SCALE_FACTOR com PassThrough:
-# o teste confere que devicePixelRatioF() é exatamente esse fator (qreal) antes de medir pixels.
-if(EXPLORER_ICON_THEME STREQUAL "clean")
-    set(_ws3_env "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_SCREEN_SCALE_FACTORS=;QT_FONT_DPI=96;QT_ENABLE_HIGHDPI_SCALING=1;QT_USE_PHYSICAL_DPI=0;QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough;QT_DPI_ADJUSTMENT_POLICY=AdjustDpi;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
-    set(_ws3_options_tests optionsCheckBoxesUseTheCleanCheckboxArtAndKeepTheFluentPainter optionsCheckBoxKeepsThePainterWhenTheEngineYieldsNoIcon
-        optionsCheckBoxLabelMnemonicAndFocusMatchTheFluentPath iconSetCheckboxIsComplete_appliesCancelsRestoresAndSwitchesLive
-        generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor reopeningOptionsAndClickingCustomizeAgainLeavesTheOpenEditorUsable)
-    set(_ws3_properties_tests classicCheckUsesTheCleanCheckboxArtAndFallsBackToFluentPainter classicCheckKeepsThePainterWhenTheEngineYieldsNoIcon
-        errorPromptUsesTheCleanWarningIconAndFallsBack errorPromptKeepsTheStyleWarningWhenTheEngineYieldsNoIcon readOnlyFileApplyAndRestore)
-    foreach(_dpr 1 1.5 2)
-        string(REPLACE "." "_" _tag "${_dpr}")
-        add_test(NAME explorer-folder-options-clean-dpr${_tag} COMMAND tst_explorerfolderoptions ${_ws3_options_tests})
-        set_tests_properties(explorer-folder-options-clean-dpr${_tag} PROPERTIES TIMEOUT 60 ENVIRONMENT "${_ws3_env};QT_SCALE_FACTOR=${_dpr}")
-        add_test(NAME explorer-properties-clean-dpr${_tag} COMMAND tst_explorerproperties ${_ws3_properties_tests})
-        set_tests_properties(explorer-properties-clean-dpr${_tag} PROPERTIES TIMEOUT 60 ENVIRONMENT "${_ws3_env};QT_SCALE_FACTOR=${_dpr}")
-    endforeach()
-    add_test(NAME explorer-ctxmenu-clean COMMAND tst_ctxmenu modernMenuIconsFollowTheCleanSetAndFallBack classicMenuKeepsIconsClearedExceptTheCleanTerminal classicFolderOrderLabelsBoldArrowsIcons)
-    set_tests_properties(explorer-ctxmenu-clean PROPERTIES TIMEOUT 60 ENVIRONMENT "${_ws3_env};QT_SCALE_FACTOR=1")
-endif()
 
 # Optional window-manager verification of the Properties window on a PRIVATE nested Xephyr (never :0/:1): `-DEXPLORER_X11_TESTS=ON`,
 # then `ctest -L x11`. Needs Xephyr, xprop, metacity (no compositor) and muffin (compositor), python3-xlib + PIL; absent tools => skipped (77).

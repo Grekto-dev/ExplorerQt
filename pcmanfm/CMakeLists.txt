@@ -20,6 +20,12 @@ set(pcmanfm_CORE_SRCS
     explorernavmenu.cpp
     explorernavmenu.h
     explorericons.cpp
+    explorericontheme.cpp
+    explorericontheme.h
+    explorerwindowsicons.cpp
+    explorerwindowsicons.h
+    explorerwindowsicondownload.cpp
+    explorerwindowsicondownload.h
     exploreranimation.cpp
     explorerstyle_nav.cpp
     explorertransient.cpp
@@ -128,14 +134,16 @@ qt6_add_resources(pcmanfm-core explorer_icons
     PREFIX "/icons/win11-explorer-qt"
     BASE "${PROJECT_SOURCE_DIR}/icons/explorer"
     FILES ${EXPLORER_ICON_FILES})
-# Address-bar root silhouettes (clean-room d7: icons/clean/svg/addressbar-*.svg, `currentColor`), embedded in EVERY build, also
-# Fluent-only, as `address_glyphs` (:/address-glyphs/addressbar-<kind>.svg); drawn by exploreraddressicon.cpp.
-set(EXPLORER_ADDRESS_GLYPHS addressbar-home.svg addressbar-gallery.svg addressbar-computer.svg addressbar-network.svg)
-list(TRANSFORM EXPLORER_ADDRESS_GLYPHS PREPEND "${PROJECT_SOURCE_DIR}/icons/clean/svg/" OUTPUT_VARIABLE EXPLORER_ADDRESS_GLYPH_FILES)
-qt6_add_resources(pcmanfm-core address_glyphs
-    PREFIX "/address-glyphs"
-    BASE "${PROJECT_SOURCE_DIR}/icons/clean/svg"
-    FILES ${EXPLORER_ADDRESS_GLYPH_FILES})
+# The optional "Windows" icon theme: ONLY a table (file name -> sha256) of the ~40 files the app may download after the user's
+# confirmation. No Windows icon is embedded; tests/icons/test_windows_icons.py fails if one is tracked.
+qt6_add_resources(pcmanfm-core windows_icons_manifest
+    PREFIX "/data"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}/data"
+    FILES "${CMAKE_CURRENT_SOURCE_DIR}/data/windows-icons-manifest.json")
+# The test hooks of the Windows icon download (loopback server, own manifest; hashes still verified) exist ONLY with -DEXPLORER_TEST_HOOKS=ON.
+if(EXPLORER_TEST_HOOKS)
+    target_compile_definitions(pcmanfm-core PUBLIC EXPLORER_TEST_HOOKS=1)
+endif()
 # Fluent UI System Icons (MIT): themes generated from icons/fluent by scripts/build_fluent_theme.py, embedded as
 # `fluent_icons` (prefix /icons -> :/icons/win11-fluent[-dark]/..., :/icons/names.json).
 include("${PROJECT_SOURCE_DIR}/icons/fluent/FluentTheme.cmake")
@@ -144,23 +152,6 @@ qt6_add_resources(pcmanfm-core fluent_icons
     PREFIX "/icons"
     BASE "${CMAKE_BINARY_DIR}/fluent-theme"
     FILES ${EXPLORER_FLUENT_FILES})
-# EXPLORER_ICON_THEME=clean (default on this branch) compiles the hand-drawn clean-room themes generated from icons/clean by
-# tools/icons/build_clean_theme.py INTO THE SAME BINARY as Fluent, embedded as `clean_icons`
-# (:/icons/win11-clean[-dark]/..., :/icons/clean-names.json). The set in use is chosen at run time (Appearance/IconSet,
-# EXPLORER_ICON_SET). They inherit win11-fluent[-dark], so names that are not redrawn fall back to Fluent. With
-# EXPLORER_ICON_THEME=fluent the clean resource is not embedded and nothing else changes.
-if(EXPLORER_ICON_THEME STREQUAL "clean")
-    include("${PROJECT_SOURCE_DIR}/icons/clean/CleanTheme.cmake")
-    explorer_generate_clean_theme("${CMAKE_BINARY_DIR}/clean-theme" EXPLORER_CLEAN_FILES)
-    qt6_add_resources(pcmanfm-core clean_icons
-        PREFIX "/icons"
-        BASE "${CMAKE_BINARY_DIR}/clean-theme"
-        FILES ${EXPLORER_CLEAN_FILES})
-    set_source_files_properties(explorericons.cpp PROPERTIES COMPILE_DEFINITIONS EXPLORER_ICON_THEME_CLEAN=1)
-    message(STATUS "Icon sets compiled in: Fluent + clean (run time: Appearance/IconSet, EXPLORER_ICON_SET)")
-else()
-    message(STATUS "Icon sets compiled in: Fluent only")
-endif()
 # Selawik (SIL OFL 1.1, microsoft/Selawik 1.01): the three unmodified TTFs, embedded as `selawik_fonts`
 # (:/fonts/selawik/*.ttf). Verified against fonts/selawik/manifest.json by scripts/fetch_selawik.py --check.
 qt6_add_resources(pcmanfm-core selawik_fonts
@@ -200,6 +191,7 @@ target_link_libraries(pcmanfm-core PUBLIC
     Qt6::Widgets
     Qt6::Svg
     Qt6::DBus
+    Qt6::Network
     fm-qt6
 )
 

@@ -31,7 +31,7 @@
 
 #include "explorerfolderoptions.h"
 #include "explorericons.h"
-#include "explorercleanicon.h"
+
 #include "explorercontent.h"
 #include "explorermenueditor.h"
 #include "explorermenustore.h"
@@ -49,7 +49,6 @@ using namespace PCManFM;
 
 class FolderOptionsTest : public QObject {
     Q_OBJECT
-    static constexpr bool compiledWithClean = EXPECT_CLEAN_ICONS;
     static Application* app() { return static_cast<Application*>(qApp); }
     static Fm::FilePath path(const QString& name) { return Fm::FilePath::fromLocalPath(name.toUtf8().constData()); }
     static QDialog* open(MainWindow& window) {
@@ -130,18 +129,6 @@ static QPointF subPixelPhase(QWidget* widget, const QRect& logical) {
     static QColor surroundOf(QCheckBox* box) {   // fundo real ao lado da caixa, lido da janela já pintada
         return grabRect(box, QRect(-2, box->height() / 2, 1, 1)).pixelColor(0, 0);
     }
-    // Troca o conjunto também pela variável (ela vence a preferência); devolve o valor anterior ao restaurar.
-    struct SetOverride {
-        QByteArray previous;
-        bool had = qEnvironmentVariableIsSet("EXPLORER_ICON_SET");
-        SetOverride() : previous(qgetenv("EXPLORER_ICON_SET")) {}
-        void set(bool clean) { qputenv("EXPLORER_ICON_SET", clean ? "clean" : "fluent"); app()->setCleanIconSet(clean); }
-        ~SetOverride() {
-            if(had) qputenv("EXPLORER_ICON_SET", previous); else qunsetenv("EXPLORER_ICON_SET");
-            app()->setCleanIconSet(true);
-        }
-    };
-
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY(!qEnvironmentVariableIsSet("EXPLORER_ICON_SET"));
@@ -154,6 +141,41 @@ private Q_SLOTS:
         app()->settings().load(QStringLiteral("folder-options-test"));
     }
 
+    // Windows' property-sheet buttons (OK, Cancelar, Aplicar) and the page buttons (Personalizar..., Restaurar Padrões, Limpar, Remover ícones
+    // baixados) are text only; the dialog keeps their measured size and the OK default.
+    void everyButtonOfTheDialogIsTextOnly_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void everyButtonOfTheDialogIsTextOnly() {
+        QFETCH(bool, dark);
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        QPalette p;
+        p.setColor(QPalette::Window, dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
+        p.setColor(QPalette::WindowText, dark ? Qt::white : Qt::black);
+        QApplication::setPalette(p);
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        int buttons = 0;
+        for(auto* tab = dialog->findChild<QTabWidget*>(); tab && true;) {
+            for(int i = 0; i < tab->count(); ++i) {
+                tab->setCurrentIndex(i);
+                for(auto* b : tab->widget(i)->findChildren<QAbstractButton*>()) if(qobject_cast<QPushButton*>(b)) { ++buttons; QVERIFY2(b->icon().isNull(), qPrintable(b->text() + QStringLiteral(" has an icon"))); }
+            }
+            break;
+        }
+        QVERIFY(buttons >= 3);
+        auto* box = dialog->findChild<QDialogButtonBox*>();
+        QVERIFY(box);
+        QCOMPARE(box->buttons().size(), 3);
+        for(auto* b : box->buttons()) { QVERIFY2(b->icon().isNull(), qPrintable(b->text() + QStringLiteral(" has an icon"))); QCOMPARE(b->size(), QSize(73, 21)); }
+        QCOMPARE(box->button(QDialogButtonBox::Ok)->text(), QStringLiteral("OK"));
+        QCOMPARE(box->button(QDialogButtonBox::Cancel)->text(), QStringLiteral("Cancelar"));
+        QCOMPARE(box->button(QDialogButtonBox::Apply)->text(), QStringLiteral("Aplicar"));
+        QVERIFY(qobject_cast<QPushButton*>(box->button(QDialogButtonBox::Ok))->isDefault());
+        QVERIFY(!box->button(QDialogButtonBox::Apply)->isEnabled());       // nothing changed yet
+        delete dialog;
+    }
     void separateModalLightThreeTabs() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
@@ -287,346 +309,22 @@ private Q_SLOTS:
         QTRY_COMPARE(window.currentPage()->path(), childPath);
     }
 
-    void iconSetCheckboxIsComplete_appliesCancelsRestoresAndSwitchesLive() {
-        QTemporaryDir root;
-        QVERIFY(root.isValid());
-        const auto restoreSet = qScopeGuard([] { app()->setCleanIconSet(true); });
-        app()->setCleanIconSet(true);
-        MainWindow window(path(root.path()));
-        window.show();
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        QCOMPARE(dialog->size(), QSize(380, 487));
-        auto* tabs = dialog->findChild<QTabWidget*>();
-        QCOMPARE(tabs->currentIndex(), 0);
-        QWidget* page = tabs->currentWidget();
-        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
-        QVERIFY2(box, "Geral must carry the icon set checkbox");
-        QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar ícones estilo Windows (redesenhados)"));
-        QCOMPARE(box->isEnabled(), compiledWithClean);
-        QCOMPARE(box->isChecked(), compiledWithClean);
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        // Nothing may be clipped or overlap on the fixed-height page: every control inside the page, wide enough for its text,
-        // and the classic-menu row (two text lines + Restaurar Padrões) is still whole.
-        QVERIFY(box->isVisibleTo(page));
-        const QRect pageRect = page->rect();
-        for(auto* control : page->findChildren<QAbstractButton*>()) {
-            if(!control->isVisibleTo(page)) continue;
-            const QRect r(control->mapTo(page, QPoint(0, 0)), control->size());
-            QVERIFY2(pageRect.contains(r), qPrintable(QStringLiteral("%1 %2 sticks out of the page %3").arg(control->objectName(), QString::number(r.bottom()), QString::number(pageRect.bottom()))));
-            QVERIFY2(control->width() >= control->minimumSizeHint().width(),   // no control is narrower than its text
-                     qPrintable(QStringLiteral("'%1' is clipped: %2 < %3 wide").arg(control->text()).arg(control->width()).arg(control->minimumSizeHint().width())));
-            if(control == box || control->objectName() == QLatin1String("classicContextMenu"))   // the two new/shared rows show every text line
-                QVERIFY2(control->height() >= control->fontMetrics().height() * (control->text().count(QLatin1Char('\n')) + 1), qPrintable(QStringLiteral("'%1' height %2").arg(control->text()).arg(control->height())));
-        }
-        for(auto* label : page->findChildren<QLabel*>()) {   // wrapped text must have the height of all its lines (the Privacidade notes)
-            if(!label->isVisibleTo(page) || !label->wordWrap() || label->text().isEmpty()) continue;
-            QVERIFY2(label->height() >= label->heightForWidth(label->width()), qPrintable(QStringLiteral("'%1' is cut: %2 < %3").arg(label->text()).arg(label->height()).arg(label->heightForWidth(label->width()))));
-        }
-        auto* classic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
-        QVERIFY(classic && restore);
-        QVERIFY(classic->height() >= classic->sizeHint().height());
-        QVERIFY(classic->geometry().right() < restore->geometry().left());
-        QVERIFY(restore->geometry().bottom() < page->height());
-        const QRect boxRect(box->mapTo(page, QPoint(0, 0)), box->size()), classicRect(classic->mapTo(page, QPoint(0, 0)), classic->size());
-        QVERIFY2(!boxRect.intersects(classicRect), "the icon set checkbox overlaps the classic menu row");
-        const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
-        if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-general-iconset.png"))));
-        if(compiledWithClean) {   // D5: a caixa marcada (#005FB8) e a desmarcada (#626262) são o SVG Clean no indicador real
-            QVERIFY(countRgb(grabRect(box, indicatorRect(box)), 0x005FB8) > 0);
-            QVERIFY(countRgb(grabRect(classic, indicatorRect(classic)), 0x626262) > 0);
-        }
-
-        if(!compiledWithClean) {
-            box->click();
-            QTest::mouseClick(restore, Qt::LeftButton);
-            QVERIFY(!box->isEnabled());
-            QVERIFY(!box->isChecked());
-            QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-            return;
-        }
-
-        box->setChecked(false);                                       // Cancel discards
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QTest::keyClick(dialog, Qt::Key_Escape);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        QVERIFY(app()->settings().cleanIconSet());
-        QVERIFY(ExplorerIcons::cleanSetActive());
-
-        dialog = open(window);
-        box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
-        QVERIFY(box->isChecked());
-        box->setChecked(false);
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Aplicar: live, the dialog stays
-        QVERIFY(!app()->settings().cleanIconSet());
-        QVERIFY(!ExplorerIcons::cleanSetActive());
-        QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-fluent")));
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        {   // troca ao vivo: o diálogo aberto volta ao painter Fluent (sem #626262)
-            auto* liveClassic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-            QCOMPARE(countRgb(grabRect(liveClassic, indicatorRect(liveClassic)), 0x626262), 0);
-        }
-        const QString file = app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
-        QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("fluent"));
-
-        restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
-        QTest::mouseClick(restore, Qt::LeftButton);                  // Restaurar Padrões: back to clean, applied only on Aplicar/OK
-        QVERIFY(box->isChecked());
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QVERIFY(!app()->settings().cleanIconSet());
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        QVERIFY(app()->settings().cleanIconSet());
-        QVERIFY(QIcon::themeName().startsWith(QStringLiteral("win11-clean")));
-        QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Appearance/IconSet")).toString(), QStringLiteral("clean"));
-    }
 
 
-    void optionsCheckBoxesUseTheCleanCheckboxArtAndKeepTheFluentPainter() {
-        if(!compiledWithClean) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        QTemporaryDir root;
-        QVERIFY(root.isValid());
-        MainWindow window(path(root.path()));
-        window.show();
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        auto* off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));   // OptionsCheckBox, desmarcada
-        auto* on = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));          // OptionsCheckBox, marcada
-        QVERIFY(off && on && on->isChecked() && !off->isChecked());
-        QVERIFY(off->isEnabled() && on->isEnabled());
-        const qreal dpr = off->devicePixelRatioF();
-        if(qEnvironmentVariableIsSet("QT_SCALE_FACTOR")) QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR").toDouble());   // qreal, não int
-        {   // o raster do motor sai na caixa física (13 x DPR, arredondado para cima) com o DPR pedido: não é 1x ampliado
-            const QPixmap pm = ExplorerIcons::icon(QStringLiteral("checkbox-checked")).pixmap(QSize(13, 13), dpr);
-            QCOMPARE(pm.size(), QSize(qCeil(13 * dpr), qCeil(13 * dpr)));
-            QCOMPARE(pm.devicePixelRatio(), dpr);
-        }
-        const auto art = [&](const char* name, QCheckBox* box, const QColor& surround) {
-            const QRect r = indicatorRect(box);
-            QImage expected(QSize(r.width() + 1, r.height() + 1) * dpr, QImage::Format_ARGB32_Premultiplied);   // 1 px de fundo (fase subpixel)
-            expected.setDevicePixelRatio(dpr);
-            expected.fill(surround);
-            QPainter painter(&expected);
-            painter.translate(subPixelPhase(box, r));
-            const QPoint at((r.width() - 13) / 2, (r.height() - 13) / 2);
-            ExplorerIcons::icon(QString::fromLatin1(name)).paint(&painter, QRect(at, QSize(13, 13)));
-            painter.end();
-            return expected;
-        };
-        const QRect rOff = indicatorRect(off), rOn = indicatorRect(on);
-        const QColor surroundOff = surroundOf(off), surroundOn = surroundOf(on);
-
-        // 1) Arte Clean: pixels exatos do SVG, sem resto do indicador do Fusion, e #626262 / #005FB8 no indicador.
-        const QImage gotOff = grabRect(off, rOff), gotOn = grabRect(on, rOn);
-        QVERIFY2(ExplorerIcons::resourcePath(QStringLiteral("checkbox-unchecked"), false).contains(QStringLiteral("win11-clean")), "precisa da arte Clean");
-        QVERIFY2(countRgb(gotOff, 0x626262) >= int(16 * dpr * dpr), qPrintable(QStringLiteral("borda #626262: %1").arg(countRgb(gotOff, 0x626262))));
-        QVERIFY2(countRgb(gotOn, 0x005FB8) >= int(100 * dpr * dpr), qPrintable(QStringLiteral("preenchimento #005FB8: %1").arg(countRgb(gotOn, 0x005FB8))));
-        QCOMPARE(countRgb(gotOff, 0x6b6b6b), 0);   // a borda do painter antigo
-        QCOMPARE(countRgb(gotOn, 0x0067b9), 0);
-        QVERIFY2(windowContains(off, rOff, art("checkbox-unchecked", off, surroundOff)), "a arte desmarcada não aparece pixel a pixel na janela real");
-        QVERIFY2(windowContains(on, rOn, art("checkbox-checked", on, surroundOn)), "a arte marcada não aparece pixel a pixel na janela real");
-        // Contraste no fundo real do painel (sempre claro): relatado e acima de 3:1.
-        const double cBorder = contrast(QColor(0x626262), surroundOff), cFill = contrast(QColor(0x005FB8), surroundOn);
-        qInfo().noquote() << QStringLiteral("contraste Opções (DPR %5, fundo medido no grab da janela): borda #626262 sobre %1 = %2:1; marcada #005FB8 sobre %3 = %4:1")
-                             .arg(surroundOff.name()).arg(cBorder, 0, 'f', 2).arg(surroundOn.name()).arg(cFill, 0, 'f', 2).arg(dpr);
-        QVERIFY(cBorder >= 3.0 && cFill >= 3.0);
-        const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
-        if(!out.isEmpty()) QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-checkbox-clean.png"))));
-
-        // 2) PartiallyChecked não tem SVG: painter atual nos dois conjuntos (sem a arte Clean).
-        off->setTristate(true);
-        off->setCheckState(Qt::PartiallyChecked);
-        const QImage partialClean = grabRect(off, rOff);
-        QCOMPARE(countRgb(partialClean, 0x626262), 0);
-        QCOMPARE(countRgb(partialClean, 0x005FB8), 0);
-        off->setCheckState(Qt::Unchecked);
-        off->setTristate(false);
-
-        // 3) Troca ao vivo para o Fluent: o painter anterior, com o diálogo aberto.
-        set.set(false);
-        QVERIFY(!ExplorerIcons::cleanSetActive());
-        const QImage fluentOff = grabRect(off, rOff), fluentOn = grabRect(on, rOn);
-        QCOMPARE(countRgb(fluentOff, 0x626262), 0);
-        QCOMPARE(countRgb(fluentOn, 0x005FB8), 0);
-        QVERIFY(countRgb(fluentOff, 0x6b6b6b) > 0);
-        QVERIFY(countRgb(fluentOn, 0x0067b9) > 0);
-        off->setTristate(true);
-        off->setCheckState(Qt::PartiallyChecked);
-        QCOMPARE(grabRect(off, rOff), partialClean);   // o tri-state é igual nos dois conjuntos
-        off->setCheckState(Qt::Unchecked);
-        off->setTristate(false);
-
-        // 4) E de volta ao Clean, também ao vivo.
-        set.set(true);
-        QCOMPARE(grabRect(off, rOff), gotOff);
-        QCOMPARE(grabRect(on, rOn), gotOn);
-
-        // 5) Sob o shell escuro o painel continua claro e a arte é a mesma (sem `.dark`): pixels idênticos, mesmo contraste.
-        const QPalette savedPalette = QApplication::palette();
-        const auto restorePalette = qScopeGuard([&] { QApplication::setPalette(savedPalette); });
-        QPalette dark;
-        dark.setColor(QPalette::Window, QColor(32, 32, 32)); dark.setColor(QPalette::WindowText, Qt::white);
-        dark.setColor(QPalette::Base, QColor(28, 28, 28)); dark.setColor(QPalette::Text, Qt::white);
-        QApplication::setPalette(dark);
-        dialog->close();
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        dialog = open(window);
-        QVERIFY(dialog);
-        off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        on = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
-        QVERIFY(off && on);
-        QCOMPARE(grabRect(off, indicatorRect(off)), gotOff);
-        QCOMPARE(grabRect(on, indicatorRect(on)), gotOn);
-        QVERIFY(contrast(QColor(0x626262), surroundOf(off)) >= 3.0 && contrast(QColor(0x005FB8), surroundOf(on)) >= 3.0);
-    }
 
 
-    // O motor devolver ícone nulo (SVG claro/escuro ausente) não pode deixar a caixa sem indicador: o painter antigo desenha.
-    void optionsCheckBoxKeepsThePainterWhenTheEngineYieldsNoIcon() {
-        if(!compiledWithClean) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        const auto restore = qScopeGuard([old = ExplorerCleanIcon::resolver()] { ExplorerCleanIcon::resolver() = old; });
-        QTemporaryDir root;
-        QVERIFY(root.isValid());
-        MainWindow window(path(root.path()));
-        window.show();
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        auto* off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        auto* on = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
-        QVERIFY(off && on && on->isChecked());
-        QVERIFY(countRgb(grabRect(off, indicatorRect(off)), 0x626262) > 0);   // com o motor: arte Clean
-        ExplorerCleanIcon::resolver() = [](const QString&) { return QIcon(); };
-        QVERIFY(ExplorerIcons::cleanSetActive());
-        QVERIFY(ExplorerCleanIcon::checkboxArt(off).isNull());
-        const QImage plainOff = grabRect(off, indicatorRect(off)), plainOn = grabRect(on, indicatorRect(on));
-        QCOMPARE(countRgb(plainOff, 0x626262), 0);
-        QCOMPARE(countRgb(plainOn, 0x005FB8), 0);
-        QVERIFY2(countRgb(plainOff, 0x6b6b6b) > 0, "sem ícone o painter antigo precisa desenhar a borda (#6b6b6b)");
-        QVERIFY2(countRgb(plainOn, 0x0067b9) > 0, "sem ícone o painter antigo precisa preencher a caixa marcada (#0067b9)");
-    }
 
-    // Rótulo, mnemônico e foco do caminho Clean do OptionsCheckBox são os mesmos do caminho Fluent (QCheckBox::paintEvent):
-    // recorte à direita do indicador, sem e com foco, com e sem '&'.
-    void optionsCheckBoxLabelMnemonicAndFocusMatchTheFluentPath() {
-        if(!compiledWithClean) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        QTemporaryDir root;
-        QVERIFY(root.isValid());
-        MainWindow window(path(root.path()));
-        window.show();
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        dialog->setAttribute(Qt::WA_KeyboardFocusChange);   // Fusion só desenha o retângulo de foco após navegação por teclado
-        dialog->activateWindow();
-        auto* off = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        QVERIFY(off);
-        const QRect indicator = indicatorRect(off);
-        const QRect labelArea(indicator.right() + 3, 0, off->width() - indicator.right() - 3, off->height());   // folga: a 1,5x o indicador Fluent (14 lógicos) ocupa 21 px e a arte 20
-        QVERIFY(labelArea.width() > 40);
-        const QString original = off->text();
-        const auto restoreText = qScopeGuard([&] { off->setText(original); });
-        struct Shot { QImage plain, focused, mnemonic, mnemonicFocused; };
-        const auto shoot = [&](Shot& shot) {
-            off->clearFocus();
-            shot.plain = grabRect(off, labelArea);
-            off->setFocus(Qt::TabFocusReason);
-            QTRY_VERIFY(off->hasFocus());
-            shot.focused = grabRect(off, labelArea);
-            off->setText(QStringLiteral("Usar menus de contexto &clássicos"));
-            shot.mnemonicFocused = grabRect(off, labelArea);
-            off->clearFocus();
-            shot.mnemonic = grabRect(off, labelArea);
-            off->setText(original);
-        };
-        Shot clean, fluent;
-        shoot(clean);
-        QVERIFY(!QTest::currentTestFailed());
-        set.set(false);
-        QVERIFY(!ExplorerIcons::cleanSetActive());
-        shoot(fluent);
-        QVERIFY(!QTest::currentTestFailed());
-        QVERIFY2(fluent.focused != fluent.plain, "o foco precisa alterar o recorte do rótulo (senão o teste seria vazio)");
-        QVERIFY2(fluent.mnemonic != fluent.plain, "o texto com & precisa alterar o recorte (senão o teste seria vazio)");
-        QVERIFY2(clean.plain == fluent.plain, "rótulo sem foco difere do caminho Fluent");
-        QVERIFY2(clean.focused == fluent.focused, "foco difere do caminho Fluent");
-        QVERIFY2(clean.mnemonic == fluent.mnemonic, "mnemônico difere do caminho Fluent");
-        QVERIFY2(clean.mnemonicFocused == fluent.mnemonicFocused, "mnemônico com foco difere do caminho Fluent");
-    }
 
-    void iconSetOverride_data() {
-        QTest::addColumn<QByteArray>("overrideValue");
-        QTest::addColumn<bool>("prefersClean");
-        QTest::addColumn<bool>("requestsClean");
-        QTest::addColumn<bool>("validOverride");
-        QTest::newRow("unset") << QByteArray{} << true << true << false;
-        QTest::newRow("clean-over-fluent") << QByteArray("  ClEaN  ") << false << true << true;
-        QTest::newRow("fluent-over-clean") << QByteArray("fluent") << true << false << true;
-        QTest::newRow("invalid-prefers-clean") << QByteArray("bogus") << true << true << false;
-        QTest::newRow("invalid-prefers-fluent") << QByteArray("bogus") << false << false << false;
-        QTest::newRow("blank-prefers-clean") << QByteArray("  ") << true << true << false;
-    }
 
-    void iconSetOverride() {
-        QFETCH(QByteArray, overrideValue);
-        QFETCH(bool, prefersClean);
-        QFETCH(bool, requestsClean);
-        QFETCH(bool, validOverride);
-        const auto restoreSet = qScopeGuard([] {
-            qunsetenv("EXPLORER_ICON_SET");
-            app()->setCleanIconSet(true);
-        });
-        if(!overrideValue.isNull()) QVERIFY(qputenv("EXPLORER_ICON_SET", overrideValue));
-        app()->setCleanIconSet(prefersClean);
 
-        QCOMPARE(ExplorerIcons::cleanSetAvailable(), compiledWithClean);
-        QCOMPARE(ExplorerIcons::cleanSetActive(), compiledWithClean && requestsClean);
-        const QString prefix = compiledWithClean && requestsClean ? QStringLiteral("win11-clean") : QStringLiteral("win11-fluent");
-        QVERIFY(QIcon::themeName().startsWith(prefix));
-        const auto folder = QStringLiteral("folder");
-        for(const bool dark : {false, true}) {
-            const QString cleanDir = dark ? QStringLiteral(":/icons/win11-clean-dark") : QStringLiteral(":/icons/win11-clean");
-            QCOMPARE(QDir(cleanDir).exists(), compiledWithClean);
-            QCOMPARE(QFile::exists(cleanDir + QStringLiteral("/index.theme")), compiledWithClean);
-            QCOMPARE(QFile::exists(cleanDir + QStringLiteral("/scalable/places/folder.svg")), compiledWithClean);
-            const QString resource = ExplorerIcons::resourcePath(folder, dark);
-            QVERIFY(resource.startsWith(QStringLiteral(":/icons/") + prefix + (dark ? QStringLiteral("-dark/") : QStringLiteral("/"))));
-            QVERIFY(QFile::exists(resource));
-        }
-        QCOMPARE(QFile::exists(QStringLiteral(":/icons/clean-names.json")), compiledWithClean);
-        QCOMPARE(QFile::exists(QStringLiteral(":/icons/clean-aliases.json")), compiledWithClean);
-        QVERIFY(!QIcon::fromTheme(folder).pixmap(32, 32).isNull());
-
-        QTemporaryDir root;
-        QVERIFY(root.isValid());
-        MainWindow window(path(root.path()));
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        const auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("cleanIconSet"));
-        QVERIFY(box);
-        QCOMPARE(box->isChecked(), compiledWithClean && prefersClean);
-        QCOMPARE(box->isEnabled(), compiledWithClean);
-        QCOMPARE(box->toolTip().contains(QStringLiteral("EXPLORER_ICON_SET")), compiledWithClean && validOverride);
-        if(compiledWithClean) {
-            QVERIFY(box->toolTip().contains(QStringLiteral("Desmarcado, usa os ícones Fluent.")));
-        } else {
-            QCOMPARE(box->toolTip(), QStringLiteral("Esta compilação não inclui os ícones redesenhados."));
-            QCOMPARE(box->accessibleDescription(), box->toolTip());
-        }
-    }
 
     void secondaryOverrideDoesNotReachPrimary() {
         const auto restoreSet = qScopeGuard([] {
             qunsetenv("EXPLORER_ICON_SET");
-            app()->setCleanIconSet(true);
+            app()->setWindowsIconTheme(false);
         });
         QVERIFY(qputenv("EXPLORER_ICON_SET", "fluent"));
-        app()->setCleanIconSet(true);
+        app()->setWindowsIconTheme(false);
         const QString primaryTheme = QIcon::themeName();
         QVERIFY(primaryTheme.startsWith(QStringLiteral("win11-fluent")));
 
@@ -641,7 +339,7 @@ private Q_SLOTS:
         const auto closePreferences = qScopeGuard([&] { delete visiblePreferences(); });
         QProcess secondary;
         auto childEnv = QProcessEnvironment::systemEnvironment();
-        childEnv.insert(QStringLiteral("EXPLORER_ICON_SET"), QStringLiteral("clean"));
+        childEnv.insert(QStringLiteral("EXPLORER_ICON_SET"), QStringLiteral("windows"));
         secondary.setProcessEnvironment(childEnv);
         secondary.start(QStringLiteral(OPTIONS_APP_BINARY), {QStringLiteral("--show-pref"), QStringLiteral("behavior")});
         const auto stopSecondary = qScopeGuard([&] {
@@ -659,8 +357,8 @@ private Q_SLOTS:
         QTRY_VERIFY(visiblePreferences());
         QCOMPARE(qgetenv("EXPLORER_ICON_SET"), QByteArray("fluent"));
         QCOMPARE(QIcon::themeName(), primaryTheme);
-        QVERIFY(!ExplorerIcons::cleanSetActive());
-        QVERIFY(app()->settings().cleanIconSet());
+        QVERIFY(!ExplorerIcons::windowsSetActive());
+        QVERIFY(!app()->settings().windowsIconTheme());
     }
 
     void viewAndSearchApplyOnlyTheirRealSettings() {
@@ -971,8 +669,6 @@ private Q_SLOTS:
     // measured size, and the button really opens the editor window from this APPLICATION-MODAL dialog: usable at once (input is not blocked) and
     // still there, as an independent window, once the dialog is gone.
     void generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor() {
-        SetOverride set;
-        if(compiledWithClean) set.set(true);
         QTemporaryDir root;
         QVERIFY(root.isValid());
         ExplorerMenuStore::setFilePathOverride(root.filePath(QStringLiteral("ctx/context-menu.json")));
@@ -1026,19 +722,6 @@ private Q_SLOTS:
             QTest::mouseClick(statusBox, Qt::LeftButton, {}, at);
             QVERIFY(!statusBox->isChecked());
         }
-        if(compiledWithClean) {   // the new check box paints the clean art too (#626262 frame when off, #005FB8 fill when on), at this DPR
-            const qreal dpr = statusBox->devicePixelRatioF();
-            const QRect r = indicatorRect(statusBox);
-            const QImage off = grabRect(statusBox, r);
-            QVERIFY2(countRgb(off, 0x626262) >= int(16 * dpr * dpr), qPrintable(QStringLiteral("frame #626262: %1").arg(countRgb(off, 0x626262))));
-            QCOMPARE(countRgb(off, 0x6b6b6b), 0);   // the old painter's frame
-            statusBox->setChecked(true);
-            const QImage on = grabRect(statusBox, r);
-            QVERIFY2(countRgb(on, 0x005FB8) >= int(100 * dpr * dpr), qPrintable(QStringLiteral("fill #005FB8: %1").arg(countRgb(on, 0x005FB8))));
-            QCOMPARE(countRgb(on, 0x0067b9), 0);
-            statusBox->setChecked(false);
-            QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        }
         if(!qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS").isEmpty()) QVERIFY(dialog->grab().save(QDir(qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS")).filePath(QStringLiteral("options-general-everything.png"))));
 
         // the button opens the editor as a TRANSIENT window of the modal dialog, and it is usable right away
@@ -1085,8 +768,6 @@ private Q_SLOTS:
     // Security review (10): the editor stays open after Options is dismissed; Options is reopened (application-modal again) and «Personalizar…» is
     // clicked again. The existing, parentless editor is raised - and must take real input although the modal dialog is up.
     void reopeningOptionsAndClickingCustomizeAgainLeavesTheOpenEditorUsable() {
-        SetOverride set;
-        if(compiledWithClean) set.set(true);
         QTemporaryDir root;
         QVERIFY(root.isValid());
         ExplorerMenuStore::setFilePathOverride(root.filePath(QStringLiteral("ctx/context-menu.json")));

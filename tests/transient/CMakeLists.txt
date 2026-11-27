@@ -20,7 +20,3 @@ foreach(_font IN ITEMS 1.2 1.5)
     set_tests_properties(transient-font${_tag} PROPERTIES TIMEOUT 240
         ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=1;TRANSIENT_FONT_SCALE=${_font};${_transient_env}")
 endforeach()
-if(EXPLORER_ICON_THEME STREQUAL "clean")
-    add_test(NAME transient-clean COMMAND tst_transient)
-    set_tests_properties(transient-clean PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=clean;QT_SCALE_FACTOR=1;${_transient_env}")
-endif()

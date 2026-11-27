@@ -3,7 +3,6 @@ find_program(DBUS_DAEMON dbus-daemon REQUIRED)
 add_executable(tst_explorerfolderoptions tst_explorerfolderoptions.cpp)
 target_link_libraries(tst_explorerfolderoptions PRIVATE pcmanfm-core Qt6::Test)
 target_compile_definitions(tst_explorerfolderoptions PRIVATE
-    EXPECT_CLEAN_ICONS=$<STREQUAL:${EXPLORER_ICON_THEME},clean>
     OPTIONS_APP_BINARY="$<TARGET_FILE:win11-explorer-qt>"
     OPTIONS_DBUS_DAEMON="${DBUS_DAEMON}")
 add_dependencies(tst_explorerfolderoptions win11-explorer-qt)

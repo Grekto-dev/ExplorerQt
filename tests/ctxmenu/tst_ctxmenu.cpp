@@ -76,16 +76,6 @@ QAction* findAny(QMenu* m, std::initializer_list<const char*> texts) {
         for(const char* t : texts) if(plain(a->text()) == QString::fromUtf8(t)) return a;
     return nullptr;
 }
-// The environment wins over the preference: switch both and restore the original value.
-struct SetOverride {
-    QByteArray previous = qgetenv("EXPLORER_ICON_SET");
-    bool had = qEnvironmentVariableIsSet("EXPLORER_ICON_SET");
-    void set(bool clean) { qputenv("EXPLORER_ICON_SET", clean ? "clean" : "fluent"); static_cast<Application*>(qApp)->setCleanIconSet(clean); }
-    ~SetOverride() {
-        if(had) qputenv("EXPLORER_ICON_SET", previous); else qunsetenv("EXPLORER_ICON_SET");
-        static_cast<Application*>(qApp)->setCleanIconSet(true);
-    }
-};
 }  // namespace
 
 class CtxMenuTest : public QObject {
@@ -270,45 +260,6 @@ private Q_SLOTS:
     }
 
 
-    // D6: open-in-new-tab / open-in-new-window / terminal reach the modern menu when the clean set is active and has the art;
-    // otherwise (Fluent) the previous QIcon::fromTheme names stay.
-    void modernMenuIconsFollowTheCleanSetAndFallBack() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        struct Item { std::initializer_list<const char*> texts; const char* cleanName; const char* themeName; };
-        const Item items[] = {
-            {{"Open in New Tab", "Abrir em nova guia"}, "open-in-new-tab", "tab-new"},
-            {{"Open in New Window", "Abrir em nova janela"}, "open-in-new-window", "window-new"},
-            {{"Open in Terminal", "Abrir no Terminal"}, "terminal", "utilities-terminal"},
-        };
-        for(const bool clean : {true, false}) {
-            set.set(clean);
-            QCOMPARE(ExplorerIcons::cleanSetActive(), clean);
-            MainWindow w(path(root_->path()));
-            w.show();
-            const auto verify = [&](QMenu* m, bool folderClick) {
-                QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
-                for(const Item& item : items) {
-                    QAction* act = findAny(m, item.texts);
-                    if(!folderClick && std::string(item.cleanName) != "terminal") { QVERIFY2(!act, item.cleanName); continue; }   // folder background: only Terminal
-                    QVERIFY2(act, item.cleanName);
-                    const QImage got = iconImage(act->icon());
-                    if(clean) {
-                        QVERIFY(ExplorerIcons::resourcePath(QString::fromLatin1(item.cleanName), false).contains(QStringLiteral("win11-clean")));
-                        const QImage art = iconImage(ExplorerIcons::icon(QString::fromLatin1(item.cleanName)));
-                        QVERIFY2(!art.isNull(), item.cleanName);
-                        QVERIFY2(got == art, qPrintable(QStringLiteral("%1 não usa a arte Clean").arg(QString::fromLatin1(item.cleanName))));
-                    } else {
-                        QVERIFY2(got == iconImage(QIcon::fromTheme(QString::fromLatin1(item.themeName))), item.cleanName);
-                    }
-                }
-            };
-            rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) { verify(m, true); });
-            QVERIFY(!QTest::currentTestFailed());
-            rightClick(w, QString(), [&](QMenu* m) { verify(m, false); });
-            QVERIFY(!QTest::currentTestFailed());
-        }
-    }
 
     // Wave 6 (item 4): the entries the APP itself adds to the modern menu are Portuguese in the source, so they do not depend on an installed
     // catalogue ("Open in Terminal" showed in English wherever pcmanfm-qt_pt_BR.qm was not found or the locale was not pt). The libfm-qt entries
@@ -330,39 +281,6 @@ private Q_SLOTS:
         });
     }
 
-    // D6 no menu clássico: só o Terminal ganha a arte Clean; os demais itens continuam sem ícone, em um ou vários itens.
-    void classicMenuKeepsIconsClearedExceptTheCleanTerminal() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        settings().setClassicContextMenu(true);
-        for(const bool clean : {true, false}) {
-            set.set(clean);
-            MainWindow w(path(root_->path()));
-            w.show();
-            const auto verify = [&](QMenu* m) {
-                QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
-                QAction* terminal = find(m, QStringLiteral("Abrir no Terminal"));
-                QVERIFY(terminal);
-                if(clean) QVERIFY(iconImage(terminal->icon()) == iconImage(ExplorerIcons::icon(QStringLiteral("terminal"))));
-                else QVERIFY(iconImage(terminal->icon()) == iconImage(QIcon::fromTheme(QStringLiteral("utilities-terminal"))));
-                if(clean) QVERIFY(!iconImage(terminal->icon()).isNull());
-                for(QAction* act : m->actions()) {
-                    if(act->isSeparator() || act == terminal) continue;
-                    // "Editar no editor de texto" mantém o ícone de tema do editor (comportamento existente, depende do tema do host):
-                    // fica fora da asserção isNull, mas não pode trazer arte Clean.
-                    if(act->objectName() == QLatin1String("explorerClassicEditor")) {
-                        QVERIFY(iconImage(act->icon()) == iconImage(QIcon::fromTheme(QStringLiteral("accessories-text-editor"))));
-                        continue;
-                    }
-                    QVERIFY2(act->icon().isNull(), qPrintable(act->text()));
-                }
-            };
-            rightClick(w, QStringLiteral("Documentos"), verify);                                        // só pastas
-            QVERIFY(!QTest::currentTestFailed());
-            rightClickMany(w, {QStringLiteral("Documentos"), QStringLiteral("a.txt")}, verify);   // pasta + arquivo (monta o Terminal em explorercontextmenu.cpp)
-            QVERIFY(!QTest::currentTestFailed());
-        }
-    }
 
     void classicHidesTerminalWithoutCommandAndPinFlips() {
         settings().setClassicContextMenu(true);

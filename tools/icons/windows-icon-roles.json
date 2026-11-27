@@ -1,0 +1,341 @@
+{
+ "schema": 1,
+ "note": "role -> Icons/<categoria>/<nome>.ico of HaydenReeve/WindowsIcons (names only; no icon is stored in this repository). Input of tools/icons/build_windows_manifest.py.",
+ "roles": [
+  {
+   "name": "user-home",
+   "file": "Icons/folders/user.ico",
+   "aliases": []
+  },
+  {
+   "name": "desktop",
+   "file": "Icons/folders/desktop.ico",
+   "aliases": [
+    "user-desktop"
+   ]
+  },
+  {
+   "name": "downloads",
+   "file": "Icons/folders/downloads.ico",
+   "aliases": [
+    "folder-download",
+    "folder-downloads"
+   ]
+  },
+  {
+   "name": "documents",
+   "file": "Icons/folders/documents.ico",
+   "aliases": [
+    "folder-documents"
+   ]
+  },
+  {
+   "name": "pictures",
+   "file": "Icons/folders/pictures.ico",
+   "aliases": [
+    "folder-pictures"
+   ]
+  },
+  {
+   "name": "music",
+   "file": "Icons/folders/music.ico",
+   "aliases": [
+    "folder-music"
+   ]
+  },
+  {
+   "name": "videos",
+   "file": "Icons/folders/videos.ico",
+   "aliases": [
+    "folder-videos"
+   ]
+  },
+  {
+   "name": "computer",
+   "file": "Icons/devices/monitors/monitor.ico",
+   "aliases": [
+    "computer-laptop"
+   ]
+  },
+  {
+   "name": "drive",
+   "file": "Icons/devices/drives/drive.ico",
+   "aliases": [
+    "drive-harddisk"
+   ]
+  },
+  {
+   "name": "optical-drive",
+   "file": "Icons/devices/drives/disc.ico",
+   "aliases": [
+    "drive-optical",
+    "media-optical"
+   ]
+  },
+  {
+   "name": "network",
+   "file": "Icons/folders/network.ico",
+   "aliases": [
+    "network-workgroup",
+    "network-server",
+    "folder-network"
+   ]
+  },
+  {
+   "name": "trash",
+   "file": "Icons/objects/recyclebinempty.ico",
+   "aliases": [
+    "user-trash"
+   ]
+  },
+  {
+   "name": "onedrive",
+   "file": "Icons/folders/onedrive.ico",
+   "aliases": [
+    "cloud"
+   ]
+  },
+  {
+   "name": "favorites",
+   "file": "Icons/folders/favorites.ico",
+   "aliases": [
+    "bookmark-new",
+    "starred",
+    "emblem-favorite"
+   ]
+  },
+  {
+   "name": "shared-folder",
+   "file": "Icons/folders/share.ico",
+   "aliases": [
+    "folder-publicshare",
+    "public",
+    "folder-remote"
+   ]
+  },
+  {
+   "name": "folder",
+   "file": "Icons/folders/folder.ico",
+   "aliases": [
+    "inode-directory",
+    "folder-templates"
+   ]
+  },
+  {
+   "name": "folder-open",
+   "file": "Icons/folders/folder.ico",
+   "aliases": [
+    "folder-drag-accept",
+    "folder-visiting"
+   ]
+  },
+  {
+   "name": "folder-empty",
+   "file": "Icons/folders/folder.ico",
+   "aliases": [
+    "inode-directory-empty"
+   ]
+  },
+  {
+   "name": "document-generic",
+   "file": "Icons/files/generic.ico",
+   "aliases": [
+    "text-x-generic",
+    "application-x-generic",
+    "application-x-zerosize"
+   ]
+  },
+  {
+   "name": "text-document",
+   "file": "Icons/files/text.ico",
+   "aliases": [
+    "text-plain",
+    "text-x-log",
+    "text-markdown"
+   ]
+  },
+  {
+   "name": "image",
+   "file": "Icons/files/image.ico",
+   "aliases": [
+    "image-x-generic"
+   ]
+  },
+  {
+   "name": "audio",
+   "file": "Icons/files/audio.ico",
+   "aliases": [
+    "audio-x-generic"
+   ]
+  },
+  {
+   "name": "video",
+   "file": "Icons/files/video.ico",
+   "aliases": [
+    "video-x-generic"
+   ]
+  },
+  {
+   "name": "archive",
+   "file": "Icons/folders/zip.ico",
+   "aliases": [
+    "application-zip",
+    "package-x-generic",
+    "application-x-compressed-tar",
+    "application-x-tar",
+    "application-x-7z-compressed",
+    "application-x-rar",
+    "application-gzip",
+    "application-x-xz",
+    "application-x-bzip",
+    "application-x-archive",
+    "application-x-cpio",
+    "application-vnd.rar"
+   ]
+  },
+  {
+   "name": "executable",
+   "file": "Icons/files/windowprogram.ico",
+   "aliases": [
+    "application-x-executable",
+    "application-x-sharedlib",
+    "application-x-ms-dos-executable",
+    "application-vnd.microsoft.portable-executable",
+    "application-x-msdownload",
+    "application-x-pie-executable",
+    "application-x-desktop"
+   ]
+  },
+  {
+   "name": "font",
+   "file": "Icons/files/font.ico",
+   "aliases": [
+    "font-x-generic",
+    "application-x-font-ttf",
+    "application-x-font-otf",
+    "font-ttf",
+    "font-otf",
+    "font-woff",
+    "font-woff2",
+    "application-font-woff"
+   ]
+  },
+  {
+   "name": "unknown",
+   "file": "Icons/files/generic.ico",
+   "aliases": [
+    "application-octet-stream",
+    "application-x-unknown"
+   ]
+  },
+  {
+   "name": "recycle-bin-empty",
+   "file": "Icons/objects/recyclebinempty.ico",
+   "aliases": []
+  },
+  {
+   "name": "recycle-bin-full",
+   "file": "Icons/objects/recyclebinfull.ico",
+   "aliases": [
+    "user-trash-full"
+   ]
+  },
+  {
+   "name": "drive-system",
+   "file": "Icons/devices/drives/windows.ico",
+   "aliases": []
+  },
+  {
+   "name": "drive-network",
+   "file": "Icons/devices/drives/network.ico",
+   "aliases": []
+  },
+  {
+   "name": "drive-network-disconnected",
+   "file": "Icons/devices/drives/networkdelete.ico",
+   "aliases": []
+  },
+  {
+   "name": "folder-with-items",
+   "file": "Icons/folders/filled.ico",
+   "aliases": []
+  },
+  {
+   "name": "folder-zip",
+   "file": "Icons/folders/zip.ico",
+   "aliases": []
+  },
+  {
+   "name": "folder-contacts",
+   "file": "Icons/folders/contacts.ico",
+   "aliases": []
+  },
+  {
+   "name": "folder-saved-games",
+   "file": "Icons/folders/games.ico",
+   "aliases": []
+  },
+  {
+   "name": "folder-links",
+   "file": "Icons/folders/links.ico",
+   "aliases": []
+  },
+  {
+   "name": "folder-searches",
+   "file": "Icons/folders/search.ico",
+   "aliases": []
+  },
+  {
+   "name": "library-documents",
+   "file": "Icons/objects/libraries/documents.ico",
+   "aliases": []
+  },
+  {
+   "name": "library-pictures",
+   "file": "Icons/objects/libraries/pictures.ico",
+   "aliases": []
+  },
+  {
+   "name": "library-music",
+   "file": "Icons/objects/libraries/music.ico",
+   "aliases": []
+  },
+  {
+   "name": "library-videos",
+   "file": "Icons/objects/libraries/videos.ico",
+   "aliases": []
+  },
+  {
+   "name": "file-unknown",
+   "file": "Icons/files/generic.ico",
+   "aliases": []
+  },
+  {
+   "name": "file-zero",
+   "file": "Icons/files/generic.ico",
+   "aliases": []
+  },
+  {
+   "name": "file-config",
+   "file": "Icons/files/configuration.ico",
+   "aliases": []
+  },
+  {
+   "name": "file-lnk-overlay",
+   "file": "Icons/emblems/shortcutsmall.ico",
+   "aliases": [
+    "emblem-symbolic-link"
+   ]
+  },
+  {
+   "name": "dialog-warning",
+   "file": "Icons/emblems/alert.ico",
+   "aliases": []
+  },
+  {
+   "name": "dialog-file-delete",
+   "file": "Icons/files/delete.ico",
+   "aliases": []
+  }
+ ]
+}

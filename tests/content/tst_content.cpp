@@ -76,10 +76,8 @@ bool closeTo(const QColor& a, const QColor& b, int tol = 2) {
     return qAbs(a.red() - b.red()) <= tol && qAbs(a.green() - b.green()) <= tol && qAbs(a.blue() - b.blue()) <= tol;
 }
 
-// ---- WS2: the clean set draws the sort arrows and the View menu icons; Fluent keeps the painters/legacy icons ----
-bool cleanArt(const QString& name) {
-    return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
-}
+// The redrawn theme is gone: no name has "clean" art any more (the legacy painters/icons are what these checks expect).
+bool cleanArt(const QString&) { return false; }
 double luminanceOf(const QColor& c) {
     const auto linear = [](double x) { return x <= 0.04045 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
     return 0.2126 * linear(c.redF()) + 0.7152 * linear(c.greenF()) + 0.0722 * linear(c.blueF());
@@ -2211,61 +2209,6 @@ private Q_SLOTS:
         QCOMPARE(distance(gAsc, ga, gAsc, ga, false, dark), 0);
         const int painted = distance(gAsc, ga, gDesc, gd, true, dark);
         QVERIFY2(painted >= 300, qPrintable(QStringLiteral("the painted asc is (nearly) the mirror of the painted desc: distance %1").arg(painted)));
-    }
-    void sortArrowsRepaintWhenTheIconSetIsSwitchedLive() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not part of this binary");
-        const QByteArray envSet = qgetenv("EXPLORER_ICON_SET");
-        qunsetenv("EXPLORER_ICON_SET");
-        auto* app = static_cast<Application*>(qApp);
-        const bool preferredBefore = app->settings().cleanIconSet();
-        const auto restore = qScopeGuard([&] { if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet); app->setCleanIconSet(preferredBefore); });
-        app->setCleanIconSet(true);
-        auto w = open(fixture_.path());
-        QTRY_COMPARE(w.view->model()->rowCount(), 7);
-        auto* h = w.tree->header();
-        h->setSortIndicatorShown(true);
-        h->setSortIndicator(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
-        const int cx = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2;
-        const auto arrow = [&] { return grabSettled(h->viewport()).toImage().copy(cx - 12, 0, 25, 9); };
-        const QImage clean = arrow();
-        app->setCleanIconSet(false);
-        const QImage fluent = arrow();
-        QVERIFY(clean != fluent);
-        app->setCleanIconSet(true);
-        QCOMPARE(arrow(), clean);
-    }
-    void viewMenuIconsFollowTheIconSetWithoutChangingWhatCanBeUsed() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not part of this binary");
-        const QByteArray envSet = qgetenv("EXPLORER_ICON_SET");
-        qunsetenv("EXPLORER_ICON_SET");
-        auto* app = static_cast<Application*>(qApp);
-        const bool preferredBefore = app->settings().cleanIconSet();
-        const auto restore = qScopeGuard([&] { if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet); app->setCleanIconSet(preferredBefore); });
-        app->setCleanIconSet(true);
-        auto w = open(fixture_.path());
-        QTRY_COMPARE(w.view->model()->rowCount(), 7);
-        const auto check = [&](bool clean) {
-            withViewMenu(w.window.get(), [&](QMenu* menu) {
-                const auto actions = menu->actions();
-                for(int i = 0; i < 8; ++i) {
-                    QCOMPARE(actions[i]->isEnabled(), i < 6);
-                    if(clean) QCOMPARE(iconImage(actions[i]->icon()), iconImage(ExplorerIcons::icon(viewMenuIconName(i))));
-                    else {
-                        const QIcon legacy = legacyViewMenuIcon(w.window.get(), i);
-                        QCOMPARE(actions[i]->icon().isNull(), legacy.isNull());   // Fluent: the legacy icon, tiles/content have none
-                        if(!legacy.isNull()) QCOMPARE(iconImage(actions[i]->icon()), iconImage(legacy));
-                    }
-                }
-                auto* hidden = w.window->findChild<QAction*>(QStringLiteral("actionShowHidden"));
-                QVERIFY(hidden);
-                QCOMPARE(hidden->icon().isNull(), !clean);
-            });
-        };
-        check(true);
-        app->setCleanIconSet(false);
-        check(false);
-        app->setCleanIconSet(true);
-        check(true);
     }
 
     void scrollbarMatchesExplorer() {

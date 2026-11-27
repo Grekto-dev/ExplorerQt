@@ -12,14 +12,12 @@
 #include <QRgb>
 #include <QStringList>
 #include "exploreranimation.h"
+#include "explorerwindowsicons.h"
 
 static void initializeExplorerIconResources() {
     static const bool initialized = [] {
         Q_INIT_RESOURCE(explorer_icons);
         Q_INIT_RESOURCE(fluent_icons);
-#ifdef EXPLORER_ICON_THEME_CLEAN
-        Q_INIT_RESOURCE(clean_icons);   // -DEXPLORER_ICON_THEME=clean: hand-drawn clean-room theme in front of Fluent
-#endif
         return true;
     }();
     Q_UNUSED(initialized)
@@ -45,58 +43,34 @@ const QHash<QString, QString>& registry() {
     return entries;
 }
 
-bool g_preferClean = true;   // Settings Appearance/IconSet (default clean); EXPLORER_ICON_SET overrides it
+bool g_preferWindows = false;   // Settings Appearance/IconTheme (default fluent); EXPLORER_ICON_SET overrides it
 
-#ifdef EXPLORER_ICON_THEME_CLEAN
-// The clean-room theme (icons/clean, tools/icons/build_clean_theme.py) only holds the names that were redrawn; everything
-// else resolves to Fluent (Inherits=win11-fluent[-dark] for the theme lookup, registry() for resourcePath()/icon()).
-bool cleanThemeAvailable() {
-    static const bool available = [] {
-        initializeExplorerIconResources();
-        return QFile::exists(QStringLiteral(":/icons/win11-clean/index.theme")) && QFile::exists(QStringLiteral(":/icons/win11-clean-dark/index.theme"));
-    }();
-    return available;
-}
-
-// name -> "<context>/<canonical name>" of the redrawn names (generated next to the clean themes as clean-names.json).
-const QHash<QString, QString>& cleanRegistry() {
-    static const QHash<QString, QString> entries = [] {
-        QHash<QString, QString> map;
-        if(!cleanThemeAvailable()) return map;
-        QFile file(QStringLiteral(":/icons/clean-names.json"));
-        if(!file.open(QIODevice::ReadOnly)) return map;
-        const QJsonObject object = QJsonDocument::fromJson(file.readAll()).object();
-        for(auto it = object.constBegin(); it != object.constEnd(); ++it) map.insert(it.key(), it.value().toString());
-        return map;
-    }();
-    return entries;
-}
-
-// alias of a name that is not redrawn -> its canonical name (clean-aliases.json): window-close, drive-removable... have no Fluent
-// entry of their own but their canonical name (close, usb) does.
-const QHash<QString, QString>& cleanFallbackAliases() {
-    static const QHash<QString, QString> entries = [] {
-        QHash<QString, QString> map;
-        if(!cleanThemeAvailable()) return map;
-        QFile file(QStringLiteral(":/icons/clean-aliases.json"));
-        if(!file.open(QIODevice::ReadOnly)) return map;
-        const QJsonObject object = QJsonDocument::fromJson(file.readAll()).object();
-        for(auto it = object.constBegin(); it != object.constEnd(); ++it) map.insert(it.key(), it.value().toString());
-        return map;
-    }();
-    return entries;
-}
-#else
-bool cleanThemeAvailable() { return false; }
-#endif
-
-// EXPLORER_ICON_SET=clean|fluent wins over the preference (tests, screenshots); anything else is ignored.
-bool cleanSetInUse() {
-    if(!cleanThemeAvailable()) return false;
+// EXPLORER_ICON_SET=fluent|windows wins over the preference (tests, screenshots); anything else is ignored. `windows` still needs a loaded,
+// verified cache: nothing here can make the app download.
+bool windowsSetInUse() {
+    if(!WindowsIcons::loaded()) return false;
     const QString env = qEnvironmentVariable("EXPLORER_ICON_SET").trimmed().toLower();
     if(env == QLatin1String("fluent")) return false;
-    if(env == QLatin1String("clean")) return true;
-    return g_preferClean;
+    if(env == QLatin1String("windows")) return true;
+    return g_preferWindows;
+}
+
+// A role only the Windows set names (drive-system, recycle-bin-full...): the Fluent role that stands in for it when the Windows set is off.
+QString fluentStandIn(const QString& name) {
+    static const QHash<QString, QString> table = {
+        {QStringLiteral("drive-system"), QStringLiteral("drive")}, {QStringLiteral("drive-network"), QStringLiteral("network")},
+        {QStringLiteral("drive-network-disconnected"), QStringLiteral("network")}, {QStringLiteral("recycle-bin-empty"), QStringLiteral("trash")},
+        {QStringLiteral("recycle-bin-full"), QStringLiteral("trash")}, {QStringLiteral("folder-with-items"), QStringLiteral("folder")},
+        {QStringLiteral("folder-zip"), QStringLiteral("archive")}, {QStringLiteral("folder-contacts"), QStringLiteral("folder")},
+        {QStringLiteral("folder-saved-games"), QStringLiteral("folder")}, {QStringLiteral("folder-links"), QStringLiteral("folder")},
+        {QStringLiteral("folder-searches"), QStringLiteral("folder")}, {QStringLiteral("library-documents"), QStringLiteral("documents")},
+        {QStringLiteral("library-pictures"), QStringLiteral("pictures")}, {QStringLiteral("library-music"), QStringLiteral("music")},
+        {QStringLiteral("library-videos"), QStringLiteral("videos")}, {QStringLiteral("file-unknown"), QStringLiteral("unknown")},
+        {QStringLiteral("file-zero"), QStringLiteral("document-generic")}, {QStringLiteral("file-config"), QStringLiteral("document-generic")},
+        {QStringLiteral("file-lnk-overlay"), QStringLiteral("shortcut")}, {QStringLiteral("dialog-warning"), QStringLiteral("unknown")},
+        {QStringLiteral("dialog-file-delete"), QStringLiteral("delete")},
+    };
+    return table.value(name);
 }
 
 struct RasterKey {
@@ -105,15 +79,15 @@ struct RasterKey {
     QIcon::Mode mode;
     QIcon::State state;
     bool dark;
-    bool clean;
+    bool windows;
 
     friend bool operator==(const RasterKey& a, const RasterKey& b) noexcept {
         return a.pixelBox == b.pixelBox && a.dpr == b.dpr && a.mode == b.mode && a.state == b.state
-            && a.dark == b.dark && a.clean == b.clean;
+            && a.dark == b.dark && a.windows == b.windows;
     }
     friend size_t qHash(const RasterKey& key, size_t seed) noexcept {
         return qHashMulti(seed, key.pixelBox.width(), key.pixelBox.height(), key.dpr,
-                          int(key.mode), int(key.state), key.dark, key.clean);
+                          int(key.mode), int(key.state), key.dark, key.windows);
     }
 };
 
@@ -126,8 +100,8 @@ public:
     QString key() const override { return QStringLiteral("explorer-themed-svg"); }
     QString iconName() override { return {}; }   // not a theme icon: Qt must not re-resolve it by name
     bool isNull() override { return false; }     // ExplorerIcons::icon() only creates it for resolvable names
-    QSize actualSize(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return fileIcon(ExplorerIcons::resourcePath(name_, false)).actualSize(size, mode, state); }
-    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return fileIcon(ExplorerIcons::resourcePath(name_, false)).availableSizes(mode, state); }
+    QSize actualSize(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return fileIcon(fluentPath()).actualSize(size, mode, state); }
+    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return fileIcon(fluentPath()).availableSizes(mode, state); }
     QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return rasterize(size, mode, state, 1.0); }
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
 #if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
@@ -142,19 +116,46 @@ public:
         painter->drawPixmap(rect, rasterize(rect.size() * dpr, mode, state, dpr));
     }
 private:
+    QString fluentPath() const {
+        QString path = ExplorerIcons::resourcePath(name_, false);
+        if(path.isEmpty()) { const QString stand = fluentStandIn(name_); if(!stand.isEmpty()) path = ExplorerIcons::resourcePath(stand, false); }
+        return path;
+    }
     QPixmap rasterize(const QSize& pixelBox, QIcon::Mode mode, QIcon::State state, qreal dpr) {
         if(pixelBox.isEmpty()) return {};
         const bool dark = ExplorerAnimation::darkMode();
-        const bool clean = ExplorerIcons::cleanSetActive();
-        // The resource variant is a function of name_ (per engine), the scheme/set and the fitted physical size.
+        const bool windows = ExplorerIcons::hasWindowsArt(name_);
+        // The resource variant is a function of name_ (per engine), the scheme/theme and the fitted physical size.
         // The cached pixmap also carries DPR metadata, so keep the exact value even for identical physical boxes.
-        const RasterKey key{pixelBox, dpr, mode, state, dark, clean};
+        const RasterKey key{pixelBox, dpr, mode, state, dark, windows};
         const auto hit = cache_.constFind(key);
         if(hit != cache_.cend()) return hit.value();
         // The bundled canvases are square; match the variant to the edge that actually limits the raster.
         const int pixels = qMin(pixelBox.width(), pixelBox.height());
-        const QString darkPath = ExplorerIcons::resourcePath(name_, true, pixels);
-        const QString lightPath = ExplorerIcons::resourcePath(name_, false, pixels);
+        if(windows) {   // the user's downloaded icon: coloured, the same in both schemes; the best frame of the ICO for this size
+            QImage frame = WindowsIcons::bestFrame(name_, pixels);
+            if(!frame.isNull()) {
+                QPixmap base = QPixmap::fromImage(frame);
+                if(mode == QIcon::Disabled) {
+                    QPixmap faded(base.size());
+                    faded.fill(Qt::transparent);
+                    QPainter painter(&faded);
+                    painter.setOpacity(kDisabledOpacity);
+                    painter.drawPixmap(0, 0, base);
+                    painter.end();
+                    base = faded;
+                }
+                base.setDevicePixelRatio(dpr);
+                if(cache_.size() > 512) cache_.clear();
+                cache_.insert(key, base);
+                return base;
+            }
+            // nothing decodable: this role keeps its Fluent icon
+        }
+        const QString stand = fluentStandIn(name_);
+        const QString& fluentName = ExplorerIcons::resourcePath(name_, false).isEmpty() && !stand.isEmpty() ? stand : name_;
+        const QString darkPath = ExplorerIcons::resourcePath(fluentName, true);
+        const QString lightPath = ExplorerIcons::resourcePath(fluentName, false);
         const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
         const QString path = dark ? darkPath : lightPath;
         const bool recolor = dark && !darkArt && !lightPath.isEmpty();
@@ -190,71 +191,36 @@ private:
 };
 }
 
-bool ExplorerIcons::cleanSetAvailable() { return cleanThemeAvailable(); }
-bool ExplorerIcons::cleanSetActive() { return cleanSetInUse(); }
-void ExplorerIcons::setCleanSetPreferred(bool clean) { g_preferClean = clean; }
-bool ExplorerIcons::hasCleanArt(const QString& name) {
-#ifdef EXPLORER_ICON_THEME_CLEAN
-    if(name.isEmpty() || !cleanSetInUse()) return false;
-    const auto redrawn = cleanRegistry().constFind(name);
-    if(redrawn == cleanRegistry().cend()) return false;
-    for(const bool dark : {false, true}) {
-        const QString path = QStringLiteral(":/icons/") + themeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg");
-        if(!QFile::exists(path)) return false;
-    }
-    return true;
-#else
-    Q_UNUSED(name)
-    return false;
-#endif
-}
-QString ExplorerIcons::iconSetName() { return cleanSetInUse() ? QStringLiteral("clean") : QStringLiteral("fluent"); }
+bool ExplorerIcons::windowsSetActive() { return windowsSetInUse(); }
+void ExplorerIcons::setWindowsSetPreferred(bool windows) { g_preferWindows = windows; }
+bool ExplorerIcons::windowsSetPreferred() { return g_preferWindows; }
+bool ExplorerIcons::hasWindowsArt(const QString& name) { return !name.isEmpty() && windowsSetInUse() && WindowsIcons::hasRole(name); }
+QString ExplorerIcons::iconSetName() { return windowsSetInUse() ? QStringLiteral("windows") : QStringLiteral("fluent"); }
 
 QString ExplorerIcons::themeName(bool dark) {
-    if(cleanSetInUse()) return dark ? QStringLiteral("win11-clean-dark") : QStringLiteral("win11-clean");
+    if(windowsSetInUse()) return WindowsIcons::themeName();
     return dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
 }
 
-QString ExplorerIcons::resourcePath(const QString& name, bool dark, int pixelSize) {
-#ifdef EXPLORER_ICON_THEME_CLEAN
-    if(cleanSetInUse()) {
-        const auto redrawn = cleanRegistry().constFind(name);
-        if(redrawn != cleanRegistry().cend()) {
-            const QString base = QStringLiteral(":/icons/") + themeName(dark) + QLatin1Char('/');
-            if(pixelSize > 0) {   // hand-hinted variant for exactly this size (NxN/<ctx>/<canonical>.svg), else scalable
-                const QString sized = base + QString::number(pixelSize) + QLatin1Char('x') + QString::number(pixelSize) + QLatin1Char('/') + redrawn.value() + QStringLiteral(".svg");
-                if(QFile::exists(sized)) return sized;
-            }
-            const QString path = base + QStringLiteral("scalable/") + redrawn.value() + QStringLiteral(".svg");
-            if(QFile::exists(path)) return path;
-        }
-    }
-#endif
+QString ExplorerIcons::resourcePath(const QString& name, bool dark) {
     const QString fluentTheme = dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
-    auto it = registry().constFind(name);
-#ifdef EXPLORER_ICON_THEME_CLEAN
-    if(it == registry().cend() && cleanSetInUse()) {   // an alias the Fluent set does not know: go through its canonical name
-        const auto canonical = cleanFallbackAliases().constFind(name);
-        if(canonical != cleanFallbackAliases().cend()) it = registry().constFind(canonical.value());
-    }
-#endif
+    const auto it = registry().constFind(name);
     if(it == registry().cend()) return {};
     return QStringLiteral(":/icons/") + fluentTheme + QStringLiteral("/scalable/") + it.value() + QStringLiteral(".svg");
 }
 
-QString ExplorerIcons::resourcePath(const QString& name, bool dark) {
-    return resourcePath(name, dark, 0);
-}
-
 QString ExplorerIcons::resourcePath(const QString& name) {
-    return resourcePath(name, false, 0);
+    return resourcePath(name, false);
 }
 
 QIcon ExplorerIcons::icon(const QString& name) {
     const QString light = resourcePath(name, false);
     const QString dark = resourcePath(name, true);
-    if(light.isEmpty() || !QFile::exists(light) || !QFile::exists(dark)) return {};
-    return QIcon(new ThemedSvgEngine(name));
+    if(!light.isEmpty() && QFile::exists(light) && QFile::exists(dark)) return QIcon(new ThemedSvgEngine(name));
+    // A role only the Windows set knows (drive-system...): an icon while that set is on; the Fluent stand-in keeps a QIcon made then valid
+    // after a live switch back (the engine re-resolves at every paint).
+    if(light.isEmpty() && windowsSetInUse() && WindowsIcons::hasRole(name)) return QIcon(new ThemedSvgEngine(name));
+    return {};
 }
 
 void ExplorerIcons::installTheme() {
@@ -264,9 +230,18 @@ void ExplorerIcons::installTheme() {
         paths << QStringLiteral(":/icons");
         QIcon::setThemeSearchPaths(paths);
     }
-    const QString theme = themeName(ExplorerAnimation::darkMode());
+    const bool dark = ExplorerAnimation::darkMode();
+    const QString fluent = dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
+    const QString theme = themeName(dark);
+    if(windowsSetInUse()) {   // the generated freedesktop theme of the verified download, in front of Fluent (roles without a Windows icon)
+        paths = QIcon::themeSearchPaths();
+        const QString root = WindowsIcons::themeRoot();
+        paths.removeAll(root);
+        paths << root;
+        QIcon::setThemeSearchPaths(paths);   // always set: a re-downloaded theme has the same name, Qt must look again
+    }
     if(QIcon::themeName() != theme) QIcon::setThemeName(theme);
-    if(QIcon::fallbackThemeName() != theme) QIcon::setFallbackThemeName(theme);
+    if(QIcon::fallbackThemeName() != fluent) QIcon::setFallbackThemeName(fluent);
 }
 
 QImage ExplorerIcons::recolorForDark(const QImage& source) {

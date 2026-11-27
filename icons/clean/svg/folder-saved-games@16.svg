@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-<defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="15" y2="0"><stop offset="0" stop-color="#F5B205"/><stop offset="1" stop-color="#EDAD13"/></linearGradient><linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="15" y2="0"><stop offset="0" stop-color="#FFEBB0"/><stop offset="1" stop-color="#FFE090"/></linearGradient><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="7.6" y2="18.3"><stop offset="0" stop-color="#FFE7A1"/><stop offset="1" stop-color="#FFC72E"/></linearGradient><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="15" y2="0"><stop offset="0" stop-color="#E7A91D"/><stop offset="1" stop-color="#E0A42B"/></linearGradient></defs>
-<g transform="translate(0 2)">
-<path d="M0,1 Q0,0 1,0 H6.2 Q7,0 7.5,1.2 L7.9,2 H14 Q15,2 15,3 V12 Q15,13 14,13 H1 Q0,13 0,12 Z" fill="url(#b)"/>
-<path d="M0,5 Q0,4 1,4 H6.4 Q7.2,4 7.6,3.4 L8,3 H14 Q15,3 15,4 V12 Q15,13 14,13 H1 Q0,13 0,12 Z" fill="url(#h)"/>
-<path d="M0,6 Q0,5 1,5 H6.4 Q7.2,5 7.6,4.4 L8,4 H14 Q15,4 15,5 V12 Q15,13 14,13 H1 Q0,13 0,12 Z" fill="url(#m)"/>
-<path d="M0,12 H15 Q15,13 14,13 H1 Q0,13 0,12 Z" fill="url(#d)"/>
-</g>
-</svg>

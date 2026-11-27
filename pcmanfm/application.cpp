@@ -62,6 +62,8 @@
 #include "explorermessagebox.h"
 #include "explorertransient.h"
 #include "explorericons.h"
+#include "explorericontheme.h"
+#include "explorerwindowsicons.h"
 #include "explorerproperties.h"
 #include <QStyleHints>
 #include <QGuiApplication>
@@ -90,6 +92,11 @@ int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWid
     }
     if(hint == QStyle::SH_ToolTip_WakeUpDelay) {
         return ExplorerTransient::kTipWakeUpDelayMs; // M-F/2-tooltips: tips appear after ~0.8-1.05 s (was 0.5 s, partB)
+    }
+    if(hint == QStyle::SH_DialogButtonBox_ButtonsHaveIcons) {
+        // Windows' dialog buttons (OK, Cancelar, Aplicar, Fechar...) are text only. A GNOME / Cinnamon platform theme says "yes" and Qt then
+        // dresses every QDialogButtonBox button with the theme's dialog-ok / dialog-cancel / dialog-apply glyphs.
+        return 0;
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
 }
@@ -286,8 +293,7 @@ bool Application::parseCommandLineArgs() {
 
         // The bundled Fluent theme (installed by init()) stays the icon theme: the FallbackIconThemeName preference
         // (default: the legacy "win11-explorer-qt") must not replace it, or views/places would lose the Fluent glyphs.
-        ExplorerIcons::setCleanSetPreferred(settings_.cleanIconSet());   // Appearance/IconSet (EXPLORER_ICON_SET still wins)
-        ExplorerIcons::installTheme();
+        applyIconThemeAtStartup();
 
         // desktop icon management
         if(parser.isSet(desktopOption)) {
@@ -990,16 +996,45 @@ DesktopWindow* Application::createDesktopWindow(int screenNum, const QString& sc
     return nullptr;
 }
 
-void Application::setCleanIconSet(bool clean) {
-    settings_.setCleanIconSet(clean);
-    ExplorerIcons::setCleanSetPreferred(clean);
+void Application::applyIconThemeAtStartup() {
+    // Appearance/IconTheme (EXPLORER_ICON_SET still wins). Windows is applied only from a cache that verifies (every file against its pinned
+    // sha256); anything else deletes the cache, goes back to Fluent and says so. Nothing is ever downloaded here.
+    const bool envWindows = qEnvironmentVariable("EXPLORER_ICON_SET").trimmed().compare(QLatin1String("windows"), Qt::CaseInsensitive) == 0;
+    if(settings_.windowsIconTheme() || envWindows) {
+        QString why;
+        if(!WindowsIcons::load(&why) && settings_.windowsIconTheme()) {
+            settings_.setWindowsIconTheme(false);
+            iconThemeNotice_ = tr("Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.");
+            qWarning("windows icons: %s", qPrintable(why));
+            settings_.save();
+        }
+    }
+    ExplorerIcons::setWindowsSetPreferred(settings_.windowsIconTheme());
     ExplorerIcons::installTheme();
+    if(!iconThemeNotice_.isEmpty()) {
+        QTimer::singleShot(1200, this, [this] {
+            const QString text = takeIconThemeNotice();
+            if(!text.isEmpty()) ExplorerMessageBox::warning(activeWindow(), tr("Usar ícones do Windows"), text);
+        });
+    }
+}
+
+void Application::setWindowsIconTheme(bool windows) {
+    if(windows && !WindowsIcons::loaded()) {
+        QString why;
+        if(!WindowsIcons::load(&why)) windows = false;   // never "half": no verified cache, no Windows theme
+    }
+    settings_.setWindowsIconTheme(windows);
+    ExplorerIcons::setWindowsSetPreferred(windows);
+    if(!windows) WindowsIcons::unload();
+    ExplorerIcons::installTheme();
+    settings_.save();
     Fm::IconInfo::updateQIcons();   // libfm keeps QIcons made from theme names: forget them so they resolve through the new theme
     // Notify after switching the theme and dropping the libfm cache, so open dialogs can
     // resolve their label pixmaps again. Theme and window-icon notifications are synchronous.
-    QList<QPointer<QWidget>> windows;
-    for(auto* widget : topLevelWidgets()) windows.append(widget);
-    for(const auto& widget : windows) {
+    QList<QPointer<QWidget>> tops;
+    for(auto* widget : topLevelWidgets()) tops.append(widget);
+    for(const auto& widget : tops) {
         if(!widget) continue;
         QEvent event(QEvent::ThemeChange);
         QCoreApplication::sendEvent(widget, &event);
@@ -1007,6 +1042,7 @@ void Application::setCleanIconSet(bool clean) {
         for(QWidget* child : widget->findChildren<QWidget*>()) child->update();
         widget->update();
     }
+    Q_EMIT ExplorerIconTheme::instance()->changed();
 }
 
 // called when Settings is changed to update UI

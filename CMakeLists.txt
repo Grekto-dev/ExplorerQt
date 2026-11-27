@@ -33,6 +33,7 @@ list(PREPEND CMAKE_PREFIX_PATH "${LIBFMQT_OVERLAY_PREFIX}")
 find_package(Qt6DBus ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6LinguistTools ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
+find_package(Qt6Network ${QT_MINIMUM_VERSION} REQUIRED)   # the optional Windows icon download (explorerwindowsicondownload.cpp)
 find_package(Qt6Svg ${QT_MINIMUM_VERSION} REQUIRED)   # explorermessagebox.cpp renders its hand-drawn severity icons
 include(PrivateLibfm)
 find_package(lxqt2-build-tools ${LXQTBT_MINIMUM_VERSION} REQUIRED)
@@ -49,12 +50,8 @@ file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/private-libfm-runtime-$<CONFIG>.txt"
 install(FILES "${CMAKE_BINARY_DIR}/private-libfm-runtime-$<CONFIG>.txt"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt"
     RENAME private-libfm-runtime.txt)
-set(EXPLORER_ICON_THEME "clean" CACHE STRING "Whether the hand-drawn clean-room icon set (icons/clean) is compiled into the binary next to Fluent: clean (default on this development branch: both sets are embedded, `Appearance/IconSet` / EXPLORER_ICON_SET choose at run time, default clean) or fluent (the clean resource is not embedded; the app is Fluent only). Experimental: see docs/fidelity/icons-clean.md before releasing a build with `clean`.")
-set_property(CACHE EXPLORER_ICON_THEME PROPERTY STRINGS clean fluent)
-if(NOT EXPLORER_ICON_THEME STREQUAL "fluent" AND NOT EXPLORER_ICON_THEME STREQUAL "clean")
-    message(FATAL_ERROR "EXPLORER_ICON_THEME must be fluent or clean, got '${EXPLORER_ICON_THEME}'")
-endif()
 option(BUILD_TESTING "Build tests" ON)
+option(EXPLORER_TEST_HOOKS "Compile the test hooks of the Windows icon download (never in a distributed build)" ${BUILD_TESTING})
 include(CTest)
 include(LXQtPreventInSourceBuilds)
 include(LXQtConfigVars)

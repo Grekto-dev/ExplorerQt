@@ -5,6 +5,13 @@
 #include "tabpage.h"
 #include "view.h"
 #include "preferencesdialog.h"
+#include "bulkrename.h"
+#include "connectserverdialog.h"
+#include "desktopentrydialog.h"
+#include <QDialogButtonBox>
+#include <QPushButton>
+#include <QCommonStyle>
+#include <QStyle>
 #include "settings.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
@@ -168,6 +175,52 @@ private Q_SLOTS:
         QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));                     // ... but never applied
         QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-fluent"));
     }
+    // Windows' dialog buttons (OK, Cancelar, Aplicar, Fechar, Ajuda...) carry no icon: a QDialogButtonBox of the app must not dress its
+    // buttons with the theme's "dialog-ok" / "dialog-cancel" / "dialog-apply" glyphs, in either scheme (docs/fidelity/icon-themes.md).
+    void theAppStyleRefusesButtonIconsWhateverThePlatformThemeSays() {
+        struct Asking : QCommonStyle {   // what a GNOME / Cinnamon platform theme answers
+            int styleHint(StyleHint hint, const QStyleOption* o, const QWidget* w, QStyleHintReturn* r) const override {
+                return hint == SH_DialogButtonBox_ButtonsHaveIcons ? 1 : QCommonStyle::styleHint(hint, o, w, r);
+            }
+        };
+        Asking asking;
+        QCOMPARE(asking.styleHint(QStyle::SH_DialogButtonBox_ButtonsHaveIcons, nullptr, nullptr, nullptr), 1);
+        PCManFM::ProxyStyle proxy(new Asking);
+        QCOMPARE(proxy.styleHint(QStyle::SH_DialogButtonBox_ButtonsHaveIcons), 0);
+        QCOMPARE(proxy.styleHint(QStyle::SH_DialogButtonBox_ButtonsHaveIcons), 0);
+    }
+    void dialogButtonBoxesOfTheAppHaveNoIcons_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void dialogButtonBoxesOfTheAppHaveNoIcons() {
+        QFETCH(bool, dark);
+        QPalette p = QApplication::palette();
+        p.setColor(QPalette::Window, dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
+        p.setColor(QPalette::WindowText, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+        QApplication::setPalette(p);
+        QCOMPARE(QApplication::style()->styleHint(QStyle::SH_DialogButtonBox_ButtonsHaveIcons), 0);
+        QStringList offenders;
+        const auto bare = [&](QWidget* w, const char* what) {
+            int boxes = 0;
+            for(auto* box : w->findChildren<QDialogButtonBox*>()) {
+                ++boxes;
+                for(QAbstractButton* b : box->buttons()) if(!b->icon().isNull()) offenders << QStringLiteral("%1: button \"%2\" has an icon").arg(QLatin1String(what), b->text());
+            }
+            for(auto* b : w->findChildren<QPushButton*>()) if(!b->icon().isNull()) offenders << QStringLiteral("%1: push button \"%2\" has an icon").arg(QLatin1String(what), b->text());
+            return boxes;
+        };
+        {
+            QDialog plain;
+            auto* box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply | QDialogButtonBox::Close | QDialogButtonBox::Help
+                                             | QDialogButtonBox::Yes | QDialogButtonBox::No | QDialogButtonBox::Save | QDialogButtonBox::Discard | QDialogButtonBox::Reset
+                                             | QDialogButtonBox::RestoreDefaults | QDialogButtonBox::Open, &plain);
+            QCOMPARE(bare(&plain, "QDialogButtonBox"), 1);
+            QCOMPARE(box->buttons().size(), 12);   // all twelve exist; their icons are judged with the others below
+        }
+        { PCManFM::PreferencesDialog d(QStringLiteral("display")); QVERIFY(bare(&d, "Preferências") >= 1); }
+        { PCManFM::BulkRenameDialog d; QVERIFY(bare(&d, "Renomear em lote") >= 1); }
+        { PCManFM::ConnectServerDialog d; QVERIFY(bare(&d, "Conectar") >= 1); }
+        { PCManFM::DesktopEntryDialog d; QVERIFY(bare(&d, "Entrada do desktop") >= 1); }
+        QVERIFY2(offenders.isEmpty(), qPrintable(offenders.join(QLatin1Char('\n'))));
+    }
     void preferencesDialogNeitherSwapsNorSavesAnIconTheme() {
         g_app->parseArgs();
         const QString before = g_app->settings().fallbackIconThemeName();
@@ -178,9 +231,12 @@ private Q_SLOTS:
         PCManFM::PreferencesDialog& dialog = *dialogPtr;
         auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("iconTheme"));
         QVERIFY(combo);
-        QVERIFY2(!combo->isEnabled(), "the icon theme combo must be disabled: the bundled Fluent theme is not user-selectable");
-        QCOMPARE(combo->count(), 1);
-        QCOMPARE(combo->itemData(0).toString(), QStringLiteral("win11-fluent"));
+        // The combo is the app's own choice, Fluent (default) | Windows: it never lists an installed system theme.
+        QVERIFY(combo->isEnabled());
+        QCOMPARE(combo->count(), 2);
+        QCOMPARE(combo->itemData(0).toString(), QStringLiteral("fluent"));
+        QCOMPARE(combo->itemData(1).toString(), QStringLiteral("windows"));
+        QCOMPARE(combo->currentIndex(), 0);       // Fluent by default
         QVERIFY(!combo->toolTip().isEmpty());
         dialog.accept();                                            // OK with the page untouched
         QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));
@@ -206,8 +262,9 @@ int main(int argc, char** argv) {
     // (the installed app, another test, a second copy of this one) holds org.grekto.Win11ExplorerQt; otherwise
     // parseCommandLineArgs() forwards over D-Bus and nothing below is exercised. An unreachable address makes the
     // Application run standalone as primary (its documented no-bus path).
-    qputenv("QT_QPA_PLATFORMTHEME", "");
-    qputenv("EXPLORER_ICON_SET", "fluent");   // both sets are in the binary and clean is the default: this test is about the Fluent set (the env wins)
+    // FLUENT_APP_PLATFORMTHEME=gnome reproduces a desktop whose platform theme turns the dialog-button icons on (Cinnamon / GNOME)
+    qputenv("QT_QPA_PLATFORMTHEME", qEnvironmentVariableIsSet("FLUENT_APP_PLATFORMTHEME") ? qgetenv("FLUENT_APP_PLATFORMTHEME") : QByteArray());
+    qputenv("EXPLORER_ICON_SET", "fluent");   // this test is about the Fluent set (the environment wins over the setting)
     qunsetenv("GTK_THEME");
     qunsetenv("QT_STYLE_OVERRIDE");
     const QByteArray noBus = QByteArray("unix:path=") + QByteArray((config.path() + QStringLiteral("/no-session-bus")).toUtf8());

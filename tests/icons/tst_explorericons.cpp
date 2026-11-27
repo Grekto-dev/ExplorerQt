@@ -37,7 +37,7 @@ private slots:
     void darkRecolorMapsTheFluentInkToTheDarkInk();
     void svgResourcesAreLocalAndPassive();
     void strayPerUserIconDirectoryIsIgnored();
-    void defaultBuildIsPureFluentAndKnowsNothingOfTheCleanTheme();
+    void withoutADownloadedSetTheAppIsPureFluent();
 };
 
 void ExplorerIconsTest::aliasesShareResource() {
@@ -465,13 +465,15 @@ void ExplorerIconsTest::strayPerUserIconDirectoryIsIgnored() {
     for(const QString& d : leftovers) QVERIFY2(!d.contains(strayDirectoryName()), qPrintable(d));
 }
 
-void ExplorerIconsTest::defaultBuildIsPureFluentAndKnowsNothingOfTheCleanTheme() {
-    // EXPLORER_ICON_THEME=fluent (the default): this target is compiled without EXPLORER_ICON_THEME_CLEAN.
+void ExplorerIconsTest::withoutADownloadedSetTheAppIsPureFluent() {
+    // No Windows set is loaded in this process: everything is Fluent, and nothing of the removed redrawn theme is embedded.
     const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
     QCOMPARE(ExplorerIcons::themeName(false), QStringLiteral("win11-fluent"));
     QCOMPARE(ExplorerIcons::themeName(true), QStringLiteral("win11-fluent-dark"));
-    QVERIFY(!QFile::exists(QStringLiteral(":/icons/win11-clean/index.theme")));
+    QVERIFY(!QFile::exists(QStringLiteral(":/icons/win11-clean/index.theme")));   // the hand-drawn theme is gone for good
     QVERIFY(!QFile::exists(QStringLiteral(":/icons/clean-names.json")));
+    QVERIFY(!ExplorerIcons::windowsSetActive());
+    QCOMPARE(ExplorerIcons::iconSetName(), QStringLiteral("fluent"));
     QVERIFY(ExplorerIcons::resourcePath(QStringLiteral("synthetic-clean-test")).isEmpty());
     for(bool dark : {false, true}) {
         setScheme(dark);

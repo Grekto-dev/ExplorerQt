@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-<defs><linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="200"><stop offset="0" stop-color="#35B8EB"/><stop offset="1" stop-color="#2EB0E6"/></linearGradient><linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="215"><stop offset="0" stop-color="#0175D0"/><stop offset="1" stop-color="#095FAF"/></linearGradient><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="44" y1="6" x2="170" y2="180"><stop offset="0" stop-color="#B2C4D5"/><stop offset="1" stop-color="#6A87A5"/></linearGradient></defs>
-<g transform="translate(16 20)">
-<rect x="40" y="0" width="144" height="192" rx="13" fill="url(#sg)"/>
-<path d="M15,185 H208 L223,200 H0 Z" fill="url(#pt)"/>
-<path d="M0,200 H223 V211 Q223,215 219,215 H4 Q0,215 0,211 Z" fill="url(#pf)"/>
-<g fill="#FFFFFF"><rect x="64" y="52" width="48" height="12" rx="6"/><rect x="64" y="76" width="48" height="12" rx="6"/><rect x="124" y="52" width="36" height="36" rx="8"/><rect x="64" y="100" width="96" height="12" rx="6"/><rect x="64" y="124" width="96" height="12" rx="6"/></g>
-</g>
-</svg>

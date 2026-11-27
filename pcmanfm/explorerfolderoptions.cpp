@@ -3,7 +3,7 @@
 
 #include "application.h"
 #include "explorericons.h"
-#include "explorercleanicon.h"
+#include "explorericontheme.h"
 #include "explorermenueditor.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
@@ -46,16 +46,13 @@ struct Options {
     }
 };
 
-class OptionsCheckBox;
-
 class OptionsStyle final : public QProxyStyle {
 public:
     OptionsStyle() : QProxyStyle(QStyleFactory::create(QStringLiteral("Fusion"))) {}
-    // Defined after OptionsCheckBox: skips the style's own indicator of a check box that is about to paint the clean SVG.
-    void drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override;
     int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
                   QStyleHintReturn* result) const override {
         if(hint == SH_DialogButtonLayout) return QDialogButtonBox::WinLayout;
+        if(hint == SH_DialogButtonBox_ButtonsHaveIcons) return 0;   // Windows' OK / Cancelar / Aplicar are text only
         return QProxyStyle::styleHint(hint, option, widget, result);
     }
 };
@@ -64,24 +61,8 @@ public:
 class OptionsCheckBox final : public QCheckBox {
 public:
     using QCheckBox::QCheckBox;
-    bool paintsArtIndicator() const { return artIndicator_; }
-private:
-    bool artIndicator_ = false;
 protected:
     void paintEvent(QPaintEvent* event) override {
-        if(const QIcon art = ExplorerCleanIcon::checkboxArt(this); !art.isNull()) {
-            // Label, mnemonic and focus are the style's own (QCheckBox::paintEvent, identical to the Fluent path); only the
-            // indicator is withheld (OptionsStyle::drawPrimitive) and replaced by the SVG, over the real page background.
-            artIndicator_ = true;
-            QCheckBox::paintEvent(event);
-            artIndicator_ = false;
-            QStyleOptionButton button;
-            initStyleOption(&button);
-            const QRect r = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &button, this);
-            QPainter p(this);
-            art.paint(&p, QRect(r.topLeft() + QPoint((r.width() - 13) / 2, (r.height() - 13) / 2), QSize(13, 13)));
-            return;
-        }
         QCheckBox::paintEvent(event);
         QStyleOptionButton button;
         initStyleOption(&button);
@@ -100,13 +81,6 @@ protected:
         }
     }
 };
-
-void OptionsStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const {
-    if(element == PE_IndicatorCheckBox) {
-        if(const auto* box = dynamic_cast<const OptionsCheckBox*>(widget); box && box->paintsArtIndicator()) return;
-    }
-    QProxyStyle::drawPrimitive(element, option, painter, widget);
-}
 
 class ExplorerFolderOptions final : public QDialog {
     Q_DECLARE_TR_FUNCTIONS(ExplorerFolderOptions)
@@ -249,7 +223,8 @@ private:
     // The pane is ALWAYS light (#F7F7F7), also under the dark application scheme, so the illustration asks for the LIGHT-scheme artwork
     // of the active set (the dark artwork has light lips/strokes that vanish on it). Names without such a file fall back to icon().
     static QPixmap groupGlyph(const QString& nameOrPath) {
-        const QString light = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, false, 32);   // the 32 px hinted art (whole-pixel lip) scaled to 27: a 27 px request would pick the scalable art
+        if(!nameOrPath.startsWith(QLatin1Char(':')) && ExplorerIcons::hasWindowsArt(nameOrPath)) return ExplorerIcons::icon(nameOrPath).pixmap(27, 27);   // the user's Windows icon
+        const QString light = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, false);
         const QIcon icon = light.isEmpty() ? ExplorerIcons::icon(nameOrPath) : QIcon(light);
         return icon.pixmap(27, 27);
     }
@@ -369,7 +344,6 @@ private:
             (defaults.ownWindow ? ownWindow_ : sameWindow_)->setChecked(true);
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
             restoreContextMenuStyle();
-            restoreIconSet();
             restoreStatusInfo();
         });
         buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
@@ -378,28 +352,50 @@ private:
         return page;
     }
 
-    // Icon set row (Appearance/IconSet): "Usar ícones estilo Windows (redesenhados)". Self-contained: own control, own saved value,
-    // own apply step (live: Application::setCleanIconSet re-themes every open window). The page is a fixed 487 px tall with ~22 px
-    // spare, so it takes one single-line row of its own stacked (1 px apart) right above the classic-menu row. Must run right after
-    // buildContextMenuStyleRow(): it wraps that row, the page's last item.
+    // Icon theme row (Appearance/IconTheme): "Tema de ícones: [Fluent (padrão) | Windows]  [Remover ícones baixados]" and the note under it.
+    // Self-contained like the rows around it, but IMMEDIATE (it does not wait for Aplicar / OK, nor does Restaurar Padrões touch it): selecting
+    // Windows opens the disclaimer popup and downloads, so it cannot be a deferred change. Same control, same state as Preferências (they
+    // follow ExplorerIconTheme::changed). The page is a fixed 487 px tall with ~22 px spare: one row + a one-line note, stacked 1 px apart right
+    // above the classic-menu row (it takes the row just added by buildContextMenuStyleRow()).
     void buildIconSetRow(QVBoxLayout* layout) {
-        savedCleanIcons_ = settings_.cleanIconSet();
         auto* classicRow = layout->takeAt(layout->count() - 1);
         auto* bottom = new QVBoxLayout;
         bottom->setSpacing(1);
-        cleanIcons_ = option<OptionsCheckBox>(bottom, tr("Usar ícones estilo Windows (redesenhados)"), QStringLiteral("cleanIconSet"));
+        auto* row = new QHBoxLayout;
+        row->setSpacing(6);
+        auto* label = note(tr("Tema de ícones:"));
+        iconTheme_ = new QComboBox;
+        iconTheme_->setObjectName(QStringLiteral("iconTheme"));
+        iconTheme_->setAccessibleName(tr("Tema de ícones"));
+        iconTheme_->addItem(ExplorerIconTheme::comboFluentText(), QStringLiteral("fluent"));
+        iconTheme_->addItem(ExplorerIconTheme::comboWindowsText(), QStringLiteral("windows"));
+        iconTheme_->setToolTip(ExplorerIconTheme::windowsNote());
+        removeIcons_ = action(ExplorerIconTheme::removeButtonText(), QStringLiteral("removeDownloadedIcons"));
+        removeIcons_->setToolTip(tr("Volta ao tema Fluent e apaga os ícones do Windows baixados."));
+        row->addWidget(label);
+        row->addWidget(iconTheme_, 1);
+        row->addWidget(removeIcons_);
+        bottom->addLayout(row);
+        iconNote_ = note(ExplorerIconTheme::windowsNote());
+        iconNote_->setObjectName(QStringLiteral("iconThemeNote"));
+        bottom->addWidget(iconNote_);
         bottom->addItem(classicRow);
         layout->addLayout(bottom);
-        cleanIcons_->setToolTip(tr("Liga os ícones desenhados à mão no estilo do Windows 11. Desmarcado, usa os ícones Fluent. Ícones ainda sem desenho usam o Fluent automaticamente. Vale para todas as janelas abertas."));
-        if(!ExplorerIcons::cleanSetAvailable()) {
-            cleanIcons_->setChecked(false);
-            unavailable(cleanIcons_, tr("Esta compilação não inclui os ícones redesenhados."));
-            return;
-        }
-        const QString iconSetOverride = qEnvironmentVariable("EXPLORER_ICON_SET").trimmed().toLower();
-        if(iconSetOverride == QLatin1String("clean") || iconSetOverride == QLatin1String("fluent"))
-            cleanIcons_->setToolTip(cleanIcons_->toolTip() + QLatin1Char('\n') + tr("A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção."));
-        cleanIcons_->setChecked(savedCleanIcons_);
+        syncIconTheme();
+        connect(iconTheme_, &QComboBox::activated, this, [this](int index) {
+            if(index == 1) ExplorerIconTheme::requestWindows(this);
+            else ExplorerIconTheme::useFluent();
+            syncIconTheme();
+            refreshGroupGlyphs();
+        });
+        connect(removeIcons_, &QPushButton::clicked, this, [this] { ExplorerIconTheme::removeDownloaded(); syncIconTheme(); refreshGroupGlyphs(); });
+        connect(ExplorerIconTheme::instance(), &ExplorerIconTheme::changed, this, [this] { syncIconTheme(); refreshGroupGlyphs(); });
+    }
+    void syncIconTheme() {
+        if(!iconTheme_) return;
+        const QSignalBlocker block(iconTheme_);
+        iconTheme_->setCurrentIndex(ExplorerIconTheme::windowsActive() ? 1 : 0);
+        removeIcons_->setEnabled(ExplorerIconTheme::hasDownloaded());
     }
     // "Mostrar número de itens e espaço livre na barra de status" (Behavior/CenteredStatusInfo, default off). Self-contained like the two rows
     // above: own control, own saved value, own apply step (live: every window's status bar follows through MainWindow::updateFromSettings).
@@ -418,13 +414,7 @@ private:
     bool statusInfoDirty() const { return statusInfo_ && statusInfo_->isChecked() != savedStatusInfo_; }
     void applyStatusInfo() { if(statusInfoDirty()) settings_.setCenteredStatusInfo(statusInfo_->isChecked()); }   // the windows follow in apply()
 
-    void restoreIconSet() { if(cleanIcons_ && cleanIcons_->isEnabled()) cleanIcons_->setChecked(true); }   // default: clean
-    bool iconSetDirty() const { return cleanIcons_ && cleanIcons_->isEnabled() && cleanIcons_->isChecked() != savedCleanIcons_; }
-    void applyIconSet() {
-        if(!iconSetDirty()) return;
-        static_cast<Application*>(qApp)->setCleanIconSet(cleanIcons_->isChecked());   // live in every window; saved with settings_.save() in apply()
-        refreshGroupGlyphs();
-    }
+    // The icon theme changes at once (see buildIconSetRow): Restaurar Padrões, Aplicar and OK leave it as it is.
     void refreshGroupGlyphs() {
         for(auto* glyph : findChildren<QLabel*>(QStringLiteral("folderOptionsGlyph")))
             glyph->setPixmap(groupGlyph(glyph->property("iconName").toString()));
@@ -573,7 +563,7 @@ private:
 
     void updateDirty() {
         if(!apply_) return;
-        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty() || iconSetDirty()
+        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
                                || statusInfoDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         clear_->setEnabled(!clearPending_ && (!settings_.getRecentFiles().isEmpty() ||
@@ -591,7 +581,6 @@ private:
         if(chosen.iconsOnly != saved_.iconsOnly) settings_.setShowThumbnails(!chosen.iconsOnly);
         if(pendingMode_) settings_.setViewMode(*pendingMode_);
         applyContextMenuStyle();
-        applyIconSet();
         applyStatusInfo();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
@@ -626,7 +615,6 @@ private:
         clearPending_ = false;
         saved_ = Options::read(settings_);
         savedClassicMenu_ = settings_.classicContextMenu();
-        savedCleanIcons_ = settings_.cleanIconSet();
         savedStatusInfo_ = settings_.centeredStatusInfo();
         loadControls(saved_);
         return true;
@@ -640,8 +628,9 @@ private:
     QCheckBox* classicMenu_ = nullptr;
     QPushButton* customizeMenu_ = nullptr;
     bool savedClassicMenu_ = false;
-    QCheckBox* cleanIcons_ = nullptr;
-    bool savedCleanIcons_ = true;
+    QComboBox* iconTheme_ = nullptr;
+    QPushButton* removeIcons_ = nullptr;
+    QLabel* iconNote_ = nullptr;
     QCheckBox* statusInfo_ = nullptr;
     bool savedStatusInfo_ = false;
     QWidget* title_ = nullptr;

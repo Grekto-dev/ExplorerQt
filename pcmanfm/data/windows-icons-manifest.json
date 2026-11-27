@@ -1,0 +1,555 @@
+{
+ "schema": 1,
+ "repository": "https://github.com/HaydenReeve/WindowsIcons",
+ "commit": "9442e3ef014520d4337409a24be10b970a36d66b",
+ "scheme": "https",
+ "host": "raw.githubusercontent.com",
+ "base_path": "/HaydenReeve/WindowsIcons/9442e3ef014520d4337409a24be10b970a36d66b/",
+ "max_file_bytes": 524288,
+ "max_total_bytes": 8388608,
+ "note": "Names and sha256 only. No icon is stored in this repository; the app downloads them after the user accepted the disclaimer.",
+ "files": [
+  {
+   "path": "Icons/devices/drives/disc.ico",
+   "sha256": "d0e7d02356bfbae7651ca9f8aa32713aa6f28e9f1642e5ba40e6e8f3469df6ed",
+   "size": 67728
+  },
+  {
+   "path": "Icons/devices/drives/drive.ico",
+   "sha256": "77857efc8cdb1dbe617f71aee375e862ffb55b495e1a91a9655ca1b821628190",
+   "size": 53965
+  },
+  {
+   "path": "Icons/devices/drives/network.ico",
+   "sha256": "fb7768ee82de70b7d647d50645cfa2a072ac2d0cb6c127bbfbe1ad0704511e86",
+   "size": 62592
+  },
+  {
+   "path": "Icons/devices/drives/networkdelete.ico",
+   "sha256": "d84c4e85d1f61a191ebbd5dc7f3d3fa87ccf5c020d8b2c5e1024b64f68369d52",
+   "size": 71048
+  },
+  {
+   "path": "Icons/devices/drives/windows.ico",
+   "sha256": "d29bad76a0aa174d74f66dd3f937b779f0321d0566a0af5751d94ba459b0dbcc",
+   "size": 54474
+  },
+  {
+   "path": "Icons/devices/monitors/monitor.ico",
+   "sha256": "5ae34ce8e88fc88742c512bb3f7be2171d7872253c5ee51e90d2f9c36e1d6844",
+   "size": 79432
+  },
+  {
+   "path": "Icons/emblems/alert.ico",
+   "sha256": "9b129befbf3a88ce21edb3caba0cc2f4980546e1d480609e3a4dedd601647848",
+   "size": 76648
+  },
+  {
+   "path": "Icons/emblems/shortcutsmall.ico",
+   "sha256": "b93944372e54ad55e6ff1ea2462b17202d19cfa62c44c6bd57df992369a40e3b",
+   "size": 47600
+  },
+  {
+   "path": "Icons/files/audio.ico",
+   "sha256": "57939c552d366943e4955b50e52b31cf98c8a01f9d3cb97db5717950f035e5bd",
+   "size": 49150
+  },
+  {
+   "path": "Icons/files/configuration.ico",
+   "sha256": "1710aa6dd45a5df5f9367832d4f6e5a45551fe4f262ad8bfc2410f6052a93d07",
+   "size": 51473
+  },
+  {
+   "path": "Icons/files/delete.ico",
+   "sha256": "f78425801dd012cc2a8edbc1c2731075c23b43ba9aa56dd029f922d955c9fe68",
+   "size": 51475
+  },
+  {
+   "path": "Icons/files/font.ico",
+   "sha256": "c72e11259b71d93c36c89e554e56932f3305850ae18f2b35e460fee983f24131",
+   "size": 49953
+  },
+  {
+   "path": "Icons/files/generic.ico",
+   "sha256": "0f0414d433c8a2c584f39d0585659763d46021d4071d0ba07e164958b3053cec",
+   "size": 44217
+  },
+  {
+   "path": "Icons/files/image.ico",
+   "sha256": "54968823954887335b23a2b845b1c884559fcbe7bfdff90856dda43ffb37fae7",
+   "size": 52817
+  },
+  {
+   "path": "Icons/files/text.ico",
+   "sha256": "d38df0131275c7d2d8e0e243640567cf728a6099fe225044654b5e30f8046604",
+   "size": 44351
+  },
+  {
+   "path": "Icons/files/video.ico",
+   "sha256": "11b495766605798891d10701877afd8e2c1f6d20574e45b4b428e1142995cb58",
+   "size": 52479
+  },
+  {
+   "path": "Icons/files/windowprogram.ico",
+   "sha256": "b7bdedff2b75032542946487878ab2d9d342a3a15789372eb63a9b0c5c8f0945",
+   "size": 52690
+  },
+  {
+   "path": "Icons/folders/contacts.ico",
+   "sha256": "0f097e2761537ad888dd3a8e3d09575fb737b6ca0b8fdbd27b2964b82e7d68b0",
+   "size": 70973
+  },
+  {
+   "path": "Icons/folders/desktop.ico",
+   "sha256": "37b6dafc78c4a3722823b095a154e99d16610171a053fd87a7284b399d1ad23b",
+   "size": 72675
+  },
+  {
+   "path": "Icons/folders/documents.ico",
+   "sha256": "33b6b315e69cff78eab7f82f23d96b235eb460398e67173d490174ae09097d05",
+   "size": 72738
+  },
+  {
+   "path": "Icons/folders/downloads.ico",
+   "sha256": "1d0c0057b4fd4570cb3cc4b4fe43f0f2d00c12aa356ab237f502e6305e45ce18",
+   "size": 75626
+  },
+  {
+   "path": "Icons/folders/favorites.ico",
+   "sha256": "4ca63609ddc5c8b4ff40bbc3aa07685f0ea18627885ebef80ccaa8c72ed6f324",
+   "size": 69743
+  },
+  {
+   "path": "Icons/folders/filled.ico",
+   "sha256": "718d71bfe563eacde9e687ddbec1a7ccc2d2af3e5f3ed370d6fb2fe29a6ce998",
+   "size": 65079
+  },
+  {
+   "path": "Icons/folders/folder.ico",
+   "sha256": "f0b281bb708302dc2c65e83aeca8d2133a0cae7413333a44ad43c33f792d5b3f",
+   "size": 65705
+  },
+  {
+   "path": "Icons/folders/games.ico",
+   "sha256": "0402e1e6b4b03255a22327996362e3f5fb2b1d4da46995c2397979a27cbf655e",
+   "size": 70463
+  },
+  {
+   "path": "Icons/folders/links.ico",
+   "sha256": "eb0b188b7b53166377bd956669db0dea332b80c829d8b76f73dc11011eec62c1",
+   "size": 70048
+  },
+  {
+   "path": "Icons/folders/music.ico",
+   "sha256": "f8ec89dd7d07157d0d7f948eafb12a35e87b762c79a4acbedd7de68dc8fdea93",
+   "size": 74786
+  },
+  {
+   "path": "Icons/folders/network.ico",
+   "sha256": "ce289cc54d3649cd4d358f8296e2dd89224003fe2f12c709551fffd40a516327",
+   "size": 71134
+  },
+  {
+   "path": "Icons/folders/onedrive.ico",
+   "sha256": "4eac960d3cf4d6e1db843b319eed146d99c00bad7887aed9374a2051cd3896af",
+   "size": 71492
+  },
+  {
+   "path": "Icons/folders/pictures.ico",
+   "sha256": "727659961d7889267b30c9126a7161acb0998408ce6e0c68543d886080228201",
+   "size": 76297
+  },
+  {
+   "path": "Icons/folders/search.ico",
+   "sha256": "6180549e1909e7b7f48adee5ea613ebd848d6bcee87d278ff29a6be6ce870266",
+   "size": 70251
+  },
+  {
+   "path": "Icons/folders/share.ico",
+   "sha256": "0ad78835739ade539076ba38b0a830587c48da3b9e0d07dc455aee7137b379b9",
+   "size": 75630
+  },
+  {
+   "path": "Icons/folders/user.ico",
+   "sha256": "413e238be3ad1bff0973c2f7c9e8d830dcdcfca5d37c5ba4ec28023ce692a5a1",
+   "size": 70339
+  },
+  {
+   "path": "Icons/folders/videos.ico",
+   "sha256": "8202d241301c43d19f2bd6f87e59df7e283eb1c28805d9789891102186fce83a",
+   "size": 74423
+  },
+  {
+   "path": "Icons/folders/zip.ico",
+   "sha256": "2c523c9a07ac78bee9096bee88015683a3116fb196926b298366bf504126cd8f",
+   "size": 69770
+  },
+  {
+   "path": "Icons/objects/libraries/documents.ico",
+   "sha256": "b13670cc64f71f3ecda36429b9b7605dbb68feba62778ce20cb1997af20ff71f",
+   "size": 75547
+  },
+  {
+   "path": "Icons/objects/libraries/music.ico",
+   "sha256": "a0babd724481c6a4197f5561d466ab8ed466bdfde6c75f7cefdfccc163e2bc99",
+   "size": 81246
+  },
+  {
+   "path": "Icons/objects/libraries/pictures.ico",
+   "sha256": "3f9b8c0228ed166f2c07862c533034923a2448192f93153df8fa82ec83fc58ca",
+   "size": 75497
+  },
+  {
+   "path": "Icons/objects/libraries/videos.ico",
+   "sha256": "33704611cc1295aed516e1d90d3bc6853ce5cbc567af11278f1aec4c2327fbe5",
+   "size": 79890
+  },
+  {
+   "path": "Icons/objects/recyclebinempty.ico",
+   "sha256": "05c27e76daf5f938724b2f2bdc7338f4aa5c8ce4bf6ba3f238f5d1c3066fd9d5",
+   "size": 82024
+  },
+  {
+   "path": "Icons/objects/recyclebinfull.ico",
+   "sha256": "a28daa110b014a519bf3687076b06af52fd89ce8190c58c9ef32b3ed20ef2be2",
+   "size": 84820
+  }
+ ],
+ "roles": [
+  {
+   "name": "user-home",
+   "aliases": [],
+   "file": "Icons/folders/user.ico"
+  },
+  {
+   "name": "desktop",
+   "aliases": [
+    "user-desktop"
+   ],
+   "file": "Icons/folders/desktop.ico"
+  },
+  {
+   "name": "downloads",
+   "aliases": [
+    "folder-download",
+    "folder-downloads"
+   ],
+   "file": "Icons/folders/downloads.ico"
+  },
+  {
+   "name": "documents",
+   "aliases": [
+    "folder-documents"
+   ],
+   "file": "Icons/folders/documents.ico"
+  },
+  {
+   "name": "pictures",
+   "aliases": [
+    "folder-pictures"
+   ],
+   "file": "Icons/folders/pictures.ico"
+  },
+  {
+   "name": "music",
+   "aliases": [
+    "folder-music"
+   ],
+   "file": "Icons/folders/music.ico"
+  },
+  {
+   "name": "videos",
+   "aliases": [
+    "folder-videos"
+   ],
+   "file": "Icons/folders/videos.ico"
+  },
+  {
+   "name": "computer",
+   "aliases": [
+    "computer-laptop"
+   ],
+   "file": "Icons/devices/monitors/monitor.ico"
+  },
+  {
+   "name": "drive",
+   "aliases": [
+    "drive-harddisk"
+   ],
+   "file": "Icons/devices/drives/drive.ico"
+  },
+  {
+   "name": "optical-drive",
+   "aliases": [
+    "drive-optical",
+    "media-optical"
+   ],
+   "file": "Icons/devices/drives/disc.ico"
+  },
+  {
+   "name": "network",
+   "aliases": [
+    "network-workgroup",
+    "network-server",
+    "folder-network"
+   ],
+   "file": "Icons/folders/network.ico"
+  },
+  {
+   "name": "trash",
+   "aliases": [
+    "user-trash"
+   ],
+   "file": "Icons/objects/recyclebinempty.ico"
+  },
+  {
+   "name": "onedrive",
+   "aliases": [
+    "cloud"
+   ],
+   "file": "Icons/folders/onedrive.ico"
+  },
+  {
+   "name": "favorites",
+   "aliases": [
+    "bookmark-new",
+    "starred",
+    "emblem-favorite"
+   ],
+   "file": "Icons/folders/favorites.ico"
+  },
+  {
+   "name": "shared-folder",
+   "aliases": [
+    "folder-publicshare",
+    "public",
+    "folder-remote"
+   ],
+   "file": "Icons/folders/share.ico"
+  },
+  {
+   "name": "folder",
+   "aliases": [
+    "inode-directory",
+    "folder-templates"
+   ],
+   "file": "Icons/folders/folder.ico"
+  },
+  {
+   "name": "folder-open",
+   "aliases": [
+    "folder-drag-accept",
+    "folder-visiting"
+   ],
+   "file": "Icons/folders/folder.ico"
+  },
+  {
+   "name": "folder-empty",
+   "aliases": [
+    "inode-directory-empty"
+   ],
+   "file": "Icons/folders/folder.ico"
+  },
+  {
+   "name": "document-generic",
+   "aliases": [
+    "text-x-generic",
+    "application-x-generic",
+    "application-x-zerosize"
+   ],
+   "file": "Icons/files/generic.ico"
+  },
+  {
+   "name": "text-document",
+   "aliases": [
+    "text-plain",
+    "text-x-log",
+    "text-markdown"
+   ],
+   "file": "Icons/files/text.ico"
+  },
+  {
+   "name": "image",
+   "aliases": [
+    "image-x-generic"
+   ],
+   "file": "Icons/files/image.ico"
+  },
+  {
+   "name": "audio",
+   "aliases": [
+    "audio-x-generic"
+   ],
+   "file": "Icons/files/audio.ico"
+  },
+  {
+   "name": "video",
+   "aliases": [
+    "video-x-generic"
+   ],
+   "file": "Icons/files/video.ico"
+  },
+  {
+   "name": "archive",
+   "aliases": [
+    "application-zip",
+    "package-x-generic",
+    "application-x-compressed-tar",
+    "application-x-tar",
+    "application-x-7z-compressed",
+    "application-x-rar",
+    "application-gzip",
+    "application-x-xz",
+    "application-x-bzip",
+    "application-x-archive",
+    "application-x-cpio",
+    "application-vnd.rar"
+   ],
+   "file": "Icons/folders/zip.ico"
+  },
+  {
+   "name": "executable",
+   "aliases": [
+    "application-x-executable",
+    "application-x-sharedlib",
+    "application-x-ms-dos-executable",
+    "application-vnd.microsoft.portable-executable",
+    "application-x-msdownload",
+    "application-x-pie-executable",
+    "application-x-desktop"
+   ],
+   "file": "Icons/files/windowprogram.ico"
+  },
+  {
+   "name": "font",
+   "aliases": [
+    "font-x-generic",
+    "application-x-font-ttf",
+    "application-x-font-otf",
+    "font-ttf",
+    "font-otf",
+    "font-woff",
+    "font-woff2",
+    "application-font-woff"
+   ],
+   "file": "Icons/files/font.ico"
+  },
+  {
+   "name": "unknown",
+   "aliases": [
+    "application-octet-stream",
+    "application-x-unknown"
+   ],
+   "file": "Icons/files/generic.ico"
+  },
+  {
+   "name": "recycle-bin-empty",
+   "aliases": [],
+   "file": "Icons/objects/recyclebinempty.ico"
+  },
+  {
+   "name": "recycle-bin-full",
+   "aliases": [
+    "user-trash-full"
+   ],
+   "file": "Icons/objects/recyclebinfull.ico"
+  },
+  {
+   "name": "drive-system",
+   "aliases": [],
+   "file": "Icons/devices/drives/windows.ico"
+  },
+  {
+   "name": "drive-network",
+   "aliases": [],
+   "file": "Icons/devices/drives/network.ico"
+  },
+  {
+   "name": "drive-network-disconnected",
+   "aliases": [],
+   "file": "Icons/devices/drives/networkdelete.ico"
+  },
+  {
+   "name": "folder-with-items",
+   "aliases": [],
+   "file": "Icons/folders/filled.ico"
+  },
+  {
+   "name": "folder-zip",
+   "aliases": [],
+   "file": "Icons/folders/zip.ico"
+  },
+  {
+   "name": "folder-contacts",
+   "aliases": [],
+   "file": "Icons/folders/contacts.ico"
+  },
+  {
+   "name": "folder-saved-games",
+   "aliases": [],
+   "file": "Icons/folders/games.ico"
+  },
+  {
+   "name": "folder-links",
+   "aliases": [],
+   "file": "Icons/folders/links.ico"
+  },
+  {
+   "name": "folder-searches",
+   "aliases": [],
+   "file": "Icons/folders/search.ico"
+  },
+  {
+   "name": "library-documents",
+   "aliases": [],
+   "file": "Icons/objects/libraries/documents.ico"
+  },
+  {
+   "name": "library-pictures",
+   "aliases": [],
+   "file": "Icons/objects/libraries/pictures.ico"
+  },
+  {
+   "name": "library-music",
+   "aliases": [],
+   "file": "Icons/objects/libraries/music.ico"
+  },
+  {
+   "name": "library-videos",
+   "aliases": [],
+   "file": "Icons/objects/libraries/videos.ico"
+  },
+  {
+   "name": "file-unknown",
+   "aliases": [],
+   "file": "Icons/files/generic.ico"
+  },
+  {
+   "name": "file-zero",
+   "aliases": [],
+   "file": "Icons/files/generic.ico"
+  },
+  {
+   "name": "file-config",
+   "aliases": [],
+   "file": "Icons/files/configuration.ico"
+  },
+  {
+   "name": "file-lnk-overlay",
+   "aliases": [
+    "emblem-symbolic-link"
+   ],
+   "file": "Icons/emblems/shortcutsmall.ico"
+  },
+  {
+   "name": "dialog-warning",
+   "aliases": [],
+   "file": "Icons/emblems/alert.ico"
+  },
+  {
+   "name": "dialog-file-delete",
+   "aliases": [],
+   "file": "Icons/files/delete.ico"
+  }
+ ]
+}

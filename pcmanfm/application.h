@@ -52,6 +52,7 @@ class ProxyStyle: public QProxyStyle {
     Q_OBJECT
 public:
     ProxyStyle() : QProxyStyle() {}
+    explicit ProxyStyle(QStyle* base) : QProxyStyle(base) {}   // tests: a base style that asks for button icons
     virtual ~ProxyStyle() {}
     virtual int styleHint(StyleHint hint, const QStyleOption* option = nullptr, const QWidget* widget = nullptr, QStyleHintReturn* returnData = nullptr) const;
 };
@@ -143,10 +144,14 @@ public:
     }
 
     void updateFromSettings();
-    // Icon set (Settings Appearance/IconSet; EXPLORER_ICON_SET overrides it): true = hand-drawn clean set with Fluent fallback,
-    // false = Fluent. Updates the setting in memory (saving is the caller's job), reinstalls the icon theme, drops the libfm
-    // icon caches and sends QEvent::ThemeChange to every top-level window, so running windows redraw with the new set.
-    void setCleanIconSet(bool clean);
+    // Icon theme (Settings Appearance/IconTheme; EXPLORER_ICON_SET overrides it): true = the Windows icons the user downloaded (verified
+    // cache, loaded here; if it cannot be loaded the theme stays Fluent), false = Fluent. Saves the setting, reinstalls the icon
+    // theme, drops the libfm icon caches and sends QEvent::ThemeChange to every top-level window, so running windows redraw at once.
+    void setWindowsIconTheme(bool windows);
+    // Start-up: applies Appearance/IconTheme from the verified cache only (see the .cpp); init() runs it after the settings are loaded.
+    void applyIconThemeAtStartup();
+    // Set at startup when Windows was chosen but the cache did not verify (deleted, back to Fluent); shown once by a message box.
+    QString takeIconThemeNotice() { const QString text = iconThemeNotice_; iconThemeNotice_.clear(); return text; }
     void updateDesktopsFromSettings(bool changeSlide = true, bool allowShortcutRemoval = false);
 
     void openFolderInTerminal(Fm::FilePath path);
@@ -205,6 +210,7 @@ private:
     Fm::LibFmQt libFm_;
     Settings settings_;
     QString profileName_;
+    QString iconThemeNotice_;
     bool daemonMode_;
     bool enableDesktopManager_;
     QVector<DesktopWindow*> desktopWindows_;

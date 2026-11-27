@@ -326,7 +326,7 @@ private Q_SLOTS:
         for(QAction* a : m->actions()) {
             if(a->isSeparator()) continue;
             const QString t = NM::plain(a->text());
-            QCOMPARE(!a->icon().isNull(), ExplorerIcons::cleanSetActive() && t == QLatin1String("Abrir no Terminal"));   // only the clean set has the Windows glyph
+            QCOMPARE(!a->icon().isNull(), false && t == QLatin1String("Abrir no Terminal"));   // only the clean set has the Windows glyph
             QCOMPARE(a->menu() != nullptr, t == QLatin1String("Enviar para") || t == QLatin1String("Novo"));
             QCOMPARE(a->font().bold(), false);
         }

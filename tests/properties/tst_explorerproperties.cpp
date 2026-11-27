@@ -2,7 +2,7 @@
 // Windows 11 Propriedades dialog: real functions + measured geometry. Env: HOME/XDG/bus private (set in main()).
 #include "application.h"
 #include "explorericons.h"
-#include "explorercleanicon.h"
+#include "synthetic_windows_set.h"
 #include "explorerproperties.h"
 #include "explorertextfit.h"
 #include "mainwindow.h"
@@ -136,16 +136,6 @@ static QPointF subPixelPhase(QWidget* widget, const QRect& logical) {
 }
 static QImage grabBox(QCheckBox* check) { return grabRegion(check, boxRect(check)); }
 static QColor surroundOf(QCheckBox* check) { return grabRegion(check, QRect(-2, check->height() / 2, 1, 1)).pixelColor(0, 0); }
-// The environment wins over the preference, so tests switch both and restore the original value.
-struct SetOverride {
-    QByteArray previous = qgetenv("EXPLORER_ICON_SET");
-    bool had = qEnvironmentVariableIsSet("EXPLORER_ICON_SET");
-    void set(bool clean) { qputenv("EXPLORER_ICON_SET", clean ? "clean" : "fluent"); static_cast<Application*>(qApp)->setCleanIconSet(clean); }
-    ~SetOverride() {
-        if(had) qputenv("EXPLORER_ICON_SET", previous); else qunsetenv("EXPLORER_ICON_SET");
-        static_cast<Application*>(qApp)->setCleanIconSet(true);
-    }
-};
 // Opens the real default error prompt and hands the QMessageBox to `inspect` inside its event loop.
 static void withErrorBox(const std::function<void(QMessageBox*)>& inspect) {
     bool seen = false;
@@ -573,141 +563,14 @@ private Q_SLOTS:
         QVERIFY(QFile::exists(p("f.txt")));
     }
 
-    // ---- attributes
-    void classicCheckUsesTheCleanCheckboxArtAndFallsBackToFluentPainter() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        QVERIFY(touch(p("art.txt"), "r"));
-        auto* d = open({p("art.txt")});
-        d->show();
-        auto* ro = child<QCheckBox>(d, "propsReadOnly");
-        QVERIFY(ro && ro->isEnabled());
-        const qreal dpr = ro->devicePixelRatioF();
-        if(qEnvironmentVariableIsSet("QT_SCALE_FACTOR")) QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR").toDouble());   // qreal, não int
-        {   // o raster do motor sai na caixa física (13 x DPR, arredondado para cima) com o DPR pedido: não é 1x ampliado
-            const QPixmap pm = ExplorerIcons::icon(QStringLiteral("checkbox-checked")).pixmap(QSize(13, 13), dpr);
-            QCOMPARE(pm.size(), QSize(qCeil(13 * dpr), qCeil(13 * dpr)));
-            QCOMPARE(pm.devicePixelRatio(), dpr);
-        }
-        const double area = dpr * dpr;
-        const QColor surround = surroundOf(ro);   // fundo real da página, onde o contraste é medido
-        const auto expectedArt = [&](const char* name) {
-            QImage expected(QSize(15, 15) * dpr, QImage::Format_ARGB32_Premultiplied);   // 1 px de fundo além da arte (fase subpixel)
-            expected.setDevicePixelRatio(dpr);
-            expected.fill(surround);
-            QPainter painter(&expected);
-            painter.setRenderHint(QPainter::Antialiasing);   // as ClassicCheck::paintEvent
-            painter.translate(subPixelPhase(ro, boxRect(ro)));
-            ExplorerIcons::icon(QString::fromLatin1(name)).paint(&painter, QRect(0, 0, 13, 13));
-            return expected;
-        };
-        QVERIFY(!ro->isChecked());
-        const QImage off = grabBox(ro);
-        QVERIFY2(countRgb(off, 0x626262) >= int(16 * area), qPrintable(QString::number(countRgb(off, 0x626262))));
-        QCOMPARE(countRgb(off, 0x333333), 0);   // a borda do painter antigo
-        QVERIFY2(windowContains(ro, boxRect(ro), expectedArt("checkbox-unchecked")), "a arte desmarcada não aparece pixel a pixel na janela real");
-        ro->setChecked(true);
-        const QImage on = grabBox(ro);
-        QVERIFY2(countRgb(on, 0x005FB8) >= int(100 * area), qPrintable(QString::number(countRgb(on, 0x005FB8))));
-        QCOMPARE(countRgb(on, 0x0067c0), 0);
-        QVERIFY2(windowContains(ro, boxRect(ro), expectedArt("checkbox-checked")), "a arte marcada não aparece pixel a pixel na janela real");
-        const double cBorder = contrast(QColor(0x626262), surround), cFill = contrast(QColor(0x005FB8), surround);
-        qInfo().noquote() << QStringLiteral("contraste Propriedades (DPR %4, fundo medido no grab da janela): borda #626262 sobre %1 = %2:1; marcada #005FB8 = %3:1")
-                             .arg(surround.name()).arg(cBorder, 0, 'f', 2).arg(cFill, 0, 'f', 2).arg(dpr);
-        QVERIFY(cBorder >= 3.0 && cFill >= 3.0);
-        // O tri-state não tem SVG: o painter atual (traço branco sobre #0067c0), nos dois conjuntos.
-        ro->setTristate(true);
-        ro->setCheckState(Qt::PartiallyChecked);
-        const QImage partialClean = grabBox(ro);
-        QCOMPARE(countRgb(partialClean, 0x005FB8), 0);
-        QVERIFY(countRgb(partialClean, 0x0067c0) > 0);
-        ro->setTristate(false);
-        ro->setChecked(false);
-        // Troca ao vivo com o diálogo aberto.
-        set.set(false);
-        const QImage fluentOff = grabBox(ro);
-        QCOMPARE(countRgb(fluentOff, 0x626262), 0);
-        QVERIFY(countRgb(fluentOff, 0x333333) > 0);
-        ro->setChecked(true);
-        QCOMPARE(countRgb(grabBox(ro), 0x005FB8), 0);
-        QVERIFY(countRgb(grabBox(ro), 0x0067c0) > 0);
-        ro->setChecked(false);
-        set.set(true);
-        QCOMPARE(grabBox(ro), off);
-        // A caixa desabilitada (Oculto não existe no Linux) continua com o painter: não há arte capturada para ela.
-        auto* hidden = child<QCheckBox>(d, "propsHidden");
-        QVERIFY(hidden && !hidden->isEnabled());
-        QCOMPARE(countRgb(grabBox(hidden), 0x626262), 0);
-        // Alvo 2x explícito (só com DPR da janela inteiro: a 1,5 o fator do alvo não casa com o do widget e a checagem pixel a pixel acima cobre):
-        // o widget desenhado nele tem a arte nítida (26 px, linhas de 2 px) sem reescala borrada.
-        if(qFuzzyCompare(dpr, 1.0) || qFuzzyCompare(dpr, 2.0)) {
-        QImage target(ro->size() * 2, QImage::Format_ARGB32_Premultiplied);
-        target.setDevicePixelRatio(2);
-        target.fill(surround);
-        ro->render(&target);
-        const QImage region = target.copy(QRect(0, (ro->height() - 13) / 2 * 2, 26, 26));
-        QVERIFY2(countRgb(region, 0x626262) >= 80, qPrintable(QString::number(countRgb(region, 0x626262))));
-        }
-    }
 
-    void classicCheckKeepsThePainterWhenTheEngineYieldsNoIcon() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        const auto restore = qScopeGuard([old = ExplorerCleanIcon::resolver()] { ExplorerCleanIcon::resolver() = old; });
-        QVERIFY(touch(p("noart.txt"), "r"));
-        auto* d = open({p("noart.txt")});
-        d->show();
-        auto* ro = child<QCheckBox>(d, "propsReadOnly");
-        QVERIFY(ro);
-        QVERIFY(countRgb(grabBox(ro), 0x626262) > 0);   // com o motor: arte Clean
-        ExplorerCleanIcon::resolver() = [](const QString&) { return QIcon(); };
-        QVERIFY(ExplorerIcons::cleanSetActive());
-        QVERIFY(ExplorerCleanIcon::checkboxArt(ro).isNull());
-        const QImage off = grabBox(ro);
-        QCOMPARE(countRgb(off, 0x626262), 0);
-        QVERIFY2(countRgb(off, 0x333333) > 0, "sem ícone o painter antigo precisa desenhar a borda");
-        ro->setChecked(true);
-        const QImage on = grabBox(ro);
-        QCOMPARE(countRgb(on, 0x005FB8), 0);
-        QVERIFY2(countRgb(on, 0x0067c0) > 0, "sem ícone o painter antigo precisa preencher a caixa marcada");
-        ro->setChecked(false);
-    }
 
-    void errorPromptKeepsTheStyleWarningWhenTheEngineYieldsNoIcon() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        const auto restore = qScopeGuard([old = ExplorerCleanIcon::resolver()] { ExplorerCleanIcon::resolver() = old; });
-        ExplorerCleanIcon::resolver() = [](const QString&) { return QIcon(); };
-        withErrorBox([](QMessageBox* box) { QCOMPARE(box->icon(), QMessageBox::Warning); });
-    }
 
-    void errorPromptUsesTheCleanWarningIconAndFallsBack() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("este build não inclui o conjunto Clean");
-        SetOverride set;
-        set.set(true);
-        withErrorBox([](QMessageBox* box) {
-            const qreal dpr = box->devicePixelRatioF();
-            qInfo().noquote() << QStringLiteral("aviso Clean (DPR %1): pixmap %2").arg(dpr).arg(box->iconPixmap().width());
-            const QPixmap expected = ExplorerIcons::icon(QStringLiteral("dialog-warning")).pixmap(QSize(32, 32), dpr);
-            QVERIFY(!expected.isNull());
-            QCOMPARE(box->icon(), QMessageBox::NoIcon);   // setIconPixmap: arte Clean no lugar do ícone do estilo
-            const QPixmap got = box->iconPixmap();
-            QCOMPARE(got.size(), QSize(qRound(32 * dpr), qRound(32 * dpr)));
-            QCOMPARE(got.devicePixelRatio(), dpr);
-            QCOMPARE(got.toImage(), expected.toImage());
-        });
-        QVERIFY(!QTest::currentTestFailed());
-        set.set(false);   // sem arte Clean ativa: o QMessageBox::Warning padrão do estilo
-        withErrorBox([](QMessageBox* box) { QCOMPARE(box->icon(), QMessageBox::Warning); });
-    }
 
     void readOnlyFileApplyAndRestore() {
         QVERIFY(touch(p("ro.txt"), "r"));
         auto* d = open({p("ro.txt")});
-        const bool cleanArt = ExplorerIcons::cleanSetActive();   // grab() do widget real: a caixa D5 acompanha o estado real
+        const bool cleanArt = false;   // grab() do widget real: a caixa D5 acompanha o estado real
         if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d, "propsReadOnly")), 0x626262) > 0);
         child<QCheckBox>(d, "propsReadOnly")->setChecked(true);
         if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d, "propsReadOnly")), 0x005FB8) > 0);
@@ -1307,201 +1170,7 @@ private Q_SLOTS:
         QApplication::setPalette(saved);
     }
 
-    void openPropertiesRefreshesIconLabels_data() {
-        QTest::addColumn<bool>("titleIcon");
-        QTest::addColumn<bool>("securityOpen");
-        QTest::newRow("title-16px") << true << false;
-        QTest::newRow("general-32px") << false << false;
-        QTest::newRow("general-32px-while-on-security") << false << true;
-    }
-    void openPropertiesRefreshesIconLabels() {
-        QFETCH(bool, titleIcon);
-        QFETCH(bool, securityOpen);
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("requires both icon sets");
-        auto* app = static_cast<Application*>(qApp);
-        const auto restore = qScopeGuard([app, previous = app->settings().cleanIconSet()] { app->setCleanIconSet(previous); });
-        app->setCleanIconSet(true);
-        QVERIFY(QDir().mkpath(p("live-props")));
-        QVERIFY(touch(p("live-props/keep.txt")));
-        const auto info = infoFor(p("live-props"));
-        QVERIFY(info->icon());
-        QPointer<QDialog> dialog = showExplorerProperties(info, nullptr);
-        QVERIFY(dialog);
-        QVERIFY(QTest::qWaitForWindowExposed(dialog));
-        auto* generalIcon = child<QLabel>(dialog, "propsIcon");
-        auto* title = child<QWidget>(dialog, "propsTitle");
-        QVERIFY(generalIcon && title);
-        QLabel* label = generalIcon;
-        if(titleIcon) {
-            label = nullptr;
-            for(auto* candidate : title->findChildren<QLabel*>(QString(), Qt::FindDirectChildrenOnly)) {
-                if(candidate->size() == QSize(16, 16)) label = candidate;
-            }
-        }
-        QVERIFY(label);
-        auto* name = child<QLineEdit>(dialog, "propsName");
-        auto* readOnly = child<QCheckBox>(dialog, "propsReadOnly");
-        auto* apply = child<QPushButton>(dialog, "propsApply");
-        auto* tabs = child<QWidget>(dialog, "propsTabs");
-        auto* classes = child<QListWidget>(dialog, "propsClasses");
-        QVERIFY(name && readOnly && apply && tabs && classes);
-        QTRY_COMPARE(child<QLabel>(dialog, "propsContains")->text(), QStringLiteral("1 Arquivo, 0 Pastas"));
-        const QString originalTitle = dialog->windowTitle();
-        const QString originalSize = child<QLabel>(dialog, "propsSize")->text();
-        const auto cleanPixmap = label->pixmap().toImage();
-        QVERIFY(!cleanPixmap.isNull());
-        QCoreApplication::processEvents();
-        const auto cleanPixels = paintedRegion(label, label->rect());
-        QVERIFY(!cleanPixels.isNull());
-        name->setFocus();
-        name->selectAll();
-        QTest::keyClicks(name, QStringLiteral("unsaved name"));
-        name->setSelection(2, 4);
-        readOnly->setChecked(true);
-        QVERIFY(apply->isEnabled());
-        if(securityOpen) {
-            QTest::mouseClick(tabs, Qt::LeftButton, {}, QPoint(60, 9));
-            QVERIFY(classes->isVisible());
-            classes->setCurrentRow(1);
-        }
-        app->setCleanIconSet(false);
-        const auto fluentPixmap = info->icon()->qicon().pixmap(label->size()).toImage();
-        QVERIFY(!fluentPixmap.isNull());
-        QVERIFY(cleanPixmap != fluentPixmap);   // fixture actually has different artwork at this size
-        QVERIFY(dialog && dialog->isVisible());
-        QCOMPARE(dialog->windowTitle(), originalTitle);
-        QCOMPARE(child<QLabel>(dialog, "propsSize")->text(), originalSize);
-        QCOMPARE(name->text(), QStringLiteral("unsaved name"));
-        QVERIFY(readOnly->isChecked() && apply->isEnabled());
-        if(securityOpen) {
-            QVERIFY(classes->isVisible() && !label->isVisible());
-            QCOMPARE(classes->currentRow(), 1);
-        } else {
-            QVERIFY(name->hasFocus());
-            QCOMPARE(name->selectionStart(), 2);
-            QCOMPARE(name->selectedText(), QStringLiteral("save"));
-        }
-        QVERIFY2(label->pixmap().toImage() == fluentPixmap, "O QLabel reteve o pixmap anterior à troca");
-        if(securityOpen) QTest::mouseClick(tabs, Qt::LeftButton, {}, QPoint(20, 9));
-        QVERIFY(label->isVisible());
-        QTRY_VERIFY(!paintedRegion(label, label->rect()).isNull() && paintedRegion(label, label->rect()) != cleanPixels);
-        app->setCleanIconSet(true);
-        QCOMPARE(label->pixmap().toImage(), cleanPixmap);
-        QTRY_COMPARE(paintedRegion(label, label->rect()), cleanPixels);
-        QVERIFY(QFile::exists(p("live-props/keep.txt")));   // switching did not apply the pending edit
-    }
 
-    void existingWindowsRefreshSeparateSurfaces() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("requires both icon sets");
-        auto* app = static_cast<Application*>(qApp);
-        const auto restore = qScopeGuard([app, previous = app->settings().cleanIconSet()] { app->setCleanIconSet(previous); });
-        app->setCleanIconSet(true);
-        QVERIFY(QDir().mkpath(p("live-windows/folder")));
-        QVERIFY(touch(p("live-windows/selected.txt")));
-        const auto path = Fm::FilePath::fromLocalPath(QFile::encodeName(p("live-windows")).constData());
-        MainWindow first(path), second(path);
-        struct Surface {
-            QToolButton* refresh;
-            QAbstractItemView* list;
-            QModelIndex folder;
-            QMenu* more;
-            QAction* favorite;
-        };
-        const auto capture = [](const Surface& s) {
-            QCoreApplication::processEvents();
-            const QRect row = s.list->visualRect(s.folder);
-            const QImage bar = paintedRegion(s.refresh, s.refresh->rect());
-            const QImage list = paintedRegion(s.list->viewport(), row.intersected(s.list->viewport()->rect()));
-            s.more->popup(s.refresh->mapToGlobal(QPoint(0, s.refresh->height())));
-            const bool exposed = QTest::qWaitForWindowExposed(s.more);
-            QRect iconLane = s.more->actionGeometry(s.favorite);
-            iconLane.setWidth(qMin(iconLane.width(), 30));
-            const QImage popup = exposed ? paintedRegion(s.more, iconLane) : QImage();
-            s.more->hide();
-            QCoreApplication::processEvents();
-            return std::array{bar, list, popup};
-        };
-        std::array<Surface, 2> surfaces;
-        const std::array windows{&first, &second};
-        for(size_t i = 0; i < windows.size(); ++i) {
-            auto* window = windows[i];
-            window->resize(900, 560);
-            window->show();
-            QVERIFY(QTest::qWaitForWindowExposed(window));
-            auto* page = window->currentPage();
-            QVERIFY(page);
-            page->setViewMode(Fm::FolderView::DetailedListMode);
-            auto* view = page->folderView();
-            QTRY_VERIFY(view->childView()->model() && view->childView()->model()->rowCount() == 2);
-            auto* refresh = window->findChild<QToolButton*>(QStringLiteral("explorerRefresh"));
-            auto* list = view->childView();
-            auto* more = window->findChild<QMenu*>(QStringLiteral("explorerMoreMenu"));
-            QVERIFY(refresh && refresh->isVisible() && list->isVisible() && more);
-            QAction* favorite = nullptr;
-            for(auto* action : more->actions()) if(action->text() == window->tr("Adicionar a favoritos")) favorite = action;
-            QVERIFY(favorite && !favorite->icon().isNull());
-            auto* model = list->model();
-            auto folder = model->index(0, 0);
-            auto file = model->index(1, 0);
-            if(folder.data().toString() != QStringLiteral("folder")) std::swap(folder, file);
-            QCOMPARE(folder.data().toString(), QStringLiteral("folder"));
-            QCOMPARE(file.data().toString(), QStringLiteral("selected.txt"));
-            QVERIFY(!list->visualRect(folder).isEmpty());
-            list->selectionModel()->select(file, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
-            surfaces[i] = {refresh, list, folder, more, favorite};
-        }
-        const auto info = infoFor(p("live-windows/folder"));
-        QPointer<QDialog> dialog = showExplorerProperties(info, &first);
-        QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
-        auto* label = child<QLabel>(dialog, "propsIcon");
-        auto* name = child<QLineEdit>(dialog, "propsName");
-        QVERIFY(label && name);
-        name->setText(QStringLiteral("edição pendente"));
-        QCoreApplication::processEvents();
-        const auto cleanLabel = paintedRegion(label, label->rect());
-        QVERIFY(!cleanLabel.isNull());
-        const auto clean1 = capture(surfaces[0]);
-        const auto clean2 = capture(surfaces[1]);
-        const std::array<const char*, 3> regions{"botão de navegação", "linha da lista", "ícone do menu Mais reaberto"};
-        for(const auto& shot : {clean1, clean2}) for(size_t i = 0; i < regions.size(); ++i) QVERIFY2(!shot[i].isNull(), regions[i]);
-        const auto iconPixels = [](MainWindow* w) { return w->windowHandle()->icon().pixmap(32, 32).toImage(); };
-        const auto cleanIcon = iconPixels(&first);
-        QVERIFY(!cleanIcon.isNull());
-        QCOMPARE(iconPixels(&second), cleanIcon);
-        QSignalSpy firstIconChanged(&first, &QWidget::windowIconChanged);
-        QSignalSpy secondIconChanged(&second, &QWidget::windowIconChanged);
-        const auto firstKey = first.windowHandle()->icon().cacheKey();
-        const auto secondKey = second.windowHandle()->icon().cacheKey();
-        app->setCleanIconSet(false);
-        const auto fluent1 = capture(surfaces[0]);
-        const auto fluent2 = capture(surfaces[1]);
-        QVERIFY(dialog && dialog->isVisible());
-        QCOMPARE(name->text(), QStringLiteral("edição pendente"));
-        for(size_t i = 0; i < regions.size(); ++i) {
-            QVERIFY2(!fluent1[i].isNull() && fluent1[i] != clean1[i], regions[i]);
-            QVERIFY2(!fluent2[i].isNull() && fluent2[i] != clean2[i], regions[i]);
-            qInfo("Clean → Fluent nas duas janelas: %s", regions[i]);
-        }
-        QVERIFY(!iconPixels(&first).isNull() && iconPixels(&first) != cleanIcon);
-        QCOMPARE(iconPixels(&second), iconPixels(&first));
-        // The dynamic engine paints new pixels even with the old QIcon. It must also be republished to QWindow.
-        QCOMPARE(firstIconChanged.count(), 1);
-        QCOMPARE(secondIconChanged.count(), 1);
-        QVERIFY(first.windowHandle()->icon().cacheKey() != firstKey);
-        QVERIFY(second.windowHandle()->icon().cacheKey() != secondKey);
-        QTRY_VERIFY(!paintedRegion(label, label->rect()).isNull() && paintedRegion(label, label->rect()) != cleanLabel);
-        app->setCleanIconSet(true);
-        QVERIFY(capture(surfaces[0]) == clean1);
-        QVERIFY(capture(surfaces[1]) == clean2);
-        QCOMPARE(iconPixels(&first), cleanIcon);
-        QCOMPARE(iconPixels(&second), cleanIcon);
-        QCOMPARE(firstIconChanged.count(), 2);
-        QCOMPARE(secondIconChanged.count(), 2);
-        QVERIFY(dialog && dialog->isVisible());
-        QCOMPARE(name->text(), QStringLiteral("edição pendente"));
-        QTRY_COMPARE(paintedRegion(label, label->rect()), cleanLabel);
-        qInfo("Clean restaurado nas duas janelas, no menu e em Propriedades; ícones republicados em QWindow");
-    }
 
     // ---- entry points really reach the new dialog (and never Fm::FilePropsDialog)
     static int legacyDialogs() {
@@ -1578,6 +1247,203 @@ private Q_SLOTS:
         QVERIFY2(catcher.triggered, "right-click did not build a Fm::FileMenu");
         QVERIFY2(ours(), "context-menu Propriedades did not open the new dialog");
         QCOMPARE(legacyDialogs(), 0);
+    }
+
+    void openPropertiesRefreshesIconLabels_data() {
+        QTest::addColumn<bool>("titleIcon");
+        QTest::addColumn<bool>("securityOpen");
+        QTest::newRow("title-16px") << true << false;
+        QTest::newRow("general-32px") << false << false;
+        QTest::newRow("general-32px-while-on-security") << false << true;
+    }
+    void openPropertiesRefreshesIconLabels() {
+        QFETCH(bool, titleIcon);
+        QFETCH(bool, securityOpen);
+        SyntheticWindows::Set windowsSet;
+        QVERIFY(windowsSet.ok());
+        auto* app = static_cast<Application*>(qApp);
+        const auto restore = qScopeGuard([app, previous = app->settings().windowsIconTheme()] { app->setWindowsIconTheme(previous); });
+        app->setWindowsIconTheme(true);
+        QVERIFY(QDir().mkpath(p("live-props")));
+        QVERIFY(touch(p("live-props/keep.txt")));
+        const auto info = infoFor(p("live-props"));
+        QVERIFY(info->icon());
+        QPointer<QDialog> dialog = showExplorerProperties(info, nullptr);
+        QVERIFY(dialog);
+        QVERIFY(QTest::qWaitForWindowExposed(dialog));
+        auto* generalIcon = child<QLabel>(dialog, "propsIcon");
+        auto* title = child<QWidget>(dialog, "propsTitle");
+        QVERIFY(generalIcon && title);
+        QLabel* label = generalIcon;
+        if(titleIcon) {
+            label = nullptr;
+            for(auto* candidate : title->findChildren<QLabel*>(QString(), Qt::FindDirectChildrenOnly)) {
+                if(candidate->size() == QSize(16, 16)) label = candidate;
+            }
+        }
+        QVERIFY(label);
+        auto* name = child<QLineEdit>(dialog, "propsName");
+        auto* readOnly = child<QCheckBox>(dialog, "propsReadOnly");
+        auto* apply = child<QPushButton>(dialog, "propsApply");
+        auto* tabs = child<QWidget>(dialog, "propsTabs");
+        auto* classes = child<QListWidget>(dialog, "propsClasses");
+        QVERIFY(name && readOnly && apply && tabs && classes);
+        QTRY_COMPARE(child<QLabel>(dialog, "propsContains")->text(), QStringLiteral("1 Arquivo, 0 Pastas"));
+        const QString originalTitle = dialog->windowTitle();
+        const QString originalSize = child<QLabel>(dialog, "propsSize")->text();
+        const auto cleanPixmap = label->pixmap().toImage();
+        QVERIFY(!cleanPixmap.isNull());
+        QCoreApplication::processEvents();
+        const auto cleanPixels = paintedRegion(label, label->rect());
+        QVERIFY(!cleanPixels.isNull());
+        name->setFocus();
+        name->selectAll();
+        QTest::keyClicks(name, QStringLiteral("unsaved name"));
+        name->setSelection(2, 4);
+        readOnly->setChecked(true);
+        QVERIFY(apply->isEnabled());
+        if(securityOpen) {
+            QTest::mouseClick(tabs, Qt::LeftButton, {}, QPoint(60, 9));
+            QVERIFY(classes->isVisible());
+            classes->setCurrentRow(1);
+        }
+        app->setWindowsIconTheme(false);
+        const auto fluentPixmap = info->icon()->qicon().pixmap(label->size()).toImage();
+        QVERIFY(!fluentPixmap.isNull());
+        QVERIFY(cleanPixmap != fluentPixmap);   // fixture actually has different artwork at this size
+        QVERIFY(dialog && dialog->isVisible());
+        QCOMPARE(dialog->windowTitle(), originalTitle);
+        QCOMPARE(child<QLabel>(dialog, "propsSize")->text(), originalSize);
+        QCOMPARE(name->text(), QStringLiteral("unsaved name"));
+        QVERIFY(readOnly->isChecked() && apply->isEnabled());
+        if(securityOpen) {
+            QVERIFY(classes->isVisible() && !label->isVisible());
+            QCOMPARE(classes->currentRow(), 1);
+        } else {
+            QVERIFY(name->hasFocus());
+            QCOMPARE(name->selectionStart(), 2);
+            QCOMPARE(name->selectedText(), QStringLiteral("save"));
+        }
+        QVERIFY2(label->pixmap().toImage() == fluentPixmap, "O QLabel reteve o pixmap anterior à troca");
+        if(securityOpen) QTest::mouseClick(tabs, Qt::LeftButton, {}, QPoint(20, 9));
+        QVERIFY(label->isVisible());
+        QTRY_VERIFY(!paintedRegion(label, label->rect()).isNull() && paintedRegion(label, label->rect()) != cleanPixels);
+        app->setWindowsIconTheme(true);
+        QCOMPARE(label->pixmap().toImage(), cleanPixmap);
+        QTRY_COMPARE(paintedRegion(label, label->rect()), cleanPixels);
+        QVERIFY(QFile::exists(p("live-props/keep.txt")));   // switching did not apply the pending edit
+    }
+    void existingWindowsRefreshSeparateSurfaces() {
+        SyntheticWindows::Set windowsSet;
+        QVERIFY(windowsSet.ok());
+        auto* app = static_cast<Application*>(qApp);
+        const auto restore = qScopeGuard([app, previous = app->settings().windowsIconTheme()] { app->setWindowsIconTheme(previous); });
+        app->setWindowsIconTheme(true);
+        QVERIFY(QDir().mkpath(p("live-windows/folder")));
+        QVERIFY(touch(p("live-windows/selected.txt")));
+        const auto path = Fm::FilePath::fromLocalPath(QFile::encodeName(p("live-windows")).constData());
+        MainWindow first(path), second(path);
+        struct Surface {
+            QToolButton* refresh;
+            QAbstractItemView* list;
+            QModelIndex folder;
+            QMenu* more;
+            QAction* favorite;
+        };
+        const auto capture = [](const Surface& s) {
+            QCoreApplication::processEvents();
+            const QRect row = s.list->visualRect(s.folder);
+            const QImage bar = paintedRegion(s.refresh, s.refresh->rect());
+            const QImage list = paintedRegion(s.list->viewport(), row.intersected(s.list->viewport()->rect()));
+            s.more->popup(s.refresh->mapToGlobal(QPoint(0, s.refresh->height())));
+            const bool exposed = QTest::qWaitForWindowExposed(s.more);
+            QRect iconLane = s.more->actionGeometry(s.favorite);
+            iconLane.setWidth(qMin(iconLane.width(), 30));
+            const QImage popup = exposed ? paintedRegion(s.more, iconLane) : QImage();
+            s.more->hide();
+            QCoreApplication::processEvents();
+            return std::array{bar, list, popup};
+        };
+        std::array<Surface, 2> surfaces;
+        const std::array windows{&first, &second};
+        for(size_t i = 0; i < windows.size(); ++i) {
+            auto* window = windows[i];
+            window->resize(900, 560);
+            window->show();
+            QVERIFY(QTest::qWaitForWindowExposed(window));
+            auto* page = window->currentPage();
+            QVERIFY(page);
+            page->setViewMode(Fm::FolderView::DetailedListMode);
+            auto* view = page->folderView();
+            QTRY_VERIFY(view->childView()->model() && view->childView()->model()->rowCount() == 2);
+            auto* refresh = window->findChild<QToolButton*>(QStringLiteral("explorerRefresh"));
+            auto* list = view->childView();
+            auto* more = window->findChild<QMenu*>(QStringLiteral("explorerMoreMenu"));
+            QVERIFY(refresh && refresh->isVisible() && list->isVisible() && more);
+            QAction* favorite = nullptr;
+            for(auto* action : more->actions()) if(action->text() == window->tr("Adicionar a favoritos")) favorite = action;
+            QVERIFY(favorite && !favorite->icon().isNull());
+            auto* model = list->model();
+            auto folder = model->index(0, 0);
+            auto file = model->index(1, 0);
+            if(folder.data().toString() != QStringLiteral("folder")) std::swap(folder, file);
+            QCOMPARE(folder.data().toString(), QStringLiteral("folder"));
+            QCOMPARE(file.data().toString(), QStringLiteral("selected.txt"));
+            QVERIFY(!list->visualRect(folder).isEmpty());
+            list->selectionModel()->select(file, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            surfaces[i] = {refresh, list, folder, more, favorite};
+        }
+        const auto info = infoFor(p("live-windows/folder"));
+        QPointer<QDialog> dialog = showExplorerProperties(info, &first);
+        QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
+        auto* label = child<QLabel>(dialog, "propsIcon");
+        auto* name = child<QLineEdit>(dialog, "propsName");
+        QVERIFY(label && name);
+        name->setText(QStringLiteral("edição pendente"));
+        QCoreApplication::processEvents();
+        const auto cleanLabel = paintedRegion(label, label->rect());
+        QVERIFY(!cleanLabel.isNull());
+        const auto clean1 = capture(surfaces[0]);
+        const auto clean2 = capture(surfaces[1]);
+        const std::array<const char*, 3> regions{"botão de navegação", "linha da lista", "ícone do menu Mais reaberto"};
+        for(const auto& shot : {clean1, clean2}) for(size_t i = 0; i < regions.size(); ++i) QVERIFY2(!shot[i].isNull(), regions[i]);
+        const auto iconPixels = [](MainWindow* w) { return w->windowHandle()->icon().pixmap(32, 32).toImage(); };
+        const auto cleanIcon = iconPixels(&first);
+        QVERIFY(!cleanIcon.isNull());
+        QCOMPARE(iconPixels(&second), cleanIcon);
+        QSignalSpy firstIconChanged(&first, &QWidget::windowIconChanged);
+        QSignalSpy secondIconChanged(&second, &QWidget::windowIconChanged);
+        const auto firstKey = first.windowHandle()->icon().cacheKey();
+        const auto secondKey = second.windowHandle()->icon().cacheKey();
+        app->setWindowsIconTheme(false);
+        const auto fluent1 = capture(surfaces[0]);
+        const auto fluent2 = capture(surfaces[1]);
+        QVERIFY(dialog && dialog->isVisible());
+        QCOMPARE(name->text(), QStringLiteral("edição pendente"));
+        for(size_t i = 0; i < regions.size(); ++i) {
+            QVERIFY2(!fluent1[i].isNull() && fluent1[i] != clean1[i], regions[i]);
+            QVERIFY2(!fluent2[i].isNull() && fluent2[i] != clean2[i], regions[i]);
+            qInfo("Clean → Fluent nas duas janelas: %s", regions[i]);
+        }
+        QVERIFY(!iconPixels(&first).isNull() && iconPixels(&first) != cleanIcon);
+        QCOMPARE(iconPixels(&second), iconPixels(&first));
+        // The dynamic engine paints new pixels even with the old QIcon. It must also be republished to QWindow.
+        QCOMPARE(firstIconChanged.count(), 1);
+        QCOMPARE(secondIconChanged.count(), 1);
+        QVERIFY(first.windowHandle()->icon().cacheKey() != firstKey);
+        QVERIFY(second.windowHandle()->icon().cacheKey() != secondKey);
+        QTRY_VERIFY(!paintedRegion(label, label->rect()).isNull() && paintedRegion(label, label->rect()) != cleanLabel);
+        app->setWindowsIconTheme(true);
+        QVERIFY(capture(surfaces[0]) == clean1);
+        QVERIFY(capture(surfaces[1]) == clean2);
+        QCOMPARE(iconPixels(&first), cleanIcon);
+        QCOMPARE(iconPixels(&second), cleanIcon);
+        QCOMPARE(firstIconChanged.count(), 2);
+        QCOMPARE(secondIconChanged.count(), 2);
+        QVERIFY(dialog && dialog->isVisible());
+        QCOMPARE(name->text(), QStringLiteral("edição pendente"));
+        QTRY_COMPARE(paintedRegion(label, label->rect()), cleanLabel);
+        qInfo("Clean restaurado nas duas janelas, no menu e em Propriedades; ícones republicados em QWindow");
     }
 };
 

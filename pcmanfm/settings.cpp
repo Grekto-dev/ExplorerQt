@@ -232,8 +232,9 @@ bool Settings::loadFile(QString filePath) {
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("Appearance"));
-    // Anything but an explicit "fluent" keeps the default (clean); the build may not even contain the clean set.
-    cleanIconSet_ = settings.value(QStringLiteral("IconSet"), QStringLiteral("clean")).toString().trimmed().compare(QStringLiteral("fluent"), Qt::CaseInsensitive) != 0;
+    // Appearance/IconTheme: "windows" only when written exactly so; anything else (absent, unknown, the old Appearance/IconSet key
+    // of the removed "clean" theme) is Fluent. Reading never triggers a download: the app verifies the cache before it applies it.
+    windowsIconTheme_ = settings.value(QStringLiteral("IconTheme")).toString().trimmed().compare(QStringLiteral("windows"), Qt::CaseInsensitive) == 0;
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("Behavior"));
@@ -438,7 +439,8 @@ bool Settings::saveFile(QString filePath) {
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("Appearance"));
-    settings.setValue(QStringLiteral("IconSet"), cleanIconSet_ ? QStringLiteral("clean") : QStringLiteral("fluent"));
+    settings.remove(QStringLiteral("IconSet"));   // the old "clean" theme key
+    settings.setValue(QStringLiteral("IconTheme"), windowsIconTheme_ ? QStringLiteral("windows") : QStringLiteral("fluent"));
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("Behavior"));

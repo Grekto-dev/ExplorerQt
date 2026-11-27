@@ -22,6 +22,12 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include "explorericons.h"
+#include "explorericontheme.h"
+#include <QComboBox>
+#include <QLabel>
+#include <QPointer>
+#include <QSignalBlocker>
+#include <QVBoxLayout>
 #include "application.h"
 #include "settings.h"
 #include <QPushButton>
@@ -86,22 +92,43 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
 PreferencesDialog::~PreferencesDialog() = default;
 
 void PreferencesDialog::initIconThemes(Settings& settings) {
-    // check if auto-detection is done (for example, from xsettings)
-    if(settings.useFallbackIconTheme()) { // auto-detection failed
-        // The application icon theme is the bundled Fluent one (light/dark follow the colour scheme, see
-        // ExplorerIcons::installTheme()). It is not user-selectable: listing installed themes here made OK swap it for
-        // a random installed theme and persist FallbackIconThemeName. Show the embedded theme, disabled.
-        ui.iconTheme->clear();
-        ui.iconTheme->addItem(ExplorerIcons::cleanSetActive() ? tr("Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)")
-                                                               : tr("Fluent (built-in, follows the light/dark scheme)"), ExplorerIcons::themeName(false));
-        ui.iconTheme->setCurrentIndex(0);
-        ui.iconTheme->setEnabled(false);
-        ui.iconTheme->setToolTip(tr("The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options > General."));
-    }
-    else { // auto-detection of icon theme works, hide the fallback icon theme combo box.
-        ui.iconThemeLabel->hide();
-        ui.iconTheme->hide();
-    }
+    // The application icon theme is Fluent (default) or the Windows icons the user downloads after the disclaimer popup. The choice is live and
+    // immediate (it does not wait for OK, like "Remover ícones baixados"): selecting Windows from Fluent always opens the popup first.
+    // Nothing here writes FallbackIconThemeName or swaps in an installed system theme.
+    ui.iconThemeLabel->setText(tr("Tema de ícones:"));
+    ui.iconThemeLabel->show();
+    ui.iconTheme->show();
+    ui.iconTheme->clear();
+    ui.iconTheme->addItem(ExplorerIconTheme::comboFluentText(), QStringLiteral("fluent"));
+    ui.iconTheme->addItem(ExplorerIconTheme::comboWindowsText(), QStringLiteral("windows"));
+    ui.iconTheme->setToolTip(ExplorerIconTheme::windowsNote());
+    auto* note = new QWidget(ui.groupBox_2);
+    auto* noteLayout = new QVBoxLayout(note);
+    noteLayout->setContentsMargins(0, 0, 0, 0);
+    auto* noteLabel = new QLabel(ExplorerIconTheme::windowsNote(), note);
+    noteLabel->setObjectName(QStringLiteral("iconThemeNote"));
+    noteLabel->setWordWrap(true);
+    auto* remove = new QPushButton(ExplorerIconTheme::removeButtonText(), note);
+    remove->setObjectName(QStringLiteral("iconThemeRemove"));
+    remove->setAutoDefault(false);
+    noteLayout->addWidget(noteLabel);
+    noteLayout->addWidget(remove, 0, Qt::AlignLeft);
+    ui.formLayout_2->insertRow(1, QString(), note);
+    const QPointer<QComboBox> combo = ui.iconTheme;
+    const auto sync = [combo, remove] {
+        if(!combo) return;
+        const QSignalBlocker block(combo);
+        combo->setCurrentIndex(ExplorerIconTheme::windowsActive() ? 1 : 0);
+        remove->setEnabled(ExplorerIconTheme::hasDownloaded());
+    };
+    sync();
+    connect(ui.iconTheme, &QComboBox::activated, this, [this, combo, sync](int index) {
+        if(index == 1) ExplorerIconTheme::requestWindows(this);
+        else ExplorerIconTheme::useFluent();
+        sync();
+    });
+    connect(remove, &QPushButton::clicked, this, [sync] { ExplorerIconTheme::removeDownloaded(); sync(); });
+    connect(ExplorerIconTheme::instance(), &ExplorerIconTheme::changed, this, sync);
 
     ui.hMargin->setValue(settings.folderViewCellMargins().width());
     ui.vMargin->setValue(settings.folderViewCellMargins().height());

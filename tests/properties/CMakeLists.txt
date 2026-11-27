@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 add_executable(tst_explorerproperties tst_explorerproperties.cpp)
+target_include_directories(tst_explorerproperties PRIVATE ${PROJECT_SOURCE_DIR}/tests/common)
 target_link_libraries(tst_explorerproperties PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-properties COMMAND tst_explorerproperties)
 set_tests_properties(explorer-properties PROPERTIES TIMEOUT 90

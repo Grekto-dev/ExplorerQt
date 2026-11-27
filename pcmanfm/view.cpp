@@ -32,7 +32,6 @@
 #include "explorerproperties.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
-#include "explorercleanicon.h"
 #include "explorercontextmenu.h"
 #include <QAction>
 #include <QApplication>
@@ -63,10 +62,8 @@
 namespace PCManFM {
 namespace {
 
-// D6 modern context menu: the clean art (`open-in-new-tab`, `open-in-new-window`, `terminal`) only while the clean set is active and has
-// the name; otherwise the previous freedesktop name resolves through the icon theme exactly as before.
-QIcon menuIcon(const QString& cleanName, const QString& themeName) {
-    if(const QIcon art = ExplorerCleanIcon::cleanArt(cleanName); !art.isNull()) return art;
+// Modern context menu: the freedesktop name resolves through the icon theme.
+QIcon menuIcon(const QString& /*role*/, const QString& themeName) {
     return QIcon::fromTheme(themeName);
 }
 

@@ -186,94 +186,27 @@ public:
 private:
     QString name_;
 };
-// The clean chevron-down keeps 4.6x2.3 units of ink in a 16-unit box; drawn this much larger it reads as the 5-7 px Windows chevron.
 // Wave 11 (item L, user request): the advanced-menu chevron ("Menu avançado") sits on the address row, right of the search field. Glyph = the old
 // 20 px x 1.7; a 40x40 plate in the 48 px row; the search field gave up the plate width + the 8 px gap that separates every pair of fields of the row.
 constexpr int kAdvancedIconSize = 34;
 constexpr int kAdvancedButtonSize = 40;
 constexpr int kRowGap = 8;
 constexpr int kSearchWidth = 253 - (kAdvancedButtonSize + kRowGap);   // 253 measured before the chevron moved in: 205
-constexpr qreal kCleanChevronScale = 1.5;   // design box 16 -> 24; the 20 px icon of the advanced button is drawn at 24/20 so it matches the QSS indicator
-// The seam between a legacy painter/icon and the clean artwork: the clean SVG is used only while the clean set is active AND `cleanName`
-// has clean art, decided at every use (a QIcon built once follows a live Clean <-> Fluent switch); otherwise the legacy icon answers
-// exactly as before. The clean icon is the icon engine of ExplorerIcons (sizes, DPR, dark variant, Disabled fade).
-class SeamIcon final : public QIconEngine {
-public:
-    // `cleanScale` > 1 draws the clean art that much larger around the same centre inside the requested box (glyphs whose ink is a small part of
-    // their 16-unit design box, like the dropdown chevron); the legacy icon is never scaled.
-    SeamIcon(QString cleanName, QIcon legacy, qreal cleanScale = 1.0) : cleanName_(std::move(cleanName)), legacy_(std::move(legacy)), scale_(cleanScale) {}
-    QIconEngine* clone() const override { return new SeamIcon(cleanName_, legacy_, scale_); }
-    QString key() const override { return QStringLiteral("explorer-seam"); }
-    QString iconName() override { return {}; }
-    bool isNull() override { return false; }
-    QSize actualSize(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return current().actualSize(size, mode, state); }
-    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return current().availableSizes(mode, state); }
-    // Qt calls pixmap() for a 1x request and scaledPixmap() for others; both answer through render(). pixmap() takes a device-pixel box, which
-    // QIcon::pixmap(size, mode, state) would resolve against the application DPR itself, so ask for 1x explicitly.
-    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return render(size, 1.0, mode, state); }
-    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
-#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
-        return render(QSizeF(size / scale).toSize(), scale, mode, state);   // device-pixel size before Qt 6.8
-#else
-        return render(size, scale, mode, state);
-#endif
-    }
-    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
-        QRect target = rect;
-        if(scale_ != 1.0 && ExplorerIcons::hasCleanArt(cleanName_)) {
-            const QSize grown(qRound(rect.width() * scale_), qRound(rect.height() * scale_));
-            target = QRect(rect.center() - QPoint(grown.width() / 2, grown.height() / 2), grown);
-        }
-        current().paint(painter, target, Qt::AlignCenter, mode, state);
-    }
-private:
-    // `size` is logical; the result is size x dpr device pixels. A clean glyph with cleanScale > 1 is drawn that much larger and cut from the centre.
-    QPixmap render(const QSize& size, qreal dpr, QIcon::Mode mode, QIcon::State state) {
-        const bool enlarge = scale_ != 1.0 && ExplorerIcons::hasCleanArt(cleanName_);
-        if(!enlarge) return current().pixmap(size, dpr, mode, state);
-        const QPixmap big = current().pixmap(QSize(qRound(size.width() * scale_), qRound(size.height() * scale_)), dpr, mode, state);
-        const QSize box(qRound(size.width() * dpr), qRound(size.height() * dpr));
-        QPixmap out = big.copy(QRect(QPoint((big.width() - box.width()) / 2, (big.height() - box.height()) / 2), box));
-        out.setDevicePixelRatio(dpr);
-        return out;
-    }
-    QIcon current() {
-        if(!ExplorerIcons::hasCleanArt(cleanName_)) return legacy_;
-        if(clean_.isNull()) clean_ = ExplorerIcons::icon(cleanName_);   // the engine itself follows the set/scheme afterwards
-        return clean_;
-    }
-    QString cleanName_;
-    QIcon legacy_;
-    qreal scale_;
-    QIcon clean_;
-};
-QIcon seamIcon(const char* cleanName, const QIcon& legacy, qreal cleanScale = 1.0) { return QIcon(new SeamIcon(QString::fromLatin1(cleanName), legacy, cleanScale)); }
 QIcon accentIcon(const char* name) {
     const QString id = QString::fromLatin1(name);
-    // Clean: two-tone art as drawn (ink + accent, `.dark` twin). Fluent has no two-tone glyphs: the whole glyph is tinted (AccentIcon).
-    return ExplorerIcons::icon(id).isNull() ? QIcon(new LineIcon(id)) : seamIcon(name, QIcon(new AccentIcon(id)));
+    // Fluent has no two-tone glyphs: the whole glyph is tinted (AccentIcon).
+    return ExplorerIcons::icon(id).isNull() ? QIcon(new LineIcon(id)) : QIcon(new AccentIcon(id));
 }
 QIcon icon(const char* name) {
     const QString id = QString::fromLatin1(name);
     const QIcon svg = ExplorerIcons::icon(id);
     return svg.isNull() ? QIcon(new LineIcon(id)) : svg;
 }
-// "Mais" menu rows: the real D6 name while the clean set has art for it, otherwise the glyph of the old id (a LineIcon painter, or the
-// Fluent icon for `favorites`) exactly as before.
-QIcon moreIcon(const char* cleanName, const char* legacyName) { return seamIcon(cleanName, icon(legacyName)); }
+// "Mais" menu rows: the glyph of the id (a LineIcon painter, or the Fluent icon for `favorites`).
+QIcon moreIcon(const char* /*role*/, const char* legacyName) { return icon(legacyName); }
 
-// The search field's trailing pair: the magnifier (always `search`) and the way to clear it. The clean set draws the clear button itself
-// (a `search-clear` action that is only visible while there is text, same effect as the native button: clear() empties the field and
-// textChanged applies the empty local filter); Fluent keeps QLineEdit's native clear button. Idempotent, so a live set switch can call it
-// again. Qt lays trailing side widgets out in insertion order, hence the magnifier is always re-added last (native order: clear, magnifier).
-// textChanged is not the only way the text changes: MainWindow::updateExplorerSearch sets it with the signals blocked (so that restoring the
-// page's filter does not re-apply it), which is how Esc, a tab switch and a folder change reach the field. Whoever sets the text that way
-// calls this afterwards. No-op in the Fluent set (the native button follows the text by itself).
-void syncSearchClearVisibility(QLineEdit* edit) {
-    if(auto* clear = edit->findChild<QAction*>(QStringLiteral("explorerSearchClear"), Qt::FindDirectChildrenOnly))
-        clear->setVisible(!edit->text().isEmpty());
-}
-
+// The search field's trailing pair: the magnifier (always `search`) and the native clear button of QLineEdit. Idempotent, so a live theme
+// switch can call it again. Qt lays trailing side widgets out in insertion order, hence the magnifier is always re-added last.
 void syncSearchActions(QLineEdit* edit) {
     const auto child = [edit](const char* name) { return edit->findChild<QAction*>(QString::fromLatin1(name), Qt::FindDirectChildrenOnly); };
     QAction* glyph = child("explorerSearchGlyph");
@@ -282,32 +215,8 @@ void syncSearchActions(QLineEdit* edit) {
         glyph->setObjectName(QStringLiteral("explorerSearchGlyph"));
         glyph->setIcon(icon("search"));
     }
-    QAction* clear = child("explorerSearchClear");
-    const bool clean = ExplorerIcons::hasCleanArt(QStringLiteral("search-clear"));
-    if(clear && !clean) { edit->removeAction(clear); delete clear; clear = nullptr; }
-    if(clean && !clear) {
-        clear = new QAction(edit);
-        clear->setObjectName(QStringLiteral("explorerSearchClear"));
-        clear->setIcon(icon("search-clear"));
-        clear->setText(QObject::tr("Limpar"));
-        clear->setToolTip(QObject::tr("Limpar filtro"));
-        // Same effect as the native button (measured on Qt 6.8.3): clear() empties the field (one textChanged, which drops the local
-        // filter) and, as a user edit, textEdited(QString()) is emitted once. Nothing happens on an empty field.
-        QObject::connect(clear, &QAction::triggered, edit, [edit] {
-            if(edit->text().isEmpty()) return;
-            edit->clear();
-            Q_EMIT edit->textEdited(QString());
-        });
-        QObject::connect(edit, &QLineEdit::textChanged, clear, [clear](const QString& text) { clear->setVisible(!text.isEmpty()); });
-    }
     edit->removeAction(glyph);
-    if(clean) {
-        edit->setClearButtonEnabled(false);
-        if(!edit->actions().contains(clear)) { clear->setVisible(true); edit->addAction(clear, QLineEdit::TrailingPosition); }
-        clear->setVisible(!edit->text().isEmpty());   // after addAction: the side widget follows the action's changes
-    } else {
-        edit->setClearButtonEnabled(true);
-    }
+    edit->setClearButtonEnabled(true);
     edit->addAction(glyph, QLineEdit::TrailingPosition);
 }
 
@@ -340,13 +249,6 @@ protected:
         }
         const int x = (width() - 10) / 2;
         const int y = (height() - 10) / 2 - 1;
-        // Clean set: the D5 SVG (16 px box, ink 10x10 at 3..13) replaces the painter below; same plate, hit area and measured offsets.
-        const QString art = glyph_ == Minimize ? QStringLiteral("minimize") : glyph_ == Close ? QStringLiteral("close")
-                          : window()->isMaximized() ? QStringLiteral("restore") : QStringLiteral("maximize");
-        if(ExplorerIcons::hasCleanArt(art)) {
-            paintCleanGlyph(p, art, ink, QPointF((width() - 16) / 2 + (glyph_ == Minimize ? 1 : 0), (height() - 16) / 2 - 1));
-            return;
-        }
         if(glyph_ == Minimize) {
             p.fillRect(QRect(x + 1, y + 5, 10, 1), ink);
             return;
@@ -376,26 +278,7 @@ protected:
     }
 
 private:
-    // Rasterised for this device (icon.paint into an image that carries the DPR, then recoloured: the glyph is monochrome),
-    // and placed on a physical pixel so a fractional DPR does not blur the 1 px strokes.
-    void paintCleanGlyph(QPainter& painter, const QString& art, const QColor& ink, const QPointF& origin) {
-        const qreal dpr = painter.device()->devicePixelRatio();
-        if(cleanArt_ != art) { cleanIcon_ = ExplorerIcons::icon(art); cleanArt_ = art; }
-        QImage glyph(QSize(qRound(16 * dpr), qRound(16 * dpr)), QImage::Format_ARGB32_Premultiplied);
-        glyph.setDevicePixelRatio(dpr);
-        glyph.fill(Qt::transparent);
-        {
-            QPainter g(&glyph);
-            cleanIcon_.paint(&g, QRect(0, 0, 16, 16), Qt::AlignCenter, QIcon::Normal);   // disabled = the disabled text colour, not the 36 % fade
-            g.setCompositionMode(QPainter::CompositionMode_SourceIn);
-            g.fillRect(QRect(0, 0, 16, 16), ink);
-        }
-        painter.drawImage(QPointF(qRound(origin.x() * dpr) / dpr, qRound(origin.y() * dpr) / dpr), glyph);
-    }
-
     const Glyph glyph_;
-    QIcon cleanIcon_;
-    QString cleanArt_;
 };
 
 enum class CommandGlyph { New, Sort, View, Details };
@@ -1287,7 +1170,7 @@ private:
             segment->installEventFilter(this);
             behavior_->adopt(segment);
             // The first crumb carries the Windows-style monochrome root silhouette of the current location (house, picture,
-            // globe+monitor, monitor): pcmanfm/exploreraddressicon.cpp, docs/fidelity/icons-clean-d7.md.
+            // globe+monitor, monitor): pcmanfm/exploreraddressicon.cpp.
             if(i == 0 && bar_->path().isValid()) ExplorerAddressIcon::apply(segment, bar_->path());
         }
         behavior_->refresh();
@@ -1353,12 +1236,9 @@ QString applyTokens(QString css, const ExplorerTokens::Chrome& c, bool dark) {
         {"menuSep", c.menuSep}, {"tipBg", c.tipBg}, {"tipBorder", c.tipBorder}};
     for(const auto& [key, value] : map) css.replace(QLatin1Char('@') + QLatin1String(key) + QLatin1Char('@'), QLatin1String(value));
     css.replace(QStringLiteral("@chevronDown@"), ExplorerIcons::resourcePath(QStringLiteral("chevron-down"), dark));
-    // The clean chevron-down draws 4.6x2.3 units of ink inside a 16-unit box (the Fluent one fills its box): at the 8 px the Fluent drawing is
-    // asked for it came out 3x2 px at ~1.8:1. The clean box is the glyph scale (kCleanChevronScale) of the 16 px design box, same centre.
-    const bool cleanChevron = ExplorerIcons::hasCleanArt(QStringLiteral("chevron-down"));
-    css.replace(QStringLiteral("@chevronBox@"), cleanChevron ? QString::number(qRound(16 * kCleanChevronScale)) : QStringLiteral("8"));
-    css.replace(QStringLiteral("@chevronRight@"), cleanChevron ? QString::number(14 + 4 - qRound(8 * kCleanChevronScale)) : QStringLiteral("14"));
-    css.replace(QStringLiteral("@chevronRightNew@"), cleanChevron ? QString::number(13 + 4 - qRound(8 * kCleanChevronScale)) : QStringLiteral("13"));
+    css.replace(QStringLiteral("@chevronBox@"), QStringLiteral("8"));
+    css.replace(QStringLiteral("@chevronRight@"), QStringLiteral("14"));
+    css.replace(QStringLiteral("@chevronRightNew@"), QStringLiteral("13"));
     css.replace(QStringLiteral("@tabClose@"), ExplorerIcons::resourcePath(QStringLiteral("tab-close"), dark));
     css.replace(QStringLiteral("@searchIcon@"), ExplorerIcons::resourcePath(QStringLiteral("search"), dark));
     return css;
@@ -1429,14 +1309,7 @@ QLineEdit { background:#fdfdfd; border:1px solid #dfdfdf; padding:4px 8px; borde
 QAbstractItemView { background:white; border:0; selection-background-color:#cce8ff; selection-color:#202020; outline:0; }
 )CSS"), dark);
     // The generic QLineEdit rule must not win over the specific chrome ones (equal specificity -> later wins).
-    // Clean set: the D6 chevron on the submenu rows of the modern menus. It lives in the window sheet (not in ExplorerAnimation::menuStyleSheet(),
-    // which the file context menu carries as its own sheet): menus below the window inherit it, while the classic context menu keeps its own,
-    // more specific `QMenu::right-arrow` (measured PNG arrows) and so never sees this one. Known limit: QSS cannot unset an inherited image,
-    // so a classic menu whose arrow PNG could not be written (no writable cache dir: arrowImage() empty, no own rule) would show this chevron.
-    QString chevron;
-    if(ExplorerIcons::hasCleanArt(QStringLiteral("menu-chevron-right")))
-        chevron = QStringLiteral("QMenu::right-arrow { image:url(%1); width:16px; height:16px; }").arg(ExplorerIcons::resourcePath(QStringLiteral("menu-chevron-right"), dark));
-    return rest + chrome + chevron + ExplorerTransient::tooltipStyleSheet(dark);   // L7: measured tooltip (colour, border, radius, padding per kind)
+    return rest + chrome + ExplorerTransient::tooltipStyleSheet(dark);   // L7: measured tooltip (colour, border, radius, padding per kind)
 }
 QString explorerStyleSheet() { return explorerStyleSheet(ExplorerAnimation::darkMode()); }
 
@@ -1452,7 +1325,6 @@ void MainWindow::updateExplorerSearch() {
     if(explorerSearch_ && currentPage()) {
         const QSignalBlocker blocker(explorerSearch_);
         explorerSearch_->setText(currentPage()->getFilterStr());
-        syncSearchClearVisibility(explorerSearch_);   // the blocker above also muted textChanged, the clear action's only trigger
         explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(currentPage()->title()));
     }
 }
@@ -1471,7 +1343,7 @@ void MainWindow::updateExplorerDeleteLabel() {
 
 void MainWindow::applyExplorerTheme() {
     const bool dark = ExplorerAnimation::darkMode();
-    const QString iconSet = ExplorerIcons::iconSetName();   // clean <-> fluent (Application::setCleanIconSet sends ThemeChange)
+    const QString iconSet = ExplorerIcons::iconSetName();   // fluent <-> windows (Application::setWindowsIconTheme sends ThemeChange)
     if(dark == explorerDark_ && iconSet == explorerIconSet_) return;
     explorerDark_ = dark;
     explorerIconSet_ = iconSet;
@@ -1594,7 +1466,7 @@ void MainWindow::setupExplorerChrome() {
     moreMenu->setAnchor(more);
     // Wave 11 (item L): "Menu avançado" lives on the address row, after the search field (visual order = Tab order: address, search, this, then the
     // command bar). 34 px glyph (20 x 1.7) on a 40x40 plate; hover/pressed fills are the ones of the other header buttons (ExplorerAnimation).
-    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", seamIcon("chevron-down", icon("chevron-down"), kCleanChevronScale * 16 / 20), tr("Menu avançado"), kAdvancedButtonSize, true, false, false);   // no icons in its menu: nothing to shift
+    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", icon("chevron-down"), tr("Menu avançado"), kAdvancedButtonSize, true, false, false);   // no icons in its menu: nothing to shift
     advanced->setToolButtonStyle(Qt::ToolButtonIconOnly);
     advanced->setIconSize(QSize(kAdvancedIconSize, kAdvancedIconSize));
     advanced->setFixedSize(kAdvancedButtonSize, kAdvancedButtonSize);
@@ -1671,7 +1543,7 @@ void MainWindow::setupExplorerChrome() {
     auto* spacer = new QWidget(explorerCommands_); spacer->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred); explorerCommands_->addWidget(spacer);
     // No separate "Propriedades" button (A11 has none): the QActions stay in the context menus and on Alt+Enter.
     // "Detalhes" shows/hides the details pane (explorerdetailspane.cpp makes the action checkable, adds Alt+Shift+P and the tooltip).
-    explorerDetails_ = new QAction(seamIcon("panel-details", QIcon(new CommandIcon(CommandGlyph::Details))),tr("Detalhes"),this);
+    explorerDetails_ = new QAction(QIcon(new CommandIcon(CommandGlyph::Details)),tr("Detalhes"),this);
     explorerCommands_->addAction(explorerDetails_);
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerDetails_))) {
         b->setObjectName(QStringLiteral("explorerDetails")); b->setProperty("plainChecked", true); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);

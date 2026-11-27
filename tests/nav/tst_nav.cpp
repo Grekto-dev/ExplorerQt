@@ -1465,7 +1465,7 @@ private Q_SLOTS:
         // contrast of the composited icon (not of the untinted token) after selection.
         // Fluent stencil/ink only: the clean text-document is a different, multi-colour drawing whose legibility on the real row
         // fills is gated by clean-app (tst_cleanapp); this suite's surfaces (status bar, tree) are asserted by their own clean tests.
-        if(!ExplorerIcons::cleanSetActive()) {
+        if(!false) {
             checkInk("unselected txt icon (dark #c8c8c8)", emptySelection, iconMask, iconOrigin, emptySelection.pixelColor(fill), 3.0,
                      QColor(0xc8, 0xc8, 0xc8));
             checkInk("selected txt icon (3:1)", selected, iconMask, iconOrigin, fillColor, 3.0);
@@ -1833,7 +1833,7 @@ private Q_SLOTS:
 
     // ---- WS2: clean D5 art on the status-bar mode buttons and the tree (the Fluent set keeps the painters; both are run) ----
     static bool cleanArt(const QString& name) {
-        return ExplorerIcons::cleanSetActive() && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
+        return false && ExplorerIcons::resourcePath(name, false).contains(QLatin1String("win11-clean"));
     }
     // first #rrggbb the SVG of `name` carries for this scheme (its ink); invalid when the file has none
     static QColor svgInk(const QString& name, bool dark) {
@@ -1917,38 +1917,6 @@ private Q_SLOTS:
             QCOMPARE(hex(l.pixel(6, 9)), hex(largeInk.rgb()));
             QVERIFY(contrast(detailsInk, t.modeActiveFill) >= 3.0 && contrast(largeInk, t.background) >= 3.0);
         }
-    }
-    void statusAndTreeGlyphsRepaintWhenTheIconSetIsSwitchedLive() {
-        if(!ExplorerIcons::cleanSetAvailable()) QSKIP("the clean set is not part of this binary");
-        const QByteArray envSet = qgetenv("EXPLORER_ICON_SET");
-        qunsetenv("EXPLORER_ICON_SET");     // the environment wins over Appearance/IconSet: the live switch needs the setting
-        auto* app = static_cast<Application*>(qApp);
-        const QPalette original = QApplication::palette();
-        const bool preferredBefore = app->settings().cleanIconSet();
-        const auto restore = qScopeGuard([&] {
-            if(!envSet.isEmpty()) qputenv("EXPLORER_ICON_SET", envSet);
-            QApplication::setPalette(original);
-            app->setCleanIconSet(preferredBefore);   // the preference the run started with, not a forced "clean"
-        });
-        app->setCleanIconSet(true);
-        QApplication::setPalette(darkPalette());
-        QTemporaryDir fx; makeFixture(fx);
-        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree && showAndFocusPane(w, tree));
-        auto* details = w.findChild<QToolButton*>(QStringLiteral("explorerStatusDetails")); QVERIFY(details);
-        const ExplorerNavTokens& t = explorerNavTokens(true);
-        const QColor cleanInk = svgInk(QStringLiteral("view-details"), true);
-        const QModelIndex dl = findRow(tree, QStringLiteral("Downloads")); QVERIFY(dl.isValid());
-        const QRect pinBox(tree->viewport()->width() - 22, dl.isValid() ? tree->visualRect(dl).bottom() + 1 - kExplorerNavItemHeight / 2 - 8 : 0, 22, 17);
-        const auto ink = [&] { return hex(details->grab().toImage().convertToFormat(QImage::Format_RGB32).pixel(10, 8)); };
-        const auto pin = [&] { return grabView(tree).copy(pinBox); };
-        QTRY_COMPARE(ink(), hex(cleanInk.rgb()));
-        const QImage pinClean = pin();
-        app->setCleanIconSet(false);
-        QTRY_COMPARE(ink(), hex(t.glyph.rgb()));            // back to the Fluent painter, without recreating the widget
-        QVERIFY(pin() != pinClean);
-        app->setCleanIconSet(true);
-        QTRY_COMPARE(ink(), hex(cleanInk.rgb()));
-        QCOMPARE(pin(), pinClean);
     }
     void treeChevronAndPinAreTheCleanArtAndLegibleOnEveryRowFill() {
         if(!cleanArt(QStringLiteral("tree-expand")) || !cleanArt(QStringLiteral("pin-nav"))) QSKIP("the clean set is not active");
@@ -2190,7 +2158,7 @@ private Q_SLOTS:
             if(a->isSeparator()) continue;
             const QString t = ExplorerNavMenu::plain(a->text());
             QCOMPARE(a->menu() != nullptr, t == QLatin1String("Enviar para") || t == QLatin1String("Novo"));
-            QCOMPARE(!a->icon().isNull(), ExplorerIcons::cleanSetActive() && t == QLatin1String("Abrir no Terminal"));
+            QCOMPARE(!a->icon().isNull(), false && t == QLatin1String("Abrir no Terminal"));
         }
         QVERIFY(m->findChild<QMenu*>());
         m->close();
