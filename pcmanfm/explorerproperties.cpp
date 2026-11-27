@@ -4,6 +4,7 @@
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorerchooser.h"
+#include "explorersafetext.h"
 #include "explorerframeddialog.h"
 
 #include <libfm-qt6/filemenu.h>
@@ -586,7 +587,8 @@ public:
             menu.exec(mapToGlobal(pos));
         });
     }
-    void setValue(const QString& text) {
+    void setValue(const QString& value) {
+        const QString text = explorerSafeText(value);   // a name or a path is attacker-controlled: no bidi / control character reaches the label
         setText(text);
         setToolTip(text);
         update();
@@ -892,7 +894,7 @@ QString kindText(const Fm::FileInfo& fi) {
     QString desc = QString::fromUtf8(fi.mimeType() ? fi.mimeType()->desc() : "");
     if(desc.isEmpty()) desc = QCoreApplication::translate("PCManFM::ExplorerProperties", "Arquivo");
     const QString suffix = QFileInfo(fi.displayName()).suffix();
-    return suffix.isEmpty() ? desc : QStringLiteral("%1 (.%2)").arg(desc, suffix.toLower());
+    return explorerSafeText(suffix.isEmpty() ? desc : QStringLiteral("%1 (.%2)").arg(desc, suffix.toLower()));   // the suffix comes from the file name
 }
 
 class PropertiesDialog final : public QDialog {
@@ -1106,7 +1108,7 @@ private:
         QString name;
         if(single_) name = files_.front()->displayName();
         else name = tr("%1 itens").arg(files_.size());
-        const QString text = tr("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name);
+        const QString text = explorerSafeText(tr("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name));
         setWindowTitle(text);
         static_cast<ElidedLabel*>(titleText_)->setValue(text);
     }
@@ -1296,7 +1298,7 @@ private:
         return line;
     }
     void setValue(QLabel* l, const QString& text) {
-        if(auto* e = dynamic_cast<ElidedLabel*>(l)) e->setValue(text); else l->setText(text);
+        if(auto* e = dynamic_cast<ElidedLabel*>(l)) e->setValue(text); else l->setText(explorerSafeText(text));
         reflowGeneral();
     }
 
@@ -1437,7 +1439,7 @@ private:
             }
         } else {
             QStringList names;
-            for(const auto& f : files_) names << f->displayName();
+            for(const auto& f : files_) names << explorerSafeText(f->displayName());
             // A long list is elided in the middle; the tooltip (one name per line) carries all of it.
             const QString all = names.join(QStringLiteral(", "));
             const QString shown = QFontMetricsF(nameEdit_->font(), nameEdit_).elidedText(all, Qt::ElideMiddle, nameEdit_->width() - S(12));
@@ -1795,7 +1797,8 @@ private:
             g->setForeground(0, QColor(0x1e, 0x3a, 0x8a));
             g->setFont(0, tree->font());
             g->setSizeHint(0, {0, qMax(S(22), lineH() + S(5))});
-            for(const auto& r : rows) {
+            for(const auto& row : rows) {
+                const QPair<QString, QString> r{row.first, explorerSafeText(row.second)};   // names and paths: no bidi / control characters
                 auto* it = new QTreeWidgetItem(g, QStringList{r.first, r.second});
                 it->setSizeHint(0, {0, qMax(S(18), lineH() + 2)});
                 it->setToolTip(1, r.second);   // the full value, for the ones that are elided in the middle

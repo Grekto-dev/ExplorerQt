@@ -462,6 +462,49 @@ private Q_SLOTS:
         QVERIFY(dynamic_cast<PCManFM::TextFitProvider*>(title)->textFitCells().at(0).fullText == title->toolTip());
     }
 
+    // (N9) names and paths are attacker-controlled text: no bidi / control character reaches a label (an RLO would make \"gpj.exe\" read \"exe.jpg\")
+    void namesAndPathsOfTheLabelsAreSafeText() {
+        const QString hostileDir = QStringLiteral("pasta\u202Etxt.exe\u2066x");
+        const QString hostileFile = QStringLiteral("rel\u202Egpj.exe\nb");
+        QVERIFY(QDir().mkpath(p(hostileDir)));
+        QVERIFY(touch(p(hostileDir + QLatin1Char('/') + hostileFile), "x"));
+        const auto isBad = [](const QString& t) {
+            for(const QChar c : t) {
+                const QChar::Category cat = c.category();
+                if(cat == QChar::Other_Control || cat == QChar::Other_Format || cat == QChar::Separator_Line || cat == QChar::Separator_Paragraph)
+                    if(c != QChar(0x200C) && c != QChar(0x200D)) return true;
+            }
+            return false;
+        };
+        auto* d = open({p(hostileDir + QLatin1Char('/') + hostileFile)});
+        d->show();
+        QStringList seen;
+        int checked = 0;
+        for(const char* name : {"propsTitleText", "propsLocation", "propsObjectName"}) {
+            auto* l = child<QLabel>(d, name);
+            QVERIFY2(l, name);
+            ++checked;
+            if(isBad(l->text()) || isBad(l->toolTip())) seen << QString::fromLatin1(name);
+        }
+        if(auto* tree = d->findChild<QTreeWidget*>(QStringLiteral("propsDetails"))) {
+            for(int i = 0; i < tree->topLevelItemCount(); ++i)
+                for(int j = 0; j < tree->topLevelItem(i)->childCount(); ++j) {
+                    const QString v = tree->topLevelItem(i)->child(j)->text(1);
+                    if(isBad(v)) seen << QStringLiteral("details:") + tree->topLevelItem(i)->child(j)->text(0);
+                    ++checked;
+                }
+        }
+        QVERIFY(checked >= 6);
+        QVERIFY2(seen.isEmpty(), qPrintable(QStringLiteral("unsafe text in: ") + seen.join(QLatin1Char(' '))));
+        QVERIFY(child<QLabel>(d, "propsLocation")->text().contains(QChar(0xFFFD)));      // replaced, not dropped
+        // two items of one hostile folder: the \"Todos em ...\" location and the list of names
+        QVERIFY(touch(p(hostileDir + QStringLiteral("/b\u202Eb.txt")), "x"));
+        auto* d2 = open({p(hostileDir + QLatin1Char('/') + hostileFile), p(hostileDir + QStringLiteral("/b\u202Eb.txt"))});
+        d2->show();
+        QVERIFY2(!isBad(child<QLabel>(d2, "propsLocation")->text()), "multi-selection location");
+        for(auto* e : d2->findChildren<QLineEdit*>()) { QVERIFY2(!isBad(e->text()), "multi-selection names"); for(const QString& line : e->toolTip().split(QLatin1Char('\n'))) QVERIFY2(!isBad(line), "multi-selection names tooltip (one name per line)"); }
+    }
+
     // ---- captures for docs/fidelity/properties-reference.md (only when PROPS_CAPTURE_DIR is set)
     void captureAll() {
         const char* out = getenv("PROPS_CAPTURE_DIR");
