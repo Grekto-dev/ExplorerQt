@@ -49,7 +49,7 @@ from the source above against another libfm-qt/Qt.
 
 The icons of Windows are the property of Microsoft. They are **not part of this software, not in its source repository and not in any package
 (`.deb`, portable prefix)**. Only if the user selects the "Windows" icon theme and accepts the disclaimer, the application downloads, onto the
-user's own computer (`~/.local/share/win11-explorer-qt/icons-windows`), a small subset (about 40 `.ico` files) from the third-party repository
+user's own computer (`~/.local/share/Grekto/win11-explorer-qt/icons-windows`), a small subset (about 40 `.ico` files) from the third-party repository
 https://github.com/HaydenReeve/WindowsIcons at the pinned commit `9442e3ef014520d4337409a24be10b970a36d66b` (HTTPS only, host
 `raw.githubusercontent.com`, sha256 of every file pinned in `pcmanfm/data/windows-icons-manifest.json`). That repository declares no license and
 is not affiliated with this project or with Microsoft; its use is the user's own choice and responsibility. The user can delete the downloaded

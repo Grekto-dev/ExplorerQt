@@ -45,7 +45,7 @@ Não há `LD_LIBRARY_PATH`, `QT_PLUGIN_PATH` nem `QT_STYLE_OVERRIDE` exportados:
 
 ## Ícones: Fluent (padrão) e Windows (opcional)
 
-O pacote leva só os ícones **Fluent** (MIT). O tema «Windows» das Preferências baixa, **no computador do usuário e só depois de um aviso que ele aceita**, cerca de 40 `.ico` do repositório de terceiros HaydenReeve/WindowsIcons (HTTPS, commit fixo, sha256 de cada arquivo conferido) para `~/.local/share/win11-explorer-qt/icons-windows`; nenhum ícone do Windows faz parte do pacote, e «Remover ícones baixados» (ou apagar essa pasta) volta ao Fluent. A rede só é usada nesse download (sem telemetria); o HTTPS usa o OpenSSL do sistema através do plugin `plugins/tls` do prefixo. Detalhes e avisos: `docs/fidelity/icon-themes.md`.
+O pacote leva só os ícones **Fluent** (MIT). O tema «Windows» das Preferências baixa, **no computador do usuário e só depois de um aviso que ele aceita**, cerca de 40 `.ico` do repositório de terceiros HaydenReeve/WindowsIcons (HTTPS, commit fixo, sha256 de cada arquivo conferido) para `~/.local/share/Grekto/win11-explorer-qt/icons-windows`; nenhum ícone do Windows faz parte do pacote, e «Remover ícones baixados» (ou apagar essa pasta) volta ao Fluent. A rede só é usada nesse download (sem telemetria); o HTTPS usa o OpenSSL do sistema através do plugin `plugins/tls` do prefixo. Detalhes e avisos: `docs/fidelity/icon-themes.md`.
 
 ## O que vem do sistema e versões exigidas
 

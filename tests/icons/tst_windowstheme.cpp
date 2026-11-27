@@ -500,6 +500,31 @@ private Q_SLOTS:
         QVERIFY(!ExplorerIcons::windowsSetActive());
         delete options;
     }
+    // The dialog is pinned light (a Windows property sheet), so the combo must not take the dark scheme's field colours: dark text on a dark field was ~2:1.
+    void folderOptionsIconThemeComboIsLegibleInBothSchemes_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void folderOptionsIconThemeComboIsLegibleInBothSchemes() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(palette(dark));
+        QTemporaryDir root; QVERIFY(root.isValid());
+        MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        showExplorerFolderOptions(&window);
+        auto* options = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        QVERIFY(options);
+        QTest::qWait(150);
+        auto* combo = options->findChild<QComboBox*>(QStringLiteral("iconTheme"));
+        QVERIFY(combo);
+        const QImage shot = combo->grab().toImage();
+        QHash<QRgb, int> histogram;
+        for(int y = 3; y < shot.height() - 3; ++y) for(int x = 3; x < shot.width() - 24; ++x) ++histogram[shot.pixel(x, y)];
+        QRgb background = 0; int best = -1;
+        for(auto it = histogram.cbegin(); it != histogram.cend(); ++it) if(it.value() > best) { best = it.value(); background = it.key(); }
+        double worst = 0;
+        for(int y = 3; y < shot.height() - 3; ++y) for(int x = 3; x < shot.width() - 24; ++x) worst = qMax(worst, contrast(QColor(shot.pixel(x, y)), QColor(background)));
+        QVERIFY2(worst >= 4.5, qPrintable(QStringLiteral("combo text contrast %1:1").arg(worst)));
+        delete options;
+    }
     void folderOptionsKeepsTheMeasuredPageSizeAndEveryControlWhole() {
         QTemporaryDir root; QVERIFY(root.isValid());
         MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));

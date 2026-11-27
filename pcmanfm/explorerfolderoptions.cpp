@@ -173,6 +173,8 @@ public:
             QWidget#folderOptionsTitle { background:#eef3f7; }
             QLabel, QGroupBox, QRadioButton, QCheckBox, QPushButton, QComboBox { color:#161616; }
             QComboBox:disabled { background:#f8f8f8; border:1px solid #d0d0d0; color:#676767; padding-left:4px; }
+            QComboBox#iconTheme { background:#fdfdfd; color:#161616; border:1px solid #8a8a8a; border-radius:3px; padding-left:4px; }
+            QComboBox#iconTheme QAbstractItemView { background:#ffffff; color:#161616; selection-background-color:#cce4f7; selection-color:#161616; }
             QPushButton#folderOptionsClose { background:transparent; border:0; font-size:16px; }
             QPushButton#folderOptionsClose:hover { color:white; background:#c42b1c; }
             QTabWidget::pane { background:#f7f7f7; border:1px solid #e0e0e0; top:-1px; }
