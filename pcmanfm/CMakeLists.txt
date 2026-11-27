@@ -32,6 +32,8 @@ set(pcmanfm_CORE_SRCS
     explorerspeedgraph.cpp
     explorerdialogchrome.cpp
     explorerdialogskin.cpp
+    explorerframeddialog.cpp
+    explorerchooser.cpp
     explorermessagebox.cpp
     explorerfileprompts.cpp
     explorerrenameprompts.cpp

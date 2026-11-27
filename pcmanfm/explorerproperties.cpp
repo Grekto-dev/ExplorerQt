@@ -3,6 +3,8 @@
 #include "explorerproperties.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
+#include "explorerchooser.h"
+#include "explorerframeddialog.h"
 
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -37,6 +39,7 @@
 #include <QPainter>
 #include <QPointer>
 #include <QPushButton>
+#include <QRadioButton>
 #include <QRegularExpression>
 #include <QStackedWidget>
 #include <QTreeWidget>
@@ -316,6 +319,115 @@ bool renameEntry(const QString& path, const QString& newName, QString* newPath, 
     return true;
 }
 
+// "Confirmar Alterações de Atributo" (batch L8-c, M-G section 4): a Win32 dialog, 388 x 247 on the VM, light in both themes. The radio
+// buttons of Windows 11 are the same classic ones as the check boxes of Propriedades.
+namespace {
+class ClassicRadio final : public QRadioButton {
+public:
+    using QRadioButton::QRadioButton;
+    double k() const { return qMax(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0); }
+    int boxSize() const { return qRound(13 * k()); }
+    int textX() const { return qRound(19 * k()); }
+    QSize sizeHint() const override {
+        return {textX() + int(std::ceil(fontMetrics().horizontalAdvance(text()))) + 2, qMax(qRound(16 * k()), fontMetrics().height())};
+    }
+    QSize minimumSizeHint() const override { return sizeHint(); }
+protected:
+    bool hitButton(const QPoint& pos) const override { return rect().contains(pos); }
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const int bs = boxSize();
+        const QRectF box(0.5, (height() - bs) / 2 + 0.5, bs - 1, bs - 1);
+        const bool on = isChecked(), enabled = isEnabled();
+        const QColor accent(0x00, 0x67, 0xc0);
+        p.setPen(QPen(on && enabled ? accent : QColor(enabled ? 0x333333 : 0xbbbbbb), 1));
+        p.setBrush(on && enabled ? QColor(0xfd, 0xfd, 0xfd) : (enabled ? QColor(0xfd, 0xfd, 0xfd) : QColor(0xf0, 0xf0, 0xf0)));
+        p.drawEllipse(box);
+        if(on) {
+            p.setPen(Qt::NoPen);
+            p.setBrush(enabled ? accent : QColor(0xbb, 0xbb, 0xbb));
+            p.drawEllipse(box.center(), bs * 0.27, bs * 0.27);
+        }
+        p.setPen(enabled ? QColor(0x1b, 0x1b, 0x1b) : QColor(0x8a, 0x8a, 0x8a));
+        p.drawText(QRect(textX(), 0, width() - textX(), height()), Qt::AlignVCenter | Qt::AlignLeft, text());
+        if(hasFocus()) {
+            p.setPen(QPen(QColor(0x5e, 0x65, 0x70), 1, Qt::DotLine));
+            p.setBrush(Qt::NoBrush);
+            p.drawRect(QRectF(textX() - 1.5, 0.5, width() - textX() + 0.5, height() - 1));
+        }
+    }
+};
+}  // namespace
+
+int askRecursiveAttributes(QWidget* parent, bool makeReadOnly) {
+    ExplorerFramedDialog dlg(parent, QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Confirmar Alterações de Atributo"), ExplorerFramedDialog::classicTheme());
+    dlg.setObjectName(QStringLiteral("explorerPropertiesAttributes"));
+    dlg.setPalette(ExplorerFramedDialog::classicPalette());
+    dlg.setFont(QApplication::font());
+    // The dialog owns its look: the Properties window's cascading sheet only covers it when it is that window's child.
+    dlg.setStyleSheet(QStringLiteral(
+        "QDialog#explorerPropertiesAttributes QLabel { color:#1b1b1b; background:transparent; }"
+        "QDialog#explorerPropertiesAttributes QPushButton { background:#fdfdfd; color:#1b1b1b; border:1px solid #d0d0d0; border-radius:3px; margin:1px; padding:0; }"
+        "QDialog#explorerPropertiesAttributes QPushButton:default { border-color:#0078d4; }"
+        "QDialog#explorerPropertiesAttributes QPushButton:hover { background:#e5f1fb; border-color:#0078d4; }"
+        "QDialog#explorerPropertiesAttributes QPushButton:pressed { background:#cce4f7; border-color:#005499; }"));
+    QWidget* c = dlg.client();
+    const QFontMetrics fm(dlg.font());
+    const int line = qMax(15, fm.height());
+    const double k = qMax(1.0, QFontInfo(QApplication::font()).pixelSize() / 12.0);
+    const int pad = 10;
+    const int indentX = 56, radioX = 54;
+    const QString what = makeReadOnly ? QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "definir como somente leitura") : QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "remover definição somente leitura");
+    const QString lead = QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Você optou por fazer as seguintes alterações de atributo:");
+    const QString ask = QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?");
+    auto* onlyBtn = new ClassicRadio(QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Aplicar as alterações apenas a esta pasta"), c);
+    auto* allBtn = new ClassicRadio(QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Aplicar as alterações a esta pasta, subpastas e arquivos"), c);
+    onlyBtn->setObjectName(QStringLiteral("attrOnlyFolder"));
+    allBtn->setObjectName(QStringLiteral("attrAll"));
+    allBtn->setChecked(true);
+    const int radioW = qMax(onlyBtn->sizeHint().width(), allBtn->sizeHint().width());
+    const int clientW = qMax(386, radioX + radioW + 2 * pad);
+    const int textW = clientW - 2 * pad;
+    auto textHeight = [&](const QString& t, int w) { return qMax(line, fm.boundingRect(0, 0, w, 10000, Qt::TextWordWrap, t).height()); };
+    auto label = [&](const QString& t, int x, int y, int w, const char* name) {
+        auto* l = new QLabel(t, c);
+        l->setObjectName(QString::fromLatin1(name));
+        l->setWordWrap(true);
+        l->setTextFormat(Qt::PlainText);
+        l->setGeometry(x, y, w, textHeight(t, w));
+        return l;
+    };
+    int y = 9;
+    auto* l1 = label(lead, pad, y, textW, "attrLead");
+    y += l1->height() + 11;
+    auto* l2 = label(what, indentX, y, clientW - indentX - pad, "attrWhat");
+    y += l2->height() + 23;
+    auto* l3 = label(ask, pad, y, textW, "attrQuestion");
+    y += l3->height() + 11;
+    const int radioH = qMax(qRound(18 * k), allBtn->sizeHint().height());
+    onlyBtn->setGeometry(radioX, y, radioW, radioH);
+    y += radioH + 6;
+    allBtn->setGeometry(radioX, y, radioW, radioH);
+    y += radioH + 23;
+    auto* ok = new QPushButton(QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "OK"), c);
+    ok->setObjectName(QStringLiteral("attrOk"));
+    auto* cancel = new QPushButton(QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Cancelar"), c);
+    cancel->setObjectName(QStringLiteral("attrCancel"));
+    const int bw = qRound(75 * k), bh = qRound(23 * k);
+    cancel->setGeometry(clientW - 14 - bw, y, bw, bh);
+    ok->setGeometry(clientW - 14 - 2 * bw - 8, y, bw, bh);
+    ok->setDefault(true);
+    ok->setAutoDefault(true);
+    dlg.setClientSize(QSize(clientW, y + bh + 13));
+    QObject::connect(ok, &QPushButton::clicked, &dlg, &QDialog::accept);
+    QObject::connect(cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+    ok->setFocus();
+    if(dlg.exec() != QDialog::Accepted) return 0;
+    return onlyBtn->isChecked() ? 1 : 2;
+}
+
+
 Prompts& prompts() {
     static Prompts p = [] {
         Prompts d;
@@ -327,18 +439,7 @@ Prompts& prompts() {
             box.exec();
             return box.clickedButton() == yes;
         };
-        d.recursiveChoice = [](QWidget* parent) {
-            QMessageBox box(QMessageBox::Question, QCoreApplication::translate("PCManFM::ExplorerProperties", "Confirmar Alterações de Atributos"),
-                            QCoreApplication::translate("PCManFM::ExplorerProperties", "Você escolheu alterar os atributos desta pasta.\nDeseja aplicar a alteração somente a esta pasta "
-                                           "ou também a todas as subpastas e arquivos?"), QMessageBox::NoButton, parent);
-            auto* only = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Aplicar alterações somente a esta pasta"), QMessageBox::AcceptRole);
-            auto* all = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Aplicar alterações a esta pasta, subpastas e arquivos"), QMessageBox::AcceptRole);
-            box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Cancelar"), QMessageBox::RejectRole);
-            // two long command-style choices: stacked, so the box is as wide as the longest one instead of the sum of all three
-            if(auto* buttons = box.findChild<QDialogButtonBox*>()) buttons->setOrientation(Qt::Vertical);
-            box.exec();
-            return box.clickedButton() == only ? 1 : (box.clickedButton() == all ? 2 : 0);
-        };
+        d.recursiveChoice = [](QWidget* parent, bool makeReadOnly) { return askRecursiveAttributes(parent, makeReadOnly); };
         d.error = [](QWidget* parent, const QString& text) {
             QMessageBox box(QMessageBox::Warning, QCoreApplication::translate("PCManFM::ExplorerProperties", "Propriedades"), text, QMessageBox::Ok, parent);
             // D6 `dialog-warning`: Clean art only while that set is active and has it; otherwise the style's Warning icon stays.
@@ -1413,57 +1514,11 @@ private:
         if(app) g_object_unref(app);
     }
     void changeOpensWith() {
-        const QByteArray mime = mimeName().toUtf8();
-        GList* all = g_app_info_get_all_for_type(mime.constData());
-        QDialog chooser(this, Qt::Dialog | Qt::FramelessWindowHint);
-        chooser.setObjectName(QStringLiteral("explorerPropertiesChooser"));
-        chooser.setWindowTitle(tr("Abrir com"));
-        chooser.setFont(font());
-        const int cw = S(300);
-        const QString captionText = tr("Escolha um aplicativo para abrir arquivos %1").arg(kindText(*files_.front()));
-        const int captionH = qMax(S(24), lines(captionText, cw - S(20)) * lineH());
-        const int listTop = S(8) + captionH + S(4);
-        chooser.setFixedSize(cw, listTop + S(210) + S(10) + S(23) + S(10));
-        auto* caption = new QLabel(captionText, &chooser);
-        caption->setWordWrap(true);
-        caption->setGeometry(S(10), S(8), cw - S(20), captionH);
-        auto* list = new QListWidget(&chooser);
-        list->setObjectName(QStringLiteral("propsAppList"));
-        list->setGeometry(S(10), listTop, cw - S(20), S(210));
-        list->setTextElideMode(Qt::ElideMiddle);
-        const int by = listTop + S(210) + S(10);
-        auto* ok = new QPushButton(QStringLiteral("OK"), &chooser);
-        ok->setGeometry(cw - S(167), by, S(75), S(23));
-        auto* cancel = new QPushButton(tr("Cancelar"), &chooser);
-        cancel->setGeometry(cw - S(86), by, S(75), S(23));
-        std::vector<GAppInfo*> apps;
-        for(GList* l = all; l; l = l->next) {
-            auto* app = G_APP_INFO(l->data);
-            const QString name = QString::fromUtf8(g_app_info_get_display_name(app));
-            auto* item = new QListWidgetItem(name, list);
-            item->setData(Qt::UserRole, int(apps.size()));
-            item->setToolTip(name);                           // elided in the middle when the name is longer than the list: full text here
-            item->setData(kTextFitElidableRole, true);
-            apps.push_back(app);
-        }
-        if(apps.empty()) {
-            prompts().error(this, tr("Nenhum aplicativo instalado declara suporte a este tipo de arquivo."));
-        } else {
-            list->setCurrentRow(0);
-            connect(ok, &QPushButton::clicked, &chooser, &QDialog::accept);
-            connect(cancel, &QPushButton::clicked, &chooser, &QDialog::reject);
-            connect(list, &QListWidget::itemDoubleClicked, &chooser, &QDialog::accept);
-            if(chooser.exec() == QDialog::Accepted && list->currentItem()) {
-                GError* err = nullptr;
-                auto* app = apps[list->currentItem()->data(Qt::UserRole).toInt()];
-                if(!g_app_info_set_as_default_for_type(app, mime.constData(), &err)) {
-                    prompts().error(this, err ? QString::fromUtf8(err->message) : tr("Não foi possível definir o aplicativo padrão."));
-                    if(err) g_error_free(err);
-                }
-                updateOpensWith();
-            }
-        }
-        g_list_free_full(all, g_object_unref);
+        // The Windows 11 chooser (explorerchooser.*): "Selecione um aplicativo padrão para arquivos .zzz", "Definir padrão".
+        const QString extension = QFileInfo(files_.front()->displayName()).suffix().toLower();
+        const auto result = ExplorerChooser::choose(this, mimeName(), extension, ExplorerAppChooser::Mode::SetDefault);
+        if(!result.error.isEmpty()) prompts().error(this, result.error);
+        if(result.app) updateOpensWith();
     }
 
     // ------------------------------------------------------------------ Security
@@ -1650,10 +1705,12 @@ private:
     }
 
     void editPermissions() {
-        QDialog dlg(this, Qt::Dialog | Qt::FramelessWindowHint);
+        // "Permissões para <nome>" (M-G): a Windows 11 frame (title, X, shadow, drag) like every other window of Propriedades.
+        ExplorerFramedDialog dlg(this, tr("Permissões para %1").arg(QFileInfo(paths_.front()).fileName()), ExplorerFramedDialog::classicTheme());
         dlg.setObjectName(QStringLiteral("explorerPropertiesPermissions"));
-        dlg.setWindowTitle(tr("Permissões"));
+        dlg.setPalette(ExplorerFramedDialog::classicPalette());
         dlg.setFont(font());
+        QWidget* body = dlg.client();
         const QStringList names{tr("Dono"), tr("Grupo"), tr("Outros")};
         const QStringList bits{tr("Leitura"), tr("Gravação"), tr("Execução")};
         int nameW = 0, boxW = 0;
@@ -1661,7 +1718,7 @@ private:
         ClassicCheck* box[3][3];
         for(int c = 0; c < 3; ++c) {
             for(int b = 0; b < 3; ++b) {
-                box[c][b] = new ClassicCheck(bits[b], &dlg);
+                box[c][b] = new ClassicCheck(bits[b], body);
                 box[c][b]->setObjectName(QStringLiteral("perm_%1_%2").arg(c).arg(b));
                 box[c][b]->setChecked((securityMode_ >> ((2 - c) * 3)) & (4 >> b));
                 boxW = qMax(boxW, box[c][b]->sizeHint().width() + S(8));
@@ -1670,20 +1727,25 @@ private:
         const int left = S(12), rowStep = qMax(S(40), lineH() + S(24));
         const int width = left + nameW + S(8) + 3 * boxW + S(12);
         const int buttonsY = S(12) + 2 * rowStep + qMax(S(16), lineH()) + S(34);
-        dlg.setFixedSize(qMax(S(300), width), buttonsY + S(23) + S(11));
+        const int clientW = qMax(S(300), width);
+        dlg.setClientSize(QSize(clientW, buttonsY + S(23) + S(11)));
         for(int c = 0; c < 3; ++c) {
-            auto* l = new QLabel(names[c], &dlg);
+            auto* l = new QLabel(names[c], body);
             l->setGeometry(left, S(12) + c * rowStep, nameW, qMax(S(16), lineH()));
             for(int b = 0; b < 3; ++b) {
                 box[c][b]->setGeometry(left + nameW + S(8) + b * boxW, S(12) + c * rowStep, boxW - S(2), qMax(S(16), lineH()));
             }
         }
-        auto* ok = new QPushButton(QStringLiteral("OK"), &dlg);
-        ok->setGeometry(dlg.width() - S(161), buttonsY, S(75), S(23));
-        auto* cancel = new QPushButton(tr("Cancelar"), &dlg);
-        cancel->setGeometry(dlg.width() - S(80), buttonsY, S(75), S(23));
+        auto* ok = new QPushButton(QStringLiteral("OK"), body);
+        ok->setObjectName(QStringLiteral("permOk"));
+        ok->setGeometry(clientW - S(161), buttonsY, S(75), S(23));
+        ok->setDefault(true);
+        auto* cancel = new QPushButton(tr("Cancelar"), body);
+        cancel->setObjectName(QStringLiteral("permCancel"));
+        cancel->setGeometry(clientW - S(80), buttonsY, S(75), S(23));
         connect(ok, &QPushButton::clicked, &dlg, &QDialog::accept);
         connect(cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+        ok->setFocus();
         if(dlg.exec() != QDialog::Accepted) return;
         mode_t mode = securityMode_ & ~mode_t(0777);
         for(int c = 0; c < 3; ++c) for(int b = 0; b < 3; ++b) if(box[c][b]->isChecked()) mode |= mode_t((4 >> b) << ((2 - c) * 3));
@@ -1802,7 +1864,7 @@ private:
             bool anyDir = false;
             for(const auto& p : paths_) anyDir = anyDir || statPath(p).isDir;
             if(anyDir) {
-                const int choice = prompts().recursiveChoice(this);
+                const int choice = prompts().recursiveChoice(this, state == Qt::Checked);
                 if(choice == 0) return false;   // canceled: nothing is touched
                 recursive = choice == 2;
             }

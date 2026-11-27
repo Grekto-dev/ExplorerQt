@@ -56,6 +56,8 @@
 #include <algorithm>
 
 namespace PCManFM {
+
+static ExplorerDialogTheme editorDialogTheme();   // defined with the import dialog
 namespace EMC = ExplorerMenuConfig;
 using EMC::Config;
 using EMC::Entry;
@@ -1337,23 +1339,25 @@ ExplorerMenuImportDialog* ExplorerMenuEditor::importFile(const QString& path) {
     if(!parsed.ok()) {
         QStringList lines;
         for(const auto& p : parsed.errors) lines << EMC::describe(p);
-        auto* box = new QDialog(this);
+        auto* box = new ExplorerFramedDialog(this, tr("Importação recusada"), editorDialogTheme());
         box->setObjectName(QStringLiteral("menuEditorImportErrors"));
         box->setAttribute(Qt::WA_DeleteOnClose);
-        box->setWindowTitle(tr("Importação recusada"));
-        auto* v = new QVBoxLayout(box);
-        auto* head = new QLabel(tr("O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.").arg(QFileInfo(path).fileName()), box);
+        box->setPalette(palette());
+        auto* v = new QVBoxLayout(box->client());
+        v->setContentsMargins(12, 10, 12, 12);
+        auto* head = new QLabel(tr("O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.").arg(QFileInfo(path).fileName()), box->client());
         head->setWordWrap(true);
         v->addWidget(head);
-        auto* list = new QPlainTextEdit(lines.join(QLatin1Char('\n')), box);
+        auto* list = new QPlainTextEdit(lines.join(QLatin1Char('\n')), box->client());
         list->setObjectName(QStringLiteral("menuEditorImportErrorList"));
         list->setReadOnly(true);
         list->setAccessibleName(tr("Erros por caminho"));
         v->addWidget(list, 1);
-        auto* bb = new QDialogButtonBox(QDialogButtonBox::Close, box);
+        auto* bb = new QDialogButtonBox(QDialogButtonBox::Close, box->client());
         connect(bb, &QDialogButtonBox::rejected, box, &QDialog::reject);
         v->addWidget(bb);
-        box->resize(620, 360);
+        list->setMinimumHeight(160);
+        box->fitToLayout(620);
         box->setWindowModality(Qt::WindowModal);
         box->open();
         message(tr("Importação recusada: %1").arg(EMC::describe(parsed.errors.first())));
@@ -1735,11 +1739,22 @@ ReviewText buildReview(const QList<EMC::CommandInfo>& list) {
 }
 }  // namespace
 
+// The colours of the editor window the import windows hang from: the framed dialog's body is the editor's own background (the editor's style sheet
+// writes its text colours for that background), the strip and border are the dialog family's.
+static ExplorerDialogTheme editorDialogTheme() {
+    const bool dark = ExplorerAnimation::darkMode();
+    ExplorerDialogTheme t = ExplorerDialogTheme::of(dark);
+    t.body = QColor(QString::fromLatin1(dark ? "#202020" : "#f3f3f3"));
+    t.titleBar = dark ? QColor(0x2b, 0x2b, 0x2b) : QColor(0xe9, 0xe9, 0xe9);
+    return t;
+}
+
 ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, const EMC::ParseResult& parsed, QWidget* parent)
-    : QDialog(parent), parsed_(parsed), commandList_(EMC::commandList(parsed.config)) {
+    : ExplorerFramedDialog(parent, tr("Importar menu de contexto"), editorDialogTheme()), parsed_(parsed), commandList_(EMC::commandList(parsed.config)) {
     setObjectName(QStringLiteral("menuEditorImportReview"));
-    setWindowTitle(tr("Importar menu de contexto"));
-    auto* v = new QVBoxLayout(this);
+    if(parent) setPalette(parent->palette());   // a palette does not propagate to a child window; the editor's own sheet colours need its palette
+    auto* v = new QVBoxLayout(client());
+    v->setContentsMargins(12, 10, 12, 12);
     v->setSpacing(8);
     summary_ = new QLabel(summary(), this);
     summary_->setObjectName(QStringLiteral("menuEditorImportSummary"));
@@ -1873,19 +1888,16 @@ ExplorerMenuImportDialog::ExplorerMenuImportDialog(const QString& fileName, cons
     connect(bb, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(bb, &QDialogButtonBox::rejected, this, &QDialog::reject);
     v->addWidget(bb);
-    resize(780, 640);
     adjustToContents();
     // the dialog follows the editor's colours (it is a child of it, so the style sheet cascades)
 }
 
 void ExplorerMenuImportDialog::adjustToContents() {
-    // wrapped labels: the layout only knows the height they need for a given width
-    const int w = qMax(width(), layout()->totalMinimumSize().width());
-    const int h = layout()->totalHeightForWidth(w);
-    if(h > height() || w > width()) resize(w, qMax(h, height()));
-    setMinimumSize(w > 0 ? QSize(qMin(w, 520), qMin(layout()->totalMinimumSize().height(), h)) : QSize());
+    // wrapped labels: the layout only knows the height they need for a given width; the frame is as wide as the review needs (780 px) and as tall
+    // as the layout asks for that width, capped to the screen (the lists then shrink to their minimum heights)
+    fitToLayout(780);
 }
-void ExplorerMenuImportDialog::showEvent(QShowEvent* e) { QDialog::showEvent(e); adjustToContents(); }
+void ExplorerMenuImportDialog::showEvent(QShowEvent* e) { adjustToContents(); ExplorerFramedDialog::showEvent(e); }
 
 EMC::ImportMode ExplorerMenuImportDialog::mode() const { return replace_->isChecked() ? EMC::ImportMode::Replace : EMC::ImportMode::Merge; }
 

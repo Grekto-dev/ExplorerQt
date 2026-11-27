@@ -99,14 +99,11 @@ public:
     // FileLauncher object bypass this filter; keep every caller on Launcher): FileInfoJob would query_info a menu:// child (lookup_sync).
     // Menu locations are dropped (with a message) when menu-cache is unusable.
     bool launchPaths(QWidget* parent, const Fm::FilePathList& paths);
-    // D-02: makes the "Open with > Other Applications" entry of any Fm::FileMenu safe (side pane
-    // tree, views, desktop): when the chooser is unavailable it opens an executable picker
-    // instead of libfm-qt's AppChooserDialog. No-op when the chooser is available.
+    // "Open with > Other Applications" of any Fm::FileMenu (side pane tree, views, desktop) opens the Windows 11 chooser (explorerchooser.*)
+    // instead of libfm-qt's AppChooserDialog.
     static void guardFileMenu(Fm::FileMenu* menu, QWidget* parent);
-    // Non-blocking "no application associated" message (never aborts, never nests an event loop).
-    static void showNoAppMessage(QWidget* parent = nullptr);
-    // Chooser replacement used when appChooserAvailable() is false: pick an executable.
-    static Fm::GAppInfoPtr pickApplicationWithoutMenuCache(QWidget* parent);
+    // The chooser for `files` of one MIME type (empty: nothing to remember): "Sempre" records the default, "Só uma vez" does not. Null = closed.
+    static Fm::GAppInfoPtr chooseWithExplorerChooser(QWidget* parent, const Fm::FileInfoList& files, const QString& mimeName);
 
 protected:
     Fm::GAppInfoPtr chooseApp(const Fm::FileInfoList& fileInfos, const char* mimeType, Fm::GErrorPtr& err) override;

@@ -42,6 +42,7 @@
 #include "mainwindow.h"
 #include "explorerwindowshape.h"
 #include "application.h"
+#include "explorerchooser.h"
 #include <libfm-qt6/core/filepath.h>
 
 namespace PCManFM {
@@ -181,18 +182,6 @@ bool Launcher::appChooserAvailable() {
         }
     }
     return false;
-}
-
-void Launcher::showNoAppMessage(QWidget* parent) {
-    auto* box = new QMessageBox(QMessageBox::Information, tr("No application associated"),
-                                tr("No application is associated with this file type."),
-                                QMessageBox::Ok, parent);
-    box->setTextFormat(Qt::PlainText);
-    box->setInformativeText(tr("Use \"Open with\" to choose an application."));
-    box->setAttribute(Qt::WA_DeleteOnClose);
-    box->setObjectName(QStringLiteral("explorerNoAppMessage"));
-    box->setWindowModality(Qt::NonModal);
-    box->show(); // non-blocking on purpose
 }
 
 void Launcher::showChooserUnavailableMessage(QWidget* parent, const QString& text) {
@@ -359,42 +348,59 @@ bool Launcher::launchPaths(QWidget* parent, const Fm::FilePathList& paths) {
     return Fm::FileLauncher::launchPaths(parent, paths);
 }
 
+namespace {
+// The extension the chooser names in its heading (".zzz"): shared by every file of the group, else none.
+QString commonExtension(const Fm::FileInfoList& files) {
+    QString ext;
+    for(size_t i = 0; i < files.size(); ++i) {
+        const QString e = QFileInfo(files[i]->displayName()).suffix().toLower();
+        if(i == 0) ext = e;
+        else if(e != ext) return QString();
+    }
+    return ext;
+}
+}  // namespace
+
+Fm::GAppInfoPtr Launcher::chooseWithExplorerChooser(QWidget* parent, const Fm::FileInfoList& files, const QString& mimeName) {
+    const auto result = ExplorerChooser::choose(parent, mimeName, commonExtension(files), ExplorerAppChooser::Mode::AlwaysOrOnce, files.size() > 1);
+    if(!result.error.isEmpty()) {
+        QMessageBox::warning(parent, tr("Abrir com"), result.error);
+    }
+    if(!result.app) {
+        return Fm::GAppInfoPtr{};
+    }
+    return Fm::GAppInfoPtr{G_APP_INFO(g_object_ref(result.app.get())), false};
+}
+
 void Launcher::guardFileMenu(Fm::FileMenu* menu, QWidget* parent) {
-    if(!menu || appChooserAvailable()) {
+    if(!menu) {
         return;
     }
+    // "Other Applications": libfm-qt's own entry opens its AppChooserDialog (a libmenu-cache view that aborts without the helper, English text, no
+    // frame of this app). Take its place with the Windows 11 chooser (explorerchooser.*); the application list is GIO's, no menu-cache involved.
     if(QAction* openWith = menu->openWithAction()) {
         QObject::disconnect(openWith, SIGNAL(triggered(bool)), menu, nullptr);
         const Fm::FileInfoList targets = menu->files();
         QPointer<QWidget> owner(parent);
         QObject::connect(openWith, &QAction::triggered, openWith, [owner, targets] {
-            if(auto app = pickApplicationWithoutMenuCache(owner.data())) {
-                Launcher(nullptr).launchWithApp(nullptr, app.get(), targets.paths());
+            QString mime;
+            bool same = !targets.empty();
+            for(const auto& f : targets) {
+                const QString m = f->mimeType() ? QString::fromUtf8(f->mimeType()->name()) : QString();
+                if(mime.isEmpty()) mime = m;
+                else if(m != mime) same = false;
+            }
+            if(auto app = chooseWithExplorerChooser(owner.data(), targets, same ? mime : QString())) {
+                Launcher(nullptr).launchWithApp(owner.data(), app.get(), targets.paths());
             }
         });
     }
 }
 
-Fm::GAppInfoPtr Launcher::pickApplicationWithoutMenuCache(QWidget* parent) {
-    const QString exe = QFileDialog::getOpenFileName(parent, tr("Choose an application"),
-                                                     QStringLiteral("/usr/bin"));
-    if(exe.isEmpty()) {
-        return Fm::GAppInfoPtr{};
-    }
-    gchar* quoted = g_shell_quote(exe.toLocal8Bit().constData());
-    const QByteArray cmd = QByteArray(quoted) + " %F";
-    g_free(quoted);
-    Fm::GErrorPtr err;
-    GAppInfo* app = g_app_info_create_from_commandline(cmd.constData(), nullptr, G_APP_INFO_CREATE_NONE, &err);
-    return Fm::GAppInfoPtr{app, false};
-}
-
-Fm::GAppInfoPtr Launcher::chooseApp(const Fm::FileInfoList& fileInfos, const char* mimeType, Fm::GErrorPtr& err) {
-    if(!appChooserAvailable()) {
-        showNoAppMessage();
-        return Fm::GAppInfoPtr{};
-    }
-    return Fm::FileLauncher::chooseApp(fileInfos, mimeType, err);
+Fm::GAppInfoPtr Launcher::chooseApp(const Fm::FileInfoList& fileInfos, const char* mimeType, Fm::GErrorPtr& /*err*/) {
+    // Double click on a file nothing is associated with: the same chooser as "Abrir com" ("Sempre" / "Só uma vez"). Not libfm-qt's
+    // AppChooserDialog, so the libmenu-cache helper is no longer needed here.
+    return chooseWithExplorerChooser(mainWindow_, fileInfos, mimeType ? QString::fromUtf8(mimeType) : QString());
 }
 
 bool Launcher::openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folderInfos, Fm::GErrorPtr& /*err*/) {
