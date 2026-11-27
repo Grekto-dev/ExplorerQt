@@ -134,6 +134,14 @@ qt6_add_resources(pcmanfm-core explorer_icons
     PREFIX "/icons/win11-explorer-qt"
     BASE "${PROJECT_SOURCE_DIR}/icons/explorer"
     FILES ${EXPLORER_ICON_FILES})
+# Address-bar root silhouettes (hand-drawn: icons/clean/svg/addressbar-*.svg, `currentColor`), embedded as `address_glyphs`
+# (:/address-glyphs/addressbar-<kind>.svg); drawn by exploreraddressicon.cpp only while the Windows icon theme is in use.
+set(EXPLORER_ADDRESS_GLYPHS addressbar-home.svg addressbar-gallery.svg addressbar-computer.svg addressbar-network.svg)
+list(TRANSFORM EXPLORER_ADDRESS_GLYPHS PREPEND "${PROJECT_SOURCE_DIR}/icons/clean/svg/" OUTPUT_VARIABLE EXPLORER_ADDRESS_GLYPH_FILES)
+qt6_add_resources(pcmanfm-core address_glyphs
+    PREFIX "/address-glyphs"
+    BASE "${PROJECT_SOURCE_DIR}/icons/clean/svg"
+    FILES ${EXPLORER_ADDRESS_GLYPH_FILES})
 # The optional "Windows" icon theme: ONLY a table (file name -> sha256) of the ~40 files the app may download after the user's
 # confirmation. No Windows icon is embedded; tests/icons/test_windows_icons.py fails if one is tracked.
 qt6_add_resources(pcmanfm-core windows_icons_manifest
@@ -152,6 +160,16 @@ qt6_add_resources(pcmanfm-core fluent_icons
     PREFIX "/icons"
     BASE "${CMAKE_BINARY_DIR}/fluent-theme"
     FILES ${EXPLORER_FLUENT_FILES})
+# The project's own redrawn icons (icons/clean, hand-drawn, clean room; layer 2 of the Windows theme): themes win11-redrawn[-dark] generated at
+# configure time by tools/icons/build_clean_theme.py, ALWAYS compiled in as `redrawn_icons` (:/icons/win11-redrawn[-dark]/...,
+# :/icons/redrawn-names.json, :/icons/redrawn-aliases.json). They inherit win11-fluent[-dark]. Nothing in them is used while the Fluent theme is
+# selected; with the Windows theme a role gets the downloaded icon first, then this art, then Fluent (docs/fidelity/icon-themes.md).
+include("${PROJECT_SOURCE_DIR}/icons/clean/CleanTheme.cmake")
+explorer_generate_clean_theme("${CMAKE_BINARY_DIR}/redrawn-theme" EXPLORER_REDRAWN_FILES)
+qt6_add_resources(pcmanfm-core redrawn_icons
+    PREFIX "/icons"
+    BASE "${CMAKE_BINARY_DIR}/redrawn-theme"
+    FILES ${EXPLORER_REDRAWN_FILES})
 # Selawik (SIL OFL 1.1, microsoft/Selawik 1.01): the three unmodified TTFs, embedded as `selawik_fonts`
 # (:/fonts/selawik/*.ttf). Verified against fonts/selawik/manifest.json by scripts/fetch_selawik.py --check.
 qt6_add_resources(pcmanfm-core selawik_fonts

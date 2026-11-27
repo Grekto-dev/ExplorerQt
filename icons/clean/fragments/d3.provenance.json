@@ -1,0 +1,255 @@
+[
+ {
+  "id": "drive",
+  "family": "F3",
+  "ref_sha256": "2ae8ae2071e502862343278bdcea40d7c6101684d602ce6af1757e7d245b40b2",
+  "refs": [
+   "shell/thispc/windows-(c-)@256",
+   "shell/thispc/windows-(c-)@96",
+   "shell/thispc/windows-(c-)@48"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"body 224x69 px at 256 (outer r~7, inner panel r~8), face trapezoid 127 px wide at top slope 1:1, LED centre (50,144) r 9.5; viewBox 256 with ink centred\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_art_theme\": \"dark and light crops are identical to <1 LSB except antialias; no .dark.svg\", \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\", \"usage_bar\": \"not part of the icon (Explorer draws it as a separate progress control: UI/d4)\"}"
+ },
+ {
+  "id": "drive@16",
+  "family": "F3",
+  "ref_sha256": "99e563a61613a41828b3848c8e90d6ba8bda314d2938ff966bb6c5fad2dbcbaf",
+  "refs": [
+   "shell/thispc/windows-(c-)@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"pixel grid 14x7 (face 3 rows 8/10/12 px wide + 4 body rows), measured from the 16 px small view; logo area excluded\", \"measured_colours\": {\"body_rows\": \"#333333,#454545,#5A5A5A,#A8A8A8\", \"face\": \"#E1E3E6\", \"led\": \"#45F645\"}, \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\"}"
+ },
+ {
+  "id": "drive-system",
+  "family": "F3",
+  "ref_sha256": "2ae8ae2071e502862343278bdcea40d7c6101684d602ce6af1757e7d245b40b2",
+  "refs": [
+   "shell/thispc/windows-(c-)@256",
+   "shell/thispc/windows-(c-)@96",
+   "shell/thispc/windows-(c-)@48"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"body 224x69 px at 256 (outer r~7, inner panel r~8), face trapezoid 127 px wide at top slope 1:1, LED centre (50,144) r 9.5; viewBox 256 with ink centred\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_art_theme\": \"dark and light crops are identical to <1 LSB except antialias; no .dark.svg\", \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\", \"usage_bar\": \"not part of the icon (Explorer draws it as a separate progress control: UI/d4)\"}"
+ },
+ {
+  "id": "drive-system@16",
+  "family": "F3",
+  "ref_sha256": "99e563a61613a41828b3848c8e90d6ba8bda314d2938ff966bb6c5fad2dbcbaf",
+  "refs": [
+   "shell/thispc/windows-(c-)@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"pixel grid 14x7 (face 3 rows 8/10/12 px wide + 4 body rows), measured from the 16 px small view; logo area excluded\", \"measured_colours\": {\"body_rows\": \"#333333,#454545,#5A5A5A,#A8A8A8\", \"face\": \"#E1E3E6\", \"led\": \"#45F645\"}, \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\"}"
+ },
+ {
+  "id": "optical-drive",
+  "family": "F3",
+  "ref_sha256": "85d3def53c32522fd34104bb9bb5dc56b16475278c521492e1bf1f176f74b128",
+  "refs": [
+   "shell/thispc/unidade-de-cd-(d-)-virtio-win-0.1.302@256",
+   "shell/thispc/unidade-de-cd-(d-)-virtio-win-0.1.302@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"disc centre (185.5,59.5) R 55.5 in the 246x198 crop; hole r~6; wedges are drawn approximations of the specular pattern (pink/green streaks)\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"disc_edge\": \"#BABABA\", \"disc_lower_left\": \"#B7BDBD..#AAABAB\", \"disc_mid\": \"#D5DBDB\", \"disc_top\": \"#E3ECEC\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"hub\": \"#555858/#5E6666->#3A4546\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_body_as\": \"drive\"}"
+ },
+ {
+  "id": "optical-drive@16",
+  "family": "F3",
+  "ref_sha256": "f954965a0cfb02c9e9a1ccc6f8fe2a33b33577898e73504eed38ba99180027a0",
+  "refs": [
+   "shell/thispc/unidade-de-cd-(d-)-virtio-win-0.1.302@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"drive pixel grid shifted 1 px left of C:, disc r~3.9 at (10.8,4)\", \"measured_colours\": {\"disc\": \"#D0DADE..#B5BEC5\", \"hub\": \"#4C5252\"}}"
+ },
+ {
+  "id": "drive-network-disconnected",
+  "family": "F3",
+  "ref_sha256": "3e18726a2c9f27c8b20651ab3389403a6b1cecc64b570ce3669658e8aba397bb",
+  "refs": [
+   "shell/thispc/data-(-host.lan)-(z-)@256",
+   "shell/thispc/data-(-host.lan)-(z-)@96"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"Z: (Data \\\\\\\\host.lan) is captured in the DISCONNECTED state (grey body + red X); barrel 166x50 under the panel, flanges 4..227\", \"measured_colours\": {\"barrel\": \"#989898..#A1A1A1..#4A4A4A\", \"face\": \"#C1C1C1\", \"flange\": \"#A4A4A4..#C2C2C2..#858585\", \"led\": \"#AAAAAA lens\", \"panel\": \"#262626->#575757\", \"rim\": \"#707070..#8A8A8A\", \"x_halo\": \"#CBCBCB\", \"x_orange\": \"#E8601F->#D03904 (core #E25113)\"}}"
+ },
+ {
+  "id": "drive-network-disconnected@16",
+  "family": "F3",
+  "ref_sha256": "6395ff3a781f26f841b0d62cb0e86dfaee4dcf33a3ca801b3c762f43a28020a7",
+  "refs": [
+   "shell/thispc/data-(-host.lan)-(z-)@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"pixel grid 14x10; X approximated with 2 strokes\", \"measured_colours\": {\"cable_rows\": \"#9C9C9C,#8A8A8A,#5E5E5E\", \"face\": \"#C1C1C1\", \"panel\": \"#2D2D2D..#545454\", \"x\": \"#E04F13 + #C8C8C8 halo\"}}"
+ },
+ {
+  "id": "drive-network",
+  "family": "F3",
+  "ref_sha256": "3e18726a2c9f27c8b20651ab3389403a6b1cecc64b570ce3669658e8aba397bb",
+  "refs": [
+   "shell/thispc/data-(-host.lan)-(z-)@256"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"measured_colours\": {\"body\": \"as drive-network-disconnected\", \"led\": \"#00FF00/#00B300 (from C: LED)\"}, \"notes\": \"CONNECTED network drive was NOT captured (only Z: disconnected). Derived from the measured Z: body without the X and with the fixed-disk green LED; state colours are unmeasured.\", \"unmeasured\": true}"
+ },
+ {
+  "id": "drive-network@16",
+  "family": "F3",
+  "ref_sha256": "6395ff3a781f26f841b0d62cb0e86dfaee4dcf33a3ca801b3c762f43a28020a7",
+  "refs": [
+   "shell/thispc/data-(-host.lan)-(z-)@16"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"notes\": \"derived from drive-network-disconnected@16 without the X; green LED pixel #45F645 from the C: @16 art\", \"unmeasured\": true}"
+ },
+ {
+  "id": "computer",
+  "family": "F3",
+  "ref_sha256": "c2b278853f16d55f66d4737a3d930973370d5a6f5b4f7dcaefe8871d7e728d48",
+  "refs": [
+   "chrome/navpane-strip"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"monitor 42x38 units of the 3x reference (14x12.7 logical px), bezel ~1 unit; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED)\", \"measured_colours\": {\"base\": \"#AEB6BE / #3C3F45\", \"bezel\": \"#4B5054\", \"bezel_top\": \"#B8C2CC\", \"neck\": \"#7F868C..#9EA6AF\", \"screen\": \"#3CDDE5 -> #27B0D5 -> #0F7CC3 diagonal\"}}"
+ },
+ {
+  "id": "computer@16",
+  "family": "F3",
+  "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
+  "refs": [
+   "full/thispc-dark-100-v7-p0.png",
+   "full/p2-S3-d1-thispc-exp.png",
+   "full/p2-S3-l1-thispc-exp.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"16x12 screen + 2x2 neck + 8x1 base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,629,60,648]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"base\": \"#A3ABB5..#858C92\", \"neck\": \"#A1AAB3\", \"screen\": \"#3AD9E3 -> #0A5687\"}}"
+ },
+ {
+  "id": "network",
+  "family": "F3",
+  "ref_sha256": "c2b278853f16d55f66d4737a3d930973370d5a6f5b4f7dcaefe8871d7e728d48",
+  "refs": [
+   "chrome/navpane-strip"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED); only the dark 300% navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
+ },
+ {
+  "id": "network@16",
+  "family": "F3",
+  "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
+  "refs": [
+   "full/thispc-dark-100-v7-p0.png",
+   "full/p2-S3-d1-thispc-exp.png",
+   "full/p2-S3-l1-base.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,692,60,712]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
+ },
+ {
+  "id": "recycle-bin-empty",
+  "family": "F3",
+  "ref_sha256": "e78aeb201d9d0f212f3de575c9d3bb30b8c4b7710df6eecedb6a22d1493b335d",
+  "refs": [
+   "shell/special/recycle-bin-empty@desktop"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"reference\": \"36x42 px empty bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
+ },
+ {
+  "id": "recycle-bin-full",
+  "family": "F3",
+  "ref_sha256": "4470965f6aa062bae967f9dd7180624044bfc6317bc524901baf8af96aa20258",
+  "refs": [
+   "shell/special/recycle-bin-full@desktop"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"reference\": \"36x44 px full bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\", \"paper\": \"hand-drawn approximation with gradient #FAFBFB -> #E4EAED\"}}"
+ },
+ {
+  "id": "trash",
+  "family": "F3",
+  "ref_sha256": "e78aeb201d9d0f212f3de575c9d3bb30b8c4b7710df6eecedb6a22d1493b335d",
+  "refs": [
+   "shell/special/recycle-bin-empty@desktop"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"reference\": \"same dark Desktop crop and identical SVG as recycle-bin-empty; comparison background #83ACC8\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
+ },
+ {
+  "id": "recycle-bin-empty@16",
+  "family": "F3",
+  "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
+  "refs": [
+   "full/recycle-dark-100-v1-p0.png",
+   "full/p2-S9-d1-bin-none.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"reference\": \"empty Recycle Bin tab icon at 100%, crop [24,15,40,33] in both full captures; first capture is primary (#1A2126), pass 2 is the second comparison (#261D1A)\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"glass\": \"#FFFFFF -> #C0C8CD; fill-opacity 0.82 (about 0.8) is a visual adjustment, not a measurement: the two composites are incompatible with a common source colour and alpha\", \"base\": \"#ADB2B6\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
+ },
+ {
+  "id": "recycle-bin-full@16",
+  "family": "F3",
+  "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
+  "refs": [
+   "full/recycle-dark-100-v1-p0.png",
+   "full/p2-S9-d1-bin-none.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"reference\": \"references inherited from recycle-bin-empty@16 (empty tab only); no full-bin 16 px art was captured or measured (UNMEASURED)\", \"derived_from\": \"recycle-bin-empty@16\", \"notes\": \"empty-bin group moved down 1 px with an approximate paper pile (#F3F6F7); glass fill-opacity 0.82 inherits the visual adjustment, not a measurement\", \"unmeasured\": true}"
+ },
+ {
+  "id": "trash@16",
+  "family": "F3",
+  "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
+  "refs": [
+   "full/recycle-dark-100-v1-p0.png",
+   "full/p2-S9-d1-bin-none.png"
+  ],
+  "method": "hand-drawn",
+  "author": "p7-d3",
+  "date": "2026-11-21",
+  "notes": "{\"reference\": \"same empty Recycle Bin tab crops and identical SVG as recycle-bin-empty@16\", \"light_theme\": \"UNMEASURED\", \"notes\": \"glass fill-opacity 0.82 is a visual adjustment, not a measurement\"}"
+ }
+]

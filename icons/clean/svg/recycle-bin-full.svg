@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs>
+<linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="37"><stop offset="0.000" stop-color="#FEFDFC"/><stop offset="0.024" stop-color="#EEF1F2"/><stop offset="0.095" stop-color="#E9ECEF"/><stop offset="0.190" stop-color="#E1E7EA"/><stop offset="0.286" stop-color="#DCE2E6"/><stop offset="0.429" stop-color="#D4DBE2"/><stop offset="0.524" stop-color="#CFD8DE"/><stop offset="0.619" stop-color="#CAD3DB"/><stop offset="0.714" stop-color="#C4CFD8"/><stop offset="0.810" stop-color="#BBCBD5"/></linearGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="0"><stop offset=".55" stop-color="#6F8CA0" stop-opacity="0"/><stop offset="1" stop-color="#6F8CA0" stop-opacity=".16"/></linearGradient>
+<linearGradient id="ba" gradientUnits="userSpaceOnUse" x1="0" y1="37" x2="0" y2="42"><stop offset="0" stop-color="#B3BAC0"/><stop offset=".5" stop-color="#A5ABB0"/><stop offset="1" stop-color="#9CA1A6"/></linearGradient>
+<linearGradient id="pp" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="36"><stop offset="0" stop-color="#FAFBFB"/><stop offset=".3" stop-color="#F1F4F6"/><stop offset=".8" stop-color="#EDF1F3"/><stop offset="1" stop-color="#E4EAED"/></linearGradient>
+</defs>
+<g transform="translate(6 5)">
+<path d="M3 0H33L34 1L35 2L36 3V4H0V3L1 2L2 1Z" fill="#FFFFFF" fill-opacity=".27"/>
+<path d="M0 5H36L35 9L34 16L33 23L32.5 30L32 37H4L4.5 30L3 23L2 16L1 9Z" fill="url(#gl)" fill-opacity=".85"/>
+<path fill="url(#pp)" d="M3 -.5L6 -1H12L13 -2H14.5L15.5 -1H26L31 -.5L32 1V9L30 10V36H5V10L3 9Z"/>
+<path d="M0 4H36V5H0Z" fill="#EEF2F5"/>
+<path d="M0 5H36L35 9L34 16L33 23L32.5 30L32 37H4L4.5 30L3 23L2 16L1 9Z" fill="url(#sh)"/>
+<path d="M4 37H32L31 42H5Z" fill="url(#ba)"/>
+<g transform="translate(8 12)">
+<path fill="#0091E6" d="M6 0H15L16 1.5L17 3V6L15.5 8L14 7.5L11 7V3H9V5H6.5L5 3.5V1Z"/>
+<path fill="#0068BA" d="M5.5 .5L9 0V3H9.4V5H6.5L5 3.5V1Z"/>
+<path fill="#0091E6" d="M2.2 7H6V10L7 11V12H5V14H7V18H2L1.5 16L1 14L0 13V11L1 9.5Z"/>
+<path fill="#0068BA" d="M3.5 14H7V18H3Z"/>
+<path fill="#0091E6" d="M18 9L19.5 10L20 11V14L19 15L18 18H14.5L14 19L13.5 20L13 19L12 18L10.5 17L10 15L11 14H15L15.5 11L16 10Z"/>
+<path fill="#0068BA" d="M16 10L19.5 10L20 11V14H16Z"/>
+</g>
+</g>
+</svg>

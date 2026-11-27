@@ -1,0 +1,167 @@
+[
+ {
+  "name": "minimize",
+  "file": "minimize.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#000000",
+  "fill_dark": "#FFFFFF"
+ },
+ {
+  "name": "maximize",
+  "file": "maximize.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#000000",
+  "fill_dark": "#FFFFFF"
+ },
+ {
+  "name": "restore",
+  "file": "restore.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#000000",
+  "fill_dark": "#FFFFFF"
+ },
+ {
+  "name": "close",
+  "file": "close.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#000000",
+  "fill_dark": "#FFFFFF"
+ },
+ {
+  "name": "search",
+  "file": "search.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#2A2A2A",
+  "fill_dark": "#FBFBFB"
+ },
+ {
+  "name": "search-clear",
+  "file": "search-clear.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#585858",
+  "fill_dark": "#C9C9C9"
+ },
+ {
+  "name": "check",
+  "file": "check.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": []
+ },
+ {
+  "name": "checkbox-unchecked",
+  "file": "checkbox-unchecked.svg",
+  "sizes": [],
+  "colored": true,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "new": true
+ },
+ {
+  "name": "checkbox-checked",
+  "file": "checkbox-checked.svg",
+  "sizes": [],
+  "colored": true,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "new": true
+ },
+ {
+  "name": "header-sort-asc",
+  "file": "header-sort-asc.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#303030",
+  "fill_dark": "#D0D0D0",
+  "new": true
+ },
+ {
+  "name": "header-sort-desc",
+  "file": "header-sort-desc.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#303030",
+  "fill_dark": "#D0D0D0",
+  "new": true
+ },
+ {
+  "name": "view-details",
+  "file": "view-details.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F4",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#555555",
+  "fill_dark": "#E0DFDF"
+ },
+ {
+  "name": "view-large-icons",
+  "file": "view-large-icons.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F4",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#555555",
+  "fill_dark": "#E0DFDF"
+ },
+ {
+  "name": "tree-expand",
+  "file": "tree-expand.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#8B8B8B",
+  "fill_dark": "#D9D9D9",
+  "new": true
+ },
+ {
+  "name": "pin-nav",
+  "file": "pin-nav.svg",
+  "sizes": [],
+  "colored": false,
+  "family": "F5",
+  "category": "action",
+  "aliases": [],
+  "fill_light": "#95A0A6",
+  "fill_dark": "#95A0A6",
+  "new": true
+ }
+]

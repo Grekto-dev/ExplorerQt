@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerproperties.h"
 #include "explorericons.h"
+#include "explorercleanicon.h"
 #include "explorerchooser.h"
 #include "explorersafetext.h"
 #include "explorerframeddialog.h"
@@ -442,6 +443,12 @@ Prompts& prompts() {
         d.recursiveChoice = [](QWidget* parent, bool makeReadOnly) { return askRecursiveAttributes(parent, makeReadOnly); };
         d.error = [](QWidget* parent, const QString& text) {
             QMessageBox box(QMessageBox::Warning, QCoreApplication::translate("PCManFM::ExplorerProperties", "Propriedades"), text, QMessageBox::Ok, parent);
+            // D6 `dialog-warning`: Clean art only while that set is active and has it; otherwise the style's Warning icon stays.
+            // Question/Critical have no captured art. The pixmap takes the box's own device pixel ratio (physical 32 x DPR).
+            if(const QIcon art = ExplorerCleanIcon::cleanArt(QStringLiteral("dialog-warning")); !art.isNull()) {
+                const QPixmap pixmap = art.pixmap(QSize(32, 32), box.devicePixelRatioF());
+                if(!pixmap.isNull()) box.setIconPixmap(pixmap);
+            }
             box.exec();
         };
         return d;
@@ -653,7 +660,12 @@ protected:
         const int bs = boxSize();
         const int boxArea = wrapWidth_ > 0 ? firstLineHeight() : height();   // wrapped: the box is centred on the first line
         const QRectF box(0.5, (boxArea - bs) / 2 + 0.5, bs - 1, bs - 1);   // integer centring: the same pixels as the reference painter
-        {
+        // D5 `checkbox-unchecked` / `checkbox-checked` (13x13, same art in both schemes) while the clean set is active and has them.
+        // PartiallyChecked and disabled boxes have no captured art: they keep the painter.
+        const QIcon art = ExplorerCleanIcon::checkboxArt(this);
+        if(!art.isNull()) {
+            art.paint(&p, QRect(0, (boxArea - bs) / 2, bs, bs));
+        } else {
             const bool on = checkState() != Qt::Unchecked;
             const QColor accent(0x00, 0x67, 0xc0);
             p.setPen(QPen(on ? accent : QColor(isEnabled() ? 0x333333 : 0xbbbbbb), 1));

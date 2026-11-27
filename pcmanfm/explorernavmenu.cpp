@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorernavmenu.h"
+#include "explorercleanicon.h"
 #include "explorercontextmenu.h"
 #include "explorericons.h"
 #include <QAction>
@@ -355,7 +356,9 @@ QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent) {
         a->setEnabled(e.enabled);
         if(e.bold) { QFont f = a->font(); f.setBold(true); a->setFont(f); }
         if(e.checkable) { a->setCheckable(true); a->setChecked(e.checked); }
-        if(e.cmd == C::EmptyTrash) {
+        if(e.cmd == C::Terminal) {
+            a->setIcon(ExplorerCleanIcon::cleanArt(QStringLiteral("terminal")));      // the measured Windows glyph; no clean set, no invented icon
+        } else if(e.cmd == C::EmptyTrash) {
             a->setIcon(ExplorerIcons::icon(QStringLiteral("trash")));
         }
         if(e.cmd == C::SendTo) {

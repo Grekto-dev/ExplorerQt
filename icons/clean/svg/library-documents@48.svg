@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<defs><linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="0" y1="38.4" x2="0" y2="41"><stop offset="0" stop-color="#35B8EB"/><stop offset="1" stop-color="#2EB0E6"/></linearGradient><linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="0" y1="41" x2="0" y2="44"><stop offset="0" stop-color="#0173CC"/><stop offset="0.5" stop-color="#0569BD"/><stop offset="1" stop-color="#0B5AA0"/></linearGradient></defs>
+<g transform="translate(3 2)">
+<path d="M2.2,38.4 H39.8 L42,41 H0 Z" fill="url(#pt)"/>
+<path d="M0,41 H42 V43.2 Q42,44 41.2,44 H0.8 Q0,44 0,43.2 Z" fill="url(#pf)"/>
+<linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="35" y2="37"><stop offset="0" stop-color="#B3C4D6"/><stop offset="1" stop-color="#6986A3"/></linearGradient>
+<path d="M9,0 H33 A3,3 0 0 1 36,3 V38 A3,3 0 0 1 35.236,40 H6.764 A3,3 0 0 1 6,38 V3 A3,3 0 0 1 9,0 Z" fill="url(#sg)"/>
+<g fill="#FFFFFF"><rect x="11" y="12" width="10" height="2"/><rect x="11" y="17" width="10" height="2"/><rect x="24" y="12" width="7" height="7" rx="1.5"/><rect x="11" y="22" width="20" height="2"/><rect x="11" y="27" width="20" height="2"/></g>
+</g>
+</svg>

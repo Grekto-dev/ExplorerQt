@@ -3,6 +3,7 @@
 
 #include "application.h"
 #include "explorericons.h"
+#include "explorercleanicon.h"
 #include "explorericontheme.h"
 #include "explorermenueditor.h"
 #include "mainwindow.h"
@@ -46,9 +47,13 @@ struct Options {
     }
 };
 
+class OptionsCheckBox;
+
 class OptionsStyle final : public QProxyStyle {
 public:
     OptionsStyle() : QProxyStyle(QStyleFactory::create(QStringLiteral("Fusion"))) {}
+    // Defined after OptionsCheckBox: skips the style's own indicator of a check box that is about to paint the redrawn SVG.
+    void drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override;
     int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
                   QStyleHintReturn* result) const override {
         if(hint == SH_DialogButtonLayout) return QDialogButtonBox::WinLayout;
@@ -61,8 +66,24 @@ public:
 class OptionsCheckBox final : public QCheckBox {
 public:
     using QCheckBox::QCheckBox;
+    bool paintsArtIndicator() const { return artIndicator_; }
+private:
+    bool artIndicator_ = false;
 protected:
     void paintEvent(QPaintEvent* event) override {
+        if(const QIcon art = ExplorerCleanIcon::checkboxArt(this); !art.isNull()) {
+            // Label, mnemonic and focus are the style's own (QCheckBox::paintEvent, identical to the Fluent path); only the
+            // indicator is withheld (OptionsStyle::drawPrimitive) and replaced by the SVG, over the real page background.
+            artIndicator_ = true;
+            QCheckBox::paintEvent(event);
+            artIndicator_ = false;
+            QStyleOptionButton button;
+            initStyleOption(&button);
+            const QRect r = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &button, this);
+            QPainter p(this);
+            art.paint(&p, QRect(r.topLeft() + QPoint((r.width() - 13) / 2, (r.height() - 13) / 2), QSize(13, 13)));
+            return;
+        }
         QCheckBox::paintEvent(event);
         QStyleOptionButton button;
         initStyleOption(&button);
@@ -81,6 +102,13 @@ protected:
         }
     }
 };
+
+void OptionsStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const {
+    if(element == PE_IndicatorCheckBox) {
+        if(const auto* box = dynamic_cast<const OptionsCheckBox*>(widget); box && box->paintsArtIndicator()) return;
+    }
+    QProxyStyle::drawPrimitive(element, option, painter, widget);
+}
 
 class ExplorerFolderOptions final : public QDialog {
     Q_DECLARE_TR_FUNCTIONS(ExplorerFolderOptions)
@@ -226,7 +254,7 @@ private:
     // of the active set (the dark artwork has light lips/strokes that vanish on it). Names without such a file fall back to icon().
     static QPixmap groupGlyph(const QString& nameOrPath) {
         if(!nameOrPath.startsWith(QLatin1Char(':')) && ExplorerIcons::hasWindowsArt(nameOrPath)) return ExplorerIcons::icon(nameOrPath).pixmap(27, 27);   // the user's Windows icon
-        const QString light = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, false);
+        const QString light = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, false, 32);   // the 32 px hinted redrawn art (whole-pixel lip) scaled to 27, when the Windows theme has it
         const QIcon icon = light.isEmpty() ? ExplorerIcons::icon(nameOrPath) : QIcon(light);
         return icon.pixmap(27, 27);
     }

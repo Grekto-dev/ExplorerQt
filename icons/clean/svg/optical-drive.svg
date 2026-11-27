@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="119" x2="0" y2="186"><stop offset="0" stop-color="#5C5C5C"/><stop offset=".2" stop-color="#727272"/><stop offset=".38" stop-color="#838383"/><stop offset=".56" stop-color="#8E8E8E"/><stop offset=".74" stop-color="#979797"/><stop offset=".92" stop-color="#A1A1A1"/><stop offset="1" stop-color="#B3B3B3"/></linearGradient>
+<linearGradient id="pan" gradientUnits="userSpaceOnUse" x1="0" y1="117" x2="0" y2="179"><stop offset="0" stop-color="#2C2C2C"/><stop offset=".3" stop-color="#393939"/><stop offset="1" stop-color="#666666"/></linearGradient>
+<radialGradient id="led" cx=".38" cy=".36" r=".75"><stop offset="0" stop-color="#AAFFAA"/><stop offset=".45" stop-color="#6EFF6E"/><stop offset=".8" stop-color="#1AE61A"/><stop offset="1" stop-color="#00B300"/></radialGradient>
+<radialGradient id="disc" cx=".5" cy=".4" r=".62"><stop offset="0" stop-color="#E4EBEB"/><stop offset=".7" stop-color="#D5DBDB"/><stop offset="1" stop-color="#C2C7C7"/></radialGradient>
+<linearGradient id="hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6666"/><stop offset="1" stop-color="#3A4546"/></linearGradient>
+</defs>
+<g transform="translate(5.5 29.5)">
+<g transform="translate(-7 8)">
+<path d="M64 70H181Q184 70 186 72L233 118V126H12V118L59 72Q61 70 64 70Z" fill="#E1E3E6"/>
+<path d="M59,72 L12,119 L13.77,120.77 L60.77,73.77 Z M186,72 L233,119 L231.23,120.77 L184.23,73.77 Z" fill="#CBCDD0" opacity=".75"/>
+<path d="M13 117L11 120V179Q11 186 18 186H228Q235 186 235 179V120L233 117Z" fill="url(#rim)"/>
+<path d="M11.5 121V179Q11.5 185.5 18 185.5H228Q234.5 185.5 234.5 179V121" fill="none" stroke="#C6C6C6" stroke-width="1" opacity=".9"/>
+<rect x="18" y="117" width="210" height="62" rx="8" fill="url(#pan)"/>
+<circle cx="54" cy="148" r="11.5" fill="#00FF00" opacity=".45"/>
+<circle cx="54" cy="148" r="9.5" fill="url(#led)" stroke="#00FF00" stroke-width="1.2"/>
+</g>
+<circle cx="185.5" cy="59.5" r="55.5" fill="#BABABA"/>
+<circle cx="185.5" cy="59.5" r="54.3" fill="url(#disc)"/>
+<g><path d="M185.5 59.5L176.0 5.8A54.5 54.5 0 0 1 236.7 40.9Z" fill="#E6EEEE" opacity="0.55"/><path d="M185.5 59.5L230.1 90.8A54.5 54.5 0 0 1 195.0 113.2Z" fill="#E7E8E8" opacity="0.9"/><path d="M185.5 59.5L195.0 113.2A54.5 54.5 0 0 1 134.3 40.9Z" fill="#B8BEBE" opacity="0.9"/><path d="M185.5 59.5L134.3 40.9A54.5 54.5 0 0 1 145.0 23.0Z" fill="#D3DADA" opacity="0.7"/><path d="M185.5 59.5L132.2 70.8A54.5 54.5 0 0 1 133.1 44.5Z" fill="#E9CDEB" opacity="0.55"/><path d="M185.5 59.5L220.5 17.8A54.5 54.5 0 0 1 236.7 40.9Z" fill="#CDEBD6" opacity="0.55"/></g>
+<circle cx="185.5" cy="59.5" r="17" fill="#555858"/>
+<circle cx="185.5" cy="59.5" r="15" fill="url(#hub)"/>
+<circle cx="185.5" cy="59.5" r="6.5" fill="none" stroke="#3A4546" stroke-width="3"/>
+</g>
+</svg>

@@ -49,6 +49,19 @@ protected:
         const bool active = isChecked();
         if(active) { p.fillRect(rect(), t.modeActiveFill); p.setPen(t.modeActiveBorder); p.drawRect(rect().adjusted(0, 0, -1, -1)); }
         else if(underMouse() || isDown()) p.fillRect(rect(), t.modeHover);
+        // Clean set: the redrawn view-details / view-large-icons art (16x16 canvas) painted through the icon, so it follows the
+        // scheme, the set and the device pixel ratio. The canvas sits where the measured ink does (A14): the details lines are
+        // y 3/6/9/12 of the canvas -> button rows 8/11/14/17 (offset 5), the large-icons frame starts at canvas (2,2) -> button
+        // (6,6) (offset 4). fill_dark #E0DFDF is the D4 adoption, NOT measured. Fluent (or no clean art): the painter below.
+        const QString name = kind_ == Details ? QStringLiteral("view-details") : QStringLiteral("view-large-icons");
+        if(ExplorerIcons::hasRedrawnArt(name)) {
+            const QIcon icon = ExplorerIcons::icon(name);
+            if(!icon.isNull()) {
+                const int offset = kind_ == Details ? 5 : 4;
+                icon.paint(&p, QRect(offset, offset, 16, 16), Qt::AlignCenter, QIcon::Normal);
+                return;
+            }
+        }
         p.setPen(t.glyph);
         if(kind_ == Details) {
             for(int y : {8, 11, 14, 17}) p.drawLine(7, y, 18, y);

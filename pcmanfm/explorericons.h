@@ -8,8 +8,9 @@ namespace PCManFM {
 // Two icon themes, chosen at run time (Appearance/IconTheme; docs/fidelity/icon-themes.md):
 //  * Fluent (default): Fluent UI System Icons (MIT, see icons/fluent/NOTICE), recoloured per scheme by scripts/build_fluent_theme.py and
 //    compiled into the binary (`fluent_icons` resource).
-//  * Windows: the icons the USER downloaded after the disclaimer (WindowsIcons::, explorerwindowsicons.h). Not part of this program. A role
-//    without a Windows equivalent keeps its Fluent icon, role by role, so nothing breaks.
+//  * Windows: three layers per role: (1) the icon the USER downloaded after the disclaimer (WindowsIcons::, explorerwindowsicons.h; not part
+//    of this program), (2) the project's own redrawn art (icons/clean, `redrawn_icons` resource, always compiled in; it only answers while
+//    this theme is in use), (3) Fluent, only for a role that has neither.
 // EXPLORER_ICON_SET=fluent|windows (environment, wins over the setting: tests, captures). `windows` only takes effect when a verified
 // cache is loaded; the variable can never start a download.
 class ExplorerIcons final {
@@ -17,6 +18,9 @@ public:
     // Stable semantic IDs (icons/fluent/mapping.json: usage names plus freedesktop aliases).
     static QString resourcePath(const QString& name);            // light-scheme Fluent SVG, empty if unknown
     static QString resourcePath(const QString& name, bool dark);
+    // Same, for a device-pixel size: with the Windows theme, a redrawn name that has a hand-hinted variant for exactly that size (<name>@16.svg)
+    // returns its file, otherwise the scalable art. 0 = scalable.
+    static QString resourcePath(const QString& name, bool dark, int pixelSize);
     static QIcon icon(const QString& name);                      // follows the effective colour scheme and the icon theme; null if unknown
     // Embeds/initialises the resource, makes the generated theme (win11-fluent / win11-fluent-dark; with the Windows theme win11-windows in
     // front of it) the icon theme for this process only (no configuration is written). Cheap to call again after a colour-scheme change.
@@ -26,6 +30,10 @@ public:
     static bool windowsSetActive();
     static void setWindowsSetPreferred(bool windows);
     static bool windowsSetPreferred();
+    // Layer 2 of the Windows theme: true only while the Windows theme is in use AND the project's own redrawn art (icons/clean, compiled in)
+    // has this name in both schemes. The seam of the controls that keep a legacy painter: they decide again at every paint (so a live
+    // Fluent <-> Windows switch is followed). Fluent mode: always false.
+    static bool hasRedrawnArt(const QString& name);
     // True when the active Windows theme has an icon for this role/alias (and the app would draw it instead of the Fluent one).
     static bool hasWindowsArt(const QString& name);
     static QString iconSetName();   // "windows" or "fluent": the theme in effect
