@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerfileprompts.h"
+#include "application.h"
+#include "settings.h"
 #include "explorercontent.h"
 
 #include <QApplication>
@@ -288,6 +290,12 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
     return p;
 }
 
+bool ExplorerFilePrompts::yesIsDefault() {
+    // the user's choice, read now (not cached): the next box follows a change made in the settings window
+    auto* app = qobject_cast<Application*>(qApp);
+    return app && app->settings().confirmDeleteYesDefault();
+}
+
 void ExplorerFilePrompts::configure(ExplorerMessageBox& box, const Plan& plan, qreal dpr) {
     box.setProfile(ExplorerMessageBoxSpec::Profile::Confirm);
     box.setAppearance(g_appearance);
@@ -306,7 +314,7 @@ void ExplorerFilePrompts::configure(ExplorerMessageBox& box, const Plan& plan, q
     }
     box.addButton(tr("&Sim"), ExplorerMessageBoxSpec::Role::Accept, QMessageBox::Yes);
     box.addButton(tr("&Não"), ExplorerMessageBoxSpec::Role::Reject, QMessageBox::No);
-    box.setDefaultButton(kYesIsDefault ? int(QMessageBox::Yes) : int(QMessageBox::No));
+    box.setDefaultButton(yesIsDefault() ? int(QMessageBox::Yes) : int(QMessageBox::No));   // Não unless the user chose Sim
     box.setEscapeButton(QMessageBox::No);       // Esc, the X and Alt+F4: Não
 }
 

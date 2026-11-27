@@ -106,12 +106,12 @@ x = 12; `setCloseOnly(bool)` continua existindo e escolhe `ListClose`). A margem
 | botão (claro) | `#FDFDFD`, borda `#D0D0D0`, base `#BABABA`; padrão: borda `#0078D4` + base `#006BBE` + foco pontilhado | MEDIDO | |
 | botão (escuro) | `#333333`, borda `#9B9B9B`, base `#8B8B8B`; padrão: borda `#FFFFFF` (base `#E5E5E5`) + foco pontilhado `#CCCCCC` | MEDIDO (esta sessão corrigiu a cor que a ref antiga inferia errada) | `msgDefaultBorder`, `msgFocusDots` |
 | anel de foco | só quando aberta por **teclado** (aberta por clique o foco está em Sim sem anel) | MEDIDO | **NÃO reproduzido**: o anel aparece sempre (o app não sabe como abriu). Lacuna declarada |
-| padrão / Esc / Enter | Enter → **Sim** (padrão e foco inicial); Esc e X → **Não** | MEDIDO | `setDefaultButton(Yes)` declarado pelo chamador |
+| padrão / Esc / Enter | **Windows (medido):** Enter → **Sim** (padrão e foco inicial); Esc e X → **Não**. **App:** padrão **Não** por decisão do usuário; **Sim** só com a opção `ConfirmDeleteYesDefault` ligada (§11.4) | MEDIDO (Windows); DIVERGÊNCIA DECLARADA (app) | `ExplorerFilePrompts::yesIsDefault()` → `setDefaultButton` |
 | posição | centrada sobre o dono | MEDIDO | `centerOnScreen(..., overOwner)` |
 | aceleradores | Alt+S / Alt+N | MEDIDO (UIA) | |
 | barra de progresso «Excluindo…», arquivo maior que a Lixeira (449×253, canto superior esquerdo, ícone de relógio) | — | MEDIDO só a descrição; **não implementado** (janela `OperationStatusWindow`; fora do L2, ver §11.6) | |
 
-**Padrão destrutivo — decisão documentada.** Em «Excluir Arquivo» o botão padrão medido é **Sim** (Enter exclui). O motor segue o medido: `Confirm` e `Win32` honram o padrão **declarado** e, sem declaração, o `Win32` usa o primeiro botão. O padrão «seguro» (Não) só entra para `Shell`/`Confirm` com ícone Warning/Critical e **sem** padrão declarado, e `setSafeDefault(false)` o desliga. Quem monta uma caixa de exclusão (L2) deve declarar `setDefaultButton(Yes)` para reproduzir o Windows, ou `No` por escolha própria; o filtro nunca torna padrão um botão `Destructive` sem declaração.
+**Padrão destrutivo — decisão documentada.** Em «Excluir Arquivo» o botão padrão medido é **Sim** (Enter exclui). O motor segue o medido: `Confirm` e `Win32` honram o padrão **declarado** e, sem declaração, o `Win32` usa o primeiro botão. O padrão «seguro» (Não) só entra para `Shell`/`Confirm` com ícone Warning/Critical e **sem** padrão declarado, e `setSafeDefault(false)` o desliga. Quem monta uma caixa de exclusão (L2) declara o padrão: `No` (decisão do usuário, §11.4) ou `Yes` quando a opção `ConfirmDeleteYesDefault` está ligada (o Windows medido); o filtro nunca torna padrão um botão `Destructive` sem declaração.
 
 ## 5. Ícones de gravidade (desenhados à mão, SVG inline)
 
@@ -186,7 +186,7 @@ if(box.exec() == QMessageBox::Yes) { ... }
 
 ## 11. Confirmações de exclusão e Esvaziar Lixeira (lote L2)
 
-Código: `pcmanfm/explorerfileprompts.{h,cpp}`. Testes: `tests/fileprompts/tst_fileprompts.cpp` (12 entradas CTest: `fileprompts-dpr-{1,1.5,2}` e `fileprompts-textfit-dpr*-font*`) + `tst_nav` (lê a caixa nova). Capturas: `docs/fidelity/delete-prompts/{light,dark}-{pt,en}-dpr1.png` e `{light,dark}-pt-dpr2.png` (folha com as 9 caixas; conjunto de ícones *clean*, offscreen; geradas por `FILEPROMPTS_SHOTS=<dir> tst_fileprompts captures`).
+Código: `pcmanfm/explorerfileprompts.{h,cpp}`. Testes: `tests/fileprompts/tst_fileprompts.cpp` (12 entradas CTest: `fileprompts-dpr-{1,1.5,2}` e `fileprompts-textfit-dpr*-font*`) + `tst_nav` (lê a caixa nova). Capturas: `docs/fidelity/delete-prompts/{light,dark}-{pt,en}-dpr1.png` e `{light,dark}-pt-dpr2.png` (folha com as 9 caixas, tiradas quando o padrão ainda era **Sim**, isto é, o estado da opção ligada; conjunto de ícones *clean*, offscreen; geradas por `FILEPROMPTS_SHOTS=<dir> tst_fileprompts captures`, que agora grava um arquivo por caixa e por estado: `<caixa>-<light|dark>-<pt|en>-<nao|sim>.png`). A decisão de padrão (§11.4) tem capturas próprias: `default-{nao,sim}-{light,dark}-pt-dpr1.png` (a mesma caixa «Excluir Arquivo» nos dois estados, claro e escuro) e `preferences-option-{pt-off,pt-on,en-off}-dpr1.png` (a opção nas Preferências).
 
 ### 11.1 Como o app passou a perguntar (o overlay do libfm não muda)
 
@@ -224,14 +224,25 @@ Pasta **não mostra tamanho** (medido: só nome e data da criação), por isso n
 
 Leitura das propriedades: um trabalhador (pthread) lê o item com `g_file_query_info(NOFOLLOW_SYMLINKS)`; a GUI espera no máximo `kQueryBudgetMs = 1200 ms` e, vencido o prazo, cancela e abre a caixa só com o nome (o mesmo esquema das sondas do infotip: uma montagem pendurada não congela a janela). A contagem da Lixeira usa `trash::item-count` (O(1)); sem o atributo, enumera até `kMaxCounted = 200000`. Vários itens não consultam nada (só a quantidade). Um link simbólico é tratado como arquivo (é o link que sai).
 
-### 11.4 Decisão de comportamento: **Sim é o botão padrão** (+ escudo de entrada)
+### 11.4 Decisão de comportamento: **Não é o botão padrão; Sim por opção** (+ escudo de entrada)
 
-Antes: a caixa do libfm tinha **Não** como padrão (decisão de segurança do overlay). Agora a confirmação **segue o medido** (M-B: Enter → Sim, foco inicial em Sim; o anel pontilhado do botão padrão). Para que um Enter «de reflexo» não confirme por engano:
+**Decisão do usuário (diverge do Windows medido, declarada):** «manter o Não como padrão e adicionar uma opção nas configurações para usar o Sim como padrão». O Windows mede o contrário (M-B: Enter → Sim, foco inicial em Sim, anel pontilhado no Sim), e a primeira versão do lote L2 seguia o medido (`kYesIsDefault = true`). Agora:
 
-- **escudo de entrada de 400 ms** (`kInputShieldMs`): enquanto a caixa tem menos de 400 ms de aberta, todo `KeyPress`/`KeyRelease`/`Shortcut` dirigido a ela é descartado, **exceto Esc** (que responde Não: sempre seguro). Aplica-se ao Enter, Espaço, letras aceleradoras e Alt+tecla. O mouse não é blindado (é deliberado). Implementado como filtro de eventos do aplicativo vivo só durante a caixa (`ConfirmShield`), sem tocar no motor. Teste `enterOrSpaceTypedBeforeTheBoxIsUpDoNotConfirm`: Enter, Enter do teclado numérico, Espaço, Alt+S, S e as mesmas teclas direto no botão Sim, dentro do prazo, não confirmam; depois do prazo as mesmas teclas confirmam.
+| | opção **desligada** (padrão do app) | opção **ligada** |
+|---|---|---|
+| foco inicial, Enter, Espaço, anel pontilhado e borda de acento | **Não** | **Sim** (como o Windows medido) |
+| Esc, X, Alt+F4, fechar por código | Não | Não |
+| Sim só por | clique, tecla **S** (acelerador), Tab+Enter | clique, S, Enter, Espaço |
+| escudo de 400 ms | vale | vale |
+
+- **A opção**: Preferências → *Comportamento* → «Operações em arquivos» (`PreferencesDialog`, caixa `confirmYesDefault`, ao lado de «Pedir confirmação antes de excluir arquivos» / «…mover arquivos para a "lixeira"»): **«Usar "Sim" como botão padrão nas confirmações de exclusão»** (en: *Use "Yes" as the default button in delete confirmations*), com dica que diz que o padrão seguro é «Não» e que Esc, o X e Alt+F4 sempre respondem «Não». As Opções de Pasta do Explorer não têm opções de confirmação de exclusão (só esta janela), logo não há segunda cópia a sincronizar com `syncFolderOptions`.
+- **A chave**: `[Behavior] ConfirmDeleteYesDefault` em `settings.conf` (`Settings::confirmDeleteYesDefault()` / `setConfirmDeleteYesDefault()`), **padrão `false`**; um arquivo antigo sem a chave lê como desligada. Só grava ao OK/Aplicar.
+- **Leitura**: `ExplorerFilePrompts::yesIsDefault()` lê a configuração viva **a cada caixa** (sem cache): marcar a opção vale já na próxima caixa, sem reiniciar. Vale para as três: excluir (Lixeira e permanente) e Esvaziar Lixeira (todas passam por `configure()`).
+- **escudo de entrada de 400 ms** (`kInputShieldMs`): enquanto a caixa tem menos de 400 ms de aberta, todo `KeyPress`/`KeyRelease`/`Shortcut` dirigido a ela é descartado, **exceto Esc** (que responde Não: sempre seguro). Aplica-se ao Enter, Espaço, letras aceleradoras e Alt+tecla, **com a opção desligada e ligada**. O mouse não é blindado (é deliberado). Implementado como filtro de eventos do aplicativo vivo só durante a caixa (`ConfirmShield`), sem tocar no motor.
 - **Esc, X e Alt+F4 = Não** (`setEscapeButton(No)`; Alt+F4 = fechamento espontâneo da janela). Fechar por código também = Não.
 - **uma pergunta por vez**: um segundo pedido com a caixa aberta (ou sendo preparada) responde Não (`aSecondPromptWhileOneIsOpenAnswersNo`). Enquanto o trabalhador lê as propriedades a GUI não processa eventos: teclas digitadas ficam na fila e chegam à caixa já aberta (dentro do escudo), não à janela de trás.
-- **Inverter**: `ExplorerFilePrompts::kYesIsDefault = false` em `explorerfileprompts.h` faz **Não** o padrão e o foco inicial (Enter cancela); nada mais muda. O teste `theDefaultButtonIsTheMeasuredOneAndHasTheFocus` lê a constante (e trava a decisão documentada com `QVERIFY(kYesIsDefault)`: ao inverter, atualize-o junto com esta seção).
+- **Testes** (`tst_fileprompts`): `theDefaultButtonIsNaoUnlessTheOptionIsOnAndHasTheFocus` (padrão, foco e borda de acento nos dois estados, claro/escuro, pt/en), `theOptionIsReadAtEveryBoxWithoutRestart`, `simIsTheOnlyAnswerThatReachesLibfm` (13 caminhos × 2 estados: Enter/Espaço/Tab+Enter, S, clique, Esc, X, Alt+F4), `enterOrSpaceTypedBeforeTheBoxIsUpDoNotConfirm` (escudo nos dois estados), `emptyTheBinAsksWithTheRightTextsAndOnlySimDeletes`, `theMainWindowHonoursConfirmTrashConfirmDeleteAndUseTrash` (janela principal real, mudança da opção sem reiniciar), `theOptionIsOffInAFreshConfigurationAndIsSavedAndReloaded`, `thePreferencesWindowOffersTheOptionOffByDefaultSavesItAndShowsItAgain`, `theOptionIsTranslatedAndLeavesNoPortugueseInEnglish`, `textFit` (inclui a janela de Preferências).
+- Capturas: `docs/fidelity/delete-prompts/default-{nao,sim}-{light,dark}-pt-dpr1.png`, `preferences-option-*.png`.
 
 ### 11.5 Ícones
 
