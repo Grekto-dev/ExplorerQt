@@ -18,7 +18,10 @@
 #include "ui_about.h"
 #include "ui_shortcuts.h"
 
+#include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/editbookmarksdialog.h>
+#include <libfm-qt6/filesearchdialog.h>
 
 #include <QAbstractButton>
 #include <QAbstractItemModel>
@@ -209,6 +212,8 @@ class DialogSkinTest : public QObject {
                 ui.treeWidget->setColumnWidth(0, ui.treeWidget->columnWidth(0) + 8);
                 return d;
             }},
+            {QStringLiteral("bookmarks"), [](QWidget* o) -> QDialog* { return new Fm::EditBookmarksDialog(Fm::Bookmarks::globalInstance(), o); }},
+            {QStringLiteral("search"), [](QWidget* o) -> QDialog* { return new Fm::FileSearchDialog(QStringList(), o); }},
             {QStringLiteral("input"), [](QWidget* o) -> QDialog* {
                 auto* d = new QInputDialog(o);
                 d->setLabelText(QStringLiteral("Digite um nome:"));
