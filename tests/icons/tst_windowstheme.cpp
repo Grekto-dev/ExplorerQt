@@ -4,6 +4,7 @@
 // pages, the settings key (old keys never start a download) and the start-up fallback. Real Application / MainWindow / pages / popup,
 // driven like a user; the network is a loopback server with SYNTHETIC icons (no Windows icon anywhere).
 #include "application.h"
+#include "exploreraddressicon.h"
 #include "explorerfolderoptions.h"
 #include "explorericontheme.h"
 #include "explorericons.h"
@@ -20,6 +21,10 @@
 #include <QApplication>
 #include <QComboBox>
 #include <QDir>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QToolButton>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QLabel>
@@ -67,6 +72,39 @@ int countNear(const QImage& image, const QColor& c) {
     for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(near(image.pixelColor(x, y), c, 8)) ++n;
     return n;
 }
+
+// ---- w16: the three layers of the Windows theme ------------------------------------------------------------------------------------------
+// Independent references (not the engine's own path logic): the redrawn art is read straight from the compiled resource tree, Fluent from its own.
+QString fromNames(const QString& names, const QString& role) {   // role -> "<context>/<canonical name>" in a generated names.json
+    QFile f(names);
+    if(!f.open(QIODevice::ReadOnly)) return {};
+    return QJsonDocument::fromJson(f.readAll()).object().value(role).toString();
+}
+QImage redrawnReference(const QString& role, bool dark, int side) {
+    const QString file = fromNames(QStringLiteral(":/icons/redrawn-names.json"), role);
+    if(file.isEmpty()) return {};
+    const QString theme = QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn")) + QLatin1Char('/');
+    const QString sized = theme + QString::number(side) + QLatin1Char('x') + QString::number(side) + QLatin1Char('/') + file + QStringLiteral(".svg");
+    return QIcon(QFile::exists(sized) ? sized : theme + QStringLiteral("scalable/") + file + QStringLiteral(".svg")).pixmap(side, side).toImage();
+}
+QImage fluentReference(const QString& role, bool dark, int side) {
+    const QString file = fromNames(QStringLiteral(":/icons/names.json"), role);
+    if(file.isEmpty()) return {};
+    return QIcon(QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent")) + QStringLiteral("/scalable/") + file + QStringLiteral(".svg")).pixmap(side, side).toImage();
+}
+QImage drawn(const QString& role, int side = 32) { return ExplorerIcons::icon(role).pixmap(side, side).toImage(); }
+bool hasInk(const QImage& image) {
+    for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(qAlpha(image.pixel(x, y)) > 128) return true;
+    return false;
+}
+// Roles by the layer the Windows theme must answer them from (docs/fidelity/icon-themes.md, table "papel -> fonte").
+const QStringList kHaydenRoles = {QStringLiteral("folder"), QStringLiteral("trash"), QStringLiteral("drive"), QStringLiteral("pictures"), QStringLiteral("computer"), QStringLiteral("archive"), QStringLiteral("image"), QStringLiteral("recycle-bin-full")};
+// Not in the Hayden table but redrawn: command bar, navigation, tree, file types, window and dialogs.
+const QStringList kRedrawnRoles = {QStringLiteral("cut"), QStringLiteral("copy"), QStringLiteral("paste"), QStringLiteral("delete"), QStringLiteral("rename"), QStringLiteral("back"), QStringLiteral("chevron-right"),
+                                   QStringLiteral("search"), QStringLiteral("pdf"), QStringLiteral("code"), QStringLiteral("spreadsheet"), QStringLiteral("document-word"), QStringLiteral("home"), QStringLiteral("expand"),
+                                   QStringLiteral("minimize"), QStringLiteral("close"), QStringLiteral("panel-details"), QStringLiteral("view-details"), QStringLiteral("checkbox-checked"), QStringLiteral("terminal")};
+// Neither Hayden nor redrawn (the redrawn mapping has no file for them: they stay the Fluent glyph).
+const QStringList kFluentRoles = {QStringLiteral("usb"), QStringLiteral("filter"), QStringLiteral("link"), QStringLiteral("open"), QStringLiteral("new-folder")};
 QColor windowsFolderColour() { return SyntheticWindows::colorFor(QStringLiteral("Icons/folders/folder.ico")); }
 }   // namespace
 
@@ -297,16 +335,6 @@ private Q_SLOTS:
         QTRY_COMPARE(folders(two), 0);
         QVERIFY(!near(one.windowIcon().pixmap(32, 32).toImage().pixelColor(16, 16), windowsFolderColour()));
     }
-    void aRoleWithoutAWindowsEquivalentStaysFluentInTheSameWindow() {
-        const QImage fluentPdf = ExplorerIcons::icon(QStringLiteral("pdf")).pixmap(24, 24).toImage();
-        const QImage fluentChevron = ExplorerIcons::icon(QStringLiteral("chevron-right")).pixmap(24, 24).toImage();
-        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
-        QCOMPARE(ExplorerIcons::icon(QStringLiteral("pdf")).pixmap(24, 24).toImage(), fluentPdf);
-        QCOMPARE(ExplorerIcons::icon(QStringLiteral("chevron-right")).pixmap(24, 24).toImage(), fluentChevron);
-        QVERIFY(!ExplorerIcons::hasWindowsArt(QStringLiteral("pdf")));
-        QVERIFY(ExplorerIcons::hasWindowsArt(QStringLiteral("folder")));
-        QVERIFY(QIcon::fromTheme(QStringLiteral("application-pdf")).pixmap(24, 24).toImage().pixelColor(12, 12).isValid());   // resolves through the Fluent fallback
-    }
     void aFailedDownloadShowsAClearBoxAndFallsBackToFluent() {
         const QString victim = QStringLiteral("Icons/files/generic.ico");
         served_->files[victim] = SyntheticWindows::makeIco(QColor(5, 6, 7), {16, 32, 48, 256});   // valid ICO, not the pinned hash
@@ -397,6 +425,8 @@ private Q_SLOTS:
         QVERIFY(!ExplorerIcons::windowsSetActive());
         QVERIFY(!g_app->settings().windowsIconTheme());
         QVERIFY2(!g_app->takeIconThemeNotice().isEmpty(), "the user must be told why Fluent is back");
+        QVERIFY(!ExplorerIcons::hasRedrawnArt(QStringLiteral("cut")));      // no verified cache: pure Fluent, the redraw does not appear alone
+        QCOMPARE(drawn(QStringLiteral("cut")), fluentReference(QStringLiteral("cut"), false, 32));
         QVERIFY(served_->server.requests.isEmpty());                       // never a download at start-up
         QSettings conf(g_app->settings().profileDir(QStringLiteral("w15-ui")) + QStringLiteral("/settings.conf"), QSettings::IniFormat);
         QCOMPARE(conf.value(QStringLiteral("Appearance/IconTheme")).toString(), QStringLiteral("fluent"));
@@ -429,6 +459,8 @@ private Q_SLOTS:
         QVERIFY(!ExplorerIcons::windowsSetActive());
         QVERIFY(!g_app->settings().windowsIconTheme());
         QVERIFY(!QFileInfo::exists(WindowsIcons::cacheRoot()));
+        QVERIFY(!ExplorerIcons::hasRedrawnArt(QStringLiteral("pdf")));      // invalid hash: back to pure Fluent, no half Windows theme
+        QCOMPARE(drawn(QStringLiteral("pdf")), fluentReference(QStringLiteral("pdf"), false, 32));
         QVERIFY(!g_app->takeIconThemeNotice().isEmpty());
     }
 
@@ -600,6 +632,159 @@ private Q_SLOTS:
         }
         if(qEnvironmentVariableIsSet("W15_SHOT_DIR"))
             QVERIFY(shot.save(QStringLiteral("%1/disclaimer-%2-dpr%3.png").arg(qEnvironmentVariable("W15_SHOT_DIR"), dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr)));
+    }
+
+
+    // ---- w16: Hayden > redrawn > Fluent, role by role --------------------------------------------------------------------------------------
+    void eachRoleComesFromItsLayer_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void eachRoleComesFromItsLayer() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(palette(dark));
+        QHash<QString, QImage> fluent;   // the pure Fluent pixels, taken while Fluent is the theme
+        for(const QStringList* list : {&kHaydenRoles, &kRedrawnRoles, &kFluentRoles})
+            for(const QString& role : *list) fluent.insert(role, drawn(role));
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QVERIFY(ExplorerIcons::windowsSetActive());
+        for(const QString& role : kHaydenRoles) {      // layer 1: the downloaded .ico, whatever the redrawn set has
+            const QImage got = drawn(role);
+            const QColor expected = SyntheticWindows::colorFor(WindowsIcons::manifest().fileFor(role));
+            QVERIFY2(ExplorerIcons::hasWindowsArt(role), qPrintable(role));
+            QVERIFY2(countNear(got, expected) > 40, qPrintable(role + QStringLiteral(": not the Hayden icon")));
+            QVERIFY2(got != fluent.value(role), qPrintable(role));
+        }
+        QVERIFY(ExplorerIcons::hasRedrawnArt(QStringLiteral("folder")));   // folder IS redrawn too: Hayden still wins (above)
+        for(const QString& role : kRedrawnRoles) {     // layer 2: OUR redraw, not Fluent
+            QVERIFY2(!ExplorerIcons::hasWindowsArt(role), qPrintable(role));
+            QVERIFY2(ExplorerIcons::hasRedrawnArt(role), qPrintable(role));
+            const QImage got = drawn(role);
+            const QImage reference = redrawnReference(role, dark, 32);
+            QVERIFY2(!reference.isNull() && hasInk(reference), qPrintable(role + QStringLiteral(": no redrawn art in the resource")));
+            QVERIFY2(got == reference, qPrintable(role + QStringLiteral(": not the redrawn SVG")));
+            if(!fluent.value(role).isNull()) QVERIFY2(got != fluent.value(role), qPrintable(role + QStringLiteral(": still Fluent")));
+        }
+        for(const QString& role : kFluentRoles) {      // layer 3: nothing above has the role
+            QVERIFY2(!ExplorerIcons::hasWindowsArt(role) && !ExplorerIcons::hasRedrawnArt(role), qPrintable(role));
+            QVERIFY2(hasInk(drawn(role)), qPrintable(role));
+            QVERIFY2(drawn(role) == fluent.value(role), qPrintable(role + QStringLiteral(": not Fluent")));
+            QVERIFY2(drawn(role) == fluentReference(role, dark, 32), qPrintable(role));
+        }
+    }
+    void aRoleWithoutAHaydenIconUsesTheRedrawnArtNotFluentInTheSameWindow() {   // replaces the w15 "...StaysFluent" test: its premise (fallback = Fluent) is gone
+        const QImage fluentPdf = drawn(QStringLiteral("pdf"), 24);
+        const QImage fluentChevron = drawn(QStringLiteral("chevron-right"), 24);
+        const QImage fluentUsb = drawn(QStringLiteral("usb"), 24);
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QVERIFY(drawn(QStringLiteral("pdf"), 24) != fluentPdf);
+        QVERIFY(drawn(QStringLiteral("chevron-right"), 24) != fluentChevron);
+        QVERIFY(drawn(QStringLiteral("pdf"), 24).pixelColor(12, 12).isValid());
+        QCOMPARE(drawn(QStringLiteral("usb"), 24), fluentUsb);                // no Hayden icon and no redraw: Fluent
+        QVERIFY(!ExplorerIcons::hasWindowsArt(QStringLiteral("pdf")));
+        QVERIFY(ExplorerIcons::hasWindowsArt(QStringLiteral("folder")));
+        // the freedesktop names the file views resolve go through the same order: Hayden theme -> redrawn theme -> Fluent
+        QCOMPARE(QIcon::themeName(), WindowsIcons::themeName());
+        QVERIFY(QIcon::fallbackThemeName().startsWith(QLatin1String("win11-redrawn")));
+        QCOMPARE(QIcon::fromTheme(QStringLiteral("text-x-python")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("code"), false, 32));   // an alias of the redrawn `code`
+        QVERIFY(countNear(QIcon::fromTheme(QStringLiteral("inode-directory")).pixmap(32, 32).toImage(), windowsFolderColour()) > 40);                // Hayden before the redrawn `folder`
+    }
+    void theFluentThemeNeverUsesTheRedrawnArt_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void theFluentThemeNeverUsesTheRedrawnArt() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(palette(dark));
+        // also after a trip through the Windows theme: switching back leaves no redrawn state behind
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        ExplorerIconTheme::useFluent();
+        QVERIFY(!ExplorerIcons::windowsSetActive());
+        QCOMPARE(QIcon::themeName(), ExplorerIcons::themeName(dark));
+        QCOMPARE(QIcon::fallbackThemeName(), dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent"));
+        QVERIFY(!ExplorerAddressIcon::silhouetteActive());                      // the root crumb keeps the coloured Fluent `computer`
+        for(const QStringList* list : {&kHaydenRoles, &kRedrawnRoles, &kFluentRoles})
+            for(const QString& role : *list) {
+                QVERIFY2(!ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
+                QVERIFY2(!ExplorerIcons::resourcePath(role, dark).contains(QLatin1String("redrawn")), qPrintable(role));
+                const QImage fluent = fluentReference(role, dark, 32);
+                if(fluent.isNull()) { QVERIFY2(ExplorerIcons::icon(role).isNull(), qPrintable(role + QStringLiteral(": a redrawn-only name must not resolve in Fluent"))); continue; }
+                QVERIFY2(drawn(role) == fluent, qPrintable(role + QStringLiteral(": not pure Fluent")));
+            }
+        QVERIFY(ExplorerIcons::icon(QStringLiteral("checkbox-checked")).isNull());   // only the redrawn set draws these
+        QVERIFY(ExplorerIcons::icon(QStringLiteral("view-details")).isNull());
+    }
+    void anIconCreatedBeforeTheSwitchFollowsItBothWays() {
+        const QIcon cut = ExplorerIcons::icon(QStringLiteral("cut"));
+        const QIcon pdf = ExplorerIcons::icon(QStringLiteral("pdf"));
+        const QIcon folder = ExplorerIcons::icon(QStringLiteral("folder"));
+        const QImage cutF = cut.pixmap(32, 32).toImage(), pdfF = pdf.pixmap(32, 32).toImage(), folderF = folder.pixmap(32, 32).toImage();
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QCOMPARE(cut.pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("cut"), false, 32));
+        QCOMPARE(pdf.pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("pdf"), false, 32));
+        QVERIFY(countNear(folder.pixmap(32, 32).toImage(), windowsFolderColour()) > 40);
+        ExplorerIconTheme::useFluent();
+        QCOMPARE(cut.pixmap(32, 32).toImage(), cutF);
+        QCOMPARE(pdf.pixmap(32, 32).toImage(), pdfF);
+        QCOMPARE(folder.pixmap(32, 32).toImage(), folderF);
+    }
+    void theRealWindowDrawsItsChromeFromTheRedrawnLayerAndBackToFluent() {
+        QTemporaryDir root; QVERIFY(root.isValid());
+        MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto* back = window.findChild<QToolButton*>(QStringLiteral("explorerBack"));
+        QVERIFY(back);
+        const auto glyph = [&] { return back->icon().pixmap(16, 16).toImage(); };
+        const QImage fluentBack = glyph();
+        QVERIFY(request(&window, {clickDownload, {}, {}}, new Seen));
+        QTRY_VERIFY(glyph() != fluentBack);
+        QCOMPARE(glyph(), redrawnReference(QStringLiteral("back"), false, 16));
+        QVERIFY(ExplorerAddressIcon::silhouetteActive());
+        ExplorerIconTheme::useFluent();
+        QTRY_COMPARE(glyph(), fluentBack);
+    }
+    // The 3:1 floor of the command / navigation / window glyphs, measured on the pixels the engine really draws, in both schemes and at the
+    // sizes the bars use. The monochrome set (category `action`, not `colored`) takes its ink from the palette per scheme.
+    void redrawnCommandGlyphsKeepContrastOfThreeToOneInBothSchemes() {
+        QFile mapping(QStringLiteral(REDRAWN_MAPPING_JSON));
+        QVERIFY(mapping.open(QIODevice::ReadOnly));
+        const QJsonArray icons = QJsonDocument::fromJson(mapping.readAll()).object().value(QStringLiteral("icons")).toArray();
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        int checked = 0;
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(palette(dark));
+            const QColor surface = dark ? QColor(0x20, 0x20, 0x20) : QColor(0xff, 0xff, 0xff);
+            for(const QJsonValue& v : icons) {
+                const QJsonObject e = v.toObject();
+                if(e.value(QStringLiteral("category")).toString() != QLatin1String("action") || e.value(QStringLiteral("file")).toString().isEmpty() || e.value(QStringLiteral("colored")).toBool()) continue;
+                const QString role = e.value(QStringLiteral("name")).toString();
+                if(ExplorerIcons::hasWindowsArt(role)) continue;   // a Hayden icon wins; none of these has one
+                for(const int side : {16, 24, 32}) {
+                    const QImage img = ExplorerIcons::icon(role).pixmap(side, side).toImage().convertToFormat(QImage::Format_ARGB32);
+                    int solid = 0;
+                    double worst = 21.0;
+                    for(int y = 0; y < img.height(); ++y) for(int x = 0; x < img.width(); ++x) {
+                        const QColor c = img.pixelColor(x, y);
+                        if(c.alpha() < 250) continue;           // fully inked pixels only: the anti-aliased edge is not the ink
+                        ++solid;
+                        worst = qMin(worst, contrast(c, surface));
+                    }
+                    if(solid < 2) continue;                      // thin 1 px strokes at 16 px are all edge: the 24/32 raster carries them
+                    ++checked;
+                    QVERIFY2(worst >= 3.0, qPrintable(QStringLiteral("%1 %2px %3: contrast %4:1").arg(role).arg(side).arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(worst, 0, 'f', 2)));
+                }
+            }
+        }
+        QVERIFY2(checked > 150, "the contrast test looked at too few glyphs");
+    }
+    void withoutAVerifiedCacheTheRedrawnArtIsNotUsedEither() {   // decision: Windows is only ever active after a validated download; otherwise pure Fluent
+        QVERIFY(!ExplorerIcons::windowsSetActive());
+        qputenv("EXPLORER_ICON_SET", "windows");                   // the variable never makes the redraw appear without a loaded, verified cache
+        const auto restore = qScopeGuard([] { qunsetenv("EXPLORER_ICON_SET"); });
+        QVERIFY(!WindowsIcons::loaded());
+        QVERIFY(!ExplorerIcons::windowsSetActive());
+        QVERIFY(!ExplorerIcons::hasRedrawnArt(QStringLiteral("cut")));
+        QVERIFY(ExplorerIcons::icon(QStringLiteral("checkbox-checked")).isNull());
+        QCOMPARE(drawn(QStringLiteral("cut")), fluentReference(QStringLiteral("cut"), false, 32));
     }
 
 private:

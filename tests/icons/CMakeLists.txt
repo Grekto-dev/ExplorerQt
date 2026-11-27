@@ -45,7 +45,7 @@ if(TARGET pcmanfm-core)
         add_executable(tst_windowstheme tst_windowstheme.cpp)
         target_include_directories(tst_windowstheme PRIVATE ${REPO_ROOT}/pcmanfm ${REPO_ROOT}/tests/common)
         target_link_libraries(tst_windowstheme PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
-        target_compile_definitions(tst_windowstheme PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
+        target_compile_definitions(tst_windowstheme PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm" REDRAWN_MAPPING_JSON="${REPO_ROOT}/icons/clean/mapping.json")
         add_test(NAME windows-theme COMMAND tst_windowstheme)
         set_tests_properties(windows-theme PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
