@@ -495,6 +495,7 @@ NameBalloon::NameBalloon(QWidget* editor)
     setAttribute(Qt::WA_ShowWithoutActivating);
     setAttribute(Qt::WA_TransparentForMouseEvents);
     setFocusPolicy(Qt::NoFocus);
+    setFont(QApplication::font());   // the application's UI font (and its scale), not whatever the list's style sheet gave the editor
     composited_ = PCManFM::ExplorerWindowShape::compositorPresent();
     if(composited_) setAttribute(Qt::WA_TranslucentBackground);
     editor_ = editor;

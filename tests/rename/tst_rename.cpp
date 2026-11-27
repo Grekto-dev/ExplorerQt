@@ -1010,7 +1010,12 @@ private Q_SLOTS:
         const qreal dpr = img.devicePixelRatio();
         auto px = [&](int x, int y) { return img.pixelColor(int(x * dpr), int(y * dpr)).name(); };
         QCOMPARE(px(0, e->height() / 2), dark ? QStringLiteral("#ffffff") : QStringLiteral("#000000"));
-        QCOMPARE(px(e->width() - 1, e->height() / 2), dark ? QStringLiteral("#ffffff") : QStringLiteral("#000000"));
+        {   // the right border: at a fractional DPR the 1 px line may straddle the last two device columns -> the strongest of them is the border colour
+            const int y = int(e->height() / 2 * dpr);
+            const QColor a = img.pixelColor(img.width() - 1, y), b = img.pixelColor(img.width() - 2, y);
+            const QColor strongest = dark ? (a.lightness() > b.lightness() ? a : b) : (a.lightness() < b.lightness() ? a : b);
+            QCOMPARE(strongest.name(), dark ? QStringLiteral("#ffffff") : QStringLiteral("#000000"));
+        }
         QCOMPARE(px(e->width() - 8, e->height() / 2), dark ? QStringLiteral("#212121") : QStringLiteral("#ffffff"));
         QCOMPARE(px(4, e->height() / 2 - 6), QStringLiteral("#0078d4"));                                  // the selection starts 4 px in
         QCOMPARE(px(3, e->height() / 2 - 6), dark ? QStringLiteral("#212121") : QStringLiteral("#ffffff"));
@@ -1136,21 +1141,25 @@ private Q_SLOTS:
     }
     void textFitMatrix() {
         // The balloon's lines and the boxes' texts must fit what they are drawn in, at the DPR / font scale of this run.
-        const QFontMetrics fm(QApplication::font());
+        // No MainWindow here: creating one makes the application restyle its fonts and undo TEXTFIT_FONT_SCALE (tests/msgbox does the same).
         QTemporaryDir d;
         writeFile(d.filePath(QStringLiteral("f.txt")), "x");
-        auto w = open(d.path());
-        action(w, "actionNewFolder")->trigger();
-        QWidget* e = nullptr;
-        QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);
-        QTest::keyClick(e, '/');
-        R::NameBalloon* b = R::balloonOf(e);
-        QVERIFY(b && b->isVisible());
+        QLineEdit editor;
+        editor.setText(QStringLiteral("Nova pasta"));
+        editor.move(300, 200);
+        editor.resize(96, 20);
+        editor.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&editor));
+        auto* b = new R::NameBalloon(&editor);
+        b->showUnder(&editor);
+        QVERIFY(b->isVisible());
         const QFontMetrics bfm(b->font());
+        qInfo() << "balloon body" << b->bodyRect().size() << "font height" << bfm.height() << "scale" << qEnvironmentVariable("TEXTFIT_FONT_SCALE", QStringLiteral("1"));
         for(const QString& line : b->lines()) QVERIFY2(bfm.horizontalAdvance(line) + 24 <= b->bodyRect().width(), qPrintable(line));
         QVERIFY(b->bodyRect().height() >= 2 * bfm.height());
         QVERIFY(b->size().width() >= b->bodyRect().width());
-        QTest::keyClick(e, Qt::Key_Escape);
+        QCOMPARE(b->bodyRect().left(), editor.mapToGlobal(QPoint(0, 0)).x() + 34);
+        b->hide();
         // boxes: the text audit of tests/textfit (nothing clipped or elided undeclared)
         const Fm::FilePath dir = Fm::FilePath::fromLocalPath(d.path().toUtf8().constData());
         const auto facts = R::factsOf(dir.child("f.txt"));
@@ -1206,6 +1215,13 @@ int main(int argc, char** argv) {
     const auto folderConfig = (config.path() + QStringLiteral("/folders.conf")).toUtf8();
     Fm::FolderConfig::init(folderConfig.constData());
     app.setQuitOnLastWindowClosed(false);
+    bool okScale = false;   // the text-fit matrix: the same font scale knob as tests/msgbox and tests/textfit
+    const double scale = qEnvironmentVariable("TEXTFIT_FONT_SCALE", QStringLiteral("1")).toDouble(&okScale);
+    if(okScale && scale != 1.0) {
+        QFont f = QApplication::font();
+        if(f.pixelSize() > 0) f.setPixelSize(qRound(f.pixelSize() * scale)); else f.setPointSizeF(f.pointSizeF() * scale);
+        QApplication::setFont(f);
+    }
     RenameTest test;
     return QTest::qExec(&test, argc, argv);
 }
