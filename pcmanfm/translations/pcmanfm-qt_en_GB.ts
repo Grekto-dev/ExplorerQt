@@ -4884,6 +4884,10 @@ If you apply now, those changes will be lost.</translation>
         <source>Choose an application</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Open with</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::MainWindow</name>
@@ -7016,6 +7020,10 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>Proprietário</source>
         <translation>Owner</translation>
     </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Permissions for %1</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -7160,6 +7168,432 @@ The items have different states: nothing changes until you check or uncheck.</tr
     <message>
         <source>&amp;Não</source>
         <translation>&amp;No</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>No installed app declares support for this file type.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Show more apps</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Choose an app on your PC</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Always</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Set default</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Just once</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Select a default app for this file type</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Select a default app for %1 files</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Select an app to open these files</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Select an app to open this file</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Select an app to open this %1 file</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Choose an app</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Could not set the default app.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>New folder</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>New Text Document</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yes</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;No</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>If you change a file name extension, the file might become unusable.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Are you sure you want to change it?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Rename Folder</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Rename File</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Do you want to rename &quot;%1&quot; as &quot;%2&quot;?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>There is already a folder with the same name in this location.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>There is already a file with the same name in this location.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Confirm Folder Replace</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>This destination already contains a folder named '%1'.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>If any files have the same names, you will be asked if you want to replace them.
+
+Do you still want to merge this folder</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Date created: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>with this one?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Try Again</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder In Use</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>File In Use</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Close the folder or file and try again.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>The action can't be completed because the file is open in another program.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>The action can't be completed because the file is open in %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Close the file and try again.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Size: %1</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Date modified: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Destination Folder Access Denied</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Folder Access Denied</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>File Access Denied</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>You need permission to perform this action</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>The file name is too long.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>The item could not be found. Check the location of the item and try again.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>There isn't enough disk space to complete this operation.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>The operation could not be completed.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>A file name can't contain any of the following characters:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>New %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows can't find '%1'. Check the spelling and try again.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>You don't currently have permission to access this folder.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Click Continue to permanently get access to this folder.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Continue</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Network Error</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows can't access %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Check the spelling of the name. Otherwise, there might be a problem with your network. To try to identify and resolve network problems, click Diagnose.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Error code: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>The network name cannot be found.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>The network path was not found.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnose</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder In Use</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Close the folder or file and try again.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Try Again</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problem Ejecting USB Mass Storage Device</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>This device is currently in use. Close any programs, windows, or other tabs that might be using the device, and then try again.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Location is not available</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 is not accessible.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows can't access '%1'.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>See details</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Hide details</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Confirm Attribute Changes</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>set read-only</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>clear read-only</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>You have chosen to make the following attribute changes:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Do you want to apply this change to this folder only, or to all subfolders and files as well?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Apply changes to this folder only</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Apply changes to this folder, subfolders and files</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Copy here</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Move here</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Create &amp;shortcuts here</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>C&amp;ancel</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Close tab</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Close other tabs</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Close tabs to the right</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duplicate tab</translation>
     </message>
 </context>
 </TS>
