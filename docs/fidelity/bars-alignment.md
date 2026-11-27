@@ -230,6 +230,39 @@ chevron; sem ícones) e o **menu de contexto do clique direito (medido) não mud
 Teste: `BarsTest::commandBarMenuIconsSitFiveLogicalPxFurtherRight` (`tests/bars/tst_bars.cpp`; abre os três menus, mede por pixels a caixa do ícone e o rótulo de cada linha com ícone,
 claro e escuro, DPR 1/1,5/2, Fluent e clean). RED na base (`explorerNew / &Folder: icon box 2 px inside the plate, want 7`), GREEN depois.
 
+### L. O chevron «Menu avançado» sobe para a linha do endereço, à direita da pesquisa, 70 % maior (DESVIO DELIBERADO do usuário)
+
+Pedido (2026-11-26), verbatim: «vamos aumentar o ícone do V circulado em 70% e move-lo para o lado direito da barra de pesquisa, como apontado na imagem anexa. para não
+ficar apertado ou esteticamente desagradável, vamos diminuir um pouco a barra de busca para abrir espaço para encaixar o menu V, mantendo tudo dentro dos limites que já está
+bem definido no programa».
+
+**O controle:** o «V» é o `QToolButton#explorerAdvanced` («Menu avançado», `InstantPopup`): o botão que ficava logo à direita de «···» (`explorerMore`) na barra de comandos
+(x≈696, y≈113 no print de 1920) e abre o menu clássico do aplicativo (Arquivo, Editar, Exibir, Ir, Favoritos, Ferramentas, Ajuda). Não é o menu de overflow: a barra de comandos
+não tem lógica de overflow dependente dele (só o passo dos seis botões de ícone, `kCompactBelow = 820`, que não usa a posição nem a largura do chevron); ela apenas ganhou 32 px livres no fim.
+
+**Depois** (`pcmanfm/explorerchrome.cpp`, constantes `kAdvancedIconSize`, `kAdvancedButtonSize`, `kRowGap`, `kSearchWidth`):
+
+| | antes | depois |
+|---|---|---|
+| onde | barra de comandos, depois de «···» (botão 32 × 36) | linha do endereço (48 px), **à direita da pesquisa**, borda direita alinhada com onde a pesquisa terminava (1 borda + 3 + 8 = 11 px da borda da janela) |
+| glifo (`iconSize`) | 20 px | **34 px** (20 × 1,7); tinta medida 13,0 × 8,0 px lógicos no clean (a tinta é a do desenho, só maior) |
+| placa | 32 × 36 | **40 × 40** (cabe nos 48 px da linha, centrada; a placa cresceu para conter o glifo de 34 px), mesmas cores de hover/pressed dos botões da linha (`navHover`/`navPressed`) |
+| pesquisa (1104 px de janela) | x 839..1092, **253** px | x 839..1044, **205** px = 253 − (40 + 8): largura do botão + a folga de 8 px que já separa cada par de campos da linha |
+| barra de endereço | x 202..831 | **idêntica** (a barra expande; o espaço que a pesquisa cedeu foi para o botão, que ficou onde terminava a pesquisa) |
+
+Folgas da linha: endereço→pesquisa 8, pesquisa→chevron 8, chevron→borda direita 11 (igual à da pesquisa antes). Limites mantidos: margens da janela, linha de 48 px, endereço ≥ 160 px
+(a 760 px, o mínimo da janela, o endereço fica com ≥ 230 px; pedidos de 700 px são limitados pela janela a 760 px), campos de 32 px.
+
+**Comportamento preservado:** tooltip e nome acessível «Menu avançado»; `focusPolicy` StrongFocus; objectName `explorerAdvanced`. **Ordem de Tab** = ordem visual da esquerda para a
+direita: … barra de endereço, **pesquisa, chevron**, depois a barra de comandos (`setTabOrder(explorerSearch_, advanced)`). O menu abre ancorado no botão **pelo canto direito**
+(`RightAnchoredMenu`: borda direita do menu = borda direita do botão, limitada à tela; antes o Qt o alinhava à esquerda e só o invertia ao estourar a tela).
+Estilo: `QToolBar#explorerNavigation QToolButton#explorerAdvanced` (a regra antiga era de `#explorerCommands`).
+
+Testes (`tests/bars/tst_bars.cpp`, claro e escuro, Fluent e clean, DPR 1/1,5/2): `advancedChevronSitsRightOfTheSearchOnTheAddressRow` (janela de 760/900/1280/1920 px: está na linha de cima, não na
+de comandos; ordem endereço < pesquisa < chevron sem sobreposição; folgas 8/8/11; placa 40 × 40 centrada; `iconSize` 34; pesquisa = 253 − (40 + 8); endereço ≥ 160; More < Detalhes dentro da
+barra; nome/tooltip/foco; glifo desenhado e centrado por pixels), `advancedMenuIsAnchoredByItsRightCorner`, `tabGoesFromTheSearchFieldToTheChevron`. RED na base (`the chevron must live in the address row`;
+`menu right 798, button right 711`; Tab não ia da pesquisa ao chevron), GREEN depois. Atualizados por consequência: `tests/chrome/tst_explorerchrome.cpp` (pesquisa 205, fim em 1044, `iconSize` 34, 11 botões na barra de comandos, a tinta do chevron ×1,7 sobre o fundo da linha).
+
 ## 3. NÃO MEDIDO / em aberto
 * **Windows a 150 %/200 %**: a VM só foi capturada a 100 %; nesses DPR a conferência é o mesmo valor em px lógicos (os testes passam a 1,5 e 2).
 * **✕ de limpar da busca** (aparece só com texto) e o **chevron da árvore de pastas** em todas as linhas: sem captura de referência da VM dedicada (o chevron foi medido 0,0 contra +0,5 de um só ponto).

@@ -122,6 +122,8 @@ void ExplorerAnimation::styleButton(QWidget* button) {
               || name == QLatin1String("explorerShare") || name == QLatin1String("explorerDelete") || name == QLatin1String("explorerProperties")) {
         css += QStringLiteral("QToolButton { border:0 solid transparent; border-left-width:7px; border-right-width:7px; background-clip:padding; }");
         fill(QStringLiteral("QToolButton"), c.cmdHover, c.cmdPressed, QStringLiteral("background-clip:padding;"));
+    } else if(name == QLatin1String("explorerAdvanced")) {
+        fill(QStringLiteral("QToolButton"), c.navHover, c.navPressed);   // address-row plate fills, full 40x40 (wave 11)
     } else if(name == QLatin1String("explorerBack") || name == QLatin1String("explorerForward") || name == QLatin1String("explorerUp") || name == QLatin1String("explorerRefresh")) {
         // 48 px pitch with a 32 px hover plate: transparent 8 px side borders, background clipped to the padding box.
         css += QStringLiteral("QToolButton { border:0 solid transparent; border-left-width:8px; border-right-width:8px; background-clip:padding; }");

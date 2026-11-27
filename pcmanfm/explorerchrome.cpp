@@ -186,6 +186,12 @@ private:
     QString name_;
 };
 // The clean chevron-down keeps 4.6x2.3 units of ink in a 16-unit box; drawn this much larger it reads as the 5-7 px Windows chevron.
+// Wave 11 (item L, user request): the advanced-menu chevron ("Menu avançado") sits on the address row, right of the search field. Glyph = the old
+// 20 px x 1.7; a 40x40 plate in the 48 px row; the search field gave up the plate width + the 8 px gap that separates every pair of fields of the row.
+constexpr int kAdvancedIconSize = 34;
+constexpr int kAdvancedButtonSize = 40;
+constexpr int kRowGap = 8;
+constexpr int kSearchWidth = 253 - (kAdvancedButtonSize + kRowGap);   // 253 measured before the chevron moved in: 205
 constexpr qreal kCleanChevronScale = 1.5;   // design box 16 -> 24; the 20 px icon of the advanced button is drawn at 24/20 so it matches the QSS indicator
 // The seam between a legacy painter/icon and the clean artwork: the clean SVG is used only while the clean set is active AND `cleanName`
 // has clean art, decided at every use (a QIcon built once follows a live Clean <-> Fluent switch); otherwise the legacy icon answers
@@ -561,6 +567,25 @@ private:
     }
     QToolBar* bar_;
     QToolButton* anchor_ = nullptr;
+};
+
+// The chevron sits at the right end of the window: the menu it opens hangs from the button by its RIGHT corner (like the "···" menu), never
+// leaving the screen (the button is the only thing that shows this menu).
+class RightAnchoredMenu final : public QObject {
+public:
+    RightAnchoredMenu(QMenu* menu, QToolButton* anchor) : QObject(menu), menu_(menu), anchor_(anchor) { menu->installEventFilter(this); }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(watched == menu_ && event->type() == QEvent::Show && anchor_->isVisible()) {
+            const QPoint buttonEnd = anchor_->mapToGlobal(anchor_->rect().bottomRight());
+            const QRect bounds = anchor_->screen()->availableGeometry();
+            const int x = qBound(bounds.left(), buttonEnd.x() - menu_->width() + 1, qMax(bounds.left(), bounds.right() - menu_->width() + 1));
+            menu_->move(x, menu_->y());
+        }
+        return false;
+    }
+private:
+    QMenu* menu_; QToolButton* anchor_;
 };
 
 bool allFolders(const Fm::FileInfoList& files) {
@@ -1363,8 +1388,10 @@ QToolBar#explorerCommands QToolButton#explorerNew::menu-indicator { right:@chevr
 QToolBar#explorerCommands QToolButton#explorerSort { padding-left:11px; }
 QToolBar#explorerCommands QToolButton#explorerView { padding-left:12px; }
 QToolBar#explorerCommands QToolButton#explorerDetails { padding-left:7px; padding-right:0; }
-QToolBar#explorerCommands QToolButton#explorerMore, QToolBar#explorerCommands QToolButton#explorerAdvanced { padding-right:5px; }
-QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator, QToolBar#explorerCommands QToolButton#explorerAdvanced::menu-indicator { image:none; width:0; height:0; }
+QToolBar#explorerCommands QToolButton#explorerMore { padding-right:5px; }
+QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator { image:none; width:0; height:0; }
+QToolBar#explorerNavigation QToolButton#explorerAdvanced { padding:0; }
+QToolBar#explorerNavigation QToolButton#explorerAdvanced::menu-indicator { image:none; width:0; height:0; }
 QToolBar::separator { background:@commandSep@; width:1px; margin:11px 8px; }
 QToolBar#explorerNavigation::separator { background:transparent; width:0; margin:0; }
 QTabBar#explorerTabs { background:transparent; }
@@ -1508,11 +1535,11 @@ void MainWindow::setupExplorerChrome() {
     // search): the tooltip says so and recursive search remains "Buscar arquivos" in the advanced menu.
     explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(tr("esta pasta"))); explorerSearch_->setAccessibleName(tr("Filtrar arquivos nesta pasta"));
     explorerSearch_->setToolTip(tr("Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado."));
-    explorerSearch_->setFixedSize(253,ExplorerTokens::kFieldHeight);
+    explorerSearch_->setFixedSize(kSearchWidth,ExplorerTokens::kFieldHeight);
     syncSearchActions(explorerSearch_);   // magnifier + the clear button of the active set
     auto* searchHost = new QWidget(ui.toolBar);
     auto* searchLayout = new QHBoxLayout(searchHost);
-    searchLayout->setContentsMargins(8, 0, 8, 0);
+    searchLayout->setContentsMargins(kRowGap, 0, kRowGap, 0);
     searchLayout->setSizeConstraint(QLayout::SetFixedSize);
     searchLayout->addWidget(explorerSearch_);
     ui.toolBar->addWidget(searchHost);
@@ -1537,13 +1564,14 @@ void MainWindow::setupExplorerChrome() {
         b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b);
         commands->addOperationButton(b);
     };
-    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true, bool iconColumn = true) {
+    auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true, bool iconColumn = true, bool inCommands = true) {
         if(standardStyle) { if(iconColumn) ExplorerAnimation::styleCommandMenu(menu); else ExplorerAnimation::styleMenu(menu); }
         auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(glyph);
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
         b->setMenu(menu); b->setMinimumWidth(width); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10);
-        explorerCommands_->addWidget(b); return b;
+        if(inCommands) explorerCommands_->addWidget(b);
+        return b;
     };
     // 96 dpi group spacing from A11; minimums leave room for wider translations.
     menuButton(ui.menuCreateNew,"explorerNew",QIcon(new CommandIcon(CommandGlyph::New)),tr("Novo"),90); divider();
@@ -1564,10 +1592,21 @@ void MainWindow::setupExplorerChrome() {
     more->setFixedWidth(42);
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
-    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", seamIcon("chevron-down", icon("chevron-down"), kCleanChevronScale * 16 / 20), tr("Menu avançado"), 32, true, false);   // no icons in it: nothing to shift
+    // Wave 11 (item L): "Menu avançado" lives on the address row, after the search field (visual order = Tab order: address, search, this, then the
+    // command bar). 34 px glyph (20 x 1.7) on a 40x40 plate; hover/pressed fills are the ones of the other header buttons (ExplorerAnimation).
+    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", seamIcon("chevron-down", icon("chevron-down"), kCleanChevronScale * 16 / 20), tr("Menu avançado"), kAdvancedButtonSize, true, false, false);   // no icons in its menu: nothing to shift
     advanced->setToolButtonStyle(Qt::ToolButtonIconOnly);
-    advanced->setFixedWidth(32);
+    advanced->setIconSize(QSize(kAdvancedIconSize, kAdvancedIconSize));
+    advanced->setFixedSize(kAdvancedButtonSize, kAdvancedButtonSize);
     advanced->setFocusPolicy(Qt::StrongFocus);
+    auto* advancedHost = new QWidget(ui.toolBar);   // the gap on its right is the one the search field used to leave (8 + the toolbar's 3)
+    auto* advancedLayout = new QHBoxLayout(advancedHost);
+    advancedLayout->setContentsMargins(0, 0, kRowGap, 0);
+    advancedLayout->setSizeConstraint(QLayout::SetFixedSize);
+    advancedLayout->addWidget(advanced);
+    ui.toolBar->addWidget(advancedHost);
+    setTabOrder(explorerSearch_, advanced);
+    new RightAnchoredMenu(ui.actionMenu->menu(), advanced);
 
     auto* zipAction = moreMenu->addAction(moreIcon("compress-to-zip", "more-archive"), tr("Compactar para arquivo ZIP"));
     auto* pinAction = moreMenu->addAction(moreIcon("pin-to-quick-access", "more-pin"), tr("Fixar no Acesso rápido"));

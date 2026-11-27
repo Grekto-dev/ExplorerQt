@@ -647,6 +647,144 @@ private Q_SLOTS:
         QVERIFY2(withIcon >= 6, "the Novo/Classificar/Visualizar menus must show icons");
     }
 
+    // ---- wave 11, item L: the advanced-menu chevron moves to the address row, right of the search field ----
+    // User: "vamos aumentar o ícone do V circulado em 70% e move-lo para o lado direito da barra de pesquisa (...) vamos diminuir um pouco a barra
+    // de busca para abrir espaço para encaixar o menu V, mantendo tudo dentro dos limites que já está bem definido". The V is `explorerAdvanced`
+    // ("Menu avançado"), the button that used to sit right of "···" in the command bar.
+    void advancedChevronSitsRightOfTheSearchOnTheAddressRow_data() {
+        QTest::addColumn<bool>("dark"); QTest::addColumn<int>("width");
+        for(const int width : {760, 900, 1280, 1920}) {   // 760 = the window's minimum width (setMinimumSize), so a 700 request clamps to it
+            QTest::newRow(qPrintable(QStringLiteral("light-%1").arg(width))) << false << width;
+            QTest::newRow(qPrintable(QStringLiteral("dark-%1").arg(width))) << true << width;
+        }
+    }
+    void advancedChevronSitsRightOfTheSearchOnTheAddressRow() {
+        QFETCH(bool, dark); QFETCH(int, width);
+        setScheme(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        w.resize(width, 642); QTest::qWait(120);
+        auto* nav = w.findChild<QToolBar*>(QStringLiteral("explorerNavigation"));
+        auto* commands = w.findChild<QToolBar*>(QStringLiteral("explorerCommands"));
+        auto* address = named<QWidget>(w, "explorerAddress");
+        auto* search = named<QLineEdit>(w, "explorerSearch");
+        auto* adv = named<QToolButton>(w, "explorerAdvanced");
+        auto* more = named<QToolButton>(w, "explorerMore");
+        auto* details = named<QToolButton>(w, "explorerDetails");
+        QVERIFY(nav && commands && address && search && adv && more && details);
+        const auto box = [&](QWidget* x) { return QRect(x->mapTo(&w, QPoint()), x->size()); };
+        const QRect navBox = box(nav), a = box(address), s = box(search), c = box(adv);
+        // (2) on the top row (the address row), after the search field, and no longer in the command bar
+        QVERIFY2(nav->isAncestorOf(adv) && !commands->isAncestorOf(adv), "the chevron must live in the address row");
+        QVERIFY2(c.left() > s.right() && s.left() > a.right(), qPrintable(QStringLiteral("order address %1..%2, search %3..%4, chevron %5..%6").arg(a.left()).arg(a.right()).arg(s.left()).arg(s.right()).arg(c.left()).arg(c.right())));
+        // aligned to the right edge like the search field used to be: 1 window border + 3 toolbar padding + 8 of margin
+        QCOMPARE(w.width() - 1 - (c.right() + 1), 11);
+        // same gaps as the existing ones of the row: 8 px between address and search, 8 between search and chevron
+        QCOMPARE(s.left() - (a.right() + 1), 8);
+        QCOMPARE(c.left() - (s.right() + 1), 8);
+        // 40x40 plate inside the 48 px row, centred vertically
+        QCOMPARE(c.size(), QSize(40, 40));
+        QVERIFY2(qAbs((c.top() - navBox.top()) - (48 - c.height()) / 2) <= 1 && c.bottom() < navBox.top() + 48, "centred in the 48 px row");
+        // (1) glyph 20 -> 34 (x1.7)
+        QCOMPARE(adv->iconSize(), QSize(34, 34));
+        // (3) the search field gave up the button width + the gap (253 -> 205); the address field keeps its place (it expands into what is left)
+        QCOMPARE(s.width(), 253 - (c.width() + 8));
+        QVERIFY2(a.width() >= 160, "the address bar keeps its minimum width");
+        QCOMPARE(s.height(), 32);
+        // the command bar is not wider than before and nothing of it overlaps: More, then Details, left to right, inside the bar
+        const QRect m = box(more), d = box(details);
+        QVERIFY2(m.right() < d.left() && d.right() < box(commands).right(), "command bar order / overflow");
+        // (4) behaviour kept: tooltip, accessible name, focus, menu
+        QCOMPARE(adv->accessibleName(), QStringLiteral("Menu avançado"));
+        QCOMPARE(adv->toolTip(), QStringLiteral("Menu avançado"));
+        QVERIFY(adv->focusPolicy() != Qt::NoFocus && adv->menu());
+        QCOMPARE(adv->popupMode(), QToolButton::InstantPopup);
+        // pixel check of the glyph: ink inside the plate, centred, about 1.7x the old 20 px glyph
+        parkMouseAway(w);
+        const QImage im = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const qreal r = w.devicePixelRatioF();
+        const QRect dev(QPoint(qRound(c.left() * r), qRound(c.top() * r)), QSize(qRound(c.width() * r), qRound(c.height() * r)));
+        const QColor bg = im.pixelColor(dev.left() + 1, dev.top() + 1);
+        QRect ink;
+        for(int y = dev.top(); y <= dev.bottom(); ++y) for(int x = dev.left(); x <= dev.right(); ++x) {
+            const QColor p = im.pixelColor(x, y);
+            if(qAbs(p.red() - bg.red()) + qAbs(p.green() - bg.green()) + qAbs(p.blue() - bg.blue()) > 90) ink |= QRect(x, y, 1, 1);
+        }
+        QVERIFY2(!ink.isNull(), "no glyph painted in the chevron button");
+        qInfo("CHEVRON %s %d: button %d,%d %dx%d logical; ink %.1fx%.1f logical, centre dx %.2f dy %.2f", dark ? "dark" : "light", width, c.x(), c.y(), c.width(), c.height(), ink.width() / r, ink.height() / r,
+              (ink.x() + ink.width() / 2.0 - (dev.x() + dev.width() / 2.0)) / r, (ink.y() + ink.height() / 2.0 - (dev.y() + dev.height() / 2.0)) / r);
+        QVERIFY2(ink.width() / r >= 8.5 && ink.width() / r <= 24, "glyph width out of the 1.7x range");
+        QVERIFY2(qAbs(ink.x() + ink.width() / 2.0 - (dev.x() + dev.width() / 2.0)) / r <= 1.0, "glyph not centred horizontally");
+        QVERIFY2(qAbs(ink.y() + ink.height() / 2.0 - (dev.y() + dev.height() / 2.0)) / r <= 2.0, "glyph not centred vertically");
+    }
+    // The menu the chevron opens hangs from the button with its right edge on the button's right edge and stays on the screen.
+    void advancedMenuIsAnchoredByItsRightCorner() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        w.resize(780, 642); w.move(0, 0); QTest::qWait(120);   // inside the 800 px offscreen screen
+        auto* adv = named<QToolButton>(w, "explorerAdvanced"); QVERIFY(adv && adv->menu());
+        QMenu* menu = adv->menu();
+        bool ran = false;
+        QTimer::singleShot(150, menu, [&] {
+            const auto close = qScopeGuard([&] { menu->close(); });
+            ran = true;
+            QVERIFY(menu->isVisible());
+            const QPoint corner = adv->mapToGlobal(adv->rect().bottomRight());
+            const QRect screen = adv->screen()->availableGeometry();
+            // (at DPR 1.5/2 the 800 px offscreen screen is narrower than the 760 px minimum window: then the screen clamp wins, below)
+            if(corner.x() <= screen.right())
+                QVERIFY2(qAbs(menu->geometry().right() - corner.x()) <= 1, qPrintable(QStringLiteral("menu right %1, button right %2").arg(menu->geometry().right()).arg(corner.x())));
+            QVERIFY2(menu->geometry().top() >= adv->mapToGlobal(adv->rect().bottomLeft()).y() - 2, "the menu hangs below the button");
+            QVERIFY2(menu->geometry().left() >= screen.left() && menu->geometry().right() <= screen.right(), "the menu stays on the screen");
+        });
+        adv->showMenu();
+        QVERIFY(ran);
+    }
+    // Tab order = visual order, left to right: address bar, search field, THEN the chevron, then the command bar.
+    void tabGoesFromTheSearchFieldToTheChevron() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        auto* search = named<QLineEdit>(w, "explorerSearch");
+        auto* adv = named<QToolButton>(w, "explorerAdvanced");
+        QVERIFY(search && adv);
+        QWidget* next = search->nextInFocusChain();
+        while(next && next != adv && (next->focusPolicy() == Qt::NoFocus || !next->isVisibleTo(&w) || search->isAncestorOf(next))) next = next->nextInFocusChain();
+        QCOMPARE(next, static_cast<QWidget*>(adv));
+    }
+private Q_SLOTS:
+    // Evidence for docs/fidelity (not an assertion): with W11_SHOTS_DIR set, saves the whole window, the open Visualizar menu and the open chevron menu.
+    void captureWave11Evidence() {
+        const QByteArray dir = qgetenv("W11_SHOTS_DIR");
+        if(dir.isEmpty()) QSKIP("W11_SHOTS_DIR not set");
+        for(const bool dark : {false, true}) for(const int width : {1920, 1280}) {
+            setScheme(dark);
+            QTemporaryDir fx; QVERIFY(fx.isValid());
+            MainWindow w(fp(fx.path()));
+            startWindow(w);
+            w.resize(width, 700); QTest::qWait(200);
+            const QString tag = QStringLiteral("%1/%2-%3-dpr%4").arg(QString::fromUtf8(dir), dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(width).arg(dpr());
+            parkMouseAway(w);
+            QVERIFY(w.grab().save(tag + QStringLiteral("-window.png")));
+            const auto popup = [&](const char* name, const QString& suffix) {
+                auto* button = named<QToolButton>(w, name); QVERIFY(button && button->menu());
+                QMenu* menu = button->menu();
+                menu->popup(button->mapToGlobal(QPoint(0, button->height())));
+                QVERIFY(QTest::qWaitForWindowExposed(menu)); QTest::qWait(100);
+                QTest::mouseMove(menu, QPoint(menu->width() - 2, 2));
+                QVERIFY(menu->grab().save(tag + suffix));
+                menu->close();
+            };
+            popup("explorerView", QStringLiteral("-menu-view.png"));
+            popup("explorerAdvanced", QStringLiteral("-menu-chevron.png"));
+        }
+    }
+private:
+    static void parkMouseAway(MainWindow& w) { QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(40); }
 };
 
 int main(int argc, char** argv) {

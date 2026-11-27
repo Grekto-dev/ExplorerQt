@@ -315,8 +315,10 @@ private Q_SLOTS:
         QVERIFY(qAbs(addressX - 202) <= 2);
         QVERIFY(qAbs(addressEnd - 831) <= 2);
         QVERIFY(qAbs(searchX - 839) <= 2);
-        QVERIFY(qAbs(searchEnd - 1092) <= 2);
-        QCOMPARE(search->width(), 253);
+        // wave 11 (user): the search field gave up 48 px (the 40 px chevron plate + the 8 px gap) to the advanced-menu button: it starts where it started
+        // (839) and ends at 1044 instead of 1092; the chevron button takes 1052..1092, still 12 px from the client edge.
+        QVERIFY(qAbs(searchEnd - 1044) <= 2);
+        QCOMPARE(search->width(), 205);
         const QImage im = shot(w.get(), QStringLiteral("light-top-geometry"));
         QCOMPARE(hex(im, addressX - 1, 52), QStringLiteral("#f0f5fa"));
         QCOMPARE(hex(im, addressX + 2, 52), QStringLiteral("#fbfcfd"));
@@ -810,7 +812,7 @@ private Q_SLOTS:
         QVERIFY(bar);
         QCOMPARE(w->minimumWidth(), 760);
         const auto buttons = bar->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^explorer")), Qt::FindDirectChildrenOnly);
-        QCOMPARE(buttons.size(), 12);
+        QCOMPARE(buttons.size(), 11);   // wave 11: the advanced-menu chevron moved to the address row (it was the 12th)
         QList<QRect> wide;
         for(auto* b : buttons) wide << b->geometry();
         const QImage before = bar->grab().toImage();
@@ -1072,7 +1074,7 @@ private Q_SLOTS:
         auto w = open(lightPalette());
         auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
         QVERIFY(advanced);
-        QCOMPARE(advanced->iconSize(), QSize(20, 20));
+        QCOMPARE(advanced->iconSize(), QSize(34, 34));   // wave 11: 20 x 1.7 (the glyph below is still compared at the 20 px design size)
         const auto render = [](const QIcon& icon) {
             QImage image = icon.pixmap(QSize(20, 20)).toImage().convertToFormat(QImage::Format_ARGB32);
             return image;
@@ -1115,7 +1117,8 @@ private Q_SLOTS:
         auto* more = w->findChild<QToolButton*>(QStringLiteral("explorerMore"));
         auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
         QVERIFY(more && advanced && more->isVisible() && advanced->isVisible());
-        QCOMPARE(advanced->geometry().left(), more->geometry().right() + 1);
+        // wave 11: the chevron left the command bar (it is right of the search field on the address row): here the bar ends with Details
+        QVERIFY(!more->parentWidget()->isAncestorOf(advanced));
         QVERIFY(!advanced->accessibleName().isEmpty() && advanced->focusPolicy() != Qt::NoFocus);
         auto* original = w->findChild<QAction*>(QStringLiteral("actionMenu"));
         QVERIFY(original && original->menu());
@@ -1503,7 +1506,7 @@ private Q_SLOTS:
             auto w = open(dark ? darkPalette() : lightPalette());
             auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
             QVERIFY(s);
-            QCOMPARE(s->size(), QSize(253, PCManFM::ExplorerTokens::kFieldHeight));
+            QCOMPARE(s->size(), QSize(205, PCManFM::ExplorerTokens::kFieldHeight));
             QVERIFY(!s->isClearButtonEnabled());
             auto* clear = s->findChild<QAction*>(QStringLiteral("explorerSearchClear"));
             auto* glyph = s->findChild<QAction*>(QStringLiteral("explorerSearchGlyph"));
@@ -1521,7 +1524,7 @@ private Q_SLOTS:
             QTest::keyClicks(s, QStringLiteral("Doc"));
             QCOMPARE(w->currentPage()->getFilterStr(), QStringLiteral("Doc"));
             QTRY_VERIFY(clear->isVisible() && clearButton->isVisible());
-            QCOMPARE(s->size(), QSize(253, PCManFM::ExplorerTokens::kFieldHeight));
+            QCOMPARE(s->size(), QSize(205, PCManFM::ExplorerTokens::kFieldHeight));
             // The trailing pair keeps the native order (QLineEdit stacks side widgets from the right edge): clear button outermost, magnifier inside it.
             QVERIFY(glyphButton->geometry().right() < clearButton->geometry().left());
             // The art on screen is the search-clear SVG, legible on the real field background (3:1).
@@ -1691,15 +1694,15 @@ private Q_SLOTS:
         QVERIFY(b);
         const qreal ratio = b->devicePixelRatioF();
         const QImage full = w->grab().toImage().convertToFormat(QImage::Format_RGB32);
-        const QColor bg(QLatin1String(PCManFM::ExplorerTokens::chrome(dark).commandBg));
+        const QColor bg(QLatin1String(control == "explorerAdvanced" ? PCManFM::ExplorerTokens::chrome(dark).rowBg : PCManFM::ExplorerTokens::chrome(dark).commandBg));   // advanced: on the address row since wave 11
         // The chevron sits on the right of the button (QSS indicator, 18 px from the edge) or is the whole icon (advanced).
         const QRect button(b->mapTo(w.get(), QPoint()) * ratio, b->size() * ratio);
         const QRect region = control == "explorerAdvanced" ? button : QRect(button.right() - int(24 * ratio), button.top(), int(14 * ratio), button.height());
         const Legibility seen = legibility(full, region, bg);
         qInfo("chevron %s %s dpr %.1f: ink box %dx%d (px) logical %.1fx%.1f, strong %d strongest8 %.2f:1", control.constData(), dark ? "dark" : "light", ratio,
               seen.inkBox.width(), seen.inkBox.height(), seen.inkBox.width() / ratio, seen.inkBox.height() / ratio, seen.strong, seen.strongest8);
-        QVERIFY2(seen.inkBox.width() / ratio >= 5.0 && seen.inkBox.height() / ratio >= 3.0, "the chevron is smaller than the measured 5.3x3 px drawing");
-        QVERIFY2(seen.inkBox.width() / ratio <= 9.0, "the chevron is larger than the drawing");
+        QVERIFY2(seen.inkBox.width() / ratio >= (control == "explorerAdvanced" ? 5.0 * 1.7 : 5.0) && seen.inkBox.height() / ratio >= (control == "explorerAdvanced" ? 3.0 * 1.7 : 3.0), "the chevron is smaller than the measured 5.3x3 px drawing");
+        QVERIFY2(seen.inkBox.width() / ratio <= (control == "explorerAdvanced" ? 9.0 * 1.7 + 1 : 9.0), "the chevron is larger than the drawing");   // advanced: x1.7 since wave 11
         // Same centre as before the fix (indicator: 18 px from the right edge, centre of the 8 px box the Fluent drawing is asked for).
         if(control != "explorerAdvanced") QVERIFY2(qAbs((seen.inkBox.center().x() + 0.5) / ratio - (button.right() + 1) / ratio + 18.0) <= 1.5, "the chevron moved");
         QVERIFY2(seen.strongest8 >= 3.0, "the chevron is below 3:1 on the real command bar");
@@ -1714,7 +1717,7 @@ private Q_SLOTS:
         auto w = open(lightPalette());
         auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
         QVERIFY(s);
-        QCOMPARE(s->size(), QSize(253, PCManFM::ExplorerTokens::kFieldHeight));
+        QCOMPARE(s->size(), QSize(205, PCManFM::ExplorerTokens::kFieldHeight));
         QVERIFY(s->isClearButtonEnabled());
         QVERIFY(!s->findChild<QAction*>(QStringLiteral("explorerSearchClear")));
         QVERIFY(s->findChild<QAction*>(QStringLiteral("explorerSearchGlyph")));   // the magnifier is the same action in both sets
@@ -1740,7 +1743,7 @@ private Q_SLOTS:
         QTRY_VERIFY(clear->isVisible());
         QCOMPARE(s->text(), QStringLiteral("Img"));
         QCOMPARE(w->currentPage()->getFilterStr(), QStringLiteral("Img"));
-        QCOMPARE(s->size(), QSize(253, PCManFM::ExplorerTokens::kFieldHeight));
+        QCOMPARE(s->size(), QSize(205, PCManFM::ExplorerTokens::kFieldHeight));
         const QList<QRect> swapped = geometries();
         QCOMPARE(swapped.size(), 2);
         for(int i = 0; i < 2; ++i) QCOMPARE(swapped[i].size(), native[i].size());      // same slots, same order
