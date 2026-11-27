@@ -1092,10 +1092,10 @@ private Q_SLOTS:
         QTest::qWait(60);   // libfm applies the partial selection from a queued 0 ms timer
         QVERIFY(editor);
         QCOMPARE(editor->selectedText(), QStringLiteral("notas"));
-        // UNMEASURED (A18 frames show the focus state, not the editor): 1 px accent border, white fill
+        // MEASURED (M-C, lot L3): 1 px black border (light), white fill
         const QImage img = grabSettled(editor.data()).toImage();
-        QCOMPARE(hex(img.pixelColor(img.width() / 2, 0)), QStringLiteral("#0078d4"));
-        QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#0078d4"));
+        QCOMPARE(hex(img.pixelColor(img.width() / 2, 0)), QStringLiteral("#000000"));
+        QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#000000"));
     }
 
 
@@ -1120,8 +1120,8 @@ private Q_SLOTS:
         QVERIFY(editor);
         QCOMPARE(editor->textCursor().selectedText(), QStringLiteral("notas"));   // the extension stays outside the selection
         const QImage img = grabSettled(editor.data()).toImage();
-        QCOMPARE(hex(img.pixelColor(img.width() / 2, 0)), QStringLiteral("#0078d4"));
-        QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#0078d4"));
+        QCOMPARE(hex(img.pixelColor(img.width() / 2, 0)), QStringLiteral("#000000"));   // MEASURED (M-C): black border on light
+        QCOMPARE(hex(img.pixelColor(0, img.height() / 2)), QStringLiteral("#000000"));
     }
 
     // ---- R2: A09 view modes ---------------------------------------------------------------------

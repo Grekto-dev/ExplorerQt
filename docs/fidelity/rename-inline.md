@@ -70,3 +70,5 @@ com o nome padrão; só abre o editor quando a pasta é a exibida (LACUNA: o edi
 com cada um dos 9 caracteres (posição 34/18/13/16 px, 417×46, 10 000 ms, reinício, some pelo temporizador), colar, extensão (mudar/remover/Não/Sim),
 nome existente (Sim/Não, nada sobrescrito, mescla), nomes não UTF-8, uso/permissão/outros por injeção de falha, menus de contexto reais, perda de foco,
 claro = escuro (balão pixel a pixel; cores do editor), textfit (balão e 7 caixas em claro/escuro, fontes 120/150 %), inglês sem português.
+`tst_content` (`renameEditorSelectsOnlyTheBaseNameAndHasAFocusBorder`, `renameEditorInIconModeKeepsExtensionAndHasBorder`) passou a esperar a borda
+MEDIDA (`#000000` no claro); antes pinava o acento `#0078d4`, que era NÃO MEDIDO.
