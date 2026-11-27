@@ -3,11 +3,14 @@
 // Windows 11 delete / Recycle Bin confirmations (batch L2, pcmanfm/explorerfileprompts.*): the texts and the geometry measured in M-B, and above
 // all the SAFETY policy -- nothing is deleted without an explicit "Sim"; Não / Esc / X / Alt+F4 / a cancelled box never reach libfm; Enter and
 // Space typed before the box is up cannot confirm (400 ms input shield); the ConfirmDelete / ConfirmTrash settings are honoured.
+// The default button is "Não" (safe, focus and Enter) unless the user turns on ConfirmDeleteYesDefault ("Sim" as the default, as measured in
+// Windows): both states are driven through the real settings, read again at every box (message-boxes.md §11.4).
 // DPR comes from QT_SCALE_FACTOR, the font scale from TEXTFIT_FONT_SCALE (CTest matrix); captures go to $FILEPROMPTS_SHOTS when it is set.
 #include "application.h"
 #include "explorerfileprompts.h"
 #include "explorermessagebox.h"
 #include "mainwindow.h"
+#include "preferencesdialog.h"
 #include "settings.h"
 #include "tabpage.h"
 #include "textfit.h"
@@ -20,6 +23,9 @@
 #include <libfm-qt6/proxyfoldermodel.h>
 
 #include <QAbstractButton>
+#include <QCheckBox>
+#include <QPointer>
+#include <QSettings>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
@@ -128,6 +134,8 @@ class FilePromptsTest : public QObject {
         QCoreApplication::removeTranslator(&ptTranslator_);
         QCoreApplication::installTranslator(english ? &translator_ : &ptTranslator_);
     }
+    // The user's option "Usar Sim como botão padrão" (off = the app default); read by the next box, no restart.
+    static void yesDefault(bool on) { static_cast<Application*>(qApp)->settings().setConfirmDeleteYesDefault(on); }
     void resetHook() {
         ops_.clear();
         Prompts::setOperationHook([this](Kind k, const Fm::FilePathList& paths) {
@@ -158,9 +166,9 @@ private Q_SLOTS:
         QVERIFY2(ptTranslator_.load(QStringLiteral("pcmanfm-qt_pt_BR"), QStringLiteral(EXPLORER_QM_DIR)), "pcmanfm-qt_pt_BR.qm not built");
         QVERIFY(QCoreApplication::installTranslator(&ptTranslator_));      // like the app of a pt-BR user ("Documento de Texto")
     }
-    void cleanupTestCase() { QCoreApplication::removeTranslator(&ptTranslator_); }
-    void init() { resetHook(); Prompts::setAppearance(ExplorerMessageBoxSpec::Appearance::FollowApp); }
-    void cleanup() { Prompts::setOperationHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
+    void cleanupTestCase() { yesDefault(false); QCoreApplication::removeTranslator(&ptTranslator_); }
+    void init() { yesDefault(false); resetHook(); Prompts::setAppearance(ExplorerMessageBoxSpec::Appearance::FollowApp); }
+    void cleanup() { yesDefault(false); Prompts::setOperationHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
 
     // ---- texts (M-B RESUMO.md, pt-BR) ---------------------------------------------------------------------------------------------
     void plansMatchTheMeasuredTexts() {
@@ -296,53 +304,119 @@ private Q_SLOTS:
             }
         }
     }
-    void theDefaultButtonIsTheMeasuredOneAndHasTheFocus() {
-        ExplorerMessageBox box;
-        Prompts::configure(box, Prompts::plan(Kind::DeletePermanently, 3, {}), 1.0);
-        box.show();
-        QVERIFY(QTest::qWaitForWindowExposed(&box));
-        const int expected = Prompts::kYesIsDefault ? int(QMessageBox::Yes) : int(QMessageBox::No);
-        QCOMPARE(box.spec().resolvedDefaultId(), expected);
-        QCOMPARE(box.panel()->defaultButton(), box.panel()->buttonForId(expected));
-        QCOMPARE(box.focusWidget(), static_cast<QWidget*>(box.panel()->buttonForId(expected)));
-        QCOMPARE(box.spec().resolvedEscapeId(), int(QMessageBox::No));   // whatever the default: Esc / X = Não
-        QVERIFY(box.panel()->chrome()->closeEnabled());                  // the X exists and answers Não
-        QVERIFY(Prompts::kYesIsDefault);                                 // the documented decision (message-boxes.md §11)
+    // does the default (accent) outline show on this button? The border of the default button is msgDefaultBorder (a different colour from
+    // the plain button border): look for it in the left columns of the button, at mid height.
+    static bool hasDefaultOutline(const QPixmap& pm, QAbstractButton* b, const QColor& accent) {
+        const QRect r = b->geometry();
+        const qreal dpr = pm.devicePixelRatio();
+        for(int dx = 0; dx < int(4 * dpr) + 2; ++dx)       // every DEVICE pixel of the first ~4 logical px
+            if(near(pixelAt(pm, r.left() + (dx + 0.5) / dpr, r.center().y() + 0.5), accent, 10)) return true;
+        return false;
+    }
+    void theDefaultButtonIsNaoUnlessTheOptionIsOnAndHasTheFocus() {
+        QCOMPARE(Settings().confirmDeleteYesDefault(), false);            // a new configuration
+        QCOMPARE(Prompts::yesIsDefault(), false);                          // so the app default is Não
+        for(const bool english : {false, true}) {
+            useEnglish(english);
+            const auto remove = qScopeGuard([&] { useEnglish(false); });
+            for(const bool dark : {false, true}) {
+                Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+                for(const bool yes : {false, true}) {
+                    yesDefault(yes);
+                    QCOMPARE(Prompts::yesIsDefault(), yes);
+                    ExplorerMessageBox box;
+                    Prompts::configure(box, Prompts::plan(Kind::DeletePermanently, 3, {}), qApp->devicePixelRatio());
+                    box.show();
+                    QVERIFY(QTest::qWaitForWindowExposed(&box));
+                    QTest::qWait(30);
+                    const QString what = QStringLiteral("english=%1 dark=%2 yes=%3").arg(english).arg(dark).arg(yes);
+                    const int expected = yes ? int(QMessageBox::Yes) : int(QMessageBox::No), other = yes ? int(QMessageBox::No) : int(QMessageBox::Yes);
+                    auto* panel = box.panel();
+                    QVERIFY2(box.spec().resolvedDefaultId() == expected, qPrintable(what));
+                    QVERIFY2(panel->defaultButton() == panel->buttonForId(expected), qPrintable(what));
+                    QVERIFY2(box.focusWidget() == static_cast<QWidget*>(panel->buttonForId(expected)), qPrintable(what + QStringLiteral(" focus")));
+                    QCOMPARE(box.spec().resolvedEscapeId(), int(QMessageBox::No));   // whatever the default: Esc / X = Não
+                    QVERIFY(panel->chrome()->closeEnabled());                         // the X exists and answers Não
+                    // the accent outline of the default button follows the ACTIVE default
+                    const QPixmap pm = box.grab();
+                    const QColor accent = dark ? QColor(255, 255, 255) : QColor(0, 120, 212);
+                    QVERIFY2(hasDefaultOutline(pm, panel->buttonForId(expected), accent), qPrintable(what + QStringLiteral(" outline missing on the default")));
+                    QVERIFY2(!hasDefaultOutline(pm, panel->buttonForId(other), accent), qPrintable(what + QStringLiteral(" outline on the other button")));
+                }
+            }
+        }
+    }
+    void theOptionIsReadAtEveryBoxWithoutRestart() {
+        const QString f = makeFile();
+        QList<int> seen;
+        const auto look = [&](ExplorerMessageBox* b) {
+            seen << b->spec().resolvedDefaultId();
+            QVERIFY(b->focusWidget() == static_cast<QWidget*>(b->panel()->defaultButton()));
+            b->button(QMessageBox::No)->click();
+        };
+        run(Kind::MoveToTrash, {fp(f)}, look);
+        yesDefault(true);                                   // the user ticks the option in the settings window; nothing is restarted
+        run(Kind::MoveToTrash, {fp(f)}, look);
+        run(Kind::DeletePermanently, {fp(f)}, look);
+        yesDefault(false);
+        run(Kind::DeletePermanently, {fp(f)}, look);
+        QCOMPARE(seen, (QList<int>{int(QMessageBox::No), int(QMessageBox::Yes), int(QMessageBox::Yes), int(QMessageBox::No)}));
+        QVERIFY(ops_.isEmpty());
     }
 
     // ---- the policy: nothing happens without an explicit Sim ----------------------------------------------------------------------
     void simIsTheOnlyAnswerThatReachesLibfm() {
         const QString f = makeFile();
         const Fm::FilePathList paths{fp(f)};
-        struct Way { const char* name; bool yes; std::function<void(ExplorerMessageBox*)> act; };
+        // yesOff / yesOn: does libfm run when the option "Sim como padrão" is off (the default) / on?
+        struct Way { const char* name; bool yesOff, yesOn; std::function<void(ExplorerMessageBox*)> act; };
+        const auto afterShield = [] { QTest::qWait(450); };
         const QList<Way> ways = {
-            {"Não (click)", false, [](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); }},
-            {"Esc", false, [](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Escape); }},
-            {"X (chrome)", false, [](ExplorerMessageBox* b) { QTest::mouseClick(b->panel()->chrome()->closeButton(), Qt::LeftButton); }},
-            {"Alt+F4 (spontaneous close)", false, [](ExplorerMessageBox* b) { QVERIFY(b->windowHandle()); b->windowHandle()->close(); }},
-            {"close() from code", false, [](ExplorerMessageBox* b) { b->close(); }},
-            {"N (accelerator) after the shield", false, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_N); }},
-            {"Sim (click)", true, [](ExplorerMessageBox* b) { b->button(QMessageBox::Yes)->click(); }},
-            {"Enter after the shield", true, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }},
-            {"S (accelerator) after the shield", true, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_S); }},
+            {"Não (click)", false, false, [](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); }},
+            {"Esc", false, false, [](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Escape); }},
+            {"X (chrome)", false, false, [](ExplorerMessageBox* b) { QTest::mouseClick(b->panel()->chrome()->closeButton(), Qt::LeftButton); }},
+            {"Alt+F4 (spontaneous close)", false, false, [](ExplorerMessageBox* b) { QVERIFY(b->windowHandle()); b->windowHandle()->close(); }},
+            {"close() from code", false, false, [](ExplorerMessageBox* b) { b->close(); }},
+            {"N (accelerator) after the shield", false, false, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_N); }},
+            {"Sim (click)", true, true, [](ExplorerMessageBox* b) { b->button(QMessageBox::Yes)->click(); }},
+            {"S (accelerator) after the shield", true, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_S); }},
+            // the default button decides Enter and Space: Não unless the option is on
+            {"Enter after the shield", false, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_Return); }},
+            {"Enter (keypad) after the shield", false, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_Enter); }},
+            {"Space after the shield", false, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_Space); }},
+            // Tab moves to the OTHER button: Sim is then reached by Tab+Enter when it is not the default
+            {"Tab, Enter after the shield", true, false, [=](ExplorerMessageBox* b) {
+                 afterShield();
+                 const QWidget* before = b->focusWidget();
+                 tapKey(b, Qt::Key_Tab);
+                 QVERIFY(b->focusWidget() && b->focusWidget() != before);
+                 tapKey(b, Qt::Key_Return);
+             }},
         };
-        for(const Kind kind : {Kind::MoveToTrash, Kind::DeletePermanently})
-            for(const Way& w : ways) {
-                ops_.clear();
-                bool seen = false;
-                const bool ran = run(kind, paths, w.act, &seen);
-                QVERIFY2(seen, w.name);
-                QVERIFY2(ran == w.yes, qPrintable(QStringLiteral("%1: libfm %2 called").arg(QString::fromLatin1(w.name), ran ? QStringLiteral("WAS") : QStringLiteral("was not"))));
-                if(w.yes) {
-                    QCOMPARE(ops_.size(), 1);
-                    QCOMPARE(ops_[0].first, kind);
-                    QCOMPARE(ops_[0].second, QStringList{f});
+        for(const bool yesOn : {false, true}) {
+            yesDefault(yesOn);
+            for(const Kind kind : {Kind::MoveToTrash, Kind::DeletePermanently})
+                for(const Way& w : ways) {
+                    ops_.clear();
+                    bool seen = false;
+                    const bool ran = run(kind, paths, w.act, &seen);
+                    const bool want = yesOn ? w.yesOn : w.yesOff;
+                    const QString what = QStringLiteral("%1 (option %2)").arg(QString::fromLatin1(w.name), yesOn ? QStringLiteral("on") : QStringLiteral("off"));
+                    QVERIFY2(seen, qPrintable(what));
+                    QVERIFY2(ran == want, qPrintable(QStringLiteral("%1: libfm %2 called").arg(what, ran ? QStringLiteral("WAS") : QStringLiteral("was not"))));
+                    if(want) {
+                        QCOMPARE(ops_.size(), 1);
+                        QCOMPARE(ops_[0].first, kind);
+                        QCOMPARE(ops_[0].second, QStringList{f});
+                    }
+                    QVERIFY(QFileInfo::exists(f));       // the hook replaced libfm: the file is untouched either way
                 }
-                QVERIFY(QFileInfo::exists(f));       // the hook replaced libfm: the file is untouched either way
-            }
+        }
     }
-    void enterOrSpaceTypedBeforeTheBoxIsUpDoNotConfirm() {
+    void enterOrSpaceTypedBeforeTheBoxIsUpDoNotConfirm() {      // the shield holds with the option off AND on
         const QString f = makeFile();
+        for(const bool yesOn : {false, true}) {
+        yesDefault(yesOn);
         for(const Kind kind : {Kind::MoveToTrash, Kind::DeletePermanently}) {
             ops_.clear();
             Seen s;
@@ -362,18 +436,19 @@ private Q_SLOTS:
                 b->button(QMessageBox::No)->click();      // then answer Não: it must have been the shield, not luck
             });
             QVERIFY(s.stillOpenAfterEarlyKeys);
-            QVERIFY2(!ran, "an early Enter / Space confirmed the deletion");
+            QVERIFY2(!ran, qPrintable(QStringLiteral("an early Enter / Space confirmed the deletion (option %1)").arg(yesOn)));
             QVERIFY(ops_.isEmpty());
         }
-        // the shield ends: the very same keys confirm
+        // the shield ends: the very same keys press the default button -- Sim only with the option on, Não otherwise
         ops_.clear();
-        QVERIFY(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(Prompts::kInputShieldMs + 80); tapKey(b, Qt::Key_Space); }));
-        QCOMPARE(ops_.size(), 1);
+        QCOMPARE(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(Prompts::kInputShieldMs + 80); tapKey(b, Qt::Key_Space); }), yesOn);
+        QCOMPARE(ops_.size(), yesOn ? 1 : 0);
         // Esc and the mouse are never shielded (both are safe / deliberate): Esc within the shield closes at once
         ops_.clear();
         bool seen = false;
         QVERIFY(!run(Kind::MoveToTrash, {fp(f)}, [](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Escape); }, &seen));
         QVERIFY(seen);
+        }
     }
     void aSecondPromptWhileOneIsOpenAnswersNo() {
         const QString f = makeFile();
@@ -399,7 +474,7 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(f));
         QVERIFY(!QApplication::activeModalWidget());
         // and the next prompt works (the "one at a time" guard was released)
-        QVERIFY(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));
+        QVERIFY(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }));
     }
     void withoutPromptLibfmIsCalledAtOnceAndNoBoxAppears() {
         const QString f = makeFile();
@@ -496,6 +571,10 @@ private Q_SLOTS:
         QVERIFY(ask([](ExplorerMessageBox* b) { b->windowHandle()->close(); }));
         QVERIFY(ops_.isEmpty());
         QCOMPARE(texts.last(), QStringLiteral("Excluir Vários Arquivos|Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
+        // Enter after the shield: Não with the default option (nothing is emptied), Sim only when the user turned the option on
+        QVERIFY(ask([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));
+        QVERIFY(ops_.isEmpty());
+        yesDefault(true);
         QVERIFY(ask([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));
         QCOMPARE(ops_.size(), 1);
         QCOMPARE(ops_[0].first, Kind::EmptyTrash);
@@ -566,13 +645,22 @@ private Q_SLOTS:
         press(Qt::NoModifier, [&](ExplorerMessageBox* b) { text = b->spec().title + QLatin1Char('|') + b->spec().text; b->button(QMessageBox::No)->click(); }, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
         QCOMPARE(text, QStringLiteral("Excluir Arquivo|Tem certeza de que deseja mover este arquivo para a Lixeira?"));
+        // the default button is Não: Enter after the shield does NOT trash; Sim by the accelerator does
+        press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_S); }, &seen);
+        QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
+        // the user turns the option on (this very window, no restart): Sim is the default and Enter trashes
+        yesDefault(true);
         press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
         QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
-        // Shift+Delete, ConfirmDelete on: "permanentemente", Sim is the default, an early Enter does nothing
+        yesDefault(false);
+        // Shift+Delete, ConfirmDelete on: "permanentemente", Não is the default, an early Enter does nothing, a late Enter answers Não
         text.clear();
         press(Qt::ShiftModifier, [&](ExplorerMessageBox* b) {
             text = b->spec().text;
-            QVERIFY(b->panel()->defaultButton() == b->panel()->buttonForId(Prompts::kYesIsDefault ? QMessageBox::Yes : QMessageBox::No));
+            QVERIFY(b->panel()->defaultButton() == b->panel()->buttonForId(QMessageBox::No));
+            QVERIFY(b->focusWidget() == static_cast<QWidget*>(b->button(QMessageBox::No)));
             tapKey(b, Qt::Key_Return);
             QTest::qWait(30);
             QVERIFY(promptBox() == b);
@@ -581,7 +669,17 @@ private Q_SLOTS:
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
         QCOMPARE(text, QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?"));
         press(Qt::ShiftModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
+        QVERIFY(seen); QVERIFY2(ops_.isEmpty(), "Enter with Não as the default deleted");
+        yesDefault(true);
+        press(Qt::ShiftModifier, [](ExplorerMessageBox* b) {
+            QVERIFY(b->panel()->defaultButton() == b->panel()->buttonForId(QMessageBox::Yes));
+            tapKey(b, Qt::Key_Return);                       // inside the shield, also with Sim as the default: nothing
+            QTest::qWait(30);
+            QVERIFY(promptBox() == b);
+            QTest::qWait(450); tapKey(b, Qt::Key_Return);
+        }, &seen);
         QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+        yesDefault(false);
         // ConfirmDelete off: permanent deletion without a question, as the user chose
         settings.setConfirmDelete(false);
         press(Qt::ShiftModifier, [](ExplorerMessageBox* b) { b->close(); }, &seen);
@@ -591,6 +689,104 @@ private Q_SLOTS:
         press(Qt::NoModifier, [](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); }, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
         QVERIFY(QFileInfo::exists(f));
+    }
+
+    // ---- the option that makes Sim the default button (message-boxes.md §11.4): off by default, saved, read again ---------------------
+    void theOptionIsOffInAFreshConfigurationAndIsSavedAndReloaded() {
+        QCOMPARE(Settings().confirmDeleteYesDefault(), false);          // a brand-new Settings: the safe answer is the default
+        const QString profile = QStringLiteral("fileprompts-option");
+        Settings fresh;
+        fresh.load(profile);                                              // no file yet
+        QVERIFY(!fresh.confirmDeleteYesDefault());
+        const QString file = fresh.profileDir(profile) + QStringLiteral("/settings.conf");
+        QVERIFY(QDir().mkpath(fresh.profileDir(profile)));
+        // an older file that never heard of the key reads as off
+        { QSettings raw(file, QSettings::IniFormat); raw.setValue(QStringLiteral("Behavior/ConfirmDelete"), true); raw.sync(); }
+        Settings old; old.load(profile);
+        QVERIFY(!old.confirmDeleteYesDefault());
+        old.setConfirmDeleteYesDefault(true);
+        QVERIFY(old.save(profile));
+        QSettings raw(file, QSettings::IniFormat);
+        QVERIFY(raw.contains(QStringLiteral("Behavior/ConfirmDeleteYesDefault")));
+        QCOMPARE(raw.value(QStringLiteral("Behavior/ConfirmDeleteYesDefault")).toString(), QStringLiteral("true"));
+        Settings again; again.load(profile);
+        QVERIFY(again.confirmDeleteYesDefault());
+        again.setConfirmDeleteYesDefault(false);
+        QVERIFY(again.save(profile));
+        raw.sync();
+        QCOMPARE(raw.value(QStringLiteral("Behavior/ConfirmDeleteYesDefault")).toString(), QStringLiteral("false"));
+        Settings third; third.load(profile);
+        QVERIFY(!third.confirmDeleteYesDefault());
+        QFile::remove(file);
+    }
+    void thePreferencesWindowOffersTheOptionOffByDefaultSavesItAndShowsItAgain() {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const bool before = settings.confirmDeleteYesDefault();
+        const auto restore = qScopeGuard([&] { settings.setConfirmDeleteYesDefault(before); settings.save(); });
+        settings.setConfirmDeleteYesDefault(false);
+        const QString diskKey = QStringLiteral("Behavior/ConfirmDeleteYesDefault");
+        const auto onDisk = [&] {
+            QSettings raw(settings.profileDir(settings.profileName()) + QStringLiteral("/settings.conf"), QSettings::IniFormat);
+            return raw.value(diskKey, false).toBool();
+        };
+        const auto open = [&]() {
+            QPointer<PreferencesDialog> dlg = new PreferencesDialog(QStringLiteral("behavior"));
+            dlg->show();
+            if(!QTest::qWaitForWindowExposed(dlg.data())) { delete dlg.data(); return QPointer<PreferencesDialog>(); }
+            return dlg;
+        };
+        {
+            QPointer<PreferencesDialog> dlg = open();
+            QVERIFY(dlg);
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            auto* option = dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+            QVERIFY2(option, "the option is not in the Preferences window");
+            QVERIFY(option->isVisible() && option->isEnabled());
+            QVERIFY2(!option->isChecked(), "the option must be OFF in a fresh configuration");
+            QCOMPARE(option->text(), QStringLiteral("Usar \"Sim\" como botão padrão nas confirmações de exclusão"));
+            QVERIFY(option->toolTip().contains(QStringLiteral("padrão seguro")) && option->toolTip().contains(QStringLiteral("\"Não\"")));
+            QVERIFY2(option->sizeHint().width() <= option->width(), "the option text is clipped");
+            // beside the other confirmation options, in the same group
+            auto* confirmDelete = dlg->findChild<QCheckBox*>(QStringLiteral("configmDelete"));
+            auto* confirmTrash = dlg->findChild<QCheckBox*>(QStringLiteral("confirmTrash"));
+            QVERIFY(confirmDelete && confirmTrash);
+            QCOMPARE(option->parentWidget(), confirmDelete->parentWidget());
+            QCOMPARE(option->parentWidget(), confirmTrash->parentWidget());
+            option->click();
+            QVERIFY(option->isChecked());
+            QVERIFY2(!settings.confirmDeleteYesDefault(), "the option took effect before OK / Apply");
+            dlg->accept();
+        }
+        QVERIFY(settings.confirmDeleteYesDefault());
+        QVERIFY2(onDisk(), "the option was not written to the settings file");
+        {   // reopened: it shows the saved value; turn it off again
+            QPointer<PreferencesDialog> dlg = open();
+            QVERIFY(dlg);
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            auto* option = dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+            QVERIFY(option && option->isChecked());
+            option->click();
+            dlg->accept();
+        }
+        QVERIFY(!settings.confirmDeleteYesDefault());
+        QVERIFY(!onDisk());
+        {
+            QPointer<PreferencesDialog> dlg = open();
+            QVERIFY(dlg);
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            QVERIFY(!dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"))->isChecked());
+        }
+    }
+    void theOptionIsTranslatedAndLeavesNoPortugueseInEnglish() {
+        useEnglish(true);
+        const auto remove = qScopeGuard([&] { useEnglish(false); });
+        PreferencesDialog dlg(QStringLiteral("behavior"));
+        auto* option = dlg.findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+        QVERIFY(option);
+        QCOMPARE(option->text(), QStringLiteral("Use \"Yes\" as the default button in delete confirmations"));
+        QVERIFY(option->toolTip().contains(QStringLiteral("safe default")) && option->toolTip().contains(QStringLiteral("\"No\"")));
+        static const QRegularExpression pt(QStringLiteral("\\bUsar\\b|bot[ãa]o|padr[ãa]o|confirma[çc]|exclus[ãa]o|Desligado|\\bLigado|\\bfoco\\b|\\bN[ãa]o\\b|\\bSim\\b"));
+        QVERIFY2(!pt.match(option->text() + option->toolTip()).hasMatch(), qPrintable(option->text() + option->toolTip()));
     }
 
     // ---- text fit (the CTest matrix sets DPR and the font scale) ------------------------------------------------------------------
@@ -613,6 +809,7 @@ private Q_SLOTS:
             const auto remove = qScopeGuard([&] { useEnglish(false); });
             for(const bool dark : {false, true}) {
                 Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+                yesDefault(dark);          // light with the default option (Não), dark with Sim as the default: both states are audited
                 for(const Prompts::Plan& p : plans()) {
                     ExplorerMessageBox box;
                     Prompts::configure(box, p, qApp->devicePixelRatio());
@@ -629,6 +826,22 @@ private Q_SLOTS:
                     ++n;
                 }
             }
+        }
+        // the Preferences window, behaviour page, where the option lives (pt-BR and English: the option text is the longest of its group)
+        for(const bool english : {false, true}) {
+            useEnglish(english);
+            const auto remove = qScopeGuard([&] { useEnglish(false); });
+            QPointer<PreferencesDialog> dlg = new PreferencesDialog(QStringLiteral("behavior"));
+            const auto close = qScopeGuard([&] { delete dlg.data(); });
+            dlg->show();
+            QVERIFY(QTest::qWaitForWindowExposed(dlg.data()));
+            auto* option = dlg->findChild<QCheckBox*>(QStringLiteral("confirmYesDefault"));
+            QVERIFY(option && option->isVisible());
+            if(option->sizeHint().width() > option->width()) problems << QStringLiteral("preferences option %1 clipped").arg(english);
+            TextFit::Audit a(QStringLiteral("preferences(%1)").arg(english));
+            a.run(dlg.data());
+            for(const auto& i : a.issues()) problems << i.str();
+            checked += a.checked();
         }
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
         QVERIFY(checked > n * 3);
@@ -652,19 +865,33 @@ private Q_SLOTS:
             {QStringLiteral("e1-empty-1"), Kind::EmptyTrash, 1, bin}, {QStringLiteral("e3-empty-3"), Kind::EmptyTrash, 3, {}},
             {QStringLiteral("e50-empty-50"), Kind::EmptyTrash, 50, {}},
         };
+        // one file per box: <box>-<light|dark>-<pt|en>-<nao|sim>.png, "nao" = the app default, "sim" = the option turned on
         for(const bool english : {false, true}) {
             useEnglish(english);
             const auto remove = qScopeGuard([&] { useEnglish(false); });
             for(const bool dark : {false, true}) {
                 Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
-                for(const C& c : all) {
-                    ExplorerMessageBox box;
-                    Prompts::configure(box, Prompts::plan(c.kind, c.n, c.f), qApp->devicePixelRatio());
-                    box.show();
-                    QVERIFY(QTest::qWaitForWindowExposed(&box));
-                    QTest::qWait(60);
-                    box.panel()->grab().save(QStringLiteral("%1/%2-%3-%4.png").arg(dir, c.key, dark ? QStringLiteral("dark") : QStringLiteral("light"), english ? QStringLiteral("en") : QStringLiteral("pt")));
+                for(const bool yes : {false, true}) {
+                    yesDefault(yes);
+                    for(const C& c : all) {
+                        ExplorerMessageBox box;
+                        Prompts::configure(box, Prompts::plan(c.kind, c.n, c.f), qApp->devicePixelRatio());
+                        box.show();
+                        QVERIFY(QTest::qWaitForWindowExposed(&box));
+                        QTest::qWait(60);
+                        box.panel()->grab().save(QStringLiteral("%1/%2-%3-%4-%5.png").arg(dir, c.key, dark ? QStringLiteral("dark") : QStringLiteral("light"), english ? QStringLiteral("en") : QStringLiteral("pt"), yes ? QStringLiteral("sim") : QStringLiteral("nao")));
+                    }
                 }
+            }
+            // the Preferences window with the option, off (the default) and on
+            for(const bool yes : {false, true}) {
+                yesDefault(yes);
+                PreferencesDialog dlg(QStringLiteral("behavior"));
+                dlg.setAttribute(Qt::WA_DeleteOnClose, false);
+                dlg.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+                QTest::qWait(80);
+                dlg.grab().save(QStringLiteral("%1/preferences-%2-%3.png").arg(dir, english ? QStringLiteral("en") : QStringLiteral("pt"), yes ? QStringLiteral("on") : QStringLiteral("off")));
             }
         }
     }

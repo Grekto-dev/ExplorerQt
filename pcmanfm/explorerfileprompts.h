@@ -10,9 +10,10 @@
 //
 // Safety policy (the reason this file exists, not just the looks):
 //   * nothing is deleted or trashed without an explicit "Sim": Não, Esc, the X and Alt+F4 all answer Não and libfm is not called;
-//   * "Sim" is the default button (what Windows does, measured) -- see kYesIsDefault to turn it round;
-//   * a 400 ms input shield (kInputShieldMs) swallows every key but Esc that reaches the box right after it opens, so the Enter / Space
-//     of a user who typed ahead (Delete, then Enter for something else) cannot confirm by accident;
+//   * "Não" is the default button (focus and Enter) unless the user turned on the setting ConfirmDeleteYesDefault ("Sim" as the default, as
+//     Windows does, measured): see yesIsDefault(); Esc, the X and Alt+F4 answer Não in both cases;
+//   * a 400 ms input shield (kInputShieldMs) swallows every key but Esc that reaches the box right after it opens (whichever button is the default), so the
+//     Enter / Space of a user who typed ahead (Delete, then Enter for something else) cannot confirm by accident;
 //   * the settings stay as they were: Delete -> Lixeira asks only with ConfirmTrash (default off, like Windows), Shift+Delete and the
 //     permanent deletion ask with ConfirmDelete (default on); the sidebar's Excluir and Esvaziar Lixeira always ask.
 #include <QCoreApplication>
@@ -38,9 +39,10 @@ public:
     enum class Kind { MoveToTrash, DeletePermanently, EmptyTrash };
     enum class IconKind { RecycleBin, FileX, FolderX, Warning };
 
-    // DECISION (message-boxes.md §11): the Windows box defaults to Sim (measured, M-B). Set to false and "Não" becomes the default
-    // button instead (Enter then cancels); nothing else changes.
-    static constexpr bool kYesIsDefault = true;
+    // DECISION (message-boxes.md §11.4): the default button (initial focus, Enter, the accent outline) is "Não" -- the safe answer. The
+    // user can choose "Sim" (what Windows does, measured in M-B) in Preferências > Comportamento: setting ConfirmDeleteYesDefault, off by
+    // default. Read from the live settings at every box, so a change applies to the next box with no restart.
+    static bool yesIsDefault();
     // Keys that reach the box in this long after it is shown (except Esc) are dropped: the user typed them for the window that was there.
     static constexpr int kInputShieldMs = 400;
     // The properties of ONE item (name, type, size, date, original location) are read by a worker the GUI waits for at most this long.

@@ -669,6 +669,9 @@ add("PCManFM::MainWindow", [
     ("Conteúdo", "Content"),
 ])
 add("PCManFM::PreferencesDialog", [
+    ("Usar \"Sim\" como botão padrão nas confirmações de exclusão", "Use \"Yes\" as the default button in delete confirmations"),
+    ("Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em \"Não\". Ligado: ficam em \"Sim\", como no Windows. Esc, o X e Alt+F4 sempre respondem \"Não\".",
+     "Off (the safe default): the initial focus and the Enter key are on \"No\". On: they are on \"Yes\", as in Windows. Esc, the X and Alt+F4 always answer \"No\"."),
     ("Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.",
      "Automatic mounting and media autorun remain the responsibility of the system, not of this application."),
 ])

@@ -119,6 +119,7 @@ Settings::Settings():
     confirmDelete_(true),
     noUsbTrash_(false),
     confirmTrash_(false),
+    confirmDeleteYesDefault_(false),
     quickExec_(false),
     selectNewFiles_(false),
     showThumbnails_(true),
@@ -249,6 +250,7 @@ bool Settings::loadFile(QString filePath) {
     confirmDelete_ = settings.value(QStringLiteral("ConfirmDelete"), true).toBool();
     setNoUsbTrash(settings.value(QStringLiteral("NoUsbTrash"), false).toBool());
     confirmTrash_ = settings.value(QStringLiteral("ConfirmTrash"), false).toBool();
+    confirmDeleteYesDefault_ = settings.value(QStringLiteral("ConfirmDeleteYesDefault"), false).toBool();
     setQuickExec(settings.value(QStringLiteral("QuickExec"), false).toBool());
     selectNewFiles_ = settings.value(QStringLiteral("SelectNewFiles"), false).toBool();
     recentFilesNumber_ = std::clamp(settings.value(QStringLiteral("RecentFilesNumber"), 0).toInt(), 0, 50);
@@ -453,6 +455,7 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("ConfirmDelete"), confirmDelete_);
     settings.setValue(QStringLiteral("NoUsbTrash"), noUsbTrash_);
     settings.setValue(QStringLiteral("ConfirmTrash"), confirmTrash_);
+    settings.setValue(QStringLiteral("ConfirmDeleteYesDefault"), confirmDeleteYesDefault_);
     settings.setValue(QStringLiteral("QuickExec"), quickExec_);
     settings.setValue(QStringLiteral("SelectNewFiles"), selectNewFiles_);
     settings.setValue(QStringLiteral("RecentFilesNumber"), recentFilesNumber_);

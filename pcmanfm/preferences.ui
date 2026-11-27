@@ -204,6 +204,9 @@
              </widget>
             </item>
             <item>
+             <widget class="QCheckBox" name="confirmYesDefault"/>
+            </item>
+            <item>
              <widget class="QCheckBox" name="quickExec">
               <property name="toolTip">
                <string>Requires application restart to take effect completely</string>

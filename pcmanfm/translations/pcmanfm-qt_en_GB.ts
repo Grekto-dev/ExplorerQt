@@ -5260,6 +5260,14 @@ They might be useful if those folders are created again.</translation>
         <source>Open user-defined list</source>
         <translation>Open user-defined list</translation>
     </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Use &quot;Yes&quot; as the default button in delete confirmations</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Off (the safe default): the initial focus and the Enter key are on &quot;No&quot;. On: they are on &quot;Yes&quot;, as in Windows. Esc, the X and Alt+F4 always answer &quot;No&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>
