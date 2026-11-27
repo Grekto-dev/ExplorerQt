@@ -1420,10 +1420,15 @@ private Q_SLOTS:
         const auto fluent2 = capture(surfaces[1]);
         QVERIFY(dialog && dialog->isVisible());
         QCOMPARE(name->text(), QStringLiteral("edição pendente"));
+        // The Windows set has no navigation button / More-menu glyphs (those roles stay Fluent in both themes, by design: the old redrawn theme
+        // drew them, the downloaded one cannot): only the file-list row (folder icon) must change between the two themes.
         for(size_t i = 0; i < regions.size(); ++i) {
-            QVERIFY2(!fluent1[i].isNull() && fluent1[i] != clean1[i], regions[i]);
-            QVERIFY2(!fluent2[i].isNull() && fluent2[i] != clean2[i], regions[i]);
-            qInfo("Clean → Fluent nas duas janelas: %s", regions[i]);
+            QVERIFY2(!fluent1[i].isNull() && !fluent2[i].isNull(), regions[i]);
+            if(i == 1) {
+                QVERIFY2(fluent1[i] != clean1[i], regions[i]);
+                QVERIFY2(fluent2[i] != clean2[i], regions[i]);
+            }
+            qInfo("Windows → Fluent nas duas janelas: %s", regions[i]);
         }
         QVERIFY(!iconPixels(&first).isNull() && iconPixels(&first) != cleanIcon);
         QCOMPARE(iconPixels(&second), iconPixels(&first));

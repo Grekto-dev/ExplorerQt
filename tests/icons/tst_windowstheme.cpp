@@ -447,15 +447,18 @@ private Q_SLOTS:
         auto* prefsRemove = prefs.findChild<QPushButton*>(QStringLiteral("iconThemeRemove"));
         auto* optionsRemove = options->findChild<QPushButton*>(QStringLiteral("removeDownloadedIcons"));
         auto* prefsNote = prefs.findChild<QLabel*>(QStringLiteral("iconThemeNote"));
-        auto* optionsNote = options->findChild<QLabel*>(QStringLiteral("iconThemeNote"));
-        QVERIFY(prefsCombo && optionsCombo && prefsRemove && optionsRemove && prefsNote && optionsNote);
+        QVERIFY(prefsCombo && optionsCombo && prefsRemove && optionsRemove && prefsNote);
         for(QComboBox* c : {prefsCombo, optionsCombo}) {
             QCOMPARE(c->count(), 2);
             QCOMPARE(c->itemText(0), QStringLiteral("Fluent (padrão)"));
             QCOMPARE(c->itemText(1), QStringLiteral("Windows"));
             QCOMPARE(c->currentIndex(), 0);                                           // Fluent by default
         }
-        for(QLabel* n : {prefsNote, optionsNote}) QCOMPARE(n->text(), QStringLiteral("Os ícones do Windows são baixados após sua confirmação."));
+        QCOMPARE(prefsNote->text(), QStringLiteral("Os ícones do Windows são baixados após sua confirmação."));
+        // Opções de Pasta is a fixed 487 px page with no room for another line: the same note is the tooltip / description there
+        QCOMPARE(optionsCombo->toolTip(), prefsNote->text());
+        QCOMPARE(optionsCombo->accessibleDescription(), prefsNote->text());
+        QVERIFY(optionsRemove->toolTip().contains(prefsNote->text()));
         QVERIFY(!prefsRemove->isEnabled() && !optionsRemove->isEnabled());           // nothing downloaded yet
         // picking Windows in Preferências opens the popup; Cancelar puts both combos back on Fluent
         Seen seen;
@@ -514,9 +517,7 @@ private Q_SLOTS:
             }
             if(auto* button = qobject_cast<QPushButton*>(w)) QVERIFY2(button->width() >= button->fontMetrics().horizontalAdvance(button->text()), qPrintable(button->text() + QStringLiteral(" is cut")));
         }
-        auto* page = options->findChild<QWidget*>(QStringLiteral("iconThemeNote"))->parentWidget();
-        QVERIFY(page);
-        for(const char* name : {"iconTheme", "removeDownloadedIcons", "iconThemeNote", "classicContextMenu", "customizeContextMenu", "restoreGeneralDefaults"}) {
+        for(const char* name : {"iconTheme", "removeDownloadedIcons", "classicContextMenu", "customizeContextMenu", "restoreGeneralDefaults"}) {
             auto* c = options->findChild<QWidget*>(QString::fromLatin1(name));
             QVERIFY2(c && c->isVisibleTo(options), name);
             QVERIFY2(options->rect().contains(c->mapTo(options, QPoint(0, 0))) && options->rect().contains(c->mapTo(options, c->rect().bottomRight())), name);

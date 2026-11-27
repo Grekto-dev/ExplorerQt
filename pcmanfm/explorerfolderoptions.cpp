@@ -298,7 +298,7 @@ private:
         // margin and 1 px of row spacing each (Privacidade 4/4 -> 3/3), the page spacing 3 -> 1 (about 14 px in all).
         const auto tighten = [](QVBoxLayout* groupLayout) {
             const QMargins m = groupLayout->contentsMargins();
-            groupLayout->setContentsMargins(m.left(), m.top(), m.right(), 3);
+            groupLayout->setContentsMargins(m.left(), m.top(), m.right(), 2);
             groupLayout->setSpacing(1);
         };
         auto* startup = new QHBoxLayout;
@@ -326,7 +326,7 @@ private:
         doubleClick_ = option<QRadioButton>(clicks, tr("Clicar duas vezes para abrir um item"));
 
         auto* privacy = group(layout, tr("Privacidade"), QStringLiteral("documents"));
-        privacy->setContentsMargins(43, 3, 7, 3);
+        privacy->setContentsMargins(43, 2, 7, 2);
         privacy->setSpacing(1);
         privacy->addWidget(note(tr("A lista de arquivos recentes é configurada nas Preferências deste aplicativo.")));
         option<OptionsCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
@@ -352,10 +352,10 @@ private:
         return page;
     }
 
-    // Icon theme row (Appearance/IconTheme): "Tema de ícones: [Fluent (padrão) | Windows]  [Remover ícones baixados]" and the note under it.
+    // Icon theme row (Appearance/IconTheme): "Tema de ícones: [Fluent (padrão) | Windows]  [Remover ícones baixados]"; the note is a tooltip here.
     // Self-contained like the rows around it, but IMMEDIATE (it does not wait for Aplicar / OK, nor does Restaurar Padrões touch it): selecting
     // Windows opens the disclaimer popup and downloads, so it cannot be a deferred change. Same control, same state as Preferências (they
-    // follow ExplorerIconTheme::changed). The page is a fixed 487 px tall with ~22 px spare: one row + a one-line note, stacked 1 px apart right
+    // follow ExplorerIconTheme::changed). The page is a fixed 487 px tall with ~22 px spare: one row, stacked 1 px apart right
     // above the classic-menu row (it takes the row just added by buildContextMenuStyleRow()).
     void buildIconSetRow(QVBoxLayout* layout) {
         auto* classicRow = layout->takeAt(layout->count() - 1);
@@ -371,14 +371,16 @@ private:
         iconTheme_->addItem(ExplorerIconTheme::comboWindowsText(), QStringLiteral("windows"));
         iconTheme_->setToolTip(ExplorerIconTheme::windowsNote());
         removeIcons_ = action(ExplorerIconTheme::removeButtonText(), QStringLiteral("removeDownloadedIcons"));
-        removeIcons_->setToolTip(tr("Volta ao tema Fluent e apaga os ícones do Windows baixados."));
+        removeIcons_->setToolTip(tr("Volta ao tema Fluent e apaga os ícones do Windows baixados.") + QLatin1Char('\n') + ExplorerIconTheme::windowsNote());
         row->addWidget(label);
         row->addWidget(iconTheme_, 1);
         row->addWidget(removeIcons_);
         bottom->addLayout(row);
-        iconNote_ = note(ExplorerIconTheme::windowsNote());
-        iconNote_->setObjectName(QStringLiteral("iconThemeNote"));
-        bottom->addWidget(iconNote_);
+        // The fixed 487 px page has no room for a note line (a second line makes the Privacidade note wrap and clips Restaurar Padrões at
+        // 120 % / 150 % text): the note "Os ícones do Windows são baixados após sua confirmação." is the tooltip and the accessible
+        // description of the combo and of the button; Preferências shows it as a visible line.
+        iconTheme_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
+        removeIcons_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
         bottom->addItem(classicRow);
         layout->addLayout(bottom);
         syncIconTheme();
@@ -630,7 +632,6 @@ private:
     bool savedClassicMenu_ = false;
     QComboBox* iconTheme_ = nullptr;
     QPushButton* removeIcons_ = nullptr;
-    QLabel* iconNote_ = nullptr;
     QCheckBox* statusInfo_ = nullptr;
     bool savedStatusInfo_ = false;
     QWidget* title_ = nullptr;
