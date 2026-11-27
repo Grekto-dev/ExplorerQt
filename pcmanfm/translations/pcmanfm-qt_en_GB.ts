@@ -7083,4 +7083,99 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Time remaining: About %1</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows can't find '%1'. Check the spelling and try again.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>You don't currently have permission to access this folder.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Click Continue to permanently get access to this folder.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Continue</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Network Error</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows can't access %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Check the spelling of the name. Otherwise, there might be a problem with your network. To try to identify and resolve network problems, click Diagnose.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Error code: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>The network name cannot be found.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>The network path was not found.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnose</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder In Use</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Close the folder or file and try again.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Try Again</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problem Ejecting USB Mass Storage Device</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>This device is currently in use. Close any programs, windows, or other tabs that might be using the device, and then try again.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Location is not available</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 is not accessible.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar '%1'.</source>
+        <translation>Windows can't access '%1'.</translation>
+    </message>
+</context>
 </TS>

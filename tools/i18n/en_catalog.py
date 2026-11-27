@@ -1060,9 +1060,41 @@ add("PCManFM::ExplorerMenuConfig", [
     ("[Concluído, código %1. Pressione Enter para fechar]", "[Finished, exit code %1. Press Enter to close]"),
 ])
 
-# Folder that cannot be opened (tabpage.cpp, onFolderError). The Windows 11 en-US wording ("Location is not available" / "... is not accessible. Access is denied.");
-# the pt-BR source is the same wording INFERRED (not measured: p8/dialogs-audit lists the exact text as unknown).
+# Folder that cannot be opened (tabpage.cpp, onFolderError). The two TabPage entries below are the INFERRED boxes of before lote L4 (nothing in the
+# source uses them any more; the .ts keep them): L4 replaced them with the Windows boxes measured in the VM, ExplorerNetErrors, below.
 add("PCManFM::TabPage", [
     ("Local não disponível", "Location is not available"),
     ("%1 não está acessível.\nAcesso negado.", "%1 is not accessible.\nAccess is denied."),
+])
+
+# Lote L4 (explorerneterrors.cpp, docs/fidelity/net-errors.md): navigation / network / mount errors as the Windows 11 boxes. The pt-BR texts are the
+# MEASURED ones (M-D, w11-ref/1-pasta-sem-acesso, M-C); the English is the Windows 11 en-US wording ("You don't currently have permission to access
+# this folder." is the product owner's verbatim text; the others are the en-US counterparts of the measured sentences). INFERRED boxes (no VM
+# measurement): "Local não disponível", the eject box, the generic one.
+add("PCManFM::ExplorerNetErrors", [
+    ("Explorador de Arquivos", "File Explorer"),
+    ("OK", "OK"),
+    ("O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente.", "Windows can't find '%1'. Check the spelling and try again."),
+    ("No momento, você não tem permissão para acessar esta pasta.", "You don't currently have permission to access this folder."),
+    ("Clique em Continuar para obter acesso permanente a esta pasta.", "Click Continue to permanently get access to this folder."),
+    ("Continuar", "Continue"),
+    ("Cancelar", "Cancel"),
+    ("Erro de rede", "Network Error"),
+    ("O Windows não pode acessar %1", "Windows can't access %1"),
+    ("Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.",
+     "Check the spelling of the name. Otherwise, there might be a problem with your network. To try to identify and resolve network problems, click Diagnose."),
+    ("Código de erro: %1", "Error code: %1"),
+    ("O nome da rede não foi encontrado.", "The network name cannot be found."),
+    ("O caminho da rede não foi encontrado.", "The network path was not found."),
+    ("Diagnosticar", "Diagnose"),
+    ("Pasta em Uso", "Folder In Use"),
+    ("A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.", "The action can't be completed because the folder or a file in it is open in another program."),
+    ("Feche o arquivo ou a pasta e tente novamente.", "Close the folder or file and try again."),
+    ("Tentar novamente", "Try Again"),
+    ("Problema ao Ejetar Dispositivo de Armazenamento em Massa USB", "Problem Ejecting USB Mass Storage Device"),
+    ("Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.",
+     "This device is currently in use. Close any programs, windows, or other tabs that might be using the device, and then try again."),
+    ("Local não disponível", "Location is not available"),
+    ("%1 não está acessível.", "%1 is not accessible."),
+    ("O Windows não pode acessar '%1'.", "Windows can't access '%1'."),
 ])

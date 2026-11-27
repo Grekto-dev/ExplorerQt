@@ -318,16 +318,21 @@ void ExplorerGioComputerSource::open(const QString& id, std::function<void(const
     // the reference lives as long as the connection below: when this source dies mid-mount the lambda is destroyed with it and releases it
     const std::shared_ptr<GVolume> target(VolumeIds(d->monitor).find(id), [](GVolume* v) { if(v) g_object_unref(v); });
     if(!target) { done(QString(), QCoreApplication::translate("ExplorerComputer", "A unidade não está mais disponível.")); return; }
-    auto* op = new Fm::MountOperation(true);   // interactive: libfm itself asks for the password and reports a failure
+    // L4: NOT interactive: libfm would open its own English "Error" box on a failure; the password / question dialogs are signals of the GIO
+    // operation and still appear. A failure is reported through operationFailed() in the Windows wording (explorerneterrors.h).
+    auto* op = new Fm::MountOperation(false);
     static_cast<QObject*>(op)->setParent(this);   // (MountOperation::setParent takes a QWidget) owned: it cannot outlive the source (its destructor cancels the GIO operation)
     QPointer<ExplorerGioComputerSource> self(this);
+    connect(op, &Fm::MountOperation::finished, this, [self, name = nameOfEntry(id)](GError* error) {
+        if(error && self) self->reportFailure(error->domain, error->code, QString::fromUtf8(error->message), ExplorerNetErrors::Operation::Mount, name, {});
+    });
     connect(op, &Fm::MountOperation::finished, this, [self, target, done](GError* error) {
         QString uri;
         if(!error)
             if(GMount* m = g_volume_get_mount(target.get())) { uri = uriOfMount(m); g_object_unref(m); }
         if(self) { self->d->debounce.start(); }
-        // No message of our own on a failure: with an error libfm has just shown its dialog; without one (the password dialog was
-        // cancelled: libfm clears the error) the user chose this. A second dialog / a warning after cancelling would be wrong.
+        // No message here: a failure was reported by operationFailed() above; without an error (the password dialog was cancelled: libfm
+        // clears the error) the user chose this. A second dialog / a warning after cancelling would be wrong.
         done(uri, QString());
     });
     op->mount(target.get());
@@ -335,8 +340,12 @@ void ExplorerGioComputerSource::open(const QString& id, std::function<void(const
 
 void ExplorerGioComputerSource::eject(const QString& id) {
     GVolume* vol = VolumeIds(d->monitor).find(id);
-    auto* op = new Fm::MountOperation(true);
+    auto* op = new Fm::MountOperation(false);   // L4: see open()
     static_cast<QObject*>(op)->setParent(this);
+    QPointer<ExplorerGioComputerSource> self(this);
+    connect(op, &Fm::MountOperation::finished, this, [self, id, name = nameOfEntry(id)](GError* error) {
+        if(error && self) self->reportFailure(error->domain, error->code, QString::fromUtf8(error->message), ExplorerNetErrors::Operation::Eject, name, [self, id] { if(self) self->eject(id); });
+    });
     if(vol) {
         GMount* m = g_volume_get_mount(vol);
         bool network = false;
@@ -356,6 +365,22 @@ void ExplorerGioComputerSource::eject(const QString& id) {
     }
     g_list_free_full(mountList, g_object_unref);
     delete op;
+}
+
+QString ExplorerGioComputerSource::nameOfEntry(const QString& id) const {
+    for(const ExplorerDriveEntry& e : std::as_const(d->entries))
+        if(e.id == id) return e.name;
+    return QString();
+}
+
+void ExplorerGioComputerSource::reportFailure(quint32 domain, int code, const QString& message, ExplorerNetErrors::Operation operation, const QString& name, std::function<void()> retry) {
+    ExplorerNetErrors::Input in;
+    in.operation = operation;
+    in.domain = ExplorerNetErrors::domainOf(domain);
+    in.code = code;
+    in.name = name;
+    in.message = message;
+    Q_EMIT operationFailed(in, std::move(retry));
 }
 
 void ExplorerGioComputerSource::setActive(bool active) {

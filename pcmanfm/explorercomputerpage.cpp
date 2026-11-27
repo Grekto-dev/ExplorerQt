@@ -137,6 +137,7 @@ ExplorerComputerPage::ExplorerComputerPage(ExplorerComputerSource* source, QWidg
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
     if(source_) {
         connect(source_, &ExplorerComputerSource::changed, this, &ExplorerComputerPage::reload);
+        connect(source_, &ExplorerComputerSource::operationFailed, this, &ExplorerComputerPage::operationFailed);
     }
     reload();
 }

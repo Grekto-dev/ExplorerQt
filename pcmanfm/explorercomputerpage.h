@@ -20,6 +20,7 @@
 #include <QStringList>
 #include <QTimer>
 #include <functional>
+#include "explorerneterrors.h"
 
 class QMenu;
 namespace Fm { class FilePath; }
@@ -106,6 +107,8 @@ public:
     virtual void setActive(bool active) { Q_UNUSED(active); }
 Q_SIGNALS:
     void changed();
+    // L4: a mount / eject failed with a GIO error (the operation is not interactive: libfm shows no box of its own). `retry` repeats the action.
+    void operationFailed(const ExplorerNetErrors::Input& input, std::function<void()> retry);
 };
 
 // GIO implementation (GVolumeMonitor); never mounts by itself.
@@ -121,6 +124,8 @@ public:
     void setActive(bool active) override;
     bool listening() const;   // the monitor handlers are connected AND unblocked (tests)
     void rescan();            // scans now (no debounce, keeps the cached capacities); tests
+    QString nameOfEntry(const QString& id) const;
+    void reportFailure(quint32 domain, int code, const QString& message, ExplorerNetErrors::Operation operation, const QString& name, std::function<void()> retry);
     int queriesStarted(const QString& id) const;   // capacity queries started for an entry since the source was created (tests)
     struct Private;
 private:
@@ -221,6 +226,7 @@ Q_SIGNALS:
     void sortChanged();
     void backRequested();
     void forwardRequested();
+    void operationFailed(const ExplorerNetErrors::Input& input, std::function<void()> retry);   // from the source (L4)
     void errorOccurred(const QString& message);             // mount failure (also kept in lastOpenError())
 
 protected:

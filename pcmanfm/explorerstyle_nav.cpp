@@ -54,6 +54,7 @@
 #include <functional>
 #include <QTreeView>
 #include <QDir>
+#include "explorerneterrors.h"
 
 namespace PCManFM {
 
@@ -631,6 +632,7 @@ private:
         Fm::SidePane* sp = pane();
         const Fm::FilePath path = pathOf(node);
         Fm::PlacesModelItem* item = itemOf(node);
+        opName_ = node.data(Qt::DisplayRole).toString();   // L4: the device / share the mount operation below reports on
         switch(cmd) {
         case Cmd::Expand: if(node.isValid()) setExpanded(node, !isExpanded(node)); break;
         case Cmd::NewTab: if(sp && path) Q_EMIT sp->chdirRequested(1, path); break;
@@ -648,7 +650,7 @@ private:
         case Cmd::Properties: if(const auto info = fileInfoOf(path)) showExplorerProperties(info, window()); break;
         case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { Fm::FileOperation::trashFiles(Fm::FilePathList{path}, true, w); }); break;
         case Cmd::Rename: if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
-        case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }); break;
+        case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }, ExplorerNetErrors::Operation::Mount); break;
         case Cmd::Eject:
             if(item && item->type() == Fm::PlacesModelItem::Volume) {
                 auto* vol = static_cast<Fm::PlacesModelVolumeItem*>(item);
@@ -684,8 +686,12 @@ private:
         }
     }
     // Same MountOperation protocol as Fm::PlacesView: created on this widget, waited for from the event loop.
-    template<class F> void mountOp(F&& start) {
-        auto* op = new Fm::MountOperation(true, this);
+    // L4: not interactive (libfm would open its English "Error" box); a failure is reported through the window's one non-modal box in the
+    // Windows wording (explorerneterrors.h).
+    template<class F> void mountOp(F&& start, ExplorerNetErrors::Operation what = ExplorerNetErrors::Operation::Eject) {
+        auto* op = new Fm::MountOperation(false, this);
+        if(!errors_) errors_ = new ExplorerNetErrors::Presenter(window());
+        ExplorerNetErrors::reportOperation(op, errors_, what, opName_);
         start(op);
         QTimer::singleShot(0, op, [op] { op->wait(); });
     }
@@ -955,6 +961,8 @@ private:
     QStandardItemModel* model_;
     QTimer* timer_;
     QPointer<Fm::PlacesView> places_;
+    ExplorerNetErrors::Presenter* errors_ = nullptr;   // L4: the window's non-modal mount / eject error box
+    QString opName_;                                    // L4: display name of the node the running command was opened for
     bool expandAll_ = false;               // background menu marks: "Expandir todas as pastas" (off, as on Windows) and
     bool expandToCurrent_ = true;          // "Expandir para pasta atual" (on: the pane always showed the current folder; a mark now)
     QSet<QString> expandedKeys_;

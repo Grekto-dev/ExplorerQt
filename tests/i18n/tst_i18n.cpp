@@ -4,6 +4,7 @@
 #include "application.h"
 #include "launcher.h"
 #include "mainwindow.h"
+#include "explorermessagebox.h"
 #include "explorerproperties.h"
 #include "explorertextfit.h"
 #include "explorertransferdialog.h"
@@ -793,9 +794,9 @@ private Q_SLOTS:
         QCoreApplication::removeTranslator(&hostile);
         QCOMPARE(out, QStringLiteral("\nit's 100% \"done\" \\n 0 ok\n"));
     }
-    // Opening a folder the user may not read: the box said "Error opening directory '/x/y': Permissão negada" in pt-BR, the prefix being GIO's
-    // message, which GLib's own pt-BR catalogue does not translate (its msgid has ASCII quotes there, the catalogue's has curly ones). The app now
-    // words the permission case itself, in the session language (the other errors keep GIO's text: see docs/fidelity/i18n-l6.md, Onda 10).
+    // Opening a folder the user may not read: the box used to say "Error opening directory '/x/y': Permissão negada" in pt-BR (GIO's message is English
+    // even in a pt-BR session) and then an INFERRED "Local não disponível". Lote L4: the box is the Windows 11 one measured in the VM (title = the
+    // folder's name, instruction + text, Continuar / Cancelar), worded by the app in the session language.
     void folderWithoutPermissionIsExplainedInTheSessionLanguage() {
         if(geteuid() == 0) QSKIP("root can read any folder");
         QTemporaryDir root; QVERIFY(root.isValid());
@@ -803,24 +804,28 @@ private Q_SLOTS:
         QVERIFY(QDir().mkpath(denied));
         QVERIFY(QFile::setPermissions(denied, QFileDevice::Permissions()));
         struct Restore { QString path; ~Restore() { QFile::setPermissions(path, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner); } } restore{denied};
-        const auto criticalBox = []() -> QMessageBox* {
+        const auto errorBox = []() -> ExplorerMessageBox* {
             for(QWidget* w : QApplication::topLevelWidgets())
-                if(auto* b = qobject_cast<QMessageBox*>(w); b && b->icon() == QMessageBox::Critical && b->isVisible()) return b;
+                if(auto* b = qobject_cast<ExplorerMessageBox*>(w); b && b->isVisible()) return b;
             return nullptr;
         };
-        struct Case { const char* locale; const char* title; QString text; };
-        for(const Case& c : {Case{"", "Local não disponível", denied + QStringLiteral(" não está acessível.\nAcesso negado.")},
-                             Case{"en", "Location is not available", denied + QStringLiteral(" is not accessible.\nAccess is denied.")}}) {
+        struct Case { const char* locale; QString instruction, text, buttons; };
+        for(const Case& c : {Case{"", QStringLiteral("No momento, você não tem permissão para acessar esta pasta."), QStringLiteral("Clique em Continuar para obter acesso permanente a esta pasta."), QStringLiteral("Continuar|Cancelar")},
+                             Case{"en", QStringLiteral("You don't currently have permission to access this folder."), QStringLiteral("Click Continue to permanently get access to this folder."), QStringLiteral("Continue|Cancel")}}) {
             std::unique_ptr<Installed> en;
             if(*c.locale) { en = std::make_unique<Installed>(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(c.locale), appQm()); QVERIFY(en->ok()); }
             PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
             window.show();
             window.chdir(Fm::FilePath::fromLocalPath(denied.toUtf8().constData()));
-            QMessageBox* box = nullptr;
-            QTRY_VERIFY_WITH_TIMEOUT((box = criticalBox()) != nullptr, 20000);
-            QCOMPARE(box->text(), c.text);
-            QCOMPARE(box->windowTitle(), QString::fromUtf8(c.title));
-            box->close();
+            ExplorerMessageBox* box = nullptr;
+            QTRY_VERIFY_WITH_TIMEOUT((box = errorBox()) != nullptr, 20000);
+            QCOMPARE(box->spec().title, QStringLiteral("semperm"));
+            QCOMPARE(box->spec().text, c.instruction);
+            QCOMPARE(box->spec().informativeText, c.text);
+            QStringList names;
+            for(const auto& b : box->spec().orderedButtons()) names << b.text;
+            QCOMPARE(names.join(QLatin1Char('|')), c.buttons);
+            box->hide();
             delete box;
         }
     }
