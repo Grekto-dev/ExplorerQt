@@ -23,6 +23,7 @@
 #include "launcher.h"
 #include "explorercomputerpage.h"
 #include "explorerproperties.h"
+#include "explorerneterrors.h"
 #include <libfm-qt6/core/bookmarks.h>
 #include "explorerstyle_nav.h"
 #include <libfm-qt6/filemenu.h>
@@ -47,6 +48,7 @@
 #include "desktopentrydialog.h"
 #include <QTimer>
 #include <QDebug>
+#include <memory>
 
 using namespace Fm;
 
@@ -484,8 +486,9 @@ void TabPage::localizeTitle(const Fm::FilePath& path) {
 void TabPage::onFolderFinishLoading() {
     if(restorePending_) {
         restorePending_ = false;
-        if(folder_ && !folder_->isValid() && restorePath_) {
+        if(folder_ && (!folder_->isValid() || loadFailed_) && restorePath_) {
             // C05: the folder could not be loaded at all; go back to where we were
+            loadFailed_ = true;
             const quint64 generation = navGeneration_;
             QTimer::singleShot(0, this, [this, generation] {
                 if(generation != navGeneration_) {
@@ -550,7 +553,38 @@ void TabPage::onFolderFinishLoading() {
     QTimer::singleShot(10, this, &TabPage::onUiUpdated);
 }
 
+ExplorerNetErrors::Presenter* TabPage::errorPresenter() {
+    if(!errors_) {
+        errors_ = new ExplorerNetErrors::Presenter(this);
+    }
+    return errors_;
+}
+
+void TabPage::noteTypedPath(const QString& text, const Fm::FilePath& path) {
+    typedText_ = text;
+    typedPath_ = path;
+}
+
 void TabPage::onFolderError(const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity severity, Fm::Job::ErrorAction& response) {
+    // L4: the GIO error is translated to the Windows boxes measured in the VM (explorerneterrors.h). `in` describes it; a failed mount below
+    // replaces its domain / code with the mount's own (the real reason: host not found, refused, cancelled ...).
+    ExplorerNetErrors::Input in;
+    if(folder_) {
+        auto& fpath = folder_->path();
+        const auto scheme = fpath.uriScheme();
+        in.scheme = scheme.get() ? QString::fromUtf8(scheme.get()).toLower() : QString();
+        in.location = QString::fromUtf8(fpath.displayName().get());
+        in.name = QString::fromUtf8(fpath.baseName().get());
+        if(in.name.isEmpty()) {
+            in.name = in.location;
+        }
+        if(typedPath_ && typedPath_ == fpath) {
+            in.typedText = typedText_;
+        }
+    }
+    in.domain = ExplorerNetErrors::domainOf(err.domain());
+    in.code = err.code();
+    in.message = err.message();
     if(err.domain() == G_IO_ERROR) {
         if(err.code() == G_IO_ERROR_NOT_MOUNTED && severity < Fm::Job::ErrorSeverity::CRITICAL) {
             auto& path = folder_->path();
@@ -560,7 +594,19 @@ void TabPage::onFolderError(const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity sev
             // Since "admin" is already handled by canOpenAdmin(), it can be safely excluded
             // here, as a workaround.
             if(!path.hasUriScheme("admin")) {
-                MountOperation* op = new MountOperation(true, this);
+                // L4: not interactive, so libfm does not open its own English "Error" box: the failure is reported below, in the Windows
+                // wording. (The password / question dialogs are signals of the GIO operation and still work.)
+                MountOperation* op = new MountOperation(false, this);
+                struct Failure { bool set = false; quint32 domain = 0; int code = 0; QString message; };
+                auto failure = std::make_shared<Failure>();
+                connect(op, &MountOperation::finished, this, [failure](GError* e) {
+                    if(e) {
+                        failure->set = true;
+                        failure->domain = e->domain;
+                        failure->code = e->code;
+                        failure->message = QString::fromUtf8(e->message);
+                    }
+                });
                 op->mountEnclosingVolume(path);
                 // B1b (documented limit): the mount may need user interaction (password
                 // dialogs) while this slot runs inside the Folder's BlockingQueued error signal,
@@ -585,6 +631,16 @@ void TabPage::onFolderError(const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity sev
                     response = Fm::Job::ErrorAction::RETRY;
                     return;
                 }
+                if(failure->set) {
+                    in.domain = ExplorerNetErrors::domainOf(failure->domain);
+                    in.code = failure->code;
+                    in.message = failure->message;
+                }
+                else {
+                    // no error: the user cancelled the password / question dialog; that is an answer, not a failure to report
+                    in.domain = ExplorerNetErrors::Domain::Gio;
+                    in.code = G_IO_ERROR_CANCELLED;
+                }
             }
         }
     }
@@ -597,21 +653,23 @@ void TabPage::onFolderError(const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity sev
          * https://sourceforge.net/tracker/?func=detail&aid=3411298&group_id=156956&atid=801864
          * */
 
-        // D-04: never nest an event loop here (this runs inside job/D-Bus driven code):
-        // show the error without blocking.
-        // The permission case is worded here, in the session language: GIO's message ("Error opening directory '...': ...") is English even in a
-        // pt-BR session (GLib's catalogue has no entry for its msgid). The other errors keep GIO's text.
-        QString title = tr("Error");
-        QString message = err.message();
-        if(err.domain() == G_IO_ERROR && err.code() == G_IO_ERROR_PERMISSION_DENIED) {
-            title = tr("Local não disponível");
-            message = tr("%1 não está acessível.\nAcesso negado.").arg(QString::fromUtf8(folder_->path().displayName().get()));
+        // D-04: never nest an event loop here (this runs inside job/D-Bus driven code): the box is non-modal, ONE per tab (a newer error
+        // replaces the open one, the same error is not shown twice), and its wording is the session language's: GIO's own message ("Error
+        // opening directory '...': ...") is English even in a pt-BR session and stays only as the detail of a box without a Windows equivalent.
+        const Fm::FilePath failing = folder_->path();
+        QPointer<TabPage> self(this);
+        const ExplorerNetErrors::BoxSpec spec = errorPresenter()->report(in, [self, failing] {
+            // "Tentar novamente": open the same folder again (the tab is back on the previous one after the failure)
+            if(self && (!self->folder_ || self->folder_->path() != failing)) {
+                self->chdir(failing, true);
+            }
+        });
+        qDebug() << "folder error" << ExplorerNetErrors::kindName(spec.kind) << in.code << in.message;
+        typedText_.clear();
+        typedPath_ = Fm::FilePath();
+        if(spec.failsNavigation || spec.kind == ExplorerNetErrors::Kind::None) {
+            loadFailed_ = true; // finish-loading follows: the C05 restore puts the tab back where it came from
         }
-        auto* box = new QMessageBox(QMessageBox::Critical, title, message, QMessageBox::Ok, this);
-        box->setTextFormat(Qt::PlainText); // messages/names from remote shares are not rich text
-        box->setAttribute(Qt::WA_DeleteOnClose);
-        box->setWindowModality(Qt::NonModal);
-        box->show();
     }
     response = Fm::Job::ErrorAction::CONTINUE;
 }
@@ -724,8 +782,16 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
             return; // see canOpenAdmin() for a thorough explanation
         }
     }
+    // L4: the folder being left never loaded (it failed, or the user typed another path while it was still loading): the previous folder to go
+    // back to stays the last one that did, and the failed one leaves no entry in the history (typing several wrong paths in a row).
+    const bool leavingAFailure = addHistory && folder_ && restorePath_ && (loadFailed_ || restorePending_);
     // Only a real navigation invalidates a pending restore (the early returns above must not).
     restorePending_ = false;
+    loadFailed_ = false;
+    if(typedPath_ && typedPath_ != newPath) {
+        typedText_.clear(); // the typed text belongs to the navigation it was typed for
+        typedPath_ = Fm::FilePath();
+    }
     ++navGeneration_;
     clearExplorerViewMode();
     if(computerActive_) {
@@ -751,13 +817,19 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         lastFolderPath_ = folder_->path();
 
         // C05: remember how to undo this navigation if the new folder fails to load
-        restorePending_ = addHistory && folder_->isValid();
-        if(restorePending_) {
-            restorePath_ = folder_->path();
-            restoreHistory_ = history_;
+        if(leavingAFailure) {
+            history_ = restoreHistory_;   // restorePath_ / restoreHistory_ are those of the last folder that loaded
+            restorePending_ = true;
+        }
+        else {
+            restorePending_ = addHistory && folder_->isValid();
+            if(restorePending_) {
+                restorePath_ = folder_->path();
+                restoreHistory_ = history_;
+            }
         }
 
-        if(addHistory) {
+        if(addHistory && !leavingAFailure) {
             // store current scroll pos in the browse history
             BrowseHistoryItem& item = history_.currentItem();
             item.setScrollPos(scrollValue());
@@ -1360,6 +1432,10 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         connect(computerPage_, &ExplorerComputerPage::sortChanged, this, &TabPage::computerViewChanged);
         connect(computerPage_, &ExplorerComputerPage::backRequested, this, &TabPage::backwardRequested);
         connect(computerPage_, &ExplorerComputerPage::forwardRequested, this, &TabPage::forwardRequested);
+        // L4: a failed mount / eject is reported in the Windows wording, through the tab's one non-modal box
+        connect(computerPage_, &ExplorerComputerPage::operationFailed, this, [this](const ExplorerNetErrors::Input& input, std::function<void()> retry) {
+            errorPresenter()->report(input, std::move(retry));
+        });
         connect(computerPage_, &ExplorerComputerPage::errorOccurred, this, [this](const QString& message) {
             QMessageBox::warning(window(), tr("Este Computador"), message);
         });

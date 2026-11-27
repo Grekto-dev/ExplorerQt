@@ -2,6 +2,7 @@
 // Behavioral tests use the real PCManFM-Qt window and libfm-qt folder model.
 #include "application.h"
 #include "mainwindow.h"
+#include "explorermessagebox.h"
 #include "tabpage.h"
 #include "preferencesdialog.h"
 #include "explorericons.h"
@@ -1714,7 +1715,7 @@ private Q_SLOTS:
         QTimer closer;
         connect(&closer, &QTimer::timeout, &closer, [&sawErrorDialog] {
             for(QWidget* w : QApplication::topLevelWidgets()) {
-                if(w->isVisible() && qobject_cast<QMessageBox*>(w)) {
+                if(w->isVisible() && (qobject_cast<QMessageBox*>(w) || qobject_cast<ExplorerMessageBox*>(w))) {   // L4: the error box is an ExplorerMessageBox
                     sawErrorDialog = true;
                     w->close();
                 }
@@ -1743,7 +1744,7 @@ private Q_SLOTS:
         QTimer closer;
         connect(&closer, &QTimer::timeout, &closer, [&sawErrorDialog] {
             for(QWidget* w : QApplication::topLevelWidgets()) {
-                if(w->isVisible() && qobject_cast<QMessageBox*>(w)) {
+                if(w->isVisible() && (qobject_cast<QMessageBox*>(w) || qobject_cast<ExplorerMessageBox*>(w))) {   // L4: the error box is an ExplorerMessageBox
                     sawErrorDialog = true;
                     w->close();
                 }

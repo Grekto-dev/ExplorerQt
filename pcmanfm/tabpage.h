@@ -29,6 +29,7 @@ class QMenu;
 #include <libfm-qt6/browsehistory.h>
 #include "view.h"
 #include "settings.h"
+#include "explorerneterrors.h"
 
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/filepath.h>
@@ -129,6 +130,11 @@ public:
     virtual ~TabPage();
 
     void chdir(Fm::FilePath newPath, bool addHistory = true);
+
+    // L4 (explorerneterrors.h): what the user typed in the address bar for the navigation to `path` (Windows echoes it in "O Windows não
+    // pode localizar '...'"), and the tab's one non-modal error box.
+    void noteTypedPath(const QString& text, const Fm::FilePath& path);
+    ExplorerNetErrors::Presenter* errorPresenter();
 
     // Navigation generation: bumped by every real chdir() and when the current folder is
     // unmounted; deferred work (C05 restore, B1b mount wait) compares it to detect staleness.
@@ -383,6 +389,10 @@ private:
     Fm::BrowseHistory restoreHistory_;
     Fm::FilePath restorePath_;
     bool restorePending_ = false;
+    bool loadFailed_ = false;   // L4: the folder reported an error that means it cannot be shown (denied, not found, network ...): go back like C05
+    QString typedText_;         // L4: noteTypedPath()
+    Fm::FilePath typedPath_;
+    ExplorerNetErrors::Presenter* errors_ = nullptr;
     quint64 navGeneration_ = 0; // bumped by every chdir(); stale deferred restores are dropped
     bool overrideCursor_;
     FolderSettings folderSettings_;

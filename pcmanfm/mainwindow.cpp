@@ -991,7 +991,11 @@ void MainWindow::onPathEntryReturnPressed() {
             return;
         }
         QByteArray utext = text.toLocal8Bit();
-        chdir(Fm::FilePath::fromPathStr(utext.constData()));
+        const Fm::FilePath typed = Fm::FilePath::fromPathStr(utext.constData());
+        if(TabPage* page = currentPage()) {
+            page->noteTypedPath(pathEntry->text(), typed); // L4: the error box echoes what was typed, like Windows
+        }
+        chdir(typed);
     }
 }
 
@@ -1010,6 +1014,14 @@ void MainWindow::onPathBarChdir(const Fm::FilePath& dirPath) {
         }
     }
     if(page && dirPath != page->path()) {
+        // L4: a path typed in the breadcrumb's inline editor: the error box echoes the typed text, like Windows
+        Fm::PathBar* bar = pathBar_ != nullptr ? pathBar_ : static_cast<Fm::PathBar*>(sender());
+        if(Fm::PathEdit* edit = bar != nullptr ? bar->findChild<Fm::PathEdit*>() : nullptr; edit != nullptr && edit->isVisible()) {
+            const QByteArray typed = edit->text().toLocal8Bit();
+            if(Fm::FilePath::fromPathStr(typed.constData()) == dirPath) {
+                page->noteTypedPath(edit->text(), dirPath);
+            }
+        }
         chdir(dirPath, viewFrame);
     }
 }

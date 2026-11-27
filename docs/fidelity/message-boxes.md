@@ -165,6 +165,7 @@ if(box.exec() == QMessageBox::Yes) { ... }
 | manter posição escolhida | `setKeepPosition(true)` |
 | forçar aparência | `setAppearance(Light/Dark)`; `Win32` ignora o tema (claro sempre) a menos que se peça `Dark` |
 | ajustes finos de layout | `setLayoutOverrides(iconX, iconTop, textX, buttonHeight)` |
+| glifo num botão (escudo UAC), coluna de texto estreita | `box.setButtonIcon(id, icon)`, `box.setMaxTextWidth(px)` (lote L4; uso em `docs/fidelity/net-errors.md`) |
 | testes | `box.ensureBuilt(); box.panel()->frameRect()/iconRect()/textRect()/dataRect()/footerRect()/buttons()`; `MSGBOX_SHOTS=<dir>` grava capturas |
 
 ## 9. Verificação

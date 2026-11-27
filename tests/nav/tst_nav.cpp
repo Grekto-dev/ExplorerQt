@@ -67,6 +67,7 @@ double contrast(QColor a, QColor b) {
 // ---- fake GIO objects: devices that exist only inside the PlacesModel (no real volume, no mount, no I/O) ----
 // They record which one was asked to mount/eject/unmount, so that the tests can tell the item that was clicked from its neighbour.
 QStringList g_mountLog, g_ejectLog, g_unmountLog;
+int g_failCode = -1;           // >= 0: the fake operations fail with this G_IO_ERROR (lote L4)
 int g_finished = 0;           // operations that completed (MountOperation::wait() spins a nested loop until then: never overlap them)
 
 struct FakeVol { GObject parent; char* name; char* uuid; char* icon; };
@@ -77,7 +78,13 @@ static void fake_vol_init(FakeVol*) {}
 static void fake_vol_finalize(GObject* o) { FakeVol* v = reinterpret_cast<FakeVol*>(o); g_free(v->name); g_free(v->uuid); g_free(v->icon); G_OBJECT_CLASS(fake_vol_parent_class)->finalize(o); }
 static void fake_vol_class_init(FakeVolClass* k) { G_OBJECT_CLASS(k)->finalize = fake_vol_finalize; }
 // the completion is deferred (150 ms) so that MountOperation::wait() is already spinning when the operation "finishes"
-static gboolean finishTask(gpointer t) { ++g_finished; g_task_return_boolean(G_TASK(t), TRUE); g_object_unref(t); return G_SOURCE_REMOVE; }
+static gboolean finishTask(gpointer t) {
+    ++g_finished;
+    if(g_failCode >= 0) g_task_return_new_error(G_TASK(t), G_IO_ERROR, g_failCode, "Device is busy");
+    else g_task_return_boolean(G_TASK(t), TRUE);
+    g_object_unref(t);
+    return G_SOURCE_REMOVE;
+}
 static void deferred(gpointer self, GCancellable* c, GAsyncReadyCallback cb, gpointer ud, QStringList* log, const char* id) {
     *log << QString::fromUtf8(id);
     GTask* t = g_task_new(self, c, cb, ud);
@@ -682,6 +689,31 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(g_finished, 4, 3000);
         menu->close();
         verifyMapping(tree);
+    }
+    // L4: a failed eject from the side bar is reported in the Windows wording through the window's one non-modal box (libfm's own English
+    // "Error" box is not opened: the operation is not interactive).
+    void ejectInUseFromTheSideBarShowsTheWindowsBox() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto pm = Fm::PlacesModel::globalInstance();
+        FakeDevices dev;
+        addVolume(dev, pm.get(), "Fake B", "FAKE-UUID-B", "drive-optical");
+        tree->setExpanded(findRow(tree, QStringLiteral("Este Computador")), true);
+        QTRY_VERIFY(childTexts(tree, QStringLiteral("Este Computador")).contains(QStringLiteral("Fake B")));
+        const int finishedBefore = g_finished;
+        g_failCode = G_IO_ERROR_BUSY;
+        const auto reset = qScopeGuard([] { g_failCode = -1; g_mountLog.clear(); g_ejectLog.clear(); g_unmountLog.clear(); g_finished = 0; });   // the other tests count from zero
+        QMenu* menu = rightClick(tree, childRow(tree, QStringLiteral("Este Computador"), QStringLiteral("Fake B"))); QVERIFY(menu);
+        QVERIFY2(triggerRow(menu, QStringLiteral("Ejetar")), qPrintable(menuLines(menu).join(QLatin1Char('|'))));
+        QTRY_COMPARE_WITH_TIMEOUT(g_finished, finishedBefore + 1, 3000);
+        ExplorerMessageBox* box = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT((box = [] { for(QWidget* t : QApplication::topLevelWidgets()) if(auto* b = qobject_cast<ExplorerMessageBox*>(t); b && b->isVisible()) return b; return static_cast<ExplorerMessageBox*>(nullptr); }()) != nullptr, 3000);
+        QCOMPARE(box->spec().title, QStringLiteral("Problema ao Ejetar Dispositivo de Armazenamento em Massa USB"));
+        QVERIFY(!box->isModal());
+        for(QWidget* t : QApplication::topLevelWidgets()) QVERIFY2(!(qobject_cast<QMessageBox*>(t) && t->isVisible()), "no libfm box of its own");
+        box->hide();
+        box->deleteLater();
     }
     void hotPlugKeepsTheTreeInSyncAndSurvivesRemovingSelectedAndExpandedNodes() {
         QTemporaryDir fx; makeFixture(fx);
