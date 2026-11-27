@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#pragma once
+// Windows 11 inline create / rename (lot L3, docs/fidelity/rename-inline.md; measurements: .state/p8/w8-ref/M-C/RESUMO.md).
+//
+//  * New > Folder / Text Document / templates create the item AT ONCE with the default name ("Nova pasta", "Nova pasta (2)", "Novo(a) Documento
+//    de Texto.txt") and open the in-line editor of the list on it (name selected without the extension for a file). Esc keeps the default name.
+//  * Rename (F2, menu, slow click) goes through the same editor: the characters \ / : * ? " < > | are refused with the 417 x 46 balloon (10 s),
+//    a changed / removed extension asks "Renomear", a name that already exists asks "Renomear Arquivo" (or the folder merge confirmation) and a
+//    failure of the file system opens the closest measured box ("Arquivo em Uso" / "Pasta em Uso", "Acesso Negado ...").
+//  * NEVER overwrites: creation is O_EXCL / mkdir, renaming is renameat2(RENAME_NOREPLACE) (g_file_set_display_name off the local file system).
+//    Names are bytes: an untouched non-UTF-8 name is never rewritten.
+#include <libfm-qt6/core/filepath.h>
+
+#include <QCoreApplication>
+#include <QByteArray>
+#include <QMargins>
+#include <QObject>
+#include <QPersistentModelIndex>
+#include <QPixmap>
+#include <QPoint>
+#include <QPointer>
+#include <QString>
+#include <QStringList>
+#include <QTimer>
+#include <QWidget>
+
+#include <functional>
+#include <memory>
+
+class ExplorerMessageBox;
+class QAbstractItemView;
+class QLineEdit;
+class QTextEdit;
+namespace Fm {
+class FolderMenu;
+class FolderView;
+}
+
+namespace ExplorerRename {
+
+// ---- names ---------------------------------------------------------------------------------------------------------------------------
+QString invalidCharacters();                       // \ / : * ? " < > |  (the Windows set the balloon names)
+bool containsInvalidCharacter(const QString& text);
+QString withoutInvalidCharacters(const QString& text);
+
+enum class NameProblem { None, Empty, Dots, Separator, Nul, TooLong };
+// FS-level checks of a name the user committed (bytes): empty, "." / "..", '/', NUL, more than 255 bytes.
+NameProblem nameProblem(const QByteArray& name);
+
+QString defaultFolderName(int n = 1);              // "Nova pasta", "Nova pasta (2)" ... (translated)
+QString defaultTextFileName(int n = 1);            // "Novo(a) Documento de Texto.txt", "Novo(a) Documento de Texto (2).txt"
+QString numberedName(const QString& base, const QString& extension, int n);   // n < 2: base+ext; else "base (n)ext"
+QString extensionOf(const QString& name);          // ".txt"; empty when there is none or the name is a dotfile (".bashrc")
+// Windows warns when the extension of a FILE (not a folder) that had one is changed or removed. Case-only changes are not a change.
+bool extensionChangeNeedsWarning(const QString& oldName, const QString& newName, bool isDir);
+// "Deseja renomear A como B?": the typed name with " (N)" before the extension, N the first free number from 2 (a typed " (k)" suffix is
+// replaced). `exists` says whether a candidate name is taken.
+QString suggestFreeName(const QString& typed, bool isDir, const std::function<bool(const QString&)>& exists);
+
+// ---- file operations (never overwrite) ----------------------------------------------------------------------------------------------------
+// Mapping of the failures of the file system to the boxes (docs/fidelity/rename-inline.md):
+//   Exists -> "Renomear Arquivo" / merge confirmation | InUse (EBUSY, ETXTBSY, EXDEV, G_IO_ERROR_BUSY) -> "Arquivo em Uso" / "Pasta em Uso"
+//   AccessDenied (EACCES, EPERM, EROFS, G_IO_ERROR_PERMISSION_DENIED / READ_ONLY) -> "Acesso Negado ..."   NameTooLong, NotFound, NoSpace, Other.
+enum class Outcome { Ok, Exists, InUse, AccessDenied, NameTooLong, InvalidName, NotFound, NoSpace, Other };
+Outcome outcomeForErrno(int err);
+Outcome outcomeForGError(int domainIsGio, int code);   // code of G_IO_ERROR_*; domainIsGio = 0 maps to Other
+
+struct OpResult {
+    Outcome outcome = Outcome::Ok;
+    int err = 0;                 // errno when known
+    QString message;             // the system's message ("Permission denied" / GIO text)
+    QByteArray name;             // the name that was created / renamed to (bytes)
+    Fm::FilePath path;           // its path
+    bool ok() const { return outcome == Outcome::Ok; }
+};
+
+enum class CreateKind { Folder, TextFile, FromTemplate };
+// Creates `dir/<default name>` for the first free number (atomically: mkdir / O_EXCL / copy without overwrite).
+// For FromTemplate `templ` is the template file and `baseName`/`extension` the default name; for the other kinds they are filled in.
+OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName = QString(), QString extension = QString(),
+                     const Fm::FilePath& templ = Fm::FilePath());
+// Renames without replacing anything: renameat2(RENAME_NOREPLACE) on a local file (a plain rename guarded by lstat on a file system without
+// the flag), g_file_set_display_name elsewhere. The name is checked with nameProblem().
+OpResult renameEntry(const Fm::FilePath& path, const QByteArray& newName);
+bool pathExists(const Fm::FilePath& dir, const QByteArray& name);
+// Test seam: replaces the rename call made by commitRename (to inject EBUSY / EACCES, which a test cannot provoke on a plain directory).
+using RenameFn = std::function<OpResult(const Fm::FilePath&, const QByteArray&)>;
+void setRenameOverrideForTests(RenameFn fn);
+
+// ---- boxes -----------------------------------------------------------------------------------------------------------------------------------
+// Each builder returns the box ready to exec() (tests inspect it); the show* / ask* wrappers exec it.
+struct FileFacts {                // what the "em uso" / "acesso negado" boxes show about the item
+    QString name, type, created, modified;
+    qint64 size = -1;
+    bool isDir = false;
+    QPixmap icon;
+};
+std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent);                                   // "Renomear" (Sim/Não)
+std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QString& oldName, const QString& suggested, bool isDir, bool targetIsDir);  // "Renomear Arquivo"/"Renomear Pasta"
+std::unique_ptr<ExplorerMessageBox> mergeFolderBox(QWidget* parent, const FileFacts& existing, const FileFacts& moving);
+std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& item, const QString& holder);   // "Arquivo em Uso" / "Pasta em Uso"
+std::unique_ptr<ExplorerMessageBox> accessDeniedBox(QWidget* parent, const FileFacts& item, bool creating);
+std::unique_ptr<ExplorerMessageBox> failureBox(QWidget* parent, Outcome outcome, const QString& detail, bool creating);   // the rest
+FileFacts factsOf(const Fm::FilePath& path);
+QString processHolding(const Fm::FilePath& path);       // best effort: name of a process of this user that has the item open / as cwd; empty if none
+
+// ---- the balloon -----------------------------------------------------------------------------------------------------------------------------
+// 417 x 46 px white balloon, 1 px black border, radius 5, arrow 13 px at body.x + 16, body 18 px under the editor and 34 px right of its left
+// edge, text "Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:" / "\ / : * ? \" < > |"; always light (Windows').
+// A frameless tool-tip window that never takes the focus, hidden after 10 s (restarted by every new refusal).
+class NameBalloon : public QWidget {
+    Q_OBJECT
+public:
+    static constexpr int kBodyWidth = 417, kBodyHeight = 46, kArrow = 13, kArrowX = 16, kRadius = 5;
+    static constexpr int kGapBelowEditor = 18, kOffsetX = 34, kDefaultDurationMs = 10000;
+    explicit NameBalloon(QWidget* editor);
+    ~NameBalloon() override;
+    void showUnder(QWidget* editor);     // (re)positions, shows and restarts the timer
+    QRect bodyRect() const;              // in global coordinates
+    QPoint arrowTip() const;             // global
+    bool arrowPointsUp() const { return !above_; }
+    QStringList lines() const;
+    QTimer* timer() { return &timer_; }
+    static void setDurationMs(int ms);   // tests
+    static int durationMs();
+protected:
+    void paintEvent(QPaintEvent*) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
+private:
+    QSize bodySize() const;
+    int linePitch() const;
+    QMargins margins() const;
+    void place();
+    QPointer<QWidget> editor_;
+    QTimer timer_;
+    bool above_ = false;
+    bool composited_ = true;
+};
+NameBalloon* balloonOf(QWidget* editor);   // the one attached to an editor (null when never shown)
+
+// ---- the editor ------------------------------------------------------------------------------------------------------------------------------
+enum class CommitResult { Unchanged, Done, KeepEditing, Cancelled };
+// Everything that happens when the user confirms `newName` for the item `path` (checks, prompts, the rename itself). `finalPath` gets the path of
+// the renamed item. Modal boxes run nested event loops. Folder merges are handed to the transfer engine and finish later.
+CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool isDir, const QString& oldName, const QString& newName,
+                          Fm::FilePath* finalPath = nullptr, NameProblem* problem = nullptr);
+
+// Installed by View on every item editor (QLineEdit / QTextEdit): refuses the invalid characters (typed and pasted), shows the balloon and
+// commits through commitRename on Enter / focus loss. Esc is left to the delegate. Deleted with the editor.
+class EditorFilter : public QObject {
+    Q_OBJECT
+public:
+    EditorFilter(Fm::FolderView* view, QWidget* editor);
+    static void attach(Fm::FolderView* view, QObject* candidate);    // no-op for anything but a text editor of the list
+    QWidget* editor() const { return editor_; }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+private:
+    QString text() const;
+    bool commit();                        // true: the editor was closed
+    void closeEditor();
+    void sanitize();
+    void refuse();
+    void fitWidth();                      // Windows' editor is as wide as its text (96 px for "Nova pasta"), not as the column
+    QPointer<Fm::FolderView> view_;
+    QPointer<QWidget> editor_;
+    QPersistentModelIndex index_;
+    QString previous_;
+    int fullWidth_ = 0, fullHeight_ = 0, fullTop_ = 0;   // the box the list gave the editor (the column, the row)
+    bool fitting_ = false;
+    bool busy_ = false, sanitizing_ = false, closing_ = false;   // closing_: the editor is on its way out (Esc / our own close): no commit
+};
+
+// ---- entry points used by the window ---------------------------------------------------------------------------------------------------------
+// Creates in `dir` (the folder shown by `view`: the editor opens on the new item once the model has it; another folder: just created).
+bool createAndEdit(Fm::FolderView* view, CreateKind kind, const Fm::FilePath& dir, const QString& baseName = QString(),
+                   const QString& extension = QString(), const Fm::FilePath& templ = Fm::FilePath());
+// Selects `path` in the list and opens its editor as soon as the model has it (immediately when it already does; gives up after 4 s).
+void editWhenListed(Fm::FolderView* view, const Fm::FilePath& path);
+// The "Novo" submenu libfm builds in the folder context menu: its actions create inline too.
+void rewireCreateNewMenu(Fm::FolderMenu* menu, Fm::FolderView* view);
+
+}  // namespace ExplorerRename

@@ -67,6 +67,7 @@
 #include "ui_shortcuts.h"
 #include "application.h"
 #include "bulkrename.h"
+#include "explorerrenameprompts.h"
 
 using namespace Fm;
 
@@ -1092,7 +1093,7 @@ void MainWindow::on_actionNewFolder_triggered() {
     if(TabPage* tabPage = currentPage()) {
         auto dirPath = tabPage->folderView()->path();
         if(dirPath) {
-            createFileOrFolder(CreateNewFolder, dirPath, nullptr, this);
+            ExplorerRename::createAndEdit(tabPage->folderView(), ExplorerRename::CreateKind::Folder, dirPath);   // L3: at once + inline name
         }
     }
 }
@@ -1101,7 +1102,7 @@ void MainWindow::on_actionNewBlankFile_triggered() {
     if(TabPage* tabPage = currentPage()) {
         auto dirPath = tabPage->folderView()->path();
         if(dirPath) {
-            createFileOrFolder(CreateNewTextFile, dirPath, nullptr, this);
+            ExplorerRename::createAndEdit(tabPage->folderView(), ExplorerRename::CreateKind::TextFile, dirPath);
         }
     }
 }
@@ -2123,7 +2124,8 @@ void MainWindow::onSidePaneOpenFolderInTerminalRequested(const Fm::FilePath &pat
 }
 
 void MainWindow::onSidePaneCreateNewFolderRequested(const Fm::FilePath &path) {
-    createFileOrFolder(CreateNewFolder, path, nullptr, this);
+    TabPage* page = currentPage();   // L3: no name dialog; the editor opens when the folder is the one shown
+    ExplorerRename::createAndEdit(page ? page->folderView() : nullptr, ExplorerRename::CreateKind::Folder, path);
 }
 
 void MainWindow::onSidePaneModeChanged(Fm::SidePane::Mode mode) {

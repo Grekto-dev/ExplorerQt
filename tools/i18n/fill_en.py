@@ -19,6 +19,10 @@ def escape(t):
     return _escape(t, {'"': "&quot;"})  # as lupdate writes it
 
 
+def escape_source(t):
+    return escape(t).replace("'", "&apos;")  # lupdate writes the apostrophe of a SOURCE as &apos; (translations keep it as typed)
+
+
 CTX = re.compile(r"<context>\s*<name>(.*?)</name>(.*?)</context>", re.S)
 MSG = re.compile(r"<message[^>]*>.*?</message>", re.S)
 SRC = re.compile(r"<source>(.*?)</source>", re.S)
@@ -51,7 +55,7 @@ def fill(text, table):
 
 
 def main(paths):
-    table = {(escape(c), escape(s)): (tuple(escape(x) for x in e) if isinstance(e, tuple) else escape(e)) for c, s, e in E if e is not None}
+    table = {(escape(c), escape_source(s)): (tuple(escape(x) for x in e) if isinstance(e, tuple) else escape(e)) for c, s, e in E if e is not None}
     bad = 0
     for p in paths:
         text = open(p, encoding="utf-8").read()

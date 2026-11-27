@@ -30,12 +30,14 @@ QString explorerScrollBarStyleSheet(bool dark) {
 
 QString explorerContentStyleSheet(bool dark) {
     const ExplorerContentTokens t = explorerContentTokens(dark);
-    // in-line rename editor (A18): white box with an accent border (border colour UNMEASURED, the frames show focus only)
+    // in-line rename editor, MEASURED (M-C, lot L3): 1 px border #000 (light) / #fff (dark), background #fff / #212121, text selection #0078d4 with
+    // white ink, the selection starts 4 px inside the border (1 px border + 1 px padding + the line edit's own 2 px margin)
+    const QString editorBackground = dark ? QStringLiteral("#212121") : QStringLiteral("#ffffff");
     return QStringLiteral("QAbstractItemView[explorerContent=\"true\"] { background:%1; border:0; outline:0; }\n"
                           "QAbstractItemView[explorerContent=\"true\"] QLineEdit, QAbstractItemView[explorerContent=\"true\"] QTextEdit "
-                          "{ background:%1; color:%2; border:1px solid %3; border-radius:0; padding:0; selection-background-color:%4; selection-color:%2; }\n")
+                          "{ background:%4; color:%2; border:1px solid %3; border-radius:0; padding:0 0 0 1px; selection-background-color:#0078d4; selection-color:#ffffff; }\n")
                .arg(t.background.name(QColor::HexRgb), t.text.name(QColor::HexRgb), t.editorBorder.name(QColor::HexRgb),
-                    t.selectedActive.name(QColor::HexRgb))
+                    editorBackground)
         + explorerScrollBarStyleSheet(dark);
 }
 

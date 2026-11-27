@@ -38,7 +38,7 @@ struct ExplorerContentTokens {
     // 1 px border of a selected row: non-current rows #0078d4 (dark #60cdff), the current OR hovered row #000000 (dark #c3c3c3),
     // inactive window #949494 (dark #2a2a2a) -- all measured in the VM (hover-states.md)
     QColor selectedBorder, selectedBorderCurrent, selectedBorderInactive;
-    QColor editorBorder;    // in-line rename editor border (UNMEASURED: accent)
+    QColor editorBorder;    // in-line rename editor border (MEASURED, M-C: #000 light / #fff dark)
     QColor headerDivider, headerHover, headerArrow;
     QColor scrollTrack, scrollThumb, scrollThumbHover;
 };

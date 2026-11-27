@@ -31,6 +31,7 @@ set(pcmanfm_CORE_SRCS
     explorerdialogchrome.cpp
     explorermessagebox.cpp
     explorerfileprompts.cpp
+    explorerrenameprompts.cpp
     explorerconflictdialog.cpp
     tabpage.cpp
     tabbar.cpp
