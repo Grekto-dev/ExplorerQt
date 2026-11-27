@@ -2266,8 +2266,8 @@ private Q_SLOTS:
         QVERIFY(props); QCOMPARE(props->shortcut(), QKeySequence(Qt::ALT | Qt::Key_Return));   // Alt+Enter stays
         QVERIFY(!w->findChild<QAction*>(QStringLiteral("actionFolderProperties"))->associatedObjects().contains(cmd));
     }
-    void tooltipsWakeUpAfter500msAndLookLikeTheMeasuredTip() {
-        QCOMPARE(QApplication::style()->styleHint(QStyle::SH_ToolTip_WakeUpDelay), 500);   // partB: ~0.5 s
+    void tooltipsWakeUpAfterOneSecondAndLookLikeTheMeasuredTip() {
+        QCOMPARE(QApplication::style()->styleHint(QStyle::SH_ToolTip_WakeUpDelay), 1000);   // L7: measured 0.8-1.05 s (item) / 0.9-1.0 s (command bar); partB had 0.5 s
         auto w = open(lightPalette());
         QToolTip::showText(w->mapToGlobal(QPoint(300, 300)), QStringLiteral("Voltar"), w.get());
         QTRY_VERIFY(QToolTip::isVisible());
@@ -2276,7 +2276,7 @@ private Q_SLOTS:
         QVERIFY(tip);
         const QImage im = tip->grab().toImage().convertToFormat(QImage::Format_RGB32);
         QCOMPARE(hex(im, im.width() / 2, 4), QStringLiteral("#f9f9f9"));     // tip fill (partB: #f9f9f9)
-        QCOMPARE(hex(im, im.width() / 2, 0), QStringLiteral("#e9e9e9"));      // 1px border (partB ~#e9e9e9)
+        QCOMPARE(hex(im, im.width() / 2, 0), QStringLiteral("#e5e5e5"));      // 1px border (L7: #e4e4e4/#e5e5e5 measured; partB had ~#e9e9e9)
         QToolTip::hideText();
     }
     void contextMenuUsesTheMeasuredMetrics() {

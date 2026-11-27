@@ -9,6 +9,7 @@
 #include "exploreranimation.h"
 #include "explorerchrome.h"
 #include "explorerbreadcrumb.h"
+#include "explorertransient.h"
 #include "exploreraddressicon.h"
 #include "explorertokens.h"
 #include "explorerwindowshape.h"
@@ -1413,7 +1414,6 @@ QWidget#explorerAddress QLineEdit, QLineEdit#explorerAddress { background:@field
 QLineEdit#explorerSearch { background:@field@; border:1px solid @field@; border-radius:4px; padding:0 6px 0 10px; color:@text@; selection-background-color:@accent@; selection-color:#ffffff; }
 QLineEdit#explorerSearch:hover { background:@fieldHover@; border-color:@fieldHover@; }
 QLineEdit#explorerSearch:focus { background:@fieldEdit@; border:1px solid @fieldEditBorder@; border-bottom:2px solid @accent@; }
-QToolTip { background:@tipBg@; color:@text@; border:1px solid @tipBorder@; border-radius:0; padding:2px 4px; }
 QMenu { background:@menuBg@; color:@text@; border:1px solid @menuBorder@; border-radius:8px; padding:4px; }
 QMenu::item { min-height:22px; padding:4px 28px 4px 12px; border-radius:4px; margin:1px 2px; }
 QMenu::item:selected { background:@menuHover@; }
@@ -1436,7 +1436,7 @@ QAbstractItemView { background:white; border:0; selection-background-color:#cce8
     QString chevron;
     if(ExplorerIcons::hasCleanArt(QStringLiteral("menu-chevron-right")))
         chevron = QStringLiteral("QMenu::right-arrow { image:url(%1); width:16px; height:16px; }").arg(ExplorerIcons::resourcePath(QStringLiteral("menu-chevron-right"), dark));
-    return rest + chrome + chevron;
+    return rest + chrome + chevron + ExplorerTransient::tooltipStyleSheet(dark);   // L7: measured tooltip (colour, border, radius, padding per kind)
 }
 QString explorerStyleSheet() { return explorerStyleSheet(ExplorerAnimation::darkMode()); }
 

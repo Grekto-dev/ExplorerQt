@@ -585,6 +585,8 @@ int classicMenuWidth(const QMenu* menu) {
 
 void applyClassicStyle(QMenu* menu) { applyStyle(menu); }
 
+bool popupCompositingAvailable() { return compositingAvailable(); }
+
 QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files) { return buildSendTo(parent, files, nullptr); }
 
 bool classicEnabled() {

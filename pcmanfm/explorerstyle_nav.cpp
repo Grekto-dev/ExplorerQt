@@ -6,6 +6,7 @@
 #include "explorercontextmenu.h"
 #include "explorernavmenu.h"
 #include "explorerfileprompts.h"
+#include "explorertransient.h"
 #include "explorerproperties.h"
 #include "explorerdetailspane.h"
 #include "explorericons.h"
@@ -90,19 +91,10 @@ const ExplorerNavTokens kDark{
     QColor(0x4d, 0x4d, 0x4d), QColor(0x63, 0x63, 0x63),  // active status mode fill/border
     QColor(0x38, 0x38, 0x38), QColor(0xf7, 0xf7, 0xf7)}; // unmeasured mode hover, measured status separator
 
-// "Copiar aqui / Mover aqui / Criar link simbólico aqui / Cancelar" (libfm's DndActionMenu is not exported, so this is our own).
+// "Copiar aqui / Mover para cá / Criar atalhos aqui / Cancelar": the Windows menu (texts, classic style) lives in ExplorerTransient (L7);
+// libfm's DndActionMenu is not exported, so the navigation pane builds its own and the views' one is dressed by the same module.
 Qt::DropAction askDropAction(Qt::DropActions possible, const QPoint& pos, QWidget* parent) {
-    QMenu menu(parent);
-    QAction* copy = possible.testFlag(Qt::CopyAction) ? menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Copiar aqui")) : nullptr;
-    QAction* move = possible.testFlag(Qt::MoveAction) ? menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Mover aqui")) : nullptr;
-    QAction* link = possible.testFlag(Qt::LinkAction) ? menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Criar link simbólico aqui")) : nullptr;
-    menu.addSeparator();
-    menu.addAction(QCoreApplication::translate("PCManFM::ExplorerNav", "Cancelar"));
-    const QAction* chosen = menu.exec(pos);
-    if(chosen && chosen == copy) return Qt::CopyAction;
-    if(chosen && chosen == move) return Qt::MoveAction;
-    if(chosen && chosen == link) return Qt::LinkAction;
-    return Qt::IgnoreAction;
+    return ExplorerTransient::askDropAction(possible, pos, parent);
 }
 
 Fm::PlacesModelItem* placesItem(const QModelIndex& proxyIndex) {

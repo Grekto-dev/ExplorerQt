@@ -836,6 +836,17 @@ add("ExplorerContent", [
     ("Pasta vazia", "Empty folder"),
     ("%1 bytes", "%1 bytes"),
 ])
+# Transient menus and popups (explorertransient.cpp, lot L7): the drop menu, the tab menu. Windows 11 en-US wording.
+add("PCManFM::ExplorerTransient", [
+    ("&Copiar aqui", "&Copy here"),
+    ("&Mover para cá", "&Move here"),
+    ("Criar &atalhos aqui", "Create &shortcuts here"),
+    ("Ca&ncelar", "C&ancel"),
+    ("Fechar guia", "Close tab"),
+    ("Fechar outras guias", "Close other tabs"),
+    ("Fechar guias à direita", "Close tabs to the right"),
+    ("Duplicar guia", "Duplicate tab"),
+])
 # Sidebar (Navigation pane) and status line (explorerstyle_nav.cpp): Windows 11 en-US names
 add("PCManFM::ExplorerNav", [
     ("Início", "Home"),

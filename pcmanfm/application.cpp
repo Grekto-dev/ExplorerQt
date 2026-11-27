@@ -59,6 +59,7 @@
 
 #include "launcher.h"
 #include "explorermessagebox.h"
+#include "explorertransient.h"
 #include "explorericons.h"
 #include "explorerproperties.h"
 #include <QStyleHints>
@@ -87,7 +88,7 @@ int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWid
         return QCommonStyle::styleHint(hint,option,widget,returnData);
     }
     if(hint == QStyle::SH_ToolTip_WakeUpDelay) {
-        return 500; // partB: Explorer tooltips appear after ~0.5 s
+        return ExplorerTransient::kTipWakeUpDelayMs; // M-F/2-tooltips: tips appear after ~0.8-1.05 s (was 0.5 s, partB)
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
 }
@@ -122,6 +123,7 @@ Application::Application(int& argc, char** argv):
     // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:
     // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.
     ExplorerMessageBoxFilter::install(this);
+    ExplorerTransient::install(this);   // L7: libfm's drop menu, tooltips of the command bar, suggestion popup of the address bar
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);   // existing Yes / No questions (libfm's delete / trash prompts too): Esc = No, never a destructive answer
     underWayland_ = QGuiApplication::platformName() == QStringLiteral("wayland");
 
