@@ -27,6 +27,13 @@ int main(int argc, char** argv) {
         pal.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); pal.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
         app.setPalette(pal);
     }
+    if(kind == QLatin1String("other")) {   // another application's window: what takes the focus away from the chooser
+        QWidget other;
+        other.setWindowTitle(QStringLiteral("Outro"));
+        other.setGeometry(760, 100, 300, 200);
+        other.show();
+        return app.exec();
+    }
     QWidget owner;
     owner.setWindowTitle(QStringLiteral("Dono"));
     owner.setGeometry(60, 60, 640, 420);
@@ -46,7 +53,7 @@ int main(int argc, char** argv) {
             });
             r = c.exec() == QDialog::Accepted ? 1 + int(c.choice()) : 0;
         } else if(kind == QLatin1String("attributes")) {
-            r = ExplorerProps::askRecursiveAttributes(&owner, true);
+            r = PCManFM::ExplorerProps::askRecursiveAttributes(&owner, true);
         } else {
             ExplorerFramedDialog d(&owner, QStringLiteral("Permissões para teste.zzz"), ExplorerFramedDialog::classicTheme());
             d.setClientSize(QSize(340, 160));

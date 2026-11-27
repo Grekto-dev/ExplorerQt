@@ -226,7 +226,7 @@ bool ExplorerAppChooser::eventFilter(QObject* watched, QEvent* event) {
 void ExplorerAppChooser::applyStyle() {
     const Palette p = paletteOf(dark_);
     QFont headingFont = font();
-    headingFont.setPixelSize(19);   // Segoe UI Semibold 14 pt (M-G)
+    headingFont.setPixelSize(18);   // Segoe UI Semibold 14 pt = 18.7 px (M-G); Selawik runs taller and wider, so 18 px keeps the two measured lines inside 48 px
     headingFont.setWeight(QFont::DemiBold);
     heading_->setFont(headingFont);
     const auto rgb = [](const QColor& c) { return c.name(QColor::HexRgb); };

@@ -196,11 +196,15 @@ def main():
         check(abs(nx - x0) >= 40, tag + ': dragging the body moves the chooser (dx=%d)' % (nx - x0))
         key('Escape'); r = result(p)
         check(r == 0, tag + ': Esc closes it without choosing, got %r' % (r,))
-    # losing the focus: a click on the owner window dismisses it (Windows: any background operation does)
+    # losing the focus: a click on ANOTHER application's window dismisses it (Windows: any background operation does). The owner cannot be used:
+    # the chooser is modal and Qt does not hand the focus to a window it blocks.
+    other = run('other'); ow = find('Outro')
+    check(ow is not None, 'chooser: the second application window appeared')
     p = run('chooser'); w = find(ctitle)
-    if w is not None:
+    if w is not None and ow is not None:
         time.sleep(.8)
-        click(70, 70)   # inside the owner (60,60 640x420), outside the chooser (centred over it)
+        ox, oy = origin(ow)
+        click(ox + 100, oy + 100)
         time.sleep(.5)
         r = result(p, 3)
         facts['chooser focus-loss result'] = r
@@ -209,6 +213,7 @@ def main():
             p.kill()
     else:
         p.kill(); check(False, 'chooser: focus-loss run did not appear')
+    other.kill()
     facts['failures'] = failures
     (args.out / ('facts-%s.json' % args.label)).write_text(json.dumps(facts, indent=1, default=str))
     print(json.dumps(facts, indent=1, default=str))
