@@ -2399,8 +2399,13 @@ void MainWindow::tabContextMenu(const QPoint& pos) {
         const int clickedIndex = rightClickIndex_;
         const auto tabMenu = ExplorerTransient::buildTabMenu(this, tabNum, clickedIndex);
         connect(tabMenu.close, &QAction::triggered, this, [this, viewFrame, clickedIndex] { closeTab(clickedIndex, viewFrame); });
-        connect(tabMenu.closeOthers, &QAction::triggered, this, &MainWindow::closeOtherTabs);
-        connect(tabMenu.closeRight, &QAction::triggered, this, &MainWindow::closeRightTabs);
+        // the frame of the click, not activeViewFrame_ (a tab of the inactive frame of a split view must not close the other frame's tabs)
+        QPointer<ViewFrame> frame(viewFrame);
+        connect(tabMenu.closeOthers, &QAction::triggered, this, [this, frame, clickedIndex] {
+            closeTabsLeftOf(frame, clickedIndex);
+            closeTabsRightOf(frame, 0);   // the clicked tab is the first one left
+        });
+        connect(tabMenu.closeRight, &QAction::triggered, this, [this, frame, clickedIndex] { closeTabsRightOf(frame, clickedIndex); });
         connect(tabMenu.duplicate, &QAction::triggered, this, [this, viewFrame, clickedIndex] {
             if(auto* page = qobject_cast<TabPage*>(viewFrame->getStackedWidget()->widget(clickedIndex))) addTab(page->path(), viewFrame);
         });
@@ -2409,20 +2414,34 @@ void MainWindow::tabContextMenu(const QPoint& pos) {
     }
 }
 
+void MainWindow::closeTabsLeftOf(ViewFrame* viewFrame, int index) {
+    if(!viewFrame) {
+        return;
+    }
+    while(index > 0) {
+        closeTab(index - 1, viewFrame);
+        --index;
+    }
+}
+
+void MainWindow::closeTabsRightOf(ViewFrame* viewFrame, int index) {
+    if(!viewFrame || index < 0) {
+        return;
+    }
+    while(index < viewFrame->getTabBar()->count() - 1) {
+        closeTab(index + 1, viewFrame);
+    }
+}
+
 void MainWindow::closeLeftTabs() {
-    while(rightClickIndex_ > 0) {
-        closeTab(rightClickIndex_ - 1);
-        --rightClickIndex_;
+    closeTabsLeftOf(activeViewFrame_, rightClickIndex_);
+    if(rightClickIndex_ > 0) {
+        rightClickIndex_ = 0;   // as the loop always did: the clicked tab ends up first
     }
 }
 
 void MainWindow::closeRightTabs() {
-    if(rightClickIndex_ < 0) {
-        return;
-    }
-    while(rightClickIndex_ < activeViewFrame_->getTabBar()->count() - 1) {
-        closeTab(rightClickIndex_ + 1);
-    }
+    closeTabsRightOf(activeViewFrame_, rightClickIndex_);
 }
 
 void MainWindow::focusPathEntry() {

@@ -3,6 +3,7 @@
 #include "explorerrenameprompts.h"
 
 #include "explorermessagebox.h"
+#include "explorersafetext.h"
 #include "explorerwindowshape.h"
 
 #include <libfm-qt6/core/templates.h>
@@ -173,6 +174,17 @@ bool pathExists(const Fm::FilePath& dir, const QByteArray& name) {
     return true;
 }
 
+bool isRealDirectory(const Fm::FilePath& path) {
+    if(!path) return false;
+    GError* err = nullptr;
+    GFileInfo* info = g_file_query_info(path.gfile().get(), "standard::type", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, &err);
+    if(err) g_error_free(err);
+    if(!info) return false;
+    const bool dir = g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY;   // a symbolic link reports G_FILE_TYPE_SYMBOLIC_LINK here
+    g_object_unref(info);
+    return dir;
+}
+
 OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName, QString extension, const Fm::FilePath& templ) {
     OpResult r;
     if(kind == CreateKind::Folder && baseName.isEmpty()) baseName = Tx::tr("Nova pasta");
@@ -183,6 +195,10 @@ OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName,
     if(!dir) { r.outcome = Outcome::Other; return r; }
     for(int n = 1; n < 10000; ++n) {
         const QByteArray name = numberedName(baseName, extension, n).toUtf8();
+        if(const NameProblem problem = nameProblem(name); problem != NameProblem::None) {   // a template's own name must not leave the folder ("a/b", "..")
+            r.outcome = problem == NameProblem::TooLong ? Outcome::NameTooLong : Outcome::InvalidName;
+            return r;
+        }
         const Fm::FilePath child = dir.child(name.constData());
         if(!child) { r.outcome = Outcome::Other; return r; }
         GError* err = nullptr;
@@ -285,7 +301,7 @@ FileFacts factsOf(const Fm::FilePath& path) {
     GFileInfo* info = g_file_query_info(path.gfile().get(),
         "standard::display-name,standard::type,standard::size,standard::content-type,time::modified,time::created", G_FILE_QUERY_INFO_NONE, nullptr, &err);
     if(err) g_error_free(err);
-    f.name = info ? QString::fromUtf8(g_file_info_get_display_name(info)) : QString::fromUtf8(path.baseName().get());
+    f.name = ExplorerSafeText::safeName(info ? QString::fromUtf8(g_file_info_get_display_name(info)) : QString::fromUtf8(path.baseName().get()));
     if(!info) return f;
     f.isDir = g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY;
     f.size = f.isDir ? -1 : qint64(g_file_info_get_size(info));
@@ -357,6 +373,9 @@ static ExplorerMessageBox* newBox(QWidget* parent, ExplorerMessageBox::Profile p
     box->setProfile(profile);
     box->setSeverity(sev);
     box->setTitle(title);
+    // File names (and GIO messages that quote them) fill these boxes: they are text, never HTML (an AutoText label would render "<b>x</b>" and
+    // the engine's labels open links).
+    box->setTextFormat(Qt::PlainText);
     return box;
 }
 
@@ -407,7 +426,7 @@ std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QStri
                                                    isDir ? Tx::tr("Renomear Pasta") : Tx::tr("Renomear Arquivo")));
     box->setAppearance(ExplorerMessageBox::Appearance::Light);   // measured: identical in light and dark
     box->setInstruction(true);
-    box->setText(wrapped(Tx::tr("Deseja renomear \"%1\" como \"%2\"?").arg(oldName, suggested), 4.0 / 3.0, 326));
+    box->setText(wrapped(Tx::tr("Deseja renomear \"%1\" como \"%2\"?").arg(ExplorerSafeText::safeName(oldName), ExplorerSafeText::safeName(suggested)), 4.0 / 3.0, 326));
     box->setInformativeText(targetIsDir ? Tx::tr("Já há uma pasta com o mesmo nome neste local.") : Tx::tr("Já há um arquivo com o mesmo nome neste local."));
     yesNo(box.get(), false);
     return box;
@@ -417,10 +436,10 @@ std::unique_ptr<ExplorerMessageBox> mergeFolderBox(QWidget* parent, const FileFa
     // MEDIDO (M-C, 482 x 358, TaskDialog of the shell): both folders with their creation date. The engine draws ONE thumbnail: the second folder is
     // a text block under "por este?" (lacuna declared in docs/fidelity/rename-inline.md).
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning, Tx::tr("Confirmar substituição de pasta")));
-    box->setText(Tx::tr("Este destino já contém uma pasta chamada '%1'.").arg(existing.name));
+    box->setText(Tx::tr("Este destino já contém uma pasta chamada '%1'.").arg(ExplorerSafeText::safeName(existing.name)));
     box->setInformativeText(Tx::tr("Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.\n\nAinda deseja mesclar esta pasta"));
-    box->setDataLines({existing.name, Tx::tr("Data da criação: %1").arg(existing.created), Tx::tr("por este?"), moving.name,
-                       Tx::tr("Data da criação: %1").arg(moving.created)}, existing.icon);
+    box->setDataLines({ExplorerSafeText::safeName(existing.name), Tx::tr("Data da criação: %1").arg(existing.created), Tx::tr("por este?"),
+                       ExplorerSafeText::safeName(moving.name), Tx::tr("Data da criação: %1").arg(moving.created)}, existing.icon);
     yesNo(box.get(), true);   // measured: the X is enabled
     return box;
 }
@@ -440,15 +459,15 @@ std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& i
     if(item.isDir) {
         box->setText(Tx::tr("A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa."));
         box->setInformativeText(Tx::tr("Feche o arquivo ou a pasta e tente novamente."));
-        box->setDataLines({item.name, Tx::tr("Data da criação: %1").arg(item.created)}, item.icon);
+        box->setDataLines({ExplorerSafeText::safeName(item.name), Tx::tr("Data da criação: %1").arg(ExplorerSafeText::safeName(item.created))}, item.icon);
     }
     else {
         box->setText(holder.isEmpty() ? Tx::tr("A ação não pode ser concluída porque o arquivo está aberto em outro programa.")
-                                      : Tx::tr("A ação não pode ser concluída porque o arquivo está aberto em %1.").arg(holder));
+                                      : Tx::tr("A ação não pode ser concluída porque o arquivo está aberto em %1.").arg(ExplorerSafeText::safeName(holder)));
         box->setInformativeText(Tx::tr("Feche o arquivo e tente novamente."));
-        box->setDataLines({item.name, Tx::tr("Tipo: %1").arg(item.type),
+        box->setDataLines({ExplorerSafeText::safeName(item.name), Tx::tr("Tipo: %1").arg(ExplorerSafeText::safeName(item.type)),
                            Tx::tr("Tamanho: %1").arg(item.size == 1 ? Tx::tr("1 byte") : Tx::tr("%1 bytes").arg(QLocale().toString(item.size))),
-                           Tx::tr("Data de modificação: %1").arg(item.modified)}, item.icon);
+                           Tx::tr("Data de modificação: %1").arg(ExplorerSafeText::safeName(item.modified))}, item.icon);
     }
     retryCancel(box.get());
     return box;
@@ -461,7 +480,7 @@ std::unique_ptr<ExplorerMessageBox> accessDeniedBox(QWidget* parent, const FileF
                                                    creating ? Tx::tr("Acesso Negado à Pasta de Destino")
                                                             : (item.isDir ? Tx::tr("Acesso à Pasta Negado") : Tx::tr("Acesso ao Arquivo Negado"))));
     box->setText(Tx::tr("Você precisa de permissão para executar esta ação"));
-    box->setDataLines({item.name, Tx::tr("Data da criação: %1").arg(item.created)}, item.icon);
+    box->setDataLines({ExplorerSafeText::safeName(item.name), Tx::tr("Data da criação: %1").arg(ExplorerSafeText::safeName(item.created))}, item.icon);
     retryCancel(box.get());
     return box;
 }
@@ -473,7 +492,7 @@ std::unique_ptr<ExplorerMessageBox> failureBox(QWidget* parent, Outcome outcome,
     case Outcome::NameTooLong: text = Tx::tr("O nome do arquivo é muito longo."); break;
     case Outcome::NotFound: text = Tx::tr("O item não foi encontrado. Verifique o local do item e tente novamente."); break;
     case Outcome::NoSpace: text = Tx::tr("Não há espaço suficiente no disco para concluir esta operação."); break;
-    default: text = detail.isEmpty() ? Tx::tr("Não foi possível concluir a operação.") : detail; break;
+    default: text = detail.isEmpty() ? Tx::tr("Não foi possível concluir a operação.") : ExplorerSafeText::safeName(detail); break;
     }
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Win32, ExplorerMessageBox::Severity::Warning,
                                                    creating ? Tx::tr("Novo") : Tx::tr("Renomear")));
@@ -640,6 +659,8 @@ namespace {
 // Moves the content of the folder being renamed into the existing folder with the same name (through the transfer engine: its conflict dialog asks
 // before anything is replaced), then removes the emptied source. g_file_delete refuses a folder that still has something in it.
 void startMerge(const Fm::FilePath& source, const Fm::FilePath& target, QWidget* parent) {
+    // Only REAL folders merge: enumerating a symbolic link follows it, and the content of whatever folder it points at would be moved.
+    if(!isRealDirectory(source) || !isRealDirectory(target)) return;
     Fm::FilePathList children;
     GError* err = nullptr;
     GFileEnumerator* en = g_file_enumerate_children(source.gfile().get(), "standard::name", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, &err);
@@ -674,6 +695,10 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
     if(newName == oldName) return CommitResult::Unchanged;
     QByteArray bytes = newName.toUtf8();
     const NameProblem problem = nameProblem(bytes);
+    if(problem == NameProblem::TooLong) {   // the balloon names the forbidden characters: a long name gets the box of the file system's own refusal
+        failureBox(dialogParent, Outcome::NameTooLong, QString(), false)->exec();
+        return CommitResult::KeepEditing;
+    }
     if(problem != NameProblem::None) {
         if(problemOut) *problemOut = problem;
         return problem == NameProblem::Empty ? CommitResult::Cancelled : CommitResult::KeepEditing;
@@ -689,8 +714,12 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
             return CommitResult::Done;
         case Outcome::Exists: {
             const Fm::FilePath target = parent.child(bytes.constData());
-            const FileFacts existing = factsOf(target);
-            if(isDir && existing.isDir) {
+            FileFacts existing = factsOf(target);
+            // factsOf (like libfm's isDir) follows links: a link to a folder looks like a folder. Merging is for a real folder on BOTH sides (lstat, no
+            // link followed); a link on either side, pending or not, only gets the taken-name box (never merged, never replaced).
+            const bool sourceIsLink = !isRealDirectory(path);
+            existing.isDir = existing.isDir && isRealDirectory(target);
+            if(isDir && !sourceIsLink && existing.isDir) {
                 FileFacts moving = factsOf(path);
                 if(!askYesNo(mergeFolderBox(dialogParent, existing, moving))) return CommitResult::KeepEditing;
                 startMerge(path, target, dialogParent);
@@ -698,7 +727,7 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
                 return CommitResult::Done;
             }
             const QString suggested = suggestFreeName(typed, isDir, [&](const QString& n) { return pathExists(parent, n.toUtf8()); });
-            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir, existing.isDir))) return CommitResult::KeepEditing;
+            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir && !sourceIsLink, existing.isDir))) return CommitResult::KeepEditing;
             typed = suggested;
             bytes = suggested.toUtf8();
             continue;   // never replaces: the suggestion is renamed with the same no-replace call

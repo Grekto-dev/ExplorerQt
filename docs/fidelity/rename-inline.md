@@ -72,3 +72,16 @@ nome existente (Sim/Não, nada sobrescrito, mescla), nomes não UTF-8, uso/permi
 claro = escuro (balão pixel a pixel; cores do editor), textfit (balão e 7 caixas em claro/escuro, fontes 120/150 %), inglês sem português.
 `tst_content` (`renameEditorSelectsOnlyTheBaseNameAndHasAFocusBorder`, `renameEditorInIconModeKeepsExtensionAndHasBorder`) passou a esperar a borda
 MEDIDA (`#000000` no claro); antes pinava o acento `#0078d4`, que era NÃO MEDIDO.
+
+## 7. Onda 13 (`phase8/w13-ren`): achados da revisão da onda 12
+
+- **A1 — link simbólico nunca mescla.** A mesclagem de pastas só vale para pasta REAL nos dois lados (`isRealDirectory`: `G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS`
+  diz diretório). Um link (para pasta, para arquivo, pendente ou não) sobre um nome existente, ou uma pasta sobre um nome que é link, recebe a caixa
+  «Renomear Arquivo» / «Renomear Pasta» (nome em uso, sugestão «nome (2)»), sem mesclar e sem substituir. `startMerge` repete a recusa. Antes, `info->isDir()`
+  e `factsOf` (que seguem o link) chamavam a caixa de mesclar e `g_file_enumerate_children` enumerava o ALVO do link.
+- **M3 — nomes são texto.** As caixas de renomear são `Qt::PlainText`; nome, holder (`/proc/<pid>/comm`), datas, tipo e mensagem GIO passam por
+  `ExplorerSafeText::safeName` (`explorersafetext.h`, o mesmo do diálogo de cópia: controles, quebras e bidi viram U+FFFD). Propriedades (rótulos de
+  título, local, objeto e valores) também são `PlainText`; `explorerneterrors` neutraliza o texto digitado, o local, o nome e a mensagem.
+  Fica de fora (arquivo de outro lote): `explorerfileprompts.*` (M4, caixa de exclusão).
+- **B3/B4.** `createEntry` recusa o nome que sairia da pasta («a/b», «..», NUL, > 255 bytes); um nome com mais de 255 bytes digitado no editor abre
+  «O nome do arquivo é muito longo.» em vez do balão dos caracteres proibidos. Um item de modelo que não é achado no menu continua desligado (lacuna).

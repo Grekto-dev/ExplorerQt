@@ -577,6 +577,7 @@ class ElidedLabel final : public QLabel, public TextFitProvider {
     Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerProperties)
 public:
     explicit ElidedLabel(QWidget* parent) : QLabel(parent) {
+        setTextFormat(Qt::PlainText);   // paths and names: never HTML
         setFocusPolicy(Qt::ClickFocus);
         setContextMenuPolicy(Qt::CustomContextMenu);
         connect(this, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
@@ -1257,12 +1258,15 @@ private:
     };
 
     QLabel* captionLabel(QWidget* page, const QString& text) {
-        auto* l = new QLabel(text, page);
+        auto* l = new QLabel(page);
+        l->setTextFormat(Qt::PlainText);
+        l->setText(text);
         l->setWordWrap(true);
         return l;
     }
     QLabel* valueLabel(QWidget* page, const QString& name, bool elide) {
         QLabel* l = elide ? static_cast<QLabel*>(new ElidedLabel(page)) : new QLabel(page);
+        l->setTextFormat(Qt::PlainText);   // values show names, paths and application names: text, never HTML
         if(!elide) {
             l->setWordWrap(true);
             l->setTextInteractionFlags(Qt::TextSelectableByMouse);
@@ -1523,7 +1527,9 @@ private:
 
     // ------------------------------------------------------------------ Security
     QLabel* plainLabel(QWidget* page, const QString& text, QRect refRect, const QString& name = {}) {
-        auto* l = new QLabel(text, page);
+        auto* l = new QLabel(page);
+        l->setTextFormat(Qt::PlainText);
+        l->setText(text);
         QRect g = S(refRect);
         if(refRect.height() <= 16) g.setHeight(qMax(g.height(), lineH()));   // single-line rows grow with the font
         l->setGeometry(g);

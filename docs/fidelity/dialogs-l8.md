@@ -100,3 +100,12 @@ gerenciador; arraste (faixa / corpo do seletor), Esc, X, Alt+F4, e o seletor fec
 4. O «Personalizar» do `Fm::AppChooserComboBox` (propriedades do libfm) continua o do libfm (guardado, inalcançável pelo app).
 5. «Aplicar»/«OK» recursivo em pastas: o app não desabilita a opção «apenas esta pasta» nem fecha as Propriedades no Cancelar (ver §3).
 6. Hover/pressionado dos botões do seletor, animação de abertura (fade ≈ 0,3 s) e o seletor por tipo (.txt com mais aplicativos): NÃO medidos (M-G §5).
+
+## Onda 13 — «Sempre» / «Definir padrão» e o tipo real (revisão M6)
+
+O seletor grava o TIPO MIME inteiro do primeiro arquivo (`g_app_info_set_as_default_for_type`; o `mimeapps.list` não tem glob). Para um tipo genérico
+(`application/octet-stream`, `inode/*`) isso mudaria o aplicativo de TODOS os arquivos desconhecidos: `ExplorerChooser::choose` não grava nesses casos, o botão
+(«Sempre» ou «Definir padrão») fica desativado com a razão na dica (`setAssociationNote(tip, locked=true)`), Enter/duplo clique não o contornam e só
+«Só uma vez» abre. Para um tipo específico o título de «Definir padrão» diz «arquivos do tipo <descrição do tipo>» (não «arquivos .txt») e «Sempre» ganha a dica
+«Vale para todos os arquivos do tipo <descrição>». Lacuna: em «Propriedades > Alterar…» de um arquivo de tipo genérico o único botão fica desativado (não há como
+associar uma extensão sem criar um tipo MIME próprio).

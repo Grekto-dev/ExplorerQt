@@ -32,6 +32,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QScrollBar>
+#include <QSplitter>
 #include <QSignalSpy>
 #include <QStringListModel>
 #include <QTabBar>
@@ -396,6 +397,96 @@ private Q_SLOTS:
             QVERIFY(one.closeOthers->icon().isNull() && one.closeRight->icon().isNull());     // measured: only Fechar guia and Duplicar guia have icons
             QCOMPARE(one.menu->actions().size(), 4);                                           // no separator, nothing else
             delete one.menu; delete three0.menu; delete three2.menu;
+        }
+    }
+    // The tab menu is built for the frame of the CLICKED tab: "Fechar outras guias" / "Fechar guias à direita" act on that frame's tabs, never on
+    // the other frame of a split view (review M7: they used activeViewFrame_).
+    void tabMenuClosesTheTabsOfTheClickedFrameOfASplitView_data() {
+        QTest::addColumn<int>("frame");
+        QTest::addColumn<bool>("others");
+        QTest::newRow("first frame, close others") << 0 << true;
+        QTest::newRow("second frame, close others") << 1 << true;
+        QTest::newRow("first frame, close right") << 0 << false;
+        QTest::newRow("second frame, close right") << 1 << false;
+    }
+    void tabMenuClosesTheTabsOfTheClickedFrameOfASplitView() {
+        QFETCH(int, frame);
+        QFETCH(bool, others);
+        MainWindow* w = open(false);
+        QVERIFY(QMetaObject::invokeMethod(w, "on_actionSplitView_triggered", Qt::DirectConnection, Q_ARG(bool, true)));
+        auto* splitter = w->findChild<QSplitter*>(QStringLiteral("viewSplitter"));
+        QVERIFY(splitter);
+        QList<ViewFrame*> frames;
+        for(int i = 0; i < splitter->count(); ++i) if(auto* f = qobject_cast<ViewFrame*>(splitter->widget(i))) frames << f;
+        QCOMPARE(frames.size(), 2);
+        for(ViewFrame* f : frames) {
+            while(f->getTabBar()->count() < 4) w->addTab(fp(fx_.path()), f);
+            QCOMPARE(f->getTabBar()->count(), 4);
+        }
+        ViewFrame* clicked = frames.at(frame);
+        ViewFrame* other = frames.at(1 - frame);
+        // the clicked frame is NOT the one activeViewFrame_ points at in one of the two rows of each pair: both orders are exercised
+        QTest::qWait(50);
+        TabBar* bar = clicked->getTabBar();
+        const QPoint at = bar->tabRect(1).center();
+        bool used = false;
+        QTimer poll;
+        poll.setInterval(20);
+        connect(&poll, &QTimer::timeout, this, [&] {
+            for(QWidget* t : QApplication::topLevelWidgets()) {
+                auto* m = qobject_cast<QMenu*>(t);
+                if(!m || !m->isVisible() || m->objectName() != QLatin1String("explorerTabMenu")) continue;
+                poll.stop();
+                QAction* act = m->actions().value(others ? 1 : 2);   // Fechar outras guias / Fechar guias à direita
+                used = act && act->isEnabled();
+                if(used) act->trigger();
+                m->close();
+                return;
+            }
+        });
+        poll.start();
+        Q_EMIT bar->customContextMenuRequested(at);
+        poll.stop();
+        QVERIFY2(used, "the tab menu did not open or the row was disabled");
+        QCOMPARE(other->getTabBar()->count(), 4);                          // the other frame is untouched
+        QCOMPARE(clicked->getTabBar()->count(), others ? 1 : 2);           // tabs 0..1 stay for "à direita", only the clicked one for "outras"
+    }
+    // (the same must hold with the frame that IS active: the second row of each pair above covers one order, this one forces the other)
+    void tabMenuOfAnInactiveFrameDoesNotCloseTheActiveOnesTabs() {
+        MainWindow* w = open(false);
+        QVERIFY(QMetaObject::invokeMethod(w, "on_actionSplitView_triggered", Qt::DirectConnection, Q_ARG(bool, true)));
+        auto* splitter = w->findChild<QSplitter*>(QStringLiteral("viewSplitter"));
+        QVERIFY(splitter);
+        ViewFrame* a = qobject_cast<ViewFrame*>(splitter->widget(0));
+        ViewFrame* b = qobject_cast<ViewFrame*>(splitter->widget(1));
+        QVERIFY(a && b);
+        for(ViewFrame* f : {a, b}) while(f->getTabBar()->count() < 3) w->addTab(fp(fx_.path()), f);
+        // make each frame active in turn through the focus the user would give it, click the OTHER one
+        for(ViewFrame* active : {a, b}) {
+            ViewFrame* inactive = active == a ? b : a;
+            if(active->getStackedWidget()->currentWidget()) active->getStackedWidget()->currentWidget()->setFocus();
+            QTest::qWait(30);
+            const int activeTabs = active->getTabBar()->count();
+            while(inactive->getTabBar()->count() < 3) w->addTab(fp(fx_.path()), inactive);
+            const QPoint at = inactive->getTabBar()->tabRect(0).center();
+            QTimer poll;
+            poll.setInterval(20);
+            connect(&poll, &QTimer::timeout, this, [&] {
+                for(QWidget* t : QApplication::topLevelWidgets()) {
+                    auto* m = qobject_cast<QMenu*>(t);
+                    if(!m || !m->isVisible() || m->objectName() != QLatin1String("explorerTabMenu")) continue;
+                    poll.stop();
+                    if(QAction* act = m->actions().value(2)) act->trigger();   // Fechar guias à direita of tab 0
+                    m->close();
+                    return;
+                }
+            });
+            poll.start();
+            Q_EMIT inactive->getTabBar()->customContextMenuRequested(at);
+            poll.stop();
+            QCOMPARE(active->getTabBar()->count(), activeTabs);
+            QCOMPARE(inactive->getTabBar()->count(), 1);
+            while(inactive->getTabBar()->count() < 3) w->addTab(fp(fx_.path()), inactive);
         }
     }
     void tabMenuHasNoDuplicateMnemonicsNoDestructiveDefaultAndKeysWork() {

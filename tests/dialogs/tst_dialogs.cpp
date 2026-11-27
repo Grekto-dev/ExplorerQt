@@ -137,6 +137,14 @@ bool driveModal(const std::function<void(QWidget*)>& inspect, const std::functio
 // The measured heading is two 24 px lines (Segoe UI Semibold 14 pt); Selawik is taller, and the window grows by the difference (declared: docs).
 int headingExtra(ExplorerAppChooser* c) { return std::max(0, c->findChild<QLabel*>(QStringLiteral("chooserHeading"))->height() - 48); }
 
+// The description of a MIME type as GIO gives it (what the chooser names in its heading).
+QString typeOf(const QString& mime) {
+    char* d = g_content_type_get_description(mime.toUtf8().constData());
+    const QString text = d ? QString::fromUtf8(d) : mime;
+    g_free(d);
+    return text;
+}
+
 bool touch(const QString& path, const QByteArray& data = {}) {
     QFile f(path);
     return f.open(QIODevice::WriteOnly) && f.write(data) == data.size();
@@ -328,6 +336,30 @@ private Q_SLOTS:
         delete d;
     }
 
+
+    // Review M3: a file name (and the path it sits in) is text. A label left on AutoText would render "<b>x</b>" as HTML.
+    void propertiesShowsNamesAndPathsAsPlainText() {
+        const QString hostile = QStringLiteral("<b>x&amp;.txt");
+        QDir().mkpath(p(QStringLiteral("<i>dir")));
+        QVERIFY(touch(p(QStringLiteral("<i>dir/%1").arg(hostile)), "x"));
+        auto* d = openProps({p(QStringLiteral("<i>dir/%1").arg(hostile))});
+        QVERIFY(d);
+        d->show();
+        int seen = 0;
+        QStringList problems;
+        for(int tab : {0, 1}) {
+            selectTab(d, tab);
+            for(QLabel* l : d->findChildren<QLabel*>()) {
+                if(!l->text().contains(QStringLiteral("<b>x")) && !l->text().contains(QStringLiteral("<i>dir"))) continue;
+                ++seen;
+                if(l->textFormat() != Qt::PlainText) problems << QStringLiteral("%1 (%2): %3").arg(l->objectName(), QString::fromLatin1(l->metaObject()->className()), l->text());
+            }
+        }
+        QVERIFY2(seen >= 2, "no label showing the name or its path was found");
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        delete d;
+    }
+
     // =================================================================== Properties > Abrir com > Alterar... =====================================
     void alterarOpensTheWindows11Chooser() {
         auto* d = openProps({p(QStringLiteral("ro.txt"))});
@@ -342,7 +374,7 @@ private Q_SLOTS:
             if(c->mode() != ExplorerAppChooser::Mode::SetDefault) problems << QStringLiteral("not the set-default mode");
             if(c->visibleFrame().size() != QSize(448, 371 + headingExtra(c))) problems << QStringLiteral("size %1x%2").arg(c->visibleFrame().width()).arg(c->visibleFrame().height());
             auto* heading = c->findChild<QLabel*>(QStringLiteral("chooserHeading"));
-            if(!heading || heading->text() != QStringLiteral("Selecione um aplicativo padrão para arquivos .txt")) problems << QStringLiteral("heading: ") + (heading ? heading->text() : QString());
+            if(!heading || heading->text() != QStringLiteral("Selecione um aplicativo padrão para arquivos do tipo ") + typeOf(QStringLiteral("text/plain"))) problems << QStringLiteral("heading: ") + (heading ? heading->text() : QString());
             auto* def = c->findChild<QPushButton*>(QStringLiteral("chooserSetDefault"));
             if(!def || def->isEnabled() || def->text() != QStringLiteral("Definir padrão")) problems << QStringLiteral("Definir padrão must exist and be disabled until a row is chosen");
             if(c->findChild<QPushButton*>(QStringLiteral("chooserAlways"))) problems << QStringLiteral("only 'Definir padrão' belongs here");
@@ -525,6 +557,84 @@ private Q_SLOTS:
         QVERIFY(seen);
         QVERIFY(always.app && always.remembered);
         QCOMPARE(defaultId(), QString::fromUtf8(g_app_info_get_id(always.app.get())));
+    }
+
+
+    // Review M6: "Sempre" / "Definir padrão" record the whole MIME type. A generic one (application/octet-stream, inode/*) would change every
+    // unknown file of the user: it is never offered, and the heading names the real type instead of the extension.
+    void aGenericTypeIsNeverRecordedAsTheDefault_data() {
+        QTest::addColumn<int>("mode");
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("Sempre / Só uma vez, light") << int(ExplorerAppChooser::Mode::AlwaysOrOnce) << false;
+        QTest::newRow("Sempre / Só uma vez, dark") << int(ExplorerAppChooser::Mode::AlwaysOrOnce) << true;
+        QTest::newRow("Definir padrão, light") << int(ExplorerAppChooser::Mode::SetDefault) << false;
+        QTest::newRow("Definir padrão, dark") << int(ExplorerAppChooser::Mode::SetDefault) << true;
+    }
+    void aGenericTypeIsNeverRecordedAsTheDefault() {
+        QFETCH(int, mode);
+        QFETCH(bool, dark);
+        QApplication::setPalette(appPalette(dark));
+        const auto m = ExplorerAppChooser::Mode(mode);
+        const QString mime = QStringLiteral("application/octet-stream");
+        auto defaultId = [&] {
+            GAppInfo* a = g_app_info_get_default_for_type(mime.toUtf8().constData(), FALSE);
+            const QString id = a ? QString::fromUtf8(g_app_info_get_id(a)) : QString();
+            if(a) g_object_unref(a);
+            return id;
+        };
+        const QString initial = defaultId();
+        ExplorerChooser::Result r;
+        QStringList problems;
+        const bool seen = driveModal([&](QWidget* w) {
+            auto* c = qobject_cast<ExplorerAppChooser*>(w);
+            if(!c) { problems << QStringLiteral("not the chooser"); return; }
+            if(c->appCount() == 0) {
+                if(auto* more = c->findChild<QPushButton*>(QStringLiteral("chooserMore"))) QTest::mouseClick(more, Qt::LeftButton);
+            }
+            if(c->appCount() == 0) { problems << QStringLiteral("no application to choose"); return; }
+            c->selectIndex(0);
+            auto* record = c->findChild<QPushButton*>(m == ExplorerAppChooser::Mode::SetDefault ? QStringLiteral("chooserSetDefault") : QStringLiteral("chooserAlways"));
+            auto* once = c->findChild<QPushButton*>(QStringLiteral("chooserOnce"));
+            if(!record) { problems << QStringLiteral("no button that records"); return; }
+            const QString heading = c->findChild<QLabel*>(QStringLiteral("chooserHeading"))->text();
+            if(m == ExplorerAppChooser::Mode::SetDefault && !heading.contains(typeOf(mime))) problems << QStringLiteral("heading does not name the type: ") + heading;
+            if(record->isEnabled()) { problems << QStringLiteral("the button that records the association is enabled for a generic type"); return; }   // NOT clicked
+            if(record->toolTip().isEmpty()) problems << QStringLiteral("the disabled button has no reason");
+            save(c->grab(), QStringLiteral("chooser-generic-%1-%2").arg(m == ExplorerAppChooser::Mode::SetDefault ? QStringLiteral("setdefault") : QStringLiteral("always"), dark ? QStringLiteral("dark") : QStringLiteral("light")));
+            QTest::mouseClick(record, Qt::LeftButton);
+            QTest::keyClick(c->findChild<QListWidget*>(QStringLiteral("chooserList")), Qt::Key_Return);   // itemActivated: the harmless answer only
+            if(m == ExplorerAppChooser::Mode::SetDefault) { if(!c->isVisible()) problems << QStringLiteral("Enter in 'Definir padrão' mode closed it (recorded?)"); return; }
+            if(!c->isVisible() && c->choice() != ExplorerAppChooser::Choice::Once) problems << QStringLiteral("Enter chose something else than 'Só uma vez'");
+            if(c->isVisible()) {
+                if(!once || !once->isEnabled()) { problems << QStringLiteral("'Só uma vez' is not available"); return; }
+                QTest::mouseClick(once, Qt::LeftButton);
+            }
+        }, [&] { r = ExplorerChooser::choose(nullptr, mime, QStringLiteral("zzz"), m); });
+        QVERIFY2(seen, "the chooser did not open");
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        QVERIFY(!r.remembered);
+        QCOMPARE(defaultId(), initial);
+        if(m == ExplorerAppChooser::Mode::AlwaysOrOnce) QVERIFY(r.app);
+    }
+    void aSpecificTypeStillOffersAlwaysAndNamesTheType() {
+        QStringList problems;
+        QVERIFY(driveModal([&](QWidget* w) {
+            auto* c = qobject_cast<ExplorerAppChooser*>(w);
+            if(!c) { problems << QStringLiteral("not the chooser"); return; }
+            c->selectIndex(0);
+            auto* always = c->findChild<QPushButton*>(QStringLiteral("chooserAlways"));
+            if(!always || !always->isEnabled()) problems << QStringLiteral("'Sempre' must stay available for text/plain");
+            else if(!always->toolTip().contains(typeOf(QStringLiteral("text/plain")))) problems << QStringLiteral("the tooltip does not say which type: ") + always->toolTip();
+        }, [&] { ExplorerChooser::choose(nullptr, QStringLiteral("text/plain"), QStringLiteral("txt"), ExplorerAppChooser::Mode::AlwaysOrOnce); }));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        QStringList more;
+        QVERIFY(driveModal([&](QWidget* w) {
+            auto* c = qobject_cast<ExplorerAppChooser*>(w);
+            if(!c) { more << QStringLiteral("not the chooser"); return; }
+            const QString heading = c->findChild<QLabel*>(QStringLiteral("chooserHeading"))->text();
+            if(heading != QStringLiteral("Selecione um aplicativo padrão para arquivos do tipo ") + typeOf(QStringLiteral("text/plain"))) more << heading;
+        }, [&] { ExplorerChooser::choose(nullptr, QStringLiteral("text/plain"), QStringLiteral("txt"), ExplorerAppChooser::Mode::SetDefault); }));
+        QVERIFY2(more.isEmpty(), qPrintable(more.join(QLatin1Char('\n'))));
     }
 
     void chooserEntriesFromGioDeclareTheirElision() {
@@ -930,17 +1040,22 @@ private Q_SLOTS:
             for(const auto& i : a.issues()) problems << i.str();
             checked += a.checked();
         };
-        for(bool dark : {false, true}) {
+        for(int variant = 0; variant < 4; ++variant) {
+            const bool dark = variant & 1;
+            const bool setDefault = variant & 2;   // "Definir padrão" with the type named in the heading and a generic type (locked)
             QApplication::setPalette(appPalette(dark));
-            ExplorerAppChooser c(nullptr, ExplorerChooser::headingFor(ExplorerAppChooser::Mode::AlwaysOrOnce, QStringLiteral("extensao-muito-comprida-zzz"), false),
-                                 ExplorerAppChooser::Mode::AlwaysOrOnce, dark);
+            const auto mode = setDefault ? ExplorerAppChooser::Mode::SetDefault : ExplorerAppChooser::Mode::AlwaysOrOnce;
+            ExplorerAppChooser c(nullptr, setDefault ? ExplorerChooser::headingFor(mode, QStringLiteral("zzz"), false, QStringLiteral("Documento de dados binários arbitrários de um tipo muito comprido"))
+                                                     : ExplorerChooser::headingFor(mode, QStringLiteral("extensao-muito-comprida-zzz"), false),
+                                 mode, dark);
+            if(setDefault) c.setAssociationNote(QStringLiteral("Este arquivo é de um tipo genérico (Dados binários): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo."), true);
             QList<ExplorerAppChooser::Entry> apps;
             for(int i = 0; i < 6; ++i) apps.push_back({QStringLiteral("Aplicativo de nome muito comprido número %1 para o seletor de aplicativos do sistema").arg(i), QIcon(), {}});
             c.setApps(apps);
             c.setMoreProvider([] { return QList<ExplorerAppChooser::Entry>(); });
             c.setBrowseProvider([] { return ExplorerAppChooser::Entry(); });
             QVERIFY(show(&c).isEmpty());
-            audit(QStringLiteral("chooser(dark=%1)").arg(dark), &c);
+            audit(QStringLiteral("chooser(dark=%1, setDefault=%2)").arg(dark).arg(setDefault), &c);
             const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
             if(c.width() > avail.width() || c.height() > avail.height()) problems << QStringLiteral("chooser larger than the screen");
         }

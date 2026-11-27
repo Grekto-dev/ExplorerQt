@@ -233,6 +233,9 @@ protected Q_SLOTS:
         closeLeftTabs();
         closeRightTabs();
     }
+    // The frame whose tab was clicked (split view: not always the active one) and the index of that tab.
+    void closeTabsLeftOf(ViewFrame* viewFrame, int index);
+    void closeTabsRightOf(ViewFrame* viewFrame, int index);
     void focusPathEntry();
     void toggleMenuBar(bool checked);
     void updateRecenMenu();
