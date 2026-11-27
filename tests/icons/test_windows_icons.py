@@ -6,12 +6,14 @@
 * The manifest pins an https + raw.githubusercontent.com endpoint at a 40-hex commit, with a sha256 and a size for every file.
 * The MIT attribution of the Fluent icons is kept; the notices say the Windows icons are NOT included nor redistributed, only downloaded by
   the user's choice.
-* The removed "clean" theme leaves nothing behind (no SVGs, no build option, no test of it).
+* The redrawn art (icons/clean: the project's own hand-drawn SVGs) is layer 2 of the Windows theme, always compiled in; the old clean-theme
+  SELECTION (build option, run-time set, checkbox) stays gone. Fluent is untouched by it.
 """
 import hashlib
 import json
 import re
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -163,21 +165,55 @@ class Attribution(unittest.TestCase):
             self.assertIn(needle, sec)
 
 
-class CleanThemeIsGone(unittest.TestCase):
-    def test_no_clean_assets_or_options(self):
-        files = repo_files()
-        self.assertEqual([n for n in files if n.startswith(('icons/clean/', 'tools/icons/render.py', 'tests/icons/fixtures/clean'))], [])
-        self.assertEqual([n for n in files if re.search(r'icons-clean|icon-cleanroom|test_clean_|tst_clean', n)], [])
+class RedrawnLayer(unittest.TestCase):
+    """icons/clean is OUR art (clean room, hand-drawn): present, valid, deterministic, compiled in unconditionally, and not a selector any more."""
+
+    def test_the_art_is_there_and_clean(self):
+        svgs = sorted((REPO / 'icons' / 'clean' / 'svg').glob('*.svg'))
+        self.assertGreaterEqual(len(svgs), 300)
+        for tool in ('cleanroom_check.py', 'build_clean_theme.py'):
+            args = [sys.executable, str(REPO / 'tools' / 'icons' / tool)] + (['--check'] if tool.startswith('build') else [])
+            r = subprocess.run(args, capture_output=True, text=True, cwd=REPO)
+            self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-2000:])
+        prov = json.loads((REPO / 'icons' / 'clean' / 'provenance.json').read_text(encoding='utf-8'))['icons']
+        self.assertEqual({p['method'] for p in prov}, {'hand-drawn'})   # never traced, never converted from a Windows file
+        self.assertEqual({p['id'] for p in prov}, {p.stem for p in svgs})
+
+    def test_it_is_always_compiled_and_never_a_selector(self):
+        cmake = (REPO / 'pcmanfm' / 'CMakeLists.txt').read_text(encoding='utf-8')
+        self.assertRegex(cmake, r'(?m)^explorer_generate_clean_theme\(')          # not inside an if(): always compiled
+        self.assertIn('redrawn_icons', cmake)
         self.assertNotIn('EXPLORER_ICON_THEME', (REPO / 'CMakeLists.txt').read_text(encoding='utf-8'))
         for rel in ('pcmanfm/CMakeLists.txt', 'tests/CMakeLists.txt', 'tests/icons/CMakeLists.txt'):
-            self.assertNotRegex((REPO / rel).read_text(encoding='utf-8'), r'EXPLORER_ICON_THEME|icons/clean|clean_icons|CleanTheme', rel)
-        pc = (REPO / 'pcmanfm').glob('*.cpp')
-        for p in pc:
-            self.assertNotRegex(p.read_text(encoding='utf-8'), r'cleanSetActive|hasCleanArt|setCleanIconSet|win11-clean', p.name)
+            self.assertIsNone(re.search(r'EXPLORER_ICON_THEME|clean_icons', (REPO / rel).read_text(encoding='utf-8')), rel)
+        for p in (REPO / 'pcmanfm').glob('*.cpp'):
+            self.assertIsNone(re.search(r'cleanSetActive|hasCleanArt|setCleanIconSet|win11-clean|cleanIconSet', p.read_text(encoding='utf-8')), p.name)
+        self.assertEqual([n for n in repo_files() if re.search(r'test_clean_|tst_clean', n)], [])
+        # the theme names of the redrawn layer never collide with Fluent's
+        theme = (REPO / 'tools' / 'icons' / 'build_clean_theme.py').read_text(encoding='utf-8')
+        self.assertIn("'win11-redrawn'", theme)
 
-    def test_the_docs_describe_two_themes(self):
+    def test_the_docs_table_is_the_generated_one_and_the_counts_add_up(self):
+        r = subprocess.run([sys.executable, str(REPO / 'tools' / 'icons' / 'role_sources.py'), '--check'], capture_output=True, text=True, cwd=REPO)
+        self.assertEqual(r.returncode, 0, r.stdout[-500:])
+        table = json.loads(subprocess.run([sys.executable, str(REPO / 'tools' / 'icons' / 'role_sources.py'), '--json'], capture_output=True, text=True, cwd=REPO).stdout)
+        c = table['counts']
+        self.assertEqual(c['hayden'], len(ROLES['roles']))                  # every Hayden role is a role of the table
+        self.assertEqual(sum(c.values()), len(table['roles']))
+        # a role named by the manifest never loses to the redraw; a role without a Hayden file never claims one
+        for row in table['roles']:
+            self.assertEqual(row['source'] == 'hayden', row['role'] in {x['name'] for x in ROLES['roles']}, row['role'])
+
+    def test_the_notices_call_it_own_work_and_keep_fluent_mit(self):
+        notices = (REPO / 'packaging' / 'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')
+        self.assertIn('icons/clean', notices)
+        self.assertIn('own work', notices)
+        self.assertIn('MIT', notices)
+        self.assertEqual(hashlib.sha256((REPO / 'icons' / 'fluent' / 'LICENSE').read_bytes()).hexdigest(), FLUENT_LICENSE_SHA256)
+
+    def test_the_docs_describe_the_three_layers(self):
         doc = (REPO / 'docs' / 'fidelity' / 'icon-themes.md').read_text(encoding='utf-8')
-        for needle in ('Fluent', 'Windows', 'sha256', '9442e3ef014520d4337409a24be10b970a36d66b', 'Remover ícones baixados', 'ao vivo'.replace('ao vivo', 'na hora')):
+        for needle in ('Fluent', 'Windows', 'sha256', '9442e3ef014520d4337409a24be10b970a36d66b', 'Remover ícones baixados', 'na hora', 'redesenh', 'Hayden', 'três camadas'):
             self.assertIn(needle, doc)
 
 

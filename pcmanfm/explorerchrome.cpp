@@ -1471,7 +1471,7 @@ void MainWindow::updateExplorerDeleteLabel() {
 
 void MainWindow::applyExplorerTheme() {
     const bool dark = ExplorerAnimation::darkMode();
-    const QString iconSet = ExplorerIcons::iconSetName();   // clean <-> fluent (Application::setCleanIconSet sends ThemeChange)
+    const QString iconSet = ExplorerIcons::iconSetName();   // fluent <-> windows (Application::setWindowsIconTheme sends ThemeChange)
     if(dark == explorerDark_ && iconSet == explorerIconSet_) return;
     explorerDark_ = dark;
     explorerIconSet_ = iconSet;

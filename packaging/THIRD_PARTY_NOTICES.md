@@ -54,3 +54,12 @@ https://github.com/HaydenReeve/WindowsIcons at the pinned commit `9442e3ef014520
 `raw.githubusercontent.com`, sha256 of every file pinned in `pcmanfm/data/windows-icons-manifest.json`). That repository declares no license and
 is not affiliated with this project or with Microsoft; its use is the user's own choice and responsibility. The user can delete the downloaded
 files at any time ("Remover ícones baixados").
+
+## Redrawn icons (own work, layer 2 of the Windows theme)
+
+`icons/clean/` holds the project's **own** hand-drawn SVG icons (clean room: drawn by hand from screen captures only, no automatic tracing, no
+file or glyph copied from Windows or from the Fluent icons; provenance in `icons/clean/provenance.json`, rules in
+`docs/fidelity/icon-cleanroom-process.md`, checked by `tools/icons/cleanroom_check.py`). They are the project's own work under the project's licence
+(GPL-2.0-or-later) and are compiled into the executable (Qt resource `redrawn_icons`); the application draws them **only** while the user has selected
+the optional "Windows" icon theme (order per role: downloaded Windows icon, then these, then Fluent). The Fluent theme never uses them. The legal
+risk that a drawing very close to Microsoft's art is considered derivative is documented in `docs/fidelity/icons-clean.md` and was accepted by the project owner.

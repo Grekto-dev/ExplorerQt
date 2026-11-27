@@ -1,31 +1,27 @@
-# Ícones clean room (fase 7): ferramental e tema `win11-clean`
+# Ícones clean room (fase 7): arte própria, hoje a camada 2 do tema Windows
 
-Estado de `phase7/wired2` (D1–D6 + app + ligação da UI nas três frentes: moldura/comandos, superfícies, diálogos): 151 de 162 nomes têm desenho
-(284 SVG em `icons/clean/svg/`, incluindo variantes de tamanho e `.dark`). Dos 11 nomes sem desenho,
-seis têm fallback Fluent e cinco não têm arte nos dois conjuntos. O app compila **os dois** conjuntos no mesmo binário e escolhe em execução (secção
-"Como funciona"). **Risco legal: ver o fim deste arquivo. Não publicar (release/.deb) com `clean` sem decisão do dono.**
+**Estado atual (onda 16).** A arte (`icons/clean/svg/`, 306 arquivos com variantes de tamanho e `.dark`; 155 nomes redesenhados, 129 aliases) é a
+**camada 2 do tema de ícones Windows**: Hayden (baixado) > este redesenho > Fluent. Ela é compilada **sempre** (recurso Qt `redrawn_icons`, gerado
+na configuração por `tools/icons/build_clean_theme.py`: temas `win11-redrawn` e `win11-redrawn-dark`, `Inherits=win11-fluent[-dark]`) e só é
+consultada com o tema Windows ativo; o tema Fluent é Fluent puro. **Não existe mais seletor «clean»**: nada de `EXPLORER_ICON_THEME`, de
+`Appearance/IconSet`, da caixa «redesenhados» nem de `EXPLORER_ICON_SET=clean`; a escolha do usuário é só `IconTheme=fluent|windows`
+(`docs/fidelity/icon-themes.md`, com a tabela papel → fonte). **Risco legal: ver o fim deste arquivo.** O dono decidiu em 27/11/2026 usar a arte nesta camada.
 As regras do processo (fonte = só a tela da VM, sem traçado automático, capturas fora do repositório, SVG limpo) estão em
-`docs/fidelity/icon-cleanroom-process.md` e são validadas por código, não só por convenção.
+`docs/fidelity/icon-cleanroom-process.md` e são validadas por código (`tools/icons/cleanroom_check.py`).
 
-## Como funciona (integração no app)
+## Como funciona hoje (integração no app)
 
 | Peça | Detalhe |
 |---|---|
-| Compilação | `-DEXPLORER_ICON_THEME=clean` (**padrão nesta branch**) embute `clean_icons` (`:/icons/win11-clean[-dark]/…`, `:/icons/clean-names.json`, `:/icons/clean-aliases.json`) **ao lado** do `fluent_icons`, e define `EXPLORER_ICON_THEME_CLEAN` só em `explorericons.cpp`. `=fluent`: o qrc clean não entra no binário e tudo é Fluent. A opção **não** escolhe o que o usuário vê: só se o conjunto existe. |
-| Escolha em execução | `EXPLORER_ICON_SET=clean\|fluent` (ambiente, vence tudo; valor desconhecido é ignorado) > `Appearance/IconSet` em `settings.conf` (`clean` \| `fluent`; ausente ou inválido = `clean`) > `clean`. Sem o qrc clean (`=fluent`) é sempre Fluent. |
-| Interface | Opções de Pasta ▸ Geral: caixa **"Usar ícones estilo Windows (redesenhados)"** (`cleanIconSet`). Aplicar/OK troca **ao vivo** em todas as janelas abertas; Cancelar descarta; **Restaurar Padrões** marca a caixa (padrão = clean) e só vale ao aplicar. Se `EXPLORER_ICON_SET` estiver definida a caixa avisa no tooltip que o ambiente tem precedência. |
-| Troca ao vivo | `Application::setCleanIconSet(bool)` (mesmo mecanismo da troca claro/escuro): guarda a preferência, `ExplorerIcons::installTheme()` (tema e fallback do Qt = `win11-clean[-dark]` ou `win11-fluent[-dark]`), `Fm::IconInfo::updateQIcons()` (ícones do libfm), `QEvent::ThemeChange` em cada janela → `MainWindow::applyExplorerTheme()` refaz a folha de estilo (chevron/fechar aba/lupa são arquivos de ícone), a barra lateral e a barra de comandos. |
-| Fallback Fluent | Um nome só tem arte clean se o mapeamento tem `file`. Senão: a busca por tema do Qt cai no Fluent pelo `Inherits=win11-fluent[-dark]`; `ExplorerIcons::resourcePath()/icon()` consultam o registro Fluent e, para aliases novos que o Fluent não conhece (`drive-removable`, por exemplo), o `clean-aliases.json` (alias de nome não redesenhado → nome canônico → Fluent). |
-| Variantes por tamanho | `ExplorerIcons::icon()` virou um motor (`ThemedSvgEngine`) que guarda só o **nome** e resolve o arquivo na hora de pintar: tamanho pedido em **pixels de dispositivo** (tamanho lógico × DPR); se existir `<nome>@N.svg` com N = esse tamanho exato, usa-o (`NxN/<contexto>/`), senão o `scalable`. 16 px → arte `@16`, 32 → `@32`, 48 → `@48` onde existe (as quatro `library-*`), outros → base. Com DPR 2 um ícone de 16 lógicos usa o `@32`. O cache do motor inclui tamanho, DPR, modo, estado, esquema **e conjunto**; por isso um ícone criado antes (barra de comandos) segue a troca de conjunto/claro-escuro sem ser recriado. A busca por tema do Qt (`QIcon::fromTheme`, usada pelo libfm) prefere a variante exata no tema (comprovado a 1× para `@16`, `@32` e `@48`). Em DPR fracionário não há equivalência: o `pixmap` do Qt/libfm pode escolher o escalável onde o motor próprio usa `@N` (ver [icons-clean-dpr.md](icons-clean-dpr.md)). |
-| Claro/escuro | Colorido sem `.dark.svg`: o mesmo arquivo nos dois esquemas (sem recolorir arte desenhada). Monocromático: `currentColor`/`{{ink}}` viram a cor da paleta (`palette.json`, `fill_light/fill_dark`) em cada tema gerado. Fluent sem arquivo dark continua passando por `recolorForDark`. |
-| Estados | Disabled = Normal a 0,36 de opacidade, como no Fluent. |
+| Compilação | `pcmanfm/CMakeLists.txt`: `explorer_generate_clean_theme` → `redrawn_icons` (`:/icons/win11-redrawn[-dark]/…`, `:/icons/redrawn-names.json`, `:/icons/redrawn-aliases.json`) e `address_glyphs` (`:/address-glyphs/addressbar-*.svg`). Sempre, em todo build. |
+| Quando vale | `ExplorerIcons::hasRedrawnArt(nome)`: tema Windows em uso (cache validado carregado) **e** o nome tem arte nos dois esquemas. Sem cache validado: falso para tudo (Fluent puro). |
+| Troca ao vivo | `Application::setWindowsIconTheme(bool)`: `ExplorerIcons::installTheme()` (tema do Qt = `win11-windows`, fallback = `win11-redrawn[-dark]`, que herda o Fluent), `Fm::IconInfo::updateQIcons()`, `QEvent::ThemeChange` em cada janela. Os pontos de interface com painter próprio decidem de novo a cada pintura. |
+| Variantes por tamanho | `ThemedSvgEngine` guarda só o **nome** e resolve o arquivo ao pintar: tamanho em **pixels de dispositivo**; se existe `<nome>@N.svg` com N exato usa-o (`NxN/<contexto>/`), senão o `scalable` (16 → `@16`, 32 → `@32`, 48 → `@48` onde existe; com DPR 2, 16 lógicos usam `@32`; DPR fracionário: ver [icons-clean-dpr.md](icons-clean-dpr.md), arquivo que não foi restaurado). |
+| Claro/escuro | Colorido sem `.dark.svg`: o mesmo arquivo nos dois esquemas. Monocromático: `currentColor`/`{{ink}}` viram a cor da paleta (`palette.json`) em cada tema gerado, com contraste mínimo 3:1 garantido pelo gerador e medido nos pixels pelo teste. |
+| Estados | Disabled = Normal a 0,36 de opacidade. |
+| Aliases | Alias de nome não redesenhado → nome canônico → Fluent (`redrawn-aliases.json`). |
 
-Como alternar sem recompilar: `EXPLORER_ICON_SET=fluent win11-explorer-qt` (só neste processo), ou desmarcar a caixa em
-Opções de Pasta, ou `Appearance/IconSet=fluent` em `settings.conf`. A caixa está na aba Geral, que tem altura fixa de 487 px:
-para caber (uma linha de 18 px) o espaçamento vertical da metade de baixo foi apertado (espaço entre blocos 8→3 px, margem
-inferior 7→2, bloco "Privacidade" 5/7→4/4), a primeira pasta sobe 5 px e a linha do menu clássico (2 linhas + Restaurar
-Padrões) ficou intacta, logo abaixo da nova linha; conferido por captura offscreen e por teste (nada fora da página, nenhum
-rótulo com quebra de linha cortado).
+Os documentos `icons-clean-d1…d7`, `icons-clean-ws2` e `icons-clean-dpr` (medições por família) **não foram restaurados**: estão no histórico do git (commit `18d0a66`).
 
 ### Pontos de uso (auditados)
 
@@ -275,6 +271,6 @@ Outros achados de qualidade da arte (relatados, não corrigidos aqui): `pin` usa
 ## Risco legal (leia antes de publicar)
 
 Um desenho independente protege contra cópia de arquivos, mas **não** impede que um ícone muito parecido com a arte da Microsoft seja
-considerado derivado ou confundível. O conjunto é um experimento de fidelidade visual. **Não publicar** nenhuma versão (release/.deb,
-pacote, imagem) contendo estes ícones sem decisão explícita do dono do projeto; o Fluent (MIT) é o conjunto seguro e deve voltar a ser o padrão
-(`EXPLORER_ICON_THEME=fluent` e `Appearance/IconSet=fluent` por padrão) em qualquer build distribuído.
+considerado derivado ou confundível. O conjunto é um experimento de fidelidade visual. **Decisão do dono (27/11/2026):** a arte entra no
+executável como camada 2 do tema Windows (opt-in: o usuário escolhe «Windows» e aceita o aviso do download; no tema Fluent, o padrão, ela não
+é usada); o risco acima foi assumido, junto com o dos `.ico` do Hayden. O padrão continua sendo o Fluent (MIT), o conjunto seguro.

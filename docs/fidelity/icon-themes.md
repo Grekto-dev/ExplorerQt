@@ -1,11 +1,20 @@
-# Temas de ícones: Fluent (padrão) | Windows (opcional, baixado)
+# Temas de ícones: Fluent (padrão) | Windows (Hayden → nosso redesenho → Fluent)
 
-Onda 15. O tema «clean» (SVGs redesenhados à mão) **foi removido**. O app tem dois temas, escolhidos em tempo de execução:
+Onda 16 (pedido do usuário: «onde houver equivalência, utilize o pacote do hayden; onde não houver equivalente, utilize nosso redesenho»). O app tem dois temas, escolhidos em tempo de execução:
 
 | Tema | O que é | Onde estão os arquivos |
 |---|---|---|
-| **Fluent** (padrão) | Fluent UI System Icons, MIT, © Microsoft Corporation, recoloridos por `scripts/build_fluent_theme.py` | embutidos no executável (Qt resource); atribuição em `icons/fluent/LICENSE`, `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md` (`LICENSE.Fluent-MIT` nos pacotes) |
-| **Windows** (opcional) | `.ico` do repositório de terceiros [HaydenReeve/WindowsIcons](https://github.com/HaydenReeve/WindowsIcons) | **só** no computador do usuário, em `<AppDataLocation>/icons-windows` (modo 0700), depois que ele aceitar o aviso. **Nenhum ícone do Windows está no repositório git, nos recursos do executável ou em qualquer pacote.** |
+| **Fluent** (padrão) | **Só** Fluent UI System Icons, MIT, © Microsoft Corporation, recoloridos por `scripts/build_fluent_theme.py`. Não usa nada do redesenho nem do Hayden. | embutidos no executável (Qt resource `fluent_icons`); atribuição em `icons/fluent/LICENSE`, `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md` (`LICENSE.Fluent-MIT` nos pacotes) |
+| **Windows** (opcional, depois do aviso e do download validado) | **três camadas por papel**, nesta ordem: **(1) Hayden**: o `.ico` do repositório de terceiros [HaydenReeve/WindowsIcons](https://github.com/HaydenReeve/WindowsIcons), se o papel está no manifesto; **(2) Redesenho**: o SVG desenhado à mão do projeto (`icons/clean`, a arte do antigo tema «clean»), se o papel foi redesenhado; **(3) Fluent**: só se o papel não tem nem 1 nem 2 | (1) **só** no computador do usuário, em `<AppDataLocation>/icons-windows` (modo 0700); (2) embutido no executável (Qt resource `redrawn_icons`, sempre compilado, **só é consultado com o tema Windows**); (3) como no Fluent. **Nenhum ícone do Windows está no repositório git, nos recursos do executável ou em qualquer pacote.** |
+
+## As três camadas
+
+* **Sem cache validado, o app fica em Fluent inteiro** (decisão de produto, mantida): o tema Windows só é ativado depois do download validado (41 sha256) e a cada início o cache é revalidado; falha, offline sem cache, hash inválido ou arquivo faltando = Fluent puro, **inclusive sem o redesenho** (o redesenho não aparece sozinho). Com o tema Windows ativo e o cache bom, sem rede, a cascata funciona normalmente.
+* **Qual camada responde um papel**: `ExplorerIcons::icon(papel)` (motor `ThemedSvgEngine`, decide a cada pintura, por isso uma troca ao vivo vale para ícones já criados): `hasWindowsArt` (Hayden, escolhe o melhor quadro do `.ico` por tamanho/DPR) → `hasRedrawnArt` (SVG `win11-redrawn[-dark]`, variante `@16/@32/@48` exata do tamanho em pixels de dispositivo quando existe) → Fluent. Um papel que existe nas duas primeiras camadas (por exemplo `folder`, `trash`, `computer`) usa o **Hayden**.
+* **Busca por nome de tema (visões de arquivos, libfm)**: tema `win11-windows` (gerado dos `.ico` verificados) → `win11-redrawn[-dark]` (`Inherits=win11-fluent[-dark]`) → Fluent; o tema do Qt e o tema de fallback são trocados por `ExplorerIcons::installTheme()`.
+* **Pontos da interface que mantêm um painter próprio** (botões da janela, ordenação do cabeçalho, caixas de seleção, silhueta da barra de endereços, chevron do menu, `search-clear`, modos de exibição…) trocam o painter pelo SVG redesenhado **só quando** `ExplorerIcons::hasRedrawnArt(nome)` é verdadeiro, ou seja, só com o tema Windows ativo; em Fluent nada muda.
+* **Cores**: o redesenho acompanha o esquema do app. Os monocromáticos (categoria `action`) são gerados por `tools/icons/build_clean_theme.py` com a tinta da paleta (`icons/clean/palette.json`: claro #424242/#202020, escuro #EBEBEB) e o gerador **recusa** contraste abaixo de 3:1 contra #FFFFFF / #202020; os coloridos têm gêmeo `.dark.svg` onde a cor muda. O teste `redrawnCommandGlyphsKeepContrastOfThreeToOneInBothSchemes` mede o contraste nos **pixels** que o motor desenha (16/24/32 px, claro e escuro): limiar 3:1, nunca baixado. Os ícones do Hayden são coloridos e iguais nos dois esquemas.
+* **Natureza do redesenho**: obra própria do projeto (desenhada à mão a partir de capturas de tela do Explorer, sem traçado automático, sem arquivo do Windows; processo em [icon-cleanroom-process.md](icon-cleanroom-process.md), proveniência em `icons/clean/provenance.json`, validada por `tools/icons/cleanroom_check.py`), sob a licença do projeto (GPL-2.0-or-later). **O risco legal descrito em [icons-clean.md](icons-clean.md) continua valendo** (um desenho independente não impede que algo muito parecido com a arte da Microsoft seja considerado derivado): o dono do projeto decidiu, em 27/11/2026, usar o redesenho como camada 2 do tema Windows e assumiu esse risco, a mesma decisão que tomou para os `.ico` do Hayden.
 
 Fatos do repositório de origem (medidos em 27/11/2026): arquivado, é um fork, **sem licença**, 521 `.ico` (83 MB) em `Icons/{applications,devices,emblems,files,folders,objects}`, e o README admite que os ícones vêm de `imageres.dll`, `shell32.dll` etc. do Windows. Os ícones são propriedade da Microsoft. O dono do projeto decidiu oferecer o tema como escolha do usuário, **assumindo o risco**; por isso o projeto não os distribui e o programa avisa o usuário antes de baixar.
 
@@ -36,214 +45,216 @@ Fatos do repositório de origem (medidos em 27/11/2026): arquivado, é um fork, 
 * `tests/icons/tst_windowsicons.cpp` (`windows-icons`): manifesto, política, cache, downloader contra o servidor local: sucesso, hash divergente (inclusive no último arquivo), host fora da lista, redirecionamento para outro host/esquema, redirecionamento no mesmo host, arquivo acima do limite, resposta infinita, `Content-Length` mentiroso, total, ICO inválido, arquivo sumido (404), erro do servidor, offline, travado, timeout total, cancelamento, loop de eventos vivo, cache corrompido, link simbólico, cache gravável por outros, remoção, desenho do tema, DPR, modo desabilitado, escuro.
 * `tests/icons/tst_windowstheme.cpp` (`windows-theme`): popup (textos pt/en, Cancelar padrão, Esc, X, Enter/Espaço no escudo, Enter após o escudo, sempre pergunta com cache), fluxo (cancelar, baixar, aplicar ao vivo em duas janelas, papel sem equivalente continua Fluent, falha, offline, cancelar o progresso, remover), chave do `settings.conf`, inicialização (sem cache, cache válido offline, cache corrompido), as duas páginas sincronizadas, tamanho medido da página, contraste e `textfit` claro/escuro.
 * `tests/icons/test_windows_icons.py` (`windows-icons-contract`): nenhum `.ico` ou derivado do Windows rastreado (por extensão, caminho e sha256 do manifesto), `.gitignore`, política do manifesto, atribuição MIT do Fluent preservada e nota «não incluídos» em `THIRD_PARTY_NOTICES.md`, `icons/fluent/NOTICE` e README (seção «Ícones»).
+* `tests/icons/tst_windowstheme.cpp` (w16), as três camadas: `eachRoleComesFromItsLayer` (Hayden: pixels da cor sintética do `.ico`; redesenho: **igual** ao SVG do recurso e diferente do Fluent; Fluent: igual ao Fluent), `aRoleWithoutAHaydenIconUsesTheRedrawnArtNotFluentInTheSameWindow` (também a busca por tema do libfm), `theFluentThemeNeverUsesTheRedrawnArt`, `anIconCreatedBeforeTheSwitchFollowsItBothWays`, `theRealWindowDrawsItsChromeFromTheRedrawnLayerAndBackToFluent`, `redrawnCommandGlyphsKeepContrastOfThreeToOneInBothSchemes`, `withoutAVerifiedCacheTheRedrawnArtIsNotUsedEither`; `windows-icons-contract` (`RedrawnLayer`) confere que a arte é nossa (`cleanroom_check.py`, `build_clean_theme.py --check`, só `hand-drawn`), que é sempre compilada, que nenhum seletor antigo voltou e que a tabela acima é a gerada.
 * `tests/icons/tst_fluentapp.cpp`: o combo tem 2 itens e Fluent é o padrão; nenhum `QDialogButtonBox`/`QPushButton` do app tem ícone.
 
 ## Botões dos diálogos sem ícone
 
 Os botões OK, Cancelar, Aplicar, Fechar, Ajuda… do Windows são só texto. Com um tema de plataforma GNOME/Cinnamon o Qt devolvia `SH_DialogButtonBox_ButtonsHaveIcons = 1` e vestia os botões de `QDialogButtonBox` com `dialog-ok`/`dialog-cancel`/`dialog-apply` (OK com check verde, Cancelar com X vermelho, Aplicar com check cinza em «Opções de Pasta»). `PCManFM::ProxyStyle::styleHint` agora responde 0, para todo o app (Opções de Pasta, Preferências, Sobre, Conectar, Renomear em lote, lançador…); as caixas do motor L1 já não tinham ícones nos botões. Teste RED (xcb, `QT_QPA_PLATFORMTHEME=gnome`): `tst_fluentapp dialogButtonBoxesOfTheAppHaveNoIcons` falhava com o hint em 1; GREEN depois do conserto; `tst_explorerfolderoptions everyButtonOfTheDialogIsTextOnly` confere tamanho 73×21, OK padrão e Aplicar desabilitado.
 
-## Mapeamento papel → arquivo
+## Mapeamento papel → fonte
 
-O tema Windows cobre **lugares, unidades e tipos de arquivo**: o repositório só tem ícones de objetos coloridos (pastas, unidades, tipos de arquivo, emblemas, aplicativos), **não glifos de comando**. Cada papel do app sem arquivo equivalente usa o ícone **Fluent do mesmo papel** (por papel, sem quebrar nada). Total de papéis do app: 167; com equivalente Windows: 48; só Fluent: 119. Os nomes entre crases são os papéis do app (nomes do mapeamento Fluent; os sinônimos freedesktop de cada papel estão em `tools/icons/windows-icon-roles.json`). Caminhos relativos a `Icons/` do commit fixado.
+Gerado por `tools/icons/role_sources.py` (verificado por `windows-icons-contract`; a tabela local com as imagens fica em `.state/p8/final-shots-w16/`, fora do git). Os nomes entre crases são os papéis do app (nomes do mapeamento Fluent/redesenho; os sinônimos freedesktop de cada papel estão em `tools/icons/windows-icon-roles.json` e em `icons/clean/mapping.json`). Arquivos do Hayden relativos a `Icons/` do commit fixado. **Fluent** só aparece onde o papel não tem Hayden nem redesenho: `filter`, `link`, `new-folder`, `open` e `usb` (com SVG Fluent) e `give-access-to`, `history`, `send-to`, `stop`, `unpin` (nem o Fluent tem SVG: o app desenha com o próprio painter).
 
-### Árvore e lugares (Este Computador, Rede, Lixeira, unidades): 33 de 43 papéis com ícone do Windows
+<!-- BEGIN role-sources (generated by tools/icons/role_sources.py) -->
 
-| Papel (nome do app) | Arquivo no repositório (`Icons/…`) |
-|---|---|
-| `expand` | — (fica em **Fluent**) |
-| `collapse` | — (fica em **Fluent**) |
-| `home` | — (fica em **Fluent**) |
-| `desktop` | `folders/desktop.ico` |
-| `downloads` | `folders/downloads.ico` |
-| `documents` | `folders/documents.ico` |
-| `pictures` | `folders/pictures.ico` |
-| `music` | `folders/music.ico` |
-| `videos` | `folders/videos.ico` |
-| `computer` | `devices/monitors/monitor.ico` |
-| `drive` | `devices/drives/drive.ico` |
-| `usb` | — (fica em **Fluent**) |
-| `optical-drive` | `devices/drives/disc.ico` |
-| `network` | `folders/network.ico` |
-| `trash` | `objects/recyclebinempty.ico` |
-| `onedrive` | `folders/onedrive.ico` |
-| `favorites` | `folders/favorites.ico` |
-| `shared-folder` | `folders/share.ico` |
-| `folder` | `folders/folder.ico` |
-| `folder-open` | `folders/folder.ico` |
-| `folder-empty` | `folders/folder.ico` |
-| `folder-with-items` | `folders/filled.ico` |
-| `folder-zip` | `folders/zip.ico` |
-| `drive-system` | `devices/drives/windows.ico` |
-| `drive-network` | `devices/drives/network.ico` |
-| `drive-network-disconnected` | `devices/drives/networkdelete.ico` |
-| `recycle-bin-empty` | `objects/recyclebinempty.ico` |
-| `recycle-bin-full` | `objects/recyclebinfull.ico` |
-| `pin` | — (fica em **Fluent**) |
-| `folder-hidden` | — (fica em **Fluent**) |
-| `folder-contacts` | `folders/contacts.ico` |
-| `folder-saved-games` | `folders/games.ico` |
-| `folder-links` | `folders/links.ico` |
-| `folder-searches` | `folders/search.ico` |
-| `library-documents` | `objects/libraries/documents.ico` |
-| `library-pictures` | `objects/libraries/pictures.ico` |
-| `library-music` | `objects/libraries/music.ico` |
-| `library-videos` | `objects/libraries/videos.ico` |
-| `tree-expand` | — (fica em **Fluent**) |
-| `pin-nav` | — (fica em **Fluent**) |
-| `pin-to-quick-access` | — (fica em **Fluent**) |
-| `add-to-favorites` | — (fica em **Fluent**) |
-| `user-home` | `folders/user.ico` |
+Papéis: **167**. Fonte no tema Windows: **Hayden 48** · **Redesenho 109** · **Fluent 10** (5 com SVG Fluent, 5 sem SVG: o app usa o próprio painter).
 
-### Tipos de arquivo: 13 de 30 papéis com ícone do Windows
+#### Árvore e lugares (Este Computador, Rede, Lixeira, unidades): 43 papéis (Hayden 33, Redesenho 9, Fluent 1)
 
-| Papel (nome do app) | Arquivo no repositório (`Icons/…`) |
-|---|---|
-| `document-generic` | `files/generic.ico` |
-| `text-document` | `files/text.ico` |
-| `document-word` | — (fica em **Fluent**) |
-| `spreadsheet` | — (fica em **Fluent**) |
-| `presentation` | — (fica em **Fluent**) |
-| `pdf` | — (fica em **Fluent**) |
-| `image` | `files/image.ico` |
-| `audio` | `files/audio.ico` |
-| `video` | `files/video.ico` |
-| `archive` | `folders/zip.ico` |
-| `code` | — (fica em **Fluent**) |
-| `executable` | `files/windowprogram.ico` |
-| `csv` | — (fica em **Fluent**) |
-| `shortcut` | — (fica em **Fluent**) |
-| `font` | `files/font.ico` |
-| `database` | — (fica em **Fluent**) |
-| `disk-image` | — (fica em **Fluent**) |
-| `unknown` | `files/generic.ico` |
-| `file-unknown` | `files/generic.ico` |
-| `file-lnk-overlay` | `emblems/shortcutsmall.ico` |
-| `file-bat` | — (fica em **Fluent**) |
-| `file-config` | `files/configuration.ico` |
-| `file-css` | — (fica em **Fluent**) |
-| `file-dll` | — (fica em **Fluent**) |
-| `file-hidden` | — (fica em **Fluent**) |
-| `file-msi` | — (fica em **Fluent**) |
-| `file-ps1` | — (fica em **Fluent**) |
-| `file-url` | — (fica em **Fluent**) |
-| `file-web` | — (fica em **Fluent**) |
-| `file-zero` | `files/generic.ico` |
+| Papel (nome do app) | Fonte | Arquivo |
+|---|---|---|
+| `add-to-favorites` | Redesenho | `icons/clean/svg/add-to-favorites.svg` |
+| `collapse` | Redesenho | `icons/clean/svg/collapse.svg` |
+| `computer` | Hayden | `Icons/devices/monitors/monitor.ico` (também redesenhado; o Hayden vence) |
+| `desktop` | Hayden | `Icons/folders/desktop.ico` (também redesenhado; o Hayden vence) |
+| `documents` | Hayden | `Icons/folders/documents.ico` (também redesenhado; o Hayden vence) |
+| `downloads` | Hayden | `Icons/folders/downloads.ico` (também redesenhado; o Hayden vence) |
+| `drive` | Hayden | `Icons/devices/drives/drive.ico` (também redesenhado; o Hayden vence) |
+| `drive-network` | Hayden | `Icons/devices/drives/network.ico` (também redesenhado; o Hayden vence) |
+| `drive-network-disconnected` | Hayden | `Icons/devices/drives/networkdelete.ico` (também redesenhado; o Hayden vence) |
+| `drive-system` | Hayden | `Icons/devices/drives/windows.ico` (também redesenhado; o Hayden vence) |
+| `expand` | Redesenho | `icons/clean/svg/expand.svg` |
+| `favorites` | Hayden | `Icons/folders/favorites.ico` (também redesenhado; o Hayden vence) |
+| `folder` | Hayden | `Icons/folders/folder.ico` (também redesenhado; o Hayden vence) |
+| `folder-contacts` | Hayden | `Icons/folders/contacts.ico` (também redesenhado; o Hayden vence) |
+| `folder-empty` | Hayden | `Icons/folders/folder.ico` (também redesenhado; o Hayden vence) |
+| `folder-hidden` | Redesenho | `icons/clean/svg/folder-hidden.svg` |
+| `folder-links` | Hayden | `Icons/folders/links.ico` (também redesenhado; o Hayden vence) |
+| `folder-open` | Hayden | `Icons/folders/folder.ico` (também redesenhado; o Hayden vence) |
+| `folder-saved-games` | Hayden | `Icons/folders/games.ico` (também redesenhado; o Hayden vence) |
+| `folder-searches` | Hayden | `Icons/folders/search.ico` (também redesenhado; o Hayden vence) |
+| `folder-with-items` | Hayden | `Icons/folders/filled.ico` (também redesenhado; o Hayden vence) |
+| `folder-zip` | Hayden | `Icons/folders/zip.ico` (também redesenhado; o Hayden vence) |
+| `home` | Redesenho | `icons/clean/svg/home.svg` |
+| `library-documents` | Hayden | `Icons/objects/libraries/documents.ico` (também redesenhado; o Hayden vence) |
+| `library-music` | Hayden | `Icons/objects/libraries/music.ico` (também redesenhado; o Hayden vence) |
+| `library-pictures` | Hayden | `Icons/objects/libraries/pictures.ico` (também redesenhado; o Hayden vence) |
+| `library-videos` | Hayden | `Icons/objects/libraries/videos.ico` (também redesenhado; o Hayden vence) |
+| `music` | Hayden | `Icons/folders/music.ico` (também redesenhado; o Hayden vence) |
+| `network` | Hayden | `Icons/folders/network.ico` (também redesenhado; o Hayden vence) |
+| `onedrive` | Hayden | `Icons/folders/onedrive.ico` |
+| `optical-drive` | Hayden | `Icons/devices/drives/disc.ico` (também redesenhado; o Hayden vence) |
+| `pictures` | Hayden | `Icons/folders/pictures.ico` (também redesenhado; o Hayden vence) |
+| `pin` | Redesenho | `icons/clean/svg/pin.svg` |
+| `pin-nav` | Redesenho | `icons/clean/svg/pin-nav.svg` |
+| `pin-to-quick-access` | Redesenho | `icons/clean/svg/pin-to-quick-access.svg` |
+| `recycle-bin-empty` | Hayden | `Icons/objects/recyclebinempty.ico` (também redesenhado; o Hayden vence) |
+| `recycle-bin-full` | Hayden | `Icons/objects/recyclebinfull.ico` (também redesenhado; o Hayden vence) |
+| `shared-folder` | Hayden | `Icons/folders/share.ico` (também redesenhado; o Hayden vence) |
+| `trash` | Hayden | `Icons/objects/recyclebinempty.ico` (também redesenhado; o Hayden vence) |
+| `tree-expand` | Redesenho | `icons/clean/svg/tree-expand.svg` |
+| `usb` | Fluent | `icons/fluent/svg/ic_fluent_usb_stick_24_filled.svg` |
+| `user-home` | Hayden | `Icons/folders/user.ico` |
+| `videos` | Hayden | `Icons/folders/videos.ico` (também redesenhado; o Hayden vence) |
 
-### Barra de comandos: 0 de 56 papéis com ícone do Windows
+#### Barra de comandos: 56 papéis (Hayden 0, Redesenho 47, Fluent 9)
 
-| Papel (nome do app) | Arquivo no repositório (`Icons/…`) |
-|---|---|
-| `plus` | — (fica em **Fluent**) |
-| `new` | — (fica em **Fluent**) |
-| `cut` | — (fica em **Fluent**) |
-| `copy` | — (fica em **Fluent**) |
-| `paste` | — (fica em **Fluent**) |
-| `rename` | — (fica em **Fluent**) |
-| `share` | — (fica em **Fluent**) |
-| `delete` | — (fica em **Fluent**) |
-| `sort` | — (fica em **Fluent**) |
-| `view` | — (fica em **Fluent**) |
-| `more` | — (fica em **Fluent**) |
-| `properties` | — (fica em **Fluent**) |
-| `open` | — (fica em **Fluent**) |
-| `filter` | — (fica em **Fluent**) |
-| `new-folder` | — (fica em **Fluent**) |
-| `link` | — (fica em **Fluent**) |
-| `select-all` | — (fica em **Fluent**) |
-| `select-none` | — (fica em **Fluent**) |
-| `invert-selection` | — (fica em **Fluent**) |
-| `view-details` | — (fica em **Fluent**) |
-| `view-list` | — (fica em **Fluent**) |
-| `view-tiles` | — (fica em **Fluent**) |
-| `view-content` | — (fica em **Fluent**) |
-| `view-large-icons` | — (fica em **Fluent**) |
-| `view-medium-icons` | — (fica em **Fluent**) |
-| `view-small-icons` | — (fica em **Fluent**) |
-| `compress-to-zip` | — (fica em **Fluent**) |
-| `extract-all` | — (fica em **Fluent**) |
-| `unpin` | — (fica em **Fluent**) |
-| `stop` | — (fica em **Fluent**) |
-| `history` | — (fica em **Fluent**) |
-| `open-with` | — (fica em **Fluent**) |
-| `send-to` | — (fica em **Fluent**) |
-| `open-in-new-window` | — (fica em **Fluent**) |
-| `copy-as-path` | — (fica em **Fluent**) |
-| `give-access-to` | — (fica em **Fluent**) |
-| `send-to-phone` | — (fica em **Fluent**) |
-| `open-file-location` | — (fica em **Fluent**) |
-| `ai-actions` | — (fica em **Fluent**) |
-| `set-as-wallpaper` | — (fica em **Fluent**) |
-| `rotate-right` | — (fica em **Fluent**) |
-| `rotate-left` | — (fica em **Fluent**) |
-| `group-by` | — (fica em **Fluent**) |
-| `view-extra-large-icons` | — (fica em **Fluent**) |
-| `menu-view-large-icons` | — (fica em **Fluent**) |
-| `menu-view-details` | — (fica em **Fluent**) |
-| `view-compact` | — (fica em **Fluent**) |
-| `show-item-checkboxes` | — (fica em **Fluent**) |
-| `show-file-extensions` | — (fica em **Fluent**) |
-| `show-hidden-items` | — (fica em **Fluent**) |
-| `settings` | — (fica em **Fluent**) |
-| `recycle-restore-all` | — (fica em **Fluent**) |
-| `recycle-restore-selected` | — (fica em **Fluent**) |
-| `eject` | — (fica em **Fluent**) |
-| `recycle-empty` | — (fica em **Fluent**) |
-| `terminal` | — (fica em **Fluent**) |
+| Papel (nome do app) | Fonte | Arquivo |
+|---|---|---|
+| `ai-actions` | Redesenho | `icons/clean/svg/ai-actions.svg` |
+| `compress-to-zip` | Redesenho | `icons/clean/svg/compress-to-zip.svg` |
+| `copy` | Redesenho | `icons/clean/svg/copy.svg` |
+| `copy-as-path` | Redesenho | `icons/clean/svg/copy-as-path.svg` |
+| `cut` | Redesenho | `icons/clean/svg/cut.svg` |
+| `delete` | Redesenho | `icons/clean/svg/delete.svg` |
+| `eject` | Redesenho | `icons/clean/svg/eject.svg` |
+| `extract-all` | Redesenho | `icons/clean/svg/extract-all.svg` |
+| `filter` | Fluent | `icons/fluent/svg/ic_fluent_filter_24_regular.svg` |
+| `give-access-to` | Fluent (sem SVG: painter do app) | — (o app desenha com o próprio painter) |
+| `group-by` | Redesenho | `icons/clean/svg/group-by.svg` |
+| `history` | Fluent (sem SVG: painter do app) | — (o app desenha com o próprio painter) |
+| `invert-selection` | Redesenho | `icons/clean/svg/invert-selection.svg` |
+| `link` | Fluent | `icons/fluent/svg/ic_fluent_link_24_regular.svg` |
+| `menu-view-details` | Redesenho | `icons/clean/svg/menu-view-details.svg` |
+| `menu-view-large-icons` | Redesenho | `icons/clean/svg/menu-view-large-icons.svg` |
+| `more` | Redesenho | `icons/clean/svg/more.svg` |
+| `new` | Redesenho | `icons/clean/svg/new.svg` |
+| `new-folder` | Fluent | `icons/fluent/svg/ic_fluent_folder_add_24_regular.svg` |
+| `open` | Fluent | `icons/fluent/svg/ic_fluent_open_24_regular.svg` |
+| `open-file-location` | Redesenho | `icons/clean/svg/open-file-location.svg` |
+| `open-in-new-window` | Redesenho | `icons/clean/svg/open-in-new-window.svg` |
+| `open-with` | Redesenho | `icons/clean/svg/open-with.svg` |
+| `paste` | Redesenho | `icons/clean/svg/paste.svg` |
+| `plus` | Redesenho | `icons/clean/svg/plus.svg` |
+| `properties` | Redesenho | `icons/clean/svg/properties.svg` |
+| `recycle-empty` | Redesenho | `icons/clean/svg/recycle-empty.svg` |
+| `recycle-restore-all` | Redesenho | `icons/clean/svg/recycle-restore-all.svg` |
+| `recycle-restore-selected` | Redesenho | `icons/clean/svg/recycle-restore-selected.svg` |
+| `rename` | Redesenho | `icons/clean/svg/rename.svg` |
+| `rotate-left` | Redesenho | `icons/clean/svg/rotate-left.svg` |
+| `rotate-right` | Redesenho | `icons/clean/svg/rotate-right.svg` |
+| `select-all` | Redesenho | `icons/clean/svg/select-all.svg` |
+| `select-none` | Redesenho | `icons/clean/svg/select-none.svg` |
+| `send-to` | Fluent (sem SVG: painter do app) | — (o app desenha com o próprio painter) |
+| `send-to-phone` | Redesenho | `icons/clean/svg/send-to-phone.svg` |
+| `set-as-wallpaper` | Redesenho | `icons/clean/svg/set-as-wallpaper.svg` |
+| `settings` | Redesenho | `icons/clean/svg/settings.svg` |
+| `share` | Redesenho | `icons/clean/svg/share.svg` |
+| `show-file-extensions` | Redesenho | `icons/clean/svg/show-file-extensions.svg` |
+| `show-hidden-items` | Redesenho | `icons/clean/svg/show-hidden-items.svg` |
+| `show-item-checkboxes` | Redesenho | `icons/clean/svg/show-item-checkboxes.svg` |
+| `sort` | Redesenho | `icons/clean/svg/sort.svg` |
+| `stop` | Fluent (sem SVG: painter do app) | — (o app desenha com o próprio painter) |
+| `terminal` | Redesenho | `icons/clean/svg/terminal.svg` |
+| `unpin` | Fluent (sem SVG: painter do app) | — (o app desenha com o próprio painter) |
+| `view` | Redesenho | `icons/clean/svg/view.svg` |
+| `view-compact` | Redesenho | `icons/clean/svg/view-compact.svg` |
+| `view-content` | Redesenho | `icons/clean/svg/view-content.svg` |
+| `view-details` | Redesenho | `icons/clean/svg/view-details.svg` |
+| `view-extra-large-icons` | Redesenho | `icons/clean/svg/view-extra-large-icons.svg` |
+| `view-large-icons` | Redesenho | `icons/clean/svg/view-large-icons.svg` |
+| `view-list` | Redesenho | `icons/clean/svg/view-list.svg` |
+| `view-medium-icons` | Redesenho | `icons/clean/svg/view-medium-icons.svg` |
+| `view-small-icons` | Redesenho | `icons/clean/svg/view-small-icons.svg` |
+| `view-tiles` | Redesenho | `icons/clean/svg/view-tiles.svg` |
 
-### Navegação: 0 de 24 papéis com ícone do Windows
+#### Janela e diálogos: 14 papéis (Hayden 2, Redesenho 12, Fluent 0)
 
-| Papel (nome do app) | Arquivo no repositório (`Icons/…`) |
-|---|---|
-| `back` | — (fica em **Fluent**) |
-| `forward` | — (fica em **Fluent**) |
-| `up` | — (fica em **Fluent**) |
-| `refresh` | — (fica em **Fluent**) |
-| `search` | — (fica em **Fluent**) |
-| `tab-close` | — (fica em **Fluent**) |
-| `tab-new` | — (fica em **Fluent**) |
-| `chevron-right` | — (fica em **Fluent**) |
-| `chevron-left` | — (fica em **Fluent**) |
-| `chevron-down` | — (fica em **Fluent**) |
-| `chevron-up` | — (fica em **Fluent**) |
-| `sort-asc` | — (fica em **Fluent**) |
-| `sort-desc` | — (fica em **Fluent**) |
-| `see-more` | — (fica em **Fluent**) |
-| `search-clear` | — (fica em **Fluent**) |
-| `header-sort-asc` | — (fica em **Fluent**) |
-| `header-sort-desc` | — (fica em **Fluent**) |
-| `open-in-new-tab` | — (fica em **Fluent**) |
-| `show-more-options` | — (fica em **Fluent**) |
-| `menu-chevron-right` | — (fica em **Fluent**) |
-| `addressbar-home` | — (fica em **Fluent**) |
-| `addressbar-gallery` | — (fica em **Fluent**) |
-| `addressbar-computer` | — (fica em **Fluent**) |
-| `addressbar-network` | — (fica em **Fluent**) |
+| Papel (nome do app) | Fonte | Arquivo |
+|---|---|---|
+| `check` | Redesenho | `icons/clean/svg/check.svg` |
+| `checkbox-checked` | Redesenho | `icons/clean/svg/checkbox-checked.svg` |
+| `checkbox-unchecked` | Redesenho | `icons/clean/svg/checkbox-unchecked.svg` |
+| `close` | Redesenho | `icons/clean/svg/close.svg` |
+| `dialog-file-delete` | Hayden | `Icons/files/delete.ico` (também redesenhado; o Hayden vence) |
+| `dialog-warning` | Hayden | `Icons/emblems/alert.ico` (também redesenhado; o Hayden vence) |
+| `maximize` | Redesenho | `icons/clean/svg/maximize.svg` |
+| `menu-check` | Redesenho | `icons/clean/svg/menu-check.svg` |
+| `minimize` | Redesenho | `icons/clean/svg/minimize.svg` |
+| `panel-details` | Redesenho | `icons/clean/svg/panel-details.svg` |
+| `panel-nav` | Redesenho | `icons/clean/svg/panel-nav.svg` |
+| `panel-preview` | Redesenho | `icons/clean/svg/panel-preview.svg` |
+| `radio-bullet` | Redesenho | `icons/clean/svg/radio-bullet.svg` |
+| `restore` | Redesenho | `icons/clean/svg/restore.svg` |
 
-### Janela e diálogos: 2 de 14 papéis com ícone do Windows
+#### Navegação (barra de endereços, abas, setas, ordenação): 24 papéis (Hayden 0, Redesenho 24, Fluent 0)
 
-| Papel (nome do app) | Arquivo no repositório (`Icons/…`) |
-|---|---|
-| `minimize` | — (fica em **Fluent**) |
-| `maximize` | — (fica em **Fluent**) |
-| `restore` | — (fica em **Fluent**) |
-| `close` | — (fica em **Fluent**) |
-| `panel-nav` | — (fica em **Fluent**) |
-| `panel-details` | — (fica em **Fluent**) |
-| `panel-preview` | — (fica em **Fluent**) |
-| `check` | — (fica em **Fluent**) |
-| `radio-bullet` | — (fica em **Fluent**) |
-| `checkbox-unchecked` | — (fica em **Fluent**) |
-| `checkbox-checked` | — (fica em **Fluent**) |
-| `menu-check` | — (fica em **Fluent**) |
-| `dialog-warning` | `emblems/alert.ico` |
-| `dialog-file-delete` | `files/delete.ico` |
+| Papel (nome do app) | Fonte | Arquivo |
+|---|---|---|
+| `addressbar-computer` | Redesenho | `icons/clean/svg/addressbar-computer.svg` |
+| `addressbar-gallery` | Redesenho | `icons/clean/svg/addressbar-gallery.svg` |
+| `addressbar-home` | Redesenho | `icons/clean/svg/addressbar-home.svg` |
+| `addressbar-network` | Redesenho | `icons/clean/svg/addressbar-network.svg` |
+| `back` | Redesenho | `icons/clean/svg/back.svg` |
+| `chevron-down` | Redesenho | `icons/clean/svg/chevron-down.svg` |
+| `chevron-left` | Redesenho | `icons/clean/svg/chevron-left.svg` |
+| `chevron-right` | Redesenho | `icons/clean/svg/chevron-right.svg` |
+| `chevron-up` | Redesenho | `icons/clean/svg/chevron-up.svg` |
+| `forward` | Redesenho | `icons/clean/svg/forward.svg` |
+| `header-sort-asc` | Redesenho | `icons/clean/svg/header-sort-asc.svg` |
+| `header-sort-desc` | Redesenho | `icons/clean/svg/header-sort-desc.svg` |
+| `menu-chevron-right` | Redesenho | `icons/clean/svg/menu-chevron-right.svg` |
+| `open-in-new-tab` | Redesenho | `icons/clean/svg/open-in-new-tab.svg` |
+| `refresh` | Redesenho | `icons/clean/svg/refresh.svg` |
+| `search` | Redesenho | `icons/clean/svg/search.svg` |
+| `search-clear` | Redesenho | `icons/clean/svg/search-clear.svg` |
+| `see-more` | Redesenho | `icons/clean/svg/see-more.svg` |
+| `show-more-options` | Redesenho | `icons/clean/svg/show-more-options.svg` |
+| `sort-asc` | Redesenho | `icons/clean/svg/sort-asc.svg` |
+| `sort-desc` | Redesenho | `icons/clean/svg/sort-desc.svg` |
+| `tab-close` | Redesenho | `icons/clean/svg/tab-close.svg` |
+| `tab-new` | Redesenho | `icons/clean/svg/tab-new.svg` |
+| `up` | Redesenho | `icons/clean/svg/up.svg` |
 
-### O que ficou sem equivalente, em resumo
+#### Tipos de arquivo: 30 papéis (Hayden 13, Redesenho 17, Fluent 0)
 
-* **Barra de comandos (56), navegação (24) e janela/diálogos (12 de 14)**: o repositório não tem glifos monocromáticos de comando (Voltar, Novo, Recortar, Copiar, Colar, Renomear, Compartilhar, Excluir, Classificar, Exibir, Detalhes, chevrons, botões de janela, caixas de seleção). Há objetos coloridos que lembram alguns (`objects/scissors`, `files/copy`, `objects/clipboard`, `emblems/share`, `emblems/refresh`, `objects/pin`, `objects/magnifier`), mas misturar esses ícones coloridos de 32+ px num glifo de 16–20 px quebraria a barra; **não foram usados**.
-* **Lugares e tipos de arquivo**: sem arquivo no repositório para papéis como `usb`, `pdf`, `spreadsheet`, `presentation`, `code`, `csv`, `database`, `disk-image`, `shortcut`: ficam em Fluent.
-* Mistura no mesmo painel (ícone Windows para pastas, Fluent para o resto) é esperada e documentada na interface pela nota do combo.
+| Papel (nome do app) | Fonte | Arquivo |
+|---|---|---|
+| `archive` | Hayden | `Icons/folders/zip.ico` (também redesenhado; o Hayden vence) |
+| `audio` | Hayden | `Icons/files/audio.ico` (também redesenhado; o Hayden vence) |
+| `code` | Redesenho | `icons/clean/svg/code.svg` |
+| `csv` | Redesenho | `icons/clean/svg/csv.svg` |
+| `database` | Redesenho | `icons/clean/svg/database.svg` |
+| `disk-image` | Redesenho | `icons/clean/svg/disk-image.svg` |
+| `document-generic` | Hayden | `Icons/files/generic.ico` (também redesenhado; o Hayden vence) |
+| `document-word` | Redesenho | `icons/clean/svg/document-word.svg` |
+| `executable` | Hayden | `Icons/files/windowprogram.ico` (também redesenhado; o Hayden vence) |
+| `file-bat` | Redesenho | `icons/clean/svg/file-bat.svg` |
+| `file-config` | Hayden | `Icons/files/configuration.ico` (também redesenhado; o Hayden vence) |
+| `file-css` | Redesenho | `icons/clean/svg/file-css.svg` |
+| `file-dll` | Redesenho | `icons/clean/svg/file-dll.svg` |
+| `file-hidden` | Redesenho | `icons/clean/svg/file-hidden.svg` |
+| `file-lnk-overlay` | Hayden | `Icons/emblems/shortcutsmall.ico` (também redesenhado; o Hayden vence) |
+| `file-msi` | Redesenho | `icons/clean/svg/file-msi.svg` |
+| `file-ps1` | Redesenho | `icons/clean/svg/file-ps1.svg` |
+| `file-unknown` | Hayden | `Icons/files/generic.ico` (também redesenhado; o Hayden vence) |
+| `file-url` | Redesenho | `icons/clean/svg/file-url.svg` |
+| `file-web` | Redesenho | `icons/clean/svg/file-web.svg` |
+| `file-zero` | Hayden | `Icons/files/generic.ico` (também redesenhado; o Hayden vence) |
+| `font` | Hayden | `Icons/files/font.ico` (também redesenhado; o Hayden vence) |
+| `image` | Hayden | `Icons/files/image.ico` (também redesenhado; o Hayden vence) |
+| `pdf` | Redesenho | `icons/clean/svg/pdf.svg` |
+| `presentation` | Redesenho | `icons/clean/svg/presentation.svg` |
+| `shortcut` | Redesenho | `icons/clean/svg/shortcut.svg` |
+| `spreadsheet` | Redesenho | `icons/clean/svg/spreadsheet.svg` |
+| `text-document` | Hayden | `Icons/files/text.ico` (também redesenhado; o Hayden vence) |
+| `unknown` | Hayden | `Icons/files/generic.ico` (também redesenhado; o Hayden vence) |
+| `video` | Hayden | `Icons/files/video.ico` (também redesenhado; o Hayden vence) |
+
+<!-- END role-sources -->
+
 
 ## Histórico
 
-Os documentos de ondas anteriores (`bars-alignment.md`, `hover-states.md`, `lists-wave6.md`, `details-pane.md`, `this-computer-page.md`, `window-corners.md`, `test-sigterm-segfaults.md`, `transient-menus.md`…) citam o tema «clean» e os sabores de build `clean|fluent` (`EXPLORER_ICON_THEME`, CTest `*-clean*`). Isso é **histórico**: a onda 15 removeu o tema, a opção de build e esses testes; existe um único sabor de build (Fluent) e o `.state/gate.sh` roda um só. Os documentos de processo do clean (`icons-clean*.md`, `icon-cleanroom-process.md`) foram apagados com os SVGs.
+Os documentos de ondas anteriores (`bars-alignment.md`, `hover-states.md`, `lists-wave6.md`, `details-pane.md`, `this-computer-page.md`, `window-corners.md`, `test-sigterm-segfaults.md`, `transient-menus.md`…) citam o tema «clean» e os sabores de build `clean|fluent` (`EXPLORER_ICON_THEME`, CTest `*-clean*`). Isso é **histórico**: a onda 15 removeu o tema como escolha, a opção de build, a caixa «redesenhados» e esses testes; existe um único sabor de build e o `.state/gate.sh` roda um só. A onda 16 trouxe de volta **só a arte** (`icons/clean`, gerador e verificador de clean room) como camada 2 do tema Windows; nenhum seletor voltou (`EXPLORER_ICON_THEME`, `Appearance/IconSet`, `setCleanIconSet`). Os documentos de processo do clean (`icons-clean*.md`, `icon-cleanroom-process.md`) foram apagados com os SVGs.
