@@ -564,11 +564,16 @@ private Q_SLOTS:
     // unknown file of the user: it is never offered, and the heading names the real type instead of the extension.
     void aGenericTypeIsNeverRecordedAsTheDefault_data() {
         QTest::addColumn<int>("mode");
-        QTest::newRow("Sempre / Só uma vez") << int(ExplorerAppChooser::Mode::AlwaysOrOnce);
-        QTest::newRow("Definir padrão") << int(ExplorerAppChooser::Mode::SetDefault);
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("Sempre / Só uma vez, light") << int(ExplorerAppChooser::Mode::AlwaysOrOnce) << false;
+        QTest::newRow("Sempre / Só uma vez, dark") << int(ExplorerAppChooser::Mode::AlwaysOrOnce) << true;
+        QTest::newRow("Definir padrão, light") << int(ExplorerAppChooser::Mode::SetDefault) << false;
+        QTest::newRow("Definir padrão, dark") << int(ExplorerAppChooser::Mode::SetDefault) << true;
     }
     void aGenericTypeIsNeverRecordedAsTheDefault() {
         QFETCH(int, mode);
+        QFETCH(bool, dark);
+        QApplication::setPalette(appPalette(dark));
         const auto m = ExplorerAppChooser::Mode(mode);
         const QString mime = QStringLiteral("application/octet-stream");
         auto defaultId = [&] {
@@ -595,6 +600,7 @@ private Q_SLOTS:
             if(m == ExplorerAppChooser::Mode::SetDefault && !heading.contains(typeOf(mime))) problems << QStringLiteral("heading does not name the type: ") + heading;
             if(record->isEnabled()) { problems << QStringLiteral("the button that records the association is enabled for a generic type"); return; }   // NOT clicked
             if(record->toolTip().isEmpty()) problems << QStringLiteral("the disabled button has no reason");
+            save(c->grab(), QStringLiteral("chooser-generic-%1-%2").arg(m == ExplorerAppChooser::Mode::SetDefault ? QStringLiteral("setdefault") : QStringLiteral("always"), dark ? QStringLiteral("dark") : QStringLiteral("light")));
             QTest::mouseClick(record, Qt::LeftButton);
             QTest::keyClick(c->findChild<QListWidget*>(QStringLiteral("chooserList")), Qt::Key_Return);   // itemActivated: the harmless answer only
             if(m == ExplorerAppChooser::Mode::SetDefault) { if(!c->isVisible()) problems << QStringLiteral("Enter in 'Definir padrão' mode closed it (recorded?)"); return; }
