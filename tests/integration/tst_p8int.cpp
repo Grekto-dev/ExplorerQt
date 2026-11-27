@@ -38,6 +38,7 @@
 #include <memory>
 
 using namespace PCManFM;
+namespace AI = PCManFM::ExplorerAddressIcon;
 
 namespace {
 constexpr double kGiB = 1024.0 * 1024.0 * 1024.0;
@@ -300,12 +301,12 @@ private Q_SLOTS:
     }
 
     // (c) address bar (grouped breadcrumb + silhouette) on computer:///
-    void addressBarShowsTheComputerIconAndTheGroupOnTheComputerPage_data() {
+    void addressBarShowsTheComputerSilhouetteAndTheGroupOnTheComputerPage_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("claro") << false;
         QTest::newRow("escuro") << true;
     }
-    void addressBarShowsTheComputerIconAndTheGroupOnTheComputerPage() {
+    void addressBarShowsTheComputerSilhouetteAndTheGroupOnTheComputerPage() {
         QFETCH(bool, dark);
         auto w = openComputer(dark ? darkPalette() : lightPalette());
         auto* bar = w->findChild<Fm::PathBar*>();
@@ -316,7 +317,7 @@ private Q_SLOTS:
         auto* area = bar->findChild<QScrollArea*>();
         QVERIFY(area);
         QTRY_VERIFY((seg = area->widget()->layout()->count() ? qobject_cast<QToolButton*>(area->widget()->layout()->itemAt(0)->widget()) : nullptr) != nullptr);
-        QTRY_VERIFY(seg->property("explorerAddressIcon").toBool());
+        QTRY_COMPARE(seg->property("explorerAddressKind").toInt(), int(AI::Kind::Computer));
         QVERIFY(!seg->icon().isNull());
         QVERIFY(seg->isVisible());
         // the crumb reads "Este Computador" beside the silhouette (a non-native root keeps its text), nothing clipped
@@ -325,10 +326,10 @@ private Q_SLOTS:
         // navigating into a drive and back: the glyph follows (computer -> folder keeps the monitor, home -> house)
         TabPage* tab = w->currentPage();
         w->chdir(Fm::FilePath::fromLocalPath(QDir::homePath().toUtf8().constData()));
-        QTRY_VERIFY(qobject_cast<QToolButton*>(area->widget()->layout()->itemAt(0)->widget())->property("explorerAddressIcon").toBool());
+        QTRY_COMPARE(qobject_cast<QToolButton*>(area->widget()->layout()->itemAt(0)->widget())->property("explorerAddressKind").toInt(), int(AI::Kind::Home));
         w->findChild<QAction*>(QStringLiteral("actionGoBack"))->trigger();   // the toolbar/Alt+Left path of the app
         QTRY_VERIFY(tab->isComputerPage());
-        QTRY_VERIFY(qobject_cast<QToolButton*>(area->widget()->layout()->itemAt(0)->widget())->property("explorerAddressIcon").toBool());
+        QTRY_COMPARE(qobject_cast<QToolButton*>(area->widget()->layout()->itemAt(0)->widget())->property("explorerAddressKind").toInt(), int(AI::Kind::Computer));
         QCOMPARE(QString::fromUtf8(bar->path().toString().get()), QStringLiteral("computer:///"));
         QTRY_COMPARE(qobject_cast<QToolButton*>(area->widget()->layout()->itemAt(0)->widget())->text(), QStringLiteral("Este Computador"));
         // the search box reads "Pesquisar em Este Computador" and the breadcrumb still has the pointer behaviour of the folder pages

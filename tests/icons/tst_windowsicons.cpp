@@ -510,7 +510,8 @@ private Q_SLOTS:
         QCOMPARE(download().result, Result::Ok);
         const QImage fluentFolder = ExplorerIcons::icon(QStringLiteral("folder")).pixmap(32, 32).toImage();
         const QImage fluentPdf = ExplorerIcons::icon(QStringLiteral("pdf")).pixmap(32, 32).toImage();
-        QVERIFY(!fluentFolder.isNull() && !fluentPdf.isNull());
+        const QImage fluentUsb = ExplorerIcons::icon(QStringLiteral("usb")).pixmap(32, 32).toImage();
+        QVERIFY(!fluentFolder.isNull() && !fluentPdf.isNull() && !fluentUsb.isNull());
         QVERIFY(!near(centre(fluentFolder), red_));
         QVERIFY(ExplorerIcons::icon(QStringLiteral("drive-system")).isNull());          // a Windows-only role is no icon in Fluent
         QVERIFY(!ExplorerIcons::windowsSetActive());
@@ -526,9 +527,11 @@ private Q_SLOTS:
         QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("inode-directory")).pixmap(24, 24).toImage()), red_));   // aliases too
         QVERIFY(!ExplorerIcons::icon(QStringLiteral("drive-system")).isNull());
         QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("drive-system")).pixmap(16, 16).toImage()), green_));
-        QCOMPARE(ExplorerIcons::icon(QStringLiteral("pdf")).pixmap(32, 32).toImage(), fluentPdf);                       // no equivalent: Fluent, unchanged
+        // w16: no Hayden icon -> OUR redraw (not Fluent); only a role with neither (usb) keeps its Fluent icon, unchanged
+        QVERIFY(ExplorerIcons::icon(QStringLiteral("pdf")).pixmap(32, 32).toImage() != fluentPdf);
+        QCOMPARE(ExplorerIcons::icon(QStringLiteral("usb")).pixmap(32, 32).toImage(), fluentUsb);
         QCOMPARE(QIcon::themeName(), WindowsIcons::themeName());
-        QVERIFY(QIcon::fallbackThemeName().startsWith(QStringLiteral("win11-fluent")));
+        QVERIFY(QIcon::fallbackThemeName().startsWith(QStringLiteral("win11-redrawn")));   // which inherits Fluent
         QVERIFY(near(centre(QIcon::fromTheme(QStringLiteral("text-x-generic")).pixmap(32, 32).toImage()), blue_));      // file views resolve through the theme
 
         ExplorerIcons::setWindowsSetPreferred(false);
@@ -553,7 +556,7 @@ private Q_SLOTS:
         const QImage disabled = icon.pixmap(QSize(24, 24), QIcon::Disabled).toImage();
         QVERIFY2(qAlpha(centre(disabled)) < 140, "Disabled is the artwork at 36 % opacity, like Fluent");
     }
-    void theWindowsThemeFollowsTheDarkSchemeThroughItsFluentFallback() {
+    void theWindowsThemeFollowsTheDarkSchemeThroughItsRedrawnAndFluentFallback() {
         QCOMPARE(download().result, Result::Ok);
         const auto restore = qScopeGuard([] { QApplication::setPalette(QPalette()); });
         QPalette dark;
@@ -567,7 +570,10 @@ private Q_SLOTS:
         ExplorerIcons::installTheme();
         QVERIFY(ExplorerAnimation::darkMode());
         QCOMPARE(QIcon::themeName(), WindowsIcons::themeName());
-        QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-fluent-dark"));
+        QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-redrawn-dark"));   // w16: Windows -> redrawn (dark twin) -> Fluent (dark)
+        QFile index(QStringLiteral(":/icons/win11-redrawn-dark/index.theme"));
+        QVERIFY(index.open(QIODevice::ReadOnly));
+        QVERIFY(index.readAll().contains("Inherits=win11-fluent-dark"));
         QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("folder")).pixmap(32, 32).toImage()), red_));   // colour art: the same in both schemes
     }
     void theEnvironmentCanPinFluentButNeverStartsADownload() {
