@@ -1,0 +1,383 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorerfileprompts.h"
+#include "explorercontent.h"
+
+#include <QApplication>
+#include <QElapsedTimer>
+#include <QEvent>
+#include <QFile>
+#include <QImage>
+#include <QKeyEvent>
+#include <QMutex>
+#include <QPainter>
+#include <QPointer>
+#include <QSvgRenderer>
+#include <QWaitCondition>
+#include <QWidget>
+#include <QDeadlineTimer>
+#include <atomic>
+#include <memory>
+#include <pthread.h>
+#include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/core/fileinfo.h>
+#include <libfm-qt6/core/iconinfo.h>
+#include <gio/gio.h>
+
+namespace PCManFM {
+
+namespace {
+
+using Sev = ExplorerMessageBoxSpec::Severity;
+
+ExplorerFilePrompts::OperationHook& hook() { static ExplorerFilePrompts::OperationHook h; return h; }
+ExplorerMessageBoxSpec::Appearance g_appearance = ExplorerMessageBoxSpec::Appearance::FollowApp;
+bool g_open = false;        // a box is on screen
+bool g_preparing = false;   // the properties of the items are being read / the box is being built
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// Reading the items: a worker thread (never the GUI thread: a hung mount or a trash of a million files must not freeze the window) the
+// GUI waits for at most the budget. A worker that outlives the wait is cancelled and left to finish alone, its result dropped; at most
+// kMaxStuck can be left that way (same scheme as the infotip probes of explorercontent.cpp).
+// ------------------------------------------------------------------------------------------------------------------------------
+constexpr int kMaxStuck = 8;
+std::atomic<int> g_running{0};
+const char* const kAttrs = "standard::name,standard::display-name,standard::type,standard::size,standard::icon,standard::content-type,"
+                           "standard::fast-content-type,time::modified,time::created,trash::orig-path";
+
+struct Job {
+    QMutex mutex;
+    QWaitCondition done;
+    bool finished = false;
+    Fm::FilePath path;
+    bool countTrash = false;
+    Fm::GCancellablePtr cancel{g_cancellable_new(), false};
+    Fm::GFileInfoPtr info;       // the item (or the only child of the trash)
+    Fm::FilePath infoPath;       // where `info` lives
+    int count = -1;
+};
+
+void runJob(Job* job) {
+    GCancellable* c = job->cancel.get();
+    GFile* file = job->path.gfile().get();
+    GError* err = nullptr;
+    if(!job->countTrash) {
+        if(GFileInfo* info = g_file_query_info(file, kAttrs, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, c, &err)) {
+            job->info = Fm::GFileInfoPtr(info, false);
+            job->infoPath = job->path;
+        }
+        g_clear_error(&err);
+        return;
+    }
+    int declared = -1;
+    if(GFileInfo* root = g_file_query_info(file, "trash::item-count", G_FILE_QUERY_INFO_NONE, c, &err)) {
+        if(g_file_info_has_attribute(root, "trash::item-count")) declared = int(g_file_info_get_attribute_uint32(root, "trash::item-count"));
+        g_object_unref(root);
+    }
+    g_clear_error(&err);
+    if(declared > 1) { job->count = declared; return; }      // the number is all a "several items" box needs
+    // 0 / 1 / unknown: enumerate (cheap for 0 and 1; the only way to count when the attribute is missing, bounded)
+    int counted = 0;
+    if(GFileEnumerator* en = g_file_enumerate_children(file, kAttrs, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, c, &err)) {
+        while(counted < ExplorerFilePrompts::kMaxCounted) {
+            GFileInfo* child = g_file_enumerator_next_file(en, c, &err);
+            if(!child) break;
+            if(counted == 0) {
+                job->info = Fm::GFileInfoPtr(child, false);
+                const char* name = g_file_info_get_name(child);
+                job->infoPath = name ? job->path.child(name) : job->path;
+            } else {
+                g_object_unref(child);
+            }
+            ++counted;
+        }
+        const bool failed = err != nullptr;
+        g_clear_error(&err);
+        g_file_enumerator_close(en, nullptr, nullptr);
+        g_object_unref(en);
+        if(failed && declared >= 0) counted = declared;
+        else if(failed && counted == 0) counted = -1;
+    } else {
+        g_clear_error(&err);
+        counted = declared;
+    }
+    job->count = counted;
+    if(counted != 1) { job->info = Fm::GFileInfoPtr(); }
+}
+
+void* jobMain(void* arg) {
+    auto* holder = static_cast<std::shared_ptr<Job>*>(arg);
+    const std::shared_ptr<Job> job = *holder;
+    delete holder;
+    runJob(job.get());
+    {
+        QMutexLocker lock(&job->mutex);
+        job->finished = true;
+        job->done.wakeAll();
+    }
+    --g_running;
+    return nullptr;
+}
+
+// null when the worker could not start or did not finish within the budget
+std::shared_ptr<Job> runWithBudget(std::shared_ptr<Job> job, int budgetMs) {
+    if(g_running.load() >= kMaxStuck) return nullptr;
+    auto* holder = new std::shared_ptr<Job>(job);
+    ++g_running;
+    pthread_t th;
+    if(pthread_create(&th, nullptr, jobMain, holder) != 0) {
+        --g_running;
+        delete holder;
+        return nullptr;
+    }
+    pthread_detach(th);
+    QMutexLocker lock(&job->mutex);
+    if(!job->finished) job->done.wait(&job->mutex, QDeadlineTimer(budgetMs));
+    if(!job->finished) { g_cancellable_cancel(job->cancel.get()); return nullptr; }
+    return job;
+}
+
+ExplorerFilePrompts::Facts factsFromInfo(const Fm::FilePath& path, const Fm::GFileInfoPtr& info) {
+    ExplorerFilePrompts::Facts f;
+    if(!info) return f;
+    GFileInfo* gi = info.get();
+    f.valid = true;
+    f.isDir = g_file_info_get_file_type(gi) == G_FILE_TYPE_DIRECTORY;      // a symbolic link is deleted as the link it is: a file
+    const char* display = g_file_info_get_display_name(gi);
+    f.name = display ? QString::fromUtf8(display) : QString();
+    f.size = g_file_info_get_size(gi);
+    f.modified = qint64(g_file_info_get_attribute_uint64(gi, "time::modified"));
+    f.created = qint64(g_file_info_get_attribute_uint64(gi, "time::created"));
+    if(const char* orig = g_file_info_get_attribute_byte_string(gi, "trash::orig-path")) f.originalPath = QFile::decodeName(orig);
+    Fm::FileInfo fi(info, path);
+    if(const auto& icon = fi.icon()) f.icon = icon->qicon();
+    return f;
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// The icons of the slot (37 x 39 px): hand-drawn from the M-B captures (a recycle bin with the blue arrows, a sheet and a folder with the
+// orange X). The same in the light and the dark box, as in Windows. The yellow triangle of "several items, permanently" is the engine's
+// own Warning icon.
+// ------------------------------------------------------------------------------------------------------------------------------
+const char* const kSvgHead = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 39\">";
+const char* const kOrangeX =
+    "<path d=\"M19.8 20.8 L35.4 36.4 M35.4 20.8 L19.8 36.4\" stroke=\"#df4f1c\" stroke-width=\"2\" stroke-linecap=\"butt\" fill=\"none\"/>";
+// Recycle arrows: one arc with its head, rotated three times round the centre (18, 19.6).
+const char* const kSvgBin =
+    "<defs>"
+    "<linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6f8fa\"/><stop offset=\"1\" stop-color=\"#dfe3e8\"/></linearGradient>"
+    "<g id=\"a\"><path d=\"M17.0 14.1 A5.6 5.6 0 0 1 22.8 16.8\" stroke=\"#1470cc\" stroke-width=\"2.7\" fill=\"none\"/><path d=\"M25.0 15.6 L24.6 19.9 L20.7 18.1 Z\" fill=\"#1470cc\"/></g>"
+    "</defs>"
+    "<path d=\"M6.4 5.6 L29.6 5.6 L27.4 32.2 Q27.3 33 26.5 33 L9.5 33 Q8.7 33 8.6 32.2 Z\" fill=\"url(#b)\" stroke=\"#b9c0c8\" stroke-width=\"0.9\"/>"
+    "<path d=\"M7.6 5.2 C8 3.2 9.6 3.8 10.6 3.9 C11.6 2.7 13.4 3.4 14.2 3.8 C15.4 2.9 17 3.5 17.6 3.9 C18.8 3.1 20.4 3.4 21 3.9 C22.4 3.2 23.8 3.6 24.4 4 C25.8 3.5 27.4 4 28.6 5.2 Z\" fill=\"#fcfdfe\" stroke=\"#c9ced4\" stroke-width=\"0.6\"/>"
+    "<rect x=\"9.2\" y=\"31.4\" width=\"18.6\" height=\"2\" rx=\"0.6\" fill=\"#a9b0b8\"/>"
+    "<use href=\"#a\"/><use href=\"#a\" transform=\"rotate(120 18 19.6)\"/><use href=\"#a\" transform=\"rotate(240 18 19.6)\"/>";
+const char* const kSvgFile =
+    "<path d=\"M5.5 2.6 H22.6 L31.4 11.4 V35.4 H5.5 Z\" fill=\"#fbfbfb\" stroke=\"#9c9c9c\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
+    "<path d=\"M22.6 2.6 V11.4 H31.4\" fill=\"#e4e4e4\" stroke=\"#9c9c9c\" stroke-width=\"1\" stroke-linejoin=\"round\"/>";
+const char* const kSvgFolder =
+    "<defs><linearGradient id=\"f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe9a6\"/><stop offset=\"1\" stop-color=\"#ffcc4f\"/></linearGradient>"
+    "<linearGradient id=\"t\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd25c\"/><stop offset=\"1\" stop-color=\"#f6b92a\"/></linearGradient></defs>"
+    "<path d=\"M2.4 7 Q2.4 5.4 4 5.4 H10.2 Q11.4 5.4 12 6.3 L12.9 8.4 H2.4 Z\" fill=\"url(#t)\"/>"
+    "<rect x=\"2.4\" y=\"8.2\" width=\"32.3\" height=\"22.6\" rx=\"1.4\" fill=\"url(#f)\" stroke=\"#f2c25a\" stroke-width=\"0.5\"/>";
+
+// A key that reaches the box in its first kInputShieldMs is dropped (Esc excepted: it answers Não, which is always safe), together with the
+// shortcuts (Alt+S). Installed on the application for the lifetime of the box: the key goes to the focused button, not to the dialog.
+class ConfirmShield final : public QObject {
+public:
+    explicit ConfirmShield(QWidget* box) : box_(box) { clock_.start(); }
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(!box_) return false;
+        const QEvent::Type type = event->type();
+        if(type == QEvent::Show && watched == box_) { clock_.restart(); return false; }
+        if(type != QEvent::KeyPress && type != QEvent::KeyRelease && type != QEvent::Shortcut) return false;
+        if(clock_.hasExpired(ExplorerFilePrompts::kInputShieldMs)) return false;
+        const auto* w = qobject_cast<QWidget*>(watched);
+        if(!w || !(w == box_ || box_->isAncestorOf(w))) return false;
+        if(type != QEvent::Shortcut && static_cast<QKeyEvent*>(event)->key() == Qt::Key_Escape) return false;
+        return true;
+    }
+private:
+    QPointer<QWidget> box_;
+    QElapsedTimer clock_;
+};
+
+}  // namespace
+
+// ------------------------------------------------------------------------------------------------------------------------------
+QPixmap ExplorerFilePrompts::iconPixmap(IconKind kind, qreal dpr) {
+    QByteArray svg(kSvgHead);
+    switch(kind) {
+    case IconKind::RecycleBin: svg += kSvgBin; break;
+    case IconKind::FileX: svg += kSvgFile; svg += kOrangeX; break;
+    case IconKind::FolderX: svg += kSvgFolder; svg += kOrangeX; break;
+    case IconKind::Warning: return ExplorerMessageBoxPanel::severityPixmap(Sev::Warning, 32, dpr);
+    }
+    svg += "</svg>";
+    QSvgRenderer renderer(svg);
+    dpr = std::max<qreal>(1.0, dpr);
+    QImage img(qRound(37 * dpr), qRound(39 * dpr), QImage::Format_ARGB32_Premultiplied);
+    img.fill(Qt::transparent);
+    {
+        QPainter p(&img);
+        p.setRenderHint(QPainter::Antialiasing);
+        renderer.render(&p, QRectF(QPointF(0, 0), QSizeF(img.size())));
+    }
+    QPixmap pm = QPixmap::fromImage(img);
+    pm.setDevicePixelRatio(dpr);
+    return pm;
+}
+
+ExplorerFilePrompts::Facts ExplorerFilePrompts::factsOf(const Fm::FilePath& path, int budgetMs) {
+    Facts none;
+    if(!path.isValid()) return none;
+    auto job = std::make_shared<Job>();
+    job->path = path;
+    if(const auto done = runWithBudget(job, budgetMs); done && done->info) return factsFromInfo(done->infoPath, done->info);
+    return none;
+}
+
+int ExplorerFilePrompts::trashItemCount(const Fm::FilePath& trashRoot, Facts* only, int budgetMs) {
+    if(only) *only = Facts();
+    if(!trashRoot.isValid()) return -1;
+    auto job = std::make_shared<Job>();
+    job->path = trashRoot;
+    job->countTrash = true;
+    const auto done = runWithBudget(job, budgetMs);
+    if(!done) return -1;
+    if(only && done->count == 1 && done->info) *only = factsFromInfo(done->infoPath, done->info);
+    return done->count;
+}
+
+ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const Facts& single) {
+    Plan p;
+    p.count = count;
+    p.facts = single;
+    const bool permanent = kind != Kind::MoveToTrash;
+    if(count == 1) {
+        const bool dir = single.valid && single.isDir;
+        p.thumbnail = true;
+        p.title = dir ? tr("Excluir Pasta") : tr("Excluir Arquivo");
+        if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
+        else p.text = dir ? tr("Tem certeza de que deseja excluir a pasta permanentemente?") : tr("Tem certeza de que deseja excluir este arquivo permanentemente?");
+        p.icon = !permanent ? IconKind::RecycleBin : (dir ? IconKind::FolderX : IconKind::FileX);
+        p.dataLines << single.name;
+        if(single.valid) {
+            if(dir) {
+                // Windows shows the creation date of a folder; a file system that does not keep one gets the modification date, under its own name
+                if(single.created > 0) p.dataLines << tr("Data da criação: %1").arg(explorerDateText(single.created));
+                else if(single.modified > 0) p.dataLines << tr("Data de modificação: %1").arg(explorerDateText(single.modified));
+            } else {
+                p.dataLines << tr("Tipo: %1").arg(explorerTypeText(single.name, false));
+                p.dataLines << tr("Tamanho: %1").arg(explorerInfoTipSize(single.size, explorerInfoTipLocale()));
+                if(single.modified > 0) p.dataLines << tr("Data de modificação: %1").arg(explorerDateText(single.modified));
+            }
+        }
+        if(!single.originalPath.isEmpty()) p.dataLines << tr("Local original:") << single.originalPath;
+        return p;
+    }
+    p.title = tr("Excluir Vários Arquivos");
+    if(!permanent) {
+        p.text = tr("Tem certeza de que deseja mover estes %1 itens para a Lixeira?").arg(count);
+        p.icon = IconKind::RecycleBin;
+    } else {
+        p.text = count > 1 ? tr("Tem certeza de que deseja excluir permanentemente estes %1 itens?").arg(count)
+                           : tr("Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?");    // INFERIDO: count unknown
+        p.icon = IconKind::Warning;
+    }
+    return p;
+}
+
+void ExplorerFilePrompts::configure(ExplorerMessageBox& box, const Plan& plan, qreal dpr) {
+    box.setProfile(ExplorerMessageBoxSpec::Profile::Confirm);
+    box.setAppearance(g_appearance);
+    box.setTitle(plan.title);
+    box.setText(plan.text);
+    if(plan.icon == IconKind::Warning) box.setSeverity(Sev::Warning);
+    else box.setIconPixmap(iconPixmap(plan.icon, dpr));
+    if(!plan.dataLines.isEmpty()) {
+        QPixmap thumb;
+        if(plan.thumbnail) {
+            QIcon icon = plan.facts.icon;
+            if(icon.isNull()) icon = QIcon::fromTheme(plan.facts.isDir ? QStringLiteral("folder") : QStringLiteral("text-x-generic"));
+            if(!icon.isNull()) thumb = icon.pixmap(QSize(60, 60), dpr);
+        }
+        box.setDataLines(plan.dataLines, thumb);
+    }
+    box.addButton(tr("&Sim"), ExplorerMessageBoxSpec::Role::Accept, QMessageBox::Yes);
+    box.addButton(tr("&Não"), ExplorerMessageBoxSpec::Role::Reject, QMessageBox::No);
+    box.setDefaultButton(kYesIsDefault ? int(QMessageBox::Yes) : int(QMessageBox::No));
+    box.setEscapeButton(QMessageBox::No);       // Esc, the X and Alt+F4: Não
+}
+
+bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
+    if(g_open) return false;
+    g_open = true;
+    QWidget* top = owner ? owner->window() : nullptr;
+    const qreal dpr = top ? top->devicePixelRatioF() : qApp->devicePixelRatio();
+    int answer = 0;
+    {
+        ExplorerMessageBox box(top);
+        configure(box, plan, dpr);
+        ConfirmShield shield(&box);
+        qApp->installEventFilter(&shield);
+        answer = box.exec();
+        qApp->removeEventFilter(&shield);
+    }
+    g_open = false;
+    return answer == QMessageBox::Yes;
+}
+
+void ExplorerFilePrompts::setOperationHook(OperationHook h) { hook() = std::move(h); }
+void ExplorerFilePrompts::setAppearance(ExplorerMessageBoxSpec::Appearance a) { g_appearance = a; }
+
+namespace {
+Fm::FileOperation* runOperation(ExplorerFilePrompts::Kind kind, Fm::FilePathList paths, QWidget* parent) {
+    if(hook()) { hook()(kind, paths); return nullptr; }
+    // prompt = false: the question was ours, libfm must not ask it again
+    if(kind == ExplorerFilePrompts::Kind::MoveToTrash) return Fm::FileOperation::trashFiles(std::move(paths), false, parent);
+    return Fm::FileOperation::deleteFiles(std::move(paths), false, parent);
+}
+
+// Reads what the box needs and asks; true only for "Sim".
+bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths, QWidget* owner) {
+    if(g_preparing || g_open) return false;
+    g_preparing = true;
+    ExplorerFilePrompts::Facts facts;
+    if(paths.size() == 1) {
+        facts = ExplorerFilePrompts::factsOf(paths.front());
+        if(!facts.valid) {
+            const Fm::CStrPtr base = paths.front().baseName();
+            facts.name = base ? QString::fromUtf8(base.get()) : QString();
+        }
+    }
+    const auto plan = ExplorerFilePrompts::plan(kind, int(paths.size()), facts);
+    g_preparing = false;
+    return ExplorerFilePrompts::ask(plan, owner);
+}
+}  // namespace
+
+Fm::FileOperation* ExplorerFilePrompts::trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent) {
+    if(paths.empty()) return nullptr;
+    if(prompt && !confirmPaths(Kind::MoveToTrash, paths, parent)) return nullptr;
+    return runOperation(Kind::MoveToTrash, std::move(paths), parent);
+}
+
+Fm::FileOperation* ExplorerFilePrompts::deleteFiles(Fm::FilePathList paths, bool prompt, QWidget* parent) {
+    if(paths.empty()) return nullptr;
+    if(prompt && !confirmPaths(Kind::DeletePermanently, paths, parent)) return nullptr;
+    return runOperation(Kind::DeletePermanently, std::move(paths), parent);
+}
+
+Fm::FileOperation* ExplorerFilePrompts::emptyTrash(const Fm::FilePath& trashRoot, QWidget* owner) {
+    if(!trashRoot.isValid() || g_preparing || g_open) return nullptr;
+    g_preparing = true;
+    Facts only;
+    const int count = trashItemCount(trashRoot, &only);
+    g_preparing = false;
+    if(count == 0) return nullptr;                                      // nothing to empty: no question, no job
+    if(!ask(plan(Kind::EmptyTrash, count, only), owner)) return nullptr;
+    return runOperation(Kind::EmptyTrash, Fm::FilePathList{trashRoot}, nullptr);
+}
+
+}  // namespace PCManFM

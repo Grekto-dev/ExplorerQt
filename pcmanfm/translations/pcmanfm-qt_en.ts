@@ -7063,4 +7063,75 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Time remaining: About %1</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Delete Folder</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Delete File</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Are you sure you want to move this folder to the Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Are you sure you want to move this file to the Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Are you sure you want to permanently delete this folder?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Are you sure you want to permanently delete this file?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Date created: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Date modified: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Size: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Original location:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Delete Multiple Items</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Are you sure you want to move these %1 items to the Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Are you sure you want to permanently delete these %1 items?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Are you sure you want to permanently delete all the items in the Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yes</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;No</translation>
+    </message>
+</context>
 </TS>

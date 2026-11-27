@@ -1066,3 +1066,25 @@ add("PCManFM::TabPage", [
     ("Local não disponível", "Location is not available"),
     ("%1 não está acessível.\nAcesso negado.", "%1 is not accessible.\nAccess is denied."),
 ])
+
+# Delete / Recycle Bin confirmations (explorerfileprompts.cpp, batch L2): the Windows 11 en-US wording ("Delete File", "Delete Folder",
+# "Delete Multiple Items"; "Are you sure you want to ...") -- the pt-BR source is MEASURED (M-B), the en-US text is the Windows wording from memory.
+add("PCManFM::ExplorerFilePrompts", [
+    ("Excluir Arquivo", "Delete File"),
+    ("Excluir Pasta", "Delete Folder"),
+    ("Excluir Vários Arquivos", "Delete Multiple Items"),
+    ("Tem certeza de que deseja mover este arquivo para a Lixeira?", "Are you sure you want to move this file to the Recycle Bin?"),
+    ("Tem certeza de que deseja mover esta pasta para a Lixeira?", "Are you sure you want to move this folder to the Recycle Bin?"),
+    ("Tem certeza de que deseja mover estes %1 itens para a Lixeira?", "Are you sure you want to move these %1 items to the Recycle Bin?"),
+    ("Tem certeza de que deseja excluir este arquivo permanentemente?", "Are you sure you want to permanently delete this file?"),
+    ("Tem certeza de que deseja excluir a pasta permanentemente?", "Are you sure you want to permanently delete this folder?"),
+    ("Tem certeza de que deseja excluir permanentemente estes %1 itens?", "Are you sure you want to permanently delete these %1 items?"),
+    ("Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?", "Are you sure you want to permanently delete all the items in the Recycle Bin?"),
+    ("Tipo: %1", "Type: %1"),
+    ("Tamanho: %1", "Size: %1"),
+    ("Data de modificação: %1", "Date modified: %1"),
+    ("Data da criação: %1", "Date created: %1"),
+    ("Local original:", "Original location:"),
+    ("&Sim", "&Yes"),
+    ("&Não", "&No"),
+])

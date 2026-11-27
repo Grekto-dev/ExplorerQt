@@ -1,0 +1,686 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// Windows 11 delete / Recycle Bin confirmations (batch L2, pcmanfm/explorerfileprompts.*): the texts and the geometry measured in M-B, and above
+// all the SAFETY policy -- nothing is deleted without an explicit "Sim"; Não / Esc / X / Alt+F4 / a cancelled box never reach libfm; Enter and
+// Space typed before the box is up cannot confirm (400 ms input shield); the ConfirmDelete / ConfirmTrash settings are honoured.
+// DPR comes from QT_SCALE_FACTOR, the font scale from TEXTFIT_FONT_SCALE (CTest matrix); captures go to $FILEPROMPTS_SHOTS when it is set.
+#include "application.h"
+#include "explorerfileprompts.h"
+#include "explorermessagebox.h"
+#include "mainwindow.h"
+#include "settings.h"
+#include "tabpage.h"
+#include "textfit.h"
+#include "explorerdialogchrome.h"
+
+#include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/core/filepath.h>
+#include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/folderview.h>
+#include <libfm-qt6/proxyfoldermodel.h>
+
+#include <QAbstractButton>
+#include <QDir>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QFileInfo>
+#include <QGuiApplication>
+#include <QLabel>
+#include <QScreen>
+#include <QTemporaryDir>
+#include <QTimer>
+#include <QTranslator>
+#include <QWindow>
+#include <QtTest>
+#include <gio/gio.h>
+#include <functional>
+#include <memory>
+
+using namespace PCManFM;
+using Prompts = ExplorerFilePrompts;
+using Kind = Prompts::Kind;
+
+namespace {
+
+// The GVfs trash daemon of the session sees the XDG_DATA_HOME it was started with, not the one main() sets: the real-bin test only runs when the
+// session was ALREADY private (a CTest shard with its own HOME / XDG_DATA_HOME and dbus: they are siblings, the data dir is not under $HOME/.local).
+bool g_privateSession = false;
+
+Fm::FilePath fp(const QString& path) { return Fm::FilePath::fromLocalPath(path.toUtf8().constData()); }
+
+bool writeFile(const QString& path, int bytes = 1914) {
+    QFile f(path);
+    if(!f.open(QIODevice::WriteOnly)) return false;
+    f.write(QByteArray(bytes, 'x'));
+    return true;
+}
+
+// What an open prompt looks like from outside.
+struct Seen {
+    bool seen = false;
+    QString title, text;
+    QStringList dataLines;
+    int defaultId = 0;
+    bool defaultHasFocus = false;
+    QSize visible;
+    bool stillOpenAfterEarlyKeys = false;
+};
+
+ExplorerMessageBox* promptBox() { return qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget()); }
+
+// Runs `act` once, the first time a prompt is up (polled from the event loop that exec() runs), with the box and the time since it appeared.
+class Driver {
+public:
+    explicit Driver(std::function<void(ExplorerMessageBox*)> act) : act_(std::move(act)) {
+        QObject::connect(&timer_, &QTimer::timeout, &timer_, [this] {
+            if(done_) return;
+            if(ExplorerMessageBox* box = promptBox()) {
+                done_ = true;
+                seen_ = true;
+                act_(box);
+                // a driver that left the box open must not hang the suite
+                if(auto* still = promptBox(); still == box) { stuck_ = true; box->close(); }
+            } else if(++ticks_ > 600) {   // 12 s
+                done_ = true;
+                if(QWidget* m = QApplication::activeModalWidget()) m->close();
+            }
+        });
+        timer_.start(20);
+    }
+    bool seen() const { return seen_; }
+    bool stuck() const { return stuck_; }
+private:
+    std::function<void(ExplorerMessageBox*)> act_;
+    QTimer timer_;
+    bool done_ = false, seen_ = false, stuck_ = false;
+    int ticks_ = 0;
+};
+
+void tapKey(ExplorerMessageBox* box, Qt::Key k, Qt::KeyboardModifiers mod = Qt::NoModifier) {
+    QWidget* target = box->focusWidget() ? box->focusWidget() : box;
+    QTest::keyClick(target, k, mod);
+}
+
+QString dumpLines(const Prompts::Plan& p) { return p.dataLines.join(QStringLiteral(" | ")); }
+
+QImage grabImage(QWidget* w) { return w->grab().toImage().convertToFormat(QImage::Format_ARGB32); }
+QColor pixelAt(const QPixmap& pm, qreal x, qreal y) {
+    const QImage img = pm.toImage().convertToFormat(QImage::Format_ARGB32);
+    const qreal dpr = pm.devicePixelRatio();
+    return QColor::fromRgba(img.pixel(qBound(0, int(x * dpr), img.width() - 1), qBound(0, int(y * dpr), img.height() - 1)));
+}
+bool near(const QColor& a, const QColor& b, int tol = 6) {
+    return std::abs(a.red() - b.red()) <= tol && std::abs(a.green() - b.green()) <= tol && std::abs(a.blue() - b.blue()) <= tol;
+}
+
+}  // namespace
+
+class FilePromptsTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir root_;
+    QList<QPair<Kind, QStringList>> ops_;
+    QTranslator translator_, ptTranslator_;   // en (installed by the tests that ask for English) and the pt-BR catalogue the file-type names come from
+
+    // One catalogue at a time, like the app (the English one has no entry for the English source strings of the file-type names, so a pt-BR
+    // catalogue left under it would answer for them).
+    void useEnglish(bool english) {
+        QCoreApplication::removeTranslator(&translator_);
+        QCoreApplication::removeTranslator(&ptTranslator_);
+        QCoreApplication::installTranslator(english ? &translator_ : &ptTranslator_);
+    }
+    void resetHook() {
+        ops_.clear();
+        Prompts::setOperationHook([this](Kind k, const Fm::FilePathList& paths) {
+            QStringList l;
+            for(const auto& p : paths) l << QString::fromUtf8(p.toString().get());
+            ops_.append({k, l});
+        });
+    }
+    // A file of 1,87 KB modified "now" (the facts the Windows box shows).
+    QString makeFile(const QString& name = QStringLiteral("documento.txt")) {
+        const QString path = root_.filePath(name);
+        [&] { QVERIFY(writeFile(path)); }();
+        return path;
+    }
+    // Opens the prompt of `kind` for `paths` through the real call; `act` drives the box. Returns what the call returned.
+    bool run(Kind kind, const Fm::FilePathList& paths, std::function<void(ExplorerMessageBox*)> act, bool* seenOut = nullptr) {
+        Driver d(std::move(act));
+        Fm::FileOperation* op = kind == Kind::MoveToTrash ? Prompts::trashFiles(paths, true) : Prompts::deleteFiles(paths, true);
+        Q_UNUSED(op);
+        if(seenOut) *seenOut = d.seen();
+        return !ops_.isEmpty();
+    }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(root_.isValid());
+        QVERIFY2(translator_.load(QStringLiteral("pcmanfm-qt_en"), QStringLiteral(EXPLORER_QM_DIR)), "pcmanfm-qt_en.qm not built");
+        QVERIFY2(ptTranslator_.load(QStringLiteral("pcmanfm-qt_pt_BR"), QStringLiteral(EXPLORER_QM_DIR)), "pcmanfm-qt_pt_BR.qm not built");
+        QVERIFY(QCoreApplication::installTranslator(&ptTranslator_));      // like the app of a pt-BR user ("Documento de Texto")
+    }
+    void cleanupTestCase() { QCoreApplication::removeTranslator(&ptTranslator_); }
+    void init() { resetHook(); Prompts::setAppearance(ExplorerMessageBoxSpec::Appearance::FollowApp); }
+    void cleanup() { Prompts::setOperationHook({}); if(QWidget* m = QApplication::activeModalWidget()) m->close(); }
+
+    // ---- texts (M-B RESUMO.md, pt-BR) ---------------------------------------------------------------------------------------------
+    void plansMatchTheMeasuredTexts() {
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("documento.txt"); file.size = 1917;
+        file.modified = QDateTime(QDate(2026, 11, 25), QTime(22, 46)).toSecsSinceEpoch();
+        Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("Pasta com conteudo");
+        dir.created = QDateTime(QDate(2026, 11, 25), QTime(22, 50)).toSecsSinceEpoch();
+        Prompts::Facts bin = file; bin.originalPath = QStringLiteral("/home/pedro/Documentos/documento.txt");
+
+        auto p = Prompts::plan(Kind::MoveToTrash, 1, file);
+        QCOMPARE(p.title, QStringLiteral("Excluir Arquivo"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja mover este arquivo para a Lixeira?"));
+        QCOMPARE(p.dataLines, (QStringList{QStringLiteral("documento.txt"), QStringLiteral("Tipo: Documento de Texto"), QStringLiteral("Tamanho: 1,87 KB"),
+                                           QStringLiteral("Data de modificação: 25/11/2026 22:46")}));
+        QCOMPARE(p.icon, Prompts::IconKind::RecycleBin);
+        p = Prompts::plan(Kind::MoveToTrash, 1, dir);
+        QCOMPARE(p.title, QStringLiteral("Excluir Pasta"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja mover esta pasta para a Lixeira?"));
+        QCOMPARE(p.dataLines, (QStringList{QStringLiteral("Pasta com conteudo"), QStringLiteral("Data da criação: 25/11/2026 22:50")}));
+        p = Prompts::plan(Kind::MoveToTrash, 3, {});
+        QCOMPARE(p.title, QStringLiteral("Excluir Vários Arquivos"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja mover estes 3 itens para a Lixeira?"));
+        QVERIFY(p.dataLines.isEmpty());
+        QCOMPARE(p.icon, Prompts::IconKind::RecycleBin);
+
+        p = Prompts::plan(Kind::DeletePermanently, 1, file);
+        QCOMPARE(p.title, QStringLiteral("Excluir Arquivo"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?"));
+        QCOMPARE(p.icon, Prompts::IconKind::FileX);
+        p = Prompts::plan(Kind::DeletePermanently, 1, dir);
+        QCOMPARE(p.title, QStringLiteral("Excluir Pasta"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja excluir a pasta permanentemente?"));
+        QCOMPARE(p.icon, Prompts::IconKind::FolderX);
+        p = Prompts::plan(Kind::DeletePermanently, 3, {});
+        QCOMPARE(p.title, QStringLiteral("Excluir Vários Arquivos"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
+        QCOMPARE(p.icon, Prompts::IconKind::Warning);
+
+        // the Recycle Bin: one item shows its original location in the next two lines, several items are only counted
+        p = Prompts::plan(Kind::EmptyTrash, 1, bin);
+        QCOMPARE(p.title, QStringLiteral("Excluir Arquivo"));
+        QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?"));
+        QCOMPARE(p.dataLines.size(), 6);
+        QCOMPARE(p.dataLines.at(4), QStringLiteral("Local original:"));
+        QCOMPARE(p.dataLines.at(5), QStringLiteral("/home/pedro/Documentos/documento.txt"));
+        for(int n : {3, 50}) {
+            p = Prompts::plan(Kind::EmptyTrash, n, {});
+            QCOMPARE(p.title, QStringLiteral("Excluir Vários Arquivos"));
+            QCOMPARE(p.text, QStringLiteral("Tem certeza de que deseja excluir permanentemente estes %1 itens?").arg(n));
+            QVERIFY(p.dataLines.isEmpty());
+            QCOMPARE(p.icon, Prompts::IconKind::Warning);
+        }
+        // a folder whose file system keeps no creation date: the modification date, under its own name (never a wrong label)
+        dir.created = 0; dir.modified = QDateTime(QDate(2026, 11, 25), QTime(22, 51)).toSecsSinceEpoch();
+        QCOMPARE(Prompts::plan(Kind::MoveToTrash, 1, dir).dataLines.at(1), QStringLiteral("Data de modificação: 25/11/2026 22:51"));
+        // properties not read in time: the box still names the item
+        Prompts::Facts unknown; unknown.name = QStringLiteral("x.bin");
+        p = Prompts::plan(Kind::MoveToTrash, 1, unknown);
+        QCOMPARE(p.dataLines, QStringList{QStringLiteral("x.bin")});
+    }
+
+    void englishTextsFollowWindowsAndLeaveNoPortuguese() {
+        useEnglish(true);
+        const auto remove = qScopeGuard([&] { useEnglish(false); });
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("documento.txt"); file.size = 1914; file.modified = 1795000000;
+        file.originalPath = QStringLiteral("/home/a/b.txt");
+        Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("d"); dir.created = 1795000000;
+        QStringList all;
+        const auto add = [&](const Prompts::Plan& p) { all << p.title << p.text << p.dataLines; };
+        add(Prompts::plan(Kind::MoveToTrash, 1, file)); add(Prompts::plan(Kind::MoveToTrash, 1, dir)); add(Prompts::plan(Kind::MoveToTrash, 3, {}));
+        add(Prompts::plan(Kind::DeletePermanently, 1, file)); add(Prompts::plan(Kind::DeletePermanently, 1, dir)); add(Prompts::plan(Kind::DeletePermanently, 3, {}));
+        add(Prompts::plan(Kind::EmptyTrash, 1, file)); add(Prompts::plan(Kind::EmptyTrash, 50, {})); add(Prompts::plan(Kind::EmptyTrash, -1, {}));
+        QCOMPARE(Prompts::plan(Kind::MoveToTrash, 1, file).title, QStringLiteral("Delete File"));
+        QCOMPARE(Prompts::plan(Kind::MoveToTrash, 1, dir).title, QStringLiteral("Delete Folder"));
+        QCOMPARE(Prompts::plan(Kind::MoveToTrash, 3, {}).title, QStringLiteral("Delete Multiple Items"));
+        QCOMPARE(Prompts::plan(Kind::MoveToTrash, 1, file).text, QStringLiteral("Are you sure you want to move this file to the Recycle Bin?"));
+        QCOMPARE(Prompts::plan(Kind::DeletePermanently, 1, dir).text, QStringLiteral("Are you sure you want to permanently delete this folder?"));
+        QCOMPARE(Prompts::plan(Kind::EmptyTrash, 50, {}).text, QStringLiteral("Are you sure you want to permanently delete these 50 items?"));
+        QCOMPARE(Prompts::plan(Kind::EmptyTrash, 1, file).dataLines.at(4), QStringLiteral("Original location:"));
+        QVERIFY(Prompts::plan(Kind::MoveToTrash, 1, file).dataLines.at(1).startsWith(QStringLiteral("Type: ")));
+        QVERIFY(Prompts::plan(Kind::MoveToTrash, 1, file).dataLines.at(2).startsWith(QStringLiteral("Size: ")));
+        QVERIFY(Prompts::plan(Kind::MoveToTrash, 1, file).dataLines.at(3).startsWith(QStringLiteral("Date modified: ")));
+        QVERIFY(Prompts::plan(Kind::MoveToTrash, 1, dir).dataLines.at(1).startsWith(QStringLiteral("Date created: ")));
+        // buttons: the engine builds "&Yes" / "&No"
+        ExplorerMessageBox box;
+        Prompts::configure(box, Prompts::plan(Kind::MoveToTrash, 1, file), 1.0);
+        box.ensureBuilt();
+        QCOMPARE(box.button(QMessageBox::Yes)->text(), QStringLiteral("&Yes"));
+        QCOMPARE(box.button(QMessageBox::No)->text(), QStringLiteral("&No"));
+        static const QRegularExpression pt(QStringLiteral("Tem certeza|Excluir|Lixeira|Arquivo|Pasta|Tipo:|Tamanho:|Data d|Local original|permanentemente|itens"));
+        for(const QString& s : all) QVERIFY2(!pt.match(s).hasMatch() && !s.contains(QRegularExpression(QStringLiteral("[À-ÿ]"))), qPrintable(s));
+    }
+
+    // ---- geometry (M-B): 482 x 182 / 212 / 111, buttons 89 x 26, thumbnail 60 x 60, light and dark, any DPR -------------------------
+    void boxesHaveTheMeasuredGeometryInLightAndDark() {
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("documento.txt"); file.size = 1914; file.modified = 1795000000;
+        Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("Pasta"); dir.created = 1795000000;
+        Prompts::Facts bin = file; bin.originalPath = QStringLiteral("/home/pedro/Documentos/documento.txt");
+        struct Case { const char* name; Prompts::Plan plan; int h; };
+        const QList<Case> cases = {
+            {"file", Prompts::plan(Kind::MoveToTrash, 1, file), 182},   {"folder", Prompts::plan(Kind::MoveToTrash, 1, dir), 182},
+            {"3 items", Prompts::plan(Kind::MoveToTrash, 3, {}), 111},  {"perm file", Prompts::plan(Kind::DeletePermanently, 1, file), 182},
+            {"perm folder", Prompts::plan(Kind::DeletePermanently, 1, dir), 182}, {"perm 3", Prompts::plan(Kind::DeletePermanently, 3, {}), 111},
+            {"bin item", Prompts::plan(Kind::EmptyTrash, 1, bin), 212}, {"bin 50", Prompts::plan(Kind::EmptyTrash, 50, {}), 111},
+        };
+        for(const bool dark : {false, true}) {
+            Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+            for(const Case& c : cases) {
+                ExplorerMessageBox box;
+                Prompts::configure(box, c.plan, qApp->devicePixelRatio());
+                box.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&box));
+                auto* p = box.panel();
+                const QString what = QStringLiteral("%1 dark=%2").arg(QString::fromLatin1(c.name)).arg(dark);
+                const QPoint o = p->frameRect().topLeft();
+                QVERIFY2(p->visibleSize() == QSize(482, c.h), qPrintable(what + QStringLiteral(" %1x%2").arg(p->visibleSize().width()).arg(p->visibleSize().height())));
+                QCOMPARE(p->iconRect(), QRect(o + QPoint(12, 42), QSize(37, 39)));
+                QCOMPARE(p->buttons().size(), 2);
+                QVERIFY2(p->buttons()[0]->geometry() == QRect(o + QPoint(276, c.h - 39), QSize(89, 26)), qPrintable(what));
+                QVERIFY2(p->buttons()[1]->geometry() == QRect(o + QPoint(377, c.h - 39), QSize(89, 26)), qPrintable(what));
+                QCOMPARE(p->idOf(p->buttons()[0]), int(QMessageBox::Yes));
+                QCOMPARE(p->idOf(p->buttons()[1]), int(QMessageBox::No));
+                const QColor body = dark ? QColor(0x2c, 0x2c, 0x2c) : QColor(0xf0, 0xf0, 0xf0);
+                const QPixmap pm = box.grab();
+                QVERIFY2(near(pixelAt(pm, o.x() + 8.5, o.y() + c.h - 5.5), body), qPrintable(what + QStringLiteral(" body colour")));
+                if(!c.plan.dataLines.isEmpty()) {
+                    QCOMPARE(p->dataLabels()[0]->x() - o.x(), 132);
+                    QVERIFY2(p->dataRect().top() - o.y() == 68, qPrintable(what));
+                }
+                const int shownIcon = c.plan.icon == Prompts::IconKind::Warning ? 0 : 1;
+                Q_UNUSED(shownIcon);
+                QVERIFY2(!box.spec().iconPixmap.isNull() || c.plan.icon == Prompts::IconKind::Warning, qPrintable(what + QStringLiteral(" icon")));
+            }
+        }
+    }
+    void theDefaultButtonIsTheMeasuredOneAndHasTheFocus() {
+        ExplorerMessageBox box;
+        Prompts::configure(box, Prompts::plan(Kind::DeletePermanently, 3, {}), 1.0);
+        box.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&box));
+        const int expected = Prompts::kYesIsDefault ? int(QMessageBox::Yes) : int(QMessageBox::No);
+        QCOMPARE(box.spec().resolvedDefaultId(), expected);
+        QCOMPARE(box.panel()->defaultButton(), box.panel()->buttonForId(expected));
+        QCOMPARE(box.focusWidget(), static_cast<QWidget*>(box.panel()->buttonForId(expected)));
+        QCOMPARE(box.spec().resolvedEscapeId(), int(QMessageBox::No));   // whatever the default: Esc / X = Não
+        QVERIFY(box.panel()->chrome()->closeEnabled());                  // the X exists and answers Não
+        QVERIFY(Prompts::kYesIsDefault);                                 // the documented decision (message-boxes.md §11)
+    }
+
+    // ---- the policy: nothing happens without an explicit Sim ----------------------------------------------------------------------
+    void simIsTheOnlyAnswerThatReachesLibfm() {
+        const QString f = makeFile();
+        const Fm::FilePathList paths{fp(f)};
+        struct Way { const char* name; bool yes; std::function<void(ExplorerMessageBox*)> act; };
+        const QList<Way> ways = {
+            {"Não (click)", false, [](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); }},
+            {"Esc", false, [](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Escape); }},
+            {"X (chrome)", false, [](ExplorerMessageBox* b) { QTest::mouseClick(b->panel()->chrome()->closeButton(), Qt::LeftButton); }},
+            {"Alt+F4 (spontaneous close)", false, [](ExplorerMessageBox* b) { QVERIFY(b->windowHandle()); b->windowHandle()->close(); }},
+            {"close() from code", false, [](ExplorerMessageBox* b) { b->close(); }},
+            {"N (accelerator) after the shield", false, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_N); }},
+            {"Sim (click)", true, [](ExplorerMessageBox* b) { b->button(QMessageBox::Yes)->click(); }},
+            {"Enter after the shield", true, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }},
+            {"S (accelerator) after the shield", true, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_S); }},
+        };
+        for(const Kind kind : {Kind::MoveToTrash, Kind::DeletePermanently})
+            for(const Way& w : ways) {
+                ops_.clear();
+                bool seen = false;
+                const bool ran = run(kind, paths, w.act, &seen);
+                QVERIFY2(seen, w.name);
+                QVERIFY2(ran == w.yes, qPrintable(QStringLiteral("%1: libfm %2 called").arg(QString::fromLatin1(w.name), ran ? QStringLiteral("WAS") : QStringLiteral("was not"))));
+                if(w.yes) {
+                    QCOMPARE(ops_.size(), 1);
+                    QCOMPARE(ops_[0].first, kind);
+                    QCOMPARE(ops_[0].second, QStringList{f});
+                }
+                QVERIFY(QFileInfo::exists(f));       // the hook replaced libfm: the file is untouched either way
+            }
+    }
+    void enterOrSpaceTypedBeforeTheBoxIsUpDoNotConfirm() {
+        const QString f = makeFile();
+        for(const Kind kind : {Kind::MoveToTrash, Kind::DeletePermanently}) {
+            ops_.clear();
+            Seen s;
+            const bool ran = run(kind, {fp(f)}, [&](ExplorerMessageBox* b) {
+                // the user pressed Delete and, before the box was there, Enter / Space / Alt+S for the window that was: all of them arrive now
+                QElapsedTimer t; t.start();
+                tapKey(b, Qt::Key_Return);
+                tapKey(b, Qt::Key_Enter);
+                tapKey(b, Qt::Key_Space);
+                tapKey(b, Qt::Key_S, Qt::AltModifier);
+                tapKey(b, Qt::Key_S);
+                QWidget* w = b->button(QMessageBox::Yes);
+                QTest::keyClick(w, Qt::Key_Return);
+                QTest::keyClick(w, Qt::Key_Space);
+                s.stillOpenAfterEarlyKeys = promptBox() == b && b->isVisible();
+                if(t.elapsed() < Prompts::kInputShieldMs) QTest::qWait(Prompts::kInputShieldMs - int(t.elapsed()) + 60);
+                b->button(QMessageBox::No)->click();      // then answer Não: it must have been the shield, not luck
+            });
+            QVERIFY(s.stillOpenAfterEarlyKeys);
+            QVERIFY2(!ran, "an early Enter / Space confirmed the deletion");
+            QVERIFY(ops_.isEmpty());
+        }
+        // the shield ends: the very same keys confirm
+        ops_.clear();
+        QVERIFY(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(Prompts::kInputShieldMs + 80); tapKey(b, Qt::Key_Space); }));
+        QCOMPARE(ops_.size(), 1);
+        // Esc and the mouse are never shielded (both are safe / deliberate): Esc within the shield closes at once
+        ops_.clear();
+        bool seen = false;
+        QVERIFY(!run(Kind::MoveToTrash, {fp(f)}, [](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Escape); }, &seen));
+        QVERIFY(seen);
+    }
+    void aSecondPromptWhileOneIsOpenAnswersNo() {
+        const QString f = makeFile();
+        bool nested = true;
+        QVERIFY(!run(Kind::MoveToTrash, {fp(f)}, [&](ExplorerMessageBox* b) {
+            QTimer::singleShot(0, [&] { nested = Prompts::ask(Prompts::plan(Kind::DeletePermanently, 3, {}), nullptr); });
+            QTest::qWait(30);
+            QVERIFY(promptBox() == b);
+            b->button(QMessageBox::No)->click();
+        }));
+        QVERIFY2(!nested, "a second box confirmed while the first was open");
+    }
+    void withoutPromptLibfmIsCalledAtOnceAndNoBoxAppears() {
+        const QString f = makeFile();
+        QVERIFY(!QApplication::activeModalWidget());
+        Prompts::trashFiles({fp(f)}, false);
+        Prompts::deleteFiles({fp(f)}, false);
+        QCOMPARE(ops_.size(), 2);
+        QCOMPARE(ops_[0].first, Kind::MoveToTrash);
+        QCOMPARE(ops_[1].first, Kind::DeletePermanently);
+        QVERIFY(!QApplication::activeModalWidget());
+        // an empty selection never asks and never runs
+        ops_.clear();
+        QVERIFY(!Prompts::trashFiles({}, true));
+        QVERIFY(!Prompts::deleteFiles({}, true));
+        QVERIFY(ops_.isEmpty());
+    }
+    void libfmReallyDeletesOnlyAfterSimAndNeverAsksAgain() {
+        Prompts::setOperationHook({});          // the real libfm call
+        const QString f = makeFile(QStringLiteral("real-1.txt"));
+        const QString g = makeFile(QStringLiteral("real-2.txt"));
+        { Driver d([](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); });
+          QVERIFY(!Prompts::deleteFiles({fp(f), fp(g)}, true)); QVERIFY(d.seen()); }
+        QTest::qWait(300);
+        QVERIFY(QFileInfo::exists(f) && QFileInfo::exists(g));
+        QStringList texts; int boxes = 0;
+        Driver d([&](ExplorerMessageBox* b) { ++boxes; texts << b->spec().text; QTest::qWait(450); b->button(QMessageBox::Yes)->click(); });
+        Fm::FileOperation* op = Prompts::deleteFiles({fp(f), fp(g)}, true);
+        QVERIFY(op);
+        QTRY_VERIFY_WITH_TIMEOUT(!QFileInfo::exists(f) && !QFileInfo::exists(g), 10000);
+        QTest::qWait(300);
+        QCOMPARE(boxes, 1);           // libfm got prompt = false: its own "Do you want to delete..." never showed
+        QCOMPARE(texts, QStringList{QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 2 itens?")});
+    }
+
+    // ---- reading the items --------------------------------------------------------------------------------------------------------
+    void factsOfAFileAndAFolder() {
+        const QString f = makeFile(QStringLiteral("facts.txt"));
+        const auto a = Prompts::factsOf(fp(f));
+        QVERIFY(a.valid);
+        QVERIFY(!a.isDir);
+        QCOMPARE(a.name, QStringLiteral("facts.txt"));
+        QCOMPARE(a.size, quint64(1914));
+        QVERIFY(qAbs(a.modified - QDateTime::currentSecsSinceEpoch()) < 120);
+        QVERIFY(a.originalPath.isEmpty());
+        QVERIFY(!a.icon.isNull());
+        const QString d = root_.filePath(QStringLiteral("a folder"));
+        QVERIFY(QDir().mkpath(d + QStringLiteral("/inner")));
+        const auto b = Prompts::factsOf(fp(d));
+        QVERIFY(b.valid && b.isDir);
+        QCOMPARE(b.name, QStringLiteral("a folder"));
+        // a symbolic link to a folder is deleted as the link: a file
+        const QString link = root_.filePath(QStringLiteral("link-to-folder"));
+        QVERIFY(QFile::link(d, link));
+        QVERIFY(!Prompts::factsOf(fp(link)).isDir);
+        // a path that is not there: the box still opens (named by the caller), nothing crashes
+        QVERIFY(!Prompts::factsOf(fp(root_.filePath(QStringLiteral("nope")))).valid);
+    }
+    void theCountOfTheBinIsReadWithoutListingMoreThanItNeeds() {
+        // a disposable stand-in for the bin (the real trash:/// is never touched): any folder is enumerated and counted
+        const QString bin = root_.filePath(QStringLiteral("bin"));
+        QVERIFY(QDir().mkpath(bin));
+        Prompts::Facts only;
+        QCOMPARE(Prompts::trashItemCount(fp(bin), &only), 0);
+        QVERIFY(!only.valid);
+        QVERIFY(writeFile(bin + QStringLiteral("/um.txt")));
+        QCOMPARE(Prompts::trashItemCount(fp(bin), &only), 1);
+        QVERIFY(only.valid);
+        QCOMPARE(only.name, QStringLiteral("um.txt"));
+        for(int i = 0; i < 49; ++i) QVERIFY(writeFile(bin + QStringLiteral("/f%1.txt").arg(i, 2, 10, QLatin1Char('0')), 10));
+        QCOMPARE(Prompts::trashItemCount(fp(bin), &only), 50);
+        QVERIFY(!only.valid);          // no item is read when there are several
+        QCOMPARE(Prompts::trashItemCount(Fm::FilePath(), &only), -1);
+    }
+    void emptyTheBinAsksWithTheRightTextsAndOnlySimDeletes() {
+        const QString bin = root_.filePath(QStringLiteral("bin-ask"));
+        QVERIFY(QDir().mkpath(bin));
+        // empty: no question, no job
+        QVERIFY(!Prompts::emptyTrash(fp(bin)));
+        QVERIFY(ops_.isEmpty());
+        QVERIFY(writeFile(bin + QStringLiteral("/um.txt")));
+        QStringList texts;
+        const auto ask = [&](std::function<void(ExplorerMessageBox*)> act) {
+            ops_.clear();
+            Driver d([&, act](ExplorerMessageBox* b) { texts << b->spec().title + QLatin1Char('|') + b->spec().text; act(b); });
+            Prompts::emptyTrash(fp(bin));
+            return d.seen();
+        };
+        QVERIFY(ask([](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); }));
+        QVERIFY(ops_.isEmpty());
+        QCOMPARE(texts.last(), QStringLiteral("Excluir Arquivo|Tem certeza de que deseja excluir este arquivo permanentemente?"));
+        QVERIFY(ask([](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Escape); }));
+        QVERIFY(ops_.isEmpty());
+        for(int i = 0; i < 2; ++i) QVERIFY(writeFile(bin + QStringLiteral("/f%1.txt").arg(i), 10));
+        QVERIFY(ask([](ExplorerMessageBox* b) { b->windowHandle()->close(); }));
+        QVERIFY(ops_.isEmpty());
+        QCOMPARE(texts.last(), QStringLiteral("Excluir Vários Arquivos|Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
+        QVERIFY(ask([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));
+        QCOMPARE(ops_.size(), 1);
+        QCOMPARE(ops_[0].first, Kind::EmptyTrash);
+        QCOMPARE(ops_[0].second, QStringList{bin});
+    }
+    void theItemOfTheRealBinShowsItsOriginalLocation() {
+        // the GVfs trash backend is needed for trash:/// ; skipped where the session has none, or is not a private one (the real bin is never touched)
+        if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
+        const QString f = makeFile(QStringLiteral("para-a-lixeira.txt"));
+        GError* err = nullptr;
+        GFile* g = g_file_new_for_path(f.toUtf8().constData());
+        const bool trashed = g_file_trash(g, nullptr, &err);
+        if(err) g_error_free(err);
+        g_object_unref(g);
+        if(!trashed) QSKIP("this session cannot trash a file (no home trash on this file system)");
+        const Fm::FilePath bin = Fm::FilePath::fromUri("trash:///");
+        Prompts::Facts only;
+        const int n = Prompts::trashItemCount(bin, &only);
+        if(n < 1) QSKIP("trash:/// is not served in this session (GVfs missing)");
+        QCOMPARE(n, 1);                                 // a private session: ours is the only item
+        QCOMPARE(only.name, QStringLiteral("para-a-lixeira.txt"));
+        QCOMPARE(only.originalPath, f);
+        const auto plan = Prompts::plan(Kind::EmptyTrash, n, only);
+        QCOMPARE(plan.dataLines.mid(plan.dataLines.size() - 2), (QStringList{QStringLiteral("Local original:"), f}));
+        // clean the private bin (the test HOME is disposable, but leave nothing behind)
+        Prompts::setOperationHook({});
+        Driver d([](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); });
+        QVERIFY(Prompts::emptyTrash(bin));
+        QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(bin, nullptr), 0, 10000);
+    }
+
+    // ---- the settings, through the real main window ----------------------------------------------------------------------------------
+    void theMainWindowHonoursConfirmTrashConfirmDeleteAndUseTrash() {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const bool useTrash = settings.useTrash(), confirmTrash = settings.confirmTrash(), confirmDelete = settings.confirmDelete();
+        const auto restore = qScopeGuard([&] { settings.setUseTrash(useTrash); settings.setConfirmTrash(confirmTrash); settings.setConfirmDelete(confirmDelete); });
+        QCOMPARE(Settings().confirmTrash(), false);          // the defaults stay what they were: Delete -> Lixeira does not ask (Windows) ...
+        QCOMPARE(Settings().confirmDelete(), true);          // ... and a permanent deletion does
+        QCOMPARE(Settings().useTrash(), true);
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const QString f = dir.filePath(QStringLiteral("a.txt"));
+        QVERIFY(writeFile(f));
+        MainWindow window(fp(dir.path()));
+        window.show(); QVERIFY(QTest::qWaitForWindowExposed(&window)); window.activateWindow();
+        auto* model = window.currentPage()->folderView()->model();
+        for(int i = 0; i < 100 && model->rowCount() < 1; ++i) QTest::qWait(20);
+        QVERIFY(model->rowCount() >= 1);
+        window.currentPage()->selectAll();
+        QTest::qWait(450);                                    // libfm-qt coalesces selection events for 200 ms
+        const auto press = [&](Qt::KeyboardModifiers m, std::function<void(ExplorerMessageBox*)> act, bool* seen) {
+            ops_.clear();
+            window.activateWindow();
+            QTRY_VERIFY(window.isActiveWindow());       // after a box closed the activation comes back a moment later
+            Driver d(std::move(act));
+            QTest::keyClick(&window, Qt::Key_Delete, m);
+            QTest::qWait(150);
+            *seen = d.seen();
+        };
+        bool seen = true;
+        // Delete, useTrash, ConfirmTrash off (the default): Lixeira at once, no box
+        settings.setUseTrash(true); settings.setConfirmTrash(false); settings.setConfirmDelete(true);
+        press(Qt::NoModifier, [](ExplorerMessageBox* b) { b->close(); }, &seen);
+        QVERIFY2(!seen, "Delete asked although ConfirmTrash is off");
+        QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
+        // Delete, ConfirmTrash on: the Windows box; Não leaves everything, Sim (after the shield) trashes
+        settings.setConfirmTrash(true);
+        QString text;
+        press(Qt::NoModifier, [&](ExplorerMessageBox* b) { text = b->spec().title + QLatin1Char('|') + b->spec().text; b->button(QMessageBox::No)->click(); }, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        QCOMPARE(text, QStringLiteral("Excluir Arquivo|Tem certeza de que deseja mover este arquivo para a Lixeira?"));
+        press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
+        QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
+        // Shift+Delete, ConfirmDelete on: "permanentemente", Sim is the default, an early Enter does nothing
+        text.clear();
+        press(Qt::ShiftModifier, [&](ExplorerMessageBox* b) {
+            text = b->spec().text;
+            QVERIFY(b->panel()->defaultButton() == b->panel()->buttonForId(Prompts::kYesIsDefault ? QMessageBox::Yes : QMessageBox::No));
+            tapKey(b, Qt::Key_Return);
+            QTest::qWait(30);
+            QVERIFY(promptBox() == b);
+            b->button(QMessageBox::No)->click();
+        }, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        QCOMPARE(text, QStringLiteral("Tem certeza de que deseja excluir este arquivo permanentemente?"));
+        press(Qt::ShiftModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
+        QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+        // ConfirmDelete off: permanent deletion without a question, as the user chose
+        settings.setConfirmDelete(false);
+        press(Qt::ShiftModifier, [](ExplorerMessageBox* b) { b->close(); }, &seen);
+        QVERIFY(!seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+        // UseTrash off: Delete is a permanent deletion and follows ConfirmDelete
+        settings.setUseTrash(false); settings.setConfirmDelete(true);
+        press(Qt::NoModifier, [](ExplorerMessageBox* b) { b->button(QMessageBox::No)->click(); }, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        QVERIFY(QFileInfo::exists(f));
+    }
+
+    // ---- text fit (the CTest matrix sets DPR and the font scale) ------------------------------------------------------------------
+    void textFit() {
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("relatorio-trimestral-final-revisado-2026-versao-definitiva-do-ano-com-um-nome-absurdamente-comprido.txt");
+        file.size = 123456789; file.modified = 1795000000;
+        file.originalPath = QStringLiteral("/home/usuario/Documentos/Pasta com nome muito comprido/Subpasta/relatorio-trimestral-final-revisado-2026-versao-definitiva.txt");
+        Prompts::Facts dir = file; dir.isDir = true; dir.created = 1795000000; dir.originalPath.clear();
+        // plans are built inside the loop: the language of the moment applies
+        const auto plans = [&] {
+            return QList<Prompts::Plan>{
+                Prompts::plan(Kind::MoveToTrash, 1, file), Prompts::plan(Kind::MoveToTrash, 1, dir), Prompts::plan(Kind::MoveToTrash, 123456, {}),
+                Prompts::plan(Kind::DeletePermanently, 1, file), Prompts::plan(Kind::DeletePermanently, 1, dir), Prompts::plan(Kind::DeletePermanently, 3, {}),
+                Prompts::plan(Kind::EmptyTrash, 1, file), Prompts::plan(Kind::EmptyTrash, 50, {}), Prompts::plan(Kind::EmptyTrash, -1, {})};
+        };
+        QStringList problems;
+        int n = 0, checked = 0;
+        for(const bool english : {false, true}) {
+            useEnglish(english);
+            const auto remove = qScopeGuard([&] { useEnglish(false); });
+            for(const bool dark : {false, true}) {
+                Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+                for(const Prompts::Plan& p : plans()) {
+                    ExplorerMessageBox box;
+                    Prompts::configure(box, p, qApp->devicePixelRatio());
+                    box.show();
+                    QVERIFY(QTest::qWaitForWindowExposed(&box));
+                    TextFit::Audit a(QStringLiteral("fileprompt(%1,%2,%3)").arg(english).arg(dark).arg(n));
+                    a.run(&box);
+                    for(const auto& i : a.issues()) problems << i.str();
+                    checked += a.checked();
+                    const QRect avail = QGuiApplication::primaryScreen()->availableGeometry();
+                    if(box.width() > avail.width() || box.height() > avail.height()) problems << QStringLiteral("box %1 larger than the screen").arg(n);
+                    auto* l = box.panel()->textLabel();
+                    if(l->heightForWidth(l->width()) > l->height()) problems << QStringLiteral("text label %1 too short").arg(n);
+                    ++n;
+                }
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        QVERIFY(checked > n * 3);
+    }
+
+    // ---- captures for the eye (FILEPROMPTS_SHOTS=<dir>) ----------------------------------------------------------------------------
+    void captures() {
+        const QString dir = qEnvironmentVariable("FILEPROMPTS_SHOTS");
+        if(dir.isEmpty()) QSKIP("FILEPROMPTS_SHOTS not set");
+        QDir().mkpath(dir);
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("documento.txt"); file.size = 1917;
+        file.modified = QDateTime(QDate(2026, 11, 25), QTime(22, 46)).toSecsSinceEpoch();
+        Prompts::Facts folder; folder.valid = true; folder.isDir = true; folder.name = QStringLiteral("Pasta com conteudo");
+        folder.created = QDateTime(QDate(2026, 11, 25), QTime(22, 50)).toSecsSinceEpoch();
+        Prompts::Facts bin = file; bin.originalPath = QStringLiteral("/home/pedro/w8-fixture/mb/light-d1e-del-1file-enter");
+        struct C { QString key; Kind kind; int n; Prompts::Facts f; };
+        const QList<C> all = {
+            {QStringLiteral("d1-trash-file"), Kind::MoveToTrash, 1, file}, {QStringLiteral("d2-trash-folder"), Kind::MoveToTrash, 1, folder},
+            {QStringLiteral("d3-trash-3"), Kind::MoveToTrash, 3, {}}, {QStringLiteral("s1-perm-file"), Kind::DeletePermanently, 1, file},
+            {QStringLiteral("s2-perm-folder"), Kind::DeletePermanently, 1, folder}, {QStringLiteral("s3-perm-3"), Kind::DeletePermanently, 3, {}},
+            {QStringLiteral("e1-empty-1"), Kind::EmptyTrash, 1, bin}, {QStringLiteral("e3-empty-3"), Kind::EmptyTrash, 3, {}},
+            {QStringLiteral("e50-empty-50"), Kind::EmptyTrash, 50, {}},
+        };
+        for(const bool english : {false, true}) {
+            useEnglish(english);
+            const auto remove = qScopeGuard([&] { useEnglish(false); });
+            for(const bool dark : {false, true}) {
+                Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+                for(const C& c : all) {
+                    ExplorerMessageBox box;
+                    Prompts::configure(box, Prompts::plan(c.kind, c.n, c.f), qApp->devicePixelRatio());
+                    box.show();
+                    QVERIFY(QTest::qWaitForWindowExposed(&box));
+                    QTest::qWait(60);
+                    box.panel()->grab().save(QStringLiteral("%1/%2-%3-%4.png").arg(dir, c.key, dark ? QStringLiteral("dark") : QStringLiteral("light"), english ? QStringLiteral("en") : QStringLiteral("pt")));
+                }
+            }
+        }
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir home;
+    if(!home.isValid()) return 2;
+    const QByteArray origHome = qgetenv("HOME"), origData = qgetenv("XDG_DATA_HOME");
+    g_privateSession = !origHome.isEmpty() && !origData.isEmpty() && !origData.startsWith(QByteArray(origHome + QByteArray("/.local"))) && qEnvironmentVariableIsSet("DBUS_SESSION_BUS_ADDRESS");
+    qputenv("HOME", home.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", (home.path() + QStringLiteral("/.config")).toUtf8());
+    qputenv("XDG_CACHE_HOME", (home.path() + QStringLiteral("/.cache")).toUtf8());
+    if(!g_privateSession) qputenv("XDG_DATA_HOME", (home.path() + QStringLiteral("/.local/share")).toUtf8());     // else: the bin the session's GVfs sees
+    qputenv("GIO_USE_VOLUME_MONITOR", "unix");
+    qputenv("LC_ALL", "C.UTF-8");
+    qunsetenv("LANGUAGE");
+    qunsetenv("EXPLORER_MSGBOX_SKIN");
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(QStringLiteral("fileprompts-test"));
+    Fm::FolderConfig::init((home.path() + QStringLiteral("/folders.conf")).toUtf8().constData());
+    app.setQuitOnLastWindowClosed(false);
+    bool okScale = false;
+    const double scale = qEnvironmentVariable("TEXTFIT_FONT_SCALE", QStringLiteral("1")).toDouble(&okScale);
+    if(okScale && scale != 1.0) {
+        QFont f = QApplication::font();
+        if(f.pixelSize() > 0) f.setPixelSize(qRound(f.pixelSize() * scale)); else f.setPointSizeF(f.pointSizeF() * scale);
+        QApplication::setFont(f);
+    }
+    FilePromptsTest t;
+    return QTest::qExec(&t, argc, argv);
+}
+#include "tst_fileprompts.moc"

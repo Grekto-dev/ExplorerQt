@@ -30,6 +30,7 @@ set(pcmanfm_CORE_SRCS
     explorerspeedgraph.cpp
     explorerdialogchrome.cpp
     explorermessagebox.cpp
+    explorerfileprompts.cpp
     explorerconflictdialog.cpp
     tabpage.cpp
     tabbar.cpp

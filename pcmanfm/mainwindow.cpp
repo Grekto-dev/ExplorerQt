@@ -53,6 +53,7 @@
 #include "explorericons.h"
 #include "explorertokens.h"
 #include "explorerwindowshape.h"
+#include "explorerfileprompts.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/bookmarkaction.h>
 #include <libfm-qt6/fileoperation.h>
@@ -2222,10 +2223,10 @@ void MainWindow::on_actionDelete_triggered() {
     if(settings.useTrash() && !shiftPressed
        // trashed files should be deleted
        && !trashed) {
-        FileOperation::trashFiles(paths, settings.confirmTrash(), this);
+        ExplorerFilePrompts::trashFiles(paths, settings.confirmTrash(), this);   // the question is ours (L2), libfm gets prompt=false
     }
     else {
-        FileOperation::deleteFiles(paths, settings.confirmDelete(), this);
+        ExplorerFilePrompts::deleteFiles(paths, settings.confirmDelete(), this);
     }
 }
 
