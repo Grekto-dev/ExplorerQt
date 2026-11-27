@@ -308,7 +308,6 @@ void ExplorerAppChooser::updateButtons() {
 }
 
 void ExplorerAppChooser::setAssociationNote(const QString& tip, bool locked) {
-    associationTip_ = tip;
     associationLocked_ = locked;
     for(QPushButton* b : {always_, setDefault_}) if(b) b->setToolTip(tip);
     updateButtons();

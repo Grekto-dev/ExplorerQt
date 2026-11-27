@@ -89,7 +89,6 @@ private:
     std::function<Entry()> browseProvider_;
     int headingHeight_ = 0;
     bool associationLocked_ = false;
-    QString associationTip_;
 };
 
 namespace ExplorerChooser {
