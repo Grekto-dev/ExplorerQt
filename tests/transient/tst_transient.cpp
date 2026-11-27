@@ -489,6 +489,51 @@ private Q_SLOTS:
             while(inactive->getTabBar()->count() < 3) w->addTab(fp(fx_.path()), inactive);
         }
     }
+    // (N6) \"Fechar guia\" and \"Duplicar guia\" hold the frame of the click like the other two rows: if the frame is gone when the row is
+    // chosen (split view switched off while the menu was open) they do nothing, they never touch a deleted frame.
+    void tabMenuRowsOfAFrameThatWentAwayDoNothing_data() {
+        QTest::addColumn<int>("row");
+        QTest::newRow("Fechar guia") << 0;
+        QTest::newRow("Duplicar guia") << 3;
+    }
+    void tabMenuRowsOfAFrameThatWentAwayDoNothing() {
+        QFETCH(int, row);
+        MainWindow* w = open(false);
+        QVERIFY(QMetaObject::invokeMethod(w, "on_actionSplitView_triggered", Qt::DirectConnection, Q_ARG(bool, true)));
+        auto* splitter = w->findChild<QSplitter*>(QStringLiteral("viewSplitter"));
+        QVERIFY(splitter);
+        ViewFrame* a = qobject_cast<ViewFrame*>(splitter->widget(0));
+        ViewFrame* b = qobject_cast<ViewFrame*>(splitter->widget(1));
+        QVERIFY(a && b);
+        if(a->getStackedWidget()->currentWidget()) a->getStackedWidget()->currentWidget()->setFocus();
+        QTest::qWait(30);
+        while(b->getTabBar()->count() < 2) w->addTab(fp(fx_.path()), b);
+        const int tabsOfA = a->getTabBar()->count();
+        QPointer<ViewFrame> gone(b);
+        bool acted = false, deleted = false;
+        QTimer poll;
+        poll.setInterval(20);
+        connect(&poll, &QTimer::timeout, this, [&] {
+            for(QWidget* t : QApplication::topLevelWidgets()) {
+                auto* m = qobject_cast<QMenu*>(t);
+                if(!m || !m->isVisible() || m->objectName() != QLatin1String("explorerTabMenu")) continue;
+                poll.stop();
+                QMetaObject::invokeMethod(w, "on_actionSplitView_triggered", Qt::DirectConnection, Q_ARG(bool, false));   // the frame is scheduled for deletion
+                QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+                deleted = gone.isNull();
+                if(QAction* act = m->actions().value(row)) { acted = true; act->trigger(); }
+                m->close();
+                return;
+            }
+        });
+        poll.start();
+        Q_EMIT b->getTabBar()->customContextMenuRequested(b->getTabBar()->tabRect(0).center());
+        poll.stop();
+        QVERIFY2(acted, "the tab menu did not open");
+        QVERIFY2(deleted, "the inactive frame was not deleted by switching the split view off");
+        QTest::qWait(100);
+        QCOMPARE(a->getTabBar()->count(), tabsOfA);                          // nothing happened to the surviving frame
+    }
     void tabMenuHasNoDuplicateMnemonicsNoDestructiveDefaultAndKeysWork() {
         MainWindow* w = open(false);
         const auto t = ET::buildTabMenu(w, 3, 1);

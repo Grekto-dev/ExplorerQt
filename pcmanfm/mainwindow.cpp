@@ -2398,16 +2398,18 @@ void MainWindow::tabContextMenu(const QPoint& pos) {
         // L7: the Windows 11 tab menu (Fechar guia / Fechar outras guias / Fechar guias à direita / Duplicar guia), see ExplorerTransient.
         const int clickedIndex = rightClickIndex_;
         const auto tabMenu = ExplorerTransient::buildTabMenu(this, tabNum, clickedIndex);
-        connect(tabMenu.close, &QAction::triggered, this, [this, viewFrame, clickedIndex] { closeTab(clickedIndex, viewFrame); });
-        // the frame of the click, not activeViewFrame_ (a tab of the inactive frame of a split view must not close the other frame's tabs)
+        // the frame of the click, not activeViewFrame_ (a tab of the inactive frame of a split view must not close the other frame's tabs); every row holds
+        // it behind a QPointer: the frame may be gone when the row is chosen (split view switched off while the menu is open)
         QPointer<ViewFrame> frame(viewFrame);
+        connect(tabMenu.close, &QAction::triggered, this, [this, frame, clickedIndex] { if(frame) closeTab(clickedIndex, frame.data()); });
         connect(tabMenu.closeOthers, &QAction::triggered, this, [this, frame, clickedIndex] {
             closeTabsLeftOf(frame, clickedIndex);
             closeTabsRightOf(frame, 0);   // the clicked tab is the first one left
         });
         connect(tabMenu.closeRight, &QAction::triggered, this, [this, frame, clickedIndex] { closeTabsRightOf(frame, clickedIndex); });
-        connect(tabMenu.duplicate, &QAction::triggered, this, [this, viewFrame, clickedIndex] {
-            if(auto* page = qobject_cast<TabPage*>(viewFrame->getStackedWidget()->widget(clickedIndex))) addTab(page->path(), viewFrame);
+        connect(tabMenu.duplicate, &QAction::triggered, this, [this, frame, clickedIndex] {
+            if(!frame) return;
+            if(auto* page = qobject_cast<TabPage*>(frame->getStackedWidget()->widget(clickedIndex))) addTab(page->path(), frame.data());
         });
         tabMenu.menu->exec(viewFrame->getTabBar()->mapToGlobal(pos));
         tabMenu.menu->deleteLater();
