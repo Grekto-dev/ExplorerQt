@@ -559,9 +559,13 @@ private Q_SLOTS:
         QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
         QVERIFY(!keep);
     }
-    // A remote scheme with nobody there: whatever GIO answers in this sandbox, the user gets ONE Windows box, the tab goes back and the
+    // A remote scheme with nobody there (opt-in, see below): whatever GIO answers in this sandbox, the user gets ONE Windows box, the tab goes back and the
     // history stays clean. (With a gvfs backend the box is "Erro de rede"; without one GIO has no handler and the generic box says so.)
     void remoteLocationThatCannotBeReached() {
+        // Opt-in (NETERRORS_REMOTE=1): a real sftp:// navigation starts gvfs, goa and keyring daemons inside the test's session (each holds inotify
+        // instances: ~3 sessions in parallel plus the other users of the machine exhaust the per-user limit and break unrelated tests) and may
+        // wait for a resolver. The mapping of every remote code is in mappingTable; this is the end-to-end proof, run by hand.
+        if(qEnvironmentVariableIsEmpty("NETERRORS_REMOTE")) QSKIP("opt-in: set NETERRORS_REMOTE=1 (starts gvfs / sftp daemons)");
         QTemporaryDir dir; QVERIFY(dir.isValid());
         Window win(dir.path());
         QVERIFY(show(win.w.get()).isEmpty());

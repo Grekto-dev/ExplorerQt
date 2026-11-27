@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Lote L4 (docs/fidelity/net-errors.md): GIO errors -> the Windows 11 boxes measured in the VM. The pure mapping table, the boxes (Esc / X / Alt+F4,
-# Continuar, Retry), a REAL tab (a folder without permission, a typed path that does not exist, several in a row, a remote scheme: one non-modal box per
+# Continuar, Retry), a REAL tab (a folder without permission, a typed path that does not exist, several in a row, a remote scheme (opt-in: NETERRORS_REMOTE=1): one non-modal box per
 # tab, the tab and the breadcrumb go back, nothing enters the history), the eject-in-use box of Este Computador, contrast >= 4.5:1 with the real style sheet
 # (light and dark) and the text-fit matrix (DPR 1 / 1.5 / 2 x font 100 / 120 / 150 %). Captures go to $NETERRORS_SHOTS when it is set.
 add_executable(tst_neterrors tst_neterrors.cpp)
