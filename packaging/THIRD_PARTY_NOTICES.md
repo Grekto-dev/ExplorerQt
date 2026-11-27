@@ -30,7 +30,7 @@ under the "or later" option, i.e. GPL-3.0 for the combined binary. libfm-qt is L
   third-party code (e.g. PCRE2, double-conversion, md4c) under its own licenses; see the Qt source above.
 * Qt translations (qtbase_*.qm): source of the `qttranslations` module in the same Qt 6.8.3 archive above.
 * ICU 73.2 source: https://github.com/unicode-org/icu/releases/tag/release-73-2
-* Fluent UI System Icons source: https://github.com/microsoft/fluentui-system-icons (commit above); the file list and sha256 of each glyph are in `icons/fluent/manifest.json` of the application source. Segoe Fluent Icons / Segoe UI Variable and Windows-extracted icons are not used.
+* Fluent UI System Icons source: https://github.com/microsoft/fluentui-system-icons (commit above); the file list and sha256 of each glyph are in `icons/fluent/manifest.json` of the application source. Segoe Fluent Icons / Segoe UI Variable are not used.
 * libmenu-cache 1.1.0 source: https://github.com/lxde/menu-cache (Ubuntu source package `menu-cache`).
 * libfm-qt 2.4.0 upstream: https://github.com/lxqt/libfm-qt; the project patches that change it live in this
   repository under `patches/libfm-qt/`.
@@ -44,3 +44,13 @@ DT_RPATH (`$ORIGIN`) and `qt.conf`. To use your own build of Qt, ICU or libfm-qt
 same SONAME in `lib/` (ABI-compatible build required) and start the program normally: no relinking of the
 application is necessary because it links to them dynamically. `libexec/win11-explorer-qt` can be re-linked
 from the source above against another libfm-qt/Qt.
+
+## Windows icons (optional theme): NOT included, NOT redistributed
+
+The icons of Windows are the property of Microsoft. They are **not part of this software, not in its source repository and not in any package
+(`.deb`, portable prefix)**. Only if the user selects the "Windows" icon theme and accepts the disclaimer, the application downloads, onto the
+user's own computer (`~/.local/share/win11-explorer-qt/icons-windows`), a small subset (about 40 `.ico` files) from the third-party repository
+https://github.com/HaydenReeve/WindowsIcons at the pinned commit `9442e3ef014520d4337409a24be10b970a36d66b` (HTTPS only, host
+`raw.githubusercontent.com`, sha256 of every file pinned in `pcmanfm/data/windows-icons-manifest.json`). That repository declares no license and
+is not affiliated with this project or with Microsoft; its use is the user's own choice and responsibility. The user can delete the downloaded
+files at any time ("Remover ícones baixados").

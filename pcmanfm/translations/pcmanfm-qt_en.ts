@@ -1059,26 +1059,6 @@ are left clicked, even when it is not the default file manager.</source>
         <translation>Clears the application's recent files and searches. Clearing is confirmed when you click Apply or OK; it does not affect the system history.</translation>
     </message>
     <message>
-        <location line="+28"/>
-        <source>Usar ícones estilo Windows (redesenhados)</source>
-        <translation>Use Windows-style icons (redrawn)</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Liga os ícones desenhados à mão no estilo do Windows 11. Desmarcado, usa os ícones Fluent. Ícones ainda sem desenho usam o Fluent automaticamente. Vale para todas as janelas abertas.</source>
-        <translation>Turns on the hand-drawn Windows 11 style icons. When cleared, the Fluent icons are used. Icons not yet drawn use Fluent automatically. Applies to all open windows.</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Esta compilação não inclui os ícones redesenhados.</source>
-        <translation>This build does not include the redrawn icons.</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção.</source>
-        <translation>The EXPLORER_ICON_SET environment variable is set and takes precedence over this option.</translation>
-    </message>
-    <message>
         <location line="+10"/>
         <source>Mostrar número de itens e espaço livre na barra de status</source>
         <translation>Show item count and free space in the status bar</translation>
@@ -1291,6 +1271,18 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="+40"/>
         <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
         <translation>Could not save the settings. The changes only apply to this session; check the permissions of the configuration folder and try Apply again.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Icon theme:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Icon theme</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Goes back to the Fluent theme and deletes the downloaded Windows icons.</translation>
     </message>
 </context>
 <context>
@@ -2499,6 +2491,14 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="+0"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>The downloaded Windows icons failed verification and were deleted. The Fluent theme is in use.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Use Windows icons</translation>
     </message>
 </context>
 <context>
@@ -5205,21 +5205,6 @@ They might be useful if those folders are created again.</source>
 <context>
     <name>PCManFM::PreferencesDialog</name>
     <message>
-        <location filename="../preferencesdialog.cpp" line="+95"/>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Fluent (built-in, follows the light/dark scheme)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location line="+91"/>
         <source>Icon View</source>
         <translation type="unfinished"></translation>
@@ -5261,6 +5246,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
         <translation>Off (the safe default): the initial focus and the Enter key are on &quot;No&quot;. On: they are on &quot;Yes&quot;, as in Windows. Esc, the X and Alt+F4 always answer &quot;No&quot;.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Icon theme:</translation>
     </message>
 </context>
 <context>
@@ -7598,6 +7587,128 @@ Do you still want to merge this folder</translation>
     <message>
         <source>Duplicar guia</source>
         <translation>Duplicate tab</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Use Windows icons</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Downloading the icons…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Verifying and applying the icons…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Downloading the icons… (%1 of %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>The Fluent theme is still in use.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>The Windows icons will be downloaded now from the internet. Read this before you continue.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• The icons are the property of Microsoft. They are NOT part of this software and are not distributed by it.
+• They will be downloaded from a third-party repository (%1, version %2) that declares no license and is not affiliated with this project or with Microsoft.
+• You use them at your own risk and for personal use only. Check that this is allowed by Microsoft's terms and by the law of your country.
+• Nothing about you is sent; only the icon files are downloaded.
+• You can go back to the Fluent theme and delete the downloaded icons whenever you like.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>The Windows icons are downloaded after you confirm.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Remove downloaded icons</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (default)</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Download and use</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>The downloaded icons failed verification and were deleted (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>data folder</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>The download was cancelled.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Could not reach the internet. Check your connection and try again.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>The download took too long and was stopped.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>The file %1 no longer exists in the repository. The repository belongs to a third party and may have been changed or removed.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>The server answered with an error (%1) while downloading %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>The download address is not on the allowed list and was refused.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>The server tried to redirect the download to another address. For safety, this was refused.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>The file %1 is larger than the allowed limit and was refused.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>The file %1 is not a valid icon (.ico) and was refused.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>The file %1 does not match the verification (sha256) pinned in this program and was refused.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Could not write the icons to your data folder.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>This program's icon list is invalid.</translation>
     </message>
 </context>
 </TS>

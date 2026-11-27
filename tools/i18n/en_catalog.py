@@ -89,12 +89,6 @@ add("ExplorerFolderOptions", [
     ("Limpar", "Clear"),
     ("Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.",
      "Clears the application's recent files and searches. Clearing is confirmed when you click Apply or OK; it does not affect the system history."),
-    ("Usar ícones estilo Windows (redesenhados)", "Use Windows-style icons (redrawn)"),
-    ("Liga os ícones desenhados à mão no estilo do Windows 11. Desmarcado, usa os ícones Fluent. Ícones ainda sem desenho usam o Fluent automaticamente. Vale para todas as janelas abertas.",
-     "Turns on the hand-drawn Windows 11 style icons. When cleared, the Fluent icons are used. Icons not yet drawn use Fluent automatically. Applies to all open windows."),
-    ("Esta compilação não inclui os ícones redesenhados.", "This build does not include the redrawn icons."),
-    ("A variável de ambiente EXPLORER_ICON_SET está definida e tem precedência sobre esta opção.",
-     "The EXPLORER_ICON_SET environment variable is set and takes precedence over this option."),
     ("Mostrar número de itens e espaço livre na barra de status", "Show item count and free space in the status bar"),
     ("Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.",
      "Shows, centered in the status bar, the number of items in the folder and the free space of the drive it is on (for example, “9 items, 52.5 GB free”). When cleared, the bar shows only the item count, on the left. Virtual folders, such as This PC, do not show free space."),
@@ -1232,4 +1226,58 @@ add("PCManFM::ExplorerProperties", [
 ])
 add("PCManFM::Launcher", [
     ("Abrir com", "Open with"),
+])
+
+# Wave 15: icon theme Fluent (default) | Windows (downloaded after the disclaimer popup), docs/fidelity/icon-themes.md.
+add("PCManFM::ExplorerIconTheme", [
+    ("Usar ícones do Windows", "Use Windows icons"),
+    ("Baixando os ícones…", "Downloading the icons…"),
+    ("Cancelar", "Cancel"),
+    ("Verificando e aplicando os ícones…", "Verifying and applying the icons…"),
+    ("Baixando os ícones… (%1 de %2)", "Downloading the icons… (%1 of %2)"),
+    ("O tema Fluent continua em uso.", "The Fluent theme is still in use."),
+    ("Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.", "The Windows icons will be downloaded now from the internet. Read this before you continue."),
+    ("• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.\n"
+     "• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.\n"
+     "• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.\n"
+     "• Nada sobre você é enviado; só os arquivos de ícones são baixados.\n"
+     "• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.",
+     "• The icons are the property of Microsoft. They are NOT part of this software and are not distributed by it.\n"
+     "• They will be downloaded from a third-party repository (%1, version %2) that declares no license and is not affiliated with this project or with Microsoft.\n"
+     "• You use them at your own risk and for personal use only. Check that this is allowed by Microsoft's terms and by the law of your country.\n"
+     "• Nothing about you is sent; only the icon files are downloaded.\n"
+     "• You can go back to the Fluent theme and delete the downloaded icons whenever you like."),
+    ("Os ícones do Windows são baixados após sua confirmação.", "The Windows icons are downloaded after you confirm."),
+    ("Remover ícones baixados", "Remove downloaded icons"),
+    ("Fluent (padrão)", "Fluent (default)"),
+    ("Windows", "Windows"),
+    ("&Baixar e usar", "&Download and use"),
+    ("Os ícones baixados não passaram na verificação e foram apagados (%1).", "The downloaded icons failed verification and were deleted (%1)."),
+])
+add("PCManFM::WindowsIconDownloader", [
+    ("pasta de dados", "data folder"),
+    ("O download foi cancelado.", "The download was cancelled."),
+    ("Não foi possível acessar a internet. Verifique a conexão e tente de novo.", "Could not reach the internet. Check your connection and try again."),
+    ("O download demorou demais e foi interrompido.", "The download took too long and was stopped."),
+    ("O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.", "The file %1 no longer exists in the repository. The repository belongs to a third party and may have been changed or removed."),
+    ("O servidor respondeu com um erro (%1) ao baixar %2.", "The server answered with an error (%1) while downloading %2."),
+    ("O endereço do download não está na lista permitida e foi recusado.", "The download address is not on the allowed list and was refused."),
+    ("O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.", "The server tried to redirect the download to another address. For safety, this was refused."),
+    ("O arquivo %1 é maior do que o limite permitido e foi recusado.", "The file %1 is larger than the allowed limit and was refused."),
+    ("O arquivo %1 não é um ícone (.ico) válido e foi recusado.", "The file %1 is not a valid icon (.ico) and was refused."),
+    ("O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.", "The file %1 does not match the verification (sha256) pinned in this program and was refused."),
+    ("Não foi possível gravar os ícones na sua pasta de dados.", "Could not write the icons to your data folder."),
+    ("A lista de ícones deste programa é inválida.", "This program's icon list is invalid."),
+])
+add("PCManFM::Application", [
+    ("Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.", "The downloaded Windows icons failed verification and were deleted. The Fluent theme is in use."),
+    ("Usar ícones do Windows", "Use Windows icons"),
+])
+add("PCManFM::PreferencesDialog", [
+    ("Tema de ícones:", "Icon theme:"),
+])
+add("ExplorerFolderOptions", [
+    ("Tema de ícones:", "Icon theme:"),
+    ("Tema de ícones", "Icon theme"),
+    ("Volta ao tema Fluent e apaga os ícones do Windows baixados.", "Goes back to the Fluent theme and deletes the downloaded Windows icons."),
 ])

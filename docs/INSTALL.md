@@ -43,6 +43,10 @@ share/                       desktop template, ícone, traduções, licenças, B
 
 Não há `LD_LIBRARY_PATH`, `QT_PLUGIN_PATH` nem `QT_STYLE_OVERRIDE` exportados: as bibliotecas empacotadas são achadas por **DT_RPATH** (`patchelf --force-rpath`, que vence um `LD_LIBRARY_PATH` herdado do shell) e `qt.conf`. Limite: um `LD_LIBRARY_PATH` com um glib/sysroot de dev ainda sombreia as libs NÃO empacotadas do sistema (medido: 6 libs, `verify-relocation.py` registra). O wrapper retira `QT_PLUGIN_PATH`/`QT_QPA_PLATFORM_PLUGIN_PATH` do processo (para o Qt 6.8 empacotado não carregar plugins de outro Qt) — consequência: os aplicativos que o explorador abre também não os herdam e o estilo Fusion vai por argumento (`-style Fusion`, consumido pelo Qt). Aplicativos abertos pelo explorador não herdam nenhuma variável do app (provado em `verify-relocation.py`, que inicia o app com um ambiente "envenenado" e lê `/proc/<pid>/environ`).
 
+## Ícones: Fluent (padrão) e Windows (opcional)
+
+O pacote leva só os ícones **Fluent** (MIT). O tema «Windows» das Preferências baixa, **no computador do usuário e só depois de um aviso que ele aceita**, cerca de 40 `.ico` do repositório de terceiros HaydenReeve/WindowsIcons (HTTPS, commit fixo, sha256 de cada arquivo conferido) para `~/.local/share/win11-explorer-qt/icons-windows`; nenhum ícone do Windows faz parte do pacote, e «Remover ícones baixados» (ou apagar essa pasta) volta ao Fluent. A rede só é usada nesse download (sem telemetria); o HTTPS usa o OpenSSL do sistema através do plugin `plugins/tls` do prefixo. Detalhes e avisos: `docs/fidelity/icon-themes.md`.
+
 ## O que vem do sistema e versões exigidas
 
 Resolvidos pelo loader do host (lista completa em `share/win11-explorer-qt/BUNDLED.txt`): glibc ≥ 2.39 (construído em Linux Mint 22 / Ubuntu 24.04), libstdc++/libgcc, **GLib/GIO/GObject/GThread 2.80** (o mesmo da árvore de dev; versões menores não foram testadas), libxkbcommon, libxcb-* (incl. `libxcb-cursor0`, exigido pelo plugin xcb do Qt ≥ 6.5), X11/GL/EGL, fontconfig/freetype/harfbuzz, GTK3 (só para o plugin de tema `qgtk3`; sem ele o plugin é ignorado), libdbus, libpng/jpeg/zlib.

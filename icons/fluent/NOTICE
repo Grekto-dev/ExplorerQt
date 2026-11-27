@@ -12,7 +12,9 @@ icons/fluent/LICENSE (identical to LICENSE at the commit above) and is installed
 package as LICENSE.Fluent-MIT.
 
 Only the open-source repository above is used. Segoe Fluent Icons / Segoe UI Variable are NOT used, and no
-icon, font or other file was extracted from Windows (imageres.dll, shell resources, ...).
+icon, font or other file was extracted from Windows (imageres.dll, shell resources, ...) into this repository or its packages.
+The optional "Windows" icon theme is downloaded by the user's own application after an explicit consent and is never redistributed
+by this project (see packaging/THIRD_PARTY_NOTICES.md, last section).
 
 What is ours (GPL-2.0-or-later, see ../../LICENSE): mapping.json (which glyph serves which name),
 palette.json (colours per category for the light and dark schemes) and scripts/build_fluent_theme.py, which

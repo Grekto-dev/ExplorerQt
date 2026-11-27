@@ -1910,18 +1910,6 @@ Eles podem ser úteis se essas pastas forem criadas novamente.</translation>
         <source>Open user-defined list</source>
         <translation>Abrir lista definida pelo usuário</translation>
     </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Estilo Windows, redesenhados (integrado, segue o esquema claro/escuro; Fluent para os ícones ainda não redesenhados)</translation>
-    </message>
-    <message>
-        <source>Fluent (built-in, follows the light/dark scheme)</source>
-        <translation>Fluent (integrado, segue o esquema claro/escuro)</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>O tema de ícones integrado é sempre usado e não pode ser alterado aqui. Escolha entre os ícones no estilo Windows e Fluent em Opções de Pasta &gt; Geral.</translation>
-    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

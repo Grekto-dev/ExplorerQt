@@ -5,3 +5,7 @@ build
 .state/
 __pycache__/
 *.pyc
+# The Windows icons are never part of this repository (docs/fidelity/icon-themes.md): the app downloads them after the user's consent.
+*.ico
+*.cur
+icons-windows/

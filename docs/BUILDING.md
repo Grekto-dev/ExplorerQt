@@ -21,6 +21,8 @@ uv tool run --from cmake ctest --test-dir .state/build --output-on-failure
 
 O overlay e o app são instalados apenas em `.state/libfm-overlay-prefix` e `.state/install`. `run.sh` coloca o overlay primeiro no `LD_LIBRARY_PATH` e valida, sem executar o `main`, o artefato físico configurado em `share/win11-explorer-qt/private-libfm-runtime.txt`: o arquivo precisa estar nesse prefix, seu SONAME (lido com `readelf`) precisa apontar fisicamente para ele e o `ldd` do binário precisa resolver para o mesmo arquivo; um link de SONAME externo ou outra biblioteca vencendo a busca impede a inicialização. Para usar outro prefix privado, passe `--overlay-prefix PATH` a `build.sh` e exporte `LIBFMQT_OVERLAY_PREFIX=PATH` antes de `run.sh`; **PATH precisa ficar dentro do `.state/` desta worktree**. Os scripts recusam prefixos fora dela e não removem overlays compartilhados, `/usr`, `.deps/prefix` ou overlays de outras worktrees.
 
+**Um único sabor de build.** A onda 15 removeu o tema de ícones «clean» e a opção `EXPLORER_ICON_THEME`: há só o tema Fluent embutido (diretório de build `.state/build-fluent`, `.state/w5a-configure.sh fluent`, `.state/gate.sh`, `ctest-par.sh <worktree> fluent 3`). O tema «Windows» é baixado em tempo de execução (nenhum ícone dele entra no build); ele exige `Qt6::Network` (já ligado) e, para o servidor de teste local com ícones sintéticos, `-DEXPLORER_TEST_HOOKS=ON` (padrão igual a `BUILD_TESTING`; **desligue** em builds distribuídos: `-DBUILD_TESTING=OFF` já faz isso). Ver `docs/fidelity/icon-themes.md`.
+
 ## Guardas de fonte, caminhos e seleção de ABI
 
 Antes de qualquer `mkdir`, remoção ou extração do overlay,

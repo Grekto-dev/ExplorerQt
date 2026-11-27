@@ -132,4 +132,4 @@ Executado em Qt 6.8.3 real: 6/6 casos QtTest passaram, renderizando 25 IDs/alias
 3. Criar target de teste à parte a partir de `tests/icons/CMakeLists.txt` se desejado; não editar CMake de testes compartilhado nesta onda. Recursos de produção usam exatamente o nome `explorer_icons`, que a API inicializa uma vez para evitar descarte de qrc em link estático.
 4. Conferir a exibição em tamanho de toolbar e lugares no Linux integrado e comparar estado equivalente da referência Windows; este pacote ainda não declara fidelidade visual em pixels.
 
-> Fase 7: o ferramental e o tema opcional `win11-clean` (desligado por padrão, `-DEXPLORER_ICON_THEME=clean`) estão em `docs/fidelity/icons-clean.md`; o Fluent segue como padrão e como fallback.
+> Onda 15: o tema opcional «clean» (SVGs redesenhados, `-DEXPLORER_ICON_THEME=clean`) foi **removido**. O app tem Fluent (padrão, este documento) e Windows (opcional, baixado depois de um aviso): ver `docs/fidelity/icon-themes.md`.

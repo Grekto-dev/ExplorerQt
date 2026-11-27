@@ -4,7 +4,7 @@ Os ícones do app são um subconjunto dos **Fluent UI System Icons** (`microsoft
 © 2020 Microsoft Corporation, tag 1.1.346, commit `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`), fixado em
 `icons/fluent/manifest.json` (sha256 de cada SVG e do `LICENSE`). As cores (`icons/fluent/palette.json`) são nossas,
 inspiradas nos tokens Fluent; a pasta clara é composta por `scripts/build_fluent_theme.py`. Nenhum arquivo do
-Windows (Segoe, `imageres.dll`, ícones de shell) é usado; as capturas do Windows só servem de medida.
+Windows (Segoe, `imageres.dll`, ícones de shell) faz parte do repositório; as capturas do Windows só servem de medida.
 Atribuição completa: `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `docs/fidelity/icons.md`.
 
 ## O que cada teste cobre
@@ -18,10 +18,9 @@ Atribuição completa: `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`
 `FLUENT_APP_LIST_DIR=<pasta> FLUENT_APP_SHOT_DIR=<saida>` faz o `tst_fluentapp` salvar capturas da janela real em
 claro/escuro (evidência, não gate). `EXPLORER_ICONS_CONTACT_SHEET=<png>` salva uma folha de contato.
 
-## Ícones clean room (`icons/clean`)
+## Tema «Windows» (opcional, baixado)
 
-Cobertos por `clean-icons-contract`, `clean-merged`, `clean-d1` a `clean-d6` (Python), `clean-icons` (tema sintético) e `clean-app` (core real, pixels a 1× de `library-*` @48, fallback MIME/aliases, troca ao vivo e contraste); detalhes e limites em `docs/fidelity/icons-clean.md`. Com os dois conjuntos no binário, `tst_fluentapp` e as
-suítes `explorer-ui`/`nav-ui`/`explorer-chrome` rodam com `EXPLORER_ICON_SET=fluent`.
+O tema clean foi removido; o app tem Fluent (padrão) e Windows (baixado depois de um aviso, `docs/fidelity/icon-themes.md`). Testes com **ícones sintéticos** e um servidor HTTP local (`tests/common/fake_server.h`, `synthetic_windows_set.h`; precisam de `-DEXPLORER_TEST_HOOKS=ON`): `tst_windowsicons.cpp` (CTest `windows-icons`: manifesto, cache, downloader, segurança, tema), `tst_windowstheme.cpp` (CTest `windows-theme`: popup, fluxo, ao vivo, páginas, chave, início) e `test_windows_icons.py` (CTest `windows-icons-contract`: nenhum ícone do Windows rastreado, política do manifesto, atribuição MIT do Fluent, nota «não incluídos»). Os botões dos diálogos sem ícone: `tst_fluentapp.cpp` (`dialogButtonBoxesOfTheAppHaveNoIcons`; `FLUENT_APP_PLATFORMTHEME=gnome` sob xcb reproduz o tema de plataforma que liga os ícones).
 
 ## Execução reproduzível
 
