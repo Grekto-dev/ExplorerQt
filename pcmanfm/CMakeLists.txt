@@ -29,6 +29,8 @@ set(pcmanfm_CORE_SRCS
     explorertransferformat.cpp
     explorerspeedgraph.cpp
     explorerdialogchrome.cpp
+    explorerframeddialog.cpp
+    explorerchooser.cpp
     explorermessagebox.cpp
     explorerconflictdialog.cpp
     tabpage.cpp

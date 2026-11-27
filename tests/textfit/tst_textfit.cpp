@@ -831,7 +831,7 @@ private Q_SLOTS:
         const QString name = QStringLiteral("relatorio-trimestral-final-revisado-2026-versao-definitiva.txt");
         withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Confirmar"), &count); },
                   [&] { defaults_.confirm(nullptr, QStringLiteral("Alterar permissões"), QStringLiteral("Alterar as permissões de “%1” de 644 para 600?").arg(name)); });
-        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Atributos"), &count); }, [&] { defaults_.recursiveChoice(nullptr); });
+        withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Atributos"), &count); }, [&] { defaults_.recursiveChoice(nullptr, true); });
         withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Erro"), &count); },
                   [&] { defaults_.error(nullptr, QStringLiteral("%1: não é possível alterar permissões (link simbólico ou inexistente)").arg(name)); });
         verify(problems, count);

@@ -395,15 +395,9 @@ private Q_SLOTS:
         Installed pt(QStringLiteral("pcmanfm-qt"), QStringLiteral("pt_BR"), appQm());
         QVERIFY(pt.ok());
         for(const auto& m : kLauncher) QCOMPARE(T("PCManFM::Launcher", m.source), QString::fromUtf8(m.ptBr));
-        PCManFM::Launcher::showNoAppMessage(nullptr);
-        auto* box = boxNamed(QStringLiteral("explorerNoAppMessage"));
-        QVERIFY(box);
-        QCOMPARE(box->windowTitle(), QStringLiteral("Nenhum aplicativo associado"));
-        QCOMPARE(box->text(), QStringLiteral("Nenhum aplicativo está associado a este tipo de arquivo."));
-        QCOMPARE(box->informativeText(), QStringLiteral("Use “Abrir com” para escolher um aplicativo."));
-        delete box;
+        // (the "No application associated" box is gone: an unassociated file opens the Windows 11 chooser, explorerchooser.*)
         PCManFM::Launcher::showChooserUnavailableMessage(nullptr, QString());
-        box = boxNamed(QStringLiteral("explorerChooserUnavailableMessage"));
+        auto* box = boxNamed(QStringLiteral("explorerChooserUnavailableMessage"));
         QVERIFY(box);
         QCOMPARE(box->windowTitle(), QStringLiteral("Seletor de aplicativos indisponível"));
         QVERIFY2(box->text().startsWith(QStringLiteral("O seletor de aplicativos não está disponível")), qPrintable(box->text()));
@@ -419,11 +413,6 @@ private Q_SLOTS:
             Installed t(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(loc), appQm());
             QVERIFY(t.ok());
             for(const auto& m : kLauncher) QCOMPARE(T("PCManFM::Launcher", m.source), QString::fromUtf8(m.source));
-            PCManFM::Launcher::showNoAppMessage(nullptr);
-            auto* box = boxNamed(QStringLiteral("explorerNoAppMessage"));
-            QVERIFY(box);
-            QCOMPARE(box->windowTitle(), QStringLiteral("No application associated"));
-            delete box;
         }
     }
 
@@ -583,15 +572,15 @@ private Q_SLOTS:
             {"pt_BR.UTF-8", {"libfm.open=Abrir", "libfm.openwith=Abrir com...", "libfm.createnew=Criar &Novo(a)", "libfm.selectall=Selecionar &Tudo",
                               "libfm.sorting=Classificação", "libfm.showhidden=Mostrar Ocultos", "libfm.folderprops=Pr&opriedades da Pasta",
                               "libfm.compress=Comprimir", "libfm.properties=Propriedades", "libfm.output=Saída", "qt.cancel=Cancelar", "qt.yes=&Sim",
-                              "app.ascending=Crescente", "app.sortbyname=Nome", "app.noapp=Nenhum aplicativo associado", "app.show=Mostrar", "app.recycling=Reciclando"}},
+                              "app.ascending=Crescente", "app.sortbyname=Nome", "app.show=Mostrar", "app.recycling=Reciclando"}},
             {"en_US.UTF-8", {"libfm.open=Open", "libfm.showhidden=Show Hidden", "libfm.output=Output", "qt.cancel=Cancel", "qt.yes=&Yes",
-                             "app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated", "app.show=Show", "app.recycling=Recycling"}},
+                             "app.ascending=Ascending", "app.sortbyname=Name", "app.show=Show", "app.recycling=Recycling"}},
             {"de_DE.UTF-8", {"libfm.open=Öffnen", "libfm.showhidden=Versteckte anzeigen", "libfm.output=Ausgabe", "qt.cancel=Abbrechen", "qt.yes=&Ja",
-                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname", "app.noapp=No application associated",
+                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname",
                              "app.show=Show", "app.recycling=Recycling"}},     // German where de has the string, English (not Portuguese) where it has not
             // W7R-04: no app catalogue for the locale (fr has no pcmanfm-qt .qm in this prefix; sv_SE neither): the app's own strings in English, never
             // Portuguese (libfm-qt and Qt may still find their own fr catalogues in the SDK).
-            {"fr_FR.UTF-8", {"app.ascending=Ascending", "app.sortbyname=Name", "app.noapp=No application associated",
+            {"fr_FR.UTF-8", {"app.ascending=Ascending", "app.sortbyname=Name",
                              "app.show=Show", "app.recycling=Recycling"}},
             {"sv_SE.UTF-8", {"app.ascending=Ascending", "app.show=Show", "app.recycling=Recycling"}},
             // The C/POSIX locale (no language at all: the tests, scripts) keeps the source language, as documented.
@@ -911,8 +900,6 @@ int main(int argc, char** argv) {
         line("app.sortbyname", plain(window.findChild<QAction*>(QStringLiteral("actionByFileName"))->text()));
         line("app.show", T("MainWindow", "Mostrar"));                         // a Portuguese source that no upstream catalogue (de, fr...) has
         line("app.recycling", T("ExplorerTransferDialog", "Reciclando"));      // and one of the dialogs
-        PCManFM::Launcher::showNoAppMessage(nullptr);
-        line("app.noapp", boxNamed(QStringLiteral("explorerNoAppMessage"))->windowTitle());
         out.flush();
         return 0;
     }

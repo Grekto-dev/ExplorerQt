@@ -1066,3 +1066,40 @@ add("PCManFM::TabPage", [
     ("Local não disponível", "Location is not available"),
     ("%1 não está acessível.\nAcesso negado.", "%1 is not accessible.\nAccess is denied."),
 ])
+
+# Batch L8: the Windows 11 application chooser (explorerchooser.*; wording of the VM session M-G, en-US of Windows 11).
+add("ExplorerAppChooser", [
+    ("Selecione um aplicativo para abrir este %1 arquivo", "Select an app to open this %1 file"),
+    ("Selecione um aplicativo para abrir este arquivo", "Select an app to open this file"),
+    ("Selecione um aplicativo para abrir estes arquivos", "Select an app to open these files"),
+    ("Selecione um aplicativo padrão para arquivos %1", "Select a default app for %1 files"),
+    ("Selecione um aplicativo padrão para este tipo de arquivo", "Select a default app for this file type"),
+    ("Sempre", "Always"),
+    ("Só uma vez", "Just once"),
+    ("Definir padrão", "Set default"),
+    ("Mostrar mais aplicativos", "Show more apps"),
+    ("Escolha um aplicativo no seu PC", "Choose an app on your PC"),
+    ("Escolher um aplicativo", "Choose an app"),
+    ("Aplicativos", "Apps"),
+    ("Nenhum aplicativo instalado declara suporte a este tipo de arquivo.", "No installed app declares support for this file type."),
+    ("Não foi possível definir o aplicativo padrão.", "Could not set the default app."),
+])
+
+# Batch L8: "Confirmar Alterações de Atributo" (the Windows 11 dialog, wording of M-G) and the Properties sub-dialog title.
+add("PCManFM::ExplorerProps::Attributes", [
+    ("Confirmar Alterações de Atributo", "Confirm Attribute Changes"),
+    ("Você optou por fazer as seguintes alterações de atributo:", "You have chosen to make the following attribute changes:"),
+    ("definir como somente leitura", "set read-only"),
+    ("remover definição somente leitura", "clear read-only"),
+    ("Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?", "Do you want to apply this change to this folder only, or to all subfolders and files as well?"),
+    ("Aplicar as alterações apenas a esta pasta", "Apply changes to this folder only"),
+    ("Aplicar as alterações a esta pasta, subpastas e arquivos", "Apply changes to this folder, subfolders and files"),
+    ("OK", "OK"),
+    ("Cancelar", "Cancel"),
+])
+add("PCManFM::ExplorerProperties", [
+    ("Permissões para %1", "Permissions for %1"),
+])
+add("PCManFM::Launcher", [
+    ("Abrir com", "Open with"),
+])

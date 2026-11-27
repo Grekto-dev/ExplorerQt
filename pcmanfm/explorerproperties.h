@@ -121,11 +121,14 @@ bool renameEntry(const QString& path, const QString& newName, QString* newPath, 
 // Prompts are routed through this table so tests can answer them; defaults use QMessageBox.
 struct Prompts {
     std::function<bool(QWidget*, const QString& title, const QString& text)> confirm;
+    // "Confirmar Alterações de Atributo": `makeReadOnly` = the change being confirmed (set / clear the read-only attribute).
     // 0 cancel, 1 only this folder, 2 folder + subfolders and files
-    std::function<int(QWidget*)> recursiveChoice;
+    std::function<int(QWidget*, bool makeReadOnly)> recursiveChoice;
     std::function<void(QWidget*, const QString& text)> error;
 };
 Prompts& prompts();
+// The default of Prompts::recursiveChoice: the framed Windows 11 dialog (388 x 247 on the VM, radio buttons, OK / Cancelar).
+int askRecursiveAttributes(QWidget* parent, bool makeReadOnly);
 
 }   // namespace ExplorerProps
 

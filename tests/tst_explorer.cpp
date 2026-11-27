@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Behavioral tests use the real PCManFM-Qt window and libfm-qt folder model.
+#include "explorerchooser.h"
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -1601,16 +1602,16 @@ private Q_SLOTS:
         launcher.launchPaths(nullptr, list);
         QVERIFY(true); // reaching this line means the process did not abort
     }
-    // D-02 (deterministic, any environment): with the app chooser unavailable the launch is
-    // reported with a non-blocking message instead of building the libmenu-cache view.
-    void noAssociatedAppShowsNonBlockingMessageWhenChooserUnavailable() {
+    // Batch L8: a file nothing is associated with opens the Windows 11 chooser (explorerchooser.*, GIO only: no libmenu-cache view that can abort and no
+    // English "No application associated" box), whether or not the menu-cache helper exists. Esc closes it and nothing is launched.
+    void noAssociatedAppOpensTheWindows11Chooser() {
         GAppInfo* existing = g_app_info_get_default_for_type("application/octet-stream", FALSE);
         if(existing) {
             g_object_unref(existing);
             QSKIP("this environment has a default handler for application/octet-stream");
         }
         const auto restore = qScopeGuard([] { PCManFM::Launcher::setAppChooserAvailableForTest(-1); });
-        PCManFM::Launcher::setAppChooserAvailableForTest(0);
+        PCManFM::Launcher::setAppChooserAvailableForTest(0);   // the helper being absent changes nothing now
         QTemporaryDir folder;
         QVERIFY(folder.isValid());
         const QString file = folder.filePath(QStringLiteral("y.zzqqunknown"));
@@ -1621,19 +1622,28 @@ private Q_SLOTS:
         Fm::FilePathList list;
         list.push_back(Fm::FilePath::fromLocalPath(file.toUtf8().constData()));
         PCManFM::Launcher launcher(nullptr);
-        QElapsedTimer t;
-        t.start();
-        launcher.launchPaths(nullptr, list);
-        QVERIFY2(t.elapsed() < 3000, "launch must not wait for the user");
-        QMessageBox* box = nullptr;
-        QTRY_VERIFY_WITH_TIMEOUT((box = [] {
-            for(QWidget* w : QApplication::topLevelWidgets())
-                if(w->isVisible() && w->objectName() == QLatin1String("explorerNoAppMessage")) return qobject_cast<QMessageBox*>(w);
-            return static_cast<QMessageBox*>(nullptr);
-        }()) != nullptr, 3000);
-        QVERIFY(box->text().contains(QStringLiteral("No application")));
-        QVERIFY(!box->isModal() || box->windowModality() == Qt::NonModal);
-        box->close();
+        bool sawChooser = false;
+        QString heading;
+        QTimer poll;
+        poll.setInterval(10);
+        connect(&poll, &QTimer::timeout, [&] {
+            for(QWidget* w : QApplication::topLevelWidgets()) {
+                if(!w->isVisible() || !qobject_cast<ExplorerAppChooser*>(w)) continue;
+                sawChooser = true;
+                heading = w->findChild<QLabel*>(QStringLiteral("chooserHeading"))->text();
+                QTest::keyClick(w, Qt::Key_Escape);
+                poll.stop();
+            }
+        });
+        QTimer guard;
+        guard.setSingleShot(true);
+        connect(&guard, &QTimer::timeout, [&] { for(QWidget* w : QApplication::topLevelWidgets()) if(qobject_cast<ExplorerAppChooser*>(w)) w->close(); });
+        guard.start(6000);
+        poll.start();
+        launcher.launchPaths(nullptr, list);   // blocks in the chooser until Esc
+        QVERIFY2(sawChooser, "the chooser did not open");
+        QVERIFY2(heading.startsWith(QStringLiteral("Selecione um aplicativo para abrir este")), qPrintable(heading));
+        for(QWidget* w : QApplication::topLevelWidgets()) QVERIFY(w->objectName() != QLatin1String("explorerNoAppMessage"));
     }
     void appChooserAvailabilityMatchesTheMenuCacheHelper() {
         // The helper path is compiled into the loaded libmenu-cache (distro/multiarch/sysroot
@@ -1798,8 +1808,8 @@ private Q_SLOTS:
         box->close();
         dlg->close();
     }
-    // D-02: deterministic (no QSKIP): chooseApp with the chooser unavailable never builds it.
-    void chooseAppWithoutHelperReturnsNullAndShowsMessage() {
+    // chooseApp is the app's own chooser: Esc answers "nothing chosen" (null), whatever the menu-cache helper says.
+    void chooseAppOpensTheWindows11ChooserAndEscChoosesNothing() {
         struct TestLauncher : PCManFM::Launcher {
             using PCManFM::Launcher::chooseApp;
             TestLauncher() : PCManFM::Launcher(nullptr) {}
@@ -1808,16 +1818,25 @@ private Q_SLOTS:
         PCManFM::Launcher::setAppChooserAvailableForTest(0);
         TestLauncher launcher;
         Fm::GErrorPtr err;
+        bool sawChooser = false;
+        QTimer poll;
+        poll.setInterval(10);
+        connect(&poll, &QTimer::timeout, [&] {
+            for(QWidget* w : QApplication::topLevelWidgets()) {
+                if(!w->isVisible() || !qobject_cast<ExplorerAppChooser*>(w)) continue;
+                sawChooser = true;
+                QTest::keyClick(w, Qt::Key_Escape);
+                poll.stop();
+            }
+        });
+        QTimer guard;
+        guard.setSingleShot(true);
+        connect(&guard, &QTimer::timeout, [&] { for(QWidget* w : QApplication::topLevelWidgets()) if(qobject_cast<ExplorerAppChooser*>(w)) w->close(); });
+        guard.start(6000);
+        poll.start();
         auto app = launcher.chooseApp(Fm::FileInfoList{}, "application/x-zz-unknown", err);
+        QVERIFY(sawChooser);
         QVERIFY(!app);
-        QMessageBox* box = nullptr;
-        QTRY_VERIFY_WITH_TIMEOUT((box = [] {
-            for(QWidget* w : QApplication::topLevelWidgets())
-                if(w->isVisible() && w->objectName() == QLatin1String("explorerNoAppMessage")) return qobject_cast<QMessageBox*>(w);
-            return static_cast<QMessageBox*>(nullptr);
-        }()) != nullptr, 3000);
-        QCOMPARE(box->textFormat(), Qt::PlainText);
-        box->close();
     }
     // C05 race: another navigation queued in the same cycle as the failed load must win.
     void restoreAfterFailedNavigationDoesNotOverrideLaterNavigation() {
@@ -1942,7 +1961,7 @@ private Q_SLOTS:
         Q_EMIT side->prepareFileMenu(&menu); // what DirTreeView::contextMenuEvent does
         QAction* openWith = menu.openWithAction();
         QVERIFY(openWith);
-        bool sawChooser = false;
+        bool sawChooser = false, sawOurs = false;
         QTimer closer;
         connect(&closer, &QTimer::timeout, &closer, [&] {
             for(QWidget* w : QApplication::topLevelWidgets()) {
@@ -1950,14 +1969,16 @@ private Q_SLOTS:
                     sawChooser = true;
                     w->close();
                 }
-                else if(w->isVisible() && qobject_cast<QFileDialog*>(w)) {
-                    w->close(); // the executable picker that replaces the chooser
+                else if(w->isVisible() && qobject_cast<ExplorerAppChooser*>(w)) {
+                    sawOurs = true; // batch L8: the app's own Windows 11 chooser (GIO only) takes the place of libfm-qt's
+                    w->close();
                 }
             }
         });
         closer.start(100);
         openWith->trigger();
         QVERIFY2(!sawChooser, "AppChooserDialog must not be created from the side-pane menu");
+        QVERIFY2(sawOurs, "\"Other Applications\" must open the app's own chooser");
     }
     // Review 2 (high): menu://applications/ needs menu-cached too (menu_cache_lookup_sync).
     void applicationsMenuNavigationIsBlockedWhenChooserUnavailable() {

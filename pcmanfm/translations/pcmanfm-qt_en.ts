@@ -4875,6 +4875,10 @@ If you apply now, those changes will be lost.</translation>
         <source>Choose an application</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Open with</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::MainWindow</name>
@@ -6988,6 +6992,10 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>Proprietário</source>
         <translation>Owner</translation>
     </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Permissions for %1</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -7061,6 +7069,104 @@ The items have different states: nothing changes until you check or uncheck.</tr
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Time remaining: About %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>No installed app declares support for this file type.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Show more apps</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Choose an app on your PC</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Always</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Set default</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Just once</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Select a default app for this file type</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Select a default app for %1 files</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Select an app to open these files</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Select an app to open this file</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Select an app to open this %1 file</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Choose an app</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Could not set the default app.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Confirm Attribute Changes</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>set read-only</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>clear read-only</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>You have chosen to make the following attribute changes:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Do you want to apply this change to this folder only, or to all subfolders and files as well?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Apply changes to this folder only</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Apply changes to this folder, subfolders and files</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
     </message>
 </context>
 </TS>

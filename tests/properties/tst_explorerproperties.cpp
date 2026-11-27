@@ -681,13 +681,13 @@ private Q_SLOTS:
         QVERIFY(QDir().mkpath(p("tree/sub")));
         QVERIFY(touch(p("tree/sub/x.txt")));
         int asked = 0;
-        prompts().recursiveChoice = [&](QWidget*) { ++asked; return 0; };   // user cancels
+        prompts().recursiveChoice = [&](QWidget*, bool) { ++asked; return 0; };   // user cancels
         auto* d = open({p("tree")});
         child<QCheckBox>(d, "propsReadOnly")->setChecked(true);
         QTest::mouseClick(child<QPushButton>(d, "propsApply"), Qt::LeftButton);
         QCOMPARE(asked, 1);
         QVERIFY(!isReadOnlyMode(statPath(p("tree")).mode));   // canceled: untouched
-        prompts().recursiveChoice = [&](QWidget*) { ++asked; return 1; };   // only this folder
+        prompts().recursiveChoice = [&](QWidget*, bool) { ++asked; return 1; };   // only this folder
         QTest::mouseClick(child<QPushButton>(d, "propsApply"), Qt::LeftButton);
         QVERIFY(isReadOnlyMode(statPath(p("tree")).mode));
         QVERIFY(!isReadOnlyMode(statPath(p("tree/sub/x.txt")).mode));   // contents untouched
