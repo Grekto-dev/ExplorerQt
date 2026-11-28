@@ -59,6 +59,8 @@ set(pcmanfm_CORE_SRCS
     explorerproperties.cpp
     explorerwindowshape.cpp
     explorerdetailspane.cpp
+    explorerdatetime.cpp
+    explorerdatetime.h
     explorerfreespace.cpp
     xdgdir.cpp
     connectserverdialog.cpp

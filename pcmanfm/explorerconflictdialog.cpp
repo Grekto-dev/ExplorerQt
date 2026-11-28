@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerconflictdialog.h"
+#include "explorerdatetime.h"
 #include "explorertransferformat.h"
 
 #include <QApplication>
@@ -247,7 +248,7 @@ ExplorerConflictDialog* ExplorerConflictDialog::error(const QString& title, cons
         const QString type = mimeName(file.name);
         if(!type.isEmpty()) lines << tr("Tipo: %1").arg(type);
         lines << tr("Tamanho: %1").arg(ExplorerTransferFormat::dataSize(file.size));
-        if(file.modified.isValid()) lines << tr("Data de modificação: %1").arg(file.modified.toString(QStringLiteral("dd/MM/yyyy HH:mm")));
+        if(file.modified.isValid()) lines << tr("Data de modificação: %1").arg(PCManFM::explorerShortDateTime(file.modified));
         d->facts_->setText(lines.join(QLatin1Char('\n')));
         d->facts_->setGeometry(m + 96, m + 128, 320, 52);
     }
@@ -800,7 +801,7 @@ QString ExplorerConflictListDialog::titleFor(int count) {
     return count == 1 ? tr("Conflito de Arquivo 1")
                       : tr("%1 Conflitos de arquivo no Total").arg(ExplorerTransferFormat::count(quint64(count)));
 }
-QString ExplorerConflictListDialog::dateText(const QDateTime& t) { return t.isValid() ? t.toString(QStringLiteral("dd/MM/yyyy HH:mm")) : QString(); }
+QString ExplorerConflictListDialog::dateText(const QDateTime& t) { return PCManFM::explorerShortDateTime(t); }
 
 ExplorerConflictListDialog::ExplorerConflictListDialog(const QVector<Item>& items, QWidget* parent)
     : QDialog(parent), items_(items), chrome_(new ExplorerDialogChrome(this, kWidth, kHeight)) {

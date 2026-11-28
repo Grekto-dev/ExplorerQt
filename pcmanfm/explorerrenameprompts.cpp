@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerrenameprompts.h"
+#include "explorerdatetime.h"
 
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -313,7 +314,7 @@ FileFacts factsOf(const Fm::FilePath& path) {
     auto when = [&](const char* attr) {
         if(!g_file_info_has_attribute(info, attr)) return QString();
         const QDateTime dt = QDateTime::fromSecsSinceEpoch(qint64(g_file_info_get_attribute_uint64(info, attr)));
-        return QLocale().toString(dt, QLocale::ShortFormat);
+        return PCManFM::explorerShortDateTime(dt);
     };
     f.modified = when("time::modified");
     f.created = when("time::created");

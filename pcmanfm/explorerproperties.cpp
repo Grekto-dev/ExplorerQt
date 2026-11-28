@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerproperties.h"
+#include "explorerdatetime.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorerchooser.h"
@@ -1789,7 +1790,7 @@ private:
         const auto& fi = files_.front();
         const StatInfo st = statPath(paths_.front());
         // Dates use the short numeric format here (the long one has its own room on the General tab).
-        auto shortDate = [&](qint64 when) { return locale_.toString(QDateTime::fromSecsSinceEpoch(when), QLocale::ShortFormat); };
+        auto shortDate = [&](qint64 when) { return explorerShortDateTime(QDateTime::fromSecsSinceEpoch(when), locale_); };
         QList<QPair<QString, QString>> keys;   // widest first column
         auto group = [&](const QString& title, const QList<QPair<QString, QString>>& rows, const QStringList& elidable = {}) {
             auto* g = new QTreeWidgetItem(tree, QStringList{title});

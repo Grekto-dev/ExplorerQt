@@ -5,6 +5,7 @@
 //  - header: 25 px tall dividers #e5e5e5, text #6d6d6d, hover fill #d9ebf9, sort chevron 8x5 at the top edge
 //  - type/date/size text #6d6d6d when unselected, black when selected; names black
 #include "explorercontent.h"
+#include "explorerdatetime.h"
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
@@ -117,7 +118,7 @@ QString explorerSizeText(quint64 bytes, const QLocale& locale) {
 }
 
 QString explorerDateText(qint64 secs) {
-    return QDateTime::fromSecsSinceEpoch(secs).toString(QStringLiteral("dd/MM/yyyy HH:mm"));
+    return explorerShortDateTime(QDateTime::fromSecsSinceEpoch(secs));
 }
 
 QString explorerTypeText(const QString& fileName, bool isDir) {

@@ -664,9 +664,9 @@ private Q_SLOTS:
         QLocale::setDefault(previous);
         QCoreApplication::removeTranslator(&en);
         QVERIFY(QCoreApplication::installTranslator(&translator_));
-        QCOMPARE(doc, QStringLiteral("Type: Text Document\nSize: 602 bytes\nDate modified: 25/11/2026 21:26"));
+        QCOMPARE(doc, QStringLiteral("Type: Text Document\nSize: 602 bytes\nDate modified: 11/25/2026 9:26 PM"));
         QCOMPARE(pic, QStringLiteral("Item type: PNG File\nDimensions: 256 x 180\nSize: 4.88 KB"));
-        QCOMPARE(dir, QStringLiteral("Date created: 25/11/2026 21:26\nEmpty folder"));
+        QCOMPARE(dir, QStringLiteral("Date created: 11/25/2026 9:26 PM\nEmpty folder"));
         QCOMPARE(med, QStringLiteral("Item type: MP3 File\nSize: 4.00 KB"));
     }
 };
