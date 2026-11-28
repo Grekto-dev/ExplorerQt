@@ -146,6 +146,7 @@ QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox { padding:2px 6px;
 QLineEdit:hover, QSpinBox:hover, QDoubleSpinBox:hover, QDateTimeEdit:hover, QComboBox:hover { background:@ctrlHover@; }
 QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus { background:@ctrl@; border-bottom:2px solid @accent@; padding-bottom:1px; }   /* Fluent: the focused field gets the accent underline (the extra border pixel comes out of the padding: nothing moves) */
 QComboBox:focus, QComboBox:on { border-color:@accent@; }
+QComboBox { combobox-popup:0; }   /* the drop-down is an item view (styled by the ::item rules below), not the platform's menu-like popup */
 QPlainTextEdit:focus, QTextEdit:focus, QTextBrowser:focus { border-color:@accent@; }
 QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled, QPlainTextEdit:disabled, QTextEdit:disabled { color:@disabled@; background:transparent; border-color:@disabledBorder@; }
 QComboBox::drop-down { subcontrol-origin:padding; subcontrol-position:center right; width:22px; border:0; background:transparent; }
@@ -175,6 +176,7 @@ QTabBar { background:transparent; }
 QTabBar::tab { color:@textDim@; background:transparent; border:1px solid transparent; border-bottom:0; border-top-left-radius:6px; border-top-right-radius:6px; padding:5px 14px; margin:2px 1px 0 0; }
 QTabBar::tab:hover:!selected { background:@tabHover@; color:@text@; }
 QTabBar::tab:selected { color:@text@; background:@tabSel@; border-color:@sep@; border-top:2px solid @accent@; margin-top:0; padding-top:6px; }
+QTabBar::tab:selected:focus { border-color:@accent@; border-top:2px solid @accent@; background:@tabHover@; }   /* keyboard focus on the tab strip: the selected tab outlines in the accent */
 QScrollBar:vertical { background:transparent; width:12px; margin:0; }
 QScrollBar:horizontal { background:transparent; height:12px; margin:0; }
 QScrollBar::handle:vertical { background:@scroll@; min-height:24px; border-radius:3px; margin:2px; }

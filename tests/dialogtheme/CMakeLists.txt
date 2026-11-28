@@ -9,6 +9,13 @@ target_link_libraries(tst_dialogtheme PRIVATE pcmanfm-core Qt6::Test)
 set(_dialogtheme_env "EXPLORER_ICON_SET=fluent;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 foreach(_dpr IN ITEMS 1 1.5 2)
     add_test(NAME dialogtheme-dpr-${_dpr} COMMAND tst_dialogtheme)
-    set_tests_properties(dialogtheme-dpr-${_dpr} PROPERTIES TIMEOUT 300
+    set_tests_properties(dialogtheme-dpr-${_dpr} PROPERTIES TIMEOUT 600
         ENVIRONMENT "${_dialogtheme_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr}")
+endforeach()
+foreach(_dpr IN ITEMS 1 1.5 2)
+    foreach(_font IN ITEMS 1 1.2 1.5)
+        add_test(NAME dialogtheme-textfit-dpr${_dpr}-font${_font} COMMAND tst_dialogtheme textFitMatrix)
+        set_tests_properties(dialogtheme-textfit-dpr${_dpr}-font${_font} PROPERTIES TIMEOUT 600
+            ENVIRONMENT "${_dialogtheme_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};TEXTFIT_FONT_SCALE=${_font}")
+    endforeach()
 endforeach()

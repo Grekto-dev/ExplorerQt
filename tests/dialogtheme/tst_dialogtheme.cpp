@@ -19,6 +19,7 @@
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "settings.h"
+#include "textfit.h"
 #include "ui_about.h"
 #include "ui_shortcuts.h"
 
@@ -119,7 +120,10 @@ class DialogThemeTest : public QObject {
             {QStringLiteral("about"), [](MainWindow* w) -> QWidget* {
                 auto* d = new QDialog(w); Ui::AboutDialog ui; ui.setupUi(d); ui.version->setText(QStringLiteral("Versão: 0.1.0-preview.1")); return d; }},
             {QStringLiteral("shortcuts"), [](MainWindow* w) -> QWidget* {
-                auto* d = new QDialog(w); Ui::HiddenShortcutsDialog ui; ui.setupUi(d); return d; }},
+                auto* d = new QDialog(w); Ui::HiddenShortcutsDialog ui; ui.setupUi(d);
+                ui.treeWidget->resizeColumnToContents(0);   // what MainWindow does before it shows the real one
+                ui.treeWidget->setColumnWidth(0, ui.treeWidget->columnWidth(0) + 8);
+                return d; }},
             {QStringLiteral("bookmarks"), [](MainWindow* w) -> QWidget* { return new Fm::EditBookmarksDialog(Fm::Bookmarks::globalInstance(), w); }},
             {QStringLiteral("search"), [](MainWindow* w) -> QWidget* { return new Fm::FileSearchDialog(QStringList(), w); }},
             {QStringLiteral("input"), [](MainWindow* w) -> QWidget* {
@@ -394,6 +398,119 @@ private Q_SLOTS:
         const Probe c = probe(&chooser, QStringLiteral("chooser"), dark);
         qInfo().noquote() << line(c);
         QVERIFY2(c.followsApp() && c.chromeDark == dark && c.corners >= 3, qPrintable(line(c)));
+    }
+
+    // The drop-down list of a combo box is the dialog's own Fluent popup, not the platform's classic one: filled with the scheme, legible, and the highlighted row is not the
+    // classic solid blue.
+    void comboPopupsFollowTheApp_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void comboPopupsFollowTheApp() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        MainWindow window(Fm::FilePath::fromLocalPath(work_.path().toUtf8().constData()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        int popups = 0;
+        for(const QString& name : {QStringLiteral("preferences"), QStringLiteral("folderoptions"), QStringLiteral("connect")}) {
+            for(const Case& c : cases()) {
+                if(c.name != name) continue;
+                QWidget* d = c.make(&window);
+                QVERIFY(d && showAndWait(d));
+                QComboBox* combo = nullptr;
+                for(auto* cb : d->findChildren<QComboBox*>()) if(cb->isVisibleTo(d) && cb->isEnabled() && !cb->isEditable() && cb->count() > 1) { combo = cb; break; }
+                if(combo) {
+                    combo->showPopup();
+                    QTest::qWait(120);
+                    QWidget* popup = combo->view()->window();
+                    QVERIFY(popup && popup->isVisible());
+                    const QPixmap pm = popup->grab();
+                    if(!shotDir_.isEmpty()) pm.save(QStringLiteral("%1/combopopup-%2-%3-dpr%4.png").arg(shotDir_, name, dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dprNow()));
+                    const QColor body = bodyOf(pm.toImage().convertToFormat(QImage::Format_ARGB32));
+                    QVERIFY2(dark ? luminance(body) < 0.12 : luminance(body) > 0.5, qPrintable(name + QStringLiteral(" popup body ") + body.name()));
+                    const QStringList bad = legibility(popup, name + QStringLiteral(" popup"));
+                    QVERIFY2(bad.isEmpty(), qPrintable(bad.join(QLatin1Char('\n'))));
+                    combo->hidePopup();
+                    ++popups;
+                }
+                dispose(d);
+            }
+        }
+        QVERIFY2(popups >= 2, "the sweep did not find the combo boxes");
+    }
+
+    // Keyboard focus is visible on every kind of control of the dressed dialogs: the pixels of the widget change when it takes the focus.
+    void keyboardFocusIsVisible_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void keyboardFocusIsVisible() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        MainWindow window(Fm::FilePath::fromLocalPath(work_.path().toUtf8().constData()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QSet<QString> kinds;
+        QStringList blind;
+        for(const QString& name : {QStringLiteral("folderoptions"), QStringLiteral("connect"), QStringLiteral("launcher")}) {
+            for(const Case& c : cases()) {
+                if(c.name != name) continue;
+                QWidget* d = c.make(&window);
+                QVERIFY(d && showAndWait(d));
+                d->activateWindow();
+                QTest::qWait(30);
+                QList<QWidget*> targets;
+                for(auto* w : d->findChildren<QWidget*>()) {
+                    if(!w->isVisibleTo(d) || !w->isEnabled() || w->focusPolicy() == Qt::NoFocus) continue;
+                    if(qobject_cast<QCheckBox*>(w) || qobject_cast<QRadioButton*>(w) || qobject_cast<QPushButton*>(w) || qobject_cast<QComboBox*>(w) ||
+                       qobject_cast<QTabBar*>(w) || (qobject_cast<QLineEdit*>(w) && !w->parentWidget()->inherits("QComboBox") && !w->parentWidget()->inherits("QAbstractSpinBox")))
+                        targets << w;
+                }
+                for(QWidget* w : targets) {
+                    const QString kind = QString::fromLatin1(w->metaObject()->className());
+                    if(kinds.contains(kind)) continue;
+                    QWidget* other = targets.first() != w ? targets.first() : targets.last();
+                    other->setFocus(Qt::TabFocusReason);
+                    QTest::qWait(30);
+                    const QImage before = w->grab().toImage();
+                    w->setFocus(Qt::TabFocusReason);
+                    QTest::qWait(30);
+                    const QImage after = w->grab().toImage();
+                    kinds << kind;
+                    if(before == after) blind << QStringLiteral("%1 \"%2\" in %3 (%4)").arg(kind, w->objectName(), name, dark ? QStringLiteral("dark") : QStringLiteral("light"));
+                }
+                dispose(d);
+            }
+        }
+        QVERIFY2(kinds.size() >= 5, qPrintable(QStringList(kinds.values()).join(QLatin1Char(','))));
+        QVERIFY2(blind.isEmpty(), qPrintable(QStringLiteral("no visible focus on: ") + blind.join(QStringLiteral("; "))));
+    }
+
+    // Text fit (DPR x font scale, see CMake): no text of any dialog of the sweep is clipped, squeezed or overlapping, light and dark.
+    void textFitMatrix() {
+        QStringList problems;
+        for(bool dark : {true, false}) {
+            setScheme(dark);
+            MainWindow window(Fm::FilePath::fromLocalPath(work_.path().toUtf8().constData()));
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            for(const Case& c : cases()) {
+                QWidget* d = c.make(&window);
+                const QString tag = QStringLiteral("%1 %2").arg(c.name, dark ? QStringLiteral("dark") : QStringLiteral("light"));
+                if(!d || !showAndWait(d)) { problems << tag + QStringLiteral(" not exposed"); continue; }
+                if(c.name == QLatin1String("folderoptions")) {   // every page of Opções de Pasta, not just the first
+                    auto* tabs = d->findChild<QTabWidget*>();
+                    for(int i = 0; tabs && i < tabs->count(); ++i) {
+                        tabs->setCurrentIndex(i);
+                        QTest::qWait(30);
+                        TextFit::Audit a(tag + QStringLiteral(" tab %1").arg(i));
+                        a.run(d);
+                        for(const auto& issue : a.issues()) problems << issue.str();
+                    }
+                } else {
+                    TextFit::Audit a(tag);
+                    a.run(d);
+                    for(const auto& issue : a.issues()) problems << issue.str();
+                }
+                dispose(d);
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
     }
 };
 
