@@ -95,4 +95,6 @@ Duplo clique abre; clique do meio num bloco abre em nova guia.
 ## Capturas
 
 `docs/fidelity/home-page/` (offscreen, fixture da VM): `home-{dark,light}-dpr{1,2}-{recent,favorites,shared,collapsed}.png` e `window-dpr{1,2}.png`
-(janela inteira com a barra lateral e a aba). Comparação com os quadros da VM: ver a seção "Comparação" do relatório da onda.
+(janela inteira com a barra lateral e a aba). `cmp-*.png`: **em cima o quadro da VM** (área de conteúdo 1264×684), **embaixo a implementação** (mesma largura, dados de fixture diferentes):
+dark-recent, dark-favoritos, dark-compartilhado, dark-collapsed, light-recent. Diferenças visíveis restantes: ícones de arquivo (Fluent no lugar dos do Windows), ilustrações vetoriais, vírgula do
+separador de pasta (`/` em vez de `\\`), glifos 8 % mais largos (Selawik × Segoe UI Variable).
