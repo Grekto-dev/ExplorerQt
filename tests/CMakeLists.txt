@@ -173,7 +173,8 @@ endforeach()
 # Wave 21: the gear of the "Opcoes" item of the "..." menu against the Windows 11 glyph measured in the VM (both theme layers).
 add_executable(tst_optionsicon chrome/tst_optionsicon.cpp)
 target_include_directories(tst_optionsicon PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
-target_link_libraries(tst_optionsicon PRIVATE pcmanfm-core Qt6::Test)
+target_link_libraries(tst_optionsicon PRIVATE pcmanfm-core Qt6::Test Qt6::Svg)
+target_compile_definitions(tst_optionsicon PRIVATE OPTIONS_ICON_SVG="${PROJECT_SOURCE_DIR}/icons/clean/source/icone-engrenagem.svg")
 add_test(NAME explorer-options-icon COMMAND tst_optionsicon)
 set_tests_properties(explorer-options-icon PROPERTIES TIMEOUT 120 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 # Address bar (breadcrumb) mouse behaviour, derived from docs/fidelity/address-bar-behavior.md.

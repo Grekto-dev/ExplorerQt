@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Wave 21: the gear of the "Opções" item of the "···" menu against the Windows 11 one measured in the VM
-// (.state/p8/w19-ref/3-botao-mais/{dark,light}/: 16x16 ink box at (515,328) of 03-more-menu-folder-nosel / 83-more-menu-folder).
-// Windows draws the Segoe Fluent "Settings" glyph: a plain 8-tooth gear OUTLINE (1 px stroke, ink box 16x16, no outer circle)
-// and an accent ring (6x6 px, 20 px of ink) in the middle. Fluent (the app's own painter) and the Windows theme's redrawn art
-// (icons/clean/svg/settings*.svg, read straight from the compiled resource tree) must both draw it.
+// Wave 23: the gear of the "Opções" item of the "···" menu is the SVG SUPPLIED BY THE PROJECT OWNER (icons/clean/source/icone-engrenagem.svg, the
+// attachment of wave 22b, byte for byte): the criterion is "the pixel of the menu = the supplied SVG rendered", in both schemes and at DPR 1, 1.5, 2 and 4,
+// in both icon layers (Fluent: the app's painter; Windows theme: the redrawn art of the resource tree). The wave 21 test fixed the geometry of the OLD gear
+// (measured in the VM, hand-made polygon); it is replaced by this one (the old gear fails every comparison here).
+// The attachment has 15 units of margin around the gear in a 64-unit viewBox; the shipped art crops the viewBox to the ink box (+ half the stroke) so the
+// 16 px glyph box is filled like the Windows one (ink 16x16): the reference below renders the VERBATIM attachment with that same crop (setViewBox),
+// colours as supplied in the dark scheme, derived (#3B3B3B ring #0067C0) in the light one.
 #include "application.h"
 #include "mainwindow.h"
 #include "explorerchrome.h"
@@ -15,6 +17,9 @@
 #include <QIcon>
 #include <QImage>
 #include <QMenu>
+#include <QPainter>
+#include <QRegularExpression>
+#include <QSvgRenderer>
 #include <QTemporaryDir>
 #include <QToolButton>
 #include <cmath>
@@ -23,14 +28,7 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-// The measured ink (alpha x 9) of the gear in the 16x16 box, mean of the dark and the light capture, ring zone blank (r < 4.6 px).
-const char* const kMeasured[16] = {
-    "0000006996000000", "0000028107200000", "0022046005501300", "0488782001878750",
-    "1810100000010181", "4600000000000064", "1850000000000581", "0080000000000810",
-    "0080000000000800", "0760000000000571", "4600000000000064", "1810100000010181",
-    "0578881001888750", "0032045005502300", "0000027117200000", "0000007996000000"};
-constexpr double kMeasuredCoverage = 53.1;   // sum of the alpha over r > 4.6 px
-constexpr int kMeasuredRingPixels = 20;      // accent pixels (both captures)
+const QRectF kCrop(14.21, 14.21, 35.58, 35.58);   // ink box of the supplied drawing (15.21..48.79) + half the 2-unit stroke
 
 QPalette paletteFor(bool dark) {
     QPalette p;
@@ -48,127 +46,42 @@ double contrast(const QColor& a, const QColor& b) {
     const double x = luminance(a), y = luminance(b);
     return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
 }
-
-// What a gear image says about itself. Coordinates are LOGICAL pixels of the 16-unit box (centre 8,8); `dpr` device pixels per unit.
-struct Gear {
-    QImage image;
-    double dpr = 1;
-    double cx() const { return 8.0; }
-    static bool isAccent(const QColor& c) { return c.alpha() > 0 && (qMax(c.red(), qMax(c.green(), c.blue())) - qMin(c.red(), qMin(c.green(), c.blue()))) > 40; }
-    double radiusOf(int x, int y) const { return std::hypot((x + 0.5) / dpr - 8.0, (y + 0.5) / dpr - 8.0); }
-    double alphaAt(int x, int y) const { return qAlpha(image.pixel(x, y)) / 255.0; }
-    // alpha of the neutral (ink) pixels outside the accent ring zone
-    double inkAlpha(int x, int y) const {
-        const QColor c = image.pixelColor(x, y);
-        return (isAccent(c) || radiusOf(x, y) <= 4.6) ? 0.0 : c.alphaF();
-    }
-    double coverage() const {   // in units of 1x pixels
-        double sum = 0;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) sum += inkAlpha(x, y);
-        return sum / (dpr * dpr);
-    }
-    QRectF inkBox() const {   // logical bounding box of the ink (alpha >= 0.15)
-        int x0 = 1 << 30, y0 = 1 << 30, x1 = -1, y1 = -1;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x)
-            if(inkAlpha(x, y) >= 0.15) { x0 = qMin(x0, x); y0 = qMin(y0, y); x1 = qMax(x1, x); y1 = qMax(y1, y); }
-        if(x1 < 0) return {};
-        return QRectF(x0 / dpr, y0 / dpr, (x1 + 1 - x0) / dpr, (y1 + 1 - y0) / dpr);
-    }
-    int ringPixels() const {   // accent pixels, in 1x pixels
-        int n = 0;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) n += isAccent(image.pixelColor(x, y)) && image.pixelColor(x, y).alpha() >= 26;
-        return qRound(n / (dpr * dpr));
-    }
-    QPointF ringCentre() const {
-        double sx = 0, sy = 0, n = 0;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x)
-            if(isAccent(image.pixelColor(x, y)) && image.pixelColor(x, y).alpha() >= 26) { sx += x + 0.5; sy += y + 0.5; ++n; }
-        return n ? QPointF(sx / n / dpr, sy / n / dpr) : QPointF();
-    }
-    double maxRadius() const {
-        double r = 0;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(inkAlpha(x, y) >= 0.15) r = qMax(r, radiusOf(x, y));
-        return r;
-    }
-    // Strongest ink in the annulus the outline lives in: a pixel of the outline is a pixel with alpha > 0.15 there.
-    double inkOutside(double rMin) const {
-        double worst = 0;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(radiusOf(x, y) >= rMin) worst = qMax(worst, inkAlpha(x, y));
-        return worst;
-    }
-    double inkInside(double rMin, double rMax) const {   // mean alpha in an annulus (the gear is an outline: its body is hollow)
-        double sum = 0, n = 0;
-        for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) {
-            const double r = radiusOf(x, y);
-            if(r >= rMin && r <= rMax) { sum += inkAlpha(x, y); ++n; }
-        }
-        return n ? sum / n : 0;
-    }
-    // Teeth = bumps of the outer extent of the ink: for each of 360 directions the farthest ink (alpha >= 0.25) from the centre, smoothed over +-4 degrees;
-    // a tooth is a run above the middle of that profile. A circle has no bumps (flat profile: 0), a 16-point star has 16.
-    int teeth() const {
-        constexpr int N = 360;
-        QList<double> reach(N, 0.0);
-        for(int i = 0; i < N; ++i) {
-            const double a = i * M_PI / 180.0;
-            for(double r = 8.9; r >= 4.6; r -= 0.05) {
-                const int x = int((8.0 + r * std::cos(a)) * dpr), y = int((8.0 - r * std::sin(a)) * dpr);
-                if(x < 0 || y < 0 || x >= image.width() || y >= image.height()) continue;
-                if(inkAlpha(x, y) >= 0.25) { reach[i] = r; break; }
-            }
-        }
-        QList<double> smooth(N, 0.0);
-        for(int i = 0; i < N; ++i) { double s = 0; for(int k = -4; k <= 4; ++k) s += reach[(i + k + N) % N]; smooth[i] = s / 9; }
-        const double lo = *std::min_element(smooth.begin(), smooth.end()), hi = *std::max_element(smooth.begin(), smooth.end());
-        if(hi - lo < 0.8) return 0;   // no relief: a circle
-        const double mid = (lo + hi) / 2;
-        int runs = 0;
-        for(int i = 0; i < N; ++i) runs += smooth[i] > mid && !(smooth[(i + N - 1) % N] > mid);
-        return runs;
-    }
-    // 3x3 blurred 1x map correlation with the measured gear (only meaningful at dpr 1)
-    double correlationWithMeasured() const {
-        auto blur = [](const QVector<double>& m) {
-            QVector<double> o(256);
-            for(int y = 0; y < 16; ++y) for(int x = 0; x < 16; ++x) {
-                double s = 0, w = 0;
-                for(int dy = -1; dy <= 1; ++dy) for(int dx = -1; dx <= 1; ++dx) {
-                    const int xx = x + dx, yy = y + dy;
-                    if(xx < 0 || yy < 0 || xx > 15 || yy > 15) continue;
-                    const double k = (dx ? 1 : 2) * (dy ? 1 : 2);
-                    s += k * m[yy * 16 + xx]; w += k;
-                }
-                o[y * 16 + x] = s / w;
-            }
-            return o;
-        };
-        QVector<double> mine(256), ref(256);
-        for(int y = 0; y < 16; ++y) for(int x = 0; x < 16; ++x) { mine[y * 16 + x] = inkAlpha(x, y); ref[y * 16 + x] = (kMeasured[y][x] - '0') / 9.0; }
-        mine = blur(mine); ref = blur(ref);
-        double mm = 0, mr = 0;
-        for(int i = 0; i < 256; ++i) { mm += mine[i]; mr += ref[i]; }
-        mm /= 256; mr /= 256;
-        double sxy = 0, sxx = 0, syy = 0;
-        for(int i = 0; i < 256; ++i) { sxy += (mine[i] - mm) * (ref[i] - mr); sxx += (mine[i] - mm) * (mine[i] - mm); syy += (ref[i] - mr) * (ref[i] - mr); }
-        return sxx > 0 && syy > 0 ? sxy / std::sqrt(sxx * syy) : 0;
-    }
-};
-
-Gear gearOf(const QIcon& icon, double dpr, QIcon::Mode mode = QIcon::Normal) {
-    Gear g;
-    g.dpr = dpr;
-    g.image = icon.pixmap(QSize(16, 16), dpr, mode).toImage().convertToFormat(QImage::Format_ARGB32);
-    return g;
+QByteArray suppliedSvg() {
+    QFile f(QString::fromUtf8(OPTIONS_ICON_SVG));
+    return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
 }
-Gear gearOfSvg(const QString& file, double dpr) {
-    Gear g;
-    g.dpr = dpr;
+// The supplied drawing, verbatim, in the colours of the scheme (dark = as supplied; light = derived), cropped to the ink box, rendered at DEVICE size.
+QImage reference(bool dark, double dpr) {
+    QByteArray svg = suppliedSvg();
+    if(!dark) { svg.replace("#C6C6C6", "#3B3B3B"); svg.replace("#49B6EE", "#0067C0"); }
+    QSvgRenderer renderer(svg);
+    renderer.setViewBox(kCrop);
     const int side = qRound(16 * dpr);
-    g.image = QIcon(file).pixmap(QSize(side, side)).toImage().convertToFormat(QImage::Format_ARGB32);
-    return g;
+    QImage image(side, side, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    QPainter p(&image);
+    p.setRenderHint(QPainter::Antialiasing);
+    renderer.render(&p, QRectF(0, 0, side, side));
+    return image;
+}
+QImage iconImage(const QIcon& icon, double dpr) {
+    return icon.pixmap(QSize(16, 16), dpr).toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
 }
 QString redrawnFile(bool dark) {
     return QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn")) + QStringLiteral("/scalable/actions/settings.svg");
+}
+struct Diff { int maxChannel = 0; double mean = 0; };
+Diff compare(const QImage& a, const QImage& b) {
+    Diff d;
+    if(a.size() != b.size()) { d.maxChannel = 999; return d; }
+    double sum = 0;
+    for(int y = 0; y < a.height(); ++y) for(int x = 0; x < a.width(); ++x) {
+        const QRgb p = a.pixel(x, y), q = b.pixel(x, y);
+        const int m = qMax(qMax(qAbs(qRed(p) - qRed(q)), qAbs(qGreen(p) - qGreen(q))), qMax(qAbs(qBlue(p) - qBlue(q)), qAbs(qAlpha(p) - qAlpha(q))));
+        d.maxChannel = qMax(d.maxChannel, m); sum += m;
+    }
+    d.mean = sum / (double(a.width()) * a.height());
+    return d;
 }
 }   // namespace
 
@@ -185,104 +98,153 @@ class OptionsIconTest : public QObject {
         QTest::qWait(200);
         return w;
     }
-    QIcon optionsIcon(PCManFM::MainWindow* w) {
+    QAction* optionsAction(PCManFM::MainWindow* w) {
         auto* more = w->findChild<QToolButton*>(u"explorerMore"_s);
-        if(!more || !more->menu()) return {};
-        for(QAction* a : more->menu()->actions()) if(a->text() == u"Opções"_s) return a->icon();
-        return {};
+        if(!more || !more->menu()) return nullptr;
+        for(QAction* a : more->menu()->actions()) if(a->text() == u"Opções"_s) return a;
+        return nullptr;
     }
-    void save(const Gear& g, const QString& name) {
+    void save(const QImage& g, const QString& name) {
         if(shots_.isEmpty()) return;
         QDir().mkpath(shots_);
-        g.image.save(shots_ + u'/' + name + u".png"_s);
+        g.save(shots_ + u'/' + name + u".png"_s);
     }
-    // The checks shared by the two layers.
-    void checkAgainstWindows(const Gear& g, const QString& where, bool atOneX) {
-        const QRectF box = g.inkBox();
-        QVERIFY2(box.width() >= 15.0 && box.width() <= 16.3 && box.height() >= 15.0 && box.height() <= 16.3, qPrintable(where + u" bbox %1x%2 (Windows: 16x16)"_s.arg(box.width()).arg(box.height())));
-        QVERIFY2(qAbs(box.center().x() - 8.0) <= 0.5 && qAbs(box.center().y() - 8.0) <= 0.5, qPrintable(where + u" centre"_s));
-        // The VM bitmap is hinted: at 1x its thin stroke keeps 53 px of ink; the vector gear (1 unit stroke) keeps the same at 1x and, geometrically, ~20 % more
-        // at higher ratios (the stroke of Windows grows with the scale too).
-        const double cov = g.coverage();
-        QVERIFY2(cov >= kMeasuredCoverage * (atOneX ? 0.8 : 0.9) && cov <= kMeasuredCoverage * (atOneX ? 1.25 : 1.45), qPrintable(where + u" coverage %1 (Windows %2)"_s.arg(cov).arg(kMeasuredCoverage)));
-        // plain gear: no circle around it. Nothing beyond the tooth tips (the box corners are the only place beyond r = 8), the body between ring and roots is hollow
-        QVERIFY2(g.inkOutside(8.55) < 0.06, qPrintable(where + u" ink outside the tooth tips: %1"_s.arg(g.inkOutside(8.55))));
-        QVERIFY2(g.maxRadius() <= 8.5 && g.maxRadius() >= 7.7, qPrintable(where + u" tooth tips at r=%1 (Windows 8.3)"_s.arg(g.maxRadius())));
-        QVERIFY2(g.inkInside(3.9, 4.9) < 0.12, qPrintable(where + u" body not hollow: %1"_s.arg(g.inkInside(3.9, 4.9))));
-        if(g.dpr >= 2.0) QVERIFY2(g.teeth() == 8,   // the 16 px raster is too coarse for a radial test (its tips are checked by the box, radius and correlation)
-                                   qPrintable(where + u" teeth %1 (Windows: 8)"_s.arg(g.teeth())));
-        const int ring = g.ringPixels();
-        QVERIFY2(ring >= kMeasuredRingPixels - 6 && ring <= kMeasuredRingPixels + 14, qPrintable(where + u" ring pixels %1 (Windows %2)"_s.arg(ring).arg(kMeasuredRingPixels)));
-        QVERIFY2(qAbs(g.ringCentre().x() - 8.0) <= 0.3 && qAbs(g.ringCentre().y() - 8.0) <= 0.3, qPrintable(where + u" ring centre"_s));
-        if(atOneX) {
-            const double corr = g.correlationWithMeasured();
-            QVERIFY2(corr >= 0.75, qPrintable(where + u" correlation with the measured pixels %1"_s.arg(corr)));
-        }
+    // an enlarged copy next to the supplied drawing for the eye
+    void sheet(const QImage& mine, const QImage& ref, const QString& name) {
+        if(shots_.isEmpty()) return;
+        const int k = qMax(1, 256 / qMax(mine.width(), 1));
+        QImage out(mine.width() * k * 2 + 8, mine.height() * k, QImage::Format_ARGB32);
+        out.fill(QColor(128, 128, 128));
+        QPainter p(&out);
+        p.drawImage(QRect(0, 0, mine.width() * k, mine.height() * k), mine);
+        p.drawImage(QRect(mine.width() * k + 8, 0, mine.width() * k, mine.height() * k), ref);
+        p.end();
+        save(out, name);
     }
 
 private Q_SLOTS:
-    void initTestCase() { QVERIFY(folder_.isValid()); }
+    void initTestCase() { QVERIFY(folder_.isValid()); QVERIFY2(!suppliedSvg().isEmpty(), OPTIONS_ICON_SVG); }
 
-    // Fluent (the default theme): the app's own painter behind the Opções row of the "···" menu, light and dark, 1x / 1.5x / 2x.
-    void fluentOptionsGearIsTheMeasuredWindowsOne() {
+    // The shipped files carry the supplied drawing untouched: same path data, same circle, same stroke widths; only the viewBox is cropped and the light
+    // scheme's two colours differ.
+    void shippedArtIsTheSuppliedDrawing() {
+        const QString supplied = QString::fromUtf8(suppliedSvg());
+        static const QRegularExpression pathRe(u" d=\"([^\"]+)\""_s), circleRe(u"<circle cx=\"32\" cy=\"32\" r=\"6\"[^>]*stroke-width=\"2\""_s);
+        const QString path = pathRe.match(supplied).captured(1);
+        QVERIFY(path.startsWith(u"M28.76 19.93"_s));
+        for(const bool dark : {false, true}) {
+            QFile f(redrawnFile(dark));
+            QVERIFY2(f.open(QIODevice::ReadOnly), qPrintable(f.fileName()));
+            const QString shipped = QString::fromUtf8(f.readAll());
+            QCOMPARE(pathRe.match(shipped).captured(1), path);
+            QVERIFY(shipped.contains(u"stroke-width=\"2\""_s) && circleRe.match(shipped).hasMatch());
+            QVERIFY(shipped.contains(u"viewBox=\"14.21 14.21 35.58 35.58\""_s));
+            QVERIFY(shipped.contains(dark ? u"#C6C6C6"_s : u"#3B3B3B"_s) && shipped.contains(dark ? u"#49B6EE"_s : u"#0067C0"_s));
+        }
+    }
+    // Windows theme, layer 2: the redrawn SVG of the resource tree IS the supplied drawing.
+    void redrawnLayerIsTheSuppliedSvg() {
+        for(const bool dark : {false, true}) for(const double dpr : {1.0, 1.5, 2.0, 4.0}) {
+            const QImage mine = QIcon(redrawnFile(dark)).pixmap(QSize(qRound(16 * dpr), qRound(16 * dpr))).toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+            const QImage ref = reference(dark, dpr);
+            const QString where = u"redrawn %1 dpr %2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr);
+            sheet(mine, ref, u"redrawn-%1-%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr));
+            const Diff d = compare(mine, ref);
+            QVERIFY2(d.maxChannel <= 4 && d.mean <= 0.6, qPrintable(where + u" max %1 mean %2"_s.arg(d.maxChannel).arg(d.mean)));
+        }
+    }
+    // Fluent (the default theme): the icon the Opções row of the "···" menu asks for, at the device size = the supplied SVG rendered.
+    void fluentIconIsTheSuppliedSvg() {
         auto w = open();
+        QAction* action = optionsAction(w.get());
+        QVERIFY(action);
         for(const bool dark : {false, true}) {
             QApplication::setPalette(paletteFor(dark));
             QVERIFY(PCManFM::ExplorerAnimation::darkMode() == dark);
-            const QIcon icon = optionsIcon(w.get());
-            QVERIFY(!icon.isNull());
             for(const double dpr : {1.0, 1.5, 2.0, 4.0}) {
+                const QImage mine = iconImage(action->icon(), dpr), ref = reference(dark, dpr);
                 const QString where = u"fluent %1 dpr %2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr);
-                const Gear g = gearOf(icon, dpr);
-                QCOMPARE(g.image.size(), QSize(qRound(16 * dpr), qRound(16 * dpr)));
-                save(g, u"fluent-%1-%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr));
-                checkAgainstWindows(g, where, dpr == 1.0);
+                QCOMPARE(mine.size(), QSize(qRound(16 * dpr), qRound(16 * dpr)));
+                sheet(mine, ref, u"fluent-%1-%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr));
+                const Diff d = compare(mine, ref);
+                QVERIFY2(d.maxChannel <= 4 && d.mean <= 0.6, qPrintable(where + u" max %1 mean %2"_s.arg(d.maxChannel).arg(d.mean)));
             }
         }
         QApplication::setPalette(paletteFor(false));
     }
-    // 3:1 of the ink and of the ring against the menu fill of the scheme (dark #2c2c2c, light #f9f9f9) and Disabled keeps the shape.
-    void fluentOptionsGearHasContrast() {
+    // The pixels of the OPEN menu (what the user sees, at the DPR of this run): the glyph box of the row = the reference composited on the menu fill.
+    void theOpenMenuShowsTheSuppliedSvg() {
         auto w = open();
+        auto* more = w->findChild<QToolButton*>(u"explorerMore"_s);
+        QVERIFY(more && more->menu());
+        QMenu* menu = more->menu();
+        QAction* action = optionsAction(w.get());
+        QVERIFY(action);
         for(const bool dark : {false, true}) {
             QApplication::setPalette(paletteFor(dark));
-            const QColor menuFill = dark ? QColor(0x2c, 0x2c, 0x2c) : QColor(0xf9, 0xf9, 0xf9);
-            const Gear g = gearOf(optionsIcon(w.get()), 4.0);
+            menu->popup(w->mapToGlobal(QPoint(300, 80)));
+            QVERIFY(QTest::qWaitForWindowExposed(menu));
+            QTest::qWait(150);
+            const QPixmap shot = menu->grab();
+            const double dpr = shot.devicePixelRatio();
+            const QImage img = shot.toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+            const QRect row = menu->actionGeometry(action);
+            const QColor fill = img.pixelColor(qRound((row.right() - 4) * dpr), qRound(row.center().y() * dpr));
+            const QImage ref = reference(dark, dpr);
+            // composite the reference on the fill, then find the offset in the row's left 40 logical px that matches best
+            QImage flat(ref.size(), QImage::Format_ARGB32_Premultiplied);
+            flat.fill(fill);
+            { QPainter p(&flat); p.drawImage(0, 0, ref); }
+            const int span = qRound(40 * dpr);
+            Diff best; best.maxChannel = 999; best.mean = 1e9; QPoint at;
+            for(int oy = qRound((row.top() - 2) * dpr); oy <= qRound((row.bottom() - 16 + 2) * dpr); ++oy)
+                for(int ox = qRound(row.left() * dpr); ox <= qRound(row.left() * dpr) + span; ++ox) {
+                    if(ox + flat.width() > img.width() || oy + flat.height() > img.height()) continue;
+                    const Diff d = compare(img.copy(ox, oy, flat.width(), flat.height()), flat);
+                    if(d.mean < best.mean) { best = d; at = QPoint(ox, oy); }
+                }
+            const QString where = u"menu %1 dpr %2 at %3,%4"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr).arg(at.x()).arg(at.y());
+            if(!shots_.isEmpty()) { save(shot.toImage(), u"menu-%1-dpr%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr)); sheet(img.copy(QRect(at, flat.size())), flat, u"menu-glyph-%1-dpr%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr)); }
+            QVERIFY2(best.maxChannel <= 8 && best.mean <= 1.0, qPrintable(where + u" max %1 mean %2"_s.arg(best.maxChannel).arg(best.mean)));
+            // the glyph is centred vertically on the row and sits in the icon column (left of the text)
+            QVERIFY2(qAbs((at.y() + flat.height() / 2.0) / dpr - row.center().y()) <= 1.5, qPrintable(where + u" not centred on the row"_s));
+            menu->close();
+        }
+        QApplication::setPalette(paletteFor(false));
+    }
+    // 3:1 of the ink and of the ring against the menu fill of the scheme, on the pixels the menu draws.
+    void inkAndRingKeepThreeToOne() {
+        auto w = open();
+        QAction* action = optionsAction(w.get());
+        QVERIFY(action);
+        struct Case { bool dark; QColor fill, ink, ring; };
+        for(const Case& c : {Case{false, QColor(0xf9, 0xf9, 0xf9), QColor(0x3B, 0x3B, 0x3B), QColor(0x00, 0x67, 0xC0)}, Case{true, QColor(0x2c, 0x2c, 0x2c), QColor(0xC6, 0xC6, 0xC6), QColor(0x49, 0xB6, 0xEE)}}) {
+            QApplication::setPalette(paletteFor(c.dark));
+            QVERIFY2(contrast(c.ink, c.fill) >= 3.0 && contrast(c.ring, c.fill) >= 3.0, qPrintable(u"declared colours %1"_s.arg(c.dark)));
+            // and the pixels: the most saturated accent pixel and the strongest neutral pixel of the 4x icon over the menu fill
+            const QImage g = iconImage(action->icon(), 4.0);
             double bestInk = 0, bestRing = 0;
-            for(int y = 0; y < g.image.height(); ++y) for(int x = 0; x < g.image.width(); ++x) {
-                const QColor c = g.image.pixelColor(x, y);
-                if(c.alpha() < 250) continue;
-                const double k = contrast(c, menuFill);
-                if(Gear::isAccent(c)) bestRing = qMax(bestRing, k); else if(g.radiusOf(x, y) > 4.6) bestInk = qMax(bestInk, k);
+            for(int y = 0; y < g.height(); ++y) for(int x = 0; x < g.width(); ++x) {
+                const QColor px = g.pixelColor(x, y);
+                if(px.alpha() < 250) continue;
+                const bool accent = qMax(px.red(), qMax(px.green(), px.blue())) - qMin(px.red(), qMin(px.green(), px.blue())) > 40;
+                (accent ? bestRing : bestInk) = qMax(accent ? bestRing : bestInk, contrast(px, c.fill));
             }
-            QVERIFY2(bestInk >= 3.0, qPrintable(u"ink contrast %1 (%2)"_s.arg(bestInk).arg(dark)));
-            QVERIFY2(bestRing >= 3.0, qPrintable(u"ring contrast %1 (%2)"_s.arg(bestRing).arg(dark)));
+            QVERIFY2(bestInk >= 3.0 && bestRing >= 3.0, qPrintable(u"pixel contrast ink %1 ring %2 (%3)"_s.arg(bestInk).arg(bestRing).arg(c.dark)));
         }
         QApplication::setPalette(paletteFor(false));
     }
-    // Windows theme, layer 2 (no Hayden file is a Segoe Fluent glyph: its settings.ico is a coloured application icon): the redrawn SVG of the resource tree.
-    void redrawnOptionsGearIsTheMeasuredWindowsOne() {
-        for(const bool dark : {false, true}) for(const double dpr : {1.0, 1.5, 2.0, 4.0}) {
-            const Gear g = gearOfSvg(redrawnFile(dark), dpr);
-            QVERIFY2(!g.image.isNull() && g.coverage() > 1, qPrintable(redrawnFile(dark)));
-            const QString where = u"redrawn %1 dpr %2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr);
-            save(g, u"redrawn-%1-%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(dpr));
-            checkAgainstWindows(g, where, dpr == 1.0);
-        }
-    }
-    // The same glyph in both layers: a theme switch must not make the item jump.
-    void bothLayersDrawTheSameGear() {
+    // Disabled keeps the shape (faded), it must not turn into another glyph.
+    void disabledKeepsTheShape() {
         auto w = open();
-        for(const bool dark : {false, true}) {
-            QApplication::setPalette(paletteFor(dark));
-            for(const double dpr : {1.0, 2.0}) {
-                const Gear f = gearOf(optionsIcon(w.get()), dpr), r = gearOfSvg(redrawnFile(dark), dpr);
-                QVERIFY2(qAbs(f.coverage() - r.coverage()) <= 0.15 * r.coverage(), qPrintable(u"coverage %1 vs %2"_s.arg(f.coverage()).arg(r.coverage())));
-                QVERIFY2(qAbs(f.maxRadius() - r.maxRadius()) <= 0.35, qPrintable(u"radius %1 vs %2"_s.arg(f.maxRadius()).arg(r.maxRadius())));
-                QCOMPARE(f.ringPixels() / 4, r.ringPixels() / 4);
-            }
-        }
-        QApplication::setPalette(paletteFor(false));
+        QAction* action = optionsAction(w.get());
+        QVERIFY(action);
+        const QImage normal = action->icon().pixmap(QSize(16, 16), 2.0, QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32);
+        const QImage off = action->icon().pixmap(QSize(16, 16), 2.0, QIcon::Disabled).toImage().convertToFormat(QImage::Format_ARGB32);
+        int maxNormal = 0, maxOff = 0;
+        for(int y = 0; y < normal.height(); ++y) for(int x = 0; x < normal.width(); ++x) { maxNormal = qMax(maxNormal, qAlpha(normal.pixel(x, y))); maxOff = qMax(maxOff, qAlpha(off.pixel(x, y))); }
+        QVERIFY(maxNormal >= 250);
+        QVERIFY2(maxOff >= 80 && maxOff <= 105, qPrintable(u"disabled alpha %1 (36 %% of 255 = 92)"_s.arg(maxOff)));
     }
 };
 
