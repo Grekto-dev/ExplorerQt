@@ -322,6 +322,7 @@ void ExplorerGioHomeSource::refresh() {
         const QString dir = QDir::cleanPath(QStandardPaths::writableLocation(k.loc));
         if(dir.isEmpty() || dir == home || known.contains(dir)) continue;
         known.insert(dir);
+        if(store->isKnownUnpinned(uriOfLocal(dir))) continue;   // "Desafixar do Acesso rápido" of a known folder (it can come back as a frequent one)
         in.pins.append({dir, QCoreApplication::translate("PCManFM::ExplorerHome", k.name), QString::fromLatin1(k.role), true});
     }
     d->pinnedUris.clear();

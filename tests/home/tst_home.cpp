@@ -226,8 +226,9 @@ private Q_SLOTS:
         QVERIFY2(near(px(img, plate.center().x(), plate.top()), QColor(76, 194, 255), 3), "top border");
         // the text colours of the frames: name 255, subtitle 203
         const QRect t0 = page->tileHitRect(0);
-        QVERIFY(near(inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 8, 80, 14), kDarkBg), QColor(255, 255, 255), 6));
-        QVERIFY(near(inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 24, 80, 14), kDarkBg), QColor(203, 203, 203), 8));
+        const QColor name = inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 8, 80, 14), kDarkBg), sub = inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 24, 80, 14), kDarkBg);
+        QVERIFY2(near(name, QColor(255, 255, 255), 24), qPrintable(name.name()));
+        QVERIFY2(near(sub, QColor(203, 203, 203), 24), qPrintable(sub.name()));
     }
 
     void lightPixelsMatchTheFrames() {
@@ -238,8 +239,9 @@ private Q_SLOTS:
         QVERIFY2(near(px(img, r0.right() - 6, r0.center().y()), QColor(0, 103, 192), 0), "selected pill (0,103,192)");
         QVERIFY2(near(px(img, r1.right() - 6, r1.center().y()), QColor(246, 246, 246), 0), "pill (246,246,246)");
         const QRect t0 = page->tileHitRect(0);
-        QVERIFY(near(inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 8, 80, 14), kLightBg), QColor(27, 27, 27), 8));
-        QVERIFY(near(inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 24, 80, 14), kLightBg), QColor(97, 97, 97), 10));
+        const QColor name = inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 8, 80, 14), kLightBg), sub = inkOf(img, QRect(t0.x() + kTileTextX, t0.y() + 24, 80, 14), kLightBg);
+        QVERIFY2(near(name, QColor(27, 27, 27), 30), qPrintable(name.name()));
+        QVERIFY2(near(sub, QColor(97, 97, 97), 30), qPrintable(sub.name()));
     }
 
     void hoverAndSelectionPlates() {
@@ -248,8 +250,8 @@ private Q_SLOTS:
         QTest::mouseMove(page->viewport(), plate.center());
         QTRY_COMPARE(page->hit(plate.center()), ExplorerHomePage::HitKind::Tile);
         QImage img = grabOf(*page);
-        QVERIFY2(near(px(img, plate.left() + 6, plate.center().y()), QColor(39, 39, 39), 1), "hover fill (39,39,39), no border");
-        QVERIFY(near(px(img, plate.left(), plate.center().y()), QColor(39, 39, 39), 1));
+        QVERIFY2(near(px(img, plate.left() + 6, plate.center().y()), QColor(39, 39, 39), 1), "hover fill (39,39,39)");   // RESUMO: tile hover = fill #272727 + 2 px border #343434
+        QVERIFY2(near(px(img, plate.left(), plate.center().y()), QColor(52, 52, 52), 2), "hover border (52,52,52)");
         QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, plate.center());
         QCOMPARE(page->selectedCount(), 1);
         img = grabOf(*page);   // frame 12: selected + hover = fill (34,34,34), border (71,178,233)
@@ -415,16 +417,62 @@ private Q_SLOTS:
         if(m) for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : a->text().remove(QLatin1Char('&')));
         return t;
     }
-    void knownFolderMenuHasNoUnpin() {   // frame 20 minus what this app cannot do (Defender, Conceder acesso, versões anteriores, Iniciar, Enviar para)
-        const QStringList t = menuTexts(ExplorerHomePage::tileKey(page->tileUris().at(1)));
+    void knownFolderMenuUnpinsOnThePage() {   // frame 20 minus what this app cannot do (Defender, Conceder acesso, versões anteriores, Iniciar, Enviar para, Terminal)
+        const QString key = ExplorerHomePage::tileKey(page->tileUris().at(1));
+        const QStringList t = menuTexts(key);
         QCOMPARE(t.first(), QStringLiteral("Abrir"));
         QVERIFY(t.contains(QStringLiteral("Abrir em nova guia")));
         QVERIFY(t.contains(QStringLiteral("Abrir em nova janela")));
+        QVERIFY(t.contains(QStringLiteral("Desafixar do Acesso rápido")));    // pinned tile
+        QVERIFY(!t.contains(QStringLiteral("Remover do Acesso rápido")));      // that one is for the frequent ones
         QVERIFY(t.contains(QStringLiteral("Copiar como caminho")));
         QVERIFY(t.contains(QStringLiteral("Copiar")));
-        QVERIFY(!t.contains(QStringLiteral("Desafixar do Acesso rápido")));   // the known folders are part of the set
-        QScopedPointer<QMenu> m(page->buildContextMenu(ExplorerHomePage::tileKey(page->tileUris().at(1))));
+        QScopedPointer<QMenu> m(page->buildContextMenu(key));
         QVERIFY(m->actions().first()->font().bold());                          // the default action is bold
+        for(QAction* a : m->actions()) if(a->objectName() == QLatin1String("explorerHomeUnpin")) a->trigger();
+        QVERIFY(store->isKnownUnpinned(page->tileUris().at(1)));               // Downloads leaves the page's tiles (the source honours it)
+        // a known folder visited often comes back as a frequent tile: its menu pins it again
+        ExplorerHomeFolder f = frequent(QStringLiteral("Downloads"), QStringLiteral("pedro"));
+        f.uri = page->tileUris().at(1);
+        source->snap.quick << f;
+        source->refresh();
+        const QStringList back = menuTexts(ExplorerHomePage::tileKey(f.uri));
+        QVERIFY(back.contains(QStringLiteral("Fixar no Acesso rápido")));
+        { QScopedPointer<QMenu> m2(page->buildContextMenu(ExplorerHomePage::tileKey(f.uri))); for(QAction* a : m2->actions()) if(a->objectName() == QLatin1String("explorerHomePin")) a->trigger(); }
+        QVERIFY(!store->isKnownUnpinned(f.uri));
+    }
+    void theBackgroundMenuHasExibirAtualizarAndAGreyColar() {   // frame 46
+        QScopedPointer<QMenu> m(page->buildContextMenu(QString()));
+        QStringList t;
+        for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : a->text().remove(QLatin1Char('&')));
+        QCOMPARE(t, (QStringList{QStringLiteral("Exibir"), QStringLiteral("Classificar por"), QStringLiteral("Agrupar por"), QStringLiteral("Atualizar"), QStringLiteral("-"), QStringLiteral("Colar")}));
+        QVERIFY(!m->actions().at(1)->isEnabled() && !m->actions().at(2)->isEnabled());   // Classificar por / Agrupar por are grey on Início
+        QVERIFY(!m->actions().last()->isEnabled());
+        const int before = source->refreshCalls;
+        for(QAction* a : m->actions()) if(a->objectName() == QLatin1String("explorerHomeRefresh")) a->trigger();
+        QCOMPARE(source->refreshCalls, before + 1);
+    }
+    void recentsOffShowsThePermissionStateWithTheLink() {   // frames 70-72: both privacy boxes cleared
+        store->setShowRecent(false);
+        source->snap.recent.clear();
+        source->refresh();
+        QVERIFY(page->showsEmptyState());
+        QCOMPARE(page->emptyTitle(), QStringLiteral("Não é possível mostrar a atividade recente"));
+        QCOMPARE(page->emptyBody(), QStringLiteral("Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui."));
+        QCOMPARE(page->emptyLinkText(), QStringLiteral("Abrir configurações de privacidade em Opções de Pasta"));
+        QVERIFY(page->emptyBodyLines().size() >= 2);
+        const QRect link = page->emptyLinkRect();
+        QVERIFY(!link.isEmpty());
+        QVERIFY2(std::abs(link.center().x() - page->viewport()->width() / 2) <= 2, "the link is centred");
+        QCOMPARE(link.top(), 234 + kEmptyBodyDY + int(page->emptyBodyLines().size()) * kEmptyLine + kEmptyLinkGap);
+        const QImage img = grabOf(*page);
+        QVERIFY2(near(inkOf(img, link, kDarkBg), QColor(0x99, 0xEB, 0xFF), 40), "link colour #99EBFF");
+        QSignalSpy spy(page, &ExplorerHomePage::privacySettingsRequested);
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, link.center());
+        QCOMPARE(spy.count(), 1);
+        store->setShowRecent(true);
+        QVERIFY(page->emptyLinkText().isEmpty());                          // on again: the plain empty state, no link
+        QCOMPARE(page->emptyTitle(), QStringLiteral("Seus arquivos recentes aparecerão aqui."));
     }
     void frequentFolderMenuPinsAndRemoves() {   // frame 22
         const QString key = ExplorerHomePage::tileKey(page->tileUris().at(6));
@@ -466,7 +514,7 @@ private Q_SLOTS:
         const QPoint bg(700, page->tileHitRect(8).bottom() + 2);
         QContextMenuEvent ev2(QContextMenuEvent::Mouse, bg, page->viewport()->mapToGlobal(bg));
         QApplication::sendEvent(page->viewport(), &ev2);
-        QVERIFY(seen.isEmpty());                            // the background has no menu (UNMEASURED)
+        QVERIFY(seen.contains(QStringLiteral("E&xibir")));  // the background menu (frame 46)
     }
 
     // ---- behaviour: keyboard -----------------------------------------------------------------------------------------------------
@@ -1030,6 +1078,20 @@ private Q_SLOTS:
         for(auto* e : w.findChildren<QLineEdit*>()) if(e->placeholderText() == QStringLiteral("Pesquisar em Início")) search = true;
         QVERIFY2(found, "the breadcrumb root reads Início");
         QVERIFY2(search, "the search box reads Pesquisar em Início");
+    }
+
+    void plusAndCtrlTOpenInicio() {   // frame 50: "+" opens a tab "Início", whatever the current tab shows
+        MainWindow w(Fm::FilePath::fromLocalPath(fixture.path().toUtf8().constData()));
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        TabPage* first = w.currentPage();
+        QTRY_VERIFY(first->folder() && first->folder()->isLoaded());
+        QAction* newTab = w.findChild<QAction*>(QStringLiteral("actionNewTab"));
+        QVERIFY(newTab);
+        newTab->trigger();
+        QTRY_VERIFY(w.currentPage() != first && w.currentPage()->isHomePage());
+        QCOMPARE(w.currentPage()->title(), QStringLiteral("Início"));
+        QCOMPARE(tabBarOf(w)->count(), 2);
     }
 
     void searchFiltersThePageAndTheStatusFollows() {

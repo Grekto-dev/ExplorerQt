@@ -35,20 +35,29 @@ namespace PCManFM {
 using namespace ExplorerHomeMetrics;
 
 struct ExplorerHomePage::Tokens {
-    QColor bg, text, secondary, chevron, pin, hover, selected, selectedHover, accent, accentHover, pillFill, pillHover, pillText, pillSelText, ring, buttonHover;
+    QColor bg, text, secondary, chevron, pin, link;
+    QColor hoverFill, hoverBorder, selFill, selBorder, selHoverFill, selHoverBorder;   // tiles: hover = fill + 2 px border; rows: hover = fill only
+    QColor accent, pillFill, pillBorder, pillHoverFill, pillHoverBorder, pillText, pillSelText, ring, buttonHover, buttonGlyph;
     explicit Tokens(bool dark) {
-        if(dark) {   // measured: bg 25, text 255, secondary 203, pill fill 39, accent (76,194,255), selected plate (39) + 2 px accent, selected + hover (34) + (71,178,233)
-            bg = QColor(25, 25, 25); text = QColor(255, 255, 255); secondary = QColor(203, 203, 203); chevron = QColor(238, 238, 238); pin = QColor(151, 151, 151);
-            hover = QColor(39, 39, 39); selected = QColor(39, 39, 39); selectedHover = QColor(34, 34, 34);
-            accent = QColor(76, 194, 255); accentHover = QColor(71, 178, 233);
-            pillFill = QColor(39, 39, 39); pillHover = QColor(50, 50, 50); pillText = QColor(255, 255, 255); pillSelText = QColor(0, 0, 0);
-            ring = QColor(255, 255, 255); buttonHover = QColor(58, 58, 58);
-        } else {     // measured: bg 255, text 27, secondary 97, pill fill 246, accent (0,103,192); hover/selected plates are INFERIDO (WinUI subtle fills)
-            bg = QColor(255, 255, 255); text = QColor(27, 27, 27); secondary = QColor(97, 97, 97); chevron = QColor(58, 58, 58); pin = QColor(136, 136, 136);
-            hover = QColor(245, 245, 245); selected = QColor(245, 245, 245); selectedHover = QColor(240, 240, 240);
-            accent = QColor(0, 103, 192); accentHover = QColor(0, 92, 176);
-            pillFill = QColor(246, 246, 246); pillHover = QColor(237, 237, 237); pillText = QColor(26, 26, 26); pillSelText = QColor(255, 255, 255);
-            ring = QColor(0, 0, 0); buttonHover = QColor(228, 228, 228);
+        // every value of this table is measured (.state/p8/w19-ref/home/RESUMO.md §1) except the keyboard ring (INFERIDO: the plate of a selection)
+        if(dark) {
+            bg = QColor(0x19, 0x19, 0x19); text = QColor(0xFF, 0xFF, 0xFF); secondary = QColor(0xCB, 0xCB, 0xCB); chevron = QColor(0xEE, 0xEE, 0xEE); pin = QColor(0x97, 0x97, 0x97);
+            link = QColor(0x99, 0xEB, 0xFF);
+            hoverFill = QColor(0x27, 0x27, 0x27); hoverBorder = QColor(0x34, 0x34, 0x34);
+            selFill = QColor(0x27, 0x27, 0x27); selBorder = QColor(0x4C, 0xC2, 0xFF); selHoverFill = QColor(0x22, 0x22, 0x22); selHoverBorder = QColor(0x47, 0xB2, 0xE9);
+            accent = QColor(0x4C, 0xC2, 0xFF); pillFill = QColor(0x27, 0x27, 0x27); pillBorder = QColor(0x21, 0x21, 0x21);
+            pillHoverFill = QColor(0x22, 0x22, 0x22); pillHoverBorder = QColor(0x1E, 0x1E, 0x1E);
+            pillText = QColor(0xFF, 0xFF, 0xFF); pillSelText = QColor(0, 0, 0);
+            ring = QColor(0x4C, 0xC2, 0xFF); buttonHover = QColor(0x2F, 0x2F, 0x2F); buttonGlyph = QColor(0xE0, 0xDF, 0xDF);
+        } else {
+            bg = QColor(0xFF, 0xFF, 0xFF); text = QColor(0x1B, 0x1B, 0x1B); secondary = QColor(0x61, 0x61, 0x61); chevron = QColor(0x3A, 0x3A, 0x3A); pin = QColor(0x88, 0x88, 0x88);
+            link = QColor(0x00, 0x67, 0xC0);   // INFERIDO: the light link colour was not captured
+            hoverFill = QColor(0xF6, 0xF6, 0xF6); hoverBorder = QColor(0xED, 0xED, 0xED);
+            selFill = QColor(0xF6, 0xF6, 0xF6); selBorder = QColor(0x00, 0x67, 0xC0); selHoverFill = QColor(0xF9, 0xF9, 0xF9); selHoverBorder = QColor(0x18, 0x75, 0xC5);
+            accent = QColor(0x00, 0x67, 0xC0); pillFill = QColor(0xF6, 0xF6, 0xF6); pillBorder = QColor(0xFA, 0xFA, 0xFA);
+            pillHoverFill = QColor(0xF9, 0xF9, 0xF9); pillHoverBorder = QColor(0xFC, 0xFC, 0xFC);
+            pillText = QColor(0x1A, 0x1A, 0x1A); pillSelText = QColor(0xFF, 0xFF, 0xFF);
+            ring = QColor(0x00, 0x67, 0xC0); buttonHover = QColor(0xF0, 0xF0, 0xF0); buttonGlyph = QColor(0x55, 0x55, 0x55);
         }
     }
 };
@@ -73,16 +82,16 @@ ExplorerHomePage::ExplorerHomePage(ExplorerHomeSource* source, QWidget* parent) 
 
 ExplorerHomePage::~ExplorerHomePage() = default;
 
-QFont ExplorerHomePage::textFont() const {
+QFont ExplorerHomePage::textFont(int px) const {
     QFont f = font();
     f.setFamilies({QStringLiteral("Selawik"), QStringLiteral("Noto Sans"), f.family()});
-    f.setPixelSize(kTextPx);
+    f.setPixelSize(px);
     f.setWeight(QFont::Normal);
     return f;
 }
 
 QFont ExplorerHomePage::headerFont() const {
-    QFont f = textFont();
+    QFont f = textFont(kUiPx);
     f.setWeight(QFont::DemiBold);
     return f;
 }
@@ -180,7 +189,7 @@ QStringList ExplorerHomePage::rowUris() const { QStringList l; for(const auto& r
 int ExplorerHomePage::pillWidth(int pill) const {
     static const int measured[3] = {kPillW0, kPillW1, kPillW2};
     static const char* const labels[3] = {QT_TR_NOOP("Recentes"), QT_TR_NOOP("Favoritos"), QT_TR_NOOP("Compartilhado")};
-    const QFontMetrics fm(textFont(), viewport());
+    const QFontMetrics fm(textFont(kUiPx), viewport());
     return std::max(measured[pill], kPillTextX + fm.horizontalAdvance(tr(labels[pill])) + kPillRightPad);
 }
 
@@ -224,20 +233,22 @@ QRect ExplorerHomePage::rowHitRect(int i) const { return toViewport(QRect(kRowX,
 QRect ExplorerHomePage::rowPlateRect(int i) const { return rowHitRect(i).adjusted(kPlateInset, kPlateInset, -kPlateInset, -kPlateInset); }
 QRect ExplorerHomePage::rowLocationButtonRect(int i) const {
     const QRect r = rowHitRect(i);
-    return QRect(dateX_ - 68 - kRowButton / 2, r.y() + (kRowH - kRowButton) / 2, kRowButton, kRowButton);
+    return QRect(dateX_ - 68 - kRowButton / 2, r.y() + 8, kRowButton, kRowButton);
 }
 QRect ExplorerHomePage::rowMoreButtonRect(int i) const {
     const QRect r = rowHitRect(i);
-    return QRect(dateX_ - 28 - kRowButton / 2, r.y() + (kRowH - kRowButton) / 2, kRowButton, kRowButton);
+    return QRect(dateX_ - 28 - kRowButton / 2, r.y() + 8, kRowButton, kRowButton);
 }
 QRect ExplorerHomePage::columnHeaderRect() const { return toViewport(QRect(kRowX, listTop_ + kColHeaderDY, viewport()->width() - kRowSideMargin, kColHeaderH)); }
 
 bool ExplorerHomePage::showsEmptyState() const { return !listCollapsed_ && rows_.isEmpty(); }
 
+bool ExplorerHomePage::recentsAreOff() const { return pill_ == Pill::Recent && !ExplorerHomeStore::instance()->showRecent(); }
+
 QString ExplorerHomePage::emptyTitle() const {
     if(!filter_.trimmed().isEmpty()) return QString();
     switch(pill_) {
-    case Pill::Recent: return ExplorerHomeStore::instance()->showRecent() ? tr("Seus arquivos recentes aparecerão aqui.") : tr("O histórico de arquivos recentes está desativado.");
+    case Pill::Recent: return recentsAreOff() ? tr("Não é possível mostrar a atividade recente") : tr("Seus arquivos recentes aparecerão aqui.");   // off: measured (RESUMO §2); on + empty: INFERIDO
     case Pill::Favorites: return tr("Seus favoritos aparecerão aqui.");
     case Pill::Shared: return tr("Ainda não há arquivos compartilhados");
     }
@@ -246,12 +257,35 @@ QString ExplorerHomePage::emptyTitle() const {
 QString ExplorerHomePage::emptyBody() const {
     if(!filter_.trimmed().isEmpty()) return tr("Nenhum item corresponde à sua pesquisa.");
     switch(pill_) {
-    case Pill::Recent: return ExplorerHomeStore::instance()->showRecent() ? tr("Os arquivos que você abrir aparecerão aqui para acesso rápido.")
-                                                                           : tr("Ative \"Mostrar arquivos usados recentemente\" nas Opções de Pasta para vê-los aqui.");
+    case Pill::Recent: return recentsAreOff() ? tr("Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.")
+                                              : tr("Os arquivos que você abrir aparecerão aqui para acesso rápido.");
     case Pill::Favorites: return tr("Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.");
     case Pill::Shared: return tr("Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.");
     }
     return QString();
+}
+QString ExplorerHomePage::emptyLinkText() const {
+    return showsEmptyState() && recentsAreOff() && filter_.trimmed().isEmpty() ? tr("Abrir configurações de privacidade em Opções de Pasta") : QString();
+}
+// word wrap by hand: the Windows body lines are 20 px apart (a QTextOption wrap would use the 16 px font height)
+QStringList ExplorerHomePage::emptyBodyLines() const {
+    const QFontMetrics fm(textFont(), viewport());
+    QStringList lines;
+    QString cur;
+    for(const QString& word : emptyBody().split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
+        const QString next = cur.isEmpty() ? word : cur + QLatin1Char(' ') + word;
+        if(!cur.isEmpty() && fm.horizontalAdvance(next) > kEmptyBodyW) { lines << cur; cur = word; } else cur = next;
+    }
+    if(!cur.isEmpty()) lines << cur;
+    return lines;
+}
+QRect ExplorerHomePage::emptyLinkRect() const {
+    const QString text = emptyLinkText();
+    if(text.isEmpty()) return QRect();
+    const QFontMetrics fm(textFont(), viewport());
+    const int w = fm.horizontalAdvance(text);
+    const int top = listTop_ + kEmptyBodyDY + int(emptyBodyLines().size()) * kEmptyLine + kEmptyLinkGap - verticalScrollBar()->value();
+    return QRect((viewport()->width() - w) / 2, top, w, 16);
 }
 
 ExplorerHomePage::HitKind ExplorerHomePage::hit(const QPoint& pos, int* index) const {
@@ -263,6 +297,7 @@ ExplorerHomePage::HitKind ExplorerHomePage::hit(const QPoint& pos, int* index) c
         }
     }
     if(listChevronRect().contains(pos)) return HitKind::ListHeader;
+    if(!emptyLinkRect().isEmpty() && emptyLinkRect().adjusted(-4, -2, 4, 2).contains(pos)) return HitKind::PrivacyLink;
     for(int p = 0; p < 3; ++p) if(pillRect(Pill(p)).contains(pos)) { if(index) *index = p; return HitKind::Pill; }
     if(!listCollapsed_ && !rows_.isEmpty()) {
         const int first = std::max(0, (pos.y() + verticalScrollBar()->value() - (listTop_ + kRowsDY)) / kRowPitch);
@@ -482,6 +517,7 @@ void ExplorerHomePage::mousePressEvent(QMouseEvent* e) {
     case HitKind::Tile: pressedKey_ = tileKey(tiles_.at(idx).uri); select(pressedKey_, e->modifiers()); break;
     case HitKind::Row: pressedKey_ = rowKey(rows_.at(idx).uri); select(pressedKey_, e->modifiers()); break;
     case HitKind::RowLocationButton: case HitKind::RowMoreButton: pressedKey_ = rowKey(rows_.at(idx).uri) + (kind == HitKind::RowMoreButton ? QStringLiteral("#more") : QStringLiteral("#loc")); break;
+    case HitKind::PrivacyLink: Q_EMIT privacySettingsRequested(); break;
     case HitKind::None: if(!(e->modifiers() & Qt::ControlModifier)) clearSelection(); break;
     }
 }
@@ -522,11 +558,12 @@ void ExplorerHomePage::mouseMoveEvent(QMouseEvent* e) {
     case HitKind::QuickHeader: header = 1; break;
     case HitKind::ListHeader: header = 2; break;
     case HitKind::Pill: header = 3 + idx; break;
+    case HitKind::PrivacyLink: header = 6; break;
     default: break;
     }
     if(key != hoverKey_ || button != hoverButton_ || header != hoverHeader_) {
         hoverKey_ = key; hoverButton_ = button; hoverHeader_ = header;
-        viewport()->setCursor(Qt::ArrowCursor);
+        viewport()->setCursor(kind == HitKind::PrivacyLink ? Qt::PointingHandCursor : Qt::ArrowCursor);
         viewport()->update();
     }
 }
@@ -546,8 +583,8 @@ bool ExplorerHomePage::viewportEvent(QEvent* e) {
         QRect area;
         if(kind == HitKind::Tile) { text = tileToolTip(idx); area = tilePlateRect(idx); }
         else if(kind == HitKind::Row) { text = rowToolTip(idx); area = rowPlateRect(idx); }
-        else if(kind == HitKind::RowLocationButton) { text = tr("Abrir local do arquivo"); area = rowLocationButtonRect(idx); }
-        else if(kind == HitKind::RowMoreButton) { text = tr("Mais opções"); area = rowMoreButtonRect(idx); }
+        else if(kind == HitKind::RowLocationButton) { text = tr("Abrir o local do arquivo"); area = rowLocationButtonRect(idx); }
+        else if(kind == HitKind::RowMoreButton) { text = tr("Confira mais ações para esse arquivo"); area = rowMoreButtonRect(idx); }
         if(text.isEmpty()) QToolTip::hideText();
         else QToolTip::showText(he->globalPos(), Qt::convertFromPlainText(text, Qt::WhiteSpaceNormal), viewport(), area);   // plain text: a name like "<b>x" stays text
         return true;
@@ -562,9 +599,8 @@ void ExplorerHomePage::contextMenuEvent(QContextMenuEvent* e) {
     if(kind == HitKind::Tile) key = tileKey(tiles_.at(idx).uri);
     else if(kind == HitKind::Row || kind == HitKind::RowLocationButton || kind == HitKind::RowMoreButton) key = rowKey(rows_.at(idx).uri);
     if(e->reason() == QContextMenuEvent::Keyboard && key.isEmpty()) key = current_;
-    if(key.isEmpty()) { e->accept(); return; }   // the background has no menu (UNMEASURED)
-    if(!selection_.contains(key)) select(key, Qt::NoModifier);
-    current_ = key;
+    if(!key.isEmpty() && !selection_.contains(key)) select(key, Qt::NoModifier);
+    if(!key.isEmpty()) current_ = key;
     showMenuFor(key, e->globalPos());
     e->accept();
 }
@@ -597,10 +633,28 @@ void ExplorerHomePage::copyItem(const QString& uri) {
 }
 
 QMenu* ExplorerHomePage::buildContextMenu(const QString& key) {
-    if(key.isEmpty()) return nullptr;
-    const QString uri = uriOfKey(key);
     auto* menu = new QMenu(this);
     menu->setObjectName(QStringLiteral("explorerHomeMenu"));
+    if(key.isEmpty()) {   // the page background (frame 46): Exibir > / Classificar por > and Agrupar por > (grey) / Atualizar || Colar (grey)
+        QMenu* view = menu->addMenu(tr("E&xibir"));
+        view->setObjectName(QStringLiteral("explorerHomeView"));
+        QAction* tiles = view->addAction(tr("Blocos"));
+        tiles->setCheckable(true);
+        tiles->setChecked(true);
+        QAction* content = view->addAction(tr("Conteúdo"));
+        content->setEnabled(false);   // the Início page has the one layout
+        QMenu* sort = menu->addMenu(tr("Classificar &por"));
+        sort->setEnabled(false);
+        QMenu* group = menu->addMenu(tr("Agrupar po&r"));
+        group->setEnabled(false);
+        QAction* refresh = menu->addAction(tr("&Atualizar"));
+        refresh->setObjectName(QStringLiteral("explorerHomeRefresh"));
+        connect(refresh, &QAction::triggered, this, [this] { this->refresh(); });
+        menu->addSeparator();
+        menu->addAction(tr("&Colar"))->setEnabled(false);
+        return menu;
+    }
+    const QString uri = uriOfKey(key);
     auto add = [&](const QString& text, const char* name, std::function<void()> fn, bool bold = false) {
         QAction* a = menu->addAction(text);
         a->setObjectName(QString::fromLatin1(name));
@@ -616,11 +670,18 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key) {
         add(tr("&Abrir"), "explorerHomeOpen", [this, key] { activateKey(key, OpenTarget::Here); }, true);
         add(tr("Abrir em nova &guia"), "explorerHomeNewTab", [this, key] { activateKey(key, OpenTarget::NewTab); });
         add(tr("Abrir em nova jan&ela"), "explorerHomeNewWindow", [this, key] { activateKey(key, OpenTarget::NewWindow); });
-        if(tile->local && source_ && !tile->known) {
-            const bool pinned = source_->isPinned(uri);
-            if(!pinned) add(tr("Fixar no &Acesso rápido"), "explorerHomePin", [this, uri] { if(source_) source_->setPinned(uri, true); });
-            else add(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [this, uri] { if(source_) source_->setPinned(uri, false); });
-            if(!tile->pinned) add(tr("&Remover do Acesso rápido"), "explorerHomeRemoveFrequent", [uri] { ExplorerHomeStore::instance()->forgetFolder(uri); });
+        if(tile->local && source_) {
+            if(tile->known) {   // a known folder is pinned: Desafixar hides it on the page
+                add(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [uri] { ExplorerHomeStore::instance()->setKnownUnpinned(uri, true); });
+            } else {
+                const bool pinned = source_->isPinned(uri);
+                if(!pinned) add(tr("Fixar no &Acesso rápido"), "explorerHomePin", [this, uri] {
+                    if(ExplorerHomeStore::instance()->isKnownUnpinned(uri)) ExplorerHomeStore::instance()->setKnownUnpinned(uri, false);   // a known folder comes back
+                    else if(source_) source_->setPinned(uri, true);
+                });
+                else add(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [this, uri] { if(source_) source_->setPinned(uri, false); });
+                if(!tile->pinned) add(tr("&Remover do Acesso rápido"), "explorerHomeRemoveFrequent", [uri] { ExplorerHomeStore::instance()->forgetFolder(uri); });
+            }
         }
         menu->addSeparator();
         add(tr("Copiar como &caminho"), "explorerHomeCopyPath", [this, uri] { copyPath(uri); });
@@ -698,23 +759,25 @@ static void drawIconIn(QPainter& p, const QIcon& icon, const QRect& box, qreal d
 
 static int baselineIn(const QFontMetrics& fm, int top, int h) { return top + (h - (fm.ascent() + fm.descent())) / 2 + fm.ascent(); }
 
-void ExplorerHomePage::paintPlate(QPainter& p, const QRect& plate, bool selected, bool hover, bool current, const Tokens& t) {
+// Tiles: hover = fill + 2 px border; selected = fill + 2 px accent border (hover changes both); rows: hover = fill only (RESUMO §1). Radius 6.
+void ExplorerHomePage::paintPlate(QPainter& p, const QRect& plate, bool selected, bool hover, bool current, const Tokens& t, bool borderOnHover) {
     p.save();
     p.setRenderHint(QPainter::Antialiasing, true);
     if(selected || hover) {
         QPainterPath path;
-        path.addRoundedRect(QRectF(plate), 4, 4);
-        p.fillPath(path, selected && hover ? t.selectedHover : (selected ? t.selected : t.hover));
-        if(selected) {
-            p.setPen(QPen(hover ? t.accentHover : t.accent, 2));
+        path.addRoundedRect(QRectF(plate), 6, 6);
+        p.fillPath(path, selected ? (hover ? t.selHoverFill : t.selFill) : t.hoverFill);
+        const bool border = selected || borderOnHover;
+        if(border) {
+            p.setPen(QPen(selected ? (hover ? t.selHoverBorder : t.selBorder) : t.hoverBorder, 2));
             p.setBrush(Qt::NoBrush);
-            p.drawRoundedRect(QRectF(plate).adjusted(1, 1, -1, -1), 3, 3);
+            p.drawRoundedRect(QRectF(plate).adjusted(1, 1, -1, -1), 5, 5);
         }
     }
-    if(!selected && current && hasFocus()) {
+    if(!selected && current && hasFocus()) {   // keyboard focus without selection: the plate of a selection (INFERIDO; "foco por teclado = mesmo desenho da seleção", RESUMO §1)
         p.setPen(QPen(t.ring, 2));
         p.setBrush(Qt::NoBrush);
-        p.drawRoundedRect(QRectF(plate).adjusted(1, 1, -1, -1), 3, 3);
+        p.drawRoundedRect(QRectF(plate).adjusted(1, 1, -1, -1), 5, 5);
     }
     p.restore();
 }
@@ -725,7 +788,7 @@ void ExplorerHomePage::paintHeader(QPainter& p, const QRect& box, const QString&
         p.setRenderHint(QPainter::Antialiasing, true);
         QPainterPath path;
         path.addRoundedRect(QRectF(box), 4, 4);
-        p.fillPath(path, t.hover);
+        p.fillPath(path, t.hoverFill);
         p.restore();
     }
     p.save();
@@ -747,7 +810,7 @@ void ExplorerHomePage::paintTile(QPainter& p, int i, const Tokens& t) {
     const auto& tile = tiles_.at(i);
     const QRect hitR = tileHitRect(i);
     const QString key = tileKey(tile.uri);
-    paintPlate(p, hitR.adjusted(kPlateInset, kPlateInset, -kPlateInset, -kPlateInset), selection_.contains(key), hoverKey_ == key, current_ == key, t);
+    paintPlate(p, hitR.adjusted(kPlateInset, kPlateInset, -kPlateInset, -kPlateInset), selection_.contains(key), hoverKey_ == key, current_ == key, t, true);
     QIcon icon = ExplorerIcons::icon(tile.iconRole);
     if(icon.isNull()) icon = ExplorerIcons::icon(QStringLiteral("folder"));
     drawIconIn(p, icon, QRect(hitR.x() + kTileIconX, hitR.y() + kTileIconY, kTileIcon, kTileIcon), devicePixelRatioF());
@@ -785,7 +848,7 @@ void ExplorerHomePage::paintRow(QPainter& p, int i, const Tokens& t) {
     const QRect hitR = rowHitRect(i);
     const QString key = rowKey(row.uri);
     const bool hover = hoverKey_ == key, selected = selection_.contains(key);
-    paintPlate(p, hitR.adjusted(kPlateInset, kPlateInset, -kPlateInset, -kPlateInset), selected, hover, current_ == key, t);
+    paintPlate(p, hitR.adjusted(kPlateInset, kPlateInset, -kPlateInset, -kPlateInset), selected, hover, current_ == key, t, false);
     drawIconIn(p, iconForRow(row), QRect(hitR.x() + kRowIconX - kRowX, hitR.y() + kRowIconY, kRowIcon, kRowIcon), devicePixelRatioF());
     const QFont f = textFont();
     const QFontMetrics fm(f, viewport());
@@ -799,7 +862,7 @@ void ExplorerHomePage::paintRow(QPainter& p, int i, const Tokens& t) {
         const int dateW = std::max(20, viewport()->width() - kRowSideMargin - dateX_);
         p.drawText(QPoint(dateX_, baselineIn(fm, hitR.y() + kRowDateY, kTileLineH)), fm.elidedText(explorerShortDateTime(row.accessed.toLocalTime()), Qt::ElideRight, dateW));
     }
-    if(hover || selected) {   // inline buttons: open the folder of the file, more options
+    if(hover || selected) {   // inline buttons (RESUMO: 24x24, glyph 16 px, hover fill radius 4): open the folder of the file, more options
         for(int b = 1; b <= 2; ++b) {
             const QRect br = b == 1 ? rowLocationButtonRect(i) : rowMoreButtonRect(i);
             if(hover && hoverButton_ == b) {
@@ -808,16 +871,16 @@ void ExplorerHomePage::paintRow(QPainter& p, int i, const Tokens& t) {
             }
             p.save();
             p.setRenderHint(QPainter::Antialiasing, true);
-            p.setPen(QPen(t.text, 1.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.setPen(QPen(t.buttonGlyph, 1.1, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             p.setBrush(Qt::NoBrush);
-            const QPointF c = br.center() + QPointF(0.5, 0.5);
+            const QPointF c = QPointF(br.center()) + QPointF(0.5, 0.5);
             if(b == 1) {   // an open folder
                 QPainterPath f1;
-                f1.moveTo(c.x() - 7, c.y() - 4); f1.lineTo(c.x() - 7, c.y() + 5); f1.lineTo(c.x() + 7, c.y() + 5); f1.lineTo(c.x() + 7, c.y() - 3);
-                f1.lineTo(c.x() + 1, c.y() - 3); f1.lineTo(c.x() - 1, c.y() - 5); f1.lineTo(c.x() - 6, c.y() - 5); f1.closeSubpath();
+                f1.moveTo(c.x() - 6.5, c.y() - 4); f1.lineTo(c.x() - 6.5, c.y() + 5); f1.lineTo(c.x() + 6.5, c.y() + 5); f1.lineTo(c.x() + 6.5, c.y() - 3);
+                f1.lineTo(c.x() + 1, c.y() - 3); f1.lineTo(c.x() - 1, c.y() - 5); f1.lineTo(c.x() - 5.5, c.y() - 5); f1.closeSubpath();
                 p.drawPath(f1);
             } else {       // three dots
-                p.setPen(Qt::NoPen); p.setBrush(t.text);
+                p.setPen(Qt::NoPen); p.setBrush(t.buttonGlyph);
                 for(int d = -1; d <= 1; ++d) p.drawEllipse(QPointF(c.x() + d * 5, c.y()), 1.2, 1.2);
             }
             p.restore();
@@ -827,13 +890,17 @@ void ExplorerHomePage::paintRow(QPainter& p, int i, const Tokens& t) {
 
 void ExplorerHomePage::paintPill(QPainter& p, int pill, const Tokens& t) {
     const QRect r = pillRect(Pill(pill));
-    const QRect fill = r.adjusted(0, kPillFillInset, 0, -kPillFillInset);
-    const bool selected = int(pill_) == pill;
+    const bool selected = int(pill_) == pill, hovered = hoverHeader_ == 3 + pill;
     p.save();
     p.setRenderHint(QPainter::Antialiasing, true);
     QPainterPath path;
-    path.addRoundedRect(QRectF(fill), fill.height() / 2.0, fill.height() / 2.0);
-    p.fillPath(path, selected ? t.accent : (hoverHeader_ == 3 + pill ? t.pillHover : t.pillFill));
+    path.addRoundedRect(QRectF(r), r.height() / 2.0, r.height() / 2.0);
+    p.fillPath(path, selected ? t.accent : (hovered ? t.pillHoverFill : t.pillFill));
+    if(!selected) {   // the inactive capsule has a 1 px border barely off its fill
+        p.setPen(QPen(hovered ? t.pillHoverBorder : t.pillBorder, 1));
+        p.setBrush(Qt::NoBrush);
+        p.drawRoundedRect(QRectF(r).adjusted(0.5, 0.5, -0.5, -0.5), r.height() / 2.0 - 0.5, r.height() / 2.0 - 0.5);
+    }
     const QColor ink = selected ? t.pillSelText : t.pillText;
     p.setPen(QPen(ink, 1.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
     p.setBrush(Qt::NoBrush);
@@ -856,31 +923,30 @@ void ExplorerHomePage::paintPill(QPainter& p, int pill, const Tokens& t) {
     }
     p.restore();
     static const char* const labels[3] = {QT_TR_NOOP("Recentes"), QT_TR_NOOP("Favoritos"), QT_TR_NOOP("Compartilhado")};
-    const QFont f = textFont();
+    const QFont f = textFont(kUiPx);
     const QFontMetrics fm(f, viewport());
     p.setFont(f);
-    p.setPen(selected ? t.pillSelText : t.pillText);
-    p.drawText(QPoint(r.x() + kPillTextX, baselineIn(fm, fill.y(), fill.height())), tr(labels[pill]));
-    // keyboard focus is shown by the plate rows/tiles; the pills are reached with the mouse (the app's Tab order is not changed)
+    p.setPen(ink);
+    p.drawText(QPoint(r.x() + kPillTextX, baselineIn(fm, r.y(), r.height())), tr(labels[pill]));
 }
 
 void ExplorerHomePage::paintEmpty(QPainter& p, const Tokens& t) {
     const int cx = viewport()->width() / 2;
     const int top = listTop_ + kEmptyIllustrationDY - verticalScrollBar()->value();
-    // illustration: two sheets and an accent badge (the Windows one is a bitmap; this is a plain vector stand-in)
+    // illustration (the Windows ones are bitmaps, 117 px wide): two sheets and an accent badge, drawn as vectors
     p.save();
     p.setRenderHint(QPainter::Antialiasing, true);
-    const QColor sheet = QColor(244, 246, 249), edge = QColor(190, 196, 204), badge = dark() ? QColor(76, 194, 255) : QColor(0, 120, 212);
+    const QColor sheet = QColor(244, 246, 249), edge = QColor(190, 196, 204), badge = dark() ? QColor(0x4C, 0xC2, 0xFF) : QColor(0, 120, 212);
     p.setPen(QPen(edge, 1));
     p.setBrush(sheet);
-    p.save(); p.translate(cx - 18, top + 40); p.rotate(-12);
+    p.save(); p.translate(cx - 18, top + 42); p.rotate(-12);
     p.drawRoundedRect(QRectF(-26, -34, 52, 66), 4, 4); p.restore();
-    p.drawRoundedRect(QRectF(cx - 36, top + 12, 62, 66), 4, 4);
+    p.drawRoundedRect(QRectF(cx - 36, top + 14, 62, 66), 4, 4);
     p.setPen(QPen(edge, 2));
-    for(int k = 0; k < 3; ++k) p.drawLine(QPointF(cx - 28, top + 30 + k * 10), QPointF(cx + 18, top + 30 + k * 10));
+    for(int k = 0; k < 3; ++k) p.drawLine(QPointF(cx - 28, top + 32 + k * 10), QPointF(cx + 18, top + 32 + k * 10));
     p.setPen(Qt::NoPen);
     p.setBrush(badge);
-    const QPointF bc(cx + 26, top + 34);
+    const QPointF bc(cx + 26, top + 36);
     if(pill_ == Pill::Favorites) {
         QPolygonF star;
         for(int k = 0; k < 10; ++k) { const double a = -M_PI / 2 + k * M_PI / 5, rad = k % 2 ? 6.0 : 13.0; star << QPointF(bc.x() + rad * std::cos(a), bc.y() + rad * std::sin(a)); }
@@ -888,6 +954,11 @@ void ExplorerHomePage::paintEmpty(QPainter& p, const Tokens& t) {
     } else if(pill_ == Pill::Shared) {
         p.drawEllipse(QPointF(bc.x() + 2, bc.y() - 8), 6, 6);
         p.drawRoundedRect(QRectF(bc.x() - 9, bc.y() + 1, 22, 11), 5, 5);
+    } else if(recentsAreOff()) {   // a sheet with an "i"
+        p.drawEllipse(bc, 12, 12);
+        p.setPen(QPen(QColor(255, 255, 255), 2.4, Qt::SolidLine, Qt::RoundCap));
+        p.drawLine(QPointF(bc.x(), bc.y() - 1), QPointF(bc.x(), bc.y() + 6));
+        p.drawPoint(QPointF(bc.x(), bc.y() - 6));
     } else {
         p.drawEllipse(bc, 12, 12);
         p.setPen(QPen(QColor(255, 255, 255), 2, Qt::SolidLine, Qt::RoundCap));
@@ -896,19 +967,24 @@ void ExplorerHomePage::paintEmpty(QPainter& p, const Tokens& t) {
     p.restore();
     QFont bold = textFont();
     bold.setBold(true);
-    bold.setPixelSize(kTextPx - 2);
     const QFontMetrics bm(bold, viewport());
     const QString title = emptyTitle();
+    const int titleTop = listTop_ + kEmptyTitleDY - verticalScrollBar()->value();
     p.setFont(bold);
     p.setPen(t.text);
-    const int titleTop = listTop_ + kEmptyTitleDY - verticalScrollBar()->value();
     if(!title.isEmpty()) p.drawText(QRect(cx - kEmptyBodyW / 2, titleTop, kEmptyBodyW, bm.height() + 2), Qt::AlignHCenter | Qt::AlignTop, bm.elidedText(title, Qt::ElideRight, kEmptyBodyW));
-    QFont small = textFont();
-    small.setPixelSize(kTextPx - 2);
+    const QFont small = textFont();
+    const QFontMetrics sm(small, viewport());
     p.setFont(small);
-    p.setPen(t.text);
-    const int bodyTop = title.isEmpty() ? titleTop : listTop_ + kEmptyBodyDY - verticalScrollBar()->value() + 4;
-    p.drawText(QRect(cx - kEmptyBodyW / 2, bodyTop, kEmptyBodyW, 90), Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap, emptyBody());
+    const QStringList lines = emptyBodyLines();
+    const int bodyTop = title.isEmpty() ? titleTop : listTop_ + kEmptyBodyDY - verticalScrollBar()->value();
+    for(int i = 0; i < lines.size(); ++i) p.drawText(QRect(cx - kEmptyBodyW / 2, bodyTop + i * kEmptyLine, kEmptyBodyW, 18), Qt::AlignHCenter | Qt::AlignTop, lines.at(i));
+    const QRect link = emptyLinkRect();
+    if(!link.isEmpty()) {
+        p.setPen(t.link);
+        p.drawText(QPoint(link.x(), baselineIn(sm, link.y(), link.height())), emptyLinkText());
+        if(hoverHeader_ == 6) p.drawLine(link.bottomLeft() + QPoint(0, -1), link.bottomRight() + QPoint(0, -1));
+    }
 }
 
 void ExplorerHomePage::paintEvent(QPaintEvent*) {
@@ -930,9 +1006,9 @@ void ExplorerHomePage::paintEvent(QPaintEvent*) {
     for(int k = 0; k < 3; ++k) paintPill(p, k, t);
     if(listCollapsed_) return;
     if(rows_.isEmpty()) { paintEmpty(p, t); return; }
-    p.setFont(textFont());
+    p.setFont(textFont(kUiPx));
     p.setPen(t.text);
-    const QFontMetrics fm(textFont(), viewport());
+    const QFontMetrics fm(textFont(kUiPx), viewport());
     const QRect ch = columnHeaderRect();
     const int hb = baselineIn(fm, ch.y(), ch.height());
     p.drawText(QPoint(kColNameHeaderX, hb), tr("Nome"));

@@ -1093,8 +1093,7 @@ void MainWindow::on_actionGo_triggered() {
 }
 
 void MainWindow::on_actionNewTab_triggered() {
-    auto path = currentPage()->path();
-    addTab(path);
+    addTab(Fm::FilePath::fromUri("home:///"));   // the "+" button and Ctrl+T open Início (measured on Windows 11: RESUMO §0 / frame 50)
 }
 
 void MainWindow::on_actionNewWin_triggered() {

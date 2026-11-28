@@ -56,6 +56,8 @@ void ExplorerHomeStore::load() {
     favorites_ = s.value(QStringLiteral("Favorites/Items")).toStringList();
     favorites_.removeAll(QString());
     favorites_.removeDuplicates();
+    unpinnedKnown_ = s.value(QStringLiteral("Quick/UnpinnedKnown")).toStringList();
+    unpinnedKnown_.removeAll(QString());
     clearedBefore_ = QDateTime::fromSecsSinceEpoch(s.value(QStringLiteral("History/ClearedBefore"), 0).toLongLong(), QTimeZone::UTC);
     if(clearedBefore_.toSecsSinceEpoch() == 0) clearedBefore_ = QDateTime();
     int n = s.beginReadArray(QStringLiteral("Frequent"));
@@ -96,6 +98,7 @@ void ExplorerHomeStore::flush() {
     s.setValue(QStringLiteral("Privacy/ShowRecentFiles"), showRecent_);
     s.setValue(QStringLiteral("Privacy/ShowFrequentFolders"), showFrequent_);
     s.setValue(QStringLiteral("Favorites/Items"), favorites_);
+    s.setValue(QStringLiteral("Quick/UnpinnedKnown"), unpinnedKnown_);
     s.setValue(QStringLiteral("History/ClearedBefore"), clearedBefore_.isValid() ? clearedBefore_.toSecsSinceEpoch() : 0);
     s.beginWriteArray(QStringLiteral("Frequent"), frequent_.size());
     for(int i = 0; i < frequent_.size(); ++i) {
@@ -151,6 +154,14 @@ void ExplorerHomeStore::addFavorite(const QString& uri) {
 
 void ExplorerHomeStore::removeFavorite(const QString& uri) {
     if(favorites_.removeAll(uri) > 0) scheduleSave();
+}
+
+void ExplorerHomeStore::setKnownUnpinned(const QString& uri, bool unpinned) {
+    if(uri.isEmpty()) return;
+    if(unpinned ? !unpinnedKnown_.contains(uri) : unpinnedKnown_.contains(uri)) {
+        if(unpinned) unpinnedKnown_.append(uri); else unpinnedKnown_.removeAll(uri);
+        scheduleSave();
+    }
 }
 
 void ExplorerHomeStore::recordFolderOpened(const QString& uri) {

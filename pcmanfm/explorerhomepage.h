@@ -41,11 +41,11 @@ inline constexpr int kPlateInset = 3;          // the visible plate: 264x58
 inline constexpr int kTileIconX = 79, kTileIconY = 8, kTileIcon = 48;
 inline constexpr int kTileTextX = 139, kTileNameY = 8, kTileSubY = 24, kTileLineH = 16;
 inline constexpr int kTilePinX = 148, kTilePinY = 48;       // centre of the pin glyph
-inline constexpr int kTileTextMaxPinned = 124, kTileTextMax = 124;   // INFERIDO: the frames elide "Armazenado local..." at 106 px and "Windows (C:\\Usuár..." at 114 px of Segoe UI ink; Selawik is ~8 % wider
+inline constexpr int kTileTextMaxPinned = 106, kTileTextMax = 114;   // INFERIDO: the frames elide "Armazenado local..." at 106 px and "Windows (C:\\Usuár..." at 114 px of Segoe UI ink; Selawik is ~8 % wider
 inline constexpr int kQuickBottomPad = 4;      // the group is rows*60+4 high
 inline constexpr int kGapExpanded = 5, kGapCollapsed = 6;     // quick group bottom -> pill group
 inline constexpr int kPillGroupChevronDY = 6;
-inline constexpr int kPillDY = 9, kPillH = 31, kPillFillInset = 2;   // item 31 high, fill 27
+inline constexpr int kPillDY = 9, kPillH = 31;   // the capsule is the whole item: 104x31 (RESUMO: fill y379..409)
 inline constexpr int kPillX = 58, kPillGap = 8;
 inline constexpr int kPillW0 = 104, kPillW1 = 104, kPillW2 = 141;
 inline constexpr int kPillIconX = 12, kPillTextX = 36, kPillRightPad = 12;
@@ -55,9 +55,10 @@ inline constexpr int kRowPitch = 44, kRowH = 46, kRowX = 11, kRowSideMargin = 22
 inline constexpr int kRowIconX = 90, kRowIconY = 7, kRowIcon = 32;
 inline constexpr int kColNameHeaderX = 90, kColNameX = 134, kColDateX = 612, kColActivityX = 931;
 inline constexpr int kRowNameY = 7, kRowLocY = 23, kRowDateY = 15;
-inline constexpr int kRowButton = 32;          // inline buttons (open location, more), centred at date-68 and date-28
-inline constexpr int kTextPx = 14;
-inline constexpr int kEmptyIllustrationDY = 120, kEmptyTitleDY = 245, kEmptyBodyDY = 265, kEmptyBodyW = 384;
+inline constexpr int kRowButton = 24;          // inline buttons 24x24 (RESUMO), centres x672/712/752 = date-108/-68/-28, y = row+20; this app has no Copilot: only the first and the last
+inline constexpr int kTextPx = 12;             // tile / row text (RESUMO: 12 px)
+inline constexpr int kUiPx = 14;               // header (semibold), column headers, pills
+inline constexpr int kEmptyIllustrationDY = 121, kEmptyTitleDY = 246, kEmptyBodyDY = 267, kEmptyBodyW = 384, kEmptyLine = 20, kEmptyLinkGap = 4;
 }
 
 class ExplorerHomePage : public QAbstractScrollArea {
@@ -65,7 +66,7 @@ class ExplorerHomePage : public QAbstractScrollArea {
 public:
     enum class Pill { Recent = 0, Favorites = 1, Shared = 2 };
     enum class OpenTarget { Here = 0, NewTab = 1, NewWindow = 2 };
-    enum class HitKind { None, QuickHeader, ListHeader, Pill, Tile, Row, RowLocationButton, RowMoreButton };
+    enum class HitKind { None, QuickHeader, ListHeader, Pill, Tile, Row, RowLocationButton, RowMoreButton, PrivacyLink };
 
     explicit ExplorerHomePage(ExplorerHomeSource* source, QWidget* parent = nullptr);
     ~ExplorerHomePage() override;
@@ -127,6 +128,10 @@ public:
     bool showsEmptyState() const;
     QString emptyTitle() const;
     QString emptyBody() const;
+    QStringList emptyBodyLines() const;      // the body wrapped as it is drawn (20 px apart)
+    bool recentsAreOff() const;              // Recentes with "Mostrar arquivos usados recentemente" off: the permission state
+    QRect emptyLinkRect() const;           // "Abrir configurações de privacidade em Opções de Pasta" (Recentes off), empty otherwise
+    QString emptyLinkText() const;
     QString tileToolTip(int i) const;
     QString rowToolTip(int i) const;
     HitKind hit(const QPoint& viewportPos, int* index = nullptr) const;
@@ -142,6 +147,7 @@ Q_SIGNALS:
     void openFolderRequested(const QString& uri, int target);   // OpenTarget; the host navigates
     void openFileRequested(const QString& uri);                 // the host launches it
     void openLocationRequested(const QString& uri, int target); // the folder that holds the file; the host selects the file
+    void privacySettingsRequested();                            // the link of the "Recentes desativado" state: the host opens Opções de Pasta
     void statusChanged();
     void backRequested();
     void forwardRequested();
@@ -165,7 +171,7 @@ private:
     struct Tokens;
     void reload();
     void relayout();
-    QFont textFont() const;
+    QFont textFont(int px = ExplorerHomeMetrics::kTextPx) const;
     QFont headerFont() const;
     int pillWidth(int pill) const;
     int rowTop(int i) const;               // content coordinates
@@ -184,7 +190,7 @@ private:
     void paintRow(QPainter& p, int i, const Tokens& t);
     void paintPill(QPainter& p, int pill, const Tokens& t);
     void paintEmpty(QPainter& p, const Tokens& t);
-    void paintPlate(QPainter& p, const QRect& plate, bool selected, bool hover, bool current, const Tokens& t);
+    void paintPlate(QPainter& p, const QRect& plate, bool selected, bool hover, bool current, const Tokens& t, bool borderOnHover);
     QIcon iconForRow(const ExplorerHomeFile& f) const;
     QString matchText(const QString& s) const;
     void copyPath(const QString& uri);

@@ -5,6 +5,7 @@
 #include "tabpage.h"
 #include "explorerhomepage.h"
 #include "explorerhomesource.h"
+#include "explorerfolderoptions.h"
 #include "explorerproperties.h"
 #include "launcher.h"
 #include "mainwindow.h"
@@ -41,6 +42,9 @@ void TabPage::enterHome() {
                 }
                 Q_EMIT computerOpenRequested(parent, target);
             }
+        });
+        connect(homePage_, &ExplorerHomePage::privacySettingsRequested, this, [this] {   // the link of the "Recentes desativado" state
+            if(auto* mw = qobject_cast<MainWindow*>(window())) showExplorerFolderOptions(mw);
         });
         connect(homePage_, &ExplorerHomePage::statusChanged, this, &TabPage::updateHomeStatus);
         connect(homePage_, &ExplorerHomePage::backRequested, this, &TabPage::backwardRequested);
