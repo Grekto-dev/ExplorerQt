@@ -1015,7 +1015,9 @@ int main(int argc, char** argv) {
                 if(auto* ok = box->findChild<QPushButton*>(QStringLiteral("attrReportOk"))) ok->click();
             } else out << "NOTREADY attr report box\n";
             PCManFM::ExplorerProps::setAttrChmodForTest(nullptr);
-            QFile::setPermissions(tree + QStringLiteral("/locked"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            // the run made the folder read-only and `locked` is 000: give both their bits back so the temporary folder can be removed
+            for(const QString& dir : QStringList{tree, tree + QStringLiteral("/locked")})
+                QFile::setPermissions(dir, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
         }
         // The copy dialog: a copy in progress, details open, with a speed, a time estimate and an items count; then a delete (items per second).
         {
