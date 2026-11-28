@@ -31,6 +31,7 @@ set(pcmanfm_CORE_SRCS
     explorertransient.cpp
     explorertransient.h
     explorercomputerpage.cpp
+    explorerhomehost.cpp
     explorerhomepage.cpp
     explorerhomesource.cpp
     explorerhomestore.cpp

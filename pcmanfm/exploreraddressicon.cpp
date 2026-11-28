@@ -78,7 +78,7 @@ public:
         if(size.isEmpty()) return {};
         // The previous coloured `computer` icon: what the crumb showed before the silhouette. Used when the silhouette is switched off for the
         // Fluent set, and when the SVG cannot be rasterised (no working SVG image plugin): the first crumb must never turn into nothing.
-        const auto previous = [&] { return ExplorerIcons::icon(QStringLiteral("computer")).pixmap(size, scale, mode, state); };
+        const auto previous = [&] { return ExplorerIcons::icon(kind_ == Kind::Home && owner_ && owner_->property("explorerHomePage").toBool() ? QStringLiteral("home") : QStringLiteral("computer")).pixmap(size, scale, mode, state); };
         if(!silhouetteActive()) return previous();
         const auto group = mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active;
         const QColor ink = owner_ ? owner_->palette().color(group, QPalette::ButtonText) : QColor(0x20, 0x20, 0x20);
@@ -144,6 +144,7 @@ Kind kindFor(const Fm::FilePath& current, const QString& homePath) {
         }
         return Kind::Computer;
     }
+    if(current.hasUriScheme("home")) return Kind::Home;   // Início (home:///): the house glyph
     for(const char* scheme : {"trash", "computer", "menu", "recent", "search"}) {
         if(current.hasUriScheme(scheme)) return Kind::Computer;
     }
@@ -195,6 +196,7 @@ QIcon icon(QToolButton* owner, Kind kind) {
 void apply(QToolButton* segment, const Fm::FilePath& current) {
     if(!segment || !current.isValid()) return;
     const Kind kind = kindFor(current);
+    segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Início page: the coloured house in the Fluent set (the other roots keep the monitor)
     const QVariant applied = segment->property("explorerAddressKind");
     if(!applied.isValid() || applied.toInt() != int(kind)) {
         segment->setProperty("explorerAddressKind", int(kind));
@@ -219,6 +221,10 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
         // already say "Este Computador"): the crumb reads like the Windows one (monitor > Este Computador).
         if(QString::fromUtf8(current.uri().get()) == QLatin1String("computer:///")) {
             const QString name = QObject::tr("Este Computador");
+            if(segment->text() != name) segment->setText(name);
+        }
+        else if(QString::fromUtf8(current.uri().get()) == QLatin1String("home:///")) {   // Início: house > Início
+            const QString name = QObject::tr("Início");
             if(segment->text() != name) segment->setText(name);
         }
     }

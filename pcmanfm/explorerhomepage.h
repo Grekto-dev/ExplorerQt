@@ -41,7 +41,7 @@ inline constexpr int kPlateInset = 3;          // the visible plate: 264x58
 inline constexpr int kTileIconX = 79, kTileIconY = 8, kTileIcon = 48;
 inline constexpr int kTileTextX = 139, kTileNameY = 8, kTileSubY = 24, kTileLineH = 16;
 inline constexpr int kTilePinX = 148, kTilePinY = 48;       // centre of the pin glyph
-inline constexpr int kTileTextMaxPinned = 107, kTileTextMax = 116;   // INFERIDO from the elisions of the frames
+inline constexpr int kTileTextMaxPinned = 124, kTileTextMax = 124;   // INFERIDO: the frames elide "Armazenado local..." at 106 px and "Windows (C:\\Usuár..." at 114 px of Segoe UI ink; Selawik is ~8 % wider
 inline constexpr int kQuickBottomPad = 4;      // the group is rows*60+4 high
 inline constexpr int kGapExpanded = 5, kGapCollapsed = 6;     // quick group bottom -> pill group
 inline constexpr int kPillGroupChevronDY = 6;
@@ -102,6 +102,7 @@ public:
     int selectedCount() const { return selection_.size(); }
     QStringList selectedKeys() const { return QStringList(selection_.begin(), selection_.end()); }
     QString currentKey() const { return current_; }
+    QString hoveredKey() const { return hoverKey_; }
     void setCurrentKey(const QString& key, bool select = true);
     static QString tileKey(const QString& uri) { return QStringLiteral("q:") + uri; }
     static QString rowKey(const QString& uri) { return QStringLiteral("r:") + uri; }

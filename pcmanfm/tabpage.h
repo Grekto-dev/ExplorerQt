@@ -46,6 +46,7 @@ namespace PCManFM {
 
 class Launcher;
 class ExplorerComputerPage;
+class ExplorerHomePage;
 struct ExplorerViewModeSpec;
 
 class ProxyFilter : public Fm::ProxyFolderModelFilter {
@@ -191,7 +192,15 @@ public:
 
     // computer:/// is not a Fm::Folder: the own ExplorerComputerPage replaces the folder view there (docs/fidelity/this-computer-page.md)
     Fm::FilePath path() const {
-        return folder_ ? folder_->path() : (computerActive_ ? computerPath_ : Fm::FilePath());
+        return folder_ ? folder_->path() : (computerActive_ ? computerPath_ : (homeActive_ ? homePath_ : Fm::FilePath()));
+    }
+
+    // home:/// (Início) is not a Fm::Folder either: ExplorerHomePage (docs/fidelity/home-page.md)
+    bool isHomePage() const {
+        return homeActive_;
+    }
+    ExplorerHomePage* homePage() const {
+        return homePage_;
     }
 
     bool isComputerPage() const {
@@ -370,6 +379,9 @@ private:
     void enterComputer(const Fm::FilePath& path);
     void leaveComputer();
     void updateComputerStatus();
+    void enterHome();
+    void leaveHome();
+    void updateHomeStatus();
     int computerSortColumn() const;
     Qt::SortOrder computerSortOrder() const;
     int scrollValue() const;
@@ -411,6 +423,9 @@ private:
     Fm::FolderModel* emptyModel_ = nullptr; // source of the proxy while Este Computador is shown (View::folder() dereferences it)
     bool computerActive_ = false;
     Fm::FilePath computerPath_;
+    ExplorerHomePage* homePage_ = nullptr;
+    bool homeActive_ = false;
+    Fm::FilePath homePath_;
 };
 
 }

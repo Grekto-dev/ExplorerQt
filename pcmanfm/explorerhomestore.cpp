@@ -9,6 +9,8 @@
 #include <QPointer>
 #include <QSaveFile>
 #include <QSettings>
+#include <QStandardPaths>
+#include <QTimeZone>
 #include <algorithm>
 
 namespace PCManFM {
@@ -18,9 +20,10 @@ QPointer<ExplorerHomeStore> sOverride;
 ExplorerHomeStore* sDefault = nullptr;
 
 QString defaultPath() {
-    QString profile;
-    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) profile = app->settings().profileName();
-    return Settings::profileDir(profile) + QStringLiteral("/home.conf");
+    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) {
+        return app->settings().profileDir(app->settings().profileName()) + QStringLiteral("/home.conf");
+    }
+    return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/win11-explorer-qt/default/home.conf");
 }
 }  // namespace
 

@@ -190,7 +190,7 @@ void ExplorerHomePage::relayout() {
     quickRows_ = quickCollapsed_ ? 0 : (tiles_.size() + cols_ - 1) / cols_;
     const int quickH = quickRows_ > 0 ? quickRows_ * kTilePitchY + kQuickBottomPad : 0;
     listTop_ = kQuickTop + (quickCollapsed_ ? kGapCollapsed : quickH + kGapExpanded);
-    dateX_ = std::min({kColDateX, std::max(300, w * 486 / 1000), std::max(150, w - kRowSideMargin - 125)});
+    dateX_ = std::min({kColDateX, std::max(300, w * 51 / 100), std::max(150, w - kRowSideMargin - 125)});
     activityX_ = dateX_ + (kColActivityX - kColDateX);
     if(listCollapsed_) contentHeight_ = listTop_ + kPillDY + kPillH + 6;
     else if(rows_.isEmpty()) contentHeight_ = listTop_ + kEmptyBodyDY + 140;
@@ -760,10 +760,23 @@ void ExplorerHomePage::paintTile(QPainter& p, int i, const Tokens& t) {
     p.drawText(QPoint(x, baselineIn(fm, hitR.y() + kTileNameY, kTileLineH)), fm.elidedText(tile.name, Qt::ElideRight, maxW + 20));
     p.setPen(t.secondary);
     p.drawText(QPoint(x, baselineIn(fm, hitR.y() + kTileSubY, kTileLineH)), fm.elidedText(tile.subtitle, Qt::ElideRight, maxW));
-    if(tile.pinned) {
-        QIcon pin = ExplorerIcons::icon(QStringLiteral("pin"));
-        const QRect box(hitR.x() + kTilePinX - 6, hitR.y() + kTilePinY - 6, 12, 12);
-        if(!pin.isNull()) { p.save(); p.setOpacity(0.75); drawIconIn(p, pin, box, devicePixelRatioF()); p.restore(); }
+    if(tile.pinned) {   // the pin under the subtitle: the redrawn "pin-nav" of the Windows theme, else the same vector pin as the navigation pane
+        const QPoint c(hitR.x() + kTilePinX, hitR.y() + kTilePinY);
+        if(ExplorerIcons::hasRedrawnArt(QStringLiteral("pin-nav"))) {
+            const QIcon pin = ExplorerIcons::icon(QStringLiteral("pin-nav"));
+            drawIconIn(p, pin, QRect(c.x() - 8, c.y() - 8, 16, 16), devicePixelRatioF());
+        } else {
+            p.save();
+            p.setRenderHint(QPainter::Antialiasing, true);
+            p.translate(c);
+            p.rotate(45);
+            p.setPen(Qt::NoPen);
+            p.setBrush(t.pin);
+            p.drawRoundedRect(QRectF(-2.5, -6, 5, 7), 1, 1);
+            p.drawRect(QRectF(-4, 0.5, 8, 1.5));
+            p.drawRect(QRectF(-0.5, 2, 1, 4.5));
+            p.restore();
+        }
     }
 }
 

@@ -1073,7 +1073,7 @@ void MainWindow::on_actionGoForward_triggered() {
 }
 
 void MainWindow::on_actionHome_triggered() {
-    chdir(Fm::FilePath::homeDir());
+    chdir(Fm::FilePath::fromUri("home:///"));   // Alt+Home: the Início page (the personal folder is under Este Computador)
 }
 
 void MainWindow::on_actionReload_triggered() {
@@ -2559,6 +2559,11 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
     int index = viewFrame->getStackedWidget()->indexOf(tabPage);
     auto tabBar = viewFrame->getTabBar();
 
+    if(tabPage->isHomePage()) {   // Início: the house of the tab (docs/fidelity/home-page.md; the "home" role of tools/icons/role_sources.py)
+        const QIcon home = ExplorerIcons::icon(QStringLiteral("home"));
+        tabBar->setTabIcon(index, home.isNull() ? QIcon::fromTheme(QStringLiteral("user-home")) : home);
+        return;
+    }
     if(tabPage->isComputerPage()) {   // Este Computador: the computer glyph of the tab (the Windows tab shows the monitor)
         const QIcon computer = ExplorerIcons::icon(QStringLiteral("computer"));
         tabBar->setTabIcon(index, computer.isNull() ? QIcon::fromTheme(QStringLiteral("computer")) : computer);

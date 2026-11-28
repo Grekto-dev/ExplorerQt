@@ -22,6 +22,8 @@
 #include "explorercontent.h"
 #include "launcher.h"
 #include "explorercomputerpage.h"
+#include "explorerhomepage.h"
+#include "explorerhomestore.h"
 #include "explorerproperties.h"
 #include "explorerneterrors.h"
 #include <libfm-qt6/core/bookmarks.h>
@@ -772,6 +774,10 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     if(computerActive_ && toComputer) {
         return; // already on Este Computador
     }
+    const bool toHome = ExplorerHomePage::isHomePath(newPath);
+    if(homeActive_ && toHome) {
+        return; // already on Início
+    }
     if(folder_) {
         // we're already in the specified dir
         if(newPath == folder_->path()) {
@@ -807,6 +813,20 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
             history_.currentItem().setScrollPos(scrollValue());
         }
         leaveComputer();
+    }
+    if(homeActive_) {
+        // leaving Início: same bookkeeping as leaving Este Computador
+        statusText_[StatusTextSelectedFiles] = QString();
+        lastFolderPath_ = homePath_;
+        restorePending_ = addHistory;
+        if(restorePending_) {
+            restorePath_ = homePath_;
+            restoreHistory_ = history_;
+        }
+        if(addHistory) {
+            history_.currentItem().setScrollPos(scrollValue());
+        }
+        leaveHome();
     }
     if(folder_) {
 
@@ -868,6 +888,24 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         return;
     }
 
+    if(toHome) {
+        // Início: no Fm::Folder, no libfm model; the page reads its own lists (never the disk on the GUI thread)
+        restorePending_ = false;
+        homePath_ = newPath;
+        title_ = tr("Início");
+        if(addHistory) {
+            history_.add(newPath);
+        }
+        enterHome();
+        Q_EMIT titleChanged();
+        QTimer::singleShot(0, this, [this] { if(homeActive_) Q_EMIT titleChanged(); });   // a new tab chdirs before the window connects titleChanged
+        if(!addHistory && history_.size() > 0) {
+            const int pos = history_.currentItem().scrollPos();
+            QTimer::singleShot(0, homePage_, [page = QPointer<ExplorerHomePage>(homePage_), pos] { if(page) page->verticalScrollBar()->setValue(pos); });
+        }
+        return;
+    }
+
     changingDir_ = true;
 
     // remove the tooltip, if any
@@ -878,6 +916,9 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     Q_EMIT titleChanged();
 
     folder_ = Fm::Folder::fromPath(newPath);
+    if(addHistory && newPath.isNative()) {
+        ExplorerHomeStore::instance()->recordFolderOpened(QString::fromUtf8(newPath.uri().get()));   // "Acesso rápido > frequentes" (only while the privacy switch is on)
+    }
     if(addHistory) {
         // add current path to browse history
         history_.add(path());
@@ -932,6 +973,10 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
 }
 
 void TabPage::selectAll() {
+    if(homeActive_) {
+        homePage_->selectAll();
+        return;
+    }
     if(computerActive_) {
         computerPage_->selectAll();
         return;
@@ -940,6 +985,10 @@ void TabPage::selectAll() {
 }
 
 void TabPage::deselectAll() {
+    if(homeActive_) {
+        homePage_->clearSelection();
+        return;
+    }
     if(computerActive_) {
         computerPage_->clearSelection();
         return;
@@ -948,13 +997,17 @@ void TabPage::deselectAll() {
 }
 
 void TabPage::invertSelection() {
-    if(computerActive_) {
+    if(computerActive_ || homeActive_) {
         return;
     }
     folderView_->invertSelection();
 }
 
 void TabPage::reload() {
+    if(homeActive_) {
+        homePage_->refresh();   // reads the lists again (on a worker); never mounts anything
+        return;
+    }
     if(computerActive_) {
         computerPage_->refresh();   // rescans the volumes; never mounts anything
         return;
@@ -1230,6 +1283,11 @@ void TabPage::applyFilter() {
     if(proxyModel_ == nullptr) {
         return;
     }
+    if(homeActive_) {
+        homePage_->setFilter(proxyFilter_->getFilterStr());   // "Pesquisar em Início" filters the tiles and the rows by name
+        updateHomeStatus();
+        return;
+    }
     if(computerActive_) {
         computerPage_->setFilter(proxyFilter_->getFilterStr());   // "Pesquisar em Este Computador" filters the tiles by name
         updateComputerStatus();
@@ -1398,6 +1456,9 @@ bool TabPage::canOpenAdmin() {
 // ---- Este Computador ------------------------------------------------------------------------------------------------
 
 int TabPage::scrollValue() const {
+    if(homeActive_ && homePage_) {
+        return homePage_->verticalScrollBar()->value();
+    }
     if(computerActive_ && computerPage_) {
         return computerPage_->verticalScrollBar()->value();
     }
