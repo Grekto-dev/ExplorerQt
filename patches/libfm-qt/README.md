@@ -1,9 +1,9 @@
 # libfm-qt progress-dialog seam overlay
 
 - Upstream: libfm-qt 2.4.0, Git revision `4294f29ed314388f1f6d051ae0128320354e417a`.
-- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch` (unified diffs against `src/`; apply in order).
+- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch` and `0004-places-trash-async.patch` (unified diffs against `src/`; apply in order).
 - License: LGPL-2.1-or-later; unmodified upstream text is `LICENSE.LGPL-2.1` (SHA-256 `b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d`). Modified upstream files retain their original copyright/license notices. See the upstream checkout for AUTHORS and remaining notices.
-- No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies the three patches, then builds/installs under `.state/libfm-overlay-*`.
+- No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies the four patches, then builds/installs under `.state/libfm-overlay-*`.
 - Patch 0002 keeps the pause/cancel gate in a `std::shared_ptr` that `Job::requestCancellation()` retains (together with the `GCancellable`) BEFORE waking the worker, so a QThreadPool autoDelete Job destroyed mid-call is never touched afterwards. The caller must still keep the Job alive until the call is entered. Regression: `tests/transfer/tst_job_cancel_lifetime.cpp` (needs `MALLOC_PERTURB_` and `GLIBC_TUNABLES=glibc.malloc.tcache_count=0`; CTest sets both).
 - Patch 0002 adds checkpoint-based pause only for a single native regular-file COPY using `g_file_copy()` progress callbacks; it does not cover MOVE/LINK, directories, remote providers, or other job types. `LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` is the compile-time capability/API marker. The overlay changes ABI: rebuild the application and any binary consumers against it; do not combine its headers with the SDK library.
 
@@ -15,6 +15,8 @@ aa4b6559c24c6307acf7a0720d63c639b842e8011b5107470733f11a3dd463f4  src/fileoperat
 e4783407320e82211b420118664e4df8bf76cbc016944df5176ac4616f6ae877  src/core/job.cpp
 600ab7c6eb2fd5cb3e42fb92f46d37875b650f1f14848b90db4ebc23e0a9bda1  src/core/filetransferjob.h
 49992c168502c59958a961432de5ee1fd5b126b6d0a566dc9a9793e820b1edaa  src/core/filetransferjob.cpp
+13b15cae27e411e2955f44749cb00f64054e4dc4cdc1609473abcdbdc325d9e3  src/placesmodel.h
+2c1b8ee62a75aab8453a3284ec8ac5b54d52cb90cd75359164aba342ff91f0bb  src/placesmodel.cpp
 4997bfe58f1ffcccdeae40ad3c96481c4ccf97a7dfd0835e9f1c30186fad9424  src/libfmqtglobals.h
 acea3dcdbcc6170d4af1647ff00bde37eb69818a7c1be23b716ff50ac2ac2531  src/utilities.cpp
 57aae0bd1d79955e08703ef2c15dbb7c4515dd99a7b48cd9af684c42433ee08f  src/core/untrashjob.cpp
@@ -31,3 +33,5 @@ Patch 0003 (data safety, audit FO-01..FO-07; regression: `tests/transfer/tst_fil
 - `UntrashJob` forwards the move subjob's `errorRequested` (the dialog only listens to that signal), so restore errors are really shown.
 - `FileOperation::hadErrors()` (ABI addition; true only for severity >= MODERATE, i.e. what the dialog shows); `pasteFilesFromClipboard()` clears a cut selection only after the move finished without errors/cancel and the clipboard is unchanged.
 - Not done: FO-05 (folder-over-folder move merge; "Ignorar" on a folder).
+
+Patch 0004 (startup, docs/fidelity/startup-blocking.md): `Fm::PlacesModel`'s constructor asked `g_file_query_exists("trash:///")` ON THE GUI THREAD. With a gvfsd-trash that never answers (a dead network mount listed in /etc/fstab), the constructor of the side pane, i.e. the construction of every main window, never returned. The query now runs on a GLib pool thread (`g_task_run_in_thread`); the constructor waits for the answer at most 300 ms (condition variable): a healthy gvfsd-trash answers in a few ms, so the Trash row (at the same place, after Desktop) is there when the constructor returns, as before; with a stuck daemon the constructor goes on and the row is inserted from the callback of the task when (if) the answer is "yes" and a model destroyed meanwhile is protected by a `QPointer`. `setShowTrash(false)` before the answer makes it unwanted. Until the answer arrives `showTrash()` is false.

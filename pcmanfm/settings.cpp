@@ -30,8 +30,14 @@
 #include <libfm-qt6/core/terminal.h>
 #include <QStandardPaths>
 #include <QRegularExpression>
+#include <QMutex>
+#include <QMutexLocker>
+#include <QPointer>
+#include <QTimer>
+#include <QDebug>
 
 #include <algorithm>
+#include <pthread.h>
 
 namespace PCManFM {
 
@@ -54,7 +60,6 @@ inline static Fm::FolderModel::ColumnId sortColumnFromString(const QString str);
 
 Settings::Settings():
     QObject(),
-    supportTrash_(Fm::uriExists("trash:///")), // check if trash:/// is supported
     fallbackIconThemeName_(),
     useFallbackIconTheme_(QIcon::themeName().isEmpty() || QIcon::themeName() == QLatin1String("hicolor")),
     singleWindowMode_(false),
@@ -152,7 +157,123 @@ Settings::Settings():
     recentFilesNumber_(0) {
 }
 
-Settings::~Settings() = default;
+// ---- trash:/// support, asked off the GUI thread -----------------------------------------------------------------------------------------
+// What the worker and the Settings share. The worker can outlive the Settings (and the process' interest in the answer) for as long as the
+// daemon keeps it blocked, so everything it touches lives here, behind a shared_ptr it owns a copy of; the Settings reach the worker only
+// through `cancellable`, and the worker reaches the Settings only through `receiver`, under `mutex`, which ~Settings clears.
+struct Settings::TrashProbeState {
+    QMutex mutex;
+    QObject* receiver = nullptr;      // the Settings, or nullptr once destroyed
+    GCancellable* cancellable = g_cancellable_new();
+    ~TrashProbeState() { g_object_unref(cancellable); }
+};
+
+namespace {
+QMutex g_trashProbeHookMutex;
+Settings::TrashProbe g_trashProbeHook;
+int g_trashProbeBudgetMs = 0;
+
+Settings::TrashAnswer queryTrashUri(GCancellable* cancellable) {
+    // the semantics of Fm::uriExists(): any failure but a cancellation means "not there"
+    GFile* file = g_file_new_for_uri("trash:///");
+    GError* error = nullptr;
+    GFileInfo* info = g_file_query_info(file, "standard::type", G_FILE_QUERY_INFO_NONE, cancellable, &error);
+    Settings::TrashAnswer answer = Settings::TrashAnswer::Yes;
+    if(info) {
+        g_object_unref(info);
+    }
+    else {
+        answer = g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED) ? Settings::TrashAnswer::Unknown : Settings::TrashAnswer::No;
+    }
+    g_clear_error(&error);
+    g_object_unref(file);
+    return answer;
+}
+
+struct TrashProbeJob {
+    std::shared_ptr<Settings::TrashProbeState> state;
+    Settings::TrashProbe probe;
+};
+}  // namespace
+
+void Settings::setTrashProbeForTesting(TrashProbe probe) {
+    QMutexLocker lock(&g_trashProbeHookMutex);
+    g_trashProbeHook = std::move(probe);
+}
+
+void Settings::setTrashProbeBudgetMsForTesting(int ms) {
+    QMutexLocker lock(&g_trashProbeHookMutex);
+    g_trashProbeBudgetMs = ms;
+}
+
+void Settings::startTrashProbe() {
+    if(trashProbe_) {
+        return;
+    }
+    TrashProbe probe;
+    int budget;
+    {
+        QMutexLocker lock(&g_trashProbeHookMutex);
+        probe = g_trashProbeHook;
+        budget = g_trashProbeBudgetMs > 0 ? g_trashProbeBudgetMs : 1500;
+    }
+    if(!probe) {
+        probe = queryTrashUri;
+    }
+    trashProbe_ = std::make_shared<TrashProbeState>();
+    trashProbe_->receiver = this;
+
+    auto* job = new TrashProbeJob{trashProbe_, std::move(probe)};
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    pthread_t thread;
+    const int rc = pthread_create(&thread, &attr, [](void* arg) -> void* {
+        std::unique_ptr<TrashProbeJob> job(static_cast<TrashProbeJob*>(arg));
+        const TrashAnswer answer = job->probe(job->state->cancellable);
+        QMutexLocker lock(&job->state->mutex);
+        if(job->state->receiver) {   // still alive: ~Settings cannot run while the lock is held
+            QMetaObject::invokeMethod(job->state->receiver, [receiver = static_cast<Settings*>(job->state->receiver), answer] {
+                receiver->onTrashProbeAnswer(answer);
+            }, Qt::QueuedConnection);
+        }
+        return nullptr;
+    }, job);
+    pthread_attr_destroy(&attr);
+    if(rc != 0) {   // no thread: keep the provisional value
+        delete job;
+        return;
+    }
+    // The GUI side never waits: after the budget the query is cancelled (a stuck call that honours the cancellable returns by itself; one
+    // that does not stays in its thread, harmless) and the provisional value stands. A late answer is still applied.
+    QTimer::singleShot(budget, this, [this, state = trashProbe_] {
+        if(!trashResolved_) {
+            trashProbeTimedOut_ = true;
+            qWarning().noquote() << "win11-explorer-qt: trash:/// did not answer in time; assuming it is available (the Lixeira is checked per item)";
+        }
+        g_cancellable_cancel(state->cancellable);
+    });
+}
+
+void Settings::onTrashProbeAnswer(TrashAnswer answer) {
+    if(answer == TrashAnswer::Unknown) {
+        return;
+    }
+    trashResolved_ = true;
+    const bool supported = answer == TrashAnswer::Yes;
+    if(supported != supportTrash_) {
+        supportTrash_ = supported;
+        Q_EMIT supportTrashChanged(supported);
+    }
+}
+
+Settings::~Settings() {
+    if(trashProbe_) {
+        QMutexLocker lock(&trashProbe_->mutex);
+        trashProbe_->receiver = nullptr;
+        g_cancellable_cancel(trashProbe_->cancellable);
+    }
+}
 
 QString Settings::xdgUserConfigDir() {
     QString dirName;

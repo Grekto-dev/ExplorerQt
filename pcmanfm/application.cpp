@@ -58,6 +58,8 @@
 #include "preferencesdialog.h"
 
 #include "launcher.h"
+#include "startupguard.h"
+#include "explorerbreadcrumb.h"
 #include "explorerdialogskin.h"
 #include "explorermessagebox.h"
 #include "explorertransient.h"
@@ -183,6 +185,24 @@ Application::Application(int& argc, char** argv):
         // an service of the same name is already registered.
         // we're not the first instance
         isPrimaryInstance = false;
+    }
+
+    if(isPrimaryInstance) {
+        // trash:/// support is asked of the VFS on a worker thread (a stuck gvfsd-trash must not keep the first window from opening: the
+        // value is "yes" until the answer arrives, docs/fidelity/startup-blocking.md); when it differs the open windows follow.
+        connect(&settings_, &Settings::supportTrashChanged, this, [this](bool supported) {
+            const QWidgetList windows = topLevelWidgets();
+            for(QWidget* window : windows) {
+                if(!window->inherits("PCManFM::MainWindow")) {
+                    continue;
+                }
+                if(QAction* trash = window->findChild<QAction*>(QStringLiteral("actionTrash"))) {
+                    trash->setVisible(supported);
+                }
+                static_cast<MainWindow*>(window)->updateFromSettings(settings_);   // Delete = "Mover para a Lixeira" / "Excluir"
+            }
+        });
+        settings_.startTrashProbe();
     }
 }
 
@@ -538,7 +558,10 @@ void Application::cleanPerFolderConfig() {
         gchar **groups = g_key_file_get_groups(kf, nullptr);
         for(int i = 0; groups[i] != nullptr; i++) {
             const gchar *g = groups[i];
-            if(Fm::FilePath::fromPathStr(g).isNative() && !QDir(QString::fromUtf8(g)).exists()) {
+            // A folder on a network / user-space mount (or while the mount table is unknown) is not "nonexistent": it may just be away, and
+            // asking would park the GUI thread on a dead mount (docs/fidelity/startup-blocking.md): its settings are kept.
+            if(Fm::FilePath::fromPathStr(g).isNative() && CrumbIO::mountTableParseCount() > 0 && !CrumbIO::isRemoteMountCached(QByteArray(g))
+               && !QDir(QString::fromUtf8(g)).exists()) {
                 g_key_file_remove_group(kf, g, nullptr);
                 removed = true;
             }
@@ -713,7 +736,7 @@ QStringList Application::filterFindFilesPaths(const QStringList& raw, bool* refu
     QStringList kept;
     bool drop = false;
     for(const QString& r : raw) {
-        // the text as typed and its \"~\"/\"$VAR\" expansion (a variable may expand to menu:)
+        // the text as typed and its "~"/"$VAR" expansion (a variable may expand to menu:)
         if((Launcher::isMenuCacheText(r) || Launcher::isMenuCacheText(expandUserPath(r))) && Launcher::menuCacheUnusable()) {
             drop = true;
             continue;
@@ -783,11 +806,28 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
         settings_.setTabPaths(QStringList());
     }
 
+    // The tabs of the last session are not something the user just asked for: a path of them that sits on a network mount which does not
+    // answer would keep the launcher (FileInfoJob + a nested loop) from ever showing a window, so those that do not answer a stat() within
+    // the budget are left out (the window opens with the others, or on the current folder). Explicit arguments are the user's request: kept.
+    QStringList silent;
+    if(openingLastTabs_) {
+        QStringList natives;
+        for(const QString& it : std::as_const(_paths)) {
+            if(it.startsWith(QLatin1Char('/'))) {
+                natives.push_back(it);
+            }
+        }
+        silent = StartupGuard::unresponsiveNativePaths(natives, 1500);
+        for(const QString& it : std::as_const(silent)) {
+            qWarning().noquote() << QStringLiteral("win11-explorer-qt: the saved tab '%1' did not answer in time; it was not reopened").arg(it);
+        }
+    }
+
     for(const QString& it : std::as_const(_paths)) {
         // Expand exactly once: the CLI forwards raw arguments; the saved tab paths are already
         // final (a "$"/"~" in them is part of a real name).
         const QString arg = openingLastTabs_ ? it : expandUserPath(it);
-        if(arg.isEmpty()) {
+        if(arg.isEmpty() || silent.contains(arg)) {
             continue;
         }
         if(Launcher::isMenuCacheText(arg) && Launcher::menuCacheUnusable()) {

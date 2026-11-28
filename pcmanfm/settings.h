@@ -22,6 +22,8 @@
 #define PCMANFM_SETTINGS_H
 
 #include <QObject>
+#include <functional>
+#include <memory>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/foldermodel.h>
 #include "desktopwindow.h"
@@ -177,9 +179,36 @@ public:
         return profileName_;
     }
 
+    // Whether the VFS has trash:///. It is NOT known when the Settings are built: asking gvfsd-trash is an IPC call that never returns when
+    // the daemon is stuck on a dead network mount, and doing it here (the constructor runs before the first window) kept the application
+    // from ever opening a window. The value starts as "yes" -- the safe guess: the Lixeira path of the app asks GIO `access::can-trash` of
+    // every item with a time budget before libfm is called, so a wrong "yes" only costs the "delete permanently?" question that already
+    // exists, while a wrong "no" would silently turn every Delete into a permanent deletion -- and startTrashProbe() corrects it from a
+    // worker thread: supportTrashChanged() is emitted if the answer differs, and nothing is changed when there is no answer in time.
     bool supportTrash() const {
         return supportTrash_;
     }
+
+    // true once the VFS answered yes or no (false: not asked yet, or the answer did not come in time -- the provisional value stands)
+    bool supportTrashResolved() const {
+        return trashResolved_;
+    }
+
+    // Starts the asynchronous probe (idempotent; the GUI thread only keeps a 1.5 s timer and a queued call).
+    void startTrashProbe();
+
+    enum class TrashAnswer { No, Yes, Unknown };
+    struct TrashProbeState;          // (opaque: shared with the worker thread)
+    using TrashProbe = std::function<TrashAnswer(GCancellable*)>;
+    // Test seams. The probe runs on a worker thread (empty: the real GIO query of trash:///); the budget is how long the GUI side waits
+    // before it cancels the query and keeps the provisional value (<= 0: 1500 ms).
+    static void setTrashProbeForTesting(TrashProbe probe);
+    static void setTrashProbeBudgetMsForTesting(int ms);
+
+Q_SIGNALS:
+    void supportTrashChanged(bool supported);
+
+public:
 
     QString fallbackIconThemeName() const {
         return fallbackIconThemeName_;
@@ -1135,8 +1164,13 @@ private:
     int toIconSize(int size, IconType type) const;
 
 private:
+    void onTrashProbeAnswer(TrashAnswer answer);
+
     QString profileName_;
-    bool supportTrash_;
+    bool supportTrash_ = true;       // provisional until the probe answers (see supportTrash())
+    bool trashResolved_ = false;
+    bool trashProbeTimedOut_ = false;
+    std::shared_ptr<TrashProbeState> trashProbe_;
 
     // PCManFM specific
     QString fallbackIconThemeName_;
