@@ -34,9 +34,8 @@ public:
     static void install(QObject* application);   // idempotent
     static bool enabled();
     static void setEnabled(bool enabled);
-    // Light-only dialogs (the Windows "Sobre"/winver, the wizards and the classic option sheets are light in a dark system, measured in M-E):
-    // by class name; a dialog may also say so with the property `explorerDialogLook` = "light" | "dark" | "app".
-    static bool alwaysLight(const QDialog* dialog);
+    // Every dressed dialog follows the application's light / dark scheme, also while it is open (wave 19). A dialog may still pin a look with
+    // the property `explorerDialogLook` = "light" | "dark" (none of the app's own does).
 
     // After the dialog was polished.
     static bool isDressed(const QDialog* dialog);

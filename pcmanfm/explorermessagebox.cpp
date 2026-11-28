@@ -624,7 +624,7 @@ void ExplorerMessageBoxPanel::build() {
     dark_ = spec_.appearance == Spec::Appearance::Dark ||
             (spec_.appearance == Spec::Appearance::FollowApp && (forcedDark || (!forcedLight && ExplorerDialogTheme::paletteIsDark())));
     if(spec_.appearance == Spec::Appearance::Light) dark_ = false;
-    if(spec_.profile == Spec::Profile::Win32 && spec_.appearance != Spec::Appearance::Dark) dark_ = false;   // measured: Windows' MessageBox is light in dark mode too
+    // (w19) The Win32 profile used to stay light in a dark application (Windows' own MessageBox does): every dialog of the app follows the scheme now.
     ExplorerDialogTheme theme = ExplorerDialogTheme::of(dark_);
     m_ = ExplorerMessageBoxMetrics::of(spec_.profile);
     if(!m_.footerSeparator) theme.footerSeparator = QColor(Qt::transparent);

@@ -147,6 +147,11 @@ QPalette appPalette(bool dark) {
 }
 }  // namespace
 
+static double luminanceOf(const QColor& c) {
+    const auto lin = [](double v) { v /= 255.0; return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.red()) + 0.7152 * lin(c.green()) + 0.0722 * lin(c.blue());
+}
+
 class MsgBoxTest : public QObject {
     Q_OBJECT
     QTemporaryDir shots_;
@@ -384,7 +389,7 @@ private Q_SLOTS:
         // body = 23 + text + 21, strip 42, border 1
         QCOMPARE(p->visibleSize().height(), 31 + 23 + p->textLabel()->height() + 21 + 42 + 1);
     }
-    void win32BoxIsLightEvenInADarkApp() {
+    void win32BoxFollowsADarkApp() {   // w19: it was light in a dark app (Windows' own MessageBox is); every dialog of the app follows the scheme now
         const QPalette old = QApplication::palette();
         QPalette dark;
         dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
@@ -393,7 +398,7 @@ private Q_SLOTS:
         win32.setProfile(Spec::Profile::Win32);
         shell.setProfile(Spec::Profile::Shell);
         for(ExplorerMessageBox* b : {&win32, &shell}) { b->setText(QStringLiteral("x")); b->setStandardButtons(QMessageBox::Ok); b->ensureBuilt(); }
-        QVERIFY(!win32.panel()->dark());   // measured: identical in light and dark
+        QVERIFY(win32.panel()->dark());    // w19: follows the application (was: identical in light and dark)
         QVERIFY(shell.panel()->dark());    // Explorer's own boxes follow the theme ("Excluir Arquivo" is dark)
         QApplication::setPalette(old);
     }
@@ -854,19 +859,19 @@ private Q_SLOTS:
         QVERIFY(dressed);
         QCOMPARE(r, QMessageBox::No);
     }
-    void filterFollowsThePaletteForShellBoxesAndKeepsWin32BoxesLight() {
+    void filterFollowsThePaletteForEveryProfile() {
         QCOMPARE(ExplorerMessageBoxFilter::profile(), Spec::Profile::Win32);   // the default of the filter (kDefaultProfile)
         const QPalette old = QApplication::palette();
         QPalette dark;
         dark.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); dark.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0));
         QApplication::setPalette(dark);
-        {   // Win32 profile: white even in a dark app (Windows' MessageBox is)
-            QMessageBox box(QMessageBox::Information, QStringLiteral("T"), QStringLiteral("claro no escuro"), QMessageBox::Ok);
+        {   // Win32 profile: dark in a dark app too (w19; it was white, like Windows' MessageBox)
+            QMessageBox box(QMessageBox::Information, QStringLiteral("T"), QStringLiteral("escuro no escuro"), QMessageBox::Ok);
             QVERIFY(show(&box).isEmpty());
-            QVERIFY(!ExplorerMessageBoxFilter::panelOf(&box)->dark());
+            QVERIFY(ExplorerMessageBoxFilter::panelOf(&box)->dark());
             const QPixmap pm = shotOf(&box);
             const QRect fr = ExplorerMessageBoxFilter::panelOf(&box)->frameRect();
-            QVERIFY(near(px(pm, fr.right() - 6, fr.y() + 60), QColor(255, 255, 255)));
+            QVERIFY(luminanceOf(px(pm, fr.right() - 6, fr.y() + 60)) < 0.12);
         }
         ExplorerMessageBoxFilter::setProfile(Spec::Profile::Shell);
         {
@@ -1176,7 +1181,7 @@ private Q_SLOTS:
         qputenv("EXPLORER_MSGBOX_SHADOW", "0");
     }
 
-    void win32BoxInADarkAppIsPixelIdenticalToTheLightOne() {   // M-A: "a MessageBox e IDENTICA no tema claro e no escuro"
+    void win32BoxInADarkAppIsDarkAndInALightAppIsLight() {   // w19 (was M-A: identical in both: Windows' MessageBox)
         const QList<QMessageBox::StandardButtons> sets = {QMessageBox::Ok, QMessageBox::Ok | QMessageBox::Cancel, QMessageBox::Yes | QMessageBox::No,
                                                           QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel};
         const QPalette old = QApplication::palette();
@@ -1200,7 +1205,8 @@ private Q_SLOTS:
         for(const auto& sv : sevs)
             for(int i = 0; i < sets.size(); ++i) {
                 const QImage light = grab(false, sv.first, sets[i]), dark = grab(true, sv.first, sets[i]);
-                QVERIFY2(light == dark, "Win32 box differs between a light and a dark application");
+                QVERIFY2(light != dark, "Win32 box does not follow the application scheme");
+                QVERIFY2(luminanceOf(QColor::fromRgb(dark.pixel(dark.width() - 14, dark.height() / 2))) < 0.12 && luminanceOf(QColor::fromRgb(light.pixel(light.width() - 14, light.height() / 2))) > 0.5, "Win32 box body is not dark / light");
                 save(QPixmap::fromImage(dark), QStringLiteral("darkapp-%1-%2-win32").arg(sv.second, setNames[i]));
             }
         QApplication::setPalette(old);

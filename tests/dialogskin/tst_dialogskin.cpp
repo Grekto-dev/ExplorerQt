@@ -480,7 +480,7 @@ private Q_SLOTS:
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
     }
 
-    void lightOnlyDialogsStayLightInADarkApplication() {
+    void everyDialogFollowsADarkApplication() {   // w19: Preferências, Conectar and the launcher were light-only
         QApplication::setPalette(appPalette(true));
         for(const char* name : {"connect", "preferences", "launcher"}) {
             QWidget owner;
@@ -489,9 +489,9 @@ private Q_SLOTS:
                 QDialog* d = c.make(&owner);
                 QVERIFY(showAndWait(d));
                 QVERIFY(ExplorerDialogSkin::isDressed(d));
-                QVERIFY2(!ExplorerDialogSkin::darkOf(d), name);
+                QVERIFY2(ExplorerDialogSkin::darkOf(d), name);
                 const QImage img = d->grab().toImage().convertToFormat(QImage::Format_ARGB32);
-                QVERIFY2(near(pixelAt(img, d->grab().devicePixelRatio(), 3, 120), QColor(255, 255, 255)), name);
+                QVERIFY2(luminance(pixelAt(img, d->grab().devicePixelRatio(), 3, 120)) < 0.12, name);
                 delete d;
             }
         }

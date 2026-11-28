@@ -1292,6 +1292,26 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
         <translation>Goes back to the Fluent theme and deletes the downloaded Windows icons.</translation>
     </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Preferences</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>App preferences</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Behavior, display, user interface, thumbnails, volume and the other advanced settings of the app.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Open Preferences…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Opens the Preferences window over this one. Changes made here stay pending until Apply or OK.</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerMenuEditor</name>

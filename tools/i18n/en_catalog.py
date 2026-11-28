@@ -53,6 +53,11 @@ add("AboutDialog", [
     ('<a href="https://github.com/lxqt/libfm-qt">libfm-qt (LXQt)</a> — LGPL-2.1-or-later<br/><a href="https://github.com/microsoft/fluentui-system-icons">Fluent UI System Icons</a> — MIT<br/><a href="https://github.com/microsoft/Selawik">Selawik</a> — SIL OFL 1.1', None),
 ])
 add("ExplorerFolderOptions", [
+    ("Preferências", "Preferences"),
+    ("Preferências do aplicativo", "App preferences"),
+    ("Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.", "Behavior, display, user interface, thumbnails, volume and the other advanced settings of the app."),
+    ("Abrir Preferências…", "Open Preferences…"),
+    ("Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.", "Opens the Preferences window over this one. Changes made here stay pending until Apply or OK."),
     ("Opções de Pasta", "Folder Options"),
     ("Fechar", "Close"),
     ("Geral", "General"),

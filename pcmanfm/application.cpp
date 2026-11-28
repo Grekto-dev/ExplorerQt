@@ -56,6 +56,7 @@
 #include "applicationadaptor.h"
 
 #include "preferencesdialog.h"
+#include <QDialogButtonBox>
 
 #include "launcher.h"
 #include "explorerdialogskin.h"
@@ -97,6 +98,11 @@ int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWid
         // Windows' dialog buttons (OK, Cancelar, Aplicar, Fechar...) are text only. A GNOME / Cinnamon platform theme says "yes" and Qt then
         // dresses every QDialogButtonBox button with the theme's dialog-ok / dialog-cancel / dialog-apply glyphs.
         return 0;
+    }
+    if(hint == QStyle::SH_DialogButtonLayout) {
+        // Windows' order (OK, Cancelar, Aplicar) in every QDialogButtonBox: a GTK3 / GNOME platform theme asks for the reverse one
+        // (Aplicar, Cancelar, OK) and, with the theme's dark variant, Qt swaps it per theme. The app's layout is explicit (w19).
+        return QDialogButtonBox::WinLayout;
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
 }
@@ -869,10 +875,11 @@ void Application::openFolderInTerminal(Fm::FilePath path) {
     }
 }
 
-void Application::preferences(const QString& page) {
+void Application::preferences(const QString& page, QWidget* owner) {
     // open preference dialog
     if(!preferencesDialog_) {
-        preferencesDialog_ = new PreferencesDialog(page);
+        preferencesDialog_ = new PreferencesDialog(page, owner);
+        if(owner) preferencesDialog_.data()->setWindowModality(Qt::ApplicationModal);   // stacked over the modal window it was opened from
     }
     else {
         preferencesDialog_.data()->selectPage(page);
