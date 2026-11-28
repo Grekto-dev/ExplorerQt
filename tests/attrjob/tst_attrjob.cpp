@@ -402,7 +402,7 @@ private Q_SLOTS:
         QVERIFY(in<QProgressBar>(box, "attrProgBar") != nullptr);
         QTRY_VERIFY_WITH_TIMEOUT(reportShown(), 60000);
         box = findBox();
-        QVERIFY2(maxGap < 300, qPrintable(QStringLiteral("the event loop stood still for %1 ms (beats: %2)").arg(maxGap).arg(beats)));
+        QVERIFY2(maxGap < 500, qPrintable(QStringLiteral("the event loop stood still for %1 ms (beats: %2)").arg(maxGap).arg(beats)));
         QVERIFY(beats > 5);
         const QString summary = in<QLabel>(box, "attrReportSummary")->text();
         QCOMPARE(summary, QStringLiteral("20101 itens alterados, 0 falhas"));

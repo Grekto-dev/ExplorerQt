@@ -66,6 +66,9 @@ Desvios declarados: (1) o Windows **desabilita** «apenas a esta pasta» quando 
 operação válida no sistema de arquivos. (2) No Windows **Cancelar fecha também as Propriedades**; aqui fecha só a confirmação e as Propriedades continuam abertas
 (nada foi aplicado: mais seguro).
 
+Atualização w17a (M8): a escolha «…subpastas e arquivos» já não roda na thread da GUI: trabalhador cancelável com caixa de progresso e relatório, sem seguir links
+simbólicos nem atravessar pontos de montagem — ver `docs/fidelity/properties-attributes-job.md`.
+
 ## 4. L9 — família do editor de menu de contexto
 
 * As caixas do editor (restaurar padrão, exportar, conflito do arquivo) são `QMessageBox`: já são vestidas pelo motor L1 (`ExplorerMessageBoxFilter`, perfil
