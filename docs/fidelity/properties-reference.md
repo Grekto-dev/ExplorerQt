@@ -100,7 +100,7 @@ página, não à janela. Essa é a diferença principal de pixel entre as captur
   hard links contados uma vez; “Calculando…” enquanto roda; fechar o diálogo cancela e faz `wait()`). Tamanho em disco = `st_blocks*512`.
 * **Datas**: `statx`; *Criado em* só se o sistema de arquivos tem `btime` (senão o campo é omitido); pasta mostra só *Criado em*, como a referência.
 * **Atributos**: *Somente leitura* = nenhum bit de escrita (`mode & 0222 == 0`); marcar zera `0222`, desmarcar devolve só `S_IWUSR`.
-  Pasta pergunta (“Confirmar Alterações de Atributos”) entre só a pasta ou recursivo (symlinks ignorados); cancelar não altera nada.
+  Pasta pergunta (“Confirmar Alterações de Atributos”) entre só a pasta ou recursivo (symlinks ignorados, outras montagens não percorridas, trabalhador com progresso/cancelamento/relatório: `properties-attributes-job.md`); cancelar a pergunta não altera nada.
   Multisseleção com mistura mostra estado parcial (tri-state real).
 * **Oculto**: desabilitado com dica (no Linux é o nome iniciar com ponto; o app não tem função de ocultar por `.hidden`), só espelha o estado.
 * **Avançados…**: **omitido** — não há atributo avançado real (compactar/criptografar/indexar do NTFS não existem; `chattr` exige root).

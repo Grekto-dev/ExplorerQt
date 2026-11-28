@@ -57,6 +57,8 @@ set(pcmanfm_CORE_SRCS
     preferencesdialog.cpp
     explorerfolderoptions.cpp
     explorerproperties.cpp
+    explorerattrjob.cpp
+    explorerattrdialog.cpp
     explorerwindowshape.cpp
     explorerdetailspane.cpp
     explorerfreespace.cpp
