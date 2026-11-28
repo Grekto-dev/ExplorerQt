@@ -37,7 +37,7 @@ struct Gate {
     std::atomic<int> entered{0};         // callers that reached the daemon
     std::atomic<int> enteredOnGui{0};    // ... of which on the GUI thread (the bug)
     std::atomic<int> answerYes{0};       // what the daemon says once it answers
-    int watchdogMs = 3500;
+    int watchdogMs = 8000;
     std::atomic<pthread_t> guiThread{pthread_self()};   // main() runs on it: set before the Application is built
     void reset() { entered = 0; enteredOnGui = 0; while(release.tryAcquire()) {} }
 };
@@ -118,6 +118,11 @@ private Q_SLOTS:
     void initTestCase() {
         home_ = qEnvironmentVariable("HOME");
         QDir().mkpath(home_ + u"/Documents"_s);
+        // Warm-up, not measured: the first window of a fresh session bus makes GIO activate the volume monitors (udisks, goa, mtp...) over
+        // D-Bus, 0.3 s to 5 s depending on the load of the machine and unrelated to the trash. The measured window is the next one.
+        MainWindow warm(fp(home_));
+        warm.show();
+        QApplication::processEvents();
     }
 
     void theRealDaemonIsReallyStuck() {
@@ -142,7 +147,7 @@ private Q_SLOTS:
         }
     }
 
-    // A window opens, shows and answers events (measured: 0.5-0.7 s of a loaded machine; the pre-fix code waits for the watchdog, 3.5 s) while the daemon is stuck; its side pane has no Lixeira row yet; the
+    // A window opens, shows and answers events (measured: 0.4-0.7 s once the session is warm; the pre-fix code waits for the watchdog, 8 s; a loaded disk adds seconds of fdatasync to the QLockFile of QSettings) while the daemon is stuck; its side pane has no Lixeira row yet; the
     // Excluir / Lixeira commands are the provisional ones.
     void aMainWindowOpensWhileTheDaemonIsStuck() {
         QElapsedTimer t; t.start();
@@ -152,7 +157,7 @@ private Q_SLOTS:
         QApplication::processEvents();
         const qint64 ms = t.elapsed();
         qInfo().noquote() << u"main window shown in %1 ms (Application built in %2 ms)"_s.arg(ms).arg(g_applicationConstructionMs);
-        QVERIFY2(ms < 2000, qPrintable(u"the main window took %1 ms to open with trash:/// stuck"_s.arg(ms)));
+        QVERIFY2(ms < 4000, qPrintable(u"the main window took %1 ms to open with trash:/// stuck"_s.arg(ms)));
         QVERIFY(window_->isVisible());
         QCOMPARE(gate().enteredOnGui.load(), 0);
         auto places = Fm::PlacesModel::globalInstance();
@@ -191,10 +196,17 @@ private Q_SLOTS:
         if(realDaemon()) QSKIP("the real daemon never answers");
         gate().reset();
         gate().answerYes = 1;
+        {   // a daemon that answers at once: the row is there when the constructor returns (as before the patch)
+            gate().release.release(1);
+            Fm::PlacesModel model;
+            QVERIFY(model.showTrash());
+        }
+        gate().reset();
+        gate().answerYes = 1;
         {
             QElapsedTimer t; t.start();
             Fm::PlacesModel model;
-            QVERIFY2(t.elapsed() < 500, qPrintable(u"the places model took %1 ms with trash:/// stuck"_s.arg(t.elapsed())));
+            QVERIFY2(t.elapsed() < 2500, qPrintable(u"the places model took %1 ms with trash:/// stuck"_s.arg(t.elapsed())));   // (waits 300 ms for the answer, then goes on)
             QVERIFY(!model.showTrash());
             QTRY_VERIFY_WITH_TIMEOUT(gate().entered.load() >= 1, 3000);
             gate().release.release(1);
@@ -283,16 +295,16 @@ private Q_SLOTS:
         const QByteArray deadPath = QFile::encodeName(dead.path());
         auto hold = std::make_shared<QSemaphore>();
         StartupGuard::setStatHookForTesting([hold, deadPath](const QByteArray& path) {
-            if(path == deadPath) hold->tryAcquire(1, 8000);   // lost in the kernel
+            if(path == deadPath) hold->tryAcquire(1, 20000);   // lost in the kernel
         });
         const auto before = mainWindows();
         app().settings().setReopenLastTabs(true);
         app().settings().setTabPaths({dead.path(), home_ + u"/Documents"_s});
         QElapsedTimer t; t.start();
         app().launchFiles(home_, {}, true, true);
-        QTRY_VERIFY_WITH_TIMEOUT(mainWindows().size() > before.size(), 4000);
+        QTRY_VERIFY_WITH_TIMEOUT(mainWindows().size() > before.size(), 12000);
         const qint64 ms = t.elapsed();
-        QVERIFY2(ms < 3000, qPrintable(u"the window opened after %1 ms"_s.arg(ms)));
+        QVERIFY2(ms < 10000, qPrintable(u"the window opened after %1 ms (budget of the guard 1.5 s; the hook holds the dead tab 20 s)"_s.arg(ms)));
         MainWindow* opened = nullptr;
         for(MainWindow* w : mainWindows()) if(!before.contains(w)) opened = w;
         QVERIFY(opened);

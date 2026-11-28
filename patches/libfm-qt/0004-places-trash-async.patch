@@ -1,7 +1,17 @@
 diff -ruN a/src/placesmodel.cpp b/src/placesmodel.cpp
 --- a/src/placesmodel.cpp
 +++ b/src/placesmodel.cpp
-@@ -151,6 +151,10 @@
+@@ -25,6 +25,9 @@
+ #include <QTimer>
+ #include <QPointer>
+ #include <QStandardPaths>
++#include <QMutex>
++#include <QWaitCondition>
++#include <memory>
+ #include "utilities.h"
+ #include "placesmodelitem.h"
+ #include "fileoperation.h"
+@@ -151,6 +154,10 @@
  }
  
  PlacesModel::~PlacesModel() {
@@ -12,9 +22,21 @@ diff -ruN a/src/placesmodel.cpp b/src/placesmodel.cpp
      if(volumeMonitor) {
          g_signal_handlers_disconnect_by_func(volumeMonitor, (gpointer)G_CALLBACK(onVolumeAdded), this);
          g_signal_handlers_disconnect_by_func(volumeMonitor, (gpointer)G_CALLBACK(onVolumeRemoved), this);
-@@ -214,16 +218,40 @@
+@@ -213,17 +220,75 @@
+     }
  }
  
++namespace {
++// The answer of the trash:/// query, shared by the pool thread and the constructor that waits (a little) for it.
++struct TrashCheck {
++    QMutex mutex;
++    QWaitCondition changed;
++    bool done = false;
++    bool exists = false;
++};
++constexpr int kTrashQueryWaitMs = 300;   // a healthy gvfsd-trash answers in a few ms (a cold start by D-Bus activation in ~100 ms)
++}  // namespace
++
  void PlacesModel::createTrashItem() {
 -    GFile* gf;
 -    gf = g_file_new_for_uri("trash:///");
@@ -23,22 +45,45 @@ diff -ruN a/src/placesmodel.cpp b/src/placesmodel.cpp
 -    if(!g_file_query_exists(gf, nullptr)) {
 +    // Check if trash is supported by the current vfs (if gvfs is not installed, this can be unavailable). The query goes to gvfsd-trash, which
 +    // can be stuck for good (a network mount that does not answer): asked here, on the GUI thread, it froze the application before the first
-+    // window. It runs on a pool thread and the item is added when (if) the answer comes.
++    // window. It runs on a pool thread; the answer is waited for at most kTrashQueryWaitMs (so that with a healthy daemon the row is there
++    // when the constructor returns, as before) and otherwise the item is added when (if) the answer comes.
 +    trashWanted_ = true;
 +    if(trashItem_ || trashCheck_) {
 +        return;
 +    }
 +    trashCheck_ = g_cancellable_new();
++    auto check = std::make_shared<TrashCheck>();
 +    GTask* task = g_task_new(nullptr, trashCheck_, onTrashChecked, new QPointer<PlacesModel>(this));
-+    g_task_run_in_thread(task, [](GTask* t, gpointer, gpointer, GCancellable* cancellable) {
++    g_task_set_task_data(task, new std::shared_ptr<TrashCheck>(check), [](gpointer data) { delete static_cast<std::shared_ptr<TrashCheck>*>(data); });
++    g_task_run_in_thread(task, [](GTask* t, gpointer, gpointer data, GCancellable* cancellable) {
++        const std::shared_ptr<TrashCheck> check = *static_cast<std::shared_ptr<TrashCheck>*>(data);
 +        GFile* gf = g_file_new_for_uri("trash:///");
 +        const gboolean exists = g_file_query_exists(gf, cancellable);
          g_object_unref(gf);
 -        trashItem_ = nullptr;
 -        trashMonitor_ = nullptr;
++        {
++            QMutexLocker lock(&check->mutex);
++            check->exists = exists;
++            check->done = true;
++            check->changed.wakeAll();
++        }
 +        g_task_return_boolean(t, exists);
 +    });
 +    g_object_unref(task);
++    bool answered = false;
++    bool exists = false;
++    {
++        QMutexLocker lock(&check->mutex);
++        if(!check->done) {
++            check->changed.wait(&check->mutex, kTrashQueryWaitMs);
++        }
++        answered = check->done;
++        exists = check->exists;
++    }
++    if(answered && exists) { // (the callback of the task finds the item there and does nothing)
++        addTrashItem();
++    }
 +}
 +
 +// static; runs in the thread that created the task (the GUI thread, through the GLib main context Qt integrates)
@@ -60,7 +105,7 @@ diff -ruN a/src/placesmodel.cpp b/src/placesmodel.cpp
      trashItem_ = new PlacesModelItem("user-trash", tr("Trash"), Fm::FilePath::fromUri("trash:///"));
  
      trashMonitor_ = g_file_monitor_directory(gf, G_FILE_MONITOR_NONE, nullptr, nullptr);
-@@ -260,6 +288,7 @@
+@@ -260,6 +325,7 @@
          }
      }
      else {

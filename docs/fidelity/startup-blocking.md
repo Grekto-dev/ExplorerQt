@@ -20,7 +20,7 @@ Os dois são do mesmo tipo: *uma pergunta ao VFS, feita de forma síncrona na th
 |---|---|
 | `Settings::supportTrash()` | Valor inicial `true` (ver "Por que `true`"), consulta numa thread própria (`startTrashProbe()`, iniciada por `Application` só na instância primária). A GUI só guarda um `QTimer` de 1,5 s, que cancela o `GCancellable` e mantém o valor provisório. Resposta tardia ainda é aplicada. `supportTrashResolved()` diz se houve resposta; `supportTrashChanged(bool)` é emitido quando ela difere do provisório. |
 | `Application` | Liga `supportTrashChanged` a: esconder/mostrar `actionTrash` e rodar `MainWindow::updateFromSettings` em cada janela aberta (texto/dica de "Mover para a Lixeira"/"Excluir"). Janelas criadas depois leem o valor já corrigido. |
-| libfm-qt `PlacesModel` (patch `0004-places-trash-async.patch`) | A consulta roda em thread do pool do GLib (`g_task_run_in_thread`); a linha da Lixeira entra quando a resposta é "sim" (no mesmo lugar, depois de Desktop). Modelo destruído no meio: `QPointer`. `setShowTrash(false)` antes da resposta a torna indesejada. Exige reconstruir o overlay (veja `patches/libfm-qt/README.md`). |
+| libfm-qt `PlacesModel` (patch `0004-places-trash-async.patch`) | A consulta roda em thread do pool do GLib (`g_task_run_in_thread`). O construtor espera a resposta **no máximo 300 ms** (variável de condição): com o daemon saudável (alguns ms; ~100 ms na ativação a frio) a linha da Lixeira já está lá quando ele retorna, como antes (sem "pulo" no painel e sem mudar os testes que olham o painel logo após criar a janela); com o daemon preso o construtor segue depois de 300 ms e a linha entra quando (se) a resposta chegar. Modelo destruído no meio: `QPointer`. `setShowTrash(false)` antes da resposta a torna indesejada. Exige reconstruir o overlay (veja `patches/libfm-qt/README.md`). |
 | Abas da sessão anterior (`Application::doLaunchFiles`) | `StartupGuard::unresponsiveNativePaths` faz um `stat()` de cada aba salva em threads separadas, com **um** orçamento comum de 1,5 s (variável de condição, sem polling); a aba que não responde é deixada de fora e a janela abre com as outras (ou na pasta atual). O lançador (`FileInfoJob` + laço aninhado) nunca mais espera por ela. |
 | `kindFor` (ícone da barra de endereço) | O teste "é um link para a Home" (`QFileInfo::exists` + `canonicalFilePath`) só roda quando a tabela de montagens é conhecida e o caminho não está em montagem remota (`CrumbIO::isRemoteMountCached`). |
 | `Application::cleanPerFolderConfig` | Não pergunta ao sistema de arquivos por pastas de montagem remota (ou sem tabela): "ausente" não é "inexistente"; as configurações dela ficam. |
@@ -81,12 +81,12 @@ RED/GREEN medidos no w19-trash (o vigia é de 3,5 s; "ms" = tempo até o aplicat
 
 | Variante | Resultado |
 |---|---|
-| RED 1: `supportTrash_ = Fm::uriExists("trash:///")` de volta no construtor de `Settings` | `Application` levou **3513 ms** para ser construída; os slots seguintes falham em cascata |
-| RED 2: overlay sem o patch 0004 (o do `p6-integration`) | `MainWindow` levou **3926 ms** para abrir; `PlacesModel` levou **3510 ms** |
+| RED 1: `supportTrash_ = Fm::uriExists("trash:///")` de volta no construtor de `Settings` | `Application` levou **3513 ms** (vigia de 3,5 s da primeira versão do teste) para ser construída; os slots seguintes falham em cascata |
+| RED 2: overlay sem o patch 0004 (o do `p6-integration`) | `MainWindow` levou **8047 ms** para abrir (= o vigia); `PlacesModel` levou **8001 ms** |
 | RED 4 (daemon **real** preso, abaixo): o mesmo RED 1 | `Application` levou **25049 ms** (o timeout padrão de 25 s das chamadas D-Bus; o `poll(-1)` do diagnóstico original era a espera por esse timeout) e **terminou com `supportTrash_ = false`**: a Lixeira ficava desligada em silêncio e Delete virava exclusão permanente |
 | RED 3: guarda das abas salvas desligada (`if(false && ...)`) | a aba da montagem morta é reaberta (`tabs` contém o caminho) |
-| GREEN, daemon real preso | `Application` em 15 ms, `MainWindow` aberta em 552-681 ms (máquina carregada), `gio info trash:///` confirmado preso (> 4 s) no mesmo processo de teste |
-| GREEN | 9 de 9 slots, 3,6 s no total; construção de `Application` e `MainWindow` em milissegundos, nenhuma consulta na thread da GUI |
+| GREEN, daemon real preso | `Application` em 15 ms, `MainWindow` aberta em 350-780 ms depois do aquecimento, `gio info trash:///` confirmado preso (> 4 s) no mesmo processo de teste |
+| GREEN | 9 slots (+1 que só roda no modo real), ~5 s no total; construção de `Application` e `MainWindow` em milissegundos, nenhuma consulta na thread da GUI |
 
 ### Reprodução com daemon real (sem root)
 
@@ -100,6 +100,9 @@ simulação; só os slots que não precisam liberar o daemon) e sai com 77 (pula
 
 - Argumentos explícitos da linha de comando e o diretório atual apontando para uma montagem morta ainda esperam o `FileInfoJob` do libfm (sem janela até
   a resposta). Corrigir exigiria mudar `BasicFileLauncher::launchPaths` (libfm), fora do escopo.
+- A primeira janela de uma sessão nova de D-Bus faz o GIO ativar os monitores de volume (udisks, goa, mtp...) de forma síncrona na thread da GUI
+  (`g_volume_monitor_get()` no `PlacesModel`/Este Computador): 0,3 a 5 s conforme a carga, sem relação com a Lixeira (medido também sem o FUSE preso).
+  Num login normal esses daemons já existem. O teste aquece a sessão antes de medir.
 - `PlacesModel` cria o monitor de arquivos de `trash:///` (`g_file_monitor_directory`) na thread da GUI depois da resposta "sim"; se o daemon aceitar a
   consulta e travar em seguida, esse trecho ainda pode esperar.
 - A consulta de `trash:///` não é refeita depois de um tempo esgotado (o valor provisório `true` vale até um aplicativo novo); a resposta tardia é aplicada.
