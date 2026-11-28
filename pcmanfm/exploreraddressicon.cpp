@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "exploreraddressicon.h"
 #include "explorericons.h"
+#include "explorerbreadcrumb.h"
 #include <QBuffer>
 #include <QDir>
 #include <QFile>
@@ -139,7 +140,10 @@ Kind kindFor(const Fm::FilePath& current, const QString& homePath) {
     if(current.isNative()) {
         const QString local = QDir::cleanPath(QString::fromUtf8(current.localPath().get()));
         const QString home = QDir::cleanPath(homePath);
-        if(!home.isEmpty() && (local == home || (QFileInfo::exists(local) && QFileInfo(local).canonicalFilePath() == QFileInfo(home).canonicalFilePath()))) {
+        // The symlink-to-Home test touches the file system on the GUI thread: never on a remote / user-space mount (a dead one would freeze the
+        // window that is being opened on it) nor before the mount table is known (docs/fidelity/startup-blocking.md).
+        const bool maybeLink = !home.isEmpty() && CrumbIO::mountTableParseCount() > 0 && !CrumbIO::isRemoteMountCached(local.toUtf8());
+        if(!home.isEmpty() && (local == home || (maybeLink && QFileInfo::exists(local) && QFileInfo(local).canonicalFilePath() == QFileInfo(home).canonicalFilePath()))) {
             return Kind::Home;
         }
         return Kind::Computer;
