@@ -12,6 +12,7 @@
 #include "settings.h"
 #include "startupguard.h"
 #include "tabpage.h"
+#include "explorerhomepage.h"
 #include <QAction>
 #include <QElapsedTimer>
 #include <QSemaphore>
@@ -314,6 +315,62 @@ private Q_SLOTS:
         QVERIFY2(tabs.contains(home_ + u"/Documents"_s), qPrintable(tabs.join(u","_s)));
         hold->release();
         StartupGuard::setStatHookForTesting({});
+        app().settings().setReopenLastTabs(false);
+        opened->close();
+    }
+
+    // w19 integration: the Início page (home:///) is the new first tab. Its page reads ~/.local/share/recently-used.xbel and the store of the
+    // app; none of that may be waited for on the GUI thread while the trash daemon is stuck, and a saved tab "home:///" is restored.
+    void aMainWindowWithInicioOpensWhileTheDaemonIsStuck() {
+        QDir().mkpath(home_ + u"/.local/share"_s);
+        QFile xbel(home_ + u"/.local/share/recently-used.xbel"_s);
+        QVERIFY(xbel.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        xbel.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xbel version=\"1.0\" xmlns:bookmark=\"http://www.freedesktop.org/standards/desktop-bookmarks\" xmlns:mime=\"http://www.freedesktop.org/standards/shared-mime-info\">\n");
+        for(int i = 0; i < 6000; ++i)   // ~2 MB: the reader works in its own thread and is bounded
+            xbel.write(QByteArray("<bookmark href=\"file://") + QFile::encodeName(home_) + "/Documents/nao-existe-" + QByteArray::number(i) + ".txt\" added=\"2026-11-28T10:00:00Z\" modified=\"2026-11-28T10:00:00Z\" visited=\"2026-11-28T10:00:00Z\"><info><metadata owner=\"http://freedesktop.org\"><mime:mime-type type=\"text/plain\"/><bookmark:applications><bookmark:application name=\"x\" exec=\"&apos;x %u&apos;\" modified=\"2026-11-28T10:00:00Z\" count=\"1\"/></bookmark:applications></metadata></info></bookmark>\n");
+        xbel.write("</xbel>\n");
+        xbel.close();
+        QElapsedTimer t; t.start();
+        auto* w = new MainWindow(Fm::FilePath::fromUri("home:///"));
+        w->setAttribute(Qt::WA_DeleteOnClose, false);
+        w->show();
+        QApplication::processEvents();
+        const qint64 ms = t.elapsed();
+        qInfo().noquote() << u"main window with Início shown in %1 ms"_s.arg(ms);
+        QVERIFY2(ms < 4000, qPrintable(u"the window with the Início page took %1 ms to open with trash:/// stuck"_s.arg(ms)));
+        QVERIFY(w->isVisible());
+        QTRY_VERIFY(w->currentPage() && w->currentPage()->isHomePage());
+        QCOMPARE(gate().enteredOnGui.load(), 0);
+        // the list arrives later, from the thread: the window never waited for it (the event loop keeps running)
+        QTRY_VERIFY_WITH_TIMEOUT(w->currentPage()->homePage()->itemCount() >= 0, 3000);
+        w->close();
+        delete w;
+        xbel.remove();
+    }
+
+    // The tabs of the last session include "home:///": the window opens, in the budget, with the Início page restored as a tab.
+    void aSavedInicioTabIsRestoredWhileTheDaemonIsStuck() {
+        const auto before = mainWindows();
+        app().settings().setReopenLastTabs(true);
+        app().settings().setTabPaths({u"home:///"_s, home_ + u"/Documents"_s});
+        QElapsedTimer t; t.start();
+        app().launchFiles(home_, {}, true, true);
+        QTRY_VERIFY_WITH_TIMEOUT(mainWindows().size() > before.size(), 12000);
+        const qint64 ms = t.elapsed();
+        QVERIFY2(ms < 6000, qPrintable(u"the window with the saved Início tab opened after %1 ms"_s.arg(ms)));
+        MainWindow* opened = nullptr;
+        for(MainWindow* w : mainWindows()) if(!before.contains(w)) opened = w;
+        QVERIFY(opened);
+        bool home = false, docs = false;
+        QTRY_VERIFY_WITH_TIMEOUT([&] {
+            home = docs = false;
+            for(TabPage* page : opened->findChildren<TabPage*>()) {
+                home |= page->isHomePage();
+                docs |= page->path() && page->path().isNative() && QString::fromUtf8(page->path().localPath().get()) == home_ + u"/Documents"_s;
+            }
+            return home && docs;
+        }(), 6000);
+        QCOMPARE(gate().enteredOnGui.load(), 0);
         app().settings().setReopenLastTabs(false);
         opened->close();
     }

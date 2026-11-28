@@ -1312,6 +1312,10 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
         <translation>Opens the Preferences window over this one. Changes made here stay pending until Apply or OK.</translation>
     </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Show recently used files</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerMenuEditor</name>

@@ -4,6 +4,7 @@
 #include "application.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
+#include "explorerhomestore.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
 #include "explorermenueditor.h"
@@ -35,16 +36,18 @@ constexpr int kPageHeight = 468;   // ... and ~556 px high (was 487): rows breat
 
 struct Options {
     bool ownWindow, singleClick, hidden, iconsOnly, recursive, searchHidden;
+    bool showRecent = true, showFrequent = true;   // Privacidade: the Início page's switches (ExplorerHomeStore, wave 19 integration)
     bool operator==(const Options&) const = default;
 
     // Factory values of the same keys as Settings::Settings(); a static struct because constructing a
     // Settings probes GIO (trash:///) synchronously.
-    static constexpr Options defaults() { return {false, false, false, false, false, false}; }
+    static constexpr Options defaults() { return {false, false, false, false, false, false, true, true}; }
     static constexpr Fm::FolderView::ViewMode defaultViewMode() { return Fm::FolderView::DetailedListMode; }
 
     static Options read(const Settings& settings) {
         return {settings.openActivatedFoldersInNewWindow(), settings.singleClick(), settings.showHidden(),
-                !settings.showThumbnails(), settings.searchRecursive(), settings.searchhHidden()};
+                !settings.showThumbnails(), settings.searchRecursive(), settings.searchhHidden(),
+                ExplorerHomeStore::instance()->showRecent(), ExplorerHomeStore::instance()->showFrequent()};
     }
 };
 
@@ -213,8 +216,8 @@ private:
 
         auto* privacy = group(layout, tr("Privacidade"), QStringLiteral("documents"));
         privacy->setSpacing(3);
-        privacy->addWidget(note(tr("A lista de arquivos recentes é configurada nas Preferências deste aplicativo.")));
-        option<QCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
+        showRecent_ = option<QCheckBox>(privacy, tr("Mostrar arquivos usados recentemente"), QStringLiteral("showRecentFiles"));
+        showFrequent_ = option<QCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), QStringLiteral("showFrequentFolders"));
         option<QCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("OneDrive e recomendações da conta Microsoft não estão disponíveis."));
         auto* history = new QHBoxLayout;
         history->addWidget(note(tr("Limpar arquivos e buscas recentes")), 1);
@@ -228,6 +231,8 @@ private:
             const auto defaults = Options::defaults();
             (defaults.ownWindow ? ownWindow_ : sameWindow_)->setChecked(true);
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
+            showRecent_->setChecked(defaults.showRecent);
+            showFrequent_->setChecked(defaults.showFrequent);
             restoreContextMenuStyle();
             restoreStatusInfo();
         });
@@ -481,7 +486,8 @@ private:
 
     Options controls() const {
         return {ownWindow_->isChecked(), singleClick_->isChecked(), showHidden_->isChecked(),
-                alwaysIcons_->isChecked(), recursive_->isChecked(), searchHidden_->isChecked()};
+                alwaysIcons_->isChecked(), recursive_->isChecked(), searchHidden_->isChecked(),
+                showRecent_->isChecked(), showFrequent_->isChecked()};
     }
 
     void loadControls(const Options& options) {
@@ -491,6 +497,8 @@ private:
         alwaysIcons_->setChecked(options.iconsOnly);
         recursive_->setChecked(options.recursive);
         searchHidden_->setChecked(options.searchHidden);
+        showRecent_->setChecked(options.showRecent);
+        showFrequent_->setChecked(options.showFrequent);
         updateDirty();
     }
 
@@ -499,8 +507,8 @@ private:
         apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
                                || statusInfoDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
-        clear_->setEnabled(!clearPending_ && (!settings_.getRecentFiles().isEmpty() ||
-            !settings_.namePatterns().isEmpty() || !settings_.contentPatterns().isEmpty()));
+        // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Aplicar / OK.
+        clear_->setEnabled(!clearPending_);
     }
 
     bool apply() {
@@ -517,9 +525,14 @@ private:
         applyStatusInfo();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
+        // The Início page's own state (ExplorerHomeStore, its own file): the page, when open, follows the store's signals.
+        auto* home = ExplorerHomeStore::instance();
+        if(chosen.showRecent != saved_.showRecent) home->setShowRecent(chosen.showRecent);
+        if(chosen.showFrequent != saved_.showFrequent) home->setShowFrequent(chosen.showFrequent);
         if(clearPending_) {
             settings_.clearRecentFiles();
             settings_.clearSearchHistory();
+            home->clearHistory();
         }
         for(auto* widget : QApplication::topLevelWidgets()) {
             if(auto* window = qobject_cast<MainWindow*>(widget)) {
@@ -569,7 +582,7 @@ private:
     QPointer<QDialog> preferences_;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
     QRadioButton *sameWindow_, *ownWindow_, *singleClick_, *doubleClick_, *showHidden_, *hideHidden_;
-    QCheckBox *alwaysIcons_, *recursive_, *searchHidden_;
+    QCheckBox *alwaysIcons_, *recursive_, *searchHidden_, *showRecent_ = nullptr, *showFrequent_ = nullptr;
 };
 
 } // namespace

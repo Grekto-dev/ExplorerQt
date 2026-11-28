@@ -86,6 +86,7 @@ add("ExplorerFolderOptions", [
     ("Privacidade", "Privacy"),
     ("A lista de arquivos recentes é configurada nas Preferências deste aplicativo.",
      "The recent files list is configured in this application's Preferences."),
+    ("Mostrar arquivos usados recentemente", "Show recently used files"),
     ("Mostrar pastas usadas frequentemente", "Show frequently used folders"),
     ("Este aplicativo não mantém uma lista das pastas mais usadas.", "This application does not keep a list of the most used folders."),
     ("Mostrar recomendações da conta", "Show account-based recommendations"),
