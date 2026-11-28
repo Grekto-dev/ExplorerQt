@@ -826,42 +826,100 @@ private Q_SLOTS:
         }
     }
 
+    void noItemTooltipSettingSuppressesTheTip() {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        settings.setNoItemTooltip(true);
+        auto w = open(false, "details");
+        QTRY_VERIFY(w.view->model()->rowCount() >= 8);
+        const QImage tip = itemTip(w, QStringLiteral("notas.txt"));
+        settings.setNoItemTooltip(false);
+        QVERIFY2(tip.isNull(), "Preferences > no item tooltip: no tip");
+        QToolTip::hideText();
+        auto w2 = open(false, "details");
+        QTRY_VERIFY(w2.view->model()->rowCount() >= 8);
+        QVERIFY(!itemTip(w2, QStringLiteral("notas.txt")).isNull());   // and back on
+    }
+
     // ---- captures for the eye (not a check): W17H_CAPTURE_DIR=<dir> saves one PNG per mode / theme with the hover, selected and ------
     // selected+hover states of the measured fixture; the DPR is the one of the run (QT_SCALE_FACTOR)
-    void captureStates_data() {
-        QTest::addColumn<bool>("dark");
-        QTest::addColumn<QString>("mode");
-        for(const bool dark : {false, true})
-            for(const char* m : {"xl", "l", "m", "s", "list", "details"})
-                QTest::newRow(qPrintable(QStringLiteral("%1-%2").arg(QLatin1String(dark ? "dark" : "light"), QLatin1String(m)))) << dark << QString::fromLatin1(m);
-    }
     void captureStates() {
         const QString out = qEnvironmentVariable("W17H_CAPTURE_DIR");
         if(out.isEmpty()) QSKIP("set W17H_CAPTURE_DIR to save the captures");
-        QFETCH(bool, dark);
-        QFETCH(QString, mode);
+        for(const bool dark : {false, true})
+            for(const char* m : {"xl", "l", "m", "s", "list", "details"}) captureOne(out, dark, QString::fromLatin1(m));
+    }
+    void captureOne(const QString& out, bool dark, const QString& mode) {
         QTemporaryDir dir;
         QVERIFY(dir.isValid() && makeMeasuredFixture(dir.path()));
         QImage tiny(24, 18, QImage::Format_RGB32);
         tiny.fill(QColor(30, 90, 200));
         QVERIFY(tiny.save(dir.filePath(QStringLiteral("foto.png"))));
+        QVERIFY(QDir().mkpath(dir.filePath(QStringLiteral("pasta2/alfa"))) && writeFile(dir.filePath(QStringLiteral("pasta2/a.txt")), 1800) && writeFile(dir.filePath(QStringLiteral("pasta2/b.txt")), 20));
         auto w = open(dark, mode.toLatin1().constData(), dir.path(), 560);
         QVERIFY(w.child);
         QTRY_VERIFY(w.view->model()->rowCount() >= 30);
-        w.child->setFocus();
-        auto* sel = w.child->selectionModel();
-        sel->select(rowIdx(w, 4), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
-        sel->select(rowIdx(w, 5), QItemSelectionModel::Select | QItemSelectionModel::Rows);
-        sel->setCurrentIndex(rowIdx(w, 5), QItemSelectionModel::NoUpdate);
-        hoverRow(w, 1, plateOf(w, 1).center());              // hover on an unselected item next to the selection
-        QTest::qWait(150);
         const QString base = QDir(out).filePath(QStringLiteral("%1-%2-dpr%3").arg(QLatin1String(dark ? "dark" : "light"), mode, QString::number(QGuiApplication::primaryScreen()->devicePixelRatio())));
         QVERIFY(QDir().mkpath(out));
+        if(mode == QLatin1String("details")) {   // the infotips (one per kind), Details only: the box does not depend on the mode
+            for(const char* n : {"pasta2", "pasta1", "arquivo01.txt", "foto.png"}) {
+                const QImage tip = itemTip(w, QString::fromLatin1(n));
+                QVERIFY2(!tip.isNull(), n);
+                QVERIFY(tip.save(QStringLiteral("%1-tip-%2.png").arg(base, QString::fromLatin1(n))));
+            }
+            QToolTip::hideText();
+        }
+        w.child->setFocus();
+        auto* sel = w.child->selectionModel();
+        // rows 0 and 1 (current) selected, hover on row 2: all inside the first screen of every mode (Extra large icons do not scroll)
+        sel->select(rowIdx(w, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        sel->select(rowIdx(w, 1), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        sel->setCurrentIndex(rowIdx(w, 1), QItemSelectionModel::NoUpdate);
+        hoverRow(w, 2, plateOf(w, 2).center());              // hover on an unselected item next to the selection
+        QTest::qWait(150);
         QVERIFY(w.child->viewport()->grab().save(base + QStringLiteral("-hover.png")));
-        hoverRow(w, 4, plateOf(w, 4).center());              // hover on a selected item (the emphasised look)
+        hoverRow(w, 0, plateOf(w, 0).center());              // hover on a selected, non-current item (the emphasised look)
         QTest::qWait(150);
         QVERIFY(w.child->viewport()->grab().save(base + QStringLiteral("-selhover.png")));
         away(w);
+    }
+
+    // F-04, the other triggers: a sort and a keyboard scroll with the pointer parked
+    void hoverFollowsASortAndAKeyScroll_data() {
+        QTest::addColumn<QString>("mode");
+        for(const char* m : {"details", "m", "list"}) QTest::newRow(m) << QString::fromLatin1(m);
+    }
+    void hoverFollowsASortAndAKeyScroll() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 300; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo-%1.txt").arg(i, 3, 10, QLatin1Char('0'))), 3));
+        auto w = open(false, mode.toLatin1().constData(), dir.path(), 520);
+        QVERIFY(w.child);
+        QTRY_VERIFY(w.view->model()->rowCount() == 300);
+        w.view->model()->sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);   // the folder's sort order outlives the previous window
+        QTest::qWait(250);
+        const QPoint pos = plateOf(w, 3).center();
+        QTest::mouseMove(w.child->viewport(), pos);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+        const QPoint global = QCursor::pos();
+        const QString before = rowIdx(w, hoverUnderCursor(w) - 1).data().toString();
+        QCOMPARE(before, QStringLiteral("arquivo-003.txt"));
+        // sort by name, descending: another item is under the parked pointer
+        w.view->model()->sort(Fm::FolderModel::ColumnFileName, Qt::DescendingOrder);
+        QTest::qWait(250);
+        QCOMPARE(QCursor::pos(), global);
+        QTRY_VERIFY2(hoverUnderCursor(w) > 0 && rowIdx(w, hoverUnderCursor(w) - 1).data().toString() != before, "the sort moved another item under the pointer");
+        const int afterSort = hoverUnderCursor(w);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), afterSort);
+        // a keyboard scroll (End / PageDown move the view without any pointer event)
+        w.child->setFocus();
+        w.child->selectionModel()->setCurrentIndex(rowIdx(w, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTest::keyClick(w.child, Qt::Key_End);
+        QTest::qWait(250);
+        QCOMPARE(QCursor::pos(), global);
+        QVERIFY2(w.child->verticalScrollBar()->value() > 0 || w.child->horizontalScrollBar()->value() > 0, "the keyboard scrolled");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
     }
 
     // ---- F-03: the infotip's words and units go through tr() --------------------------------------------------------------------------

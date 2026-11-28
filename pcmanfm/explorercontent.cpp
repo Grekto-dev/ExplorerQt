@@ -900,6 +900,7 @@ QString explorerItemTipStyleSheet(bool dark, bool rounded) {
 
 bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
     if(!view || !he || !view->property("explorerContent").toBool()) return false;
+    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && app->settings().noItemTooltip()) return false;   // the user's choice (Preferences)
     const QModelIndex idx = view->indexAt(he->pos());
     if(!idx.isValid()) return false;
     const QString text = idx.data(Qt::ToolTipRole).toString();
