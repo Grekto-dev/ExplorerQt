@@ -3315,8 +3315,12 @@ private Q_SLOTS:
             {QStringLiteral("explorerCut"),QStringLiteral("cut")},
             {QStringLiteral("explorerCopy"),QStringLiteral("copy")}, {QStringLiteral("explorerPaste"),QStringLiteral("paste")},
             {QStringLiteral("explorerRename"),QStringLiteral("rename")}, {QStringLiteral("explorerShare"),QStringLiteral("share")},
-            {QStringLiteral("explorerDelete"),QStringLiteral("delete")},
-            {QStringLiteral("explorerMore"),QStringLiteral("more")}};
+            {QStringLiteral("explorerDelete"),QStringLiteral("delete")}};
+        // Wave 19: the command-bar buttons draw their glyph at kCommandGlyphScale (0.85, asserted in tests/bars); this test is about WHICH glyph each button
+        // carries, so it compares at the unscaled size (override 1.0). "···" (explorerMore) has its own painter (the Windows-measured dots, wave 19 item B:
+        // tests/bars moreButtonMatchesTheWindowsMeasure); here it must only differ from every other glyph.
+        qApp->setProperty("explorerCommandGlyphScale", 1.0);
+        const auto scaleOff = qScopeGuard([] { qApp->setProperty("explorerCommandGlyphScale", QVariant()); });
         // Original New/Sort/View/Details vectors are verified by ChromeTest::annotatedCommandInk.
         // The remaining buttons must carry the Fluent glyph of their name. Plain buttons: pixel-identical to that glyph. Accent buttons
         // (A11: cut/copy/rename are accent ink): identical to that name's glyph recoloured with the accent token by the one known
@@ -3341,6 +3345,13 @@ private Q_SLOTS:
             for(auto it = seen.cbegin(); it != seen.cend(); ++it)   // and the glyphs are really different from one another
                 QVERIFY2(actual != it.value(), qPrintable(QStringLiteral("%1 shows the same pixels as %2").arg(widgetName, it.key())));
             seen.insert(widgetName, actual);
+        }
+        {
+            auto* more = window->findChild<QToolButton*>(QStringLiteral("explorerMore"));
+            QVERIFY(more);
+            const QImage dots = more->icon().pixmap(QSize(20,20)).toImage().convertToFormat(QImage::Format_ARGB32);
+            QVERIFY(!dots.isNull());
+            for(auto it = seen.cbegin(); it != seen.cend(); ++it) QVERIFY2(dots != it.value(), qPrintable(QStringLiteral("explorerMore shows the same pixels as %1").arg(it.key())));
         }
         QCOMPARE(title->height(),39);   // 38 strip + 1px divider (measured)
         QCOMPARE(navigation->height(),49);
