@@ -209,11 +209,13 @@ Saída: `clean-aliases.json` (alias de nome não redesenhado → nome canônico,
 `--check` constrói duas vezes em diretórios temporários e compara (sem rede, não escreve fora de TMPDIR). O builder
 roda `cleanroom_check` antes e se recusa a apagar um diretório de tema que não tenha o marcador de gerado.
 
-## Opção de build `EXPLORER_ICON_THEME=clean|fluent` (padrão `clean` nesta branch)
+## Opção de build `EXPLORER_ICON_THEME` (OBSOLETA)
 
-Só controla se o qrc clean entra no binário (ver "Como funciona"). Com `fluent` nada do clean é compilado, `EXPLORER_ICON_THEME_CLEAN`
-não é definido e o app é só Fluent (testado por `tst_explorericons::defaultBuildIsPureFluentAndKnowsNothingOfTheCleanTheme`, que roda sem a macro).
-Antes de ir para `main`/release o padrão deve voltar a `fluent` (ou a decisão do dono deve ser tomada).
+Esta opção de compilação deixou de existir na onda 15/16: o qrc do redesenho (`redrawn_icons`) é **sempre** compilado e só é consultado quando o
+usuário escolhe o tema «Windows» em tempo de execução (cascata Hayden → redesenho → Fluent; ver `icon-themes.md`). O tema Fluent (padrão) nunca usa
+o redesenho. A frase antiga «antes de ir para `main`/release o padrão deve voltar a `fluent`» está **cumprida**: o padrão é Fluent. A decisão do dono
+sobre o risco legal foi tomada em 27/11/2026 e **confirmada de novo pelo dono** na mesma data (ver «Risco legal», abaixo). O bloco de comandos a
+seguir descreve só o fluxo histórico de build e não vale mais.
 
 ```sh
 cmake -S . -B .state/build -DEXPLORER_ICON_THEME=clean ...   # padrão nesta branch
@@ -273,4 +275,4 @@ Outros achados de qualidade da arte (relatados, não corrigidos aqui): `pin` usa
 Um desenho independente protege contra cópia de arquivos, mas **não** impede que um ícone muito parecido com a arte da Microsoft seja
 considerado derivado ou confundível. O conjunto é um experimento de fidelidade visual. **Decisão do dono (27/11/2026):** a arte entra no
 executável como camada 2 do tema Windows (opt-in: o usuário escolhe «Windows» e aceita o aviso do download; no tema Fluent, o padrão, ela não
-é usada); o risco acima foi assumido, junto com o dos `.ico` do Hayden. O padrão continua sendo o Fluent (MIT), o conjunto seguro.
+é usada); o risco acima foi assumido, junto com o dos `.ico` do Hayden. O dono **confirmou** essa decisão explicitamente («confirmo isso», 27/11/2026) depois de ver a tabela papel → fonte e o aviso de risco. O padrão continua sendo o Fluent (MIT), o conjunto seguro.
