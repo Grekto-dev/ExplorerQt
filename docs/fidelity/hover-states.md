@@ -30,7 +30,7 @@ Extensão da placa (hover, mesmo em claro e escuro; `measurements-*.json`):
 |---|---|---|
 | Ícones extra grandes | 271×276 px (passo 308×277) | ícone **e** rótulo dentro da placa |
 | Ícones grandes | 105×116 (passo 113×132) | idem |
-| Ícones médios | 74 px de largura; altura ≥ 74 (a máscara do item de 1ª linha cortou o topo) | idem; **altura não medida por inteiro** |
+| Ícones médios | 74 px de largura; altura **68 px com rótulo de 1 linha, 83 com 2** (+15 px por linha; re-medido na onda 17, `.state/p8/w11-ref/4-hover-placa`) | idem; ver «Onda 17» |
 | Ícones pequenos | 207×28 (largura da coluna, passo vertical 31) | Windows flui da esquerda para a direita |
 | Lista | 328×32 (largura da coluna, passo 33) | |
 | Detalhes | **linha inteira**, todas as colunas (598×24 numa linha de 28; 2 px de folga em cima/embaixo; termina 4 px antes do último divisor) | o hover sobre Data/Tipo/Tamanho ou além do texto acende a mesma linha; sobre a área vazia da lista, nada |
@@ -38,7 +38,7 @@ Extensão da placa (hover, mesmo em claro e escuro; `measurements-*.json`):
 | Conteúdo | 818×40 (linha de 48) | |
 
 Outros fatos medidos:
-* **Caixas de seleção:** `AutoCheckSelect=0` na VM (padrão do Windows 11): o hover **não** mostra caixa nenhuma em nenhum modo. A opção «Itens com caixas de seleção» ligada **não foi capturada** (não alterei a configuração do Explorer).
+* **Caixas de seleção:** `AutoCheckSelect=0` na VM (padrão do Windows 11): o hover **não** mostra caixa nenhuma em nenhum modo. Com a opção «Itens com caixas de seleção» ligada elas foram medidas na onda 17 (ver «Onda 17»); o app **não tem essa opção**.
 * **Cursor:** seta normal sobre o item, em todos os modos (o `virsh screenshot` desenha o cursor).
 * **Dica de item (tooltip), escuro, Detalhes:** só aparece depois de um pequeno movimento dentro do item (um único salto absoluto do ponteiro não a abre). Aparece entre ~1,0 e 1,4 s depois (capturas a ~3 quadros/s: resolução de ~0,3 s) e entra com *fade* (um quadro intermediário). Caixa `#2b2b2b`, borda 1 px `#767676`, **cantos retos**, texto branco, canto superior esquerdo 1 px à direita e 19 px abaixo do ponteiro. Conteúdo, uma linha por propriedade:
   * documento: `Tipo: Arquivo PY` / `Tamanho: 10 bytes` / `Data de modificação: 25/11/2026 21:26` (`Documento de Texto`, `Pasta compactada`, `Arquivo CSV`, `Microsoft Edge PDF Document`);
@@ -63,20 +63,18 @@ Mudanças de código (`pcmanfm/explorercontent.cpp|h`, gancho mínimo em `view.c
 * `Leave` limpa o hover mesmo antes da primeira propriedade;
 * **o hover acompanha o item, não só o ponteiro (F-04):** a linha sob o cursor REAL é recalculada em todo `Paint` da viewport (`syncHoverRow` em `view.cpp`), só quando o cursor está de fato sobre ela (não sob um menu): rolagem com a roda, refluxo da grade ao redimensionar e troca de modo com o mouse parado deixavam a placa no item que ocupou a linha velha;
 * **repintura proporcional ao visível (F-01):** `explorerPaintCellPlates` percorre os intervalos da seleção e testa `visualRect` contra o clip antes de calcular o rótulo (50 000 itens selecionados: 1011 ms → 9 ms por repintura, medido offscreen);
-* dica: `ExplorerFolderProxy::data(ToolTipRole)` → `explorerInfoTipText` (pt-BR, mesmo texto/ordem da VM; as palavras e «bytes» passam por `tr()` no contexto `ExplorerContent`, fonte em português, inglês em `en`/`en_GB` via `tools/i18n/en_catalog.py`; o separador decimal segue o `QLocale` do usuário, pt-BR sob o locale C). **Nunca bloqueia a GUI (F-02):** só lê o cabeçalho de arquivo REGULAR (`stat` + `open(O_NONBLOCK)` + `fstat`, até 256 MiB) e só pergunta a uma pasta se tem uma primeira entrada (`readdir` para na primeira), num trabalhador que a GUI espera por no máximo 100 ms (no máximo 8 presos); um FIFO/dispositivo/socket com nome `.png`, uma montagem travada ou uma pasta de 100 000 entradas ficam sem a linha «Dimensões»/«Pasta vazia» em vez de travar a janela; tooltip escuro `#2b2b2b` + `#767676`, cantos retos (o claro herda o canto reto — **inferido**).
+* dica: `ExplorerFolderProxy::data(ToolTipRole)` → `explorerInfoTipText` → caixa própria `explorerShowItemTip` (onda 17; pt-BR, mesmo texto/ordem da VM; as palavras e «bytes» passam por `tr()` no contexto `ExplorerContent`, fonte em português, inglês em `en`/`en_GB` via `tools/i18n/en_catalog.py`; o separador decimal segue o `QLocale` do usuário, pt-BR sob o locale C). **Nunca bloqueia a GUI (F-02):** só lê o cabeçalho de arquivo REGULAR (`stat` + `open(O_NONBLOCK)` + `fstat`, até 256 MiB) e só pergunta a uma pasta se tem uma primeira entrada (`readdir` para na primeira), num trabalhador que a GUI espera por no máximo 100 ms (no máximo 8 presos); um FIFO/dispositivo/socket com nome `.png`, uma montagem travada ou uma pasta de 100 000 entradas ficam sem a linha «Dimensões»/«Pasta vazia» em vez de travar a janela; caixa/cores/tinta por tema na onda 17 (abaixo).
 
 ## NÃO MEDIDO / inferido / diferenças conhecidas (honestamente)
 
 * **Animação/fade do hover:** a placa já está na cor final no primeiro quadro (< 0,2–0,3 s depois do ponteiro); o `virsh screenshot` (~3 quadros/s) não resolve um fade curto. O app pinta sem fade. Não gravei com o gravador do guest (exigiria a faixa do Windows-MCP).
 * **DPR 150 %/200 %:** a VM só tem 100 %; os testes comparam as mesmas cores em px lógicos e leem o pixel do dispositivo (DPR 1, 1,5 e 2, ver abaixo).
-* **Dica no tema claro**, dica de **pasta não vazia** (o Windows lista o conteúdo; o app mostra só «Data da criação»), atraso exato da dica (±0,3 s), dica em Blocos/Conteúdo.
-* **Caixas de seleção** ligadas («Itens com caixas de seleção»): não capturado.
-* **Ícones médios**: altura da placa; **hover sobre cabeçalho de coluna** já estava medido (`#d9ebf9`) e não mudou.
+* Dica em Blocos/Conteúdo (modos inexistentes); atraso da dica: o Windows mostra entre 0,80 e 1,05 s, o Qt usa 700 ms (**não alterado**: o atraso é decidido pelo `style()` do viewport, fora do estilo local do conteúdo).
+* **Hover sobre cabeçalho de coluna** já estava medido (`#d9ebf9`) e não mudou.
 * **Retângulo de foco** em item não selecionado depois de um clique/Ctrl+clique: o Windows mostra, o app só depois de usar o teclado (decisão A07 anterior, não alterada).
 * **Ícones pequenos** fluem de cima para baixo na libfm (Windows: da esquerda para a direita); a placa tem a largura da coluna da libfm, não os 207 px do Windows.
 * **Placas vizinhas** dos modos de ícones encostam (a grade da libfm não tem o vão de 37 px do Windows); clicar na folga da placa (fora do ícone e do rótulo) ainda inicia o retângulo de seleção (comportamento da libfm), embora a placa acenda.
 * **Cantos:** selecionado mantém o raio 1 (já medido); só o hover passou a raio 2.
-* **Cores do tooltip claro e da dica em geral** vêm do token da barra (`#f9f9f9`/`#e9e9e9`), não de captura.
 * Durante a 1ª passada da VM o foco de teclado do Explorer ficou num item de teste e contaminou o hover (retângulo preto num item): essa passada foi descartada e preservada em `vm/v1-contaminated-focus/`; todas as medidas acima vêm da 2ª passada (foco no item 3 não selecionado, mapeado em `tools/pass.py`).
 
 ## Leitura a olho das folhas de contato (retomada da onda 7)
@@ -97,20 +95,38 @@ Folhas `sheets/cmp-{claro,escuro}-{xl,l,m,s,list,details}-{clean,fluent}.png` (V
 Nenhuma diferença de cor/geometria dentro de `explorercontent*` foi encontrada, então não houve correção de cor nesta retomada.
 
 ### Próxima sessão de VM (ações exatas, **NÃO MEDIDO**)
-1. Tema **claro**: abrir a dica de item em Detalhes (mover 3 px dentro do item, esperar 2 s) e medir fundo/borda/texto; hoje herda o token da barra.
-2. Dica de **pasta não vazia** (o Windows lista o conteúdo): capturar uma pasta com 3 arquivos e uma com subpasta.
-3. Ativar «Itens com caixas de seleção» (Exibir → Mostrar) em Detalhes e Ícones médios; capturar hover, selecionado e selecionado+hover; **restaurar** a opção.
-4. Ícones médios: capturar um item que **não** esteja na 1ª linha para medir a altura inteira da placa.
-5. Animação: gravar com o gravador do guest (≥ 30 quadros/s) o hover entrando e saindo; hoje o app pinta sem fade.
-6. Blocos e Conteúdo: medir e só então decidir se vale um layout próprio (requer trabalho na libfm-qt).
-7. DPR 150 %/200 %: repetir hover/selecionado com a escala da VM em 150 %.
+1. Dica de pasta: o que o Windows faz com **mais de 3 nomes de pasta** (o app põe «...» também ali: inferido do arquivo), a ordem dos nomes (o app usa a ordem natural) e se o «Tamanho» é a árvore inteira.
+2. Caixa de seleção: estado pressionado, foco por teclado, indeterminado, caixa «selecionar tudo» marcada.
+3. Blocos e Conteúdo: medir e só então decidir se vale um layout próprio (requer trabalho na libfm-qt).
+4. DPR 150 %/200 %: repetir hover/selecionado com a escala da VM em 150 %.
 
 ### Gate
 O único vermelho do último gate fluent foi `explorer-about` por **timeout de 30 s sob carga** (3 frações em paralelo, `gvfsd` lento na ativação); isolado, com ambiente privado, passa em 1,7 s. Não tem relação com o hover.
 
+## Onda 17: medidas de `.state/p8/w11-ref` aplicadas, e o que não
+Fonte: `2-tooltips`, `3-caixas-selecao`, `4-hover-placa` (VM Windows 11 pt-BR, DPI 96, claro e escuro). F-01..F-04 da revisão da onda 7 já estavam fechados (commits `9ae0602`, `b638732`, `03c2ca6`, `8af05b1`); aqui só se acrescentou ordenar/teclado ao teste da F-04.
+
+| Medida | Windows | App agora | Teste |
+|---|---|---|---|
+| Placa de Ícones médios, largura | 74 px | **74 px**, centrada no ícone (a célula da libfm tem 88 px; antes a placa era a célula inteira) | `mediumPlateIsTheMeasuredSize` (largura, pixels da borda da placa, nenhuma tinta de rótulo abaixo dela) |
+| Placa de Ícones médios, altura | 68 (1 linha) / 83 (2 linhas), +15 px por linha | **71 / 87: DIVERGÊNCIA aceita.** A `FolderItemDelegate` da libfm põe o rótulo 3–4 px mais abaixo (tinta da 1ª linha de +57 a +68; no Windows de +53 a +64) e 68 px cortariam os descendentes. Só um patch na libfm ou um delegate próprio alinha | idem (fixa 71/87) |
+| Placa sem fade | sem degrau intermediário (< 30 ms) | sem fade | — |
+| Dica: linhas e ordem | pasta cheia: Data da criação / Tamanho / Pastas / Arquivos; pasta vazia: Data da criação / Pasta vazia; arquivo: Tipo / Tamanho / Data de modificação; imagem: Tipo de item / Dimensões / Tamanho | iguais (a pasta cheia é nova) | `infoTipListsTheFolderContents`, `infoTipTextMatchesTheVm`, `infoTipIsTranslated` |
+| Dica de pasta cheia | até 3 pastas e até 3 arquivos, a lista de arquivos termina em «...» | até 3 nomes de cada tipo em ordem natural (`arquivo2` antes de `arquivo10`), «...» quando há mais (nas duas listas: **inferido**); ocultos não são listados; «Tamanho» = soma da árvore inteira sem seguir links, com orçamento de 70 ms (estourou: a linha some); tudo no trabalhador limitado da F-02 | idem |
+| Dica: caixa | altura 15·N+5, largura = texto + 14, tinta a 6–7 px da borda | idem. O app usa Selawik 9 pt (linha natural de 16 px): o espaçamento é imposto com `line-height` percentual e a altura fixada em 15·N+5; a largura é a do texto do app + 14, não os 216 px do Segoe | `itemTipBoxIsTheMeasuredOne` (claro/escuro, DPR 1/1,5/2: altura, borda, cor da tinta, recuo, posição) |
+| Dica: cores | claro `#f9f9f9` / borda `#e5e5e5` / tinta `#575757`; escuro `#2b2b2b` / `#767676` / `#ffffff` | iguais (a tinta clara era `#1b1b1b`; as outras dicas do app seguem `#1b1b1b`) | idem |
+| Dica: cantos e sombra | claro ≈ 3 px, escuro retos; sombra à direita/embaixo (5/4 px) | cantos iguais **onde o servidor de janelas compõe** (sem composição ficam retos); a sombra **não** é desenhada | — (sem composição offscreen) |
+| Dica: posição | canto superior esquerdo = ponteiro + (0, 18) | idem (o Qt soma (2, 16): compensado) | idem |
+| Dica: atraso | 0,80–1,05 s | 700 ms do Qt, **não alterado** (decidido pelo `style()` do viewport, fora do estilo local do conteúdo) | — |
+| Preferências «sem dica de item» | — | continua valendo | `noItemTooltipSettingSuppressesTheTip` |
+| **Caixas de seleção** | 13×13, borda `#626262`, raio 3, preenchimento `#F3F3F3` (hover `#EAEAEA`), marcada `#005FB8` (hover `#196EBF`) com visto branco; Detalhes: (+4, +6) da placa, ícone em +19; Ícones médios: (+4, +2) da placa; só em hover ou marcada; caixa «selecionar tudo» 13×13 sempre visível no cabeçalho | **NÃO IMPLEMENTADO.** O app não tem a opção «Itens com caixas de seleção» (nem em Exibir > Mostrar, nem em Opções de Pasta). Sem a opção o hover sem caixas, padrão do Windows, já bate. Implementar exige decidir oferecer a opção e ligá-la em `mainwindow.cpp` / Opções de Pasta (fora desta onda) | — |
+
+### Hover/seleção conferidos a olho (capturas offscreen, claro/escuro, DPR 1 e 2)
+`W17H_CAPTURE_DIR=<dir> tst_hover captureStates` salva, por modo e tema, «hover em item não selecionado com dois selecionados» e «hover em selecionado» (e as dicas em Detalhes). Conferidas a olho: Ícones extra grandes, grandes, médios, pequenos, Lista e Detalhes, claro e escuro, DPR 1 e 2: placa sobre ícone + rótulo (linha inteira em Detalhes), os três olhares de seleção (atual, não atual, sob o ponteiro) com borda e cor medidas, nenhum rótulo cortado, sem placa fantasma. DPR 1,5 só pelos testes de pixel. **Blocos e Conteúdo não existem no app** (libfm-qt sem esses layouts): não cobertos.
+
 ## Testes
 
-`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 53 casos por execução.
+`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 67 casos por execução (+ `captureStates`, que só roda com `W17H_CAPTURE_DIR`).
 * `hoverPlateInEveryMode` (claro/escuro × xl, l, m, s, lista, detalhes): repouso sem placa, hover = token medido, vizinho e área vazia sem placa, canto mesclado (sem borda no hover), cursor em seta;
 * `iconModePlateCoversIconAndLabel`: a placa cobre o ícone **e** o rótulo e para abaixo dele;
 * `selectedStates`: não atual, atual, hover em selecionado, hover em não selecionado com dois selecionados, janela inativa (outra janela ativa), hover em janela inativa — cor de preenchimento **e** borda;
@@ -118,7 +134,7 @@ O único vermelho do último gate fluent foi `explorer-about` por **timeout de 3
 * `infoTipSizeText`, `infoTipTextMatchesTheVm`, `modelServesTheInfoTip`: textos da dica iguais aos da VM;
 * `infoTipIgnoresSpecialFilesAndHugeFolders`, `helpEventOverAFifoReturnsAtOnce` (F-02): FIFO `.png`/`.txt`, link para FIFO, `/dev/zero`, arquivo de 300 MiB e pasta de 100 000 entradas voltam em < 200 ms (um escritor-vigia solta o leitor após 1,5 s: o código antigo media 1,5 s em vez de travar o teste); o evento de ajuda real sobre o item também;
 * `selectAllRepaintCostsTheVisibleItems` (F-01): 50 000 itens selecionados, repintura < 120 ms;
-* `hoverFollowsAWheelScroll` (Detalhes, Médios, Grandes), `hoverFollowsAResize`, `hoverFollowsAModeChange` (F-04; cursor parado, só DPR 1: pulam em 1,5×/2×); a troca de modo já acompanhava antes da correção;
+* `hoverFollowsAWheelScroll` (Detalhes, Médios, Grandes), `hoverFollowsAResize`, `hoverFollowsAModeChange`, `hoverFollowsASortAndAKeyScroll` (F-04; cursor parado, só DPR 1: pulam em 1,5×/2×); a troca de modo já acompanhava antes da correção; ordenar e rolar pelo teclado falham (RED medido) sem a releitura a cada `Paint`;
 * `infoTipIsTranslated` (F-03): as palavras da dica em inglês com o catálogo `en`.
 Em DPR 1 o ponteiro é real (`QTest::mouseMove` → `QCursor::pos` → filtro da view). A tela do plugin `offscreen` tem 800×600 pixels de **dispositivo**: em 1,5×/2× a maior parte da janela fica fora dela e a plataforma não entrega eventos de ponteiro, então nessas execuções o teste fixa o mesmo estado (`explorerHoverRow`) e exercita a parte que depende do DPR, a pintura.
 O contrato de contraste 3:1 do projeto (texto sobre a placa) e o `textfit` seguem verdes (`textfit-*`, `explorer-content*`); testes antigos que liam `#d9eeff` ou fixavam estados sintéticos com o ponteiro parado numa linha foram atualizados para a regra medida.
