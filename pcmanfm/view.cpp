@@ -136,6 +136,17 @@ void View::applyRubberBandStyle() {
     }
 }
 
+void View::reapplyContentTheme() {
+    auto* child = childView();
+    if(!child) return;
+    const bool dark = ExplorerAnimation::darkMode();
+    const ExplorerContentTokens t = explorerContentTokens(dark);
+    const QPalette p = child->palette();
+    if(dark == explorerDark_ && p.color(QPalette::Active, QPalette::Text) == t.text && p.color(QPalette::Active, QPalette::Base) == t.background) return;   // still in step
+    explorerDark_ = dark;
+    explorerApplyContentTheme(child, dark);
+}
+
 void View::updateEmptyLabel() {
     auto* child = childView();
     if(!child || !emptyLabel_ || emptyLabel_->parentWidget() != child->viewport()) return;
@@ -155,10 +166,19 @@ void View::updateEmptyLabel() {
 
 bool View::event(QEvent* event) {
     if(event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::PaletteChange) {
-        const bool dark = ExplorerAnimation::darkMode();
-        if(dark != explorerDark_ && childView()) {
-            explorerDark_ = dark;
-            explorerApplyContentTheme(childView(), dark);
+        const auto sync = [this] {
+            const bool dark = ExplorerAnimation::darkMode();
+            if(dark != explorerDark_ && childView()) {
+                explorerDark_ = dark;
+                explorerApplyContentTheme(childView(), dark);
+            }
+        };
+        sync();
+        // QApplication::setPalette re-resolves every widget's palette (and re-polishes the styled ones, which restores the palette saved before
+        // their sheet) AFTER this event: the child view's ink must be set again one turn later or a live change leaves the old colour (wave 22).
+        if(!themeRecheckQueued_) {
+            themeRecheckQueued_ = true;
+            QTimer::singleShot(0, this, [this] { themeRecheckQueued_ = false; reapplyContentTheme(); });
         }
     }
     return Fm::FolderView::event(event);

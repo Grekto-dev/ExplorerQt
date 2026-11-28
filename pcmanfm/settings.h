@@ -22,6 +22,7 @@
 #define PCMANFM_SETTINGS_H
 
 #include <QByteArray>
+#include "explorertheme.h"
 #include <QObject>
 #include <functional>
 #include <memory>
@@ -1094,6 +1095,15 @@ public:
         windowsIconTheme_ = windows;
     }
 
+    // Appearance/Theme: system (default; follows the desktop live), light or dark (Preferências > Exibição > Tema).
+    ThemePreference themePreference() const {
+        return themePreference_;
+    }
+
+    void setThemePreference(ThemePreference pref) {
+        themePreference_ = pref;
+    }
+
     // Windows 10 style (classic) context menus; the Windows 11 style stays the default.
     bool classicContextMenu() const {
         return classicContextMenu_;
@@ -1324,6 +1334,7 @@ private:
     bool centeredStatusInfo_ = false;
     bool newTabOpensHome_ = true;
     bool windowsIconTheme_ = false;
+    ThemePreference themePreference_ = ThemePreference::System;
     int maxSearchHistory_;
     QStringList namePatterns_;
     QStringList contentPatterns_;

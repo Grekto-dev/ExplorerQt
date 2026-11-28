@@ -95,6 +95,23 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
     // The application icon theme is Fluent (default) or the Windows icons the user downloads after the disclaimer popup. The choice is live and
     // immediate (it does not wait for OK, like "Remover ícones baixados"): selecting Windows from Fluent always opens the popup first.
     // Nothing here writes FallbackIconThemeName or swaps in an installed system theme.
+    // Wave 22: "Tema" (claro / escuro / seguir o sistema): live and persisted at once, like the icon theme below it.
+    auto* themeLabel = new QLabel(tr("Tema:"), ui.groupBox_2);
+    auto* themeCombo = new QComboBox(ui.groupBox_2);
+    themeCombo->setObjectName(QStringLiteral("themeMode"));
+    themeLabel->setBuddy(themeCombo);
+    themeCombo->addItem(tr("Usar configuração do sistema"), QStringLiteral("system"));
+    themeCombo->addItem(tr("Claro"), QStringLiteral("light"));
+    themeCombo->addItem(tr("Escuro"), QStringLiteral("dark"));
+    themeCombo->setCurrentIndex(themeCombo->findData(ExplorerTheme::toString(settings.themePreference())));
+    ui.formLayout_2->insertRow(0, themeLabel, themeCombo);
+    connect(themeCombo, &QComboBox::activated, this, [&settings, themeCombo](int index) {
+        const ThemePreference pref = ExplorerTheme::fromString(themeCombo->itemData(index).toString());
+        if(pref == settings.themePreference()) return;
+        settings.setThemePreference(pref);
+        ExplorerTheme::apply(pref);
+        settings.save();   // at once: the app may be killed, and the choice is not part of OK / Cancelar
+    });
     ui.iconThemeLabel->setText(tr("Tema de ícones:"));
     ui.iconThemeLabel->show();
     ui.iconTheme->show();
@@ -113,7 +130,7 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
     remove->setAutoDefault(false);
     noteLayout->addWidget(noteLabel);
     noteLayout->addWidget(remove, 0, Qt::AlignLeft);
-    ui.formLayout_2->insertRow(1, QString(), note);
+    ui.formLayout_2->insertRow(2, QString(), note);   // below the icon theme combo (row 1; row 0 is Tema)
     const QPointer<QComboBox> combo = ui.iconTheme;
     const auto sync = [combo, remove] {
         if(!combo) return;

@@ -81,6 +81,10 @@ private Q_SLOTS:
     void updateEmptyLabel();
 
 private:
+    void reapplyContentTheme();
+    bool themeRecheckQueued_ = false;
+
+private:
     QPointer<QLabel> emptyLabel_;   // owned by the child view's viewport, which libfm-qt recreates on mode changes
     bool emptyTimerStarted_ = false;
     bool explorerDark_ = false;

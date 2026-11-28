@@ -320,6 +320,7 @@ bool Application::parseCommandLineArgs() {
         // The bundled Fluent theme (installed by init()) stays the icon theme: the FallbackIconThemeName preference
         // (default: the legacy "win11-explorer-qt") must not replace it, or views/places would lose the Fluent glyphs.
         applyIconThemeAtStartup();
+        ExplorerTheme::apply(settings_.themePreference());   // before any window: [Appearance] Theme
 
         // desktop icon management
         if(parser.isSet(desktopOption)) {

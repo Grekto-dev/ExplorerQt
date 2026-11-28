@@ -203,6 +203,9 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
         p.setColor(group, QPalette::HighlightedText, t.text);
         p.setColor(group, QPalette::Highlight, group == QPalette::Active ? t.selectedActive : t.selectedInactive);
     }
+    // The sheet FIRST, the palette second: a new setStyleSheet re-polishes the view and restores the palette it saved before the previous sheet, which
+    // put the old (light) ink back under a dark background after a live theme change (wave 22).
+    view->setStyleSheet(explorerContentStyleSheet(dark));
     view->setPalette(p);
     // A03: 15 px indent left of the list (header + rows). QSS padding / contents margins are ignored by the item views, so the
     // owning FolderView layout carries the margin and paints the same white/dark base behind it.
@@ -216,7 +219,6 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
     view->setAlternatingRowColors(false);
     view->setProperty("explorerContent", true);
     explorerInstallScrollBarHover();
-    view->setStyleSheet(explorerContentStyleSheet(dark));
 }
 
 // ---- model ------------------------------------------------------------------------------------------------
