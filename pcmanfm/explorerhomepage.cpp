@@ -936,6 +936,9 @@ void ExplorerHomePage::paintEmpty(QPainter& p, const Tokens& t) {
     // illustration (the Windows ones are bitmaps, 117 px wide): two sheets and an accent badge, drawn as vectors
     p.save();
     p.setRenderHint(QPainter::Antialiasing, true);
+    p.translate(cx, top + 55);                 // the Windows bitmaps are 117 px wide: the vector art is scaled to match
+    p.scale(1.25, 1.25);
+    p.translate(-cx, -(top + 47));
     const QColor sheet = QColor(244, 246, 249), edge = QColor(190, 196, 204), badge = dark() ? QColor(0x4C, 0xC2, 0xFF) : QColor(0, 120, 212);
     p.setPen(QPen(edge, 1));
     p.setBrush(sheet);

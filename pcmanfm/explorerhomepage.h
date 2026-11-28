@@ -58,7 +58,7 @@ inline constexpr int kRowNameY = 7, kRowLocY = 23, kRowDateY = 15;
 inline constexpr int kRowButton = 24;          // inline buttons 24x24 (RESUMO), centres x672/712/752 = date-108/-68/-28, y = row+20; this app has no Copilot: only the first and the last
 inline constexpr int kTextPx = 12;             // tile / row text (RESUMO: 12 px)
 inline constexpr int kUiPx = 14;               // header (semibold), column headers, pills
-inline constexpr int kEmptyIllustrationDY = 121, kEmptyTitleDY = 246, kEmptyBodyDY = 267, kEmptyBodyW = 384, kEmptyLine = 20, kEmptyLinkGap = 4;
+inline constexpr int kEmptyIllustrationDY = 121, kEmptyTitleDY = 246, kEmptyBodyDY = 265, kEmptyBodyW = 384, kEmptyLine = 20, kEmptyLinkGap = 4;
 }
 
 class ExplorerHomePage : public QAbstractScrollArea {
