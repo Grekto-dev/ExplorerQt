@@ -9,6 +9,7 @@
 #include "exploreranimation.h"
 #include "explorerstyle_nav.h"
 #include "explorericons.h"
+#include "explorertokens.h"
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
@@ -28,7 +29,10 @@
 #include <QScrollBar>
 #include <QStatusBar>
 #include <QTabBar>
+#include <QToolBar>
 #include <QToolButton>
+#include <QTimer>
+#include <cmath>
 #include <QTreeView>
 
 using namespace PCManFM;
@@ -647,84 +651,163 @@ private Q_SLOTS:
         QVERIFY2(withIcon >= 6, "the Novo/Classificar/Visualizar menus must show icons");
     }
 
-    // ---- wave 11, item L: the advanced-menu chevron moves to the address row, right of the search field ----
-    // User: "vamos aumentar o ícone do V circulado em 70% e move-lo para o lado direito da barra de pesquisa (...) vamos diminuir um pouco a barra
-    // de busca para abrir espaço para encaixar o menu V, mantendo tudo dentro dos limites que já está bem definido". The V is `explorerAdvanced`
-    // ("Menu avançado"), the button that used to sit right of "···" in the command bar.
-    void advancedChevronSitsRightOfTheSearchOnTheAddressRow_data() {
+    // ---- wave 19, item A: "Menu avançado" moves to the top-left of the title strip, before the first tab (Chrome's tab-search button) ----
+    // User: "vamos mover o menu avançado para o canto superior esquerdo, ao lado da primeira aba (...) como no chrome". These tests REPLACE the wave 11
+    // ones on purpose (`advancedChevronSitsRightOfTheSearchOnTheAddressRow`, `advancedMenuIsAnchoredByItsRightCorner`,
+    // `tabGoesFromTheSearchFieldToTheChevron`), which fixed the OLD position (right of the search field, 40x40, 34 px glyph, search 205 px, menu anchored by
+    // its right corner, Tab order search -> chevron).
+    static double lum(const QColor& c) {
+        const auto ch = [](double v) { v /= 255.0; return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * ch(c.red()) + 0.7152 * ch(c.green()) + 0.0722 * ch(c.blue());
+    }
+    static double contrast(const QColor& a, const QColor& b) { const double x = lum(a), y = lum(b); return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05); }
+    static QString hexOf(const QImage& im, int x, int y) { return im.pixelColor(x, y).name(); }
+    void advancedButtonSitsBeforeTheFirstTabAtTheTopLeft_data() {
         QTest::addColumn<bool>("dark"); QTest::addColumn<int>("width");
-        for(const int width : {760, 900, 1280, 1920}) {   // 760 = the window's minimum width (setMinimumSize), so a 700 request clamps to it
+        for(const int width : {760, 900, 1280, 1920}) {   // 760 = the window's minimum width
             QTest::newRow(qPrintable(QStringLiteral("light-%1").arg(width))) << false << width;
             QTest::newRow(qPrintable(QStringLiteral("dark-%1").arg(width))) << true << width;
         }
     }
-    void advancedChevronSitsRightOfTheSearchOnTheAddressRow() {
+    void advancedButtonSitsBeforeTheFirstTabAtTheTopLeft() {
         QFETCH(bool, dark); QFETCH(int, width);
         setScheme(dark);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
         startWindow(w);
         w.resize(width, 642); QTest::qWait(120);
+        for(int i = 0; i < 6; ++i) w.addTab(fp(fx.path()));   // enough tabs to overflow the strip at 760 px (scroll buttons)
+        QTest::qWait(200);
+        auto* title = named<QWidget>(w, "explorerTitleBar");
+        auto* tabs = named<QTabBar>(w, "explorerTabs");
         auto* nav = w.findChild<QToolBar*>(QStringLiteral("explorerNavigation"));
-        auto* commands = w.findChild<QToolBar*>(QStringLiteral("explorerCommands"));
-        auto* address = named<QWidget>(w, "explorerAddress");
-        auto* search = named<QLineEdit>(w, "explorerSearch");
         auto* adv = named<QToolButton>(w, "explorerAdvanced");
-        auto* more = named<QToolButton>(w, "explorerMore");
-        auto* details = named<QToolButton>(w, "explorerDetails");
-        QVERIFY(nav && commands && address && search && adv && more && details);
-        const auto box = [&](QWidget* x) { return QRect(x->mapTo(&w, QPoint()), x->size()); };
-        const QRect navBox = box(nav), a = box(address), s = box(search), c = box(adv);
-        // (2) on the top row (the address row), after the search field, and no longer in the command bar
-        QVERIFY2(nav->isAncestorOf(adv) && !commands->isAncestorOf(adv), "the chevron must live in the address row");
-        QVERIFY2(c.left() > s.right() && s.left() > a.right(), qPrintable(QStringLiteral("order address %1..%2, search %3..%4, chevron %5..%6").arg(a.left()).arg(a.right()).arg(s.left()).arg(s.right()).arg(c.left()).arg(c.right())));
-        // aligned to the right edge like the search field used to be: 1 window border + 3 toolbar padding + 8 of margin
-        QCOMPARE(w.width() - 1 - (c.right() + 1), 11);
-        // same gaps as the existing ones of the row: 8 px between address and search, 8 between search and chevron
+        auto* plus = named<QToolButton>(w, "explorerNewTab");
+        auto* minimize = named<QToolButton>(w, "explorerMinimize");
+        auto* search = named<QLineEdit>(w, "explorerSearch");
+        auto* address = named<QWidget>(w, "explorerAddress");
+        QVERIFY(title && tabs && nav && adv && plus && minimize && search && address);
+        const auto in = [&](QWidget* x, QWidget* ref) { return QRect(x->mapTo(ref, QPoint()), x->size()); };
+        QVERIFY2(title->isAncestorOf(adv) && !nav->isAncestorOf(adv), "the button lives in the title strip, not in the address row");
+        QVERIFY2(adv->isVisible(), "the button never disappears (760 px)");
+        const QRect c = in(adv, title);
+        // plate 28x28 (logical, scales with the DPR), 8 px from the strip's left edge, 8 below its top (centred on the 31 px tab body), above the divider
+        QCOMPARE(c, QRect(8, 8, 28, 28));
+        QVERIFY(c.bottom() < title->height() - 1);
+        // before the first tab with the 6 px gap of the reference, and nothing overlaps it: not the tabs, not the + button, not the caption buttons
+        const QRect t = in(tabs, title);
+        QCOMPARE(t.left() - (c.right() + 1), 6);
+        QVERIFY2(tabs->count() >= 7, "fixture");
+        QVERIFY(in(plus, title).left() > c.right() && in(minimize, title).left() > c.right());
+        for(int i = 0; i < tabs->count(); ++i) {
+            const QRect tr = tabs->tabRect(i).translated(t.topLeft());
+            if(tr.isValid() && tabs->rect().intersects(tabs->tabRect(i)))   // scrolled-out tabs are clipped by the tab bar itself
+                QVERIFY2(tr.intersected(t).left() > c.right(), qPrintable(QStringLiteral("tab %1 overlaps the button").arg(i)));
+        }
+        QVERIFY2(!c.intersects(in(plus, title)) && !c.intersects(in(minimize, title)), "overlap with + / caption buttons");
+        QVERIFY2(in(plus, title).left() >= t.left(), "the + button follows the tabs");
+        // the search field has its measured 253 px back (wave 11 had taken 48) and ends 11 px from the window edge as before wave 11
+        const QRect s = in(search, &w), a = in(address, &w);
+        QCOMPARE(s.width(), 253);
+        QCOMPARE(w.width() - 1 - (s.right() + 1), 11);
         QCOMPARE(s.left() - (a.right() + 1), 8);
-        QCOMPARE(c.left() - (s.right() + 1), 8);
-        // 40x40 plate inside the 48 px row, centred vertically
-        QCOMPARE(c.size(), QSize(40, 40));
-        QVERIFY2(qAbs((c.top() - navBox.top()) - (48 - c.height()) / 2) <= 1 && c.bottom() < navBox.top() + 48, "centred in the 48 px row");
-        // (1) glyph 20 -> 34 (x1.7)
-        QCOMPARE(adv->iconSize(), QSize(34, 34));
-        // (3) the search field gave up the button width + the gap (253 -> 205); the address field keeps its place (it expands into what is left)
-        QCOMPARE(s.width(), 253 - (c.width() + 8));
         QVERIFY2(a.width() >= 160, "the address bar keeps its minimum width");
-        QCOMPARE(s.height(), 32);
-        // the command bar is not wider than before and nothing of it overlaps: More, then Details, left to right, inside the bar
-        const QRect m = box(more), d = box(details);
-        QVERIFY2(m.right() < d.left() && d.right() < box(commands).right(), "command bar order / overflow");
-        // (4) behaviour kept: tooltip, accessible name, focus, menu
+        // behaviour kept: name, tooltip, focus, menu (the same application menu: 7 entries), instant popup
         QCOMPARE(adv->accessibleName(), QStringLiteral("Menu avançado"));
         QCOMPARE(adv->toolTip(), QStringLiteral("Menu avançado"));
-        QVERIFY(adv->focusPolicy() != Qt::NoFocus && adv->menu());
+        QVERIFY(adv->focusPolicy() == Qt::StrongFocus && adv->menu());
         QCOMPARE(adv->popupMode(), QToolButton::InstantPopup);
-        // pixel check of the glyph: ink inside the plate, centred, about 1.7x the old 20 px glyph
-        parkMouseAway(w);
-        const QImage im = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
-        const qreal r = w.devicePixelRatioF();
-        const QRect dev(QPoint(qRound(c.left() * r), qRound(c.top() * r)), QSize(qRound(c.width() * r), qRound(c.height() * r)));
-        const QColor bg = im.pixelColor(dev.left() + 1, dev.top() + 1);
-        QRect ink;
-        for(int y = dev.top(); y <= dev.bottom(); ++y) for(int x = dev.left(); x <= dev.right(); ++x) {
-            const QColor p = im.pixelColor(x, y);
-            if(qAbs(p.red() - bg.red()) + qAbs(p.green() - bg.green()) + qAbs(p.blue() - bg.blue()) > 90) ink |= QRect(x, y, 1, 1);
-        }
-        QVERIFY2(!ink.isNull(), "no glyph painted in the chevron button");
-        qInfo("CHEVRON %s %d: button %d,%d %dx%d logical; ink %.1fx%.1f logical, centre dx %.2f dy %.2f", dark ? "dark" : "light", width, c.x(), c.y(), c.width(), c.height(), ink.width() / r, ink.height() / r,
-              (ink.x() + ink.width() / 2.0 - (dev.x() + dev.width() / 2.0)) / r, (ink.y() + ink.height() / 2.0 - (dev.y() + dev.height() / 2.0)) / r);
-        QVERIFY2(ink.width() / r >= 8.5 && ink.width() / r <= 24, "glyph width out of the 1.7x range");
-        QVERIFY2(qAbs(ink.x() + ink.width() / 2.0 - (dev.x() + dev.width() / 2.0)) / r <= 1.0, "glyph not centred horizontally");
-        QVERIFY2(qAbs(ink.y() + ink.height() / 2.0 - (dev.y() + dev.height() / 2.0)) / r <= 2.0, "glyph not centred vertically");
+        QCOMPARE(adv->menu()->actions().size(), 7);
+        QCOMPARE(adv->menu(), named<QAction>(w, "actionMenu")->menu());
     }
-    // The menu the chevron opens hangs from the button with its right edge on the button's right edge and stays on the screen.
-    void advancedMenuIsAnchoredByItsRightCorner() {
+    // Colours by pixel (normal / hover / menu open), plate radius, chevron size and centre, contrast and the keyboard focus ring, in both themes.
+    // Dark values were measured on the user's references (.state/p8/w19-in/ref-menu-*.png: plate #3c3c3c, hover #004b74, chevron #d2e3fb, 28 px, r 8).
+    void advancedButtonColoursGlyphAndFocusRing_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void advancedButtonColoursGlyphAndFocusRing() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        const auto& tk = ExplorerTokens::tabMenu(dark);
+        const auto& strip = ExplorerTokens::chrome(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        auto* adv = named<QToolButton>(w, "explorerAdvanced"); QVERIFY(adv);
+        const qreal r = w.devicePixelRatioF();
+        const QPoint origin = adv->mapTo(&w, QPoint());
+        const auto px = [&](const QImage& im, double lx, double ly) { return im.pixelColor(qRound((origin.x() + lx) * r), qRound((origin.y() + ly) * r)); };
+        const auto grab = [&] { return w.grab().toImage().convertToFormat(QImage::Format_RGB32); };
+        const auto close = [](const QColor& a, const QString& hex, int tol = 3) { const QColor b(hex); return qAbs(a.red() - b.red()) + qAbs(a.green() - b.green()) + qAbs(a.blue() - b.blue()) <= tol; };
+        // glyph ink: pixels far from the plate colour inside the plate (rounded-corner AA pixels are excluded by the 6 px inset); returns bbox + the pixel closest to the glyph colour
+        struct Ink { QRectF box; QColor peak; };
+        const auto ink = [&](const QImage& im, const QString& plate, const QString& glyph) {
+            Ink k; QRect bb; double best = 1e9; const QColor pl(plate), g(glyph);
+            for(int y = qRound(6 * r); y < qRound(22 * r); ++y) for(int x = qRound(6 * r); x < qRound(22 * r); ++x) {
+                const QColor p = im.pixelColor(qRound(origin.x() * r) + x, qRound(origin.y() * r) + y);
+                if(qAbs(p.red() - pl.red()) + qAbs(p.green() - pl.green()) + qAbs(p.blue() - pl.blue()) > 60) bb |= QRect(x, y, 1, 1);
+                const double d = qAbs(p.red() - g.red()) + qAbs(p.green() - g.green()) + qAbs(p.blue() - g.blue());
+                if(d < best) { best = d; k.peak = p; }
+            }
+            k.box = QRectF(bb.x() / r, bb.y() / r, bb.width() / r, bb.height() / r);
+            return k;
+        };
+        // ---- normal
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(60);
+        QImage im = grab();
+        QVERIFY2(close(px(im, 5, 14), QString::fromLatin1(tk.plate)), qPrintable(QStringLiteral("normal plate %1, want %2").arg(px(im, 5, 14).name(), QString::fromLatin1(tk.plate))));
+        // radius 8: the plate corner pixel is the strip, the pixel 8 px along the top edge is plate
+        QVERIFY2(close(px(im, 0.5, 0.5), QString::fromLatin1(strip.stripBg), 6), "square corner: the plate must be rounded (radius 8)");
+        QVERIFY2(close(px(im, 8, 0.5), QString::fromLatin1(tk.plate), 12) || close(px(im, 9, 0.5), QString::fromLatin1(tk.plate), 12), "top edge reaches the plate after the radius");
+        Ink k = ink(im, QString::fromLatin1(tk.plate), QString::fromLatin1(tk.glyph));
+        // reference chevron: ~8 px wide, ~5 px tall (ink x 16..23, y 17..21 of a 28 px plate at 6,6), centred (+-1 px)
+        QVERIFY2(k.box.width() >= 7 && k.box.width() <= 10, qPrintable(QStringLiteral("glyph width %1").arg(k.box.width())));
+        QVERIFY2(k.box.height() >= 4 && k.box.height() <= 6.5, qPrintable(QStringLiteral("glyph height %1").arg(k.box.height())));
+        QVERIFY2(qAbs(k.box.center().x() - 14) <= 1.0 && qAbs(k.box.center().y() - 14) <= 1.0, "glyph centred on the plate");
+        QVERIFY2(close(k.peak, QString::fromLatin1(tk.glyph), 60), "glyph colour");
+        QVERIFY2(contrast(QColor(QString::fromLatin1(tk.glyph)), QColor(QString::fromLatin1(tk.plate))) >= 3.0, "glyph contrast, normal");
+        QVERIFY2(contrast(QColor(QString::fromLatin1(tk.glyphHover)), QColor(QString::fromLatin1(tk.hover))) >= 3.0, "glyph contrast, hover");
+        QVERIFY2(contrast(QColor(QString::fromLatin1(tk.glyphHover)), QColor(QString::fromLatin1(tk.pressed))) >= 3.0, "glyph contrast, pressed");
+        QVERIFY2(contrast(QColor(QString::fromLatin1(tk.focus)), QColor(QString::fromLatin1(tk.plate))) >= 3.0 && contrast(QColor(QString::fromLatin1(tk.focus)), QColor(QString::fromLatin1(strip.stripBg))) >= 3.0, "focus ring contrast");
+        QVERIFY2(contrast(QColor(QString::fromLatin1(tk.plate)), QColor(QString::fromLatin1(strip.stripBg))) >= 1.1, "the plate is visible against the strip");
+        QVERIFY(!close(px(im, 1, 14), QString::fromLatin1(tk.focus)));   // no ring without keyboard focus
+        // ---- hover
+        QTest::mouseMove(adv, QPoint(14, 14)); QTest::qWait(80);
+        im = grab();
+        QVERIFY2(close(px(im, 5, 14), QString::fromLatin1(tk.hover)), qPrintable(QStringLiteral("hover plate %1, want %2").arg(px(im, 5, 14).name(), QString::fromLatin1(tk.hover))));
+        k = ink(im, QString::fromLatin1(tk.hover), QString::fromLatin1(tk.glyphHover));
+        QVERIFY2(close(k.peak, QString::fromLatin1(tk.glyphHover), 60), "glyph colour, hover");
+        QVERIFY2(qAbs(k.box.center().x() - 14) <= 1.0 && k.box.width() >= 7, "glyph unchanged by hover");
+        // ---- menu open = pressed plate
+        bool ran = false;
+        QTimer::singleShot(200, adv->menu(), [&] {
+            const auto closeMenu = qScopeGuard([&] { adv->menu()->close(); });
+            ran = true;
+            QVERIFY(adv->menu()->isVisible());
+            const QImage open = grab();
+            QVERIFY2(close(px(open, 5, 14), QString::fromLatin1(tk.pressed)), qPrintable(QStringLiteral("open plate %1, want %2").arg(px(open, 5, 14).name(), QString::fromLatin1(tk.pressed))));
+        });
+        adv->showMenu();
+        QVERIFY(ran);
+        // ---- keyboard focus ring: 2 px in the focus colour on the plate edge, only for keyboard focus
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(60);
+        w.activateWindow();
+        adv->setFocus(Qt::TabFocusReason); QTest::qWait(80);
+        QVERIFY(adv->hasFocus());
+        im = grab();
+        QVERIFY2(close(px(im, 1.0, 14), QString::fromLatin1(tk.focus), 12), qPrintable(QStringLiteral("focus ring %1, want %2").arg(px(im, 1.0, 14).name(), QString::fromLatin1(tk.focus))));
+        QVERIFY2(close(px(im, 14, 1.0), QString::fromLatin1(tk.focus), 12), "focus ring, top edge");
+        QVERIFY2(close(px(im, 5, 14), QString::fromLatin1(tk.plate)), "the inside of the plate keeps its colour under the ring");
+        qInfo("TABMENU %s dpr %.2f: plate %s hover %s glyph %.1fx%.1f", dark ? "dark" : "light", r, tk.plate, tk.hover, k.box.width(), k.box.height());
+    }
+    // The menu opens BELOW the button (left edge on the button's left edge, Chrome style) and stays on the screen.
+    void advancedMenuOpensBelowTheButton() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
         startWindow(w);
-        w.resize(780, 642); w.move(0, 0); QTest::qWait(120);   // inside the 800 px offscreen screen
+        w.resize(900, 642); w.move(0, 0); QTest::qWait(120);
         auto* adv = named<QToolButton>(w, "explorerAdvanced"); QVERIFY(adv && adv->menu());
         QMenu* menu = adv->menu();
         bool ran = false;
@@ -732,29 +815,59 @@ private Q_SLOTS:
             const auto close = qScopeGuard([&] { menu->close(); });
             ran = true;
             QVERIFY(menu->isVisible());
-            const QPoint corner = adv->mapToGlobal(adv->rect().bottomRight());
+            const QPoint below = adv->mapToGlobal(adv->rect().bottomLeft());
             const QRect screen = adv->screen()->availableGeometry();
-            // (at DPR 1.5/2 the 800 px offscreen screen is narrower than the 760 px minimum window: then the screen clamp wins, below)
-            if(corner.x() <= screen.right())
-                QVERIFY2(qAbs(menu->geometry().right() - corner.x()) <= 1, qPrintable(QStringLiteral("menu right %1, button right %2").arg(menu->geometry().right()).arg(corner.x())));
-            QVERIFY2(menu->geometry().top() >= adv->mapToGlobal(adv->rect().bottomLeft()).y() - 2, "the menu hangs below the button");
+            QVERIFY2(qAbs(menu->geometry().left() - below.x()) <= 1, qPrintable(QStringLiteral("menu left %1, button left %2").arg(menu->geometry().left()).arg(below.x())));
+            QVERIFY2(menu->geometry().top() >= below.y() - 2 && menu->geometry().top() <= below.y() + 6, qPrintable(QStringLiteral("menu top %1, button bottom %2").arg(menu->geometry().top()).arg(below.y())));
             QVERIFY2(menu->geometry().left() >= screen.left() && menu->geometry().right() <= screen.right(), "the menu stays on the screen");
         });
         adv->showMenu();
         QVERIFY(ran);
     }
-    // Tab order = visual order, left to right: address bar, search field, THEN the chevron, then the command bar.
-    void tabGoesFromTheSearchFieldToTheChevron() {
+    // Tab order = visual order, top-left first: the button is now the FIRST stop (the stop before it, wrapping around, is the last of the command
+    // bar), no longer the one after the search field.
+    void tabStartsAtTheAdvancedButton() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path()));
         startWindow(w);
-        auto* search = named<QLineEdit>(w, "explorerSearch");
         auto* adv = named<QToolButton>(w, "explorerAdvanced");
-        QVERIFY(search && adv);
-        QWidget* next = search->nextInFocusChain();
-        while(next && next != adv && (next->focusPolicy() == Qt::NoFocus || !next->isVisibleTo(&w) || search->isAncestorOf(next))) next = next->nextInFocusChain();
-        QCOMPARE(next, static_cast<QWidget*>(adv));
+        auto* search = named<QLineEdit>(w, "explorerSearch");
+        auto* more = named<QToolButton>(w, "explorerMore");
+        QVERIFY(adv && search && more);
+        const auto focusable = [&](QWidget* x) { return x->focusPolicy() != Qt::NoFocus && x->isVisibleTo(&w) && x->isEnabled(); };
+        const auto step = [&](QWidget* from, bool forward) {
+            QWidget* n = forward ? from->nextInFocusChain() : from->previousInFocusChain();
+            while(n && n != from && (!focusable(n) || from->isAncestorOf(n))) n = forward ? n->nextInFocusChain() : n->previousInFocusChain();
+            return n;
+        };
+        QCOMPARE(step(adv, false), static_cast<QWidget*>(more));   // wrap-around: after the command bar comes the button again
+        QVERIFY2(step(search, true) != adv, "the search field no longer leads to the chevron");
+        QVERIFY(adv->focusPolicy() == Qt::StrongFocus);
+    }
+    // Window management the strip already had must not regress with the new button: double click on empty strip toggles maximise, the + button
+    // opens a tab at the end of the strip, and a click on the button opens the menu instead of starting a window move/maximise.
+    void titleStripKeepsDragNewTabAndMaximise() {
+        setScheme(false);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        auto* title = named<QWidget>(w, "explorerTitleBar");
+        auto* tabs = named<QTabBar>(w, "explorerTabs");
+        auto* plus = named<QToolButton>(w, "explorerNewTab");
+        auto* adv = named<QToolButton>(w, "explorerAdvanced");
+        QVERIFY(title && tabs && plus && adv);
+        const int before = tabs->count();
+        QTest::mouseClick(plus, Qt::LeftButton, {}, plus->rect().center()); QTest::qWait(150);
+        QCOMPARE(tabs->count(), before + 1);
+        QVERIFY2(plus->mapTo(title, QPoint()).x() >= tabs->mapTo(title, QPoint()).x() + tabs->tabRect(tabs->count() - 1).right(), "the + button follows the last tab");
+        QVERIFY(!w.isMaximized());
+        const QRect btn(adv->mapTo(title, QPoint()), adv->size());
+        QTest::mouseDClick(title, Qt::LeftButton, {}, QPoint(title->width() - 200, 20));   // empty strip, right of the + button
+        QTRY_VERIFY(w.isMaximized());
+        QTest::mouseDClick(title, Qt::LeftButton, {}, QPoint(btn.right() + 3, 20));          // the 6 px gap between the button and the first tab
+        QTRY_VERIFY(!w.isMaximized());
+        w.resize(1104, 642);
     }
 private Q_SLOTS:
     // Evidence for docs/fidelity (not an assertion): with W11_SHOTS_DIR set, saves the whole window, the open Visualizar menu and the open chevron menu.
@@ -781,6 +894,54 @@ private Q_SLOTS:
             };
             popup("explorerView", QStringLiteral("-menu-view.png"));
             popup("explorerAdvanced", QStringLiteral("-menu-chevron.png"));
+        }
+    }
+    // Evidence of wave 19 (not an assertion): with W19_SHOTS_DIR set, saves the whole window, the top-left strip in normal / hover / keyboard focus / menu
+    // open, and the command bar (normal and hover on the Copiar/Colar/Mais buttons), per theme at the current DPR.
+    void captureWave19Evidence() {
+        const QByteArray dir = qgetenv("W19_SHOTS_DIR");
+        if(dir.isEmpty()) QSKIP("W19_SHOTS_DIR not set");
+        for(const bool dark : {false, true}) {
+            setScheme(dark);
+            QTemporaryDir fx; QVERIFY(fx.isValid());
+            MainWindow w(fp(fx.path()));
+            startWindow(w);
+            w.resize(1104, 500); QTest::qWait(200);
+            w.addTab(fp(fx.path())); w.addTab(fp(fx.path())); QTest::qWait(250);
+            const QString tag = QStringLiteral("%1/%2-dpr%3").arg(QString::fromUtf8(dir), dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr());
+            auto* adv = named<QToolButton>(w, "explorerAdvanced"); QVERIFY(adv);
+            const qreal r = w.devicePixelRatioF();
+            const auto strip = [&](const QString& name) {
+                const QImage im = w.grab().toImage();
+                QVERIFY(im.copy(0, 0, qRound(460 * r), qRound(90 * r)).save(tag + QStringLiteral("-strip-") + name + QStringLiteral(".png")));
+            };
+            parkMouseAway(w); QVERIFY(w.grab().save(tag + QStringLiteral("-window.png")));
+            strip(QStringLiteral("normal"));
+            QTest::mouseMove(adv, QPoint(14, 14)); QTest::qWait(80); strip(QStringLiteral("hover"));
+            parkMouseAway(w); w.activateWindow(); adv->setFocus(Qt::TabFocusReason); QTest::qWait(80); strip(QStringLiteral("focus"));
+            QTimer::singleShot(250, adv->menu(), [&] {
+                const QImage im = w.grab().toImage();
+                im.copy(0, 0, qRound(460 * r), qRound(90 * r)).save(tag + QStringLiteral("-strip-open.png"));
+                adv->menu()->grab().save(tag + QStringLiteral("-menu.png"));
+                adv->menu()->close();
+            });
+            adv->showMenu();
+            adv->clearFocus(); parkMouseAway(w);
+            const auto bar = [&](const QString& name) {
+                auto* commands = w.findChild<QToolBar*>(QStringLiteral("explorerCommands")); QVERIFY(commands);
+                const QImage im = w.grab().toImage();
+                const QRect rc(commands->mapTo(&w, QPoint()), commands->size());
+                QVERIFY(im.copy(QRect(rc.x() * r, rc.y() * r, rc.width() * r, rc.height() * r)).save(tag + QStringLiteral("-cmdbar-") + name + QStringLiteral(".png")));
+            };
+            bar(QStringLiteral("normal"));
+            for(const char* n : {"explorerMore", "explorerNew"}) {
+                auto* b = named<QToolButton>(w, n); QVERIFY(b);
+                QTest::mouseMove(b, b->rect().center()); QTest::qWait(100); bar(QString::fromLatin1(n));
+            }
+            parkMouseAway(w);
+            auto* more = named<QToolButton>(w, "explorerMore"); QVERIFY(more && more->menu());
+            QTimer::singleShot(250, more->menu(), [&] { more->menu()->grab().save(tag + QStringLiteral("-more-menu.png")); more->menu()->close(); });
+            more->showMenu();
         }
     }
 private:

@@ -141,7 +141,6 @@ Legibility legibility(const QImage& image, const QRect& region, const QColor& bg
 // their four hashes were re-recorded for that shift (tst_bars measures the on-screen centres against the Windows capture).
 QMap<QString, QByteArray> fluentIconHashes() {
     return {
-        {QStringLiteral("explorerAdvanced"), QByteArrayLiteral("47835220bd9d6ba8a4d1281273efcb407b1465c6")},
         {QStringLiteral("explorerCopy"), QByteArrayLiteral("c613be5e8552e792d5c2f42972a49658df3fc071")},
         {QStringLiteral("explorerCut"), QByteArrayLiteral("fbcfd367b8969e9de1ee21ad8f8d7f9eb1cebbd0")},
         {QStringLiteral("explorerDelete"), QByteArrayLiteral("d37b4a4b1b96437a4fde51251f396df2cf6fe61a")},
@@ -265,10 +264,10 @@ private Q_SLOTS:
         QVERIFY(qAbs(addressX - 202) <= 2);
         QVERIFY(qAbs(addressEnd - 831) <= 2);
         QVERIFY(qAbs(searchX - 839) <= 2);
-        // wave 11 (user): the search field gave up 48 px (the 40 px chevron plate + the 8 px gap) to the advanced-menu button: it starts where it started
-        // (839) and ends at 1044 instead of 1092; the chevron button takes 1052..1092, still 12 px from the client edge.
-        QVERIFY(qAbs(searchEnd - 1044) <= 2);
-        QCOMPARE(search->width(), 205);
+        // wave 19 (user: the advanced menu moves to the top-left of the strip): the search field has its measured 253 px back (wave 11 had cut it to 205
+        // to make room for the button on the right): it ends at 1092 again.
+        QVERIFY(qAbs(searchEnd - 1092) <= 2);
+        QCOMPARE(search->width(), 253);
         const QImage im = shot(w.get(), QStringLiteral("light-top-geometry"));
         QCOMPARE(hex(im, addressX - 1, 52), QStringLiteral("#f0f5fa"));
         QCOMPARE(hex(im, addressX + 2, 52), QStringLiteral("#fbfcfd"));
@@ -286,8 +285,8 @@ private Q_SLOTS:
         QCOMPARE(hex(im, 700, 88), QStringLiteral("#bfcbda"));     // divider y=88
         QCOMPARE(hex(im, 700, 100), QStringLiteral("#ffffff"));    // command bar
         QCOMPARE(hex(im, 700, 135), QStringLiteral("#c0cbda"));    // divider y=135
-        QCOMPARE(hex(im, 30, 12), QStringLiteral("#f0f5f9"));      // active tab (x=11..246 in the reference)
-        QCOMPARE(hex(im, 30, 12 + 0), im.pixelColor(30, 30).name());   // tab continues down to the address row
+        QCOMPARE(hex(im, 64, 12), QStringLiteral("#f0f5f9"));      // active tab (x=11..246 in the reference; wave 19: 34 px further right, after the advanced-menu button)
+        QCOMPARE(hex(im, 64, 12 + 0), im.pixelColor(64, 30).name());   // tab continues down to the address row
         auto* addr = w->findChild<QWidget*>(QStringLiteral("explorerAddress")); QVERIFY(addr);
         // The breadcrumb text can reach the far right when the (random) temp path is long, so a single probe column is
         // flaky: require the field colour on most of the far-right stretch of the row.
@@ -301,7 +300,7 @@ private Q_SLOTS:
     void lightTabIsClearlyLighterThanTheStrip() {
         auto w = open(lightPalette());
         const QImage im = shot(w.get(), QStringLiteral("light-tab"));
-        QVERIFY(im.pixelColor(30, 12).lightness() > im.pixelColor(700, 12).lightness());
+        QVERIFY(im.pixelColor(64, 12).lightness() > im.pixelColor(700, 12).lightness());   // wave 19: x 64 = first tab, after the button
     }
     void dividerJoinsOnlyTheSelectedTab_data() {
         QTest::addColumn<bool>("dark");
@@ -883,35 +882,29 @@ private Q_SLOTS:
         QVERIFY(folderOptions().isEmpty());
         preferences().first()->close();
     }
+    // Wave 19: the button is painted by hand (TabMenuButton, no icon): the chevron still points DOWN (its vertex is below the arms' ends) and the
+    // names/tooltip are kept. (Wave 11 compared an icon pixmap against the mirrored chevron-up at 34 px: the icon is gone.)
     void advancedChevronPointsDownAsTheMirrorOfTheOldUpChevron() {
         auto w = open(lightPalette());
         auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
         QVERIFY(advanced);
-        QCOMPARE(advanced->iconSize(), QSize(34, 34));   // wave 11: 20 x 1.7 (the glyph below is still compared at the 20 px design size)
-        const auto render = [](const QIcon& icon) {
-            QImage image = icon.pixmap(QSize(20, 20)).toImage().convertToFormat(QImage::Format_ARGB32);
-            return image;
-        };
-        const QImage now = render(advanced->icon());
-        const QImage up = render(PCManFM::ExplorerIcons::icon(QStringLiteral("chevron-up")));
-        QVERIFY(!now.isNull() && now.size() == up.size() && !up.isNull());
-        // Ink rows at the horizontal centre and at the arms: a "down" chevron has its vertex (lowest ink) at the
-        // centre, so the centre column's ink sits BELOW the arm columns' ink. The old ⌃ was the other way round.
-        const auto meanY = [](const QImage& im, int x0, int x1) {
+        QCOMPARE(advanced->size(), QSize(PCManFM::ExplorerTokens::kTabMenuSize, PCManFM::ExplorerTokens::kTabMenuSize));
+        QTest::mouseMove(w.get(), QPoint(700, 300)); QTest::qWait(60);
+        const QImage im = w->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QPoint o = advanced->mapTo(w.get(), QPoint());
+        const QColor plate(QLatin1String(PCManFM::ExplorerTokens::kTabMenuLight.plate));
+        const auto inkRows = [&](int x0, int x1) {   // mean row of the glyph ink in the columns [x0, x1) of the plate
             double sum = 0, weight = 0;
-            for(int y = 0; y < im.height(); ++y) for(int x = x0; x < x1; ++x) { const int a = qAlpha(im.pixel(x, y)); sum += a * y; weight += a; }
+            for(int y = 6; y < 22; ++y) for(int x = x0; x < x1; ++x) {
+                const QColor p = im.pixelColor(o + QPoint(x, y));
+                const int d = qAbs(p.red() - plate.red()) + qAbs(p.green() - plate.green()) + qAbs(p.blue() - plate.blue());
+                sum += d * y; weight += d;
+            }
             return weight > 0 ? sum / weight : -1.0;
         };
-        const int w20 = now.width();
-        const double centre = meanY(now, w20 / 2 - 1, w20 / 2 + 1), arms = meanY(now, 3, 6);
+        const double centre = inkRows(13, 15), arms = inkRows(9, 11);
         QVERIFY(centre > 0 && arms > 0);
-        QVERIFY2(centre > arms + 2.0, qPrintable(QStringLiteral("vértice não está abaixo: centro=%1 braço=%2").arg(centre).arg(arms)));
-        // The glyph is the vertical mirror of Fluent's chevron-up: same size and same centre of ink.
-        const QImage mirrored = up.mirrored(false, true);
-        int worst = 0;
-        for(int y = 0; y < now.height(); ++y) for(int x = 0; x < now.width(); ++x)
-            worst = qMax(worst, qAbs(qAlpha(now.pixel(x, y)) - qAlpha(mirrored.pixel(x, y))));
-        QVERIFY2(worst <= 24, qPrintable(QStringLiteral("não espelha o ⌃ antigo (diferença máxima de alfa %1)").arg(worst)));
+        QVERIFY2(centre > arms + 1.5, qPrintable(QStringLiteral("vértice não está abaixo: centro=%1 braço=%2").arg(centre).arg(arms)));
         QCOMPARE(advanced->accessibleName(), QStringLiteral("Menu avançado"));
         QCOMPARE(advanced->toolTip(), QStringLiteral("Menu avançado"));
         QVERIFY(!advanced->accessibleName().contains(QStringLiteral("cima"), Qt::CaseInsensitive)
@@ -930,7 +923,7 @@ private Q_SLOTS:
         auto* more = w->findChild<QToolButton*>(QStringLiteral("explorerMore"));
         auto* advanced = w->findChild<QToolButton*>(QStringLiteral("explorerAdvanced"));
         QVERIFY(more && advanced && more->isVisible() && advanced->isVisible());
-        // wave 11: the chevron left the command bar (it is right of the search field on the address row): here the bar ends with Details
+        // wave 11/19: the chevron is not in the command bar (wave 19: it is at the top-left of the title strip): here the bar ends with Details
         QVERIFY(!more->parentWidget()->isAncestorOf(advanced));
         QVERIFY(!advanced->accessibleName().isEmpty() && advanced->focusPolicy() != Qt::NoFocus);
         auto* original = w->findChild<QAction*>(QStringLiteral("actionMenu"));
@@ -1286,7 +1279,7 @@ private Q_SLOTS:
         auto w = open(lightPalette());
         auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
         QVERIFY(s);
-        QCOMPARE(s->size(), QSize(205, PCManFM::ExplorerTokens::kFieldHeight));
+        QCOMPARE(s->size(), QSize(253, PCManFM::ExplorerTokens::kFieldHeight));   // wave 19: 253 again (the chevron left the row)
         QVERIFY(s->isClearButtonEnabled());
         QVERIFY(!s->findChild<QAction*>(QStringLiteral("explorerSearchClear")));
         QVERIFY(s->findChild<QAction*>(QStringLiteral("explorerSearchGlyph")));   // the magnifier is the same action in both sets
@@ -2555,7 +2548,7 @@ private Q_SLOTS:
         QVERIFY2(im.pixelColor(700, 12).lightness() < 70, qPrintable(hex(im, 700, 12)));
         QVERIFY2(im.pixelColor(700, 44).lightness() < 70, qPrintable(hex(im, 700, 44)));
         QVERIFY2(im.pixelColor(700, 100).lightness() < 70, qPrintable(hex(im, 700, 100)));
-        QVERIFY(im.pixelColor(30, 12).lightness() > im.pixelColor(700, 12).lightness());   // active tab still distinct
+        QVERIFY(im.pixelColor(64, 12).lightness() > im.pixelColor(700, 12).lightness());   // wave 19: x 64 = first tab, after the button   // active tab still distinct
         auto* cmd = w->findChild<QToolBar*>(QStringLiteral("explorerCommands"));
         QCOMPARE(cmd->height(), 47);
         auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));

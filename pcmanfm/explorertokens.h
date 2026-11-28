@@ -68,4 +68,26 @@ inline constexpr int kMenuItemHeight = 32;   // partB: item step 32 px (separato
 inline constexpr int kMenuWidth = 339;       // partB B01: context menu of a file
 inline constexpr int kFontPointSize = 9;   // 9 pt == 12 px at 96 dpi (CaptionFont, UNMEASURED beyond registry)
 
+// Wave 19: the "Menu avançado" button at the top-left of the title strip, beside the first tab (a Chrome-style "tab search" square).
+// Dark values are MEASURED on the user's reference captures (.state/p8/w19-in/ref-menu-{sem-hover,hover-azul}.png, 28x28 px, radius 8, 6 px to the
+// first tab): plate #3c3c3c, hover plate #004b74 (dark blue), chevron #d2e3fb (peak of the antialiased ink). The reference has no light theme: the
+// light values are derived (documented in docs/fidelity/chrome-tab-menu.md): a plate one step darker than the Mica strip (#ccdeeb) with a near-black
+// glyph (>= 3:1, in practice > 8:1), a light-blue hover plate (#a8c7fa) with a dark-blue glyph (#041e49).
+struct TabMenuButton {
+    const char* plate;     // normal
+    const char* hover;     // pointer over / keyboard-selected
+    const char* pressed;   // mouse down or its menu open
+    const char* glyph;     // chevron on the normal plate
+    const char* glyphHover;// chevron on the hover/pressed plate
+    const char* focus;     // keyboard focus ring (>= 3:1 against plate and strip)
+};
+inline constexpr TabMenuButton kTabMenuLight{"#b9cddc", "#a8c7fa", "#8fb4f0", "#1b1b1b", "#041e49", "#0067c0"};
+inline constexpr TabMenuButton kTabMenuDark{"#3c3c3c", "#004b74", "#003a5c", "#d2e3fb", "#d2e3fb", "#60cdff"};
+inline constexpr const TabMenuButton& tabMenu(bool dark) { return dark ? kTabMenuDark : kTabMenuLight; }
+inline constexpr int kTabMenuSize = 28;      // logical px (scales with the DPR)
+inline constexpr int kTabMenuRadius = 8;
+inline constexpr int kTabMenuTop = 8;        // plate top below the strip top: centred on the 31 px tab body (rows 7..37)
+inline constexpr int kTabMenuGap = 6;        // plate right edge -> first tab (the reference leaves 6 px)
+inline constexpr int kTabMenuLeft = 8;       // strip left edge -> plate (the strip's existing left margin)
+
 }  // namespace PCManFM::ExplorerTokens
