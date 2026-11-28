@@ -16,6 +16,8 @@
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QGroupBox>
+#include <QGuiApplication>
+#include <QScreen>
 #include <QLabel>
 #include <QMessageBox>
 #include <QPointer>
@@ -97,10 +99,33 @@ public:
 
         loadControls(saved_);
         tabs_->tabBar()->setFocus(Qt::OtherFocusReason);
-        move(window->frameGeometry().center() - rect().center());
     }
 
 protected:
+    // Centred on the window it belongs to, kept inside the screen. (A move() in the constructor used the size BEFORE the layout had run, so the
+    // dialog came out with its top-left corner at the window's centre and its bottom edge off a 1080 px screen.)
+    void setVisible(bool visible) override {
+        if(visible && !placed_) {
+            placed_ = true;
+            layout()->activate();
+            place(size().expandedTo(layout()->totalMinimumSize()));
+            // the dialog skin adds its frame right after the first show: centre again with the final size, unless the user already moved it
+            QTimer::singleShot(0, this, [this] { if(isVisible() && pos() == placedAt_) place(frameSize()); });
+        }
+        QDialog::setVisible(visible);
+    }
+    void place(const QSize& size) {
+        QRect r(QPoint(), size);
+        r.moveCenter(window_->frameGeometry().center());
+        const QScreen* screen = window_->screen() ? window_->screen() : QGuiApplication::primaryScreen();
+        if(screen) {
+            const QRect avail = screen->availableGeometry();
+            r.moveLeft(qMax(avail.left(), qMin(r.left(), avail.right() + 1 - r.width())));
+            r.moveTop(qMax(avail.top(), qMin(r.top(), avail.bottom() + 1 - r.height())));
+        }
+        move(r.topLeft());
+        placedAt_ = pos();
+    }
     // The group illustrations are drawn for the scheme in force: they follow it live.
     bool event(QEvent* event) override {
         if(event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::ThemeChange) refreshGroupGlyphs();
@@ -571,6 +596,8 @@ private:
     Options saved_;
     std::optional<Fm::FolderView::ViewMode> pendingMode_;
     bool clearPending_ = false;
+    bool placed_ = false;
+    QPoint placedAt_;
     QCheckBox* classicMenu_ = nullptr;
     QPushButton* customizeMenu_ = nullptr;
     bool savedClassicMenu_ = false;

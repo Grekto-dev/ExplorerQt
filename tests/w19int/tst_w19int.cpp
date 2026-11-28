@@ -227,6 +227,23 @@ private Q_SLOTS:
         QVERIFY(!w.findChild<QDialog*>(u"explorerFolderOptions"_s)->findChild<QCheckBox*>(u"showRecentFiles"_s)->isChecked());
     }
 
+    // Opções de Pasta is centred on its window and inside the screen (its size is only known after the layout runs).
+    void folderOptionsIsCentredOnItsWindowAndInsideTheScreen() {
+        MainWindow w(fp(dir_.path()));
+        w.show();
+        w.setGeometry(100, 20, 700, 500);
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* d = options(w);
+        QVERIFY(d);
+        QVERIFY(QTest::qWaitForWindowExposed(d));
+        const QRect g = d->frameGeometry(), wg = w.frameGeometry();
+        const QRect avail = d->screen()->availableGeometry();
+        QVERIFY2(avail.contains(g.topLeft()), qPrintable(u"dialog at %1,%2 outside the screen"_s.arg(g.x()).arg(g.y())));
+        if(g.height() <= avail.height()) QVERIFY2(g.bottom() <= avail.bottom(), "bottom edge off the screen");
+        if(g.top() > avail.top()) QVERIFY2(qAbs(g.center().y() - wg.center().y()) <= 3, qPrintable(u"vertical centre %1 vs window %2"_s.arg(g.center().y()).arg(wg.center().y())));
+        QVERIFY2(qAbs(g.center().x() - wg.center().x()) <= 3, qPrintable(u"horizontal centre %1 vs window %2"_s.arg(g.center().x()).arg(wg.center().x())));
+    }
+
     // ---- (b) the corner button, the Início tab and the "+" ---------------------------------------------------------------------------------
     void cornerButtonTabsAndPlusLiveTogetherWithInicio_data() {
         QTest::addColumn<bool>("dark"); QTest::addColumn<int>("width");
