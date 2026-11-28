@@ -125,6 +125,7 @@ QRadioButton::indicator { width:16px; height:16px; border:1px solid @fieldBorder
 QCheckBox::indicator:hover, QRadioButton::indicator:hover, QCheckBox::indicator:focus, QRadioButton::indicator:focus { border-color:@accent@; }   /* hover AND the keyboard focus ring */
 QCheckBox::indicator:checked { background:@accent@; border-color:@accent@; @checkImage@ }
 QCheckBox::indicator:indeterminate { background:@accent@; border-color:@accent@; @dashImage@ }
+QCheckBox::indicator:checked:focus, QCheckBox::indicator:indeterminate:focus { border-color:@text@; }   /* a CHECKED box is accent-filled: the accent focus ring above would not show; the text colour does (integration w19: the privacy boxes are checked by default) */
 QRadioButton::indicator:checked { @dotImage@ }
 QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color:@disabledBorder@; background:transparent; }
 QPushButton { color:@text@; background:@btnFill@; border:1px solid @btnBorder@; border-bottom-color:@btnBottom@; border-radius:4px; padding:2px 12px; }
