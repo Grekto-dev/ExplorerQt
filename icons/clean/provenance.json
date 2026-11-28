@@ -4915,8 +4915,8 @@
     "menu/mais-opcoes/opcoes/icone|normal|dark|100|S5-d1-mais-opcoes"
    ],
    "method": "hand-drawn",
-   "author": "p7-d6",
-   "date": "2026-11-21",
+   "author": "p8-w21",
+   "date": "2026-11-28",
    "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"ink_box_px\": \"16x16\", \"kind\": \"ink + accent\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"primary_ref_box_in_crop\": [20, 191, 44, 215], \"primary_ref_uid\": \"menu/mais-opcoes/panel|normal|light|100|S5-l1-mais-opcoes\", \"reference_theme\": \"light\", \"stroke_px\": 1, \"variant_theme\": \"light\", \"viewBox\": \"0 0 16 16\"}"
   },
   {
@@ -4928,8 +4928,8 @@
     "menu/mais-opcoes/panel|normal|light|100|S5-l1-mais-opcoes"
    ],
    "method": "hand-drawn",
-   "author": "p7-d6",
-   "date": "2026-11-21",
+   "author": "p8-w21",
+   "date": "2026-11-28",
    "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"ink_box_px\": \"16x16\", \"kind\": \"ink + accent\", \"measured_ink_dark\": \"#E0DFDF\", \"measured_ink_light\": \"#555555\", \"primary_ref_uid\": \"menu/mais-opcoes/opcoes/icone|normal|dark|100|S5-d1-mais-opcoes\", \"reference_theme\": \"dark\", \"stroke_px\": 1, \"variant_theme\": \"dark\", \"viewBox\": \"0 0 16 16\"}"
   },
   {

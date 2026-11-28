@@ -137,13 +137,22 @@ public:
                 wrench.cubicTo(0, 20.5, 3.5, 24, 6.5, 21); wrench.lineTo(15, 12.5);
                 wrench.cubicTo(20.5, 13, 24, 8.5, 21, 3); p->drawPath(wrench);
             } else if(name_ == QLatin1String("more-options")) {
+                // Windows 11 "Opções" glyph (Segoe Fluent "Settings", measured in the VM menu, 16x16 ink box): a plain 8-tooth gear outline, 1 px stroke, no
+                // outer circle, plus the accent ring in the middle. Same geometry as icons/clean/svg/settings.svg (16-unit design box; this painter's box is 24).
+                p->save(); p->scale(24.0 / 16.0, 24.0 / 16.0);
+                constexpr qreal kTipRadius = 7.4, kRootRadius = 5.6, kTipHalfAngle = 12.0, kRootHalfAngle = 17.0;
                 QPolygonF gear;
-                for(int i = 0; i < 32; ++i) {
-                    const qreal angle = i * (2 * M_PI / 32);
-                    const qreal radius = i % 4 < 2 ? 10.0 : 8.0;
-                    gear << QPointF(12 + qCos(angle) * radius, 12 + qSin(angle) * radius);
+                for(int k = 0; k < 8; ++k) {
+                    const qreal centre = 90.0 + 45.0 * k;
+                    for(const auto& [radius, half] : {std::pair<qreal, qreal>{kRootRadius, -kRootHalfAngle}, {kTipRadius, -kTipHalfAngle}, {kTipRadius, kTipHalfAngle}, {kRootRadius, kRootHalfAngle}}) {
+                        const qreal angle = qDegreesToRadians(centre + half);
+                        gear << QPointF(8 + radius * qCos(angle), 8 - radius * qSin(angle));
+                    }
                 }
-                p->drawPolygon(gear); p->setPen(QPen(accent,1.5)); p->drawEllipse(QPointF(12,12), 3.5, 3.5);
+                QPen gearPen(ink, 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin); gearPen.setMiterLimit(4);
+                p->setPen(gearPen); p->drawPolygon(gear);
+                p->setPen(QPen(accent, 1.0)); p->drawEllipse(QPointF(8, 8), 2.5, 2.5);
+                p->restore();
             } else {
                 const bool clear = name_ == QLatin1String("more-clear");
                 if(!clear) {

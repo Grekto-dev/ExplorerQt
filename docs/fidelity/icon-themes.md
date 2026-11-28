@@ -258,3 +258,14 @@ Papéis: **167**. Fonte no tema Windows: **Hayden 48** · **Redesenho 109** · *
 ## Histórico
 
 Os documentos de ondas anteriores (`bars-alignment.md`, `hover-states.md`, `lists-wave6.md`, `details-pane.md`, `this-computer-page.md`, `window-corners.md`, `test-sigterm-segfaults.md`, `transient-menus.md`…) citam o tema «clean» e os sabores de build `clean|fluent` (`EXPLORER_ICON_THEME`, CTest `*-clean*`). Isso é **histórico**: a onda 15 removeu o tema como escolha, a opção de build, a caixa «redesenhados» e esses testes; existe um único sabor de build e o `.state/gate.sh` roda um só. A onda 16 trouxe de volta **só a arte** (`icons/clean`, gerador e verificador de clean room) como camada 2 do tema Windows; nenhum seletor voltou (`EXPLORER_ICON_THEME`, `Appearance/IconSet`, `setCleanIconSet`). Os documentos de processo do clean (`icons-clean*.md`, `icon-cleanroom-process.md`) foram apagados com os SVGs.
+
+## Engrenagem do item "Opções" do menu "···" (onda 21)
+
+O ícone do item **Opções** do menu "···" (papel `settings`; no tema Fluent o painter `more-options` de `pcmanfm/explorerchrome.cpp`) é a engrenagem do Windows 11,
+medida na VM (`.state/p8/w19-ref/3-botao-mais/{dark,light}/`, caixa de tinta 16x16, mesma nos dois esquemas): **contorno simples de 8 dentes, traço de 1 px, sem círculo
+externo, com o anel de destaque (6x6 px) no meio**. A versão anterior era menor (14x14 px) e achatada nas pontas (Fluent) ou pesada demais (redesenho, cobertura 76 contra 53).
+Origem: Hayden não tem equivalente (o `settings.ico` do pacote é um ícone colorido de aplicativo, não o glifo Segoe Fluent), então: tema Windows = redesenho próprio
+(`icons/clean/svg/settings[.dark].svg`, polígono de 8 dentes: raio da ponta 7,4, raio da base 5,6, meio ângulo 12° na ponta e 17° na base, centro 8,8; anel r = 2,5);
+tema Fluent = o mesmo polígono no painter. Os dois são testados contra a medida em `tests/chrome/tst_optionsicon.cpp` (`explorer-options-icon`): caixa, centro, cobertura,
+raio das pontas, interior oco, nada fora das pontas (sem círculo), 8 dentes, anel, contraste 3:1 e correlação com os pixels medidos. A caixa do glifo foi medida só a 100 %
+(o menu a 125 % da captura sai da tela): os outros fatores de escala são o mesmo vetor (INFERIDO).
