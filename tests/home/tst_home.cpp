@@ -26,6 +26,7 @@
 #include <QTabBar>
 #include <QTemporaryDir>
 #include <cmath>
+#include <sys/stat.h>
 
 using namespace PCManFM;
 using namespace PCManFM::ExplorerHomeMetrics;
@@ -698,6 +699,35 @@ class HomeStoreTest : public QObject {
 private Q_SLOTS:
     void initTestCase() { QVERIFY(dir.isValid()); }
     void init() { QFile::remove(file()); }
+    // w20 (H4): the history of opened files / frequent folders is owner-only, the first time and after every rewrite, whatever the umask
+    static bool ownerOnly(const QString& path) {
+        const QFile::Permissions p = QFile::permissions(path);
+        const QFile::Permissions others = QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther;
+        return (p & QFileDevice::ReadOwner) && (p & QFileDevice::WriteOwner) && !(p & others);   // rw------- (the file is a usage history)
+    }
+    void homeConfIsWrittenOwnerOnly() {
+        const mode_t old = umask(022);
+        {
+            ExplorerHomeStore s(file());
+            s.recordFolderOpened(QStringLiteral("file:///a"));
+            s.setShowRecent(false);
+            s.flush();
+            QVERIFY(QFileInfo::exists(file()));
+            QVERIFY(ownerOnly(file()));
+            s.setShowFrequent(false);
+            s.flush();                                   // a rewrite of the existing file keeps it private
+            QVERIFY(ownerOnly(file()));
+        }
+        // a file that an older version left world-readable is fixed by the next write
+        QVERIFY(QFile::setPermissions(file(), QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadGroup | QFileDevice::ReadOther));
+        {
+            ExplorerHomeStore s(file());
+            s.setShowRecent(true);
+            s.flush();
+        }
+        umask(old);
+        QVERIFY(ownerOnly(file()));
+    }
     void defaultsAreOn() {
         ExplorerHomeStore s(file());
         QVERIFY(s.showRecent());
@@ -982,6 +1012,116 @@ private Q_SLOTS:
         ExplorerHomeStore::setInstance(nullptr);
         ExplorerGioHomeSource::setXbelPathForTesting(QString());
     }
+
+    // w20 (H3): a page that is not shown does not read the system list again for every folder navigated in any tab; it does it once when it is shown.
+    void aPageThatIsNotShownDoesNotReadTheListForEveryNavigation() {
+        write(QStringLiteral("docs3/a.txt"), "x");
+        write(QStringLiteral("h3.xbel"), xbel({xbelEntry(QUrl::fromLocalFile(p(QStringLiteral("docs3/a.txt"))).toString(), QStringLiteral("2026-11-27T10:00:00Z"))}));
+        ExplorerGioHomeSource::setXbelPathForTesting(p(QStringLiteral("h3.xbel")));
+        QTemporaryDir cfg;
+        ExplorerHomeStore store(cfg.path() + QStringLiteral("/home.conf"));
+        ExplorerHomeStore::setInstance(&store);
+        {
+            ExplorerGioHomeSource source;
+            QSignalSpy spy(&source, &ExplorerHomeSource::changed);
+            QTRY_VERIFY_WITH_TIMEOUT(spy.count() >= 1, 15000);
+            source.setActive(false);
+            QTRY_VERIFY_WITH_TIMEOUT(!source.loading(), 5000);
+            const int reads = explorerHomeXbelReadsForTesting();
+            for(int i = 0; i < 10; ++i) store.recordFolderOpened(QStringLiteral("file:///w20/nav%1").arg(i));   // each navigation: the store changes
+            QTest::qWait(700);                                         // (debounce 120 ms + the worker, if one were started)
+            QCOMPARE(explorerHomeXbelReadsForTesting(), reads);        // not one read while hidden
+            spy.clear();
+            source.setActive(true);                                    // shown again: ONE read, the page is current
+            QTRY_VERIFY_WITH_TIMEOUT(spy.count() >= 1, 15000);
+            QCOMPARE(explorerHomeXbelReadsForTesting(), reads + 1);
+        }
+        ExplorerHomeStore::setInstance(nullptr);
+        ExplorerGioHomeSource::setXbelPathForTesting(QString());
+    }
+
+    // w20 (H3): requests that arrive while a worker runs are folded into ONE more run (one thread at a time), whatever their number.
+    void requestsWhileAWorkerRunsAreCoalesced() {
+        write(QStringLiteral("docs4/a.txt"), "x");
+        write(QStringLiteral("h3b.xbel"), xbel({xbelEntry(QUrl::fromLocalFile(p(QStringLiteral("docs4/a.txt"))).toString(), QStringLiteral("2026-11-27T10:00:00Z"))}));
+        ExplorerGioHomeSource::setXbelPathForTesting(p(QStringLiteral("h3b.xbel")));
+        QTemporaryDir cfg;
+        ExplorerHomeStore store(cfg.path() + QStringLiteral("/home.conf"));
+        ExplorerHomeStore::setInstance(&store);
+        explorerHomeSetStatHookForTesting([](const QString&) { QThread::msleep(250); });   // every build takes a while
+        {
+            const int reads = explorerHomeXbelReadsForTesting();
+            ExplorerGioHomeSource source;
+            QSignalSpy spy(&source, &ExplorerHomeSource::changed);
+            for(int i = 0; i < 12; ++i) { source.refresh(); QTest::qWait(10); }
+            QTRY_VERIFY_WITH_TIMEOUT(spy.count() >= 2 && !source.loading(), 20000);
+            QTest::qWait(800);                                          // nothing else is queued behind
+            const int runs = explorerHomeXbelReadsForTesting() - reads;
+            QVERIFY2(runs <= 2, qPrintable(QStringLiteral("%1 worker runs for 13 requests (one running + one folded)").arg(runs)));
+            QVERIFY(runs >= 2);
+        }
+        explorerHomeSetStatHookForTesting({});
+        ExplorerHomeStore::setInstance(nullptr);
+        ExplorerGioHomeSource::setXbelPathForTesting(QString());
+    }
+
+    // w20 (H3): no stat() of an entry on a remote mount; a time budget for the others (the rest is kept, unverified, not dropped).
+    void remoteMountsAreNeverAskedAndTheStatBudgetStopsTheWork() {
+        for(int i = 0; i < 25; ++i) { write(QStringLiteral("remote/r%1.txt").arg(i), "x"); write(QStringLiteral("local/l%1.txt").arg(i), "x"); }
+        const auto input = [&](const QString& dir) {
+            ExplorerHomeInput in;
+            for(int i = 0; i < 25; ++i) {
+                ExplorerHomeFile f;
+                f.uri = QUrl::fromLocalFile(p(dir + QStringLiteral("/%1%2.txt").arg(dir == QLatin1String("remote") ? QStringLiteral("r") : QStringLiteral("l")).arg(i))).toString();
+                f.accessed = QDateTime(QDate(2026, 11, 20), QTime(10, 0, 0), QTimeZone::UTC).addSecs(i);
+                in.opened.append(f);
+            }
+            in.mountInfoText = QByteArray("100 1 0:50 / ") + p(QStringLiteral("remote")).toUtf8() + QByteArray(" rw,relatime - nfs4 srv:/export rw\n");
+            return in;
+        };
+        QStringList statted;
+        QMutex lock;
+        explorerHomeSetStatHookForTesting([&](const QString& path) { QMutexLocker l(&lock); statted << path; });
+        const ExplorerHomeSnapshot remote = explorerBuildHomeSnapshot(input(QStringLiteral("remote")));
+        QCOMPARE(statted.size(), 0);                                   // not one stat() on the NFS entries
+        QCOMPARE(remote.recent.size(), 25);                            // ... and they are still listed
+        statted.clear();
+        explorerHomeSetStatHookForTesting([&](const QString& path) { { QMutexLocker l(&lock); statted << path; } QThread::msleep(60); });
+        ExplorerHomeInput local = input(QStringLiteral("local"));
+        local.statBudgetMs = 150;
+        QElapsedTimer t;
+        t.start();
+        const ExplorerHomeSnapshot snap = explorerBuildHomeSnapshot(local);
+        QVERIFY2(t.elapsed() < 1200, qPrintable(QString::number(t.elapsed())));
+        QVERIFY2(statted.size() >= 1 && statted.size() <= 6, qPrintable(QString::number(statted.size())));   // 150 ms / 60 ms per stat, not 25
+        QCOMPARE(snap.recent.size(), 25);                              // the unverified rest is kept
+        explorerHomeSetStatHookForTesting({});
+    }
+
+    // w20 (H5): "file://etc/passwd" names the host "etc": never listed or stat()ed as the local "//etc/passwd"; "file://localhost/..." is a local file.
+    void aFileUriWithAForeignHostIsNotAKindOfLocalFile() {
+        write(QStringLiteral("h5/ok.txt"), "x");
+        QStringList seen;
+        QMutex lock;
+        explorerHomeSetStatHookForTesting([&](const QString& path) { QMutexLocker l(&lock); seen << path; });
+        ExplorerHomeInput in;
+        const QStringList uris{QStringLiteral("file://etc/passwd"), QStringLiteral("file://other.example/etc/passwd"),
+                               QStringLiteral("file://localhost") + p(QStringLiteral("h5/ok.txt")), QUrl::fromLocalFile(p(QStringLiteral("h5/ok.txt"))).toString()};
+        for(const QString& uri : uris) {
+            ExplorerHomeFile f;
+            f.uri = uri;
+            f.accessed = QDateTime(QDate(2026, 11, 20), QTime(10, 0, 0), QTimeZone::UTC).addSecs(in.opened.size());
+            in.opened.append(f);
+        }
+        const ExplorerHomeSnapshot snap = explorerBuildHomeSnapshot(in);
+        explorerHomeSetStatHookForTesting({});
+        for(const QString& path : std::as_const(seen)) QVERIFY2(!path.startsWith(QLatin1String("//")) && !path.contains(QLatin1String("etc/passwd")), qPrintable(path));
+        QStringList names;
+        for(const auto& f : snap.recent) names << f.name;
+        QVERIFY2(!names.contains(QStringLiteral("passwd")), qPrintable(names.join(QLatin1Char(','))));
+        QCOMPARE(snap.recent.size(), 2);                                 // file://localhost/... and file:///...: two spellings (two URIs) of a local file
+        for(const auto& f : snap.recent) { QCOMPARE(f.name, QStringLiteral("ok.txt")); QVERIFY(f.local); }
+    }
 };
 
 // ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1092,6 +1232,26 @@ private Q_SLOTS:
         QTRY_VERIFY(w.currentPage() != first && w.currentPage()->isHomePage());
         QCOMPARE(w.currentPage()->title(), QStringLiteral("Início"));
         QCOMPARE(tabBarOf(w)->count(), 2);
+    }
+
+    // w20 (H6): the choice "Abrir novas abas em: Esta pasta" (Behavior/NewTabOpensHome); Início stays the default and Alt+Home always opens Início
+    void newTabOpensTheCurrentFolderWhenChosen() {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        QVERIFY(settings.newTabOpensHome());                    // the default is the measured Windows behaviour
+        settings.setNewTabOpensHome(false);
+        MainWindow w(Fm::FilePath::fromLocalPath(fixture.path().toUtf8().constData()));
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        TabPage* first = w.currentPage();
+        QTRY_VERIFY(first->folder() && first->folder()->isLoaded());
+        w.findChild<QAction*>(QStringLiteral("actionNewTab"))->trigger();
+        QTRY_VERIFY(w.currentPage() != first);
+        QVERIFY(!w.currentPage()->isHomePage());
+        QCOMPARE(w.currentPage()->path(), first->path());
+        QCOMPARE(tabBarOf(w)->count(), 2);
+        w.findChild<QAction*>(QStringLiteral("actionHome"))->trigger();   // Alt+Home: Início, whatever the choice
+        QTRY_VERIFY(w.currentPage()->isHomePage());
+        settings.setNewTabOpensHome(true);
     }
 
     void searchFiltersThePageAndTheStatusFollows() {

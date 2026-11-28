@@ -3,6 +3,7 @@
 #include "explorerhomesource.h"
 #include "explorerhomestore.h"
 #include "explorersafetext.h"
+#include "explorerbreadcrumb.h"
 
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/filepath.h>
@@ -10,7 +11,10 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QElapsedTimer>
 #include <QHash>
+#include <QMutex>
+#include <QMutexLocker>
 #include <QMimeDatabase>
 #include <QPointer>
 #include <QStandardPaths>
@@ -18,6 +22,7 @@
 #include <QUrl>
 #include <QXmlStreamReader>
 #include <algorithm>
+#include <atomic>
 #include <gio/gio.h>
 #include <pthread.h>
 
@@ -39,7 +44,31 @@ QString uriOfLocal(const QString& path) {
     return out;
 }
 
-bool isLocalUri(const QString& uri) { return uri.startsWith(QLatin1String("file:")); }
+bool hasFileScheme(const QString& uri) { return uri.startsWith(QLatin1String("file:")); }
+// w20 (H5): only file:///path (and file://localhost/path) is a local file; "file://etc/passwd" names the HOST "etc", which QUrl::toLocalFile()
+// would turn into the local path "//etc/passwd".
+bool isLocalUri(const QString& uri) {
+    if(!hasFileScheme(uri)) return false;
+    const QString host = QUrl(uri, QUrl::TolerantMode).host();
+    return host.isEmpty() || host.compare(QLatin1String("localhost"), Qt::CaseInsensitive) == 0;
+}
+
+// The local path of a file: URI that isLocalUri() accepted ("file://localhost/x" is /x; QUrl::toLocalFile() would make it the UNC "//localhost/x").
+QString localPathOfUri(const QString& uri) {
+    const QUrl url(uri, QUrl::TolerantMode);
+    return url.host().isEmpty() ? url.toLocalFile() : url.path(QUrl::FullyDecoded);
+}
+
+std::atomic<int> sXbelReads{0};
+std::atomic<int> sStatCalls{0};
+std::function<void(const QString&)> sStatHook;
+QMutex sStatHookMutex;
+void noteStat(const QString& path) {
+    ++sStatCalls;
+    std::function<void(const QString&)> hook;
+    { QMutexLocker lock(&sStatHookMutex); hook = sStatHook; }
+    if(hook) hook(path);
+}
 
 struct KnownFolder { QStandardPaths::StandardLocation loc; const char* role; const char* name; };
 const KnownFolder kKnown[] = {
@@ -118,17 +147,39 @@ QList<ExplorerHomeFile> explorerParseRecentXbel(QIODevice* device, qint64 maxByt
 }
 
 namespace {
+// What one snapshot may spend on the disk: a time budget for all the stat() of the build and the mount table (read once, kernel memory) that
+// tells which local paths lie on a remote/user-space file system, which are never touched (a dead mount parks the thread for good).
+struct StatBudget {
+    QElapsedTimer clock;
+    int budgetMs = 0;
+    CrumbIO::MountTable mounts;
+    bool haveMounts = false;
+    bool spent() const { return budgetMs > 0 && clock.elapsed() >= budgetMs; }
+    bool mayStat(const QString& path) const {
+        if(spent()) return false;
+        return !(haveMounts && mounts.isRemote(QFile::encodeName(path)));
+    }
+};
+
 // Fills name/location/local of a row from its URI; false when the row must be dropped (a local entry that is gone or a folder).
-bool completeFile(ExplorerHomeFile& f, bool allowDir) {
+// A row that may not be asked (remote mount, budget spent) is kept as it is named, unverified: the next refresh looks again.
+bool completeFile(ExplorerHomeFile& f, bool allowDir, StatBudget* budget = nullptr) {
     f.local = isLocalUri(f.uri);
+    if(hasFileScheme(f.uri) && !f.local) return false;   // a host other than this machine: not something to list or stat as a local path
     if(f.local) {
-        const QString path = QUrl(f.uri, QUrl::TolerantMode).toLocalFile();
+        const QString path = localPathOfUri(f.uri);
         if(path.isEmpty()) return false;
         const QFileInfo fi(path);
-        if(!fi.exists()) return false;   // the one stat of the row (this runs off the GUI thread)
-        f.isDir = fi.isDir();
-        if(f.isDir && !allowDir) return false;
-        f.size = f.isDir ? -1 : fi.size();
+        if(!budget || budget->mayStat(path)) {
+            noteStat(path);
+            if(!fi.exists()) return false;   // the one stat of the row (this runs off the GUI thread)
+            f.isDir = fi.isDir();
+            if(f.isDir && !allowDir) return false;
+            f.size = f.isDir ? -1 : fi.size();
+        } else {
+            f.isDir = false;
+            f.size = -1;
+        }
         f.name = fi.fileName();
         f.location = explorerHomeLocationText(fi.absolutePath());
     } else {
@@ -142,6 +193,14 @@ bool completeFile(ExplorerHomeFile& f, bool allowDir) {
 
 ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
     ExplorerHomeSnapshot snap;
+    StatBudget budget;
+    budget.clock.start();
+    budget.budgetMs = in.statBudgetMs;
+    {
+        const QByteArray text = in.mountInfoText.isNull() ? [] { QFile f(QStringLiteral("/proc/self/mountinfo")); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); }()
+                                                           : in.mountInfoText;
+        if(!text.isEmpty()) { budget.mounts = CrumbIO::MountTable::parse(text); budget.haveMounts = true; }
+    }
     // ---- Acesso rápido ----
     QSet<QString> seen;
     for(const auto& pin : in.pins) {
@@ -157,7 +216,10 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
             f.subtitle = explorerHomeParentTextOfUri(pin.path);
         } else {
             const QFileInfo fi(pin.path);
-            if(!fi.isDir()) continue;
+            if(budget.mayStat(pin.path)) {
+                noteStat(pin.path);
+                if(!fi.isDir()) continue;
+            }
             f.uri = uriOfLocal(fi.absoluteFilePath());
             if(f.name.isEmpty()) f.name = fi.fileName();
             f.subtitle = pin.known ? QCoreApplication::translate("PCManFM::ExplorerHome", "Armazenado localmente")
@@ -177,9 +239,13 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
         f.iconRole = QStringLiteral("folder");
         f.local = isLocalUri(uri);
         if(f.local) {
-            const QString path = QUrl(uri, QUrl::TolerantMode).toLocalFile();
+            const QString path = localPathOfUri(uri);
             const QFileInfo fi(path);
-            if(path.isEmpty() || !fi.isDir()) continue;
+            if(path.isEmpty()) continue;
+            if(budget.mayStat(path)) {
+                noteStat(path);
+                if(!fi.isDir()) continue;
+            }
             f.name = fi.fileName().isEmpty() ? path : fi.fileName();
             f.subtitle = explorerHomeLocationText(fi.absolutePath());
         } else {
@@ -196,6 +262,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
         QHash<QString, ExplorerHomeFile> byUri;
         if(!in.xbelPath.isEmpty()) {
             QFile file(in.xbelPath);
+            ++sXbelReads;
             if(file.open(QIODevice::ReadOnly)) {
                 for(const ExplorerHomeFile& f : explorerParseRecentXbel(&file, in.maxXbelBytes, in.maxCandidates)) byUri.insert(f.uri, f);
             }
@@ -211,7 +278,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
         });
         if(all.size() > in.maxCandidates) all = all.mid(0, in.maxCandidates);
         for(ExplorerHomeFile& f : all) {
-            if(completeFile(f, false)) snap.recent.append(f);
+            if(completeFile(f, false, &budget)) snap.recent.append(f);
         }
     }
     // ---- Favoritos ----
@@ -219,7 +286,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
         ExplorerHomeFile f;
         f.uri = uri;
         f.favorite = true;
-        if(completeFile(f, true)) snap.favorites.append(f);
+        if(completeFile(f, true, &budget)) snap.favorites.append(f);
     }
     return snap;
 }
@@ -233,6 +300,13 @@ struct ExplorerGioHomeSource::Private {
     bool loading = false;
     bool active = true;
     bool dirtyWhileInactive = false;
+    // w20 (H3): ONE worker at a time; requests that arrive meanwhile are folded into one more run after it. A worker that does not come
+    // back (a stat() parked on a dead local disk) is declared stuck by the watchdog: it is left behind, and at most kMaxThreads are ever alive.
+    static constexpr int kMaxThreads = 3;
+    int inFlight = 0;
+    bool stuck = false;
+    bool pendingRefresh = false;
+    QTimer watchdog;
     QTimer debounce;
     std::shared_ptr<Fm::Bookmarks> bookmarks;
     QList<QString> pinnedUris;   // pinned by the user (bookmarks)
@@ -291,6 +365,13 @@ ExplorerGioHomeSource::ExplorerGioHomeSource(QObject* parent) : ExplorerHomeSour
     d->debounce.setSingleShot(true);
     d->debounce.setInterval(120);
     connect(&d->debounce, &QTimer::timeout, this, &ExplorerGioHomeSource::refresh);
+    d->watchdog.setSingleShot(true);
+    d->watchdog.setInterval(8000);
+    connect(&d->watchdog, &QTimer::timeout, this, [this] {
+        d->stuck = true;   // the worker is left behind; the next request may start another (up to kMaxThreads alive)
+        d->loading = false;
+        if(d->pendingRefresh && d->active) refresh();
+    });
     connect(d->bookmarks.get(), &Fm::Bookmarks::changed, this, [this] { d->debounce.start(); });
     connect(ExplorerHomeStore::instance(), &ExplorerHomeStore::changed, this, [this] { d->debounce.start(); });
     refresh();
@@ -303,14 +384,28 @@ ExplorerGioHomeSource::~ExplorerGioHomeSource() {
 ExplorerHomeSnapshot ExplorerGioHomeSource::snapshot() const { return d->snap; }
 bool ExplorerGioHomeSource::loading() const { return d->loading; }
 void ExplorerGioHomeSource::setXbelPathForTesting(const QString& path) { sXbelOverride = path; }
+int explorerHomeXbelReadsForTesting() { return sXbelReads.load(); }
+int explorerHomeStatCallsForTesting() { return sStatCalls.load(); }
+void explorerHomeSetStatHookForTesting(std::function<void(const QString&)> hook) { QMutexLocker lock(&sStatHookMutex); sStatHook = std::move(hook); }
 
 void ExplorerGioHomeSource::setActive(bool active) {
     d->active = active;
-    if(active) refresh();   // the list may have changed while another page was shown
+    if(active) refresh();   // the list may have changed while another page was shown (one run, whatever was asked meanwhile)
 }
 
 void ExplorerGioHomeSource::refresh() {
     d->debounce.stop();
+    // w20 (H3): a page that is not shown does not re-read the list for every folder navigated in any tab; it does it once when it is shown again
+    if(!d->active) {
+        d->dirtyWhileInactive = true;
+        return;
+    }
+    d->dirtyWhileInactive = false;
+    if(d->inFlight > 0 && (!d->stuck || d->inFlight >= Private::kMaxThreads)) {
+        d->pendingRefresh = true;   // coalesced: runs when the worker in flight returns
+        return;
+    }
+    d->pendingRefresh = false;
     ExplorerHomeStore* store = ExplorerHomeStore::instance();
     auto* job = new Job;
     job->source = this;
@@ -345,19 +440,29 @@ void ExplorerGioHomeSource::refresh() {
     }
     in.favorites = store->favorites();
     d->loading = true;
+    d->stuck = false;
+    ++d->inFlight;
+    d->watchdog.start();
     pthread_t th;
     pthread_attr_t attr;
     pthread_attr_init(&attr);
     pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
     if(pthread_create(&th, &attr, runJob, job) != 0) {   // out of threads: the page stays as it was, nothing blocks
         d->loading = false;
+        --d->inFlight;
+        d->watchdog.stop();
         delete job;
     }
     pthread_attr_destroy(&attr);
 }
 
 void ExplorerGioHomeSource::deliver(quint64 generation, const ExplorerHomeSnapshot& snap) {
-    if(generation != d->generation) return;   // an older answer
+    if(d->inFlight > 0) --d->inFlight;
+    if(generation != d->generation) {   // an older answer (e.g. of a worker the watchdog gave up on)
+        if(d->inFlight == 0 && d->pendingRefresh && d->active) refresh();
+        return;
+    }
+    d->watchdog.stop();
     ExplorerHomeStore* store = ExplorerHomeStore::instance();
     ExplorerHomeSnapshot s = snap;
     QList<ExplorerHomeFile> recent;
@@ -370,7 +475,9 @@ void ExplorerGioHomeSource::deliver(quint64 generation, const ExplorerHomeSnapsh
     s.shared = d->sharedNow();
     d->snap = s;
     d->loading = false;
+    d->stuck = false;
     Q_EMIT changed();
+    if(d->pendingRefresh && d->active) refresh();   // what was asked while the worker ran: one more run
 }
 
 bool ExplorerGioHomeSource::isPinned(const QString& uri) const {

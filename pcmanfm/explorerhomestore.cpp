@@ -6,6 +6,8 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QPointer>
 #include <QSaveFile>
 #include <QSettings>
@@ -93,6 +95,13 @@ void ExplorerHomeStore::flush() {
     if(!dirty_) return;
     dirty_ = false;
     QDir().mkpath(QFileInfo(path_).absolutePath());
+    // w20 (H4): this file is a usage history (opened files, frequent folders): owner only, from the first byte (the file exists with 0600 before
+    // QSettings' atomic rename, which keeps the permissions of the file it replaces) and again after the write.
+    const QFile::Permissions ownerOnly = QFileDevice::ReadOwner | QFileDevice::WriteOwner;
+    if(!QFileInfo::exists(path_)) {
+        QFile created(path_);
+        if(created.open(QIODevice::WriteOnly)) created.setPermissions(ownerOnly);
+    }
     QSettings s(path_, QSettings::IniFormat);
     s.clear();
     s.setValue(QStringLiteral("Privacy/ShowRecentFiles"), showRecent_);
@@ -124,6 +133,8 @@ void ExplorerHomeStore::flush() {
     }
     s.endArray();
     s.sync();
+    const QFile::Permissions others = QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther;
+    if(QFile::permissions(path_) & others) QFile::setPermissions(path_, ownerOnly);
 }
 
 void ExplorerHomeStore::scheduleSave() {

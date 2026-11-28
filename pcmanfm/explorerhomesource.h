@@ -7,6 +7,7 @@
 #ifndef EXPLORERHOMESOURCE_H
 #define EXPLORERHOMESOURCE_H
 
+#include <QByteArray>
 #include <QDateTime>
 #include <QList>
 #include <QObject>
@@ -85,7 +86,15 @@ struct ExplorerHomeInput {
     QStringList favorites;              // URIs
     int maxXbelBytes = 8 * 1024 * 1024;
     int maxCandidates = 300;            // entries examined for the existence check
+    // w20 (H3): the disk budget of one build. Entries on a remote/user-space file system are never stat()ed (a dead mount would park the
+    // thread for good); after statBudgetMs the remaining entries are kept unverified (the next refresh checks them).
+    int statBudgetMs = 2000;
+    QByteArray mountInfoText;           // null = /proc/self/mountinfo (test seam)
 };
+// Test seams: reads of the system list (xbel) and stat() calls the builds made so far; a hook run before every stat (it may sleep).
+int explorerHomeXbelReadsForTesting();
+int explorerHomeStatCallsForTesting();
+void explorerHomeSetStatHookForTesting(std::function<void(const QString&)> hook);
 // Pure and blocking: the production source runs it on a detached thread. The check of local entries is a stat each.
 ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& input);
 
