@@ -78,10 +78,9 @@ public:
     AttrBox(QWidget* owner, bool readOnly) :
         ExplorerFramedDialog(owner, QCoreApplication::translate("PCManFM::ExplorerProps::AttrDialog", "Aplicando atributos"), ExplorerFramedDialog::classicTheme()), readOnly_(readOnly) {
         setObjectName(QStringLiteral("explorerAttrProgress"));
-        setPalette(ExplorerFramedDialog::classicPalette());
         setFont(QApplication::font());
         // The box owns its look: the application's `QWidget { color }` sheet reaches a child window and wins over a palette.
-        setStyleSheet(QStringLiteral(
+        followApp(QStringLiteral(
             "QDialog#explorerAttrProgress QLabel { color:#1b1b1b; background:transparent; }"
             "QDialog#explorerAttrProgress QPlainTextEdit { background:#fdfdfd; color:#1b1b1b; border:1px solid #d0d0d0; selection-background-color:#0078d4; selection-color:#ffffff; }"
             "QDialog#explorerAttrProgress QProgressBar { background:#e6e6e6; border:1px solid #bcbcbc; border-radius:3px; min-height:14px; max-height:14px; }"
@@ -90,7 +89,8 @@ public:
             "QDialog#explorerAttrProgress QPushButton:default { border-color:#0078d4; }"
             "QDialog#explorerAttrProgress QPushButton:hover { background:#e5f1fb; border-color:#0078d4; }"
             "QDialog#explorerAttrProgress QPushButton:pressed { background:#cce4f7; border-color:#005499; }"
-            "QDialog#explorerAttrProgress QPushButton:disabled { background:#f0f0f0; color:#6a6a6a; border-color:#d9d9d9; }"));
+            "QDialog#explorerAttrProgress QPushButton:disabled { background:#f0f0f0; color:#6a6a6a; border-color:#d9d9d9; }"),
+            QStringLiteral("QPushButton { margin:1px; padding:0 12px; min-width:75px; min-height:23px; } QProgressBar { min-height:14px; max-height:14px; }"));
         auto* lay = new QVBoxLayout(client());
         lay->setContentsMargins(12, 10, 12, 12);
         lay->setSpacing(8);

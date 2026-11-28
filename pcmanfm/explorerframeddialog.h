@@ -42,6 +42,10 @@ public:
     ExplorerDialogChrome* chrome() const { return chrome_; }
     bool hasTitleStrip() const { return titleStrip_; }
     void setTheme(const ExplorerDialogTheme& theme);
+    // Wave 19: the dialog follows the application's scheme (also while it is open). Light keeps the classic Win32 look (body #F0F0F0, `lightSheet` for its
+    // controls, the measured values); dark takes the app's dark dialog palette + the dialog skin's control sheet.
+    void followApp(const QString& lightSheet, const QString& darkExtra = QString());
+    bool followsApp() const { return followApp_; }
     QRect visibleFrame() const { return chrome_->frameRect(); }   // in dialog coordinates
     void setCloseOnDeactivate(bool on) { closeOnDeactivate_ = on; }
     // False: the dialog keeps the position the caller gave it (the default is centred over the parent window).
@@ -66,6 +70,9 @@ private:
     QSize clientSize_;
     bool titleStrip_ = true;
     bool closeOnDeactivate_ = false;
+    bool followApp_ = false;
+    QString lightSheet_, darkExtra_;
+    void applyAppLook();
     bool autoPlace_ = true;
     bool placed_ = false;
     bool activatedOnce_ = false;

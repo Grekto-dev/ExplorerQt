@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerframeddialog.h"
+#include "explorerdialogskin.h"
 #include "explorermessagebox.h"
 
 #include <QApplication>
@@ -94,7 +95,25 @@ void ExplorerFramedDialog::fitToLayout(int width) {
     l->activate();
 }
 
+void ExplorerFramedDialog::followApp(const QString& lightSheet, const QString& darkExtra) {
+    lightSheet_ = lightSheet;
+    darkExtra_ = darkExtra;
+    followApp_ = true;
+    applyAppLook();
+}
+
+void ExplorerFramedDialog::applyAppLook() {
+    const bool dark = ExplorerDialogTheme::paletteIsDark();
+    setTheme(dark ? ExplorerDialogTheme::of(true) : classicTheme());
+    // (the sheet is the dialog's own: the application's `QWidget { color }` reaches a child window and beats a palette). Sheet first, palette second: a new
+    // sheet re-polishes the widget and restores the palette saved before the old one.
+    setStyleSheet(dark ? ExplorerDialogSkin::styleSheetFor(true) + darkExtra_ : lightSheet_);
+    setPalette(dark ? ExplorerDialogSkin::paletteFor(true) : classicPalette());
+    update();
+}
+
 bool ExplorerFramedDialog::event(QEvent* e) {
+    if(e->type() == QEvent::ApplicationPaletteChange && followApp_) QTimer::singleShot(0, this, [this] { applyAppLook(); });   // after Qt resolved the palettes
     if(e->type() == QEvent::WindowActivate) activatedOnce_ = true;
     if(e->type() == QEvent::WindowDeactivate && closeOnDeactivate_ && activatedOnce_) {
         // Wait one turn of the event loop: the activation moves from this window to the next one in two steps.

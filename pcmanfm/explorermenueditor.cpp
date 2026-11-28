@@ -841,7 +841,7 @@ void ExplorerMenuEditor::applyTheme() {
     dark_ = ExplorerAnimation::darkMode();
     const auto& c = ExplorerTokens::chrome(dark_);
     const QString bg = QString::fromLatin1(dark_ ? "#202020" : "#f3f3f3");
-    const QString field = QString::fromLatin1(c.field), text = QString::fromLatin1(c.text), dim = QString::fromLatin1(c.textSecondary);
+    const QString field = QString::fromLatin1(c.field), text = QString::fromLatin1(c.text), dim = QString::fromLatin1(dark_ ? c.textSecondary : "#656565");   // (w19: #6d6d6d on #f3f3f3 measured 4.49:1 on the pixels; secondary text must reach 4.5:1)
     const QString dis = QString::fromLatin1(c.textDisabled), accent = QString::fromLatin1(c.accent), border = QString::fromLatin1(c.commandDivider);
     const QString hover = QString::fromLatin1(c.cmdHover), press = QString::fromLatin1(c.cmdPressed), fieldBorder = QString::fromLatin1(dark_ ? "#5a5a5a" : "#8a8a8a");
     const QString selBg = QString::fromLatin1(dark_ ? "#0a4d7a" : "#cce8ff");

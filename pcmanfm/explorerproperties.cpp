@@ -46,6 +46,7 @@
 #include <QRadioButton>
 #include <QRegularExpression>
 #include <QStackedWidget>
+#include <QTimer>
 #include <QTreeWidget>
 #include <QWindow>
 #include <QFileInfo>
@@ -301,6 +302,97 @@ bool renameEntry(const QString& path, const QString& newName, QString* newPath, 
     return true;
 }
 
+// ---- light / dark tones of Propriedades and of its small windows (w19). Light = the measured Win32 values the window always had (byte for byte);
+// dark = the app's dark dialog tokens. A widget reads its own palette (pinned on the window), so a sub-window and a live theme change just work.
+namespace PropsLook {
+struct Tone {
+    bool dark;
+    QColor body, strip, frameBorder, page, pageBorder, tabIdle, tabBorder;
+    QColor text, textDisabled, ctrlFill, ctrlFillOff, ctrlBorder, ctrlBorderOff, accent, accentInk, focusDots, listFill, listBorder, rule, mark, treeHead, linkText;
+    QColor btnFill, btnBorder, btnHover, btnHoverBorder, btnPressed, btnPressedBorder, btnOffFill, btnOffText, btnOffBorder;
+    QColor fieldBorder, fieldRo, selection, selectionText, rowSelect, rowSelectText, scrollTrack, scrollHandle, tipFill, tipBorder;
+};
+inline bool isDark(const QWidget* w) { return w && w->palette().color(QPalette::Window).lightness() < 128; }
+inline Tone toneOf(bool dark) {
+    Tone t;
+    t.dark = dark;
+    if(!dark) {
+        t.body = QColor(0xf0, 0xf0, 0xf0); t.strip = QColor(0xf0, 0xf4, 0xf9); t.frameBorder = QColor(0x4a, 0x4a, 0x4a); t.page = QColor(0xf9, 0xf9, 0xf9);
+        t.pageBorder = QColor(0xe5, 0xe5, 0xe5); t.tabIdle = QColor(0xf3, 0xf3, 0xf3); t.tabBorder = QColor(0xe5, 0xe5, 0xe5);
+        t.text = QColor(0x1b, 0x1b, 0x1b); t.textDisabled = QColor(0x8a, 0x8a, 0x8a); t.ctrlFill = QColor(0xfd, 0xfd, 0xfd); t.ctrlFillOff = QColor(0xf0, 0xf0, 0xf0);
+        t.ctrlBorder = QColor(0x33, 0x33, 0x33); t.ctrlBorderOff = QColor(0xbb, 0xbb, 0xbb); t.accent = QColor(0x00, 0x67, 0xc0); t.accentInk = Qt::white;
+        t.focusDots = QColor(0x5e, 0x65, 0x70); t.listFill = Qt::white; t.listBorder = QColor(0x83, 0x83, 0x83); t.rule = QColor(0xd5, 0xd5, 0xd5); t.mark = QColor(0x8a, 0x8a, 0x8a);
+        t.treeHead = QColor(0xe5, 0xe5, 0xe5); t.linkText = QColor(0x1e, 0x3a, 0x8a);
+        t.btnFill = QColor(0xfd, 0xfd, 0xfd); t.btnBorder = QColor(0xd0, 0xd0, 0xd0); t.btnHover = QColor(0xe5, 0xf1, 0xfb); t.btnHoverBorder = QColor(0x00, 0x78, 0xd4);
+        t.btnPressed = QColor(0xcc, 0xe4, 0xf7); t.btnPressedBorder = QColor(0x00, 0x54, 0x99); t.btnOffFill = QColor(0xf9, 0xf9, 0xf9); t.btnOffText = QColor(0xa0, 0xa0, 0xa0);
+        t.btnOffBorder = QColor(0xe9, 0xe9, 0xe9);
+        t.fieldBorder = QColor(0xec, 0xec, 0xec); t.fieldRo = QColor(0xf9, 0xf9, 0xf9); t.selection = QColor(0x00, 0x78, 0xd4); t.selectionText = Qt::white;
+        t.rowSelect = QColor(0xcc, 0xe8, 0xff); t.rowSelectText = QColor(0x1b, 0x1b, 0x1b); t.scrollTrack = QColor(0xf0, 0xf0, 0xf0); t.scrollHandle = QColor(0xcd, 0xcd, 0xcd);
+        t.tipFill = QColor(0xf9, 0xf9, 0xf9); t.tipBorder = QColor(0xe9, 0xe9, 0xe9);
+    } else {
+        const ExplorerDialogTheme d = ExplorerDialogTheme::of(true);
+        t.body = d.body; t.strip = d.titleBar; t.frameBorder = d.border; t.page = QColor(0x32, 0x32, 0x32);
+        t.pageBorder = QColor(0x44, 0x44, 0x44); t.tabIdle = QColor(0x2a, 0x2a, 0x2a); t.tabBorder = QColor(0x44, 0x44, 0x44);
+        t.text = QColor(0xf5, 0xf5, 0xf5); t.textDisabled = QColor(0x9a, 0x9a, 0x9a); t.ctrlFill = QColor(0x2b, 0x2b, 0x2b); t.ctrlFillOff = QColor(0x2c, 0x2c, 0x2c);
+        t.ctrlBorder = QColor(0x9b, 0x9b, 0x9b); t.ctrlBorderOff = QColor(0x5a, 0x5a, 0x5a); t.accent = d.accent; t.accentInk = QColor(0, 0, 0);
+        t.focusDots = QColor(0xd0, 0xd0, 0xd0); t.listFill = QColor(0x1f, 0x1f, 0x1f); t.listBorder = QColor(0x6b, 0x6b, 0x6b); t.rule = QColor(0x4d, 0x4d, 0x4d); t.mark = QColor(0xb0, 0xb0, 0xb0);
+        t.treeHead = QColor(0x44, 0x44, 0x44); t.linkText = d.link;
+        t.btnFill = d.msgButtonFill; t.btnBorder = d.msgButtonBorder; t.btnHover = d.msgButtonHover; t.btnHoverBorder = d.msgButtonHoverBorder;
+        t.btnPressed = d.msgButtonPressed; t.btnPressedBorder = d.msgButtonPressedBorder; t.btnOffFill = QColor(0x2c, 0x2c, 0x2c); t.btnOffText = QColor(0x8a, 0x8a, 0x8a);
+        t.btnOffBorder = QColor(0x44, 0x44, 0x44);
+        t.fieldBorder = QColor(0x4a, 0x4a, 0x4a); t.fieldRo = QColor(0x32, 0x32, 0x32); t.selection = QColor(0x1b, 0x5e, 0x96); t.selectionText = Qt::white;
+        t.rowSelect = QColor(0x1b, 0x5e, 0x96); t.rowSelectText = Qt::white; t.scrollTrack = QColor(0x2c, 0x2c, 0x2c); t.scrollHandle = QColor(0x6a, 0x6a, 0x6a);
+        t.tipFill = QColor(0x2b, 0x2b, 0x2b); t.tipBorder = QColor(0x4a, 0x4a, 0x4a);
+    }
+    return t;
+}
+inline Tone toneFor(const QWidget* w) { return toneOf(isDark(w)); }
+// the light palette Propriedades always pinned on itself, and its dark twin
+inline QPalette paletteOf(const Tone& t) {
+    QPalette p;
+    p.setColor(QPalette::Window, t.body); p.setColor(QPalette::Base, t.listFill); p.setColor(QPalette::Button, t.btnFill);
+    for(auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) { p.setColor(role, t.text); if(t.dark) p.setColor(QPalette::Disabled, role, t.textDisabled); }
+    p.setColor(QPalette::Highlight, t.selection); p.setColor(QPalette::HighlightedText, t.selectionText);
+    p.setColor(QPalette::ToolTipBase, t.tipFill); p.setColor(QPalette::ToolTipText, t.text);
+    if(t.dark) p.setColor(QPalette::Link, t.linkText);
+    return p;
+}
+// Style sheet of the window and of the widgets that carry its look (the object names are the ones the window sets).
+inline QString sheetOf(const Tone& t) {
+    QString s = QStringLiteral(R"CSS(
+QDialog#explorerProperties QLabel { color:@text@; background:transparent; }
+QDialog#explorerProperties QLabel:disabled { color:@textDisabled@; }
+QWidget#propsTitle { background:transparent; }
+QFrame#propsPage { background:@page@; border:1px solid @pageBorder@; }
+QFrame#propsPage QWidget#propsPageBody { background:@page@; }
+QFrame#propsSeparator, QFrame#propsExecuteRule { background:@rule@; }
+QDialog#explorerProperties QPushButton { background:@btnFill@; color:@text@; border:1px solid @btnBorder@; border-radius:3px; margin:1px; padding:0; }
+QDialog#explorerProperties QPushButton:default { border-color:@btnHoverBorder@; }
+QDialog#explorerProperties QPushButton:hover { background:@btnHover@; border-color:@btnHoverBorder@; }
+QDialog#explorerProperties QPushButton:pressed { background:@btnPressed@; border-color:@btnPressedBorder@; }
+QDialog#explorerProperties QPushButton:disabled { background:@btnOffFill@; color:@btnOffText@; border-color:@btnOffBorder@; }
+QDialog#explorerProperties QLineEdit { background:@listFill@; color:@text@; border:1px solid @fieldBorder@; border-bottom:1px solid @listBorder@; border-radius:3px; padding:0 3px; selection-background-color:@selection@; selection-color:@selectionText@; }
+QDialog#explorerProperties QLineEdit:read-only { background:@fieldRo@; }
+QDialog#explorerProperties QListWidget, QDialog#explorerProperties QTreeWidget { background:@listFill@; color:@text@; border:1px solid @listBorder@; outline:0; }
+QDialog#explorerProperties QListWidget::item:selected { background:@selection@; color:@selectionText@; }
+QDialog#explorerProperties QTreeWidget::item:selected { background:@rowSelect@; color:@rowSelectText@; }
+QDialog#explorerProperties QHeaderView::section { background:@listFill@; color:@text@; border:0; border-right:1px solid @treeHead@; padding:0 4px; height:23px; }
+QDialog#explorerProperties QScrollBar:vertical { background:@scrollTrack@; width:10px; margin:0; }
+QDialog#explorerProperties QScrollBar::handle:vertical { background:@scrollHandle@; min-height:20px; border-radius:2px; }
+QDialog#explorerProperties QScrollBar::add-line, QDialog#explorerProperties QScrollBar::sub-line { height:0; }
+QToolTip { background:@tipFill@; color:@text@; border:1px solid @tipBorder@; }
+)CSS");
+    const QPair<const char*, QColor> table[] = {
+        {"text", t.text}, {"textDisabled", t.textDisabled}, {"page", t.page}, {"pageBorder", t.pageBorder}, {"rule", t.rule}, {"btnFill", t.btnFill}, {"btnBorder", t.btnBorder},
+        {"btnHover", t.btnHover}, {"btnHoverBorder", t.btnHoverBorder}, {"btnPressed", t.btnPressed}, {"btnPressedBorder", t.btnPressedBorder}, {"btnOffFill", t.btnOffFill},
+        {"btnOffText", t.btnOffText}, {"btnOffBorder", t.btnOffBorder}, {"listFill", t.listFill}, {"fieldBorder", t.fieldBorder}, {"listBorder", t.listBorder},
+        {"selection", t.selection}, {"selectionText", t.selectionText}, {"fieldRo", t.fieldRo}, {"rowSelect", t.rowSelect}, {"rowSelectText", t.rowSelectText},
+        {"treeHead", t.treeHead}, {"scrollTrack", t.scrollTrack}, {"scrollHandle", t.scrollHandle}, {"tipFill", t.tipFill}, {"tipBorder", t.tipBorder}};
+    for(const auto& kv : table) s.replace(QLatin1Char('@') + QLatin1String(kv.first) + QLatin1Char('@'), kv.second.name());
+    return s;
+}
+}  // namespace PropsLook
+
 // "Confirmar Alterações de Atributo" (batch L8-c, M-G section 4): a Win32 dialog, 388 x 247 on the VM, light in both themes. The radio
 // buttons of Windows 11 are the same classic ones as the check boxes of Propriedades.
 namespace {
@@ -322,19 +414,20 @@ protected:
         const int bs = boxSize();
         const QRectF box(0.5, (height() - bs) / 2 + 0.5, bs - 1, bs - 1);
         const bool on = isChecked(), enabled = isEnabled();
-        const QColor accent(0x00, 0x67, 0xc0);
-        p.setPen(QPen(on && enabled ? accent : QColor(enabled ? 0x333333 : 0xbbbbbb), 1));
-        p.setBrush(on && enabled ? QColor(0xfd, 0xfd, 0xfd) : (enabled ? QColor(0xfd, 0xfd, 0xfd) : QColor(0xf0, 0xf0, 0xf0)));
+        const PropsLook::Tone t = PropsLook::toneFor(this);
+        const QColor accent = t.accent;
+        p.setPen(QPen(on && enabled ? accent : (enabled ? t.ctrlBorder : t.ctrlBorderOff), 1));
+        p.setBrush(enabled ? t.ctrlFill : t.ctrlFillOff);
         p.drawEllipse(box);
         if(on) {
             p.setPen(Qt::NoPen);
-            p.setBrush(enabled ? accent : QColor(0xbb, 0xbb, 0xbb));
+            p.setBrush(enabled ? accent : t.ctrlBorderOff);
             p.drawEllipse(box.center(), bs * 0.27, bs * 0.27);
         }
-        p.setPen(enabled ? QColor(0x1b, 0x1b, 0x1b) : QColor(0x8a, 0x8a, 0x8a));
+        p.setPen(enabled ? t.text : t.textDisabled);
         p.drawText(QRect(textX(), 0, width() - textX(), height()), Qt::AlignVCenter | Qt::AlignLeft, text());
         if(hasFocus()) {
-            p.setPen(QPen(QColor(0x5e, 0x65, 0x70), 1, Qt::DotLine));
+            p.setPen(QPen(PropsLook::toneFor(this).focusDots, 1, Qt::DotLine));
             p.setBrush(Qt::NoBrush);
             p.drawRect(QRectF(textX() - 1.5, 0.5, width() - textX() + 0.5, height() - 1));
         }
@@ -345,15 +438,16 @@ protected:
 int askRecursiveAttributes(QWidget* parent, bool makeReadOnly) {
     ExplorerFramedDialog dlg(parent, QCoreApplication::translate("PCManFM::ExplorerProps::Attributes", "Confirmar Alterações de Atributo"), ExplorerFramedDialog::classicTheme());
     dlg.setObjectName(QStringLiteral("explorerPropertiesAttributes"));
-    dlg.setPalette(ExplorerFramedDialog::classicPalette());
     dlg.setFont(QApplication::font());
-    // The dialog owns its look: the Properties window's cascading sheet only covers it when it is that window's child.
-    dlg.setStyleSheet(QStringLiteral(
+    // The dialog owns its look: the Properties window's cascading sheet only covers it when it is that window's child. Light = the measured Win32 look,
+    // dark = the app's dark dialog (w19: it followed neither the scheme nor a theme change).
+    dlg.followApp(QStringLiteral(
         "QDialog#explorerPropertiesAttributes QLabel { color:#1b1b1b; background:transparent; }"
         "QDialog#explorerPropertiesAttributes QPushButton { background:#fdfdfd; color:#1b1b1b; border:1px solid #d0d0d0; border-radius:3px; margin:1px; padding:0; }"
         "QDialog#explorerPropertiesAttributes QPushButton:default { border-color:#0078d4; }"
         "QDialog#explorerPropertiesAttributes QPushButton:hover { background:#e5f1fb; border-color:#0078d4; }"
-        "QDialog#explorerPropertiesAttributes QPushButton:pressed { background:#cce4f7; border-color:#005499; }"));
+        "QDialog#explorerPropertiesAttributes QPushButton:pressed { background:#cce4f7; border-color:#005499; }"),
+        QStringLiteral("QPushButton { margin:1px; padding:0; }"));   // dark: the fixed 75 x 23 buttons of this dialog keep their size
     QWidget* c = dlg.client();
     const QFontMetrics fm(dlg.font());
     const int line = qMax(15, fm.height());
@@ -648,22 +742,23 @@ protected:
             art.paint(&p, QRect(0, (boxArea - bs) / 2, bs, bs));
         } else {
             const bool on = checkState() != Qt::Unchecked;
-            const QColor accent(0x00, 0x67, 0xc0);
-            p.setPen(QPen(on ? accent : QColor(isEnabled() ? 0x333333 : 0xbbbbbb), 1));
-            p.setBrush(on ? accent : (isEnabled() ? QColor(0xfdfdfd) : QColor(0xf0f0f0)));
+            const PropsLook::Tone t = PropsLook::toneFor(this);
+            const QColor accent = t.accent;
+            p.setPen(QPen(on ? accent : (isEnabled() ? t.ctrlBorder : t.ctrlBorderOff), 1));
+            p.setBrush(on ? accent : (isEnabled() ? t.ctrlFill : t.ctrlFillOff));
             p.drawRoundedRect(box, 2.5 * k(), 2.5 * k());
-            p.setPen(QPen(Qt::white, 1.5 * k(), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.setPen(QPen(t.accentInk, 1.5 * k(), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             if(checkState() == Qt::Checked) {
                 p.drawPolyline(QPolygonF({box.center() + QPointF(-3.2, 0.2) * k(), box.center() + QPointF(-1, 2.6) * k(), box.center() + QPointF(3.4, -2.6) * k()}));
             } else if(checkState() == Qt::PartiallyChecked) {
                 p.drawLine(box.center() + QPointF(-3, 0) * k(), box.center() + QPointF(3, 0) * k());
             }
         }
-        p.setPen(isEnabled() ? QColor(0x1b1b1b) : QColor(0x8a8a8a));
+        p.setPen(isEnabled() ? PropsLook::toneFor(this).text : PropsLook::toneFor(this).textDisabled);
         if(wrapWidth_ > 0) p.drawText(QRect(textX(), (firstLineHeight() - fontMetrics().height()) / 2, width() - textX(), height()), Qt::AlignTop | Qt::AlignLeft | Qt::TextWordWrap, text());
         else p.drawText(QRect(textX(), 0, width() - textX(), height()), Qt::AlignVCenter | Qt::AlignLeft, text());
         if(hasFocus()) {
-            p.setPen(QPen(QColor(0x5e6570), 1, Qt::DotLine));
+            p.setPen(QPen(PropsLook::toneFor(this).focusDots, 1, Qt::DotLine));
             p.setBrush(Qt::NoBrush);
             p.drawRect(QRectF(textX() - 1.5, 0.5, width() - textX() + 0.5, height() - 1));
         }
@@ -696,7 +791,7 @@ protected:
             path.closeSubpath();
             p.fillPath(path, QColor(0xc4, 0x2b, 0x1c));
         }
-        p.setPen(QPen(hot ? Qt::white : QColor(0x1b1b1b), 1));
+        p.setPen(QPen(hot ? Qt::white : PropsLook::toneFor(this).text, 1));
         const QPointF c(width() / 2.0, height() / 2.0);
         p.drawLine(c + QPointF(-5, -5) * k_, c + QPointF(5, 5) * k_);
         p.drawLine(c + QPointF(-5, 5) * k_, c + QPointF(5, -5) * k_);
@@ -760,28 +855,29 @@ protected:
     }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
-        const QColor border(0xe5, 0xe5, 0xe5);
+        const PropsLook::Tone t = PropsLook::toneFor(this);
+        const QColor border = t.tabBorder;
         for(int i = 0; i < labels_.size(); ++i) {
             if(i == current_) continue;
             const QRect r = rects_[i];
             p.setPen(border);
-            p.setBrush(QColor(0xf3, 0xf3, 0xf3));
+            p.setBrush(t.tabIdle);
             p.drawRect(r.adjusted(0, 0, -1, -1));
-            p.setPen(QColor(0x1b, 0x1b, 0x1b));
+            p.setPen(t.text);
             p.drawText(r.adjusted(0, 0, 0, -1), Qt::AlignCenter, labels_[i]);
         }
         if(current_ >= 0) {   // active tab: page colour, no bottom edge, 1px wider on each side like Win32
             QRect r = rects_[current_].adjusted(-1, -1, 1, 0);
             r.setTop(std::max(0, r.top()));
             p.setPen(border);
-            p.setBrush(QColor(0xf9, 0xf9, 0xf9));
+            p.setBrush(t.page);
             p.drawRect(r.adjusted(0, 0, -1, -1));
-            p.setPen(QColor(0xf9, 0xf9, 0xf9));
+            p.setPen(t.page);
             p.drawLine(r.left() + 1, r.bottom(), r.right() - 1, r.bottom());
-            p.setPen(QColor(0x1b, 0x1b, 0x1b));
+            p.setPen(t.text);
             p.drawText(r.adjusted(0, 0, 0, -1), Qt::AlignCenter, labels_[current_]);
             if(hasFocus()) {
-                p.setPen(QPen(QColor(0x5e6570), 1, Qt::DotLine));
+                p.setPen(QPen(t.focusDots, 1, Qt::DotLine));
                 p.setBrush(Qt::NoBrush);
                 p.drawRect(r.adjusted(4, 3, -5, -4));
             }
@@ -822,16 +918,17 @@ protected:
     QRectF labelRect(int i) const { return QRectF(qRound(10 * k()), 3 + i * rowH(), allowX() - qRound(10 * k()) - qRound(14 * k()), rowH()); }
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
-        p.fillRect(rect(), Qt::white);
-        p.setPen(QColor(0x83, 0x83, 0x83));
+        const PropsLook::Tone t = PropsLook::toneFor(this);
+        p.fillRect(rect(), t.listFill);
+        p.setPen(t.listBorder);
         p.drawRect(rect().adjusted(0, 0, -1, -1));
         p.setRenderHint(QPainter::Antialiasing);
         for(int i = 0; i < rows_.size(); ++i) {
             const int y = 3 + i * rowH();
-            p.setPen(QColor(0x1b, 0x1b, 0x1b));
+            p.setPen(t.text);
             p.drawText(labelRect(i), Qt::AlignVCenter, rows_[i].label);
             const int markX = rows_[i].allowed ? allowX() : denyX();
-            p.setPen(QPen(QColor(0x8a, 0x8a, 0x8a), 1.6 * k(), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.setPen(QPen(t.mark, 1.6 * k(), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             const double cy = y + rowH() / 2.0;
             p.drawPolyline(QPolygonF({QPointF(markX - 5 * k(), cy), QPointF(markX - 2 * k(), cy + 3 * k()), QPointF(markX + 4 * k(), cy - 4 * k())}));
         }
@@ -841,29 +938,6 @@ private:
 };
 
 // Win32 buttons are 75x23 boxes drawn as a 73x21 rounded rectangle: the 1px margin is part of the widget (reference).
-const char* kStyleSheet = R"(
-QDialog#explorerProperties QLabel { color:#1b1b1b; background:transparent; }
-QDialog#explorerProperties QLabel:disabled { color:#8a8a8a; }
-QWidget#propsTitle { background:transparent; }
-QFrame#propsPage { background:#f9f9f9; border:1px solid #e5e5e5; }
-QFrame#propsPage QWidget#propsPageBody { background:#f9f9f9; }
-QDialog#explorerProperties QPushButton { background:#fdfdfd; color:#1b1b1b; border:1px solid #d0d0d0; border-radius:3px; margin:1px; padding:0; }
-QDialog#explorerProperties QPushButton:default { border-color:#0078d4; }
-QDialog#explorerProperties QPushButton:hover { background:#e5f1fb; border-color:#0078d4; }
-QDialog#explorerProperties QPushButton:pressed { background:#cce4f7; border-color:#005499; }
-QDialog#explorerProperties QPushButton:disabled { background:#f9f9f9; color:#a0a0a0; border-color:#e9e9e9; }
-QDialog#explorerProperties QLineEdit { background:#fff; color:#1b1b1b; border:1px solid #ececec; border-bottom:1px solid #838383; border-radius:3px; padding:0 3px; selection-background-color:#0078d4; selection-color:#fff; }
-QDialog#explorerProperties QLineEdit:read-only { background:#f9f9f9; }
-QDialog#explorerProperties QListWidget, QDialog#explorerProperties QTreeWidget { background:#fff; color:#1b1b1b; border:1px solid #838383; outline:0; }
-QDialog#explorerProperties QListWidget::item:selected { background:#0078d4; color:#fff; }
-QDialog#explorerProperties QTreeWidget::item:selected { background:#cce8ff; color:#1b1b1b; }
-QDialog#explorerProperties QHeaderView::section { background:#fff; color:#1b1b1b; border:0; border-right:1px solid #e5e5e5; padding:0 4px; height:23px; }
-QDialog#explorerProperties QScrollBar:vertical { background:#f0f0f0; width:10px; margin:0; }
-QDialog#explorerProperties QScrollBar::handle:vertical { background:#cdcdcd; min-height:20px; border-radius:2px; }
-QDialog#explorerProperties QScrollBar::add-line, QDialog#explorerProperties QScrollBar::sub-line { height:0; }
-QToolTip { background:#f9f9f9; color:#1b1b1b; border:1px solid #e9e9e9; }
-)";
-
 QFont propsFont() {
     QFont f = QApplication::font();
     f.setPixelSize(qMax(12, QFontInfo(QApplication::font()).pixelSize()));
@@ -896,18 +970,9 @@ public:
             setAttribute(Qt::WA_TranslucentBackground);
             setAutoFillBackground(false);
         }
-        // Reference dialog is Win32 light even when Explorer is dark: pin a light palette on this widget tree only.
-        QPalette light;
-        light.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0));
-        light.setColor(QPalette::Base, Qt::white);
-        light.setColor(QPalette::Button, QColor(0xfd, 0xfd, 0xfd));
-        for(auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) light.setColor(role, QColor(0x1b, 0x1b, 0x1b));
-        light.setColor(QPalette::Highlight, QColor(0x00, 0x78, 0xd4));
-        light.setColor(QPalette::HighlightedText, Qt::white);
-        light.setColor(QPalette::ToolTipBase, QColor(0xf9, 0xf9, 0xf9));
-        light.setColor(QPalette::ToolTipText, QColor(0x1b, 0x1b, 0x1b));
-        setPalette(light);
-        setStyleSheet(QString::fromLatin1(kStyleSheet));
+        // w19: the window follows the application's light / dark scheme (it was the Win32 light look in a dark app too): the palette and the sheet are
+        // pinned on this widget tree only and refreshed when the application's palette changes.
+        applyLook();
 
         for(const auto& f : files_) {
             paths_ << (f->isNative() ? QString::fromUtf8(f->path().localPath().get()) : QString());
@@ -931,10 +996,13 @@ public:
         placeInitially();
     }
     ~PropertiesDialog() override { stopCounter(); }
+    bool inApplyLook_ = false;
 
 protected:
     bool event(QEvent* event) override {
         if(event->type() == QEvent::ThemeChange) refreshFileIcons();
+        // (applied one turn later: Qt resolves every widget's palette against the new application palette AFTER this event, which would undo a setPalette made in it)
+        if(event->type() == QEvent::ApplicationPaletteChange && !inApplyLook_) QTimer::singleShot(0, this, [this] { applyLook(); });
         return QDialog::event(event);
     }
     void resizeEvent(QResizeEvent* e) override {
@@ -949,6 +1017,7 @@ protected:
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
+        const PropsLook::Tone tone = PropsLook::toneFor(this);
         const qreal r = radius();
         const QRectF fr(m_, m_, w_, fh_);
         for(int i = m_; i >= 1; --i) {   // soft shadow: 1px rings, fading out, a little lower than the window like Windows' DWM shadow
@@ -958,10 +1027,10 @@ protected:
             p.drawPath(roundedPath(fr.adjusted(-i, -i + m_ / 4.0, i, i + m_ / 4.0), r + i));
         }
         p.setClipPath(roundedPath(fr, r));
-        p.fillRect(fr, QColor(0xf0, 0xf0, 0xf0));
-        p.fillRect(QRectF(m_ + 1, m_ + 1, w_ - 2, S(kRefTitleH) - 1), QColor(0xf0, 0xf4, 0xf9));   // title bar, under the rounded corners
+        p.fillRect(fr, tone.body);
+        p.fillRect(QRectF(m_ + 1, m_ + 1, w_ - 2, S(kRefTitleH) - 1), tone.strip);   // title bar, under the rounded corners
         p.setClipping(false);
-        p.setPen(QPen(QColor(0x4a, 0x4a, 0x4a), 1));
+        p.setPen(QPen(tone.frameBorder, 1));
         p.setBrush(Qt::NoBrush);
         p.drawPath(roundedPath(fr.adjusted(0.5, 0.5, -0.5, -0.5), qMax<qreal>(0, r - 0.5)));
     }
@@ -1084,6 +1153,19 @@ private:
         text->setGeometry(S(29), 0, close->x() - S(29) - S(4), S(30));
         text->setAttribute(Qt::WA_TransparentForMouseEvents);
         titleText_ = text;
+    }
+
+    void applyLook() {
+        inApplyLook_ = true;
+        const PropsLook::Tone t = PropsLook::toneOf(ExplorerDialogTheme::paletteIsDark());
+        // sheet first, palette second: a new sheet re-polishes the widget and restores the palette it saved before the old sheet, undoing a setPalette made earlier
+        setStyleSheet(PropsLook::sheetOf(t));
+        setPalette(PropsLook::paletteOf(t));
+        for(auto* tree : findChildren<QTreeWidget*>())
+            for(int i = 0; i < tree->topLevelItemCount(); ++i) tree->topLevelItem(i)->setForeground(0, t.linkText);
+        inApplyLook_ = false;
+        update();
+        for(auto* w : findChildren<QWidget*>()) w->update();
     }
 
     void refreshFileIcons() {
@@ -1279,7 +1361,6 @@ private:
     }
     QFrame* separator(QWidget* page, int refY) {
         auto* line = new QFrame(page);
-        line->setStyleSheet(QStringLiteral("background:#d5d5d5;"));
         line->setObjectName(QStringLiteral("propsSeparator"));
         GRow r;
         r.kind = GRow::Separator;
@@ -1546,7 +1627,6 @@ private:
         caption->setGeometry(S(12), top, capW, lineH());
         auto* rule = new QFrame(page);
         rule->setObjectName(QStringLiteral("propsExecuteRule"));
-        rule->setStyleSheet(QStringLiteral("background:#d5d5d5;"));
         const int ruleX = S(12) + capW + S(4);
         rule->setGeometry(ruleX, top + lineH() / 2, qMax(S(10), bodyRight() - ruleX), 1);
         exec_ = new ClassicCheck(tr("Permitir execução do arquivo como um programa"), page);
@@ -1707,7 +1787,7 @@ private:
         // "Permissões para <nome>" (M-G): a Windows 11 frame (title, X, shadow, drag) like every other window of Propriedades.
         ExplorerFramedDialog dlg(this, tr("Permissões para %1").arg(QFileInfo(paths_.front()).fileName()), ExplorerFramedDialog::classicTheme());
         dlg.setObjectName(QStringLiteral("explorerPropertiesPermissions"));
-        dlg.setPalette(ExplorerFramedDialog::classicPalette());
+        dlg.followApp(QString(), QStringLiteral("QPushButton { margin:1px; padding:0; }"));   // light: the palette alone (classic); dark: the app's dark dialog, buttons keep the fixed 75 x 23
         dlg.setFont(font());
         QWidget* body = dlg.client();
         const QStringList names{tr("Dono"), tr("Grupo"), tr("Outros")};
@@ -1785,7 +1865,7 @@ private:
         auto group = [&](const QString& title, const QList<QPair<QString, QString>>& rows, const QStringList& elidable = {}) {
             auto* g = new QTreeWidgetItem(tree, QStringList{title});
             g->setFlags(Qt::ItemIsEnabled);
-            g->setForeground(0, QColor(0x1e, 0x3a, 0x8a));
+            g->setForeground(0, PropsLook::toneFor(this).linkText);
             g->setFont(0, tree->font());
             g->setSizeHint(0, {0, qMax(S(22), lineH() + S(5))});
             for(const auto& row : rows) {
