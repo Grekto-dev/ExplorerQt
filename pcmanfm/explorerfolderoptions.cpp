@@ -2,8 +2,9 @@
 #include "explorerfolderoptions.h"
 
 #include "application.h"
+#include "explorerdialogchrome.h"
+#include "explorerdialogskin.h"
 #include "explorericons.h"
-#include "explorercleanicon.h"
 #include "explorericontheme.h"
 #include "explorermenueditor.h"
 #include "mainwindow.h"
@@ -16,21 +17,21 @@
 #include <QGroupBox>
 #include <QLabel>
 #include <QMessageBox>
-#include <QMouseEvent>
-#include <QPainter>
-#include <QStyleOptionButton>
+#include <QPointer>
+#include <QTimer>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
-#include <QStyleFactory>
 #include <QTabBar>
 #include <QTabWidget>
 #include <QVBoxLayout>
-#include <QWindow>
 #include <optional>
 
 namespace PCManFM {
 namespace {
+
+constexpr int kPageWidth = 376;    // client of the tab widget: the window is ~400 px wide (it grows with the text)
+constexpr int kPageHeight = 468;   // ... and ~556 px high (was 487): rows breathe, nothing is squeezed at 120 % / 150 % text
 
 struct Options {
     bool ownWindow, singleClick, hidden, iconsOnly, recursive, searchHidden;
@@ -47,194 +48,60 @@ struct Options {
     }
 };
 
-class OptionsCheckBox;
-
-class OptionsStyle final : public QProxyStyle {
-public:
-    OptionsStyle() : QProxyStyle(QStyleFactory::create(QStringLiteral("Fusion"))) {}
-    // Defined after OptionsCheckBox: skips the style's own indicator of a check box that is about to paint the redrawn SVG.
-    void drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override;
-    int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
-                  QStyleHintReturn* result) const override {
-        if(hint == SH_DialogButtonLayout) return QDialogButtonBox::WinLayout;
-        if(hint == SH_DialogButtonBox_ButtonsHaveIcons) return 0;   // Windows' OK / Cancelar / Aplicar are text only
-        return QProxyStyle::styleHint(hint, option, widget, result);
-    }
-};
-
-// Keep the indicator on the light surface even if a platform style draws a dark one.
-class OptionsCheckBox final : public QCheckBox {
-public:
-    using QCheckBox::QCheckBox;
-    bool paintsArtIndicator() const { return artIndicator_; }
-private:
-    bool artIndicator_ = false;
-protected:
-    void paintEvent(QPaintEvent* event) override {
-        if(const QIcon art = ExplorerCleanIcon::checkboxArt(this); !art.isNull()) {
-            // Label, mnemonic and focus are the style's own (QCheckBox::paintEvent, identical to the Fluent path); only the
-            // indicator is withheld (OptionsStyle::drawPrimitive) and replaced by the SVG, over the real page background.
-            artIndicator_ = true;
-            QCheckBox::paintEvent(event);
-            artIndicator_ = false;
-            QStyleOptionButton button;
-            initStyleOption(&button);
-            const QRect r = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &button, this);
-            QPainter p(this);
-            art.paint(&p, QRect(r.topLeft() + QPoint((r.width() - 13) / 2, (r.height() - 13) / 2), QSize(13, 13)));
-            return;
-        }
-        QCheckBox::paintEvent(event);
-        QStyleOptionButton button;
-        initStyleOption(&button);
-        const auto r = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &button, this);
-        QPainter p(this);
-        const QColor accent(0, 103, 185);
-        p.setPen(isChecked() ? accent : QColor(isEnabled() ? 0x6b6b6b : 0x999999));
-        p.setBrush(isChecked() ? accent : QColor(isEnabled() ? 0xffffff : 0xf0f0f0));
-        p.drawRect(r.adjusted(0, 0, -1, -1));
-        if(isChecked()) {
-            p.setRenderHint(QPainter::Antialiasing);
-            p.setPen(QPen(Qt::white, 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-            const auto c = r.center();
-            const QPoint check[] = {c + QPoint(-3, 0), c + QPoint(-1, 2), c + QPoint(4, -3)};
-            p.drawPolyline(check, 3);
-        }
-    }
-};
-
-void OptionsStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const {
-    if(element == PE_IndicatorCheckBox) {
-        if(const auto* box = dynamic_cast<const OptionsCheckBox*>(widget); box && box->paintsArtIndicator()) return;
-    }
-    QProxyStyle::drawPrimitive(element, option, painter, widget);
-}
-
 class ExplorerFolderOptions final : public QDialog {
     Q_DECLARE_TR_FUNCTIONS(ExplorerFolderOptions)
 public:
     explicit ExplorerFolderOptions(MainWindow* window) :
-        QDialog(window, Qt::Dialog | Qt::FramelessWindowHint), window_(window),
+        QDialog(window, Qt::Dialog), window_(window),
         settings_(static_cast<Application*>(qApp)->settings()), saved_(Options::read(settings_)) {
+        // Wave 19: an ordinary dialog. ExplorerDialogSkin dresses it like every other one (rounded Windows 11 frame, the X in the theme, Fluent controls,
+        // light / dark of the application, also while it is open) and the app's ProxyStyle lays the buttons out the Windows way (OK, Cancelar, Aplicar).
         setObjectName(QStringLiteral("explorerFolderOptions"));
         setWindowTitle(tr("Opções de Pasta"));
         setWindowModality(Qt::ApplicationModal);
         setAttribute(Qt::WA_DeleteOnClose);
         setAttribute(Qt::WA_AlwaysShowToolTips);
-        setFixedSize(380, 487);
-
-        auto* lightStyle = new OptionsStyle;
-        lightStyle->setParent(this);
-        setStyle(lightStyle);
-        auto light = lightStyle->standardPalette();
-        light.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0));
-        light.setColor(QPalette::Base, Qt::white);
-        light.setColor(QPalette::AlternateBase, QColor(0xf7, 0xf7, 0xf7));
-        light.setColor(QPalette::Button, QColor(0xf0, 0xf0, 0xf0));
-        light.setColor(QPalette::Light, Qt::white);
-        light.setColor(QPalette::Midlight, QColor(0xe3, 0xe3, 0xe3));
-        light.setColor(QPalette::Mid, QColor(0xb5, 0xb5, 0xb5));
-        light.setColor(QPalette::Dark, QColor(0x86, 0x86, 0x86));
-        for(const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) {
-            light.setColor(role, QColor(0x16, 0x16, 0x16));
-            light.setColor(QPalette::Disabled, role, QColor(0x67, 0x67, 0x67));
-        }
-        light.setColor(QPalette::Highlight, QColor(0x00, 0x67, 0xb9));
-        light.setColor(QPalette::Accent, QColor(0x00, 0x67, 0xb9));
-        setPalette(light);
-        auto textFont = window->font();
-        textFont.setPixelSize(11);
-        setFont(textFont);
 
         auto* root = new QVBoxLayout(this);
-        root->setContentsMargins(7, 0, 7, 8);
-        root->setSpacing(7);
-        title_ = new QWidget;
-        title_->setObjectName(QStringLiteral("folderOptionsTitle"));
-        title_->setFixedHeight(31);
-        title_->installEventFilter(this);
-        auto* heading = new QHBoxLayout(title_);
-        heading->setContentsMargins(3, 0, 0, 0);
-        auto* titleText = new QLabel(windowTitle());
-        titleText->setAttribute(Qt::WA_TransparentForMouseEvents);
-        heading->addWidget(titleText, 1);
-        auto* close = new QPushButton(QStringLiteral("×"));
-        close->setObjectName(QStringLiteral("folderOptionsClose"));
-        close->setAccessibleName(tr("Fechar"));
-        close->setToolTip(tr("Fechar"));
-        close->setFixedSize(24, 23);
-        close->setAutoDefault(false);
-        // Keep the caption close accessible without making it the initial focus.
-        close->setFocusPolicy(Qt::ClickFocus);
-        connect(close, &QPushButton::clicked, this, &QDialog::reject);
-        heading->addWidget(close);
-        root->addWidget(title_);
+        root->setContentsMargins(12, 10, 12, 12);
+        root->setSpacing(10);
+        // Not resizable (like the Windows property sheet) but never smaller than its content: the window follows the layout's size, at any font size,
+        // DPR and style sheet (a fixed pixel size would clip the text at 120 % / 150 %).
+        root->setSizeConstraint(QLayout::SetFixedSize);
 
-        auto* tabs = new QTabWidget;
-        tabs->tabBar()->setObjectName(QStringLiteral("folderOptionsTabs"));
-        tabs->tabBar()->setExpanding(false);
-        tabs->tabBar()->setUsesScrollButtons(false);
-        root->addWidget(tabs, 1);
-        tabs->addTab(generalPage(), tr("Geral"));
-        tabs->addTab(viewPage(), tr("Modo de Exibição"));
-        tabs->addTab(searchPage(), tr("Pesquisar"));
+        tabs_ = new QTabWidget;
+        tabs_->setObjectName(QStringLiteral("folderOptionsTabWidget"));
+        tabs_->tabBar()->setObjectName(QStringLiteral("folderOptionsTabs"));
+        tabs_->tabBar()->setExpanding(false);
+        tabs_->tabBar()->setUsesScrollButtons(false);
+        tabs_->setMinimumSize(kPageWidth, kPageHeight);   // the height the text needs room for: about 15 % more than the old 487 px window
+        root->addWidget(tabs_, 1);
+        tabs_->addTab(generalPage(), tr("Geral"));
+        tabs_->addTab(viewPage(), tr("Modo de Exibição"));
+        tabs_->addTab(searchPage(), tr("Pesquisar"));
+        tabs_->addTab(preferencesPage(), tr("Preferências"));
 
         auto* box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply);
         box->button(QDialogButtonBox::Ok)->setText(tr("OK"));
         box->button(QDialogButtonBox::Cancel)->setText(tr("Cancelar"));
         apply_ = box->button(QDialogButtonBox::Apply);
         apply_->setText(tr("Aplicar"));
-        for(auto* action : box->buttons()) action->setFixedSize(73, 21);
         box->button(QDialogButtonBox::Ok)->setDefault(true);
         connect(box, &QDialogButtonBox::accepted, this, &ExplorerFolderOptions::accept);
         connect(box, &QDialogButtonBox::rejected, this, &QDialog::reject);
         connect(apply_, &QPushButton::clicked, this, &ExplorerFolderOptions::apply);
         root->addWidget(box);
 
-        // Scope the light palette/style to this legacy-looking panel, not the shell or the desktop.
-        for(auto* child : findChildren<QWidget*>()) {
-            child->setStyle(lightStyle);
-            child->setPalette(light);
-        }
-        setStyleSheet(QStringLiteral(R"(
-            QDialog#explorerFolderOptions { background:#f0f0f0; border:1px solid #d4d4d4; }
-            QWidget#folderOptionsTitle { background:#eef3f7; }
-            QLabel, QGroupBox, QRadioButton, QCheckBox, QPushButton, QComboBox { color:#161616; }
-            QComboBox:disabled { background:#f8f8f8; border:1px solid #d0d0d0; color:#676767; padding-left:4px; }
-            QComboBox#iconTheme { background:#fdfdfd; color:#161616; border:1px solid #8a8a8a; border-radius:3px; padding-left:4px; }
-            QComboBox#iconTheme QAbstractItemView { background:#ffffff; color:#161616; selection-background-color:#cce4f7; selection-color:#161616; }
-            QPushButton#folderOptionsClose { background:transparent; border:0; font-size:16px; }
-            QPushButton#folderOptionsClose:hover { color:white; background:#c42b1c; }
-            QTabWidget::pane { background:#f7f7f7; border:1px solid #e0e0e0; top:-1px; }
-            QTabBar#folderOptionsTabs::tab { color:#111; background:#f0f0f0; border:1px solid #e0e0e0;
-                border-radius:0; padding:0 5px; margin:0; min-width:0; max-width:350px; height:17px; }
-            QTabBar#folderOptionsTabs::tab:selected { background:#f7f7f7; border-bottom-color:#f7f7f7; }
-            QGroupBox { border:1px solid #d9d9d9; margin-top:6px; padding-top:4px; }
-            QGroupBox::title { subcontrol-origin:margin; left:7px; padding:0 1px; }
-            QPushButton { background:#fff; border:1px solid #d0d0d0; border-radius:3px; padding:1px 8px; }
-            QPushButton:default { border-color:#0067b9; }
-            QPushButton:hover { background:#edf6ff; border-color:#0067b9; }
-            QPushButton:pressed { background:#dceffc; }
-            QPushButton:disabled { background:#f8f8f8; border-color:#e1e1e1; color:#818181; }
-            QPushButton:focus, QRadioButton:focus, QCheckBox:focus, QTabBar::tab:focus { outline:1px dotted #5e6570; }
-            QCheckBox:disabled, QRadioButton:disabled { color:#676767; }
-            QRadioButton::indicator { width:11px; height:11px; border:1px solid #666; border-radius:6px; background:#fff; }
-            QRadioButton::indicator:checked { width:5px; height:5px; border:4px solid #0067b9; background:#fff; }
-            QScrollArea { border:1px solid #9b9b9b; }
-            QWidget#folderOptionsAdvancedList { background:#fff; }
-        )"));
         loadControls(saved_);
-        tabs->tabBar()->setFocus(Qt::OtherFocusReason);
+        tabs_->tabBar()->setFocus(Qt::OtherFocusReason);
         move(window->frameGeometry().center() - rect().center());
     }
 
 protected:
-    bool eventFilter(QObject* watched, QEvent* event) override {
-        if(watched == title_ && event->type() == QEvent::MouseButtonPress && windowHandle() &&
-           static_cast<QMouseEvent*>(event)->button() == Qt::LeftButton && windowHandle()->startSystemMove()) {
-            return true;
-        }
-        return QDialog::eventFilter(watched, event);
+    // The group illustrations are drawn for the scheme in force: they follow it live.
+    bool event(QEvent* event) override {
+        if(event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::ThemeChange) refreshGroupGlyphs();
+        return QDialog::event(event);
     }
 
     void accept() override {
@@ -244,33 +111,33 @@ protected:
 private:
     static QVBoxLayout* pageLayout(QWidget* page) {
         auto* layout = new QVBoxLayout(page);
-        layout->setContentsMargins(13, 9, 14, 7);
-        layout->setSpacing(8);
+        layout->setContentsMargins(14, 10, 14, 8);
+        layout->setSpacing(6);
         return layout;
     }
 
-    // Group illustrations follow the active icon set (ExplorerIcons name); a legacy resource path still works.
-    // The pane is ALWAYS light (#F7F7F7), also under the dark application scheme, so the illustration asks for the LIGHT-scheme artwork
-    // of the active set (the dark artwork has light lips/strokes that vanish on it). Names without such a file fall back to icon().
+    // Group illustrations follow the active icon set (ExplorerIcons name) AND the scheme in force (the dark artwork has light lips/strokes that vanish
+    // on a light pane and the other way round); a legacy resource path still works. Names without such a file fall back to icon().
     static QPixmap groupGlyph(const QString& nameOrPath) {
+        const bool dark = ExplorerDialogTheme::paletteIsDark();
         if(!nameOrPath.startsWith(QLatin1Char(':')) && ExplorerIcons::hasWindowsArt(nameOrPath)) return ExplorerIcons::icon(nameOrPath).pixmap(27, 27);   // the user's Windows icon
-        const QString light = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, false, 32);   // the 32 px hinted redrawn art (whole-pixel lip) scaled to 27, when the Windows theme has it
-        const QIcon icon = light.isEmpty() ? ExplorerIcons::icon(nameOrPath) : QIcon(light);
+        const QString art = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, dark, 32);   // the 32 px hinted redrawn art (whole-pixel lip) scaled to 27, when the Windows theme has it
+        const QIcon icon = art.isEmpty() ? ExplorerIcons::icon(nameOrPath) : QIcon(art);
         return icon.pixmap(27, 27);
     }
 
     static QVBoxLayout* group(QVBoxLayout* parent, const QString& caption, const QString& glyph = {}) {
         auto* box = new QGroupBox(caption);
         auto* layout = new QVBoxLayout(box);
-        layout->setContentsMargins(glyph.isEmpty() ? 8 : 43, 5, 7, 7);
+        layout->setContentsMargins(glyph.isEmpty() ? 10 : 46, 5, 10, 6);
         if(!glyph.isEmpty()) {
             auto* illustration = new QLabel(box);
             illustration->setObjectName(QStringLiteral("folderOptionsGlyph"));
             illustration->setProperty("iconName", glyph);
             illustration->setPixmap(groupGlyph(glyph));
-            illustration->setGeometry(8, 16, 28, 28);
+            illustration->setGeometry(10, 20, 28, 28);
         }
-        layout->setSpacing(2);
+        layout->setSpacing(3);
         parent->addWidget(box);
         return layout;
     }
@@ -304,7 +171,6 @@ private:
     QPushButton* action(const QString& text, const QString& name) {
         auto* result = new QPushButton(text);
         result->setObjectName(name);
-        result->setFixedHeight(21);
         result->setAutoDefault(false);
         return result;
     }
@@ -319,18 +185,8 @@ private:
     QWidget* generalPage() {
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
-        // The icon set checkbox (buildIconSetRow) needs ~20 px more than the fixed 487 px page had spare: the vertical rhythm of the
-        // lower half is tightened (spacing 8 -> 3, bottom margin 7 -> 2, Privacidade padding 5/7 -> 4/4 and row spacing 2 -> 1); the top row keeps its
-        // measured position and the first group moves up 5 px.
-        layout->setSpacing(1);
-        layout->setContentsMargins(13, 9, 14, 2);
-        // Wave 5: the "status bar" checkbox is one more line on this fixed 380x487 page: the two upper groups give back 4 px of bottom
-        // margin and 1 px of row spacing each (Privacidade 4/4 -> 3/3), the page spacing 3 -> 1 (about 14 px in all).
-        const auto tighten = [](QVBoxLayout* groupLayout) {
-            const QMargins m = groupLayout->contentsMargins();
-            groupLayout->setContentsMargins(m.left(), m.top(), m.right(), 2);
-            groupLayout->setSpacing(1);
-        };
+        layout->setSpacing(6);   // (the old 487 px page squeezed this to 1 px between the groups; wave 19 gives the rows their room back)
+        const auto tighten = [](QVBoxLayout* groupLayout) { groupLayout->setSpacing(3); };
         auto* startup = new QHBoxLayout;
         startup->addWidget(note(tr("Abrir Explorador de Arquivos para:")), 1);
         auto* startValue = new QComboBox;
@@ -350,17 +206,16 @@ private:
         tighten(clicks);
         singleClick_ = option<QRadioButton>(clicks, tr("Clicar uma vez para abrir um item"), QStringLiteral("openSingleClick"));
         singleClick_->setToolTip(tr("O atraso para selecionar ao apontar é definido em Preferências."));
-        auto* underlines = option<OptionsCheckBox>(clicks, tr("Sublinhar títulos de ícones ao apontar"), {},
+        auto* underlines = option<QCheckBox>(clicks, tr("Sublinhar títulos de ícones ao apontar"), {},
             tr("A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado."));
         underlines->setContentsMargins(16, 0, 0, 0);
         doubleClick_ = option<QRadioButton>(clicks, tr("Clicar duas vezes para abrir um item"));
 
         auto* privacy = group(layout, tr("Privacidade"), QStringLiteral("documents"));
-        privacy->setContentsMargins(43, 2, 7, 2);
-        privacy->setSpacing(1);
+        privacy->setSpacing(3);
         privacy->addWidget(note(tr("A lista de arquivos recentes é configurada nas Preferências deste aplicativo.")));
-        option<OptionsCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
-        option<OptionsCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("OneDrive e recomendações da conta Microsoft não estão disponíveis."));
+        option<QCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), {}, tr("Este aplicativo não mantém uma lista das pastas mais usadas."));
+        option<QCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("OneDrive e recomendações da conta Microsoft não estão disponíveis."));
         auto* history = new QHBoxLayout;
         history->addWidget(note(tr("Limpar arquivos e buscas recentes")), 1);
         clear_ = action(tr("Limpar"), QStringLiteral("clearAppHistory"));
@@ -390,9 +245,9 @@ private:
     void buildIconSetRow(QVBoxLayout* layout) {
         auto* classicRow = layout->takeAt(layout->count() - 1);
         auto* bottom = new QVBoxLayout;
-        bottom->setSpacing(1);
+        bottom->setSpacing(4);
         auto* row = new QHBoxLayout;
-        row->setSpacing(6);
+        row->setSpacing(8);
         auto* label = note(tr("Tema de ícones:"));
         iconTheme_ = new QComboBox;
         iconTheme_->setObjectName(QStringLiteral("iconTheme"));
@@ -435,8 +290,8 @@ private:
         savedStatusInfo_ = settings_.centeredStatusInfo();
         auto* below = layout->takeAt(layout->count() - 1);
         auto* stack = new QVBoxLayout;
-        stack->setSpacing(1);
-        statusInfo_ = option<OptionsCheckBox>(stack, tr("Mostrar número de itens e espaço livre na barra de status"), QStringLiteral("centeredStatusInfo"));
+        stack->setSpacing(4);
+        statusInfo_ = option<QCheckBox>(stack, tr("Mostrar número de itens e espaço livre na barra de status"), QStringLiteral("centeredStatusInfo"));
         statusInfo_->setToolTip(tr("Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre."));
         stack->addItem(below);
         layout->addLayout(stack);
@@ -461,10 +316,10 @@ private:
         delete restoreItem;
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
-        classicMenu_ = option<OptionsCheckBox>(row, tr("Usar menus de contexto clássicos\n(estilo Windows 10)"), QStringLiteral("classicContextMenu"));
+        classicMenu_ = option<QCheckBox>(row, tr("Usar menus de contexto clássicos\n(estilo Windows 10)"), QStringLiteral("classicContextMenu"));
         // "Personalizar…" (context-menu editor window) stacks above the restore button: the fixed page has no room for another row.
         auto* buttons = new QVBoxLayout;
-        buttons->setSpacing(1);
+        buttons->setSpacing(4);
         customizeMenu_ = action(tr("Personalizar…"), QStringLiteral("customizeContextMenu"));
         customizeMenu_->setToolTip(tr("Personalizar menu de contexto…\nReordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar."));
         customizeMenu_->setAccessibleName(tr("Personalizar menu de contexto"));
@@ -487,7 +342,6 @@ private:
     QWidget* viewPage() {
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
-        layout->setContentsMargins(17, 12, 16, 7);
         auto* mode = group(layout, tr("Modos de exibição de pasta"), QStringLiteral("folder"));
         mode->addWidget(note(tr("Use o modo atual nas pastas sem exibição personalizada. Não apaga a classificação nem as colunas salvas.")));
         auto* modeButtons = new QHBoxLayout;
@@ -511,38 +365,37 @@ private:
         layout->addWidget(advanced);
         auto* scroll = new QScrollArea;
         scroll->setWidgetResizable(true);
-        scroll->setFixedHeight(195);
+        scroll->setMinimumHeight(180);   // grows with the page, scrolls when the text needs more
         scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         scroll->setAccessibleName(advanced->text());
         auto* items = new QWidget;
         items->setObjectName(QStringLiteral("folderOptionsAdvancedList"));
         auto* list = new QVBoxLayout(items);
-        list->setContentsMargins(6, 2, 5, 3);
-        list->setSpacing(1);
+        list->setContentsMargins(8, 4, 8, 4);
+        list->setSpacing(3);
         list->addWidget(new QLabel(tr("Arquivos e Pastas")));
-        option<OptionsCheckBox>(list, tr("Exibir atributos de criptografia e compactação NTFS"), {},
+        option<QCheckBox>(list, tr("Exibir atributos de criptografia e compactação NTFS"), {},
                           tr("A opção depende da integração com NTFS do Windows."));
-        option<OptionsCheckBox>(list, tr("Mostrar notificações do provedor de sincronização"), {},
+        option<QCheckBox>(list, tr("Mostrar notificações do provedor de sincronização"), {},
                           tr("OneDrive e outros provedores de nuvem do Windows não estão integrados."));
-        option<OptionsCheckBox>(list, tr("Ocultar arquivos protegidos do sistema operacional"), {},
+        option<QCheckBox>(list, tr("Ocultar arquivos protegidos do sistema operacional"), {},
                           tr("A proteção de arquivos do sistema Windows não é configurada aqui."));
         auto* hiddenGroup = new QWidget;
         auto* hiddenItems = new QVBoxLayout(hiddenGroup);
         hiddenItems->setContentsMargins(13, 0, 0, 0);
-        hiddenItems->setSpacing(1);
+        hiddenItems->setSpacing(3);
         list->addWidget(new QLabel(tr("Pastas e arquivos ocultos")));
         showHidden_ = option<QRadioButton>(hiddenItems, tr("Mostrar arquivos e pastas ocultos"), QStringLiteral("showHiddenFolders"));
         hideHidden_ = option<QRadioButton>(hiddenItems, tr("Não mostrar arquivos e pastas ocultos"));
         showHidden_->setToolTip(tr("Define o padrão das pastas sem exibição personalizada."));
         list->addWidget(hiddenGroup);
-        alwaysIcons_ = option<OptionsCheckBox>(list, tr("Sempre mostrar ícones, nunca miniaturas"), QStringLiteral("alwaysIcons"));
-        option<OptionsCheckBox>(list, tr("Restaurar janelas de pastas anteriores no logon"), {},
+        alwaysIcons_ = option<QCheckBox>(list, tr("Sempre mostrar ícones, nunca miniaturas"), QStringLiteral("alwaysIcons"));
+        option<QCheckBox>(list, tr("Restaurar janelas de pastas anteriores no logon"), {},
                           tr("O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências."));
-        option<OptionsCheckBox>(list, tr("Mostrar bibliotecas do Windows"), {}, tr("As bibliotecas do Windows não estão disponíveis."));
+        option<QCheckBox>(list, tr("Mostrar bibliotecas do Windows"), {}, tr("As bibliotecas do Windows não estão disponíveis."));
         list->addStretch();
         scroll->setWidget(items);
         layout->addWidget(scroll);
-        layout->addSpacing(7);
         restoreButton(layout, QStringLiteral("restoreViewDefaults"), [this] {
             const auto defaults = Options::defaults();
             (defaults.hidden ? showHidden_ : hideHidden_)->setChecked(true);
@@ -559,15 +412,15 @@ private:
         auto* layout = pageLayout(page);
         auto* engine = group(layout, tr("Como pesquisar"));
         engine->addWidget(note(tr("A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.")));
-        option<OptionsCheckBox>(engine, tr("Usar o índice do Windows Search"), QStringLiteral("windowsSearchIndexer"),
+        option<QCheckBox>(engine, tr("Usar o índice do Windows Search"), QStringLiteral("windowsSearchIndexer"),
             tr("O aplicativo não usa Windows Search nem o indexador do Windows."));
 
         auto* search = group(layout, tr("Ao localizar arquivos (sem índice)"));
-        recursive_ = option<OptionsCheckBox>(search, tr("Pesquisar também nas subpastas"), QStringLiteral("searchRecursive"));
-        searchHidden_ = option<OptionsCheckBox>(search, tr("Incluir arquivos e pastas ocultos"), QStringLiteral("searchHidden"));
-        option<OptionsCheckBox>(search, tr("Pesquisar dentro de arquivos compactados (ZIP, CAB…)"), {},
+        recursive_ = option<QCheckBox>(search, tr("Pesquisar também nas subpastas"), QStringLiteral("searchRecursive"));
+        searchHidden_ = option<QCheckBox>(search, tr("Incluir arquivos e pastas ocultos"), QStringLiteral("searchHidden"));
+        option<QCheckBox>(search, tr("Pesquisar dentro de arquivos compactados (ZIP, CAB…)"), {},
             tr("A busca não lê o interior de arquivos compactados."));
-        option<OptionsCheckBox>(search, tr("Pesquisar com Cortana e OneDrive"), {},
+        option<QCheckBox>(search, tr("Pesquisar com Cortana e OneDrive"), {},
             tr("A busca não usa Cortana, OneDrive ou serviços de conta na nuvem."));
         restoreButton(layout, QStringLiteral("restoreSearchDefaults"), [this] {
             const auto defaults = Options::defaults();
@@ -576,6 +429,54 @@ private:
         });
         layout->addStretch();
         return page;
+    }
+
+    // "Preferências": the Preferences window (Application::preferences, the same one the advanced menu opens) is reachable from here too.
+    // Windows 11's Folder Options has no such tab: the button is the whole page, with one line saying what it opens.
+    QWidget* preferencesPage() {
+        auto* page = new QWidget;
+        auto* layout = pageLayout(page);
+        auto* what = group(layout, tr("Preferências do aplicativo"));
+        what->addWidget(note(tr("Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.")));
+        auto* open = action(tr("Abrir Preferências…"), QStringLiteral("openPreferences"));
+        open->setToolTip(tr("Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK."));
+        open->setAccessibleDescription(open->toolTip());
+        connect(open, &QPushButton::clicked, this, &ExplorerFolderOptions::openPreferences);
+        what->addWidget(open, 0, Qt::AlignLeft);
+        layout->addStretch();
+        return page;
+    }
+
+    // Stacked MODAL over this window (Windows' property sheets open their child dialogs this way): this window and its pending choices stay as they are, OK /
+    // Cancelar / Aplicar here are untouched, Esc closes only the top one. There is never a second Preferences window: one that is already up is raised.
+    void openPreferences() {
+        for(auto* widget : QApplication::topLevelWidgets()) {
+            if(auto* prefs = qobject_cast<PreferencesDialog*>(widget); prefs && prefs->isVisible()) {
+                prefs->raise();
+                prefs->activateWindow();
+                return;
+            }
+        }
+        static_cast<Application*>(qApp)->preferences(QString(), this);
+        for(auto* widget : QApplication::topLevelWidgets()) {
+            if(auto* prefs = qobject_cast<PreferencesDialog*>(widget); prefs && prefs->isVisible()) {
+                preferences_ = prefs;
+                connect(prefs, &QObject::destroyed, this, [this] { QTimer::singleShot(0, this, [this] { refreshAfterPreferences(); }); });
+            }
+        }
+    }
+    // Preferências may have changed the keys shown here: reload the controls unless the user has pending choices on this page (those win; Aplicar only
+    // writes what differs from `saved_`, so it cannot put an old value back over a key Preferências wrote).
+    void refreshAfterPreferences() {
+        if(apply_ && !apply_->isEnabled()) {
+            saved_ = Options::read(settings_);
+            savedClassicMenu_ = settings_.classicContextMenu();
+            savedStatusInfo_ = settings_.centeredStatusInfo();
+            loadControls(saved_);
+            if(classicMenu_) classicMenu_->setChecked(savedClassicMenu_);
+            if(statusInfo_) statusInfo_->setChecked(savedStatusInfo_);
+            updateDirty();
+        }
     }
 
     Options controls() const {
@@ -664,7 +565,8 @@ private:
     QPushButton* removeIcons_ = nullptr;
     QCheckBox* statusInfo_ = nullptr;
     bool savedStatusInfo_ = false;
-    QWidget* title_ = nullptr;
+    QTabWidget* tabs_ = nullptr;
+    QPointer<QDialog> preferences_;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
     QRadioButton *sameWindow_, *ownWindow_, *singleClick_, *doubleClick_, *showHidden_, *hideHidden_;
     QCheckBox *alwaysIcons_, *recursive_, *searchHidden_;

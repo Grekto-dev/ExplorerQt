@@ -52,6 +52,7 @@ struct Colors {
     QColor body, footer, text, textDim, disabled, disabledBorder, field, fieldBorder, accent, accentOn, sep, selBg, selFg, link;
     QColor btnFill, btnBorder, btnBottom, btnHover, btnHoverBorder, btnPressed, btnPressedBorder, btnDefault, btnDefaultBottom;
     QColor tab, tabHover, scroll, scrollHover, menuBg, menuBorder, menuHover, tipBg, barTrack, barChunk;
+    QColor ctrl, ctrlHover, ctrlBorder, ctrlBottom, tabSel;   // Fluent single-line controls (fields, combo, spin) and the pivot tabs (w19)
 };
 
 Colors colorsFor(bool dark) {
@@ -68,7 +69,9 @@ Colors colorsFor(bool dark) {
         c.tab = QColor(0x25, 0x25, 0x25); c.tabHover = QColor(0x33, 0x33, 0x33);
         c.scroll = QColor(0x7a, 0x7a, 0x7a); c.scrollHover = QColor(0xa0, 0xa0, 0xa0);
         c.menuBg = QColor(0x2b, 0x2b, 0x2b); c.menuBorder = t.border; c.menuHover = QColor(0x3d, 0x3d, 0x3d); c.tipBg = QColor(0x2b, 0x2b, 0x2b);
-        c.barTrack = QColor(0x38, 0x38, 0x38); c.barChunk = QColor(0x0a, 0x6a, 0xab);
+        c.barTrack = QColor(0x38, 0x38, 0x38); c.barChunk = t.accent;   // (w19: the old #0A6AAB on #383838 measured 2.05:1; a non-text part needs 3:1)
+        c.ctrl = QColor(0x32, 0x32, 0x32); c.ctrlHover = QColor(0x3a, 0x3a, 0x3a); c.ctrlBorder = QColor(0x4a, 0x4a, 0x4a); c.ctrlBottom = QColor(0x8a, 0x8a, 0x8a);
+        c.tabSel = QColor(0x38, 0x38, 0x38);
     } else {
         c.textDim = QColor(0x6b, 0x6b, 0x6b); c.disabled = QColor(0x8a, 0x8a, 0x8a); c.disabledBorder = QColor(0xc8, 0xc8, 0xc8);
         c.field = QColor(255, 255, 255); c.fieldBorder = QColor(0x7a, 0x7a, 0x7a); c.accentOn = QColor(255, 255, 255);
@@ -77,6 +80,8 @@ Colors colorsFor(bool dark) {
         c.scroll = QColor(0xa6, 0xa6, 0xa6); c.scrollHover = QColor(0x7a, 0x7a, 0x7a);
         c.menuBg = QColor(0xf9, 0xf9, 0xf9); c.menuBorder = QColor(0xad, 0xad, 0xad); c.menuHover = QColor(0xe5, 0xe5, 0xe5); c.tipBg = QColor(0xf9, 0xf9, 0xf9);
         c.barTrack = QColor(0xe6, 0xe6, 0xe6); c.barChunk = QColor(0x8c, 0xcd, 0xf5);
+        c.ctrl = QColor(0xfd, 0xfd, 0xfd); c.ctrlHover = QColor(0xf5, 0xf5, 0xf5); c.ctrlBorder = QColor(0xc8, 0xc8, 0xc8); c.ctrlBottom = QColor(0x86, 0x86, 0x86);
+        c.tabSel = QColor(0xf6, 0xf6, 0xf6);
     }
     return c;
 }
@@ -117,7 +122,7 @@ QCheckBox, QRadioButton { color:@text@; background:transparent; spacing:8px; }
 QCheckBox:disabled, QRadioButton:disabled { color:@disabled@; }
 QCheckBox::indicator { width:16px; height:16px; border:1px solid @fieldBorder@; border-radius:3px; background:@field@; }
 QRadioButton::indicator { width:16px; height:16px; border:1px solid @fieldBorder@; border-radius:9px; background:@field@; }
-QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color:@accent@; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover, QCheckBox::indicator:focus, QRadioButton::indicator:focus { border-color:@accent@; }   /* hover AND the keyboard focus ring */
 QCheckBox::indicator:checked { background:@accent@; border-color:@accent@; @checkImage@ }
 QCheckBox::indicator:indeterminate { background:@accent@; border-color:@accent@; @dashImage@ }
 QRadioButton::indicator:checked { @dotImage@ }
@@ -135,13 +140,20 @@ QToolButton { color:@text@; background:transparent; border:1px solid transparent
 QToolButton:hover { background:@btnHover@; }
 QToolButton:pressed, QToolButton:checked { background:@btnPressed@; }
 QToolButton:disabled { color:@disabled@; }
-QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox, QPlainTextEdit, QTextEdit, QTextBrowser { color:@text@; background:@field@; border:1px solid @fieldBorder@; border-radius:4px; selection-background-color:@selBg@; selection-color:@selFg@; }
+QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox { color:@text@; background:@ctrl@; border:1px solid @ctrlBorder@; border-bottom-color:@ctrlBottom@; border-radius:4px; selection-background-color:@selBg@; selection-color:@selFg@; }
+QPlainTextEdit, QTextEdit, QTextBrowser { color:@text@; background:@field@; border:1px solid @ctrlBorder@; border-radius:4px; selection-background-color:@selBg@; selection-color:@selFg@; }
 QLineEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox { padding:2px 6px; }   /* padding, not min-height: a QSS min-height becomes the real minimum size of the widget and squeezes the text at 150 % */
-QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QTextEdit:focus, QTextBrowser:focus { border-color:@accent@; }
+QLineEdit:hover, QSpinBox:hover, QDoubleSpinBox:hover, QDateTimeEdit:hover, QComboBox:hover { background:@ctrlHover@; }
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus { background:@ctrl@; border-bottom:2px solid @accent@; padding-bottom:1px; }   /* Fluent: the focused field gets the accent underline (the extra border pixel comes out of the padding: nothing moves) */
+QComboBox:focus, QComboBox:on { border-color:@accent@; }
+QComboBox { combobox-popup:0; }   /* the drop-down is an item view (styled by the ::item rules below), not the platform's menu-like popup */
+QPlainTextEdit:focus, QTextEdit:focus, QTextBrowser:focus { border-color:@accent@; }
 QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled, QPlainTextEdit:disabled, QTextEdit:disabled { color:@disabled@; background:transparent; border-color:@disabledBorder@; }
 QComboBox::drop-down { subcontrol-origin:padding; subcontrol-position:center right; width:22px; border:0; background:transparent; }
 QComboBox::down-arrow { @downImage@ width:10px; height:10px; }
-QComboBox QAbstractItemView { color:@text@; background:@field@; border:1px solid @fieldBorder@; selection-background-color:@selBg@; selection-color:@selFg@; outline:0; }
+QComboBox QAbstractItemView { color:@text@; background:@menuBg@; border:1px solid @menuBorder@; border-radius:6px; padding:3px; selection-background-color:@menuHover@; selection-color:@text@; outline:0; }
+QComboBox QAbstractItemView::item { min-height:22px; padding:2px 8px; border-radius:4px; margin:1px 2px; }
+QComboBox QAbstractItemView::item:selected, QComboBox QAbstractItemView::item:hover { background:@menuHover@; color:@text@; }
 QSpinBox, QDoubleSpinBox { padding-right:20px; }
 QSpinBox::up-button, QDoubleSpinBox::up-button { subcontrol-origin:border; subcontrol-position:top right; width:18px; border:0; background:transparent; margin:1px 1px 0 0; }
 QSpinBox::down-button, QDoubleSpinBox::down-button { subcontrol-origin:border; subcontrol-position:bottom right; width:18px; border:0; background:transparent; margin:0 1px 1px 0; }
@@ -154,16 +166,17 @@ QTreeView::branch:open:has-children { @downImage@ }
 QHeaderView { background:@body@; }
 QHeaderView::section { color:@text@; background:@body@; border:0; border-bottom:1px solid @sep@; border-right:1px solid @sep@; padding:3px 6px; }
 QTableCornerButton::section { background:@body@; border:0; }
-QGroupBox { color:@text@; background:transparent; border:1px solid @sep@; border-radius:4px; margin-top:9px; padding-top:6px; }
+QGroupBox { color:@text@; background:transparent; border:1px solid @sep@; border-radius:6px; margin-top:9px; padding-top:6px; }
 QGroupBox::indicator { width:16px; height:16px; border:1px solid @fieldBorder@; border-radius:3px; background:@field@; }
 QGroupBox::indicator:checked { background:@accent@; border-color:@accent@; @checkImage@ }
 QGroupBox::indicator:disabled { border-color:@disabledBorder@; background:transparent; }
 QGroupBox::title { subcontrol-origin:margin; subcontrol-position:top left; left:8px; padding:0 3px; color:@text@; }
-QTabWidget::pane { border:1px solid @sep@; top:-1px; background:@body@; }
+QTabWidget::pane { border:1px solid @sep@; border-top-left-radius:0; border-radius:6px; top:-1px; background:@tabSel@; }
 QTabBar { background:transparent; }
-QTabBar::tab { color:@text@; background:@tab@; border:1px solid @sep@; border-bottom:0; padding:4px 12px; margin-right:-1px; }
-QTabBar::tab:selected { background:@body@; border-bottom:1px solid @body@; }
-QTabBar::tab:hover:!selected { background:@tabHover@; }
+QTabBar::tab { color:@textDim@; background:transparent; border:1px solid transparent; border-bottom:0; border-top-left-radius:6px; border-top-right-radius:6px; padding:5px 14px; margin:2px 1px 0 0; }
+QTabBar::tab:hover:!selected { background:@tabHover@; color:@text@; }
+QTabBar::tab:selected { color:@text@; background:@tabSel@; border-color:@sep@; border-top:2px solid @accent@; margin-top:0; padding-top:6px; }
+QTabBar::tab:selected:focus { border-color:@accent@; border-top:2px solid @accent@; background:@tabHover@; }   /* keyboard focus on the tab strip: the selected tab outlines in the accent */
 QScrollBar:vertical { background:transparent; width:12px; margin:0; }
 QScrollBar:horizontal { background:transparent; height:12px; margin:0; }
 QScrollBar::handle:vertical { background:@scroll@; min-height:24px; border-radius:3px; margin:2px; }
@@ -198,7 +211,7 @@ QToolTip { color:@text@; background:@tipBg@; border:1px solid @menuBorder@; padd
         {"accent", c.accent}, {"sep", c.sep}, {"selBg", c.selBg}, {"selFg", c.selFg}, {"btnFill", c.btnFill}, {"btnBorder", c.btnBorder},
         {"btnBottom", c.btnBottom}, {"btnHover", c.btnHover}, {"btnHoverBorder", c.btnHoverBorder}, {"btnPressed", c.btnPressed},
         {"btnPressedBorder", c.btnPressedBorder}, {"btnDefault", c.btnDefault}, {"btnDefaultBottom", c.btnDefaultBottom}, {"body", c.body},
-        {"tab", c.tab}, {"tabHover", c.tabHover}, {"scrollHover", c.scrollHover}, {"scroll", c.scroll}, {"menuBg", c.menuBg},
+        {"tab", c.tab}, {"tabHover", c.tabHover}, {"ctrl", c.ctrl}, {"ctrlHover", c.ctrlHover}, {"ctrlBorder", c.ctrlBorder}, {"ctrlBottom", c.ctrlBottom}, {"tabSel", c.tabSel}, {"textDim", c.textDim}, {"scrollHover", c.scrollHover}, {"scroll", c.scroll}, {"menuBg", c.menuBg},
         {"menuBorder", c.menuBorder}, {"menuHover", c.menuHover}, {"tipBg", c.tipBg}, {"barTrack", c.barTrack}, {"barChunk", c.barChunk}};
     for(const auto& kv : table) sub(QString::fromLatin1(kv.first), kv.second.name());
     return s;
@@ -308,7 +321,7 @@ void Skin::applyLook() {
     QDialog* d = dialog_;
     if(!d || !chrome_) return;
     const QString mode = d->property("explorerDialogLook").toString();
-    light_ = mode == QLatin1String("light") || (mode.isEmpty() && ExplorerDialogSkin::alwaysLight(d));
+    light_ = mode == QLatin1String("light");   // opt-in only (property explorerDialogLook): no dialog of the app is light in a dark application any more (w19)
     dark_ = mode == QLatin1String("dark") ? true : (light_ ? false : ExplorerDialogTheme::paletteIsDark());
     ExplorerDialogTheme theme = ExplorerDialogTheme::of(dark_);
     QString extra;
@@ -473,6 +486,7 @@ void Skin::fitFileColumns() {
 
 Qt::Edges Skin::edgesAt(const QPoint& pos) const {
     if(!resizable_ || !chrome_ || !dialog_ || dialog_->isMaximized() || dialog_->isFullScreen()) return {};
+    if(dialog_->minimumSize() == dialog_->maximumSize()) return {};   // a layout that fixes the size (QLayout::SetFixedSize) after the dress: nothing to grab
     const QRect fr = chrome_->frameRect();
     const QRect outer = fr.adjusted(-kGrabOutside, -kGrabOutside, kGrabOutside, kGrabOutside);
     if(!outer.contains(pos)) return {};
@@ -569,20 +583,6 @@ bool ExplorerDialogSkin::enabled() {
     return g_enabled;
 }
 void ExplorerDialogSkin::setEnabled(bool on) { g_enabled = on; }
-
-bool ExplorerDialogSkin::alwaysLight(const QDialog* dialog) {
-    if(!dialog) return false;
-    // The Explorer's wizards (Mapear unidade de rede, Criar Atalho) and its classic option sheets stay light in the dark theme (M-E,
-    // docs/fidelity/dialog-skin.md); the file / colour / font dialogs, lists, "Sobre" and the rest follow the application: a rich-text link reads
-    // its colour from the APPLICATION palette (QTextHtmlParser), so a light dialog with a link in a dark application would be unreadable.
-    for(const QMetaObject* mo = dialog->metaObject(); mo; mo = mo->superClass()) {
-        const QByteArray n = mo->className();
-        if(n.endsWith("::ConnectServerDialog") || n.endsWith("::DesktopEntryDialog") || n.endsWith("::PreferencesDialog") ||
-           n == "ConnectServerDialog" || n == "DesktopEntryDialog" || n == "PreferencesDialog")
-            return true;
-    }
-    return false;
-}
 
 bool ExplorerDialogSkin::isDressed(const QDialog* dialog) { Skin* s = Skin::of(dialog); return s && s->chrome_; }
 QString ExplorerDialogSkin::notDressedReason(const QDialog* dialog) { Skin* s = Skin::of(dialog); return s ? s->reason_ : QString(); }

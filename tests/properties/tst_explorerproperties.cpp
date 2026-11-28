@@ -4,6 +4,7 @@
 #include "explorericons.h"
 #include "synthetic_windows_set.h"
 #include "explorerproperties.h"
+#include "explorerdialogchrome.h"
 #include "explorertextfit.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -1153,8 +1154,9 @@ private Q_SLOTS:
     }
 
     // ---- theme isolation
-    void lightThemeIsScoped() {
+    void themeIsScopedAndFollowsTheApp() {   // w19: it was the Win32 light look in a dark app too
         const auto saved = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(saved); });
         QPalette dark;
         dark.setColor(QPalette::Window, QColor(32, 32, 32));
         dark.setColor(QPalette::WindowText, Qt::white);
@@ -1162,16 +1164,24 @@ private Q_SLOTS:
         QWidget outsider;
         QVERIFY(touch(p("light.txt")));
         auto* d = open({p("light.txt")});
-        QCOMPARE(d->palette().color(QPalette::Window), QColor(0xf0, 0xf0, 0xf0));
-        QCOMPARE(d->findChild<QLineEdit*>()->palette().color(QPalette::Base), QColor(Qt::white));
+        QCOMPARE(d->palette().color(QPalette::Window), ExplorerDialogTheme::of(true).body);
+        QCOMPARE(d->findChild<QLineEdit*>()->palette().color(QPalette::Base), QColor(0x1f, 0x1f, 0x1f));
         QCOMPARE(outsider.palette().color(QPalette::Window), QColor(32, 32, 32));
         QVERIFY(qApp->styleSheet().isEmpty() || !qApp->styleSheet().contains(QStringLiteral("explorerProperties")));
         QImage shot = d->grab().toImage();
-        QVERIFY(qGray(shot.pixel(d->width() - 22, 250)) > 200);   // page body is light (right margin, past the values: no text there in any language)
-        QApplication::setPalette(saved);
+        QVERIFY(qGray(shot.pixel(d->width() - 22, 250)) < 90);    // page body is dark (right margin, past the values: no text there in any language)
+        // a theme change while it is open repaints it the other way, and back
+        QPalette light;
+        light.setColor(QPalette::Window, QColor(0xf3, 0xf3, 0xf3));
+        light.setColor(QPalette::WindowText, Qt::black);
+        QApplication::setPalette(light);
+        QTRY_COMPARE(d->palette().color(QPalette::Window), QColor(0xf0, 0xf0, 0xf0));
+        QCOMPARE(d->findChild<QLineEdit*>()->palette().color(QPalette::Base), QColor(Qt::white));
+        shot = d->grab().toImage();
+        QVERIFY(qGray(shot.pixel(d->width() - 22, 250)) > 200);
+        QApplication::setPalette(dark);
+        QTRY_COMPARE(d->palette().color(QPalette::Window), ExplorerDialogTheme::of(true).body);
     }
-
-
 
     // ---- entry points really reach the new dialog (and never Fm::FilePropsDialog)
     static int legacyDialogs() {
