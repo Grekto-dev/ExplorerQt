@@ -2263,6 +2263,8 @@ void MainWindow::on_actionRename_triggered() {
             return;
         }
     }
+    // w17: several items selected: the editor opens on the one with the focus and Enter renames them all (Windows' F2; explorerrenameprompts.*)
+    if(files.size() > 1 && ExplorerRename::editFocusedOfSelection(page->folderView())) return;
     if(!files.empty()) {
         for(auto& file: files) {
             if(!Fm::renameFile(file, this)) {

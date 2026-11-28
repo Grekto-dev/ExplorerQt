@@ -48,6 +48,7 @@
 #include <memory>
 
 using namespace PCManFM;
+using namespace Qt::StringLiterals;
 namespace R = ExplorerRename;
 
 namespace {
@@ -93,6 +94,16 @@ QStringList snapshot(const QString& dir) {
     out.sort();
     return out;
 }
+
+struct Group {
+    QTemporaryDir dir;
+    QStringList names;
+    void make(const QStringList& n, const QStringList& dirs = {}) {
+        names = n;
+        for(const QString& x : n) writeFile(dir.filePath(x), x.toUtf8());                // the content is the original name: which one became which
+        for(const QString& x : dirs) QVERIFY(QDir().mkpath(dir.filePath(x)));
+    }
+};
 }  // namespace
 
 class RenameTest : public QObject {
@@ -240,6 +251,41 @@ class RenameTest : public QObject {
         QApplication::sendEvent(w.view, &ev);
         delete poll;
         return used;
+    }
+
+    static QStringList plan(const QList<R::BatchItem>& focusFirst, const QString& base, const QSet<QString>& existing = {}, bool* numbered = nullptr) {
+        const R::BatchPlan p = R::planBatchRename(focusFirst, base, [&](const QString& n) { return existing.contains(n); });
+        if(numbered) *numbered = p.numbered;
+        return p.names;
+    }
+    static R::BatchItem f(const QString& n) { return {n, false}; }
+    static R::BatchItem d(const QString& n) { return {n, true}; }
+    // The real window: F2 on a multiple selection, the editor of the focused item, Enter renames them all.
+    // Selects `names` with the focus on `focus` and presses F2 (the real action).
+    QWidget* f2OnSelection(Win& w, const QStringList& names, const QString& focus) {
+        w.cv()->clearSelection();
+        for(const QString& n : names) {
+            const QModelIndex i = indexOf(w, n);
+            if(!i.isValid()) return nullptr;
+            w.cv()->selectionModel()->select(i, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        }
+        w.cv()->setFocus();
+        QTest::qWait(30);
+        w.cv()->selectionModel()->setCurrentIndex(indexOf(w, focus), QItemSelectionModel::NoUpdate);     // the item last clicked: the focus rectangle
+        QTest::qWait(30);
+        action(w, "actionRename")->trigger();
+        QWidget* e = nullptr;
+        for(int i = 0; i < 100 && !(e = editorOf(w)); ++i) QTest::qWait(20);
+        QTest::qWait(80);
+        return e;
+    }
+    static int selectedCount(const Win& w) { return w.cv()->selectionModel()->selectedRows().size(); }
+    static int editors(const Win& w) { int n = 0; for(QObject* o : w.cv()->viewport()->children()) if(qobject_cast<QLineEdit*>(o) || qobject_cast<QTextEdit*>(o)) ++n; return n; }
+    // u"novo (2).txt <- a.txt"_s for every file of the folder (the content tells which original it was)
+    static QStringList outcome(const QString& dir) {
+        QStringList out;
+        for(const QString& n : names(dir)) { const QFileInfo fi(dir + QLatin1Char('/') + n); out << (fi.isDir() ? QString(n + QLatin1Char('/')) : QString(n + QStringLiteral(" <- ") + QString::fromUtf8(readAll(fi.filePath())))); }
+        return out;
     }
 private Q_SLOTS:
     void initTestCase() {
@@ -1227,6 +1273,196 @@ private Q_SLOTS:
         QWidget* e = nullptr;
         QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);
         QTest::keyClick(e, Qt::Key_Escape);
+    }
+
+    // ======================================================================== several items at once (F2 on a multiple selection, w17)
+    // The names: the 15 scenarios measured on Windows 11 (.state/p8/w17-ref/1-rename-multi/RESUMO.md), through the pure planner.
+    void batchNamesFollowTheMeasuredWindowsScenarios() {
+        const QString novo = QStringLiteral("novo");
+        bool num = false;
+        // A / B / B2 / L: files of one extension: all numbered from 1, circular from the focused item
+        QCOMPARE(plan({f(u"a.txt"_s), f(u"b.txt"_s), f(u"c.txt"_s)}, novo, {}, &num), (QStringList{u"novo (1).txt"_s, u"novo (2).txt"_s, u"novo (3).txt"_s})); QVERIFY(num);
+        QCOMPARE(plan({f(u"c.txt"_s), f(u"a.txt"_s), f(u"b.txt"_s)}, novo), (QStringList{u"novo (1).txt"_s, u"novo (2).txt"_s, u"novo (3).txt"_s}));      // c is first in the list the call receives
+        // F: a number taken OUTSIDE the selection is skipped, without a question
+        QCOMPARE(plan({f(u"c.txt"_s), f(u"a.txt"_s), f(u"b.txt"_s)}, novo, {u"novo (2).txt"_s}), (QStringList{u"novo (1).txt"_s, u"novo (3).txt"_s, u"novo (4).txt"_s}));
+        // M
+        QCOMPARE(plan({f(u"a.txt"_s), f(u"b.txt"_s)}, novo), (QStringList{u"novo (1).txt"_s, u"novo (2).txt"_s}));
+        // D / I: folders only: the generator of unique names, the first one without a number
+        QCOMPARE(plan({d(u"a"_s), d(u"b"_s), d(u"c"_s)}, novo, {}, &num), (QStringList{u"novo"_s, u"novo (2)"_s, u"novo (3)"_s})); QVERIFY(!num);
+        QCOMPARE(plan({d(u"a"_s), d(u"b"_s)}, novo), (QStringList{u"novo"_s, u"novo (2)"_s}));
+        // E1 / E2: one folder + two files of one extension: numbered, the counters of the folders and of each extension apart
+        QCOMPARE(plan({d(u"pasta"_s), f(u"b.txt"_s), f(u"c.txt"_s)}, novo, {}, &num), (QStringList{u"novo (1)"_s, u"novo (1).txt"_s, u"novo (2).txt"_s})); QVERIFY(num);
+        // H
+        QCOMPARE(plan({d(u"p1"_s), d(u"p2"_s), f(u"c.txt"_s), f(u"d.txt"_s)}, novo), (QStringList{u"novo (1)"_s, u"novo (2)"_s, u"novo (1).txt"_s, u"novo (2).txt"_s}));
+        // K: each extension its own counter, the extension of every item stays
+        QCOMPARE(plan({f(u"a.txt"_s), f(u"b.png"_s), f(u"c.txt"_s)}, novo), (QStringList{u"novo (1).txt"_s, u"novo (1).png"_s, u"novo (2).txt"_s}));
+        // J / N / O: no two files with one extension: each item takes the first free name of its own
+        QCOMPARE(plan({d(u"p"_s), f(u"b.txt"_s)}, novo, {}, &num), (QStringList{u"novo"_s, u"novo.txt"_s})); QVERIFY(!num);
+        QCOMPARE(plan({d(u"p1"_s), d(u"p2"_s), f(u"b.txt"_s)}, novo), (QStringList{u"novo"_s, u"novo (2)"_s, u"novo.txt"_s}));
+        QCOMPARE(plan({f(u"a.txt"_s), f(u"b.png"_s)}, novo), (QStringList{u"novo.txt"_s, u"novo.png"_s}));
+        // P: a name that exists outside the selection gets u"(2)"_s, no question
+        QCOMPARE(plan({f(u"b.log"_s), f(u"a.txt"_s)}, novo, {u"novo.txt"_s}), (QStringList{u"novo.log"_s, u"novo (2).txt"_s}));
+        // (INFERIDO) the item's own current name is not in its way; a name held by ANOTHER selected item is skipped, never replaced
+        QCOMPARE(plan({f(u"novo (1).txt"_s), f(u"b.txt"_s)}, novo, {u"novo (1).txt"_s, u"b.txt"_s}), (QStringList{u"novo (1).txt"_s, u"novo (2).txt"_s}));
+        QCOMPARE(plan({f(u"a.txt"_s), f(u"b.txt"_s), f(u"novo (2).txt"_s)}, novo, {u"a.txt"_s, u"b.txt"_s, u"novo (2).txt"_s}), (QStringList{u"novo (1).txt"_s, u"novo (3).txt"_s, u"novo (4).txt"_s}));
+        // the same name is never handed out twice (even without an existing file in the way)
+        const QStringList many = plan({f(u"1.txt"_s), f(u"2.txt"_s), f(u"3.txt"_s), f(u"4.txt"_s), f(u"5.txt"_s)}, novo);
+        QCOMPARE(QSet<QString>(many.begin(), many.end()).size(), many.size());
+    }
+    void theTypedNameMustKeepTheFocusedExtensionOtherwiseOnlyThatItemIsRenamed() {
+        QString base;
+        QVERIFY(R::batchBaseOf(QStringLiteral("a.txt"), false, QStringLiteral("novo.txt"), &base)); QCOMPARE(base, QStringLiteral("novo"));
+        QVERIFY(R::batchBaseOf(QStringLiteral("a.TXT"), false, QStringLiteral("novo.txt"), &base)); QCOMPARE(base, QStringLiteral("novo"));     // case aside
+        QVERIFY(R::batchBaseOf(QStringLiteral("a.tar.gz"), false, QStringLiteral("novo.gz"), &base)); QCOMPARE(base, QStringLiteral("novo"));
+        QVERIFY(R::batchBaseOf(QStringLiteral("pasta"), true, QStringLiteral("novo.2026"), &base)); QCOMPARE(base, QStringLiteral("novo.2026"));  // a folder has no extension
+        QVERIFY(R::batchBaseOf(QStringLiteral("README"), false, QStringLiteral("novo"), &base)); QCOMPARE(base, QStringLiteral("novo"));
+        QVERIFY(!R::batchBaseOf(QStringLiteral("a.txt"), false, QStringLiteral("novo.log"), &base));       // changed
+        QVERIFY(!R::batchBaseOf(QStringLiteral("a.txt"), false, QStringLiteral("novo"), &base));           // removed
+        QVERIFY(!R::batchBaseOf(QStringLiteral("a.txt"), false, QStringLiteral(".txt"), &base));           // nothing before the extension
+        QVERIFY(!R::batchBaseOf(QStringLiteral("README"), false, QStringLiteral("novo.md"), &base));       // added
+    }
+
+    // The real window: F2 on a multiple selection, the editor of the focused item, Enter renames them all.
+    void f2OnSeveralItemsEditsOnlyTheFocusedOneAndKeepsTheSelection() {
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s});
+        auto w = open(g.dir.path());
+        QWidget* e = f2OnSelection(w, g.names, QStringLiteral("b.txt"));
+        QVERIFY(e);
+        QCOMPARE(editors(w), 1);                                              // only the focused item has an editor
+        QCOMPARE(textOf(e), QStringLiteral("b.txt"));
+        QTRY_COMPARE(selectedOf(e), QStringLiteral("b"));                      // the name without the extension, as with one item
+        QCOMPARE(selectedCount(w), 3);                                        // the others stay selected
+        QVERIFY(!anyDialogVisible());                                         // libfm's name dialog is gone
+        QTest::keyClick(e, Qt::Key_Escape);                                   // Esc: nothing is renamed, the selection stays
+        QTRY_VERIFY(!editorOf(w));
+        QCOMPARE(outcome(g.dir.path()), (QStringList{u"a.txt <- a.txt"_s, u"b.txt <- b.txt"_s, u"c.txt <- c.txt"_s}));
+        QCOMPARE(selectedCount(w), 3);
+    }
+    void enterRenamesAllTheSelectedItemsFromTheFocusedOneCircularly_data() {
+        QTest::addColumn<QString>("focus");
+        QTest::addColumn<QStringList>("expected");
+        QTest::newRow("A focus a") << QStringLiteral("a.txt") << QStringList{u"novo (1).txt <- a.txt"_s, u"novo (2).txt <- b.txt"_s, u"novo (3).txt <- c.txt"_s};
+        QTest::newRow("B focus c") << QStringLiteral("c.txt") << QStringList{u"novo (1).txt <- c.txt"_s, u"novo (2).txt <- a.txt"_s, u"novo (3).txt <- b.txt"_s};
+        QTest::newRow("B2 focus b") << QStringLiteral("b.txt") << QStringList{u"novo (1).txt <- b.txt"_s, u"novo (2).txt <- c.txt"_s, u"novo (3).txt <- a.txt"_s};
+    }
+    void enterRenamesAllTheSelectedItemsFromTheFocusedOneCircularly() {
+        QFETCH(QString, focus);
+        QFETCH(QStringList, expected);
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s});
+        auto w = open(g.dir.path());
+        QWidget* e = f2OnSelection(w, g.names, focus);
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("novo.txt"));                              // the base replaced, the extension kept
+        QVERIFY(!anyDialogVisible());
+        QTest::keyClick(e, Qt::Key_Return);
+        QTRY_VERIFY(!editorOf(w));
+        QVERIFY2(!anyDialogVisible(), "a box opened: Windows asks nothing here");
+        QStringList got = outcome(g.dir.path()); got.sort();
+        QStringList want = expected; want.sort();
+        QCOMPARE(got, want);
+        QTRY_COMPARE(selectedCount(w), 3);                                     // the same three items stay selected
+    }
+    void aNumberTakenOutsideTheSelectionIsSkippedWithoutAQuestionAndNothingIsReplaced() {      // scenario F
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s, u"novo (2).txt"_s});
+        auto w = open(g.dir.path());
+        QWidget* e = f2OnSelection(w, {u"a.txt"_s, u"b.txt"_s, u"c.txt"_s}, QStringLiteral("c.txt"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("novo.txt"));
+        QTest::keyClick(e, Qt::Key_Return);
+        QTRY_VERIFY(!editorOf(w));
+        QVERIFY(!anyDialogVisible());
+        QStringList got = outcome(g.dir.path()); got.sort();
+        QCOMPARE(got, (QStringList{u"novo (1).txt <- c.txt"_s, u"novo (2).txt <- novo (2).txt"_s, u"novo (3).txt <- a.txt"_s, u"novo (4).txt <- b.txt"_s}));   // novo (2) is intact
+    }
+    void foldersOnlyTakeTheFirstFreeNameOfEach_andMixedSelectionsCountPerKind() {      // D, then E1 / K
+        {
+            Group g; g.make({}, {u"a"_s, u"b"_s, u"c"_s});
+            auto w = open(g.dir.path());
+            QWidget* e = f2OnSelection(w, {u"a"_s, u"b"_s, u"c"_s}, QStringLiteral("a"));
+            QVERIFY(e);
+            QTRY_COMPARE(selectedOf(e), QStringLiteral("a"));                  // a folder: the whole name
+            setTextOf(e, QStringLiteral("novo"));
+            QTest::keyClick(e, Qt::Key_Return);
+            QTRY_VERIFY(!editorOf(w));
+            QCOMPARE(outcome(g.dir.path()), (QStringList{u"novo/"_s, u"novo (2)/"_s, u"novo (3)/"_s}));
+        }
+        {
+            Group g; g.make({u"b.txt"_s, u"c.txt"_s, u"d.png"_s}, {u"pasta"_s});
+            auto w = open(g.dir.path());
+            QWidget* e = f2OnSelection(w, {u"b.txt"_s, u"c.txt"_s, u"d.png"_s, u"pasta"_s}, QStringLiteral("b.txt"));
+            QVERIFY(e);
+            setTextOf(e, QStringLiteral("novo.txt"));
+            QTest::keyClick(e, Qt::Key_Return);
+            QTRY_VERIFY(!editorOf(w));
+            QStringList got = outcome(g.dir.path()); got.sort();
+            QStringList want{u"novo (1)/"_s, u"novo (1).png <- d.png"_s, u"novo (1).txt <- b.txt"_s, u"novo (2).txt <- c.txt"_s};   // E1 + K: the folder and each extension count apart
+            want.sort();
+            QCOMPARE(got, want);
+        }
+    }
+    void anExtensionTypedInTheEditorRenamesOnlyTheFocusedItemWithTheUsualQuestion() {      // INFERIDO
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s});
+        auto w = open(g.dir.path());
+        QWidget* e = f2OnSelection(w, g.names, QStringLiteral("a.txt"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("novo.log"));
+        Seen seen;
+        answerNext(QMessageBox::Yes, &seen);                                   // the u"Renomear"_s extension question of the single rename
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(seen.shown);
+        QCOMPARE(seen.title, QStringLiteral("Renomear"));
+        QTRY_VERIFY(!editorOf(w));
+        QCOMPARE(outcome(g.dir.path()), (QStringList{u"b.txt <- b.txt"_s, u"c.txt <- c.txt"_s, u"novo.log <- a.txt"_s}));      // the others are not touched
+    }
+    void aNameTooLongRefusesTheWholeBatchBeforeAnythingIsRenamed() {
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s});
+        auto w = open(g.dir.path());
+        QWidget* e = f2OnSelection(w, g.names, QStringLiteral("a.txt"));
+        QVERIFY(e);
+        setTextOf(e, QString(300, QLatin1Char('x')) + QStringLiteral(".txt"));
+        Seen seen;
+        answerNext(kRetryId + 7, &seen);                                       // any button: the box is a plain refusal
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(seen.shown);
+        QCOMPARE(outcome(g.dir.path()), (QStringList{u"a.txt <- a.txt"_s, u"b.txt <- b.txt"_s}));
+        QVERIFY(editorOf(w) == e);                                             // the editor stays open for a shorter name
+        QTest::keyClick(e, Qt::Key_Escape);
+    }
+    void theMenuRenameOfASelectionOpensTheSameEditor() {
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s});
+        auto w = open(g.dir.path());
+        const QModelIndex a = indexOf(w, QStringLiteral("a.txt")), b = indexOf(w, QStringLiteral("b.txt"));
+        w.cv()->selectionModel()->select(a, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        w.cv()->selectionModel()->select(b, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        w.cv()->setFocus();
+        QTest::qWait(30);
+        w.cv()->selectionModel()->setCurrentIndex(b, QItemSelectionModel::NoUpdate);
+        QTest::qWait(50);
+        QVERIFY(withRealContextMenu<Fm::FileMenu>(w, b, [](Fm::FileMenu* m) { QVERIFY(m->renameAction()); m->renameAction()->trigger(); }));
+        QWidget* e = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);
+        QVERIFY(!anyDialogVisible());
+        QCOMPARE(textOf(e), QStringLiteral("b.txt"));                          // the focused one
+        QCOMPARE(selectedCount(w), 2);
+        QTest::keyClick(e, Qt::Key_Escape);
+    }
+
+    void capturesTheMultipleSelectionEditor() {
+        if(shotsDir().isEmpty()) QSKIP("RENAME_SHOTS not set");
+        QDir().mkpath(shotsDir());
+        for(const bool dark : {false, true}) {
+            Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s});
+            auto w = open(g.dir.path(), Fm::FolderView::DetailedListMode, dark);
+            QWidget* e = f2OnSelection(w, g.names, QStringLiteral("a.txt"));
+            QVERIFY(e);
+            QTest::qWait(100);
+            w.window->grab().save(shotsDir() + QStringLiteral("/multi-f2-%1-dpr%2.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(qApp->devicePixelRatio()));
+            setTextOf(e, QStringLiteral("novo.txt"));
+            QTest::keyClick(e, Qt::Key_Return);
+            QTRY_VERIFY(!editorOf(w));
+            QTest::qWait(300);
+            w.window->grab().save(shotsDir() + QStringLiteral("/multi-after-%1-dpr%2.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(qApp->devicePixelRatio()));
+        }
     }
 
     // ======================================================================== looks: light / dark, DPR, text fit

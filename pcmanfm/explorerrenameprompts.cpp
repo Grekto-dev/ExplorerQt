@@ -18,6 +18,10 @@
 
 #include <QAbstractItemDelegate>
 #include <QAbstractItemView>
+#include <QHash>
+#include <QSet>
+#include <algorithm>
+#include <vector>
 #include <QItemSelectionModel>
 #include <QAction>
 #include <QApplication>
@@ -759,6 +763,86 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
     return CommitResult::KeepEditing;
 }
 
+// ================================================================== several items
+bool batchBaseOf(const QString& focusedOldName, bool focusedIsDir, const QString& typed, QString* base) {
+    QString b = typed;
+    if(!focusedIsDir) {
+        const QString ext = extensionOf(focusedOldName);
+        if(ext.isEmpty()) {
+            if(!extensionOf(typed).isEmpty()) return false;     // an extension was added to a file that had none
+        }
+        else {
+            if(typed.size() <= ext.size() || !typed.endsWith(ext, Qt::CaseInsensitive)) return false;   // the extension was changed or removed
+            b = typed.left(typed.size() - ext.size());
+        }
+    }
+    if(base) *base = b;
+    return true;
+}
+
+BatchPlan planBatchRename(const QList<BatchItem>& items, const QString& base, const std::function<bool(const QString&)>& taken) {
+    BatchPlan plan;
+    // 2 or more FILES with one extension (compared without case): every item is numbered
+    QHash<QString, int> perExtension;
+    for(const BatchItem& it : items) {
+        if(it.isDir) continue;
+        if(++perExtension[extensionOf(it.name).toLower()] >= 2) plan.numbered = true;
+    }
+    QSet<QString> planned;                       // names this batch already hands out
+    QHash<QString, int> counter;                 // per extension ("/" for the folders), the last number given
+    for(const BatchItem& it : items) {
+        const QString ext = it.isDir ? QString() : extensionOf(it.name);
+        const QString key = it.isDir ? QStringLiteral("/") : ext.toLower();
+        const auto free = [&](const QString& candidate) {
+            if(planned.contains(candidate)) return false;
+            return candidate == it.name || !taken(candidate);          // its own current name is not in its way
+        };
+        QString chosen;
+        if(plan.numbered) {
+            for(int n = counter.value(key, 0) + 1; n < 100000; ++n) {
+                const QString candidate = QStringLiteral("%1 (%2)%3").arg(base).arg(n).arg(ext);
+                if(free(candidate)) { chosen = candidate; counter[key] = n; break; }
+            }
+        }
+        else {
+            for(int n = 1; n < 100000; ++n) {
+                const QString candidate = numberedName(base, ext, n);
+                if(free(candidate)) { chosen = candidate; break; }
+            }
+        }
+        if(chosen.isEmpty()) chosen = it.name;                           // nothing free in 100000 tries: left alone
+        planned.insert(chosen);
+        plan.names << chosen;
+    }
+    return plan;
+}
+
+CommitResult commitRenameMany(QWidget* dialogParent, const QList<BatchEntry>& entries, const QString& base, QList<Fm::FilePath>* renamed) {
+    if(renamed) renamed->clear();
+    if(entries.isEmpty()) return CommitResult::Unchanged;
+    const Fm::FilePath dir = entries.first().path.parent();
+    // refused BEFORE anything is renamed: an empty base cancels (as the single rename), a long / invalid one is refused for the whole batch
+    if(base.isEmpty()) return CommitResult::Cancelled;
+    const auto taken = [&](const QString& name) { return pathExists(dir, name.toUtf8()); };
+    QList<BatchItem> items;
+    for(const BatchEntry& e : entries) items.append({e.name, e.isDir});
+    const BatchPlan plan = planBatchRename(items, base, taken);
+    for(const QString& n : plan.names) {
+        const NameProblem problem = nameProblem(n.toUtf8());
+        if(problem == NameProblem::TooLong) { failureBox(dialogParent, Outcome::NameTooLong, QString(), false)->exec(); return CommitResult::KeepEditing; }
+        if(problem != NameProblem::None) return CommitResult::KeepEditing;
+    }
+    bool any = false;
+    for(int i = 0; i < entries.size(); ++i) {
+        const BatchEntry& e = entries[i];
+        Fm::FilePath final;
+        const CommitResult r = commitRename(dialogParent, e.path, e.isDir, e.name, plan.names[i], &final);
+        if(r == CommitResult::Done) { any = true; if(renamed) renamed->append(final); }
+        else if(r != CommitResult::Unchanged) return any ? CommitResult::Cancelled : r;     // stop here: what was renamed stays
+    }
+    return any ? CommitResult::Done : CommitResult::Unchanged;
+}
+
 // ================================================================== editor filter
 namespace {
 class ListWatcher : public QObject {
@@ -809,6 +893,78 @@ void editWhenListed(Fm::FolderView* view, const Fm::FilePath& path) {
 
 static void selectWhenListed(Fm::FolderView* view, const Fm::FilePath& path) {
     if(view && path) new ListWatcher(view, path, false);
+}
+
+namespace {
+// After a batch: selects every renamed item again once the model has listed the new names (the focus on `focus`), like Windows keeps the selection.
+class SelectAgain : public QObject {
+public:
+    SelectAgain(Fm::FolderView* view, const QList<Fm::FilePath>& paths, const Fm::FilePath& focus) : QObject(view), view_(view) {
+        for(const Fm::FilePath& p : paths) names_.push_back(std::string(p.baseName().get()));
+        if(focus) focusName_ = std::string(focus.baseName().get());
+        connect(&timer_, &QTimer::timeout, this, &QObject::deleteLater);
+        timer_.setSingleShot(true);
+        timer_.start(4000);
+        if(auto* m = model()) {
+            connect(m, &QAbstractItemModel::rowsInserted, this, [this] { check(); });
+            connect(m, &QAbstractItemModel::modelReset, this, [this] { check(); });
+            connect(m, &QAbstractItemModel::layoutChanged, this, [this] { check(); });
+        }
+        QTimer::singleShot(0, this, [this] { check(); });
+    }
+private:
+    QAbstractItemModel* model() const { return view_ && view_->childView() ? view_->childView()->model() : nullptr; }
+    void check() {
+        auto* m = model();
+        if(!m || !view_) { deleteLater(); return; }
+        QModelIndexList found;
+        QModelIndex focus;
+        for(int row = 0; row < m->rowCount(); ++row) {
+            const QModelIndex idx = m->index(row, 0);
+            const auto info = idx.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>();
+            if(!info) continue;
+            if(std::find(names_.begin(), names_.end(), info->name()) != names_.end()) found << idx;
+            if(info->name() == focusName_) focus = idx;
+        }
+        if(found.size() < int(names_.size())) return;          // the model has not listed them all yet
+        deleteLater();
+        QAbstractItemView* cv = view_->childView();
+        cv->selectionModel()->clearSelection();
+        for(const QModelIndex& i : found) cv->selectionModel()->select(i, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        if(focus.isValid()) { cv->selectionModel()->setCurrentIndex(focus, QItemSelectionModel::NoUpdate); cv->scrollTo(focus); }
+    }
+    QPointer<Fm::FolderView> view_;
+    std::vector<std::string> names_;
+    std::string focusName_;
+    QTimer timer_;
+};
+
+// The selected items of the list (column 0), in the order the list shows them.
+QModelIndexList selectedInListOrder(QAbstractItemView* cv) {
+    QModelIndexList out;
+    if(!cv || !cv->selectionModel()) return out;
+    for(const QModelIndex& i : cv->selectionModel()->selectedIndexes()) if(i.column() == 0) out << i;
+    std::sort(out.begin(), out.end(), [](const QModelIndex& a, const QModelIndex& b) { return a.row() < b.row(); });
+    return out;
+}
+std::shared_ptr<const Fm::FileInfo> infoOf(const QModelIndex& i) { return i.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>(); }
+QString editNameOf(const std::shared_ptr<const Fm::FileInfo>& info) {
+    QString n = QString::fromUtf8(g_file_info_get_edit_name(info->gFileInfo().get()));
+    return n.isEmpty() ? QString::fromStdString(info->name()) : n;
+}
+}  // namespace
+
+bool editFocusedOfSelection(Fm::FolderView* view) {
+    QAbstractItemView* cv = view ? view->childView() : nullptr;
+    const QModelIndexList sel = selectedInListOrder(cv);
+    if(sel.size() < 2) return false;
+    QModelIndex focus = cv->currentIndex().isValid() ? cv->currentIndex().siblingAtColumn(0) : QModelIndex();
+    if(!sel.contains(focus)) focus = sel.first();                 // the focus rectangle is not on a selected item: the first one in the list
+    cv->selectionModel()->setCurrentIndex(focus, QItemSelectionModel::NoUpdate);    // NOT setCurrentIndex(): that would drop the selection
+    cv->setFocus();
+    cv->scrollTo(focus);
+    cv->edit(focus);
+    return true;
 }
 
 EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(editor), view_(view), editor_(editor) {
@@ -923,6 +1079,36 @@ bool EditorFilter::commit() {
     QString oldName = QString::fromUtf8(g_file_info_get_edit_name(info->gFileInfo().get()));
     if(oldName.isEmpty()) oldName = QString::fromStdString(info->name());
     const QString newName = text();
+    // F2 on a multiple selection: the editor of the focused item renames all the selected ones (see commitRenameMany)
+    if(newName != oldName) {
+        const QModelIndexList sel = selectedInListOrder(cv);
+        QString base;
+        if(sel.size() > 1 && sel.contains(idx.siblingAtColumn(0)) && batchBaseOf(oldName, info->isDir(), newName, &base)) {
+            QList<BatchEntry> entries;
+            bool sameFolder = true;
+            const int start = sel.indexOf(idx.siblingAtColumn(0));
+            for(int k = 0; k < sel.size(); ++k) {                      // circular from the focused item
+                const auto in = infoOf(sel[(start + k) % sel.size()]);
+                if(!in || !in->path().isNative() || in->path().parent() != info->path().parent()) { sameFolder = false; break; }
+                entries.append({in->path(), editNameOf(in), in->isDir()});
+            }
+            if(sameFolder) {
+                busy_ = true;
+                QList<Fm::FilePath> renamed;
+                QPointer<QWidget> guardMany(editor_);
+                const CommitResult many = commitRenameMany(view_->window(), entries, base, &renamed);
+                busy_ = false;
+                if(!guardMany) return true;
+                if(many == CommitResult::KeepEditing) { editor_->setFocus(); return false; }
+                closeEditor();
+                if(!renamed.isEmpty()) {
+                    Q_EMIT view_->inlineRenamed(oldName, newName);
+                    new SelectAgain(view_, renamed, renamed.first());
+                }
+                return true;
+            }
+        }
+    }
     busy_ = true;
     Fm::FilePath finalPath;
     NameProblem problem = NameProblem::None;

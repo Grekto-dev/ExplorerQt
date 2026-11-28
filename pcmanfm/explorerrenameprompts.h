@@ -174,6 +174,42 @@ private:
     bool busy_ = false, sanitizing_ = false, closing_ = false;   // closing_: the editor is on its way out (Esc / our own close): no commit
 };
 
+// ---- several items at once (F2 on a multiple selection) --------------------------------------------------------------------------------------
+// MEASURED (Windows 11, .state/p8/w17-ref/1-rename-multi/RESUMO.md, 15 scenarios): F2 opens the editor ONLY on the item that has the focus (the others
+// stay selected); Enter renames ALL the selected items at once (no box, no progress), Esc renames nothing. The typed name replaces the base name of
+// each item, whose own extension stays; the order is the list's, circular from the focused item. When the selection holds 2 or more FILES with the
+// same extension EVERY item gets " (n)" with a counter per extension (folders count apart), from 1; otherwise each item takes the first free
+// name of its own ("novo", "novo (2)", ...). A name that exists outside the selection is skipped, without a box (never replaced).
+// INFERIDO (not measured): an extension typed in the editor (the focused item keeps its own: anything else renames only that item, with the
+// usual "Renomear" question), an invalid name (the same balloon / box of the single rename, before anything is renamed), a name already taken
+// by ANOTHER selected item (also skipped: every name that exists counts, so nothing is ever replaced and no item needs a temporary name),
+// a failure of one item (its box, as in the single rename; the batch stops there and what was renamed stays), the selection afterwards.
+// There is no undo in this app and none is promised; Windows asks nothing either, so no preview box (a decision, see docs/fidelity/rename-inline.md).
+struct BatchItem {
+    QString name;               // its current name
+    bool isDir = false;         // a folder (a link to a folder looks like one): no extension, counted apart
+};
+struct BatchPlan {
+    bool numbered = false;      // every item gets " (n)"
+    QStringList names;          // the new name of each item, in the order of the input (equal to the old name: untouched)
+};
+// `items` in list order starting at the focused one (circular); `base` the typed name without the focused item's extension. `taken(name)` says
+// whether a name exists in the folder (the item's own current name is never taken against itself).
+BatchPlan planBatchRename(const QList<BatchItem>& items, const QString& base, const std::function<bool(const QString&)>& taken);
+// What the editor holds for the focused item -> the base to apply: `typed` must keep the focused item's own extension (case aside). false otherwise
+// (the extension was changed or added: a single rename with its own question).
+bool batchBaseOf(const QString& focusedOldName, bool focusedIsDir, const QString& typed, QString* base);
+struct BatchEntry {
+    Fm::FilePath path;
+    QString name;               // current name (the one the editor showed)
+    bool isDir = false;
+};
+// Renames every entry (focused first, circular list order) to the names of the plan. All entries live in ONE folder. Stops at the first
+// item that gives anything but Done / Unchanged. `renamed` (optional) gets the new paths.
+CommitResult commitRenameMany(QWidget* dialogParent, const QList<BatchEntry>& entries, const QString& base, QList<Fm::FilePath>* renamed = nullptr);
+// F2 with several items selected: the editor opens on the item with the focus (the current one, else the first), the selection stays.
+bool editFocusedOfSelection(Fm::FolderView* view);
+
 // ---- entry points used by the window ---------------------------------------------------------------------------------------------------------
 // Creates in `dir` (the folder shown by `view`: the editor opens on the new item once the model has it; another folder: just created).
 bool createAndEdit(Fm::FolderView* view, CreateKind kind, const Fm::FilePath& dir, const QString& baseName = QString(),
