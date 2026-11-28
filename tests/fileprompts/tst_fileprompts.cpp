@@ -1089,6 +1089,51 @@ private Q_SLOTS:
         QVERIFY2(QFileInfo::exists(dir + QStringLiteral("/c.txt")) && QFileInfo::exists(dir + QStringLiteral("/d.txt")), "Cancelar did not stop the deletion between items");
     }
 
+    // contrast >= 4.5:1 measured on the pixels of the delete window, light and dark, with the application's real style sheet on the active window
+    void theDeleteWindowIsLegibleInLightAndDarkWithTheRealStyleSheet() {
+        ExplorerTransferDialog::setExtraShowDelayMs(0);
+        const QPalette old = QApplication::palette();
+        const QString oldSheet = qApp->styleSheet();
+        const auto restore = qScopeGuard([&] { ExplorerTransferDialog::setExtraShowDelayMs(ExplorerTransferDialog::kExtraShowDelayMs); QApplication::setPalette(old); qApp->setStyleSheet(oldSheet); });
+        const QString f = makeFile(QStringLiteral("legible.dat"));
+        const Fm::FilePathList list{fp(f)};
+        QStringList problems;
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(appPaletteOf(dark));
+            qApp->setStyleSheet(PCManFM::explorerStyleSheet(dark));       // the real `QWidget { color: ... }` cascades into every window of the app
+            for(const bool expanded : {false, true})
+                for(const auto type : {Fm::FileOperation::Delete, Fm::FileOperation::Trash}) {
+                    Fm::FileOperation op(type, list);
+                    std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+                    d->setDarkTheme(dark);
+                    d->setSourceFiles(list);
+                    d->setCurFile(f);
+                    qint64 now = 0;
+                    d->setClockForTesting([&now] { return now; });
+                    d->setFilesProcessed(0, 30021);
+                    for(int i = 1; i <= 5; ++i) { now += 1000; d->setFilesProcessed(quint64(i) * 3000, 30021); }
+                    d->setPercent(50); d->setRemainingTime(5);
+                    d->setDetailsExpanded(expanded, false);
+                    d->show();
+                    QVERIFY(QTest::qWaitForWindowExposed(d.get()));
+                    QTest::qWait(40);
+                    const QPixmap pm = d->grab();
+                    const QString tag = QStringLiteral("dark=%1 expanded=%2 type=%3").arg(dark).arg(expanded).arg(int(type));
+                    const auto check = [&](const QString& what, QWidget* w, double min) {
+                        if(!w || !w->isVisibleTo(d.get())) { problems << tag + QStringLiteral(" ") + what + QStringLiteral(": not visible"); return; }
+                        const QRect r = QRect(w->mapTo(d.get(), QPoint(0, 0)), w->size()).translated(-d->chrome()->margin(), -d->chrome()->margin());
+                        const Ink i = inkOf(pm, r.translated(d->chrome()->margin(), d->chrome()->margin()));
+                        if(i.ratio < min) problems << QStringLiteral("%1 %2: %3 on %4 = %5:1").arg(tag, what, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2);
+                    };
+                    check(QStringLiteral("summary"), d->findChild<QLabel*>(QStringLiteral("transferSummary")), 4.5);
+                    check(QStringLiteral("percent"), d->findChild<QLabel*>(QStringLiteral("transferPercent")), 4.5);
+                    check(QStringLiteral("details button"), d->findChild<QAbstractButton*>(QStringLiteral("transferDetailsButton")), 4.5);
+                    if(expanded) for(const char* n : {"transferDetailName", "transferDetailRemaining", "transferDetailItems"}) check(QString::fromLatin1(n), d->findChild<QLabel*>(QString::fromLatin1(n)), 4.5);
+                    check(QStringLiteral("cancel glyph"), d->findChild<QAbstractButton*>(QStringLiteral("transferCancelButton")), 3.0);
+                }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
     // captures of the delete window ("Excluindo 30.021 itens de f4", the VM's w11-ref/5-excluindo) in both themes, collapsed and expanded, running and paused
     void capturesOfTheDeleteWindow() {
         const QString shots = qEnvironmentVariable("FILEPROMPTS_SHOTS");

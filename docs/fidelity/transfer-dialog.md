@@ -235,3 +235,7 @@ A guarda «a segunda Substituir no mesmo destino vira Ignorar» (`replacedDestin
 * **F-08 — a mesma origem duas vezes, ou duas origens que são o mesmo arquivo.** Uma lista de URIs montada à mão com o mesmo caminho 2× (ou `/a/x.txt` e `/l/x.txt` com `l` → `a`) produz duas linhas com a MESMA chave; `QHash::insert` deixa a ÚLTIMA decisão valer (linha 1 = Ignorar, linha 2 = Substituir ⇒ o primeiro pedido do motor recebe Substituir). A identidade é o caminho, não o inode. A interface normal nunca gera isso. O segundo pedido (entrada já movida) cai na lista de uma linha e nunca sobrescreve sem perguntar.
 
 Nenhum dos dois foi alterado (`explorertransferdialog*` está fora do escopo desta correção).
+
+## 10. w17: «Excluindo…» abre depois de ~1,2 s; Pausar não existe na exclusão
+
+As janelas de excluir / reciclar (modo «itens») esperam 200 ms depois do `show()` do libfm (1,0 s): 1,2 s no total, dentro de 1,11–1,40 s medidos (`w11-ref/5-excluindo`); página de erro / conflito e `showNow()` mostram na hora; copiar / mover não mudam. «Itens restantes: N (tamanho)» também na exclusão (o `DeleteJob` conhece os bytes). **Pausar** não é oferecido na exclusão: o `DeleteJob` do libfm não tem ponto de pausa (patch 0002 só cobre a cópia de um arquivo nativo) e o overlay não muda; Cancelar funciona entre itens. Detalhes, testes e lacunas: `message-boxes.md` §11.9.

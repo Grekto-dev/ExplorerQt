@@ -55,7 +55,7 @@ com o nome padrão; só abre o editor quando a pasta é a exibida (LACUNA: o edi
 
 ## 5. Lacunas declaradas
 
-- Renomear vários itens (série `(1)`, `(2)`) segue o diálogo do libfm (`Fm::renameFile`): não medido (M-C §4); renomear pelo painel lateral idem.
+- ~~Renomear vários itens segue o diálogo do libfm~~ — feito no w17 (§8). Renomear pelo painel lateral segue o diálogo do libfm.
 - Balão para nome vazio/só espaços, nome reservado e tempo com digitação contínua: NÃO medidos.
 - Caixa de extensão: 554×169 px contra 544×148 medidos (o perfil `Shell` do motor L1 tem 21 px a mais de enchimento; o motor não é editável neste
   lote). `Renomear Arquivo`: 339×195 contra 352×191 (a fonte Selawik é mais larga que a Segoe UI e o texto quebra em 3 linhas como no Windows).
@@ -85,3 +85,15 @@ MEDIDA (`#000000` no claro); antes pinava o acento `#0078d4`, que era NÃO MEDID
   Fica de fora (arquivo de outro lote): `explorerfileprompts.*` (M4, caixa de exclusão).
 - **B3/B4.** `createEntry` recusa o nome que sairia da pasta («a/b», «..», NUL, > 255 bytes); um nome com mais de 255 bytes digitado no editor abre
   «O nome do arquivo é muito longo.» em vez do balão dos caracteres proibidos. Um item de modelo que não é achado no menu continua desligado (lacuna).
+
+## 8. Renomear VÁRIOS itens (w17, `phase8/w17-boxes`)
+
+Medição: `.state/p8/w17-ref/1-rename-multi/RESUMO.md` (Windows 11 pt-BR escuro, 15 cenários, a prova de qual original virou qual nome está nos `*-result.txt`). Código: `ExplorerRename::planBatchRename / batchBaseOf / commitRenameMany / editFocusedOfSelection` e o gancho em `EditorFilter::commit` (`explorerrenameprompts.*`); `MainWindow::on_actionRename_triggered`: hunk de 2 linhas (F2, a barra e o menu de contexto passam por ele). Testes: `tests/rename` (`batchNamesFollowTheMeasuredWindowsScenarios` = a tabela medida, `f2OnSeveralItems*`, `enterRenamesAll*`, `aNumberTakenOutside*`, `foldersOnlyTakeTheFirstFreeName*`, `anExtensionTyped*`, `aNameTooLong*`, `theMenuRename*`); RED: com o gancho desligado só o item em foco é renomeado.
+
+**MEDIDO.** F2 abre o editor **só no item com o foco** (o último clicado; sem foco selecionado, o primeiro da lista), com o nome sem a extensão selecionado; os outros continuam selecionados e sem editor. Enter renomeia **todos** de uma vez, sem caixa nem progresso, e a seleção continua. Esc não renomeia nada. O nome digitado vira o nome-base de cada item (a extensão de cada um fica), na **ordem da lista, circular a partir do item em foco**. Se a seleção tem **2 ou mais ARQUIVOS com a mesma extensão**, **todos** os itens recebem « (n)», com um contador por extensão (as pastas contam à parte), a partir de 1; senão cada item toma o primeiro nome livre dele (`novo`, `novo (2)`, …). Um nome que existe **fora** da seleção é pulado, sem caixa («Arquivo já existe» nunca aparece nesses fluxos).
+
+**INFERIDO (não medido; marcado como tal).** (1) Uma extensão digitada: o item em foco mantém a própria extensão; se o texto digitado a troca, a tira ou a acrescenta, **só esse item** é renomeado, pelo caminho de um item (com a pergunta «Renomear» da extensão) e os outros não são tocados. (2) Nome inválido: os caracteres `\ / : * ? " < > |` não entram no editor (o balão de sempre); um nome longo demais (> 255 bytes com o « (n)») recusa o lote INTEIRO antes de renomear qualquer coisa, com a caixa de nome longo, e o editor continua aberto. (3) Um nome ocupado por OUTRO item da própria seleção também é pulado (todo nome que existe conta como ocupado): nada é substituído e nenhum item precisa de nome temporário. (4) Uma falha de um item (em uso, acesso negado…): a caixa dele, como no renomear de um item; o lote **para** aí e o que já foi renomeado fica. (5) A seleção depois: os itens renomeados são selecionados de novo, com o foco no primeiro (o Windows mantém a seleção). (6) Seleções com itens em pastas diferentes (resultado de busca) ou fora do sistema de arquivos local: o caminho de um item, só o item em foco. (7) Digitar o mesmo nome que já tinha não renomeia nada.
+
+**Segurança.** Nunca substitui: cada item passa por `commitRename` → `renameat2(RENAME_NOREPLACE)` (o plano evita os nomes existentes e a corrida que sobrar cai na caixa «Renomear Arquivo», que nunca substitui). **Desfazer não existe** neste app e não é prometido; o Windows também não pergunta antes (nada na medição), então **não há caixa de pré-visualização** — decisão: o que o usuário digita no editor é a pré-visualização e o resultado é determinístico (a tabela acima).
+
+**Lacunas.** Nomes inválidos no meio do lote, extensões ocultas, desfazer e 30+ itens não foram medidos no Windows. Na captura offscreen as linhas selecionadas fora do foco saem no tom «inativo» porque a janela de teste não está ativa (o delegado da lista pinta o tom ativo numa janela ativa; não é desta mudança).
