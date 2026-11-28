@@ -16,6 +16,7 @@ Base `phase8/w18-fix` (`1c45d4b`, instalado). Mesclas `--no-ff`, nesta ordem: `w
 | f | hover/pressionado escuros da barra (`#323232`/`#3a3a3a`) × Windows | os recortes da VM mostram `#272727`/`#222222` em Classificar, Visualizar, Mais e Detalhes (ver `w19-chrome.md`): aplicado a **todos** os botões | `darkCommandHoverAndPressedAreTheWindowsOnes` |
 
 | g | `dialogtheme-dpr-{1,1.5,2}` (`keyboardFocusIsVisible`) no 1º CTest completo | as caixas de Privacidade, agora habilitadas e **marcadas** por padrão, não mostravam o foco do teclado: o anel era a borda de cor de destaque e o indicador marcado já é preenchido com ela. `ExplorerDialogSkin`: `QCheckBox::indicator:checked:focus` (e `indeterminate`) usa a cor do texto na borda | `keyboardFocusIsVisible` (claro/escuro) |
+| h | (achado na validação do app instalado, Xephyr) botão do canto continuava com a cor de hover quando o menu fechava com o ponteiro longe dele | o popup prende o ponteiro e o Qt nunca manda o `Leave`: `underMouse()` ficava verdadeiro. `TabMenuButton::watchMenu`: ao fechar o menu a posição real do ponteiro decide, e qualquer evento de ponteiro no botão volta a valer | `cornerButtonLeavesHoverWhenTheMenuClosesAwayFromIt` (RED #a8c7fa/#004b74, GREEN) |
 
 RED provado: com `explorerfolderoptions.cpp` do `w19-dialogs`, `explorerchrome.cpp` e tokens de antes da integração, 6 dos 14 casos de `tst_w19int` falham pelo motivo certo; GREEN 14/14.
 
