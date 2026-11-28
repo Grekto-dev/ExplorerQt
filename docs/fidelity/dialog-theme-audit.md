@@ -52,7 +52,7 @@ arredondados, com «×» fora do tema e combos clássicos; ordem **Aplicar/Cance
   widgets DEPOIS do evento e desfaz um `setPalette` feito dentro dele) e **folha antes, paleta depois** (uma folha nova re-poleia o widget e restaura a paleta que ele
   guardou antes da folha antiga). Lição da folha da janela principal mantida: toda cor é declarada na folha do próprio diálogo (`QWidget { color }` do app vence paletas).
 - **Ordem dos botões.** `ProxyStyle::styleHint(SH_DialogButtonLayout) = WinLayout` (`application.cpp`, hunk de 5 linhas): OK, Cancelar, Aplicar em TODO `QDialogButtonBox`,
-  seja qual for o tema de plataforma (GTK3 inverte). Teste com um estilo-base que responde GnomeLayout. **RED:** com a linha desligada Preferências/Conectar falhavam.
+  seja qual for o tema de plataforma (GTK3 inverte). Teste com um estilo-base que responde GnomeLayout. **RED:** com a linha desligada o teste falhava (2/2, claro e escuro); com ela, passa.
 - **Opções de Pasta.** Deixou de ser um `QDialog` sem moldura com barra própria, palette Fusion clara e folha própria: é um `QDialog` comum, vestido pela skin (raio 8,
   borda 1 px, faixa de 30 px, X 32×30 com hover `#C42B1C`, MEDIDO). Sem tamanho fixo em pixels: `QLayout::SetFixedSize` (não redimensionável como a folha do Windows, mas
   nunca menor que o conteúdo em 1,2×/1,5× de fonte e DPR 1/1,5/2). **Altura:** 487 → ~565 px visíveis (+16 %; piso 545 no teste) e 400 px de largura (era 380): espaços
