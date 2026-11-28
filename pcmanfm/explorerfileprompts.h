@@ -23,6 +23,7 @@
 #include <QString>
 #include <QStringList>
 #include <functional>
+#include <memory>
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/gioptrs.h>
 
@@ -36,7 +37,7 @@ namespace PCManFM {
 class ExplorerFilePrompts {
     Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerFilePrompts)
 public:
-    enum class Kind { MoveToTrash, DeletePermanently, EmptyTrash };
+    enum class Kind { MoveToTrash, DeletePermanently, EmptyTrash, TooLargeForTrash };   // TooLargeForTrash: one item only (see askTooLargeForTrash)
     enum class IconKind { RecycleBin, FileX, FolderX, Warning };
 
     // DECISION (message-boxes.md §11.4): the default button (initial focus, Enter, the accent outline) is "Não" -- the safe answer. The
@@ -123,6 +124,16 @@ public:
     static void interceptFolderMenu(Fm::FolderMenu* menu, const Fm::FilePath& folder, QWidget* owner);
     // "Esvaziar Lixeira": always asks (1 item: the file box with its original location; N: "estes N itens"), then deletes the whole root.
     static Fm::FileOperation* emptyTrash(const Fm::FilePath& trashRoot, QWidget* owner = nullptr);
+
+    // "Este arquivo é muito grande para a Lixeira. Deseja excluí-lo permanentemente?" (measured in M-B). GIO has no size limit to ask about in
+    // advance, so the app REACTS: the progress window of a Lixeira operation (ExplorerTransferDialog::error) calls this when the trash job
+    // reports G_IO_ERROR_NO_SPACE (no room / quota in the trash location) for an item. Same box as the other deletions: Não is the default
+    // (Sim with ConfirmDeleteYesDefault), Esc / X / Alt+F4 answer Não, the 400 ms shield is on. true only for Sim; nothing is deleted here.
+    static bool isTooLargeForTrash(const GError* error);
+    static bool askTooLargeForTrash(const Fm::FilePath& item, QWidget* owner);
+    // Deletes `*items` permanently (deleteFiles, prompt = false: the user already said Sim, in the box above) when `op` has finished, and not
+    // when the list is empty (a cancel empties it). The libfm job is never asked to delete anything before that Sim.
+    static void deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<Fm::FilePathList> items, QWidget* parent);
 
     // Tests and captures only.
     using OperationHook = std::function<void(Kind, const Fm::FilePathList&)>;

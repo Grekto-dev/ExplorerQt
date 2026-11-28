@@ -315,6 +315,7 @@ class TransferDialogTest : public QObject {
     Q_OBJECT
 private Q_SLOTS:
     void initTestCase() {
+        ExplorerTransferDialog::setExtraShowDelayMs(0);   // the audits / captures show the delete windows at once (the real app waits 200 ms more, w17)
         QVERIFY2(qEnvironmentVariableIsSet("EXPLORER_TRANSFER_DIALOG_CONF"), "the test must not write the real profile");
         ExplorerConflictDialog::setInputShieldMsForTesting(0);   // most tests answer a page the instant it is shown; the shield tests set it back
     }

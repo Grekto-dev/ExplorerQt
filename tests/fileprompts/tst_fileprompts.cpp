@@ -15,6 +15,10 @@
 #include "tabpage.h"
 #include "textfit.h"
 #include "explorerdialogchrome.h"
+#include "explorerchrome.h"
+#include "explorerconflictdialog.h"
+#include "explorerspeedgraph.h"
+#include "explorertransferdialog.h"
 
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/core/filepath.h>
@@ -25,6 +29,7 @@
 #include <QAbstractButton>
 #include <QCheckBox>
 #include <QPointer>
+#include <QProgressBar>
 #include <QSettings>
 #include <QDir>
 #include <QElapsedTimer>
@@ -118,6 +123,44 @@ QColor pixelAt(const QPixmap& pm, qreal x, qreal y) {
 bool near(const QColor& a, const QColor& b, int tol = 6) {
     return std::abs(a.red() - b.red()) <= tol && std::abs(a.green() - b.green()) <= tol && std::abs(a.blue() - b.blue()) <= tol;
 }
+
+// ---- legibility measured on pixels (WCAG contrast ratio) ----------------------------------------------------------------------------
+double linearOf(double c) { c /= 255.0; return c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4); }
+double luminanceOf(const QColor& c) { return 0.2126 * linearOf(c.red()) + 0.7152 * linearOf(c.green()) + 0.0722 * linearOf(c.blue()); }
+double contrastOf(const QColor& a, const QColor& b) {
+    const double x = luminanceOf(a), y = luminanceOf(b);
+    return (std::max(x, y) + 0.05) / (std::min(x, y) + 0.05);
+}
+// The background of a logical rect of a grab (its commonest colour) and the ink on it (the pixel farthest from the background).
+struct Ink { QColor bg, fg; double ratio = 0; };
+Ink inkOf(const QPixmap& pm, QRect logical) {
+    const QImage img = pm.toImage().convertToFormat(QImage::Format_ARGB32);
+    const qreal dpr = pm.devicePixelRatio();
+    const QRect r = QRect(QPoint(int(std::floor(logical.left() * dpr)), int(std::floor(logical.top() * dpr))),
+                          QPoint(int(std::ceil((logical.right() + 1) * dpr)) - 1, int(std::ceil((logical.bottom() + 1) * dpr)) - 1)).intersected(img.rect());
+    QHash<QRgb, int> hist;
+    for(int y = r.top(); y <= r.bottom(); ++y)
+        for(int x = r.left(); x <= r.right(); ++x) ++hist[img.pixel(x, y)];
+    Ink ink;
+    int best = -1;
+    for(auto it = hist.constBegin(); it != hist.constEnd(); ++it) if(it.value() > best) { best = it.value(); ink.bg = QColor::fromRgba(it.key()); }
+    ink.fg = ink.bg;
+    for(auto it = hist.constBegin(); it != hist.constEnd(); ++it) {
+        const double c = contrastOf(QColor::fromRgba(it.key()), ink.bg);
+        if(c > ink.ratio) { ink.ratio = c; ink.fg = QColor::fromRgba(it.key()); }
+    }
+    return ink;
+}
+QPalette appPaletteOf(bool dark) {
+    QPalette p;
+    const QColor window = dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf3, 0xf3, 0xf3), text = dark ? QColor(0xf5, 0xf5, 0xf5) : QColor(Qt::black);
+    const QColor base = dark ? QColor(0x2b, 0x2b, 0x2b) : QColor(Qt::white), button = dark ? QColor(0x33, 0x33, 0x33) : QColor(0xfd, 0xfd, 0xfd);
+    p.setColor(QPalette::Window, window); p.setColor(QPalette::WindowText, text); p.setColor(QPalette::Base, base); p.setColor(QPalette::AlternateBase, base);
+    p.setColor(QPalette::Text, text); p.setColor(QPalette::Button, button); p.setColor(QPalette::ButtonText, text); p.setColor(QPalette::BrightText, Qt::white);
+    p.setColor(QPalette::Link, dark ? QColor(0x60, 0xcd, 0xff) : QColor(0, 0x67, 0xb8));
+    return p;
+}
+GError* gioError(int code, const char* message) { return g_error_new_literal(G_IO_ERROR, code, message); }
 
 }  // namespace
 
@@ -814,6 +857,272 @@ private Q_SLOTS:
         QCOMPARE(lines.value(0), QStringLiteral("never.txt"));
         QCOMPARE(lines.value(1), QString());
         QCOMPARE(size, QSize(482, 182));
+    }
+
+    // ---- "Este arquivo é muito grande para a Lixeira" (M-B, measured) -----------------------------------------------------------------
+    void theTooLargeForTrashBoxSaysWhatWindowsSaysInPortugueseAndEnglish() {
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("grande.bin"); file.size = 5 * 1024 * 1024;
+        file.modified = QDateTime(QDate(2026, 11, 25), QTime(22, 54)).toSecsSinceEpoch();
+        Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("Pasta"); dir.created = file.modified;
+        auto p = Prompts::plan(Kind::TooLargeForTrash, 1, file);
+        QCOMPARE(p.title, QStringLiteral("Excluir Arquivo"));
+        QCOMPARE(p.text, QStringLiteral("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?"));      // MEDIDO
+        QCOMPARE(p.dataLines, (QStringList{QStringLiteral("grande.bin"), QStringLiteral("Tipo: Arquivo BIN"), QStringLiteral("Tamanho: 5,00 MB"),
+                                           QStringLiteral("Data de modificação: 25/11/2026 22:54")}));                                      // MEDIDO
+        QCOMPARE(p.icon, Prompts::IconKind::FileX);
+        p = Prompts::plan(Kind::TooLargeForTrash, 1, dir);                                                                                 // INFERIDO
+        QCOMPARE(p.title, QStringLiteral("Excluir Pasta"));
+        QCOMPARE(p.text, QStringLiteral("Esta pasta é muito grande para a Lixeira.\n\nDeseja excluí-la permanentemente?"));
+        QCOMPARE(p.icon, Prompts::IconKind::FolderX);
+        useEnglish(true);
+        const auto remove = qScopeGuard([&] { useEnglish(false); });
+        p = Prompts::plan(Kind::TooLargeForTrash, 1, file);                                                                                // NÃO MEDIDO (en)
+        QCOMPARE(p.title, QStringLiteral("Delete File"));
+        QCOMPARE(p.text, QStringLiteral("This file is too large for the Recycle Bin.\n\nDo you want to permanently delete it?"));
+        QCOMPARE(Prompts::plan(Kind::TooLargeForTrash, 1, dir).text, QStringLiteral("This folder is too large for the Recycle Bin.\n\nDo you want to permanently delete it?"));
+        static const QRegularExpression pt(QStringLiteral("muito grande|Excluir|Lixeira|permanentemente|Deseja|Tipo:|Tamanho:"));
+        for(const QString& l : p.dataLines + QStringList{p.title, p.text}) QVERIFY2(!pt.match(l).hasMatch(), qPrintable(l));
+    }
+    // the box: Não is the default (Sim with the option), the shield is on, Esc / X answer Não, light and dark, legible with the app's real style sheet
+    void theTooLargeForTrashBoxHasTheSafetyOfTheOtherDeleteBoxesAndIsLegible() {
+        Prompts::Facts file; file.valid = true; file.name = QStringLiteral("grande.bin"); file.size = 5 * 1024 * 1024; file.modified = 1795000000;
+        const QPalette old = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(old); });
+        QStringList problems;
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(appPaletteOf(dark));
+            Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+            for(const bool yes : {false, true}) {
+                yesDefault(yes);
+                QWidget owner;
+                owner.setStyleSheet(PCManFM::explorerStyleSheet(dark));      // the real `QWidget { color: ... }` of the main window
+                ExplorerMessageBox box(&owner);
+                Prompts::configure(box, Prompts::plan(Kind::TooLargeForTrash, 1, file), qApp->devicePixelRatio());
+                box.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&box));
+                QTest::qWait(30);
+                auto* panel = box.panel();
+                const QString what = QStringLiteral("dark=%1 yes=%2").arg(dark).arg(yes);
+                QCOMPARE(box.spec().resolvedDefaultId(), yes ? int(QMessageBox::Yes) : int(QMessageBox::No));
+                QVERIFY2(box.focusWidget() == static_cast<QWidget*>(panel->buttonForId(yes ? QMessageBox::Yes : QMessageBox::No)), qPrintable(what));
+                QCOMPARE(box.spec().resolvedEscapeId(), int(QMessageBox::No));
+                QVERIFY(panel->chrome()->closeEnabled());
+                QCOMPARE(panel->visibleSize().width(), 482);
+                QVERIFY2(panel->visibleSize().height() >= 182, qPrintable(QString::number(panel->visibleSize().height())));      // the sentence takes more lines than the plain box
+                const QPixmap pm = box.grab();
+                const auto check = [&](const QString& part, const QRect& r, double min) {
+                    const Ink i = inkOf(pm, r);
+                    if(i.ratio < min) problems << QStringLiteral("%1 %2: %3 on %4 = %5:1").arg(what, part, i.fg.name(), i.bg.name()).arg(i.ratio, 0, 'f', 2);
+                };
+                check(QStringLiteral("text"), panel->textLabel()->geometry(), 4.5);
+                for(QLabel* l : panel->dataLabels()) check(QStringLiteral("data"), l->geometry(), 4.5);
+                for(QAbstractButton* b : panel->buttons()) check(QStringLiteral("button"), b->geometry().adjusted(5, 5, -5, -5), 4.5);
+                const QRect fr = panel->frameRect();
+                check(QStringLiteral("title"), QRect(fr.x() + 8, fr.y() + 6, 80, 18), 4.5);
+                if(!qEnvironmentVariableIsEmpty("FILEPROMPTS_SHOTS")) pm.save(QDir(qEnvironmentVariable("FILEPROMPTS_SHOTS")).filePath(QStringLiteral("toolarge-%1-%2-dpr%3.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"), yes ? QStringLiteral("sim") : QStringLiteral("nao")).arg(qApp->devicePixelRatio())));
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        // the answers of the real call: only Sim says yes; Enter inside the shield, Esc, X and the close of the window all say no
+        yesDefault(false);
+        const QString f = makeFile(QStringLiteral("grande.bin"));
+        const auto answer = [&](std::function<void(ExplorerMessageBox*)> act) { bool r = true; Driver d(std::move(act)); r = Prompts::askTooLargeForTrash(fp(f), nullptr); return r; };
+        QVERIFY(!answer([](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Return); QTest::qWait(450); tapKey(b, Qt::Key_Escape); }));     // the Enter was swallowed, then Esc
+        QVERIFY(!answer([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));                                  // the default is Não
+        QVERIFY(!answer([](ExplorerMessageBox* b) { b->windowHandle()->close(); }));
+        QVERIFY(answer([](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }));
+        yesDefault(true);
+        QVERIFY(answer([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));                                   // Sim is the default only by the user's option
+        QVERIFY(ops_.isEmpty());                                                                                                        // asking never deletes
+    }
+    // the real chain: the dialog of a Lixeira operation gets "no room in the Lixeira" for an item -> the box -> a Sim notes it, the item is deleted
+    // ONLY after the operation has ended; a Não, a cancel, any other error or another operation never reach libfm
+    void aTrashOperationAsksTooLargeAndDeletesOnlyAfterSimAndTheEnd() {
+        const QString f = makeFile(QStringLiteral("grande2.bin"));
+        const Fm::FilePathList list{fp(f)};
+        const auto runCase = [&](Fm::FileOperation::Type type, int code, std::function<void(ExplorerMessageBox*)> act, bool finish, bool cancelAfter, bool* boxSeen) {
+            ops_.clear();
+            Fm::FileOperation op(type, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            d->setSourceFiles(list);
+            GError* err = gioError(code, "scripted");
+            Fm::Job::ErrorAction action;
+            { Driver drv(std::move(act)); action = d->error(err, Fm::Job::ErrorSeverity::MODERATE); if(boxSeen) *boxSeen = drv.seen(); }
+            g_error_free(err);
+            QCOMPARE(int(action), int(Fm::Job::ErrorAction::CONTINUE));      // the job goes on with the next item
+            QVERIFY2(ops_.isEmpty(), "libfm was called before the operation ended");
+            if(cancelAfter) d->reject();
+            if(finish) { Q_EMIT op.finished(); QTest::qWait(50); }
+        };
+        bool seen = false;
+        // Sim, then the end of the operation: the item is deleted permanently (once, as that item alone)
+        runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); QVERIFY(b->spec().text.startsWith(QStringLiteral("Este arquivo é muito grande para a Lixeira."))); b->button(QMessageBox::Yes)->click(); }, true, false, &seen);
+        QVERIFY(seen);
+        QCOMPARE(ops_.size(), 1);
+        QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+        QCOMPARE(ops_[0].second, QStringList{f});
+        // Não / Esc / default Enter: nothing is deleted
+        runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::No)->click(); }, true, false, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, true, false, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        // Sim, then the user cancels the operation: nothing is deleted behind it
+        runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }, true, true, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        // Sim, but the operation never ends normally (the dialog is dropped without finished()): nothing happens
+        runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }, false, false, &seen);
+        QVERIFY(seen); QVERIFY(ops_.isEmpty());
+        // other errors of a Lixeira operation, and the same error of other operations, keep the ordinary error page: no deletion box
+        int pages = 0;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind k) { if(k == ExplorerConflictDialog::Kind::Error) ++pages; return ExplorerConflictDialog::Result::Skip; };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const auto restoreScript = qScopeGuard([] { ExplorerConflictDialog::setScriptForTesting(nullptr); });
+        for(const auto& c : QList<QPair<Fm::FileOperation::Type, int>>{{Fm::FileOperation::Trash, G_IO_ERROR_PERMISSION_DENIED}, {Fm::FileOperation::Delete, G_IO_ERROR_NO_SPACE},
+                                                                          {Fm::FileOperation::Move, G_IO_ERROR_NO_SPACE}}) {
+            pages = 0; seen = false;
+            runCase(c.first, c.second, [](ExplorerMessageBox* b) { b->close(); }, true, false, &seen);
+            QVERIFY2(!seen, "a deletion box opened for something that is not 'too large for the Lixeira'");
+            QCOMPARE(pages, 1);
+            QVERIFY(ops_.isEmpty());
+        }
+    }
+
+    // ---- "Excluindo": the delete / recycle window (the app's progress dialog in items mode) opens after the measured delay ----------------
+    void theDeleteWindowOpensAbout1p2SecondsAfterTheStartLikeWindowsAndTheCopyWindowIsNotDelayed() {
+        QCOMPARE(ExplorerTransferDialog::kExtraShowDelayMs + 1000, 1200);        // libfm's own 1.0 s + ours = inside the measured 1.11 .. 1.40 s
+        const QString f = makeFile(QStringLiteral("delay.bin"));
+        const Fm::FilePathList list{fp(f)};
+        for(const auto type : {Fm::FileOperation::Delete, Fm::FileOperation::Trash}) {
+            Fm::FileOperation op(type, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            d->setSourceFiles(list);
+            QElapsedTimer t; t.start();
+            d->show();                                   // what libfm does at 1.0 s
+            QVERIFY(!d->isVisible());
+            QVERIFY(d->showPending());
+            QTest::qWait(100);
+            QVERIFY(!d->isVisible());                    // still waiting
+            QTRY_VERIFY_WITH_TIMEOUT(d->isVisible(), 2000);
+            QVERIFY2(t.elapsed() >= ExplorerTransferDialog::kExtraShowDelayMs - 15, qPrintable(QString::number(t.elapsed())));
+            QVERIFY2(t.elapsed() < ExplorerTransferDialog::kExtraShowDelayMs + 600, qPrintable(QString::number(t.elapsed())));
+            QVERIFY(!d->showPending());
+        }
+        {   // an operation that ends within the delay never shows the window (libfm deletes the one that was never shown)
+            Fm::FileOperation op(Fm::FileOperation::Delete, list);
+            auto* d = qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op));
+            d->show();
+            QPointer<ExplorerTransferDialog> gone(d);
+            QVERIFY(!d->isVisible());
+            delete d;
+            QTest::qWait(ExplorerTransferDialog::kExtraShowDelayMs + 100);
+            QVERIFY(gone.isNull());
+        }
+        {   // copy and move are not delayed (their delay was not measured)
+            Fm::FileOperation op(Fm::FileOperation::Copy, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            d->show();
+            QVERIFY(d->isVisible());
+        }
+        {   // showNow(), and an error page, show it at once
+            Fm::FileOperation op(Fm::FileOperation::Delete, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            d->show();
+            QVERIFY(!d->isVisible());
+            d->showNow();
+            QVERIFY(d->isVisible());
+            Fm::FileOperation op2(Fm::FileOperation::Delete, list);
+            std::unique_ptr<ExplorerTransferDialog> d2(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op2)));
+            d2->show();
+            bool visibleWithThePage = false;
+            ExplorerConflictDialog::Script script;
+            script.choicePage = [&](ExplorerConflictDialog::Kind) { visibleWithThePage = d2->isVisible(); return ExplorerConflictDialog::Result::Skip; };
+            ExplorerConflictDialog::setScriptForTesting(&script);
+            GError* err = gioError(G_IO_ERROR_PERMISSION_DENIED, "denied");
+            d2->error(err, Fm::Job::ErrorSeverity::MODERATE);
+            g_error_free(err);
+            ExplorerConflictDialog::setScriptForTesting(nullptr);
+            QVERIFY(visibleWithThePage);
+        }
+    }
+    // a real deletion: the window of "Excluindo" has Cancelar, no Pausar (libfm's delete job has no pause), and Cancelar stops the job between items
+    void cancelOnTheDeleteWindowStopsTheRealDeletionBetweenItemsAndPausarIsNotOffered() {
+        const QString dir = root_.filePath(QStringLiteral("cancel-del"));
+        QVERIFY(QDir().mkpath(dir + QStringLiteral("/locked")));
+        const QStringList names{QStringLiteral("a-locked"), QStringLiteral("b.txt"), QStringLiteral("c.txt"), QStringLiteral("d.txt")};
+        // item 1 cannot be deleted (its folder is read-only): the job raises an error and WAITS for the answer, which is when the user clicks Cancelar
+        QVERIFY(writeFile(dir + QStringLiteral("/locked/a-locked"), 10));
+        for(int i = 1; i < names.size(); ++i) QVERIFY(writeFile(dir + QLatin1Char('/') + names[i], 10));
+        QVERIFY(QFile::setPermissions(dir + QStringLiteral("/locked"), QFileDevice::ReadOwner | QFileDevice::ExeOwner));
+        const auto unlock = qScopeGuard([&] { QFile::setPermissions(dir + QStringLiteral("/locked"), QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner); });
+        Fm::FilePathList list{fp(dir + QStringLiteral("/locked/a-locked")), fp(dir + QStringLiteral("/b.txt")), fp(dir + QStringLiteral("/c.txt")), fp(dir + QStringLiteral("/d.txt"))};
+        Fm::FileOperation::setDialogFactory(&createExplorerTransferDialog);
+        ExplorerTransferDialog::setExtraShowDelayMs(0);
+        bool offeredPause = true, hadCancel = false, cancelled = false;
+        QString remainingLine;
+        ExplorerConflictDialog::Script script;
+        script.choicePage = [&](ExplorerConflictDialog::Kind) {
+            // the error page is up and the job is blocked on it: the window of the operation is there; click its Cancelar, then answer Ignorar
+            for(QWidget* w : QApplication::topLevelWidgets()) {
+                auto* d = qobject_cast<ExplorerTransferDialog*>(w);
+                if(!d || !d->isVisible()) continue;
+                auto* pause = d->findChild<QAbstractButton*>(QStringLiteral("pauseButton"));
+                offeredPause = pause && pause->isVisibleTo(d);
+                auto* cancel = d->findChild<QAbstractButton*>(QStringLiteral("transferCancelButton"));
+                hadCancel = cancel && cancel->isVisibleTo(d) && cancel->isEnabled();
+                d->setFilesProcessed(1, 4);       // libfm's tick: the remaining line names the bytes the delete job knows (measured: "27.017 (26,3 KB)")
+                remainingLine = d->findChild<QLabel*>(QStringLiteral("transferDetailItems"))->text();
+                if(hadCancel) { cancel->click(); cancelled = true; }
+            }
+            return ExplorerConflictDialog::Result::Skip;
+        };
+        ExplorerConflictDialog::setScriptForTesting(&script);
+        const auto restore = qScopeGuard([] { ExplorerConflictDialog::setScriptForTesting(nullptr); Fm::FileOperation::setDialogFactory(nullptr); ExplorerTransferDialog::setExtraShowDelayMs(ExplorerTransferDialog::kExtraShowDelayMs); });
+        Prompts::setOperationHook({});
+        QPointer<Fm::FileOperation> op = Prompts::deleteFiles(list, false);
+        QVERIFY(op);
+        QTRY_VERIFY_WITH_TIMEOUT(op.isNull(), 8000);       // the operation destroys itself when the job ended
+        QVERIFY2(hadCancel, "the window of the deletion had no usable Cancelar");
+        QVERIFY2(!offeredPause, "Pausar is offered for a deletion the engine cannot pause");
+        QVERIFY(cancelled);
+        QVERIFY2(QRegularExpression(QStringLiteral("^Itens restantes: [0-9.]+ \\([0-9,.]+ (bytes|KB)\\)$")).match(remainingLine).hasMatch(), qPrintable(remainingLine));
+        QVERIFY2(QFileInfo::exists(dir + QStringLiteral("/c.txt")) && QFileInfo::exists(dir + QStringLiteral("/d.txt")), "Cancelar did not stop the deletion between items");
+    }
+
+    // captures of the delete window ("Excluindo 30.021 itens de f4", the VM's w11-ref/5-excluindo) in both themes, collapsed and expanded, running and paused
+    void capturesOfTheDeleteWindow() {
+        const QString shots = qEnvironmentVariable("FILEPROMPTS_SHOTS");
+        if(shots.isEmpty()) QSKIP("FILEPROMPTS_SHOTS not set");
+        ExplorerTransferDialog::setExtraShowDelayMs(0);
+        const auto restore = qScopeGuard([] { ExplorerTransferDialog::setExtraShowDelayMs(ExplorerTransferDialog::kExtraShowDelayMs); });
+        const QString dir = root_.filePath(QStringLiteral("f4"));
+        QVERIFY(QDir().mkpath(dir));
+        const QString f = dir + QStringLiteral("/f1127.dat");
+        QVERIFY(writeFile(f, 10));
+        const Fm::FilePathList list{fp(f)};
+        for(const bool dark : {false, true})
+            for(const bool expanded : {false, true})
+                for(const bool paused : {false, true}) {
+                    if(paused && !expanded) continue;
+                    Fm::FileOperation op(Fm::FileOperation::Delete, list);
+                    std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+                    d->setDarkTheme(dark);
+                    d->setSourceFiles(list);
+                    d->setCurFile(f);
+                    qint64 now = 0;
+                    d->setClockForTesting([&now] { return now; });
+                    d->setFilesProcessed(0, 30021);
+                    for(int i = 1; i <= 7; ++i) { now += 1000; d->setFilesProcessed(quint64(i) * 3000, 30021); }
+                    d->setPercent(70);
+                    d->setRemainingTime(5);
+                    d->setDetailsExpanded(expanded, false);
+                    d->speedGraph()->setCurrentSpeed(1047);
+                    if(paused) d->applyTransferState(ExplorerTransferController::State::Paused, true);
+                    d->show();
+                    QVERIFY(QTest::qWaitForWindowExposed(d.get()));
+                    QTest::qWait(60);
+                    d->grab().save(QDir(shots).filePath(QStringLiteral("excluindo-%1-%2%3-dpr%4.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"), expanded ? QStringLiteral("expanded") : QStringLiteral("collapsed"), paused ? QStringLiteral("-paused") : QString()).arg(qApp->devicePixelRatio())));
+                }
     }
 
     // ---- the settings, through the real main window ----------------------------------------------------------------------------------

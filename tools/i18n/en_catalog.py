@@ -1091,6 +1091,8 @@ add("PCManFM::ExplorerFilePrompts", [
     ("Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?", "Couldn't verify that this file can be moved to the Recycle Bin. Are you sure you want to permanently delete it?"),
     ("Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?", "Couldn't verify that this folder can be moved to the Recycle Bin. Are you sure you want to permanently delete it?"),
     ("Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?", "Couldn't verify that these %1 items can be moved to the Recycle Bin. Are you sure you want to permanently delete them?"),
+    ("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?", "This file is too large for the Recycle Bin.\n\nDo you want to permanently delete it?"),
+    ("Esta pasta é muito grande para a Lixeira.\n\nDeseja excluí-la permanentemente?", "This folder is too large for the Recycle Bin.\n\nDo you want to permanently delete it?"),
     ("Tipo: %1", "Type: %1"),
     ("Tamanho: %1", "Size: %1"),
     ("Data de modificação: %1", "Date modified: %1"),

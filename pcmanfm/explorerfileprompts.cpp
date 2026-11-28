@@ -348,7 +348,10 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
         const bool dir = single.valid && single.isDir;
         p.thumbnail = true;
         p.title = dir ? tr("Excluir Pasta") : tr("Excluir Arquivo");
-        if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
+        if(kind == Kind::TooLargeForTrash)     // file: MEDIDO (M-B, two paragraphs); folder: INFERIDO (same sentence, feminine)
+            p.text = dir ? tr("Esta pasta é muito grande para a Lixeira.\n\nDeseja excluí-la permanentemente?")
+                         : tr("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?");
+        else if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
         else if(p.uncertain) p.text = dir ? tr("Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?")
                                           : tr("Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?");
         else p.text = dir ? tr("Tem certeza de que deseja excluir a pasta permanentemente?") : tr("Tem certeza de que deseja excluir este arquivo permanentemente?");
@@ -453,6 +456,35 @@ bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner, LateSource late)
     }
     g_open = false;
     return answer == QMessageBox::Yes;
+}
+
+bool ExplorerFilePrompts::isTooLargeForTrash(const GError* error) {
+    return error && error->domain == G_IO_ERROR && error->code == G_IO_ERROR_NO_SPACE;
+}
+
+bool ExplorerFilePrompts::askTooLargeForTrash(const Fm::FilePath& item, QWidget* owner) {
+    if(g_preparing || g_open || !item.isValid()) return false;      // one question at a time: the item is simply left alone
+    g_preparing = true;
+    Facts facts = factsOf(item, kInteractiveBudgetMs);
+    if(!facts.valid) {
+        const Fm::CStrPtr base = item.baseName();
+        facts.name = base ? QString::fromUtf8(base.get()) : QString();
+    }
+    const Plan p = plan(Kind::TooLargeForTrash, 1, facts);
+    g_preparing = false;
+    return ask(p, owner);
+}
+
+void ExplorerFilePrompts::deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<Fm::FilePathList> items, QWidget* parent) {
+    if(!op || !items) return;
+    QPointer<QWidget> where(parent);
+    QObject::connect(op, &Fm::FileOperation::finished, op, [items, where] {
+        if(items->empty()) return;
+        Fm::FilePathList list = std::move(*items);
+        items->clear();
+        // later, from the event loop: finished() is emitted inside the operation's own completion
+        QTimer::singleShot(0, qApp, [list = std::move(list), where]() mutable { deleteFiles(std::move(list), false, where.data()); });
+    });
 }
 
 void ExplorerFilePrompts::setOperationHook(OperationHook h) { hook() = std::move(h); }

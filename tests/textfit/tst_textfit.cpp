@@ -315,6 +315,7 @@ class TextFitTest : public QObject {
 
 private Q_SLOTS:
     void initTestCase() {
+        ExplorerTransferDialog::setExtraShowDelayMs(0);   // the audits / captures show the delete windows at once (the real app waits 200 ms more, w17)
         QVERIFY(dir_.isValid());
         lightPalette_ = QApplication::palette();
         qInfo("condição: DPR %.2f, fonte do app %d px (%.1f pt), escala de fonte pedida %s", QGuiApplication::primaryScreen()->devicePixelRatio(), QFontInfo(QApplication::font()).pixelSize(),
