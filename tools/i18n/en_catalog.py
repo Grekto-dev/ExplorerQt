@@ -829,6 +829,8 @@ add("ExplorerContent", [
     ("Data da criação: %1", "Date created: %1"),
     ("Pasta vazia", "Empty folder"),
     ("%1 bytes", "%1 bytes"),
+    ("Pastas: %1", "Folders: %1"),
+    ("Arquivos: %1", "Files: %1"),
 ])
 # Transient menus and popups (explorertransient.cpp, lot L7): the drop menu, the tab menu. Windows 11 en-US wording.
 add("PCManFM::ExplorerTransient", [

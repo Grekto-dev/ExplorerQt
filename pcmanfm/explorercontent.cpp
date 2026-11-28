@@ -45,6 +45,14 @@
 #include <QStyleOption>
 #include <QTreeView>
 #include <cmath>
+#include <QHelpEvent>
+#include <QElapsedTimer>
+#include <QRegularExpression>
+#include <algorithm>
+#include <QToolTip>
+#include <QApplication>
+#include <QLabel>
+#include "explorercontextmenu.h"
 
 namespace PCManFM {
 namespace {
@@ -562,6 +570,9 @@ void explorerInstallScrollBarHover() {
 
 
 // ---- wave 7 (hover): icon-mode plates and infotips ------------------------------------------------------------------------
+namespace {
+constexpr int kMediumIconEdge = 48, kMediumPlateWidth = 74;   // measured plate width in Medium icons
+}
 QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index) {
     const QRect cell = list->visualRect(index);
     QSize margins(3, 3);   // libfm's FolderItemDelegate margins (its default); the delegate is libfm's own class, queried when present
@@ -572,8 +583,17 @@ QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index) {
     // libfm: the label starts below the icon, its selection rectangle is the wrapped text +/- 2 px, at most 3 lines
     const int textH = qMin(fm.boundingRect(QRect(0, 0, textW, fm.lineSpacing() * 8), Qt::AlignHCenter | Qt::TextWrapAnywhere, text).height(),
                            fm.lineSpacing() * 3);
+    // Medium icons (48 px; w17, .state/p8/w11-ref/4-hover-placa): the Windows plate is 74 px wide, centred on the icon (the libfm cell is
+    // wider). Its height (68 with a one-line label, 83 with two) is NOT reproduced: libfm's delegate puts the label ~3-4 px lower than
+    // Explorer does, so the plate keeps the height that covers icon and label (71 / 87), see docs/fidelity/hover-states.md.
+    QRect plate(cell.left(), cell.top(), cell.width(), 0);
+    if(list->iconSize().height() == kMediumIconEdge && cell.width() > kMediumPlateWidth) {
+        plate.setWidth(kMediumPlateWidth);
+        plate.moveLeft(cell.left() + (cell.width() - kMediumPlateWidth) / 2);
+    }
     const int h = margins.height() + list->iconSize().height() + 2 + textH + 2;
-    return QRect(cell.left(), cell.top(), cell.width(), qMin(h, cell.height()));
+    plate.setHeight(qMin(h, cell.height()));
+    return plate;
 }
 
 int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos) {
@@ -654,6 +674,10 @@ namespace {
 constexpr int kProbeWaitMs = 100;
 constexpr int kMaxStuckProbes = 8;
 constexpr qint64 kMaxImageBytesForTip = 256LL * 1024 * 1024;   // larger files do not get a "Dimensions" line
+constexpr int kMaxTipNames = 3;               // names listed per kind
+constexpr int kMaxTipScan = 5000;             // directory entries read for the names (the rest only counts as "more")
+constexpr int kMaxTipSizeEntries = 20000;     // entries visited to add the folder size up
+constexpr int kTipWorkMs = 70;                // the worker's own budget, inside the GUI's kProbeWaitMs
 std::atomic<int> g_probesRunning{0};
 
 struct ProbeJob {
@@ -665,24 +689,101 @@ struct ProbeJob {
     bool ok = false;      // the probe could tell
     QSize size;           // image
     bool empty = false;   // folder
+    // folder: what the tip lists (w17, measured: creation date, size, up to 3 folder names, up to 3 file names ending in "...")
+    QStringList folders, files;
+    bool moreFolders = false, moreFiles = false;
+    quint64 bytes = 0;
+    bool bytesKnown = false;   // the whole tree was added up inside the budget
+    std::atomic<bool> abandoned{false};   // the GUI stopped waiting: the worker gives up at its next step
 };
 
-void runProbe(ProbeJob* job) {
-    if(job->folder) {
-        struct stat st {};
-        if(::stat(job->path.constData(), &st) == 0 && S_ISDIR(st.st_mode)) {
-            if(DIR* d = ::opendir(job->path.constData())) {
-                bool any = false;
-                while(const dirent* e = ::readdir(d)) {
-                    if(qstrcmp(e->d_name, ".") != 0 && qstrcmp(e->d_name, "..") != 0) { any = true; break; }
-                }
-                ::closedir(d);
-                job->ok = true;
-                job->empty = !any;
-            }
+// natural order (digit runs by value, letters case-insensitively): "arquivo2" before "arquivo10"
+bool tipNameLess(const QString& a, const QString& b) {
+    int i = 0, j = 0;
+    while(i < a.size() && j < b.size()) {
+        if(a.at(i).isDigit() && b.at(j).isDigit()) {
+            int ie = i, je = j;
+            while(ie < a.size() && a.at(ie).isDigit()) ++ie;
+            while(je < b.size() && b.at(je).isDigit()) ++je;
+            const QString da = a.mid(i, ie - i).remove(QRegularExpression(QStringLiteral("^0+"))), db = b.mid(j, je - j).remove(QRegularExpression(QStringLiteral("^0+")));
+            if(da.size() != db.size()) return da.size() < db.size();
+            if(const int c = da.compare(db)) return c < 0;
+            i = ie; j = je;
+            continue;
         }
-        return;
+        const QChar ca = a.at(i).toCaseFolded(), cb = b.at(j).toCaseFolded();
+        if(ca != cb) return ca < cb;
+        ++i; ++j;
     }
+    return (a.size() - i) < (b.size() - j);
+}
+
+void sortedHead(QStringList& names, bool& more) {
+    std::sort(names.begin(), names.end(), tipNameLess);
+    more = names.size() > kMaxTipNames;
+    while(names.size() > kMaxTipNames) names.removeLast();
+}
+
+// folder: one pass over the entries (names, emptiness) and a bounded walk of the tree for the size
+void probeFolder(ProbeJob* job) {
+    struct stat st {};
+    if(::stat(job->path.constData(), &st) != 0 || !S_ISDIR(st.st_mode)) return;
+    DIR* d = ::opendir(job->path.constData());
+    if(!d) return;
+    QElapsedTimer clock;
+    clock.start();
+    bool any = false, complete = true;
+    int scanned = 0;
+    quint64 bytes = 0;
+    QStringList subdirs;   // visible entries, for the size walk below
+    QStringList folders, files;
+    while(const dirent* e = ::readdir(d)) {
+        if(job->abandoned.load()) { ::closedir(d); return; }
+        if(qstrcmp(e->d_name, ".") == 0 || qstrcmp(e->d_name, "..") == 0) continue;
+        any = true;
+        if(++scanned > kMaxTipScan || clock.elapsed() > kTipWorkMs) { complete = false; break; }
+        struct stat es {};
+        if(::fstatat(::dirfd(d), e->d_name, &es, 0) != 0) continue;   // follows links, like the name the user sees
+        struct stat ls {};
+        if(::fstatat(::dirfd(d), e->d_name, &ls, AT_SYMLINK_NOFOLLOW) == 0 && S_ISREG(ls.st_mode)) bytes += quint64(ls.st_size);
+        const bool hidden = e->d_name[0] == '.';
+        if(S_ISDIR(es.st_mode)) {
+            if(!hidden) folders << QFile::decodeName(e->d_name);
+            if(S_ISDIR(ls.st_mode)) subdirs << QFile::decodeName(e->d_name);
+        }
+        else if(!hidden) files << QFile::decodeName(e->d_name);
+    }
+    ::closedir(d);
+    // the size of the sub-folders: a bounded walk that never follows a link
+    QList<QByteArray> pending;
+    for(const QString& sub : std::as_const(subdirs)) pending << job->path + '/' + QFile::encodeName(sub);
+    int visited = scanned;
+    while(complete && !pending.isEmpty()) {
+        const QByteArray dir = pending.takeLast();
+        DIR* sd = ::opendir(dir.constData());
+        if(!sd) { complete = false; break; }
+        while(const dirent* e = ::readdir(sd)) {
+            if(job->abandoned.load() || ++visited > kMaxTipSizeEntries || clock.elapsed() > kTipWorkMs) { complete = false; break; }
+            if(qstrcmp(e->d_name, ".") == 0 || qstrcmp(e->d_name, "..") == 0) continue;
+            struct stat ls {};
+            if(::fstatat(::dirfd(sd), e->d_name, &ls, AT_SYMLINK_NOFOLLOW) != 0) continue;
+            if(S_ISREG(ls.st_mode)) bytes += quint64(ls.st_size);
+            else if(S_ISDIR(ls.st_mode)) pending << dir + '/' + QByteArray(e->d_name);
+        }
+        ::closedir(sd);
+    }
+    job->empty = !any;
+    job->bytes = bytes;
+    job->bytesKnown = complete && any;
+    sortedHead(folders, job->moreFolders);
+    sortedHead(files, job->moreFiles);
+    job->folders = folders;
+    job->files = files;
+    job->ok = true;
+}
+
+void runProbe(ProbeJob* job) {
+    if(job->folder) { probeFolder(job); return; }
     struct stat st {};
     if(::stat(job->path.constData(), &st) != 0 || !S_ISREG(st.st_mode)) return;   // FIFO, socket, device, folder: never opened
     const int fd = ::open(job->path.constData(), O_RDONLY | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
@@ -727,6 +828,7 @@ std::shared_ptr<ProbeJob> probe(const QString& localPath, bool folder) {
     pthread_detach(th);
     QMutexLocker lock(&job->mutex);
     if(!job->finished) job->done.wait(&job->mutex, QDeadlineTimer(kProbeWaitMs));
+    if(!job->finished) job->abandoned = true;
     return (job->finished && job->ok) ? job : nullptr;
 }
 }
@@ -738,7 +840,15 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
     const QString nl = QStringLiteral("\n");
     if(isDir) {
         QString t = QCoreApplication::translate("ExplorerContent", "Data da criação: %1").arg(explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs));
-        if(const auto job = probe(localPath, true); job && job->empty) t += nl + QCoreApplication::translate("ExplorerContent", "Pasta vazia");
+        if(const auto job = probe(localPath, true)) {
+            if(job->empty) return t + nl + QCoreApplication::translate("ExplorerContent", "Pasta vazia");
+            // Explorer: creation date, size of the whole folder, up to three folder names, up to three file names (ellipsis when more)
+            if(job->bytesKnown) t += nl + QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(job->bytes, explorerInfoTipLocale()));
+            const QString sep = QStringLiteral(", "), more = QStringLiteral("...");
+            const auto list = [&](const QStringList& names, bool tooMany) { return names.join(sep) + (tooMany ? sep + more : QString()); };
+            if(!job->folders.isEmpty()) t += nl + QCoreApplication::translate("ExplorerContent", "Pastas: %1").arg(list(job->folders, job->moreFolders));
+            if(!job->files.isEmpty()) t += nl + QCoreApplication::translate("ExplorerContent", "Arquivos: %1").arg(list(job->files, job->moreFiles));
+        }
         return t;
     }
     const QString ext = QFileInfo(fileName).suffix().toLower();
@@ -759,6 +869,53 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
     lines << QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(sizeBytes, explorerInfoTipLocale()));
     if(!isMedia) lines << QCoreApplication::translate("ExplorerContent", "Data de modificação: %1").arg(explorerDateText(mtimeSecs));
     return lines.join(nl);
+}
+
+namespace {
+constexpr int kTipLineHeight = 15, kTipPadX = 6, kTipPadTop = 2, kTipPadBottom = 1, kTipBelowPointer = 18;   // measured (2-tooltips)
+QWidget* visibleTipLabel() {
+    for(QWidget* w : QApplication::topLevelWidgets())
+        if(w->isVisible() && w->inherits("QTipLabel")) return w;
+    return nullptr;
+}
+// QLabel rich text with a fixed 15 px line pitch (the app's font is 16 px high per line) that never wraps
+QString itemTipHtml(const QString& text) {
+    // Qt's rich text takes only a PERCENTAGE as line height (px is ignored): 15 px out of the font's own line
+    const double pct = 100.0 * kTipLineHeight / qMax(1.0, QFontMetricsF(QToolTip::font()).lineSpacing());
+    QString html = QStringLiteral("<html><body style=\"white-space:nowrap; margin:0\">");
+    for(const QString& line : text.split(QLatin1Char('\n')))
+        html += QStringLiteral("<div style=\"line-height:%1%; white-space:nowrap\">%2</div>").arg(pct, 0, 'f', 3).arg(line.toHtmlEscaped());
+    return html + QStringLiteral("</body></html>");
+}
+}
+
+QString explorerItemTipStyleSheet(bool dark, bool rounded) {
+    const QString bg = dark ? QStringLiteral("#2b2b2b") : QStringLiteral("#f9f9f9");
+    const QString border = dark ? QStringLiteral("#767676") : QStringLiteral("#e5e5e5");
+    const QString ink = dark ? QStringLiteral("#ffffff") : QStringLiteral("#575757");
+    const int radius = (!dark && rounded) ? 3 : 0;   // measured: 3 px light, square dark
+    return QStringLiteral("QToolTip { background:%1; color:%2; border:1px solid %3; border-radius:%4px; padding:%5px %6px %7px %6px; }")
+        .arg(bg, ink, border).arg(radius).arg(kTipPadTop).arg(kTipPadX).arg(kTipPadBottom);
+}
+
+bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
+    if(!view || !he || !view->property("explorerContent").toBool()) return false;
+    const QModelIndex idx = view->indexAt(he->pos());
+    if(!idx.isValid()) return false;
+    const QString text = idx.data(Qt::ToolTipRole).toString();
+    if(text.isEmpty()) return false;
+    // Qt places a tip at pointer + (2, 16); Explorer's box starts at pointer + (0, 18)
+    QToolTip::showText(he->globalPos() + QPoint(-2, kTipBelowPointer - 16), itemTipHtml(text), view->viewport(), view->visualRect(idx));
+    QWidget* tip = visibleTipLabel();
+    if(!tip) return true;
+    const QString sheet = explorerItemTipStyleSheet(ExplorerAnimation::darkMode(), ExplorerContextMenu::popupCompositingAvailable());
+    if(tip->styleSheet() != sheet) tip->setStyleSheet(sheet);
+    if(auto* label = qobject_cast<QLabel*>(tip)) label->setMargin(0);   // the QSS padding is the whole distance between the border and the ink
+    tip->adjustSize();
+    // Qt's proportional line height leaves the block a pixel or so off: the measured box is exactly 15 px per line + 2 border + 3 padding
+    const int lines = text.count(QLatin1Char('\n')) + 1;
+    tip->setFixedHeight(kTipLineHeight * lines + 2 + kTipPadTop + kTipPadBottom);
+    return true;
 }
 
 // ---- A09 view modes ------------------------------------------------------------------------------
