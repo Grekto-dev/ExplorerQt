@@ -17,6 +17,7 @@ Base `phase8/w18-fix` (`1c45d4b`, instalado). Mesclas `--no-ff`, nesta ordem: `w
 
 | g | `dialogtheme-dpr-{1,1.5,2}` (`keyboardFocusIsVisible`) no 1º CTest completo | as caixas de Privacidade, agora habilitadas e **marcadas** por padrão, não mostravam o foco do teclado: o anel era a borda de cor de destaque e o indicador marcado já é preenchido com ela. `ExplorerDialogSkin`: `QCheckBox::indicator:checked:focus` (e `indeterminate`) usa a cor do texto na borda | `keyboardFocusIsVisible` (claro/escuro) |
 | h | (achado na validação do app instalado, Xephyr) botão do canto continuava com a cor de hover quando o menu fechava com o ponteiro longe dele | o popup prende o ponteiro e o Qt nunca manda o `Leave`: `underMouse()` ficava verdadeiro. `TabMenuButton::watchMenu`: ao fechar o menu a posição real do ponteiro decide, e qualquer evento de ponteiro no botão volta a valer | `cornerButtonLeavesHoverWhenTheMenuClosesAwayFromIt` (RED #a8c7fa/#004b74, GREEN) |
+| i | (validação instalada) Opções de Pasta abria com o canto superior esquerdo no centro da janela e a borda inferior fora de uma tela de 1080 px: o `move()` do construtor usava o tamanho de antes do layout (agora `SetFixedSize`) | `setVisible`: centraliza na janela com o tamanho final (de novo após o quadro do skin) e prende dentro da tela | `folderOptionsIsCentredOnItsWindowAndInsideTheScreen` (RED: borda fora da tela) |
 
 RED provado: com `explorerfolderoptions.cpp` do `w19-dialogs`, `explorerchrome.cpp` e tokens de antes da integração, 6 dos 14 casos de `tst_w19int` falham pelo motivo certo; GREEN 14/14.
 
@@ -27,3 +28,7 @@ O patch `0004-places-trash-async.patch` (w19-trash) muda o libfm-qt: o gate usa 
 1 sabor (Fluent), `nice -n 10 ninja -j3`, CTest completo UMA vez com `ctest-par.sh` em 3 frações (203 testes, overlay patcheado `.state/libfm-overlay-prefix`): 200 passaram, 3 falharam (item g, falha real,
 corrigida); reexecutados isolados após o conserto: `explorer-folder-options`, `explorer-properties`, `msgbox-dpr-*`, `dialogskin-dpr-*`, `dialogtheme-dpr-*`, `dialogs-dpr-*`, `w19int` (15/15). `startup-block` e
 `startup-block-real-fuse` (FUSE sem resposta em `unshare -Urm`) passaram.
+
+## Lacuna conhecida (não corrigida, anterior à onda)
+Os botões da barra de comandos com menu (Novo, Classificar, Visualizar, «···») ficam com a cor de hover quando o menu fecha com o ponteiro longe (o popup prende o ponteiro e o Qt não manda `Leave`); só o botão do canto foi corrigido
+(`TabMenuButton::watchMenu`). Medido no app instalado: «···» `#f6f6f6` com o ponteiro a 800 px, até o ponteiro passar pelo botão de novo.
