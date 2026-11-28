@@ -947,7 +947,7 @@ private Q_SLOTS:
         QCOMPARE(pic, QStringLiteral("Item type: PNG File\nDimensions: 256 x 180\nSize: 4.88 KB"));
         QCOMPARE(dir, QStringLiteral("Date created: 11/25/2026 9:26 PM\nEmpty folder"));
         QCOMPARE(med, QStringLiteral("Item type: MP3 File\nSize: 4.00 KB"));
-        QCOMPARE(full, QStringLiteral("Date created: 25/11/2026 21:26\nSize: 20 bytes\nFolders: sub\nFiles: f.txt"));
+        QCOMPARE(full, QStringLiteral("Date created: 11/25/2026 9:26 PM\nSize: 20 bytes\nFolders: sub\nFiles: f.txt"));
     }
 };
 
