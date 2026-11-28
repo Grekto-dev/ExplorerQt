@@ -649,6 +649,173 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(bin, nullptr), 0, 10000);
     }
 
+    // ---- (M5) properties that arrive AFTER the box is up: filled in place, nothing else moves --------------------------------------
+    // The worker that reads the item is made slow (probe hook): the box opens at once with the item's name and the room of the rows to come; when
+    // the worker answers the rows appear. The size, the buttons (same objects), the focus, the default button and the shield are exactly as they were.
+    void lateProperties_fillTheBoxInPlaceAndKeepFocusDefaultAndShield() {
+        const QString f = makeFile(QStringLiteral("late.txt"));
+        Prompts::setProbeHook([] { QThread::msleep(700); });
+        const auto restore = qScopeGuard([] { Prompts::setProbeHook({}); });
+        // (identities only: the box is gone when they are compared)
+        struct Snap { QSize size; QList<const QAbstractButton*> buttons; const QWidget* focus = nullptr; bool defaultFocused = false; QStringList lines; QString title, text; bool open = false; };
+        Snap before, after, duringShield;
+        QPointer<ExplorerMessageBox> seen;
+        enum { WaitBox, ShieldKey, WaitFill, Done } phase = WaitBox;
+        QElapsedTimer sinceOpen, sinceStart;
+        const auto snap = [](ExplorerMessageBox* b) {
+            Snap x; auto* p = b->panel();
+            x.open = true; x.size = p->visibleSize(); x.focus = b->focusWidget();
+            for(auto* btn : p->buttons()) x.buttons << btn;
+            x.defaultFocused = p->defaultButton() && b->focusWidget() == static_cast<QWidget*>(p->defaultButton());
+            for(auto* l : p->dataLabels()) x.lines << l->text();
+            x.title = b->spec().title; x.text = b->spec().text;
+            return x;
+        };
+        QTimer poll;
+        QObject::connect(&poll, &QTimer::timeout, &poll, [&] {
+            ExplorerMessageBox* b = promptBox();
+            if(phase == WaitBox && b) {
+                seen = b; sinceOpen.start(); phase = ShieldKey;
+            } else if(phase == ShieldKey && b) {
+                if(sinceOpen.elapsed() > 80) {                   // (the platform's font / palette events of the first moments rebuild the panel once: settled by now)
+                    before = snap(b);
+                    tapKey(b, Qt::Key_Return); tapKey(b, Qt::Key_Space);   // inside the 400 ms shield: Enter and Space must not answer anything
+                    duringShield = snap(b);
+                    phase = WaitFill;
+                }
+            } else if(phase == WaitFill && b) {
+                const Snap now = snap(b);
+                if(now.lines.value(1).startsWith(QStringLiteral("Tipo:")) || sinceOpen.elapsed() > 4000) {
+                    after = now; phase = Done;
+                    tapKey(b, Qt::Key_Return);                    // Enter on the focused default (Não): closes the box with Não
+                }
+            } else if(sinceStart.elapsed() > 9000 && b) { b->close(); phase = Done; }
+        });
+        sinceStart.start(); poll.start(15);
+        const bool sim = Prompts::deleteFiles({fp(f)}, true);
+        poll.stop();
+        QVERIFY2(before.open, "no box");
+        QVERIFY(!sim); QVERIFY(ops_.isEmpty());
+        // it opened at once, naming the item by its path, with the room of 4 rows + the thumbnail already taken
+        QCOMPARE(before.lines.value(0), QStringLiteral("late.txt"));
+        QCOMPARE(before.title, QStringLiteral("Excluir Arquivo"));
+        QVERIFY(before.defaultFocused);
+        QCOMPARE(before.size, QSize(482, 182));                // the height of the measured file box, before the rows exist
+        // the shield held (the box was still open and unchanged after Enter / Space typed inside it)
+        QVERIFY2(duringShield.open && duringShield.lines == before.lines, "a key typed inside the shield changed something");
+        // the rows arrived, in place
+        QCOMPARE(after.lines.value(0), QStringLiteral("late.txt"));
+        QVERIFY2(after.lines.value(1).startsWith(QStringLiteral("Tipo:")), qPrintable(after.lines.join(QLatin1Char('|'))));
+        QCOMPARE(after.lines.value(2), QStringLiteral("Tamanho: 1,86 KB"));
+        QVERIFY(after.lines.value(3).startsWith(QStringLiteral("Data de modificação:")));
+        QCOMPARE(after.size, before.size);                      // no abrupt change of size
+        QCOMPARE(after.buttons.size(), before.buttons.size());
+        for(int i = 0; i < before.buttons.size(); ++i) QVERIFY2(before.buttons[i] && before.buttons[i] == after.buttons[i], "a button was recreated by the update");
+        QVERIFY(before.focus && after.focus == before.focus);      // the focus never moved
+        QVERIFY(after.defaultFocused);
+        QVERIFY(ops_.isEmpty());                                // Enter after the update answered Não (the default), not Sim
+    }
+    // the same on the engine, with every default / pixel of the box: the update changes the rows and nothing else; setDataLines (before the box is up) rebuilds
+    void lateContentOfTheEngineNeverRebuildsTheBox() {
+        for(const bool dark : {false, true}) {
+            Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
+            Prompts::Facts none; none.name = QStringLiteral("late.txt");
+            Prompts::Plan p = Prompts::plan(Kind::DeletePermanently, 1, none);
+            p.reserveLines = 4; p.reserveThumb = true;
+            ExplorerMessageBox box;
+            Prompts::configure(box, p, qApp->devicePixelRatio());
+            box.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&box));
+            auto* panel = box.panel();
+            const QSize size = panel->visibleSize();
+            const QList<QAbstractButton*> buttons = panel->buttons();
+            const QList<QLabel*> labels = panel->dataLabels();
+            QCOMPARE(size, QSize(482, 182));
+            QCOMPARE(labels.size(), 4);
+            QVERIFY(panel->defaultButton()->hasFocus());
+            const QWidget* focus = box.focusWidget();
+            // only the name is known: three empty rows, no text of them
+            QCOMPARE(labels[0]->text(), QStringLiteral("late.txt"));
+            for(int i = 1; i < 4; ++i) QVERIFY(labels[i]->text().isEmpty());
+            const QRect dataRect = panel->dataRect();
+            // the folder it turned out to be: title, sentence, icon and rows change in place
+            Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("late.txt"); dir.created = 1795000000;
+            const Prompts::Plan real = Prompts::plan(Kind::DeletePermanently, 1, dir);
+            ExplorerMessageBoxPanel::LateContent c;
+            c.title = real.title; c.text = real.text; c.iconPixmap = Prompts::iconPixmap(real.icon, qApp->devicePixelRatio());
+            c.setData = true; c.dataLines = real.dataLines;
+            QVERIFY(box.updateLateContent(c));
+            QCOMPARE(panel, box.panel());
+            QCOMPARE(panel->visibleSize(), size);
+            QCOMPARE(panel->buttons(), buttons);
+            QCOMPARE(panel->dataLabels(), labels);
+            QCOMPARE(panel->dataRect(), dataRect);
+            QCOMPARE(box.focusWidget(), focus);
+            QVERIFY(panel->defaultButton()->hasFocus());
+            QCOMPARE(box.spec().title, QStringLiteral("Excluir Pasta"));
+            QCOMPARE(box.spec().text, QStringLiteral("Tem certeza de que deseja excluir a pasta permanentemente?"));
+            QCOMPARE(panel->textLabel()->text(), box.spec().text);
+            QCOMPARE(labels[1]->text(), real.dataLines.value(1));
+            QVERIFY(labels[2]->text().isEmpty());
+            // more rows than were reserved do not fit: nothing is changed and the caller is told
+            ExplorerMessageBoxPanel::LateContent big; big.setData = true; big.dataLines = QStringList{QStringLiteral("1"), QStringLiteral("2"), QStringLiteral("3"), QStringLiteral("4"), QStringLiteral("5")};
+            QVERIFY(!box.updateLateContent(big));
+            QCOMPARE(labels[1]->text(), real.dataLines.value(1));
+            QCOMPARE(panel->visibleSize(), size);
+            // the rebuilding setter (what the box did before) recreates the buttons: the difference this API exists for
+            const QPointer<QAbstractButton> oldYes = buttons[0];
+            box.setDataLines({QStringLiteral("x")});
+            QVERIFY(oldYes.isNull());
+        }
+    }
+    // (M5) the count of the Lixeira arrives while the box already says "todos os itens da Lixeira": the number is put in place
+    void lateCountOfTheBinFillsTheSentenceInPlace() {
+        const QString bin = root_.filePath(QStringLiteral("bin-late"));
+        QVERIFY(QDir().mkpath(bin));
+        for(int i = 0; i < 3; ++i) QVERIFY(writeFile(bin + QStringLiteral("/f%1.txt").arg(i), 10));
+        Prompts::setProbeHook([] { QThread::msleep(700); });
+        const auto restore = qScopeGuard([] { Prompts::setProbeHook({}); });
+        QString first, last; QSize size1, size2; QPointer<QAbstractButton> btn1, btn2;
+        QTimer poll; QElapsedTimer t; t.start(); bool got = false;
+        QObject::connect(&poll, &QTimer::timeout, &poll, [&] {
+            ExplorerMessageBox* b = promptBox();
+            if(!b) return;
+            if(first.isEmpty()) { first = b->spec().text; size1 = b->panel()->visibleSize(); btn1 = b->panel()->defaultButton(); }
+            if(b->spec().text.contains(QStringLiteral("3 itens")) || t.elapsed() > 4000) {
+                got = true; last = b->spec().text; size2 = b->panel()->visibleSize(); btn2 = b->panel()->defaultButton();
+                b->button(QMessageBox::No)->click();
+            }
+        });
+        poll.start(15);
+        QVERIFY(!Prompts::emptyTrash(fp(bin)));
+        poll.stop();
+        QVERIFY(got);
+        QCOMPARE(first, QStringLiteral("Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?"));
+        QCOMPARE(last, QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
+        QCOMPARE(size2, size1);
+        QCOMPARE(btn1.data(), btn2.data());
+        QVERIFY(ops_.isEmpty());
+    }
+    // an answer that never comes (a hung mount) leaves the box as it was and the worker is cancelled when the box closes
+    void lateRowsThatNeverComeLeaveTheBoxAsItWasAndDoNotBlockTheAnswer() {
+        const QString f = makeFile(QStringLiteral("never.txt"));
+        Prompts::setProbeHook([] { QThread::msleep(2500); });
+        const auto restore = qScopeGuard([] { Prompts::setProbeHook({}); });
+        QStringList lines; QSize size;
+        QElapsedTimer t; t.start();
+        bool sim = true;
+        {
+            Driver d([&](ExplorerMessageBox* b) { QTest::qWait(300); lines = [&] { QStringList l; for(auto* x : b->panel()->dataLabels()) l << x->text(); return l; }(); size = b->panel()->visibleSize(); b->button(QMessageBox::No)->click(); });
+            sim = Prompts::deleteFiles({fp(f)}, true);
+            QVERIFY(d.seen());
+        }
+        QVERIFY(!sim);
+        QVERIFY2(t.elapsed() < 1500, qPrintable(QString::number(t.elapsed())));
+        QCOMPARE(lines.value(0), QStringLiteral("never.txt"));
+        QCOMPARE(lines.value(1), QString());
+        QCOMPARE(size, QSize(482, 182));
+    }
+
     // ---- the settings, through the real main window ----------------------------------------------------------------------------------
     void theMainWindowHonoursConfirmTrashConfirmDeleteAndUseTrash() {
         auto& settings = static_cast<Application*>(qApp)->settings();

@@ -481,7 +481,7 @@ namespace {
 bool sameSpec(const Spec& a, const Spec& b) {
     if(a.severity != b.severity || a.iconPixmap.cacheKey() != b.iconPixmap.cacheKey() || a.title != b.title || a.text != b.text ||
        a.informativeText != b.informativeText || a.textFormat != b.textFormat || a.dataLines != b.dataLines ||
-       a.dataPixmap.cacheKey() != b.dataPixmap.cacheKey() || a.defaultId != b.defaultId || a.escapeId != b.escapeId ||
+       a.dataPixmap.cacheKey() != b.dataPixmap.cacheKey() || a.reserveDataLines != b.reserveDataLines || a.reserveDataThumb != b.reserveDataThumb || a.defaultId != b.defaultId || a.escapeId != b.escapeId ||
        a.safeDefault != b.safeDefault || a.hostOwnsClose != b.hostOwnsClose || a.instruction != b.instruction || a.iconX != b.iconX || a.iconTop != b.iconTop || a.textX != b.textX || a.buttonHeight != b.buttonHeight || a.minButtonWidth != b.minButtonWidth || a.profile != b.profile || a.appearance != b.appearance ||
        a.buttons.size() != b.buttons.size())
         return false;
@@ -568,6 +568,41 @@ void ExplorerMessageBoxPanel::focusDefaultButton() {
     if(QAbstractButton* b = defaultButton()) b->setFocus(Qt::OtherFocusReason);
 }
 
+bool ExplorerMessageBoxPanel::updateLateContent(const LateContent& c) {
+    // Never a rebuild (that would delete and recreate the buttons, and with them the focus and the default): only the texts, the icon and the data
+    // labels that already exist are changed, and only what fits the room the box has now. The caller's own window size stays exactly as it is.
+    bool all = true;
+    const QFontMetrics fm(font());
+    if(!c.title.isEmpty() && c.title != spec_.title) { spec_.title = c.title; chrome_->setTitle(c.title); }
+    if(!c.text.isEmpty() && c.text != spec_.text) {
+        if(text_ && !scroll_ && !spec_.instruction && text_->width() > 0 && !Qt::mightBeRichText(c.text)) {
+            const QString before = text_->text();
+            text_->setText(c.text);
+            if(text_->heightForWidth(text_->width()) <= text_->height()) spec_.text = c.text;     // wraps within the room it already takes
+            else { text_->setText(before); all = false; }
+        } else {
+            all = false;
+        }
+    }
+    if(!c.iconPixmap.isNull() && hasIcon_) { spec_.iconPixmap = c.iconPixmap; update(iconRect_); }
+    if(c.setData) {
+        if(c.dataLines.size() > dataLabels_.size() || (!c.dataPixmap.isNull() && thumbRect_.isNull())) {
+            all = false;                                   // more lines (or a thumbnail) than the reserved room: the box keeps what it shows
+        } else {
+            spec_.dataLines = c.dataLines;
+            spec_.dataPixmap = c.dataPixmap;
+            for(int i = 0; i < dataLabels_.size(); ++i) {
+                const QString line = i < c.dataLines.size() ? c.dataLines[i] : QString();
+                const QString shown = fm.horizontalAdvance(line) <= dataWidth_ ? line : fm.elidedText(line, Qt::ElideMiddle, dataWidth_);
+                dataLabels_[i]->setText(shown);
+                dataLabels_[i]->setToolTip(shown != line ? line : QString());
+            }
+            update(thumbRect_);
+        }
+    }
+    return all;
+}
+
 void ExplorerMessageBoxPanel::build() {
     rebuilding_ = true;
     // A rebuild (the platform delivers font / palette changes while the window is being shown) deletes the focused button, and Qt then hands
@@ -620,11 +655,12 @@ void ExplorerMessageBoxPanel::build() {
     info_->setWordWrap(true);
     info_->setVisible(!spec_.informativeText.isEmpty());
     text_->setVisible(!spec_.text.isEmpty());
-    for(const QString& line : spec_.dataLines) {
+    const int dataLabelCount = std::max(int(spec_.dataLines.size()), spec_.reserveDataLines);
+    for(int i = 0; i < dataLabelCount; ++i) {
         auto* l = new ExplorerElidedLabel(this);
         l->setObjectName(QStringLiteral("explorerMsgData"));
         l->setTextFormat(Qt::PlainText);
-        l->setText(line);
+        l->setText(i < spec_.dataLines.size() ? spec_.dataLines[i] : QString());
         l->setAlignment(Qt::AlignLeft | Qt::AlignTop);
         l->setMargin(0);
         dataLabels_.append(l);
@@ -707,11 +743,13 @@ void ExplorerMessageBoxPanel::build() {
     breakLabel(info_, spec_.informativeText, fm);
     int dataNatural = 0;
     for(const QString& line : spec_.dataLines) dataNatural = std::max(dataNatural, fm.horizontalAdvance(line));
-    const bool thumb = !spec_.dataPixmap.isNull();
+    const bool thumb = !spec_.dataPixmap.isNull() || spec_.reserveDataThumb;     // a reserved slot keeps its room while the thumbnail is still to come
     const int dataOffset = thumb ? m_.dataTextX : 0;
     const int dataAvail = std::max(60, maxW - dataOffset);
-    const int wData = std::min(dataNatural, dataAvail);
-    int wCol = std::min(std::max(wText, spec_.dataLines.isEmpty() ? 0 : wData + dataOffset), colLimit);
+    // room reserved for lines that arrive later: the column is as wide as it can be, so what comes never widens the window
+    const int wData = spec_.reserveDataLines > 0 ? dataAvail : std::min(dataNatural, dataAvail);
+    dataWidth_ = wData;
+    int wCol = std::min(std::max(wText, dataLabelCount == 0 ? 0 : wData + dataOffset), colLimit);
 
     // Width of the button strip and of the title.
     auto gapBefore = [&](int i) { return m_.buttonGap + (((i - 1) % 2 == 1) ? m_.buttonGapAlt : 0); };
@@ -779,14 +817,14 @@ void ExplorerMessageBoxPanel::build() {
     }
     dataRect_ = QRect();
     thumbRect_ = QRect();
-    if(!spec_.dataLines.isEmpty() || thumb) {
+    if(dataLabelCount > 0 || thumb) {
         y = blockBottom + (blockBottom > textTopY ? m_.dataGap : 0);
         const int lines = int(dataLabels_.size());
         const int pitch = m_.fixedLines ? m_.dataLinePitch : std::max(m_.dataLinePitch, fm.lineSpacing());
         int dataH = std::max(lines * pitch, 0);
         QSize ts;
         if(thumb) {
-            const QSizeF lg = QSizeF(spec_.dataPixmap.size()) / std::max<qreal>(1.0, spec_.dataPixmap.devicePixelRatio());
+            const QSizeF lg = spec_.dataPixmap.isNull() ? QSizeF(m_.thumbW, m_.thumbH) : QSizeF(spec_.dataPixmap.size()) / std::max<qreal>(1.0, spec_.dataPixmap.devicePixelRatio());
             ts = lg.scaled(QSizeF(m_.thumbW, m_.thumbH), Qt::KeepAspectRatio).toSize();
             dataH = std::max(dataH, ts.height());
         }
@@ -794,10 +832,11 @@ void ExplorerMessageBoxPanel::build() {
         if(thumb) thumbRect_ = QRect(mg + textX + m_.dataThumbX, top + y + (dataH - ts.height()) / 2, ts.width(), ts.height());
         for(int i = 0; i < lines; ++i) {
             QLabel* l = dataLabels_[i];
-            const int w = std::max(10, std::min(fm.horizontalAdvance(spec_.dataLines[i]), wData));
-            const QString shown = fm.horizontalAdvance(spec_.dataLines[i]) <= w ? spec_.dataLines[i] : fm.elidedText(spec_.dataLines[i], Qt::ElideMiddle, w);   // elidedText also elides a text that exactly fits
+            const QString line = i < spec_.dataLines.size() ? spec_.dataLines[i] : QString();
+            const int w = spec_.reserveDataLines > 0 ? wData : std::max(10, std::min(fm.horizontalAdvance(line), wData));
+            const QString shown = fm.horizontalAdvance(line) <= w ? line : fm.elidedText(line, Qt::ElideMiddle, w);   // elidedText also elides a text that exactly fits
             l->setText(shown);
-            l->setToolTip(shown != spec_.dataLines[i] ? spec_.dataLines[i] : QString());
+            l->setToolTip(shown != line ? line : QString());
             const int lh = std::max(pitch, fm.height() + 1);
             l->setFixedSize(w, lh);
             l->move(mg + textX + dataOffset, top + linesTop + i * pitch - (lh - pitch) / 2);   // a taller font is centred on its 15 px line
@@ -892,6 +931,20 @@ void ExplorerMessageBox::setText(const QString& t) { EMB_SET(spec_.text = t); }
 void ExplorerMessageBox::setTextFormat(Qt::TextFormat f) { EMB_SET(spec_.textFormat = f); }
 void ExplorerMessageBox::setInformativeText(const QString& t) { EMB_SET(spec_.informativeText = t); }
 void ExplorerMessageBox::setDataLines(const QStringList& lines, const QPixmap& thumb) { EMB_SET((spec_.dataLines = lines, spec_.dataPixmap = thumb)); }
+void ExplorerMessageBox::reserveDataBlock(int lines, bool thumbnail) { EMB_SET((spec_.reserveDataLines = std::max(0, lines), spec_.reserveDataThumb = thumbnail)); }
+bool ExplorerMessageBox::updateLateContent(const ExplorerMessageBoxPanel::LateContent& c) {
+    if(!panel_ || dirty_) {      // not on screen yet: the plain setters apply (the box is built from the spec when it is shown)
+        if(!c.title.isEmpty()) spec_.title = c.title;
+        if(!c.text.isEmpty()) spec_.text = c.text;
+        if(!c.iconPixmap.isNull()) spec_.iconPixmap = c.iconPixmap;
+        if(c.setData) { spec_.dataLines = c.dataLines; spec_.dataPixmap = c.dataPixmap; }
+        dirty_ = true;
+        return true;
+    }
+    const bool all = panel_->updateLateContent(c);
+    spec_ = panel_->spec();     // what actually changed
+    return all;
+}
 void ExplorerMessageBox::setDefaultButton(int id) { EMB_SET(spec_.defaultId = id); }
 void ExplorerMessageBox::setEscapeButton(int id) { EMB_SET(spec_.escapeId = id); }
 void ExplorerMessageBox::setSafeDefault(bool safe) { EMB_SET(spec_.safeDefault = safe); }

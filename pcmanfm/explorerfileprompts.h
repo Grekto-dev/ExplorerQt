@@ -74,6 +74,10 @@ public:
         bool thumbnail = false;
         int count = 1;
         Facts facts;
+        // The properties of the item had not come back when the box was prepared: the box reserves the room of `reserveLines` data rows and of the
+        // thumbnail (so what arrives later changes nothing of its size) -- see LateSource.
+        int reserveLines = 0;
+        bool reserveThumb = false;
     };
     // count == 1 uses `single` (file or folder box, with the original location of an item that comes from the Lixeira); count > 1 is the
     // "Vários Arquivos" box; count < 0 (unknown) is the generic empty-the-Lixeira text.
@@ -85,8 +89,15 @@ public:
     static int trashItemCount(const Fm::FilePath& trashRoot, Facts* only, int budgetMs = kQueryBudgetMs);
     static QPixmap iconPixmap(IconKind kind, qreal dpr);   // 37 x 39 logical px, the slot of the measured box
 
+    // What the box shows can arrive AFTER it is on screen (the worker that reads the item took longer than kInteractiveBudgetMs): the source is
+    // polled every kLatePollMs while the box is open and answers Wait (not yet), Ready (`*plan` is the complete description: the box is filled
+    // IN PLACE -- no rebuild, so focus, default button, input shield and window size stay) or Gone (nothing will come: the box stays as it is).
+    // M5 of the review of wave 13; see message-boxes.md section 11.9.
+    enum class Late { Wait, Ready, Gone };
+    using LateSource = std::function<Late(Plan*)>;
+    static constexpr int kLatePollMs = 40;
     // The question. true only for "Sim". One prompt at a time: a second call while one is open (or being prepared) answers false.
-    static bool ask(const Plan& plan, QWidget* owner);
+    static bool ask(const Plan& plan, QWidget* owner, LateSource late = {});
 
     // Can every item go to the Lixeira? Read from GIO (ACCESS_CAN_TRASH of the item itself, links not followed; a removable medium too when
     // libfm is configured not to trash there) by a worker the GUI waits for at most `budgetMs`. No = at least one item cannot (libfm would then
