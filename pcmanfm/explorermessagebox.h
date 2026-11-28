@@ -79,6 +79,11 @@ struct ExplorerMessageBoxSpec {
     Qt::TextFormat textFormat = Qt::AutoText;
     QStringList dataLines;        // "existe.txt", "Tipo: Documento de Texto", ... one row each, to the right of dataPixmap
     QPixmap dataPixmap;           // thumbnail left of the data lines
+    // Room kept for data lines / a thumbnail that ARRIVE AFTER the box is up (the properties of the item are read by a worker): the block takes
+    // the height and the column width of `reserveDataLines` rows (and of a thumbnail slot) from the first paint, so filling it in later
+    // (ExplorerMessageBox::updateLateContent) changes neither the size of the window nor its buttons, focus or default.
+    int reserveDataLines = 0;
+    bool reserveDataThumb = false;
     QList<Button> buttons;        // any order: the panel arranges them like Windows (see orderedButtons())
     int defaultId = -1;           // -1: not declared (see safeDefault)
     int escapeId = -1;            // -1: derived (Cancel, a lone Reject/No, a lone button)
@@ -159,6 +164,16 @@ public:
     QLabel* informativeLabel() const { return info_; }
     QList<QLabel*> dataLabels() const { return dataLabels_; }
     void focusDefaultButton();
+    // In-place update of what arrives late (see ExplorerMessageBoxSpec::reserveDataLines): NO rebuild, so the buttons, the focus, the default
+    // and the size stay as they are. Each part is applied only if it fits the room the box already has; the return value is true when all did.
+    struct LateContent {
+        QString title, text;              // empty = unchanged
+        QPixmap iconPixmap;               // null = unchanged
+        bool setData = false;             // true: dataLines / dataPixmap replace the block
+        QStringList dataLines;
+        QPixmap dataPixmap;
+    };
+    bool updateLateContent(const LateContent& content);
     bool pressMnemonic(const QKeyEvent* event);   // a bare letter that is a button's mnemonic clicks it (Windows dialogs do)
     // Moves `host` so that the visible frame is centred on the screen of `reference` (or of the cursor) -- Windows' MessageBox -- or, with
     // `overOwner`, on the owner's window when it is visible (the Explorer's own boxes, M-B).
@@ -191,6 +206,7 @@ private:
     QList<QAbstractButton*> buttons_;
     QList<int> ids_;
     QRect iconRect_, dataRect_, thumbRect_;
+    int dataWidth_ = 0;               // width of every data label (the reserved column when room was reserved)
     QSize visible_;
     bool hasIcon_ = false;
     bool rebuilding_ = false;
@@ -216,7 +232,12 @@ public:
     void setText(const QString& text);
     void setTextFormat(Qt::TextFormat format);
     void setInformativeText(const QString& text);
+    // Rebuilds the visible panel (focus is carried over, but the size can change): for what is known before the box is shown.
     void setDataLines(const QStringList& lines, const QPixmap& thumbnail = QPixmap());
+    // Reserve the room of lines / a thumbnail that will arrive later; call BEFORE the box is shown. updateLateContent() then fills the box
+    // without rebuilding it (nothing moves, the focus, the default button and the input shield of the caller are untouched).
+    void reserveDataBlock(int lines, bool thumbnail);
+    bool updateLateContent(const ExplorerMessageBoxPanel::LateContent& content);
     // Returns the id: the standard one for addStandardButton, `id` (or the next free one >= 0x10000) for named buttons.
     int addButton(const QString& text, Role role = Role::Normal, int id = -1);
     int addStandardButton(QMessageBox::StandardButton button);

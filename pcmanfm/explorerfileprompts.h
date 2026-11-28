@@ -23,6 +23,7 @@
 #include <QString>
 #include <QStringList>
 #include <functional>
+#include <memory>
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/gioptrs.h>
 
@@ -36,7 +37,7 @@ namespace PCManFM {
 class ExplorerFilePrompts {
     Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerFilePrompts)
 public:
-    enum class Kind { MoveToTrash, DeletePermanently, EmptyTrash };
+    enum class Kind { MoveToTrash, DeletePermanently, EmptyTrash, TooLargeForTrash };   // TooLargeForTrash: one item only (see askTooLargeForTrash)
     enum class IconKind { RecycleBin, FileX, FolderX, Warning };
 
     // DECISION (message-boxes.md §11.4): the default button (initial focus, Enter, the accent outline) is "Não" -- the safe answer. The
@@ -74,6 +75,10 @@ public:
         bool thumbnail = false;
         int count = 1;
         Facts facts;
+        // The properties of the item had not come back when the box was prepared: the box reserves the room of `reserveLines` data rows and of the
+        // thumbnail (so what arrives later changes nothing of its size) -- see LateSource.
+        int reserveLines = 0;
+        bool reserveThumb = false;
     };
     // count == 1 uses `single` (file or folder box, with the original location of an item that comes from the Lixeira); count > 1 is the
     // "Vários Arquivos" box; count < 0 (unknown) is the generic empty-the-Lixeira text.
@@ -85,8 +90,15 @@ public:
     static int trashItemCount(const Fm::FilePath& trashRoot, Facts* only, int budgetMs = kQueryBudgetMs);
     static QPixmap iconPixmap(IconKind kind, qreal dpr);   // 37 x 39 logical px, the slot of the measured box
 
+    // What the box shows can arrive AFTER it is on screen (the worker that reads the item took longer than kInteractiveBudgetMs): the source is
+    // polled every kLatePollMs while the box is open and answers Wait (not yet), Ready (`*plan` is the complete description: the box is filled
+    // IN PLACE -- no rebuild, so focus, default button, input shield and window size stay) or Gone (nothing will come: the box stays as it is).
+    // M5 of the review of wave 13; see message-boxes.md section 11.9.
+    enum class Late { Wait, Ready, Gone };
+    using LateSource = std::function<Late(Plan*)>;
+    static constexpr int kLatePollMs = 40;
     // The question. true only for "Sim". One prompt at a time: a second call while one is open (or being prepared) answers false.
-    static bool ask(const Plan& plan, QWidget* owner);
+    static bool ask(const Plan& plan, QWidget* owner, LateSource late = {});
 
     // Can every item go to the Lixeira? Read from GIO (ACCESS_CAN_TRASH of the item itself, links not followed; a removable medium too when
     // libfm is configured not to trash there) by a worker the GUI waits for at most `budgetMs`. No = at least one item cannot (libfm would then
@@ -112,6 +124,16 @@ public:
     static void interceptFolderMenu(Fm::FolderMenu* menu, const Fm::FilePath& folder, QWidget* owner);
     // "Esvaziar Lixeira": always asks (1 item: the file box with its original location; N: "estes N itens"), then deletes the whole root.
     static Fm::FileOperation* emptyTrash(const Fm::FilePath& trashRoot, QWidget* owner = nullptr);
+
+    // "Este arquivo é muito grande para a Lixeira. Deseja excluí-lo permanentemente?" (measured in M-B). GIO has no size limit to ask about in
+    // advance, so the app REACTS: the progress window of a Lixeira operation (ExplorerTransferDialog::error) calls this when the trash job
+    // reports G_IO_ERROR_NO_SPACE (no room / quota in the trash location) for an item. Same box as the other deletions: Não is the default
+    // (Sim with ConfirmDeleteYesDefault), Esc / X / Alt+F4 answer Não, the 400 ms shield is on. true only for Sim; nothing is deleted here.
+    static bool isTooLargeForTrash(const GError* error);
+    static bool askTooLargeForTrash(const Fm::FilePath& item, QWidget* owner);
+    // Deletes `*items` permanently (deleteFiles, prompt = false: the user already said Sim, in the box above) when `op` has finished, and not
+    // when the list is empty (a cancel empties it). The libfm job is never asked to delete anything before that Sim.
+    static void deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<Fm::FilePathList> items, QWidget* parent);
 
     // Tests and captures only.
     using OperationHook = std::function<void(Kind, const Fm::FilePathList&)>;

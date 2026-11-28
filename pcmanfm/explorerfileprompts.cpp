@@ -163,19 +163,26 @@ void* jobMain(void* arg) {
     return nullptr;
 }
 
-// null when the worker could not start or did not finish within the budget. The GUI thread does not sleep while it waits: a nested event loop that
-// skips user input runs (timers, repaints, queued work of the rest of the app), so a hung mount costs the budget but never freezes the window.
-std::shared_ptr<Job> runWithBudget(std::shared_ptr<Job> job, int budgetMs) {
-    if(g_running.load() >= kMaxStuck) return nullptr;
+// Starts the worker; false when it could not (too many stuck ones, no thread).
+bool startJob(const std::shared_ptr<Job>& job) {
+    if(g_running.load() >= kMaxStuck) return false;
     auto* holder = new std::shared_ptr<Job>(job);
     ++g_running;
     pthread_t th;
     if(pthread_create(&th, nullptr, jobMain, holder) != 0) {
         --g_running;
         delete holder;
-        return nullptr;
+        return false;
     }
     pthread_detach(th);
+    return true;
+}
+
+// Waits for a started worker at most `budgetMs`; true when it finished. The job is NOT cancelled when the budget runs out (the caller decides:
+// runWithBudget cancels, the late-properties path of a confirmation box keeps waiting while the box is up).
+// The GUI thread does not sleep while it waits: a nested event loop that skips user input runs (timers, repaints, queued work of the rest of
+// the app), so a hung mount costs the budget but never freezes the window.
+bool waitJob(const std::shared_ptr<Job>& job, int budgetMs) {
     QCoreApplication* app = QCoreApplication::instance();
     if(app && QThread::currentThread() == app->thread()) {
         QEventLoop loop;
@@ -194,12 +201,22 @@ std::shared_ptr<Job> runWithBudget(std::shared_ptr<Job> job, int budgetMs) {
         }
         QMutexLocker lock(&job->mutex);
         job->loop = nullptr;
-        if(!job->finished) { g_cancellable_cancel(job->cancel.get()); return nullptr; }
-        return job;
+        return job->finished;
     }
     QMutexLocker lock(&job->mutex);       // no event loop to run (not the GUI thread): plain wait
     if(!job->finished) job->done.wait(&job->mutex, QDeadlineTimer(budgetMs));
-    if(!job->finished) { g_cancellable_cancel(job->cancel.get()); return nullptr; }
+    return job->finished;
+}
+
+bool jobFinished(const std::shared_ptr<Job>& job) {
+    QMutexLocker lock(&job->mutex);
+    return job->finished;
+}
+
+// null when the worker could not start or did not finish within the budget (then it is cancelled and left to finish alone, its result dropped).
+std::shared_ptr<Job> runWithBudget(std::shared_ptr<Job> job, int budgetMs) {
+    if(!startJob(job)) return nullptr;
+    if(!waitJob(job, budgetMs)) { g_cancellable_cancel(job->cancel.get()); return nullptr; }
     return job;
 }
 
@@ -331,7 +348,10 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
         const bool dir = single.valid && single.isDir;
         p.thumbnail = true;
         p.title = dir ? tr("Excluir Pasta") : tr("Excluir Arquivo");
-        if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
+        if(kind == Kind::TooLargeForTrash)     // file: MEDIDO (M-B, two paragraphs); folder: INFERIDO (same sentence, feminine)
+            p.text = dir ? tr("Esta pasta é muito grande para a Lixeira.\n\nDeseja excluí-la permanentemente?")
+                         : tr("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?");
+        else if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
         else if(p.uncertain) p.text = dir ? tr("Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?")
                                           : tr("Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?");
         else p.text = dir ? tr("Tem certeza de que deseja excluir a pasta permanentemente?") : tr("Tem certeza de que deseja excluir este arquivo permanentemente?");
@@ -370,6 +390,18 @@ bool ExplorerFilePrompts::yesIsDefault() {
     return app && app->settings().confirmDeleteYesDefault();
 }
 
+namespace {
+QPixmap thumbnailOf(const ExplorerFilePrompts::Plan& plan, qreal dpr) {
+    QPixmap thumb;
+    if(plan.thumbnail) {
+        QIcon icon = plan.facts.icon;
+        if(icon.isNull()) icon = QIcon::fromTheme(plan.facts.isDir ? QStringLiteral("folder") : QStringLiteral("text-x-generic"));
+        if(!icon.isNull()) thumb = icon.pixmap(QSize(60, 60), dpr);
+    }
+    return thumb;
+}
+}  // namespace
+
 void ExplorerFilePrompts::configure(ExplorerMessageBox& box, const Plan& plan, qreal dpr) {
     box.setProfile(ExplorerMessageBoxSpec::Profile::Confirm);
     box.setAppearance(g_appearance);
@@ -377,22 +409,15 @@ void ExplorerFilePrompts::configure(ExplorerMessageBox& box, const Plan& plan, q
     box.setText(plan.text);
     if(plan.icon == IconKind::Warning) box.setSeverity(Sev::Warning);
     else box.setIconPixmap(iconPixmap(plan.icon, dpr));
-    if(!plan.dataLines.isEmpty()) {
-        QPixmap thumb;
-        if(plan.thumbnail) {
-            QIcon icon = plan.facts.icon;
-            if(icon.isNull()) icon = QIcon::fromTheme(plan.facts.isDir ? QStringLiteral("folder") : QStringLiteral("text-x-generic"));
-            if(!icon.isNull()) thumb = icon.pixmap(QSize(60, 60), dpr);
-        }
-        box.setDataLines(plan.dataLines, thumb);
-    }
+    if(plan.reserveLines > 0 || plan.reserveThumb) box.reserveDataBlock(plan.reserveLines, plan.reserveThumb);   // the properties are still being read
+    if(!plan.dataLines.isEmpty()) box.setDataLines(plan.dataLines, thumbnailOf(plan, dpr));
     box.addButton(tr("&Sim"), ExplorerMessageBoxSpec::Role::Accept, QMessageBox::Yes);
     box.addButton(tr("&Não"), ExplorerMessageBoxSpec::Role::Reject, QMessageBox::No);
     box.setDefaultButton(yesIsDefault() ? int(QMessageBox::Yes) : int(QMessageBox::No));   // Não unless the user chose Sim
     box.setEscapeButton(QMessageBox::No);       // Esc, the X and Alt+F4: Não
 }
 
-bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
+bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner, LateSource late) {
     if(g_open) return false;
     g_open = true;
     QWidget* top = owner ? owner->window() : nullptr;
@@ -403,6 +428,26 @@ bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
         // destroyed twice); the answer is then "not Sim"
         QPointer<ExplorerMessageBox> box = new ExplorerMessageBox(top);
         configure(*box, plan, dpr);
+        if(late) {
+            // Properties that come in after the box is up: filled IN PLACE (no rebuild), the buttons / focus / default / shield stay as they are.
+            auto* poll = new QTimer(box);
+            QObject::connect(poll, &QTimer::timeout, box.data(), [box, poll, late, plan, dpr]() mutable {
+                Plan next = plan;
+                const Late state = late(&next);
+                if(state == Late::Wait) return;
+                poll->stop();
+                if(state != Late::Ready || !box) return;
+                ExplorerMessageBoxPanel::LateContent c;
+                c.title = next.title;
+                c.text = next.text;
+                if(next.icon != IconKind::Warning) c.iconPixmap = iconPixmap(next.icon, dpr);
+                c.setData = !next.dataLines.isEmpty();
+                c.dataLines = next.dataLines;
+                c.dataPixmap = thumbnailOf(next, dpr);
+                box->updateLateContent(c);
+            });
+            poll->start(kLatePollMs);
+        }
         ConfirmShield shield(box);
         qApp->installEventFilter(&shield);
         answer = box->exec();
@@ -411,6 +456,35 @@ bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner) {
     }
     g_open = false;
     return answer == QMessageBox::Yes;
+}
+
+bool ExplorerFilePrompts::isTooLargeForTrash(const GError* error) {
+    return error && error->domain == G_IO_ERROR && error->code == G_IO_ERROR_NO_SPACE;
+}
+
+bool ExplorerFilePrompts::askTooLargeForTrash(const Fm::FilePath& item, QWidget* owner) {
+    if(g_preparing || g_open || !item.isValid()) return false;      // one question at a time: the item is simply left alone
+    g_preparing = true;
+    Facts facts = factsOf(item, kInteractiveBudgetMs);
+    if(!facts.valid) {
+        const Fm::CStrPtr base = item.baseName();
+        facts.name = base ? QString::fromUtf8(base.get()) : QString();
+    }
+    const Plan p = plan(Kind::TooLargeForTrash, 1, facts);
+    g_preparing = false;
+    return ask(p, owner);
+}
+
+void ExplorerFilePrompts::deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<Fm::FilePathList> items, QWidget* parent) {
+    if(!op || !items) return;
+    QPointer<QWidget> where(parent);
+    QObject::connect(op, &Fm::FileOperation::finished, op, [items, where] {
+        if(items->empty()) return;
+        Fm::FilePathList list = std::move(*items);
+        items->clear();
+        // later, from the event loop: finished() is emitted inside the operation's own completion
+        QTimer::singleShot(0, qApp, [list = std::move(list), where]() mutable { deleteFiles(std::move(list), false, where.data()); });
+    });
 }
 
 void ExplorerFilePrompts::setOperationHook(OperationHook h) { hook() = std::move(h); }
@@ -441,22 +515,59 @@ Fm::FileOperation* runOperation(ExplorerFilePrompts::Kind kind, Fm::FilePathList
     return Fm::FileOperation::deleteFiles(std::move(paths), false, parent);
 }
 
+// A worker that outlives the interactive wait but is still wanted while the box is up. Cancelled when the box is gone or the budget of the
+// whole read (kQueryBudgetMs) has run out.
+struct LateRead {
+    std::shared_ptr<Job> job;
+    QElapsedTimer age;
+    LateRead() { age.start(); }
+    ~LateRead() { if(job && !jobFinished(job)) g_cancellable_cancel(job->cancel.get()); }
+    // Wait: still running within the budget; Gone: over budget (cancelled) or no usable answer; Ready: finished (the caller reads `job`).
+    ExplorerFilePrompts::Late poll() {
+        if(!jobFinished(job)) {
+            if(!age.hasExpired(ExplorerFilePrompts::kQueryBudgetMs)) return ExplorerFilePrompts::Late::Wait;
+            g_cancellable_cancel(job->cancel.get());
+            return ExplorerFilePrompts::Late::Gone;
+        }
+        return ExplorerFilePrompts::Late::Ready;
+    }
+};
+
 // Reads what the box needs and asks; true only for "Sim".
 bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths, QWidget* owner, bool uncertain = false) {
     if(g_preparing || g_open) return false;
     g_preparing = true;
     ExplorerFilePrompts::Facts facts;
+    std::shared_ptr<LateRead> lateRead;
     if(paths.size() == 1) {
-        // a person waits for the properties at most kInteractiveBudgetMs (a hung mount must not hold the box back): then the box names the item by its path
-        facts = ExplorerFilePrompts::factsOf(paths.front(), ExplorerFilePrompts::kInteractiveBudgetMs);
+        // a person waits for the properties at most kInteractiveBudgetMs (a hung mount must not hold the box back): then the box names the item by
+        // its path, keeps the room of the lines still to come and fills them in place if the worker answers while the box is up (M5)
+        auto job = newJob();
+        job->path = paths.front();
+        const bool started = paths.front().isValid() && startJob(job);
+        const bool done = started && waitJob(job, ExplorerFilePrompts::kInteractiveBudgetMs);
+        if(done && job->info) facts = factsFromInfo(job->infoPath, job->info);
+        if(started && !done) { lateRead = std::make_shared<LateRead>(); lateRead->job = job; }
         if(!facts.valid) {
             const Fm::CStrPtr base = paths.front().baseName();
             facts.name = base ? QString::fromUtf8(base.get()) : QString();
         }
     }
-    const auto plan = ExplorerFilePrompts::plan(kind, int(paths.size()), facts, uncertain);
+    auto plan = ExplorerFilePrompts::plan(kind, int(paths.size()), facts, uncertain);
+    ExplorerFilePrompts::LateSource source;
+    if(lateRead) {
+        plan.reserveThumb = true;
+        plan.reserveLines = paths.front().hasUriScheme("trash") ? 6 : 4;      // name / type / size / date (+ "Local original:" and the path, in the Lixeira)
+        source = [lateRead, kind, uncertain](ExplorerFilePrompts::Plan* out) {
+            const auto state = lateRead->poll();
+            if(state != ExplorerFilePrompts::Late::Ready) return state;
+            if(!lateRead->job->info) return ExplorerFilePrompts::Late::Gone;
+            *out = ExplorerFilePrompts::plan(kind, 1, factsFromInfo(lateRead->job->infoPath, lateRead->job->info), uncertain);
+            return ExplorerFilePrompts::Late::Ready;
+        };
+    }
     g_preparing = false;
-    return ExplorerFilePrompts::ask(plan, owner);
+    return ExplorerFilePrompts::ask(plan, owner, std::move(source));
 }
 }  // namespace
 
@@ -491,10 +602,37 @@ Fm::FileOperation* ExplorerFilePrompts::emptyTrash(const Fm::FilePath& trashRoot
     if(!trashRoot.isValid() || g_preparing || g_open) return nullptr;
     g_preparing = true;
     Facts only;
-    const int count = trashItemCount(trashRoot, &only, kInteractiveBudgetMs);
+    int count = -1;
+    std::shared_ptr<LateRead> lateRead;
+    {
+        auto job = newJob();
+        job->path = trashRoot;
+        job->countTrash = true;
+        const bool started = startJob(job);
+        const bool done = started && waitJob(job, kInteractiveBudgetMs);
+        if(done) {
+            count = job->count;
+            if(count == 1 && job->info) only = factsFromInfo(job->infoPath, job->info);
+        } else if(started) {
+            lateRead = std::make_shared<LateRead>();
+            lateRead->job = job;
+        }
+    }
     g_preparing = false;
     if(count == 0) return nullptr;                                      // nothing to empty: no question, no job
-    if(!ask(plan(Kind::EmptyTrash, count, only), owner)) return nullptr;
+    LateSource source;
+    if(lateRead) {
+        // the count arrives while the box says "todos os itens da Lixeira": with 2 or more the sentence gets its number in place (one item or
+        // none would change the whole box -- title, icon, data rows -- and stays the generic, true sentence)
+        source = [lateRead](Plan* out) {
+            const auto state = lateRead->poll();
+            if(state != Late::Ready) return state;
+            if(lateRead->job->count < 2) return Late::Gone;
+            *out = plan(Kind::EmptyTrash, lateRead->job->count, Facts());
+            return Late::Ready;
+        };
+    }
+    if(!ask(plan(Kind::EmptyTrash, count, only), owner, std::move(source))) return nullptr;
     return runOperation(Kind::EmptyTrash, Fm::FilePathList{trashRoot}, nullptr);
 }
 

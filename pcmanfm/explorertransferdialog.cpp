@@ -5,6 +5,7 @@
 #include "explorertransfercontroller.h"
 #include "explorertransferformat.h"
 #include "explorersafetext.h"
+#include "explorerfileprompts.h"
 #include <fileoperation.h>
 
 #include <QCoreApplication>
@@ -262,6 +263,35 @@ ExplorerTransferDialog::~ExplorerTransferDialog() {
     openDialogs().removeAll(QPointer<ExplorerTransferDialog>(this));
 }
 
+namespace { int g_extraShowDelayMs = ExplorerTransferDialog::kExtraShowDelayMs; }
+void ExplorerTransferDialog::setExtraShowDelayMs(int ms) { g_extraShowDelayMs = std::max(0, ms); }
+
+void ExplorerTransferDialog::setVisible(bool visible) {
+    if(!visible) {
+        if(showTimer_) showTimer_->stop();
+        Fm::FileOperationDialog::setVisible(false);
+        return;
+    }
+    if(itemsMode_ && !shownOnce_ && g_extraShowDelayMs > 0 && !isVisible()) {
+        if(!showTimer_) {
+            showTimer_ = new QTimer(this);
+            showTimer_->setSingleShot(true);
+            connect(showTimer_, &QTimer::timeout, this, [this] { shownOnce_ = true; Fm::FileOperationDialog::setVisible(true); });
+            showTimer_->start(g_extraShowDelayMs);
+        }
+        return;                       // later: libfm destroys a window that was never shown when the operation ends first
+    }
+    shownOnce_ = true;
+    if(showTimer_) showTimer_->stop();
+    Fm::FileOperationDialog::setVisible(true);
+}
+
+void ExplorerTransferDialog::showNow() {
+    shownOnce_ = true;
+    if(showTimer_) showTimer_->stop();
+    Fm::FileOperationDialog::setVisible(true);
+}
+
 ExplorerSpeedGraph* ExplorerTransferDialog::speedGraph() const { return graph_; }
 
 bool ExplorerTransferDialog::rememberedDetailsExpanded() {
@@ -491,6 +521,13 @@ void ExplorerTransferDialog::feedItems(std::uint64_t done, std::uint64_t total, 
 void ExplorerTransferDialog::setFilesProcessed(std::uint64_t finished, std::uint64_t total) {
     filesDone_ = finished; filesTotal_ = total;
     if(itemsMode_) feedItems(finished, total, clockMs_ ? clockMs_() : clock_.elapsed());   // recycle: only counts are reported
+    if(itemsMode_ && backendJob_ && operation_ && operation_->type() == Fm::FileOperation::Delete) {
+        // "Itens restantes: 27.017 (26,3 KB)" (measured): the delete job knows the bytes too (the trash job counts items in both numbers: no size there)
+        std::uint64_t totalSize = 0, totalCount = 0, doneSize = 0, doneCount = 0;
+        backendJob_->totalAmount(totalSize, totalCount);
+        backendJob_->finishedAmount(doneSize, doneCount);
+        if(totalSize > 0) { total_ = totalSize; transferred_ = std::min(doneSize, totalSize); }
+    }
     setPrepared();
     updateDetailTexts();
 }
@@ -665,6 +702,7 @@ void ExplorerTransferDialog::reject() {
     } else {
         closable = true;                            // no controller and no live job: base (closing) behaviour
     }
+    if(accepted && tooLarge_) tooLarge_->clear();   // the user gave up the operation: nothing is deleted behind it
     if(accepted)
         applyTransferState(State::Cancelling, false);
     else if(closable)
@@ -885,6 +923,7 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
     using Job = Fm::FileOperationJob;
     using R = ExplorerConflictDialog::Result;
     using Outcome = ExplorerConflictDialog::ListOutcome;
+    showNow();     // a page of this window is about to open: the window itself is no longer waiting for its delay
     // Same file on both sides (paste into the own folder): the upstream rename dialog handles that case.
     if(src.path() == dest.path()) return Fm::FileOperationDialog::askRename(src, dest, newDest);
     if(conflictDefault_ != Job::CANCEL) return conflictDefault_;
@@ -988,7 +1027,25 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
     // Same policy as the upstream dialog: below MODERATE (what a size scan or an unreadable subfolder reports) nothing is asked and the
     // job goes on; MODERATE/SEVERE offer retry, skip this item or give up; CRITICAL has already cancelled the job (only OK).
     if(severity < Sev::MODERATE) return Fm::Job::ErrorAction::CONTINUE;
+    showNow();     // an error page: the window comes with it
     const bool critical = severity == Sev::CRITICAL;
+    // An item that does not fit in the Lixeira: Windows asks "Este arquivo é muito grande para a Lixeira. Deseja excluí-lo permanentemente?"
+    // (measured, M-B). The overlay's trash job raises this only for errors other than NOT_SUPPORTED (that one it handles by itself, afterwards).
+    // Nothing is deleted here: a Sim only notes the item, which is deleted (the box said so) once the trash operation has ended; Não leaves it.
+    if(!critical && operation_ && operation_->type() == Fm::FileOperation::Trash && PCManFM::ExplorerFilePrompts::isTooLargeForTrash(err)) {
+        Fm::FilePath item = backendJob_ ? backendJob_->currentFile() : Fm::FilePath();
+        if(!item.isValid() && sourcePaths_.size() == 1) item = sourcePaths_.front();    // the job names the item it is on; a lone source is the only candidate
+        QPointer<ExplorerTransferDialog> alive(this);
+        const bool yes = item.isValid() && PCManFM::ExplorerFilePrompts::askTooLargeForTrash(item, this);
+        if(yes && alive && !cancelRequested_) {
+            if(!tooLarge_) {
+                tooLarge_ = std::make_shared<Fm::FilePathList>();
+                PCManFM::ExplorerFilePrompts::deleteAfterOperation(operation_, tooLarge_, parentWidget());
+            }
+            tooLarge_->push_back(item);
+        }
+        return Fm::Job::ErrorAction::CONTINUE;      // the trash job goes on with the next item; this one stays unless the user said Sim
+    }
     const QString detail = err && err->message ? safeName(QString::fromUtf8(err->message)) : QString();
     QString title = tr("Erro");
     QString message = detail.isEmpty() ? tr("A operação não pôde ser concluída.") : detail;

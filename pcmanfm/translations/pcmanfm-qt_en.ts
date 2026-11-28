@@ -7162,6 +7162,22 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>Esvaziar Lixeira</source>
         <translation>Empty Recycle Bin</translation>
     </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>This folder is too large for the Recycle Bin.
+
+Do you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>This file is too large for the Recycle Bin.
+
+Do you want to permanently delete it?</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAppChooser</name>

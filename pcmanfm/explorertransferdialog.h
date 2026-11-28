@@ -10,7 +10,9 @@
 #include <QByteArrayList>
 #include <QElapsedTimer>
 #include <QPointer>
+#include <QTimer>
 #include <functional>
+#include <memory>
 #include "explorertransfercontroller.h"
 #include "explorerdialogchrome.h"
 #include "explorerconflictdialog.h"
@@ -89,6 +91,16 @@ public:
 
     void reject() override;
 
+    // The delete / recycle windows ("Excluindo N itens de f4", items mode) open about 1.2 s after the operation starts, like Windows' (measured
+    // 1.11-1.40 s after the confirmation, w11-ref/5-excluindo): libfm shows its window at 1.0 s (SHOW_DLG_DELAY), so show() of these windows waits
+    // kExtraShowDelayMs more, and an operation that ends meanwhile never shows one (libfm deletes the window that was never shown). An error or a
+    // conflict page, and showNow(), show it at once. Copy / move windows are not delayed (their delay was not measured).
+    static constexpr int kExtraShowDelayMs = 200;
+    static void setExtraShowDelayMs(int ms);        // tests; kExtraShowDelayMs by default
+    void showNow();
+    void setVisible(bool visible) override;
+    bool showPending() const { return showTimer_ && showTimer_->isActive(); }
+
 protected:
     void paintEvent(QPaintEvent*) override;
     void showEvent(QShowEvent*) override;
@@ -145,6 +157,11 @@ private:
     bool dark_ = true;
     bool placed_ = false;
     bool itemsMode_ = false;   // delete / recycle: graph and rate in items per second
+    QTimer* showTimer_ = nullptr;     // the pending (delayed) show of a delete / recycle window
+    bool shownOnce_ = false;
+    // Items the trash job could not take because they are too large for the Lixeira and that the user agreed to delete permanently: deleted
+    // when the operation ends (ExplorerFilePrompts::deleteAfterOperation); emptied by a cancel.
+    std::shared_ptr<Fm::FilePathList> tooLarge_;
     bool conflictAsked_ = false;
     bool decideEach_ = false;
     int collisionMaxVisited_ = 20000;
