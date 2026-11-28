@@ -7711,4 +7711,166 @@ Do you still want to merge this folder</translation>
         <translation>This program's icon list is invalid.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Applying attributes</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Counting items…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>If you cancel, what was already changed stays changed: the changes are not undone.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 item found</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 items found</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 of 1 item</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 of %2 items</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Setting as read-only…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Clearing the read-only setting…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operation canceled</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Attributes applied with failures</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Attributes applied</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 item changed</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 items changed</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 failure</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 failures</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 item already had this attribute.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 items already had this attribute.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 symbolic link was left as it is (links are never followed).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 symbolic links were left as they are (links are never followed).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folder was not entered (another mount point or deeper than %2 levels).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folders were not entered (another mount point or deeper than %2 levels).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>The operation was canceled. The items already processed stay changed; the changes are not undone.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Some items could not be changed. The others stay changed; the changes are not undone.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… and %1 more that is not listed.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… and %1 more that are not listed.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Failures:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Folders not entered:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Canceling…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>another mount point (not entered)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>more than %1 levels deep (not entered)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc is not mounted (it is needed to change the file without following symbolic links)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>the filesystem accepted the change but did not apply it (common on vfat, ntfs and some FUSE mounts)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>could not open the folder: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>could not read the folder: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>permissions cannot be changed (symbolic link)</translation>
+    </message>
+</context>
 </TS>

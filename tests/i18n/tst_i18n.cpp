@@ -2,6 +2,8 @@
 // Wave 8 / L6 (i18n): behavioural tests of the catalogues for pt_BR, en and de. Every tr() that L6 touched is asserted with its
 // expected text in the three languages, through the real translators (the .qm files the build makes) and the real windows/boxes.
 #include "application.h"
+#include "explorerattrdialog.h"
+#include "explorerattrjob.h"
 #include "launcher.h"
 #include "mainwindow.h"
 #include "explorermessagebox.h"
@@ -31,6 +33,8 @@
 #include <QProcess>
 #include <QTextStream>
 #include <QTemporaryDir>
+#include <QPlainTextEdit>
+#include <QPushButton>
 #include <QTranslator>
 #include <QXmlStreamReader>
 #include <libfm-qt6/core/folderconfig.h>
@@ -699,12 +703,15 @@ private Q_SLOTS:
             // Each window that was scanned looked at enough texts (a window that did not build would pass with nothing examined).
             const QHash<QString, int> atLeast{{QStringLiteral("main"), 400}, {QStringLiteral("props-file"), 100}, {QStringLiteral("props-folder"), 40},
                                               {QStringLiteral("props-image"), 100}, {QStringLiteral("props-two"), 25}, {QStringLiteral("transfer"), 20},
-                                              {QStringLiteral("transfer-graph"), 4}};
+                                              {QStringLiteral("transfer-graph"), 4}, {QStringLiteral("attr-progress"), 6}, {QStringLiteral("attr-report"), 8}};
             for(auto it = atLeast.cbegin(); it != atLeast.cend(); ++it) {
                 const QRegularExpressionMatch examined = QRegularExpression(QStringLiteral("EXAMINED %1 (\\d+)").arg(it.key())).match(out);
                 QVERIFY2(examined.hasMatch() && examined.captured(1).toInt() >= it.value(),
                          qPrintable(QStringLiteral("%1 looked at too few texts (%2 < %3; a window that did not build?): ").arg(it.key(), examined.hasMatch() ? examined.captured(1) : QStringLiteral("none")).arg(it.value()) + out.left(600)));
             }
+            // the report of the recursive "Somente leitura" (one failure: a folder that cannot be opened) reads English, not just "has no Portuguese"
+            QVERIFY2(QRegularExpression(QStringLiteral("TEXT attr-report-summary \\d+ items changed, 1 failure\\n")).match(out).hasMatch(), qPrintable(out.right(1200)));
+            QVERIFY2(out.contains(QStringLiteral("TEXT attr-report-partial Some items could not be changed.")) && out.contains(QStringLiteral("Failures:")), qPrintable(out.right(1200)));
             QStringList left;
             for(const QString& line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts))
                 if(line.startsWith(QStringLiteral("LEFT ")) && enforced.contains(line.section(QLatin1Char(' '), 1, 1))
@@ -975,6 +982,40 @@ int main(int argc, char** argv) {
             scanChrome(*dialog, out, QString::fromLatin1(c.label));
             out << "TITLE " << c.label << ' ' << dialog->windowTitle() << '\n';
             dialog->close();
+        }
+        // The recursive "Somente leitura" (w17a): the progress box while it runs, then the report of a run with a failure and links.
+        {
+            const QString tree = folder.filePath(QStringLiteral("attrs"));
+            QDir().mkpath(tree + QStringLiteral("/locked"));
+            for(int i = 0; i < 300; ++i) { QFile f(tree + QStringLiteral("/f%1").arg(i)); if(f.open(QIODevice::WriteOnly)) f.close(); }
+            QFile::link(QStringLiteral("f1"), tree + QStringLiteral("/link"));
+            QFile::setPermissions(tree + QStringLiteral("/locked"), QFile::Permissions());
+            PCManFM::ExplorerProps::setAttrChmodForTest([](const char* path, mode_t mode) { usleep(300); return ::chmod(path, mode); });
+            PCManFM::ExplorerProps::AttrRequest request;
+            request.roots = {tree};
+            request.recursive = true;
+            PCManFM::ExplorerProps::AttributeRun::start(&window, request);
+            const auto attrBox = [] () -> QWidget* {
+                for(QWidget* w : QApplication::topLevelWidgets()) if(w->objectName() == QLatin1String("explorerAttrProgress") && w->isVisible()) return w;
+                return nullptr;
+            };
+            QElapsedTimer attrWait; attrWait.start();
+            while(!(attrBox() && attrBox()->findChild<QPushButton*>(QStringLiteral("attrProgCancel")) && attrBox()->findChild<QPushButton*>(QStringLiteral("attrProgCancel"))->isVisible()) && attrWait.elapsed() < 20000) QTest::qWait(10);
+            if(QWidget* box = attrBox()) { QTest::qWait(60); scanChrome(*box, out, QStringLiteral("attr-progress")); }
+            else out << "NOTREADY attr progress box\n";
+            attrWait.restart();
+            while(!(attrBox() && attrBox()->findChild<QPushButton*>(QStringLiteral("attrReportOk")) && attrBox()->findChild<QPushButton*>(QStringLiteral("attrReportOk"))->isVisible()) && attrWait.elapsed() < 30000) QTest::qWait(10);
+            if(QWidget* box = attrBox()) {
+                scanChrome(*box, out, QStringLiteral("attr-report"));
+                out << "TITLE attr-report " << box->windowTitle() << '\n';
+                if(auto* edit = box->findChild<QPlainTextEdit*>(QStringLiteral("attrReportList"))) out << "TEXT attr-report-list " << QString(edit->toPlainText()).replace(QLatin1Char('\n'), QStringLiteral(" / ")) << '\n';
+                if(auto* l = box->findChild<QLabel*>(QStringLiteral("attrReportSummary"))) out << "TEXT attr-report-summary " << l->text() << '\n';
+                if(auto* l = box->findChild<QLabel*>(QStringLiteral("attrReportDetails"))) out << "TEXT attr-report-details " << l->text() << '\n';
+                if(auto* l = box->findChild<QLabel*>(QStringLiteral("attrReportPartial"))) out << "TEXT attr-report-partial " << l->text() << '\n';
+                if(auto* ok = box->findChild<QPushButton*>(QStringLiteral("attrReportOk"))) ok->click();
+            } else out << "NOTREADY attr report box\n";
+            PCManFM::ExplorerProps::setAttrChmodForTest(nullptr);
+            QFile::setPermissions(tree + QStringLiteral("/locked"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
         }
         // The copy dialog: a copy in progress, details open, with a speed, a time estimate and an items count; then a delete (items per second).
         {

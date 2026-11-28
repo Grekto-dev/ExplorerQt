@@ -3,6 +3,8 @@
 #include "explorerproperties.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
+#include "explorerattrdialog.h"
+#include "explorerattrjob.h"
 #include "explorerchooser.h"
 #include "explorersafetext.h"
 #include "explorerframeddialog.h"
@@ -154,42 +156,20 @@ StatInfo statPath(const QString& path) {
 bool isReadOnlyMode(mode_t mode) { return (mode & 0222) == 0; }
 
 bool changeMode(const QString& path, mode_t newMode, QString* error) {
-    const QByteArray raw = QFile::encodeName(path);
-    struct stat st;
-    if(lstat(raw.constData(), &st) != 0 || S_ISLNK(st.st_mode)) {   // never chmod through a symlink
-        if(error) *error = QCoreApplication::translate("PCManFM::ExplorerProperties", "%1: não é possível alterar permissões (link simbólico ou inexistente)").arg(path);
-        return false;
-    }
-    if(chmod(raw.constData(), newMode & 07777) != 0) {
-        if(error) *error = QStringLiteral("%1: %2").arg(path, QString::fromLocal8Bit(strerror(errno)));
-        return false;
-    }
-    return true;
+    return chmodNoFollow(path, newMode, error);   // descriptor based (O_PATH|O_NOFOLLOW): no lstat -> chmod(path) window for a swapped-in symlink
 }
 
-static bool setReadOnlyOne(const QString& path, bool readOnly, QString* error) {
-    const StatInfo st = statPath(path);
-    if(!st.valid || st.isLink) return true;   // links carry no permissions of their own
-    const mode_t mode = readOnly ? (st.mode & ~mode_t(0222)) : (st.mode | S_IWUSR);
-    return mode == st.mode || changeMode(path, mode, error);
-}
-
+// The synchronous form (one path, or a tree in a test): the same walk the worker runs, minus the progress. The GUI uses it for "apenas esta
+// pasta" only; a recursive request goes through AttributeRun (worker thread, progress box, cancel, report).
 bool setReadOnly(const QString& path, bool readOnly, bool recursive, QString* error) {
-    if(!setReadOnlyOne(path, readOnly, error)) return false;
-    const StatInfo st = statPath(path);
-    if(!recursive || !st.isDir) return true;
-    // Contents first when making things writable is not needed here: the folder itself was handled above, and we only
-    // descend while the folder is readable+searchable.
-    const QByteArray raw = QFile::encodeName(path);
-    if(!readOnly && !(access(raw.constData(), X_OK) == 0)) return true;
-    QDir dir(path);
-    const auto entries = dir.entryInfoList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot);
-    bool ok = true;
-    for(const auto& entry : entries) {
-        if(entry.isSymLink()) continue;
-        ok = setReadOnly(entry.absoluteFilePath(), readOnly, true, error) && ok;
-    }
-    return ok;
+    AttrRequest request;
+    request.roots = {path};
+    request.readOnly = readOnly;
+    request.recursive = recursive;
+    request.countFirst = false;
+    const AttrReport report = applyReadOnly(request);
+    if(report.failed > 0 && error && !report.failures.isEmpty()) *error = QStringLiteral("%1: %2").arg(report.failures.first().path, report.failures.first().reason);
+    return report.failed == 0;
 }
 
 // ---- "Executar" ---------------------------------------------------------------------------------------------------
@@ -992,9 +972,14 @@ protected:
         return QDialog::eventFilter(watched, event);
     }
     void accept() override {
+        if(attrRun_) return;   // the recursive attribute run is still going: its box is modal over this window
+        closeAfter_ = true;
         if(!dirty() || applyChanges()) {
+            closeAfter_ = false;
             QDialog::accept();
-        }
+        } else if(!attrRun_) {
+            closeAfter_ = false;
+        }   // else: pending; attributesFinished() closes the window when everything succeeded
     }
     void done(int r) override {
         stopCounter();
@@ -1866,6 +1851,7 @@ private:
 
     bool applyChanges() {
         if(!local_) return true;
+        if(attrRun_) return false;
         // 1. attributes
         const auto state = readOnly_->checkState();
         if(state != initialReadOnly_ && state != Qt::PartiallyChecked) {
@@ -1877,6 +1863,15 @@ private:
                 if(choice == 0) return false;   // canceled: nothing is touched
                 recursive = choice == 2;
             }
+            if(recursive) {   // worker thread + progress box; the rest of the apply continues in attributesFinished()
+                AttrRequest request;
+                request.roots = paths_;
+                request.readOnly = state == Qt::Checked;
+                request.recursive = true;
+                attrRun_ = AttributeRun::start(this, request);
+                connect(attrRun_.data(), &AttributeRun::finished, this, [this, state](AttrReport report) { attributesFinished(report, state); });
+                return false;
+            }
             QString err;
             bool ok = true;
             for(const auto& p : paths_) ok = setReadOnly(p, state == Qt::Checked, recursive, &err) && ok;
@@ -1887,6 +1882,31 @@ private:
             initialReadOnly_ = state;
             readOnly_->setTristate(false);
         }
+        return applyRest();
+    }
+
+    // Called when the recursive run was dismissed. No rollback exists: after a cancellation or a failure the window shows what is on disk now.
+    void attributesFinished(const AttrReport& report, Qt::CheckState state) {
+        attrRun_.clear();
+        if(report.partial()) {
+            closeAfter_ = false;
+            int ro = 0;
+            for(const auto& p : paths_) ro += isReadOnlyMode(statPath(p).mode) ? 1 : 0;
+            initialReadOnly_ = ro == 0 ? Qt::Unchecked : (ro == paths_.size() ? Qt::Checked : Qt::PartiallyChecked);
+            readOnly_->setTristate(initialReadOnly_ == Qt::PartiallyChecked);
+            readOnly_->setCheckState(initialReadOnly_);
+            updateDirty();
+            return;
+        }
+        initialReadOnly_ = state;
+        readOnly_->setTristate(false);
+        const bool close = closeAfter_;
+        closeAfter_ = false;
+        if(applyRest() && close) QDialog::accept();
+    }
+
+    // Stages 2 and 3 of the apply: "Executar" and the rename.
+    bool applyRest() {
         // 2. "Executar" (regular files only; refreshes its own state, reports every failure)
         if(!applyExecute()) return false;
         // 3. rename (single item)
@@ -1939,6 +1959,8 @@ private:
     QListWidget* classes_ = nullptr;
     PermissionView* perms_ = nullptr;
     TreeCounter* counter_ = nullptr;
+    QPointer<AttributeRun> attrRun_;   // the recursive "Somente leitura" in flight (worker + box); never dereferenced after this window died
+    bool closeAfter_ = false;          // OK was pressed: close once the recursive run succeeded
 };
 }   // namespace
 
