@@ -482,6 +482,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     ExplorerFilePrompts::interceptFolderMenu(menu, path(), window());   // the "Empty Trash" entry of the Lixeira asks with the app's box
+    ExplorerContextMenu::relabelFolderMenu(menu);   // libfm's English / own-catalogue labels -> the Windows wording of the language
     ExplorerRename::rewireCreateNewMenu(menu, this);   // L3: "Novo" creates at once and edits the name in the list
     auto folder = folderInfo();
     explorerInterceptProperties(menu, folder, window());

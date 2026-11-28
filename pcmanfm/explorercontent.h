@@ -24,7 +24,7 @@ namespace PCManFM {
 // Details-view "Tamanho": Explorer always shows KB rounded UP with the locale thousands separator;
 // folders are blank (see docs/fidelity/content.md for what was measured vs. assumed).
 QString explorerSizeText(quint64 bytes, const QLocale& locale = QLocale());
-// "dd/MM/yyyy HH:mm" in local time (measured: 14/11/2026 16:35).
+// Short date + time of the app language, local time (pt-BR "14/11/2026 16:35", en-US "11/14/2026 4:35 PM"): explorerdatetime.h.
 QString explorerDateText(qint64 secsSinceEpoch);
 // Windows pt-BR type labels derived from folder-ness/extension (own table; see explorercontent.cpp).
 QString explorerTypeText(const QString& fileName, bool isDir);

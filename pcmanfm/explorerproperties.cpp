@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerproperties.h"
+#include "explorerdatetime.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
 #include "explorerattrdialog.h"
@@ -1019,15 +1020,20 @@ private:
 
     void updateShape() { if(chrome_ == Chrome::Mask) ExplorerWindowShape::applyRoundedMask(this, radius()); }
 
-    // Columns: caption column wide enough for its longest word; dialog wide enough for the longest date the General tab will show.
+    // Columns: caption column as wide as the widest WHOLE caption of the language and font (every caption on one line; only a caption wider
+    // than S(150) wraps, at its longest word at the least), the dialog grows by what the column took from the values; dialog wide enough for
+    // the longest date the General tab will show.
     void measureColumns() {
         capW_ = S(70);
+        int widestCaption = 0, widestWord = 0;
         for(const QString& caption : {tr("Tipo de arquivo:"), tr("Abre com:"), tr("Tamanho em disco:"), tr("Modificado em:"),
-                                      tr("Acessado em:"), tr("Criado em:"), tr("Atributos:"), tr("Contém:")}) {
-            for(const QString& word : caption.split(QLatin1Char(' '))) capW_ = qMax(capW_, int(std::ceil(advance(word))) + 2);
+                                      tr("Acessado em:"), tr("Criado em:"), tr("Atributos:"), tr("Contém:"), tr("Tipo:"), tr("Local:"), tr("Tamanho:")}) {
+            widestCaption = qMax(widestCaption, int(std::ceil(advance(caption))) + 2);
+            for(const QString& word : caption.split(QLatin1Char(' '))) widestWord = qMax(widestWord, int(std::ceil(advance(word))) + 2);
         }
+        capW_ = qMax(capW_, qMin(widestCaption, qMax(S(150), widestWord)));
         valueX_ = qMax(S(87), S(15) + capW_ + S(2));
-        w_ = S(kRefWidth);
+        w_ = S(kRefWidth) + (valueX_ - S(87));   // the values keep the reference room (245 px at 100 %)
         if(single_ && local_) {
             const StatInfo st = statPath(paths_.front());
             double widest = 0;
@@ -1774,7 +1780,7 @@ private:
         const auto& fi = files_.front();
         const StatInfo st = statPath(paths_.front());
         // Dates use the short numeric format here (the long one has its own room on the General tab).
-        auto shortDate = [&](qint64 when) { return locale_.toString(QDateTime::fromSecsSinceEpoch(when), QLocale::ShortFormat); };
+        auto shortDate = [&](qint64 when) { return explorerShortDateTime(QDateTime::fromSecsSinceEpoch(when), locale_); };
         QList<QPair<QString, QString>> keys;   // widest first column
         auto group = [&](const QString& title, const QList<QPair<QString, QString>>& rows, const QStringList& elidable = {}) {
             auto* g = new QTreeWidgetItem(tree, QStringList{title});

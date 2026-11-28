@@ -60,7 +60,7 @@ item em vez de abrir outra: não implementado (não medido).
 | Posição dos botões | y 469..489; x 119/200/281 (passo 81) | y 468 (+margem 1); x 119/200/281 |
 | Campo de nome | 244×23, x 88, borda inferior mais escura (#838383) | 244×23, mesma borda |
 | Separadores | filete 1 px #d5d5d5, x 15..330 | idem |
-| Rótulos / valores | rótulo x 15 (largura ~70, “Tamanho em disco:” quebra em 2 linhas), valor x 87 | idem, mas a coluna cresce até a maior palavra das legendas, as legendas e os valores quebram em quantas linhas precisarem (“Acessado em:” = 2 linhas em Selawik 12 px) e as linhas de baixo descem; valores longos (caminho) elidem no meio com tooltip |
+| Rótulos / valores | rótulo x 15 (largura ~70, “Tamanho em disco:” quebra em 2 linhas), valor x 87 | **diferença declarada (onda 17):** a coluna das legendas tem a largura da legenda INTEIRA mais larga do idioma e da fonte (pt-BR: “Tamanho em disco:” ≈ 109 px ⇒ valores em x ≈ 126), então toda legenda fica em UMA linha em pt-BR/en/en-GB, DPR 1/1,5/2, fonte 100/120/150 % (`tests/cosm/tst_cosmprops.cpp`); a janela cresce o mesmo tanto para os valores manterem os 245 px da referência. Só uma legenda mais larga que 150 px (idiomas sem catálogo) quebra, na palavra mais longa; os valores quebram em quantas linhas precisarem e as linhas de baixo descem; valores longos (caminho) elidem no meio com tooltip |
 | Fonte | Segoe UI 9 pt (12 px) | fonte do app, no mínimo 12 px; toda medida do diálogo é multiplicada por `s = pixel da fonte / 12` (fonte do sistema 120/150 % escala a janela inteira) |
 | Aplicar | desabilitado até haver alteração | idem (testado) |
 

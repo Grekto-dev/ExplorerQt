@@ -213,6 +213,25 @@ class NavTest : public QObject {
             QCOMPARE(i.data().toString(), personal ? QDir::home().dirName() : it->text());
         });
     }
+    // True when every node of the tree maps to a LIVE item of the PlacesModel (no dead persistent index).
+    static bool treeIsLive(QTreeView* tree) {
+        bool live = true;
+        walk(tree->model(), QModelIndex(), [&](const QModelIndex& i) { if(!srcItem(i)) live = false; });
+        return live;
+    }
+    // Waits until a save of the bookmarks file has fully played out. Every save is followed by TWO waves of Bookmarks::changed: the save itself,
+    // then (~25 ms later, a GLib timer of the file monitor, so it moves with the load) the monitor's own burst, which reloads the list from the
+    // file. Each wave makes the PlacesModel delete and recreate every bookmark item, and the tree only catches up with a queued rebuild: in
+    // between, the rows are still there but their persistent indexes are dead. A test that acts as soon as "the row exists" can therefore hit a
+    // dead node (verifyMapping 'it', payload() null), or drag while the monitor's reload is still due (it would reload the old order over the
+    // reorder). So: `since` = the emission count before the save; wait for the monitor's wave (bounded: a session without a file monitor never
+    // sends it), let the burst drain, then wait for a live tree.
+    void waitForBookmarksSettled(QTreeView* tree, const int& emissions, int since) {
+        QElapsedTimer waited; waited.start();
+        while(emissions < since + 2 && waited.elapsed() < 1500) QTest::qWait(5);
+        for(int quiet = 0, last = -1; quiet < 3;) { QCoreApplication::processEvents(); quiet = (emissions == last) ? quiet + 1 : 0; last = emissions; }
+        QTRY_VERIFY_WITH_TIMEOUT(treeIsLive(tree), 5000);
+    }
     // right click on a node; returns the popped-up menu (the hidden PlacesView builds it)
     QMenu* rightClick(QTreeView* tree, const QModelIndex& node, Qt::KeyboardModifiers mods = {}) {
         for(QWidget* t : QApplication::topLevelWidgets()) if(auto* m = qobject_cast<QMenu*>(t)) m->close();
@@ -912,9 +931,12 @@ private Q_SLOTS:
         QVERIFY(showAndFocusPane(w, tree));
         auto bookmarks = Fm::Bookmarks::globalInstance();
         const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name() == QStringLiteral("Zeta") || b->name() == QStringLiteral("Alfa")) bookmarks->remove(b); });
+        int emissions = 0;
+        QObject::connect(bookmarks.get(), &Fm::Bookmarks::changed, bookmarks.get(), [&] { ++emissions; });
         bookmarks->insert(fp(fx.filePath(QStringLiteral("zeta"))), QStringLiteral("Zeta"), -1);
         bookmarks->insert(fp(fx.filePath(QStringLiteral("alfa"))), QStringLiteral("Alfa"), -1);
         QTRY_VERIFY(findRow(tree, QStringLiteral("Alfa")).isValid());
+        waitForBookmarksSettled(tree, emissions, 0);   // see there: "the row exists" is not "the tree follows the PlacesModel"
         const auto order = [&] { QStringList o; for(const auto& b : bookmarks->items()) if(b->name() == QStringLiteral("Zeta") || b->name() == QStringLiteral("Alfa")) o << b->name(); return o; };
         QCOMPARE(order(), (QStringList{QStringLiteral("Zeta"), QStringLiteral("Alfa")}));
         QVERIFY(findRow(tree, QStringLiteral("Zeta")).row() < findRow(tree, QStringLiteral("Alfa")).row());
@@ -933,8 +955,11 @@ private Q_SLOTS:
         QApplication::sendEvent(tree->viewport(), &move);
         QVERIFY2(move.isAccepted(), "a bookmark row can be dropped on another bookmark");
         QDropEvent dropEv(pos, Qt::MoveAction, mime.get(), Qt::LeftButton, Qt::NoModifier);
+        const int beforeDrop = emissions;
         QApplication::sendEvent(tree->viewport(), &dropEv);
         QTRY_COMPARE_WITH_TIMEOUT(order(), (QStringList{QStringLiteral("Alfa"), QStringLiteral("Zeta")}), 3000);
+        waitForBookmarksSettled(tree, emissions, beforeDrop);
+        QCOMPARE(order(), (QStringList{QStringLiteral("Alfa"), QStringLiteral("Zeta")}));   // the monitor's reload kept the new order
         QTRY_VERIFY(findRow(tree, QStringLiteral("Alfa")).row() < findRow(tree, QStringLiteral("Zeta")).row());
         verifyMapping(tree);
     }

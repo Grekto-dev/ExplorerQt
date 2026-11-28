@@ -538,6 +538,8 @@ void ExplorerFilePrompts::interceptFolderMenu(Fm::FolderMenu* menu, const Fm::Fi
     }
     if(QAction* next = actions.value(1); !next || !next->isSeparator()) return;
     empty->setProperty("explorerEmptyIntercepted", true);
+    empty->setText(tr("Esvaziar Lixeira"));   // libfm's label is English ("Empty Trash"); Windows: Esvaziar Lixeira / Empty Recycle Bin
+    empty->setObjectName(QStringLiteral("explorerEmptyTrash"));
     QObject::disconnect(empty, &QAction::triggered, nullptr, nullptr);
     QPointer<QWidget> win(owner);
     QObject::connect(empty, &QAction::triggered, empty, [win] {

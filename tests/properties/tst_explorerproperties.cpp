@@ -259,7 +259,8 @@ private Q_SLOTS:
         QCOMPARE(d->windowTitle(), QStringLiteral("Propriedades de foto.jpg"));
         for(const char* name : {"propsOk", "propsCancel", "propsApply"}) QCOMPARE(child<QPushButton>(d, name)->size(), QSize(75, 23));
         QCOMPARE(child<QPushButton>(d, "propsOk")->y(), 468);
-        QCOMPARE(child<QLineEdit>(d, "propsName")->size(), QSize(d->width() - 119, 23));   // 244 at the reference width 363
+        // the name field starts one pixel right of the values column (88 at the reference column, further right when a long caption widens it)
+        QCOMPARE(child<QLineEdit>(d, "propsName")->size(), QSize(d->width() - 31 - qMax(88, child<QLabel>(d, "propsType")->x() + 1), 23));   // 244 at the reference width 363
         QVERIFY(child<QPushButton>(d, "propsOk")->isDefault());
         QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());   // Aplicar starts disabled like the reference
         QCOMPARE(child<QLabel>(d, "propsSize")->text(), QStringLiteral("64,0 KB (65.536 bytes)"));
@@ -1166,7 +1167,7 @@ private Q_SLOTS:
         QCOMPARE(outsider.palette().color(QPalette::Window), QColor(32, 32, 32));
         QVERIFY(qApp->styleSheet().isEmpty() || !qApp->styleSheet().contains(QStringLiteral("explorerProperties")));
         QImage shot = d->grab().toImage();
-        QVERIFY(qGray(shot.pixel(200, 250)) > 200);   // page body is light
+        QVERIFY(qGray(shot.pixel(d->width() - 22, 250)) > 200);   // page body is light (right margin, past the values: no text there in any language)
         QApplication::setPalette(saved);
     }
 

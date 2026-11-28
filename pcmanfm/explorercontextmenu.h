@@ -116,6 +116,11 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
 // Same for the empty-area menu (no measured reference; same aesthetics).
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder = Fm::FilePath());
 
+// Gives the entries libfm adds to the background menu of a folder the Windows wording of the language (libfm builds them in English:
+// "Create New", "Sorting", "Show Hidden", ...). The entries it exposes are found by pointer; the items of its sort submenu, which it does not
+// expose, by their exact libfm label (source or the libfm catalogue's translation). Idempotent; both layouts (Windows 11 and classic) call it.
+void relabelFolderMenu(Fm::FolderMenu* menu);
+
 // Context-menu customisation (docs/fidelity/context-menu-customization.md): re-orders the standard entries of a menu that already holds
 // them and adds the user's custom entries, per the stored configuration. Standard entries are never removed. The classic styling calls
 // this by itself; the Windows 11 style menus call these two right after they are built (View::prepareFileMenu / prepareFolderMenu).

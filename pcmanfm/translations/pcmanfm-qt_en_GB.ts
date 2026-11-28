@@ -7178,6 +7178,10 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
         <translation>Couldn't verify that these %1 items can be moved to the Recycle Bin. Are you sure you want to permanently delete them?</translation>
     </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Empty Recycle Bin</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAppChooser</name>
@@ -7899,6 +7903,61 @@ Do you still want to merge this folder</translation>
     <message>
         <source>não é possível alterar permissões (link simbólico)</source>
         <translation>permissions cannot be changed (symbolic link)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Date modified</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Date created</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Date deleted</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ascending</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Descending</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Folders first</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Hidden last</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Case-sensitive</translation>
     </message>
 </context>
 </TS>

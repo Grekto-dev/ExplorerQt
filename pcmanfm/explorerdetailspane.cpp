@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 // Windows 11 "Painel de detalhes": see explorerdetailspane.h and docs/fidelity/details-pane.md.
 #include "explorerdetailspane.h"
+#include "explorerdatetime.h"
 
 #include "application.h"
 #include "exploreranimation.h"
@@ -98,8 +99,7 @@ QThreadPool* dimensionsPool() {
 }
 
 QString formatDate(const QDateTime& when, const QLocale& locale) {
-    if(locale.language() == QLocale::Portuguese) return locale.toString(when, QStringLiteral("dd/MM/yyyy HH:mm"));
-    return locale.toString(when.date(), QLocale::ShortFormat) + QLatin1Char(' ') + locale.toString(when.time(), QLocale::ShortFormat);
+    return explorerShortDateTime(when, locale);
 }
 
 QSize imageDimensions(const QString& path) {

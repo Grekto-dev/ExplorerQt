@@ -1326,3 +1326,22 @@ add("PCManFM::ExplorerProps::AttrJob", [
     ("não foi possível ler a pasta: %1", "could not read the folder: %1"),
     ("não é possível alterar permissões (link simbólico)", "permissions cannot be changed (symbolic link)"),
 ])
+# w17-cosm: the background menu of a folder / of the Lixeira (libfm's entries get the Windows wording of the language)
+add("PCManFM::ExplorerFilePrompts", [
+    ("Esvaziar Lixeira", "Empty Recycle Bin"),
+])
+add("PCManFM::ExplorerContextMenu", [
+    ("Nome", "Name"),
+    ("Data de modificação", "Date modified"),
+    ("Data de criação", "Date created"),
+    ("Data de exclusão", "Date deleted"),
+    ("Tamanho", "Size"),
+    ("Tipo", "Type"),
+    ("Proprietário", "Owner"),
+    ("Grupo", "Group"),
+    ("Crescente", "Ascending"),
+    ("Decrescente", "Descending"),
+    ("Pastas primeiro", "Folders first"),
+    ("Ocultos por último", "Hidden last"),
+    ("Diferenciar maiúsculas e minúsculas", "Case-sensitive"),
+])
