@@ -853,13 +853,13 @@ private Q_SLOTS:
         page->setModeId("xl");
         QCOMPARE(page->tileRect(QStringLiteral("c")), QRect(14, 34, 271, 276));
         page->setModeId("l");
-        QCOMPARE(page->tileRect(QStringLiteral("c")), QRect(14, 34, 105, 116));
+        QCOMPARE(page->tileRect(QStringLiteral("c")), QRect(14, 34, 105 + 10, 116 + 10));   // w21: icons of "Ícones grandes" are 106 px (96 x 1.10), the cell grows by the 10 px
         page->setModeId("m");
         QCOMPARE(page->tileRect(QStringLiteral("c")), QRect(14, 34, 74, 83));
         page->setModeId("s");
         QCOMPARE(page->tileRect(QStringLiteral("c")), QRect(14, 34, 308, 30));
         page->setModeId("l");   // the CD label wraps to three lines: the cell grows by two lines
-        QCOMPARE(page->tileRect(QStringLiteral("d")).height(), 5 + 96 + 45);
+        QCOMPARE(page->tileRect(QStringLiteral("d")).height(), 5 + 106 + 45);
     }
     void iconModesHideTheBarLikeTheReference() {
         show(true);

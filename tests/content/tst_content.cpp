@@ -39,6 +39,11 @@
 using namespace PCManFM;
 
 namespace {
+// Wave 21: libfm's icon edge of a mode whose nominal (thumbnail) edge is `nominal`: the "Ícones grandes" icons are 1.1x (View::iconEdgeFor), every other mode is as is.
+QSize edgeOf(Fm::FolderView::ViewMode mode, int nominal) { const int e = View::iconEdgeFor(mode, nominal); return QSize(e, e); }
+}
+
+namespace {
 QString hex(const QColor& c) { return c.name(QColor::HexRgb); }
 
 QPixmap grabSettled(QWidget* w) {
@@ -1178,7 +1183,7 @@ private Q_SLOTS:
         for(int i = 0; i < 6; ++i) {
             clickViewRow(w.window.get(), i);
             QCOMPARE(w.window->currentPage()->viewMode(), modes[i]);
-            QCOMPARE(w.view->childView()->iconSize(), QSize(pixels[i], pixels[i]));
+            QCOMPARE(w.view->childView()->iconSize(), edgeOf(modes[i], pixels[i]));
         }
         auto* tree = qobject_cast<QTreeView*>(w.view->childView());
         QVERIFY(tree);
@@ -1243,7 +1248,7 @@ private Q_SLOTS:
         QCOMPARE(second->folderView()->childView()->iconSize(), QSize(256, 256));
         tabs->setCurrentIndex(0);
         verifyChecked(1);
-        QCOMPARE(first->folderView()->childView()->iconSize(), QSize(96, 96));
+        QCOMPARE(first->folderView()->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
 
         auto* details = w.window->findChild<QToolButton*>(QStringLiteral("explorerStatusDetails"));
         auto* large = w.window->findChild<QToolButton*>(QStringLiteral("explorerStatusLargeIcons"));
@@ -1279,7 +1284,7 @@ private Q_SLOTS:
             QTest::keyClick(keyboard, Qt::Key(Qt::Key_1 + i), Qt::ControlModifier | Qt::ShiftModifier);
             QCOMPARE(triggered.size(), 1);
             QCOMPARE(first->viewMode(), modes[i]);
-            QCOMPARE(first->folderView()->childView()->iconSize(), QSize(pixels[i], pixels[i]));
+            QCOMPARE(first->folderView()->childView()->iconSize(), edgeOf(modes[i], pixels[i]));
             verifyChecked(rows[i]);
         }
         QCOMPARE(settings.bigIconSize(), 64);
@@ -1346,13 +1351,13 @@ private Q_SLOTS:
         QTRY_VERIFY(tab->path() == next);
         QCOMPARE(w.window->currentPage(), tab);
         QCOMPARE(tab->viewMode(), mode);
-        QCOMPARE(w.view->childView()->iconSize(), QSize(defaultPx, defaultPx));
+        QCOMPARE(w.view->childView()->iconSize(), edgeOf(mode, defaultPx));
         menuRow(defaultRow);
 
         tab->backward();
         QTRY_VERIFY(tab->path() == original);
         QCOMPARE(tab->viewMode(), mode);
-        QCOMPARE(w.view->childView()->iconSize(), QSize(defaultPx, defaultPx));
+        QCOMPARE(w.view->childView()->iconSize(), edgeOf(mode, defaultPx));
         menuRow(defaultRow);
     }
 
@@ -1415,7 +1420,7 @@ private Q_SLOTS:
         QTRY_VERIFY(removedTab && removedTab->path() == home);
         QCOMPARE(w.window->currentPage(), active);
         QCOMPARE(removedTab->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(96, 96));
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
         QVERIFY(group->checkedAction());
         QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray(removeFromActiveTab ? "l" : "xl"));
         if(!removeFromActiveTab) {
@@ -1487,7 +1492,7 @@ private Q_SLOTS:
         w.window->chdir(next);
         QTRY_VERIFY(tab->path() == next);
         QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(w.view->childView()->iconSize(), QSize(newDefault, newDefault));
+        QCOMPARE(w.view->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, newDefault));
         withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
     }
 
@@ -1520,7 +1525,7 @@ private Q_SLOTS:
         auto* second = w.window->currentPage();
         QVERIFY(second != first);
         QCOMPARE(second->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(second->folderView()->childView()->iconSize(), QSize(96, 96));
+        QCOMPARE(second->folderView()->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
         withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
 
         tabs->setCurrentIndex(0);
@@ -1528,9 +1533,9 @@ private Q_SLOTS:
         // Removing the legacy folder configuration changes mode on the same path.
         first->setCustomizedView(false);
         QCOMPARE(first->viewMode(), Mode::DetailedListMode);
-        QCOMPARE(w.view->iconSize(Mode::ThumbnailMode), QSize(96, 96));
+        QCOMPARE(w.view->iconSize(Mode::ThumbnailMode), QSize(106, 106));
         first->setViewMode(Mode::ThumbnailMode);
-        QCOMPARE(w.view->childView()->iconSize(), QSize(96, 96));
+        QCOMPARE(w.view->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
         withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
     }
 
@@ -1690,7 +1695,7 @@ private Q_SLOTS:
         QTest::addColumn<int>("mode");
         QTest::addColumn<int>("icon");
         QTest::newRow("xl") << QStringLiteral("xl") << int(Fm::FolderView::ThumbnailMode) << 256;
-        QTest::newRow("l") << QStringLiteral("l") << int(Fm::FolderView::ThumbnailMode) << 96;
+        QTest::newRow("l") << QStringLiteral("l") << int(Fm::FolderView::ThumbnailMode) << 106;   // w21: nominal 96 x 1.10 (icons only; thumbnails stay 96)
         QTest::newRow("m") << QStringLiteral("m") << int(Fm::FolderView::IconMode) << 48;
         QTest::newRow("s") << QStringLiteral("s") << int(Fm::FolderView::CompactMode) << 16;
         QTest::newRow("list") << QStringLiteral("list") << int(Fm::FolderView::CompactMode) << 16;
@@ -1705,6 +1710,8 @@ private Q_SLOTS:
         QVERIFY(explorerApplyViewMode(w.window->currentPage(), id.toLatin1().constData()));
         QCOMPARE(int(w.view->viewMode()), mode);
         QCOMPARE(w.view->iconSize(Fm::FolderView::ViewMode(mode)), QSize(icon, icon));
+        const int nominal = id == QLatin1String("l") ? 96 : icon;   // the edge of the mode before the "Ícones grandes" enlargement of the icons
+        QCOMPARE(w.view->nominalIconSize(Fm::FolderView::ViewMode(mode)), QSize(nominal, nominal));
         QTest::qWait(60);
         if(mode != Fm::FolderView::DetailedListMode) {
             auto* list = qobject_cast<QListView*>(w.view->childView());

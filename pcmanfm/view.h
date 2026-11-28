@@ -48,6 +48,14 @@ public:
 
     void updateFromSettings(Settings& settings);
     void setViewMode(Fm::FolderView::ViewMode mode);
+    // Wave 21. These HIDE the libfm members (the app always calls them through View). `size` is the NOMINAL edge of the mode: the thumbnail edge of the
+    // thumbnail modes. In the "Ícones grandes" mode (libfm thumbnail mode below the 256 px of "Ícones extra grandes") libfm gets the icon edge
+    // iconEdgeFor(size) = size x ExplorerTokens::kLargeIconScale (cell, grid, delegate and hover plate follow it) while the thumbnails are still
+    // loaded and drawn at the nominal edge, centred in the same cell.
+    void setIconSize(Fm::FolderView::ViewMode mode, QSize size);
+    void setModel(Fm::ProxyFolderModel* model);
+    QSize nominalIconSize(Fm::FolderView::ViewMode mode) const { return nominalIcon_[mode - FirstViewMode]; }
+    static int iconEdgeFor(Fm::FolderView::ViewMode mode, int nominalEdge);
 
     QSize  getMargins() const {
         return Fm::FolderView::getMargins();
@@ -76,6 +84,8 @@ private:
     QPointer<QLabel> emptyLabel_;   // owned by the child view's viewport, which libfm-qt recreates on mode changes
     bool emptyTimerStarted_ = false;
     bool explorerDark_ = false;
+    QSize nominalIcon_[NumViewModes];
+    void syncThumbnailSize();
     QList<QUrl> leftDragUrls_;
     void applyRubberBandStyle();
     void launchFiles(Fm::FileInfoList files, bool inNewTabs = false);

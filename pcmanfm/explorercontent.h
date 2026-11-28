@@ -113,6 +113,12 @@ public:
     explicit ExplorerFolderProxy(QObject* parent = nullptr) : Fm::ProxyFolderModel(parent) {}
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
+    // Wave 21 ("Ícones grandes": icons 10 % bigger, thumbnails as before): while on, the picture of a thumbnail is handed to the view as an icon that paints it at its
+    // OWN size, centred in the (bigger) icon box. libfm's own path (QIcon of a QPixmap) stretches the picture to the box at device pixel ratios above 1.
+    void setCentreThumbnails(bool on);
+    bool centreThumbnails() const { return centreThumbnails_; }
+private:
+    bool centreThumbnails_ = false;
 };
 
 // Local style of a folder child view: Explorer rows (28 px, 2 px inset pill over all columns), header,

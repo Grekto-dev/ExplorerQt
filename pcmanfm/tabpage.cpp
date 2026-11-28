@@ -1126,7 +1126,7 @@ void TabPage::applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& s
     else if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();
     else if(mode == Fm::FolderView::ThumbnailMode) size = settings.thumbnailIconSize();
     const QSize pixels(size, size);
-    if(folderView_->iconSize(mode) != pixels) {
+    if(folderView_->nominalIconSize(mode) != pixels) {   // nominal edge: "Ícones grandes" gives libfm 1.1x of it (View::setIconSize)
         folderView_->setIconSize(mode, pixels);
     }
 }

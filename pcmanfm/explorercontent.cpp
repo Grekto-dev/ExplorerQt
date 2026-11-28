@@ -221,6 +221,27 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
 
 // ---- model ------------------------------------------------------------------------------------------------
 
+namespace {
+// A picture painted at its own (device independent) size, centred in whatever box the view hands out: no stretching at any device pixel ratio.
+class CentredPixmapIconEngine final : public QIconEngine {
+public:
+    explicit CentredPixmapIconEngine(const QPixmap& pixmap) : pixmap_(pixmap), icon_(pixmap) {}
+    QIconEngine* clone() const override { return new CentredPixmapIconEngine(pixmap_); }
+    QString key() const override { return QStringLiteral("explorer-centred-pixmap"); }
+    bool isNull() override { return pixmap_.isNull(); }
+    QSize actualSize(const QSize&, QIcon::Mode, QIcon::State) override { return pixmap_.deviceIndependentSize().toSize(); }
+    QPixmap pixmap(const QSize&, QIcon::Mode mode, QIcon::State state) override { return icon_.pixmap(pixmap_.deviceIndependentSize().toSize(), pixmap_.devicePixelRatio(), mode, state); }
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const QPixmap px = pixmap(QSize(), mode, state);
+        const QSizeF size = px.deviceIndependentSize();
+        painter->drawPixmap(QPointF(rect.x() + (rect.width() - size.width()) / 2.0, rect.y() + (rect.height() - size.height()) / 2.0), px);
+    }
+private:
+    QPixmap pixmap_;
+    QIcon icon_;
+};
+}
+
 QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     const int col = index.column();
     if(index.isValid() && role == Qt::ToolTipRole) {
@@ -249,7 +270,17 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
             }
         }
     }
-    return Fm::ProxyFolderModel::data(index, role);
+    const QVariant base = Fm::ProxyFolderModel::data(index, role);
+    if(centreThumbnails_ && role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QImage>()) {
+        return QVariant::fromValue(QIcon(new CentredPixmapIconEngine(QPixmap::fromImage(qvariant_cast<QImage>(base)))));
+    }
+    return base;
+}
+
+void ExplorerFolderProxy::setCentreThumbnails(bool on) {
+    if(on == centreThumbnails_) return;
+    centreThumbnails_ = on;
+    if(rowCount() > 0) Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0), {Qt::DecorationRole});
 }
 
 QVariant ExplorerFolderProxy::headerData(int section, Qt::Orientation orientation, int role) const {

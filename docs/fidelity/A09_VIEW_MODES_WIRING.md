@@ -60,3 +60,22 @@ Mostrar, os quatro atalhos legados e a troca pela barra de status.
 - Ícones pequenos ainda fluem de cima para baixo como Lista, não da esquerda
   para a direita como no Windows. O realce do modo de ícones cobre o rótulo,
   não o conjunto ícone+rótulo, e o espaçamento da grade não é idêntico.
+
+## Onda 21: ícones 10 % maiores em "Ícones grandes", miniaturas iguais
+
+Pedido do usuário: no modo **Ícones grandes** (`l`, modo de miniaturas do libfm abaixo dos 256 px de "Ícones extra grandes") o ÍCONE (glifo de tipo de arquivo, de pasta e
+seus emblemas) fica 10 % maior; as MINIATURAS de imagem/vídeo ficam do tamanho de sempre; os outros modos não mudam.
+
+* Uma constante, um lugar: `ExplorerTokens::kLargeIconScale = 1.10` (`explorertokens.h`). `View::iconEdgeFor()` a aplica (96 -> 106 px); `View::setIconSize/setModel`
+  (escondem os do libfm; o `TabPage` e o `updateFromSettings` sempre chamam por `View`) guardam a aresta NOMINAL (`View::nominalIconSize`, a do modo antes do aumento).
+* O libfm usa a mesma aresta para o ícone, a célula/grade, o delegate, o emblema (metade da aresta) e o tamanho que pede ao carregador de miniaturas. A célula e a
+  grade seguem a aresta nova pela própria fórmula do libfm (`max(icone, 13 caracteres)+4+2*margem` x `icone+3 linhas+4+2*margem`: 116x(106+3 linhas+10) em vez de 106x...),
+  a placa de hover/seleção (`explorerCellPlateRect`) usa `iconSize()` e acompanha. O rótulo não muda.
+* `View::syncThumbnailSize()` devolve ao `ProxyFolderModel` o tamanho de miniatura nominal (96 x DPR px: mesmo cache, mesmos pixels do carregador); nada é carregado no
+  intervalo (as miniaturas são pedidas por `data()`, depois).
+* O Qt estica a miniatura de um `QIcon(QPixmap)` até a caixa do ícone quando o DPR é maior que 1 (medido: 192x135 px viram 212x148 numa caixa de 106 px a 2x). Por isso,
+  enquanto o modo está aumentado, o `ExplorerFolderProxy` entrega a miniatura como um ícone que a pinta no tamanho próprio, centrada na caixa (`CentredPixmapIconEngine`);
+  nos outros modos nada muda.
+* Este Computador, modo grande: ícone 106 px, célula 115 e passos 126 x 142 (o rótulo mantém a largura medida e a quebra de linha).
+* Testes: `tests/content/tst_largeicons.cpp` (`explorer-large-icons`, DPR 1 / 1,5 / 2, claro e escuro): 96 -> 106, miniatura igual pixel a pixel à imagem do carregador, ícone 1,1x,
+  célula/placa sem cortar nem sobrepor, os outros modos com as arestas e a célula de sempre.

@@ -53,6 +53,7 @@
 #include <QPaintEvent>
 #include "explorercontent.h"
 #include "exploreranimation.h"
+#include "explorertokens.h"
 #include <QMimeData>
 #include <QTimer>
 #include <libfm-qt6/fileoperation.h>
@@ -166,7 +167,40 @@ bool View::event(QEvent* event) {
 void View::setViewMode(Fm::FolderView::ViewMode mode) {
     leftDragUrls_.clear();
     Fm::FolderView::setViewMode(mode);
+    syncThumbnailSize();   // libfm gives the thumbnail loader the edge of the mode, which in "Ícones grandes" is the (bigger) icon edge
     applyRubberBandStyle();
+}
+
+int View::iconEdgeFor(Fm::FolderView::ViewMode mode, int nominalEdge) {
+    if(mode != Fm::FolderView::ThumbnailMode) return nominalEdge;
+    const auto* xl = explorerViewModeSpec("xl");   // "Ícones extra grandes" keeps its 256 px: only the modes below it are "Ícones grandes"
+    if(xl && nominalEdge >= xl->libfmIconPx) return nominalEdge;
+    return qRound(nominalEdge * ExplorerTokens::kLargeIconScale);
+}
+
+void View::setIconSize(Fm::FolderView::ViewMode mode, QSize size) {
+    nominalIcon_[mode - FirstViewMode] = size;
+    const int edge = iconEdgeFor(mode, size.width());
+    Fm::FolderView::setIconSize(mode, edge == size.width() ? size : QSize(edge, edge));
+    syncThumbnailSize();
+}
+
+void View::setModel(Fm::ProxyFolderModel* model) {
+    Fm::FolderView::setModel(model);
+    syncThumbnailSize();
+}
+
+// libfm asks the model for thumbnails of the SAME edge as the icon of the mode. Where the icon edge was enlarged the thumbnails go back to the nominal
+// edge (their cache, their size on disk and on screen are the old ones: the delegate centres the smaller picture in the cell). Nothing is loaded in
+// between: thumbnails are requested lazily, from data(), after this returns.
+void View::syncThumbnailSize() {
+    const auto mode = viewMode();
+    auto* proxy = model();
+    const QSize nominal = nominalIcon_[mode - FirstViewMode];
+    const bool enlarged = proxy && nominal.isValid() && iconSize(mode) != nominal;
+    if(auto* explorerProxy = dynamic_cast<ExplorerFolderProxy*>(proxy)) explorerProxy->setCentreThumbnails(enlarged);
+    if(!enlarged) return;
+    proxy->setThumbnailSize(nominal.width());
 }
 
 namespace {

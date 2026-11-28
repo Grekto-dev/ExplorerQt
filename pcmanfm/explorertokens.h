@@ -96,6 +96,11 @@ inline constexpr int kTabMenuLeft = 8;       // strip left edge -> plate (the st
 // ScaledGlyphIcon). The menus (their icons come from the same actions) are not touched: the scale is on the command-bar BUTTONS only.
 inline constexpr double kCommandGlyphScale = 0.85;
 
+// Wave 21: in the "Ícones grandes" view the ICONS (file-type and folder glyphs, their emblems) are this much bigger than before (user: +10 %); the
+// THUMBNAILS (image/video previews) keep the size they always had. The only place of the factor: View::iconEdgeFor() applies it to the libfm icon
+// size of the mode, View::syncThumbnailSize() gives the thumbnail loader the old edge back.
+inline constexpr double kLargeIconScale = 1.10;
+
 // Wave 19 (B): the "···" (Ver mais) button of the command bar, measured on the Windows 11 VM (build 26300, 96 dpi, .state/p8/w19-ref/settings-btn/):
 // 40 x 36 plate (radius 4), plate #272727 hover / #222222 pressed on the #191919 bar (dark); light = the A11 hover/pressed fills (#f6f6f6 / #f9f9f9).
 // Glyph: three dots of diameter 3.1 px, centre pitch 6.23 px, the middle dot on the plate's vertical axis and the row 0.74 px below the plate centre;

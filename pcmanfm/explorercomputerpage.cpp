@@ -8,6 +8,7 @@
 #include "explorercontent.h"
 #include "explorericons.h"
 #include "explorerstyle_nav.h"
+#include "explorertokens.h"
 
 #include <libfm-qt6/core/filepath.h>
 
@@ -396,10 +397,14 @@ void ExplorerComputerPage::layoutIconCells(int top, int width) {
     // (271 / 105 / 74 px; the label wraps 4 px inside each side: with Selawik "Windows (C:)" then wraps at M as the Segoe text did); the height is 5 + icon + 15 px per text line (276 / 116 / 83 for one, one and two lines). Column pitch XL 311
     // (body of the drive icon, C: -> D:), L 116 and M 77 (A09 fixture); the vertical pitch (277 / 132 / 84, A09) is only a floor: a taller
     // cell (three lines) pushes the next row. NOT measured: the gap to a second row (the reference had one row per group).
-    const int icon = mode_ == Mode::ExtraLarge ? 256 : (mode_ == Mode::Large ? 96 : 48);
-    const int cellW = mode_ == Mode::ExtraLarge ? 271 : (mode_ == Mode::Large ? 105 : 74);
-    const int pitchX = mode_ == Mode::ExtraLarge ? 311 : (mode_ == Mode::Large ? 116 : 77);
-    const int pitchY = mode_ == Mode::ExtraLarge ? 277 : (mode_ == Mode::Large ? 132 : 84);
+    // Wave 21: the icons of "Ícones grandes" are ExplorerTokens::kLargeIconScale bigger than the measured 96 px (user: +10 %); the cell and both pitches grow by
+    // the same number of pixels so the bigger icon fits (the measured 105/116/132 are the floor of the old size).
+    const int largeIcon = qRound(96 * ExplorerTokens::kLargeIconScale), grow = largeIcon - 96;
+    const int icon = mode_ == Mode::ExtraLarge ? 256 : (mode_ == Mode::Large ? largeIcon : 48);
+    const int cellW = mode_ == Mode::ExtraLarge ? 271 : (mode_ == Mode::Large ? 105 + grow : 74);
+    const int pitchX = mode_ == Mode::ExtraLarge ? 311 : (mode_ == Mode::Large ? 116 + grow : 77);
+    const int pitchY = mode_ == Mode::ExtraLarge ? 277 : (mode_ == Mode::Large ? 132 + grow : 84);
+    const int labelW = cellW - 8 - (mode_ == Mode::Large ? grow : 0);   // the label keeps the measured width (and its wrapping): only the icon grew
     const int cols = std::max(1, (width - kLeftMargin + (pitchX - cellW)) / pitchX);
     int y = top;
     contentWidth_ = kLeftMargin + cols * pitchX;
@@ -420,11 +425,11 @@ void ExplorerComputerPage::layoutIconCells(int top, int width) {
             const int c = n % cols;
             ++n;
             const auto& e = entries_.at(it.entry);
-            const QStringList lines = iconLabelLines(e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label, cellW - 8, fm);
+            const QStringList lines = iconLabelLines(e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label, labelW, fm);
             const int h = 5 + icon + 15 * std::max<int>(1, lines.size());
             it.rect = QRect(kLeftMargin + c * pitchX, rowTop, cellW, h);
             it.icon = QRect(it.rect.x() + (cellW - icon) / 2, it.rect.y() + 5, icon, icon);
-            it.text = QRect(it.rect.x() + 4, it.icon.bottom() + 1, cellW - 8, 15 * std::max<int>(1, lines.size()));
+            it.text = QRect(it.rect.x() + (cellW - labelW) / 2, it.icon.bottom() + 1, labelW, 15 * std::max<int>(1, lines.size()));
             it.elided = lines.size() >= 3 && lines.last().endsWith(QChar(0x2026));
             rowMax = std::max(rowMax, h);
             bottom = std::max(bottom, rowTop + h);
