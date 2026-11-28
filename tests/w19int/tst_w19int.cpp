@@ -293,6 +293,33 @@ private Q_SLOTS:
         adv->menu()->close();
     }
 
+    // The corner button must not keep its hover colour when its menu closes with the pointer somewhere else (Qt sends no Leave to a button whose
+    // popup had the pointer grab).
+    void cornerButtonLeavesHoverWhenTheMenuClosesAwayFromIt_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void cornerButtonLeavesHoverWhenTheMenuClosesAwayFromIt() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(appPalette(dark));
+        ExplorerIcons::installTheme();
+        MainWindow w(fp(dir_.path()));
+        show(w);
+        auto* adv = named<QToolButton>(w, "explorerAdvanced");
+        QVERIFY(adv && adv->menu());
+        const auto& t = ExplorerTokens::tabMenu(dark);
+        const auto plate = [&] { const QImage im = adv->grab().toImage().convertToFormat(QImage::Format_RGB32); return im.pixelColor(im.width() / 4, im.height() / 2); };
+        const qreal r = w.devicePixelRatioF(); Q_UNUSED(r);
+        QTest::mouseMove(adv, adv->rect().center());
+        QTest::qWait(60);
+        adv->menu()->popup(adv->mapToGlobal(QPoint(0, adv->height())));
+        QTRY_VERIFY(adv->menu()->isVisible());
+        QCursor::setPos(w.mapToGlobal(QPoint(w.width() - 20, w.height() - 20)));   // the pointer is somewhere else when the popup goes away
+        QTest::qWait(60);
+        adv->setAttribute(Qt::WA_UnderMouse, true);   // ... and Qt never told the button (no Leave while the popup had the grab): underMouse() is stale
+        QVERIFY(adv->underMouse());
+        adv->menu()->close();
+        QTest::qWait(120);
+        QTRY_COMPARE(plate().name(), QColor(QLatin1String(t.plate)).name());
+    }
+
     // ---- (c) the command bar on the Início page --------------------------------------------------------------------------------------------
     void commandBarAndMoreButtonWorkOnTheInicioPage() {
         QApplication::setPalette(appPalette(true));

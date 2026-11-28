@@ -793,10 +793,32 @@ protected:
         QToolButton::focusInEvent(e);
     }
     void focusOutEvent(QFocusEvent* e) override { keyboardFocus_ = false; QToolButton::focusOutEvent(e); }
+    // The menu is a popup that grabs the pointer: when the pointer left the button meanwhile, Qt never delivers the Leave and underMouse() stays
+    // true after the menu closes (the plate kept its hover colour until the pointer crossed the button again). When the menu goes away the real
+    // pointer position decides; any pointer event on the button after that is the truth again.
+public:
+    void watchMenu(QMenu* menu) {
+        connect(menu, &QMenu::aboutToHide, this, [this] {
+            QTimer::singleShot(0, this, [this] {
+                hoverStale_ = !rect().contains(mapFromGlobal(QCursor::pos()));
+                update();
+            });
+        });
+    }
+protected:
+    bool event(QEvent* e) override {
+        switch(e->type()) {
+        case QEvent::Enter: case QEvent::HoverEnter: case QEvent::HoverMove: case QEvent::MouseMove:
+            hoverStale_ = false;
+            break;
+        default: break;
+        }
+        return QToolButton::event(e);
+    }
     void paintEvent(QPaintEvent*) override {
         const auto& t = ExplorerTokens::tabMenu(ExplorerAnimation::darkMode());
         const bool open = isDown() || (menu() && menu()->isVisible());
-        const bool hot = open || (underMouse() && isEnabled());
+        const bool hot = open || (underMouse() && !hoverStale_ && isEnabled());
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
         const QRectF box(0, 0, width(), height());
@@ -818,6 +840,7 @@ protected:
     }
 private:
     bool keyboardFocus_ = false;
+    bool hoverStale_ = false;
 };
 
 class TitleBar : public QWidget {
@@ -1740,6 +1763,7 @@ void MainWindow::setupExplorerChrome() {
     advanced->setAccessibleName(tr("Menu avançado")); advanced->setToolTip(tr("Menu avançado"));
     ExplorerAnimation::styleMenu(ui.actionMenu->menu());
     advanced->setMenu(ui.actionMenu->menu());
+    advanced->watchMenu(ui.actionMenu->menu());
     titleBar->setLeadingButton(advanced);
 
     auto* zipAction = moreMenu->addAction(moreIcon("compress-to-zip", "more-archive"), tr("Compactar para arquivo ZIP"));
