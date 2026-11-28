@@ -126,7 +126,7 @@ Fonte: `2-tooltips`, `3-caixas-selecao`, `4-hover-placa` (VM Windows 11 pt-BR, D
 
 ## Testes
 
-`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 67 casos por execução (+ `captureStates`, que só roda com `W17H_CAPTURE_DIR`).
+`tests/content/tst_hover.cpp` (CTest `explorer-hover`, `explorer-hover-clean`, `explorer-hover-fluent-dpr-{1.5,2}`, `explorer-hover-clean-dpr-{1.5,2}`): 62 casos em DPR 1 (54 em 1,5×/2×, onde os de ponteiro real pulam) + `captureStates`, que só roda com `W17H_CAPTURE_DIR`.
 * `hoverPlateInEveryMode` (claro/escuro × xl, l, m, s, lista, detalhes): repouso sem placa, hover = token medido, vizinho e área vazia sem placa, canto mesclado (sem borda no hover), cursor em seta;
 * `iconModePlateCoversIconAndLabel`: a placa cobre o ícone **e** o rótulo e para abaixo dele;
 * `selectedStates`: não atual, atual, hover em selecionado, hover em não selecionado com dois selecionados, janela inativa (outra janela ativa), hover em janela inativa — cor de preenchimento **e** borda;
