@@ -1191,6 +1191,27 @@ private Q_SLOTS:
             QVERIFY(visibleWithThePage);
         }
     }
+    // X1 (w17 review): show -> hide -> show before the delay is over must still end with the window on screen
+    void aHideThenShowDuringTheDelayStillShowsTheDeleteWindow() {
+        const QString f = makeFile(QStringLiteral("hide-show.bin"));
+        const Fm::FilePathList list{fp(f)};
+        for(const auto type : {Fm::FileOperation::Delete, Fm::FileOperation::Trash}) {
+            Fm::FileOperation op(type, list);
+            std::unique_ptr<ExplorerTransferDialog> d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op)));
+            d->setSourceFiles(list);
+            d->show();
+            QVERIFY(!d->isVisible() && d->showPending());
+            d->hide();
+            QVERIFY(!d->showPending());
+            d->show();
+            QVERIFY(d->showPending());
+            QTRY_VERIFY_WITH_TIMEOUT(d->isVisible(), 2000);
+            QVERIFY(!d->showPending());
+            d->hide();                      // and once more after it was shown: it comes back at once (shown once)
+            d->show();
+            QVERIFY(d->isVisible());
+        }
+    }
     // a real deletion: the window of "Excluindo" has Cancelar, no Pausar (libfm's delete job has no pause), and Cancelar stops the job between items
     void cancelOnTheDeleteWindowStopsTheRealDeletionBetweenItemsAndPausarIsNotOffered() {
         const QString dir = root_.filePath(QStringLiteral("cancel-del"));

@@ -277,8 +277,9 @@ void ExplorerTransferDialog::setVisible(bool visible) {
             showTimer_ = new QTimer(this);
             showTimer_->setSingleShot(true);
             connect(showTimer_, &QTimer::timeout, this, [this] { shownOnce_ = true; Fm::FileOperationDialog::setVisible(true); });
-            showTimer_->start(g_extraShowDelayMs);
         }
+        // a hide() in between stops the timer but keeps the object: every request to show that finds it idle starts the wait again
+        if(!showTimer_->isActive()) showTimer_->start(g_extraShowDelayMs);
         return;                       // later: libfm destroys a window that was never shown when the operation ends first
     }
     shownOnce_ = true;
