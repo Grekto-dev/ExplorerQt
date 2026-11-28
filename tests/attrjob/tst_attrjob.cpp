@@ -35,6 +35,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
+#include <QToolTip>
+#include <QHelpEvent>
 #include <gio/gio.h>
 
 #include <atomic>
@@ -432,6 +434,35 @@ private Q_SLOTS:
         QVERIFY(!in<QPushButton>(box, "attrReportOk")->isVisible());
         QVERIFY(box->windowModality() == Qt::WindowModal);
         save(box->grab(), QStringLiteral("progress"));
+        QTest::mouseClick(in<QPushButton>(box, "attrProgCancel"), Qt::LeftButton);
+        QTRY_VERIFY_WITH_TIMEOUT(reportShown(), 10000);
+        QTest::mouseClick(in<QPushButton>(findBox(), "attrReportOk"), Qt::LeftButton);
+        QTRY_VERIFY(findBox() == nullptr);
+        delete d;
+    }
+    // A1 (w17 review): the tooltip of the path line carries a FILE NAME; one that looks like HTML ("<b>x&amp;") is shown as text, not as rich text
+    void thePathTooltipOfTheProgressBoxIsPlainTextEvenForAnHtmlLookingName() {
+        const QString tree = p("tip/<b>x&amp;");
+        QVERIFY(makeTree(tree, 20, 3000));
+        const auto restore = qScopeGuard([&] { QProcess::execute(QStringLiteral("chmod"), {QStringLiteral("-R"), QStringLiteral("u+rwX"), p("tip")}); });
+        setAttrChmodForTest(&slowChmod);
+        QDialog* d = applyRecursive(tree);
+        QTRY_VERIFY_WITH_TIMEOUT(findBox() != nullptr, 5000);
+        QWidget* box = findBox();
+        auto* current = in<QLabel>(box, "attrProgCurrent");
+        QVERIFY(current);
+        QTRY_VERIFY_WITH_TIMEOUT(current->toolTip().contains(QStringLiteral("<b>x&amp;")), 10000);
+        const QString full = current->toolTip();
+        QCOMPARE(full, current->text());                                                      // what the text-fit audit compares: unchanged
+        const QPoint at(8, current->height() / 2);
+        QHelpEvent help(QEvent::ToolTip, at, current->mapToGlobal(at));
+        QApplication::sendEvent(current, &help);
+        QLabel* tip = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT([&] { for(QWidget* w : QApplication::topLevelWidgets()) if(w->isVisible() && w->inherits("QTipLabel")) { tip = qobject_cast<QLabel*>(w); return tip != nullptr; } return false; }(), 3000);
+        const QString shown = tip->text();
+        QVERIFY2(Qt::mightBeRichText(shown) && !shown.contains(QStringLiteral("<b>")), qPrintable(shown));   // rich text only as the carrier of the escaped name
+        QVERIFY2(shown.contains(QStringLiteral("&lt;b&gt;x&amp;amp;")), qPrintable(shown));
+        QToolTip::hideText();
         QTest::mouseClick(in<QPushButton>(box, "attrProgCancel"), Qt::LeftButton);
         QTRY_VERIFY_WITH_TIMEOUT(reportShown(), 10000);
         QTest::mouseClick(in<QPushButton>(findBox(), "attrReportOk"), Qt::LeftButton);

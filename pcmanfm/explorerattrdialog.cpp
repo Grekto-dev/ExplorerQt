@@ -9,12 +9,14 @@
 #include <QCoreApplication>
 #include <QFontMetricsF>
 #include <QHBoxLayout>
+#include <QHelpEvent>
 #include <QLabel>
 #include <QPainter>
 #include <QPlainTextEdit>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QStyle>
+#include <QToolTip>
 #include <QVBoxLayout>
 
 namespace PCManFM {
@@ -54,6 +56,16 @@ protected:
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         style()->drawItemText(&p, contentsRect(), int(alignment()), palette(), isEnabled(), elided(), foregroundRole());
+    }
+    // The tooltip carries the whole path, which is a FILE NAME: Qt shows a tooltip that looks like HTML ("<b>x</b>") as rich text. The text stays
+    // in toolTip() unchanged (the text-fit audit compares it with the full text); what is shown is the escaped plain text.
+    bool event(QEvent* e) override {
+        if(e->type() == QEvent::ToolTip && !toolTip().isEmpty()) {
+            const auto* he = static_cast<QHelpEvent*>(e);
+            QToolTip::showText(he->globalPos(), Qt::convertFromPlainText(toolTip(), Qt::WhiteSpaceNormal), this, rect());
+            return true;
+        }
+        return QLabel::event(e);
     }
 };
 
