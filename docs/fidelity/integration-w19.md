@@ -15,7 +15,14 @@ Base `phase8/w18-fix` (`1c45d4b`, instalado). Mesclas `--no-ff`, nesta ordem: `w
 | e | abrir < 1 s com `gvfsd-trash` preso × Início | janela com Início em 47–69 ms (xbel de 6000 entradas, leitura em thread). **Bug achado**: a aba salva `home:///` ia ao `FileInfoJob` do libfm, que abria uma caixa de erro modal (travava a partida) → `Launcher::launchPaths` abre `home:///` direto, preservando a ordem das abas | `aMainWindowWithInicioOpensWhileTheDaemonIsStuck`, `aSavedInicioTabIsRestoredWhileTheDaemonIsStuck`, `startup-block-real-fuse` |
 | f | hover/pressionado escuros da barra (`#323232`/`#3a3a3a`) × Windows | os recortes da VM mostram `#272727`/`#222222` em Classificar, Visualizar, Mais e Detalhes (ver `w19-chrome.md`): aplicado a **todos** os botões | `darkCommandHoverAndPressedAreTheWindowsOnes` |
 
+| g | `dialogtheme-dpr-{1,1.5,2}` (`keyboardFocusIsVisible`) no 1º CTest completo | as caixas de Privacidade, agora habilitadas e **marcadas** por padrão, não mostravam o foco do teclado: o anel era a borda de cor de destaque e o indicador marcado já é preenchido com ela. `ExplorerDialogSkin`: `QCheckBox::indicator:checked:focus` (e `indeterminate`) usa a cor do texto na borda | `keyboardFocusIsVisible` (claro/escuro) |
+
 RED provado: com `explorerfolderoptions.cpp` do `w19-dialogs`, `explorerchrome.cpp` e tokens de antes da integração, 6 dos 14 casos de `tst_w19int` falham pelo motivo certo; GREEN 14/14.
 
 ## libfm
 O patch `0004-places-trash-async.patch` (w19-trash) muda o libfm-qt: o gate usa o overlay `.state/libfm-overlay-prefix` (cópia do overlay do `p8-w19-trash`) e a instalação leva a `.so` privada patcheada.
+
+## Gate (Fase 2)
+1 sabor (Fluent), `nice -n 10 ninja -j3`, CTest completo UMA vez com `ctest-par.sh` em 3 frações (203 testes, overlay patcheado `.state/libfm-overlay-prefix`): 200 passaram, 3 falharam (item g, falha real,
+corrigida); reexecutados isolados após o conserto: `explorer-folder-options`, `explorer-properties`, `msgbox-dpr-*`, `dialogskin-dpr-*`, `dialogtheme-dpr-*`, `dialogs-dpr-*`, `w19int` (15/15). `startup-block` e
+`startup-block-real-fuse` (FUSE sem resposta em `unshare -Urm`) passaram.
