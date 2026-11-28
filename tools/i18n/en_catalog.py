@@ -1281,3 +1281,22 @@ add("ExplorerFolderOptions", [
     ("Tema de ícones", "Icon theme"),
     ("Volta ao tema Fluent e apaga os ícones do Windows baixados.", "Goes back to the Fluent theme and deletes the downloaded Windows icons."),
 ])
+# w17-cosm: the background menu of a folder / of the Lixeira (libfm's entries get the Windows wording of the language)
+add("PCManFM::ExplorerFilePrompts", [
+    ("Esvaziar Lixeira", "Empty Recycle Bin"),
+])
+add("PCManFM::ExplorerContextMenu", [
+    ("Nome", "Name"),
+    ("Data de modificação", "Date modified"),
+    ("Data de criação", "Date created"),
+    ("Data de exclusão", "Date deleted"),
+    ("Tamanho", "Size"),
+    ("Tipo", "Type"),
+    ("Proprietário", "Owner"),
+    ("Grupo", "Group"),
+    ("Crescente", "Ascending"),
+    ("Decrescente", "Descending"),
+    ("Pastas primeiro", "Folders first"),
+    ("Ocultos por último", "Hidden last"),
+    ("Diferenciar maiúsculas e minúsculas", "Case-sensitive"),
+])

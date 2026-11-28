@@ -866,6 +866,45 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     applyStyle(menu);
 }
 
+void relabelFolderMenu(Fm::FolderMenu* menu) {
+    if(!menu) return;
+    const auto text = [](QAction* a, const QString& label) { if(a) a->setText(label); };   // the icon (paste, select all) stays
+    text(menu->createAction(), QObject::tr("N&ovo"));
+    text(menu->pasteAction(), QObject::tr("Co&lar"));
+    text(menu->selectAllAction(), QObject::tr("&Selecionar tudo"));
+    text(menu->sortAction(), QObject::tr("&Classificar por"));
+    text(menu->showHiddenAction(), QObject::tr("Mostrar arq&uivos ocultos"));
+    text(menu->propertiesAction(), QObject::tr("Pro&priedades"));
+    // the sort submenu: libfm label -> Windows label (marked for lupdate; the app string is translated when it is used)
+    struct Item { const char* libfm; const char* app; };
+    static const Item items[] = {
+        {"By File Name", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Nome")},
+        {"By Modification Time", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Data de modificação")},
+        {"By Creation Time", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Data de criação")},
+        {"By Deletion Time", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Data de exclusão")},
+        {"By File Size", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Tamanho")},
+        {"By File Type", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Tipo")},
+        {"By File Owner", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Proprietário")},
+        {"By File Group", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Grupo")},
+        {"Ascending", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Crescente")},
+        {"Descending", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Decrescente")},
+        {"Folder First", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Pastas primeiro")},
+        {"Hidden Last", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Ocultos por último")},
+        {"Case Sensitive", QT_TRANSLATE_NOOP("PCManFM::ExplorerContextMenu", "Diferenciar maiúsculas e minúsculas")},
+    };
+    QMenu* sort = menu->sortAction() ? menu->sortAction()->menu() : nullptr;
+    if(!sort) return;
+    for(QAction* a : sort->actions()) {
+        if(a->isSeparator() || a->menu()) continue;
+        for(const Item& item : items) {
+            if(a->text() == QLatin1String(item.libfm) || a->text() == QCoreApplication::translate("Fm::FolderMenu", item.libfm)) {
+                a->setText(QCoreApplication::translate("PCManFM::ExplorerContextMenu", item.app));
+                break;
+            }
+        }
+    }
+}
+
 void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;
     menu->setProperty("explorerCustomized", true);

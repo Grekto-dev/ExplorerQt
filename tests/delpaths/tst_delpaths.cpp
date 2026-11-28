@@ -208,9 +208,9 @@ class DelPathsTest : public QObject {
         for(QAction* a : m->actions()) if(a == fm->deleteAction()) { a->trigger(); return true; }
         return false;
     }
-    // libfm's "Empty Trash" entry of the folder menu of the Lixeira (the Windows 10 layout moves it, the text stays).
+    // libfm's "Empty Trash" entry of the folder menu of the Lixeira (the Windows 10 layout moves it); the app relabels it "Esvaziar Lixeira".
     static QAction* emptyEntry(QMenu* m) {
-        for(QAction* a : m->actions()) if(!a->isSeparator() && !a->menu() && plain(a->text()) == QStringLiteral("Empty Trash")) return a;
+        for(QAction* a : m->actions()) if(!a->isSeparator() && !a->menu() && a->property("explorerEmptyIntercepted").toBool()) return a;
         return nullptr;
     }
     // What the delete command does in a window showing `dir`, selection = the item `name`, through the context menu.

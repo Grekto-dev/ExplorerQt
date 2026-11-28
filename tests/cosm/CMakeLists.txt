@@ -29,3 +29,12 @@ target_compile_options(desktopwindow_syntax PRIVATE -fsyntax-only)
 target_link_libraries(desktopwindow_syntax PRIVATE pcmanfm-core)
 add_test(NAME cosm-desktopwindow-syntax COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target desktopwindow_syntax)
 set_tests_properties(cosm-desktopwindow-syntax PROPERTIES TIMEOUT 240)
+
+# Menu de fundo da Lixeira / de uma pasta: nada de rótulo do libfm em inglês (Esvaziar Lixeira ...). Precisa da sessão privada (GVfs trash).
+add_executable(tst_cosmmenu tst_cosmmenu.cpp)
+target_compile_definitions(tst_cosmmenu PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
+target_include_directories(tst_cosmmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_cosmmenu PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME cosm-menu COMMAND tst_cosmmenu)
+set_tests_properties(cosm-menu PROPERTIES TIMEOUT 120
+    ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
