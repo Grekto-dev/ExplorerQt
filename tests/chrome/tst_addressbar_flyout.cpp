@@ -484,6 +484,70 @@ private Q_SLOTS:
         QVERIFY(places.contains(u8(dir(QStringLiteral("lnk-seen")))));
         QCOMPARE(places.last(), u8(QFileInfo(dir(QStringLiteral("Alfa"))).canonicalFilePath()));
     }
+    // W17R P-01: the same dead folder asked for again and again (open the flyout, Esc, open it again...) must not take every slot: the
+    // requests wait behind the one that is already in it (cancelled ones are dropped), so a healthy folder is never kept waiting.
+    void askingAgainForAHungFolderSpendsOneWorkerNotEverySlot() {
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n");
+        mk(dir(QStringLiteral("rep/in")));
+        hangDirs({QStringLiteral("rep")});
+        setScanTimeoutForTests(1500);
+        setMaxActiveScansForTests(3);
+        QList<QFuture<Listing>> asked;
+        for(int i = 0; i < 6; ++i) { asked << startScan(u8(dir(QStringLiteral("rep"))), -1, false); QTest::qWait(10); asked.last().cancel(); }   // (Esc)
+        QTRY_COMPARE_WITH_TIMEOUT(gate().reached.load(), 1, 2000);
+        QElapsedTimer t; t.start();
+        QFuture<Listing> ok = startScan(u8(dir(QStringLiteral("Alfa"))), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(ok.isFinished(), 700);
+        QVERIFY2(t.elapsed() < 700 && !ok.result().timedOut && ok.result().entries.size() == 2, "a healthy folder waited for the slots of a hung one");
+        QCOMPARE(gate().reached.load(), 1);   // one worker in the dead folder, however many times it was asked for
+        // asked once more and kept (not cancelled): it waits for the one that is in there and is told when that one is given up (not 3 workers)
+        QFuture<Listing> kept = startScan(u8(dir(QStringLiteral("rep"))), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(kept.isFinished(), 3000);
+        QVERIFY(kept.result().timedOut);
+        QCOMPARE(gate().reached.load(), 1);
+        QCOMPARE(stuckWorkerCount(), 1);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QTRY_COMPARE_WITH_TIMEOUT(hungPlaceCount(), 0, 2000);
+        // the same folder twice at once on a healthy disk (a probe and a listing): both are answered
+        QFuture<Listing> p = startScan(u8(dir(QStringLiteral("Alfa"))), -1, true), l = startScan(u8(dir(QStringLiteral("Alfa"))), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(p.isFinished() && l.isFinished(), 3000);
+        QVERIFY(p.result().hasSubfolder && l.result().entries.size() == 2);
+    }
+    // W17R P-01: workers are limited per mount: a mount that does not answer takes at most kMaxScansPerMount of the slots while the
+    // watchdog has not yet marked it; the rest of its requests wait, and are told at once when it is marked.
+    void aDeadMountTakesAtMostItsShareOfTheSlots() {
+        const QString mp = dir(QStringLiteral("deadmnt"));
+        for(int i = 1; i <= 6; ++i) mk(mp + QStringLiteral("/d%1/x").arg(i));
+        setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / " + u8(mp) + " rw - ext4 /dev/y rw\n");   // (a disk whose type does not give it away)
+        gate().close({}, {u8(mp)});
+        setScanHookForTests([](const QByteArray& d) { gate().wait(d); });
+        setScanTimeoutForTests(1200);
+        setMaxActiveScansForTests(3);
+        const int parsed = mountTableParseCount();
+        prewarmMountTable();   // (what the application does at start: the table is there before the first request)
+        QTRY_VERIFY_WITH_TIMEOUT(mountTableParseCount() > parsed, 2000);
+        QList<QFuture<Listing>> fs;
+        for(int i = 1; i <= 6; ++i) fs << startScan(u8(mp + QStringLiteral("/d%1").arg(i)), -1, false);
+        QTRY_VERIFY_WITH_TIMEOUT(gate().reached.load() >= 1, 2000);
+        QTest::qWait(100);
+        QVERIFY2(gate().reached.load() <= kMaxScansPerMount, qPrintable(QStringLiteral("%1 workers went into one mount").arg(gate().reached.load())));
+        QElapsedTimer t; t.start();
+        QFuture<Listing> ok = startScan(u8(dir(QStringLiteral("Alfa"))), -1, false);   // another disk: not kept waiting
+        QTRY_VERIFY_WITH_TIMEOUT(ok.isFinished(), 600);
+        QVERIFY(!ok.result().timedOut && ok.result().entries.size() == 2);
+        // the watchdog marks the mount: everything that waited for it is told so now, none of them went in
+        for(auto& f : fs) QTRY_VERIFY_WITH_TIMEOUT(f.isFinished(), 4000);
+        for(auto& f : fs) QVERIFY(f.result().timedOut);
+        QVERIFY(gate().reached.load() <= kMaxScansPerMount);
+        QVERIFY(stuckWorkerCount() <= kMaxScansPerMount);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QTRY_COMPARE_WITH_TIMEOUT(hungPlaceCount(), 0, 2000);
+        QFuture<Listing> back = startScan(u8(mp + QStringLiteral("/d1")), -1, false);   // the mount came back: it works
+        QTRY_VERIFY_WITH_TIMEOUT(back.isFinished(), 3000);
+        QVERIFY(!back.result().timedOut && back.result().entries.size() == 1);
+    }
     void theMountPointOfAPathIsTheLongestOneAbove() {
         const MountTable t = MountTable::parse("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / /mnt/a rw - ext4 /dev/y rw\n3 2 0:3 / /mnt/a/b rw - nfs4 s:/ rw\n");
         QCOMPARE(t.mountPointOf("/mnt/a/b/c/d"), QByteArray("/mnt/a/b"));
