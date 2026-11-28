@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// "Início" page (home:///): own Qt widget that replaces the Fm::FolderView for that location, like the Este Computador page.
+// Sections as measured in the Windows 11 reference (docs/fidelity/home-page.md, .state/p8/w19-ref/home/{a0.uia.txt,*.png}):
+//   "Acesso rápido" (collapsible tiles: known folders, pinned and frequent folders) and, below it, a collapsible list with three pills:
+//   Recentes (Nome / Data de acesso / Atividade), Favoritos, Compartilhado.
+// Data comes from an ExplorerHomeSource (replaceable); nothing here touches the disk or the network on the GUI thread.
+#ifndef EXPLORERHOMEPAGE_H
+#define EXPLORERHOMEPAGE_H
+
+#include <QAbstractScrollArea>
+#include <QColor>
+#include <QHash>
+#include <QIcon>
+#include <QScrollBar>
+#include <QPointer>
+#include <QSet>
+#include <functional>
+#include "explorerhomesource.h"
+
+class QMenu;
+namespace Fm { class FilePath; }
+
+namespace PCManFM {
+
+// Geometry in logical px (= physical px at 100 %); the viewport starts at (168,136) of the 1440x900 reference window.
+namespace ExplorerHomeMetrics {
+inline constexpr int kHeaderTop = 3;           // header group y139 (viewport y3)
+inline constexpr int kHeaderH = 42;            // y139..181
+inline constexpr int kChevronBox = 36;         // check box 182,142 36x36
+inline constexpr int kChevronBoxX = 14;
+inline constexpr int kChevronBoxDY = 3;        // from the header top
+inline constexpr int kChevronW = 11, kChevronH = 6;
+inline constexpr int kHeaderTextX = 58;        // x226
+inline constexpr int kHeaderTextDY = 12;       // text rect y151 (header top 139) h19
+inline constexpr int kQuickTop = 45;           // y181
+inline constexpr int kTileW = 270, kTileH = 64;   // hit rectangle (UIA)
+inline constexpr int kTilePitchX = 284, kTilePitchY = 60;
+inline constexpr int kTileX = 11;              // x179
+inline constexpr int kPlateInset = 3;          // the visible plate: 264x58
+inline constexpr int kTileIconX = 79, kTileIconY = 8, kTileIcon = 48;
+inline constexpr int kTileTextX = 139, kTileNameY = 8, kTileSubY = 24, kTileLineH = 16;
+inline constexpr int kTilePinX = 148, kTilePinY = 48;       // centre of the pin glyph
+inline constexpr int kTileTextMaxPinned = 107, kTileTextMax = 116;   // INFERIDO from the elisions of the frames
+inline constexpr int kQuickBottomPad = 4;      // the group is rows*60+4 high
+inline constexpr int kGapExpanded = 5, kGapCollapsed = 6;     // quick group bottom -> pill group
+inline constexpr int kPillGroupChevronDY = 6;
+inline constexpr int kPillDY = 9, kPillH = 31, kPillFillInset = 2;   // item 31 high, fill 27
+inline constexpr int kPillX = 58, kPillGap = 8;
+inline constexpr int kPillW0 = 104, kPillW1 = 104, kPillW2 = 141;
+inline constexpr int kPillIconX = 12, kPillTextX = 36, kPillRightPad = 12;
+inline constexpr int kColHeaderDY = 62, kColHeaderH = 26;
+inline constexpr int kRowsDY = 105;            // first row (y475 with the pill group at 370)
+inline constexpr int kRowPitch = 44, kRowH = 46, kRowX = 11, kRowSideMargin = 22;
+inline constexpr int kRowIconX = 90, kRowIconY = 7, kRowIcon = 32;
+inline constexpr int kColNameHeaderX = 90, kColNameX = 134, kColDateX = 612, kColActivityX = 931;
+inline constexpr int kRowNameY = 7, kRowLocY = 23, kRowDateY = 15;
+inline constexpr int kRowButton = 32;          // inline buttons (open location, more), centred at date-68 and date-28
+inline constexpr int kTextPx = 14;
+inline constexpr int kEmptyIllustrationDY = 120, kEmptyTitleDY = 245, kEmptyBodyDY = 265, kEmptyBodyW = 384;
+}
+
+class ExplorerHomePage : public QAbstractScrollArea {
+    Q_OBJECT
+public:
+    enum class Pill { Recent = 0, Favorites = 1, Shared = 2 };
+    enum class OpenTarget { Here = 0, NewTab = 1, NewWindow = 2 };
+    enum class HitKind { None, QuickHeader, ListHeader, Pill, Tile, Row, RowLocationButton, RowMoreButton };
+
+    explicit ExplorerHomePage(ExplorerHomeSource* source, QWidget* parent = nullptr);
+    ~ExplorerHomePage() override;
+    static bool isHomePath(const Fm::FilePath& path);   // home:///
+    static QString homeUri() { return QStringLiteral("home:///"); }
+
+    void setDark(bool dark);
+    bool dark() const;
+    void setFilter(const QString& text);
+    QString filter() const { return filter_; }
+    void refresh();
+    void setActive(bool active);
+    bool isActive() const { return active_; }
+    ExplorerHomeSource* source() const { return source_; }
+
+    Pill pill() const { return pill_; }
+    void setPill(Pill pill);
+    bool quickCollapsed() const { return quickCollapsed_; }
+    void setQuickCollapsed(bool collapsed);
+    bool listCollapsed() const { return listCollapsed_; }
+    void setListCollapsed(bool collapsed);
+
+    // ---- state (also used by the tests) ----
+    int tileCount() const { return tiles_.size(); }
+    int rowCount() const { return rows_.size(); }
+    int itemCount() const { return tiles_.size() + rows_.size(); }     // "N itens" (INFERIDO: the Windows counter is 9 tiles + 20 rows in the frames)
+    QStringList tileUris() const;
+    QStringList rowUris() const;
+    QString tileName(int i) const { return tiles_.value(i).name; }
+    QString tileSubtitle(int i) const { return tiles_.value(i).subtitle; }
+    QString rowName(int i) const { return rows_.value(i).name; }
+    QString rowLocation(int i) const { return rows_.value(i).location; }
+    int columns() const { return cols_; }
+    int selectedCount() const { return selection_.size(); }
+    QStringList selectedKeys() const { return QStringList(selection_.begin(), selection_.end()); }
+    QString currentKey() const { return current_; }
+    void setCurrentKey(const QString& key, bool select = true);
+    static QString tileKey(const QString& uri) { return QStringLiteral("q:") + uri; }
+    static QString rowKey(const QString& uri) { return QStringLiteral("r:") + uri; }
+    void clearSelection();
+    void selectAll();
+    QString statusText() const;            // "29 itens"
+    QString selectionStatusText() const;   // "1 item selecionado" (+ size of one file)
+    // Rectangles in viewport coordinates (scrolled)
+    QRect quickHeaderRect() const;
+    QRect quickChevronRect() const;
+    QRect listChevronRect() const;
+    QRect pillRect(Pill pill) const;
+    QRect tilePlateRect(int i) const;      // the visible plate (264x58)
+    QRect tileHitRect(int i) const;        // 270x64
+    QRect rowPlateRect(int i) const;
+    QRect rowHitRect(int i) const;
+    QRect rowLocationButtonRect(int i) const;
+    QRect rowMoreButtonRect(int i) const;
+    QRect columnHeaderRect() const;
+    int dateColumnX() const { return dateX_; }
+    int contentHeight() const { return contentHeight_; }
+    bool showsEmptyState() const;
+    QString emptyTitle() const;
+    QString emptyBody() const;
+    QString tileToolTip(int i) const;
+    QString rowToolTip(int i) const;
+    HitKind hit(const QPoint& viewportPos, int* index = nullptr) const;
+    QMenu* buildContextMenu(const QString& key);   // caller owns it; empty key = none
+    void activateKey(const QString& key, OpenTarget target = OpenTarget::Here);
+    void setMenuExecutor(std::function<void(QMenu*, const QPoint&)> exec) { menuExec_ = std::move(exec); }
+    QSize sizeHint() const override { return QSize(900, 480); }
+
+    // hooks the host wires
+    std::function<void(const QString& uri)> showProperties;
+
+Q_SIGNALS:
+    void openFolderRequested(const QString& uri, int target);   // OpenTarget; the host navigates
+    void openFileRequested(const QString& uri);                 // the host launches it
+    void openLocationRequested(const QString& uri, int target); // the folder that holds the file; the host selects the file
+    void statusChanged();
+    void backRequested();
+    void forwardRequested();
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+    void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    void leaveEvent(QEvent* event) override;
+    void contextMenuEvent(QContextMenuEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;
+    void focusInEvent(QFocusEvent* event) override;
+    void focusOutEvent(QFocusEvent* event) override;
+    bool viewportEvent(QEvent* event) override;
+    void changeEvent(QEvent* event) override;
+
+private:
+    struct Tokens;
+    void reload();
+    void relayout();
+    QFont textFont() const;
+    QFont headerFont() const;
+    int pillWidth(int pill) const;
+    int rowTop(int i) const;               // content coordinates
+    QRect toViewport(const QRect& r) const { return r.translated(0, -verticalScrollBar()->value()); }
+    QStringList orderedKeys() const;
+    void select(const QString& key, Qt::KeyboardModifiers mods);
+    void moveCurrent(int dx, int dy, Qt::KeyboardModifiers mods);
+    void ensureVisible(const QString& key);
+    QRect rectOfKey(const QString& key) const;
+    void showMenuFor(const QString& key, const QPoint& globalPos);
+    void notifyStatus();
+    QString uriOfKey(const QString& key) const;
+    bool keyIsTile(const QString& key) const { return key.startsWith(QLatin1String("q:")); }
+    void paintHeader(QPainter& p, const QRect& box, const QString& title, bool collapsed, bool hovered, const Tokens& t);
+    void paintTile(QPainter& p, int i, const Tokens& t);
+    void paintRow(QPainter& p, int i, const Tokens& t);
+    void paintPill(QPainter& p, int pill, const Tokens& t);
+    void paintEmpty(QPainter& p, const Tokens& t);
+    void paintPlate(QPainter& p, const QRect& plate, bool selected, bool hover, bool current, const Tokens& t);
+    QIcon iconForRow(const ExplorerHomeFile& f) const;
+    QString matchText(const QString& s) const;
+    void copyPath(const QString& uri);
+    void copyItem(const QString& uri);
+
+    QPointer<ExplorerHomeSource> source_;
+    ExplorerHomeSnapshot snap_;
+    QList<ExplorerHomeFolder> tiles_;      // after the filter
+    QList<ExplorerHomeFile> rows_;         // current pill, after the filter
+    QSet<QString> selection_;
+    QString current_, anchor_, hoverKey_;
+    int hoverButton_ = 0;                  // 1 = location, 2 = more (on hoverKey_)
+    int hoverHeader_ = 0;                  // 1 quick, 2 list, 3-5 pills
+    QString filter_;
+    Pill pill_ = Pill::Recent;
+    bool quickCollapsed_ = false, listCollapsed_ = false;
+    bool dark_ = true, darkForced_ = false, active_ = true;
+    int cols_ = 1, quickRows_ = 0, listTop_ = 0, contentHeight_ = 0, dateX_ = 0, activityX_ = 0;
+    std::function<void(QMenu*, const QPoint&)> menuExec_;
+    QString pressedKey_;
+    mutable QHash<QString, QIcon> iconCache_;
+};
+
+}  // namespace PCManFM
+
+#endif

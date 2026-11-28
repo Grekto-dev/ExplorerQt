@@ -31,6 +31,9 @@ set(pcmanfm_CORE_SRCS
     explorertransient.cpp
     explorertransient.h
     explorercomputerpage.cpp
+    explorerhomepage.cpp
+    explorerhomesource.cpp
+    explorerhomestore.cpp
     explorercomputersource.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp

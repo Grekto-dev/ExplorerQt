@@ -1,0 +1,217 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorerhomestore.h"
+#include "application.h"
+#include "settings.h"
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QPointer>
+#include <QSaveFile>
+#include <QSettings>
+#include <algorithm>
+
+namespace PCManFM {
+
+namespace {
+QPointer<ExplorerHomeStore> sOverride;
+ExplorerHomeStore* sDefault = nullptr;
+
+QString defaultPath() {
+    QString profile;
+    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) profile = app->settings().profileName();
+    return Settings::profileDir(profile) + QStringLiteral("/home.conf");
+}
+}  // namespace
+
+ExplorerHomeStore::ExplorerHomeStore(const QString& path, QObject* parent) : QObject(parent), path_(path.isEmpty() ? defaultPath() : path) {
+    saveTimer_.setSingleShot(true);
+    saveTimer_.setInterval(1500);
+    connect(&saveTimer_, &QTimer::timeout, this, &ExplorerHomeStore::flush);
+    load();
+}
+
+ExplorerHomeStore::~ExplorerHomeStore() {
+    if(dirty_) flush();
+    if(sDefault == this) sDefault = nullptr;
+}
+
+ExplorerHomeStore* ExplorerHomeStore::instance() {
+    if(sOverride) return sOverride;
+    if(!sDefault) {
+        sDefault = new ExplorerHomeStore(QString(), QCoreApplication::instance());   // flushed when the application object dies
+    }
+    return sDefault;
+}
+
+void ExplorerHomeStore::setInstance(ExplorerHomeStore* store) { sOverride = store; }
+
+void ExplorerHomeStore::load() {
+    QSettings s(path_, QSettings::IniFormat);
+    showRecent_ = s.value(QStringLiteral("Privacy/ShowRecentFiles"), true).toBool();
+    showFrequent_ = s.value(QStringLiteral("Privacy/ShowFrequentFolders"), true).toBool();
+    favorites_ = s.value(QStringLiteral("Favorites/Items")).toStringList();
+    favorites_.removeAll(QString());
+    favorites_.removeDuplicates();
+    clearedBefore_ = QDateTime::fromSecsSinceEpoch(s.value(QStringLiteral("History/ClearedBefore"), 0).toLongLong(), QTimeZone::UTC);
+    if(clearedBefore_.toSecsSinceEpoch() == 0) clearedBefore_ = QDateTime();
+    int n = s.beginReadArray(QStringLiteral("Frequent"));
+    for(int i = 0; i < n && i < kMaxFrequentTracked; ++i) {
+        s.setArrayIndex(i);
+        Frequent f;
+        f.uri = s.value(QStringLiteral("uri")).toString();
+        f.count = s.value(QStringLiteral("count")).toInt();
+        f.last = QDateTime::fromSecsSinceEpoch(s.value(QStringLiteral("last")).toLongLong(), QTimeZone::UTC);
+        if(!f.uri.isEmpty() && f.count > 0) frequent_.append(f);
+    }
+    s.endArray();
+    n = s.beginReadArray(QStringLiteral("Opened"));
+    for(int i = 0; i < n && i < kMaxOpened; ++i) {
+        s.setArrayIndex(i);
+        Opened o;
+        o.uri = s.value(QStringLiteral("uri")).toString();
+        o.when = QDateTime::fromSecsSinceEpoch(s.value(QStringLiteral("when")).toLongLong(), QTimeZone::UTC);
+        if(!o.uri.isEmpty()) opened_.append(o);
+    }
+    s.endArray();
+    n = s.beginReadArray(QStringLiteral("Removed"));
+    for(int i = 0; i < n && i < 1000; ++i) {
+        s.setArrayIndex(i);
+        const QString uri = s.value(QStringLiteral("uri")).toString();
+        if(!uri.isEmpty()) removed_.insert(uri, QDateTime::fromSecsSinceEpoch(s.value(QStringLiteral("when")).toLongLong(), QTimeZone::UTC));
+    }
+    s.endArray();
+}
+
+void ExplorerHomeStore::flush() {
+    saveTimer_.stop();
+    if(!dirty_) return;
+    dirty_ = false;
+    QDir().mkpath(QFileInfo(path_).absolutePath());
+    QSettings s(path_, QSettings::IniFormat);
+    s.clear();
+    s.setValue(QStringLiteral("Privacy/ShowRecentFiles"), showRecent_);
+    s.setValue(QStringLiteral("Privacy/ShowFrequentFolders"), showFrequent_);
+    s.setValue(QStringLiteral("Favorites/Items"), favorites_);
+    s.setValue(QStringLiteral("History/ClearedBefore"), clearedBefore_.isValid() ? clearedBefore_.toSecsSinceEpoch() : 0);
+    s.beginWriteArray(QStringLiteral("Frequent"), frequent_.size());
+    for(int i = 0; i < frequent_.size(); ++i) {
+        s.setArrayIndex(i);
+        s.setValue(QStringLiteral("uri"), frequent_.at(i).uri);
+        s.setValue(QStringLiteral("count"), frequent_.at(i).count);
+        s.setValue(QStringLiteral("last"), frequent_.at(i).last.toSecsSinceEpoch());
+    }
+    s.endArray();
+    s.beginWriteArray(QStringLiteral("Opened"), opened_.size());
+    for(int i = 0; i < opened_.size(); ++i) {
+        s.setArrayIndex(i);
+        s.setValue(QStringLiteral("uri"), opened_.at(i).uri);
+        s.setValue(QStringLiteral("when"), opened_.at(i).when.toSecsSinceEpoch());
+    }
+    s.endArray();
+    s.beginWriteArray(QStringLiteral("Removed"), removed_.size());
+    int i = 0;
+    for(auto it = removed_.constBegin(); it != removed_.constEnd(); ++it, ++i) {
+        s.setArrayIndex(i);
+        s.setValue(QStringLiteral("uri"), it.key());
+        s.setValue(QStringLiteral("when"), it.value().toSecsSinceEpoch());
+    }
+    s.endArray();
+    s.sync();
+}
+
+void ExplorerHomeStore::scheduleSave() {
+    dirty_ = true;
+    saveTimer_.start();
+    Q_EMIT changed();
+}
+
+void ExplorerHomeStore::setShowRecent(bool show) {
+    if(show == showRecent_) return;
+    showRecent_ = show;
+    scheduleSave();
+    Q_EMIT privacyChanged();
+}
+
+void ExplorerHomeStore::setShowFrequent(bool show) {
+    if(show == showFrequent_) return;
+    showFrequent_ = show;
+    scheduleSave();
+    Q_EMIT privacyChanged();
+}
+
+void ExplorerHomeStore::addFavorite(const QString& uri) {
+    if(uri.isEmpty() || favorites_.contains(uri)) return;
+    favorites_.append(uri);
+    scheduleSave();
+}
+
+void ExplorerHomeStore::removeFavorite(const QString& uri) {
+    if(favorites_.removeAll(uri) > 0) scheduleSave();
+}
+
+void ExplorerHomeStore::recordFolderOpened(const QString& uri) {
+    if(!showFrequent_ || uri.isEmpty()) return;
+    const QDateTime now = QDateTime::currentDateTimeUtc();
+    auto it = std::find_if(frequent_.begin(), frequent_.end(), [&](const Frequent& f) { return f.uri == uri; });
+    if(it != frequent_.end()) {
+        ++it->count;
+        it->last = now;
+    } else {
+        frequent_.append(Frequent{uri, 1, now});
+        if(frequent_.size() > kMaxFrequentTracked) {   // forget the least used, oldest first
+            auto worst = std::min_element(frequent_.begin(), frequent_.end(), [](const Frequent& a, const Frequent& b) {
+                return a.count != b.count ? a.count < b.count : a.last < b.last;
+            });
+            frequent_.erase(worst);
+        }
+    }
+    scheduleSave();
+}
+
+QList<ExplorerHomeStore::Frequent> ExplorerHomeStore::frequentFolders(int max) const {
+    QList<Frequent> out;
+    if(!showFrequent_) return out;
+    for(const Frequent& f : frequent_) if(f.count >= kFrequentThreshold) out.append(f);
+    std::sort(out.begin(), out.end(), [](const Frequent& a, const Frequent& b) { return a.count != b.count ? a.count > b.count : a.last > b.last; });
+    if(out.size() > max) out = out.mid(0, max);
+    return out;
+}
+
+void ExplorerHomeStore::forgetFolder(const QString& uri) {
+    const auto before = frequent_.size();
+    frequent_.erase(std::remove_if(frequent_.begin(), frequent_.end(), [&](const Frequent& f) { return f.uri == uri; }), frequent_.end());
+    if(frequent_.size() != before) scheduleSave();
+}
+
+void ExplorerHomeStore::recordFileOpened(const QString& uri) {
+    if(!showRecent_ || uri.isEmpty()) return;
+    opened_.erase(std::remove_if(opened_.begin(), opened_.end(), [&](const Opened& o) { return o.uri == uri; }), opened_.end());
+    opened_.prepend(Opened{uri, QDateTime::currentDateTimeUtc()});
+    while(opened_.size() > kMaxOpened) opened_.removeLast();
+    removed_.remove(uri);   // opening it again brings it back
+    scheduleSave();
+}
+
+void ExplorerHomeStore::removeRecent(const QString& uri) {
+    if(uri.isEmpty()) return;
+    removed_.insert(uri, QDateTime::currentDateTimeUtc());
+    opened_.erase(std::remove_if(opened_.begin(), opened_.end(), [&](const Opened& o) { return o.uri == uri; }), opened_.end());
+    scheduleSave();
+}
+
+bool ExplorerHomeStore::isRecentHidden(const QString& uri, const QDateTime& accessed) const {
+    if(clearedBefore_.isValid() && accessed.isValid() && accessed <= clearedBefore_) return true;
+    const auto it = removed_.constFind(uri);
+    return it != removed_.constEnd() && (!accessed.isValid() || accessed <= it.value());
+}
+
+void ExplorerHomeStore::clearHistory() {
+    frequent_.clear();
+    opened_.clear();
+    removed_.clear();
+    clearedBefore_ = QDateTime::currentDateTimeUtc();
+    scheduleSave();
+}
+
+}  // namespace PCManFM
