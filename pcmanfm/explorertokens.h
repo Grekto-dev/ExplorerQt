@@ -68,4 +68,45 @@ inline constexpr int kMenuItemHeight = 32;   // partB: item step 32 px (separato
 inline constexpr int kMenuWidth = 339;       // partB B01: context menu of a file
 inline constexpr int kFontPointSize = 9;   // 9 pt == 12 px at 96 dpi (CaptionFont, UNMEASURED beyond registry)
 
+// Wave 19: the "Menu avançado" button at the top-left of the title strip, beside the first tab (a Chrome-style "tab search" square).
+// Dark values are MEASURED on the user's reference captures (.state/p8/w19-in/ref-menu-{sem-hover,hover-azul}.png, 28x28 px, radius 8, 6 px to the
+// first tab): plate #3c3c3c, hover plate #004b74 (dark blue), chevron #d2e3fb (peak of the antialiased ink). The reference has no light theme: the
+// light values are derived (documented in docs/fidelity/chrome-tab-menu.md): a plate one step darker than the Mica strip (#ccdeeb) with a near-black
+// glyph (>= 3:1, in practice > 8:1), a light-blue hover plate (#a8c7fa) with a dark-blue glyph (#041e49).
+struct TabMenuButton {
+    const char* plate;     // normal
+    const char* hover;     // pointer over / keyboard-selected
+    const char* pressed;   // mouse down or its menu open
+    const char* glyph;     // chevron on the normal plate
+    const char* glyphHover;// chevron on the hover/pressed plate
+    const char* focus;     // keyboard focus ring (>= 3:1 against plate and strip)
+};
+inline constexpr TabMenuButton kTabMenuLight{"#b9cddc", "#a8c7fa", "#8fb4f0", "#1b1b1b", "#041e49", "#0067c0"};
+inline constexpr TabMenuButton kTabMenuDark{"#3c3c3c", "#004b74", "#003a5c", "#d2e3fb", "#d2e3fb", "#60cdff"};
+inline constexpr const TabMenuButton& tabMenu(bool dark) { return dark ? kTabMenuDark : kTabMenuLight; }
+inline constexpr int kTabMenuSize = 28;      // logical px (scales with the DPR)
+inline constexpr int kTabMenuRadius = 8;
+inline constexpr int kTabMenuTop = 8;        // plate top below the strip top: centred on the 31 px tab body (rows 7..37)
+inline constexpr int kTabMenuGap = 6;        // plate right edge -> first tab (the reference leaves 6 px)
+inline constexpr int kTabMenuLeft = 8;       // strip left edge -> plate (the strip's existing left margin)
+
+// Wave 19 (user: "diminui em 15% os ícones" of the command bar - cut/copy/paste/rename/share/delete and the other glyphs of that bar): the glyph is drawn at
+// this fraction of the 20 px icon box (the 16-unit design box: 16 -> 13.6), around the same centre; the button, its spacing and the label stay where they were.
+// ONE constant for every layer of the Windows theme (Hayden / redrawn) and Fluent: the scale is applied above the layer decision (explorerchrome.cpp,
+// ScaledGlyphIcon). The menus (their icons come from the same actions) are not touched: the scale is on the command-bar BUTTONS only.
+inline constexpr double kCommandGlyphScale = 0.85;
+
+// Wave 19 (B): the "···" (Ver mais) button of the command bar, measured on the Windows 11 VM (build 26300, 96 dpi, .state/p8/w19-ref/settings-btn/):
+// 40 x 36 plate (radius 4), plate #272727 hover / #222222 pressed on the #191919 bar (dark); light = the A11 hover/pressed fills (#f6f6f6 / #f9f9f9).
+// Glyph: three dots of diameter 3.1 px, centre pitch 6.23 px, the middle dot on the plate's vertical axis and the row 0.74 px below the plate centre;
+// colour #ffffff (dark) / #1b1b1b (light). Tooltip "Ver mais".
+struct MorePlate { const char* hover; const char* pressed; const char* dots; };
+inline constexpr MorePlate kMorePlateLight{"#f6f6f6", "#f9f9f9", "#1b1b1b"};
+inline constexpr MorePlate kMorePlateDark{"#272727", "#222222", "#ffffff"};
+inline constexpr const MorePlate& morePlate(bool dark) { return dark ? kMorePlateDark : kMorePlateLight; }
+inline constexpr int kMoreButtonWidth = 40;
+inline constexpr double kMoreDotDiameter = 3.1;
+inline constexpr double kMoreDotPitch = 6.23;
+inline constexpr double kMoreDotsBelowCentre = 0.74;
+
 }  // namespace PCManFM::ExplorerTokens

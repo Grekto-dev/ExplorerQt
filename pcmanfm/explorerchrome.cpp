@@ -13,6 +13,7 @@
 #include "exploreraddressicon.h"
 #include "explorertokens.h"
 #include "explorerwindowshape.h"
+#include <memory>
 #include <QFontDatabase>
 #include <QApplication>
 #include <QCoreApplication>
@@ -187,12 +188,10 @@ private:
     QString name_;
 };
 // The clean chevron-down keeps 4.6x2.3 units of ink in a 16-unit box; drawn this much larger it reads as the 5-7 px Windows chevron.
-// Wave 11 (item L, user request): the advanced-menu chevron ("Menu avançado") sits on the address row, right of the search field. Glyph = the old
-// 20 px x 1.7; a 40x40 plate in the 48 px row; the search field gave up the plate width + the 8 px gap that separates every pair of fields of the row.
-constexpr int kAdvancedIconSize = 34;
-constexpr int kAdvancedButtonSize = 40;
+// Wave 19: the "Menu avançado" button moved to the top-left of the title strip (Chrome-style, ExplorerTokens::kTabMenu*), so the search field has its measured
+// 253 px back (wave 11 had taken 40 + 8 from it for the button that used to sit on the right of the search field).
 constexpr int kRowGap = 8;
-constexpr int kSearchWidth = 253 - (kAdvancedButtonSize + kRowGap);   // 253 measured before the chevron moved in: 205
+constexpr int kSearchWidth = 253;
 constexpr qreal kCleanChevronScale = 1.5;   // design box 16 -> 24; the 20 px icon of the advanced button is drawn at 24/20 so it matches the QSS indicator
 // The seam between a legacy painter/icon and the clean artwork: the clean SVG is used only while the clean set is active AND `cleanName`
 // has clean art, decided at every use (a QIcon built once follows a live Clean <-> Fluent switch); otherwise the legacy icon answers
@@ -248,6 +247,111 @@ private:
     QIcon clean_;
 };
 QIcon seamIcon(const char* cleanName, const QIcon& legacy, qreal cleanScale = 1.0) { return QIcon(new SeamIcon(QString::fromLatin1(cleanName), legacy, cleanScale)); }
+// Wave 19: the command-bar glyph at ExplorerTokens::kCommandGlyphScale of its icon box (user: -15 %), same centre. Whatever the source engine is (the three
+// layers of the Windows theme or Fluent, SeamIcon/AccentIcon/CommandIcon painters) it is drawn into an offscreen image of the box in DEVICE pixels, the glyph
+// snapped to a whole number of device pixels (rounded, centre kept to the device pixel), and that image is copied 1:1 to the button: the size is crisp at 1x, 1.5x
+// and 2x. Only the command-bar buttons use it (the same QActions feed menus, whose icons keep their size). Tests may override the scale through the
+// application property "explorerCommandGlyphScale" (1.0 = the old size) to measure the 0.85 ratio against the same glyph.
+class ScaledGlyphIcon final : public QIconEngine {
+public:
+    explicit ScaledGlyphIcon(QIcon source) : source_(std::move(source)) {}
+    QIconEngine* clone() const override { return new ScaledGlyphIcon(source_); }
+    QString key() const override { return QStringLiteral("explorer-glyph-scale"); }
+    QString iconName() override { return {}; }
+    bool isNull() override { return source_.isNull(); }
+    QSize actualSize(const QSize& size, QIcon::Mode, QIcon::State) override { return size; }
+    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return source_.availableSizes(mode, state); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return QPixmap::fromImage(render(size, mode, state)); }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        QPixmap out = QPixmap::fromImage(render(size, mode, state));   // device-pixel size before Qt 6.8
+#else
+        QPixmap out = QPixmap::fromImage(render(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), mode, state));
+#endif
+        out.setDevicePixelRatio(scale);
+        return out;
+    }
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const qreal dpr = painter->device() ? painter->device()->devicePixelRatio() : 1.0;
+        const QSize box(qRound(rect.width() * dpr), qRound(rect.height() * dpr));
+        painter->drawImage(QRectF(rect.topLeft(), QSizeF(box.width() / dpr, box.height() / dpr)), render(box, mode, state));
+    }
+    static qreal scale() {
+        const QVariant override = qApp->property("explorerCommandGlyphScale");
+        return override.isValid() ? override.toReal() : ExplorerTokens::kCommandGlyphScale;
+    }
+private:
+    // `box` in device pixels; the glyph is round(box * scale) device pixels wide/high, centred (floor on odd differences).
+    QImage render(const QSize& box, QIcon::Mode mode, QIcon::State state) const {
+        QImage image(box, QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::transparent);
+        if(box.isEmpty()) return image;
+        const QSize glyph(qMax(1, qRound(box.width() * scale())), qMax(1, qRound(box.height() * scale())));
+        QPainter q(&image);
+        q.setRenderHint(QPainter::SmoothPixmapTransform);
+        source_.paint(&q, QRect(QPoint((box.width() - glyph.width()) / 2, (box.height() - glyph.height()) / 2), glyph), Qt::AlignCenter, mode, state);
+        return image;
+    }
+    QIcon source_;
+};
+QIcon commandGlyph(const QIcon& source) { return QIcon(new ScaledGlyphIcon(source)); }
+// Wave 19 (B): the glyph of "···" (Ver mais): three dots drawn to the Windows measure (ExplorerTokens::kMoreDot*), at their final size - the -15 % of the other command-bar
+// glyphs (kCommandGlyphScale) is NOT applied to it, the dots are the measured ones. When the user's downloaded Windows art has a "more" icon that art is shown (scaled like
+// the other command glyphs). Painted in logical px, antialiased (the Windows dots sit on fractional positions too).
+class MoreDotsIcon final : public QIconEngine {
+public:
+    QIconEngine* clone() const override { return new MoreDotsIcon; }
+    QString key() const override { return QStringLiteral("explorer-more-dots"); }
+    QString iconName() override { return {}; }
+    bool isNull() override { return false; }
+    QSize actualSize(const QSize& size, QIcon::Mode, QIcon::State) override { return size; }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
+        QPixmap out(size); out.fill(Qt::transparent);
+        QPainter p(&out); paint(&p, QRect(QPoint(), size), mode, state);
+        return out;
+    }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        QPixmap out(size);   // device-pixel size before Qt 6.8
+#else
+        QPixmap out(QSize(qRound(size.width() * scale), qRound(size.height() * scale)));
+#endif
+        out.fill(Qt::transparent); out.setDevicePixelRatio(scale);
+        QPainter p(&out);
+        p.setRenderHint(QPainter::Antialiasing);
+        draw(&p, QRectF(QPointF(), QSizeF(out.width() / scale, out.height() / scale)), mode);
+        return out;
+    }
+    void paint(QPainter* p, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        if(ExplorerIcons::hasWindowsArt(QStringLiteral("more"))) { commandGlyph(ExplorerIcons::icon(QStringLiteral("more"))).paint(p, rect, Qt::AlignCenter, mode, state); return; }
+        p->save(); p->setRenderHint(QPainter::Antialiasing);
+        draw(p, QRectF(rect), mode);
+        p->restore();
+    }
+private:
+    static void draw(QPainter* p, const QRectF& box, QIcon::Mode mode) {
+        QColor ink(QLatin1String(ExplorerTokens::morePlate(ExplorerAnimation::darkMode()).dots));
+        if(mode == QIcon::Disabled) ink = QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).textDisabled));
+        p->setPen(Qt::NoPen); p->setBrush(ink);
+        const QPointF c = box.center() + QPointF(0, ExplorerTokens::kMoreDotsBelowCentre);
+        for(const int i : {-1, 0, 1}) p->drawEllipse(QPointF(c.x() + i * ExplorerTokens::kMoreDotPitch, c.y()), ExplorerTokens::kMoreDotDiameter / 2, ExplorerTokens::kMoreDotDiameter / 2);
+    }
+};
+// The icon of a command-bar button that follows an action: the ACTION keeps the full-size icon (menus show it), the button shows the scaled one, again after every
+// change of the action (QToolButton copies the action's icon first on ActionChanged, `changed` is emitted after that).
+void scaleCommandGlyph(QToolButton* button, QAction* action) {
+    if(!button || !action) return;
+    // The scaled QIcon is kept while the action's icon is the same object (cacheKey): the button's icon is not replaced by every enable/disable/text change.
+    struct State { qint64 sourceKey = 0; QIcon scaled; };
+    auto state = std::make_shared<State>();
+    const auto apply = [button, action, state] {
+        const QIcon source = action->icon();
+        if(state->sourceKey != source.cacheKey() || state->scaled.isNull()) { state->sourceKey = source.cacheKey(); state->scaled = commandGlyph(source); }
+        button->setIcon(state->scaled);
+    };
+    apply();
+    QObject::connect(action, &QAction::changed, button, apply);
+}
 QIcon accentIcon(const char* name) {
     const QString id = QString::fromLatin1(name);
     // Clean: two-tone art as drawn (ink + accent, `.dark` twin). Fluent has no two-tone glyphs: the whole glyph is tinted (AccentIcon).
@@ -570,25 +674,6 @@ private:
     QToolButton* anchor_ = nullptr;
 };
 
-// The chevron sits at the right end of the window: the menu it opens hangs from the button by its RIGHT corner (like the "···" menu), never
-// leaving the screen (the button is the only thing that shows this menu).
-class RightAnchoredMenu final : public QObject {
-public:
-    RightAnchoredMenu(QMenu* menu, QToolButton* anchor) : QObject(menu), menu_(menu), anchor_(anchor) { menu->installEventFilter(this); }
-protected:
-    bool eventFilter(QObject* watched, QEvent* event) override {
-        if(watched == menu_ && event->type() == QEvent::Show && anchor_->isVisible()) {
-            const QPoint buttonEnd = anchor_->mapToGlobal(anchor_->rect().bottomRight());
-            const QRect bounds = anchor_->screen()->availableGeometry();
-            const int x = qBound(bounds.left(), buttonEnd.x() - menu_->width() + 1, qMax(bounds.left(), bounds.right() - menu_->width() + 1));
-            menu_->move(x, menu_->y());
-        }
-        return false;
-    }
-private:
-    QMenu* menu_; QToolButton* anchor_;
-};
-
 bool allFolders(const Fm::FileInfoList& files) {
     return std::all_of(files.begin(), files.end(), [](const auto& file) { return file->isDir(); });
 }
@@ -691,6 +776,50 @@ void compressSelectionToZip(QWidget* parent, const Fm::FilePath& folder, const F
                                    QStringLiteral("-MM"), archive, QStringLiteral("--")} + inputs);
 }
 
+// Wave 19: "Menu avançado" at the top-left of the strip, next to the first tab, like Chrome's tab-search button: a 28x28 rounded square (radius 8) with a
+// chevron. Painted by hand (plate + vector chevron, in logical px so every DPR scales it), colours from ExplorerTokens::tabMenu per theme:
+// normal plate / hover plate (dark blue in the dark theme) / pressed (also while its menu is open) / keyboard focus ring.
+class TabMenuButton final : public QToolButton {
+public:
+    explicit TabMenuButton(QWidget* parent) : QToolButton(parent) {
+        setFixedSize(ExplorerTokens::kTabMenuSize, ExplorerTokens::kTabMenuSize);
+        setFocusPolicy(Qt::StrongFocus); setAutoRaise(true); setCursor(Qt::ArrowCursor);
+        setPopupMode(QToolButton::InstantPopup); setToolButtonStyle(Qt::ToolButtonIconOnly);
+        setAttribute(Qt::WA_Hover);
+    }
+protected:
+    void focusInEvent(QFocusEvent* e) override {
+        keyboardFocus_ = e->reason() == Qt::TabFocusReason || e->reason() == Qt::BacktabFocusReason || e->reason() == Qt::ShortcutFocusReason;
+        QToolButton::focusInEvent(e);
+    }
+    void focusOutEvent(QFocusEvent* e) override { keyboardFocus_ = false; QToolButton::focusOutEvent(e); }
+    void paintEvent(QPaintEvent*) override {
+        const auto& t = ExplorerTokens::tabMenu(ExplorerAnimation::darkMode());
+        const bool open = isDown() || (menu() && menu()->isVisible());
+        const bool hot = open || (underMouse() && isEnabled());
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF box(0, 0, width(), height());
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(QLatin1String(open ? t.pressed : hot ? t.hover : t.plate)));
+        p.drawRoundedRect(box, ExplorerTokens::kTabMenuRadius, ExplorerTokens::kTabMenuRadius);
+        if(hasFocus() && keyboardFocus_) {   // 2 px ring inside the plate edge
+            p.setBrush(Qt::NoBrush);
+            p.setPen(QPen(QColor(QLatin1String(t.focus)), 2));
+            p.drawRoundedRect(box.adjusted(1, 1, -1, -1), ExplorerTokens::kTabMenuRadius - 1, ExplorerTokens::kTabMenuRadius - 1);
+        }
+        // Chevron measured on the reference (28 px plate): arms 45 degrees, 7 px wide, ~1.7 px stroke, ink centred 0.3 px above the plate centre.
+        const QPointF c = box.center();
+        QPainterPath chevron;
+        chevron.moveTo(c.x() - 3.5, c.y() - 1.9); chevron.lineTo(c.x(), c.y() + 1.4); chevron.lineTo(c.x() + 3.5, c.y() - 1.9);
+        p.setBrush(Qt::NoBrush);
+        p.setPen(QPen(QColor(QLatin1String(hot ? t.glyphHover : t.glyph)), 1.7, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+        p.drawPath(chevron);
+    }
+private:
+    bool keyboardFocus_ = false;
+};
+
 class TitleBar : public QWidget {
     Q_DECLARE_TR_FUNCTIONS(PCManFM::TitleBar)
 public:
@@ -726,6 +855,15 @@ public:
         connect(close,&QToolButton::clicked,this,[this] { window()->close(); });
         window()->installEventFilter(this);
         syncMaximizeButton();
+    }
+    // Wave 19: the "Menu avançado" button, before the first tab (plate kTabMenuTop below the strip top, kTabMenuGap to the tab). The left margin
+    // of the strip (8) stays; the tabs start 28 + 6 px further right.
+    void setLeadingButton(QToolButton* button) {
+        auto* host = new QWidget(this);
+        host->setFixedSize(ExplorerTokens::kTabMenuSize + ExplorerTokens::kTabMenuGap, ExplorerTokens::kStripHeight);
+        auto* lay = new QHBoxLayout(host); lay->setContentsMargins(0, ExplorerTokens::kTabMenuTop, ExplorerTokens::kTabMenuGap, 0); lay->setSpacing(0);
+        lay->addWidget(button, 0, Qt::AlignTop | Qt::AlignLeft);
+        static_cast<QHBoxLayout*>(layout())->insertWidget(0, host, 0, Qt::AlignTop);
     }
 protected:
     void paintEvent(QPaintEvent*) override {
@@ -1552,7 +1690,7 @@ void MainWindow::setupExplorerChrome() {
     auto* titleToolbar = new QToolBar(this); titleToolbar->setObjectName(QStringLiteral("explorerTitleToolbar"));
     titleToolbar->setMovable(false); titleToolbar->setFloatable(false); titleToolbar->setFixedHeight(ExplorerTokens::kStripHeight + 1);
     auto* tabs = activeViewFrame_->getTabBar(); activeViewFrame_->layout()->removeWidget(tabs);
-    explorerTitle_ = new TitleBar(titleToolbar,tabs,ui.actionNewTab); explorerTitle_->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
+    auto* titleBar = new TitleBar(titleToolbar,tabs,ui.actionNewTab); explorerTitle_ = titleBar; explorerTitle_->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
     titleToolbar->addWidget(explorerTitle_); insertToolBar(ui.toolBar,titleToolbar); insertToolBarBreak(ui.toolBar);
     explorerCommands_->setMovable(false); explorerCommands_->setFloatable(false); explorerCommands_->setFixedHeight(ExplorerTokens::kCommandBarHeight + 1); explorerCommands_->setIconSize(QSize(20,20));
     const auto divider = [this] { explorerCommands_->addWidget(new CommandDivider(explorerCommands_)); };
@@ -1562,11 +1700,12 @@ void MainWindow::setupExplorerChrome() {
         action->setToolTip(label); commands->addAction(action);
         auto* b = qobject_cast<QToolButton*>(commands->widgetForAction(action));
         b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b);
+        scaleCommandGlyph(b, action);   // wave 19: glyph at kCommandGlyphScale (-15 %); the action keeps the full-size icon for the menus
         commands->addOperationButton(b);
     };
     auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true, bool iconColumn = true, bool inCommands = true) {
         if(standardStyle) { if(iconColumn) ExplorerAnimation::styleCommandMenu(menu); else ExplorerAnimation::styleMenu(menu); }
-        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(glyph);
+        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(commandGlyph(glyph));   // wave 19: -15 % glyph
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
         b->setMenu(menu); b->setMinimumWidth(width); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10);
@@ -1587,26 +1726,21 @@ void MainWindow::setupExplorerChrome() {
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
     menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117); divider();
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
-    auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Mais"), 42, false);
+    auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
     more->setToolButtonStyle(Qt::ToolButtonIconOnly);
-    more->setFixedWidth(42);
+    more->setFixedWidth(ExplorerTokens::kMoreButtonWidth);
+    more->setIcon(QIcon(new MoreDotsIcon));   // the measured dots at their final size: not scaled by kCommandGlyphScale (menuButton wrapped the stock icon)
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
-    // Wave 11 (item L): "Menu avançado" lives on the address row, after the search field (visual order = Tab order: address, search, this, then the
-    // command bar). 34 px glyph (20 x 1.7) on a 40x40 plate; hover/pressed fills are the ones of the other header buttons (ExplorerAnimation).
-    auto* advanced = menuButton(ui.actionMenu->menu(), "explorerAdvanced", seamIcon("chevron-down", icon("chevron-down"), kCleanChevronScale * 16 / 20), tr("Menu avançado"), kAdvancedButtonSize, true, false, false);   // no icons in its menu: nothing to shift
-    advanced->setToolButtonStyle(Qt::ToolButtonIconOnly);
-    advanced->setIconSize(QSize(kAdvancedIconSize, kAdvancedIconSize));
-    advanced->setFixedSize(kAdvancedButtonSize, kAdvancedButtonSize);
-    advanced->setFocusPolicy(Qt::StrongFocus);
-    auto* advancedHost = new QWidget(ui.toolBar);   // the gap on its right is the one the search field used to leave (8 + the toolbar's 3)
-    auto* advancedLayout = new QHBoxLayout(advancedHost);
-    advancedLayout->setContentsMargins(0, 0, kRowGap, 0);
-    advancedLayout->setSizeConstraint(QLayout::SetFixedSize);
-    advancedLayout->addWidget(advanced);
-    ui.toolBar->addWidget(advancedHost);
-    setTabOrder(explorerSearch_, advanced);
-    new RightAnchoredMenu(ui.actionMenu->menu(), advanced);
+    // Wave 19: "Menu avançado" at the top-left of the title strip, before the first tab (Chrome's tab-search position). Same menu as before (the legacy
+    // application menu, styled like every plain menu); it opens below the button. It stays FIRST in the focus chain (created after the command bar,
+    // so the stop before it is the last command button: the wrap-around starts here); the old explicit "search -> chevron" order is gone.
+    auto* advanced = new TabMenuButton(titleBar);
+    advanced->setObjectName(QStringLiteral("explorerAdvanced"));
+    advanced->setAccessibleName(tr("Menu avançado")); advanced->setToolTip(tr("Menu avançado"));
+    ExplorerAnimation::styleMenu(ui.actionMenu->menu());
+    advanced->setMenu(ui.actionMenu->menu());
+    titleBar->setLeadingButton(advanced);
 
     auto* zipAction = moreMenu->addAction(moreIcon("compress-to-zip", "more-archive"), tr("Compactar para arquivo ZIP"));
     auto* pinAction = moreMenu->addAction(moreIcon("pin-to-quick-access", "more-pin"), tr("Fixar no Acesso rápido"));
@@ -1674,6 +1808,7 @@ void MainWindow::setupExplorerChrome() {
     explorerDetails_ = new QAction(seamIcon("panel-details", QIcon(new CommandIcon(CommandGlyph::Details))),tr("Detalhes"),this);
     explorerCommands_->addAction(explorerDetails_);
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerDetails_))) {
+        scaleCommandGlyph(b, explorerDetails_);
         b->setObjectName(QStringLiteral("explorerDetails")); b->setProperty("plainChecked", true); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
         b->setIconSize(QSize(20,20)); b->setMinimumWidth(92); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
     }
