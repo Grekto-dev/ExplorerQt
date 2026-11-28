@@ -90,4 +90,10 @@ inline constexpr int kTabMenuTop = 8;        // plate top below the strip top: c
 inline constexpr int kTabMenuGap = 6;        // plate right edge -> first tab (the reference leaves 6 px)
 inline constexpr int kTabMenuLeft = 8;       // strip left edge -> plate (the strip's existing left margin)
 
+// Wave 19 (user: "diminui em 15% os ícones" of the command bar - cut/copy/paste/rename/share/delete and the other glyphs of that bar): the glyph is drawn at
+// this fraction of the 20 px icon box (the 16-unit design box: 16 -> 13.6), around the same centre; the button, its spacing and the label stay where they were.
+// ONE constant for every layer of the Windows theme (Hayden / redrawn) and Fluent: the scale is applied above the layer decision (explorerchrome.cpp,
+// ScaledGlyphIcon). The menus (their icons come from the same actions) are not touched: the scale is on the command-bar BUTTONS only.
+inline constexpr double kCommandGlyphScale = 0.85;
+
 }  // namespace PCManFM::ExplorerTokens

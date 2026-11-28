@@ -1178,6 +1178,11 @@ private Q_SLOTS:
         QFETCH(QRect, roi);
         QFETCH(QRect, expected);
         QFETCH(bool, dark);
+        // Wave 19 (user: command-bar glyphs -15 %): this test verifies the ART against the Windows reference at the reference size, so it measures with the
+        // scale override at 1.0 (the pixel-exact bounds and strokes below are those of the 100 % artwork); the 0.85 scale itself is asserted by
+        // BarsTest::commandBarGlyphsAre85PercentOfTheOldSize (tests/bars), which measures the same glyphs at both scales.
+        qApp->setProperty("explorerCommandGlyphScale", 1.0);
+        const auto scaleOff = qScopeGuard([] { qApp->setProperty("explorerCommandGlyphScale", QVariant()); });
         auto w = open(dark ? darkPalette() : lightPalette());
         const QImage im = shot(w.get(), dark ? QStringLiteral("commands-dark-1x") : QStringLiteral("commands-light-1x"));
         QCOMPARE(im.size(), QSize(1104, 642));

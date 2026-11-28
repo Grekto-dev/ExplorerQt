@@ -13,6 +13,7 @@
 #include "exploreraddressicon.h"
 #include "explorertokens.h"
 #include "explorerwindowshape.h"
+#include <memory>
 #include <QFontDatabase>
 #include <QApplication>
 #include <QCoreApplication>
@@ -246,6 +247,69 @@ private:
     QIcon clean_;
 };
 QIcon seamIcon(const char* cleanName, const QIcon& legacy, qreal cleanScale = 1.0) { return QIcon(new SeamIcon(QString::fromLatin1(cleanName), legacy, cleanScale)); }
+// Wave 19: the command-bar glyph at ExplorerTokens::kCommandGlyphScale of its icon box (user: -15 %), same centre. Whatever the source engine is (the three
+// layers of the Windows theme or Fluent, SeamIcon/AccentIcon/CommandIcon painters) it is drawn into an offscreen image of the box in DEVICE pixels, the glyph
+// snapped to a whole number of device pixels (rounded, centre kept to the device pixel), and that image is copied 1:1 to the button: the size is crisp at 1x, 1.5x
+// and 2x. Only the command-bar buttons use it (the same QActions feed menus, whose icons keep their size). Tests may override the scale through the
+// application property "explorerCommandGlyphScale" (1.0 = the old size) to measure the 0.85 ratio against the same glyph.
+class ScaledGlyphIcon final : public QIconEngine {
+public:
+    explicit ScaledGlyphIcon(QIcon source) : source_(std::move(source)) {}
+    QIconEngine* clone() const override { return new ScaledGlyphIcon(source_); }
+    QString key() const override { return QStringLiteral("explorer-glyph-scale"); }
+    QString iconName() override { return {}; }
+    bool isNull() override { return source_.isNull(); }
+    QSize actualSize(const QSize& size, QIcon::Mode, QIcon::State) override { return size; }
+    QList<QSize> availableSizes(QIcon::Mode mode, QIcon::State state) override { return source_.availableSizes(mode, state); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return QPixmap::fromImage(render(size, mode, state)); }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        QPixmap out = QPixmap::fromImage(render(size, mode, state));   // device-pixel size before Qt 6.8
+#else
+        QPixmap out = QPixmap::fromImage(render(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), mode, state));
+#endif
+        out.setDevicePixelRatio(scale);
+        return out;
+    }
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const qreal dpr = painter->device() ? painter->device()->devicePixelRatio() : 1.0;
+        const QSize box(qRound(rect.width() * dpr), qRound(rect.height() * dpr));
+        painter->drawImage(QRectF(rect.topLeft(), QSizeF(box.width() / dpr, box.height() / dpr)), render(box, mode, state));
+    }
+    static qreal scale() {
+        const QVariant override = qApp->property("explorerCommandGlyphScale");
+        return override.isValid() ? override.toReal() : ExplorerTokens::kCommandGlyphScale;
+    }
+private:
+    // `box` in device pixels; the glyph is round(box * scale) device pixels wide/high, centred (floor on odd differences).
+    QImage render(const QSize& box, QIcon::Mode mode, QIcon::State state) const {
+        QImage image(box, QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::transparent);
+        if(box.isEmpty()) return image;
+        const QSize glyph(qMax(1, qRound(box.width() * scale())), qMax(1, qRound(box.height() * scale())));
+        QPainter q(&image);
+        q.setRenderHint(QPainter::SmoothPixmapTransform);
+        source_.paint(&q, QRect(QPoint((box.width() - glyph.width()) / 2, (box.height() - glyph.height()) / 2), glyph), Qt::AlignCenter, mode, state);
+        return image;
+    }
+    QIcon source_;
+};
+QIcon commandGlyph(const QIcon& source) { return QIcon(new ScaledGlyphIcon(source)); }
+// The icon of a command-bar button that follows an action: the ACTION keeps the full-size icon (menus show it), the button shows the scaled one, again after every
+// change of the action (QToolButton copies the action's icon first on ActionChanged, `changed` is emitted after that).
+void scaleCommandGlyph(QToolButton* button, QAction* action) {
+    if(!button || !action) return;
+    // The scaled QIcon is kept while the action's icon is the same object (cacheKey): the button's icon is not replaced by every enable/disable/text change.
+    struct State { qint64 sourceKey = 0; QIcon scaled; };
+    auto state = std::make_shared<State>();
+    const auto apply = [button, action, state] {
+        const QIcon source = action->icon();
+        if(state->sourceKey != source.cacheKey() || state->scaled.isNull()) { state->sourceKey = source.cacheKey(); state->scaled = commandGlyph(source); }
+        button->setIcon(state->scaled);
+    };
+    apply();
+    QObject::connect(action, &QAction::changed, button, apply);
+}
 QIcon accentIcon(const char* name) {
     const QString id = QString::fromLatin1(name);
     // Clean: two-tone art as drawn (ink + accent, `.dark` twin). Fluent has no two-tone glyphs: the whole glyph is tinted (AccentIcon).
@@ -1594,11 +1658,12 @@ void MainWindow::setupExplorerChrome() {
         action->setToolTip(label); commands->addAction(action);
         auto* b = qobject_cast<QToolButton*>(commands->widgetForAction(action));
         b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(label); ExplorerAnimation::styleButton(b);
+        scaleCommandGlyph(b, action);   // wave 19: glyph at kCommandGlyphScale (-15 %); the action keeps the full-size icon for the menus
         commands->addOperationButton(b);
     };
     auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true, bool iconColumn = true, bool inCommands = true) {
         if(standardStyle) { if(iconColumn) ExplorerAnimation::styleCommandMenu(menu); else ExplorerAnimation::styleMenu(menu); }
-        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(glyph);
+        auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(commandGlyph(glyph));   // wave 19: -15 % glyph
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
         b->setMenu(menu); b->setMinimumWidth(width); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10);
@@ -1700,6 +1765,7 @@ void MainWindow::setupExplorerChrome() {
     explorerDetails_ = new QAction(seamIcon("panel-details", QIcon(new CommandIcon(CommandGlyph::Details))),tr("Detalhes"),this);
     explorerCommands_->addAction(explorerDetails_);
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerDetails_))) {
+        scaleCommandGlyph(b, explorerDetails_);
         b->setObjectName(QStringLiteral("explorerDetails")); b->setProperty("plainChecked", true); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
         b->setIconSize(QSize(20,20)); b->setMinimumWidth(92); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
     }

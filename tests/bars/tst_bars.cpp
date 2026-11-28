@@ -42,6 +42,7 @@ Fm::FilePath fp(const QString& p) { return Fm::FilePath::fromLocalPath(p.toUtf8(
 double dpr() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble(); }
 int dev(double logical) { return qRound(logical * dpr()); }
 bool near(int a, int b, int tol = 1) { return qAbs(a - b) <= tol; }
+struct GlyphMeasure { QRectF box; double soft = 0; QColor peak; int textLeft = -1; };   // wave 19: device px of a command glyph cluster; textLeft = first column of the next cluster (-1 if none)
 
 void setScheme(bool dark) {
     QPalette p = QApplication::palette();
@@ -260,6 +261,8 @@ private Q_SLOTS:
         auto* button = named<QToolButton>(w, "explorerDelete"); QVERIFY(button);
         const QIcon before = button->icon();
         const QImage beforePixels = paintIcon(before, 20);
+        // wave 19: the button shows the command glyph at 0.85 of the box, the ACTION (shown by menus) keeps the full-size icon: compare each with itself
+        const QImage beforeActionPixels = paintIcon(w.findChild<QAction*>(QStringLiteral("actionDelete"))->icon(), 20);
         QVERIFY2(hasInk(beforePixels), "the Excluir glyph of the set must be visible to begin with");
         const qint64 beforeKey = before.cacheKey();
         const QString setName = ExplorerIcons::iconSetName();
@@ -271,7 +274,7 @@ private Q_SLOTS:
             QCOMPARE(ExplorerIcons::iconSetName(), setName);
             QVERIFY2(paintIcon(button->icon(), 20) == beforePixels, tag.constData());
             QVERIFY2(button->icon().cacheKey() == beforeKey, tag.constData());
-            QVERIFY2(paintIcon(w.findChild<QAction*>(QStringLiteral("actionDelete"))->icon(), 20) == beforePixels, tag.constData());
+            QVERIFY2(paintIcon(w.findChild<QAction*>(QStringLiteral("actionDelete"))->icon(), 20) == beforeActionPixels, tag.constData());
             QCOMPARE(button->toolTip(), value ? QStringLiteral("Mover para a Lixeira") : QStringLiteral("Excluir"));   // the label still follows the switch
         }
         // and the glyph still follows the colour scheme afterwards (the icon engine, not a snapshot of one scheme)
@@ -868,6 +871,112 @@ private Q_SLOTS:
         QTest::mouseDClick(title, Qt::LeftButton, {}, QPoint(btn.right() + 3, 20));          // the 6 px gap between the button and the first tab
         QTRY_VERIFY(!w.isMaximized());
         w.resize(1104, 642);
+    }
+    // ---- wave 19, item C: the glyphs of the command bar are 15 % smaller (kCommandGlyphScale = 0.85: 16 -> 13.6), same centre / button / spacing ----
+    // Glyph = the first cluster of ink columns of the button, measured on a window grab (so the bar's own background is the reference colour).
+    static GlyphMeasure measureGlyph(MainWindow& w, QToolButton* b, const QColor&) {
+        GlyphMeasure m;
+        const qreal r = w.devicePixelRatioF();
+        const QImage im = w.grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QPoint o = b->mapTo(&w, QPoint());
+        const QRect area(qRound(o.x() * r), qRound(o.y() * r), qRound(b->width() * r), qRound(b->height() * r));
+        const QColor bg = im.pixelColor(area.center().x(), area.top() + 1);   // the button's own plate (hover / normal) at its top edge: the reference for "ink"
+        const auto dist = [&](int x, int y) { const QColor p = im.pixelColor(x, y); return qAbs(p.red() - bg.red()) + qAbs(p.green() - bg.green()) + qAbs(p.blue() - bg.blue()); };
+        // clusters of ink columns (gaps wider than 3 logical px split them); the glyph is the first cluster that is not a full-height line (the group divider
+        // can fall inside the button's box when the device pixels are rounded) - the label is the next one
+        struct Cluster { int x0, x1, y0, y1; };
+        QList<Cluster> clusters; Cluster cur{-1, -1, 1 << 30, -1}; int gap = 0; const int gapMax = qMax(3, qRound(3 * r));
+        const auto flush = [&] { if(cur.x0 >= 0) clusters << cur; cur = {-1, -1, 1 << 30, -1}; };
+        for(int x = area.left(); x <= area.right(); ++x) {
+            int y0 = 1 << 30, y1 = -1;
+            for(int y = area.top(); y <= area.bottom(); ++y) if(dist(x, y) > 60) { y0 = qMin(y0, y); y1 = qMax(y1, y); }
+            if(y1 >= 0) {
+                if(cur.x0 >= 0 && gap > gapMax) flush();
+                if(cur.x0 < 0) cur.x0 = x;
+                cur.x1 = x; cur.y0 = qMin(cur.y0, y0); cur.y1 = qMax(cur.y1, y1); gap = 0;
+            } else if(cur.x0 >= 0) ++gap;
+        }
+        flush();
+        int glyph = -1;
+        for(int i = 0; i < clusters.size() && glyph < 0; ++i) if(clusters[i].y1 - clusters[i].y0 + 1 < area.height() * 0.8) glyph = i;
+        if(glyph < 0) return m;
+        if(glyph + 1 < clusters.size()) m.textLeft = clusters[glyph + 1].x0 - area.left();
+        const Cluster& c = clusters[glyph];
+        double best = 0; int ink = 0, softPx = 0;
+        for(int y = c.y0; y <= c.y1; ++y) for(int x = c.x0; x <= c.x1; ++x) { const int d = dist(x, y); if(d > 60) { ++ink; if(d > best) { best = d; m.peak = im.pixelColor(x, y); } } }
+        for(int y = c.y0; y <= c.y1; ++y) for(int x = c.x0; x <= c.x1; ++x) { const int d = dist(x, y); if(d > 60 && d < 0.5 * best) ++softPx; }
+        // extent of the glyph = the pixels with at least 40 % of the strongest ink (an antialiasing fringe of a fractional edge does not count as size)
+        QRect bb; for(int y = c.y0; y <= c.y1; ++y) for(int x = c.x0; x <= c.x1; ++x) if(dist(x, y) >= 0.4 * best) bb |= QRect(x, y, 1, 1);
+        m.box = QRectF(bb.x() - area.left(), bb.y() - area.top(), bb.width(), bb.height());
+        m.soft = ink ? double(softPx) / ink : 0;
+        return m;
+    }
+    void commandBarGlyphsAre85PercentOfTheOldSize_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void commandBarGlyphsAre85PercentOfTheOldSize() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        QCOMPARE(ExplorerTokens::kCommandGlyphScale, 0.85);   // the ONE constant (all layers of the Windows theme and Fluent draw under it)
+        QVERIFY2(!qApp->property("explorerCommandGlyphScale").isValid(), "the test override must be off by default");
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        const qreal r = w.devicePixelRatioF();
+        for(const char* act : {"actionCopy", "actionCut", "actionRename", "actionDelete", "actionPaste"}) if(auto* a = w.findChild<QAction*>(QString::fromLatin1(act))) a->setEnabled(true);
+        const QColor bg(QLatin1String(ExplorerTokens::chrome(dark).commandBg));
+        parkMouseAway(w);
+        const QStringList names{QStringLiteral("explorerNew"), QStringLiteral("explorerCut"), QStringLiteral("explorerCopy"), QStringLiteral("explorerPaste"), QStringLiteral("explorerRename"),
+                                QStringLiteral("explorerShare"), QStringLiteral("explorerDelete"), QStringLiteral("explorerSort"), QStringLiteral("explorerView"), QStringLiteral("explorerMore"), QStringLiteral("explorerDetails")};
+        QList<QToolButton*> buttons; for(const auto& n : names) { auto* b = w.findChild<QToolButton*>(n); QVERIFY2(b, qPrintable(n)); buttons << b; }
+        QList<QSize> sizesBefore; for(auto* b : buttons) sizesBefore << b->size();
+        // the same glyphs at the old size (override 1.0) and at the shipped size
+        qApp->setProperty("explorerCommandGlyphScale", 1.0);
+        const auto restore = qScopeGuard([] { qApp->setProperty("explorerCommandGlyphScale", QVariant()); });
+        QList<GlyphMeasure> base; for(auto* b : buttons) { b->update(); base << measureGlyph(w, b, bg); }
+        qApp->setProperty("explorerCommandGlyphScale", QVariant());
+        QList<GlyphMeasure> now; for(auto* b : buttons) { b->update(); now << measureGlyph(w, b, bg); }
+        QStringList problems;
+        double ratioSum = 0; int ratioN = 0;
+        for(int i = 0; i < buttons.size(); ++i) {
+            const GlyphMeasure &o = base[i], &n = now[i];
+            const QString name = names[i];
+            if(o.box.isEmpty() || n.box.isEmpty()) { problems << name + QStringLiteral(": no glyph ink"); continue; }
+            // 0.85 x the old ink (device px): the glyph is snapped to whole device pixels (+-1 px each side with the antialiasing edge)
+            const double tolPx = 2.0;   // per glyph: the ink of 14-30 px glyphs is read to +-1 device px at each edge (antialiasing of fractional edges)
+            if(qAbs(n.box.width() - 0.85 * o.box.width()) > tolPx || qAbs(n.box.height() - 0.85 * o.box.height()) > tolPx)
+                problems << QStringLiteral("%1: ink %2x%3 -> %4x%5 device px, want 0.85x (%6x%7)").arg(name).arg(o.box.width()).arg(o.box.height()).arg(n.box.width()).arg(n.box.height()).arg(0.85 * o.box.width(), 0, 'f', 1).arg(0.85 * o.box.height(), 0, 'f', 1);
+            // same centre (<= 1 device px: odd box differences at 1x are floored)
+            if(qAbs(n.box.center().x() - o.box.center().x()) > 1.0 || qAbs(n.box.center().y() - o.box.center().y()) > 1.0)
+                problems << QStringLiteral("%1: centre moved from %2,%3 to %4,%5").arg(name).arg(o.box.center().x()).arg(o.box.center().y()).arg(n.box.center().x()).arg(n.box.center().y());
+            // spacing: the label (next ink cluster) did not move, the button kept its size
+            if(o.textLeft != n.textLeft) problems << QStringLiteral("%1: label moved %2 -> %3").arg(name).arg(o.textLeft).arg(n.textLeft);
+            if(buttons[i]->size() != sizesBefore[i]) problems << name + QStringLiteral(": button size changed");
+            // legible: an enabled glyph keeps >= 3:1 against the bar (disabled ones are faded on purpose)
+            if(buttons[i]->isEnabled() && contrast(n.peak, bg) < 3.0) problems << QStringLiteral("%1: glyph contrast %2 < 3").arg(name).arg(contrast(n.peak, bg), 0, 'f', 2);
+            for(const auto& pair : {qMakePair(o.box.width(), n.box.width()), qMakePair(o.box.height(), n.box.height())}) if(pair.first >= 10) { ratioSum += pair.second / pair.first; ++ratioN; }
+            qInfo("GLYPH %s dpr %.2f %s: old %.0fx%.0f new %.0fx%.0f (device px) ratio %.2f/%.2f soft %.2f -> %.2f contrast %.1f", dark ? "dark" : "light", r, qPrintable(name), o.box.width(), o.box.height(), n.box.width(), n.box.height(),
+                  n.box.width() / o.box.width(), n.box.height() / o.box.height(), o.soft, n.soft, contrast(n.peak, bg));
+            // sharpness: the glyph is snapped to whole device pixels, so only the art's own antialiasing is left (strokes of vector art at 13.6 are not on the
+            // pixel grid): it must not turn into a smear (soft = share of the ink pixels that are not near full strength)
+            if(n.soft > 0.85 || n.soft > o.soft + 0.7) problems << QStringLiteral("%1: edges too soft (soft %2 -> %3)").arg(name).arg(o.soft).arg(n.soft);
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral("\n"))));
+        QVERIFY(ratioN >= 14);
+        QVERIFY2(qAbs(ratioSum / ratioN - 0.85) <= 0.04, qPrintable(QStringLiteral("mean glyph ratio %1 over %2 measures, want 0.85 +- 0.04").arg(ratioSum / ratioN).arg(ratioN)));
+        // the dropdown menus keep their icons: the QActions' own icons (shown by menus) are not scaled by the command bar
+        auto* more = w.findChild<QToolButton*>(QStringLiteral("explorerMore")); QVERIFY(more && more->menu());
+        auto* copy = w.findChild<QAction*>(QStringLiteral("actionCopy")); QVERIFY(copy);
+        const auto inkOf = [&](const QIcon& icon) {
+            const QImage im = icon.pixmap(QSize(16, 16)).toImage().convertToFormat(QImage::Format_ARGB32);
+            QRect bb; for(int y = 0; y < im.height(); ++y) for(int x = 0; x < im.width(); ++x) if(qAlpha(im.pixel(x, y)) > 40) bb |= QRect(x, y, 1, 1);
+            return bb;
+        };
+        const QRect menuInk = inkOf(more->menu()->actions().first()->icon()), copyInk = inkOf(copy->icon());
+        qApp->setProperty("explorerCommandGlyphScale", 1.0);
+        QCOMPARE(inkOf(more->menu()->actions().first()->icon()), menuInk);
+        QCOMPARE(inkOf(copy->icon()), copyInk);
     }
 private Q_SLOTS:
     // Evidence for docs/fidelity (not an assertion): with W11_SHOTS_DIR set, saves the whole window, the open Visualizar menu and the open chevron menu.
