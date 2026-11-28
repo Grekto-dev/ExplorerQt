@@ -5219,6 +5219,10 @@ They might be useful if those folders are created again.</translation>
         <source>Mostrar ou ocultar o painel de detalhes.</source>
         <translation>Show or hide the details pane.</translation>
     </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>See more</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

@@ -640,6 +640,7 @@ add("PCManFM::MainWindow", [
     ("Classificar", "Sort"),
     ("Visualizar", "View"),
     ("Mais", "More"),
+    ("Ver mais", "See more"),
     ("Menu avançado", "Advanced menu"),
     ("Compactar para arquivo ZIP", "Compress to ZIP file"),
     ("Fixar no Acesso rápido", "Pin to Quick access"),

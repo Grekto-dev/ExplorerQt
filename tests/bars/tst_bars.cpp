@@ -1134,7 +1134,10 @@ private Q_SLOTS:
             bar(QStringLiteral("normal"));
             for(const char* n : {"explorerMore", "explorerNew"}) {
                 auto* b = named<QToolButton>(w, n); QVERIFY(b);
-                QTest::mouseMove(b, b->rect().center()); QTest::qWait(100); bar(QString::fromLatin1(n));
+                parkMouseAway(w); QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(9, 7)); QTest::qWait(40);
+                QTest::mouseMove(b, QPoint(10, 10)); QTest::qWait(100); QTest::mouseMove(b, b->rect().center()); QTest::qWait(100);
+                if(!b->underMouse()) { QEnterEvent enter(b->rect().center(), b->mapTo(&w, b->rect().center()), b->mapToGlobal(b->rect().center())); QApplication::sendEvent(b, &enter); QTest::qWait(100); }
+                bar(QString::fromLatin1(n));
             }
             parkMouseAway(w);
             auto* more = named<QToolButton>(w, "explorerMore"); QVERIFY(more && more->menu());

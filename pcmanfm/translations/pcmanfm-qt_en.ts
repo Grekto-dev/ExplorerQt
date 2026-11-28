@@ -5209,6 +5209,10 @@ If you apply now, those changes will be lost.</translation>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>See more</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

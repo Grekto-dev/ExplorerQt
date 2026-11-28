@@ -232,6 +232,8 @@ claro e escuro, DPR 1/1,5/2, Fluent e clean). RED na base (`explorerNew / &Folde
 
 ### L. O chevron «Menu avançado» sobe para a linha do endereço, à direita da pesquisa, 70 % maior (DESVIO DELIBERADO do usuário)
 
+> **SUPERADO na onda 19** (`w19-chrome.md`): o botão foi para o canto superior esquerdo, ao lado da primeira aba, e a pesquisa voltou a 253 px. O texto abaixo é a história.
+
 Pedido (2026-11-26), verbatim: «vamos aumentar o ícone do V circulado em 70% e move-lo para o lado direito da barra de pesquisa, como apontado na imagem anexa. para não
 ficar apertado ou esteticamente desagradável, vamos diminuir um pouco a barra de busca para abrir espaço para encaixar o menu V, mantendo tudo dentro dos limites que já está
 bem definido no programa».
