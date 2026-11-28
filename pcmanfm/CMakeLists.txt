@@ -64,6 +64,8 @@ set(pcmanfm_CORE_SRCS
     explorerdatetime.cpp
     explorerdatetime.h
     explorerfreespace.cpp
+    startupguard.cpp
+    startupguard.h
     xdgdir.cpp
     connectserverdialog.cpp
     settings.cpp
