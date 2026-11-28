@@ -22,6 +22,7 @@
 #define PCMANFM_LAUNCHER_H
 
 #include <QCoreApplication>
+#include <QPointer>
 #include <libfm-qt6/filelauncher.h>
 
 namespace Fm {
@@ -115,6 +116,10 @@ private:
     MainWindow* mainWindow_;
     bool openInNewTab_;
     bool openWithDefaultFileManager_;
+    QPointer<QObject> created_;   // the window THIS launcher opened (later paths of the same call become its tabs)
+    // home:/// is the app's own page, not a GIO location: FileInfoJob would fail on it and libfm would put an error box up.
+    bool openHomePath(const Fm::FilePath& path);
+    bool launchRealPaths(QWidget* parent, const Fm::FilePathList& paths);
 };
 
 }

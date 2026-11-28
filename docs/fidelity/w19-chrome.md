@@ -63,3 +63,8 @@ dropdown (indicador de menu) não são ícones e não mudaram. O «···» é e
 `tests/bars`: `advancedButtonSitsBeforeTheFirstTabAtTheTopLeft` (claro/escuro × 760/900/1280/1920), `advancedButtonColoursGlyphAndFocusRing`, `advancedMenuOpensBelowTheButton`,
 `tabStartsAtTheAdvancedButton`, `titleStripKeepsDragNewTabAndMaximise`, `commandBarGlyphsAre85PercentOfTheOldSize`, `moreButtonMatchesTheWindowsMeasure`; DPR 1 / 1,5 / 2.
 Capturas de revisão: slot `captureWave19Evidence` (`W19_SHOTS_DIR`).
+
+## Atualização da integração (w19-int)
+Os fills **escuros** de hover/pressionado dos demais botões da barra de comandos foram conferidos nos recortes da VM (`.state/p8/ref/crops/cmdbar-hover-{classificar,visualizar,mais}-dark.png`, `det-btn-dark-{hover,pressed}.png`):
+cor dominante do hover **(39,39,39) = `#272727`** e do pressionado **(34,34,34) = `#222222`** em TODOS (Classificar, Visualizar, Mais, Detalhes), iguais ao «···». `ExplorerTokens::kDark.cmdHover/cmdPressed`
+passaram de `#323232`/`#3a3a3a` para `#272727`/`#222222` (teste `darkCommandHoverAndPressedAreTheWindowsOnes`). O claro (`#f6f6f6`/`#f9f9f9`) já era o medido.

@@ -97,3 +97,5 @@ Capturas vistas a olho (offscreen, claro/escuro, DPR 1 e 2): `tst_dialogtheme in
 - Cópia/conflito/erro e o diálogo de consentimento de ícones não entram na varredura de pixels (precisam de uma operação real); seguem o tema pelo código já existente.
 - Qt nativo (Portal/GTK) e o diálogo de arquivo do GTK não são tocados.
 - Privacidade (arquivos recentes/frequentes + «Limpar») na aba Geral > Privacidade: sem chaves do w19-home, fica como está.
+
+**Atualização (w19-int).** A lacuna «Privacidade (arquivos recentes/frequentes + Limpar)» foi fechada na integração: as caixas e o Limpar estão ligados ao `ExplorerHomeStore` (ver `integration-w19.md`). «Mostrar recomendações da conta» segue desabilitada.

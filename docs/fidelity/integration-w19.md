@@ -1,0 +1,21 @@
+# Integração da onda 19 (`phase8/w19-int`)
+
+Base `phase8/w18-fix` (`1c45d4b`, instalado). Mesclas `--no-ff`, nesta ordem: `w19-trash` (02e672f), `w19-home` (c33ce15), `w19-chrome` (a115e70), `w19-dialogs` (fdd5b8c).
+
+## Conflitos
+**Nenhum conflito de texto** nas quatro mesclas (estratégia `ort`; `en_catalog.py`, `pcmanfm-qt_en*.ts`, `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt`, `application.*`, `mainwindow.cpp`, `tabpage.cpp`,
+`explorerstyle_nav.cpp` mesclaram sozinhos; as duas listas dos CMake ficaram). `en_catalog.py` passa em `py_compile`, os `.ts` em `xmllint`, nenhum marcador de conflito. Os conflitos eram **semânticos**:
+
+| # | Choque | Resolução | Teste (`tests/w19int`, `tests/startup`) |
+|---|---|---|---|
+| a | `ExplorerHomeStore` (home) × caixas/Limpar desabilitados (dialogs) | caixas `showRecentFiles`/`showFrequentFolders` habilitadas, refletem o estado; OK/Aplicar gravam, Cancelar não, Restaurar Padrões liga as duas; `Limpar` (sempre disponível, «Pendente» até Aplicar/OK — o Windows não foi medido com confirmação extra) chama também `clearHistory()`; a página aberta segue pelo sinal `changed` da loja | `privacyBoxesAreEnabledAndReflectTheStore`, `okAndApplyWriteCancelDoesNot`, `limparClearsTheHomeHistoryWhenConfirmedNotOnCancel`, `theOpenInicioPageFollowsThePrivacyBoxesAndLimpar` |
+| b | aba/ícone de casa × botão do canto | sem sobreposição a 760 e 1280 px, claro/escuro; «+» abre Início 6x; rolagem leva a aba atual à vista; menu do canto abre com Preferências | `cornerButtonTabsAndPlusLiveTogetherWithInicio` |
+| c | menu «···» na Início | **corrigido**: «Fixar no Acesso rápido» aparecia na Início sem seleção (fixar `home:///`; hoje inócuo por `isNative`) e «Propriedades» ficava habilitada sem pasta; agora oculto/desabilitado (Windows: `w19-ref/3-botao-mais`) | `commandBarAndMoreButtonWorkOnTheInicioPage` |
+| d | diálogos temados × Início aberta | corpo, tema vivo e «Abrir Preferências…» seguem o esquema com a página aberta | `dialogsFollowTheSchemeWithInicioOpen` |
+| e | abrir < 1 s com `gvfsd-trash` preso × Início | janela com Início em 47–69 ms (xbel de 6000 entradas, leitura em thread). **Bug achado**: a aba salva `home:///` ia ao `FileInfoJob` do libfm, que abria uma caixa de erro modal (travava a partida) → `Launcher::launchPaths` abre `home:///` direto, preservando a ordem das abas | `aMainWindowWithInicioOpensWhileTheDaemonIsStuck`, `aSavedInicioTabIsRestoredWhileTheDaemonIsStuck`, `startup-block-real-fuse` |
+| f | hover/pressionado escuros da barra (`#323232`/`#3a3a3a`) × Windows | os recortes da VM mostram `#272727`/`#222222` em Classificar, Visualizar, Mais e Detalhes (ver `w19-chrome.md`): aplicado a **todos** os botões | `darkCommandHoverAndPressedAreTheWindowsOnes` |
+
+RED provado: com `explorerfolderoptions.cpp` do `w19-dialogs`, `explorerchrome.cpp` e tokens de antes da integração, 6 dos 14 casos de `tst_w19int` falham pelo motivo certo; GREEN 14/14.
+
+## libfm
+O patch `0004-places-trash-async.patch` (w19-trash) muda o libfm-qt: o gate usa o overlay `.state/libfm-overlay-prefix` (cópia do overlay do `p8-w19-trash`) e a instalação leva a `.so` privada patcheada.

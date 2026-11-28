@@ -39,8 +39,8 @@ da barra de endereço da pasta pessoal.
   * `showFrequent()` / `setShowFrequent(bool)` — `[Privacy] ShowFrequentFolders`: desligada, os frequentes somem e nada é contado.
   * `clearHistory()` — botão **Limpar**: zera frequentes, arquivos abertos e remoções; tudo que foi acessado antes de agora some também da lista do sistema (guarda `History/ClearedBefore`; o `xbel` do sistema **não** é editado). Favoritos ficam.
   * Sinais `changed()` / `privacyChanged()`. Arquivo: `<perfil>/home.conf` (mesmo diretório do `settings.conf`).
-  * Hoje o diálogo Opções de Pasta mostra a caixa "Mostrar pastas usadas frequentemente" **desabilitada** ("Este aplicativo não mantém…") e o Limpar chama `Settings::clearRecentFiles()`:
-    quem edita o diálogo deve ligar as duas caixas a `showRecent()`/`showFrequent()` e acrescentar `ExplorerHomeStore::instance()->clearHistory()` ao Limpar.
+  * **Integrado na onda 19 (`w19-int`)**: Opções de Pasta > Geral > Privacidade tem as caixas «Mostrar arquivos usados recentemente» (`showRecentFiles`) e «Mostrar pastas usadas frequentemente» (`showFrequentFolders`) ligadas a
+    `showRecent()`/`showFrequent()` (OK/Aplicar gravam, Cancelar não, Restaurar Padrões liga as duas) e o **Limpar** (pendente até Aplicar/OK, como o resto do diálogo) chama `clearHistory()` além de limpar os recentes/buscas de `Settings`.
 
 ## Medidas (px físicos a 100 %; origem do viewport = (168,136) da janela 1440×900)
 

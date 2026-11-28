@@ -1758,8 +1758,11 @@ void MainWindow::setupExplorerChrome() {
         moreMenu->setMinimumWidth(hasSelection ? 224 : 190);
         zipAction->setVisible(hasSelection);
         zipAction->setEnabled(local);
-        pinAction->setVisible(folders);
+        // Início (home:///) has no folder of its own to pin and nothing to show properties of (Windows: "Propriedades" greyed there).
+        const bool home = page && page->isHomePage();
+        pinAction->setVisible(folders && !home);
         pinAction->setEnabled(local);
+        if(auto* properties = moreMenu->findChild<QAction*>(QStringLiteral("explorerMoreProperties"))) properties->setEnabled(!home);
         favoriteAction->setVisible(!folders);
         pathAction->setVisible(hasSelection);
     });
@@ -1794,7 +1797,9 @@ void MainWindow::setupExplorerChrome() {
     proxy("select-none", "more-clear", tr("Limpar seleção"), ui.actionDeselectAll);
     proxy("invert-selection", "more-invert", tr("Inverter seleção"), ui.actionInvertSelection);
     moreMenu->addSeparator();
-    connect(moreMenu->addAction(moreIcon("properties", "more-properties"), tr("Propriedades")), &QAction::triggered, this, [this] {
+    auto* propertiesAction = moreMenu->addAction(moreIcon("properties", "more-properties"), tr("Propriedades"));
+    propertiesAction->setObjectName(QStringLiteral("explorerMoreProperties"));
+    connect(propertiesAction, &QAction::triggered, this, [this] {
         if(auto* page = currentPage(); page && !page->selectedFiles().empty()) on_actionFileProperties_triggered();
         else on_actionFolderProperties_triggered();
     });

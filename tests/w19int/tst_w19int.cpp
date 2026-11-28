@@ -21,12 +21,14 @@
 #include <libfm-qt6/core/folderconfig.h>
 
 #include <QCheckBox>
+#include <functional>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
 #include <QMenu>
 #include <QPointer>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QTabBar>
 #include <QTemporaryDir>
 #include <QTest>
@@ -190,6 +192,7 @@ private Q_SLOTS:
 
     void theOpenInicioPageFollowsThePrivacyBoxesAndLimpar() {
         // the REAL source of the page (xbel of the private HOME + this store), not a fake
+        QTest::qWait(20);   // clearHistory() hides everything accessed up to NOW (ms resolution): a file opened in the same millisecond would be hidden
         store_->recordFileOpened(fileUri(u"aberto.txt"_s));
         MainWindow w(homeUri());
         show(w);
@@ -199,7 +202,7 @@ private Q_SLOTS:
         ExplorerHomePage* page = tab->homePage();
         QVERIFY(page);
         page->setPill(ExplorerHomePage::Pill::Recent);
-        QTRY_VERIFY_WITH_TIMEOUT(page->rowUris().contains(fileUri(u"aberto.txt"_s)) || page->rowCount() > 0, 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(page->rowUris().contains(fileUri(u"aberto.txt"_s)), 5000);
         const int before = page->rowCount();
         QVERIFY(before > 0);
         // Limpar + OK: the page empties by itself (it listens to the store)
@@ -280,9 +283,13 @@ private Q_SLOTS:
         QVERIFY(adv->menu());
         adv->menu()->popup(adv->mapToGlobal(QPoint(0, adv->height())));
         QTRY_VERIFY(adv->menu()->isVisible());
-        bool prefs = false;
-        for(QAction* a : adv->menu()->actions()) prefs |= a->text().contains(u"Preferências"_s);
-        QVERIFY(prefs);
+        QAction* preferences = w.findChild<QAction*>(u"actionPreferences"_s);
+        QVERIFY(preferences);
+        const std::function<bool(QMenu*)> has = [&](QMenu* m) {
+            for(QAction* a : m->actions()) if(a == preferences || (a->menu() && has(a->menu()))) return true;
+            return false;
+        };
+        QVERIFY2(has(adv->menu()), "Preferências is in the corner menu");
         adv->menu()->close();
     }
 
@@ -307,8 +314,10 @@ private Q_SLOTS:
         more->menu()->popup(more->mapToGlobal(QPoint(0, more->height())));
         QTRY_VERIFY(more->menu()->isVisible());
         QStringList texts; QHash<QString, bool> enabled;
-        for(QAction* a : more->menu()->actions()) if(!a->isSeparator()) { texts << a->text(); enabled[a->text()] = a->isEnabled(); }
+        for(QAction* a : more->menu()->actions()) if(!a->isSeparator() && a->isVisible()) { texts << a->text(); enabled[a->text()] = a->isEnabled(); }
         qInfo().noquote() << "more menu on Início:" << texts.join(u" | "_s);
+        QVERIFY2(!texts.contains(u"Fixar no Acesso rápido"_s) && !texts.contains(u"Compactar para arquivo ZIP"_s) && !texts.contains(u"Copiar caminho"_s),
+                 qPrintable(texts.join(u" | "_s)));   // nothing selected on Início: only the page-wide entries
         QVERIFY(!texts.isEmpty());
         bool properties = false, options = false;
         for(const QString& t : texts) { properties |= t.contains(u"Propriedades"_s); options |= t.contains(u"Opções"_s); }

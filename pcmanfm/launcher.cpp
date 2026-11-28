@@ -29,6 +29,7 @@
 #include <QComboBox>
 #include <QSignalBlocker>
 #include <QEvent>
+#include <algorithm>
 #include <memory>
 #include <atomic>
 #include <QUrl>
@@ -45,6 +46,7 @@
 #include "explorerchooser.h"
 #include "explorerfileprompts.h"
 #include "explorerhomestore.h"
+#include "explorerhomepage.h"
 #include <libfm-qt6/core/filepath.h>
 
 namespace PCManFM {
@@ -328,6 +330,62 @@ void Launcher::guardPathEdit(Fm::PathEdit* edit) {
 // Launcher object (every pcmanfm caller does; none uses a bare Fm::FileLauncher::launchPaths: see
 // docs). libfm-qt's own views call launchFiles() with already-queried FileInfos instead.
 bool Launcher::launchPaths(QWidget* parent, const Fm::FilePathList& paths) {
+    // "Início" (home:///) belongs to the app: open it directly, keeping the order of the list (the tabs of the last session). The runs of
+    // ordinary locations in between go to libfm as before.
+    const bool hasHome = std::any_of(paths.begin(), paths.end(), [](const Fm::FilePath& p) { return ExplorerHomePage::isHomePath(p); });
+    if(hasHome) {
+        bool ok = true;
+        Fm::FilePathList run;
+        const auto flush = [&] {
+            if(run.empty()) return;
+            if(created_) {
+                mainWindow_ = qobject_cast<MainWindow*>(created_.data());
+                openInNewTab_ = true;
+            }
+            ok = launchRealPaths(parent, run) && ok;
+            run.clear();
+        };
+        for(const auto& path : paths) {
+            if(ExplorerHomePage::isHomePath(path)) {
+                flush();
+                ok = openHomePath(path) && ok;
+            }
+            else {
+                run.push_back(path);
+            }
+        }
+        flush();
+        return ok;
+    }
+    return launchRealPaths(parent, paths);
+}
+
+bool Launcher::openHomePath(const Fm::FilePath& path) {
+    Application* app = static_cast<Application*>(qApp);
+    MainWindow* window = qobject_cast<MainWindow*>(created_.data());
+    if(!window) window = mainWindow_;
+    if(!window) {
+        window = new MainWindow(path);
+        window->resize(ExplorerWindowShapeController::outerSize(window, QSize(app->settings().windowWidth(), app->settings().windowHeight())));
+        if(app->settings().windowMaximized()) window->setWindowState(window->windowState() | Qt::WindowMaximized);
+        created_ = window;
+    }
+    else if(openInNewTab_ || created_) {
+        window->addTab(path);
+    }
+    else {
+        window->chdir(path);
+        openInNewTab_ = true;   // the next path of the same call is a tab
+    }
+    window->show();
+    if(!app->underWayland()) {
+        window->raise();
+        window->activateWindow();
+    }
+    return true;
+}
+
+bool Launcher::launchRealPaths(QWidget* parent, const Fm::FilePathList& paths) {
     if(menuCacheUnusable()) {
         Fm::FilePathList allowed;
         bool dropped = false;
@@ -428,6 +486,7 @@ bool Launcher::openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folder
             }
         }
         mainWindow = new MainWindow(std::move(path));
+        created_ = mainWindow;
         mainWindow->resize(ExplorerWindowShapeController::outerSize(mainWindow, QSize(app->settings().windowWidth(), app->settings().windowHeight())));
 
         if(app->settings().windowMaximized()) {
