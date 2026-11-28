@@ -24,6 +24,7 @@
 #include "explorercomputerpage.h"
 #include "explorerhomepage.h"
 #include "explorerhomestore.h"
+#include "explorerfolderviews.h"
 #include "explorerproperties.h"
 #include "explorerneterrors.h"
 #include <libfm-qt6/core/bookmarks.h>
@@ -950,6 +951,17 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     }
 
     folderSettings_ = settings.loadFolderSettings(path());
+    // Wave 22: what the user chose in Visualizar / by clicking a column header in THIS folder (per-folder store, no disk access beyond its file)
+    std::optional<ExplorerFolderViews::Entry> remembered;
+    if(settings.rememberFolderViews()) {
+        remembered = ExplorerFolderViews::instance()->lookup(viewKey(path()));
+        if(remembered && remembered->sortColumn >= 0 && remembered->sortColumn < Fm::FolderModel::NumOfColumns) {
+            folderSettings_.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(remembered->sortColumn));
+            folderSettings_.setSortOrder(remembered->sortOrder == int(Qt::DescendingOrder) ? Qt::DescendingOrder : Qt::AscendingOrder);
+        }
+    }
+    lastSortColumn_ = int(folderSettings_.sortColumn());
+    lastSortOrder_ = int(folderSettings_.sortOrder());
     // set sorting
     proxyModel_->sort(folderSettings_.sortColumn(), folderSettings_.sortOrder());
     proxyModel_->setFolderFirst(folderSettings_.sortFolderFirst());
@@ -958,7 +970,22 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     proxyModel_->setSortCaseSensitivity(folderSettings_.sortCaseSensitive() ? Qt::CaseSensitive : Qt::CaseInsensitive);
     proxyModel_->setSourceModel(folderModel_);
     // set view mode
-    setViewMode(folderSettings_.viewMode());
+    {
+        const ExplorerViewModeSpec* chosen = nullptr;
+        if(remembered && !remembered->mode.isEmpty()) {
+            chosen = explorerViewModeSpec(remembered->mode.constData());
+        }
+        else if(!folderSettings_.isCustomized() && !folderSettings_.inheritedPath().isValid() && !settings.explorerViewModeDefault().isEmpty()) {
+            chosen = explorerViewModeSpec(settings.explorerViewModeDefault().constData());   // the last choice is the default of folders without one
+        }
+        if(chosen && chosen->available) {
+            explorerViewChoice_ = ExplorerViewChoice{path(), chosen};
+            setViewMode(chosen->libfmMode);
+        }
+        else {
+            setViewMode(folderSettings_.viewMode());
+        }
+    }
 
     if(folder_->isLoaded()) {
         onFolderStartLoading();
@@ -1141,12 +1168,14 @@ void TabPage::clearExplorerViewMode() {
 }
 
 static QByteArray sComputerMode = "tiles";   // session-wide choice of the Este Computador mode (Windows default: Blocos)
+void TabPage::forgetSessionStateForTesting() { sComputerMode = "tiles"; }
 
 bool TabPage::setExplorerViewMode(const char* id) {
     if(computerActive_) {
         const bool ok = computerPage_->setModeId(id);
         if(ok) {
             sComputerMode = id;
+            rememberViewMode(QStringLiteral("computer:///"), id, nullptr);
         }
         return ok;
     }
@@ -1160,13 +1189,37 @@ bool TabPage::setExplorerViewMode(const char* id) {
     }
     explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
     setViewMode(spec->libfmMode);
+    rememberViewMode(viewKey(currentPath), id, spec);
     return true;
 }
 
-void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode) {
+// Wave 22: the user's choice survives closing the app. Per folder (when "Lembrar as configurações de exibição de cada pasta" is on) and as the
+// default of the folders that have none; both written at once (store: atomic file; Settings: its own file), never at exit only.
+QString TabPage::viewKey(const Fm::FilePath& p) {
+    return p ? QString::fromUtf8(p.toString().get()) : QString();
+}
+
+void TabPage::rememberViewMode(const QString& key, const char* id, const ExplorerViewModeSpec* spec) {
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    if(settings.rememberFolderViews()) {
+        ExplorerFolderViews::instance()->remember(key, QByteArray(id));
+    }
+    if(spec) {   // the global default is a folder mode: Este Computador's own ids (tiles, content) are not one
+        settings.setViewMode(spec->libfmMode);
+        settings.setExplorerViewModeDefault(QByteArray(id));
+        settings.save();
+    }
+}
+
+void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {
     // Legacy commands opt out even when reselecting the same libfm mode.
     clearExplorerViewMode();
     setViewMode(mode);
+    if(remember && !computerActive_ && path()) {   // the status bar buttons / legacy actions are choices too (the nearest Explorer id)
+        const char* id = mode == Fm::FolderView::DetailedListMode ? "details" : mode == Fm::FolderView::CompactMode ? "list"
+                       : mode == Fm::FolderView::IconMode ? "m" : "l";
+        rememberViewMode(viewKey(path()), id, explorerViewModeSpec(id));
+    }
 }
 
 void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
@@ -1276,6 +1329,15 @@ void TabPage::saveFolderSorting() {
     }
     if(folderSettings_.isCustomized()) {
         static_cast<Application*>(qApp)->settings().saveFolderSettings(path(), folderSettings_);
+    }
+    // Wave 22: a new sort column/order chosen in THIS folder is remembered (a hidden-files toggle or a filter does not create an entry)
+    const int col = int(folderSettings_.sortColumn()), ord = int(folderSettings_.sortOrder());
+    if(!changingDir_ && (col != lastSortColumn_ || ord != lastSortOrder_)) {
+        lastSortColumn_ = col;
+        lastSortOrder_ = ord;
+        if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {
+            ExplorerFolderViews::instance()->remember(viewKey(path()), QByteArray(), col, ord);
+        }
     }
 }
 
@@ -1544,7 +1606,15 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
     folderView_->hide();
     folderView_->childView()->setFocusProxy(computerPage_);   // MainWindow focuses folderView()->childView(): the page gets it
     computerPage_->setFilter(QString());
-    computerPage_->setModeId(sComputerMode);
+    {
+        QByteArray mode = sComputerMode;   // Wave 22: the stored choice of Este Computador wins over the session default
+        if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {
+            const auto stored = ExplorerFolderViews::instance()->lookup(QStringLiteral("computer:///"));
+            if(stored && !stored->mode.isEmpty()) mode = stored->mode;
+        }
+        if(!computerPage_->setModeId(mode)) computerPage_->setModeId(sComputerMode);
+        else sComputerMode = mode;
+    }
     computerPage_->show();
     computerPage_->setActive(true);   // the source listens to the volumes only while the page is shown
     statusText_[StatusTextFSInfo].clear();

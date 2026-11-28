@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "application.h"
 #include "mainwindow.h"
+#include "explorerfolderviews.h"
+#include "explorercontent.h"
 #include "preferencesdialog.h"
 #include "statusbar.h"
 #include "tabpage.h"
@@ -593,6 +595,44 @@ private Q_SLOTS:
         QCOMPARE(page->viewMode(), Fm::FolderView::DetailedListMode);
         QCOMPARE(customWindow.currentPage()->viewMode(), Fm::FolderView::IconMode);
         QCOMPARE(app()->settings().loadFolderSettings(customPath).sortOrder(), Qt::DescendingOrder);
+    }
+
+    // Wave 22: "Lembrar as configurações de exibição de cada pasta" (default on) and "Redefinir Pastas" forgetting the remembered folders
+    void rememberFolderViewsOptionAndRedefinirPastas() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* page = window.currentPage();
+        QVERIFY(explorerApplyViewMode(page, "xl"));
+        const QString key = QString::fromUtf8(page->path().toString().get());
+        QVERIFY(ExplorerFolderViews::instance()->lookup(key).has_value());
+        QCOMPARE(app()->settings().explorerViewModeDefault(), QByteArray("xl"));
+
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        auto* remember = dialog->findChild<QCheckBox*>(QStringLiteral("rememberFolderViews"));
+        QVERIFY(remember);
+        QVERIFY2(remember->isChecked(), "Windows default: remembering is on");
+        QCOMPARE(remember->text(), QStringLiteral("Lembrar as configurações de exibição de cada pasta"));
+        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("resetFolderView")), Qt::LeftButton);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY2(!ExplorerFolderViews::instance()->lookup(key).has_value(), "Redefinir Pastas must forget the remembered folder");
+        QVERIFY(app()->settings().explorerViewModeDefault().isEmpty());
+
+        dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        remember = dialog->findChild<QCheckBox*>(QStringLiteral("rememberFolderViews"));
+        remember->setChecked(false);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!app()->settings().rememberFolderViews());
+        QVERIFY(explorerApplyViewMode(page, "l"));
+        QVERIFY2(!ExplorerFolderViews::instance()->lookup(key).has_value(), "remembering is off: nothing per folder");
+        app()->settings().setRememberFolderViews(true);
     }
 
     static QWidget* openPreferences() {

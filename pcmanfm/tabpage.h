@@ -148,7 +148,9 @@ public:
     }
 
     void setViewMode(Fm::FolderView::ViewMode mode);
-    void setLegacyViewMode(Fm::FolderView::ViewMode mode);
+    // remember=false: a default applied to many tabs (Opções de Pasta > Aplicar às Pastas), not the user's choice in this folder
+    void setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember = true);
+    static void forgetSessionStateForTesting();   // tests: what a restart forgets (the session-wide Este Computador mode)
     bool setExplorerViewMode(const char* id);
     const char* explorerViewModeId() const;
 
@@ -358,6 +360,8 @@ protected Q_SLOTS:
 private:
     void freeFolder();
     void clearExplorerViewMode();
+    void rememberViewMode(const QString& key, const char* id, const ExplorerViewModeSpec* spec);
+    static QString viewKey(const Fm::FilePath& p);
     void applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& settings);
     const ExplorerViewModeSpec* explorerViewModeFor(Fm::FolderView::ViewMode mode) const;
     QString formatStatusText();
@@ -414,6 +418,8 @@ private:
         const ExplorerViewModeSpec* spec;
     };
     std::optional<ExplorerViewChoice> explorerViewChoice_;
+    int lastSortColumn_ = -1;   // sort of the folder as loaded / last remembered (Wave 22)
+    int lastSortOrder_ = 0;
     QTimer* selectionTimer_;
     FilterBar* filterBar_;
     QStringList filesToTrust_;

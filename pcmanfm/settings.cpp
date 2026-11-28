@@ -448,6 +448,8 @@ bool Settings::loadFile(QString filePath) {
 
     settings.beginGroup(QStringLiteral("FolderView"));
     viewMode_ = viewModeFromString(settings.value(QStringLiteral("Mode"), QStringLiteral("detailed")).toString());
+    rememberFolderViews_ = settings.value(QStringLiteral("RememberViews"), true).toBool();
+    explorerViewModeDefault_ = settings.value(QStringLiteral("ExplorerMode")).toString().left(16).toLatin1();
     showHidden_ = settings.value(QStringLiteral("ShowHidden"), false).toBool();
     sortOrder_ = sortOrderFromString(settings.value(QStringLiteral("SortOrder")).toString());
     sortColumn_ = sortColumnFromString(settings.value(QStringLiteral("SortColumn")).toString());
@@ -644,6 +646,8 @@ bool Settings::saveFile(QString filePath) {
 
     settings.beginGroup(QStringLiteral("FolderView"));
     settings.setValue(QStringLiteral("Mode"), QString::fromUtf8(viewModeToString(viewMode_)));
+    settings.setValue(QStringLiteral("RememberViews"), rememberFolderViews_);
+    settings.setValue(QStringLiteral("ExplorerMode"), QString::fromLatin1(explorerViewModeDefault_));
     settings.setValue(QStringLiteral("ShowHidden"), showHidden_);
     settings.setValue(QStringLiteral("SortOrder"), QString::fromUtf8(sortOrderToString(sortOrder_)));
     settings.setValue(QStringLiteral("SortColumn"), QString::fromUtf8(sortColumnToString(sortColumn_)));

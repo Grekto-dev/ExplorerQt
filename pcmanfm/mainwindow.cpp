@@ -2623,7 +2623,7 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
         }
         // A tab already in the target libfm mode keeps its Explorer choice (e.g. Extra grandes).
         if(applyViewMode && !(page->explorerViewModeId() && page->viewMode() == settings.viewMode())) {
-            page->setLegacyViewMode(settings.viewMode());
+            page->setLegacyViewMode(settings.viewMode(), false);
             viewModeChanged(page);
         }
     }

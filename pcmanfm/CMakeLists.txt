@@ -60,6 +60,7 @@ set(pcmanfm_CORE_SRCS
     launcher.cpp
     preferencesdialog.cpp
     explorerfolderoptions.cpp
+    explorerfolderviews.cpp
     explorerproperties.cpp
     explorerattrjob.cpp
     explorerattrdialog.cpp

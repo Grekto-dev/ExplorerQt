@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "explorerfolderviews.h"
 #include "explorerfolderoptions.h"
 
 #include "application.h"
@@ -39,17 +40,19 @@ constexpr int kPageHeight = 468;   // ... and ~556 px high (was 487): rows breat
 struct Options {
     bool ownWindow, singleClick, hidden, iconsOnly, recursive, searchHidden;
     bool showRecent = true, showFrequent = true;   // Privacidade: the Início page's switches (ExplorerHomeStore, wave 19 integration)
+    bool rememberViews = true;                     // "Lembrar as configurações de exibição de cada pasta" (wave 22; Windows default: on)
     bool operator==(const Options&) const = default;
 
     // Factory values of the same keys as Settings::Settings(); a static struct because constructing a
     // Settings probes GIO (trash:///) synchronously.
-    static constexpr Options defaults() { return {false, false, false, false, false, false, true, true}; }
+    static constexpr Options defaults() { return {false, false, false, false, false, false, true, true, true}; }
     static constexpr Fm::FolderView::ViewMode defaultViewMode() { return Fm::FolderView::DetailedListMode; }
 
     static Options read(const Settings& settings) {
         return {settings.openActivatedFoldersInNewWindow(), settings.singleClick(), settings.showHidden(),
                 !settings.showThumbnails(), settings.searchRecursive(), settings.searchhHidden(),
-                ExplorerHomeStore::instance()->showRecent(), ExplorerHomeStore::instance()->showFrequent()};
+                ExplorerHomeStore::instance()->showRecent(), ExplorerHomeStore::instance()->showFrequent(),
+                settings.rememberFolderViews()};
     }
 };
 
@@ -403,21 +406,25 @@ private:
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
         auto* mode = group(layout, tr("Modos de exibição de pasta"), QStringLiteral("folder"));
-        mode->addWidget(note(tr("Use o modo atual nas pastas sem exibição personalizada. Não apaga a classificação nem as colunas salvas.")));
+        mode->addWidget(note(tr("Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.")));
         auto* modeButtons = new QHBoxLayout;
         modeButtons->addStretch();
         auto* useCurrent = action(tr("Aplicar às Pastas"), QStringLiteral("applyFolderView"));
         auto* resetFolders = action(tr("Redefinir Pastas"), QStringLiteral("resetFolderView"));
-        resetFolders->setToolTip(tr("Restaura o modo de exibição padrão sem apagar configurações salvas para pastas específicas."));
+        resetFolders->setToolTip(tr("Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta."));
         modeButtons->addWidget(useCurrent);
         modeButtons->addWidget(resetFolders);
         mode->addLayout(modeButtons);
         connect(useCurrent, &QPushButton::clicked, this, [this] {
-            if(auto* current = window_->currentPage()) pendingMode_ = current->viewMode();
+            if(auto* current = window_->currentPage()) {
+                pendingMode_ = current->viewMode();
+                pendingModeId_ = current->explorerViewModeId() ? QByteArray(current->explorerViewModeId()) : QByteArray();
+            }
             updateDirty();
         });
         connect(resetFolders, &QPushButton::clicked, this, [this] {
             pendingMode_ = Options::defaultViewMode();
+            pendingModeId_.clear();
             updateDirty();
         });
 
@@ -450,6 +457,8 @@ private:
         showHidden_->setToolTip(tr("Define o padrão das pastas sem exibição personalizada."));
         list->addWidget(hiddenGroup);
         alwaysIcons_ = option<QCheckBox>(list, tr("Sempre mostrar ícones, nunca miniaturas"), QStringLiteral("alwaysIcons"));
+        rememberViews_ = option<QCheckBox>(list, tr("Lembrar as configurações de exibição de cada pasta"), QStringLiteral("rememberFolderViews"));
+        rememberViews_->setToolTip(tr("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo."));
         option<QCheckBox>(list, tr("Restaurar janelas de pastas anteriores no logon"), {},
                           tr("O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências."));
         option<QCheckBox>(list, tr("Mostrar bibliotecas do Windows"), {}, tr("As bibliotecas do Windows não estão disponíveis."));
@@ -460,6 +469,7 @@ private:
             const auto defaults = Options::defaults();
             (defaults.hidden ? showHidden_ : hideHidden_)->setChecked(true);
             alwaysIcons_->setChecked(defaults.iconsOnly);
+            rememberViews_->setChecked(defaults.rememberViews);
             pendingMode_.reset();
             updateDirty();
         });
@@ -539,7 +549,7 @@ private:
     Options controls() const {
         return {ownWindow_->isChecked(), singleClick_->isChecked(), showHidden_->isChecked(),
                 alwaysIcons_->isChecked(), recursive_->isChecked(), searchHidden_->isChecked(),
-                showRecent_->isChecked(), showFrequent_->isChecked()};
+                showRecent_->isChecked(), showFrequent_->isChecked(), rememberViews_->isChecked()};
     }
 
     void loadControls(const Options& options) {
@@ -551,6 +561,7 @@ private:
         searchHidden_->setChecked(options.searchHidden);
         showRecent_->setChecked(options.showRecent);
         showFrequent_->setChecked(options.showFrequent);
+        rememberViews_->setChecked(options.rememberViews);
         updateDirty();
     }
 
@@ -572,7 +583,12 @@ private:
         if(chosen.singleClick != saved_.singleClick) settings_.setSingleClick(chosen.singleClick);
         if(hiddenChanged) settings_.setShowHidden(chosen.hidden);
         if(chosen.iconsOnly != saved_.iconsOnly) settings_.setShowThumbnails(!chosen.iconsOnly);
-        if(pendingMode_) settings_.setViewMode(*pendingMode_);
+        if(chosen.rememberViews != saved_.rememberViews) settings_.setRememberFolderViews(chosen.rememberViews);
+        if(pendingMode_) {   // Windows' "Aplicar às Pastas" / "Redefinir Pastas": the mode of every folder, the remembered ones included
+            settings_.setViewMode(*pendingMode_);
+            settings_.setExplorerViewModeDefault(pendingModeId_);
+            ExplorerFolderViews::instance()->clear();
+        }
         applyContextMenuStyle();
         applyStatusInfo();
         applyNewTab();
@@ -624,6 +640,7 @@ private:
     Settings& settings_;
     Options saved_;
     std::optional<Fm::FolderView::ViewMode> pendingMode_;
+    QByteArray pendingModeId_;   // Explorer id of the mode (empty = the plain default)
     bool clearPending_ = false;
     bool placed_ = false;
     QPoint placedAt_;
@@ -640,7 +657,7 @@ private:
     QPointer<QDialog> preferences_;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
     QRadioButton *sameWindow_, *ownWindow_, *singleClick_, *doubleClick_, *showHidden_, *hideHidden_;
-    QCheckBox *alwaysIcons_, *recursive_, *searchHidden_, *showRecent_ = nullptr, *showFrequent_ = nullptr;
+    QCheckBox *rememberViews_ = nullptr, *alwaysIcons_, *recursive_, *searchHidden_, *showRecent_ = nullptr, *showFrequent_ = nullptr;
 };
 
 } // namespace

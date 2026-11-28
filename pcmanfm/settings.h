@@ -21,6 +21,7 @@
 #ifndef PCMANFM_SETTINGS_H
 #define PCMANFM_SETTINGS_H
 
+#include <QByteArray>
 #include <QObject>
 #include <functional>
 #include <memory>
@@ -656,6 +657,24 @@ public:
         viewMode_ = viewMode;
     }
 
+    // Wave 22: [FolderView] RememberViews (default true) = "Lembrar as configurações de exibição de cada pasta"; ExplorerMode = the Explorer
+    // mode id (xl, l, m, s, list, details) of the last choice, the default of folders that have none of their own.
+    bool rememberFolderViews() const {
+        return rememberFolderViews_;
+    }
+
+    void setRememberFolderViews(bool value) {
+        rememberFolderViews_ = value;
+    }
+
+    const QByteArray& explorerViewModeDefault() const {
+        return explorerViewModeDefault_;
+    }
+
+    void setExplorerViewModeDefault(const QByteArray& id) {
+        explorerViewModeDefault_ = id;
+    }
+
     bool showHidden() const {
         return showHidden_;
     }
@@ -1241,6 +1260,8 @@ private:
     bool splitView_;
 
     Fm::FolderView::ViewMode viewMode_;
+    bool rememberFolderViews_ = true;
+    QByteArray explorerViewModeDefault_;
     bool showHidden_;
     Qt::SortOrder sortOrder_;
     Fm::FolderModel::ColumnId sortColumn_;
