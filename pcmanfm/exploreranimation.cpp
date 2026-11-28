@@ -122,6 +122,9 @@ void ExplorerAnimation::styleButton(QWidget* button) {
               || name == QLatin1String("explorerShare") || name == QLatin1String("explorerDelete") || name == QLatin1String("explorerProperties")) {
         css += QStringLiteral("QToolButton { border:0 solid transparent; border-left-width:7px; border-right-width:7px; background-clip:padding; }");
         fill(QStringLiteral("QToolButton"), c.cmdHover, c.cmdPressed, QStringLiteral("background-clip:padding;"));
+    } else if(name == QLatin1String("explorerMore")) {
+        const auto& more = ExplorerTokens::morePlate(darkMode());   // measured on the Windows 11 VM (wave 19, B): 40 x 36 plate, radius 4
+        fill(QStringLiteral("QToolButton"), more.hover, more.pressed);
     } else if(name == QLatin1String("explorerAdvanced")) {
         fill(QStringLiteral("QToolButton"), c.navHover, c.navPressed);   // address-row plate fills, full 40x40 (wave 11)
     } else if(name == QLatin1String("explorerBack") || name == QLatin1String("explorerForward") || name == QLatin1String("explorerUp") || name == QLatin1String("explorerRefresh")) {

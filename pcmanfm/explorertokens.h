@@ -96,4 +96,17 @@ inline constexpr int kTabMenuLeft = 8;       // strip left edge -> plate (the st
 // ScaledGlyphIcon). The menus (their icons come from the same actions) are not touched: the scale is on the command-bar BUTTONS only.
 inline constexpr double kCommandGlyphScale = 0.85;
 
+// Wave 19 (B): the "···" (Ver mais) button of the command bar, measured on the Windows 11 VM (build 26300, 96 dpi, .state/p8/w19-ref/settings-btn/):
+// 40 x 36 plate (radius 4), plate #272727 hover / #222222 pressed on the #191919 bar (dark); light = the A11 hover/pressed fills (#f6f6f6 / #f9f9f9).
+// Glyph: three dots of diameter 3.1 px, centre pitch 6.23 px, the middle dot on the plate's vertical axis and the row 0.74 px below the plate centre;
+// colour #ffffff (dark) / #1b1b1b (light). Tooltip "Ver mais".
+struct MorePlate { const char* hover; const char* pressed; const char* dots; };
+inline constexpr MorePlate kMorePlateLight{"#f6f6f6", "#f9f9f9", "#1b1b1b"};
+inline constexpr MorePlate kMorePlateDark{"#272727", "#222222", "#ffffff"};
+inline constexpr const MorePlate& morePlate(bool dark) { return dark ? kMorePlateDark : kMorePlateLight; }
+inline constexpr int kMoreButtonWidth = 40;
+inline constexpr double kMoreDotDiameter = 3.1;
+inline constexpr double kMoreDotPitch = 6.23;
+inline constexpr double kMoreDotsBelowCentre = 0.74;
+
 }  // namespace PCManFM::ExplorerTokens

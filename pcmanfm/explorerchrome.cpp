@@ -295,6 +295,48 @@ private:
     QIcon source_;
 };
 QIcon commandGlyph(const QIcon& source) { return QIcon(new ScaledGlyphIcon(source)); }
+// Wave 19 (B): the glyph of "···" (Ver mais): three dots drawn to the Windows measure (ExplorerTokens::kMoreDot*), at their final size - the -15 % of the other command-bar
+// glyphs (kCommandGlyphScale) is NOT applied to it, the dots are the measured ones. When the user's downloaded Windows art has a "more" icon that art is shown (scaled like
+// the other command glyphs). Painted in logical px, antialiased (the Windows dots sit on fractional positions too).
+class MoreDotsIcon final : public QIconEngine {
+public:
+    QIconEngine* clone() const override { return new MoreDotsIcon; }
+    QString key() const override { return QStringLiteral("explorer-more-dots"); }
+    QString iconName() override { return {}; }
+    bool isNull() override { return false; }
+    QSize actualSize(const QSize& size, QIcon::Mode, QIcon::State) override { return size; }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
+        QPixmap out(size); out.fill(Qt::transparent);
+        QPainter p(&out); paint(&p, QRect(QPoint(), size), mode, state);
+        return out;
+    }
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State state, qreal scale) override {
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        QPixmap out(size);   // device-pixel size before Qt 6.8
+#else
+        QPixmap out(QSize(qRound(size.width() * scale), qRound(size.height() * scale)));
+#endif
+        out.fill(Qt::transparent); out.setDevicePixelRatio(scale);
+        QPainter p(&out);
+        p.setRenderHint(QPainter::Antialiasing);
+        draw(&p, QRectF(QPointF(), QSizeF(out.width() / scale, out.height() / scale)), mode);
+        return out;
+    }
+    void paint(QPainter* p, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        if(ExplorerIcons::hasWindowsArt(QStringLiteral("more"))) { commandGlyph(ExplorerIcons::icon(QStringLiteral("more"))).paint(p, rect, Qt::AlignCenter, mode, state); return; }
+        p->save(); p->setRenderHint(QPainter::Antialiasing);
+        draw(p, QRectF(rect), mode);
+        p->restore();
+    }
+private:
+    static void draw(QPainter* p, const QRectF& box, QIcon::Mode mode) {
+        QColor ink(QLatin1String(ExplorerTokens::morePlate(ExplorerAnimation::darkMode()).dots));
+        if(mode == QIcon::Disabled) ink = QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).textDisabled));
+        p->setPen(Qt::NoPen); p->setBrush(ink);
+        const QPointF c = box.center() + QPointF(0, ExplorerTokens::kMoreDotsBelowCentre);
+        for(const int i : {-1, 0, 1}) p->drawEllipse(QPointF(c.x() + i * ExplorerTokens::kMoreDotPitch, c.y()), ExplorerTokens::kMoreDotDiameter / 2, ExplorerTokens::kMoreDotDiameter / 2);
+    }
+};
 // The icon of a command-bar button that follows an action: the ACTION keeps the full-size icon (menus show it), the button shows the scaled one, again after every
 // change of the action (QToolButton copies the action's icon first on ActionChanged, `changed` is emitted after that).
 void scaleCommandGlyph(QToolButton* button, QAction* action) {
@@ -1684,9 +1726,10 @@ void MainWindow::setupExplorerChrome() {
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
     menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117); divider();
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
-    auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Mais"), 42, false);
+    auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
     more->setToolButtonStyle(Qt::ToolButtonIconOnly);
-    more->setFixedWidth(42);
+    more->setFixedWidth(ExplorerTokens::kMoreButtonWidth);
+    more->setIcon(QIcon(new MoreDotsIcon));   // the measured dots at their final size: not scaled by kCommandGlyphScale (menuButton wrapped the stock icon)
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
     // Wave 19: "Menu avançado" at the top-left of the title strip, before the first tab (Chrome's tab-search position). Same menu as before (the legacy

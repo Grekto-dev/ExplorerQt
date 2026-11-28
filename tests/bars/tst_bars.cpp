@@ -928,7 +928,7 @@ private Q_SLOTS:
         const QColor bg(QLatin1String(ExplorerTokens::chrome(dark).commandBg));
         parkMouseAway(w);
         const QStringList names{QStringLiteral("explorerNew"), QStringLiteral("explorerCut"), QStringLiteral("explorerCopy"), QStringLiteral("explorerPaste"), QStringLiteral("explorerRename"),
-                                QStringLiteral("explorerShare"), QStringLiteral("explorerDelete"), QStringLiteral("explorerSort"), QStringLiteral("explorerView"), QStringLiteral("explorerMore"), QStringLiteral("explorerDetails")};
+                                QStringLiteral("explorerShare"), QStringLiteral("explorerDelete"), QStringLiteral("explorerSort"), QStringLiteral("explorerView"), QStringLiteral("explorerDetails")};   // not "···": its dots are the Windows-measured ones at final size (moreButtonMatchesTheWindowsMeasure)
         QList<QToolButton*> buttons; for(const auto& n : names) { auto* b = w.findChild<QToolButton*>(n); QVERIFY2(b, qPrintable(n)); buttons << b; }
         QList<QSize> sizesBefore; for(auto* b : buttons) sizesBefore << b->size();
         // the same glyphs at the old size (override 1.0) and at the shipped size
@@ -963,7 +963,7 @@ private Q_SLOTS:
             if(n.soft > 0.85 || n.soft > o.soft + 0.7) problems << QStringLiteral("%1: edges too soft (soft %2 -> %3)").arg(name).arg(o.soft).arg(n.soft);
         }
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral("\n"))));
-        QVERIFY(ratioN >= 14);
+        QVERIFY(ratioN >= 12);
         QVERIFY2(qAbs(ratioSum / ratioN - 0.85) <= 0.04, qPrintable(QStringLiteral("mean glyph ratio %1 over %2 measures, want 0.85 +- 0.04").arg(ratioSum / ratioN).arg(ratioN)));
         // the dropdown menus keep their icons: the QActions' own icons (shown by menus) are not scaled by the command bar
         auto* more = w.findChild<QToolButton*>(QStringLiteral("explorerMore")); QVERIFY(more && more->menu());
@@ -977,6 +977,95 @@ private Q_SLOTS:
         qApp->setProperty("explorerCommandGlyphScale", 1.0);
         QCOMPARE(inkOf(more->menu()->actions().first()->icon()), menuInk);
         QCOMPARE(inkOf(copy->icon()), copyInk);
+    }
+    // ---- wave 19, item B: the "···" button ("botão de configurações": its menu ends in Opções) recreated to the Windows 11 measure ----
+    // Reference (VM, build 26300, 96 dpi, .state/p8/w19-ref/settings-btn/): 40x36 plate radius 4, hover #272727 / pressed #222222 on the #191919 bar (dark),
+    // three dots d 3.1 px, pitch 6.23 px, row 0.74 px below the plate centre, tooltip "Ver mais".
+    void moreButtonMatchesTheWindowsMeasure_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false; QTest::newRow("dark") << true;
+    }
+    void moreButtonMatchesTheWindowsMeasure() {
+        QFETCH(bool, dark);
+        setScheme(dark);
+        const auto& pl = ExplorerTokens::morePlate(dark);
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path()));
+        startWindow(w);
+        auto* more = named<QToolButton>(w, "explorerMore"); QVERIFY(more && more->menu());
+        QCOMPARE(more->size(), QSize(ExplorerTokens::kMoreButtonWidth, ExplorerTokens::kCommandBarHeight - 10));   // 40 x 36
+        QCOMPARE(more->toolTip(), QStringLiteral("Ver mais"));   // the Windows tooltip (was "Mais")
+        QCOMPARE(more->accessibleName(), QStringLiteral("Ver mais"));
+        const qreal r = w.devicePixelRatioF();
+        const QPoint o = more->mapTo(&w, QPoint());
+        const QColor barBg(QLatin1String(ExplorerTokens::chrome(dark).commandBg));
+        const QColor dotColour(QLatin1String(pl.dots));
+        const auto grab = [&] { return w.grab().toImage().convertToFormat(QImage::Format_RGB32); };
+        const auto px = [&](const QImage& im, double lx, double ly) { return im.pixelColor(qFloor((o.x() + lx) * r), qFloor((o.y() + ly) * r)); };   // the device pixel that CONTAINS the logical point
+        const auto near = [](const QColor& a, const QString& hex, int tol = 3) { const QColor b(hex); return qAbs(a.red() - b.red()) + qAbs(a.green() - b.green()) + qAbs(a.blue() - b.blue()) <= tol; };
+        // ---- normal: three dots, measured by coverage
+        QTest::mouseMove(more, more->rect().center()); QTest::qWait(80);   // enter + leave: no stale hover from a previous window at the same place
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(120);
+        if(more->underMouse()) { QEvent leave(QEvent::Leave); QApplication::sendEvent(more, &leave); QTest::qWait(60); }   // a pointer left over by the previous test of the process
+        QVERIFY2(!more->underMouse(), "pointer parked away");
+        QImage im = grab();
+        const auto dist = [](const QColor& a, const QColor& b) { return double(qAbs(a.red() - b.red()) + qAbs(a.green() - b.green()) + qAbs(a.blue() - b.blue())); };
+        const double full = dist(dotColour, barBg);
+        QVERIFY2(full > 150, "the dots must contrast with the bar");
+        QList<double> colSum(qRound(more->width() * r), 0.0), colX(colSum.size(), 0.0), colY(colSum.size(), 0.0);
+        for(int x = 0; x < colSum.size(); ++x) for(int y = 0; y < qRound(more->height() * r); ++y) {
+            const QColor p = im.pixelColor(qRound(o.x() * r) + x, qRound(o.y() * r) + y);
+            const double wgt = qBound(0.0, dist(p, barBg) / full, 1.0);
+            colSum[x] += wgt; colY[x] += wgt * (y + 0.5);
+        }
+        struct Dot { double area = 0, cx = 0, cy = 0; };
+        QList<Dot> dots; Dot cur; bool in = false;
+        for(int x = 0; x <= colSum.size(); ++x) {
+            const double v = x < colSum.size() ? colSum[x] : 0.0;
+            if(v > 0.05) { in = true; cur.area += v; cur.cx += v * (x + 0.5); cur.cy += colY[x]; }
+            else if(in) { cur.cx /= cur.area; cur.cy /= cur.area; dots << cur; cur = Dot(); in = false; }
+        }
+        if(dots.size() != 3) im.copy(QRect(QPoint(qRound(o.x() * r) - 10, qRound(o.y() * r) - 10), QSize(qRound(more->width() * r) + 20, qRound(more->height() * r) + 20))).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/w19c-moredbg-%1.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")));
+        QCOMPARE(dots.size(), 3);
+        const double plateCx = more->width() / 2.0, plateCy = more->height() / 2.0;
+        for(int i = 0; i < 3; ++i) {
+            const double d = 2 * std::sqrt(dots[i].area / M_PI) / r;
+            QVERIFY2(qAbs(d - ExplorerTokens::kMoreDotDiameter) <= 0.35, qPrintable(QStringLiteral("dot %1 diameter %2 px, Windows 3.1").arg(i).arg(d)));
+            QVERIFY2(qAbs(dots[i].cx / r - (plateCx + (i - 1) * ExplorerTokens::kMoreDotPitch)) <= 0.5, qPrintable(QStringLiteral("dot %1 x %2 (centre %3 pitch %4)").arg(i).arg(dots[i].cx / r).arg(plateCx).arg(ExplorerTokens::kMoreDotPitch)));
+            QVERIFY2(qAbs(dots[i].cy / r - (plateCy + ExplorerTokens::kMoreDotsBelowCentre)) <= 0.6, qPrintable(QStringLiteral("dot %1 y %2, plate centre %3 + 0.74").arg(i).arg(dots[i].cy / r).arg(plateCy)));
+        }
+        QVERIFY2(qAbs((dots[1].cx - dots[0].cx) / r - ExplorerTokens::kMoreDotPitch) <= 0.4 && qAbs((dots[2].cx - dots[1].cx) / r - ExplorerTokens::kMoreDotPitch) <= 0.4, "dot pitch 6.23");
+        // ink colour: the core of the middle dot is the measured colour (#ffffff dark / #1b1b1b light)
+        QVERIFY2(near(px(im, plateCx, plateCy + 0.74), QLatin1String(pl.dots), 40), qPrintable(px(im, plateCx, plateCy + 0.74).name()));
+        // ---- hover plate = measured fill; radius 4 (corner pixel is the bar). At DPR 2 the 800 px offscreen screen does not reach the button (the pointer
+        // cannot be placed on it): the plate colours are then checked at DPR 1 / 1.5 only.
+        const bool reachable = more->screen()->geometry().contains(more->mapToGlobal(more->rect().center()));
+        if(reachable) {
+        QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(9, 7)); QTest::qWait(40);
+        QTest::mouseMove(more, QPoint(10, 10)); QTest::qWait(120); QTest::mouseMove(more, more->rect().center()); QTest::qWait(120);
+        if(!more->underMouse()) { QEnterEvent enter(more->rect().center(), more->mapTo(&w, more->rect().center()), more->mapToGlobal(more->rect().center())); QApplication::sendEvent(more, &enter); QTest::qWait(120); }
+        im = grab();
+        QVERIFY2(near(px(im, 8, 18), QLatin1String(pl.hover)), qPrintable(QStringLiteral("hover plate %1, want %2").arg(px(im, 8, 18).name(), QLatin1String(pl.hover))));
+        QVERIFY2(near(px(im, 20, 3), QLatin1String(pl.hover)), "hover plate, top middle");
+        QVERIFY2(more->underMouse(), qPrintable(QStringLiteral("hover not delivered; cursor %1,%2 button at %3,%4").arg(QCursor::pos().x()).arg(QCursor::pos().y()).arg(more->mapToGlobal(QPoint()).x()).arg(more->mapToGlobal(QPoint()).y())));
+        QVERIFY2(dist(px(im, 0.5, 0.5), barBg) < dist(px(im, 0.5, 0.5), QColor(QLatin1String(pl.hover))), "radius 4: the plate corner pixel is the bar");
+        QVERIFY2(near(px(im, 4.5, 0.5), QLatin1String(pl.hover), 8), "radius 4: the plate reaches the top edge 4 px in");
+        // ---- pressed fill while the menu is open (the plate is held down)
+        bool ran = false;
+        QTimer::singleShot(250, more->menu(), [&] {
+            const auto closeMenu = qScopeGuard([&] { more->menu()->close(); });
+            ran = true;
+            QVERIFY(more->menu()->isVisible());
+            const QImage open = grab();
+            QVERIFY2(near(px(open, 8, 18), QLatin1String(pl.pressed)), qPrintable(QStringLiteral("pressed plate %1, want %2").arg(px(open, 8, 18).name(), QLatin1String(pl.pressed))));
+        });
+        more->showMenu();
+        QVERIFY(ran);
+        }
+        // ---- the menu is the one it was: same rows, Opções last, hanging from the button's right edge
+        QStringList rows; for(auto* a : more->menu()->actions()) if(!a->isSeparator() && a->isVisible()) rows << a->text();
+        QVERIFY2(rows.contains(QStringLiteral("Selecionar tudo")) && rows.contains(QStringLiteral("Limpar seleção")) && rows.contains(QStringLiteral("Inverter seleção")) && rows.contains(QStringLiteral("Propriedades")), qPrintable(rows.join(QLatin1Char('|'))));
+        QCOMPARE(rows.last(), QStringLiteral("Opções"));
     }
 private Q_SLOTS:
     // Evidence for docs/fidelity (not an assertion): with W11_SHOTS_DIR set, saves the whole window, the open Visualizar menu and the open chevron menu.
