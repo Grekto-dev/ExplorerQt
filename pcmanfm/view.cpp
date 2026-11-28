@@ -212,6 +212,9 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
                     }
                 }
                 break;
+            case QEvent::ToolTip:
+                if(explorerShowItemTip(child, static_cast<QHelpEvent*>(event))) return true;   // w17: the measured Explorer infotip box
+                break;
             case QEvent::Leave: case QEvent::HoverLeave:
                 // also when the property was never set: the item views' own State_MouseOver (fallback) must not outlive the pointer
                 if(!child->property("explorerHoverRow").isValid() || child->property("explorerHoverRow").toInt() != 0) {

@@ -892,6 +892,14 @@ are left clicked, even when it is not the default file manager.</source>
         <source>Data de modificação: %1</source>
         <translation>Date modified: %1</translation>
     </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Folders: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Files: %1</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerFolderOptions</name>

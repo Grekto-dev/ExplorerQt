@@ -17,6 +17,7 @@ class QTreeView;
 class QListView;
 class QPainter;
 class QRegion;
+class QHelpEvent;
 
 namespace PCManFM {
 
@@ -60,6 +61,13 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
 QLocale explorerInfoTipLocale();
 // Explorer's byte size in infotips: "N bytes" below 1 KB, else 3 significant digits ("13,1 KB", "4,00 KB", "602 bytes").
 QString explorerInfoTipSize(quint64 bytes, const QLocale& locale = QLocale());
+
+// Shows Explorer's item infotip for a ToolTip help event on the viewport of an item view (w17, .state/p8/w11-ref/2-tooltips): the box is
+// 15 px per line + 5 high and the text + 14 wide, ink #575757 on #f9f9f9 / #fff on #2b2b2b, border #e5e5e5 / #767676, corners 3 px (light,
+// where the window system composites) / square (dark), its top-left corner 18 px under the pointer. False = nothing to show.
+bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* event);
+// The widget-level style sheet of that tip (one source for the test and the view).
+QString explorerItemTipStyleSheet(bool dark, bool rounded);
 
 // QSS for scrollbars (16 px track, thin thumb, no arrows) and the file-list views. Scoped by the
 // property explorerContent=true on the views; scroll bar rules are generic so the navigation pane

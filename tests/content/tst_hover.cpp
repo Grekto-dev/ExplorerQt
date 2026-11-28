@@ -23,6 +23,8 @@
 #include <QItemSelectionModel>
 #include <QStandardItemModel>
 #include <QHelpEvent>
+#include <QToolTip>
+#include <QLabel>
 #include <QWheelEvent>
 #include <QElapsedTimer>
 #include <atomic>
@@ -647,6 +649,279 @@ private Q_SLOTS:
         QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), want);
     }
 
+    // ---- w17: the measured medium-icon plate (74 x 68 / 74 x 83), docs/fidelity/hover-states.md "Medidas da onda 17" ---------------------
+    // the Windows fixture of .state/p8/w11-ref/4-hover-placa: pasta1..3 and arquivo01..30.txt (the label of "arquivoNN.txt" wraps in two lines)
+    static bool makeMeasuredFixture(const QString& path) {
+        QDir d(path);
+        for(const char* n : {"pasta1", "pasta2", "pasta3"}) if(!d.mkdir(QString::fromUtf8(n))) return false;
+        for(int i = 1; i <= 30; ++i) if(!writeFile(d.filePath(QStringLiteral("arquivo%1.txt").arg(i, 2, 10, QLatin1Char('0'))), 3)) return false;
+        return writeFile(d.filePath(QStringLiteral("zzarquivogrande.txt")), 3);   // wraps in two label lines in the 88 px cell
+    }
+    void mediumPlateIsTheMeasuredSize_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void mediumPlateIsTheMeasuredSize() {
+        QFETCH(bool, dark);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid() && makeMeasuredFixture(dir.path()));
+        auto w = open(dark, "m", dir.path());
+        auto* list = qobject_cast<QListView*>(w.child);
+        QVERIFY(list);
+        QTRY_VERIFY(w.view->model()->rowCount() == 34);
+        const ExplorerContentTokens t = explorerContentTokens(dark);
+        // Windows: 74 x 68 with a one-line label, 74 x 83 with two. The width is applied; the height is the one that covers libfm's label,
+        // which sits 3-4 px lower than Explorer's (Windows height + 3 / + 4: 71 / 87), see hover-states.md
+        const struct { int row; int h; } cases[] = {{1, 71}, {3, 71}, {33, 87}};
+        for(const auto& c : cases) {
+            const QModelIndex idx = rowIdx(w, c.row);
+            const QRect plate = explorerCellPlateRect(list, idx);
+            QVERIFY2(plate.width() == 74 && plate.height() == c.h,
+                     qPrintable(QStringLiteral("%1: plate %2 x %3, want 74 x %4").arg(idx.data().toString()).arg(plate.width()).arg(plate.height()).arg(c.h)));
+            const QRect cell = list->visualRect(idx);
+            QVERIFY2(plate.left() >= cell.left() && plate.right() <= cell.right() && plate.top() >= cell.top() && plate.bottom() <= cell.bottom(), "inside the cell");
+            hoverRow(w, c.row, plate.center());
+            const QImage img = grabUntil(w.child->viewport(), plate.center() - QPoint(0, 10), t.hover);
+            // the lit pixels are exactly the plate: the first / last row and column inside, one pixel outside is the background
+            QCOMPARE(hex(at(img, QPoint(plate.center().x(), plate.top() + 1))), hex(t.hover));
+            QCOMPARE(hex(at(img, QPoint(plate.center().x(), plate.bottom() - 1))), hex(t.hover));
+            QCOMPARE(hex(at(img, QPoint(plate.left() + 1, plate.center().y()))), hex(t.hover));
+            QCOMPARE(hex(at(img, QPoint(plate.right() - 1, plate.center().y()))), hex(t.hover));
+            QCOMPARE(hex(at(img, QPoint(plate.center().x(), plate.bottom() + 1))), hex(t.background));
+            QCOMPARE(hex(at(img, QPoint(plate.left() - 1, plate.center().y()))), hex(t.background));
+            QCOMPARE(hex(at(img, QPoint(plate.right() + 1, plate.center().y()))), hex(t.background));
+            // the label's ink stays inside the plate (the plate is not shorter than the text it lights)
+            const QImage plain = [&] { away(w); return grabSettled(w.child->viewport()); }();
+            const QRect below(plate.left(), plate.bottom() + 1, plate.width(), 4);
+            for(int y = below.top(); y <= below.bottom(); ++y)
+                for(int x = below.left(); x <= below.right(); x += 3)
+                    QVERIFY2(at(plain, QPoint(x, y)) == t.background, qPrintable(QStringLiteral("ink below the plate of %1 at %2,%3").arg(idx.data().toString()).arg(x).arg(y)));
+        }
+    }
+
+    // ---- w17: a folder's infotip lists its contents (measured: creation date, size, up to 3 folders, up to 3 files ending in "...") --------
+    void infoTipListsTheFolderContents() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const qint64 m = QDateTime(QDate(2026, 11, 26), QTime(20, 42)).toSecsSinceEpoch();
+        const QString date = QStringLiteral("26/11/2026 20:42");
+        const QString full = dir.filePath(QStringLiteral("pasta-cheia"));
+        QVERIFY(QDir().mkpath(full + QStringLiteral("/alfa")));
+        QVERIFY(QDir().mkpath(full + QStringLiteral("/beta")));
+        QVERIFY(QDir().mkpath(full + QStringLiteral("/gama")));
+        for(int i : {10, 2, 1, 3}) QVERIFY(writeFile(full + QStringLiteral("/arquivo%1.txt").arg(i), 1000));
+        QVERIFY(writeFile(full + QStringLiteral("/alfa/dentro.bin"), 14000));   // the size is the whole tree
+        QVERIFY(writeFile(full + QStringLiteral("/.oculto"), 5));                // hidden: counted in the size, never listed
+        const quint64 total = 4 * 1000 + 14000 + 5;
+        const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
+        const QString want = QStringLiteral("Data da criação: ") + date + QStringLiteral("\nTamanho: ") + explorerInfoTipSize(total, pt)
+                           + QStringLiteral("\nPastas: alfa, beta, gama\nArquivos: arquivo1.txt, arquivo2.txt, arquivo3.txt, ...");   // natural order: 2 before 10
+        QString got;
+        for(int i = 0; i < 20 && got != want; ++i) got = explorerInfoTipText(QStringLiteral("pasta-cheia"), true, 0, m, m, full);
+        QCOMPARE(got, want);
+        // exactly three names of a kind: no ellipsis; one kind only: no line for the other
+        const QString few = dir.filePath(QStringLiteral("poucos"));
+        QVERIFY(QDir().mkpath(few + QStringLiteral("/b")));
+        QVERIFY(QDir().mkpath(few + QStringLiteral("/a")));
+        QVERIFY(QDir().mkpath(few + QStringLiteral("/c")));
+        QString gotFew;
+        const QString wantFew = QStringLiteral("Data da criação: ") + date + QStringLiteral("\nTamanho: 0 bytes\nPastas: a, b, c");
+        for(int i = 0; i < 20 && gotFew != wantFew; ++i) gotFew = explorerInfoTipText(QStringLiteral("poucos"), true, 0, m, m, few);
+        QCOMPARE(gotFew, wantFew);
+        QVERIFY(QDir().mkpath(few + QStringLiteral("/d")));
+        QString gotMore;
+        for(int i = 0; i < 20 && !gotMore.contains(QStringLiteral("a, b, c, ...")); ++i) gotMore = explorerInfoTipText(QStringLiteral("poucos"), true, 0, m, m, few);
+        QVERIFY2(gotMore.endsWith(QStringLiteral("Pastas: a, b, c, ...")), qPrintable(gotMore));
+        // a link to a folder is not followed for the size (a loop would never end)
+        QVERIFY(QFile::link(full, few + QStringLiteral("/laco")));
+        QString gotLink;
+        for(int i = 0; i < 20 && !gotLink.contains(QStringLiteral("Pastas:")); ++i) gotLink = explorerInfoTipText(QStringLiteral("poucos"), true, 0, m, m, few);
+        QVERIFY2(gotLink.contains(QStringLiteral("Tamanho: ")), qPrintable(gotLink));
+    }
+
+    // ---- w17: the item infotip box (Windows 11, .state/p8/w11-ref/2-tooltips) ---------------------------------------------------------
+    static QWidget* visibleTip() {
+        for(QWidget* t : QApplication::topLevelWidgets()) if(t->isVisible() && t->inherits("QTipLabel")) return t;
+        return nullptr;
+    }
+    // the real help event over the item named `name`; returns the grabbed tip label (null image when none appeared)
+    QImage itemTip(Win& w, const QString& name, QPoint* globalPos = nullptr, QRect* tipRect = nullptr) {
+        QToolTip::hideText();
+        int row = -1;
+        for(int r = 0; r < w.view->model()->rowCount(); ++r) if(rowIdx(w, r).data().toString() == name) row = r;
+        if(row < 0) return QImage();
+        const QPoint pos = plateOf(w, row).center();
+        const QPoint global = w.child->viewport()->mapToGlobal(pos);
+        if(globalPos) *globalPos = global;
+        QHelpEvent ev(QEvent::ToolTip, pos, global);
+        for(int i = 0; i < 20; ++i) {   // the folder tip asks the file system through a bounded worker: a loaded machine may need a second go
+            QApplication::sendEvent(w.child->viewport(), &ev);
+            QTest::qWait(30);
+            if(QWidget* tip = visibleTip()) {
+                if(i < 3 && name.startsWith(QLatin1String("pasta")) && !tip->isVisible()) continue;
+                if(tipRect) *tipRect = QRect(tip->pos(), tip->size());
+                if(qEnvironmentVariableIsSet("W17H_DEBUG")) { const QFontMetrics fm(tip->font()); qInfo() << "TIP" << tip->font().family() << tip->font().pointSizeF() << tip->font().pixelSize() << "lineSpacing" << fm.lineSpacing() << "height" << fm.height() << "leading" << fm.leading() << "widest" << [&] { int m = 0; for(const QString& l : static_cast<QLabel*>(tip)->text().split(QLatin1Char('\n'))) m = qMax(m, fm.horizontalAdvance(l)); return m; }() << "margin" << static_cast<QLabel*>(tip)->margin() << tip->contentsMargins() << tip->size() << tip->styleSheet(); }
+                return tip->grab().toImage();
+            }
+        }
+        return QImage();
+    }
+    // the tip is a text box: its size is that of the text (a QLabel) plus the frame; the Windows box is 15 px per line + 5 high and the
+    // widest line + 14 wide (inked text starts 6-7 px from the left border and ends ~7 px from the right one)
+    void itemTipBoxIsTheMeasuredOne_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void itemTipBoxIsTheMeasuredOne() {
+        QFETCH(bool, dark);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QVERIFY(writeFile(dir.filePath(QStringLiteral("texto.txt")), 11));
+        QVERIFY(writeFile(dir.filePath(QStringLiteral("grande.bin")), 5 * 1024 * 1024));
+        QVERIFY(QDir().mkdir(dir.filePath(QStringLiteral("pasta-vazia"))));
+        QVERIFY(QDir().mkpath(dir.filePath(QStringLiteral("pasta-cheia/alfa"))));
+        QVERIFY(writeFile(dir.filePath(QStringLiteral("pasta-cheia/a.txt")), 3));
+        QImage pic(640, 480, QImage::Format_RGB32);
+        pic.fill(Qt::blue);
+        QVERIFY(pic.save(dir.filePath(QStringLiteral("imagem.png"))));
+        auto w = open(dark, "details", dir.path());
+        QTRY_VERIFY(w.view->model()->rowCount() == 5);
+        const QColor bg = dark ? QColor("#2b2b2b") : QColor("#f9f9f9"), border = dark ? QColor("#767676") : QColor("#e5e5e5"), ink = dark ? QColor("#ffffff") : QColor("#575757");
+        for(const QString name : {QStringLiteral("texto.txt"), QStringLiteral("pasta-vazia"), QStringLiteral("pasta-cheia"), QStringLiteral("imagem.png")}) {
+            QRect rect;
+            QPoint global;
+            const QImage img = itemTip(w, name, &global, &rect);
+            QVERIFY2(!img.isNull(), qPrintable(name + QStringLiteral(": no tip")));
+            int tipRow = -1;
+            for(int r = 0; r < w.view->model()->rowCount(); ++r) if(rowIdx(w, r).data().toString() == name) tipRow = r;
+            const QString tip = rowIdx(w, tipRow).data(Qt::ToolTipRole).toString();
+            const int lines = tip.count(QLatin1Char('\n')) + 1;
+            const double dpr = img.devicePixelRatio();
+            const QSize logical(int(std::lround(img.width() / dpr)), int(std::lround(img.height() / dpr)));
+            QVERIFY2(logical.height() == 15 * lines + 5, qPrintable(QStringLiteral("%1: %2 lines, box %3 x %4, measured height %5").arg(name).arg(lines).arg(logical.width()).arg(logical.height()).arg(15 * lines + 5)));
+            QCOMPARE(hex(at(img, QPoint(logical.width() / 2, 0))), hex(border));                       // the 1 px border: top, bottom, left, right
+            QCOMPARE(hex(at(img, QPoint(logical.width() / 2, logical.height() - 1))), hex(border));
+            QCOMPARE(hex(at(img, QPoint(0, logical.height() / 2))), hex(border));
+            QCOMPARE(hex(at(img, QPoint(logical.width() - 1, logical.height() / 2))), hex(border));
+            QCOMPARE(hex(at(img, QPoint(1, logical.height() / 2))), hex(bg));
+            QCOMPARE(hex(at(img, QPoint(logical.width() - 2, logical.height() / 2))), hex(bg));
+            // ink: the text colour is the measured one and starts 6-7 px from the left border
+            int firstInkX = -1;
+            bool inkColor = false;
+            for(int x = 2; x < logical.width() - 2 && firstInkX < 0; ++x)
+                for(int y = 2; y < logical.height() - 2; ++y) {
+                    const QColor c = at(img, QPoint(x, y));
+                    if(c != bg) { firstInkX = x; break; }
+                }
+            for(int y = 2; y < logical.height() - 2 && !inkColor; ++y)
+                for(int x = 2; x < logical.width() - 2; ++x) if(at(img, QPoint(x, y)) == ink) { inkColor = true; break; }
+            QVERIFY2(inkColor, qPrintable(QStringLiteral("%1: no pixel of the measured ink %2").arg(name, hex(ink))));
+            // (a fractional DPR hints the first stem one logical pixel later)
+            QVERIFY2(firstInkX >= 6 && firstInkX <= (dpr == 1.0 ? 8 : 9), qPrintable(QStringLiteral("%1: ink starts %2 px from the border, measured 6-7").arg(name).arg(firstInkX)));
+            // Windows: the box's top-left corner is the pointer + (0, 18)
+            // (a pointer near the screen edge gets a moved box: at 1.5x / 2x the 800x600 device-pixel offscreen screen holds only part of the window)
+            if(QGuiApplication::primaryScreen()->availableGeometry().contains(QRect(global + QPoint(0, 18), rect.size()))) QCOMPARE(rect.topLeft(), global + QPoint(0, 18));
+        }
+    }
+
+    void noItemTooltipSettingSuppressesTheTip() {
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        settings.setNoItemTooltip(true);
+        auto w = open(false, "details");
+        QTRY_VERIFY(w.view->model()->rowCount() >= 8);
+        const QImage tip = itemTip(w, QStringLiteral("notas.txt"));
+        settings.setNoItemTooltip(false);
+        QVERIFY2(tip.isNull(), "Preferences > no item tooltip: no tip");
+        QToolTip::hideText();
+        auto w2 = open(false, "details");
+        QTRY_VERIFY(w2.view->model()->rowCount() >= 8);
+        QVERIFY(!itemTip(w2, QStringLiteral("notas.txt")).isNull());   // and back on
+    }
+
+    // ---- captures for the eye (not a check): W17H_CAPTURE_DIR=<dir> saves one PNG per mode / theme with the hover, selected and ------
+    // selected+hover states of the measured fixture; the DPR is the one of the run (QT_SCALE_FACTOR)
+    void captureStates() {
+        const QString out = qEnvironmentVariable("W17H_CAPTURE_DIR");
+        if(out.isEmpty()) QSKIP("set W17H_CAPTURE_DIR to save the captures");
+        for(const bool dark : {false, true})
+            for(const char* m : {"xl", "l", "m", "s", "list", "details"}) captureOne(out, dark, QString::fromLatin1(m));
+    }
+    void captureOne(const QString& out, bool dark, const QString& mode) {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid() && makeMeasuredFixture(dir.path()));
+        QImage tiny(24, 18, QImage::Format_RGB32);
+        tiny.fill(QColor(30, 90, 200));
+        QVERIFY(tiny.save(dir.filePath(QStringLiteral("foto.png"))));
+        QVERIFY(QDir().mkpath(dir.filePath(QStringLiteral("pasta2/alfa"))) && writeFile(dir.filePath(QStringLiteral("pasta2/a.txt")), 1800) && writeFile(dir.filePath(QStringLiteral("pasta2/b.txt")), 20));
+        auto w = open(dark, mode.toLatin1().constData(), dir.path(), 560);
+        QVERIFY(w.child);
+        QTRY_VERIFY(w.view->model()->rowCount() >= 30);
+        const QString base = QDir(out).filePath(QStringLiteral("%1-%2-dpr%3").arg(QLatin1String(dark ? "dark" : "light"), mode, QString::number(QGuiApplication::primaryScreen()->devicePixelRatio())));
+        QVERIFY(QDir().mkpath(out));
+        if(mode == QLatin1String("details")) {   // the infotips (one per kind), Details only: the box does not depend on the mode
+            for(const char* n : {"pasta2", "pasta1", "arquivo01.txt", "foto.png"}) {
+                const QImage tip = itemTip(w, QString::fromLatin1(n));
+                QVERIFY2(!tip.isNull(), n);
+                QVERIFY(tip.save(QStringLiteral("%1-tip-%2.png").arg(base, QString::fromLatin1(n))));
+            }
+            QToolTip::hideText();
+        }
+        w.child->setFocus();
+        auto* sel = w.child->selectionModel();
+        // rows 0 and 1 (current) selected, hover on row 2: all inside the first screen of every mode (Extra large icons do not scroll)
+        sel->select(rowIdx(w, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        sel->select(rowIdx(w, 1), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        sel->setCurrentIndex(rowIdx(w, 1), QItemSelectionModel::NoUpdate);
+        hoverRow(w, 2, plateOf(w, 2).center());              // hover on an unselected item next to the selection
+        QTest::qWait(150);
+        QVERIFY(w.child->viewport()->grab().save(base + QStringLiteral("-hover.png")));
+        hoverRow(w, 0, plateOf(w, 0).center());              // hover on a selected, non-current item (the emphasised look)
+        QTest::qWait(150);
+        QVERIFY(w.child->viewport()->grab().save(base + QStringLiteral("-selhover.png")));
+        away(w);
+    }
+
+    // F-04, the other triggers: a sort and a keyboard scroll with the pointer parked
+    void hoverFollowsASortAndAKeyScroll_data() {
+        QTest::addColumn<QString>("mode");
+        for(const char* m : {"details", "m", "list"}) QTest::newRow(m) << QString::fromLatin1(m);
+    }
+    void hoverFollowsASortAndAKeyScroll() {
+        if(!realPointer()) QSKIP("real pointer events need DPR 1 on the 800x600 offscreen screen");
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 300; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo-%1.txt").arg(i, 3, 10, QLatin1Char('0'))), 3));
+        auto w = open(false, mode.toLatin1().constData(), dir.path(), 520);
+        QVERIFY(w.child);
+        QTRY_VERIFY(w.view->model()->rowCount() == 300);
+        w.view->model()->sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);   // the folder's sort order outlives the previous window
+        QTest::qWait(250);
+        const QPoint pos = plateOf(w, 3).center();
+        QTest::mouseMove(w.child->viewport(), pos);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+        const QPoint global = QCursor::pos();
+        const QString before = rowIdx(w, hoverUnderCursor(w) - 1).data().toString();
+        QCOMPARE(before, QStringLiteral("arquivo-003.txt"));
+        // sort by name, descending: another item is under the parked pointer
+        w.view->model()->sort(Fm::FolderModel::ColumnFileName, Qt::DescendingOrder);
+        QTest::qWait(250);
+        QCOMPARE(QCursor::pos(), global);
+        QTRY_VERIFY2(hoverUnderCursor(w) > 0 && rowIdx(w, hoverUnderCursor(w) - 1).data().toString() != before, "the sort moved another item under the pointer");
+        const int afterSort = hoverUnderCursor(w);
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), afterSort);
+        // a keyboard scroll (End / PageDown move the view without any pointer event)
+        w.child->setFocus();
+        w.child->selectionModel()->setCurrentIndex(rowIdx(w, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTest::keyClick(w.child, Qt::Key_End);
+        QTest::qWait(250);
+        QCOMPARE(QCursor::pos(), global);
+        QVERIFY2(w.child->verticalScrollBar()->value() > 0 || w.child->horizontalScrollBar()->value() > 0, "the keyboard scrolled");
+        QTRY_COMPARE(w.child->property("explorerHoverRow").toInt(), hoverUnderCursor(w));
+    }
+
     // ---- F-03: the infotip's words and units go through tr() --------------------------------------------------------------------------
     void infoTipIsTranslated() {
         QCoreApplication::removeTranslator(&translator_);
@@ -661,6 +936,10 @@ private Q_SLOTS:
         const QString pic = explorerInfoTipText(QStringLiteral("foto-azul.png"), false, 5002, m, m, png);
         const QString dir = explorerInfoTipText(QStringLiteral("Alfa"), true, 0, m, m, fixture_.path() + QStringLiteral("/Alfa"));
         const QString med = explorerInfoTipText(QStringLiteral("musica.mp3"), false, 4096, m, m, QString());
+        QTemporaryDir content;
+        QVERIFY(content.isValid() && QDir().mkpath(content.filePath(QStringLiteral("p/sub"))) && writeFile(content.filePath(QStringLiteral("p/f.txt")), 20));
+        QString full;
+        for(int i = 0; i < 20 && !full.contains(QStringLiteral("Files:")); ++i) full = explorerInfoTipText(QStringLiteral("p"), true, 0, m, m, content.filePath(QStringLiteral("p")));
         QLocale::setDefault(previous);
         QCoreApplication::removeTranslator(&en);
         QVERIFY(QCoreApplication::installTranslator(&translator_));
@@ -668,6 +947,7 @@ private Q_SLOTS:
         QCOMPARE(pic, QStringLiteral("Item type: PNG File\nDimensions: 256 x 180\nSize: 4.88 KB"));
         QCOMPARE(dir, QStringLiteral("Date created: 25/11/2026 21:26\nEmpty folder"));
         QCOMPARE(med, QStringLiteral("Item type: MP3 File\nSize: 4.00 KB"));
+        QCOMPARE(full, QStringLiteral("Date created: 25/11/2026 21:26\nSize: 20 bytes\nFolders: sub\nFiles: f.txt"));
     }
 };
 
