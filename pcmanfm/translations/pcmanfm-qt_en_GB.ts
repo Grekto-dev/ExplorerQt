@@ -7198,6 +7198,26 @@ Deseja excluí-lo permanentemente?</source>
 
 Do you want to permanently delete it?</translation>
     </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>and %1 more</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>The item changed after you answered and was not deleted:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>The items changed after you answered and were not deleted:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAppChooser</name>
@@ -7458,6 +7478,26 @@ Do you still want to merge this folder</translation>
     <message>
         <source>Novo(a) %1</source>
         <translation>New %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Not all items were renamed (%1 of %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Could not rename: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>and %1 more</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Not attempted: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Items that were already renamed keep their new names.</translation>
     </message>
 </context>
 <context>

@@ -1347,3 +1347,18 @@ add("PCManFM::ExplorerContextMenu", [
     ("Ocultos por último", "Hidden last"),
     ("Diferenciar maiúsculas e minúsculas", "Case-sensitive"),
 ])
+# w18-fix: permanent deletions noted for a Lixeira operation that were not carried out (the file changed), and a batch rename that stopped half way
+add("PCManFM::ExplorerFilePrompts", [
+    ("O item mudou depois da sua resposta e não foi excluído:", "The item changed after you answered and was not deleted:"),
+    ("Os itens mudaram depois da sua resposta e não foram excluídos:", "The items changed after you answered and were not deleted:"),
+    ("e mais %1", "and %1 more"),
+    ("Excluir", "Delete"),
+    ("OK", "OK"),
+])
+add("ExplorerRenamePrompts", [
+    ("Nem todos os itens foram renomeados (%1 de %2).", "Not all items were renamed (%1 of %2)."),
+    ("Não foi possível renomear: %1", "Could not rename: %1"),
+    ("Não foram tentados: %1", "Not attempted: %1"),
+    ("e mais %1", "and %1 more"),
+    ("Os itens já renomeados continuam com o novo nome.", "Items that were already renamed keep their new names."),
+])
