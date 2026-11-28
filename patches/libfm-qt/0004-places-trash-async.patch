@@ -1,0 +1,96 @@
+diff -ruN a/src/placesmodel.cpp b/src/placesmodel.cpp
+--- a/src/placesmodel.cpp
++++ b/src/placesmodel.cpp
+@@ -151,6 +151,10 @@
+ }
+ 
+ PlacesModel::~PlacesModel() {
++    if(trashCheck_) { // the callback of the pending query finds the model gone through its QPointer
++        g_cancellable_cancel(trashCheck_);
++        g_clear_object(&trashCheck_);
++    }
+     if(volumeMonitor) {
+         g_signal_handlers_disconnect_by_func(volumeMonitor, (gpointer)G_CALLBACK(onVolumeAdded), this);
+         g_signal_handlers_disconnect_by_func(volumeMonitor, (gpointer)G_CALLBACK(onVolumeRemoved), this);
+@@ -214,16 +218,40 @@
+ }
+ 
+ void PlacesModel::createTrashItem() {
+-    GFile* gf;
+-    gf = g_file_new_for_uri("trash:///");
+-    // check if trash is supported by the current vfs
+-    // if gvfs is not installed, this can be unavailable.
+-    if(!g_file_query_exists(gf, nullptr)) {
++    // Check if trash is supported by the current vfs (if gvfs is not installed, this can be unavailable). The query goes to gvfsd-trash, which
++    // can be stuck for good (a network mount that does not answer): asked here, on the GUI thread, it froze the application before the first
++    // window. It runs on a pool thread and the item is added when (if) the answer comes.
++    trashWanted_ = true;
++    if(trashItem_ || trashCheck_) {
++        return;
++    }
++    trashCheck_ = g_cancellable_new();
++    GTask* task = g_task_new(nullptr, trashCheck_, onTrashChecked, new QPointer<PlacesModel>(this));
++    g_task_run_in_thread(task, [](GTask* t, gpointer, gpointer, GCancellable* cancellable) {
++        GFile* gf = g_file_new_for_uri("trash:///");
++        const gboolean exists = g_file_query_exists(gf, cancellable);
+         g_object_unref(gf);
+-        trashItem_ = nullptr;
+-        trashMonitor_ = nullptr;
++        g_task_return_boolean(t, exists);
++    });
++    g_object_unref(task);
++}
++
++// static; runs in the thread that created the task (the GUI thread, through the GLib main context Qt integrates)
++void PlacesModel::onTrashChecked(GObject* /*source*/, GAsyncResult* res, gpointer userData) {
++    QPointer<PlacesModel>* guard = static_cast<QPointer<PlacesModel>*>(userData);
++    PlacesModel* _this = guard->data();
++    delete guard;
++    if(!_this) { // the model is gone: nothing to update
+         return;
+     }
++    g_clear_object(&_this->trashCheck_);
++    if(g_task_propagate_boolean(G_TASK(res), nullptr) && _this->trashWanted_ && !_this->trashItem_) {
++        _this->addTrashItem();
++    }
++}
++
++void PlacesModel::addTrashItem() {
++    GFile* gf = g_file_new_for_uri("trash:///");
+     trashItem_ = new PlacesModelItem("user-trash", tr("Trash"), Fm::FilePath::fromUri("trash:///"));
+ 
+     trashMonitor_ = g_file_monitor_directory(gf, G_FILE_MONITOR_NONE, nullptr, nullptr);
+@@ -260,6 +288,7 @@
+         }
+     }
+     else {
++        trashWanted_ = false; // a pending query's answer is ignored (setShowTrash(true) before it arrives makes it wanted again)
+         if(trashItem_) {
+             if(trashUpdateTimer_) {
+                 trashUpdateTimer_->stop();
+diff -ruN a/src/placesmodel.h b/src/placesmodel.h
+--- a/src/placesmodel.h
++++ b/src/placesmodel.h
+@@ -109,6 +109,9 @@
+     void createTrashItem();
+ 
+ private:
++    void addTrashItem();
++    static void onTrashChecked(GObject* source, GAsyncResult* res, gpointer userData);
++
+     void loadBookmarks();
+ 
+     static void onVolumeAdded(GVolumeMonitor* monitor, GVolume* volume, PlacesModel* pThis);
+@@ -128,7 +131,11 @@
+     QStandardItem* placesRoot;
+     QStandardItem* devicesRoot;
+     QStandardItem* bookmarksRoot;
+-    PlacesModelItem* trashItem_;
++    PlacesModelItem* trashItem_ = nullptr;
++    // The question "does this VFS have trash:///?" is asked on a pool thread (a stuck gvfsd-trash must not freeze the GUI thread in the
++    // constructor, before any window): the pending query and whether the item is still wanted when the answer arrives.
++    GCancellable* trashCheck_ = nullptr;
++    bool trashWanted_ = true;
+     GFileMonitor* trashMonitor_;
+     QTimer* trashUpdateTimer_;
+     PlacesModelItem* desktopItem;
