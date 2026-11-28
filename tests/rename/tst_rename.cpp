@@ -1362,6 +1362,55 @@ private Q_SLOTS:
         QCOMPARE(got, want);
         QTRY_COMPARE(selectedCount(w), 3);                                     // the same three items stay selected
     }
+    // X2 (w17 review): a batch that stops half way keeps what was renamed and SAYS which item failed and which were not tried
+    void aBatchThatFailsHalfWayTellsTheUserWhichItemsWereNotRenamed() {
+        Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s});
+        auto w = open(g.dir.path());
+        QWidget* e = f2OnSelection(w, {u"a.txt"_s, u"b.txt"_s, u"c.txt"_s}, QStringLiteral("a.txt"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("novo.txt"));
+        int calls = 0;
+        R::setRenameOverrideForTests([&calls](const Fm::FilePath& p, const QByteArray& n) {
+            if(++calls == 2) { R::OpResult r; r.outcome = R::Outcome::NoSpace; return r; }
+            return R::renameEntry(p, n);
+        });
+        QStringList titles, texts;
+        bool partialPlain = false;
+        QTimer poll;
+        connect(&poll, &QTimer::timeout, &poll, [&] {
+            ExplorerMessageBox* b = visibleBox();
+            if(!b) return;
+            QTest::qWait(60);
+            titles << b->spec().title;
+            texts << b->spec().text;
+            if(auto* l = b->findChild<QLabel*>(QStringLiteral("explorerMsgText"))) partialPlain = l->textFormat() == Qt::PlainText;
+            if(auto* ok = b->button(QMessageBox::Ok)) ok->click(); else b->reject();
+        });
+        poll.start(20);
+        QTest::keyClick(e, Qt::Key_Return);
+        QTRY_VERIFY(!editorOf(w));
+        QTRY_COMPARE_WITH_TIMEOUT(texts.size(), 2, 3000);
+        poll.stop();
+        QCOMPARE(texts[0], QStringLiteral("Não há espaço suficiente no disco para concluir esta operação."));            // the failing item's own box
+        QVERIFY2(texts[1].startsWith(QStringLiteral("Nem todos os itens foram renomeados (1 de 3).")), qPrintable(texts[1]));
+        QVERIFY2(texts[1].contains(QStringLiteral("Não foi possível renomear: b.txt")), qPrintable(texts[1]));
+        QVERIFY2(texts[1].contains(QStringLiteral("Não foram tentados: c.txt")), qPrintable(texts[1]));
+        QVERIFY2(texts[1].contains(QStringLiteral("continuam com o novo nome")), qPrintable(texts[1]));
+        QCOMPARE(titles[1], QStringLiteral("Renomear"));
+        QVERIFY(partialPlain);
+        QStringList got = outcome(g.dir.path()); got.sort();
+        QCOMPARE(got, (QStringList{u"b.txt <- b.txt"_s, u"c.txt <- c.txt"_s, u"novo (1).txt <- a.txt"_s}));      // what was renamed stays; nothing undone, nothing replaced
+    }
+    void thePartialRenameBoxNamesAreSafePlainTextAndTheListIsCapped() {
+        QStringList many;
+        for(int i = 0; i < 9; ++i) many << QStringLiteral("f%1.txt").arg(i);
+        auto box = R::partialRenameBox(nullptr, 2, 12, QStringLiteral("<b>x</b>\n") + QString(QChar(0x202E)) + QStringLiteral("gpj"), many);
+        const QString t = box->spec().text;
+        QVERIFY2(!t.contains(QChar(0x202E)) && t.count(QLatin1Char('\n')) == 3, qPrintable(t));                      // the name's own newline became U+FFFD: 4 rows, no more
+        QVERIFY2(t.contains(QStringLiteral("<b>x</b>")), qPrintable(t));                                         // kept as text
+        QVERIFY2(t.contains(QStringLiteral("f5.txt, e mais 3")) && !t.contains(QStringLiteral("f6.txt")), qPrintable(t));
+        QCOMPARE(box->spec().textFormat, Qt::PlainText);
+    }
     void aNumberTakenOutsideTheSelectionIsSkippedWithoutAQuestionAndNothingIsReplaced() {      // scenario F
         Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s, u"novo (2).txt"_s});
         auto w = open(g.dir.path());

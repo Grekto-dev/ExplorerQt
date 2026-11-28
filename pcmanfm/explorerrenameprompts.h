@@ -104,6 +104,8 @@ std::unique_ptr<ExplorerMessageBox> mergeFolderBox(QWidget* parent, const FileFa
 std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& item, const QString& holder);   // "Arquivo em Uso" / "Pasta em Uso"
 std::unique_ptr<ExplorerMessageBox> accessDeniedBox(QWidget* parent, const FileFacts& item, bool creating);
 std::unique_ptr<ExplorerMessageBox> failureBox(QWidget* parent, Outcome outcome, const QString& detail, bool creating);   // the rest
+// A batch of several renames that stopped half way (`renamed` of `total` done, `failed` could not be renamed, `untried` were never reached).
+std::unique_ptr<ExplorerMessageBox> partialRenameBox(QWidget* parent, int renamed, int total, const QString& failed, const QStringList& untried);
 FileFacts factsOf(const Fm::FilePath& path);
 QString processHolding(const Fm::FilePath& path);       // best effort: name of a process of this user that has the item open / as cwd; empty if none
 

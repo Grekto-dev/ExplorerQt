@@ -508,6 +508,27 @@ std::unique_ptr<ExplorerMessageBox> failureBox(QWidget* parent, Outcome outcome,
     return box;
 }
 
+// Several items renamed in one go and the batch stopped half way: what was renamed stays, the box says which item failed and which were not tried.
+std::unique_ptr<ExplorerMessageBox> partialRenameBox(QWidget* parent, int renamed, int total, const QString& failed, const QStringList& untried) {
+    constexpr int kListed = 6;
+    QString text = Tx::tr("Nem todos os itens foram renomeados (%1 de %2).").arg(renamed).arg(total)
+                   + QStringLiteral("\n") + Tx::tr("Não foi possível renomear: %1").arg(ExplorerSafeText::safeName(failed));
+    if(!untried.isEmpty()) {
+        QStringList shown;
+        for(int i = 0; i < untried.size() && i < kListed; ++i) shown << ExplorerSafeText::safeName(untried[i]);
+        QString list = shown.join(QStringLiteral(", "));
+        if(untried.size() > kListed) list += QStringLiteral(", ") + Tx::tr("e mais %1").arg(untried.size() - kListed);
+        text += QStringLiteral("\n") + Tx::tr("Não foram tentados: %1").arg(list);
+    }
+    text += QStringLiteral("\n") + Tx::tr("Os itens já renomeados continuam com o novo nome.");
+    std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Win32, ExplorerMessageBox::Severity::Warning, Tx::tr("Renomear")));
+    box->setText(text);
+    box->addButton(Tx::tr("OK"), ExplorerMessageBox::Role::Accept, QMessageBox::Ok);
+    box->setDefaultButton(QMessageBox::Ok);
+    box->setEscapeButton(QMessageBox::Ok);
+    return box;
+}
+
 // ================================================================== balloon
 static int gBalloonDurationMs = NameBalloon::kDefaultDurationMs;
 void NameBalloon::setDurationMs(int ms) { gBalloonDurationMs = ms > 0 ? ms : kDefaultDurationMs; }
@@ -834,12 +855,20 @@ CommitResult commitRenameMany(QWidget* dialogParent, const QList<BatchEntry>& en
         if(problem != NameProblem::None) return CommitResult::KeepEditing;
     }
     bool any = false;
+    int done = 0;
     for(int i = 0; i < entries.size(); ++i) {
         const BatchEntry& e = entries[i];
         Fm::FilePath final;
         const CommitResult r = commitRename(dialogParent, e.path, e.isDir, e.name, plan.names[i], &final);
-        if(r == CommitResult::Done) { any = true; if(renamed) renamed->append(final); }
-        else if(r != CommitResult::Unchanged) return any ? CommitResult::Cancelled : r;     // stop here: what was renamed stays
+        if(r == CommitResult::Done) { any = true; ++done; if(renamed) renamed->append(final); }
+        else if(r != CommitResult::Unchanged) {
+            if(!any) return r;
+            // stop here: what was renamed stays (nothing is undone) -- and the user is told which items were not
+            QStringList untried;
+            for(int j = i + 1; j < entries.size(); ++j) untried << entries[j].name;
+            partialRenameBox(dialogParent, done, int(entries.size()), e.name, untried)->exec();
+            return CommitResult::Cancelled;
+        }
     }
     return any ? CommitResult::Done : CommitResult::Unchanged;
 }
