@@ -45,6 +45,10 @@ check_hash core/untrashjob.cpp 57aae0bd1d79955e08703ef2c15dbb7c4515dd99a7b48cd9a
 check_hash placesmodel.h 13b15cae27e411e2955f44749cb00f64054e4dc4cdc1609473abcdbdc325d9e3
 check_hash placesmodel.cpp 2c1b8ee62a75aab8453a3284ec8ac5b54d52cb90cd75359164aba342ff91f0bb
 check_hash libfmqtglobals.h 4997bfe58f1ffcccdeae40ad3c96481c4ccf97a7dfd0835e9f1c30186fad9424
+check_hash core/terminal.cpp da601e59469176578f9385e8ae5d4d4edbca2aca1ba045b5b67f691876137fc7
+check_hash core/archiver.cpp 709c40dd6cf13478c770442960b2c6224ed01bc59eadaf3dc488e1da4b0129a8
+check_hash libfmqt.cpp 14d67a8370cae51bcac32cbe458451e8c3252293caeb7eb876a4192f8035bded
+check_hash CMakeLists.txt 41d445b8294423cdfa54ea41ff6fe2953130720fe1b87a2db4f203e54f1ded54
 license_hash="$(git -C "$SDK_SOURCE" show "$EXPECTED_REV:LICENSE" | sha256sum | cut -d' ' -f1)"
 if [[ "$license_hash" != "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d" ]]; then
     echo "Unexpected upstream license text hash: $license_hash" >&2
@@ -60,8 +64,14 @@ patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0001
 patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0002-cooperative-local-copy-pause.patch"
 patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0003-file-operation-data-safety.patch"
 patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0004-places-trash-async.patch"
+patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0005-runtime-data-dir.patch"
 
+# Self-contained binary: no absolute build path (source, build dir, prefix, SDK headers) may stay inside the .so
+# (assert/__FILE__ strings, debug info). The data directory is resolved at run time (patch 0005), never from the
+# build prefix. Later -ffile-prefix-map entries win, so the narrow ones come last.
+PREFIX_MAP="-ffile-prefix-map=$ROOT=worktree -ffile-prefix-map=$(readlink -f "$ROOT/.deps")=deps -ffile-prefix-map=$OVERLAY_SOURCE=libfm-qt-src -ffile-prefix-map=$BUILD_DIR=libfm-qt-build -ffile-prefix-map=$PREFIX=overlay"
 cmake -S "$OVERLAY_SOURCE" -B "$BUILD_DIR" -GNinja \
+    -DCMAKE_C_FLAGS="$PREFIX_MAP" -DCMAKE_CXX_FLAGS="$PREFIX_MAP" \
     -DCMAKE_MAKE_PROGRAM="$NINJA_BIN" \
     -DCMAKE_BUILD_TYPE="${LIBFMQT_OVERLAY_BUILD_TYPE:-Debug}" \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" \

@@ -190,6 +190,10 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
             os.symlink(os.readlink(p), lib / p.name)
         else:
             shutil.copy2(p, lib / p.name)
+    # libfm-qt6 finds terminals.list/archivers.list/translations at <its lib dir>/../share/libfm-qt6 (patch 0005)
+    fm_data = overlay / 'share/libfm-qt6'
+    if fm_data.is_dir():
+        shutil.copytree(fm_data, stage / 'share/libfm-qt6', dirs_exist_ok=True)
     shutil.copy2(binary, stage / 'libexec/win11-explorer-qt')
     for sub, p in plugins:
         (stage / 'plugins' / sub).mkdir(parents=True, exist_ok=True)

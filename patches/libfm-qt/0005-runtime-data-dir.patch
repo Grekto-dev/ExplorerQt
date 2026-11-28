@@ -1,0 +1,150 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -166,7 +166,9 @@
+ )
+ 
+ target_compile_definitions(${LIBFM_QT_LIBRARY_NAME}
+-    PRIVATE "LIBFM_QT_DATA_DIR=\"${LIBFM_QT_DATA_DIR}\""
++    # Fallback only: the data directory is resolved at run time from the location of the .so (core/datadir_p.h).
++    # Never the build prefix: a private copy must not point into the tree it was built in.
++    PRIVATE "LIBFM_QT_DATA_DIR=\"/usr/share/libfm-qt6\""
+             "GETTEXT_PACKAGE=\"\""
+     PUBLIC "QT_NO_KEYWORDS"
+ )
+--- a/src/core/archiver.cpp
++++ b/src/core/archiver.cpp
+@@ -1,5 +1,6 @@
+ #include "libfmqtglobals.h"
+ #include "archiver.h"
++#include "datadir_p.h"
+ 
+ #include <cstring>
+ #include <glib.h>
+@@ -139,7 +140,7 @@
+     // load all archivers on demand
+     if(allArchivers_.empty()) {
+         GKeyFile* kf = g_key_file_new();
+-        if(g_key_file_load_from_file(kf, LIBFM_QT_DATA_DIR "/archivers.list", G_KEY_FILE_NONE, nullptr)) {
++        if(g_key_file_load_from_file(kf, libfmDataFile("archivers.list").c_str(), G_KEY_FILE_NONE, nullptr)) {
+             gsize n_archivers;
+             CStrArrayPtr programs{g_key_file_get_groups(kf, &n_archivers)};
+             if(programs) {
+--- a/src/core/datadir_p.h
++++ b/src/core/datadir_p.h
+@@ -0,0 +1,53 @@
++/*
++ * Private helper: where does this libfm-qt6 read its OWN data files (terminals.list, archivers.list,
++ * translations/)?  Upstream bakes the absolute install prefix of the build into the binary
++ * (LIBFM_QT_DATA_DIR), so a private copy of the library stops finding them as soon as the tree it was
++ * built in is moved or removed.  Here the directory is resolved at run time from the location of the
++ * loaded libfm-qt6.so itself: "<dir of the .so>/../share/libfm-qt6" (the standard layout of the install
++ * prefix, so the data travels with the library).  Only when that directory does not exist does it fall
++ * back to the compiled-in LIBFM_QT_DATA_DIR (a system location, see src/CMakeLists.txt).
++ */
++#ifndef FM_CORE_DATADIR_P_H
++#define FM_CORE_DATADIR_P_H
++
++#include <dlfcn.h>
++#include <limits.h>
++#include <stdlib.h>
++#include <sys/stat.h>
++#include <string>
++
++namespace Fm {
++
++static void libfmDataDirMarker() {}  // any symbol of this shared object will do for dladdr()
++
++inline const std::string& libfmDataDir() {
++    static const std::string dir = [] {
++        Dl_info info;
++        if(dladdr(reinterpret_cast<void*>(&libfmDataDirMarker), &info) && info.dli_fname) {
++            char resolved[PATH_MAX];
++            if(realpath(info.dli_fname, resolved)) {
++                std::string path(resolved);
++                const auto slash = path.rfind('/');
++                if(slash != std::string::npos) {
++                    path.erase(slash);  // .../lib
++                    path += "/../share/libfm-qt6";
++                    char real[PATH_MAX];
++                    struct stat st;
++                    if(realpath(path.c_str(), real) && stat(real, &st) == 0 && S_ISDIR(st.st_mode)) {
++                        return std::string(real);
++                    }
++                }
++            }
++        }
++        return std::string(LIBFM_QT_DATA_DIR);
++    }();
++    return dir;
++}
++
++inline std::string libfmDataFile(const char* name) {
++    return libfmDataDir() + "/" + name;
++}
++
++}  // namespace Fm
++
++#endif  // FM_CORE_DATADIR_P_H
+--- a/src/core/terminal.cpp
++++ b/src/core/terminal.cpp
+@@ -1,4 +1,5 @@
+ #include "terminal.h"
++#include "datadir_p.h"
+ 
+ #include <glib.h>
+ #include <gio/gdesktopappinfo.h>
+@@ -37,7 +38,7 @@
+         || g_strcmp0(desktop_id.get(), "") == 0 || g_strcmp0(launch.get(), "") == 0) {
+         g_key_file_free(kf);
+         kf = g_key_file_new();
+-        if(g_key_file_load_from_file(kf, LIBFM_QT_DATA_DIR "/terminals.list", G_KEY_FILE_NONE, &error)
++        if(g_key_file_load_from_file(kf, libfmDataFile("terminals.list").c_str(), G_KEY_FILE_NONE, &error)
+            && g_key_file_has_group(kf, programName)) {
+             if (!desktop_id || g_strcmp0(desktop_id.get(), "") == 0) {
+                 desktop_id = CStrPtr{g_key_file_get_string(kf, programName, "desktop_id", nullptr)};
+@@ -131,7 +132,7 @@
+ std::vector<CStrPtr> internalTerminals() {
+     std::vector<CStrPtr> terminals;
+     GKeyFile* kf = g_key_file_new();
+-    if(g_key_file_load_from_file(kf, LIBFM_QT_DATA_DIR "/terminals.list", G_KEY_FILE_NONE, nullptr)) {
++    if(g_key_file_load_from_file(kf, libfmDataFile("terminals.list").c_str(), G_KEY_FILE_NONE, nullptr)) {
+         gsize n;
+         auto programs = g_key_file_get_groups(kf, &n);
+         terminals.reserve(terminals.capacity() + n);
+@@ -160,7 +161,7 @@
+     }
+     g_key_file_free(kf);
+     kf = g_key_file_new();
+-    if(g_key_file_load_from_file(kf, LIBFM_QT_DATA_DIR "/terminals.list", G_KEY_FILE_NONE, nullptr)) {
++    if(g_key_file_load_from_file(kf, libfmDataFile("terminals.list").c_str(), G_KEY_FILE_NONE, nullptr)) {
+         gsize n;
+         auto programs = g_key_file_get_groups(kf, &n);
+         terminals.reserve(terminals.capacity() + n);
+@@ -198,7 +199,7 @@
+        || g_strcmp0(open_arg.get(), "") == 0 || g_strcmp0(noclose_arg.get(), "") == 0) {
+         g_key_file_free(kf);
+         kf = g_key_file_new();
+-        if(g_key_file_load_from_file(kf, LIBFM_QT_DATA_DIR "/terminals.list", G_KEY_FILE_NONE, error)
++        if(g_key_file_load_from_file(kf, libfmDataFile("terminals.list").c_str(), G_KEY_FILE_NONE, error)
+            && g_key_file_has_group(kf, defaultTerminalName.c_str())) {
+             if(!program) {
+                 program = defaultTerminalName.c_str();
+--- a/src/libfmqt.cpp
++++ b/src/libfmqt.cpp
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include "libfmqt.h"
++#include "core/datadir_p.h"
+ #include <QLocale>
+ #include <QPixmapCache>
+ #include "core/thumbnailer.h"
+@@ -61,7 +62,7 @@
+     // turn on glib debug message
+     // g_setenv("G_MESSAGES_DEBUG", "all", true);
+     Fm::Thumbnailer::loadAll();
+-    (void)translator.load(QStringLiteral("libfm-qt_") + QLocale::system().name(), QStringLiteral(LIBFM_QT_DATA_DIR) + QStringLiteral("/translations"));
++    (void)translator.load(QStringLiteral("libfm-qt_") + QLocale::system().name(), QString::fromStdString(libfmDataDir()) + QStringLiteral("/translations"));
+ 
+     // FIXME: we keep the FmConfig data structure here to keep compatibility with legacy libfm API.
+     fm_config_init();

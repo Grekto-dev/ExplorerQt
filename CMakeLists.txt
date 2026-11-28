@@ -79,6 +79,10 @@ if(BUILD_TESTING)
     set_tests_properties(private-libfm-package-guards private-libfm-fixture-safety
         private-libfm-runtime-safety PROPERTIES
         ENVIRONMENT "L4_TEST_PREFIX=${_private_fm_prefix}")
+    add_test(NAME private-libfm-embedded-paths COMMAND ${Python3_EXECUTABLE}
+        ${PROJECT_SOURCE_DIR}/tests/test_embedded_paths.py -v)
+    set_tests_properties(private-libfm-embedded-paths PROPERTIES TIMEOUT 120
+        ENVIRONMENT "L4_TEST_PREFIX=${_private_fm_prefix}")
     add_test(NAME private-libfm-cache-selection COMMAND ${Python3_EXECUTABLE}
         ${PROJECT_SOURCE_DIR}/tests/test_private_libfm_cmake.py -v)
     set_tests_properties(private-libfm-cache-selection PROPERTIES
