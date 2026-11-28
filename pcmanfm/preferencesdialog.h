@@ -22,6 +22,7 @@
 #define PCMANFM_PREFERENCESDIALOG_H
 
 #include <QDialog>
+#include <QComboBox>
 #include "ui_preferences.h"
 #include <QString>
 
@@ -51,6 +52,7 @@ protected Q_SLOTS:
     void applySettings();
 
 private:
+    QComboBox* newTabOpens_ = nullptr;   // w20 (H6): "Abrir novas abas em: Início | Esta pasta" (Behavior/NewTabOpensHome)
     void initIconThemes(Settings& settings);
     void initArchivers(Settings& settings);
     void initDisplayPage(Settings& settings);

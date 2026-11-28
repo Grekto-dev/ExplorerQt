@@ -314,9 +314,72 @@ private Q_SLOTS:
         QVERIFY2(!tabs.contains(dead.path()), qPrintable(tabs.join(u","_s)));
         QVERIFY2(tabs.contains(home_ + u"/Documents"_s), qPrintable(tabs.join(u","_s)));
         hold->release();
+        QTRY_VERIFY_WITH_TIMEOUT(app().pendingTabPaths().isEmpty(), 10000);   // w20 (T1): the slow tab opens (in the open window) once it answers
         StartupGuard::setStatHookForTesting({});
         app().settings().setReopenLastTabs(false);
         opened->close();
+    }
+
+    // w20 (T1): a saved tab whose folder answers LATE (slow, not dead) is not lost: the window opens without it, the path is held as pending (and goes back
+    // to the saved session if the last window closes first) and the tab opens by itself when the stat() returns.
+    void aSlowSavedTabOpensWhenItAnswers() {
+        QTemporaryDir slow;
+        QVERIFY(slow.isValid());
+        const QByteArray slowPath = QFile::encodeName(slow.path());
+        auto hold = std::make_shared<QSemaphore>();
+        StartupGuard::setStatHookForTesting([hold, slowPath](const QByteArray& path) {
+            if(path == slowPath) hold->tryAcquire(1, 20000);   // slow: answers when the test lets it
+        });
+        const auto before = mainWindows();
+        app().settings().setReopenLastTabs(true);
+        app().settings().setTabPaths({slow.path(), home_ + u"/Documents"_s});
+        app().launchFiles(home_, {}, true, true);
+        QTRY_VERIFY_WITH_TIMEOUT(mainWindows().size() > before.size(), 12000);
+        MainWindow* opened = nullptr;
+        for(MainWindow* w : mainWindows()) if(!before.contains(w)) opened = w;
+        QVERIFY(opened);
+        const auto tabsOf = [&] {
+            QStringList tabs;
+            for(TabPage* page : opened->findChildren<TabPage*>()) if(page->path() && page->path().isNative()) tabs << QString::fromUtf8(page->path().localPath().get());
+            return tabs;
+        };
+        QVERIFY(!tabsOf().contains(slow.path()));
+        QVERIFY2(app().pendingTabPaths().contains(slow.path()), "waiting, not forgotten");
+        hold->release();                                               // the mount answers
+        QTRY_VERIFY_WITH_TIMEOUT(tabsOf().contains(slow.path()), 10000);
+        QVERIFY2(app().pendingTabPaths().isEmpty(), "opened: no longer pending");
+        StartupGuard::setStatHookForTesting({});
+        app().settings().setReopenLastTabs(false);
+        opened->close();
+    }
+
+    // w20 (T1): ... and when the session ends before the answer, the path stays in the saved tabs for the next start (no silent loss).
+    void aSlowSavedTabStaysInTheSessionWhenTheWindowClosesFirst() {
+        QTemporaryDir slow;
+        QVERIFY(slow.isValid());
+        const QByteArray slowPath = QFile::encodeName(slow.path());
+        auto hold = std::make_shared<QSemaphore>();
+        StartupGuard::setStatHookForTesting([hold, slowPath](const QByteArray& path) {
+            if(path == slowPath) hold->tryAcquire(1, 20000);
+        });
+        const auto before = mainWindows();
+        app().settings().setReopenLastTabs(true);
+        app().settings().setTabPaths({slow.path(), home_ + u"/Documents"_s});
+        app().launchFiles(home_, {}, true, true);
+        QTRY_VERIFY_WITH_TIMEOUT(mainWindows().size() > before.size(), 12000);
+        MainWindow* opened = nullptr;
+        for(MainWindow* w : mainWindows()) if(!before.contains(w)) opened = w;
+        QVERIFY(opened);
+        for(MainWindow* w : before) if(w->isVisible()) w->close();      // (windows of the earlier tests: the session ends with the LAST one)
+        opened->close();                                               // the last window closes while the mount has not answered
+        QVERIFY2(app().settings().tabPaths().contains(slow.path()), qPrintable(app().settings().tabPaths().join(u","_s)));
+        QVERIFY(app().settings().tabPaths().contains(home_ + u"/Documents"_s));
+        hold->release();
+        QTRY_VERIFY_WITH_TIMEOUT(app().pendingTabPaths().isEmpty(), 5000);   // answered with no window to open it in: back in the saved list
+        QVERIFY(app().settings().tabPaths().contains(slow.path()));
+        StartupGuard::setStatHookForTesting({});
+        app().settings().setReopenLastTabs(false);
+        app().settings().setTabPaths({});
     }
 
     // w19 integration: the Início page (home:///) is the new first tab. Its page reads ~/.local/share/recently-used.xbel and the store of the

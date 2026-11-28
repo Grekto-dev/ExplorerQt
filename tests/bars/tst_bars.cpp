@@ -844,7 +844,13 @@ private Q_SLOTS:
             while(n && n != from && (!focusable(n) || from->isAncestorOf(n))) n = forward ? n->nextInFocusChain() : n->previousInFocusChain();
             return n;
         };
-        QCOMPARE(step(adv, false), static_cast<QWidget*>(more));   // wrap-around: after the command bar comes the button again
+        // w20 (C1): the FIRST stop of the Tab chain, counted from the window itself, is the button (before Voltar), not the last one after "Ver mais"
+        QWidget* firstStop = w.nextInFocusChain();
+        while(firstStop && firstStop != &w && !focusable(firstStop)) firstStop = firstStop->nextInFocusChain();
+        QCOMPARE(firstStop, static_cast<QWidget*>(adv));
+        QWidget* second = step(adv, true);
+        QVERIFY(second && second != adv);
+        QVERIFY2(second != more && second != search, qPrintable(second->objectName()));
         QVERIFY2(step(search, true) != adv, "the search field no longer leads to the chevron");
         QVERIFY(adv->focusPolicy() == Qt::StrongFocus);
     }

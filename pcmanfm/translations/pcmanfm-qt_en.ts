@@ -1316,6 +1316,26 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>Mostrar arquivos usados recentemente</source>
         <translation>Show recently used files</translation>
     </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Open new tabs in:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Open new tabs in</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>This folder</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerMenuEditor</name>
@@ -5286,6 +5306,22 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Tema de ícones:</source>
         <translation>Icon theme:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>This folder</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Open new tabs in:</translation>
     </message>
 </context>
 <context>

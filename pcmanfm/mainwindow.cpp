@@ -1093,7 +1093,13 @@ void MainWindow::on_actionGo_triggered() {
 }
 
 void MainWindow::on_actionNewTab_triggered() {
-    addTab(Fm::FilePath::fromUri("home:///"));   // the "+" button and Ctrl+T open Início (measured on Windows 11: RESUMO §0 / frame 50)
+    // the "+" button and Ctrl+T open Início (measured on Windows 11: RESUMO §0 / frame 50) unless the user chose "Esta pasta" (Settings::newTabOpensHome)
+    TabPage* page = currentPage();
+    if(!static_cast<Application*>(qApp)->settings().newTabOpensHome() && page && page->path()) {
+        addTab(page->path());
+        return;
+    }
+    addTab(Fm::FilePath::fromUri("home:///"));
 }
 
 void MainWindow::on_actionNewWin_triggered() {
@@ -1716,6 +1722,15 @@ void MainWindow::closeEvent(QCloseEvent* event) {
         }
     }
     if(!otherWindowOpen) {
+        if(settings.reopenLastTabs()) {
+            // w20 (T1): the saved tabs that were still waiting for their (slow) folder to answer are not lost with the session
+            const QStringList pending = static_cast<Application*>(qApp)->pendingTabPaths();
+            for(const QString& path : pending) {
+                if(!tabPaths.contains(path)) {
+                    tabPaths.append(path);
+                }
+            }
+        }
         settings.setTabPaths(tabPaths);
         settings.setSplitViewTabsNum(splitNum);
     }

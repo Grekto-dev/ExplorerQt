@@ -18,16 +18,8 @@ namespace {
 QMutex g_hookMutex;
 std::function<void(const QByteArray&)> g_statHook;
 
-// Everything a worker touches; the workers keep a shared_ptr, so the caller may return (and the answer of a late worker be dropped).
-struct Shared {
-    QMutex mutex;
-    QWaitCondition changed;
-    std::vector<char> done;
-    int pending = 0;
-};
-
 struct Job {
-    std::shared_ptr<Shared> shared;
+    std::shared_ptr<SharedState> shared;
     int index;
     QByteArray path;
     std::function<void(const QByteArray&)> hook;
@@ -39,7 +31,23 @@ void setStatHookForTesting(std::function<void(const QByteArray&)> hook) {
     g_statHook = std::move(hook);
 }
 
-QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs) {
+bool LateAnswer::answered() const {
+    if(!state) {
+        return true;
+    }
+    QMutexLocker lock(&state->mutex);
+    return state->done[size_t(index)] != 0;
+}
+
+bool LateAnswer::exists() const {
+    if(!state) {
+        return true;
+    }
+    QMutexLocker lock(&state->mutex);
+    return state->exists[size_t(index)] != 0;
+}
+
+QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs, std::vector<LateAnswer>* late) {
     if(paths.isEmpty()) {
         return {};
     }
@@ -48,8 +56,9 @@ QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs) {
         QMutexLocker lock(&g_hookMutex);
         hook = g_statHook;
     }
-    auto shared = std::make_shared<Shared>();
+    auto shared = std::make_shared<SharedState>();
     shared->done.assign(size_t(paths.size()), 0);
+    shared->exists.assign(size_t(paths.size()), 0);
     shared->pending = int(paths.size());
     for(int i = 0; i < paths.size(); ++i) {
         auto* job = new Job{shared, i, QFile::encodeName(paths[i]), hook};
@@ -60,13 +69,12 @@ QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs) {
         const int rc = pthread_create(&thread, &attr, [](void* arg) -> void* {
             std::unique_ptr<Job> job(static_cast<Job*>(arg));
             if(job->hook) {
-                job->hook(job->path);
+                job->hook(job->path);   // the test seam stands for a slow stat(): once it returns the real one tells whether the path is there
             }
-            else {
-                struct stat st;
-                (void)::stat(job->path.constData(), &st);   // any answer (even ENOENT) is an answer
-            }
+            struct stat st;
+            const bool found = ::stat(job->path.constData(), &st) == 0;   // any answer (even ENOENT) is an answer
             QMutexLocker lock(&job->shared->mutex);
+            job->shared->exists[size_t(job->index)] = found ? 1 : 0;
             job->shared->done[size_t(job->index)] = 1;
             --job->shared->pending;
             job->shared->changed.wakeAll();
@@ -76,6 +84,7 @@ QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs) {
         if(rc != 0) {   // no thread to ask with: do not call the path dead
             delete job;
             QMutexLocker lock(&shared->mutex);
+            shared->exists[size_t(i)] = 1;
             shared->done[size_t(i)] = 1;
             --shared->pending;
         }
@@ -89,6 +98,9 @@ QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs) {
     for(int i = 0; i < paths.size(); ++i) {
         if(!shared->done[size_t(i)]) {
             silent.push_back(paths[i]);
+            if(late) {
+                late->push_back(LateAnswer{paths[i], shared, i});
+            }
         }
     }
     return silent;

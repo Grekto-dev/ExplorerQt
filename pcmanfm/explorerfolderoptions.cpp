@@ -260,10 +260,12 @@ private:
             showFrequent_->setChecked(defaults.showFrequent);
             restoreContextMenuStyle();
             restoreStatusInfo();
+            restoreNewTab();
         });
         buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
         buildIconSetRow(layout);            // must run right after it: stacks above that row (takes the row just added)
         buildStatusInfoRow(layout);         // stacks above the icon set row (takes the layout just added)
+        buildNewTabRow(layout);             // the same, one more: stacks above the status info row
         return page;
     }
 
@@ -327,6 +329,34 @@ private:
         layout->addLayout(stack);
         statusInfo_->setChecked(savedStatusInfo_);
     }
+    // w20 (H6) "Abrir novas abas em: [Início | Esta pasta]" (Behavior/NewTabOpensHome, default Início as measured on Windows 11): what "+", Ctrl+T and the
+    // double click on the tab strip open. Same shape as the rows around it: own control, own saved value, own apply step (read at each new tab: nothing to refresh).
+    void buildNewTabRow(QVBoxLayout* layout) {
+        savedNewTabHome_ = settings_.newTabOpensHome();
+        auto* below = layout->takeAt(layout->count() - 1);
+        auto* stack = new QVBoxLayout;
+        stack->setSpacing(4);
+        auto* row = new QHBoxLayout;
+        row->setSpacing(8);
+        auto* label = note(tr("Abrir novas abas em:"));
+        newTab_ = new QComboBox;
+        newTab_->setObjectName(QStringLiteral("newTabOpensHome"));
+        newTab_->setAccessibleName(tr("Abrir novas abas em"));
+        newTab_->addItem(tr("Início"), true);
+        newTab_->addItem(tr("Esta pasta"), false);
+        newTab_->setToolTip(tr("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início."));
+        row->addWidget(label);
+        row->addWidget(newTab_, 1);
+        stack->addLayout(row);
+        stack->addItem(below);
+        layout->addLayout(stack);
+        newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
+        connect(newTab_, &QComboBox::currentIndexChanged, this, [this] { updateDirty(); });
+    }
+    void restoreNewTab() { if(newTab_) newTab_->setCurrentIndex(0); }   // default: Início
+    bool newTabDirty() const { return newTab_ && newTab_->currentData().toBool() != savedNewTabHome_; }
+    void applyNewTab() { if(newTabDirty()) settings_.setNewTabOpensHome(newTab_->currentData().toBool()); }
+
     void restoreStatusInfo() { if(statusInfo_) statusInfo_->setChecked(false); }   // default: off
     bool statusInfoDirty() const { return statusInfo_ && statusInfo_->isChecked() != savedStatusInfo_; }
     void applyStatusInfo() { if(statusInfoDirty()) settings_.setCenteredStatusInfo(statusInfo_->isChecked()); }   // the windows follow in apply()
@@ -480,16 +510,11 @@ private:
     // Stacked MODAL over this window (Windows' property sheets open their child dialogs this way): this window and its pending choices stay as they are, OK /
     // Cancelar / Aplicar here are untouched, Esc closes only the top one. There is never a second Preferences window: one that is already up is raised.
     void openPreferences() {
-        for(auto* widget : QApplication::topLevelWidgets()) {
-            if(auto* prefs = qobject_cast<PreferencesDialog*>(widget); prefs && prefs->isVisible()) {
-                prefs->raise();
-                prefs->activateWindow();
-                return;
-            }
-        }
+        // w20 (D1): a Preferences window opened earlier WITHOUT an owner (from the menu) is not just raised -- Opções de Pasta is application-modal, so it would
+        // stay visible and inert: Application::preferences makes it this window's modal child.
         static_cast<Application*>(qApp)->preferences(QString(), this);
         for(auto* widget : QApplication::topLevelWidgets()) {
-            if(auto* prefs = qobject_cast<PreferencesDialog*>(widget); prefs && prefs->isVisible()) {
+            if(auto* prefs = qobject_cast<PreferencesDialog*>(widget); prefs && prefs->isVisible() && preferences_.data() != prefs) {
                 preferences_ = prefs;
                 connect(prefs, &QObject::destroyed, this, [this] { QTimer::singleShot(0, this, [this] { refreshAfterPreferences(); }); });
             }
@@ -502,7 +527,9 @@ private:
             saved_ = Options::read(settings_);
             savedClassicMenu_ = settings_.classicContextMenu();
             savedStatusInfo_ = settings_.centeredStatusInfo();
+            savedNewTabHome_ = settings_.newTabOpensHome();
             loadControls(saved_);
+            if(newTab_) newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
             if(classicMenu_) classicMenu_->setChecked(savedClassicMenu_);
             if(statusInfo_) statusInfo_->setChecked(savedStatusInfo_);
             updateDirty();
@@ -530,7 +557,7 @@ private:
     void updateDirty() {
         if(!apply_) return;
         apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
-                               || statusInfoDirty());
+                               || statusInfoDirty() || newTabDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Aplicar / OK.
         clear_->setEnabled(!clearPending_);
@@ -548,6 +575,7 @@ private:
         if(pendingMode_) settings_.setViewMode(*pendingMode_);
         applyContextMenuStyle();
         applyStatusInfo();
+        applyNewTab();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
         // The Início page's own state (ExplorerHomeStore, its own file): the page, when open, follows the store's signals.
@@ -587,6 +615,7 @@ private:
         saved_ = Options::read(settings_);
         savedClassicMenu_ = settings_.classicContextMenu();
         savedStatusInfo_ = settings_.centeredStatusInfo();
+        savedNewTabHome_ = settings_.newTabOpensHome();
         loadControls(saved_);
         return true;
     }
@@ -605,6 +634,8 @@ private:
     QPushButton* removeIcons_ = nullptr;
     QCheckBox* statusInfo_ = nullptr;
     bool savedStatusInfo_ = false;
+    QComboBox* newTab_ = nullptr;
+    bool savedNewTabHome_ = true;
     QTabWidget* tabs_ = nullptr;
     QPointer<QDialog> preferences_;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;

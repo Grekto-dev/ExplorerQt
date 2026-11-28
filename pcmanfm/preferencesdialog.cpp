@@ -201,6 +201,17 @@ void PreferencesDialog::initUiPage(Settings& settings) {
     ui.alwaysShowTabs->setChecked(settings.alwaysShowTabs());
     ui.showTabClose->setChecked(settings.showTabClose());
     ui.switchToNewTab->setChecked(settings.switchToNewTab());
+    if(!newTabOpens_) {
+        newTabOpens_ = new QComboBox(ui.uiPage);
+        newTabOpens_->setObjectName(QStringLiteral("newTabOpensHome"));
+        newTabOpens_->addItem(tr("Início"), true);
+        newTabOpens_->addItem(tr("Esta pasta"), false);
+        newTabOpens_->setToolTip(tr("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início."));
+        auto* label = new QLabel(tr("Abrir novas abas em:"), ui.uiPage);
+        label->setBuddy(newTabOpens_);
+        ui.formLayout_7->insertRow(3, label, newTabOpens_);   // right under "Switch to newly opened tab"
+    }
+    newTabOpens_->setCurrentIndex(settings.newTabOpensHome() ? 0 : 1);
     ui.reopenLastTabs->setChecked(settings.reopenLastTabs());
     ui.rememberWindowSize->setChecked(settings.rememberWindowSize());
     ui.fixedWindowWidth->setValue(settings.fixedWindowWidth());
@@ -401,6 +412,7 @@ void PreferencesDialog::applyUiPage(Settings& settings) {
     settings.setAlwaysShowTabs(ui.alwaysShowTabs->isChecked());
     settings.setShowTabClose(ui.showTabClose->isChecked());
     settings.setSwitchToNewTab(ui.switchToNewTab->isChecked());
+    if(newTabOpens_) settings.setNewTabOpensHome(newTabOpens_->currentData().toBool());
     settings.setReopenLastTabs(ui.reopenLastTabs->isChecked());
     settings.setRememberWindowSize(ui.rememberWindowSize->isChecked());
     settings.setFixedWindowWidth(ui.fixedWindowWidth->value());

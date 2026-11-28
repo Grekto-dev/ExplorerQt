@@ -1085,6 +1085,14 @@ public:
     }
 
     // Opções de Pasta > Geral: centred status-bar text with the item count and the free space of the folder's drive (off by default).
+    // w20 (H6): what "+", Ctrl+T and the tab strip's double click open: the Início page (default, as measured on Windows 11) or the current folder.
+    bool newTabOpensHome() const {
+        return newTabOpensHome_;
+    }
+    void setNewTabOpensHome(bool home) {
+        newTabOpensHome_ = home;
+    }
+
     bool centeredStatusInfo() const {
         return centeredStatusInfo_;
     }
@@ -1293,6 +1301,7 @@ private:
     bool searchhHidden_;
     bool classicContextMenu_ = false;
     bool centeredStatusInfo_ = false;
+    bool newTabOpensHome_ = true;
     bool windowsIconTheme_ = false;
     int maxSearchHistory_;
     QStringList namePatterns_;

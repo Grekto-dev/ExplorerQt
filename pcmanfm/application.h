@@ -27,6 +27,8 @@
 #include <libfm-qt6/editbookmarksdialog.h>
 #include <QVector>
 #include <QPointer>
+#include <vector>
+#include "startupguard.h"
 #include <QProxyStyle>
 #include <QTimer>
 #include <QTranslator>
@@ -83,6 +85,10 @@ public:
     bool underWayland() const {
       return underWayland_;
     }
+
+    // w20 (T1): saved tabs whose folder did not answer a stat() in the start-up budget. They are opened as soon as the answer comes and, until
+    // then, written back to the saved session when the last window closes (never dropped silently).
+    QStringList pendingTabPaths() const;
 
     // public interface exported via dbus. It only queues the work: the D-Bus caller must
     // never wait for a nested event loop (error dialogs, FileInfoJob) of this instance.
@@ -205,7 +211,13 @@ private:
     void installSigtermHandler();
     void doLaunchFiles(const QString& cwd, const QStringList& paths, bool inNewWindow, bool reopenLastTabs);
 
+    void watchLateTabs(std::vector<StartupGuard::LateAnswer> late, const QString& cwd);
+    void openAnsweredLateTabs();
+
     QTimer* saveTimer_ = nullptr;
+    std::vector<StartupGuard::LateAnswer> lateTabs_;
+    QTimer* lateTabsTimer_ = nullptr;
+    QString lateTabsCwd_;
     int exitCode_ = 0;
 
     bool isPrimaryInstance;

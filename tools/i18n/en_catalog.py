@@ -1425,3 +1425,15 @@ add("PCManFM::ExplorerHomePage", [
     ("&Remover da lista", "&Remove from list"),
     ("Abrir &local do arquivo", "Open file &location"),
 ])
+
+# w20: "Abrir novas abas em" (Behavior/NewTabOpensHome), Opções de Pasta > Geral and Preferências
+for _ctx in ("ExplorerFolderOptions", "PCManFM::PreferencesDialog"):
+    add(_ctx, [
+        ("Abrir novas abas em:", "Open new tabs in:"),
+        ("Início", "Home"),
+        ("Esta pasta", "This folder"),
+        ("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.", "What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home."),
+    ])
+add("ExplorerFolderOptions", [
+    ("Abrir novas abas em", "Open new tabs in"),
+])

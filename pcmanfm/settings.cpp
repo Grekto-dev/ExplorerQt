@@ -361,6 +361,7 @@ bool Settings::loadFile(QString filePath) {
     settings.beginGroup(QStringLiteral("Behavior"));
     classicContextMenu_ = settings.value(QStringLiteral("ClassicContextMenu"), false).toBool();
     centeredStatusInfo_ = settings.value(QStringLiteral("CenteredStatusInfo"), false).toBool();
+    newTabOpensHome_ = settings.value(QStringLiteral("NewTabOpensHome"), true).toBool();
     singleWindowMode_ = settings.value(QStringLiteral("SingleWindowMode"), false).toBool();
     bookmarkOpenMethod_ = bookmarkOpenMethodFromString(settings.value(QStringLiteral("BookmarkOpenMethod")).toString());
     // settings for use with libfm
@@ -567,6 +568,7 @@ bool Settings::saveFile(QString filePath) {
     settings.beginGroup(QStringLiteral("Behavior"));
     settings.setValue(QStringLiteral("ClassicContextMenu"), classicContextMenu_);
     settings.setValue(QStringLiteral("CenteredStatusInfo"), centeredStatusInfo_);
+    settings.setValue(QStringLiteral("NewTabOpensHome"), newTabOpensHome_);
     settings.setValue(QStringLiteral("SingleWindowMode"), singleWindowMode_);
     settings.setValue(QStringLiteral("BookmarkOpenMethod"), QString::fromUtf8(bookmarkOpenMethodToString(bookmarkOpenMethod_)));
     // settings for use with libfm

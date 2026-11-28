@@ -823,9 +823,15 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
                 natives.push_back(it);
             }
         }
-        silent = StartupGuard::unresponsiveNativePaths(natives, 1500);
+        std::vector<StartupGuard::LateAnswer> late;
+        silent = StartupGuard::unresponsiveNativePaths(natives, 1500, &late);
         for(const QString& it : std::as_const(silent)) {
-            qWarning().noquote() << QStringLiteral("win11-explorer-qt: the saved tab '%1' did not answer in time; it was not reopened").arg(it);
+            qWarning().noquote() << QStringLiteral("win11-explorer-qt: the saved tab '%1' did not answer in time; it is opened when it answers and kept in the saved session meanwhile").arg(it);
+        }
+        // w20 (T1): a slow but alive mount is not a lost tab: the still-running stat() is watched, the tab opens when it returns, and the path
+        // stays in pendingTabPaths() (saved with the session when the last window closes) until then.
+        if(!late.empty()) {
+            watchLateTabs(std::move(late), cwd);
         }
     }
 
@@ -894,6 +900,81 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
     }
 }
 
+QStringList Application::pendingTabPaths() const {
+    QStringList paths;
+    for(const auto& late : lateTabs_) {
+        paths.push_back(late.path);
+    }
+    return paths;
+}
+
+void Application::watchLateTabs(std::vector<StartupGuard::LateAnswer> late, const QString& cwd) {
+    for(auto& item : late) {
+        lateTabs_.push_back(std::move(item));
+    }
+    lateTabsCwd_ = cwd;
+    if(!lateTabsTimer_) {
+        lateTabsTimer_ = new QTimer(this);
+        lateTabsTimer_->setInterval(300);
+        connect(lateTabsTimer_, &QTimer::timeout, this, &Application::openAnsweredLateTabs);
+    }
+    lateTabsTimer_->start();
+}
+
+void Application::openAnsweredLateTabs() {
+    QStringList ready;
+    for(auto it = lateTabs_.begin(); it != lateTabs_.end();) {
+        if(it->answered()) {
+            if(it->exists()) {
+                ready.push_back(it->path);
+            }
+            else {   // the late answer is "no such folder": nothing to open (and no error box long after the start)
+                qWarning().noquote() << QStringLiteral("win11-explorer-qt: the saved tab '%1' answered late and no longer exists").arg(it->path);
+            }
+            it = lateTabs_.erase(it);
+        }
+        else {
+            ++it;
+        }
+    }
+    if(lateTabs_.empty() && lateTabsTimer_) {
+        lateTabsTimer_->stop();
+    }
+    if(ready.isEmpty()) {
+        return;
+    }
+    MainWindow* window = MainWindow::lastActive();
+    if(window && !window->isVisible()) {
+        window = nullptr;   // a closed window is not somewhere to put a tab
+    }
+    if(!window) {   // (no window is "active" on some platforms/sessions): the newest visible one
+        const QWidgetList tops = topLevelWidgets();
+        for(int i = tops.size() - 1; i >= 0 && !window; --i) {
+            if(tops.at(i)->isVisible() && tops.at(i)->inherits("PCManFM::MainWindow")) {
+                window = static_cast<MainWindow*>(tops.at(i));
+            }
+        }
+    }
+    if(!window) {
+        // no window left to put the tab in: the path goes back to the saved session, to be asked again next time
+        QStringList saved = settings_.tabPaths();
+        for(const QString& path : std::as_const(ready)) {
+            if(!saved.contains(path)) {
+                saved.push_back(path);
+            }
+        }
+        settings_.setTabPaths(saved);
+        return;
+    }
+    Fm::FilePathList paths;
+    for(const QString& path : std::as_const(ready)) {
+        paths.push_back(filePathFromArgument(path, lateTabsCwd_));
+    }
+    Launcher launcher(window);
+    launcher.openInNewTab();
+    launcher.launchPaths(nullptr, paths);
+}
+
 void Application::openFolders(Fm::FileInfoList files) {
     Launcher(nullptr).launchFiles(nullptr, std::move(files));
 }
@@ -923,6 +1004,14 @@ void Application::preferences(const QString& page, QWidget* owner) {
     }
     else {
         preferencesDialog_.data()->selectPage(page);
+        // w20 (D1): already open WITHOUT an owner (from the menu) and now asked for by a modal window (Opções de Pasta): left as it was it would
+        // stay visible but blocked by that application-modal window. It becomes that window's modal child instead, as if it had been created from it.
+        if(owner && preferencesDialog_.data()->parentWidget() != owner) {
+            PreferencesDialog* dialog = preferencesDialog_.data();
+            dialog->hide();
+            dialog->setParent(owner, dialog->windowFlags());
+            dialog->setWindowModality(Qt::ApplicationModal);
+        }
     }
     preferencesDialog_.data()->show();
     preferencesDialog_.data()->raise();

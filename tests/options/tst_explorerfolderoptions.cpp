@@ -298,7 +298,83 @@ private Q_SLOTS:
         QVERIFY(!app()->settings().openActivatedFoldersInNewWindow());   // Cancelar-like close: nothing was applied
     }
 
+    // w20 (D1): Preferências already open WITHOUT an owner (from the menu) and then asked for through Opções de Pasta (application-modal): it must become
+    // that window's modal child and answer to the mouse and the keyboard -- it used to stay visible and inert behind the modal.
+    void preferencesOpenedFromTheMenuStaysUsableFromTheOptions() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QPointer<QWidget> prefs = openPreferences();                   // from the menu: no owner, not modal
+        QVERIFY(prefs);
+        QVERIFY(QTest::qWaitForWindowExposed(prefs));
+        QVERIFY(!prefs->isModal());
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        QVERIFY(QTest::qWaitForWindowExposed(dialog));
+        auto* tabs = dialog->findChild<QTabWidget*>();
+        tabs->setCurrentIndex(3);
+        auto* openPrefs = dialog->findChild<QPushButton*>(QStringLiteral("openPreferences"));
+        QVERIFY(openPrefs);
+        QTest::mouseClick(openPrefs, Qt::LeftButton);
+        QTRY_COMPARE(prefs->parentWidget(), dialog);                   // the same window, now stacked over Opções de Pasta
+        QVERIFY(prefs->isModal());
+        QVERIFY(prefs->isVisible());
+        QTRY_COMPARE(QApplication::activeModalWidget(), prefs.data());
+        // it answers to the mouse ...
+        auto* box = prefs->findChild<QCheckBox*>(QStringLiteral("singleClick"));
+        QVERIFY(box);
+        const bool before = box->isChecked();
+        const QPoint at(box->width() > 8 ? 6 : 1, box->height() / 2);
+        QTest::mouseClick(box, Qt::LeftButton, {}, at);
+        QTRY_COMPARE(box->isChecked(), !before);
+        // ... and to the keyboard: Esc closes it, Opções de Pasta is still there
+        QTest::keyClick(prefs, Qt::Key_Escape);
+        QTRY_VERIFY(!prefs);
+        QVERIFY(dialog->isVisible());
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
+    }
+
+    // w20 (H6): "Abrir novas abas em: Início | Esta pasta" in Geral (and in Preferências): default Início; applied with Aplicar; Restaurar Padrões goes back.
+    void newTabChoiceIsInGeneralAndInPreferences() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        auto& settings = app()->settings();
+        settings.setNewTabOpensHome(true);
+        MainWindow window(path(root.path()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        auto* combo = dialog->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
+        QVERIFY2(combo, "Opções de Pasta > Geral has the choice");
+        QCOMPARE(combo->count(), 2);
+        QCOMPARE(combo->itemText(0), QStringLiteral("Início"));
+        QCOMPARE(combo->itemText(1), QStringLiteral("Esta pasta"));
+        QCOMPARE(combo->currentIndex(), 0);
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        combo->setCurrentIndex(1);
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QVERIFY(settings.newTabOpensHome());                            // nothing is applied before Aplicar
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+        QVERIFY(!settings.newTabOpensHome());
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        auto* prefs = openPreferences();                                // Preferências shows the same value
+        QVERIFY(prefs);
+        auto* prefsCombo = prefs->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
+        QVERIFY2(prefsCombo, "Preferências has the choice too");
+        QCOMPARE(prefsCombo->currentIndex(), 1);
+        prefs->close();
+        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults")), Qt::LeftButton);
+        QCOMPARE(combo->currentIndex(), 0);
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        settings.setNewTabOpensHome(true);
+    }
+
     void changesAffectRealFolderClicksAndPersist() {
+
         QTemporaryDir root;
         QVERIFY(root.isValid());
         const auto sub = QStringLiteral("child-folder");

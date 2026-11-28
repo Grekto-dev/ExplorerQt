@@ -1756,8 +1756,8 @@ void MainWindow::setupExplorerChrome() {
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
     // Wave 19: "Menu avançado" at the top-left of the title strip, before the first tab (Chrome's tab-search position). Same menu as before (the legacy
-    // application menu, styled like every plain menu); it opens below the button. It stays FIRST in the focus chain (created after the command bar,
-    // so the stop before it is the last command button: the wrap-around starts here); the old explicit "search -> chevron" order is gone.
+    // application menu, styled like every plain menu); it opens below the button. It is the FIRST stop of the focus chain (explicitly: see setTabOrder below);
+    // the old explicit "search -> chevron" order is gone.
     auto* advanced = new TabMenuButton(titleBar);
     advanced->setObjectName(QStringLiteral("explorerAdvanced"));
     advanced->setAccessibleName(tr("Menu avançado")); advanced->setToolTip(tr("Menu avançado"));
@@ -1765,6 +1765,18 @@ void MainWindow::setupExplorerChrome() {
     advanced->setMenu(ui.actionMenu->menu());
     advanced->watchMenu(ui.actionMenu->menu());
     titleBar->setLeadingButton(advanced);
+    // w20 (C1): FIRST stop of the Tab chain (before Voltar), as the comment above and the Windows order say. Being created after the command bar it was the LAST one;
+    // the chain starts right after the window itself.
+    // (QWidget::setTabOrder ignores a first widget without a focus policy, which a window has: give it one for the call.) Applied again once the event loop
+    // runs: the view and the pages created afterwards must not slip in before it.
+    const auto firstStop = [this, advanced] {
+        const Qt::FocusPolicy policy = focusPolicy();
+        setFocusPolicy(Qt::StrongFocus);
+        QWidget::setTabOrder(this, advanced);
+        setFocusPolicy(policy);
+    };
+    firstStop();
+    QTimer::singleShot(0, advanced, firstStop);
 
     auto* zipAction = moreMenu->addAction(moreIcon("compress-to-zip", "more-archive"), tr("Compactar para arquivo ZIP"));
     auto* pinAction = moreMenu->addAction(moreIcon("pin-to-quick-access", "more-pin"), tr("Fixar no Acesso rápido"));
