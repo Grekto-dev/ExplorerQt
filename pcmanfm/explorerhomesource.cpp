@@ -1,0 +1,404 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+#include "explorerhomesource.h"
+#include "explorerhomestore.h"
+#include "explorersafetext.h"
+
+#include <libfm-qt6/core/bookmarks.h>
+#include <libfm-qt6/core/filepath.h>
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
+#include <QHash>
+#include <QMimeDatabase>
+#include <QPointer>
+#include <QStandardPaths>
+#include <QTimer>
+#include <QUrl>
+#include <QXmlStreamReader>
+#include <algorithm>
+#include <gio/gio.h>
+#include <pthread.h>
+
+namespace PCManFM {
+
+namespace {
+QString sXbelOverride;
+std::function<ExplorerHomeSource*(QObject*)> sFactory;
+
+QString xbelPath() {
+    if(!sXbelOverride.isEmpty()) return sXbelOverride;
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/recently-used.xbel");
+}
+
+QString uriOfLocal(const QString& path) {
+    gchar* u = g_filename_to_uri(path.toUtf8().constData(), nullptr, nullptr);
+    const QString out = u ? QString::fromUtf8(u) : QUrl::fromLocalFile(path).toString(QUrl::FullyEncoded);
+    g_free(u);
+    return out;
+}
+
+bool isLocalUri(const QString& uri) { return uri.startsWith(QLatin1String("file:")); }
+
+struct KnownFolder { QStandardPaths::StandardLocation loc; const char* role; const char* name; };
+const KnownFolder kKnown[] = {
+    {QStandardPaths::DesktopLocation, "desktop", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Área de Trabalho")},
+    {QStandardPaths::DownloadLocation, "downloads", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Downloads")},
+    {QStandardPaths::DocumentsLocation, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Documentos")},
+    {QStandardPaths::PicturesLocation, "pictures", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Imagens")},
+    {QStandardPaths::MusicLocation, "music", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Músicas")},
+    {QStandardPaths::MoviesLocation, "videos", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Vídeos")},
+};
+}  // namespace
+
+QString explorerHomeLocationText(const QString& localDir) {
+    const QString dir = QDir::cleanPath(localDir);
+    const QString home = QDir::cleanPath(QDir::homePath());
+    for(const KnownFolder& k : kKnown) {
+        const QString p = QDir::cleanPath(QStandardPaths::writableLocation(k.loc));
+        if(!p.isEmpty() && p != home && p == dir) return QCoreApplication::translate("PCManFM::ExplorerHome", k.name);
+    }
+    const QString user = QFileInfo(home).fileName();
+    if(dir == home) return user;
+    if(dir.startsWith(home + QLatin1Char('/'))) return user + QLatin1Char('/') + dir.mid(home.size() + 1);
+    return dir;
+}
+
+QString explorerHomeNameOfUri(const QString& uri) {
+    const QUrl url(uri, QUrl::TolerantMode);
+    QString name = url.path(QUrl::FullyDecoded);
+    while(name.endsWith(QLatin1Char('/')) && name.size() > 1) name.chop(1);
+    name = name.mid(name.lastIndexOf(QLatin1Char('/')) + 1);
+    return name.isEmpty() ? url.host() : name;
+}
+
+QString explorerHomeParentTextOfUri(const QString& uri) {
+    QUrl url(uri, QUrl::TolerantMode);
+    if(url.isLocalFile()) return explorerHomeLocationText(QFileInfo(url.toLocalFile()).absolutePath());
+    QString path = url.path(QUrl::FullyDecoded);
+    while(path.endsWith(QLatin1Char('/')) && path.size() > 1) path.chop(1);
+    path = path.left(path.lastIndexOf(QLatin1Char('/')));
+    return url.scheme() + QStringLiteral("://") + url.host() + path;
+}
+
+QList<ExplorerHomeFile> explorerParseRecentXbel(QIODevice* device, qint64 maxBytes, int maxEntries) {
+    QList<ExplorerHomeFile> out;
+    if(!device || !device->isOpen()) return out;
+    const QByteArray data = device->read(maxBytes);
+    QXmlStreamReader xml(data);
+    ExplorerHomeFile cur;
+    bool inBookmark = false;
+    while(!xml.atEnd()) {
+        const auto token = xml.readNext();
+        if(token == QXmlStreamReader::StartElement) {
+            if(xml.name() == QLatin1String("bookmark") && xml.namespaceUri().isEmpty()) {
+                cur = ExplorerHomeFile();
+                inBookmark = true;
+                cur.uri = xml.attributes().value(QLatin1String("href")).toString();
+                for(const char* attr : {"visited", "modified", "added"}) {
+                    const QDateTime t = QDateTime::fromString(xml.attributes().value(QLatin1String(attr)).toString(), Qt::ISODate);
+                    if(t.isValid()) { cur.accessed = t.toUTC(); break; }
+                }
+            } else if(inBookmark && xml.name() == QLatin1String("mime-type")) {
+                cur.mime = xml.attributes().value(QLatin1String("type")).toString();
+            }
+        } else if(token == QXmlStreamReader::EndElement && inBookmark && xml.name() == QLatin1String("bookmark")) {
+            inBookmark = false;
+            if(!cur.uri.isEmpty() && cur.mime != QLatin1String("inode/directory") && out.size() < 50000) out.append(cur);
+        }
+    }
+    // a broken file keeps what parsed before the error
+    std::sort(out.begin(), out.end(), [](const ExplorerHomeFile& a, const ExplorerHomeFile& b) {
+        if(a.accessed != b.accessed) return a.accessed > b.accessed;
+        return a.uri < b.uri;
+    });
+    if(out.size() > maxEntries) out = out.mid(0, maxEntries);
+    return out;
+}
+
+namespace {
+// Fills name/location/local of a row from its URI; false when the row must be dropped (a local entry that is gone or a folder).
+bool completeFile(ExplorerHomeFile& f, bool allowDir) {
+    f.local = isLocalUri(f.uri);
+    if(f.local) {
+        const QString path = QUrl(f.uri, QUrl::TolerantMode).toLocalFile();
+        if(path.isEmpty()) return false;
+        const QFileInfo fi(path);
+        if(!fi.exists()) return false;   // the one stat of the row (this runs off the GUI thread)
+        f.isDir = fi.isDir();
+        if(f.isDir && !allowDir) return false;
+        f.size = f.isDir ? -1 : fi.size();
+        f.name = fi.fileName();
+        f.location = explorerHomeLocationText(fi.absolutePath());
+    } else {
+        f.name = explorerHomeNameOfUri(f.uri);
+        f.location = explorerHomeParentTextOfUri(f.uri);
+    }
+    if(f.name.isEmpty()) return false;
+    return true;
+}
+}  // namespace
+
+ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
+    ExplorerHomeSnapshot snap;
+    // ---- Acesso rápido ----
+    QSet<QString> seen;
+    for(const auto& pin : in.pins) {
+        ExplorerHomeFolder f;
+        f.pinned = true;
+        f.known = pin.known;
+        f.name = pin.name;
+        f.iconRole = pin.role;
+        if(pin.path.contains(QLatin1String("://"))) {
+            f.uri = pin.path;
+            f.local = isLocalUri(pin.path);
+            if(f.name.isEmpty()) f.name = explorerHomeNameOfUri(pin.path);
+            f.subtitle = explorerHomeParentTextOfUri(pin.path);
+        } else {
+            const QFileInfo fi(pin.path);
+            if(!fi.isDir()) continue;
+            f.uri = uriOfLocal(fi.absoluteFilePath());
+            if(f.name.isEmpty()) f.name = fi.fileName();
+            f.subtitle = pin.known ? QCoreApplication::translate("PCManFM::ExplorerHome", "Armazenado localmente")
+                                   : explorerHomeLocationText(fi.absolutePath());
+        }
+        if(f.iconRole.isEmpty()) f.iconRole = QStringLiteral("folder");
+        if(f.name.isEmpty() || seen.contains(f.uri)) continue;
+        seen.insert(f.uri);
+        snap.quick.append(f);
+    }
+    int frequent = 0;
+    for(const QString& uri : in.frequent) {
+        if(frequent >= kExplorerHomeMaxFrequent) break;
+        if(seen.contains(uri)) continue;
+        ExplorerHomeFolder f;
+        f.uri = uri;
+        f.iconRole = QStringLiteral("folder");
+        f.local = isLocalUri(uri);
+        if(f.local) {
+            const QString path = QUrl(uri, QUrl::TolerantMode).toLocalFile();
+            const QFileInfo fi(path);
+            if(path.isEmpty() || !fi.isDir()) continue;
+            f.name = fi.fileName().isEmpty() ? path : fi.fileName();
+            f.subtitle = explorerHomeLocationText(fi.absolutePath());
+        } else {
+            f.name = explorerHomeNameOfUri(uri);
+            f.subtitle = explorerHomeParentTextOfUri(uri);
+        }
+        if(f.name.isEmpty()) continue;
+        seen.insert(uri);
+        snap.quick.append(f);
+        ++frequent;
+    }
+    // ---- Recentes: the system list + the files opened through the app, one row per URI (the newest access wins) ----
+    if(!in.xbelPath.isEmpty() || !in.opened.isEmpty()) {
+        QHash<QString, ExplorerHomeFile> byUri;
+        if(!in.xbelPath.isEmpty()) {
+            QFile file(in.xbelPath);
+            if(file.open(QIODevice::ReadOnly)) {
+                for(const ExplorerHomeFile& f : explorerParseRecentXbel(&file, in.maxXbelBytes, in.maxCandidates)) byUri.insert(f.uri, f);
+            }
+        }
+        for(const ExplorerHomeFile& o : in.opened) {
+            auto it = byUri.find(o.uri);
+            if(it == byUri.end() || it->accessed < o.accessed) byUri.insert(o.uri, o);
+        }
+        QList<ExplorerHomeFile> all = byUri.values();
+        std::sort(all.begin(), all.end(), [](const ExplorerHomeFile& a, const ExplorerHomeFile& b) {
+            if(a.accessed != b.accessed) return a.accessed > b.accessed;
+            return a.uri < b.uri;
+        });
+        if(all.size() > in.maxCandidates) all = all.mid(0, in.maxCandidates);
+        for(ExplorerHomeFile& f : all) {
+            if(completeFile(f, false)) snap.recent.append(f);
+        }
+    }
+    // ---- Favoritos ----
+    for(const QString& uri : in.favorites) {
+        ExplorerHomeFile f;
+        f.uri = uri;
+        f.favorite = true;
+        if(completeFile(f, true)) snap.favorites.append(f);
+    }
+    return snap;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+struct ExplorerGioHomeSource::Private {
+    ExplorerGioHomeSource* q = nullptr;
+    ExplorerHomeSnapshot snap;
+    quint64 generation = 0;
+    bool loading = false;
+    bool active = true;
+    bool dirtyWhileInactive = false;
+    QTimer debounce;
+    std::shared_ptr<Fm::Bookmarks> bookmarks;
+    QList<QString> pinnedUris;   // pinned by the user (bookmarks)
+
+    QList<ExplorerHomeFile> sharedNow() const {
+        QList<ExplorerHomeFile> out;
+        GVolumeMonitor* monitor = g_volume_monitor_get();
+        GList* mounts = g_volume_monitor_get_mounts(monitor);   // in memory: the monitor does no I/O here
+        for(GList* l = mounts; l; l = l->next) {
+            GMount* mount = G_MOUNT(l->data);
+            GFile* root = g_mount_get_root(mount);
+            if(root && !g_file_is_native(root)) {
+                gchar* uri = g_file_get_uri(root);
+                gchar* name = g_mount_get_name(mount);
+                ExplorerHomeFile f;
+                f.uri = QString::fromUtf8(uri);
+                f.name = QString::fromUtf8(name);
+                f.local = false;
+                f.isDir = true;
+                f.mime = QStringLiteral("inode/directory");
+                f.location = QUrl(f.uri, QUrl::TolerantMode).scheme();
+                if(!f.name.isEmpty()) out.append(f);
+                g_free(uri);
+                g_free(name);
+            }
+            if(root) g_object_unref(root);
+        }
+        g_list_free_full(mounts, g_object_unref);
+        g_object_unref(monitor);
+        return out;
+    }
+};
+
+namespace {
+struct Job {
+    ExplorerHomeInput input;
+    QPointer<ExplorerGioHomeSource> source;
+    quint64 generation = 0;
+};
+void* runJob(void* arg) {
+    Job* job = static_cast<Job*>(arg);
+    const ExplorerHomeSnapshot snap = explorerBuildHomeSnapshot(job->input);
+    QPointer<ExplorerGioHomeSource> src = job->source;
+    const quint64 gen = job->generation;
+    delete job;
+    if(QCoreApplication::instance()) {
+        QMetaObject::invokeMethod(QCoreApplication::instance(), [src, gen, snap] { if(src) src->deliver(gen, snap); }, Qt::QueuedConnection);
+    }
+    return nullptr;
+}
+}  // namespace
+
+ExplorerGioHomeSource::ExplorerGioHomeSource(QObject* parent) : ExplorerHomeSource(parent), d(new Private) {
+    d->q = this;
+    d->bookmarks = Fm::Bookmarks::globalInstance();
+    d->debounce.setSingleShot(true);
+    d->debounce.setInterval(120);
+    connect(&d->debounce, &QTimer::timeout, this, &ExplorerGioHomeSource::refresh);
+    connect(d->bookmarks.get(), &Fm::Bookmarks::changed, this, [this] { d->debounce.start(); });
+    connect(ExplorerHomeStore::instance(), &ExplorerHomeStore::changed, this, [this] { d->debounce.start(); });
+    refresh();
+}
+
+ExplorerGioHomeSource::~ExplorerGioHomeSource() {
+    delete d;   // a worker still running finds the QPointer null and drops its result
+}
+
+ExplorerHomeSnapshot ExplorerGioHomeSource::snapshot() const { return d->snap; }
+bool ExplorerGioHomeSource::loading() const { return d->loading; }
+void ExplorerGioHomeSource::setXbelPathForTesting(const QString& path) { sXbelOverride = path; }
+
+void ExplorerGioHomeSource::setActive(bool active) {
+    d->active = active;
+    if(active) refresh();   // the list may have changed while another page was shown
+}
+
+void ExplorerGioHomeSource::refresh() {
+    d->debounce.stop();
+    ExplorerHomeStore* store = ExplorerHomeStore::instance();
+    auto* job = new Job;
+    job->source = this;
+    job->generation = ++d->generation;
+    ExplorerHomeInput& in = job->input;
+    const QString home = QDir::cleanPath(QDir::homePath());
+    QSet<QString> known;
+    for(const KnownFolder& k : kKnown) {
+        const QString dir = QDir::cleanPath(QStandardPaths::writableLocation(k.loc));
+        if(dir.isEmpty() || dir == home || known.contains(dir)) continue;
+        known.insert(dir);
+        if(store->isKnownUnpinned(uriOfLocal(dir))) continue;   // "Desafixar do Acesso rápido" of a known folder (it can come back as a frequent one)
+        in.pins.append({dir, QCoreApplication::translate("PCManFM::ExplorerHome", k.name), QString::fromLatin1(k.role), true});
+    }
+    d->pinnedUris.clear();
+    for(const auto& item : d->bookmarks->items()) {
+        const QString uri = QString::fromUtf8(item->path().uri().get());
+        d->pinnedUris.append(uri);
+        const QString local = item->path().isNative() ? QDir::cleanPath(QString::fromUtf8(item->path().localPath().get())) : QString();
+        if(!local.isEmpty() && known.contains(local)) continue;
+        in.pins.append({local.isEmpty() ? uri : local, explorerSafeText(item->name()), QString(), false});
+    }
+    for(const auto& f : store->frequentFolders(kExplorerHomeMaxFrequent * 2)) in.frequent.append(f.uri);
+    if(store->showRecent()) {
+        in.xbelPath = xbelPath();
+        for(const auto& o : store->openedFiles()) {
+            ExplorerHomeFile f;
+            f.uri = o.uri;
+            f.accessed = o.when;
+            in.opened.append(f);
+        }
+    }
+    in.favorites = store->favorites();
+    d->loading = true;
+    pthread_t th;
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    if(pthread_create(&th, &attr, runJob, job) != 0) {   // out of threads: the page stays as it was, nothing blocks
+        d->loading = false;
+        delete job;
+    }
+    pthread_attr_destroy(&attr);
+}
+
+void ExplorerGioHomeSource::deliver(quint64 generation, const ExplorerHomeSnapshot& snap) {
+    if(generation != d->generation) return;   // an older answer
+    ExplorerHomeStore* store = ExplorerHomeStore::instance();
+    ExplorerHomeSnapshot s = snap;
+    QList<ExplorerHomeFile> recent;
+    for(const ExplorerHomeFile& f : std::as_const(s.recent)) {
+        if(store->isRecentHidden(f.uri, f.accessed)) continue;
+        recent.append(f);
+        if(recent.size() >= kExplorerHomeMaxRecent) break;
+    }
+    s.recent = recent;
+    s.shared = d->sharedNow();
+    d->snap = s;
+    d->loading = false;
+    Q_EMIT changed();
+}
+
+bool ExplorerGioHomeSource::isPinned(const QString& uri) const {
+    for(const auto& item : d->bookmarks->items()) if(QString::fromUtf8(item->path().uri().get()) == uri) return true;
+    return false;
+}
+
+void ExplorerGioHomeSource::setPinned(const QString& uri, bool pinned) {
+    const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
+    std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;
+    for(const auto& item : d->bookmarks->items()) if(item->path() == p) existing.push_back(item);
+    if(pinned && existing.empty()) {
+        QString name = QString::fromUtf8(p.baseName().get());
+        name.replace(QLatin1Char('\n'), QLatin1Char(' '));
+        d->bookmarks->insert(p, name, -1);
+    } else if(!pinned) {
+        for(const auto& item : existing) d->bookmarks->remove(item);
+    } else {
+        return;
+    }
+    QMetaObject::invokeMethod(d->bookmarks.get(), "save", Qt::DirectConnection);
+}
+
+ExplorerHomeSource* explorerCreateHomeSource(QObject* parent) {
+    if(sFactory) return sFactory(parent);
+    return new ExplorerGioHomeSource(parent);
+}
+
+void explorerSetHomeSourceFactory(std::function<ExplorerHomeSource*(QObject*)> factory) { sFactory = std::move(factory); }
+
+}  // namespace PCManFM

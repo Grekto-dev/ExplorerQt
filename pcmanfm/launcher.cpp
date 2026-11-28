@@ -44,6 +44,7 @@
 #include "application.h"
 #include "explorerchooser.h"
 #include "explorerfileprompts.h"
+#include "explorerhomestore.h"
 #include <libfm-qt6/core/filepath.h>
 
 namespace PCManFM {
@@ -458,6 +459,9 @@ bool Launcher::openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folder
 
 void Launcher::launchedFiles(const Fm::FileInfoList& files) const {
     Application* app = static_cast<Application*>(qApp);
+    for(const auto& file : files) {   // Início > Recentes (a no-op while the privacy switch is off)
+        if(!file->isDir()) ExplorerHomeStore::instance()->recordFileOpened(QString::fromUtf8(file->path().uri().get()));
+    }
     if(app->settings().getRecentFilesNumber() > 0) {
         for(const auto& file : files) {
             if(file->isNative() && !file->isDir()) {
@@ -468,6 +472,9 @@ void Launcher::launchedFiles(const Fm::FileInfoList& files) const {
 }
 void Launcher::launchedPaths(const Fm::FilePathList& paths) const {
     Application* app = static_cast<Application*>(qApp);
+    for(const auto& path : paths) {   // Início > Recentes: native files only (no stat of a remote path)
+        if(path.isNative() && !QFileInfo(QString::fromUtf8(path.localPath().get())).isDir()) ExplorerHomeStore::instance()->recordFileOpened(QString::fromUtf8(path.uri().get()));
+    }
     if(app->settings().getRecentFilesNumber() > 0) {
         for(const auto& path : paths) {
             if(path.isNative()) {

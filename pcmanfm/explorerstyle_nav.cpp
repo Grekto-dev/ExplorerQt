@@ -561,7 +561,14 @@ protected:
 private:
     Fm::SidePane* pane() const { for(QWidget* w = parentWidget(); w; w = w->parentWidget()) if(auto* p = qobject_cast<Fm::SidePane*>(w)) return p; return nullptr; }
     Fm::PlacesModelItem* itemOf(const QModelIndex& node) const { return node.isValid() ? placesItem(proxyIndex(node)) : nullptr; }
-    Fm::FilePath pathOf(const QModelIndex& node) const { Fm::PlacesModelItem* it = itemOf(node); return it ? it->path() : Fm::FilePath(); }
+    // The first row (Início) opens the Início page (home:///, docs/fidelity/home-page.md); the personal folder node under Este Computador
+    // shares the libfm "home" item and keeps opening the real folder.
+    static bool isStartRow(const QModelIndex& node) { return node.isValid() && node.data(kRoleKey).toString() == QLatin1String("home") && !node.data(kUserKey).toBool(); }
+    Fm::FilePath pathOf(const QModelIndex& node) const {
+        if(isStartRow(node)) return Fm::FilePath::fromUri("home:///");
+        Fm::PlacesModelItem* it = itemOf(node);
+        return it ? it->path() : Fm::FilePath();
+    }
     Fm::PlacesProxyModel* proxy() const { return places_ ? static_cast<Fm::PlacesProxyModel*>(qobject_cast<QSortFilterProxyModel*>(places_->model())) : nullptr; }
 
     ExplorerNavMenu::Context backgroundContext() const {
@@ -752,6 +759,7 @@ private:
     // then emitting chdirRequested() to the side pane that MainWindow listens to.
     void activate(const QModelIndex& node, int type) {
         if(!places_) return;
+        if(isStartRow(node)) { if(auto* sp = pane()) Q_EMIT sp->chdirRequested(type, pathOf(node)); return; }   // Início: the page, not the personal folder
         const QModelIndex pidx = proxyIndex(node);
         if(!pidx.isValid()) return;
         if(type == 1) Q_EMIT places_->pressed(pidx); else Q_EMIT places_->clicked(pidx);
@@ -761,10 +769,17 @@ private:
         if(!places_ || !places_->selectionModel()) return;
         auto* proxy = qobject_cast<QSortFilterProxyModel*>(places_->model());
         if(!proxy) return;
+        // Início (home:///) is not a place of the model: it lights its own first row
+        if(Fm::SidePane* sp = pane(); sp && sp->currentPath() && sp->currentPath().hasUriScheme("home")) {
+            const QModelIndex start = findRole(QStringLiteral("home"));
+            if(start.isValid()) { selectionModel()->setCurrentIndex(start, QItemSelectionModel::ClearAndSelect); return; }
+        }
         const QModelIndexList sel = places_->selectionModel()->selectedIndexes();
         if(sel.isEmpty()) { selectionModel()->clearSelection(); return; }
         const QPersistentModelIndex want(proxy->mapToSource(sel.first().sibling(sel.first().row(), 0)));
-        const QModelIndex node = find(QModelIndex(), want);
+        QModelIndex node = find(QModelIndex(), want);
+        // the libfm "home" item is both rows (Início and the personal folder): browsing the real folder lights the personal folder one
+        if(isStartRow(node)) { const QModelIndex user = findUser(QModelIndex()); if(user.isValid()) node = user; }
         if(node.isValid()) {
             // a place inside a collapsed parent (a drive of "Este Computador") must be visible when it is the current one
             if(expandToCurrent_) for(QModelIndex p = node.parent(); p.isValid(); p = p.parent()) if(!isExpanded(p)) setExpanded(p, true);
@@ -940,6 +955,15 @@ private:
         const QString over = qEnvironmentVariable("EXPLORER_NAV_MOUNTINFO");
         QFile f(over.isEmpty() ? QStringLiteral("/proc/self/mountinfo") : over);
         return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+    }
+    QModelIndex findUser(const QModelIndex& parent) const {
+        for(int r = 0; r < model_->rowCount(parent); ++r) {
+            const QModelIndex i = model_->index(r, 0, parent);
+            if(i.data(kUserKey).toBool()) return i;
+            const QModelIndex c = findUser(i);
+            if(c.isValid()) return c;
+        }
+        return {};
     }
     QModelIndex findRole(const QString& role) const {
         for(int r = 0; r < model_->rowCount(); ++r) {

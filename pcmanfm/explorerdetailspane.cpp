@@ -169,6 +169,7 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
         if(scheme == QLatin1String("trash")) { name = QObject::tr("Lixeira"); iconName = QStringLiteral("trash"); }
         else if(scheme == QLatin1String("computer")) { name = QObject::tr("Este Computador"); iconName = QStringLiteral("computer"); }
         else if(scheme == QLatin1String("network")) { name = QObject::tr("Rede"); iconName = QStringLiteral("network"); }
+        else if(scheme == QLatin1String("home")) { name = QObject::tr("Início"); iconName = QStringLiteral("home"); }   // the Início page (home:///)
         else if(folder && folder.isNative() && QDir::cleanPath(localPathOf(folder)) == QDir::homePath()) iconName = QStringLiteral("home");
         c.title = QObject::tr("%1 (%2)").arg(name, itemsText(itemCount));
         c.icon = ExplorerIcons::icon(iconName);

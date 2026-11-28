@@ -5333,6 +5333,10 @@ Acesso negado.</source>
         <translation>%1 is not accessible.
 Access is denied.</translation>
     </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TitleBar</name>
@@ -6446,6 +6450,10 @@ In terminal: %1   Wait for the end: %2
         <location filename="../tabpage.cpp" line="+0"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
     </message>
 </context>
 <context>
@@ -7994,6 +8002,208 @@ Do you still want to merge this folder</translation>
     <message>
         <source>Diferenciar maiúsculas e minúsculas</source>
         <translation>Case-sensitive</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Music</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Stored locally</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Recent</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Shared</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Can't show recent activity</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Your recent files will show up here.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Your favorites will show up here.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>No shared files yet</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>No items match your search.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>File Explorer needs permission to show your recently used files here.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Files you open will show up here for quick access.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Select a file and select Add to Favorites to access it here.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>When a file is shared with your account, you'll be able to quickly access it here.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Open privacy settings in Folder Options</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Pinned</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Path: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Open file location</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>See more actions for this file</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;View</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Tiles</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Content</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Sort &amp;by</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Group b&amp;y</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Refresh</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Paste</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Open</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Open in new &amp;tab</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Open in new &amp;window</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Unpin from Quick access</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pin to &amp;Quick access</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Remove from Quick access</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copy as &amp;path</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copy</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roperties</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Remove from &amp;Favorites</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Add to Favorites</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Remove from list</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Open file &amp;location</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Quick access</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Date accessed</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Activity</translation>
     </message>
 </context>
 </TS>

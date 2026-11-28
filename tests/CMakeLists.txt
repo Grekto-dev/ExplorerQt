@@ -65,6 +65,7 @@ add_subdirectory(bars)
 add_subdirectory(statusinfo)
 add_subdirectory(navmenu)
 add_subdirectory(computer)
+add_subdirectory(home)
 
 # Separate executable owns its icon qrc; production core keeps its single qrc.
 add_subdirectory(icons)
