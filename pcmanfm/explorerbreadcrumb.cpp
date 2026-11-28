@@ -130,6 +130,8 @@ struct SchedState {
     QMutex mutex;
     int stuck = 0;                            // abandoned workers that have not returned yet
     int active = 0;                           // started scans that were not abandoned (the ones that count against kMaxActiveScans)
+    QHash<QByteArray, int> runningDir;        // folder -> started scans in it that were not abandoned (one at a time: asking again waits for it)
+    QHash<QByteArray, int> runningMount;      // mount point (never "/") -> started scans in it that were not abandoned (at most kMaxScansPerMount)
     QHash<QByteArray, int> hungText;          // path -> abandoned workers that were in it: it and everything below it fails at once
     QHash<QByteArray, int> hungMount;         // mount point -> abandoned workers that were in it: everything on it fails at once
     std::deque<std::shared_ptr<ScanJob>> queue;
@@ -174,6 +176,8 @@ QSharedPointer<const MountTable> workerMountTable() {
     { QMutexLocker l(&c.mutex); if(!mountTableStale(c)) return c.table; }
     return refreshMountTable();
 }
+// The table as it is now, for whoever must not read /proc nor wait for it (the scheduler, under its mutex).
+QSharedPointer<const MountTable> currentMountTable() { MountCache& c = mountCache(); QMutexLocker l(&c.mutex); return c.table; }
 // A detached thread that reports failure instead of throwing (the build has no exceptions; std::thread would terminate).
 bool spawnDetached(std::function<void()> fn) {
     auto* f = new std::function<void()>(std::move(fn));
@@ -456,6 +460,8 @@ namespace {
 struct ScanJob {
     QPromise<Listing> promise;
     QByteArray dir;
+    QByteArray mountPoint;   // of the text of `dir`, from the table as soon as there is one (empty or "/": no per-mount limit)
+    bool mountKnown = false;
     qint64 known = -1;
     bool probeOnly = false;
     int limit = 0, timeoutMs = 0;
@@ -485,6 +491,13 @@ void unmark(SchedState& st, const std::vector<std::pair<bool, QByteArray>>& mark
         if(auto it = h.find(m.second); it != h.end() && --it.value() <= 0) h.erase(it);
     }
 }
+bool limitedMount(const ScanJob& job) { return !job.mountPoint.isEmpty() && job.mountPoint != "/"; }
+// A started scan stops counting (answered, abandoned, or never got a thread). Needs the mutex.
+void releaseSlot(SchedState& st, const ScanJob& job) {
+    --st.active;
+    if(auto it = st.runningDir.find(job.dir); it != st.runningDir.end() && --it.value() <= 0) st.runningDir.erase(it);
+    if(limitedMount(job)) if(auto it = st.runningMount.find(job.mountPoint); it != st.runningMount.end() && --it.value() <= 0) st.runningMount.erase(it);
+}
 void complete(const std::shared_ptr<ScanJob>& job, const Listing& r) {
     if(!job->promise.isCanceled()) job->promise.addResult(r);
     job->promise.finish();
@@ -500,18 +513,27 @@ void postToGui(std::function<void()> fn) { QMetaObject::invokeMethod(guiContext(
 void runJob(const std::shared_ptr<ScanJob>& job);
 void armWatchdog(const std::shared_ptr<ScanJob>& job);
 
-// Starts queued jobs while there are free slots. Needs the mutex; runs on the GUI thread and on workers.
+// Starts queued jobs while there are free slots. Needs the mutex; runs on the GUI thread and on workers. A job whose folder is already being
+// read waits for that read (a place that does not answer is then told to everybody at once, not discovered by one worker per request), and
+// so does one in a mount that already has kMaxScansPerMount scans in it (a mount that does not answer keeps the other slots free); a job
+// whose place was found hung meanwhile is answered without a thread; one that was cancelled is dropped.
 void pumpLocked(SchedState& st) {
     const int max = g_maxActiveScans.load() > 0 ? g_maxActiveScans.load() : kMaxActiveScans;
-    while(st.active < max && !st.queue.empty()) {
-        const auto job = st.queue.front();
-        st.queue.pop_front();
-        if(job->state.load() != 0) continue;
-        if(job->promise.isCanceled()) { job->state = 1; job->promise.finish(); continue; }
+    const auto table = st.queue.empty() ? QSharedPointer<const MountTable>() : currentMountTable();
+    for(auto it = st.queue.begin(); it != st.queue.end() && st.active < max;) {
+        const auto job = *it;
+        if(job->state.load() != 0) { it = st.queue.erase(it); continue; }
+        if(job->promise.isCanceled()) { job->state = 1; it = st.queue.erase(it); job->promise.finish(); continue; }
+        if(!job->mountKnown && table) { job->mountPoint = table->mountPointOf(job->dir); job->mountKnown = true; }   // (known once the table has been read)
+        if(hungHit(st, job->dir, table.data())) { job->state = 1; it = st.queue.erase(it); complete(job, timedOutListing()); continue; }
+        if(st.runningDir.value(job->dir) > 0 || (limitedMount(*job) && st.runningMount.value(job->mountPoint) >= kMaxScansPerMount)) { ++it; continue; }
+        it = st.queue.erase(it);
         job->started = true;
         ++st.active;
+        ++st.runningDir[job->dir];
+        if(limitedMount(*job)) ++st.runningMount[job->mountPoint];
         if(!spawnDetached([job] { runJob(job); })) {   // no thread to be had: say so now instead of waiting for a watchdog
-            --st.active;
+            releaseSlot(st, *job);
             job->state = 1;
             complete(job, timedOutListing());
             continue;
@@ -529,7 +551,7 @@ void armWatchdog(const std::shared_ptr<ScanJob>& job) {
             QMutexLocker lock(&st.mutex);
             int running = 0;
             if(!job->started || !job->state.compare_exchange_strong(running, 2)) return;   // answered in time
-            --st.active;
+            releaseSlot(st, *job);
             ++st.stuck;
             // Mark the place, not just the text that was asked for: the mount the worker was in (never "/": that would be every folder),
             // and the paths it was touching; whatever is under them fails at once from now on.
@@ -573,7 +595,7 @@ void runJob(const std::shared_ptr<ScanJob>& job) {
     QMutexLocker lock(&st.mutex);
     int running = 0;
     if(job->state.compare_exchange_strong(running, 1)) {
-        --st.active;
+        releaseSlot(st, *job);
         pumpLocked(st);
         lock.unlock();
         complete(job, r);

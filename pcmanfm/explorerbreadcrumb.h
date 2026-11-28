@@ -82,11 +82,14 @@ int mountTableParseCount();                           // how many times a mount 
 // `timedOut` and the worker stays counted as stuck until it returns. What is marked as hung is the PLACE: the mount point the worker was in
 // (never "/") and the paths it was touching, so going deeper into the same mount fails at once instead of costing one more worker per level.
 // Scans run on dedicated threads (at most kMaxActiveScans at once; lost workers do not count), so lost workers never starve other folders;
+// the same folder is read by one worker at a time and a mount point (other than "/") by at most kMaxScansPerMount, so asking again and again for a
+// dead place, or for many folders of one, never takes every slot (the waiting requests are told at once when the place is marked hung);
 // a folder the mount table proves local is served whatever the number of stuck workers. When an abandoned worker comes back the place is cleared, and a valid
 // answer is handed to the flyout that is still waiting for it / the listing cache (LateResults).
 constexpr int kMaxStuckWorkers = 32;      // ceiling on lost workers: beyond it a request is only served when the mount table proves its place local
                                           // (a lost worker is a thread; the places already known to hang are refused whatever the count)
 constexpr int kMaxActiveScans = 8;        // simultaneous scans that are not abandoned; the rest waits in a queue
+constexpr int kMaxScansPerMount = 2;      // simultaneous scans in one mount point other than "/" (a mount that does not answer takes this many slots, not all)
 constexpr int kDefaultScanTimeoutMs = 6000;
 void setScanHookForTests(const std::function<void(const QByteArray&)>& hook);   // runs on the worker right before the directory IO
 void setScanTimeoutForTests(int ms);                                   // 0 = the default
