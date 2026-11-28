@@ -5,6 +5,7 @@
 //  - header: 25 px tall dividers #e5e5e5, text #6d6d6d, hover fill #d9ebf9, sort chevron 8x5 at the top edge
 //  - type/date/size text #6d6d6d when unselected, black when selected; names black
 #include "explorercontent.h"
+#include "explorersafetext.h"
 #include "explorerdatetime.h"
 #include "application.h"
 #include "exploreranimation.h"
@@ -778,6 +779,10 @@ void probeFolder(ProbeJob* job) {
     job->bytesKnown = complete && any;
     sortedHead(folders, job->moreFolders);
     sortedHead(files, job->moreFiles);
+    // names are attacker-controlled text and the tip is split on '\n' (one row per line, its height is the line count): a line break or a bidi
+    // control in a name would forge rows / reorder them. What is listed passes explorerSafeText (control and bidi characters become U+FFFD).
+    for(QString& n : folders) n = explorerSafeText(n);
+    for(QString& n : files) n = explorerSafeText(n);
     job->folders = folders;
     job->files = files;
     job->ok = true;

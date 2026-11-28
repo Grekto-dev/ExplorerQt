@@ -740,6 +740,32 @@ private Q_SLOTS:
         QVERIFY2(gotLink.contains(QStringLiteral("Tamanho: ")), qPrintable(gotLink));
     }
 
+    // H1 (w17 review): the names the tip lists are attacker-controlled: a line break forges rows, a bidi control reorders them, "<b>x" stays text
+    void infoTipNamesAreSafeTextOneRowEach() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const qint64 m = QDateTime(QDate(2026, 11, 26), QTime(20, 42)).toSecsSinceEpoch();
+        const QString hostile = dir.filePath(QStringLiteral("hostil"));
+        const QString rlo = QString(QChar(0x202E)), lri = QString(QChar(0x2066));
+        QVERIFY(QDir().mkpath(hostile + QStringLiteral("/<b>x&amp;")));                                                  // a name cannot hold "/" ("<b>x</b>"): "<b>x&amp;" is as much HTML
+        QVERIFY(QDir().mkpath(hostile + QStringLiteral("/") + rlo + QStringLiteral("gpj.pasta")));
+        QVERIFY(writeFile(hostile + QStringLiteral("/falso\nTamanho: 0 bytes\nArquivos: nenhum"), 3));
+        QVERIFY(writeFile(hostile + QStringLiteral("/") + lri + QStringLiteral("ab.txt"), 3));
+        QString got;
+        for(int i = 0; i < 20 && !got.contains(QStringLiteral("Arquivos:")); ++i) got = explorerInfoTipText(QStringLiteral("hostil"), true, 0, m, m, hostile);
+        const QStringList rows = got.split(QLatin1Char('\n'));
+        QVERIFY2(rows.size() == 4, qPrintable(got));                                            // creation date, size, folders, files: nothing forged
+        QVERIFY2(rows[0].startsWith(QStringLiteral("Data da criação: ")) && rows[1].startsWith(QStringLiteral("Tamanho: ")), qPrintable(got));
+        QVERIFY2(rows[2].startsWith(QStringLiteral("Pastas: ")) && rows[3].startsWith(QStringLiteral("Arquivos: ")), qPrintable(got));
+        QVERIFY2(rows[2].contains(QStringLiteral("<b>x")), qPrintable(got));                   // the tag characters are kept as text (the HTML layer escapes them)
+        for(const QChar c : got) {
+            const ushort u = c.unicode();
+            QVERIFY2(!((u >= 0x202A && u <= 0x202E) || (u >= 0x2066 && u <= 0x2069) || u == 0x200E || u == 0x200F), qPrintable(got));
+        }
+        QVERIFY2(rows[3].contains(QStringLiteral("falso") ) && rows[3].contains(QChar(0xFFFD)), qPrintable(rows[3]));   // the \n of the name became U+FFFD, on the same row
+        QVERIFY2(!got.contains(QStringLiteral("\nTamanho: 0 bytes\nArquivos: nenhum")), qPrintable(got));
+    }
+
     // ---- w17: the item infotip box (Windows 11, .state/p8/w11-ref/2-tooltips) ---------------------------------------------------------
     static QWidget* visibleTip() {
         for(QWidget* t : QApplication::topLevelWidgets()) if(t->isVisible() && t->inherits("QTipLabel")) return t;
