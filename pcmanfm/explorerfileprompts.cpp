@@ -27,6 +27,9 @@
 #include <atomic>
 #include <memory>
 #include <pthread.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -475,15 +478,74 @@ bool ExplorerFilePrompts::askTooLargeForTrash(const Fm::FilePath& item, QWidget*
     return ask(p, owner);
 }
 
-void ExplorerFilePrompts::deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<Fm::FilePathList> items, QWidget* parent) {
+ItemIdentity ExplorerFilePrompts::identityOf(const Fm::FilePath& item) {
+    ItemIdentity id;
+    if(!item.isValid()) return id;
+    const Fm::CStrPtr local = item.localPath();
+    if(!local) return id;                                   // not a local file: nothing to compare
+    id.local = true;
+    struct statx st;
+    if(statx(AT_FDCWD, local.get(), AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT, STATX_TYPE | STATX_INO | STATX_MTIME, &st) != 0) return id;
+    if(!(st.stx_mask & STATX_TYPE) || !(st.stx_mask & STATX_INO) || !(st.stx_mask & STATX_MTIME)) return id;
+    id.known = true;
+    id.dev = makedev(st.stx_dev_major, st.stx_dev_minor);
+    id.ino = st.stx_ino;
+    id.mtimeSec = st.stx_mtime.tv_sec;
+    id.mtimeNsec = st.stx_mtime.tv_nsec;
+    id.type = st.stx_mode & S_IFMT;
+    return id;
+}
+
+namespace {
+// The app's own error box (Win32 profile, one OK) for permanent deletions the user agreed to but that were not carried out.
+void reportNotDeleted(const QStringList& names, QWidget* parent) {
+    if(names.isEmpty()) return;
+    constexpr int kListed = 8;
+    QString list;
+    for(int i = 0; i < names.size() && i < kListed; ++i) list += QStringLiteral("\n") + ExplorerSafeText::safeName(names[i]);
+    if(names.size() > kListed) list += QStringLiteral("\n") + ExplorerFilePrompts::tr("e mais %1").arg(names.size() - kListed);
+    const QString text = (names.size() == 1 ? ExplorerFilePrompts::tr("O item mudou depois da sua resposta e não foi excluído:")
+                                            : ExplorerFilePrompts::tr("Os itens mudaram depois da sua resposta e não foram excluídos:")) + list;
+    QWidget* top = parent ? parent->window() : nullptr;
+    auto* box = new ExplorerMessageBox(top);
+    box->setProfile(ExplorerMessageBox::Profile::Win32);
+    box->setSeverity(ExplorerMessageBox::Severity::Warning);
+    box->setTitle(ExplorerFilePrompts::tr("Excluir"));
+    box->setTextFormat(Qt::PlainText);                           // file names are text, never HTML
+    box->setText(text);
+    box->addButton(ExplorerFilePrompts::tr("OK"), ExplorerMessageBox::Role::Accept, QMessageBox::Ok);
+    box->setDefaultButton(QMessageBox::Ok);
+    box->setEscapeButton(QMessageBox::Ok);
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    box->open();
+}
+}  // namespace
+
+void ExplorerFilePrompts::deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<DeferredDeletes> items, QWidget* parent) {
     if(!op || !items) return;
     QPointer<QWidget> where(parent);
-    QObject::connect(op, &Fm::FileOperation::finished, op, [items, where] {
-        if(items->empty()) return;
-        Fm::FilePathList list = std::move(*items);
-        items->clear();
+    QObject::connect(op, &Fm::FileOperation::finished, op, [op, items, where] {
+        // Only an operation that ended on its own deletes anything: a cancel of any kind (the window's, an error page's Cancelar, the X, Alt+F4, a
+        // critical error) marks the list, and the job itself says it was cancelled.
+        if(items->cancelled() || op->isCancelled()) { items->cancel(); return; }
+        std::vector<DeferredDeletes::Entry> entries = items->take();
+        if(entries.empty()) return;
+        Fm::FilePathList list;
+        QStringList changed;
+        for(const auto& e : entries) {
+            // still the file the user answered about? (an item that is not local can only be compared by its path)
+            const bool same = !e.identity.local || (e.identity.known && identityOf(e.path) == e.identity);
+            if(same) list.push_back(e.path);
+            else {
+                const Fm::CStrPtr base = e.path.baseName();
+                changed << (base ? QString::fromUtf8(base.get()) : QString());
+            }
+        }
         // later, from the event loop: finished() is emitted inside the operation's own completion
-        QTimer::singleShot(0, qApp, [list = std::move(list), where]() mutable { deleteFiles(std::move(list), false, where.data()); });
+        QTimer::singleShot(0, qApp, [list = std::move(list), changed, where]() mutable {
+            if(!list.empty()) deleteFiles(std::move(list), false, where.data());
+            reportNotDeleted(changed, where.data());
+        });
     });
 }
 

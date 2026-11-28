@@ -684,6 +684,7 @@ void ExplorerTransferDialog::reject() {
     // destroys the dialog when the job truly ends. Esc and the window ✕ end up here too, without confirmation
     // (QDialog behaviour inherited here; not observed on Windows).
     using State = ExplorerTransferController::State;
+    abandonTooLarge();                              // Cancelar / Esc / the X / Alt+F4: whatever the user said Sim to for the Lixeira is dropped, whatever the backend answers
     if(cancelRequested_) return;                    // one backend request only
     QPointer<ExplorerTransferDialog> self(this);
     bool accepted = false;
@@ -702,7 +703,6 @@ void ExplorerTransferDialog::reject() {
     } else {
         closable = true;                            // no controller and no live job: base (closing) behaviour
     }
-    if(accepted && tooLarge_) tooLarge_->clear();   // the user gave up the operation: nothing is deleted behind it
     if(accepted)
         applyTransferState(State::Cancelling, false);
     else if(closable)
@@ -1036,13 +1036,15 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
         Fm::FilePath item = backendJob_ ? backendJob_->currentFile() : Fm::FilePath();
         if(!item.isValid() && sourcePaths_.size() == 1) item = sourcePaths_.front();    // the job names the item it is on; a lone source is the only candidate
         QPointer<ExplorerTransferDialog> alive(this);
+        // the file the user is about to be asked about, as a file: deleted later only if it is still this one
+        const PCManFM::ItemIdentity identity = item.isValid() ? PCManFM::ExplorerFilePrompts::identityOf(item) : PCManFM::ItemIdentity();
         const bool yes = item.isValid() && PCManFM::ExplorerFilePrompts::askTooLargeForTrash(item, this);
         if(yes && alive && !cancelRequested_) {
             if(!tooLarge_) {
-                tooLarge_ = std::make_shared<Fm::FilePathList>();
+                tooLarge_ = std::make_shared<PCManFM::DeferredDeletes>();
                 PCManFM::ExplorerFilePrompts::deleteAfterOperation(operation_, tooLarge_, parentWidget());
             }
-            tooLarge_->push_back(item);
+            tooLarge_->add(item, identity);
         }
         return Fm::Job::ErrorAction::CONTINUE;      // the trash job goes on with the next item; this one stays unless the user said Sim
     }
@@ -1059,6 +1061,7 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
     }
     using Choices = ExplorerConflictDialog::ErrorChoices;
     QPointer<ExplorerTransferDialog> self(this);
+    const auto deferred = tooLarge_;      // kept apart: the answer may come when this window is already gone
     // "Tentar novamente" is offered only where the answer can be RETRY and a retry can succeed. NOT_SUPPORTED is the same on every attempt
     // (and the engine's own refusals of a directory into itself or of a special file do not look at the answer: there RETRY would be a
     // silent "Ignorar"). The engine does not say which of its other error points honour RETRY: see docs/fidelity/transfer-dialog.md §8.
@@ -1070,6 +1073,7 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
         if(result == R::Retry) return Fm::Job::ErrorAction::RETRY;
         if(result == R::Skip) return Fm::Job::ErrorAction::CONTINUE;
     }
+    if(deferred) deferred->cancel();      // gave up the whole operation (or a critical error ended it): nothing noted for the Lixeira is deleted
     return Fm::Job::ErrorAction::ABORT;   // "Cancelar", X, Esc: the user gave up the whole operation (an explicit, labelled choice)
 }
 

@@ -45,6 +45,7 @@
 #include <QtTest>
 #include <gio/gio.h>
 #include <functional>
+#include <sys/stat.h>
 #include <memory>
 
 using namespace PCManFM;
@@ -161,6 +162,32 @@ QPalette appPaletteOf(bool dark) {
     return p;
 }
 GError* gioError(int code, const char* message) { return g_error_new_literal(G_IO_ERROR, code, message); }
+
+// A Lixeira operation on `list` with its real progress window (never run: the tests hand it the errors and the end).
+struct TrashRun {
+    Fm::FileOperation op;
+    std::unique_ptr<ExplorerTransferDialog> d;
+    explicit TrashRun(const Fm::FilePathList& list) : op(Fm::FileOperation::Trash, list), d(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&op))) { d->setSourceFiles(list); }
+    Fm::Job::ErrorAction error(int code, Fm::Job::ErrorSeverity severity = Fm::Job::ErrorSeverity::MODERATE) {
+        GError* err = gioError(code, "scripted");
+        const auto action = d->error(err, severity);
+        g_error_free(err);
+        return action;
+    }
+    // "muito grande para a Lixeira" for the item: answers Sim in the real box.
+    bool answerSim() {
+        Driver drv([](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); });
+        const auto action = error(G_IO_ERROR_NO_SPACE);
+        return drv.seen() && action == Fm::Job::ErrorAction::CONTINUE;
+    }
+    // The end of the operation as libfm does it: the window goes first (onJobFinish), then finished(). `box` is driven while the app answers.
+    void finish(bool windowGoesFirst, std::function<void(ExplorerMessageBox*)> box = {}) {
+        if(windowGoesFirst) d.reset();
+        Driver drv(box ? std::move(box) : [](ExplorerMessageBox* b) { b->close(); });
+        Q_EMIT op.finished();
+        QTest::qWait(box ? 400 : 100);
+    }
+};
 
 }  // namespace
 
@@ -986,6 +1013,125 @@ private Q_SLOTS:
             QCOMPARE(pages, 1);
             QVERIFY(ops_.isEmpty());
         }
+    }
+
+    // B1 (w17 review): "Cancelar" in ANY form after the Sim to "muito grande para a Lixeira" discards the noted item. The operation then ends
+    // (libfm emits finished() whatever the way it ended) and nothing may be deleted.
+    void everyWayOfGivingUpTheOperationDiscardsWhatWasNotedForPermanentDeletion() {
+        ExplorerTransferDialog::setExtraShowDelayMs(0);
+        const auto restore = qScopeGuard([] { ExplorerConflictDialog::setScriptForTesting(nullptr); ExplorerTransferDialog::setExtraShowDelayMs(ExplorerTransferDialog::kExtraShowDelayMs); });
+        ExplorerConflictDialog::Script cancelPage;
+        cancelPage.choicePage = [](ExplorerConflictDialog::Kind) { return ExplorerConflictDialog::Result::Cancel; };
+        struct Way { const char* name; std::function<void(TrashRun&)> act; };
+        const QList<Way> ways{
+            {"reject() (Esc / the window's Cancelar)", [](TrashRun& r) { r.d->reject(); }},
+            {"Cancelar of the progress window", [](TrashRun& r) {
+                r.d->showNow();
+                auto* cancel = r.d->findChild<QAbstractButton*>(QStringLiteral("transferCancelButton"));
+                QVERIFY(cancel && cancel->isEnabled());
+                cancel->click(); }},
+            {"closing the window (X / Alt+F4)", [](TrashRun& r) { r.d->showNow(); QVERIFY(r.d->isVisible()); r.d->close(); }},
+            {"the window's own X (windowHandle)", [](TrashRun& r) { r.d->showNow(); QVERIFY(r.d->windowHandle()); r.d->windowHandle()->close(); }},
+            {"Cancelar on the error page of ANOTHER item (ABORT)", [&cancelPage](TrashRun& r) {
+                ExplorerConflictDialog::setScriptForTesting(&cancelPage);
+                QCOMPARE(int(r.error(G_IO_ERROR_PERMISSION_DENIED)), int(Fm::Job::ErrorAction::ABORT));
+                ExplorerConflictDialog::setScriptForTesting(nullptr); }},
+            {"a critical error", [&cancelPage](TrashRun& r) {
+                ExplorerConflictDialog::setScriptForTesting(&cancelPage);
+                QCOMPARE(int(r.error(G_IO_ERROR_FAILED, Fm::Job::ErrorSeverity::CRITICAL)), int(Fm::Job::ErrorAction::ABORT));
+                ExplorerConflictDialog::setScriptForTesting(nullptr); }},
+            {"the job cancelled from outside (op.cancel())", [](TrashRun& r) { r.op.cancel(); QVERIFY(r.op.isCancelled()); }},
+        };
+        QStringList problems;
+        for(const bool windowGoesFirst : {true, false}) {
+            for(const Way& way : ways) {
+                const QString what = QStringLiteral("%1 (window gone first: %2)").arg(QString::fromUtf8(way.name)).arg(windowGoesFirst);
+                ops_.clear();
+                const QString f = makeFile(QStringLiteral("grande-cancel.bin"));
+                TrashRun run(Fm::FilePathList{fp(f)});
+                QVERIFY2(run.answerSim(), qPrintable(what));
+                way.act(run);
+                if(QTest::currentTestFailed()) return;
+                run.finish(windowGoesFirst);
+                if(!ops_.isEmpty()) problems << QStringLiteral("deleted after a cancel: ") + what;
+                QVERIFY2(QFileInfo::exists(f), qPrintable(what));
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+    // ... and the way that is not a cancel still deletes exactly the noted item (with a Pular error in between)
+    void aFinishedOperationDeletesOnlyTheNotedItemEvenAfterASkippedError() {
+        ExplorerConflictDialog::Script skipPage;
+        skipPage.choicePage = [](ExplorerConflictDialog::Kind) { return ExplorerConflictDialog::Result::Skip; };
+        const auto restore = qScopeGuard([] { ExplorerConflictDialog::setScriptForTesting(nullptr); });
+        for(const bool windowGoesFirst : {true, false}) {
+            ops_.clear();
+            const QString f = makeFile(QStringLiteral("grande-ok.bin")), other = makeFile(QStringLiteral("outro-ok.bin"));
+            TrashRun run(Fm::FilePathList{fp(f)});
+            ExplorerConflictDialog::setScriptForTesting(&skipPage);
+            QCOMPARE(int(run.error(G_IO_ERROR_PERMISSION_DENIED)), int(Fm::Job::ErrorAction::CONTINUE));      // another item failed and was skipped
+            ExplorerConflictDialog::setScriptForTesting(nullptr);
+            QVERIFY(run.answerSim());
+            run.finish(windowGoesFirst);
+            QCOMPARE(ops_.size(), 1);
+            QCOMPARE(ops_[0].first, Kind::DeletePermanently);
+            QCOMPARE(ops_[0].second, QStringList{f});                                                       // only the noted item
+            QVERIFY(QFileInfo::exists(other));
+        }
+    }
+    // B2: the deletion is of the FILE the user was asked about (device, inode, mtime, type), not of whatever is at the path at the end
+    void aFileSwappedForAnotherBetweenTheSimAndTheEndIsNotDeletedAndTheUserIsTold() {
+        struct Swap { const char* name; std::function<void(const QString&)> act; };
+        const QList<Swap> swaps{
+            {"another file under the same name", [](const QString& f) { QVERIFY(QFile::rename(f, f + QStringLiteral(".orig"))); QVERIFY(writeFile(f, 77)); }},
+            {"a folder under the same name", [](const QString& f) { QVERIFY(QFile::rename(f, f + QStringLiteral(".orig"))); QVERIFY(QDir().mkdir(f)); }},
+            {"a link under the same name", [](const QString& f) { QVERIFY(QFile::rename(f, f + QStringLiteral(".orig"))); QVERIFY(QFile::link(f + QStringLiteral(".orig"), f)); }},
+            {"the same file written to", [](const QString& f) { QFile file(f); QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Append)); file.write("more"); file.close();
+                                                                  QVERIFY(file.open(QIODevice::ReadWrite)); QVERIFY(file.setFileTime(QDateTime::currentDateTimeUtc().addDays(-3), QFileDevice::FileModificationTime)); }},
+        };
+        for(const Swap& swap : swaps) {
+            ops_.clear();
+            const QString f = makeFile(QStringLiteral("grande-troca.bin"));
+            QFile::remove(f + QStringLiteral(".orig"));
+            TrashRun run(Fm::FilePathList{fp(f)});
+            QVERIFY(run.answerSim());
+            swap.act(f);
+            if(QTest::currentTestFailed()) return;
+            bool told = false;
+            run.finish(true, [&](ExplorerMessageBox* b) {
+                told = b->spec().text.startsWith(QStringLiteral("O item mudou depois da sua resposta e não foi excluído:")) && b->spec().text.contains(QStringLiteral("grande-troca.bin"));
+                b->button(QMessageBox::Ok)->click();
+            });
+            QVERIFY2(ops_.isEmpty(), swap.name);
+            QVERIFY2(told, swap.name);
+            QVERIFY2(QFileInfo(f).exists() || QFileInfo(f).isSymLink(), swap.name);
+            QDir().rmdir(f);                                                                                // a folder swapped in
+            QFile::remove(f); QFile::remove(f + QStringLiteral(".orig"));
+        }
+        // nothing changed: deleted, and no box
+        ops_.clear();
+        const QString f = makeFile(QStringLiteral("grande-igual.bin"));
+        TrashRun run(Fm::FilePathList{fp(f)});
+        QVERIFY(run.answerSim());
+        bool boxOpened = false;
+        run.finish(true, [&](ExplorerMessageBox* b) { boxOpened = true; b->close(); });
+        QVERIFY(!boxOpened);
+        QCOMPARE(ops_.size(), 1);
+        QCOMPARE(ops_[0].second, QStringList{f});
+    }
+    void theIdentityOfAnItemIsDeviceInodeMtimeAndTypeWithoutFollowingLinks() {
+        const QString f = makeFile(QStringLiteral("identidade.bin"));
+        const QString link = root_.filePath(QStringLiteral("identidade.lnk"));
+        QFile::remove(link);
+        QVERIFY(QFile::link(f, link));
+        const auto a = Prompts::identityOf(fp(f)), l = Prompts::identityOf(fp(link));
+        QVERIFY(a.local && a.known && l.local && l.known);
+        QCOMPARE(a.type, quint32(S_IFREG));
+        QCOMPARE(l.type, quint32(S_IFLNK));                       // the link itself
+        QVERIFY(a != l);
+        QCOMPARE(Prompts::identityOf(fp(f)), a);
+        QVERIFY(!Prompts::identityOf(fp(root_.filePath(QStringLiteral("nao-existe")))).known);
+        QVERIFY(!Prompts::identityOf(Fm::FilePath()).local);
     }
 
     // ---- "Excluindo": the delete / recycle window (the app's progress dialog in items mode) opens after the measured delay ----------------

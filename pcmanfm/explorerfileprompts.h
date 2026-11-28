@@ -24,6 +24,7 @@
 #include <QStringList>
 #include <functional>
 #include <memory>
+#include <vector>
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/gioptrs.h>
 
@@ -33,6 +34,38 @@ class QWidget;
 namespace Fm { class FileOperation; class FileMenu; class FolderMenu; }
 
 namespace PCManFM {
+
+// What the user saw when they answered Sim to \"too large for the Lixeira\": the item as a FILE (not as a path). Read with statx, links not followed.
+struct ItemIdentity {
+    bool local = false;       // the item has a local path (anything else cannot be compared: the path alone is what there is)
+    bool known = false;       // statx answered
+    quint64 dev = 0, ino = 0;
+    qint64 mtimeSec = 0;
+    qint32 mtimeNsec = 0;
+    quint32 type = 0;         // st_mode & S_IFMT
+    bool operator==(const ItemIdentity& o) const {
+        return local == o.local && known == o.known && dev == o.dev && ino == o.ino && mtimeSec == o.mtimeSec && mtimeNsec == o.mtimeNsec && type == o.type;
+    }
+    bool operator!=(const ItemIdentity& o) const { return !(*this == o); }
+};
+
+// The items the user agreed to delete permanently because they do not fit in the Lixeira, kept until the trash operation has ended. Owned (shared)
+// by the progress window and by the finished() handler of ExplorerFilePrompts::deleteAfterOperation. EXPLICIT state: every way of giving the operation
+// up (Cancelar of the window or of an error page, the X, Alt+F4, Esc, a critical error) calls cancel(); a cancelled list never deletes anything and
+// refuses new items -- nothing is inferred from \"the list happens to be empty\".
+class DeferredDeletes {
+public:
+    struct Entry { Fm::FilePath path; ItemIdentity identity; };
+    void add(const Fm::FilePath& path, const ItemIdentity& identity) { if(!cancelled_) entries_.push_back({path, identity}); }
+    void cancel() { cancelled_ = true; entries_.clear(); }
+    bool cancelled() const { return cancelled_; }
+    bool empty() const { return entries_.empty(); }
+    size_t size() const { return entries_.size(); }
+    std::vector<Entry> take() { std::vector<Entry> out; out.swap(entries_); return out; }
+private:
+    bool cancelled_ = false;
+    std::vector<Entry> entries_;
+};
 
 class ExplorerFilePrompts {
     Q_DECLARE_TR_FUNCTIONS(PCManFM::ExplorerFilePrompts)
@@ -131,9 +164,13 @@ public:
     // (Sim with ConfirmDeleteYesDefault), Esc / X / Alt+F4 answer Não, the 400 ms shield is on. true only for Sim; nothing is deleted here.
     static bool isTooLargeForTrash(const GError* error);
     static bool askTooLargeForTrash(const Fm::FilePath& item, QWidget* owner);
-    // Deletes `*items` permanently (deleteFiles, prompt = false: the user already said Sim, in the box above) when `op` has finished, and not
-    // when the list is empty (a cancel empties it). The libfm job is never asked to delete anything before that Sim.
-    static void deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<Fm::FilePathList> items, QWidget* parent);
+    // Deletes `*items` permanently (deleteFiles, prompt = false: the user already said Sim, in the box above) when `op` has finished WITHOUT being
+    // cancelled (items->cancelled() or op->isCancelled(): nothing is deleted). Each item is deleted only if it is still the same file the user saw
+    // (identityOf at the Sim == identityOf now); a changed one is not deleted and the user is told (an app box). The libfm job is never asked to
+    // delete anything before that Sim.
+    static void deleteAfterOperation(Fm::FileOperation* op, std::shared_ptr<DeferredDeletes> items, QWidget* parent);
+    // (device, inode, mtime in ns, type) of the item itself, links not followed (statx).
+    static ItemIdentity identityOf(const Fm::FilePath& item);
 
     // Tests and captures only.
     using OperationHook = std::function<void(Kind, const Fm::FilePathList&)>;

@@ -14,6 +14,7 @@
 #include <functional>
 #include <memory>
 #include "explorertransfercontroller.h"
+#include "explorerfileprompts.h"
 #include "explorerdialogchrome.h"
 #include "explorerconflictdialog.h"
 #include <QHash>
@@ -160,8 +161,10 @@ private:
     QTimer* showTimer_ = nullptr;     // the pending (delayed) show of a delete / recycle window
     bool shownOnce_ = false;
     // Items the trash job could not take because they are too large for the Lixeira and that the user agreed to delete permanently: deleted
-    // when the operation ends (ExplorerFilePrompts::deleteAfterOperation); emptied by a cancel.
-    std::shared_ptr<Fm::FilePathList> tooLarge_;
+    // when the operation ends WITHOUT a cancel (ExplorerFilePrompts::deleteAfterOperation); every way of giving the operation up cancels the list
+    // (abandonTooLarge) -- an explicit state, shared with the handler of finished().
+    std::shared_ptr<PCManFM::DeferredDeletes> tooLarge_;
+    void abandonTooLarge() { if(tooLarge_) tooLarge_->cancel(); }
     bool conflictAsked_ = false;
     bool decideEach_ = false;
     int collisionMaxVisited_ = 20000;
