@@ -34,6 +34,7 @@
 #include <QJsonObject>
 #include <QLabel>
 #include <QMimeData>
+#include <QScrollBar>
 #include <QSplitter>
 #include <QTabWidget>
 #include <QTemporaryDir>
@@ -70,6 +71,14 @@ QMap<QString, QByteArray> digestOf(const QString& root) {
         m.insert(QDir(root).relativeFilePath(fi.absoluteFilePath()), d);
     }
     return m;
+}
+QMap<QString, QByteArray> oldFolders(const QString& cfg, const QString& data) {   // everything the old app left, keyed by its root so the roots cannot collide
+    QMap<QString, QByteArray> all;
+    for(const QString& r : {cfg + u"/win11-explorer-qt"_s, cfg + u"/Grekto"_s, data + u"/Grekto"_s}) {
+        const auto m = digestOf(r);
+        for(auto it = m.cbegin(); it != m.cend(); ++it) all.insert(r + u'|' + it.key(), it.value());
+    }
+    return all;
 }
 QString uriOf(const QString& dir) { return QString::fromUtf8(Fm::FilePath::fromLocalPath(dir.toUtf8().constData()).toString().get()); }
 QMimeData* urlsOf(const QStringList& paths) {
@@ -198,7 +207,7 @@ private Q_SLOTS:
         QVERIFY(QFileInfo(data + u"/icons-windows/ico/folders__folder.ico"_s).isFile());
         QCOMPARE(WindowsIcons::cacheRoot(), data + u"/icons-windows"_s);   // the cache code reads exactly where the migration put it
         // copy only: the old folders are byte for byte what they were
-        QCOMPARE(digestOf(configRoot() + u"/win11-explorer-qt"_s) + digestOf(configRoot() + u"/Grekto"_s) + digestOf(g_home + u"/.local/share/Grekto"_s),
+        QCOMPARE(oldFolders(configRoot(), g_home + u"/.local/share"_s),
                  g_oldDigest);
     }
     void everyStoreUsesThePathFunctionsOfTheNewName() {
@@ -214,7 +223,7 @@ private Q_SLOTS:
         home->setShowFrequent(false);
         home->setShowFrequent(true);
         QVERIFY(!QFileInfo::exists(configRoot() + u"/win11-explorer-qt/w27int/home.conf.new"_s));
-        QCOMPARE(digestOf(configRoot() + u"/win11-explorer-qt"_s) + digestOf(configRoot() + u"/Grekto"_s) + digestOf(g_home + u"/.local/share/Grekto"_s),
+        QCOMPARE(oldFolders(configRoot(), g_home + u"/.local/share"_s),
                  g_oldDigest);
     }
     void themeIconsModeAndWidthsCameBack() {
@@ -274,9 +283,9 @@ private Q_SLOTS:
         QWidget* hit = w->childAt(inTree);
         QVERIFY2(hit == tree->viewport(), "the widget under that point is the tree's viewport");
         QWidget* handle = splitterOf(*w)->handle(1);
-        const QPoint right = handle->mapTo(w.get(), QPoint(handle->width() + 12, handle->height() / 2));
+        const QPoint right = handle->mapTo(w.get(), QPoint(handle->width() + 60, handle->height() / 2));
         QWidget* hit2 = w->childAt(right);
-        QVERIFY2(hit2 && hit2 != tree->viewport() && childOf(*w)->isAncestorOf(hit2), "right after the handle it is the file list");
+        QVERIFY2(hit2 && hit2 != tree->viewport() && !navTree(*w)->isAncestorOf(hit2) && w->currentPage()->folderView()->isAncestorOf(hit2), "right after the handle it is the file list (not the pane)");
         // the drop on the pane: move by default, Ctrl copies; the destination is the folder of that node
         waitForMountTable(g_fx);
         const QPoint p(tree->viewport()->width() - 14, tree->visualRect(target).center().y());
@@ -389,6 +398,8 @@ private Q_SLOTS:
         st().setNavPaneWidth(236);
         auto w = open(g_fx + u"/dst"_s);
         QVERIFY(w);
+        QVERIFY(explorerApplyViewMode(w->currentPage(), "details"));   // (the slots above picked other modes for this folder: the choice is remembered per folder)
+        QTest::qWait(300);
         QTreeView* t = detailsOf(*w);
         QVERIFY(t);
         // another layout in this folder: narrow name column, the date wider; stored by the real path (a divider dragged)
@@ -442,7 +453,7 @@ private Q_SLOTS:
         auto* self = urlsOf({g_fx + u"/dst/Alfa"_s});
         const QPoint onAlfa = rowPoint(t, alfa, 0);
         QVERIFY(send(t->viewport(), QEvent::DragMove, onAlfa, self));
-        QVERIFY(send(t->viewport(), QEvent::Drop, onAlfa, self, Qt::NoButton));
+        QVERIFY2(!send(t->viewport(), QEvent::Drop, onAlfa, self, Qt::NoButton), "the drop of a folder into itself is refused (ignored)");
         QTRY_COMPARE_WITH_TIMEOUT(refusals_.size(), 1, 1500);
         QVERIFY(performed_.isEmpty());
         delete self;
@@ -582,7 +593,7 @@ int main(int argc, char** argv) {
     put(cfg + u"/Grekto/win11-explorer-qt/transfer-dialog.conf"_s, "[Dialog]\nDetails=true\n", 0600);
     put(data + u"/Grekto/win11-explorer-qt/icons-windows/manifest.json"_s, "{\"ok\":true}", 0644);
     put(data + u"/Grekto/win11-explorer-qt/icons-windows/ico/folders__folder.ico"_s, QByteArray(3000, '\x42'), 0644);
-    g_oldDigest = digestOf(cfg + u"/win11-explorer-qt"_s) + digestOf(cfg + u"/Grekto"_s) + digestOf(data + u"/Grekto"_s);
+    g_oldDigest = oldFolders(cfg, data);
     PCManFM::Application app(argc, argv);   // the first run of the new name: the folders above are copied here
     app.init();
     app.settings().load(u"w27int"_s);

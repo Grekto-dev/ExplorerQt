@@ -15,7 +15,7 @@ TEXT_SUFFIXES = {'.cpp', '.h', '.ui', '.py', '.sh', '.md', '.txt', '.in', '.desk
 # The ONE place that still names the former application on purpose: it reads the old folders (copy only) on the first run.
 FORMER_NAME_ALLOWED = {
     'pcmanfm/explorerlegacymigration.cpp', 'pcmanfm/explorerlegacymigration.h', 'pcmanfm/explorermenuconfig.cpp',
-    'tests/legacy/tst_legacymigration.cpp', 'tests/test_naming.py', 'docs/ORIGIN.md', 'docs/INSTALL.md', 'README.md', 'CHANGELOG',
+    'tests/legacy/tst_legacymigration.cpp', 'tests/w27int/tst_w27int.cpp', 'tests/test_naming.py', 'docs/ORIGIN.md', 'docs/INSTALL.md', 'README.md', 'CHANGELOG',
     'docs/origin-stats.json',
 }
 

@@ -9,7 +9,7 @@ Só `pcmanfm/translations/pcmanfm-qt_en.ts` e `pcmanfm-qt_en_GB.ts` (mesclando `
 `CMakeLists.txt`, `settings.cpp`, `mainwindow.cpp`, `view.cpp`, `explorercontent.cpp`, `tests/CMakeLists.txt` e `en_catalog.py` mesclaram sozinhos.
 
 ## O que os ramos não sabiam um do outro
-* `tools/perf/*` e `docs/perf/baseline.md` ainda diziam `win11-explorer-qt` (binário, `~/.config/win11-explorer-qt`, cache de ícones `Grekto/win11-explorer-qt`): agora `explorerqt` e
+* `tools/perf/*` e `docs/perf/baseline.md` ainda diziam o nome antigo (binário, pasta de configuração, cache de ícones sob a pasta da organização): agora `explorerqt` e
   `~/.local/share/explorerqt/icons-windows`. O teste `naming-contract` guarda a lista mínima de arquivos que ainda citam o nome antigo (a migração, o seu teste, os documentos de origem).
 * Nenhum teste dos ramos citava outro gerenciador de arquivos (`no-other-fm-names` passa).
 
