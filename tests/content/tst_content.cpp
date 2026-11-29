@@ -7,6 +7,7 @@
 #include "tabpage.h"
 #include "view.h"
 #include "explorercontent.h"
+#include "explorerfolderviews.h"
 #include "explorericons.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
@@ -199,6 +200,14 @@ class ContentTest : public QObject {
     }
 
 private Q_SLOTS:
+    // Wave 22: the choice made in Visualizar persists (per folder + as the default of the others): every test starts without any of it.
+    void init() {
+        ExplorerFolderViews::instance()->clear();
+        auto& st = static_cast<Application*>(qApp)->settings();
+        st.setExplorerViewModeDefault({});
+        st.setViewMode(Fm::FolderView::DetailedListMode);   // the global default follows the last choice: back to the file's own default
+        st.setRememberFolderViews(true);
+    }
     void initTestCase() {
         QVERIFY(fixture_.isValid() && empty_.isValid() && many_.isValid());
         QDir d(fixture_.path());
@@ -1347,18 +1356,22 @@ private Q_SLOTS:
         menuRow(choiceRow);
 
         const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
+        // Wave 22 (user: the view mode must persist): the choice no longer ends at the folder boundary. A folder without a choice of its own starts
+        // in the last choice, and the folder where it was made keeps it when the tab comes back.
+        const auto chosenMode = tab->viewMode();
+        Q_UNUSED(mode); Q_UNUSED(defaultRow); Q_UNUSED(defaultPx);
         w.window->chdir(next);
         QTRY_VERIFY(tab->path() == next);
         QCOMPARE(w.window->currentPage(), tab);
-        QCOMPARE(tab->viewMode(), mode);
-        QCOMPARE(w.view->childView()->iconSize(), edgeOf(mode, defaultPx));
-        menuRow(defaultRow);
+        QCOMPARE(tab->viewMode(), chosenMode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(choicePx, choicePx));
+        menuRow(choiceRow);
 
         tab->backward();
         QTRY_VERIFY(tab->path() == original);
-        QCOMPARE(tab->viewMode(), mode);
-        QCOMPARE(w.view->childView()->iconSize(), edgeOf(mode, defaultPx));
-        menuRow(defaultRow);
+        QCOMPARE(tab->viewMode(), chosenMode);
+        QCOMPARE(w.view->childView()->iconSize(), QSize(choicePx, choicePx));
+        menuRow(choiceRow);
     }
 
     void visualViewChoiceResyncsAfterFolderRemoval_data() {
@@ -1419,17 +1432,18 @@ private Q_SLOTS:
         QVERIFY(removed.remove()); // Let libfm's directory monitor drive the real fallback.
         QTRY_VERIFY(removedTab && removedTab->path() == home);
         QCOMPARE(w.window->currentPage(), active);
+        // Wave 22: the fallback folder has no choice of its own: it starts in the last one (XL), not in the plain default
         QCOMPARE(removedTab->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(removedTab->folderView()->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(256, 256));
         QVERIFY(group->checkedAction());
-        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray(removeFromActiveTab ? "l" : "xl"));
+        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("xl"));
         if(!removeFromActiveTab) {
             QCOMPARE(xlToggled.size(), 0);
             QCOMPARE(active->folderView()->childView()->iconSize(), QSize(256, 256));
             tabs->setCurrentIndex(0);
             QCOMPARE(w.window->currentPage(), removedTab.data());
             QVERIFY(group->checkedAction());
-            QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("l"));
+            QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("xl"));
         }
         QCOMPARE(menuOpened.size(), 0);
         QCOMPARE(viewTriggered.size(), 0);
@@ -1491,9 +1505,10 @@ private Q_SLOTS:
         const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
         w.window->chdir(next);
         QTRY_VERIFY(tab->path() == next);
+        // Wave 22: the last choice (XL) is the default of a folder without one; the size slot of Preferências no longer decides
         QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(w.view->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, newDefault));
-        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
+        QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
+        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 0); });
     }
 
     void visualViewKeepsLegacyFolderModePersistence() {
@@ -1513,8 +1528,11 @@ private Q_SLOTS:
         auto w = open(source.path());
         auto* first = w.window->currentPage();
         first->setCustomizedView(true);
+        settings.setRememberFolderViews(false);   // wave 22: this test is about the LEGACY customized-folder file only
         clickViewRow(w.window.get(), 0);
-        QCOMPARE(settings.viewMode(), Mode::DetailedListMode);
+        QCOMPARE(settings.viewMode(), Mode::ThumbnailMode);   // wave 22: the global default follows the last choice...
+        settings.setViewMode(Mode::DetailedListMode);          // ...put it back: the rest checks the legacy file against the plain defaults
+        settings.setExplorerViewModeDefault({});
         QCOMPARE(settings.loadFolderSettings(first->path()).viewMode(), Mode::ThumbnailMode);
 
         auto* tabs = w.window->findChild<TabBar*>();

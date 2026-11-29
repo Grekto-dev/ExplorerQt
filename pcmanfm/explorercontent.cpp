@@ -195,6 +195,10 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
     if(!view) return;
     const ExplorerContentTokens t = explorerContentTokens(dark);
+    // QStyleSheetStyle restores the palette it saved when the PREVIOUS sheet was applied: setPalette followed by setStyleSheet put the old ink back
+    // under a new background after a live theme change (wave 22). Drop the sheet first (that restores it), set the palette, then the sheet again
+    // (which saves THIS palette and overlays its rules).
+    view->setStyleSheet(QString());
     QPalette p = view->palette();
     for(const auto group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
         p.setColor(group, QPalette::Base, t.background);
@@ -203,10 +207,10 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
         p.setColor(group, QPalette::HighlightedText, t.text);
         p.setColor(group, QPalette::Highlight, group == QPalette::Active ? t.selectedActive : t.selectedInactive);
     }
-    // The sheet FIRST, the palette second: a new setStyleSheet re-polishes the view and restores the palette it saved before the previous sheet, which
-    // put the old (light) ink back under a dark background after a live theme change (wave 22).
-    view->setStyleSheet(explorerContentStyleSheet(dark));
     view->setPalette(p);
+    view->setProperty("explorerContent", true);
+    view->setAlternatingRowColors(false);
+    view->setStyleSheet(explorerContentStyleSheet(dark));
     // A03: 15 px indent left of the list (header + rows). QSS padding / contents margins are ignored by the item views, so the
     // owning FolderView layout carries the margin and paints the same white/dark base behind it.
     if(QWidget* owner = view->parentWidget()) {
@@ -216,8 +220,6 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark) {
         owner->setPalette(op);
         owner->setAutoFillBackground(true);
     }
-    view->setAlternatingRowColors(false);
-    view->setProperty("explorerContent", true);
     explorerInstallScrollBarHover();
 }
 
