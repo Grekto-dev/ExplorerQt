@@ -9,7 +9,7 @@ by module, and by 'first app/libfm frame' (which of OUR functions the time is ch
 """
 import sys, subprocess, bisect, re, json, argparse, collections, os, functools
 
-APP_MODS = ('win11-explorer-qt', 'libfm-qt6')
+APP_MODS = ('explorerqt', 'libfm-qt6')
 
 
 @functools.lru_cache(maxsize=None)

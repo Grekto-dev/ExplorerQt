@@ -14,16 +14,16 @@ OUT = WT / '.state/p8/w26-perf'
 FX = Path('/dev/shm/w26p-fx')
 SHIM = WT / '.state/w26p-shim.so'
 BINS = {
-    'installed': '/home/pedro/win11-explorer-qt/.state/worktrees/p8-int/.state/install/bin/win11-explorer-qt',
-    'release': str(WT / '.state/build-release/pcmanfm/win11-explorer-qt'),
-    'relapp': str(WT / '.state/install-release/bin/win11-explorer-qt'),     # Release app, Debug libfm-qt (the overlay the installed app uses)
-    'relfull': str(WT / '.state/install-release/bin/win11-explorer-qt'),    # Release app + Release libfm-qt (what scripts/build.sh --Release yields)
-    'asan': str(WT / '.state/build-asan/pcmanfm/win11-explorer-qt'),
+    'installed': '/home/pedro/win11-explorer-qt/.state/worktrees/p8-int/.state/install/bin/explorerqt',
+    'release': str(WT / '.state/build-release/pcmanfm/explorerqt'),
+    'relapp': str(WT / '.state/install-release/bin/explorerqt'),     # Release app, Debug libfm-qt (the overlay the installed app uses)
+    'relfull': str(WT / '.state/install-release/bin/explorerqt'),    # Release app + Release libfm-qt (what scripts/build.sh --Release yields)
+    'asan': str(WT / '.state/build-asan/pcmanfm/explorerqt'),
 }
 OVERLAY = WT / '.state/libfm-overlay-prefix'
 OVERLAY_REL = WT / '.state/libfm-overlay-release'
-USER_CFG = Path.home() / '.config/win11-explorer-qt'
-USER_HAYDEN = Path.home() / '.local/share/Grekto/win11-explorer-qt/icons-windows'
+USER_CFG = Path.home() / '.config/explorerqt'
+USER_HAYDEN = Path.home() / '.local/share/explorerqt/icons-windows'
 CLEAN_PATH = '/usr/local/bin:/usr/bin:/bin'
 
 
@@ -192,7 +192,7 @@ class Session:
         r = self.root; home = r / 'h'
         for nm in ('Desktop', 'Documents', 'Downloads', 'Pictures', 'Music', 'Videos'): (home / nm).mkdir()
         (r / 'c' / 'user-dirs.dirs').write_text('XDG_DESKTOP_DIR="$HOME/Desktop"\nXDG_DOCUMENTS_DIR="$HOME/Documents"\nXDG_DOWNLOAD_DIR="$HOME/Downloads"\nXDG_PICTURES_DIR="$HOME/Pictures"\nXDG_MUSIC_DIR="$HOME/Music"\nXDG_VIDEOS_DIR="$HOME/Videos"\n')
-        cfg = r / 'c' / 'win11-explorer-qt'
+        cfg = r / 'c' / 'explorerqt'
         if self.profile == 'user' and USER_CFG.exists():
             shutil.copytree(USER_CFG, cfg)       # real settings, copied (never written back)
         if self.icons == 'windows':
@@ -201,7 +201,7 @@ class Session:
             if 'IconTheme=' in txt: txt = re.sub(r'IconTheme=\w+', 'IconTheme=windows', txt)
             else: txt = '[Appearance]\nIconTheme=windows\n' + txt
             st.write_text(txt)
-            if USER_HAYDEN.exists(): shutil.copytree(USER_HAYDEN, r / 'd' / 'Grekto/win11-explorer-qt/icons-windows')
+            if USER_HAYDEN.exists(): shutil.copytree(USER_HAYDEN, r / 'd' / 'explorerqt/icons-windows')
         elif self.profile == 'user':
             st = cfg / 'visual-preview' / 'settings.conf'
             if st.exists(): st.write_text(re.sub(r'IconTheme=\w+', 'IconTheme=fluent', st.read_text()))

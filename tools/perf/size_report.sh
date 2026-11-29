@@ -17,12 +17,12 @@ rep() { # label binary overlay-lib
   local lf=$ov/lib/libfm-qt6.so.17.0.0
   echo "  libfm-qt6.so: $(stat -c %s "$lf") bytes; producer: $(readelf --debug-dump=info "$lf" 2>/dev/null | grep -m1 DW_AT_producer | sed 's/.*: //' | cut -c1-200)"
 }
-rep "Debug (installed, phase8/int 33cee270)" $P8/install/bin/win11-explorer-qt $WT/.state/libfm-overlay-prefix
-[ -x .state/install-release/bin/win11-explorer-qt ] && rep "Release app (-O2 -DNDEBUG, gc-sections, as-needed)" .state/install-release/bin/win11-explorer-qt $WT/.state/libfm-overlay-release
-echo "=== shared libraries mapped by the app (ldd): $(ldd $P8/install/bin/win11-explorer-qt | awk '/=>/{print $3}' | wc -l) files, $(ldd $P8/install/bin/win11-explorer-qt | awk '/=>/{print $3}' | xargs -r stat -L -c %s | awk '{s+=$1} END {printf "%.1f MB", s/1e6}')"
-echo "   unused direct dependencies (ldd -u): $(ldd -u $P8/install/bin/win11-explorer-qt | grep -vc 'Unused direct')"
+rep "Debug (installed, phase8/int 33cee270)" $P8/install/bin/explorerqt $WT/.state/libfm-overlay-prefix
+[ -x .state/install-release/bin/explorerqt ] && rep "Release app (-O2 -DNDEBUG, gc-sections, as-needed)" .state/install-release/bin/explorerqt $WT/.state/libfm-overlay-release
+echo "=== shared libraries mapped by the app (ldd): $(ldd $P8/install/bin/explorerqt | awk '/=>/{print $3}' | wc -l) files, $(ldd $P8/install/bin/explorerqt | awk '/=>/{print $3}' | xargs -r stat -L -c %s | awk '{s+=$1} END {printf "%.1f MB", s/1e6}')"
+echo "   unused direct dependencies (ldd -u): $(ldd -u $P8/install/bin/explorerqt | grep -vc 'Unused direct')"
 echo "=== resources embedded (rcc sources of the Release build, uncompressed-C-array size ~ 4x payload)"
 find .state/build-release/pcmanfm/.qt/rcc -name 'qrc_*.cpp' -printf '  %s %f\n' 2>/dev/null | sort -nr
 echo "=== installed data"
-du -sk $P8/install/share/win11-explorer-qt/translations | awk '{print "  translations dir KB:", $1}'
-echo "  .qm files: $(ls $P8/install/share/win11-explorer-qt/translations/*.qm | wc -l) (pcmanfm-qt_*: $(ls $P8/install/share/win11-explorer-qt/translations/pcmanfm-qt_*.qm | wc -l), libfm-qt_*: $(ls $P8/install/share/win11-explorer-qt/translations/libfm-qt_*.qm | wc -l), qtbase_*: $(ls $P8/install/share/win11-explorer-qt/translations/qtbase_*.qm 2>/dev/null | wc -l))"
+du -sk $P8/install/share/explorerqt/translations | awk '{print "  translations dir KB:", $1}'
+echo "  .qm files: $(ls $P8/install/share/explorerqt/translations/*.qm | wc -l) (pcmanfm-qt_*: $(ls $P8/install/share/explorerqt/translations/pcmanfm-qt_*.qm | wc -l), libfm-qt_*: $(ls $P8/install/share/explorerqt/translations/libfm-qt_*.qm | wc -l), qtbase_*: $(ls $P8/install/share/explorerqt/translations/qtbase_*.qm 2>/dev/null | wc -l))"

@@ -136,7 +136,7 @@ Onde o tempo vai (perfis `prof-*-<cenário>.txt`):
 
 | item | Debug (instalado) | Release (`-O2 -DNDEBUG`, gc-sections, as-needed) |
 |---|---|---|
-| `win11-explorer-qt` | 63 141 264 B | **6 102 072 B** |
+| `explorerqt` | 63 141 264 B | **6 102 072 B** |
 | `.text` | 4,49 MB | 2,61 MB |
 | `.rodata` (inclui recursos Qt) | 1,92 MB | 1,77 MB |
 | `.eh_frame` | 1,08 MB | 0,25 MB |
@@ -171,7 +171,7 @@ Recursos embutidos (fontes `qrc_*.cpp` do build Release; array C ≈ 4× o paylo
 
 * **A causa dos 5 wake-ups/s** é um `QTimer` periódico de **200 ms por vista**: `View::` (rotina que liga o tema do conteúdo, `view.cpp:129-135`) (`timer->setInterval(200)` → `updateEmptyLabel()`, que só decide se mostra "Esta pasta está vazia"). Nunca para (nem com a janela oculta). O resto dos timers do código são *single-shot*/debounce e ficam parados no repouso: `ExplorerFreeSpace::periodic_` 15 s (só enquanto ativo), `ExplorerGioHomeSource::watchdog` 8 s (single-shot, só durante o carregamento), `saveTimer_` 1 s single-shot, `lateTabsTimer_` 300 ms (só com abas tardias), `ExplorerHomeStore` 1,5 s single-shot.
 * Zero chamadas `timerfd_settime` no repouso, **0,0–0,07 mensagem D-Bus/s** (só `NameAcquired/NameLost` no início), **sem consulta periódica**.
-* Threads vivas: **13–14** no arranque (`win11-explorer-qt`, `QXcbEventQueue`, `gmain`, `gdbus`, `QDBusConnection`, `pool-spawner`, `pool`, 7× `Thread (pooled)`); 6–7 depois de ociosas (a pool devolve). Fds: 31 (7 arquivos, 8 sockets, 13 eventfd, **2 inotify**, 1 epoll). **Watches inotify: 4 no total** (2 fds), não crescem com abas (8 abas = 4) → monitoramento de pasta é barato.
+* Threads vivas: **13–14** no arranque (`explorerqt`, `QXcbEventQueue`, `gmain`, `gdbus`, `QDBusConnection`, `pool-spawner`, `pool`, 7× `Thread (pooled)`); 6–7 depois de ociosas (a pool devolve). Fds: 31 (7 arquivos, 8 sockets, 13 eventfd, **2 inotify**, 1 epoll). **Watches inotify: 4 no total** (2 fds), não crescem com abas (8 abas = 4) → monitoramento de pasta é barato.
 * 5,6 wake-ups/s ≈ 0,03% de CPU: irrelevante para a bateria de um desktop, mas é o único consumo em repouso e some trocando o timer por sinais (`rowsInserted/Removed`, `folder->loaded`).
 
 ## 7. Caminhos frios de I/O na thread da GUI (`tools/perf/iotrace.py`, `strace -f -T`, `iotrace-{installed,relfull}.json`)
