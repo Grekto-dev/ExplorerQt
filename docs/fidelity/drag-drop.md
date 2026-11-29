@@ -46,13 +46,14 @@ Referência: Windows 11 pt-BR 26H2 (build 26300.9711), 1440x900, 96 DPI, claro e
 Nada solto é executado; URIs de fora (`file://host/...`, sem esquema, relativos) são ignorados salvo `file:///` ou caminho local absoluto sem `..`
 inconsistente; o destino é validado (pasta nela mesma/descendente é recusada, com a mensagem `Não é possível mover ou copiar a pasta para dentro dela mesma` (texto INFERIDO: não foi medido no Windows));
 nomes hostis passam por `explorerSafeText` e o rótulo é texto simples. A decisão mover/copiar usa a tabela de montagens em cache
-(`isRemoteMountCached`/`MountTable`), sem `stat` na GUI; sem a tabela ou com destino remoto: **copiar**.
+(`MountTable`) com os caminhos **resolvidos** (links seguidos, nunca para dentro de um lugar remoto) e só com a tabela **mais nova que 2 s**;
+sem tabela, com tabela velha ou com destino remoto: **copiar** (ver «Revisão da onda 26» abaixo).
 
 ## Como o app reproduz (pcmanfm/explorerdragdrop.{h,cpp}, view.cpp, explorerstyle_nav.cpp; testes em tests/dnd)
 
 | Parte | Implementação |
 |---|---|
-| Ação padrão | `planDrop()`: mesma montagem = mover, outra/desconhecida/remota/destino não local = copiar; Ctrl copiar, Shift mover, Alt ou Ctrl+Shift criar link; cai para Mover→Copiar→Link conforme o que a origem permite. A montagem vem de `CrumbIO::mountPointOfCached` (tabela em cache, sem `stat` nem E/S na GUI; sem tabela = copiar) |
+| Ação padrão | `planDrop()`: mesma montagem = mover, outra/desconhecida/remota/destino não local = copiar; Ctrl copiar, Shift mover, Alt ou Ctrl+Shift criar link; cai para Mover→Copiar→Link conforme o que a origem permite. A montagem vem de `CrumbIO::realPlaceOfCached` (caminho canônico + tabela de montagens com menos de 2 s; sem tabela / velha = copiar) |
 | Imagem de arrasto | `DragOverlay`: janela sem moldura, sem foco e transparente à entrada, com o cartão 100x100 e o rótulo, que segue o ponteiro (temporizador de 16 ms + cada evento de arrasto). A janela de imagem do próprio Qt (`QShapedPixmapWindow`) fica com máscara 1x1. O pixel do ponteiro (3x3) fica fora da forma: no X11 o alvo do XDND é a janela sob o ponteiro (verificado com um arrasto real num Xephyr privado: sem isso o soltar não chegava) |
 | Rótulo | texto simples desenhado com `drawText`, nome passado por `explorerSafeText`; cores fixas (#F9F9F9/#E5E5E5/#1B1B1B), iguais no claro e no escuro (como medido); contraste tinta/fundo ≥ 4,5:1 (testado) |
 | Cursor | `QDrag::setDragCursor` com a seta comum para Mover/Copiar/Link (o sinal está só no rótulo) |
@@ -60,7 +61,19 @@ nomes hostis passam por `explorerSafeText` e o rótulo é texto simples. A decis
 | Spring-loaded | só na barra lateral: `HoverDwell` 1000 ms expande o nó com filhos |
 | Auto-rolagem | `AutoScroller`: zona de 11 px, 1 linha a cada 270 ms (1º passo em 150 ms), sem aceleração, nas duas listas |
 | Soltar / Esc | nada anima: rótulo, cartão e destaque somem no mesmo quadro (medido: ≤70 ms, sem voo, sem fade); por isso não há `QPropertyAnimation` nem dependência da preferência de animações |
-| Recusas | pasta nela mesma/descendente: aceita o arrasto de propósito (só um arrasto aceito recebe o Drop), sem rótulo nem destaque, e ao soltar mostra a caixa e não faz nada; URL de fora (host ≠ vazio/localhost, sem esquema, http, `/`, NUL, query) recusa a entrada |
+| Recusas | pasta nela mesma/descendente (também por **caminho real**: um link para ela ou para algo dentro dela): aceita o arrasto de propósito (só um arrasto aceito recebe o Drop), sem rótulo nem destaque, e ao soltar mostra a caixa e não faz nada; URL de fora (host ≠ vazio/localhost, sem esquema, http, `recent:`, esquema desconhecido, `/`, NUL, query) recusa a entrada |
+| Lixeira, rede, celular | `trash:///`, `smb:`, `sftp:`, `ftp:`, `mtp:`, `gphoto2:`, `afp:`, `nfs:`, `dav:`, `davs:`, `google-drive:`, `onedrive:` soltos com o botão esquerdo numa pasta local: **copiar** (Shift move; Alt/link não se aplica), **menos a Lixeira, que move** (o libfm move de `trash:///` por desenho: copia e só apaga o item depois da cópia, o «restaurar noutro lugar» do Explorer; conferido com `gio move trash:///x pasta/` num barramento privado: o arquivo chega e o item some da Lixeira). Os URLs vão como estão para o trabalho de arquivos (`performUrls`) |
 | Botão direito / outros | o que não é arrasto com o botão esquerdo continua no menu de soltar de antes (`Copiar aqui / Mover aqui / Criar atalhos aqui`) |
 
 Limites e INFERIDO: Wayland não deixa o cliente esconder a imagem de arrasto do compositor (o cartão e o rótulo próprios aparecem, mas a imagem do compositor continua); a miniatura do cartão é o ícone do tema, não a miniatura de página do Windows; o contorno do cartão no escuro; o hotspot `(0,0)` das setas de cursor; a largura da zona de auto-rolagem; a aba e o breadcrumb não são alvos (não medido no Windows).
+
+## Revisão independente da onda 26 (w28-fix)
+
+| Achado | O que mudou |
+|---|---|
+| DND-1 (alta) | `localPathsOf` deduplicava com `QStringList::contains` (O(n²): 50 000 URLs = 35 s por movimento). Agora `classifyDrop()` usa `QSet` (ordem preservada, linear) e guarda o resultado **por `QMimeData`** (enquanto os URLs forem os mesmos): cada `DragMove` seguinte só compara a lista; `planDrop` decide por **pasta de origem**, não por arquivo. Medido (50 000 URLs de ~60 caracteres, build Debug sob carga): 1ª análise ≈ 60–90 ms, depois ≈ 8 ms, plano ≈ 20 ms; o teste limita cada evento a 100 ms |
+| DND-2 (alta) | A recusa de tudo que não fosse `file://` quebrou arrastar da Lixeira / rede / celular para uma pasta local. Voltou, com lista de esquemas (linha «Lixeira, rede, celular» acima); `recent:`, `http:`, esquemas desconhecidos, `file://outro-host`, relativos, NUL e query seguem recusados. Vale na lista e na barra lateral |
+| DND-3 (média) | A tabela de montagens vale **2 s** para decidir (10 s para o resto): mais velha, o arrasto **copia** e a tabela é relida numa thread curta (o arrasto em si a renova: `Session::begin` e cada movimento). Os caminhos são resolvidos (`realpath` passo a passo, parando antes da primeira E/S num lugar remoto: nunca rede na GUI) antes de achar a montagem: destino que é link para outra unidade, ou pasta de origem alcançada por um link, **copia**. Não é olhado o próprio item arrastado quando ele mesmo é um ponto de montagem (a decisão é pela pasta onde ele está) |
+| DND-4 (média) | A recusa «dentro dela mesma» olha também os **caminhos reais** (a origem é a pasta onde está + o nome: um link arrastado é folha); um link para a pasta de origem, ou para uma subpasta dela, é recusado; um link para a pasta onde a origem já está é «já está aqui». Sem tabela nova, só vale o texto (sem E/S) |
+| DND-5 (média) | O Windows **não confirma** soltar com o botão esquerdo na barra lateral (medido: rótulo e ação direta; a lista de antes era do menu do botão direito): mantido. Teste novo `aPlainLeftDragOnAPlaceReallyMovesCopiesAndLinksTheFiles` faz mover, copiar e criar link **de verdade** (arquivos num `QTemporaryDir`, trabalhos reais do libfm, esperando o fim); Ctrl+Z de arrastar não foi verificado |
+

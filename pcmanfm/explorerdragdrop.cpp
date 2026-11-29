@@ -6,6 +6,7 @@
 #include "exploreranimation.h"
 #include "explorersafetext.h"
 #include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/utilities.h>
 #include <QAbstractItemView>
 #include <QAbstractScrollArea>
 #include <QCoreApplication>
@@ -16,7 +17,10 @@
 #include <QGuiApplication>
 #include <QItemSelectionModel>
 #include <QMimeData>
+#include <QHash>
 #include <QPainter>
+#include <QPointer>
+#include <QSet>
 #include <QPainterPath>
 #include <QRegion>
 #include <QScreen>
@@ -44,34 +48,158 @@ bool isInsideOrSame(const QString& folder, const QString& candidate) {
     return candidate.startsWith(prefix);
 }
 
-QByteArray cachedMountOf(const QByteArray& path) { return CrumbIO::mountPointOfCached(path); }
-
-QStringList localPathsOf(const QMimeData* mime, bool* rejected) {
-    if(rejected) *rejected = false;
-    QStringList out;
-    if(!mime || !mime->hasUrls()) { if(rejected) *rejected = true; return out; }
-    bool bad = false;
-    for(const QUrl& u : mime->urls()) {
-        // only file:///abs/path (host empty or "localhost"): nothing else is a local file, and nothing else may start a file job from here
-        const bool localHost = u.host().isEmpty() || u.host() == QLatin1String("localhost");
-        if(!u.isValid() || u.scheme() != QLatin1String("file") || !localHost || u.hasQuery() || u.hasFragment()) { bad = true; continue; }
-        const QString raw = u.host().isEmpty() ? u.toLocalFile() : u.path();   // file://localhost/x: Qt's own answer would be "//localhost/x"
-        if(raw.isEmpty() || !raw.startsWith(QLatin1Char('/')) || raw.contains(QChar(0))) { bad = true; continue; }
-        const QString clean = QDir::cleanPath(raw);
-        if(clean == QLatin1String("/") || !clean.startsWith(QLatin1Char('/'))) { bad = true; continue; }
-        if(!out.contains(clean)) out << clean;
-    }
-    if(bad && rejected) *rejected = true;
-    if(bad) out.clear();   // all or nothing
-    return out;
+QByteArray cachedMountOf(const QByteArray& path) { return CrumbIO::realPlaceOfCached(path).mountPoint; }
+QString cachedCanonicalOf(const QString& path) {
+    const CrumbIO::RealPlace place = CrumbIO::realPlaceOfCached(path.toUtf8());
+    return place.ok ? QString::fromUtf8(place.canonical) : QString();
 }
 
-Plan planDrop(const Request& r, const MountOf& mountOf) {
+bool isKnownGioScheme(const QString& scheme) {
+    // Not \"recent\" (a list of other places, not a folder to read from), not \"http\", not \"file\" (the local case has its own, stricter rules).
+    static const QSet<QString> known = {QStringLiteral("trash"), QStringLiteral("smb"), QStringLiteral("sftp"), QStringLiteral("ftp"), QStringLiteral("mtp"),
+                                        QStringLiteral("gphoto2"), QStringLiteral("afp"), QStringLiteral("nfs"), QStringLiteral("dav"), QStringLiteral("davs"),
+                                        QStringLiteral("google-drive"), QStringLiteral("onedrive")};
+    return known.contains(scheme);
+}
+
+namespace {
+quint64 g_classifications = 0;
+struct Cached {
+    QPointer<const QMimeData> mime;
+    QList<QUrl> urls;
+    DropUrls result;
+};
+Cached& cache() { static Cached c; return c; }
+
+DropUrls rejected(int count) { DropUrls d; d.count = count; return d; }
+
+DropUrls analyse(const QList<QUrl>& urls) {
+    ++g_classifications;
+    DropUrls out;
+    out.count = int(urls.size());
+    if(urls.isEmpty()) return out;
+    QSet<QString> seen;
+    seen.reserve(urls.size());
+    QStringList paths, folders;
+    QSet<QString> seenFolders;
+    paths.reserve(urls.size());
+    bool anyFile = false, anyOther = false, allTrash = true;
+    for(const QUrl& u : urls) {
+        if(!u.isValid() || u.hasQuery() || u.hasFragment()) return rejected(out.count);
+        const bool isFile = u.isLocalFile();   // (scheme "file", no allocation)
+        const QString scheme = isFile ? QString() : u.scheme();
+        if(isFile) {
+            // only file:///abs/path (host empty or "localhost"): nothing else is a local file, and nothing else may start a file job from here
+            const QString host = u.host();   // (empty for file:///x: no allocation)
+            if(!host.isEmpty() && host != QLatin1String("localhost")) return rejected(out.count);
+            const QString raw = u.path();    // file://localhost/x: Qt's own toLocalFile() would answer "//localhost/x"
+            if(raw.isEmpty() || !raw.startsWith(QLatin1Char('/'))) return rejected(out.count);
+            // (library calls on purpose: they are compiled with optimisation, a loop here is not)
+            if(raw.contains(QChar(0))) return rejected(out.count);
+            const bool clean = !raw.endsWith(QLatin1Char('/')) && !raw.endsWith(QLatin1String("/.")) && !raw.endsWith(QLatin1String("/.."))
+                               && !raw.contains(QLatin1String("//")) && !raw.contains(QLatin1String("/./")) && !raw.contains(QLatin1String("/../"));
+            const QString path = clean ? raw : QDir::cleanPath(raw);   // (most paths are clean already: no copy, no second pass)
+            if(path == QLatin1String("/") || !path.startsWith(QLatin1Char('/'))) return rejected(out.count);
+            anyFile = true;
+            allTrash = false;
+            if(!seen.contains(path)) {
+                seen.insert(path);
+                paths << path;
+                const qsizetype slash = path.lastIndexOf(QLatin1Char('/'));
+                const QStringView dir = QStringView(path).left(slash <= 0 ? 1 : slash);
+                if(folders.isEmpty() || QStringView(folders.last()) != dir) {   // (neighbours share a folder: no hash, no copy)
+                    const QString d = dir.toString();
+                    if(!seenFolders.contains(d)) { seenFolders.insert(d); folders << d; }
+                }
+            }
+        }
+        else if(isKnownGioScheme(scheme)) {
+            if(u.path().contains(QChar(0))) return rejected(out.count);
+            anyOther = true;
+            if(scheme != QLatin1String("trash")) allTrash = false;
+        }
+        else return rejected(out.count);
+    }
+    if(anyOther) { out.kind = UrlKind::Gio; out.allTrash = allTrash; return out; }   // (a mix of local files and the others goes to GIO as it is)
+    if(anyFile) { out.kind = UrlKind::LocalFiles; out.paths = std::move(paths); out.pathSet = std::move(seen); out.folders = std::move(folders); }
+    return out;
+}
+}  // namespace
+
+quint64 dropClassificationsForTests() { return g_classifications; }
+
+namespace {
+// Whether `b` is the list `a` the cache was made from. The data of a drag does not change while it lasts, and a list of 50 000 URLs compared one
+// by one costs more than everything else a move does: the sizes and 66 samples (the ends and an even spread) decide.
+bool sameUrls(const QList<QUrl>& a, const QList<QUrl>& b) {
+    if(a.size() != b.size()) return false;
+    const qsizetype n = a.size();
+    if(n == 0) return true;
+    const qsizetype step = std::max<qsizetype>(1, n / 64);
+    for(qsizetype i = 0; i < n; i += step) if(a.at(i) != b.at(i)) return false;
+    return a.at(n - 1) == b.at(n - 1);
+}
+}  // namespace
+
+DropUrls classifyDrop(const QMimeData* mime) {
+    if(!mime || !mime->hasUrls()) return DropUrls();
+    const QList<QUrl> urls = mime->urls();
+    Cached& c = cache();
+    if(c.mime == mime && sameUrls(c.urls, urls)) return c.result;   // (the same drag: every move asks again)
+    DropUrls r = analyse(urls);
+    c.mime = mime;
+    c.urls = urls;
+    c.result = r;
+    return r;
+}
+
+QStringList localPathsOf(const QMimeData* mime, bool* rejected) {
+    const DropUrls d = classifyDrop(mime);
+    if(rejected) *rejected = d.kind != UrlKind::LocalFiles;
+    return d.kind == UrlKind::LocalFiles ? d.paths : QStringList();
+}
+
+Plan planDrop(const Request& r, const MountOf& mountOf, const CanonOf& canonOf) {
     Plan plan;
-    if(r.sources.isEmpty()) { plan.refusal = Refusal::NoSources; return plan; }
-    if(!r.destLocal.isEmpty()) {
+    if(r.sources.isEmpty() && !r.nonLocalSources) { plan.refusal = Refusal::NoSources; return plan; }
+    // The set of the sources and the (few) folders they live in: everything below is per folder or per ancestor of the destination, never per file.
+    QSet<QString> set = r.sourceSet;
+    QStringList parents = r.sourceFolders;
+    if(!r.nonLocalSources && (set.isEmpty() || parents.isEmpty())) {
+        set.clear(); parents.clear();
+        QSet<QString> seenFolders;
         for(const QString& s : r.sources) {
-            if(isInsideOrSame(s, r.destLocal)) { plan.refusal = Refusal::IntoItself; return plan; }
+            set.insert(s);
+            const QString d = parentOf(s);
+            if(!seenFolders.contains(d)) { seenFolders.insert(d); parents << d; }
+        }
+    }
+    const bool fewFolders = parents.size() <= kMaxSourceFolders;   // (more folders than that: nothing is looked up on disk, and the drop copies)
+    QString destReal;
+    QHash<QString, QString> real;   // folder of the sources -> its real path (empty: unknown)
+    if(!r.destLocal.isEmpty() && !r.nonLocalSources) {
+        // the destination is a source, or inside one: some ancestor of it (itself included) is in the set
+        for(QString a = r.destLocal;;) {
+            if(set.contains(a)) { plan.refusal = Refusal::IntoItself; return plan; }
+            const qsizetype slash = a.lastIndexOf(QLatin1Char('/'));
+            if(slash <= 0) break;
+            a.truncate(slash);
+        }
+        // The same by REAL paths: a link to the source (or to something inside it) is the source. A source that is itself a link is a leaf (the
+        // job copies / moves the link, it does not enter it), so only the folder it lives in is resolved.
+        if(fewFolders) destReal = canonOf(r.destLocal);
+        if(!destReal.isEmpty()) {
+            for(const QString& p : std::as_const(parents)) real.insert(p, canonOf(p));
+            for(QString a = destReal;;) {
+                const qsizetype slash = a.lastIndexOf(QLatin1Char('/'));
+                const QString above = slash <= 0 ? QStringLiteral("/") : a.left(slash), name = a.mid(slash + 1);
+                for(const QString& p : std::as_const(parents)) {
+                    if(real.value(p) != above) continue;
+                    if(set.contains(p == QLatin1String("/") ? QString(QLatin1Char('/') + name) : QString(p + QLatin1Char('/') + name))) { plan.refusal = Refusal::IntoItself; return plan; }
+                }
+                if(slash <= 0) break;
+                a.truncate(slash);
+            }
         }
     }
     const bool ctrl = r.modifiers.testFlag(Qt::ControlModifier), shift = r.modifiers.testFlag(Qt::ShiftModifier), alt = r.modifiers.testFlag(Qt::AltModifier);
@@ -79,29 +207,38 @@ Plan planDrop(const Request& r, const MountOf& mountOf) {
     if(alt || (ctrl && shift)) want = Qt::LinkAction;
     else if(ctrl) want = Qt::CopyAction;
     else if(shift) want = Qt::MoveAction;
+    else if(r.nonLocalSources) want = r.fromTrash ? Qt::MoveAction : Qt::CopyAction;   // a share, a phone: never moved (deleted at its origin) unasked
     else {
-        // the same volume moves, another one copies; unknown (no mount table yet, a remote file system, a non-local destination) COPIES
-        bool same = !r.destLocal.isEmpty();
+        // the same volume moves, another one copies; unknown (no mount table yet, a remote file system, a non-local destination) COPIES.
+        // The decision is by folder: where the files are (their folder), not what each one is.
+        bool same = !r.destLocal.isEmpty() && fewFolders;
         if(same) {
-            const QByteArray dm = mountOf(r.destLocal.toUtf8());
+            const QByteArray dm = mountOf(r.destLocal.toUtf8());   // (the default answer follows the links itself)
             same = !dm.isEmpty();
-            for(const QString& s : r.sources) {
+            for(const QString& p : std::as_const(parents)) {
                 if(!same) break;
-                same = mountOf(s.toUtf8()) == dm;
+                same = mountOf(p.toUtf8()) == dm;
             }
         }
         want = same ? Qt::MoveAction : Qt::CopyAction;
     }
     // what the source allows: fall back Move -> Copy -> Link, never to something nobody asked for
+    const bool canLink = !r.destLocal.isEmpty() && !r.nonLocalSources;   // symlinks are made in local folders, to local files
     if(!r.possible.testFlag(want)) {
         const Qt::DropAction order[] = {Qt::MoveAction, Qt::CopyAction, Qt::LinkAction};
         want = Qt::IgnoreAction;
-        for(auto a : order) if(r.possible.testFlag(a) && !(a == Qt::LinkAction && r.destLocal.isEmpty())) { want = a; break; }
+        for(auto a : order) if(r.possible.testFlag(a) && !(a == Qt::LinkAction && !canLink)) { want = a; break; }
     }
-    if(want == Qt::LinkAction && r.destLocal.isEmpty()) want = Qt::IgnoreAction;   // symlinks are made in local folders only
-    if(want == Qt::MoveAction && !r.destLocal.isEmpty()) {
-        bool allHere = true;
-        for(const QString& s : r.sources) allHere = allHere && parentOf(s) == r.destLocal;
+    if(want == Qt::LinkAction && !canLink) want = Qt::IgnoreAction;
+    if(want == Qt::MoveAction && !r.destLocal.isEmpty() && !r.nonLocalSources) {
+        bool allHere = fewFolders;
+        for(const QString& p : std::as_const(parents)) {
+            if(!allHere) break;
+            if(p == r.destLocal) continue;
+            if(!destReal.isEmpty() && real.value(p) == destReal) continue;
+            allHere = false;
+            break;
+        }
         if(allHere) { plan.refusal = Refusal::AlreadyThere; return plan; }   // moving onto where it already is: nothing (Explorer shows no label)
     }
     plan.action = want;
@@ -139,6 +276,23 @@ void perform(const Plan& plan, const QStringList& sources, const Fm::FilePath& d
     case Qt::MoveAction: Fm::FileOperation::moveFiles(list, dest); break;
     case Qt::CopyAction: Fm::FileOperation::copyFiles(list, dest); break;
     case Qt::LinkAction: Fm::FileOperation::symlinkFiles(list, dest); break;
+    default: break;
+    }
+}
+
+void performUrls(const Plan& plan, const QList<QUrl>& urls, const Fm::FilePath& dest) {
+    if(!plan.ok() || urls.isEmpty() || !dest || plan.action == Qt::LinkAction) return;
+    const Fm::FilePathList list = Fm::pathListFromQUrls(urls);
+    if(list.empty()) return;
+    if(performHook()) {
+        QStringList text;
+        for(const Fm::FilePath& p : list) text << QString::fromUtf8(p.toString().get());
+        performHook()(plan, text, QString::fromUtf8(dest.toString().get()));
+        return;
+    }
+    switch(plan.action) {
+    case Qt::MoveAction: Fm::FileOperation::moveFiles(list, dest); break;
+    case Qt::CopyAction: Fm::FileOperation::copyFiles(list, dest); break;
     default: break;
     }
 }
@@ -327,6 +481,7 @@ void Session::ensureOverlay() {
 
 void Session::begin(QDrag* drag, QAbstractItemView* view) {
     if(!drag || !view) return;
+    (void)CrumbIO::realPlaceOfCached(QByteArray("/"));   // a mount table older than 2 s is read again NOW (off the GUI thread): the first move/copy decision of this drag then has it
     ensureOverlay();
     drag_ = drag;
     ownDrag_ = true;

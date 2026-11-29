@@ -347,7 +347,9 @@ bool View::handleDrag(QEvent* event) {
     if(type == QEvent::DragLeave) { leftGesture_ = false; clearDropFeedback(); return false; }
     auto* drop = dynamic_cast<QDropEvent*>(event);   // QDragEnterEvent and QDragMoveEvent derive from it (a bare QEvent of the type carries nothing)
     if(!drop) { leftGesture_ = false; return false; }
-    if(!model() || !childView() || !drop->mimeData() || !drop->mimeData()->hasUrls() || drop->mimeData()->urls().isEmpty()) return false;   // (an empty list is nobody's drop)
+    if(!model() || !childView() || !drop->mimeData() || !drop->mimeData()->hasUrls()) return false;
+    const DropUrls dropUrls = classifyDrop(drop->mimeData());   // (analysed once per drag, not at every move)
+    if(dropUrls.count == 0) return false;   // (an empty list is nobody's drop)
     // Qt/XDND reports NoButton at the release: the gesture is the one seen during the moves
     const bool left = drop->buttons() == Qt::LeftButton || (type == QEvent::Drop && drop->buttons() == Qt::NoButton && leftGesture_);
     if(type != QEvent::Drop) leftGesture_ = drop->buttons() == Qt::LeftButton;
@@ -362,9 +364,10 @@ bool View::handleDrag(QEvent* event) {
     if(!destination || !destination.isNative()) { clearDropFeedback(); return false; }   // computer:///, trash:///, network...: not a drop onto a local folder
     const QString destinationLocal = QString::fromUtf8(destination.localPath().get());
     if(destinationName.isEmpty()) destinationName = QFileInfo(destinationLocal).fileName();
-    bool rejected = false;
-    const QStringList sources = localPathsOf(drop->mimeData(), &rejected);
-    if(rejected || sources.isEmpty()) {   // hostile or foreign URLs (file://host/..., no scheme, http:...): nothing is done with them
+    // Local files are decided here; the Lixeira / network shares / phones (trash:///, smb://, sftp://, mtp://...) copy by default (Shift moves);
+    // hostile or foreign URLs (file://host/..., no scheme, http:, recent:...) are refused.
+    const QStringList& sources = dropUrls.paths;
+    if(dropUrls.kind == UrlKind::Rejected) {
         clearDropFeedback();
         if(type == QEvent::Drop) ExplorerDnd::Session::instance().dropped();
         drop->setDropAction(Qt::IgnoreAction); drop->ignore();
@@ -372,6 +375,8 @@ bool View::handleDrag(QEvent* event) {
     }
     Request request;
     request.sources = sources;
+    request.nonLocalSources = dropUrls.kind == UrlKind::Gio; request.fromTrash = dropUrls.allTrash;
+    request.sourceSet = dropUrls.pathSet; request.sourceFolders = dropUrls.folders;
     request.destLocal = destinationLocal;
     request.modifiers = drop->modifiers();
     request.possible = drop->possibleActions();
@@ -389,9 +394,11 @@ bool View::handleDrag(QEvent* event) {
         if(!plan.ok()) { drop->setDropAction(Qt::IgnoreAction); drop->accept(); return true; }   // onto where it already is: nothing happens
         drop->setDropAction(plan.action);
         drop->accept();
-        QTimer::singleShot(0, this, [this, plan, sources, destination] {
+        const QList<QUrl> urls = request.nonLocalSources ? drop->mimeData()->urls() : QList<QUrl>();
+        QTimer::singleShot(0, this, [this, plan, sources, urls, destination] {
             Q_EMIT dropIsDecided(true);
-            perform(plan, sources, destination);
+            if(urls.isEmpty()) perform(plan, sources, destination);
+            else performUrls(plan, urls, destination);
         });
         return true;
     }
