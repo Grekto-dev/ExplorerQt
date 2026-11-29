@@ -22,6 +22,7 @@
 #include <QMenu>
 #include <QPainter>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QSvgRenderer>
 #include <QTemporaryDir>
 #include <QToolButton>
@@ -233,6 +234,50 @@ private Q_SLOTS:
         QVERIFY2(!a.flyout.isNull() && !b.flyout.isNull(), "the places flyout did not open");
         QVERIFY2(maxDiff(a.flyout, b.flyout, &mean) <= 4, qPrintable(u"flyout %1: live differs from a fresh one (max %2, mean %3)"_s.arg(dir).arg(maxDiff(a.flyout, b.flyout)).arg(mean)));
         QVERIFY2((a.flyout.pixelColor(a.flyout.width() / 2, a.flyout.height() - 6).lightness() < 110) == toDark, "flyout body is in the other scheme");
+    }
+
+    // (ii-b) the bar of an ordinary deep folder (the start of the bar scrolled out, the chevron after the last crumb): same rule
+    void theBarOfAFolderFollowsTheLiveScheme_data() {
+        QTest::addColumn<bool>("fromDark");
+        QTest::addColumn<bool>("toDark");
+        QTest::newRow("light-to-dark") << false << true;
+        QTest::newRow("dark-to-light") << true << false;
+        QTest::newRow("control-dark-stays") << true << true;   // no switch at all: tells the way there from the switch
+    }
+    void theBarOfAFolderFollowsTheLiveScheme() {
+        QFETCH(bool, fromDark);
+        QFETCH(bool, toDark);
+        const QString deep = folder_.filePath(u"Documentos"_s);
+        QVERIFY(QDir(deep).mkpath(u"pasta1"_s));   // a folder WITH sub-folders: its crumb shows the chevron after the name
+        setScheme(prefOf(fromDark));
+        // the user's way there: a folder, up to its parent, then into a sibling (the bar keeps the tail of the way back in between)
+        const QString sibling = folder_.filePath(u"Outra"_s), siblingChild = sibling + u"/pasta1"_s;
+        QVERIFY(QDir().mkpath(siblingChild));
+        auto live = openAt(sibling);
+        QTest::qWait(200);
+        live->chdir(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
+        QTest::qWait(500);
+        live->chdir(Fm::FilePath::fromLocalPath(deep.toUtf8().constData()));
+        QTest::qWait(500);
+        park(live.get());
+        QTest::qWait(300);
+        setScheme(prefOf(toDark));
+        park(live.get());
+        QTest::qWait(300);
+        const QImage a = barImage(live.get());
+        { auto* sb = live->findChild<Fm::PathBar*>()->findChild<QScrollArea*>()->horizontalScrollBar();
+          QVERIFY2(sb->value() == sb->maximum(), qPrintable(u"the live bar is %1 px short of the end of the path (the \"scroll to end\" arrow and a second chevron show)"_s.arg(sb->maximum() - sb->value()))); }
+        live.reset();
+        QTest::qWait(100);
+        auto fresh = openAt(deep);
+        park(fresh.get());
+        QTest::qWait(300);
+        const QImage b = barImage(fresh.get());
+
+        const QString dir = toDark ? u"dark"_s : u"light"_s;
+        save(a, u"folderbar-live-%1"_s.arg(dir)); save(b, u"folderbar-fresh-%1"_s.arg(dir));
+        double mean = 0;
+        QVERIFY2(maxDiff(a, b, &mean) <= 4, qPrintable(u"folder bar %1: live differs from a fresh one (max %2, mean %3)"_s.arg(dir).arg(maxDiff(a, b)).arg(mean)));
     }
 
     // (iii) Início with the active Filtro: a live switch keeps the filter (state, button label, page) and repaints the button like a fresh window; the

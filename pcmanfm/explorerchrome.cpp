@@ -1307,8 +1307,16 @@ public:
         area_->viewport()->installEventFilter(this);
         area_->widget()->installEventFilter(this);
         auto* scroll = area_->horizontalScrollBar();
-        connect(scroll, &QScrollBar::valueChanged, this, [this] { scheduleUpdate(); });
-        connect(scroll, &QScrollBar::rangeChanged, this, [this] { scheduleUpdate(); });
+        connect(scroll, &QScrollBar::valueChanged, this, [this](int value) { lastValue_ = value; scheduleUpdate(); });
+        // A bar that was showing its end (the current folder) keeps showing it when the content grows later: a live theme change re-polishes the
+        // crumbs and widens them by a few pixels after the viewport was placed, which left the bar 8 px short of the end with the "scroll to end"
+        // arrow shown and a second chevron after the last crumb (docs/fidelity/integration-w24.md). Not for RTL, whose end is the other side.
+        connect(scroll, &QScrollBar::rangeChanged, this, [this](int, int max) {
+            if(area_->layoutDirection() == Qt::LeftToRight && lastMax_ > 0 && lastValue_ >= lastMax_ && max > lastMax_)
+                area_->horizontalScrollBar()->setValue(max);
+            lastMax_ = max;
+            scheduleUpdate();
+        });
         connect(bar, &Fm::PathBar::chdir, this, [this] {
             scheduleUpdate();
             scheduleRtlLayoutReveal();
@@ -1472,6 +1480,7 @@ private:
     QPointer<QToolButton> end_;
     bool pending_ = false;
     bool rtlRevealPending_ = false;
+    int lastValue_ = 0, lastMax_ = 0;   // the scroll bar before the range changes (see the constructor)
 };
 } // namespace
 
