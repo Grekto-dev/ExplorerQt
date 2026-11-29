@@ -184,6 +184,11 @@ target_link_libraries(tst_addressbar PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-addressbar COMMAND tst_addressbar)
 set_tests_properties(explorer-addressbar PROPERTIES TIMEOUT 180 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 # Breadcrumb flyout: worker-thread disk access, cache, remote/hung mounts, cancellation, keyboard and accessibility.
+add_executable(tst_addressstart chrome/tst_addressstart.cpp)
+target_include_directories(tst_addressstart PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_addressstart PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-addressstart COMMAND tst_addressstart)
+
 add_executable(tst_addressbar_flyout chrome/tst_addressbar_flyout.cpp)
 target_include_directories(tst_addressbar_flyout PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_addressbar_flyout PRIVATE pcmanfm-core Qt6::Test)

@@ -14,6 +14,7 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPointer>
+#include <QStyle>
 #include <QToolButton>
 #include <QtGlobal>
 
@@ -79,7 +80,19 @@ public:
         if(size.isEmpty()) return {};
         // The previous coloured `computer` icon: what the crumb showed before the silhouette. Used when the silhouette is switched off for the
         // Fluent set, and when the SVG cannot be rasterised (no working SVG image plugin): the first crumb must never turn into nothing.
-        const auto previous = [&] { return ExplorerIcons::icon(kind_ == Kind::Home && owner_ && owner_->property("explorerHomePage").toBool() ? QStringLiteral("home") : QStringLiteral("computer")).pixmap(size, scale, mode, state); };
+        const auto previous = [&] {
+            const QIcon coloured = ExplorerIcons::icon(kind_ == Kind::Home && owner_ && owner_->property("explorerHomePage").toBool() ? QStringLiteral("home") : QStringLiteral("computer"));
+            if(!(owner_ && owner_->property("explorerLead").toBool()) || size.width() <= size.height()) return coloured.pixmap(size, scale, mode, state);
+            // wide lead box: the 16 px icon at its left edge
+            const QSize cell(size.height(), size.height());
+            QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
+            canvas.fill(Qt::transparent);
+            QPainter q(&canvas);
+            q.drawPixmap(QPoint(0, 0), coloured.pixmap(cell, scale, mode, state));
+            q.end();
+            canvas.setDevicePixelRatio(scale);
+            return QPixmap::fromImage(canvas);
+        };
         if(!silhouetteActive()) return previous();
         const auto group = mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active;
         const QColor ink = owner_ ? owner_->palette().color(group, QPalette::ButtonText) : QColor(0x20, 0x20, 0x20);
@@ -92,7 +105,9 @@ public:
         QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
         canvas.fill(Qt::transparent);
         QPainter p(&canvas);
-        p.drawImage((canvas.width() - glyph.width()) / 2, (canvas.height() - glyph.height()) / 2, glyph);
+        // The leading crumb of Início / Este Computador has a wider icon box (the room of the chevron that follows the icon): glyph at its left edge.
+        const bool lead = owner_ && owner_->property("explorerLead").toBool();
+        p.drawImage(lead ? 0 : (canvas.width() - glyph.width()) / 2, (canvas.height() - glyph.height()) / 2, glyph);
         p.end();
         canvas.setDevicePixelRatio(scale);
         return QPixmap::fromImage(canvas);
@@ -200,6 +215,23 @@ QIcon icon(QToolButton* owner, Kind kind) {
 void apply(QToolButton* segment, const Fm::FilePath& current) {
     if(!segment || !current.isValid()) return;
     const Kind kind = kindFor(current);
+    {   // the leading crumb of the Início / Este Computador pages: icon + its own chevron + name (docs/fidelity/address-bar-start.md)
+        const QString uri = QString::fromUtf8(current.uri().get());
+        const bool lead = uri == QLatin1String("home:///") || uri == QLatin1String("computer:///");
+        const bool noChevron = uri == QLatin1String("home:///");   // Windows: nothing after Início
+        if(segment->property("explorerLead").toBool() != lead || segment->property("explorerNoChevron").toBool() != noChevron) {
+            segment->setProperty("explorerLead", lead);
+            segment->setProperty("explorerNoChevron", noChevron);
+            segment->style()->unpolish(segment);
+            segment->style()->polish(segment);
+            segment->updateGeometry();
+        }
+    }
+    {
+        // The lead crumb's icon box is 52 px wide (16 px glyph + the room of the chevron that follows it); Fm::PathButton puts 24 back on a style change.
+        const QSize want = segment->property("explorerLead").toBool() ? QSize(52, 16) : QSize();
+        if(want.isValid() && segment->iconSize() != want) segment->setIconSize(want);
+    }
     segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Início page: the coloured house in the Fluent set (the other roots keep the monitor)
     const QVariant applied = segment->property("explorerAddressKind");
     if(!applied.isValid() || applied.toInt() != int(kind)) {
@@ -207,7 +239,7 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
         segment->setIcon(icon(segment, kind));
         // Fm::PathButton re-applies PM_ToolBarIconSize (24) on a style change; the glyph is painted as a fixed 16 px cell anyway
         // (AddressGlyphEngine::paint), so this is NOT repeated on every refresh: a geometry change would close the overflow popup.
-        segment->setIconSize(QSize(16, 16));
+        segment->setIconSize(segment->property("explorerLead").toBool() ? QSize(52, 16) : QSize(16, 16));
     }
     if(current.isNative()) {
         if(!segment->property("explorerComputer").toBool()) {
