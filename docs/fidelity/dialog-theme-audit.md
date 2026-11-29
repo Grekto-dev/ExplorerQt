@@ -26,7 +26,7 @@ nos dois DPR). DEPOIS = este lote, DPR 1 e 2 vistos, claro e escuro.
 | **Conectar ao servidor** (`ConnectServerDialog`) | **não: sempre claro** | 4/4 | moldura clara | — | segue o app |
 | **Criar lançador** (`DesktopEntryDialog`) | **não: sempre claro** | 4/4 | moldura clara | — | segue o app |
 | Renomear em lote (`BulkRenameDialog`) + `QProgressDialog` | sim | 4/4 | no tema | skin | igual + controles Fluent |
-| Sobre (`about.ui`) / Atalhos ocultos | sim | 4/4 | no tema | skin | igual |
+| Sobre (`ExplorerAboutDialog`) / Atalhos ocultos | sim | 4/4 | no tema | skin | igual |
 | Editar favoritos / Pesquisar arquivos (libfm `Fm::EditBookmarksDialog`, `Fm::FileSearchDialog`) | sim | 4/4 | no tema | skin | igual |
 | `QInputDialog`, `QColorDialog`, `QFontDialog`, `QFileDialog` (de widgets) | sim | 4/4 | no tema | skin | igual; combos com popup Fluent |
 | `QFileDialog` nativo (Portal/GTK) | da plataforma | — | da plataforma | — | **não tocado** (a skin não veste o que a plataforma mostra) |

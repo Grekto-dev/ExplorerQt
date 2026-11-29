@@ -24,7 +24,7 @@ Ligação: **uma linha** em `Application::Application` (`ExplorerDialogSkin::ins
 
 | janela | classe / origem | vestida? | tema | observação |
 |---|---|---|---|---|
-| Sobre | `QDialog` + `about.ui` (`MainWindow::on_actionAbout_triggered`) | sim | segue o app | o winver é claro mesmo no escuro (MEDIDO), mas um link em texto rico lê a cor da paleta **do aplicativo** (`QTextHtmlParser`): um diálogo claro num app escuro ficaria ilegível (1,8:1, pego pelo teste). Decisão: segue o app. Tamanho do winver (460×423, logotipo) **não reproduzido** |
+| Sobre | `ExplorerFramedDialog` (`ExplorerAboutDialog`, `MainWindow::on_actionAbout_triggered`) | sim | segue o app | o winver é claro mesmo no escuro (MEDIDO), mas um link em texto rico lê a cor da paleta **do aplicativo** (`QTextHtmlParser`): um diálogo claro num app escuro ficaria ilegível (1,8:1, pego pelo teste). Decisão: segue o app. Tamanho do winver (460×423, logotipo) **não reproduzido** |
 | Preferências | `PCManFM::PreferencesDialog` | sim | ~~sempre claro~~ **segue o app (w19)** | era: espelhava Opções de Pasta (clássica, clara mesmo no escuro) |
 | Conectar ao servidor | `PCManFM::ConnectServerDialog` | sim | ~~sempre claro~~ **segue o app (w19)** | equivalente do assistente «Mapear Unidade de Rede» (claro nos dois temas, MEDIDO). O assistente (cabeçalho azul `#003399`, páginas, Concluir) **não** é reproduzido: o app tem uma tela só |
 | Criar lançador | `PCManFM::DesktopEntryDialog` | sim | ~~sempre claro~~ **segue o app (w19)** | equivalente de «Criar Atalho» (MEDIDO claro); sem assistente |
