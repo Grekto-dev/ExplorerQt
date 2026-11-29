@@ -225,6 +225,12 @@ bool ExplorerIcons::hasRedrawnArt(const QString& name) {
         if(!QFile::exists(QStringLiteral(":/icons/") + redrawnThemeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg"))) return false;
     return true;
 }
+QString ExplorerIcons::redrawnArtPath(const QString& name, bool dark) {
+    const auto redrawn = redrawnRegistry().constFind(name);
+    if(redrawn == redrawnRegistry().cend()) return {};
+    const QString path = QStringLiteral(":/icons/") + redrawnThemeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg");
+    return QFile::exists(path) ? path : QString();
+}
 bool ExplorerIcons::hasWindowsArt(const QString& name) { return !name.isEmpty() && windowsSetInUse() && WindowsIcons::hasRole(name); }
 QString ExplorerIcons::iconSetName() { return windowsSetInUse() ? QStringLiteral("windows") : QStringLiteral("fluent"); }
 

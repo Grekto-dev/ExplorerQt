@@ -2594,6 +2594,50 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>A pasta não respondeu (tempo esgotado)</source>
         <translation>The folder did not respond (timed out)</translation>
     </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Music</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Places</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>

@@ -222,10 +222,11 @@ def check_provenance(entries, ref_hashes=None):
             errors.append(f'{where}: family must be one of {sorted(FAMILIES)}')
         if not SHA_RE.match(str(e.get('ref_sha256', ''))):
             errors.append(f'{where}: ref_sha256 must be 64 lowercase hex digits')
-        elif ref_hashes is not None and e['ref_sha256'] not in ref_hashes:
+        elif ref_hashes is not None and e.get('method') != 'user-supplied' and e['ref_sha256'] not in ref_hashes:
             errors.append(f'{where}: ref_sha256 matches no capture in the reference directory')
-        if e.get('method') != 'hand-drawn':
-            errors.append(f'{where}: method must be "hand-drawn"')
+        # `user-supplied` = art handed over by the project owner (icons/clean/source/, ref_sha256 = the file's own hash): not traced from any capture
+        if e.get('method') not in ('hand-drawn', 'user-supplied'):
+            errors.append(f'{where}: method must be "hand-drawn" or "user-supplied"')
         if not str(e.get('author', '')).strip():
             errors.append(f'{where}: empty author')
         if not DATE_RE.match(str(e.get('date', ''))):

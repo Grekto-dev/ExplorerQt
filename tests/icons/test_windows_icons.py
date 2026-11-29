@@ -176,7 +176,12 @@ class RedrawnLayer(unittest.TestCase):
             r = subprocess.run(args, capture_output=True, text=True, cwd=REPO)
             self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-2000:])
         prov = json.loads((REPO / 'icons' / 'clean' / 'provenance.json').read_text(encoding='utf-8'))['icons']
-        self.assertEqual({p['method'] for p in prov}, {'hand-drawn'})   # never traced, never converted from a Windows file
+        # never traced, never converted from a Windows file: hand-drawn, or handed over by the project owner (w23: the Opções gear, icons/clean/source/)
+        self.assertLessEqual({p['method'] for p in prov}, {'hand-drawn', 'user-supplied'})
+        for p in prov:
+            if p['method'] == 'user-supplied':
+                self.assertTrue((REPO / 'icons' / 'clean' / 'source' / 'icone-engrenagem.svg').is_file(), p['id'])
+                self.assertIn('usuário', p['author'])
         self.assertEqual({p['id'] for p in prov}, {p.stem for p in svgs})
 
     def test_it_is_always_compiled_and_never_a_selector(self):

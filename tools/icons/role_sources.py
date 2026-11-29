@@ -33,6 +33,8 @@ def table():
     clean = {e['name']: e for e in load('icons/clean/mapping.json')['icons']}
     fluent = {e['name']: e for e in load('icons/fluent/mapping.json')['icons']}
     cats = load('tools/icons/role-categories.json')
+    # art handed over by the project owner (icons/clean/provenance.json method "user-supplied"): shown as such in the docs table
+    supplied = {e['id'] for e in load('icons/clean/provenance.json')['icons'] if e.get('method') == 'user-supplied'}
     rows = []
     for name in sorted(set(clean) | set(fluent) | set(hay)):
         if name in hay:
@@ -45,7 +47,7 @@ def table():
             src, detail = 'painter', ''
         aliases = sorted(set((clean.get(name) or {}).get('aliases', [])) | set((fluent.get(name) or {}).get('aliases', [])) | set((hay.get(name) or {}).get('aliases', [])))
         rows.append({'role': name, 'category': cats['roles'].get(name, '?'), 'source': src, 'file': detail, 'aliases': aliases,
-                     'also_redrawn': src == 'hayden' and bool(clean.get(name, {}).get('file')), 'also_fluent': name in fluent})
+                     'also_redrawn': src == 'hayden' and bool(clean.get(name, {}).get('file')), 'also_fluent': name in fluent, 'user_supplied': name in supplied})
     return rows, cats['categories']
 
 
@@ -66,6 +68,8 @@ def markdown():
                 '| Papel (nome do app) | Fonte | Arquivo |', '|---|---|---|']
         for r in sub:
             extra = ' (também redesenhado; o Hayden vence)' if r['also_redrawn'] else ''
+            if r['user_supplied'] and r['source'] == 'redrawn':
+                extra += ' — **fornecido pelo usuário** (`icons/clean/source/icone-engrenagem.svg`, recortado na caixa de tinta)'
             where = f'`{r["file"]}`{extra}' if r['file'] else '— (o app desenha com o próprio painter)'
             out.append(f'| `{r["role"]}` | {LABEL[r["source"]]} | {where} |')
         out.append('')

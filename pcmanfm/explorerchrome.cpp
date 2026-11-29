@@ -36,6 +36,7 @@
 #include <QResizeEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QSvgRenderer>
 #include <QStyleOptionToolButton>
 #include <QIconEngine>
 #include <QWindow>
@@ -70,6 +71,20 @@
 
 namespace PCManFM {
 namespace {
+// The "Opções" gear of the "···" menu is art supplied by the project owner (icons/clean/source/icone-engrenagem.svg, shipped as
+// icons/clean/svg/settings[.dark].svg with the viewBox cropped to the ink box; docs/fidelity/icon-themes.md): it is not painted by hand here, the very
+// SVG of the Windows theme's redrawn layer is rendered by QSvgRenderer into the box, in device pixels (the painter's transform carries the DPR), so
+// Fluent and Windows show the same pixels. The command-bar -15 % scale does not apply (menu glyph).
+void paintOptionsGear(QPainter* p, const QRect& rect, QIcon::Mode mode) {
+    static QSvgRenderer light, dark;
+    QSvgRenderer& renderer = ExplorerAnimation::darkMode() ? dark : light;
+    if(!renderer.isValid()) renderer.load(ExplorerIcons::redrawnArtPath(QStringLiteral("settings"), ExplorerAnimation::darkMode()));
+    if(!renderer.isValid()) return;
+    p->save(); p->setRenderHint(QPainter::Antialiasing);
+    if(mode == QIcon::Disabled) p->setOpacity(0.36);
+    renderer.render(p, QRectF(rect));
+    p->restore();
+}
 class LineIcon : public QIconEngine {
 public:
     explicit LineIcon(QString name) : name_(std::move(name)) {}
@@ -80,6 +95,7 @@ public:
         return image;
     }
     void paint(QPainter* p, const QRect& rect, QIcon::Mode mode, QIcon::State) override {
+        if(name_ == QLatin1String("more-options")) { paintOptionsGear(p, rect, mode); return; }
         p->save(); p->setRenderHint(QPainter::Antialiasing);
         p->translate(rect.x(), rect.y()); p->scale(rect.width()/24.0,rect.height()/24.0);
         const QColor ink = mode == QIcon::Disabled ? QColor(160,160,160) : (ExplorerAnimation::darkMode() ? QColor(235,235,235) : QColor(45,45,45));
@@ -138,23 +154,6 @@ public:
                 wrench.cubicTo(12, 0.5, 10, 4, 10, 9); wrench.lineTo(2.5, 17.5);
                 wrench.cubicTo(0, 20.5, 3.5, 24, 6.5, 21); wrench.lineTo(15, 12.5);
                 wrench.cubicTo(20.5, 13, 24, 8.5, 21, 3); p->drawPath(wrench);
-            } else if(name_ == QLatin1String("more-options")) {
-                // Windows 11 "Opções" glyph (Segoe Fluent "Settings", measured in the VM menu, 16x16 ink box): a plain 8-tooth gear outline, 1 px stroke, no
-                // outer circle, plus the accent ring in the middle. Same geometry as icons/clean/svg/settings.svg (16-unit design box; this painter's box is 24).
-                p->save(); p->scale(24.0 / 16.0, 24.0 / 16.0);
-                constexpr qreal kTipRadius = 7.4, kRootRadius = 5.6, kTipHalfAngle = 12.0, kRootHalfAngle = 17.0;
-                QPolygonF gear;
-                for(int k = 0; k < 8; ++k) {
-                    const qreal centre = 90.0 + 45.0 * k;
-                    for(const auto& [radius, half] : {std::pair<qreal, qreal>{kRootRadius, -kRootHalfAngle}, {kTipRadius, -kTipHalfAngle}, {kTipRadius, kTipHalfAngle}, {kRootRadius, kRootHalfAngle}}) {
-                        const qreal angle = qDegreesToRadians(centre + half);
-                        gear << QPointF(8 + radius * qCos(angle), 8 - radius * qSin(angle));
-                    }
-                }
-                QPen gearPen(ink, 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin); gearPen.setMiterLimit(4);
-                p->setPen(gearPen); p->drawPolygon(gear);
-                p->setPen(QPen(accent, 1.0)); p->drawEllipse(QPointF(8, 8), 2.5, 2.5);
-                p->restore();
             } else {
                 const bool clear = name_ == QLatin1String("more-clear");
                 if(!clear) {
@@ -1577,6 +1576,12 @@ QWidget#explorerAddress { background:@field@; border:0; border-radius:4px; }
 QWidget#explorerAddress[explorerBarHot="true"] { background:@fieldHover@; }
 QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 33px 0 9px; margin:0; min-height:32px; max-height:32px; color:@text@; }
 QWidget#explorerAddress QToolButton[explorerChevron="false"] { padding-right:9px; }
+/* the leading crumb (Home and This PC pages): 13 px, the 57 px icon box (16 px glyph + the room of the chevron plate), the name; QToolButton paints the name 4 px after
+   the icon box and reserves 14, so the right padding is 0 (nothing after the name) / 24 (the chevron box) instead of 9 / 33: the name gets the Windows 9 px of room */
+QWidget#explorerAddress QToolButton[explorerLead="true"] { padding:0 24px 0 13px; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][explorerChevron="false"] { padding-right:0; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"] { padding:0 13px 0 24px; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:0; }
 QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"] { padding:0 9px 0 33px; }
 QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:9px; }
 QWidget#explorerAddress QToolButton#explorerPathMore, QWidget#explorerAddress QToolButton#explorerPathEnd { padding:0; margin:2px 0; min-height:28px; max-height:28px; }

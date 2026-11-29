@@ -149,7 +149,7 @@ Papéis: **167**. Fonte no tema Windows: **Hayden 48** · **Redesenho 109** · *
 | `send-to` | Fluent (sem SVG: painter do app) | — (o app desenha com o próprio painter) |
 | `send-to-phone` | Redesenho | `icons/clean/svg/send-to-phone.svg` |
 | `set-as-wallpaper` | Redesenho | `icons/clean/svg/set-as-wallpaper.svg` |
-| `settings` | Redesenho | `icons/clean/svg/settings.svg` |
+| `settings` | Redesenho | `icons/clean/svg/settings.svg` — **fornecido pelo usuário** (`icons/clean/source/icone-engrenagem.svg`, recortado na caixa de tinta) |
 | `share` | Redesenho | `icons/clean/svg/share.svg` |
 | `show-file-extensions` | Redesenho | `icons/clean/svg/show-file-extensions.svg` |
 | `show-hidden-items` | Redesenho | `icons/clean/svg/show-hidden-items.svg` |
@@ -259,13 +259,20 @@ Papéis: **167**. Fonte no tema Windows: **Hayden 48** · **Redesenho 109** · *
 
 Os documentos de ondas anteriores (`bars-alignment.md`, `hover-states.md`, `lists-wave6.md`, `details-pane.md`, `this-computer-page.md`, `window-corners.md`, `test-sigterm-segfaults.md`, `transient-menus.md`…) citam o tema «clean» e os sabores de build `clean|fluent` (`EXPLORER_ICON_THEME`, CTest `*-clean*`). Isso é **histórico**: a onda 15 removeu o tema como escolha, a opção de build, a caixa «redesenhados» e esses testes; existe um único sabor de build e o `.state/gate.sh` roda um só. A onda 16 trouxe de volta **só a arte** (`icons/clean`, gerador e verificador de clean room) como camada 2 do tema Windows; nenhum seletor voltou (`EXPLORER_ICON_THEME`, `Appearance/IconSet`, `setCleanIconSet`). Os documentos de processo do clean (`icons-clean*.md`, `icon-cleanroom-process.md`) foram apagados com os SVGs.
 
-## Engrenagem do item "Opções" do menu "···" (onda 21)
+## Engrenagem do item "Opções" do menu "···" (onda 23; substitui a da onda 21)
 
-O ícone do item **Opções** do menu "···" (papel `settings`; no tema Fluent o painter `more-options` de `pcmanfm/explorerchrome.cpp`) é a engrenagem do Windows 11,
-medida na VM (`.state/p8/w19-ref/3-botao-mais/{dark,light}/`, caixa de tinta 16x16, mesma nos dois esquemas): **contorno simples de 8 dentes, traço de 1 px, sem círculo
-externo, com o anel de destaque (6x6 px) no meio**. A versão anterior era menor (14x14 px) e achatada nas pontas (Fluent) ou pesada demais (redesenho, cobertura 76 contra 53).
-Origem: Hayden não tem equivalente (o `settings.ico` do pacote é um ícone colorido de aplicativo, não o glifo Segoe Fluent), então: tema Windows = redesenho próprio
-(`icons/clean/svg/settings[.dark].svg`, polígono de 8 dentes: raio da ponta 7,4, raio da base 5,6, meio ângulo 12° na ponta e 17° na base, centro 8,8; anel r = 2,5);
-tema Fluent = o mesmo polígono no painter. Os dois são testados contra a medida em `tests/chrome/tst_optionsicon.cpp` (`explorer-options-icon`): caixa, centro, cobertura,
-raio das pontas, interior oco, nada fora das pontas (sem círculo), 8 dentes, anel, contraste 3:1 e correlação com os pixels medidos. A caixa do glifo foi medida só a 100 %
-(o menu a 125 % da captura sai da tela): os outros fatores de escala são o mesmo vetor (INFERIDO).
+**Arte fornecida pelo usuário** (onda 22b, `/home/pedro/Downloads/icone-engrenagem.svg`; cópia byte a byte em `icons/clean/source/icone-engrenagem.svg`, sha256
+`734fe1d3…da70b`): engrenagem de 8 dentes, contorno `#C6C6C6` com traço 2 (viewBox 64), anel central r = 6 em `#49B6EE` traço 2. O desenho não foi alterado; é usado nos
+**dois** temas de ícones:
+
+* Tema Windows (camada 2, redesenho): `icons/clean/svg/settings.svg` (claro) e `settings.dark.svg` (escuro). Fluent: o painter `more-options` de `pcmanfm/explorerchrome.cpp`
+  agora só **renderiza esse mesmo SVG** (`ExplorerIcons::redrawnArtPath`, `QSvgRenderer`, no tamanho em pixels de dispositivo, sem repintar à mão), então as duas camadas são
+  idênticas pixel a pixel.
+* **Recorte (declarado)**: o anexo tem 15 unidades de margem em volta da engrenagem (a tinta ocupa 34 de 64). Renderizado inteiro em 16 px o ícone sairia com 8,5 px e traço de
+  0,5 px, bem menor que o glifo medido do Windows (caixa de tinta 16×16, traço 1 px, anel 6×6; w21). Por isso o `viewBox` dos SVG entregues é recortado na caixa da tinta
+  (`14.21 14.21 35.58 35.58` = contorno + metade do traço): o desenho fica idêntico e o traço de 2 unidades vira 0,9 px (≈ o 1 px medido). Sem a escala −15 % da barra de comandos
+  (é ícone de menu). Se o dono preferir o anexo inteiro (pequeno), basta trocar o `viewBox` dos dois SVG.
+* **Escuro**: as cores do anexo (`#C6C6C6` / `#49B6EE`; contraste 8,2:1 e 6,1:1 contra o fundo do menu `#2C2C2C`, ≥ 3:1). **Claro (DERIVADO, INFERIDO)**: contorno `#3B3B3B`
+  (10,6:1 contra o menu `#F9F9F9`) e anel `#0067C0` (5,4:1). O anexo só trazia o esquema escuro.
+* Teste: `tests/chrome/tst_optionsicon.cpp` (`explorer-options-icon`): o pixel do menu = o SVG do anexo renderizado (verbatim, `QSvgRenderer`, cores trocadas no claro) em
+  claro/escuro e DPR 1, 1,5, 2 e 4, nas duas camadas, mais contraste ≥ 3:1. RED com o ícone da onda 21: falha.

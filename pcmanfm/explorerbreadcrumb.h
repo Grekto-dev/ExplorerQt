@@ -185,9 +185,18 @@ private:
 class BreadcrumbBehavior : public QObject {
     Q_OBJECT
 public:
-    enum class Zone { None, Label, Chevron };
+    // Icon / Lead belong to the LEADING crumb of the Início and Este Computador pages (property explorerLead): the icon (inert: no plate, no press
+    // state, arrow cursor) and the chevron box that follows it, which is its own group (docs/fidelity/address-bar-start.md).
+    enum class Zone { None, Label, Chevron, Icon, Lead };
     static constexpr int kChevronWidth = 24;    // f60: chevron box 25 video px
     static constexpr int kLabelPad = 9;         // f60: ~10 video px each side of the text
+    // Windows, measured (.state/p8/w23-ref/address-start/RESUMO.md, 96 dpi): icon 16 px at +13 from the bar edge, cell 25 px, then the chevron's 26x24 plate,
+    // then the label (its plate starts at +64 and has the usual 9 px of room).
+    static constexpr int kLeadPadLeft = 13;
+    static constexpr int kLeadIconCell = 25;
+    static constexpr int kLeadChevronWidth = 26;
+    static constexpr int kLeadWidth = kLeadPadLeft + kLeadIconCell + kLeadChevronWidth;   // 64
+    static bool isLead(const QToolButton* segment);
     static constexpr int kGroupInset = 4;       // f60: 4 px of bar above and below the 26 px group (video) -> 24 of 32
     BreadcrumbBehavior(Fm::PathBar* bar, QScrollArea* area, QWidget* overlay);
     ~BreadcrumbBehavior() override;
@@ -208,6 +217,8 @@ private:
     void setBarHot(bool on);
     void updateBarHot();
     void toggleFlyout(QToolButton* segment, bool byKeyboard = false);
+    void toggleLeadFlyout(QToolButton* segment);
+    static QList<QPair<QString, QByteArray>> leadPlaces();   // the places list under the leading chevron (Início, Este Computador)
     void closeFlyout();
     void onDismissed();
     void listingArrived(const QByteArray& dir, const CrumbIO::Listing& listing);
@@ -229,6 +240,7 @@ private:
     QWidget* content_;
     QWidget* overlay_;
     QPointer<QToolButton> hot_, pressed_, open_, turning_;
+    bool openLead_ = false, turningLead_ = false;   // the open flyout / the turning glyph belong to the leading chevron
     Zone hotZone_ = Zone::None, pressedZone_ = Zone::None;
     bool pointerInBar_ = false, barHot_ = false, suppressHover_ = false;
     QPoint lastGlobal_, suppressAt_;

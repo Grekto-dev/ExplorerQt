@@ -26,6 +26,8 @@
 #include <QPainterPath>
 #include <QScreen>
 #include <QScrollArea>
+#include <QStandardPaths>
+#include <QUrl>
 #include <QStyle>
 #include <QPromise>
 #include <QThread>
@@ -1145,6 +1147,7 @@ void BreadcrumbBehavior::refresh() {
             requestProbe(dir);
             painted = probedKnown_ && probedDir_ == dir && (probedHas_ || (showHidden() && probedHasHidden_));
         }
+        if(segment->property("explorerNoChevron").toBool()) painted = false;   // Início: nothing follows it (Windows: no chevron after the name)
         const bool active = painted && native;
         segment->setProperty("explorerChevronActive", active);
         if(!segment->property("explorerChevron").isValid() || segment->property("explorerChevron").toBool() != painted) {
@@ -1207,8 +1210,15 @@ void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
     watcher->setFuture(CrumbIO::startScan(dir, probedKnown_ ? probedMtime_ : -1, true));
 }
 
+bool BreadcrumbBehavior::isLead(const QToolButton* segment) { return segment && segment->property("explorerLead").toBool(); }
+
 BreadcrumbBehavior::Zone BreadcrumbBehavior::zoneAt(QToolButton* segment, const QPoint& local) const {
     if(local.y() < kGroupInset || local.y() >= segment->height() - kGroupInset) return Zone::None;
+    if(isLead(segment)) {
+        const int x = segment->layoutDirection() == Qt::RightToLeft ? segment->width() - 1 - local.x() : local.x();   // distance from the leading edge
+        if(x < kLeadPadLeft + kLeadIconCell) return Zone::Icon;
+        if(x < kLeadWidth) return Zone::Lead;
+    }
     if(chevronActive(segment)) {
         const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
         if(rtl ? local.x() < kChevronWidth : local.x() >= segment->width() - kChevronWidth) return Zone::Chevron;
@@ -1220,8 +1230,30 @@ QRect BreadcrumbBehavior::chevronRect(const QRect& bounds, bool rtl) const {
     return QRect(rtl ? bounds.x() : bounds.right() + 1 - kChevronWidth, bounds.y(), kChevronWidth, bounds.height());
 }
 
-void BreadcrumbBehavior::paintSegment(QPainter& painter, QToolButton* segment, const QRect& bounds) {
+void BreadcrumbBehavior::paintSegment(QPainter& painter, QToolButton* segment, const QRect& allBounds) {
     const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
+    const Wash w = wash();
+    const bool open = open_ == segment;
+    QRect bounds = allBounds;
+    if(isLead(segment)) {
+        // The leading chevron is a group of its own (Windows: only its 26x24 plate changes, nothing is outlined around it); the rest of the crumb is
+        // an ordinary label (+ chevron) group that starts 64 px in.
+        const QRect leadBox = rtl ? QRect(allBounds.right() + 1 - kLeadWidth, allBounds.y() + kGroupInset, kLeadChevronWidth, allBounds.height() - 2 * kGroupInset)
+                                  : QRect(allBounds.x() + kLeadPadLeft + kLeadIconCell, allBounds.y() + kGroupInset, kLeadChevronWidth, allBounds.height() - 2 * kGroupInset);
+        const bool hotLead = hot_ == segment && hotZone_ == Zone::Lead, pressLead = pressed_ == segment && pressedZone_ == Zone::Lead;
+        QColor fill(Qt::transparent);
+        if(pressLead || (open && openLead_)) fill = w.pressed; else if(hotLead) fill = w.hover;
+        if(fill.alpha()) {
+            painter.save();
+            painter.setRenderHint(QPainter::Antialiasing);
+            painter.setClipPath(roundedGroup(leadBox, 4));
+            painter.fillRect(leadBox, fill);
+            painter.restore();
+        }
+        const double leadAngle = turning_ == segment && turningLead_ ? angle_ : 0.0;
+        paintChevronGlyph(painter, QRect(leadBox.x(), allBounds.y(), leadBox.width(), allBounds.height()), segment->palette().color(QPalette::ButtonText), rtl, leadAngle);
+        bounds = rtl ? allBounds.adjusted(0, 0, -kLeadWidth, 0) : allBounds.adjusted(kLeadWidth, 0, 0, 0);
+    }
     const bool painted = chevronPainted(segment);
     const bool split = chevronActive(segment);
     const QRect group(bounds.x(), bounds.y() + kGroupInset, bounds.width(), bounds.height() - 2 * kGroupInset);
@@ -1232,14 +1264,13 @@ void BreadcrumbBehavior::paintSegment(QPainter& painter, QToolButton* segment, c
         chevronGroup = cg;
         labelBox = rtl ? QRect(cg.right() + 1, group.y(), group.width() - cg.width(), group.height()) : QRect(group.x(), group.y(), group.width() - cg.width(), group.height());
     }
-    const Wash w = wash();
-    const bool open = open_ == segment;
+    const bool openRight = open && !openLead_;
     const bool hotLabel = hot_ == segment && hotZone_ == Zone::Label, hotChev = hot_ == segment && hotZone_ == Zone::Chevron;
     const bool pressLabel = pressed_ == segment && pressedZone_ == Zone::Label, pressChev = pressed_ == segment && pressedZone_ == Zone::Chevron;
     QColor labelFill(Qt::transparent), chevFill(Qt::transparent);   // NB: an invalid QColor reports alpha 255
     if(pressLabel) labelFill = w.pressed; else if(hotLabel) labelFill = w.hover;
-    if(pressChev || open) chevFill = w.pressed; else if(hotChev) chevFill = w.hover;
-    const bool active = labelFill.alpha() || chevFill.alpha() || open;
+    if(pressChev || openRight) chevFill = w.pressed; else if(hotChev) chevFill = w.hover;
+    const bool active = labelFill.alpha() || chevFill.alpha() || openRight;
     if(active) {
         painter.save();
         painter.setRenderHint(QPainter::Antialiasing);
@@ -1259,7 +1290,7 @@ void BreadcrumbBehavior::paintSegment(QPainter& painter, QToolButton* segment, c
         painter.restore();
     }
     if(painted) {
-        const double angle = turning_ == segment ? angle_ : 0.0;
+        const double angle = turning_ == segment && !turningLead_ ? angle_ : 0.0;
         paintChevronGlyph(painter, chevronBox, segment->palette().color(QPalette::ButtonText), rtl, angle);
     }
 }
@@ -1285,7 +1316,7 @@ void BreadcrumbBehavior::pointer(QToolButton* segment, const QPoint& local, cons
     if(segment->cursor().shape() != want) segment->setCursor(want);
     pointerInBar_ = true;
     if(zone == Zone::None) { clearHot(segment); return; }
-    if(hot_ != segment || hotZone_ != zone) {
+    if(hot_ != segment || hotZone_ != zone) {   // (Zone::Icon is "hot" too: nothing is painted for it, but the bar does not tint under the pointer)
         hot_ = segment;
         hotZone_ = zone;
         overlay_->update();
@@ -1324,6 +1355,10 @@ bool BreadcrumbBehavior::eventFilter(QObject* watched, QEvent* event) {
                 bar_->closeEditor();
                 return true;
             }
+            // Início / Este Computador show their NAME in the field (Windows), not the URI: Enter on the untouched name goes back to the page.
+            if((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && edit->property("explorerShownText").isValid()
+               && edit->text() == edit->property("explorerShownText").toString())
+                edit->setText(edit->property("explorerShownUri").toString());
         }
         return false;
     }
@@ -1365,6 +1400,15 @@ void BreadcrumbBehavior::polishEditor() {
         if(edit->property("explorerEscFilter").toBool()) continue;
         edit->setProperty("explorerEscFilter", true);
         edit->installEventFilter(this);
+        // Windows, edit mode on the pages that have no folder path: the field reads "Início" (selected) / "Este Computador", never "home:///".
+        const QString uri = bar_->path().isValid() ? QString::fromUtf8(bar_->path().uri().get()) : QString();
+        const QString shown = uri == QLatin1String("home:///") ? tr("Início") : uri == QLatin1String("computer:///") ? tr("Este Computador") : QString();
+        if(!shown.isEmpty() && edit->text() == uri) {
+            edit->setProperty("explorerShownText", shown);
+            edit->setProperty("explorerShownUri", uri);
+            edit->setText(shown);
+            edit->selectAll();
+        }
     }
 }
 
@@ -1398,7 +1442,7 @@ bool BreadcrumbBehavior::filterSegment(QToolButton* segment, QEvent* event) {
         pressed_ = segment;
         pressedZone_ = zone;
         overlay_->update();
-        return zone == Zone::Chevron;   // a chevron press neither navigates nor opens the editor; the flyout waits for the release
+        return zone == Zone::Chevron || zone == Zone::Lead;   // a chevron press neither navigates nor opens the editor; the flyout waits for the release
     }
     case QEvent::MouseButtonRelease: {
         auto* release = static_cast<QMouseEvent*>(event);
@@ -1409,8 +1453,8 @@ bool BreadcrumbBehavior::filterSegment(QToolButton* segment, QEvent* event) {
         pressed_.clear();
         pressedZone_ = Zone::None;
         overlay_->update();
-        if(was != Zone::Chevron) return false;
-        if(zoneAt(segment, release->position().toPoint()) == Zone::Chevron) toggleFlyout(segment);
+        if(was != Zone::Chevron && was != Zone::Lead) return false;
+        if(zoneAt(segment, release->position().toPoint()) == was) { if(was == Zone::Lead) toggleLeadFlyout(segment); else toggleFlyout(segment); }
         return true;
     }
     case QEvent::KeyPress: {
@@ -1424,7 +1468,8 @@ bool BreadcrumbBehavior::filterSegment(QToolButton* segment, QEvent* event) {
     }
     case QEvent::MouseButtonDblClick: {
         auto* click = static_cast<QMouseEvent*>(event);
-        return click->button() == Qt::LeftButton && zoneAt(segment, click->position().toPoint()) == Zone::Chevron;
+        const Zone z = click->button() == Qt::LeftButton ? zoneAt(segment, click->position().toPoint()) : Zone::None;
+        return z == Zone::Chevron || z == Zone::Lead;
     }
     default:
         return false;
@@ -1468,6 +1513,7 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
     if(looksRemote(dir)) return;
     auto* flyout = new CrumbFlyout(bar_->window());
     flyout_ = flyout;
+    openLead_ = turningLead_ = false;
     flyoutPath_ = path;
     flyoutDir_ = dir;
     flyoutByKeyboard_ = byKeyboard;
@@ -1566,6 +1612,66 @@ void BreadcrumbBehavior::lateArrived(const QByteArray& dir, bool probeOnly, cons
     }
     cache().put(dir, listing);
     if(flyout_ && dir == flyoutDir_) listingArrived(dir, listing);
+}
+
+// The places under the leading chevron. Windows lists the children of its Desktop (Início, Galeria, OneDrive, Área de Trabalho, Documentos, Downloads, Imagens,
+// Músicas, Vídeos, the user's folder, Este Computador, Rede, Lixeira…): the same locations this program has, in that order. INFERRED from the one list shown
+// in the VM (10 rows visible of a longer one). Galeria / OneDrive have no counterpart here.
+QList<QPair<QString, QByteArray>> BreadcrumbBehavior::leadPlaces() {
+    QList<QPair<QString, QByteArray>> out;
+    out.append({tr("Início"), QByteArray("home:///")});
+    const auto folder = [&out](const QString& name, QStandardPaths::StandardLocation where) {
+        const QString dir = QStandardPaths::writableLocation(where);
+        if(!dir.isEmpty() && QFileInfo(dir).isDir() && dir != QDir::homePath()) out.append({name, QFile::encodeName(QUrl::fromLocalFile(dir).toString())});
+    };
+    folder(tr("Área de Trabalho"), QStandardPaths::DesktopLocation);
+    folder(tr("Documentos"), QStandardPaths::DocumentsLocation);
+    folder(tr("Downloads"), QStandardPaths::DownloadLocation);
+    folder(tr("Imagens"), QStandardPaths::PicturesLocation);
+    folder(tr("Músicas"), QStandardPaths::MusicLocation);
+    folder(tr("Vídeos"), QStandardPaths::MoviesLocation);
+    out.append({QDir(QDir::homePath()).dirName(), QFile::encodeName(QUrl::fromLocalFile(QDir::homePath()).toString())});
+    out.append({tr("Este Computador"), QByteArray("computer:///")});
+    out.append({tr("Rede"), QByteArray("network:///")});
+    out.append({tr("Lixeira"), QByteArray("trash:///")});
+    return out;
+}
+
+void BreadcrumbBehavior::toggleLeadFlyout(QToolButton* segment) {
+    if(flyout_) {
+        closeFlyout();
+        return;
+    }
+    auto* flyout = new CrumbFlyout(bar_->window());
+    flyout_ = flyout;
+    flyoutPath_ = Fm::FilePath();
+    flyoutDir_.clear();
+    flyoutByKeyboard_ = false;
+    barPathAtOpen_ = bar_->path();
+    open_ = segment;
+    openLead_ = turningLead_ = true;
+    hot_.clear();
+    hotZone_ = Zone::None;
+    flyout->setAccessibleName(tr("Locais"));
+    connect(flyout, &CrumbFlyout::pointerAt, this, [this](const QPoint& g) { lastGlobal_ = g; });
+    connect(flyout, &CrumbFlyout::dismissed, this, &BreadcrumbBehavior::onDismissed);
+    connect(flyout, &CrumbFlyout::chosen, this, [this](int row) {
+        const QByteArray raw = flyout_ ? flyout_->rawAt(row) : QByteArray();
+        if(raw.isEmpty()) return;
+        const Fm::FilePath target = Fm::FilePath::fromUri(raw.constData());
+        QTimer::singleShot(0, this, [this, target] { Q_EMIT bar_->chdir(target); });
+    });
+    QStringList names;
+    QList<QByteArray> raws;
+    for(const auto& place : leadPlaces()) { names << place.first; raws << place.second; }
+    flyout->setItems(names, raws);
+    const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
+    const QRect box(segment->mapToGlobal(QPoint(rtl ? segment->width() - kLeadWidth : kLeadPadLeft + kLeadIconCell, 0)), QSize(kLeadChevronWidth, segment->height()));
+    const int top = bar_->mapToGlobal(QPoint(0, bar_->height())).y() + 1;
+    turnChevron(segment, 90.0, 70);
+    updateBarHot();
+    overlay_->update();
+    flyout->openAt(box, top, rtl);
 }
 
 void BreadcrumbBehavior::closeFlyout() {
