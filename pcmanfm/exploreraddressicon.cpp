@@ -88,7 +88,8 @@ public:
             QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
             canvas.fill(Qt::transparent);
             QPainter q(&canvas);
-            q.drawPixmap(QPoint(0, 0), coloured.pixmap(cell, scale, mode, state));
+            const QPixmap art = coloured.pixmap(cell, scale, mode, state);
+            q.drawPixmap(QRect(0, 0, qRound(cell.width() * scale), qRound(cell.height() * scale)), art);   // physical pixels (the canvas is tagged with its ratio afterwards)
             q.end();
             canvas.setDevicePixelRatio(scale);
             return QPixmap::fromImage(canvas);

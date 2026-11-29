@@ -227,15 +227,32 @@ private Q_SLOTS:
         QVERIFY(!seg->property("explorerLead").toBool());
         QCOMPARE(seg->width(), 69);
     }
+    // evidence for the docs and the side-by-side with the VM (ADDRESS_START_SHOTS=<dir>): rest, hover of the chevron / name (DPR 1), the places list.
     void captures() {
         if(shots_.isEmpty()) QSKIP("ADDRESS_START_SHOTS not set");
+        const QString shortDir = []{ QDir().mkpath(u"/dev/shm/w23-as/A/B"_s); return u"/dev/shm/w23-as/A/B"_s; }();
         for(const bool dark : {false, true}) {
             const QString t = dark ? u"dark"_s : u"light"_s;
-            for(const auto& [name, uri] : {std::pair<QString, QString>{u"home"_s, u"home:///"_s}, {u"pc"_s, u"computer:///"_s}, {u"folder"_s, root_.filePath(u"A/B"_s)}}) {
+            for(const auto& [name, uri] : {std::pair<QString, QString>{u"home"_s, u"home:///"_s}, {u"pc"_s, u"computer:///"_s}, {u"folder"_s, shortDir}}) {
                 auto w = openAt(dark, uri);
                 shot(w.get(), name + u"-"_s + t + u"-dpr%1"_s.arg(qApp->devicePixelRatio()));
+                if(name == u"home"_s && oneX()) {
+                    auto* seg = firstSeg(w.get());
+                    const int mid = seg->height() / 2;
+                    QTest::mouseMove(seg, QPoint(50, mid)); QTest::mouseMove(seg, QPoint(51, mid)); QTest::qWait(60);
+                    shot(w.get(), name + u"-"_s + t + u"-hover-chevron"_s);
+                    QTest::mouseMove(seg, QPoint(80, mid)); QTest::mouseMove(seg, QPoint(81, mid)); QTest::qWait(60);
+                    shot(w.get(), name + u"-"_s + t + u"-hover-name"_s);
+                    QTest::mouseClick(seg, Qt::LeftButton, {}, QPoint(51, mid));
+                    QTRY_VERIFY(flyoutOf());
+                    QTest::qWait(400);
+                    shot(w.get(), name + u"-"_s + t + u"-flyout-bar"_s);
+                    flyoutOf()->grab().save(shots_ + u"/"_s + name + u"-"_s + t + u"-flyout.png"_s);
+                    flyoutOf()->close();
+                }
             }
         }
+        QDir(u"/dev/shm/w23-as"_s).removeRecursively();
     }
 };
 
