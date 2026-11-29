@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 #ifndef CONNECTSERVERDIALOG_H
 #define CONNECTSERVERDIALOG_H
 

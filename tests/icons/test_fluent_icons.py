@@ -187,7 +187,7 @@ class Licence(unittest.TestCase):
         stanza = next(s for s in text.split('\n\n') if 'Fluent UI System Icons' in s and s.startswith('Files:'))
         files = stanza.split('Copyright:')[0]
         self.assertIn('icons/fluent/svg/*', files)                                   # the glyphs themselves (source form)
-        self.assertIn('opt/win11-explorer-qt/libexec/win11-explorer-qt', files)      # the binary that embeds them
+        self.assertIn('opt/explorerqt/libexec/explorerqt', files)      # the binary that embeds them
         self.assertIn('MIT', stanza.split('Comment:')[0])
         paragraph = next(s for s in text.split('\n\n') if s.startswith('License: MIT'))
         body = (FLUENT / 'LICENSE').read_text(encoding='utf-8').split('\n\n', 2)[2]    # licence text without title/copyright

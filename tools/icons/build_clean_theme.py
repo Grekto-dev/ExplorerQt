@@ -38,7 +38,7 @@ REPO = HERE.parents[1]
 DEFAULT_ROOT = REPO / 'icons' / 'clean'
 THEMES = {'light': ('win11-redrawn', 'win11-fluent'), 'dark': ('win11-redrawn-dark', 'win11-fluent-dark')}
 CONTEXTS = {'actions': 'Actions', 'places': 'Places', 'mimetypes': 'MimeTypes', 'status': 'Status'}
-MARKER = 'X-Win11ExplorerQt-Generated=true'
+MARKER = 'X-ExplorerQt-Generated=true'
 HEX6 = re.compile(r'^#[0-9a-fA-F]{6}$')
 NAME_RE = re.compile(r'^[a-z0-9][a-z0-9._+-]*$')
 FAMILIES = cleanroom_check.FAMILIES

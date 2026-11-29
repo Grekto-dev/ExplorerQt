@@ -32,7 +32,7 @@ namespace PCManFM {
 namespace ExplorerTransient {
 
 // ---- texts ------------------------------------------------------------------------------------------------------------------------
-// Literals go straight to translate() so that lupdate sees them (docs: win11-explorer-qt-i18n-catalogs).
+// Literals go straight to translate() so that lupdate sees them (docs: i18n catalogue notes).
 QString copyHereText() { return QCoreApplication::translate("PCManFM::ExplorerTransient", "&Copiar aqui"); }
 QString moveHereText() { return QCoreApplication::translate("PCManFM::ExplorerTransient", "&Mover para cá"); }
 QString linkHereText() { return QCoreApplication::translate("PCManFM::ExplorerTransient", "Criar &atalhos aqui"); }

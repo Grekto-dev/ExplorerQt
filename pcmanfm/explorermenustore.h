@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Grekto
 #pragma once
 // Persistence of the context-menu customisation: one JSON file in the profile's configuration directory
-// (<config>/win11-explorer-qt/<profile>/context-menu.json), written atomically (QSaveFile) with the previous file kept as .bak.
+// (<config>/explorerqt/<profile>/context-menu.json), written atomically (QSaveFile) with the previous file kept as .bak.
 // Reading is tolerant: a missing, oversized, malformed or invalid file gives the factory menu plus a warning, never an exception and
 // never a menu without its standard entries. The broken file is left in place until the user saves again (then it becomes the .bak).
 #include "explorermenuconfig.h"

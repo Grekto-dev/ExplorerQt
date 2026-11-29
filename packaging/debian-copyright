@@ -1,61 +1,62 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: win11-explorer-qt
-Source: https://github.com/Grekto-dev/win11-explorer-qt
+Upstream-Name: explorerqt
+Source: https://github.com/Grekto-dev/ExplorerQt
 
 Files: *
-Copyright: PCManFM-Qt authors (see AUTHORS), Grekto-dev and contributors
+Copyright: 2010-2026 Hong Jen Yee (PCMan), the LXQt team and the PCManFM-Qt contributors (see AUTHORS)
+ 2026 Grekto and ExplorerQt contributors
 License: GPL-2+
 
-Files: opt/win11-explorer-qt/lib/libfm-qt6.so.*
+Files: opt/explorerqt/lib/libfm-qt6.so.*
 Copyright: LXQt team and libfm-qt authors; patches by Grekto-dev
 License: LGPL-2.1+
 
-Files: opt/win11-explorer-qt/share/win11-explorer-qt/translations/libfm-qt_*.qm
+Files: opt/explorerqt/share/explorerqt/translations/libfm-qt_*.qm
 Copyright: LXQt team and libfm-qt translators
 License: LGPL-2.1+
-Comment: Translation catalogues of libfm-qt (same project and license as opt/win11-explorer-qt/lib/libfm-qt6.so.*).
+Comment: Translation catalogues of libfm-qt (same project and license as opt/explorerqt/lib/libfm-qt6.so.*).
 
-Files: opt/win11-explorer-qt/share/win11-explorer-qt/translations/qtbase_*.qm
+Files: opt/explorerqt/share/explorerqt/translations/qtbase_*.qm
 Copyright: The Qt Company Ltd. and other contributors (Qt 6.8.3, qttranslations)
 License: BSD-3-Clause
 Comment: qttranslations is "Commercial OR BSD-3-Clause" (SBOM of the Qt 6.8.3 SDK); this package uses the BSD-3-Clause option. The notice and
- conditions are in /usr/share/doc/win11-explorer-qt/LICENSE.Qt-translations-BSD-3-Clause
+ conditions are in /usr/share/doc/explorerqt/LICENSE.Qt-translations-BSD-3-Clause
 
-Files: opt/win11-explorer-qt/lib/libQt6* opt/win11-explorer-qt/plugins/*
+Files: opt/explorerqt/lib/libQt6* opt/explorerqt/plugins/*
 Copyright: The Qt Company Ltd. and other Qt contributors (Qt 6.8.3, official binaries;
  only their RPATH was rewritten with patchelf so that they load from the private prefix)
 License: LGPL-3
 Comment: Corresponding source: https://download.qt.io/archive/qt/6.8/6.8.3/single/qt-everywhere-src-6.8.3.tar.xz
- The libraries are shared objects in /opt/win11-explorer-qt/lib and may be replaced by ABI-compatible
+ The libraries are shared objects in /opt/explorerqt/lib and may be replaced by ABI-compatible
  builds; see THIRD_PARTY_NOTICES.md. Qt itself bundles third-party code with its own licenses.
 
-Files: opt/win11-explorer-qt/lib/libicu*
+Files: opt/explorerqt/lib/libicu*
 Copyright: 1991-2023 Unicode, Inc. and others
 License: ICU
 Comment: ICU 73.2 as shipped inside the Qt binaries (RPATH rewritten only). The complete upstream text,
  including the BSD notices for the Lao/Burmese dictionaries and Google double-conversion,
- is /usr/share/doc/win11-explorer-qt/LICENSE.ICU.
+ is /usr/share/doc/explorerqt/LICENSE.ICU.
 
 Files: icons/fluent/svg/*
- opt/win11-explorer-qt/libexec/win11-explorer-qt
- usr/share/doc/win11-explorer-qt/LICENSE.Fluent-MIT
+ opt/explorerqt/libexec/explorerqt
+ usr/share/doc/explorerqt/LICENSE.Fluent-MIT
 Copyright: 2020 Microsoft Corporation (Fluent UI System Icons glyphs);
  the binary also contains GPL-2+ project code
 License: GPL-2+ and MIT
 Comment: Fluent UI System Icons (https://github.com/microsoft/fluentui-system-icons, commit
  67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44): the glyphs are in icons/fluent/svg of the source tree and, recoloured
  (and, for the folder, composed from the filled and regular glyphs), embedded as a Qt resource in the binary
- listed above. Full text: /usr/share/doc/win11-explorer-qt/LICENSE.Fluent-MIT
+ listed above. Full text: /usr/share/doc/explorerqt/LICENSE.Fluent-MIT
 
-Files: usr/share/doc/win11-explorer-qt/LICENSE.Selawik-OFL
+Files: usr/share/doc/explorerqt/LICENSE.Selawik-OFL
 Copyright: 2015 Microsoft Corporation, with Reserved Font Name Selawik
 License: OFL-1.1
 Comment: Selawik 1.01 (https://github.com/microsoft/Selawik, commit b65ff9ce7c4673e75ec5c622924a6b6f61f2f876), the
- Regular/Bold/Semibold TTFs as released embedded as a Qt resource in opt/win11-explorer-qt/libexec/win11-explorer-qt.
- SIL Open Font License 1.1, full text: /usr/share/doc/win11-explorer-qt/LICENSE.Selawik-OFL
+ Regular/Bold/Semibold TTFs as released embedded as a Qt resource in opt/explorerqt/libexec/explorerqt.
+ SIL Open Font License 1.1, full text: /usr/share/doc/explorerqt/LICENSE.Selawik-OFL
 
 License: OFL-1.1
- SIL OPEN FONT LICENSE Version 1.1. The complete text is in /usr/share/doc/win11-explorer-qt/LICENSE.Selawik-OFL.
+ SIL OPEN FONT LICENSE Version 1.1. The complete text is in /usr/share/doc/explorerqt/LICENSE.Selawik-OFL.
 
 License: GPL-2+
  This program is free software; you can redistribute it and/or modify it under the terms of the
@@ -63,20 +64,20 @@ License: GPL-2+
  License, or (at your option) any later version.
  .
  On Debian systems the full text is in /usr/share/common-licenses/GPL-2; a copy of the
- distributed text is in /usr/share/doc/win11-explorer-qt/LICENSE.
+ distributed text is in /usr/share/doc/explorerqt/LICENSE.
 
 License: LGPL-2.1+
  This library is free software; you can redistribute it and/or modify it under the terms of the
  GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1
  of the License, or (at your option) any later version.
  .
- Full text: /usr/share/doc/win11-explorer-qt/LICENSE.libfm-qt.LGPL-2.1
+ Full text: /usr/share/doc/explorerqt/LICENSE.libfm-qt.LGPL-2.1
 
 License: LGPL-3
  The Qt libraries are licensed under the GNU Lesser General Public License version 3 (also
  available under the GNU General Public License version 3).
  .
- Full texts: /usr/share/doc/win11-explorer-qt/LICENSE.Qt-LGPL-3.0 and LICENSE.Qt-GPL-3.0
+ Full texts: /usr/share/doc/explorerqt/LICENSE.Qt-LGPL-3.0 and LICENSE.Qt-GPL-3.0
  (on Debian systems also /usr/share/common-licenses/LGPL-3 and GPL-3).
 
 License: BSD-3-Clause
@@ -100,12 +101,12 @@ License: BSD-3-Clause
  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  .
- Full text: /usr/share/doc/win11-explorer-qt/LICENSE.Qt-translations-BSD-3-Clause
+ Full text: /usr/share/doc/explorerqt/LICENSE.Qt-translations-BSD-3-Clause
 
 License: ICU
  Unicode/ICU license (MIT style) with third-party BSD notices.
  .
- Full text: /usr/share/doc/win11-explorer-qt/LICENSE.ICU
+ Full text: /usr/share/doc/explorerqt/LICENSE.ICU
 
 License: MIT
  MIT License
@@ -130,4 +131,4 @@ License: MIT
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
  .
- Also installed as /usr/share/doc/win11-explorer-qt/LICENSE.Fluent-MIT
+ Also installed as /usr/share/doc/explorerqt/LICENSE.Fluent-MIT

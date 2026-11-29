@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Exercise cache fixture ownership using only task-owned sandbox inputs."""
 import hashlib
 import os

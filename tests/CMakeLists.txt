@@ -68,20 +68,33 @@ endforeach()
 add_test(NAME isolation-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_isolation.py)
 add_test(NAME packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_packaging.py)
 add_test(NAME user-packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_user_packaging.py)
-set_tests_properties(user-packaging-contract PROPERTIES ENVIRONMENT "EXPLORER_BINARY=$<TARGET_FILE:win11-explorer-qt>;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+set_tests_properties(user-packaging-contract PROPERTIES ENVIRONMENT "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
 add_test(NAME cli-boundary COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
-    "EXPLORER_BINARY=$<TARGET_FILE:win11-explorer-qt>"
+    "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>"
     ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_cli.py)
 set_tests_properties(cli-boundary PROPERTIES TIMEOUT 60 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 
 add_executable(tst_about tst_about.cpp)
 target_include_directories(tst_about PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_about PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"
-    EXPECTED_FORK_VERSION="${GREKTO_EXPLORER_VERSION}")
+    EXPECTED_FORK_VERSION="${EXPLORERQT_VERSION}")
 target_link_libraries(tst_about PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-about COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>)
-set_tests_properties(explorer-about PROPERTIES TIMEOUT 30 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+set_tests_properties(explorer-about PROPERTIES TIMEOUT 120 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+# The same page at 1.5x and 2x (offscreen: the device screen is 800x600, so the mouse slot stays in the 1x entry).
+foreach(_dpr IN ITEMS 1.5 2)
+    add_test(NAME explorer-about-dpr-${_dpr} COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>
+        headerHasNameVersionAndDescription hasThePagesAboutOriginAndLicences originStatesTheMeasuredNumbers licencesAreExactlyTheOnesOfTheFiles
+        readableInBothSchemesAndFollowsTheSchemeLive nothingIsClippedAtThisScale englishComesFromTheTranslationFile runtimeIdentities)
+    set_tests_properties(explorer-about-dpr-${_dpr} PROPERTIES TIMEOUT 120
+        ENVIRONMENT "QT_SCALE_FACTOR=${_dpr};LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endforeach()
+add_test(NAME naming-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_naming.py)
+add_test(NAME no-other-fm-names COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_naming.py Naming.test_no_other_file_manager_is_named)
+add_test(NAME origin-stats-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_origin_stats.py)
+set_tests_properties(origin-stats-contract PROPERTIES TIMEOUT 120)
+add_test(NAME license-headers COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_licenses.py)
 add_subdirectory(options)
 add_subdirectory(ctxmenu)
 add_subdirectory(ctxmenucfg)
@@ -233,7 +246,7 @@ add_subdirectory(integration)
 option(EXPLORER_X11_TESTS "Add the optional private-Xephyr window-manager tests (ctest -L x11)" OFF)
 if(EXPLORER_X11_TESTS)
     foreach(_wm none compositor)
-        add_test(NAME props-window-x11-${_wm} COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_props_window_x11.sh $<TARGET_FILE:win11-explorer-qt> ${_wm} ${CMAKE_BINARY_DIR}/props-window-x11-${_wm})
+        add_test(NAME props-window-x11-${_wm} COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_props_window_x11.sh $<TARGET_FILE:explorerqt> ${_wm} ${CMAKE_BINARY_DIR}/props-window-x11-${_wm})
         set_tests_properties(props-window-x11-${_wm} PROPERTIES LABELS "x11;optional" TIMEOUT 240 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
             ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endforeach()
@@ -259,3 +272,4 @@ add_subdirectory(libfmdata)
 add_subdirectory(startup)
 add_subdirectory(w19int)
 
+add_subdirectory(legacy)

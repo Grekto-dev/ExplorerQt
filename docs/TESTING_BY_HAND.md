@@ -1,12 +1,12 @@
-# Teste manual do Win11 Explorer Qt
+# Teste manual do ExplorerQt
 
 Este guia leva você a abrir o app e conferir à mão o que os testes automáticos
-cobrem. Nada aqui altera Nemo, Cinnamon, o gerenciador padrão de pastas ou
+cobrem. Nada aqui altera o Cinnamon, o gerenciador padrão de pastas ou
 associações MIME. O app usa identidade e configuração próprias.
 
 ## 1. Abrir a versão certa
 
-O atalho `win11-explorer-qt` em `~/.local/bin` aponta para o checkout raiz, que
+O atalho `explorerqt` em `~/.local/bin` aponta para o checkout raiz, que
 **ainda não foi recompilado** com a fase 3. Para ver o diálogo novo, rode da
 worktree compilada (ou da raiz depois de compilar):
 

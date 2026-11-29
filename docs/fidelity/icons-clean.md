@@ -30,7 +30,7 @@ Os documentos `icons-clean-d1…d7`, `icons-clean-ws2` e `icons-clean-dpr` (medi
 - **Via tema do Qt/libfm** (seguem pelo `Inherits`/`ThemeChange`): lista de arquivos e pastas (nomes freedesktop/MIME → aliases do clean),
   Propriedades (ícone do arquivo, `Fm::IconInfo`), abas (`QIcon::fromTheme("folder")`), diálogos do libfm, menus do libfm.
 - **Ilustrações das Opções de Pasta** (pasta, documento, Privacidade): agora `ExplorerIcons::icon("folder"/"text-document"/"documents")`
-  (antes arquivos do tema legado `icons/explorer`) e são atualizadas ao aplicar a troca. O ícone do app (`win11-explorer-qt`) continua
+  (antes arquivos do tema legado `icons/explorer`) e são atualizadas ao aplicar a troca. O ícone do app (`explorerqt`) continua
   o legado de `icons/explorer` (é o ícone instalado, não parte do tema).
 - **Sem desenho clean:** `open`, `filter`, `new-folder`, `link`, `usb` e `onedrive` herdam Fluent;
   `unpin`, `stop`, `history`, `send-to` e `give-access-to` não têm desenho nos dois conjuntos. O alias

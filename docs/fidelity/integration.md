@@ -24,6 +24,6 @@ O executável de produção iniciou frio em Xephyr `:15`, com Metacity, D-Bus e 
 
 ## Isolamento e diferenças restantes
 
-A baseline original da árvore principal foi preservada. Sua única divergência em relação à baseline suplementar de retomada é o hash de `.config/nemo/desktop-metadata`, já diferente antes dos testes desta retomada; não há evidência para atribuir causa. Nada foi restaurado ou sobrescrito para esconder a diferença. Handler de pastas, dono FileManager1, applets, configuração de ícones e arquivos MIME continuam estáveis; a verificação suplementar passa antes e depois.
+A baseline original da árvore principal foi preservada. Sua única divergência em relação à baseline suplementar de retomada é o hash de `.config/<gerenciador-padrão>/desktop-metadata`, já diferente antes dos testes desta retomada; não há evidência para atribuir causa. Nada foi restaurado ou sobrescrito para esconder a diferença. Handler de pastas, dono FileManager1, applets, configuração de ícones e arquivos MIME continuam estáveis; a verificação suplementar passa antes e depois.
 
 Aparência é aproximação Qt, não paridade completa. Sem curvas temporais exatas, sem pausa Windows medida, sem cobertura de acessibilidade equivalente; a pausa cooperativa permanece restrita. Avisos GVFS/portal/FUSE da sessão isolada estão preservados nos logs e não foram classificados como falhas de testes que terminaram com zero. Não houve instalação no sistema, troca de defaults nem publicação dos artefatos privados.

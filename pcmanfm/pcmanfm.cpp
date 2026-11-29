@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "application.h"
 #include "explorertransferdialog.h"
 #include <libfm-qt6/fileoperation.h>

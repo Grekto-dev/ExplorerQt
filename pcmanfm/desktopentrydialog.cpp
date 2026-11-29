@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include "desktopentrydialog.h"
 #include "ui_desktopentrydialog.h"
 #include "xdgdir.h"

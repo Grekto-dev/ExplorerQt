@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """`cmake --install` puts the libfm-qt and qtbase catalogues (one per language the app has) next to the app's own, in
-<prefix>/share/win11-explorer-qt/translations, where Application::translationDirs() finds them in a relocated prefix.
+<prefix>/share/explorerqt/translations, where Application::translationDirs() finds them in a relocated prefix.
 Usage: test_install_catalogues.py CMAKE BUILD_DIR LIBFM_QM_DIR QT_QM_DIR TS_DIR"""
 import os
 import subprocess
@@ -17,7 +17,7 @@ class InstallCatalogues(unittest.TestCase):
         cmake = CMAKE
         with tempfile.TemporaryDirectory(prefix="w8i-install-") as prefix:
             subprocess.run([cmake, "--install", BUILD, "--prefix", prefix], check=True, stdout=subprocess.DEVNULL)
-            share = os.path.join(prefix, "share", "win11-explorer-qt", "translations")
+            share = os.path.join(prefix, "share", "explorerqt", "translations")
             have = set(os.listdir(share))
             langs = sorted(f[len("pcmanfm-qt_"):-len(".ts")] for f in os.listdir(TS_DIR) if f.startswith("pcmanfm-qt_") and f.endswith(".ts"))
             self.assertIn("pt_BR", langs)

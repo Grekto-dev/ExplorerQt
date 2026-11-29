@@ -446,7 +446,7 @@ private Q_SLOTS:
     // (d) libfm-qt's catalogue is found where the install puts it, even when libfm-qt itself found nothing.
     void libfmCatalogueIsFoundInTheInstalledShare() {
         QTemporaryDir prefix; QVERIFY(prefix.isValid());
-        const QString share = prefix.filePath(QStringLiteral("share/win11-explorer-qt/translations"));
+        const QString share = prefix.filePath(QStringLiteral("share/explorerqt/translations"));
         QVERIFY(QDir().mkpath(share));
         QVERIFY(QDir().mkpath(prefix.filePath(QStringLiteral("bin"))));
         QVERIFY(QFile::copy(libfmQm() + QStringLiteral("/libfm-qt_pt_BR.qm"), share + QStringLiteral("/libfm-qt_pt_BR.qm")));
@@ -458,7 +458,7 @@ private Q_SLOTS:
         // RED (before the fix): the context menu of libfm-qt stays in English although the locale is pt_BR
         QCOMPARE(T("Fm::FolderMenu", "Show Hidden"), QStringLiteral("Show Hidden"));
         QCOMPARE(T("Fm::FileMenu", "Open"), QStringLiteral("Open"));
-        // GREEN: the app loads the catalogue from <bin>/../share/win11-explorer-qt/translations
+        // GREEN: the app loads the catalogue from <bin>/../share/explorerqt/translations
         const QStringList dirs = PCManFM::Application::translationDirs(prefix.filePath(QStringLiteral("bin")));
         QVERIFY(PCManFM::Application::ensureLibfmCatalogue(libfm, QStringLiteral("pt_BR"), dirs));
         QCOMPARE(T("Fm::FolderMenu", "Show Hidden"), QStringLiteral("Mostrar Ocultos"));
@@ -492,7 +492,7 @@ private Q_SLOTS:
         QCOMPARE(T("QPlatformTheme", "&No"), QStringLiteral("&Não"));
         // and from the install's own directory when Qt's TranslationsPath is empty (the portable prefix)
         QTemporaryDir prefix; QVERIFY(prefix.isValid());
-        const QString share = prefix.filePath(QStringLiteral("share/win11-explorer-qt/translations"));
+        const QString share = prefix.filePath(QStringLiteral("share/explorerqt/translations"));
         QVERIFY(QDir().mkpath(share));
         QVERIFY(QFile::copy(qtDir + QStringLiteral("/qtbase_de.qm"), share + QStringLiteral("/qtbase_de.qm")));
         QTranslator de;
@@ -553,11 +553,11 @@ private Q_SLOTS:
         }
     }
 
-    // (d) the real Application::init() in a relocated prefix (bin/ + share/win11-explorer-qt/translations, as `cmake --install` lays it
+    // (d) the real Application::init() in a relocated prefix (bin/ + share/explorerqt/translations, as `cmake --install` lays it
     // out), run as a child process with the locale of each language: what the user sees, from libfm-qt's context menu to Qt's buttons.
     void realInitShowsEachLanguageEverywhere() {
         QTemporaryDir prefix; QVERIFY(prefix.isValid());
-        const QString share = prefix.filePath(QStringLiteral("share/win11-explorer-qt/translations"));
+        const QString share = prefix.filePath(QStringLiteral("share/explorerqt/translations"));
         QVERIFY(QDir().mkpath(share));
         QVERIFY(QDir().mkpath(prefix.filePath(QStringLiteral("bin"))));
         const QString qtDir = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
@@ -669,7 +669,7 @@ private Q_SLOTS:
     // (sidebar, status bar, command bar, menus, tooltips, headers, accessible names) may be Portuguese. Failure lists every leftover.
     void mainWindowShowsNoPortugueseInEnglish() {
         QTemporaryDir prefix; QVERIFY(prefix.isValid());
-        const QString share = prefix.filePath(QStringLiteral("share/win11-explorer-qt/translations"));
+        const QString share = prefix.filePath(QStringLiteral("share/explorerqt/translations"));
         QVERIFY(QDir().mkpath(share));
         QVERIFY(QDir().mkpath(prefix.filePath(QStringLiteral("bin"))));
         const QString qtDir = QLibraryInfo::path(QLibraryInfo::TranslationsPath);

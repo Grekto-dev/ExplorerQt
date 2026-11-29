@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Assemble a relocatable prefix (default ~/.local/opt/win11-explorer-qt) from the
+# Assemble a relocatable prefix (default ~/.local/opt/explorerqt) from the
 # build produced by scripts/build.sh. Writes ONLY inside the chosen prefix, and
 # only replaces an existing directory that carries this script's marker file.
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
 [[ -n "${HOME:-}" && "$HOME" = /* && "$HOME" != / ]] || { echo "HOME must be a non-empty absolute directory other than / (got: '${HOME:-}')" >&2; exit 2; }
-prefix="$HOME/.local/opt/win11-explorer-qt"
+prefix="$HOME/.local/opt/explorerqt"
 install_dir="$repo/.state/install"
 overlay="$repo/.state/libfm-overlay-prefix"
 while (($#)); do

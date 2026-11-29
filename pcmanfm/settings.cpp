@@ -249,7 +249,7 @@ void Settings::startTrashProbe() {
     QTimer::singleShot(budget, this, [this, state = trashProbe_] {
         if(!trashResolved_) {
             trashProbeTimedOut_ = true;
-            qWarning().noquote() << "win11-explorer-qt: trash:/// did not answer in time; assuming it is available (the Lixeira is checked per item)";
+            qWarning().noquote() << "explorerqt: trash:/// did not answer in time; assuming it is available (the Lixeira is checked per item)";
         }
         g_cancellable_cancel(state->cancellable);
     });
@@ -295,7 +295,7 @@ QString Settings::profileDir(QString profile, bool useFallback) {
     }
     // try user-specific config file first
     QString dirName = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)
-                      + QStringLiteral("/win11-explorer-qt/") + profile;
+                      + QStringLiteral("/explorerqt/") + profile;
     QDir dir(dirName);
 
     // if user config dir does not exist, try system-wide config dirs instead
@@ -303,7 +303,7 @@ QString Settings::profileDir(QString profile, bool useFallback) {
         QString fallbackDir;
         const QStringList confList = QStandardPaths::standardLocations(QStandardPaths::ConfigLocation);
         for(const auto &thisConf : confList) {
-            fallbackDir = thisConf + QStringLiteral("/win11-explorer-qt/") + profile;
+            fallbackDir = thisConf + QStringLiteral("/explorerqt/") + profile;
             if(fallbackDir == dirName) {
                 continue;
             }
@@ -339,7 +339,7 @@ bool Settings::loadFile(QString filePath) {
     if(fallbackIconThemeName_.isEmpty()) {
         // FIXME: we should choose one from installed icon themes or get
         // the value from XSETTINGS instead of hard code a fallback value.
-        fallbackIconThemeName_ = QLatin1String("win11-explorer-qt"); // legacy bundled theme, only a preference: Application keeps win11-fluent as the icon theme
+        fallbackIconThemeName_ = QLatin1String("explorerqt"); // legacy bundled theme, only a preference: Application keeps win11-fluent as the icon theme
     }
     suCommand_ = settings.value(QStringLiteral("SuCommand"), QStringLiteral("lxqt-sudo %s")).toString();
     setTerminal(settings.value(QStringLiteral("Terminal"), QStringLiteral("xterm")).toString());

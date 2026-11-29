@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Render packaging/win11-explorer-qt.desktop.in with a safely quoted absolute bin directory.
+"""Render packaging/explorerqt.desktop.in with a safely quoted absolute bin directory.
 
 Desktop Entry spec: an Exec argument containing reserved characters must be double-quoted;
 inside the quotes `"`, backtick, `$` and `\\` take a backslash; the string value level then

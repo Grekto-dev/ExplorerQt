@@ -1,30 +1,50 @@
-# Win11 Explorer Qt
+# ExplorerQt
 
-Fork de PCManFM-Qt que está reconstruindo, em Qt, uma interface inspirada no Explorador de Arquivos do Windows 11. Este repositório contém o **primeiro marco funcional**, não um clone completo.
+**ExplorerQt** é um gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets (Qt 6).
+*English: a native Linux file manager with the Windows 11 File Explorer interface, built with Qt Widgets. Not affiliated with Microsoft.*
 
-## Estado atual
+> **Aviso: projeto independente.** O ExplorerQt não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas só para dizer qual aparência o programa imita. Nenhum ativo da Microsoft é distribuído (veja «Ícones»).
 
-A janela já combina abas CSD, navegação, comandos e a visualização de pastas/arquivos baseada nos modelos do libfm-qt. A interface está apenas no tema claro. Sidebar e menus ainda estão sendo reconstruídos; o filtro atual procura na pasta aberta e **não** é uma busca recursiva.
+Versão atual: **0.1.0**. Página do projeto: https://github.com/Grekto-dev/ExplorerQt
+
+## O que é
+
+Abas, barra de endereço com migalhas, barra lateral, comandos e menus de contexto como no Explorador do Windows 11, tema claro e escuro que acompanha o sistema ao vivo, janelas de cópia/exclusão, Propriedades, página Início e Este Computador, tudo sobre os modelos do libfm-qt (GLib/GIO). O filtro da barra procura na pasta aberta (não é busca recursiva).
+
+O programa **não** se registra como gerenciador padrão de pastas, não substitui o gerenciador de arquivos nem o ambiente de área de trabalho da sessão e não instala serviços nem autostart. Veja [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); `python3 scripts/check-isolation.py save .state/desktop-baseline.json` antes da primeira execução e `... verify ...` depois confere isso (não sobrescreva uma baseline existente).
+
+## Instalar
+
+**Pacote `.deb`** (Ubuntu 24.04 / Linux Mint 22, amd64): `sudo apt install ./explorerqt_0.1.0_amd64.deb`. O pacote leva Qt 6.8 e uma libfm-qt com patches em `/opt/explorerqt`, o comando `/usr/bin/explorerqt`, a entrada de menu e o ícone. Como gerar o `.deb` e o prefixo de usuário (sem root): [docs/INSTALL.md](docs/INSTALL.md).
+
+Primeira execução depois de uma versão com o nome antigo (`win11-explorer-qt`): as configurações (`~/.config/win11-explorer-qt`) e o cache de ícones baixados (`~/.local/share/Grekto/win11-explorer-qt`) são **copiados** (nunca movidos nem apagados) para `~/.config/explorerqt` e `~/.local/share/explorerqt`, uma única vez, se a pasta nova ainda não existir.
 
 ## Compilar e executar
 
-Dependências de desenvolvimento: Qt 6.6 ou superior, libfm-qt 2.4 e lxqt-build-tools 2.4, além de CMake e Ninja. Consulte [docs/BUILDING.md](docs/BUILDING.md) para detalhes do SDK local verificado; não há bootstrap portátil de uma etapa para um checkout novo.
+Dependências: Qt 6.6 ou superior, libfm-qt 2.4 e lxqt-build-tools 2.4, além de CMake e Ninja. [docs/BUILDING.md](docs/BUILDING.md) descreve o SDK local verificado; não há bootstrap portátil de uma etapa para um checkout novo.
 
 ```bash
 ./scripts/build.sh                 # RelWithDebInfo; instala em .state/install
 ./scripts/build.sh Debug           # alternativa para depuração
-./scripts/run.sh                   # executa o binário instalado
+./scripts/run.sh                   # executa o binário instalado (explorerqt)
 ```
 
-Opcionalmente, `./scripts/install-dev.sh` cria apenas links de desenvolvimento do launcher, desktop entry e ícone próprio no escopo do usuário (`~/.local`). `--prefix HOME_DE_TESTE` permite testar em outro diretório. O instalador não muda associações MIME, padrões, autostart, configurações do desktop ou arquivos do sistema, e não abre a aplicação.
+Opcionalmente, `./scripts/install-dev.sh` cria apenas links de desenvolvimento do launcher, da entrada de menu e do ícone no escopo do usuário (`~/.local`); `--prefix HOME_DE_TESTE` usa outro diretório. Ele não muda associações MIME, padrões, autostart nem arquivos do sistema.
 
-## Isolamento e limites
+## Origem e créditos
 
-O projeto não se registra como gerenciador padrão de pastas, não substitui Nemo/Cinnamon e não instala serviço de sessão nem autostart. Veja [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e use `python3 scripts/check-isolation.py save .state/desktop-baseline.json` antes da primeira execução e `python3 scripts/check-isolation.py verify .state/desktop-baseline.json` depois. Não sobrescreva uma baseline existente. Ainda faltam acabamento visual, funcionalidades e testes extensivos; não há pacote `.deb` neste marco. O painel duplo legado não é exposto nesta interface de painel único.
+O ExplorerQt é um **fork do [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1** (projeto LXQt; autores: Hong Jen Yee (PCMan), a equipe LXQt, tsujan e muitas outras pessoas, veja [AUTHORS](AUTHORS)) e usa o [libfm-qt](https://github.com/lxqt/libfm-qt) 2.4.0 como biblioteca, com 5 patches locais (`patches/libfm-qt/`). Quanto do código original ainda existe foi **medido** com `git blame -w -M -C` por `tools/origin_stats.py`; método e números em [docs/ORIGIN.md](docs/ORIGIN.md) e na janela *Sobre → Origem e créditos*. Em resumo: a maior parte do código atual foi escrita depois do fork, mas o código original quase não foi reescrito, foi estendido.
+
+O README original do upstream foi preservado em [README.upstream.md](README.upstream.md).
+
+## Licenças
+
+- ExplorerQt: **GPL-2.0-or-later** (texto da GPL v2 em [LICENSE](LICENSE); como o PCManFM-Qt).
+- libfm-qt: LGPL-2.1-or-later. Qt 6: LGPL-3.0-only (ligado dinamicamente e substituível). Fluent UI System Icons: MIT (© Microsoft). Selawik: SIL OFL 1.1 (© Microsoft). Avisos completos: [packaging/THIRD_PARTY_NOTICES.md](packaging/THIRD_PARTY_NOTICES.md).
 
 ## Verificação
 
-Os comandos, cenários exercitados e limites dos testes estão em [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Os comandos, cenários exercitados e limites dos testes estão em [docs/VERIFICATION.md](docs/VERIFICATION.md). `ctest` roda toda a bateria (entradas `naming-contract`, `no-other-fm-names`, `origin-stats-contract`, `license-headers`, `explorer-about*`, `legacy-migration` cobrem o nome, a origem, as licenças, a página Sobre e a migração de configurações).
 
 ## Ícones
 
@@ -32,9 +52,3 @@ O app tem dois temas de ícones, escolhidos em **Preferências > Exibição** e 
 
 * **Fluent** (padrão): os [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) da Microsoft, licença **MIT**, já embutidos no programa (atribuição em `icons/fluent/LICENSE`, `icons/fluent/NOTICE` e `packaging/THIRD_PARTY_NOTICES.md`).
 * **Windows** (opcional, em **três camadas por papel**: ícone do pacote Hayden, onde houver equivalente; senão **nosso redesenho** (`icons/clean`, SVG desenhados à mão, obra do projeto, embutidos no programa e usados só neste tema); senão Fluent, apenas para o que não tem nenhum dos dois): os ícones do Windows são propriedade da Microsoft e **não fazem parte deste software, não estão neste repositório e não são redistribuídos nos pacotes**. Só se o usuário escolher esse tema e aceitar o aviso, o programa baixa, no computador dele, um subconjunto pequeno (cerca de 40 arquivos `.ico`) de um repositório de terceiros sem licença declarada ([HaydenReeve/WindowsIcons](https://github.com/HaydenReeve/WindowsIcons), commit fixo `9442e3e`), sobre HTTPS, conferindo o sha256 de cada arquivo contra a tabela embutida no programa. O uso é por conta e risco do usuário e para uso pessoal. Qualquer falha, ou a falta do cache validado, deixa o tema Fluent inteiro. **Remover ícones baixados** apaga tudo. Detalhes, mapeamento papel→arquivo e lacunas: [docs/fidelity/icon-themes.md](docs/fidelity/icon-themes.md).
-
-## Créditos e licenças
-
-O código deriva do [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt), licenciado sob GPL-2.0-or-later; o [libfm-qt](https://github.com/lxqt/libfm-qt) é LGPL-2.1-or-later. Os avisos e atribuições do fork permanecem em [LICENSE](LICENSE) e [AUTHORS](AUTHORS). A interface e o tratamento de cores são código original do fork. Os glifos dos ícones são os **Fluent UI System Icons** (repositório open source [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons), licença MIT, © Microsoft Corporation, commit `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`), recoloridos por `scripts/build_fluent_theme.py`; o texto da licença acompanha o código em [icons/fluent/LICENSE](icons/fluent/LICENSE) e [icons/fluent/NOTICE](icons/fluent/NOTICE) e é instalado nos pacotes como `LICENSE.Fluent-MIT`. Nenhuma fonte (Segoe Fluent Icons/Segoe UI Variable), ícone ou outro arquivo do Windows faz parte deste repositório ou dos pacotes (veja a seção «Ícones»).
-
-O README original do upstream foi preservado em [README.upstream.md](README.upstream.md).

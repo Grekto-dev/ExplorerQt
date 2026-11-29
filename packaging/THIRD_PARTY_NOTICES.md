@@ -1,17 +1,17 @@
-# Third-party components redistributed with Win11 Explorer Qt
+# Third-party components redistributed with ExplorerQt
 
 This prefix / `.deb` is a binary distribution. Besides the application itself it carries the
-components below. The exact list for a given build is in `share/win11-explorer-qt/BUNDLED.txt`.
+components below. The exact list for a given build is in `share/explorerqt/BUNDLED.txt`.
 
 | Component | Version | License | Where |
 |---|---|---|---|
-| Win11 Explorer Qt (fork of PCManFM-Qt) | 2.4.1-based | GPL-2.0-or-later (`LICENSE`) | `libexec/win11-explorer-qt`; the application catalogues `share/win11-explorer-qt/translations/pcmanfm-qt_*.qm` |
-| libfm-qt (patched, private overlay) | 2.4.0 + project patches | LGPL-2.1-or-later (`LICENSE.libfm-qt.LGPL-2.1`) | `lib/libfm-qt6.so.17`; its translation catalogues `share/win11-explorer-qt/translations/libfm-qt_*.qm` (compiled from the libfm-qt translations, same project and license) |
+| ExplorerQt (fork of PCManFM-Qt) | 0.1.0, based on PCManFM-Qt 2.4.1 | GPL-2.0-or-later (`LICENSE`) | `libexec/explorerqt`; the application catalogues `share/explorerqt/translations/pcmanfm-qt_*.qm` |
+| libfm-qt (patched, private overlay) | 2.4.0 + project patches | LGPL-2.1-or-later (`LICENSE.libfm-qt.LGPL-2.1`) | `lib/libfm-qt6.so.17`; its translation catalogues `share/explorerqt/translations/libfm-qt_*.qm` (compiled from the libfm-qt translations, same project and license) |
 | Qt 6.8.3: Core, DBus, Gui, Network, Svg, Widgets, XcbQpa + platform/imageformat/iconengine/theme plugins | 6.8.3 (official Qt binaries; only their RPATH is rewritten, see below) | LGPL-3.0-only (`LICENSE.Qt-LGPL-3.0`); also available under GPL-3.0 (`LICENSE.Qt-GPL-3.0`) | `lib/libQt6*.so.6`, `plugins/` |
 | ICU (libicuuc, libicui18n, libicudata) | 73.2 (as shipped inside the Qt binaries) | Unicode/ICU license (MIT style) with the BSD notices for the Lao/Burmese dictionaries and Google double-conversion; the complete upstream `icu4c/LICENSE` of release-73-2 is `LICENSE.ICU` | `lib/libicu*.so.73` |
-| Fluent UI System Icons (subset of 66 SVGs, recoloured; the light folder is composed from the filled and regular glyphs) | 1.1.346 (`microsoft/fluentui-system-icons` @ `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`) | MIT, Copyright (c) 2020 Microsoft Corporation (`LICENSE.Fluent-MIT`) | embedded in `libexec/win11-explorer-qt` (Qt resource); sources in `icons/fluent/` |
-| Selawik (Regular, Bold, Semibold TTF, as released) | 1.01 (`microsoft/Selawik` tag 1.01 @ `b65ff9ce7c4673e75ec5c622924a6b6f61f2f876`) | SIL Open Font License 1.1, Copyright 2015 Microsoft Corporation, Reserved Font Name "Selawik" (`LICENSE.Selawik-OFL`) | embedded in `libexec/win11-explorer-qt` (Qt resource); sources in `fonts/selawik/` (sha256 in `manifest.json`, fetched by `scripts/fetch_selawik.py`) |
-| Qt 6.8.3 translations (qttranslations: the `qtbase_*.qm` catalogues of the standard buttons and the file dialog) | 6.8.3 (official Qt binaries) | "Commercial OR BSD-3-Clause" (`LicenseRef-Qt-Commercial OR BSD-3-Clause` in the qttranslations SBOM of the Qt SDK); this distribution uses the **BSD-3-Clause** option, Copyright (C) The Qt Company Ltd. and other contributors, whose notice and conditions are reproduced in `LICENSE.Qt-translations-BSD-3-Clause` | `share/win11-explorer-qt/translations/qtbase_*.qm` |
+| Fluent UI System Icons (subset of 66 SVGs, recoloured; the light folder is composed from the filled and regular glyphs) | 1.1.346 (`microsoft/fluentui-system-icons` @ `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`) | MIT, Copyright (c) 2020 Microsoft Corporation (`LICENSE.Fluent-MIT`) | embedded in `libexec/explorerqt` (Qt resource); sources in `icons/fluent/` |
+| Selawik (Regular, Bold, Semibold TTF, as released) | 1.01 (`microsoft/Selawik` tag 1.01 @ `b65ff9ce7c4673e75ec5c622924a6b6f61f2f876`) | SIL Open Font License 1.1, Copyright 2015 Microsoft Corporation, Reserved Font Name "Selawik" (`LICENSE.Selawik-OFL`) | embedded in `libexec/explorerqt` (Qt resource); sources in `fonts/selawik/` (sha256 in `manifest.json`, fetched by `scripts/fetch_selawik.py`) |
+| Qt 6.8.3 translations (qttranslations: the `qtbase_*.qm` catalogues of the standard buttons and the file dialog) | 6.8.3 (official Qt binaries) | "Commercial OR BSD-3-Clause" (`LicenseRef-Qt-Commercial OR BSD-3-Clause` in the qttranslations SBOM of the Qt SDK); this distribution uses the **BSD-3-Clause** option, Copyright (C) The Qt Company Ltd. and other contributors, whose notice and conditions are reproduced in `LICENSE.Qt-translations-BSD-3-Clause` | `share/explorerqt/translations/qtbase_*.qm` |
 | libmenu-cache | 1.1.0 | GPL-2.0-or-later / LGPL-2.1-or-later (see `copyright.libmenu-cache3`) | `lib/libmenu-cache.so.3` in the user prefix only; the `.deb` depends on the system `libmenu-cache3` instead |
 
 Everything else (glibc, libstdc++, GLib, X11/xcb, GL, fontconfig, freetype, GTK3 ...) comes from the
@@ -34,7 +34,7 @@ under the "or later" option, i.e. GPL-3.0 for the combined binary. libfm-qt is L
 * libmenu-cache 1.1.0 source: https://github.com/lxde/menu-cache (Ubuntu source package `menu-cache`).
 * libfm-qt 2.4.0 upstream: https://github.com/lxqt/libfm-qt; the project patches that change it live in this
   repository under `patches/libfm-qt/`.
-* Application source: https://github.com/Grekto-dev/win11-explorer-qt (written offer: the same source is
+* Application source: https://github.com/Grekto-dev/ExplorerQt (written offer: the same source is
   available on request from the distributor of this binary for three years after the distribution).
 
 ## Replacing / relinking the LGPL libraries
@@ -42,14 +42,14 @@ under the "or later" option, i.e. GPL-3.0 for the combined binary. libfm-qt is L
 All LGPL libraries are ordinary shared objects (`lib/*.so*`, `plugins/**/*.so`) found through a relative
 DT_RPATH (`$ORIGIN`) and `qt.conf`. To use your own build of Qt, ICU or libfm-qt, replace the file with the
 same SONAME in `lib/` (ABI-compatible build required) and start the program normally: no relinking of the
-application is necessary because it links to them dynamically. `libexec/win11-explorer-qt` can be re-linked
+application is necessary because it links to them dynamically. `libexec/explorerqt` can be re-linked
 from the source above against another libfm-qt/Qt.
 
 ## Windows icons (optional theme): NOT included, NOT redistributed
 
 The icons of Windows are the property of Microsoft. They are **not part of this software, not in its source repository and not in any package
 (`.deb`, portable prefix)**. Only if the user selects the "Windows" icon theme and accepts the disclaimer, the application downloads, onto the
-user's own computer (`~/.local/share/Grekto/win11-explorer-qt/icons-windows`), a small subset (about 40 `.ico` files) from the third-party repository
+user's own computer (`~/.local/share/explorerqt/icons-windows`), a small subset (about 40 `.ico` files) from the third-party repository
 https://github.com/HaydenReeve/WindowsIcons at the pinned commit `9442e3ef014520d4337409a24be10b970a36d66b` (HTTPS only, host
 `raw.githubusercontent.com`, sha256 of every file pinned in `pcmanfm/data/windows-icons-manifest.json`). That repository declares no license and
 is not affiliated with this project or with Microsoft; its use is the user's own choice and responsibility. The user can delete the downloaded
@@ -63,3 +63,9 @@ file or glyph copied from Windows or from the Fluent icons; provenance in `icons
 (GPL-2.0-or-later) and are compiled into the executable (Qt resource `redrawn_icons`); the application draws them **only** while the user has selected
 the optional "Windows" icon theme (order per role: downloaded Windows icon, then these, then Fluent). The Fluent theme never uses them. The legal
 risk that a drawing very close to Microsoft's art is considered derivative is documented in `docs/fidelity/icons-clean.md` and was accepted by the project owner.
+
+## Trademarks and independence
+
+ExplorerQt is an independent project. It is not affiliated with, sponsored by or endorsed by Microsoft Corporation. "Windows", "Explorer", "Segoe"
+and "Fluent" are trademarks or names of Microsoft Corporation, used only to say which appearance the program imitates. The project's own
+origin (fork of PCManFM-Qt 2.4.1 of the LXQt project, with the measured share of original code) is documented in `docs/ORIGIN.md`.

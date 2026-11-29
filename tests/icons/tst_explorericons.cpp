@@ -404,7 +404,7 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
         }
         QVERIFY2(n >= 150, qPrintable(root));
     }
-    QDirIterator files(QStringLiteral(":/icons/win11-explorer-qt/scalable"),
+    QDirIterator files(QStringLiteral(":/icons/explorerqt/scalable"),
                        QStringList{QStringLiteral("*.svg")}, QDir::Files, QDirIterator::Subdirectories);
     int count = 0;
     while(files.hasNext()) {
@@ -429,7 +429,7 @@ void ExplorerIconsTest::svgResourcesAreLocalAndPassive() {
 }
 
 namespace {
-// A directory under <XDG_CONFIG_HOME>/win11-explorer-qt/ with synthetic SVGs for the folder roles. The app has no
+// A directory under <XDG_CONFIG_HOME>/explorerqt/ with synthetic SVGs for the folder roles. The app has no
 // per-user icon pack: the directory must be ignored. The name is built here so no tracked file spells it.
 QString strayDirectoryName() { return QStringLiteral("folder") + QStringLiteral("11-personal"); }
 const QByteArray kStraySvg = QByteArrayLiteral(
@@ -495,7 +495,7 @@ int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
     qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
-    const QString stray = config.filePath(QStringLiteral("win11-explorer-qt/") + strayDirectoryName());
+    const QString stray = config.filePath(QStringLiteral("explorerqt/") + strayDirectoryName());
     if(!QDir().mkpath(stray)) return 2;
     for(const char* file : {"folder.svg", "downloads.svg", "music.svg", "pictures.svg", "videos.svg"}) {
         QFile f(stray + QLatin1Char('/') + QLatin1String(file));

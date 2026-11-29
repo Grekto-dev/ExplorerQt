@@ -1,0 +1,51 @@
+# Origem do ExplorerQt e o quanto do código original ainda existe
+
+Autor: Grekto. Este documento é a fonte dos números mostrados na página **Sobre → Origem e créditos**; eles são medidos, não estimados.
+
+## O que o ExplorerQt é, juridicamente e tecnicamente
+
+- **Fork / derivado do PCManFM-Qt 2.4.1** (projeto LXQt, https://github.com/lxqt/pcmanfm-qt). O histórico do git deste repositório contém o histórico completo do upstream (de 2012 até o commit base abaixo) e, depois dele, os commits do projeto. Autores originais: Hong Jen Yee (PCMan), a equipe LXQt, tsujan (também como «Tsu Jan»), Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e muitas outras pessoas; os nomes estão em `AUTHORS` (resumo) e no `git log` (lista completa; algumas pessoas aparecem com mais de uma grafia).
+- **Usa a libfm-qt** (https://github.com/lxqt/libfm-qt, LGPL-2.1-ou-posterior, versão 2.4.0) como biblioteca. Ela não está neste repositório: é obtida do upstream e compilada com os 5 patches de `patches/libfm-qt/` (descritos no `README.md` dessa pasta). Os patches são trabalho do projeto sobre código da libfm-qt, sob a mesma licença.
+- **Licença**: GPL-2.0-ou-posterior (o texto de `LICENSE` é a GPL v2; os cabeçalhos dos arquivos do PCManFM-Qt dizem «version 2 of the License, or (at your option) any later version», e os arquivos novos levam `SPDX-License-Identifier: GPL-2.0-or-later`). Verificado por `tests/test_licenses.py`.
+- **Independente da Microsoft**: «Windows» e «Explorer» são marcas da Microsoft; o projeto não tem afiliação com ela e não distribui nenhum ativo dela (ícones do Windows são baixados sob demanda, depois de um aviso, de um repositório de terceiros; veja `packaging/THIRD_PARTY_NOTICES.md`).
+
+## Método (reproduzível)
+
+`python3 tools/origin_stats.py --json` (ou `--write`, que também regrava a tabela abaixo, `docs/origin-stats.json` e `pcmanfm/explorerorigindata.h`). `--check` recalcula no commit gravado no JSON e falha se algo difere (CTest `origin-stats-contract`).
+
+1. **Base** = o pai do primeiro commit do projeto (autor `Grekto` ou `Hermes Agent`, as contas deste repositório): o último commit do upstream, tag `2.4.1`.
+2. **Escopo** = os arquivos rastreados `*.cpp`, `*.h`, `*.ui` de `pcmanfm/` (o aplicativo). O arquivo gerado `explorerorigindata.h` fica de fora.
+3. **Linha original** = linha do commit medido que `git blame -w -M -C` atribui a um commit que é a base ou seu ancestral. `-w` ignora mudanças só de espaço em branco; `-M`/`-C` seguem linhas movidas dentro de um arquivo e copiadas entre arquivos. Sem `-C`, o código movido para um arquivo novo contaria como novo.
+4. **Arquivos** (contra a base): *idêntico* (mesmo blob), *alterado*, *reescrito* (alterado e com menos de 50 % de linhas originais), *removido* (some, seguindo renomeações) e *novo*.
+5. **Só o que é compilado** = os arquivos listados em `pcmanfm/CMakeLists.txt` (por exemplo os arquivos do gerenciador de área de trabalho do upstream continuam no repositório, mas não são compilados).
+6. **Testes** = arquivos e linhas em `tests/`, funções de teste (QtTest, por expressão regular: aproximado) e entradas de CTest (informadas por `--ctest-entries N`, medidas com `ctest -N` na compilação). O upstream não tinha testes automatizados na base.
+7. **Patches da libfm-qt** = linhas `+`/`-` dos arquivos `patches/libfm-qt/*.patch`.
+
+O número é gravado em arquivo e **nunca é calculado quando o programa roda**.
+
+## Números (gerados)
+
+<!-- origin-stats:begin -->
+| Medida | Valor |
+|---|---|
+| Base (último commit do upstream) | `56312ce4a0` (tag 2.4.1), 1.757 commits do upstream |
+| Medido no commit | `25d98dba40` (669 commits do projeto depois da base) |
+| Fonte do aplicativo na base (`pcmanfm/*.{cpp,h,ui}`) | 43 arquivos, 17.542 linhas |
+| Fonte do aplicativo agora | 150 arquivos, 57.714 linhas |
+| Linhas ainda originais (blame -w -M -C) | 16.641 (28,8 % do código atual) |
+| Linhas novas | 41.073 (71,2 % do código atual) |
+| Linhas não vazias novas | 72,1 % |
+| Do código da base, ainda presente | 94,9 % das 17.542 linhas |
+| Só o que é compilado (listado em `pcmanfm/CMakeLists.txt`) | 93 arquivos, 46.581 linhas, 78,5 % novas |
+| Arquivos novos / removidos | 108 / 1 |
+| Arquivos do upstream: idênticos / alterados / reescritos (< 50 % original) | 13 / 29 / 5 |
+| `git diff --shortstat` base..atual em `pcmanfm/` | +60.012 −3.458 linhas |
+| Testes | 119 arquivos, 60.461 linhas, ~1.643 funções de teste, 227 entradas de CTest (o upstream não tinha testes) |
+| Patches locais da libfm-qt | 5 (+574 −57 linhas) |
+<!-- origin-stats:end -->
+
+## Veredito
+
+- A maior parte do código **de hoje** é nova (mais de dois terços das linhas de `pcmanfm/`), e o conjunto de testes, que não existia, é maior que o próprio aplicativo.
+- Mas o código **original** quase não foi reescrito: a imensa maioria (mais de 90 %) das linhas que o PCManFM-Qt 2.4.1 tinha ainda está lá, só um arquivo do upstream foi removido (o `about.ui` da página Sobre antiga, substituída por código novo) e só uma minoria dos arquivos do upstream tem menos da metade de linhas originais. O ExplorerQt **acrescentou** (a interface do Explorador, diálogos, ícones, transferências, página Início, etc.) muito mais do que **substituiu**.
+- Portanto, «o projeto reescreveu boa parte do original» descreve mal o que aconteceu; o que se pode dizer com os números é «a maior parte do código atual foi escrita depois do fork, em cima do PCManFM-Qt, que continua sendo a base». É isso que a página Sobre registra.

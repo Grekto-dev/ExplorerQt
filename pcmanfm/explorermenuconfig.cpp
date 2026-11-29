@@ -1029,8 +1029,9 @@ ParseResult parseJson(const QByteArray& json, bool lenient) {
     Parser p;
     p.keys(root, {L("schema"), L("schemaVersion"), L("menus")}, QString());
     const QJsonValue sv = root.value(QStringLiteral("schema"));
-    if(!sv.isUndefined() && sv.toString() != QLatin1String("win11-explorer-qt.context-menu"))
-        p.err(QStringLiteral("/schema"), tr("Esperado «win11-explorer-qt.context-menu»."));
+    if(!sv.isUndefined() && sv.toString() != QLatin1String("explorerqt.context-menu")
+       && sv.toString() != QLatin1String("win11-explorer-qt.context-menu"))   // files written (and migrated) by the former name
+        p.err(QStringLiteral("/schema"), tr("Esperado «explorerqt.context-menu»."));
     const QJsonValue mv = root.value(QStringLiteral("menus"));
     if(mv.isUndefined()) p.err(QStringLiteral("/menus"), tr("Campo obrigatório."));
     else if(!mv.isObject()) p.err(QStringLiteral("/menus"), tr("Deve ser um objeto."));
@@ -1052,7 +1053,7 @@ ParseResult parseJson(const QByteArray& json, bool lenient) {
 
 QByteArray toJson(const Config& c, ExportScope scope) {
     QJsonObject root;
-    root.insert(QStringLiteral("schema"), QStringLiteral("win11-explorer-qt.context-menu"));
+    root.insert(QStringLiteral("schema"), QStringLiteral("explorerqt.context-menu"));
     root.insert(QStringLiteral("schemaVersion"), kSchemaVersion);
     QJsonObject menus;
     for(Surface s : {Surface::Item, Surface::Background}) {

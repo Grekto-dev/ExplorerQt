@@ -2,82 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_GB">
 <context>
-    <name>AboutDialog</name>
-    <message>
-        <location filename="../about.ui" line="+14"/>
-        <source>About</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Lightweight file manager</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="+81"/>
-        <source>Programming:
-* Hong Jen Yee (PCMan) &lt;pcman.tw@gmail.com&gt;
-</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>PCManFM-Qt File Manager
-
-Copyright (C) 2009 - 2014 洪任諭 (Hong Jen Yee)
-
-This program is free software; you can redistribute it and/or
-modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation; either version 2
-of the License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program; if not, write to the Free Software
-Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="-31"/>
-        <source>Authors</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="-82"/>
-        <source>Grekto and contributors</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+27"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt&quot;&gt;https://github.com/lxqt/pcmanfm-qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt&quot;&gt;https://github.com/lxqt/pcmanfm-qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wiki: &lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt/wiki&quot;&gt;https://github.com/lxqt/pcmanfm-qt/wiki&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wiki: &lt;a href=&quot;https://github.com/lxqt/pcmanfm-qt/wiki&quot;&gt;https://github.com/lxqt/pcmanfm-qt/wiki&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location line="+61"/>
-        <source>License</source>
-        <translation>Licence</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Third-party notices</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>AutoRunDialog</name>
     <message>
         <location filename="../autorun.ui" line="+14"/>
@@ -633,9 +557,345 @@ are left clicked, even when it is not the default file manager.</translation>
     </message>
 </context>
 <context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <location filename="../exploreraboutdialog.cpp" line="+91"/>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt is an independent project, with no affiliation to, or sponsorship or endorsement by, Microsoft. “Windows” and “Explorer” are trademarks of Microsoft Corporation, named here only to say which look this program imitates.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>It does not register itself as the default folder handler, installs no services and does not start with your session.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Versão</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Qt (em uso)</source>
+        <translation>Qt (in use)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Página do projeto</source>
+        <translation>Project page</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Projeto original</source>
+        <translation>Original project</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Biblioteca</source>
+        <translation>Library</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ícones do Windows</source>
+        <translation>Windows icons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows icons are not part of ExplorerQt and are not in any package. The “Windows” theme in Preferences downloads them only onto your computer and only after a notice you accept (about 40 .ico files from a third-party repository). In that theme, whatever was not downloaded is drawn with the project's own icons, made by hand without copying anything from Windows; the default theme uses only the Fluent icons.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>De onde vem este código</source>
+        <translation>Where this code comes from</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt is a derivative (fork) of PCManFM-Qt %1, the file manager of the LXQt project, and uses libfm-qt as a library. PCManFM-Qt was created by Hong Jen Yee (PCMan) and is maintained by the LXQt team, with code from tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa and many other people: the git history up to the base records %2 distinct author names (see also the AUTHORS file).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Quanto mudou (medido)</source>
+        <translation>How much changed (measured)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>In the application code (the .cpp, .h and .ui files of pcmanfm/; tool tools/origin_stats.py, git blame -w -M -C, measured at commit %1 with commit %2 of PCManFM-Qt %3 as the base): today that is %4 lines in %5 files. %6 % of them are new and %7 % still come from PCManFM-Qt. Seen from the other side, %8 % of the %9 lines PCManFM-Qt had at the base are still in the code.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>In what is actually compiled (%1 files, %2 lines), %3 % of the lines are new. There are %4 new files, %5 PCManFM-Qt files rewritten by more than half, %6 removed and %7 untouched. There are also %8 test files (%9 lines) and %10 CTest entries; PCManFM-Qt had no automated tests.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>In short: ExplorerQt added much more code than it rewrote. The method and the exact numbers are in docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 or later, version 2.4.0) is used as a library, built with %1 local patches (+%2 −%3 lines):</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: an optional progress window, so ExplorerQt can show its own copy window.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: cooperative pause while copying a local file.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: data safety in file operations (copying through a temporary file, nothing deleted that is not ours, errors shown).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: the side pane no longer hangs at startup when the Recycle Bin does not answer.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: the library's data files are found from the .so file itself, so the package can be moved.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Também usados</source>
+        <translation>Also used</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) is the base of the interface. The default theme uses the Fluent System Icons (MIT, Copyright Microsoft) and the program embeds the Selawik font (SIL OFL 1.1, Microsoft). Pages: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Projeto original:</source>
+        <translation>Original project:</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Biblioteca:</source>
+        <translation>Library:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt is free software: you can redistribute it and modify it under the terms of the GNU General Public License (GPL) as published by the Free Software Foundation, version 2 or, at your option, any later version (GPL-2.0-or-later), like PCManFM-Qt. The text is in the LICENSE file and at %1.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Componentes</source>
+        <translation>Components</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>código-base</source>
+        <translation>base code</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>biblioteca, com patches locais</source>
+        <translation>library, with local patches</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>library, dynamically linked</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ícones do tema padrão</source>
+        <translation>icons of the default theme</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>fonte embutida</source>
+        <translation>embedded font</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>comes with the package's Qt</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>The full texts and the third-party notices are in THIRD_PARTY_NOTICES.md (in the package, under /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Marcas</source>
+        <translation>Trademarks</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe and Fluent are trademarks or names of Microsoft Corporation and belong to it. ExplorerQt is independent and has no affiliation with Microsoft.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Sobre o ExplorerQt</source>
+        <translation>About ExplorerQt</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt icon</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Versão %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Version %1 (commit %2)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>A native file manager for Linux with the Windows 11 File Explorer interface, built with Qt Widgets.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Sobre</source>
+        <translation>About</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Origem e créditos</source>
+        <translation>Origin and credits</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Licenças</source>
+        <translation>Licenses</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <location filename="../explorerchooser.cpp" line="+151"/>
+        <source>Aplicativos</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>No installed app declares support for this file type.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Show more apps</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Choose an app on your PC</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Sempre</source>
+        <translation>Always</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Definir padrão</source>
+        <translation>Set default</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Só uma vez</source>
+        <translation>Just once</translation>
+    </message>
+    <message>
+        <location line="+223"/>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Select a default app for this file type</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Select a default app for %1 files</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Select an app to open these files</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Select an app to open this file</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Select an app to open this %1 file</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>Escolher um aplicativo</source>
+        <translation>Choose an app</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Could not set the default app.</translation>
+    </message>
+    <message>
+        <location line="-100"/>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Select a default app for %1 files</translation>
+    </message>
+    <message>
+        <location line="+66"/>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>This file is of a generic type (%1): choosing a default app would change the app of every file of that type. Use &quot;Just once&quot;.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Applies to all files of the type %1</translation>
+    </message>
+</context>
+<context>
     <name>ExplorerComputer</name>
     <message>
-        <location filename="../explorercomputerpage.cpp" line="+42"/>
+        <location filename="../explorercomputerpage.cpp" line="+43"/>
         <source>Disco Local</source>
         <translation>Local Disk</translation>
     </message>
@@ -680,7 +940,7 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>ExplorerConflictDialog</name>
     <message>
-        <location filename="../explorerconflictdialog.cpp" line="+197"/>
+        <location filename="../explorerconflictdialog.cpp" line="+198"/>
         <location line="+18"/>
         <source>Substituir ou Ignorar Arquivos</source>
         <translation>Replace or Skip Files</translation>
@@ -857,27 +1117,27 @@ are left clicked, even when it is not the default file manager.</translation>
 <context>
     <name>ExplorerContent</name>
     <message>
-        <location filename="../view.cpp" line="+145"/>
+        <location filename="../view.cpp" line="+159"/>
         <source>This folder is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../explorercontent.cpp" line="+636"/>
+        <location filename="../explorercontent.cpp" line="+702"/>
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
     </message>
     <message>
-        <location line="+104"/>
+        <location line="+190"/>
         <source>Data da criação: %1</source>
         <translation>Date created: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Pasta vazia</source>
         <translation>Empty folder</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+18"/>
         <source>Tipo de item: %1</source>
         <translation>Item type: %1</translation>
     </message>
@@ -892,7 +1152,8 @@ are left clicked, even when it is not the default file manager.</translation>
         <translation>Dimensions: %1 x %2</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-20"/>
+        <location line="+23"/>
         <source>Tamanho: %1</source>
         <translation>Size: %1</translation>
     </message>
@@ -902,30 +1163,34 @@ are left clicked, even when it is not the default file manager.</translation>
         <translation>Date modified: %1</translation>
     </message>
     <message>
+        <location line="-21"/>
         <source>Pastas: %1</source>
         <translation>Folders: %1</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Arquivos: %1</source>
         <translation>Files: %1</translation>
     </message>
 </context>
 <context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <location filename="../explorerdialogskin.cpp" line="+383"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
     <name>ExplorerFolderOptions</name>
     <message>
-        <location filename="../explorerfolderoptions.cpp" line="+118"/>
-        <location line="+499"/>
+        <location filename="../explorerfolderoptions.cpp" line="+68"/>
+        <location line="+553"/>
         <source>Opções de Pasta</source>
         <translation>Folder Options</translation>
     </message>
     <message>
-        <location line="-456"/>
-        <location line="+1"/>
-        <source>Fechar</source>
-        <translation>Close</translation>
-    </message>
-    <message>
-        <location line="+14"/>
+        <location line="-534"/>
         <source>Geral</source>
         <translation>General</translation>
     </message>
@@ -940,9 +1205,9 @@ are left clicked, even when it is not the default file manager.</translation>
         <translation>Search</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -955,12 +1220,12 @@ are left clicked, even when it is not the default file manager.</translation>
         <translation>Apply</translation>
     </message>
     <message>
-        <location line="+125"/>
+        <location line="+115"/>
         <source>Restaurar Padrões</source>
         <translation>Restore Defaults</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+11"/>
         <source>Abrir Explorador de Arquivos para:</source>
         <translation>Open File Explorer to:</translation>
     </message>
@@ -1036,18 +1301,8 @@ are left clicked, even when it is not the default file manager.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>A lista de arquivos recentes é configurada nas Preferências deste aplicativo.</source>
-        <translation>The recent files list is configured in this application's Preferences.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Mostrar pastas usadas frequentemente</source>
         <translation>Show frequently used folders</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Este aplicativo não mantém uma lista das pastas mais usadas.</source>
-        <translation>This application does not keep a list of the most used folders.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1066,17 +1321,17 @@ are left clicked, even when it is not the default file manager.</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+217"/>
+        <location line="+320"/>
         <source>Limpar</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-319"/>
         <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
         <translation>Clears the application's recent files and searches. Clearing is confirmed when you click Apply or OK; it does not affect the system history.</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+76"/>
         <source>Mostrar número de itens e espaço livre na barra de status</source>
         <translation>Show item count and free space in the status bar</translation>
     </message>
@@ -1086,7 +1341,7 @@ are left clicked, even when it is not the default file manager.</translation>
         <translation>Shows, centered in the status bar, the number of items in the folder and the free space of the drive it is on (for example, “9 items, 52.5 GB free”). When cleared, the bar shows only the item count, on the left. Virtual folders, such as This PC, do not show free space.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+52"/>
         <source>Usar menus de contexto clássicos
 (estilo Windows 10)</source>
         <translation>Use classic context menus
@@ -1115,12 +1370,12 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Opens the classic menu directly on right-click, instead of the Windows 11 menu. Applies to all open windows.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>Modos de exibição de pasta</source>
         <translation>Folder views</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Aplicar às Pastas</source>
         <translation>Apply to Folders</translation>
     </message>
@@ -1130,7 +1385,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Reset Folders</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+18"/>
         <source>Configurações avançadas:</source>
         <translation>Advanced settings:</translation>
     </message>
@@ -1195,7 +1450,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Always show icons, never thumbnails</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Restaurar janelas de pastas anteriores no logon</source>
         <translation>Restore previous folder windows at logon</translation>
     </message>
@@ -1270,101 +1525,390 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Search does not use Cortana, OneDrive or cloud account services.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+78"/>
         <source>Pendente</source>
         <translation>Pending</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+50"/>
         <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
         <translation>Could not save the settings. The changes only apply to this session; check the permissions of the configuration folder and try Apply again.</translation>
     </message>
     <message>
+        <location line="-336"/>
         <source>Tema de ícones:</source>
         <translation>Icon theme:</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Tema de ícones</source>
         <translation>Icon theme</translation>
     </message>
     <message>
+        <location line="+5"/>
         <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
         <translation>Goes back to the Fluent theme and deletes the downloaded Windows icons.</translation>
     </message>
     <message>
+        <location line="-204"/>
         <source>Preferências</source>
         <translation>Preferences</translation>
     </message>
     <message>
+        <location line="+419"/>
         <source>Preferências do aplicativo</source>
         <translation>App preferences</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
         <translation>Behavior, display, user interface, thumbnails, volume and the other advanced settings of the app.</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Abrir Preferências…</source>
         <translation>Open Preferences…</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
         <translation>Opens the Preferences window over this one. Changes made here stay pending until Apply or OK.</translation>
     </message>
     <message>
+        <location line="-265"/>
         <source>Mostrar arquivos usados recentemente</source>
         <translation>Show recently used files</translation>
     </message>
     <message>
+        <location line="+97"/>
         <source>Abrir novas abas em:</source>
         <translation>Open new tabs in:</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Abrir novas abas em</source>
         <translation>Open new tabs in</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Início</source>
         <translation>Home</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Esta pasta</source>
         <translation>This folder</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
         <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
     </message>
     <message>
+        <location line="+59"/>
         <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
         <translation>Use the current view for all folders and forget the view and sorting remembered for each one. It does not erase the saved columns.</translation>
     </message>
     <message>
+        <location line="+5"/>
         <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
         <translation>Restores the default view and forgets the view and sorting remembered for each folder.</translation>
     </message>
     <message>
+        <location line="+46"/>
         <source>Lembrar as configurações de exibição de cada pasta</source>
         <translation>Remember each folder's view settings</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>On: the view (Icons, List, Details…) and the sorting chosen in each folder come back when it is opened again.</translation>
     </message>
 </context>
 <context>
-    <name>ExplorerMenuEditor</name>
+    <name>ExplorerRenamePrompts</name>
     <message>
-        <location filename="../explorermenueditor.cpp" line="+154"/>
-        <source>Fechar</source>
-        <translation>Close</translation>
+        <location filename="../explorerrenameprompts.cpp" line="+103"/>
+        <location line="+92"/>
+        <source>Nova pasta</source>
+        <translation>New folder</translation>
+    </message>
+    <message>
+        <location line="-90"/>
+        <location line="+92"/>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>New Text Document</translation>
+    </message>
+    <message>
+        <location line="+118"/>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yes</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Não</source>
+        <translation>&amp;No</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+106"/>
+        <location line="+21"/>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <location line="-125"/>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>If you change a file name extension, the file might become unusable.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Are you sure you want to change it?</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Renomear Pasta</source>
+        <translation>Rename Folder</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Renomear Arquivo</source>
+        <translation>Rename File</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Do you want to rename &quot;%1&quot; as &quot;%2&quot;?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>There is already a folder with the same name in this location.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>There is already a file with the same name in this location.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Confirm Folder Replace</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>This destination already contains a folder named '%1'.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>If any files have the same names, you will be asked if you want to replace them.
+
+Do you still want to merge this folder</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+20"/>
+        <location line="+21"/>
+        <source>Data da criação: %1</source>
+        <translation>Date created: %1</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>por este?</source>
+        <translation>with this one?</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Try Again</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Pasta em Uso</source>
+        <translation>Folder In Use</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Arquivo em Uso</source>
+        <translation>File In Use</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Close the folder or file and try again.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>The action can't be completed because the file is open in another program.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>The action can't be completed because the file is open in %1.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Close the file and try again.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamanho: %1</source>
+        <translation>Size: %1</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de modificação: %1</source>
+        <translation>Date modified: %1</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Destination Folder Access Denied</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Folder Access Denied</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>File Access Denied</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>You need permission to perform this action</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>The file name is too long.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>The item could not be found. Check the location of the item and try again.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>There isn't enough disk space to complete this operation.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>The operation could not be completed.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Novo</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+21"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>A file name can't contain any of the following characters:</translation>
+    </message>
+    <message>
+        <location line="+708"/>
+        <source>Novo(a) %1</source>
+        <translation>New %1</translation>
+    </message>
+    <message>
+        <location line="-749"/>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Not all items were renamed (%1 of %2).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Could not rename: %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>e mais %1</source>
+        <translation>and %1 more</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foram tentados: %1</source>
+        <translation>Not attempted: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Items that were already renamed keep their new names.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <location filename="../explorerspeedgraph.cpp" line="+51"/>
+        <location line="+31"/>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Transfer speed graph</translation>
+    </message>
+    <message>
+        <location line="-26"/>
+        <source>Pausado</source>
+        <translation>Paused</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Velocidade: calculando…</source>
+        <translation>Speed: calculating…</translation>
     </message>
 </context>
 <context>
     <name>ExplorerTransferDialog</name>
     <message>
-        <location filename="../explorertransferdialog.cpp" line="+194"/>
-        <location filename="../explorertransferdialog.h" line="+135"/>
+        <location filename="../explorertransferdialog.cpp" line="+184"/>
+        <location filename="../explorertransferdialog.h" line="+150"/>
         <source>Copiando</source>
         <translation>Copying</translation>
     </message>
@@ -1380,12 +1924,12 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+2"/>
-        <location line="+209"/>
+        <location line="+239"/>
         <source>Reciclando</source>
         <translation>Recycling</translation>
     </message>
     <message>
-        <location line="-208"/>
+        <location line="-238"/>
         <source>Excluindo</source>
         <translation>Deleting</translation>
     </message>
@@ -1411,30 +1955,30 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+17"/>
-        <location line="+153"/>
+        <location line="+183"/>
         <source>Mais detalhes</source>
         <translation>More details</translation>
     </message>
     <message>
-        <location line="-151"/>
-        <location line="+405"/>
+        <location line="-181"/>
+        <location line="+442"/>
         <source>Pausar</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location line="-404"/>
-        <location line="+405"/>
+        <location line="-441"/>
+        <location line="+442"/>
         <source>Pausar a operação</source>
         <translation>Pause the operation</translation>
     </message>
     <message>
-        <location line="-402"/>
+        <location line="-439"/>
         <location line="+1"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+176"/>
         <source>Menos detalhes</source>
         <translation>Fewer details</translation>
     </message>
@@ -1480,7 +2024,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+133"/>
         <source>Nome: %1</source>
         <translation>Name: %1</translation>
     </message>
@@ -1536,7 +2080,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Resume the operation</translation>
     </message>
     <message>
-        <location line="+363"/>
+        <location line="+385"/>
         <source>Erro</source>
         <translation>Error</translation>
     </message>
@@ -1572,9 +2116,82 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
 </context>
 <context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <location filename="../explorertransferformat.cpp" line="+54"/>
+        <source>Velocidade: %1</source>
+        <translation>Speed: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Speed: %1 item/s</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Speed: %1 items/s</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>%1 item</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>%1 segundo</source>
+        <translation>%1 second</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 segundos</source>
+        <translation>%1 seconds</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 minuto</source>
+        <translation>%1 minute</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 minutos</source>
+        <translation>%1 minutes</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 hora</source>
+        <translation>%1 hour</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 horas</source>
+        <translation>%1 hours</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 e %2</source>
+        <translation>%1 and %2</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Time remaining: Calculating…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Time remaining: About %1</translation>
+    </message>
+</context>
+<context>
     <name>Fm::FileMenu</name>
     <message>
-        <location filename="../application.cpp" line="+463"/>
+        <location filename="../application.cpp" line="+509"/>
         <source>Output</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2549,7 +3166,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation></translation>
     </message>
     <message>
-        <location line="+606"/>
+        <location line="+707"/>
         <location line="+6"/>
         <source>Error</source>
         <translation></translation>
@@ -2560,10 +3177,12 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation></translation>
     </message>
     <message>
+        <location line="+150"/>
         <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
         <translation>The downloaded Windows icons failed verification and were deleted. The Fluent theme is in use.</translation>
     </message>
     <message>
+        <location line="+10"/>
         <source>Usar ícones do Windows</source>
         <translation>Use Windows icons</translation>
     </message>
@@ -2584,7 +3203,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
     <message>
-        <location filename="../explorerbreadcrumb.cpp" line="+1471"/>
+        <location filename="../explorerbreadcrumb.cpp" line="+1539"/>
         <source>Carregando…</source>
         <translation>Loading…</translation>
     </message>
@@ -2604,46 +3223,59 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>The folder did not respond (timed out)</translation>
     </message>
     <message>
+        <location line="-184"/>
+        <location line="+217"/>
         <source>Início</source>
         <translation>Home</translation>
     </message>
     <message>
+        <location line="-217"/>
+        <location line="+229"/>
         <source>Este Computador</source>
         <translation>This PC</translation>
     </message>
     <message>
+        <location line="-7"/>
         <source>Área de Trabalho</source>
         <translation>Desktop</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Documentos</source>
         <translation>Documents</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Downloads</source>
         <translation>Downloads</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Imagens</source>
         <translation>Pictures</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Músicas</source>
         <translation>Music</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Vídeos</source>
         <translation>Videos</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Rede</source>
         <translation>Network</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Lixeira</source>
         <translation>Recycle Bin</translation>
     </message>
     <message>
+        <location line="+19"/>
         <source>Locais</source>
         <translation>Places</translation>
     </message>
@@ -2651,7 +3283,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::ConnectServerDialog</name>
     <message>
-        <location filename="../connectserverdialog.cpp" line="+9"/>
+        <location filename="../connectserverdialog.cpp" line="+10"/>
         <source>SSH</source>
         <translation></translation>
     </message>
@@ -2684,7 +3316,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::DesktopEntryDialog</name>
     <message>
-        <location filename="../desktopentrydialog.cpp" line="+35"/>
+        <location filename="../desktopentrydialog.cpp" line="+36"/>
         <source>Command:</source>
         <translation>Command:</translation>
     </message>
@@ -2775,7 +3407,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::DesktopWindow</name>
     <message>
-        <location filename="../desktopwindow.cpp" line="+337"/>
+        <location filename="../desktopwindow.cpp" line="+340"/>
         <source>Trash (One item)</source>
         <translation></translation>
     </message>
@@ -2809,17 +3441,17 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+6"/>
-        <location line="+40"/>
+        <location line="+39"/>
         <source>Stic&amp;k to Current Position</source>
         <translation></translation>
     </message>
     <message>
-        <location line="-32"/>
+        <location line="-31"/>
         <source>Empty Trash</source>
         <translation></translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+65"/>
         <source>Hide Desktop Items</source>
         <translation></translation>
     </message>
@@ -2837,7 +3469,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
 <context>
     <name>PCManFM::ExplorerComputerPage</name>
     <message>
-        <location filename="../explorercomputerpage.cpp" line="+222"/>
+        <location filename="../explorercomputerpage.cpp" line="+223"/>
         <source>Dispositivos e unidades</source>
         <translation>Devices and drives</translation>
     </message>
@@ -2847,7 +3479,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Network locations</translation>
     </message>
     <message>
-        <location line="+730"/>
+        <location line="+734"/>
         <source>&amp;Abrir</source>
         <translation>&amp;Open</translation>
     </message>
@@ -2912,12 +3544,14 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Gro&amp;up by</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-19"/>
+        <location line="+23"/>
+        <location line="+207"/>
         <source>Tipo</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-206"/>
         <source>(Nenhum)</source>
         <translation>(None)</translation>
     </message>
@@ -2947,56 +3581,684 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>No items match your search.</translation>
     </message>
     <message>
+        <location line="-308"/>
         <source>Ícones extra grandes</source>
         <translation>Extra large icons</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Ícones grandes</source>
         <translation>Large icons</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Ícones médios</source>
         <translation>Medium icons</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Ícones pequenos</source>
         <translation>Small icons</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Lista</source>
         <translation>List</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Detalhes</source>
         <translation>Details</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Blocos</source>
         <translation>Tiles</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Conteúdo</source>
         <translation>Content</translation>
     </message>
     <message>
+        <location line="+14"/>
+        <location line="+230"/>
         <source>Nome</source>
         <translation>Name</translation>
     </message>
     <message>
+        <location line="-230"/>
+        <location line="+230"/>
         <source>Tamanho Total</source>
         <translation>Total size</translation>
     </message>
     <message>
+        <location line="-230"/>
+        <location line="+230"/>
         <source>Espaço livre</source>
         <translation>Free space</translation>
     </message>
 </context>
 <context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <location filename="../explorercontextmenu.cpp" line="+881"/>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de modificação</source>
+        <translation>Date modified</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de criação</source>
+        <translation>Date created</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de exclusão</source>
+        <translation>Date deleted</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamanho</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Proprietário</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Grupo</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Crescente</source>
+        <translation>Ascending</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Decrescente</source>
+        <translation>Descending</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pastas primeiro</source>
+        <translation>Folders first</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ocultos por último</source>
+        <translation>Hidden last</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Case-sensitive</translation>
+    </message>
+</context>
+<context>
     <name>PCManFM::ExplorerDetailsPane</name>
     <message>
-        <location filename="../explorerdetailspane.cpp" line="+636"/>
+        <location filename="../explorerdetailspane.cpp" line="+638"/>
         <source>Painel de detalhes</source>
         <translation>Details pane</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <location filename="../explorerfileprompts.cpp" line="+354"/>
+        <source>Excluir Pasta</source>
+        <translation>Delete Folder</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Excluir Arquivo</source>
+        <translation>Delete File</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Are you sure you want to move this folder to the Recycle Bin?</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Are you sure you want to move this file to the Recycle Bin?</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Are you sure you want to permanently delete this folder?</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Are you sure you want to permanently delete this file?</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Data da criação: %1</source>
+        <translation>Date created: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+4"/>
+        <source>Data de modificação: %1</source>
+        <translation>Date modified: %1</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamanho: %1</source>
+        <translation>Size: %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Local original:</source>
+        <translation>Original location:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Delete Multiple Items</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Are you sure you want to move these %1 items to the Recycle Bin?</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Are you sure you want to permanently delete these %1 items?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Are you sure you want to permanently delete all the items in the Recycle Bin?</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yes</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Não</source>
+        <translation>&amp;No</translation>
+    </message>
+    <message>
+        <location line="-60"/>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Couldn't verify that this folder can be moved to the Recycle Bin. Are you sure you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Couldn't verify that this file can be moved to the Recycle Bin. Are you sure you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Couldn't verify that these %1 items can be moved to the Recycle Bin. Are you sure you want to permanently delete them?</translation>
+    </message>
+    <message>
+        <location line="+359"/>
+        <source>Esvaziar Lixeira</source>
+        <translation>Empty Recycle Bin</translation>
+    </message>
+    <message>
+        <location line="-386"/>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>This folder is too large for the Recycle Bin.
+
+Do you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>This file is too large for the Recycle Bin.
+
+Do you want to permanently delete it?</translation>
+    </message>
+    <message>
+        <location line="+150"/>
+        <source>e mais %1</source>
+        <translation>and %1 more</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>The item changed after you answered and was not deleted:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>The items changed after you answered and were not deleted:</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Excluir</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <location filename="../explorerhomesource.cpp" line="+75"/>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Documentos</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Imagens</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Músicas</source>
+        <translation>Music</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <location line="+145"/>
+        <source>Armazenado localmente</source>
+        <translation>Stored locally</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <location filename="../explorerhomefilter.cpp" line="+22"/>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>All File Types</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Word</source>
+        <translation>Word</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Imagens</source>
+        <translation>Images</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Filtro</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filter by file type</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <location filename="../explorerhomepage.cpp" line="+69"/>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location line="+130"/>
+        <location line="+734"/>
+        <source>Recentes</source>
+        <translation>Recent</translation>
+    </message>
+    <message>
+        <location line="-734"/>
+        <location line="+734"/>
+        <source>Favoritos</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <location line="-734"/>
+        <location line="+734"/>
+        <source>Compartilhado</source>
+        <translation>Shared</translation>
+    </message>
+    <message>
+        <location line="-674"/>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Can't show recent activity</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Your recent files will show up here.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Your favorites will show up here.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>No shared files yet</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>No items match your search.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>File Explorer needs permission to show your recently used files here.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Files you open will show up here for quick access.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Select a file and select Add to Favorites to access it here.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>When a file is shared with your account, you'll be able to quickly access it here.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Open privacy settings in Folder Options</translation>
+    </message>
+    <message>
+        <location line="+65"/>
+        <source>Fixo</source>
+        <translation>Pinned</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+4"/>
+        <source>Caminho: %1</source>
+        <translation>Path: %1</translation>
+    </message>
+    <message>
+        <location line="+249"/>
+        <source>Abrir o local do arquivo</source>
+        <translation>Open file location</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>See more actions for this file</translation>
+    </message>
+    <message>
+        <location line="+52"/>
+        <source>E&amp;xibir</source>
+        <translation>&amp;View</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Blocos</source>
+        <translation>Tiles</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Conteúdo</source>
+        <translation>Content</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Classificar &amp;por</source>
+        <translation>Sort &amp;by</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Agrupar po&amp;r</source>
+        <translation>Group b&amp;y</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Refresh</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>&amp;Colar</source>
+        <translation>&amp;Paste</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <location line="+28"/>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Open</translation>
+    </message>
+    <message>
+        <location line="-27"/>
+        <location line="+29"/>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Open in new &amp;tab</translation>
+    </message>
+    <message>
+        <location line="-28"/>
+        <location line="+29"/>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Open in new &amp;window</translation>
+    </message>
+    <message>
+        <location line="-26"/>
+        <location line="+7"/>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Unpin from Quick access</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pin to &amp;Quick access</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Remove from Quick access</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+20"/>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copy as &amp;path</translation>
+    </message>
+    <message>
+        <location line="-18"/>
+        <location line="+20"/>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copy</translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <location line="+24"/>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roperties</translation>
+    </message>
+    <message>
+        <location line="-13"/>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Remove from &amp;Favorites</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Add to Favorites</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Remove from list</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Open file &amp;location</translation>
+    </message>
+    <message>
+        <location line="+288"/>
+        <source>Acesso rápido</source>
+        <translation>Quick access</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de acesso</source>
+        <translation>Date accessed</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atividade</source>
+        <translation>Activity</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <location filename="../explorericontheme.cpp" line="+51"/>
+        <location line="+49"/>
+        <location line="+9"/>
+        <source>Usar ícones do Windows</source>
+        <translation>Use Windows icons</translation>
+    </message>
+    <message>
+        <location line="-55"/>
+        <source>Baixando os ícones…</source>
+        <translation>Downloading the icons…</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+76"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="-64"/>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Verifying and applying the icons…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Downloading the icons… (%1 of %2)</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>The Fluent theme is still in use.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>The Windows icons will be downloaded now from the internet. Read this before you continue.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• The icons are the property of Microsoft. They are NOT part of this software and are not distributed by it.
+• They will be downloaded from a third-party repository (%1, version %2) that declares no license and is not affiliated with this project or with Microsoft.
+• You use them at your own risk and for personal use only. Check that this is allowed by Microsoft's terms and by the law of your country.
+• Nothing about you is sent; only the icon files are downloaded.
+• You can go back to the Fluent theme and delete the downloaded icons whenever you like.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>The Windows icons are downloaded after you confirm.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Remover ícones baixados</source>
+        <translation>Remove downloaded icons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (default)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Windows</source>
+        <translation>Windows</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Download and use</translation>
+    </message>
+    <message>
+        <location line="+55"/>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>The downloaded icons failed verification and were deleted (%1).</translation>
     </message>
 </context>
 <context>
@@ -3022,7 +4284,7 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Unknown placeholder %1.</translation>
     </message>
     <message>
-        <location line="+612"/>
+        <location line="+613"/>
         <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
   %f  caminho do primeiro item
   %F  caminhos de todos os itens (sozinho no argumento)
@@ -3321,9 +4583,9 @@ In the folder background menu, “the item” is the folder itself.</translation
         <translation>Document of version %1 migrated to %2.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <source>Esperado «win11-explorer-qt.context-menu».</source>
-        <translation>Expected «win11-explorer-qt.context-menu».</translation>
+        <location line="+7"/>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Expected «explorerqt.context-menu».</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3431,7 +4693,7 @@ In the folder background menu, “the item” is the folder itself.</translation
         <translation>lxterminal only receives the command as a single text (-e), which is not safe with file names. Choose another emulator in Preferences &gt; Advanced (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
     </message>
     <message>
-        <location line="+88"/>
+        <location line="+94"/>
         <source>«%1» não estava na ordem e foi anexado ao fim.</source>
         <translation>«%1» was not in the order and was appended to the end.</translation>
     </message>
@@ -3441,6 +4703,7 @@ In the folder background menu, “the item” is the folder itself.</translation
         <translation>The filters of some custom entries require too much work for this selection; they were hidden in this menu.</translation>
     </message>
     <message>
+        <location line="-91"/>
         <source>[Concluído, código %1. Pressione Enter para fechar]</source>
         <translation>[Finished, exit code %1. Press Enter to close]</translation>
     </message>
@@ -3448,7 +4711,7 @@ In the folder background menu, “the item” is the folder itself.</translation
 <context>
     <name>PCManFM::ExplorerMenuConfig::Parser</name>
     <message>
-        <location line="-1277"/>
+        <location line="-1192"/>
         <source>Chave desconhecida.</source>
         <translation>Unknown key.</translation>
     </message>
@@ -3526,7 +4789,7 @@ In the folder background menu, “the item” is the folder itself.</translation
 <context>
     <name>PCManFM::ExplorerMenuEditor</name>
     <message>
-        <location filename="../explorermenueditor.cpp" line="+206"/>
+        <location filename="../explorermenueditor.cpp" line="+361"/>
         <location line="+77"/>
         <location line="+563"/>
         <location line="+254"/>
@@ -3847,7 +5110,7 @@ In the folder background menu, “the item” is the folder itself.</translation
     <message>
         <location line="+2"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3919,7 +5182,8 @@ In the folder background menu, “the item” is the folder itself.</translation
         <translation>&amp;Icon:</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-522"/>
+        <location line="+528"/>
         <source>Comando</source>
         <translation>Command</translation>
     </message>
@@ -4151,12 +5415,12 @@ Each line is one argument (no quotes, no shell). Use \n for a line break and \\ 
     </message>
     <message>
         <location line="+12"/>
-        <location line="+262"/>
+        <location line="+264"/>
         <source>Itens padrão não podem ser removidos; só reordenados.</source>
         <translation>Standard items cannot be removed; only reordered.</translation>
     </message>
     <message>
-        <location line="-248"/>
+        <location line="-250"/>
         <source>Restaurar padrão</source>
         <translation>Restore default</translation>
     </message>
@@ -4281,12 +5545,12 @@ If you apply now, those changes will be lost.</translation>
         <translation>%1: file too large (maximum %2 KiB).</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+7"/>
         <source>Importação recusada</source>
         <translation>Import refused</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
         <translation>The file %1 was not imported: it did not pass validation. Nothing was changed.</translation>
     </message>
@@ -4296,7 +5560,7 @@ If you apply now, those changes will be lost.</translation>
         <translation>Errors by path</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Importação recusada: %1</source>
         <translation>Import refused: %1</translation>
     </message>
@@ -4356,134 +5620,172 @@ If you apply now, those changes will be lost.</translation>
         <translation>(other system items)</translation>
     </message>
     <message>
+        <location filename="../explorermenuconfig.cpp" line="-335"/>
         <source>Abrir</source>
         <translation>Open</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Abrir em nova guia</source>
         <translation>Open in new tab</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Abrir em nova janela</source>
         <translation>Open in new window</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Fixar no Acesso rápido</source>
         <translation>Pin to Quick access</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Editar no editor de texto</source>
         <translation>Edit in text editor</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <location line="+22"/>
         <source>Abrir no Terminal</source>
         <translation>Open in Terminal</translation>
     </message>
     <message>
+        <location line="-21"/>
         <source>Abrir com</source>
         <translation>Open with</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Extrair Tudo…</source>
         <translation>Extract All…</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Extrair aqui</source>
         <translation>Extract here</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Copiar como caminho</source>
         <translation>Copy as path</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <location line="+20"/>
         <source>Outros itens do sistema</source>
         <translation>Other system items</translation>
     </message>
     <message>
+        <location line="-19"/>
         <source>Enviar para</source>
         <translation>Send to</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <location line="+19"/>
         <source>Novo</source>
         <translation>New</translation>
     </message>
     <message>
+        <location line="-18"/>
         <source>Recortar</source>
         <translation>Cut</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Copiar</source>
         <translation>Copy</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <location line="+11"/>
         <source>Colar</source>
         <translation>Paste</translation>
     </message>
     <message>
+        <location line="-10"/>
         <source>Ejetar</source>
         <translation>Eject</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Restaurar</source>
         <translation>Restore</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Criar atalho</source>
         <translation>Create shortcut</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Excluir</source>
         <translation>Delete</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Renomear</source>
         <translation>Rename</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <location line="+12"/>
         <source>Propriedades</source>
         <translation>Properties</translation>
     </message>
     <message>
+        <location line="-11"/>
         <source>Exibir</source>
         <translation>View</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Classificar por</source>
         <translation>Sort by</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Agrupar por</source>
         <translation>Group by</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Atualizar</source>
         <translation>Refresh</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Selecionar tudo</source>
         <translation>Select all</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Mostrar arquivos ocultos</source>
         <translation>Show hidden files</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Adicionar um local de rede</source>
         <translation>Add a network location</translation>
     </message>
     <message>
+        <location filename="../explorermenueditor.cpp" line="-1485"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
+        <location line="+27"/>
         <source>Padrão</source>
         <translation>Default</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Submenu</source>
         <translation>Submenu</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Separador</source>
         <translation>Separator</translation>
     </message>
@@ -4540,12 +5842,12 @@ If you apply now, those changes will be lost.</translation>
 <context>
     <name>PCManFM::ExplorerMenuImportDialog</name>
     <message>
-        <location filename="../explorermenueditor.cpp" line="+105"/>
+        <location filename="../explorermenueditor.cpp" line="+1568"/>
         <source>Importar menu de contexto</source>
         <translation>Import context menu</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <source>Arquivo: %1
 %2</source>
         <translation>File: %1
@@ -4642,7 +5944,7 @@ If you apply now, those changes will be lost.</translation>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+36"/>
         <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
         <translation>%1 command(s), %2 submenu(s), %3 own separator(s); position of %4 standard item(s).</translation>
     </message>
@@ -4723,6 +6025,94 @@ If you apply now, those changes will be lost.</translation>
         <location line="+6"/>
         <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
         <translation>Could not create the backup of the current file: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <location filename="../explorerstyle_nav.cpp" line="+347"/>
+        <source>Painel de navegação</source>
+        <translation>Navigation pane</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Pinned locations, This PC and Network</translation>
+    </message>
+    <message>
+        <location line="+657"/>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Documentos</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Imagens</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Músicas</source>
+        <translation>Music</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <location line="+162"/>
+        <source>1 item</source>
+        <translation>1 item</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>1 item selecionado</source>
+        <translation>1 item selected</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 itens selecionados</source>
+        <translation>%1 items selected</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>%1 livres</source>
+        <translation>%1 free</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
     </message>
 </context>
 <context>
@@ -4934,9 +6324,996 @@ If you apply now, those changes will be lost.</translation>
     </message>
 </context>
 <context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <location filename="../explorerneterrors.cpp" line="+92"/>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows can't find '%1'. Check the spelling and try again.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>You don't currently have permission to access this folder.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Click Continue to permanently get access to this folder.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Continuar</source>
+        <translation>Continue</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+16"/>
+        <location line="+18"/>
+        <location line="+12"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="-38"/>
+        <source>Erro de rede</source>
+        <translation>Network Error</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows can't access %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Check the spelling of the name. Otherwise, there might be a problem with your network. To try to identify and resolve network problems, click Diagnose.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Código de erro: %1</source>
+        <translation>Error code: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>The network name cannot be found.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>The network path was not found.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Diagnosticar</source>
+        <translation>Diagnose</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Pasta em Uso</source>
+        <translation>Folder In Use</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Close the folder or file and try again.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+12"/>
+        <source>Tentar novamente</source>
+        <translation>Try Again</translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problem Ejecting USB Mass Storage Device</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>This device is currently in use. Close any programs, windows, or other tabs that might be using the device, and then try again.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Local não disponível</source>
+        <translation>Location is not available</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 não está acessível.</source>
+        <translation>%1 is not accessible.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows can't access '%1'.</translation>
+    </message>
+    <message>
+        <location line="+149"/>
+        <source>Ver detalhes</source>
+        <translation>See details</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Ocultar detalhes</source>
+        <translation>Hide details</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <location filename="../explorerproperties.cpp" line="+219"/>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Couldn't read the item's information.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>A symbolic link has no permissions of its own: open the properties of the target file.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Folders are not run as programs. For a folder, the system execute permission is access to it (Edit…).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Only regular files can be run as a program.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>This item's file system is read-only.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1524"/>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Only the owner or an administrator can change permissions.</translation>
+    </message>
+    <message>
+        <location line="-1487"/>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>it is a symbolic link; the permission belongs to the target file</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>não é um arquivo comum</source>
+        <translation>it is not a regular file</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>the file system accepted the change but did not apply the execute permission (common on vfat, ntfs and some FUSE file systems, which have one fixed mode for all files)</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>couldn't change the permission: /proc is not mounted (it is needed to change the file without following symbolic links)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>The file name can't be empty or contain “/”.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>An item named “%1” already exists in this folder.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Couldn't rename: %1</translation>
+    </message>
+    <message>
+        <location line="+215"/>
+        <source>Sim</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <location line="+768"/>
+        <location line="+541"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="-1302"/>
+        <source>Propriedades</source>
+        <translation>Properties</translation>
+    </message>
+    <message>
+        <location line="+141"/>
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <location line="+287"/>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+960"/>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location line="-812"/>
+        <location line="+334"/>
+        <source>Tipo de arquivo:</source>
+        <translation>Type of file:</translation>
+    </message>
+    <message>
+        <location line="-334"/>
+        <location line="+342"/>
+        <source>Abre com:</source>
+        <translation>Opens with:</translation>
+    </message>
+    <message>
+        <location line="-342"/>
+        <location line="+349"/>
+        <source>Tamanho em disco:</source>
+        <translation>Size on disk:</translation>
+    </message>
+    <message>
+        <location line="-349"/>
+        <location line="+369"/>
+        <source>Modificado em:</source>
+        <translation>Modified:</translation>
+    </message>
+    <message>
+        <location line="-368"/>
+        <location line="+369"/>
+        <source>Acessado em:</source>
+        <translation>Accessed:</translation>
+    </message>
+    <message>
+        <location line="-369"/>
+        <location line="+366"/>
+        <source>Criado em:</source>
+        <translation>Created:</translation>
+    </message>
+    <message>
+        <location line="-366"/>
+        <location line="+381"/>
+        <source>Atributos:</source>
+        <translation>Attributes:</translation>
+    </message>
+    <message>
+        <location line="-381"/>
+        <location line="+351"/>
+        <source>Contém:</source>
+        <translation>Contains:</translation>
+    </message>
+    <message>
+        <location line="-302"/>
+        <location line="+1"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>%1 itens</source>
+        <translation>%1 items</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Propriedades de %1</source>
+        <translation>%1 Properties</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>Geral</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Segurança</source>
+        <translation>Security</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Aplicar</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <location line="-183"/>
+        <location line="+333"/>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Alterar…</source>
+        <translation>Change…</translation>
+    </message>
+    <message>
+        <location line="-336"/>
+        <location line="+346"/>
+        <source>Local:</source>
+        <translation>Location:</translation>
+    </message>
+    <message>
+        <location line="-346"/>
+        <location line="+347"/>
+        <source>Tamanho:</source>
+        <translation>Size:</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+427"/>
+        <source>Somente leitura</source>
+        <translation>Read-only</translation>
+    </message>
+    <message>
+        <location line="-425"/>
+        <source>Oculto</source>
+        <translation>Hidden</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>On Linux, hiding an item is a matter of its name (starting with a dot). Rename the item to change it.</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>Todos de tipo %1</source>
+        <translation>All of type %1</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Vários tipos</source>
+        <translation>Multiple types</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Todos em %1</source>
+        <translation>All in %1</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Vários locais</source>
+        <translation>Multiple locations</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Calculando…</source>
+        <translation>Calculating…</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Attributes can only be changed on local items.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>%1 Arquivo</source>
+        <translation>%1 File</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 Arquivos</source>
+        <translation>%1 Files</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 Pasta</source>
+        <translation>%1 Folder</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 Pastas</source>
+        <translation>%1 Folders</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>(nenhum aplicativo)</source>
+        <translation>(no application)</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <location line="+1"/>
+        <source>Executar</source>
+        <translation>Execute</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Allow executing file as program</translation>
+    </message>
+    <message>
+        <location line="+38"/>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>None of the selected items allows changing execution as a program.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Checked: the owner, the group and others who can read the file will also be able to run it. Unchecked: nobody will be able to run it.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+The items have different states: nothing changes until you check or uncheck.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 of %2 items will not be changed (%3)</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Multiple items selected: the owner, group and others permissions are edited one item at a time. The option below applies to all regular files in the selection.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+1"/>
+        <source>Nome do objeto:</source>
+        <translation>Object name:</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Group or user names:</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Owner)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Group)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+63"/>
+        <source>Outros</source>
+        <translation>Others</translation>
+    </message>
+    <message>
+        <location line="-57"/>
+        <source>Editar…</source>
+        <translation>Edit…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>To change permissions, click Edit.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <location line="+28"/>
+        <source>Permissões para
+%1</source>
+        <translation>Permissions for
+%1</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <location line="+2"/>
+        <source>Permitir</source>
+        <translation>Allow</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <location line="+2"/>
+        <source>Negar</source>
+        <translation>Deny</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>The permissions above are the file system access bits (owner, group and others). “Deny” means the bit is not set.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <location line="+13"/>
+        <source>Leitura</source>
+        <translation>Read</translation>
+    </message>
+    <message>
+        <location line="-12"/>
+        <location line="+12"/>
+        <source>Gravação</source>
+        <translation>Write</translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Access folder (execute)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+11"/>
+        <source>Execução</source>
+        <translation>Execute</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Dono</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+116"/>
+        <source>Grupo</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <location line="-77"/>
+        <source>Alterar permissões</source>
+        <translation>Change permissions</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Change the permissions of “%1” from %2 to %3?</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <location line="+63"/>
+        <source>Propriedade</source>
+        <translation>Property</translation>
+    </message>
+    <message>
+        <location line="-63"/>
+        <source>Valor</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Descrição</source>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Título</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Assunto</source>
+        <translation>Subject</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Classificação</source>
+        <translation>Rating</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Marcas</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Comentários</source>
+        <translation>Comments</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Imagem</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Dimensões</source>
+        <translation>Dimensions</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Largura</source>
+        <translation>Width</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Altura</source>
+        <translation>Height</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Resolução horizontal</source>
+        <translation>Horizontal resolution</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resolução vertical</source>
+        <translation>Vertical resolution</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Profundidade de bits</source>
+        <translation>Bit depth</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+8"/>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <location line="+8"/>
+        <source>Tipo de item</source>
+        <translation>Item type</translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <location line="+7"/>
+        <source>Caminho da pasta</source>
+        <translation>Folder path</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>Data de criação</source>
+        <translation>Date created</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Data de modificação</source>
+        <translation>Date modified</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Último acesso</source>
+        <translation>Date accessed</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamanho</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atributos</source>
+        <translation>Attributes</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Proprietário</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <location line="-121"/>
+        <source>Permissões para %1</source>
+        <translation>Permissions for %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <location filename="../explorerattrdialog.cpp" line="+79"/>
+        <source>Aplicando atributos</source>
+        <translation>Applying attributes</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <location line="+52"/>
+        <source>Contando os itens…</source>
+        <translation>Counting items…</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>If you cancel, what was already changed stays changed: the changes are not undone.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>%1 item encontrado</source>
+        <translation>%1 item found</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 itens encontrados</source>
+        <translation>%1 items found</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>1 de 1 item</source>
+        <translation>1 of 1 item</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 de %2 itens</source>
+        <translation>%1 of %2 items</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Definindo como somente leitura…</source>
+        <translation>Setting as read-only…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Clearing the read-only setting…</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Operação cancelada</source>
+        <translation>Operation canceled</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Attributes applied with failures</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atributos aplicados</source>
+        <translation>Attributes applied</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 item alterado</source>
+        <translation>%1 item changed</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 itens alterados</source>
+        <translation>%1 items changed</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 falha</source>
+        <translation>%1 failure</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 falhas</source>
+        <translation>%1 failures</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 item already had this attribute.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 items already had this attribute.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 symbolic link was left as it is (links are never followed).</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 symbolic links were left as they are (links are never followed).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folder was not entered (another mount point or deeper than %2 levels).</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folders were not entered (another mount point or deeper than %2 levels).</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>The operation was canceled. The items already processed stay changed; the changes are not undone.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Some items could not be changed. The others stay changed; the changes are not undone.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… and %1 more that is not listed.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… and %1 more that are not listed.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Falhas:</source>
+        <translation>Failures:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pastas não percorridas:</source>
+        <translation>Folders not entered:</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Cancelando…</source>
+        <translation>Canceling…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <location filename="../explorerattrjob.cpp" line="+152"/>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>another mount point (not entered)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>more than %1 levels deep (not entered)</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc is not mounted (it is needed to change the file without following symbolic links)</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>the filesystem accepted the change but did not apply it (common on vfat, ntfs and some FUSE mounts)</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>could not open the folder: %1</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+27"/>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>could not read the folder: %1</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>permissions cannot be changed (symbolic link)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <location filename="../explorerproperties.cpp" line="-1349"/>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Confirm Attribute Changes</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>definir como somente leitura</source>
+        <translation>set read-only</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>remover definição somente leitura</source>
+        <translation>clear read-only</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>You have chosen to make the following attribute changes:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Do you want to apply this change to this folder only, or to all subfolders and files as well?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Apply changes to this folder only</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Apply changes to this folder, subfolders and files</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <location filename="../explorertransient.cpp" line="+36"/>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Copy here</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Move here</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Create &amp;shortcuts here</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ca&amp;ncelar</source>
+        <translation>C&amp;ancel</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fechar guia</source>
+        <translation>Close tab</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fechar outras guias</source>
+        <translation>Close other tabs</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fechar guias à direita</source>
+        <translation>Close tabs to the right</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Duplicar guia</source>
+        <translation>Duplicate tab</translation>
+    </message>
+</context>
+<context>
     <name>PCManFM::FilterBar</name>
     <message>
-        <location filename="../tabpage.cpp" line="+102"/>
+        <location filename="../tabpage.cpp" line="+107"/>
         <source>Filter:</source>
         <translation></translation>
     </message>
@@ -4952,22 +7329,7 @@ If you apply now, those changes will be lost.</translation>
 <context>
     <name>PCManFM::Launcher</name>
     <message>
-        <location filename="../launcher.cpp" line="+187"/>
-        <source>No application associated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>No application is associated with this file type.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Use &quot;Open with&quot; to choose an application.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+8"/>
+        <location filename="../launcher.cpp" line="+194"/>
         <source>Application chooser unavailable</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4982,11 +7344,7 @@ If you apply now, those changes will be lost.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+86"/>
-        <source>Choose an application</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
+        <location line="+141"/>
         <source>Abrir com</source>
         <translation>Open with</translation>
     </message>
@@ -4994,12 +7352,12 @@ If you apply now, those changes will be lost.</translation>
 <context>
     <name>PCManFM::MainWindow</name>
     <message>
-        <location filename="../mainwindow.cpp" line="+156"/>
+        <location filename="../mainwindow.cpp" line="+160"/>
         <source>Root Instance</source>
         <translation></translation>
     </message>
     <message>
-        <location line="+755"/>
+        <location line="+756"/>
         <source>Hide menu bar</source>
         <translation></translation>
     </message>
@@ -5009,24 +7367,19 @@ If you apply now, those changes will be lost.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+448"/>
-        <source>Version: %1</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="-1168"/>
-        <location line="+2417"/>
+        <location line="-721"/>
+        <location line="+2448"/>
         <source>&amp;Move to Trash</source>
         <translation></translation>
     </message>
     <message>
-        <location line="-2417"/>
-        <location line="+2417"/>
+        <location line="-2448"/>
+        <location line="+2448"/>
         <source>&amp;Delete</source>
         <translation></translation>
     </message>
     <message>
-        <location line="-2400"/>
+        <location line="-2431"/>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5036,12 +7389,7 @@ If you apply now, those changes will be lost.</translation>
         <translation>Address bar</translation>
     </message>
     <message>
-        <location line="+577"/>
-        <source>Based on PCManFM-Qt %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+57"/>
+        <location line="+647"/>
         <source>Ícones extra grandes</source>
         <translation>Extra large icons</translation>
     </message>
@@ -5076,12 +7424,7 @@ If you apply now, those changes will be lost.</translation>
         <translation>Content</translation>
     </message>
     <message>
-        <location line="+976"/>
-        <source>Customized View Settings</source>
-        <translation>Customised View Settings</translation>
-    </message>
-    <message>
-        <location line="+318"/>
+        <location line="+1312"/>
         <location line="+9"/>
         <source>Error</source>
         <translation></translation>
@@ -5104,7 +7447,7 @@ They might be useful if those folders are created again.</source>
 They might be useful if those folders are created again.</translation>
     </message>
     <message>
-        <location filename="../explorerchrome.cpp" line="+581"/>
+        <location filename="../explorerchrome.cpp" line="+703"/>
         <source>Não foi possível criar o arquivo ZIP</source>
         <translation>Could not create the ZIP file</translation>
     </message>
@@ -5144,24 +7487,24 @@ They might be useful if those folders are created again.</translation>
         <translation>Could not write %1 without replacing an existing item.</translation>
     </message>
     <message>
-        <location line="+770"/>
-        <location line="+79"/>
+        <location line="+863"/>
+        <location line="+107"/>
         <source>Pesquisar em %1</source>
         <translation>Search %1</translation>
     </message>
     <message>
-        <location line="-70"/>
-        <location line="+117"/>
+        <location line="-98"/>
+        <location line="+147"/>
         <source>Mover para a Lixeira</source>
         <translation>Move to Recycle Bin</translation>
     </message>
     <message>
-        <location line="-117"/>
+        <location line="-147"/>
         <source>Excluir</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+87"/>
         <source>Voltar</source>
         <translation>Back</translation>
     </message>
@@ -5196,7 +7539,7 @@ They might be useful if those folders are created again.</translation>
         <translation>Local filter by name in this folder. For a recursive search, use Find files in the advanced menu.</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+41"/>
         <source>Novo</source>
         <translation>New</translation>
     </message>
@@ -5242,17 +7585,12 @@ They might be useful if those folders are created again.</translation>
         <translation>View</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Mais</source>
-        <translation>More</translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location line="+19"/>
         <source>Menu avançado</source>
         <translation>Advanced menu</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+18"/>
         <source>Compactar para arquivo ZIP</source>
         <translation>Compress to ZIP file</translation>
     </message>
@@ -5277,7 +7615,7 @@ They might be useful if those folders are created again.</translation>
         <translation>Copy path</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+46"/>
         <source>Selecionar tudo</source>
         <translation>Select all</translation>
     </message>
@@ -5297,14 +7635,14 @@ They might be useful if those folders are created again.</translation>
         <translation>Properties</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Opções</source>
         <translation>Options</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+3"/>
-        <location filename="../mainwindow.cpp" line="-1397"/>
+        <location line="+4"/>
+        <location filename="../mainwindow.cpp" line="-1415"/>
         <source>Detalhes</source>
         <translation>Details</translation>
     </message>
@@ -5314,6 +7652,7 @@ They might be useful if those folders are created again.</translation>
         <translation>Show or hide the details pane.</translation>
     </message>
     <message>
+        <location filename="../explorerchrome.cpp" line="-101"/>
         <source>Ver mais</source>
         <translation>See more</translation>
     </message>
@@ -5321,7 +7660,7 @@ They might be useful if those folders are created again.</translation>
 <context>
     <name>PCManFM::PreferencesDialog</name>
     <message>
-        <location line="+91"/>
+        <location filename="../preferencesdialog.cpp" line="+245"/>
         <source>Icon View</source>
         <translation></translation>
     </message>
@@ -5341,7 +7680,7 @@ They might be useful if those folders are created again.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+54"/>
         <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
         <translation>Automatic mounting and media autorun remain the responsibility of the system, not of this application.</translation>
     </message>
@@ -5356,46 +7695,57 @@ They might be useful if those folders are created again.</translation>
         <translation>Open user-defined list</translation>
     </message>
     <message>
+        <location line="-99"/>
         <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
         <translation>Use &quot;Yes&quot; as the default button in delete confirmations</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
         <translation>Off (the safe default): the initial focus and the Enter key are on &quot;No&quot;. On: they are on &quot;Yes&quot;, as in Windows. Esc, the X and Alt+F4 always answer &quot;No&quot;.</translation>
     </message>
     <message>
+        <location line="-160"/>
         <source>Tema de ícones:</source>
         <translation>Icon theme:</translation>
     </message>
     <message>
+        <location line="+109"/>
         <source>Início</source>
         <translation>Home</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Esta pasta</source>
         <translation>This folder</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
         <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Abrir novas abas em:</source>
         <translation>Open new tabs in:</translation>
     </message>
     <message>
+        <location line="-128"/>
         <source>Tema:</source>
         <translation>Theme:</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Usar configuração do sistema</source>
         <translation>Use system setting</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Claro</source>
         <translation>Light</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Escuro</source>
         <translation>Dark</translation>
     </message>
@@ -5448,32 +7798,18 @@ They might be useful if those folders are created again.</translation>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location line="+122"/>
-        <source>Error</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="+13"/>
+        <location line="+199"/>
         <source>Free space: %1 (Total: %2)</source>
         <translation></translation>
     </message>
     <message>
-        <location line="+159"/>
-        <location line="+582"/>
+        <location line="+191"/>
+        <location line="+688"/>
         <source>Este Computador</source>
         <translation>This PC</translation>
     </message>
     <message>
-        <source>Local não disponível</source>
-        <translation>Location is not available</translation>
-    </message>
-    <message>
-        <source>%1 não está acessível.
-Acesso negado.</source>
-        <translation>%1 is not accessible.
-Access is denied.</translation>
-    </message>
-    <message>
+        <location line="-667"/>
         <source>Início</source>
         <translation>Home</translation>
     </message>
@@ -5481,7 +7817,7 @@ Access is denied.</translation>
 <context>
     <name>PCManFM::TitleBar</name>
     <message>
-        <location filename="../explorerchrome.cpp" line="-950"/>
+        <location filename="../explorerchrome.cpp" line="-935"/>
         <source>Nova guia</source>
         <translation>New tab</translation>
     </message>
@@ -5492,17 +7828,17 @@ Access is denied.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+51"/>
+        <location line="+60"/>
         <source>Maximizar</source>
         <translation>Maximize</translation>
     </message>
     <message>
-        <location line="-49"/>
+        <location line="-58"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+58"/>
         <source>Restaurar</source>
         <translation>Restore</translation>
     </message>
@@ -5510,7 +7846,7 @@ Access is denied.</translation>
 <context>
     <name>PCManFM::View</name>
     <message>
-        <location filename="../view.cpp" line="+186"/>
+        <location filename="../view.cpp" line="+232"/>
         <source>Many files</source>
         <translation>Many files</translation>
     </message>
@@ -5523,7 +7859,7 @@ Access is denied.</translation>
         </translation>
     </message>
     <message>
-        <location line="+88"/>
+        <location line="+95"/>
         <source>Abrir em nova &amp;guia</source>
         <translation>Open in new ta&amp;b</translation>
     </message>
@@ -5534,12 +7870,12 @@ Access is denied.</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+41"/>
+        <location line="+44"/>
         <source>Abrir no &amp;Terminal</source>
         <translation>Open in Termina&amp;l</translation>
     </message>
     <message>
-        <location line="-25"/>
+        <location line="-28"/>
         <source>Show in New T&amp;ab</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5547,6 +7883,74 @@ Access is denied.</translation>
         <location line="+4"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <location filename="../explorerwindowsicondownload.cpp" line="+62"/>
+        <source>pasta de dados</source>
+        <translation>data folder</translation>
+    </message>
+    <message>
+        <location line="+142"/>
+        <source>O download foi cancelado.</source>
+        <translation>The download was cancelled.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Could not reach the internet. Check your connection and try again.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>The download took too long and was stopped.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>The file %1 no longer exists in the repository. The repository belongs to a third party and may have been changed or removed.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>The server answered with an error (%1) while downloading %2.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>The download address is not on the allowed list and was refused.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>The server tried to redirect the download to another address. For safety, this was refused.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>The file %1 is larger than the allowed limit and was refused.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>The file %1 is not a valid icon (.ico) and was refused.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>The file %1 does not match the verification (sha256) pinned in this program and was refused.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Could not write the icons to your data folder.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>This program's icon list is invalid.</translation>
     </message>
 </context>
 <context>
@@ -5568,12 +7972,12 @@ Access is denied.</translation>
     </message>
     <message>
         <location line="+15"/>
-        <location line="+592"/>
+        <location line="+595"/>
         <source>Thumbnail</source>
         <translation></translation>
     </message>
     <message>
-        <location line="-587"/>
+        <location line="-590"/>
         <source>Volume</source>
         <translation></translation>
     </message>
@@ -5583,7 +7987,7 @@ Access is denied.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+162"/>
+        <location line="+165"/>
         <source>Select newly created files</source>
         <translation></translation>
     </message>
@@ -5648,7 +8052,7 @@ Access is denied.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="-520"/>
+        <location line="-523"/>
         <source>Browsing</source>
         <translation></translation>
     </message>
@@ -5683,7 +8087,7 @@ Access is denied.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+463"/>
+        <location line="+466"/>
         <source>Show thumbnails of files</source>
         <translation></translation>
     </message>
@@ -5693,7 +8097,7 @@ Access is denied.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="-618"/>
+        <location line="-621"/>
         <source>Display</source>
         <translation></translation>
     </message>
@@ -5739,7 +8143,7 @@ Access is denied.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <location line="+200"/>
         <location line="+10"/>
         <source>Requires application restart to take effect completely</source>
@@ -5947,7 +8351,7 @@ and can be any group of custom options.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-895"/>
         <source>Bookmarks menu:</source>
         <translation>Bookmarks menu:</translation>
     </message>
@@ -5957,7 +8361,7 @@ and can be any group of custom options.</translation>
         <translation>Show folder context menu with Ctrl + right click</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+103"/>
         <source>Open folders in new tabs as far as possible</source>
         <translation>Open folders in new tabs as far as possible</translation>
     </message>
@@ -6108,7 +8512,7 @@ lxsudo dbus-run-session -- %s</translation>
         <location line="+4"/>
         <location line="+37"/>
         <location line="+4"/>
-        <location filename="../tabpage.cpp" line="-42"/>
+        <location filename="../tabpage.cpp" line="+618"/>
         <source>Error</source>
         <translation></translation>
     </message>
@@ -6142,19 +8546,19 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Cannot open as Admin.</translation>
     </message>
     <message>
-        <location filename="../exploreraddressicon.cpp" line="+211"/>
+        <location filename="../exploreraddressicon.cpp" line="+250"/>
         <source>Raiz do sistema de arquivos</source>
         <translation>File system root</translation>
     </message>
     <message>
         <location line="+10"/>
-        <location filename="../explorercontextmenu.cpp" line="+890"/>
-        <location filename="../explorerdetailspane.cpp" line="-757"/>
+        <location filename="../explorercontextmenu.cpp" line="+38"/>
+        <location filename="../explorerdetailspane.cpp" line="-758"/>
         <source>Este Computador</source>
         <translation>This PC</translation>
     </message>
     <message>
-        <location filename="../explorerchrome.cpp" line="-462"/>
+        <location filename="../explorerchrome.cpp" line="-539"/>
         <source>Limpar</source>
         <translation>Clear</translation>
     </message>
@@ -6164,7 +8568,7 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Clear filter</translation>
     </message>
     <message>
-        <location line="+627"/>
+        <location line="+704"/>
         <source>Recortar</source>
         <translation>Cut</translation>
     </message>
@@ -6189,12 +8593,12 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Hidden parent folders</translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+255"/>
         <source>Rolar para o fim do caminho</source>
         <translation>Scroll to the end of the path</translation>
     </message>
     <message>
-        <location filename="../explorercontextmenu.cpp" line="-769"/>
+        <location filename="../explorercontextmenu.cpp" line="-810"/>
         <source>Criar atalho</source>
         <translation>Create shortcut</translation>
     </message>
@@ -6219,13 +8623,13 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Compressed folder</translation>
     </message>
     <message>
-        <location line="+468"/>
+        <location line="+470"/>
         <source>%1 - Atalho</source>
         <translation>%1 - Shortcut</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../explorerdetailspane.cpp" line="+3"/>
+        <location filename="../explorerdetailspane.cpp" line="+4"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6280,11 +8684,12 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <location line="+1"/>
         <location line="+128"/>
+        <location line="+46"/>
         <source>Co&amp;lar</source>
         <translation>&amp;Paste</translation>
     </message>
     <message>
-        <location line="-127"/>
+        <location line="-173"/>
         <source>E&amp;xcluir</source>
         <translation>&amp;Delete</translation>
     </message>
@@ -6301,17 +8706,19 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <location line="+1"/>
         <location line="+128"/>
+        <location line="+46"/>
         <source>Pro&amp;priedades</source>
         <translation>P&amp;roperties</translation>
     </message>
     <message>
-        <location line="-127"/>
+        <location line="-173"/>
         <location line="+126"/>
+        <location line="+42"/>
         <source>N&amp;ovo</source>
         <translation>N&amp;ew</translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-140"/>
         <source>De&amp;safixar do Acesso rápido</source>
         <translation>&amp;Unpin from Quick access</translation>
     </message>
@@ -6347,21 +8754,24 @@ lxsudo dbus-run-session -- %s</translation>
     </message>
     <message>
         <location line="+44"/>
+        <location line="+51"/>
         <source>&amp;Classificar por</source>
         <translation>S&amp;ort by</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-50"/>
+        <location line="+51"/>
         <source>Mostrar arq&amp;uivos ocultos</source>
         <translation>Show hidden files and fol&amp;ders</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-50"/>
+        <location line="+48"/>
         <source>&amp;Selecionar tudo</source>
         <translation>Select &amp;all</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-32"/>
         <source>E&amp;xibir</source>
         <translation>&amp;View</translation>
     </message>
@@ -6371,7 +8781,7 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Re&amp;fresh</translation>
     </message>
     <message>
-        <location filename="../explorerdetailspane.cpp" line="-46"/>
+        <location filename="../explorerdetailspane.cpp" line="-47"/>
         <source>Atalho</source>
         <translation>Shortcut</translation>
     </message>
@@ -6416,7 +8826,7 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Network</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Local do arquivo</source>
         <translation>File location</translation>
     </message>
@@ -6488,7 +8898,7 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Dimensions</translation>
     </message>
     <message>
-        <location filename="../explorermenueditor.cpp" line="-213"/>
+        <location filename="../explorermenueditor.cpp" line="-221"/>
         <source>sim</source>
         <translation>yes</translation>
     </message>
@@ -6602,1797 +9012,10 @@ In terminal: %1   Wait for the end: %2
         <translation>Equivalent command line: </translation>
     </message>
     <message>
+        <location filename="../exploreraddressicon.cpp" line="+4"/>
+        <location filename="../explorerdetailspane.cpp" line="-691"/>
         <source>Início</source>
         <translation>Home</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerNav</name>
-    <message>
-        <source>Copiar aqui</source>
-        <translation>Copy here</translation>
-    </message>
-    <message>
-        <source>Mover aqui</source>
-        <translation>Move here</translation>
-    </message>
-    <message>
-        <source>Criar link simbólico aqui</source>
-        <translation>Create symbolic link here</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Painel de navegação</source>
-        <translation>Navigation pane</translation>
-    </message>
-    <message>
-        <source>Locais fixados, Este Computador e Rede</source>
-        <translation>Pinned locations, This PC and Network</translation>
-    </message>
-    <message>
-        <source>Início</source>
-        <translation>Home</translation>
-    </message>
-    <message>
-        <source>Lixeira</source>
-        <translation>Recycle Bin</translation>
-    </message>
-    <message>
-        <source>Este Computador</source>
-        <translation>This PC</translation>
-    </message>
-    <message>
-        <source>Rede</source>
-        <translation>Network</translation>
-    </message>
-    <message>
-        <source>Área de Trabalho</source>
-        <translation>Desktop</translation>
-    </message>
-    <message>
-        <source>Documentos</source>
-        <translation>Documents</translation>
-    </message>
-    <message>
-        <source>Imagens</source>
-        <translation>Pictures</translation>
-    </message>
-    <message>
-        <source>Músicas</source>
-        <translation>Music</translation>
-    </message>
-    <message>
-        <source>Vídeos</source>
-        <translation>Videos</translation>
-    </message>
-    <message>
-        <source>1 item</source>
-        <translation>1 item</translation>
-    </message>
-    <message>
-        <source>%1 itens</source>
-        <translation>%1 items</translation>
-    </message>
-    <message>
-        <source>1 item selecionado</source>
-        <translation>1 item selected</translation>
-    </message>
-    <message>
-        <source>%1 itens selecionados</source>
-        <translation>%1 items selected</translation>
-    </message>
-    <message>
-        <source>%1 livres</source>
-        <translation>%1 free</translation>
-    </message>
-    <message>
-        <source>%1 bytes</source>
-        <translation>%1 bytes</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerProperties</name>
-    <message>
-        <source>%1: não é possível alterar permissões (link simbólico ou inexistente)</source>
-        <translation>%1: can't change permissions (symbolic link or item does not exist)</translation>
-    </message>
-    <message>
-        <source>Não foi possível ler as informações do item.</source>
-        <translation>Couldn't read the item's information.</translation>
-    </message>
-    <message>
-        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
-        <translation>A symbolic link has no permissions of its own: open the properties of the target file.</translation>
-    </message>
-    <message>
-        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
-        <translation>Folders are not run as programs. For a folder, the system execute permission is access to it (Edit…).</translation>
-    </message>
-    <message>
-        <source>Somente arquivos comuns podem ser executados como programa.</source>
-        <translation>Only regular files can be run as a program.</translation>
-    </message>
-    <message>
-        <source>O sistema de arquivos deste item é somente leitura.</source>
-        <translation>This item's file system is read-only.</translation>
-    </message>
-    <message>
-        <source>Somente o dono ou o administrador pode alterar permissões.</source>
-        <translation>Only the owner or an administrator can change permissions.</translation>
-    </message>
-    <message>
-        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
-        <translation>it is a symbolic link; the permission belongs to the target file</translation>
-    </message>
-    <message>
-        <source>não é um arquivo comum</source>
-        <translation>it is not a regular file</translation>
-    </message>
-    <message>
-        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
-        <translation>the file system accepted the change but did not apply the execute permission (common on vfat, ntfs and some FUSE file systems, which have one fixed mode for all files)</translation>
-    </message>
-    <message>
-        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
-        <translation>couldn't change the permission: /proc is not mounted (it is needed to change the file without following symbolic links)</translation>
-    </message>
-    <message>
-        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
-        <translation>The file name can't be empty or contain “/”.</translation>
-    </message>
-    <message>
-        <source>Já existe um item chamado “%1” nesta pasta.</source>
-        <translation>An item named “%1” already exists in this folder.</translation>
-    </message>
-    <message>
-        <source>Não foi possível renomear: %1</source>
-        <translation>Couldn't rename: %1</translation>
-    </message>
-    <message>
-        <source>Sim</source>
-        <translation>Yes</translation>
-    </message>
-    <message>
-        <source>Não</source>
-        <translation>No</translation>
-    </message>
-    <message>
-        <source>Confirmar Alterações de Atributos</source>
-        <translation>Confirm Attribute Changes</translation>
-    </message>
-    <message>
-        <source>Você escolheu alterar os atributos desta pasta.
-Deseja aplicar a alteração somente a esta pasta ou também a todas as subpastas e arquivos?</source>
-        <translation>You have chosen to change the attributes of this folder.
-Do you want to apply this change to this folder only, or to all subfolders and files as well?</translation>
-    </message>
-    <message>
-        <source>Aplicar alterações somente a esta pasta</source>
-        <translation>Apply changes to this folder only</translation>
-    </message>
-    <message>
-        <source>Aplicar alterações a esta pasta, subpastas e arquivos</source>
-        <translation>Apply changes to this folder, subfolders and files</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Propriedades</source>
-        <translation>Properties</translation>
-    </message>
-    <message>
-        <source>Copiar</source>
-        <translation>Copy</translation>
-    </message>
-    <message>
-        <source>Pasta de arquivos</source>
-        <translation>File folder</translation>
-    </message>
-    <message>
-        <source>Arquivo</source>
-        <translation>File</translation>
-    </message>
-    <message>
-        <source>Tipo de arquivo:</source>
-        <translation>Type of file:</translation>
-    </message>
-    <message>
-        <source>Abre com:</source>
-        <translation>Opens with:</translation>
-    </message>
-    <message>
-        <source>Tamanho em disco:</source>
-        <translation>Size on disk:</translation>
-    </message>
-    <message>
-        <source>Modificado em:</source>
-        <translation>Modified:</translation>
-    </message>
-    <message>
-        <source>Acessado em:</source>
-        <translation>Accessed:</translation>
-    </message>
-    <message>
-        <source>Criado em:</source>
-        <translation>Created:</translation>
-    </message>
-    <message>
-        <source>Atributos:</source>
-        <translation>Attributes:</translation>
-    </message>
-    <message>
-        <source>Contém:</source>
-        <translation>Contains:</translation>
-    </message>
-    <message>
-        <source>Fechar</source>
-        <translation>Close</translation>
-    </message>
-    <message>
-        <source>%1 itens</source>
-        <translation>%1 items</translation>
-    </message>
-    <message>
-        <source>Propriedades de %1</source>
-        <translation>%1 Properties</translation>
-    </message>
-    <message>
-        <source>Geral</source>
-        <translation>General</translation>
-    </message>
-    <message>
-        <source>Segurança</source>
-        <translation>Security</translation>
-    </message>
-    <message>
-        <source>Detalhes</source>
-        <translation>Details</translation>
-    </message>
-    <message>
-        <source>Aplicar</source>
-        <translation>Apply</translation>
-    </message>
-    <message>
-        <source>Tipo:</source>
-        <translation>Type:</translation>
-    </message>
-    <message>
-        <source>Alterar…</source>
-        <translation>Change…</translation>
-    </message>
-    <message>
-        <source>Local:</source>
-        <translation>Location:</translation>
-    </message>
-    <message>
-        <source>Tamanho:</source>
-        <translation>Size:</translation>
-    </message>
-    <message>
-        <source>Somente leitura</source>
-        <translation>Read-only</translation>
-    </message>
-    <message>
-        <source>Oculto</source>
-        <translation>Hidden</translation>
-    </message>
-    <message>
-        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
-        <translation>On Linux, hiding an item is a matter of its name (starting with a dot). Rename the item to change it.</translation>
-    </message>
-    <message>
-        <source>Todos de tipo %1</source>
-        <translation>All of type %1</translation>
-    </message>
-    <message>
-        <source>Vários tipos</source>
-        <translation>Multiple types</translation>
-    </message>
-    <message>
-        <source>Todos em %1</source>
-        <translation>All in %1</translation>
-    </message>
-    <message>
-        <source>Vários locais</source>
-        <translation>Multiple locations</translation>
-    </message>
-    <message>
-        <source>Calculando…</source>
-        <translation>Calculating…</translation>
-    </message>
-    <message>
-        <source>Atributos só podem ser alterados em itens locais.</source>
-        <translation>Attributes can only be changed on local items.</translation>
-    </message>
-    <message>
-        <source>%1 Arquivo</source>
-        <translation>%1 File</translation>
-    </message>
-    <message>
-        <source>%1 Arquivos</source>
-        <translation>%1 Files</translation>
-    </message>
-    <message>
-        <source>%1 Pasta</source>
-        <translation>%1 Folder</translation>
-    </message>
-    <message>
-        <source>%1 Pastas</source>
-        <translation>%1 Folders</translation>
-    </message>
-    <message>
-        <source>(nenhum aplicativo)</source>
-        <translation>(no application)</translation>
-    </message>
-    <message>
-        <source>Abrir com</source>
-        <translation>Open with</translation>
-    </message>
-    <message>
-        <source>Escolha um aplicativo para abrir arquivos %1</source>
-        <translation>Choose an app to open this type of file: %1</translation>
-    </message>
-    <message>
-        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
-        <translation>No installed application declares support for this type of file.</translation>
-    </message>
-    <message>
-        <source>Não foi possível definir o aplicativo padrão.</source>
-        <translation>Couldn't set the default application.</translation>
-    </message>
-    <message>
-        <source>Executar</source>
-        <translation>Execute</translation>
-    </message>
-    <message>
-        <source>Permitir execução do arquivo como um programa</source>
-        <translation>Allow executing file as program</translation>
-    </message>
-    <message>
-        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
-        <translation>None of the selected items allows changing execution as a program.</translation>
-    </message>
-    <message>
-        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
-        <translation>Checked: the owner, the group and others who can read the file will also be able to run it. Unchecked: nobody will be able to run it.</translation>
-    </message>
-    <message>
-        <source>
-Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
-        <translation>
-The items have different states: nothing changes until you check or uncheck.</translation>
-    </message>
-    <message>
-        <source>
-%1 de %2 itens não serão alterados (%3)</source>
-        <translation>
-%1 of %2 items will not be changed (%3)</translation>
-    </message>
-    <message>
-        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
-        <translation>Multiple items selected: the owner, group and others permissions are edited one item at a time. The option below applies to all regular files in the selection.</translation>
-    </message>
-    <message>
-        <source>Nome do objeto:</source>
-        <translation>Object name:</translation>
-    </message>
-    <message>
-        <source>Nomes de grupo ou de usuário:</source>
-        <translation>Group or user names:</translation>
-    </message>
-    <message>
-        <source>%1 (Dono)</source>
-        <translation>%1 (Owner)</translation>
-    </message>
-    <message>
-        <source>%1 (Grupo)</source>
-        <translation>%1 (Group)</translation>
-    </message>
-    <message>
-        <source>Outros</source>
-        <translation>Others</translation>
-    </message>
-    <message>
-        <source>Editar…</source>
-        <translation>Edit…</translation>
-    </message>
-    <message>
-        <source>Para alterar permissões, clique em Editar.</source>
-        <translation>To change permissions, click Edit.</translation>
-    </message>
-    <message>
-        <source>Permissões para
-%1</source>
-        <translation>Permissions for
-%1</translation>
-    </message>
-    <message>
-        <source>Permitir</source>
-        <translation>Allow</translation>
-    </message>
-    <message>
-        <source>Negar</source>
-        <translation>Deny</translation>
-    </message>
-    <message>
-        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
-        <translation>The permissions above are the file system access bits (owner, group and others). “Deny” means the bit is not set.</translation>
-    </message>
-    <message>
-        <source>Leitura</source>
-        <translation>Read</translation>
-    </message>
-    <message>
-        <source>Gravação</source>
-        <translation>Write</translation>
-    </message>
-    <message>
-        <source>Acessar a pasta (execução)</source>
-        <translation>Access folder (execute)</translation>
-    </message>
-    <message>
-        <source>Execução</source>
-        <translation>Execute</translation>
-    </message>
-    <message>
-        <source>Permissões</source>
-        <translation>Permissions</translation>
-    </message>
-    <message>
-        <source>Dono</source>
-        <translation>Owner</translation>
-    </message>
-    <message>
-        <source>Grupo</source>
-        <translation>Group</translation>
-    </message>
-    <message>
-        <source>Alterar permissões</source>
-        <translation>Change permissions</translation>
-    </message>
-    <message>
-        <source>Alterar as permissões de “%1” de %2 para %3?</source>
-        <translation>Change the permissions of “%1” from %2 to %3?</translation>
-    </message>
-    <message>
-        <source>Propriedade</source>
-        <translation>Property</translation>
-    </message>
-    <message>
-        <source>Valor</source>
-        <translation>Value</translation>
-    </message>
-    <message>
-        <source>Descrição</source>
-        <translation>Description</translation>
-    </message>
-    <message>
-        <source>Título</source>
-        <translation>Title</translation>
-    </message>
-    <message>
-        <source>Assunto</source>
-        <translation>Subject</translation>
-    </message>
-    <message>
-        <source>Classificação</source>
-        <translation>Rating</translation>
-    </message>
-    <message>
-        <source>Marcas</source>
-        <translation>Tags</translation>
-    </message>
-    <message>
-        <source>Comentários</source>
-        <translation>Comments</translation>
-    </message>
-    <message>
-        <source>Imagem</source>
-        <translation>Image</translation>
-    </message>
-    <message>
-        <source>Dimensões</source>
-        <translation>Dimensions</translation>
-    </message>
-    <message>
-        <source>Largura</source>
-        <translation>Width</translation>
-    </message>
-    <message>
-        <source>Altura</source>
-        <translation>Height</translation>
-    </message>
-    <message>
-        <source>Resolução horizontal</source>
-        <translation>Horizontal resolution</translation>
-    </message>
-    <message>
-        <source>Resolução vertical</source>
-        <translation>Vertical resolution</translation>
-    </message>
-    <message>
-        <source>Profundidade de bits</source>
-        <translation>Bit depth</translation>
-    </message>
-    <message>
-        <source>Nome</source>
-        <translation>Name</translation>
-    </message>
-    <message>
-        <source>Tipo de item</source>
-        <translation>Item type</translation>
-    </message>
-    <message>
-        <source>Caminho da pasta</source>
-        <translation>Folder path</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Date created</translation>
-    </message>
-    <message>
-        <source>Data de modificação</source>
-        <translation>Date modified</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Date accessed</translation>
-    </message>
-    <message>
-        <source>Tamanho</source>
-        <translation>Size</translation>
-    </message>
-    <message>
-        <source>Atributos</source>
-        <translation>Attributes</translation>
-    </message>
-    <message>
-        <source>Proprietário</source>
-        <translation>Owner</translation>
-    </message>
-    <message>
-        <source>Permissões para %1</source>
-        <translation>Permissions for %1</translation>
-    </message>
-</context>
-<context>
-    <name>ExplorerSpeedGraph</name>
-    <message>
-        <source>Gráfico de velocidade da transferência</source>
-        <translation>Transfer speed graph</translation>
-    </message>
-    <message>
-        <source>Pausado</source>
-        <translation>Paused</translation>
-    </message>
-    <message>
-        <source>Velocidade: calculando…</source>
-        <translation>Speed: calculating…</translation>
-    </message>
-</context>
-<context>
-    <name>ExplorerTransferFormat</name>
-    <message>
-        <source>Velocidade: %1</source>
-        <translation>Speed: %1</translation>
-    </message>
-    <message>
-        <source>Velocidade: %1 item/s</source>
-        <translation>Speed: %1 item/s</translation>
-    </message>
-    <message>
-        <source>Velocidade: %1 itens/s</source>
-        <translation>Speed: %1 items/s</translation>
-    </message>
-    <message>
-        <source>%1 item</source>
-        <translation>%1 item</translation>
-    </message>
-    <message>
-        <source>%1 itens</source>
-        <translation>%1 items</translation>
-    </message>
-    <message>
-        <source>%1 segundo</source>
-        <translation>%1 second</translation>
-    </message>
-    <message>
-        <source>%1 segundos</source>
-        <translation>%1 seconds</translation>
-    </message>
-    <message>
-        <source>%1 minuto</source>
-        <translation>%1 minute</translation>
-    </message>
-    <message>
-        <source>%1 minutos</source>
-        <translation>%1 minutes</translation>
-    </message>
-    <message>
-        <source>%1 hora</source>
-        <translation>%1 hour</translation>
-    </message>
-    <message>
-        <source>%1 horas</source>
-        <translation>%1 hours</translation>
-    </message>
-    <message>
-        <source>%1 e %2</source>
-        <translation>%1 and %2</translation>
-    </message>
-    <message>
-        <source>Tempo restante: Calculando…</source>
-        <translation>Time remaining: Calculating…</translation>
-    </message>
-    <message>
-        <source>Tempo restante: Cerca de %1</source>
-        <translation>Time remaining: About %1</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerFilePrompts</name>
-    <message>
-        <source>Excluir Pasta</source>
-        <translation>Delete Folder</translation>
-    </message>
-    <message>
-        <source>Excluir Arquivo</source>
-        <translation>Delete File</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
-        <translation>Are you sure you want to move this folder to the Recycle Bin?</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
-        <translation>Are you sure you want to move this file to the Recycle Bin?</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
-        <translation>Are you sure you want to permanently delete this folder?</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
-        <translation>Are you sure you want to permanently delete this file?</translation>
-    </message>
-    <message>
-        <source>Data da criação: %1</source>
-        <translation>Date created: %1</translation>
-    </message>
-    <message>
-        <source>Data de modificação: %1</source>
-        <translation>Date modified: %1</translation>
-    </message>
-    <message>
-        <source>Tipo: %1</source>
-        <translation>Type: %1</translation>
-    </message>
-    <message>
-        <source>Tamanho: %1</source>
-        <translation>Size: %1</translation>
-    </message>
-    <message>
-        <source>Local original:</source>
-        <translation>Original location:</translation>
-    </message>
-    <message>
-        <source>Excluir Vários Arquivos</source>
-        <translation>Delete Multiple Items</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
-        <translation>Are you sure you want to move these %1 items to the Recycle Bin?</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
-        <translation>Are you sure you want to permanently delete these %1 items?</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
-        <translation>Are you sure you want to permanently delete all the items in the Recycle Bin?</translation>
-    </message>
-    <message>
-        <source>&amp;Sim</source>
-        <translation>&amp;Yes</translation>
-    </message>
-    <message>
-        <source>&amp;Não</source>
-        <translation>&amp;No</translation>
-    </message>
-    <message>
-        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
-        <translation>Couldn't verify that this folder can be moved to the Recycle Bin. Are you sure you want to permanently delete it?</translation>
-    </message>
-    <message>
-        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
-        <translation>Couldn't verify that this file can be moved to the Recycle Bin. Are you sure you want to permanently delete it?</translation>
-    </message>
-    <message>
-        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
-        <translation>Couldn't verify that these %1 items can be moved to the Recycle Bin. Are you sure you want to permanently delete them?</translation>
-    </message>
-    <message>
-        <source>Esvaziar Lixeira</source>
-        <translation>Empty Recycle Bin</translation>
-    </message>
-    <message>
-        <source>Esta pasta é muito grande para a Lixeira.
-
-Deseja excluí-la permanentemente?</source>
-        <translation>This folder is too large for the Recycle Bin.
-
-Do you want to permanently delete it?</translation>
-    </message>
-    <message>
-        <source>Este arquivo é muito grande para a Lixeira.
-
-Deseja excluí-lo permanentemente?</source>
-        <translation>This file is too large for the Recycle Bin.
-
-Do you want to permanently delete it?</translation>
-    </message>
-    <message>
-        <source>e mais %1</source>
-        <translation>and %1 more</translation>
-    </message>
-    <message>
-        <source>O item mudou depois da sua resposta e não foi excluído:</source>
-        <translation>The item changed after you answered and was not deleted:</translation>
-    </message>
-    <message>
-        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
-        <translation>The items changed after you answered and were not deleted:</translation>
-    </message>
-    <message>
-        <source>Excluir</source>
-        <translation>Delete</translation>
-    </message>
-    <message>
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-</context>
-<context>
-    <name>ExplorerAppChooser</name>
-    <message>
-        <source>Aplicativos</source>
-        <translation>Apps</translation>
-    </message>
-    <message>
-        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
-        <translation>No installed app declares support for this file type.</translation>
-    </message>
-    <message>
-        <source>Mostrar mais aplicativos</source>
-        <translation>Show more apps</translation>
-    </message>
-    <message>
-        <source>Escolha um aplicativo no seu PC</source>
-        <translation>Choose an app on your PC</translation>
-    </message>
-    <message>
-        <source>Sempre</source>
-        <translation>Always</translation>
-    </message>
-    <message>
-        <source>Definir padrão</source>
-        <translation>Set default</translation>
-    </message>
-    <message>
-        <source>Só uma vez</source>
-        <translation>Just once</translation>
-    </message>
-    <message>
-        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
-        <translation>Select a default app for this file type</translation>
-    </message>
-    <message>
-        <source>Selecione um aplicativo padrão para arquivos %1</source>
-        <translation>Select a default app for %1 files</translation>
-    </message>
-    <message>
-        <source>Selecione um aplicativo para abrir estes arquivos</source>
-        <translation>Select an app to open these files</translation>
-    </message>
-    <message>
-        <source>Selecione um aplicativo para abrir este arquivo</source>
-        <translation>Select an app to open this file</translation>
-    </message>
-    <message>
-        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
-        <translation>Select an app to open this %1 file</translation>
-    </message>
-    <message>
-        <source>Escolher um aplicativo</source>
-        <translation>Choose an app</translation>
-    </message>
-    <message>
-        <source>Não foi possível definir o aplicativo padrão.</source>
-        <translation>Could not set the default app.</translation>
-    </message>
-    <message>
-        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
-        <translation>Select a default app for %1 files</translation>
-    </message>
-    <message>
-        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
-        <translation>This file is of a generic type (%1): choosing a default app would change the app of every file of that type. Use &quot;Just once&quot;.</translation>
-    </message>
-    <message>
-        <source>Vale para todos os arquivos do tipo %1</source>
-        <translation>Applies to all files of the type %1</translation>
-    </message>
-</context>
-<context>
-    <name>ExplorerDialogSkin</name>
-    <message>
-        <source>Fechar</source>
-        <translation>Close</translation>
-    </message>
-</context>
-<context>
-    <name>ExplorerRenamePrompts</name>
-    <message>
-        <source>Nova pasta</source>
-        <translation>New folder</translation>
-    </message>
-    <message>
-        <source>Novo(a) Documento de Texto</source>
-        <translation>New Text Document</translation>
-    </message>
-    <message>
-        <source>Pasta de arquivos</source>
-        <translation>File folder</translation>
-    </message>
-    <message>
-        <source>&amp;Sim</source>
-        <translation>&amp;Yes</translation>
-    </message>
-    <message>
-        <source>&amp;Não</source>
-        <translation>&amp;No</translation>
-    </message>
-    <message>
-        <source>Renomear</source>
-        <translation>Rename</translation>
-    </message>
-    <message>
-        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
-        <translation>If you change a file name extension, the file might become unusable.</translation>
-    </message>
-    <message>
-        <source>Tem certeza de que deseja alterá-la?</source>
-        <translation>Are you sure you want to change it?</translation>
-    </message>
-    <message>
-        <source>Renomear Pasta</source>
-        <translation>Rename Folder</translation>
-    </message>
-    <message>
-        <source>Renomear Arquivo</source>
-        <translation>Rename File</translation>
-    </message>
-    <message>
-        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
-        <translation>Do you want to rename &quot;%1&quot; as &quot;%2&quot;?</translation>
-    </message>
-    <message>
-        <source>Já há uma pasta com o mesmo nome neste local.</source>
-        <translation>There is already a folder with the same name in this location.</translation>
-    </message>
-    <message>
-        <source>Já há um arquivo com o mesmo nome neste local.</source>
-        <translation>There is already a file with the same name in this location.</translation>
-    </message>
-    <message>
-        <source>Confirmar substituição de pasta</source>
-        <translation>Confirm Folder Replace</translation>
-    </message>
-    <message>
-        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
-        <translation>This destination already contains a folder named '%1'.</translation>
-    </message>
-    <message>
-        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
-
-Ainda deseja mesclar esta pasta</source>
-        <translation>If any files have the same names, you will be asked if you want to replace them.
-
-Do you still want to merge this folder</translation>
-    </message>
-    <message>
-        <source>Data da criação: %1</source>
-        <translation>Date created: %1</translation>
-    </message>
-    <message>
-        <source>por este?</source>
-        <translation>with this one?</translation>
-    </message>
-    <message>
-        <source>&amp;Tentar novamente</source>
-        <translation>&amp;Try Again</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Pasta em Uso</source>
-        <translation>Folder In Use</translation>
-    </message>
-    <message>
-        <source>Arquivo em Uso</source>
-        <translation>File In Use</translation>
-    </message>
-    <message>
-        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
-        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
-    </message>
-    <message>
-        <source>Feche o arquivo ou a pasta e tente novamente.</source>
-        <translation>Close the folder or file and try again.</translation>
-    </message>
-    <message>
-        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
-        <translation>The action can't be completed because the file is open in another program.</translation>
-    </message>
-    <message>
-        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
-        <translation>The action can't be completed because the file is open in %1.</translation>
-    </message>
-    <message>
-        <source>Feche o arquivo e tente novamente.</source>
-        <translation>Close the file and try again.</translation>
-    </message>
-    <message>
-        <source>Tipo: %1</source>
-        <translation>Type: %1</translation>
-    </message>
-    <message>
-        <source>Tamanho: %1</source>
-        <translation>Size: %1</translation>
-    </message>
-    <message>
-        <source>1 byte</source>
-        <translation>1 byte</translation>
-    </message>
-    <message>
-        <source>%1 bytes</source>
-        <translation>%1 bytes</translation>
-    </message>
-    <message>
-        <source>Data de modificação: %1</source>
-        <translation>Date modified: %1</translation>
-    </message>
-    <message>
-        <source>Acesso Negado à Pasta de Destino</source>
-        <translation>Destination Folder Access Denied</translation>
-    </message>
-    <message>
-        <source>Acesso à Pasta Negado</source>
-        <translation>Folder Access Denied</translation>
-    </message>
-    <message>
-        <source>Acesso ao Arquivo Negado</source>
-        <translation>File Access Denied</translation>
-    </message>
-    <message>
-        <source>Você precisa de permissão para executar esta ação</source>
-        <translation>You need permission to perform this action</translation>
-    </message>
-    <message>
-        <source>O nome do arquivo é muito longo.</source>
-        <translation>The file name is too long.</translation>
-    </message>
-    <message>
-        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
-        <translation>The item could not be found. Check the location of the item and try again.</translation>
-    </message>
-    <message>
-        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
-        <translation>There isn't enough disk space to complete this operation.</translation>
-    </message>
-    <message>
-        <source>Não foi possível concluir a operação.</source>
-        <translation>The operation could not be completed.</translation>
-    </message>
-    <message>
-        <source>Novo</source>
-        <translation>New</translation>
-    </message>
-    <message>
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
-        <translation>A file name can't contain any of the following characters:</translation>
-    </message>
-    <message>
-        <source>Novo(a) %1</source>
-        <translation>New %1</translation>
-    </message>
-    <message>
-        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
-        <translation>Not all items were renamed (%1 of %2).</translation>
-    </message>
-    <message>
-        <source>Não foi possível renomear: %1</source>
-        <translation>Could not rename: %1</translation>
-    </message>
-    <message>
-        <source>e mais %1</source>
-        <translation>and %1 more</translation>
-    </message>
-    <message>
-        <source>Não foram tentados: %1</source>
-        <translation>Not attempted: %1</translation>
-    </message>
-    <message>
-        <source>Os itens já renomeados continuam com o novo nome.</source>
-        <translation>Items that were already renamed keep their new names.</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerNetErrors</name>
-    <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
-    </message>
-    <message>
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows can't find '%1'. Check the spelling and try again.</translation>
-    </message>
-    <message>
-        <source>No momento, você não tem permissão para acessar esta pasta.</source>
-        <translation>You don't currently have permission to access this folder.</translation>
-    </message>
-    <message>
-        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
-        <translation>Click Continue to permanently get access to this folder.</translation>
-    </message>
-    <message>
-        <source>Continuar</source>
-        <translation>Continue</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Erro de rede</source>
-        <translation>Network Error</translation>
-    </message>
-    <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows can't access %1</translation>
-    </message>
-    <message>
-        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
-        <translation>Check the spelling of the name. Otherwise, there might be a problem with your network. To try to identify and resolve network problems, click Diagnose.</translation>
-    </message>
-    <message>
-        <source>Código de erro: %1</source>
-        <translation>Error code: %1</translation>
-    </message>
-    <message>
-        <source>O nome da rede não foi encontrado.</source>
-        <translation>The network name cannot be found.</translation>
-    </message>
-    <message>
-        <source>O caminho da rede não foi encontrado.</source>
-        <translation>The network path was not found.</translation>
-    </message>
-    <message>
-        <source>Diagnosticar</source>
-        <translation>Diagnose</translation>
-    </message>
-    <message>
-        <source>Pasta em Uso</source>
-        <translation>Folder In Use</translation>
-    </message>
-    <message>
-        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
-        <translation>The action can't be completed because the folder or a file in it is open in another program.</translation>
-    </message>
-    <message>
-        <source>Feche o arquivo ou a pasta e tente novamente.</source>
-        <translation>Close the folder or file and try again.</translation>
-    </message>
-    <message>
-        <source>Tentar novamente</source>
-        <translation>Try Again</translation>
-    </message>
-    <message>
-        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
-        <translation>Problem Ejecting USB Mass Storage Device</translation>
-    </message>
-    <message>
-        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
-        <translation>This device is currently in use. Close any programs, windows, or other tabs that might be using the device, and then try again.</translation>
-    </message>
-    <message>
-        <source>Local não disponível</source>
-        <translation>Location is not available</translation>
-    </message>
-    <message>
-        <source>%1 não está acessível.</source>
-        <translation>%1 is not accessible.</translation>
-    </message>
-    <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows can't access '%1'.</translation>
-    </message>
-    <message>
-        <source>Ver detalhes</source>
-        <translation>See details</translation>
-    </message>
-    <message>
-        <source>Ocultar detalhes</source>
-        <translation>Hide details</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerProps::Attributes</name>
-    <message>
-        <source>Confirmar Alterações de Atributo</source>
-        <translation>Confirm Attribute Changes</translation>
-    </message>
-    <message>
-        <source>definir como somente leitura</source>
-        <translation>set read-only</translation>
-    </message>
-    <message>
-        <source>remover definição somente leitura</source>
-        <translation>clear read-only</translation>
-    </message>
-    <message>
-        <source>Você optou por fazer as seguintes alterações de atributo:</source>
-        <translation>You have chosen to make the following attribute changes:</translation>
-    </message>
-    <message>
-        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
-        <translation>Do you want to apply this change to this folder only, or to all subfolders and files as well?</translation>
-    </message>
-    <message>
-        <source>Aplicar as alterações apenas a esta pasta</source>
-        <translation>Apply changes to this folder only</translation>
-    </message>
-    <message>
-        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
-        <translation>Apply changes to this folder, subfolders and files</translation>
-    </message>
-    <message>
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerTransient</name>
-    <message>
-        <source>&amp;Copiar aqui</source>
-        <translation>&amp;Copy here</translation>
-    </message>
-    <message>
-        <source>&amp;Mover para cá</source>
-        <translation>&amp;Move here</translation>
-    </message>
-    <message>
-        <source>Criar &amp;atalhos aqui</source>
-        <translation>Create &amp;shortcuts here</translation>
-    </message>
-    <message>
-        <source>Ca&amp;ncelar</source>
-        <translation>C&amp;ancel</translation>
-    </message>
-    <message>
-        <source>Fechar guia</source>
-        <translation>Close tab</translation>
-    </message>
-    <message>
-        <source>Fechar outras guias</source>
-        <translation>Close other tabs</translation>
-    </message>
-    <message>
-        <source>Fechar guias à direita</source>
-        <translation>Close tabs to the right</translation>
-    </message>
-    <message>
-        <source>Duplicar guia</source>
-        <translation>Duplicate tab</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerIconTheme</name>
-    <message>
-        <source>Usar ícones do Windows</source>
-        <translation>Use Windows icons</translation>
-    </message>
-    <message>
-        <source>Baixando os ícones…</source>
-        <translation>Downloading the icons…</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Verificando e aplicando os ícones…</source>
-        <translation>Verifying and applying the icons…</translation>
-    </message>
-    <message>
-        <source>Baixando os ícones… (%1 de %2)</source>
-        <translation>Downloading the icons… (%1 of %2)</translation>
-    </message>
-    <message>
-        <source>O tema Fluent continua em uso.</source>
-        <translation>The Fluent theme is still in use.</translation>
-    </message>
-    <message>
-        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
-        <translation>The Windows icons will be downloaded now from the internet. Read this before you continue.</translation>
-    </message>
-    <message>
-        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
-• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
-• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
-• Nada sobre você é enviado; só os arquivos de ícones são baixados.
-• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
-        <translation>• The icons are the property of Microsoft. They are NOT part of this software and are not distributed by it.
-• They will be downloaded from a third-party repository (%1, version %2) that declares no license and is not affiliated with this project or with Microsoft.
-• You use them at your own risk and for personal use only. Check that this is allowed by Microsoft's terms and by the law of your country.
-• Nothing about you is sent; only the icon files are downloaded.
-• You can go back to the Fluent theme and delete the downloaded icons whenever you like.</translation>
-    </message>
-    <message>
-        <source>Os ícones do Windows são baixados após sua confirmação.</source>
-        <translation>The Windows icons are downloaded after you confirm.</translation>
-    </message>
-    <message>
-        <source>Remover ícones baixados</source>
-        <translation>Remove downloaded icons</translation>
-    </message>
-    <message>
-        <source>Fluent (padrão)</source>
-        <translation>Fluent (default)</translation>
-    </message>
-    <message>
-        <source>Windows</source>
-        <translation>Windows</translation>
-    </message>
-    <message>
-        <source>&amp;Baixar e usar</source>
-        <translation>&amp;Download and use</translation>
-    </message>
-    <message>
-        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
-        <translation>The downloaded icons failed verification and were deleted (%1).</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::WindowsIconDownloader</name>
-    <message>
-        <source>pasta de dados</source>
-        <translation>data folder</translation>
-    </message>
-    <message>
-        <source>O download foi cancelado.</source>
-        <translation>The download was cancelled.</translation>
-    </message>
-    <message>
-        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
-        <translation>Could not reach the internet. Check your connection and try again.</translation>
-    </message>
-    <message>
-        <source>O download demorou demais e foi interrompido.</source>
-        <translation>The download took too long and was stopped.</translation>
-    </message>
-    <message>
-        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
-        <translation>The file %1 no longer exists in the repository. The repository belongs to a third party and may have been changed or removed.</translation>
-    </message>
-    <message>
-        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
-        <translation>The server answered with an error (%1) while downloading %2.</translation>
-    </message>
-    <message>
-        <source>O endereço do download não está na lista permitida e foi recusado.</source>
-        <translation>The download address is not on the allowed list and was refused.</translation>
-    </message>
-    <message>
-        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
-        <translation>The server tried to redirect the download to another address. For safety, this was refused.</translation>
-    </message>
-    <message>
-        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
-        <translation>The file %1 is larger than the allowed limit and was refused.</translation>
-    </message>
-    <message>
-        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
-        <translation>The file %1 is not a valid icon (.ico) and was refused.</translation>
-    </message>
-    <message>
-        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
-        <translation>The file %1 does not match the verification (sha256) pinned in this program and was refused.</translation>
-    </message>
-    <message>
-        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
-        <translation>Could not write the icons to your data folder.</translation>
-    </message>
-    <message>
-        <source>A lista de ícones deste programa é inválida.</source>
-        <translation>This program's icon list is invalid.</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerProps::AttrDialog</name>
-    <message>
-        <source>Aplicando atributos</source>
-        <translation>Applying attributes</translation>
-    </message>
-    <message>
-        <source>Contando os itens…</source>
-        <translation>Counting items…</translation>
-    </message>
-    <message>
-        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
-        <translation>If you cancel, what was already changed stays changed: the changes are not undone.</translation>
-    </message>
-    <message>
-        <source>Cancelar</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <source>%1 item encontrado</source>
-        <translation>%1 item found</translation>
-    </message>
-    <message>
-        <source>%1 itens encontrados</source>
-        <translation>%1 items found</translation>
-    </message>
-    <message>
-        <source>1 de 1 item</source>
-        <translation>1 of 1 item</translation>
-    </message>
-    <message>
-        <source>%1 de %2 itens</source>
-        <translation>%1 of %2 items</translation>
-    </message>
-    <message>
-        <source>Definindo como somente leitura…</source>
-        <translation>Setting as read-only…</translation>
-    </message>
-    <message>
-        <source>Removendo a definição somente leitura…</source>
-        <translation>Clearing the read-only setting…</translation>
-    </message>
-    <message>
-        <source>Operação cancelada</source>
-        <translation>Operation canceled</translation>
-    </message>
-    <message>
-        <source>Atributos aplicados com falhas</source>
-        <translation>Attributes applied with failures</translation>
-    </message>
-    <message>
-        <source>Atributos aplicados</source>
-        <translation>Attributes applied</translation>
-    </message>
-    <message>
-        <source>%1, %2</source>
-        <translation>%1, %2</translation>
-    </message>
-    <message>
-        <source>%1 item alterado</source>
-        <translation>%1 item changed</translation>
-    </message>
-    <message>
-        <source>%1 itens alterados</source>
-        <translation>%1 items changed</translation>
-    </message>
-    <message>
-        <source>%1 falha</source>
-        <translation>%1 failure</translation>
-    </message>
-    <message>
-        <source>%1 falhas</source>
-        <translation>%1 failures</translation>
-    </message>
-    <message>
-        <source>%1 item já estava com esse atributo.</source>
-        <translation>%1 item already had this attribute.</translation>
-    </message>
-    <message>
-        <source>%1 itens já estavam com esse atributo.</source>
-        <translation>%1 items already had this attribute.</translation>
-    </message>
-    <message>
-        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
-        <translation>%1 symbolic link was left as it is (links are never followed).</translation>
-    </message>
-    <message>
-        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
-        <translation>%1 symbolic links were left as they are (links are never followed).</translation>
-    </message>
-    <message>
-        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
-        <translation>%1 folder was not entered (another mount point or deeper than %2 levels).</translation>
-    </message>
-    <message>
-        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
-        <translation>%1 folders were not entered (another mount point or deeper than %2 levels).</translation>
-    </message>
-    <message>
-        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
-        <translation>The operation was canceled. The items already processed stay changed; the changes are not undone.</translation>
-    </message>
-    <message>
-        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
-        <translation>Some items could not be changed. The others stay changed; the changes are not undone.</translation>
-    </message>
-    <message>
-        <source>… e mais %1 que não está listado.</source>
-        <translation>… and %1 more that is not listed.</translation>
-    </message>
-    <message>
-        <source>… e mais %1 que não estão listados.</source>
-        <translation>… and %1 more that are not listed.</translation>
-    </message>
-    <message>
-        <source>Falhas:</source>
-        <translation>Failures:</translation>
-    </message>
-    <message>
-        <source>Pastas não percorridas:</source>
-        <translation>Folders not entered:</translation>
-    </message>
-    <message>
-        <source>Cancelando…</source>
-        <translation>Canceling…</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerProps::AttrJob</name>
-    <message>
-        <source>outro ponto de montagem (não é percorrido)</source>
-        <translation>another mount point (not entered)</translation>
-    </message>
-    <message>
-        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
-        <translation>more than %1 levels deep (not entered)</translation>
-    </message>
-    <message>
-        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
-        <translation>/proc is not mounted (it is needed to change the file without following symbolic links)</translation>
-    </message>
-    <message>
-        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
-        <translation>the filesystem accepted the change but did not apply it (common on vfat, ntfs and some FUSE mounts)</translation>
-    </message>
-    <message>
-        <source>não foi possível abrir a pasta: %1</source>
-        <translation>could not open the folder: %1</translation>
-    </message>
-    <message>
-        <source>não foi possível ler a pasta: %1</source>
-        <translation>could not read the folder: %1</translation>
-    </message>
-    <message>
-        <source>não é possível alterar permissões (link simbólico)</source>
-        <translation>permissions cannot be changed (symbolic link)</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerContextMenu</name>
-    <message>
-        <source>Nome</source>
-        <translation>Name</translation>
-    </message>
-    <message>
-        <source>Data de modificação</source>
-        <translation>Date modified</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Date created</translation>
-    </message>
-    <message>
-        <source>Data de exclusão</source>
-        <translation>Date deleted</translation>
-    </message>
-    <message>
-        <source>Tamanho</source>
-        <translation>Size</translation>
-    </message>
-    <message>
-        <source>Tipo</source>
-        <translation>Type</translation>
-    </message>
-    <message>
-        <source>Proprietário</source>
-        <translation>Owner</translation>
-    </message>
-    <message>
-        <source>Grupo</source>
-        <translation>Group</translation>
-    </message>
-    <message>
-        <source>Crescente</source>
-        <translation>Ascending</translation>
-    </message>
-    <message>
-        <source>Decrescente</source>
-        <translation>Descending</translation>
-    </message>
-    <message>
-        <source>Pastas primeiro</source>
-        <translation>Folders first</translation>
-    </message>
-    <message>
-        <source>Ocultos por último</source>
-        <translation>Hidden last</translation>
-    </message>
-    <message>
-        <source>Diferenciar maiúsculas e minúsculas</source>
-        <translation>Case-sensitive</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerHome</name>
-    <message>
-        <source>Área de Trabalho</source>
-        <translation>Desktop</translation>
-    </message>
-    <message>
-        <source>Downloads</source>
-        <translation>Downloads</translation>
-    </message>
-    <message>
-        <source>Documentos</source>
-        <translation>Documents</translation>
-    </message>
-    <message>
-        <source>Imagens</source>
-        <translation>Pictures</translation>
-    </message>
-    <message>
-        <source>Músicas</source>
-        <translation>Music</translation>
-    </message>
-    <message>
-        <source>Vídeos</source>
-        <translation>Videos</translation>
-    </message>
-    <message>
-        <source>Armazenado localmente</source>
-        <translation>Stored locally</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerHomePage</name>
-    <message>
-        <source>Início</source>
-        <translation>Home</translation>
-    </message>
-    <message>
-        <source>Recentes</source>
-        <translation>Recent</translation>
-    </message>
-    <message>
-        <source>Favoritos</source>
-        <translation>Favorites</translation>
-    </message>
-    <message>
-        <source>Compartilhado</source>
-        <translation>Shared</translation>
-    </message>
-    <message>
-        <source>Não é possível mostrar a atividade recente</source>
-        <translation>Can't show recent activity</translation>
-    </message>
-    <message>
-        <source>Seus arquivos recentes aparecerão aqui.</source>
-        <translation>Your recent files will show up here.</translation>
-    </message>
-    <message>
-        <source>Seus favoritos aparecerão aqui.</source>
-        <translation>Your favorites will show up here.</translation>
-    </message>
-    <message>
-        <source>Ainda não há arquivos compartilhados</source>
-        <translation>No shared files yet</translation>
-    </message>
-    <message>
-        <source>Nenhum item corresponde à sua pesquisa.</source>
-        <translation>No items match your search.</translation>
-    </message>
-    <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer needs permission to show your recently used files here.</translation>
-    </message>
-    <message>
-        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
-        <translation>Files you open will show up here for quick access.</translation>
-    </message>
-    <message>
-        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
-        <translation>Select a file and select Add to Favorites to access it here.</translation>
-    </message>
-    <message>
-        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
-        <translation>When a file is shared with your account, you'll be able to quickly access it here.</translation>
-    </message>
-    <message>
-        <source>Abrir configurações de privacidade em Opções de Pasta</source>
-        <translation>Open privacy settings in Folder Options</translation>
-    </message>
-    <message>
-        <source>Fixo</source>
-        <translation>Pinned</translation>
-    </message>
-    <message>
-        <source>Caminho: %1</source>
-        <translation>Path: %1</translation>
-    </message>
-    <message>
-        <source>Abrir o local do arquivo</source>
-        <translation>Open file location</translation>
-    </message>
-    <message>
-        <source>Confira mais ações para esse arquivo</source>
-        <translation>See more actions for this file</translation>
-    </message>
-    <message>
-        <source>E&amp;xibir</source>
-        <translation>&amp;View</translation>
-    </message>
-    <message>
-        <source>Blocos</source>
-        <translation>Tiles</translation>
-    </message>
-    <message>
-        <source>Conteúdo</source>
-        <translation>Content</translation>
-    </message>
-    <message>
-        <source>Classificar &amp;por</source>
-        <translation>Sort &amp;by</translation>
-    </message>
-    <message>
-        <source>Agrupar po&amp;r</source>
-        <translation>Group b&amp;y</translation>
-    </message>
-    <message>
-        <source>&amp;Atualizar</source>
-        <translation>&amp;Refresh</translation>
-    </message>
-    <message>
-        <source>&amp;Colar</source>
-        <translation>&amp;Paste</translation>
-    </message>
-    <message>
-        <source>&amp;Abrir</source>
-        <translation>&amp;Open</translation>
-    </message>
-    <message>
-        <source>Abrir em nova &amp;guia</source>
-        <translation>Open in new &amp;tab</translation>
-    </message>
-    <message>
-        <source>Abrir em nova jan&amp;ela</source>
-        <translation>Open in new &amp;window</translation>
-    </message>
-    <message>
-        <source>&amp;Desafixar do Acesso rápido</source>
-        <translation>&amp;Unpin from Quick access</translation>
-    </message>
-    <message>
-        <source>Fixar no &amp;Acesso rápido</source>
-        <translation>Pin to &amp;Quick access</translation>
-    </message>
-    <message>
-        <source>&amp;Remover do Acesso rápido</source>
-        <translation>&amp;Remove from Quick access</translation>
-    </message>
-    <message>
-        <source>Copiar como &amp;caminho</source>
-        <translation>Copy as &amp;path</translation>
-    </message>
-    <message>
-        <source>&amp;Copiar</source>
-        <translation>&amp;Copy</translation>
-    </message>
-    <message>
-        <source>Pro&amp;priedades</source>
-        <translation>P&amp;roperties</translation>
-    </message>
-    <message>
-        <source>Remover dos &amp;Favoritos</source>
-        <translation>Remove from &amp;Favorites</translation>
-    </message>
-    <message>
-        <source>&amp;Adicionar aos Favoritos</source>
-        <translation>&amp;Add to Favorites</translation>
-    </message>
-    <message>
-        <source>&amp;Remover da lista</source>
-        <translation>&amp;Remove from list</translation>
-    </message>
-    <message>
-        <source>Abrir &amp;local do arquivo</source>
-        <translation>Open file &amp;location</translation>
-    </message>
-    <message>
-        <source>Acesso rápido</source>
-        <translation>Quick access</translation>
-    </message>
-    <message>
-        <source>Nome</source>
-        <translation>Name</translation>
-    </message>
-    <message>
-        <source>Data de acesso</source>
-        <translation>Date accessed</translation>
-    </message>
-    <message>
-        <source>Atividade</source>
-        <translation>Activity</translation>
-    </message>
-</context>
-<context>
-    <name>PCManFM::ExplorerHomeFilter</name>
-    <message>
-        <source>Todos os Tipos de Arquivo</source>
-        <translation>All File Types</translation>
-    </message>
-    <message>
-        <source>Word</source>
-        <translation>Word</translation>
-    </message>
-    <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
-    </message>
-    <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
-    </message>
-    <message>
-        <source>Imagens</source>
-        <translation>Images</translation>
-    </message>
-    <message>
-        <source>Vídeos</source>
-        <translation>Videos</translation>
-    </message>
-    <message>
-        <source>PDF</source>
-        <translation>PDF</translation>
-    </message>
-    <message>
-        <source>Filtro</source>
-        <translation>Filter</translation>
-    </message>
-    <message>
-        <source>Filtrar por tipo de arquivo</source>
-        <translation>Filter by file type</translation>
     </message>
 </context>
 </TS>

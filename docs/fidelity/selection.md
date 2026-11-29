@@ -6,12 +6,12 @@
 
 ### Ambiente e reprodução
 
-- Worktree `phase2/selection`, executável compilado desta worktree em `.state/install/bin/win11-explorer-qt`, Qt 6.8.3/libfm-qt 2.4 local.
+- Worktree `phase2/selection`, executável compilado desta worktree em `.state/install/bin/explorerqt`, Qt 6.8.3/libfm-qt 2.4 local.
 - Xephyr isolado `:12`, 1104×642, metacity; entrada real XTEST via `/usr/bin/python3` com `python-xlib` do sistema. Nenhum evento foi enviado a `:0`.
 - Instância em sessão D-Bus isolada, perfil/config/cache/data separados sob `.state/selection-proof/`.
 - Fixture isolada: `Nested/Notes.txt`, `Notes.txt`, `Readme.txt`.
 - Ação: arrastar com botão esquerdo mantido do vazio `(950,500)` até `(181,171)` em detalhes; depois alternar por **Visualizar → Visualização em ícones** e arrastar do vazio `(900,500)` até `(180,140)`. Captura held após ~0,9 s; outra captura após soltar.
-- Execução do aplicativo: `source .deps/env.sh`; `DISPLAY=:12 dbus-run-session -- .state/install/bin/win11-explorer-qt --profile selection-proof <fixture>` com `QT_QPA_PLATFORM=xcb`, `QT_STYLE_OVERRIDE=Fusion` e `XDG_*` apontando ao diretório privado. O Xephyr e o WM devem ser iniciados antes.
+- Execução do aplicativo: `source .deps/env.sh`; `DISPLAY=:12 dbus-run-session -- .state/install/bin/explorerqt --profile selection-proof <fixture>` com `QT_QPA_PLATFORM=xcb`, `QT_STYLE_OVERRIDE=Fusion` e `XDG_*` apontando ao diretório privado. O Xephyr e o WM devem ser iniciados antes.
 
 ### Evidência e medição
 
@@ -47,7 +47,7 @@ Build incremental com dois jobs e SDK somente leitura. O cache apontava a um CMa
 
 Limitações registradas, não ocultadas: duas tentativas (`native/` e a repetição posterior `native-complete/`) falharam com zero itens na primeira seleção nativa; `native-retry/` e a rodada completa `native-final/` passaram. Não se afirma estabilidade perfeita; a causa da intermitência não foi demonstrada. O CTest completo ficou em 9/10 (`ctest-full.log`): o teste pesado falhou nos timeouts de ACK de pausa; isoladamente voltou a falhar em `liveOperationPauseButtonWaitsForBackendAck` (`ctest-heavy-retry.log`). Esse subsistema não foi alterado e sua falha não foi atribuída a uma causa sem prova. Não há aprovação independente ou paridade perfeita.
 
-Os snapshots de desktop antes/depois foram idênticos. A baseline histórica já divergia antes (owner D-Bus, applets, MIME e metadados Nemo); a diferença permaneceu idêntica depois. Nenhuma baseline/configuração pessoal foi regravada. Nenhum input foi dirigido a `:0`, `:1` ou VM; o display herdado apenas hospedou o Xephyr.
+Os snapshots de desktop antes/depois foram idênticos. A baseline histórica já divergia antes (owner D-Bus, applets, MIME e metadados do gerenciador padrão); a diferença permaneceu idêntica depois. Nenhuma baseline/configuração pessoal foi regravada. Nenhum input foi dirigido a `:0`, `:1` ou VM; o display herdado apenas hospedou o Xephyr.
 
 ## Correções da revisão S1/L1/L2/L3/N1 (2026-10-31)
 
@@ -89,7 +89,7 @@ O primeiro ensaio com restrição ingênua `buttons()==LeftButton` falhou no DND
 
 Não há aprovação independente nesta entrega. Não foram exercitados autoscroll, Escape/cancelamento de seleção, acessibilidade, modos adicionais ou novos gestos Windows, nem medida paridade temporal/geométrica. A inspeção visual independente das novas capturas ainda cabe à integração; os resultados aqui são verificações programáticas e capturas produzidas, não aprovação visual.
 
-A baseline histórica principal de isolamento apresentou diferenças em applets, `mimeapps.list` e metadados de desktop Nemo na consulta após os ensaios. Não foi regravada nem "corrigida"; não houve snapshot anterior desta rodada que permita atribuir essas diferenças. Esta worktree não modifica esses arquivos/configurações. O pai deve reconciliar a baseline antes de declarar isolamento global aprovado. Nenhum input foi enviado ao host: Xephyr usa o display herdado apenas para hospedar sua janela, e todos os eventos injetados desta rodada usaram o servidor próprio `:18`.
+A baseline histórica principal de isolamento apresentou diferenças em applets, `mimeapps.list` e metadados de desktop do gerenciador padrão na consulta após os ensaios. Não foi regravada nem "corrigida"; não houve snapshot anterior desta rodada que permita atribuir essas diferenças. Esta worktree não modifica esses arquivos/configurações. O pai deve reconciliar a baseline antes de declarar isolamento global aprovado. Nenhum input foi enviado ao host: Xephyr usa o display herdado apenas para hospedar sua janela, e todos os eventos injetados desta rodada usaram o servidor próprio `:18`.
 
 ## Banda sobre linhas selecionadas na lista Detalhes (2026-11-21, `phase6/bandfix`)
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
 /*
  * <one line to give the library's name and an idea of what it does.>
  * Copyright (C) 2014  <copyright holder> <email>
@@ -291,7 +293,7 @@ bool Launcher::forwardPathEditText(Fm::PathEdit* edit, const QString& text, cons
     ++pathEditForwardedCount;
     const bool ok = QMetaObject::invokeMethod(edit, slot, Qt::DirectConnection, Q_ARG(QString, text));
     if(!ok) {
-        qWarning("win11-explorer-qt: Fm::PathEdit slot \"%s(QString)\" not found: address completion is disabled "
+        qWarning("explorerqt: Fm::PathEdit slot \"%s(QString)\" not found: address completion is disabled "
                  "(libfm-qt changed the slot?)", slot);
     }
     return ok;
@@ -474,11 +476,11 @@ bool Launcher::openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folder
         // Launch folders with the default file manager if:
         //   1. There is no main window (i.e., folders are on desktop),
         //   2. The folders are not supposed to be opened in new tabs, and
-        //   3. The default file manager exists and is not PCManFM-Qt.
+        //   3. The default file manager exists and is not this application (explorerqt.desktop).
         if(openWithDefaultFileManager_ && !openInNewTab_) {
             auto defaultApp = Fm::GAppInfoPtr{g_app_info_get_default_for_type("inode/directory", FALSE), false};
             if(defaultApp != nullptr
-               && strcmp(g_app_info_get_id(defaultApp.get()), "pcmanfm-qt.desktop") != 0) {
+               && strcmp(g_app_info_get_id(defaultApp.get()), "explorerqt.desktop") != 0) {
                 for(const auto & folder : folderInfos) {
                     Fm::FileLauncher::launchWithDefaultApp(folder, ctx);
                 }

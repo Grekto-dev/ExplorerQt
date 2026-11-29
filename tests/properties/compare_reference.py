@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Side-by-side of the Windows 11 reference crops (.state/p5/props-20261121) and our offscreen captures.
 Usage: PROPS_CAPTURE_DIR=<dir> tst_explorerproperties; compare_reference.py <capture dir> <out.png>"""
 import sys

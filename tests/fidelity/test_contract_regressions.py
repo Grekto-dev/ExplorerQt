@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Authorized contract regressions: destructive probes use synthetic inputs only."""
 import copy
 import json

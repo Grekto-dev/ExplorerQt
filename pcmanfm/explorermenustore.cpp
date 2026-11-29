@@ -147,7 +147,7 @@ QString filePath() {
     if(!overridePath().isEmpty()) return overridePath();
     QString dir;
     if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) dir = app->settings().profileDir(app->settings().profileName());
-    if(dir.isEmpty()) dir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/win11-explorer-qt/default");
+    if(dir.isEmpty()) dir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/explorerqt/default");
     return dir + QStringLiteral("/context-menu.json");
 }
 

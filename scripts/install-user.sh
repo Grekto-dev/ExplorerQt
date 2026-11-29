@@ -4,10 +4,10 @@
 # assembled prefix (scripts/make-portable-prefix.sh) under ~/.local. Touches
 # only its own three files plus the derived cache of the user's applications
 # directory (update-desktop-database, so "Open with" lists the app). Never writes
-# mimeapps.list, xdg-mime defaults, autostart or anything of Nemo/Cinnamon.
+# mimeapps.list, xdg-mime defaults, autostart or anything of the session file manager or Cinnamon.
 set -euo pipefail
 here="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)"
-name=win11-explorer-qt
+name=explorerqt
 home_dir="${HOME:-}"
 prefix=""
 prefix_given=0
@@ -45,7 +45,7 @@ icon="$home_dir/.local/share/icons/hicolor/scalable/apps/$name.svg"
 src_bin="$prefix/bin/$name"
 src_desktop="$prefix/share/$name/$name.desktop.in"
 src_icon="$prefix/share/icons/hicolor/scalable/apps/$name.svg"
-marker=.win11-explorer-qt-prefix
+marker=.explorerqt-prefix
 say() { if ((dry)); then printf '[dry-run] %s\n' "$*"; else printf '%s\n' "$*"; fi; }
 tmp=""
 trap '[[ -z "$tmp" ]] || rm -f -- "$tmp"' EXIT
@@ -68,7 +68,7 @@ is_ours_link() {
     [[ ! -e "$t" ]] && return 0
     [[ -f "${t%/bin/$name}/$marker" ]]
 }
-is_ours_file() { [[ -f "$1" && ! -L "$1" ]] && grep -qx "StartupWMClass=$name" "$1" && grep -q "^Name=Win11 Explorer Qt" "$1"; }
+is_ours_file() { [[ -f "$1" && ! -L "$1" ]] && grep -qx "StartupWMClass=$name" "$1" && grep -q "^Name=ExplorerQt" "$1"; }
 is_ours_icon() { [[ -f "$1" && ! -L "$1" ]] && grep -q 'Original artwork for this fork' "$1"; }
 
 if [[ "$mode" == uninstall ]]; then

@@ -9,4 +9,4 @@
 self=$(readlink -f -- "$0") || exit 1
 here=${self%/*}
 unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH
-exec "$here/../libexec/win11-explorer-qt" -style Fusion "$@"
+exec "$here/../libexec/explorerqt" -style Fusion "$@"

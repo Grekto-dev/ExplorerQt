@@ -42,7 +42,7 @@ Em um display Xephyr isolado, com gerenciador de janelas próprio:
 ```bash
 source .deps/env.sh
 DISPLAY=:9 dbus-run-session -- /usr/bin/python3 tests/e2e_x11.py \
-  --binary .state/install/bin/win11-explorer-qt
+  --binary .state/install/bin/explorerqt
 ```
 
 Foram verificados, com mouse e teclado reais do servidor X:
@@ -64,8 +64,8 @@ como evidência de acessibilidade ou integração de portais validada.
 ## Proteção do ambiente e atribuição
 
 Na época do primeiro marco, a baseline local confirmou que continuaram iguais (a situação atual está em "Fase 2 / Limitações"): manipulador padrão de
-pastas (`nemo.desktop`), proprietário do serviço FileManager1, applets do
-Cinnamon, opção de ícones do desktop Nemo e arquivos de associações MIME.
+pastas (o `.desktop` do gerenciador padrão), proprietário do serviço FileManager1, applets do
+Cinnamon, opção de ícones da área de trabalho do gerenciador padrão e arquivos de associações MIME.
 `LICENSE`, `AUTHORS` e o conteúdo de `README.upstream.md` foram comparados
 com a base upstream e preservados. O README upstream mantém inclusive o
 whitespace original, por preservação byte a byte.
@@ -105,7 +105,7 @@ declaração de paridade com o Explorer do Windows.**
 - Isolamento por rodada: `scripts/check-isolation.py save` antes e `verify`
   depois da rodada nativa (`.state/r3/native-*/before.json`); o verify passou
   (manipulador de pastas, proprietário de FileManager1, applets do Cinnamon,
-  desktop do Nemo e MIME iguais **ao snapshot tirado antes da rodada**). Isto
+  desktop do gerenciador padrão e MIME iguais **ao snapshot tirado antes da rodada**). Isto
   não é comparação com a baseline original: ver Limitações. As rodadas
   anteriores (17/17) constam só nas notas do coordenador, sem log persistido.
 - Estado da revisão: backend (`85f4f5a`), evidências, UI e build passaram em
@@ -147,11 +147,11 @@ declaração de paridade com o Explorer do Windows.**
 - **Isolamento contra a baseline original (2026-10-30) falha hoje**, e também
   contra a baseline de retomada (2026-10-31): `check-isolation.py verify`
   aponta o proprietário de FileManager1 (`:1.57` → `:1.54`), a lista de
-  applets do Cinnamon, `.config/mimeapps.list` e `.config/nemo/desktop-metadata`
+  applets do Cinnamon, `.config/mimeapps.list` e `.config/<gerenciador-padrão>/desktop-metadata`
   (saídas: `.state/r3/evidence/isolation-vs-*.txt`). Causa **não determinada**.
   Observado apenas: `mimeapps.list` tem mtime de 2026-11-04, `desktop-metadata`
   de 2026-11-13 17:13, o manipulador padrão de `inode/directory` continua
-  `nemo.desktop` e as rodadas desta integração passaram contra snapshots
+  o `.desktop` do gerenciador padrão e as rodadas desta integração passaram contra snapshots
   próprios. As baselines não foram substituídas.
 - Wayland, pacote `.deb` e reprodutibilidade pública completa não foram
   validados.
@@ -172,10 +172,10 @@ Integração das frentes `backend-safety`, `crash-nav`, `ui-quick` e `packaging`
   próprio (`:31`, dono verificado por `/proc/PID/exe`; janela xcb mapeada).
 - **Isolamento**: `check-isolation.py verify` contra o snapshot anterior à
   publicação passou às ~13:20 de 2026-11-14. Repetido às ~14:07 (antes do push),
-  falhou só em `.config/nemo/desktop-metadata`, com mtime 13:54: o conteúdo
-  mudou em `nemo-icon-position-timestamp` do ícone da lixeira (chave que só o
-  Nemo escreve), com `nemo-desktop` da sessão do usuário em execução e um novo
-  processo `nemo`. É compatível com o próprio Nemo regravando o arquivo, mas a
+  falhou só em `.config/<gerenciador-padrão>/desktop-metadata`, com mtime 13:54: o conteúdo
+  mudou em `<prefixo>-icon-position-timestamp` do ícone da lixeira (chave que só o
+  gerenciador padrão escreve), com o processo de desktop do gerenciador padrão da sessão do usuário em execução e um novo
+  processo do mesmo gerenciador. É compatível com o próprio gerenciador padrão regravando o arquivo, mas a
   autoria **não foi provada**; o snapshot não foi substituído. Diretório padrão,
   dono do FileManager1, applets do Cinnamon e `mimeapps.list` seguiam iguais. A
   divergência contra a baseline original descrita na Fase 2 continua sem causa

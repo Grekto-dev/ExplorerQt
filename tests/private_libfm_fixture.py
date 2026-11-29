@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Shared physical I/O plan for private-libfm regression fixtures."""
 from contextlib import contextmanager
 from pathlib import Path

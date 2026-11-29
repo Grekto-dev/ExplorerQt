@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Bounded review regressions; all negative CLI inputs are synthetic."""
 import copy
 import json

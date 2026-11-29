@@ -11,7 +11,7 @@ if [[ ! "$display" =~ ^:[0-9]+$ ]]; then
 num="${display#:}"
 if ((num < 2)); then
     echo "refusing display $display: :0/:1 are personal displays" >&2; exit 2; fi
-[[ -x "$prefix/bin/win11-explorer-qt" ]] || { echo "prefix not found: $prefix" >&2; exit 1; }
+[[ -x "$prefix/bin/explorerqt" ]] || { echo "prefix not found: $prefix" >&2; exit 1; }
 sockdir="${VERIFY_XCB_SOCKET_DIR:-/tmp/.X11-unix}"   # override only for the unit test with fake servers
 sock="$sockdir/X$num"
 asock="@$sockdir/X$num"   # libxcb tries the ABSTRACT socket first: it is a different namespace
@@ -55,7 +55,7 @@ export_env=(env -i PATH=/usr/bin:/bin HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/hom
     XDG_CACHE_HOME="$tmp/home/.cache" XDG_STATE_HOME="$tmp/home/.state" XDG_RUNTIME_DIR="$tmp/home/run"
     DISPLAY="$display" QT_QPA_PLATFORM=xcb LANG=C.UTF-8 NO_AT_BRIDGE=1 LD_LIBRARY_PATH=/nonexistent-poison)
 "${export_env[@]}" ldd "$prefix/plugins/platforms/libqxcb.so" | grep -q 'not found' && { echo "libqxcb.so has unresolved libraries" >&2; exit 1; }
-setsid "${export_env[@]}" dbus-run-session -- "$prefix/bin/win11-explorer-qt" "$tmp/folder" > "$tmp/app.log" 2>&1 &
+setsid "${export_env[@]}" dbus-run-session -- "$prefix/bin/explorerqt" "$tmp/folder" > "$tmp/app.log" 2>&1 &
 app=$!
 for _ in $(seq 1 20); do sleep 0.5; DISPLAY="$display" xwininfo -root -tree 2>/dev/null | grep -qi 'win11\|explorer\|folder' && { echo "xcb window mapped on $display"; echo PASS; exit 0; }; done
 echo "no application window appeared on $display; log:" >&2; tail -20 "$tmp/app.log" >&2; exit 1

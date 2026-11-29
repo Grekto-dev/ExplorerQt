@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Real configure regression: stale fm-qt6_DIR must never select the SDK ABI."""
 from contextlib import contextmanager
 from pathlib import Path

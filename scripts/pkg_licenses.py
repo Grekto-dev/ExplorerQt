@@ -37,7 +37,7 @@ def _first(*candidates):
 
 
 def install_license_docs(dest, repo, qt_root, menu_cache_copyright=None, common_licenses=COMMON):
-    """Copy license texts into dest (share/doc/win11-explorer-qt). Missing source = hard error."""
+    """Copy license texts into dest (share/doc/explorerqt). Missing source = hard error."""
     dest, repo, qt_root, common = Path(dest), Path(repo), Path(qt_root), Path(common_licenses)
     dest.mkdir(parents=True, exist_ok=True)
     sources = {

@@ -23,13 +23,13 @@ if [[ -z "$prefix" ]]; then
 fi
 sources=(
     "$repo/scripts/run.sh"
-    "$repo/packaging/win11-explorer-qt.desktop"
+    "$repo/packaging/explorerqt.desktop"
     "$repo/icons/explorer/scalable/places/folder.svg"
 )
 targets=(
-    "$prefix/.local/bin/win11-explorer-qt"
-    "$prefix/.local/share/applications/win11-explorer-qt.desktop"
-    "$prefix/.local/share/icons/hicolor/scalable/apps/win11-explorer-qt.svg"
+    "$prefix/.local/bin/explorerqt"
+    "$prefix/.local/share/applications/explorerqt.desktop"
+    "$prefix/.local/share/icons/hicolor/scalable/apps/explorerqt.svg"
 )
 # Validate all targets before writing: never overwrite another file or link.
 for index in "${!targets[@]}"; do

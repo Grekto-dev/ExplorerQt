@@ -15,7 +15,6 @@
 #include "preferencesdialog.h"
 #include "settings.h"
 #include "textfit.h"
-#include "ui_about.h"
 #include "ui_shortcuts.h"
 
 #include <libfm-qt6/core/bookmarks.h>
@@ -198,13 +197,6 @@ class DialogSkinTest : public QObject {
             {QStringLiteral("bulkrename"), [](QWidget* o) -> QDialog* { return new PCManFM::BulkRenameDialog(o); }},
             {QStringLiteral("launcher"), [](QWidget* o) -> QDialog* { return new PCManFM::DesktopEntryDialog(o); }},
             {QStringLiteral("preferences"), [](QWidget* o) -> QDialog* { return new PCManFM::PreferencesDialog(QString(), o); }},
-            {QStringLiteral("about"), [](QWidget* o) -> QDialog* {
-                auto* d = new QDialog(o);
-                Ui::AboutDialog ui;
-                ui.setupUi(d);
-                ui.version->setText(QStringLiteral("Versão: 0.1.0-preview.1"));
-                return d;
-            }},
             {QStringLiteral("shortcuts"), [](QWidget* o) -> QDialog* {
                 auto* d = new QDialog(o);
                 Ui::HiddenShortcutsDialog ui;

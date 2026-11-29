@@ -1,12 +1,12 @@
-.TH PCManFM-Qt "1" "September 2014" "@CMAKE_PROJECT_NAME@ @GREKTO_EXPLORER_VERSION@" "User Commands"
+.TH ExplorerQt "1" "2026" "@CMAKE_PROJECT_NAME@ @EXPLORERQT_VERSION@" "User Commands"
 .SH NAME
-PCManFM-Qt \- A lightweight Qt-based file manager for X Window.
+ExplorerQt \- native file manager for Linux with the Windows 11 Explorer interface.
 .SH SYNOPSIS
-pcmanfm\-qt [OPTION...] [FILE1, FILE2,...]
+explorerqt [OPTION...] [FILE1, FILE2,...]
 .SH DESCRIPTION
-PCMan File Manager Qt (\fBPCManFM-Qt\fP) is an extremely fast, lightweight, yet
-feature-rich file manager with tabbed browsing. It is the default file manager
-for the lightweight desktop environment \fBLXQt\fP.
+\fBExplorerQt\fP is a native file manager for Linux with the look and behaviour of the
+Windows 11 Explorer, built with Qt Widgets. It is an independent project, not affiliated
+with Microsoft, and a derivative of PCManFM-Qt and libfm-qt (LXQt project).
 .SH OPTIONS
 .SS "Help Options:"
 .TP
@@ -18,10 +18,10 @@ Show help options
 Set name of configuration profile
 .TP
 \fB\-d\fR, \fB\-\-daemon\-mode\fR
-Run PCManFM as a daemon
+Run ExplorerQt as a daemon
 .TP
 \fB\-\-quit\fR
-Quit PCManFM
+Quit ExplorerQt
 .TP
 \fB\-\-desktop\fR
 Launch desktop manager
@@ -47,5 +47,5 @@ Open new window
 \fB\-f\fR, \fB\-\-find\-files\fR
 Open Find Files utility
 .SH "AUTHORS"
-.B pcmanfm-qt
-was primarily written by Hong Jen Yee (PCMan) <pcman.tw@gmail.com>.
+.B ExplorerQt
+is derived from PCManFM-Qt, which was primarily written by Hong Jen Yee (PCMan) <pcman.tw@gmail.com>.

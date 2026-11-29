@@ -39,9 +39,9 @@ class PrivateRuntime(unittest.TestCase):
             main.write_text('#include <stdio.h>\nextern int fixture_value(void);\n'
                             'int main(void) { FILE *f=fopen("' + str(marker) + '","w"); '
                             'if (!f) return 2; fclose(f); return fixture_value()!=7; }\n')
-            binary = root / '.state/install/bin/win11-explorer-qt'
+            binary = root / '.state/install/bin/explorerqt'
             binary.parent.mkdir(parents=True)
-            manifest = root / '.state/install/share/win11-explorer-qt/private-libfm-runtime.txt'
+            manifest = root / '.state/install/share/explorerqt/private-libfm-runtime.txt'
             manifest.parent.mkdir(parents=True)
             manifest.write_text(str(artifact) + '\n')
             subprocess.run(['cc', str(main), str(artifact), '-o', str(binary)],

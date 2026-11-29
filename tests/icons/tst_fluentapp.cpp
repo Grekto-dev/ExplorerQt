@@ -154,7 +154,7 @@ private Q_SLOTS:
         QApplication::setPalette(p);
         QVERIFY2(g_app->settings().useFallbackIconTheme(), "the system theme must have been empty/hicolor for this test to mean anything");
         g_app->parseArgs();                                         // as exec(), with the legacy default FallbackIconThemeName
-        QCOMPARE(g_app->settings().fallbackIconThemeName(), QStringLiteral("win11-explorer-qt"));
+        QCOMPARE(g_app->settings().fallbackIconThemeName(), QStringLiteral("explorerqt"));
         QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));
         QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-fluent"));
         // views and places resolve names through that theme: the sidebar "home" glyph is the Fluent one
@@ -250,7 +250,7 @@ int main(int argc, char** argv) {
     // A stray per-user directory with synthetic SVGs must not influence the app (the app has no per-user icon pack):
     // every case below, and the real Application::init(), run with it present. The name is built at run time.
     {
-        const QString stray = config.filePath(QStringLiteral("win11-explorer-qt/") + QStringLiteral("folder") + QStringLiteral("11-personal"));
+        const QString stray = config.filePath(QStringLiteral("explorerqt/") + QStringLiteral("folder") + QStringLiteral("11-personal"));
         if(!QDir().mkpath(stray)) return 2;
         const QByteArray svg = QByteArrayLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\">"
                                                  "<rect x=\"2\" y=\"6\" width=\"28\" height=\"20\" fill=\"#01fe02\"/></svg>");
@@ -259,7 +259,7 @@ int main(int argc, char** argv) {
     }
     // Own the process environment: no desktop platform theme (it would supply a system icon theme / colour scheme),
     // no GTK/style overrides, and NO session bus. With a bus, Application is only the primary instance if nobody else
-    // (the installed app, another test, a second copy of this one) holds org.grekto.Win11ExplorerQt; otherwise
+    // (the installed app, another test, a second copy of this one) holds org.grekto.ExplorerQt; otherwise
     // parseCommandLineArgs() forwards over D-Bus and nothing below is exercised. An unreachable address makes the
     // Application run standalone as primary (its documented no-bus path).
     // FLUENT_APP_PLATFORMTHEME=gnome reproduces a desktop whose platform theme turns the dialog-button icons on (Cinnamon / GNOME)

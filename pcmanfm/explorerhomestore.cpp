@@ -25,7 +25,7 @@ QString defaultPath() {
     if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) {
         return app->settings().profileDir(app->settings().profileName()) + QStringLiteral("/home.conf");
     }
-    return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/win11-explorer-qt/default/home.conf");
+    return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/explorerqt/default/home.conf");
 }
 }  // namespace
 

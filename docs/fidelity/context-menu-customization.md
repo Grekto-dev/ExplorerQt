@@ -67,7 +67,7 @@ Com a configuração de fábrica o menu fica **bit a bit** como antes (o motor r
 
 ```json
 {
-  "schema": "win11-explorer-qt.context-menu",
+  "schema": "explorerqt.context-menu",
   "schemaVersion": 1,
   "menus": {
     "item": [
@@ -93,7 +93,7 @@ Com a configuração de fábrica o menu fica **bit a bit** como antes (o motor r
 
 ## Persistência
 
-`<config>/win11-explorer-qt/<perfil>/context-menu.json`. Escrita atômica (`QSaveFile`: temporário + rename), o arquivo anterior **que ainda é válido** vira
+`<config>/explorerqt/<perfil>/context-menu.json`. Escrita atômica (`QSaveFile`: temporário + rename), o arquivo anterior **que ainda é válido** vira
 `context-menu.json.bak` (um arquivo corrompido nunca substitui um backup bom: ele é guardado como `context-menu.json.corrupt`), validação antes de gravar (uma
 configuração inválida não chega ao disco). Arquivo, `.bak` e `.corrupt` em **0600** e as pastas criadas em **0700**, qualquer que seja o umask. **Leitura tolerante**: arquivo ausente,
 grande demais, malformado, inválido ou de versão futura ⇒ menu de fábrica + aviso (`qWarning` e faixa no topo do editor); o arquivo ruim

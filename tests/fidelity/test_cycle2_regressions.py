@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Cycle-2 regressions: synthetic sandbox only, never Windows evidence."""
 import copy
 import hashlib
