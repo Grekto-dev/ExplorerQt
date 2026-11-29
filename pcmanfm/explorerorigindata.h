@@ -5,7 +5,7 @@
 namespace ExplorerOriginData {
 inline constexpr const char* kBaseTag = "2.4.1";
 inline constexpr const char* kBaseCommit = "56312ce4a0";
-inline constexpr const char* kMeasuredAt = "3826715726";
+inline constexpr const char* kMeasuredAt = "5bf47e9c50";
 inline constexpr int kBaseFiles = 43;
 inline constexpr int kBaseLines = 17542;
 inline constexpr int kHeadFiles = 152;
@@ -25,10 +25,10 @@ inline constexpr int kDiffDeletions = 3450;
 inline constexpr int kPatchAdded = 574;
 inline constexpr int kPatchRemoved = 57;
 inline constexpr int kTestFiles = 123;
-inline constexpr int kTestLines = 62353;
+inline constexpr int kTestLines = 62355;
 inline constexpr int kCtestEntries = 235;
 inline constexpr int kUpstreamCommits = 1757;
-inline constexpr int kOwnCommits = 702;
+inline constexpr int kOwnCommits = 704;
 inline constexpr int kPatches = 5;
 inline constexpr double kPctNewLines = 71.8;
 inline constexpr double kPctOriginalOfHead = 28.2;
