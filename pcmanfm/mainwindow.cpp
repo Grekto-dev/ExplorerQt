@@ -43,6 +43,7 @@
 #include <QDebug>
 #include <QTreeView>
 #include "explorerstyle_nav.h"
+#include "explorerfolderviews.h"
 #include <QHeaderView>
 
 #include "tabpage.h"
@@ -1698,6 +1699,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
         navWidthSave_->stop();
         if(sNavWidthPersistence) settings.save();
     }
+    ExplorerFolderViews::instance()->flush();   // a column drag ended less than 300 ms ago
     if(settings.rememberWindowSize()) {
         settings.setLastWindowMaximized(isMaximized());
 
