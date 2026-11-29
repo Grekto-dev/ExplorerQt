@@ -29,18 +29,18 @@ O número é gravado em arquivo e **nunca é calculado quando o programa roda**.
 | Medida | Valor |
 |---|---|
 | Base (último commit do upstream) | `56312ce4a0` (tag 2.4.1), 1.757 commits do upstream |
-| Medido no commit | `25d98dba40` (669 commits do projeto depois da base) |
+| Medido no commit | `3826715726` (702 commits do projeto depois da base) |
 | Fonte do aplicativo na base (`pcmanfm/*.{cpp,h,ui}`) | 43 arquivos, 17.542 linhas |
-| Fonte do aplicativo agora | 150 arquivos, 57.714 linhas |
-| Linhas ainda originais (blame -w -M -C) | 16.641 (28,8 % do código atual) |
-| Linhas novas | 41.073 (71,2 % do código atual) |
-| Linhas não vazias novas | 72,1 % |
+| Fonte do aplicativo agora | 152 arquivos, 59.134 linhas |
+| Linhas ainda originais (blame -w -M -C) | 16.647 (28,2 % do código atual) |
+| Linhas novas | 42.487 (71,8 % do código atual) |
+| Linhas não vazias novas | 72,8 % |
 | Do código da base, ainda presente | 94,9 % das 17.542 linhas |
-| Só o que é compilado (listado em `pcmanfm/CMakeLists.txt`) | 93 arquivos, 46.581 linhas, 78,5 % novas |
-| Arquivos novos / removidos | 108 / 1 |
+| Só o que é compilado (listado em `pcmanfm/CMakeLists.txt`) | 95 arquivos, 47.879 linhas, 79,1 % novas |
+| Arquivos novos / removidos | 110 / 1 |
 | Arquivos do upstream: idênticos / alterados / reescritos (< 50 % original) | 13 / 29 / 5 |
-| `git diff --shortstat` base..atual em `pcmanfm/` | +60.012 −3.458 linhas |
-| Testes | 119 arquivos, 60.461 linhas, ~1.643 funções de teste, 227 entradas de CTest (o upstream não tinha testes) |
+| `git diff --shortstat` base..atual em `pcmanfm/` | +61.472 −3.450 linhas |
+| Testes | 123 arquivos, 62.353 linhas, ~1.699 funções de teste, 235 entradas de CTest (o upstream não tinha testes) |
 | Patches locais da libfm-qt | 5 (+574 −57 linhas) |
 <!-- origin-stats:end -->
 
