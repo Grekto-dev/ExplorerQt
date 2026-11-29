@@ -3,6 +3,7 @@
 #include "explorerhomestore.h"
 #include "application.h"
 #include "settings.h"
+#include "explorerasyncsave.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -32,12 +33,12 @@ QString defaultPath() {
 ExplorerHomeStore::ExplorerHomeStore(const QString& path, QObject* parent) : QObject(parent), path_(path.isEmpty() ? defaultPath() : path) {
     saveTimer_.setSingleShot(true);
     saveTimer_.setInterval(1500);
-    connect(&saveTimer_, &QTimer::timeout, this, &ExplorerHomeStore::flush);
+    connect(&saveTimer_, &QTimer::timeout, this, &ExplorerHomeStore::flush);   // (written by the writer thread when the application enabled it)
     load();
 }
 
 ExplorerHomeStore::~ExplorerHomeStore() {
-    if(dirty_) flush();
+    if(dirty_) flushNow();
     if(sDefault == this) sDefault = nullptr;
 }
 
@@ -45,6 +46,9 @@ ExplorerHomeStore* ExplorerHomeStore::instance() {
     if(sOverride) return sOverride;
     if(!sDefault) {
         sDefault = new ExplorerHomeStore(QString(), QCoreApplication::instance());   // flushed when the application object dies
+        if(QCoreApplication::instance()) {
+            QObject::connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, sDefault, [] { if(sDefault) sDefault->flushNow(); });
+        }
     }
     return sDefault;
 }
@@ -90,43 +94,58 @@ void ExplorerHomeStore::load() {
     s.endArray();
 }
 
+// The timer's write: the data is copied here (a consistent snapshot) and written by the writer thread (w28 B6). flushNow() is the
+// synchronous one: quit, destructor, tests.
 void ExplorerHomeStore::flush() {
     saveTimer_.stop();
     if(!dirty_) return;
     dirty_ = false;
-    QDir().mkpath(QFileInfo(path_).absolutePath());
+    Snapshot snap;
+    snap.showRecent = showRecent_; snap.showFrequent = showFrequent_; snap.favorites = favorites_; snap.unpinnedKnown = unpinnedKnown_;
+    snap.clearedBefore = clearedBefore_; snap.frequent = frequent_; snap.opened = opened_; snap.removed = removed_;
+    const QString path = path_;
+    ExplorerAsyncSave::run([path, snap] { writeSnapshot(path, snap); });
+}
+
+void ExplorerHomeStore::flushNow() {
+    flush();
+    ExplorerAsyncSave::waitIdle();
+}
+
+void ExplorerHomeStore::writeSnapshot(const QString& path, const Snapshot& snap) {
+    QDir().mkpath(QFileInfo(path).absolutePath());
     // w20 (H4): this file is a usage history (opened files, frequent folders): owner only, from the first byte (the file exists with 0600 before
     // QSettings' atomic rename, which keeps the permissions of the file it replaces) and again after the write.
     const QFile::Permissions ownerOnly = QFileDevice::ReadOwner | QFileDevice::WriteOwner;
-    if(!QFileInfo::exists(path_)) {
-        QFile created(path_);
+    if(!QFileInfo::exists(path)) {
+        QFile created(path);
         if(created.open(QIODevice::WriteOnly)) created.setPermissions(ownerOnly);
     }
-    QSettings s(path_, QSettings::IniFormat);
+    QSettings s(path, QSettings::IniFormat);
     s.clear();
-    s.setValue(QStringLiteral("Privacy/ShowRecentFiles"), showRecent_);
-    s.setValue(QStringLiteral("Privacy/ShowFrequentFolders"), showFrequent_);
-    s.setValue(QStringLiteral("Favorites/Items"), favorites_);
-    s.setValue(QStringLiteral("Quick/UnpinnedKnown"), unpinnedKnown_);
-    s.setValue(QStringLiteral("History/ClearedBefore"), clearedBefore_.isValid() ? clearedBefore_.toSecsSinceEpoch() : 0);
-    s.beginWriteArray(QStringLiteral("Frequent"), frequent_.size());
-    for(int i = 0; i < frequent_.size(); ++i) {
+    s.setValue(QStringLiteral("Privacy/ShowRecentFiles"), snap.showRecent);
+    s.setValue(QStringLiteral("Privacy/ShowFrequentFolders"), snap.showFrequent);
+    s.setValue(QStringLiteral("Favorites/Items"), snap.favorites);
+    s.setValue(QStringLiteral("Quick/UnpinnedKnown"), snap.unpinnedKnown);
+    s.setValue(QStringLiteral("History/ClearedBefore"), snap.clearedBefore.isValid() ? snap.clearedBefore.toSecsSinceEpoch() : 0);
+    s.beginWriteArray(QStringLiteral("Frequent"), snap.frequent.size());
+    for(int i = 0; i < snap.frequent.size(); ++i) {
         s.setArrayIndex(i);
-        s.setValue(QStringLiteral("uri"), frequent_.at(i).uri);
-        s.setValue(QStringLiteral("count"), frequent_.at(i).count);
-        s.setValue(QStringLiteral("last"), frequent_.at(i).last.toSecsSinceEpoch());
+        s.setValue(QStringLiteral("uri"), snap.frequent.at(i).uri);
+        s.setValue(QStringLiteral("count"), snap.frequent.at(i).count);
+        s.setValue(QStringLiteral("last"), snap.frequent.at(i).last.toSecsSinceEpoch());
     }
     s.endArray();
-    s.beginWriteArray(QStringLiteral("Opened"), opened_.size());
-    for(int i = 0; i < opened_.size(); ++i) {
+    s.beginWriteArray(QStringLiteral("Opened"), snap.opened.size());
+    for(int i = 0; i < snap.opened.size(); ++i) {
         s.setArrayIndex(i);
-        s.setValue(QStringLiteral("uri"), opened_.at(i).uri);
-        s.setValue(QStringLiteral("when"), opened_.at(i).when.toSecsSinceEpoch());
+        s.setValue(QStringLiteral("uri"), snap.opened.at(i).uri);
+        s.setValue(QStringLiteral("when"), snap.opened.at(i).when.toSecsSinceEpoch());
     }
     s.endArray();
-    s.beginWriteArray(QStringLiteral("Removed"), removed_.size());
+    s.beginWriteArray(QStringLiteral("Removed"), snap.removed.size());
     int i = 0;
-    for(auto it = removed_.constBegin(); it != removed_.constEnd(); ++it, ++i) {
+    for(auto it = snap.removed.constBegin(); it != snap.removed.constEnd(); ++it, ++i) {
         s.setArrayIndex(i);
         s.setValue(QStringLiteral("uri"), it.key());
         s.setValue(QStringLiteral("when"), it.value().toSecsSinceEpoch());
@@ -134,7 +153,7 @@ void ExplorerHomeStore::flush() {
     s.endArray();
     s.sync();
     const QFile::Permissions others = QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther;
-    if(QFile::permissions(path_) & others) QFile::setPermissions(path_, ownerOnly);
+    if(QFile::permissions(path) & others) QFile::setPermissions(path, ownerOnly);
 }
 
 void ExplorerHomeStore::scheduleSave() {

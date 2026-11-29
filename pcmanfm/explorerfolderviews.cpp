@@ -3,6 +3,7 @@
 #include "explorerfolderviews.h"
 #include "application.h"
 #include "settings.h"
+#include "explorerasyncsave.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -195,11 +196,18 @@ bool ExplorerFolderViews::write() {
         QFile::rename(name, name + QStringLiteral(".bak"));
         keepOldFile_ = false;
     }
-    QSaveFile out(name);   // temp file + rename: never a half-written store
-    if(!out.open(QIODevice::WriteOnly)) return false;
-    out.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
-    out.write(QJsonDocument(root).toJson(QJsonDocument::Compact));
-    return out.commit();
+    const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);
+    const auto writeFile = [name, bytes]() -> bool {
+        QSaveFile out(name);   // temp file + rename: never a half-written store
+        if(!out.open(QIODevice::WriteOnly)) return false;
+        out.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+        out.write(bytes);
+        return out.commit();
+    };
+    // w28 (B6): the commit ends in fdatasync (6-34 ms): the writer thread does it when the application enabled it (the document above is already
+    // a snapshot); the result of a deferred write is not known here
+    if(ExplorerAsyncSave::enabled()) { ExplorerAsyncSave::run([writeFile] { writeFile(); }); return true; }
+    return writeFile();
 }
 
 void ExplorerFolderViews::scheduleWrite() {
@@ -216,6 +224,7 @@ void ExplorerFolderViews::scheduleWrite() {
 
 void ExplorerFolderViews::flush() {
     if(dirty_) write();
+    ExplorerAsyncSave::waitIdle();   // (a deferred write of an earlier change is on disk when this returns)
 }
 
 bool ExplorerFolderViews::remember(const QString& key, const QByteArray& mode, int sortColumn, int sortOrder) {

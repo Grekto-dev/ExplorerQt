@@ -12,6 +12,8 @@
 #include "explorermemtrim.h"
 #include "explorerdatetime.h"
 #include "explorerwindowsicons.h"
+#include "explorerasyncsave.h"
+#include "explorerhomestore.h"
 #include <QBuffer>
 #include <QCryptographicHash>
 #include <QRandomGenerator>
@@ -688,7 +690,111 @@ private Q_SLOTS:
         QVERIFY(stamped < full);
     }
 
+    // ---- B6: settings writes without a disk wait on the GUI thread ----------------------------------------------------------------------
+private:
+    struct AsyncOn {   // the real application enables the writer in main(); a slow disk is a sleep in the writer thread
+        explicit AsyncOn(int delayMs) { ExplorerAsyncSave::waitIdle(); ExplorerAsyncSave::setEnabled(true); ExplorerAsyncSave::setJobDelayForTests(delayMs); }
+        ~AsyncOn() { ExplorerAsyncSave::waitIdle(); ExplorerAsyncSave::setJobDelayForTests(0); ExplorerAsyncSave::setEnabled(false); }
+    };
+    static QByteArray slurp(const QString& path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); }
+    static QFileDevice::Permissions strangers(const QString& path) { return QFileInfo(path).permissions() & (QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther); }
 
+private Q_SLOTS:
+    void theDebouncedSettingsSaveReturnsBeforeTheDiskIsDone() {
+        auto& st = static_cast<Application*>(qApp)->settings();
+        const QString file = st.profileDir(st.profileName()) + u"/settings.conf"_s;
+        st.setNavPaneWidth(301);
+        QVERIFY(st.save());   // the plain save is still synchronous
+        QVERIFY2(slurp(file).contains("NavPaneWidth=301"), "the synchronous save writes at once");
+        const QFileDevice::Permissions modeOfSyncSave = strangers(file);
+        {
+            AsyncOn on(400);
+            st.setNavPaneWidth(302);
+            QElapsedTimer t;
+            t.start();
+            st.saveDeferred();
+            const qint64 ms = t.elapsed();
+            QVERIFY2(ms < 200, qPrintable(QStringLiteral("saveDeferred took %1 ms while the writer needs 400").arg(ms)));
+            QVERIFY2(!slurp(file).contains("NavPaneWidth=302"), "the file is written by the writer, later");
+            ExplorerAsyncSave::waitIdle();
+            QVERIFY2(slurp(file).contains("NavPaneWidth=302"), "after waitIdle() the change is on disk");
+            QVERIFY(ExplorerAsyncSave::writerThreadIdForTests() != 0);
+            QVERIFY(ExplorerAsyncSave::writerThreadIdForTests() != static_cast<unsigned long>(pthread_self()));
+            QCOMPARE(strangers(file), modeOfSyncSave);   // the file keeps the mode the synchronous save gives it
+            // two quick deferred saves: the LAST values win, in order
+            st.setNavPaneWidth(303); st.saveDeferred();
+            st.setNavPaneWidth(304); st.saveDeferred();
+            ExplorerAsyncSave::waitIdle();
+            QVERIFY(slurp(file).contains("NavPaneWidth=304"));
+        }
+        st.setNavPaneWidth(301);
+        st.save();
+    }
+    void theHomeStoreAndTheFolderViewsStoreWriteOffTheGuiThread() {
+        QTemporaryDir d(QDir::tempPath() + u"/w28h-XXXXXX"_s);
+        QVERIFY(d.isValid());
+        const QString homeFile = d.filePath(u"home.conf"_s), viewsFile = d.filePath(u"views.json"_s);
+        AsyncOn on(300);
+        ExplorerHomeStore home(homeFile);
+        ExplorerFolderViews views(viewsFile);
+        QElapsedTimer t;
+        t.start();
+        home.setShowRecent(false);
+        home.flush();
+        views.remember(u"/some/folder"_s, QByteArray("details"), 2, int(Qt::DescendingOrder));
+        const qint64 ms = t.elapsed();
+        QVERIFY2(ms < 200, qPrintable(QString::number(ms)));
+        QVERIFY(!QFileInfo::exists(homeFile) && !QFileInfo::exists(viewsFile));   // nothing reached the disk yet: the writer is "slow"
+        ExplorerAsyncSave::waitIdle();
+        QVERIFY(slurp(homeFile).contains("ShowRecentFiles=false"));
+        QCOMPARE(strangers(homeFile), QFileDevice::Permissions());
+        QVERIFY2(slurp(viewsFile).contains("/some/folder"), slurp(viewsFile).constData());
+        QCOMPARE(strangers(viewsFile), QFileDevice::Permissions());
+        // what was written is what a fresh store reads
+        ExplorerHomeStore again(homeFile);
+        QVERIFY(!again.showRecent());
+        ExplorerFolderViews fresh(viewsFile);
+        const auto e = fresh.lookup(u"/some/folder"_s);
+        QVERIFY(e && e->mode == "details" && e->sortColumn == 2 && e->sortOrder == int(Qt::DescendingOrder));
+        // the debounce path of the views store (a column drag) is deferred too, and flush() leaves it on disk
+        ExplorerFolderViews::Columns cols;
+        cols.widths.insert(0, 333);
+        QVERIFY(views.rememberColumns(u"/some/folder"_s, cols));
+        views.flush();
+        ExplorerFolderViews fresh2(viewsFile);
+        QVERIFY(fresh2.columnsFor(u"/some/folder"_s));
+        QCOMPARE(fresh2.columnsFor(u"/some/folder"_s)->widths.value(0), 333);
+    }
+    void closingRightAfterAChangePersistsEverything() {
+        auto& app = *static_cast<Application*>(qApp);
+        auto& st = app.settings();
+        const QString settingsFile = st.profileDir(st.profileName()) + u"/settings.conf"_s;
+        auto* home = ExplorerHomeStore::instance();
+        const QString homeFile = home->filePath();
+        const QString viewsKey = u"/closing/folder"_s;
+        const QString viewsStoreFile = st.profileDir(st.profileName()) + u"/folder-views.json"_s;
+        AsyncOn on(250);
+        auto w = open(mk(u"b6-close"_s));
+        QVERIFY(w);
+        st.setNavPaneWidth(311);
+        st.saveDeferred();                                   // the debounce fired a moment ago
+        home->setShowRecent(!home->showRecent());            // a change still waiting for its 1.5 s timer
+        ExplorerFolderViews::instance()->remember(viewsKey, QByteArray("xl"));
+        const bool recent = home->showRecent();
+        QElapsedTimer t;
+        t.start();
+        w->close();
+        w.reset();
+        QVERIFY(QMetaObject::invokeMethod(QCoreApplication::instance(), "aboutToQuit", Qt::DirectConnection));   // the application is quitting right after
+        QVERIFY2(t.elapsed() >= 200, "quit waited for the writer");
+        QVERIFY(slurp(settingsFile).contains("NavPaneWidth=311"));
+        QVERIFY2(slurp(homeFile).contains(recent ? "ShowRecentFiles=true" : "ShowRecentFiles=false"), slurp(homeFile).constData());
+        QVERIFY(slurp(viewsStoreFile).contains("/closing/folder"));
+        home->setShowRecent(true);
+        home->flushNow();
+        st.setNavPaneWidth(0);
+        st.save();
+    }
 };
 
 int main(int argc, char** argv) {

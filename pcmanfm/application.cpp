@@ -73,6 +73,7 @@
 #include <QGuiApplication>
 #include "xdgdir.h"
 #include "explorermemtrim.h"
+#include "explorerasyncsave.h"
 #include "connectserverdialog.h"
 
 #include <X11/Xlib.h>
@@ -540,7 +541,9 @@ void Application::onUserDirsChanged() {
 void Application::onAboutToQuit() {
     qDebug("aboutToQuit");
 
+    ExplorerAsyncSave::waitIdle();   // w28 (B6): a deferred write of the debounce is on disk before the final (synchronous) one
     settings_.save();
+    ExplorerAsyncSave::shutdown();
 }
 
 // D-11: settings were only written in aboutToQuit, so a crash lost window size/tabs.
@@ -557,7 +560,7 @@ void Application::scheduleSettingsSave() {
 }
 
 void Application::saveSettingsNow() {
-    settings_.save();
+    settings_.saveDeferred();   // w28 (B6): no fdatasync wait on the GUI thread (flushed at quit, see onAboutToQuit)
 }
 
 void Application::cleanPerFolderConfig() {
