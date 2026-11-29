@@ -43,8 +43,8 @@ Margens: 16 px → 0 (a tinta enche a caixa), 24 px → 2 px (0,917), ≥ 32 px 
 `pcmanfm/explorericonframe.{h,cpp}` (`IconFrame::normalize`) é o único ponto: `ThemedSvgEngine::rasterize` (`explorericons.cpp`), depois que a camada
 respondeu e antes de pintar.
 
-- **Categorias** (`tools/icons/gen_icon_frames.py` → `pcmanfm/explorericonframe_table.inc`, 184 nomes entre papéis e apelidos freedesktop): `Folha`,
-  `Pasta`, `Equipamento`, `Aplicativo`; os glifos da interface (barra de comandos, navegação, janela, expansores, emblemas) **não** são tocados (tamanhos exatos).
+- **Categorias** (`tools/icons/gen_icon_frames.py` → `pcmanfm/explorericonframe_table.inc`, 183 nomes entre papéis e apelidos freedesktop): `Folha`,
+  `Pasta`, `Equipamento`, `Aplicativo`; os glifos da interface (barra de comandos, navegação, janela, expansores, emblemas e a casa `home` de Início/barra de endereços) **não** são tocados (tamanhos exatos; a geometria medida da barra de endereços depende disso).
 - **Quadro**: a maior dimensão da tinta mede `frameFraction(categoria, px)` · caixa (1,0 até 16 px; 0,917 a 24; 0,875 de 32 em diante; `Aplicativo` + 6,25 %
   com no máximo `(px-2)/px`), proporção mantida, centrada. Folha de retrato → altura = quadro; pasta/equipamento → largura (ou altura) = quadro.
 - **Reescala a FONTE, nunca um bitmap pronto**: o vetor é redesenhado no tamanho que põe a tinta no quadro; do `.ico` se usa o quadro mais próximo **maior**
@@ -116,3 +116,10 @@ O contorno do `file-ps1` a 106 px: 103×106 → 91×93 (a ilustração de 1,0 da
   centro dentro de 1 px, sem tinta fora da caixa nem encostada (≥ 32 px), sem desfoque, faixa de área limitada, glifos sem quadro, proporção mantida, **nenhum `.ico`
   gravado** (hash da árvore igual), caminho do libfm e troca de tema ao vivo. RED: `W25_MUTATE_NOFRAME=1` (quadro desligado) → 14 falhas de 21; GREEN: 21/21.
 - `tools/icons/gen_icon_frames.py --check` (CTest `icon-frames-table`).
+
+## Cache ccru e o cache real
+
+`W25_REAL_ICONS=<dir do icons-windows> tst_iconsizing theWindowsThemeFitsEveryFileRoleToItsFrame` roda a mesma verificação com os 41 `.ico` reais baixados (a cópia verificada
+do cache do perfil `visual-preview`): 8/8 (claro/escuro × DPR 1, 1,5, 2). Um processo a mais de cache: `ExplorerIcons::icon()` cria um motor por chamada, por isso as imagens
+enquadradas ficam num cache do processo (chave: papel, caixa, esquema, camada, estado, época do tema). Sem ele a página de Preferências levava ~280 s no teste
+`windows-theme` (cada ícone refeito a cada pintura); com ele o teste inteiro leva ~55 s.
