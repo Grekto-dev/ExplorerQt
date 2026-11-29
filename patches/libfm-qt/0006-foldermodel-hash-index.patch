@@ -1,0 +1,138 @@
+--- a/src/foldermodel.h
++++ b/src/foldermodel.h
+@@ -26,6 +26,7 @@
+ #include <QItemSelection>
+ #include <QIcon>
+ #include <QImage>
++#include <QHash>
+ #include <QList>
+ #include <vector>
+ #include <utility>
+@@ -127,6 +128,20 @@
+     QList<FolderModelItem>::iterator findItemByFileInfo(const Fm::FileInfo* info, int* row);
+ 
+ private:
++    // Hash index of findItemByFileInfo() (w28, B1): FileInfo pointer -> row of the item that shows it. Without it every thumbnail that arrives
++    // and every changed file scanned the whole list: O(n^2) for a folder of 50 000 files. The index answers exactly what the linear scan
++    // answered (the FIRST row whose info is that pointer, nothing for a pointer that is not shown):
++    //  * appended rows are added to it, a replaced info swaps its key, removeAll() empties it;
++    //  * a removed row shifts the rows behind it, so the index is dropped and rebuilt (one pass) by the next lookup;
++    //  * should one pointer ever be shown twice the index is not one-to-one: it is switched off (linear scan, as before) until removeAll().
++    void rebuildInfoIndex();
++    void indexAppended(int row);
++    void indexReplaced(int row, const Fm::FileInfo* oldInfo, const Fm::FileInfo* newInfo);
++    QHash<const Fm::FileInfo*, int> infoRows_;
++    bool infoIndexValid_ = true;      // an empty model has a valid (empty) index
++    bool infoIndexDuplicates_ = false;
++
++private:
+     QString makeTooltip(FolderModelItem* item) const;
+     void updateCutFilesSet();
+ 
+--- a/src/foldermodel.cpp
++++ b/src/foldermodel.cpp
+@@ -98,6 +98,7 @@
+         }
+ 
+         items.append(item);
++        indexAppended(items.size() - 1);
+     }
+     endInsertRows();
+ 
+@@ -115,6 +116,7 @@
+         if(it != items.end()) {
+             FolderModelItem& item = *it;
+             // try to update the item
++            indexReplaced(row, item.info.get(), newInfo.get());
+             item.info = newInfo;
+             item.thumbnails.clear();
+             QModelIndex index = createIndex(row, 0, &item);
+@@ -133,6 +135,7 @@
+         if(it != items.end()) {
+             beginRemoveRows(QModelIndex(), row, row);
+             items.erase(it);
++            infoIndexValid_ = false;   // the rows behind the removed one moved up: the next lookup rebuilds the index
+             endRemoveRows();
+         }
+     }
+@@ -169,6 +172,7 @@
+     for(auto& info : files) {
+         FolderModelItem item(info);
+         items.append(item);
++        indexAppended(items.size() - 1);
+     }
+     endInsertRows();
+ }
+@@ -268,6 +272,9 @@
+     }
+     beginRemoveRows(QModelIndex(), 0, items.size() - 1);
+     items.clear();
++    infoRows_.clear();
++    infoIndexValid_ = true;
++    infoIndexDuplicates_ = false;
+     endRemoveRows();
+ }
+ 
+@@ -480,7 +487,62 @@
+     return items.end();
+ }
+ 
++void FolderModel::rebuildInfoIndex() {
++    infoRows_.clear();
++    infoRows_.reserve(items.size());
++    for(int i = 0; i < items.size(); ++i) {
++        const Fm::FileInfo* key = items.at(i).info.get();
++        const auto size = infoRows_.size();
++        infoRows_.insert(key, i);
++        if(infoRows_.size() == size) {   // the same pointer on two rows: not one-to-one
++            infoIndexDuplicates_ = true;
++            break;
++        }
++    }
++    infoIndexValid_ = true;
++}
++
++void FolderModel::indexAppended(int row) {
++    if(!infoIndexValid_ || infoIndexDuplicates_) {
++        return;
++    }
++    const Fm::FileInfo* key = items.at(row).info.get();
++    if(infoRows_.contains(key)) {
++        infoIndexDuplicates_ = true;
++        return;
++    }
++    infoRows_.insert(key, row);
++}
++
++void FolderModel::indexReplaced(int row, const Fm::FileInfo* oldInfo, const Fm::FileInfo* newInfo) {
++    if(!infoIndexValid_ || infoIndexDuplicates_) {
++        return;
++    }
++    const auto old = infoRows_.find(oldInfo);
++    if(old != infoRows_.end() && old.value() == row) {
++        infoRows_.erase(old);
++    }
++    if(infoRows_.contains(newInfo)) {
++        infoIndexDuplicates_ = true;
++        return;
++    }
++    infoRows_.insert(newInfo, row);
++}
++
+ QList< FolderModelItem >::iterator FolderModel::findItemByFileInfo(const Fm::FileInfo* info, int* row) {
++    if(!infoIndexDuplicates_) {
++        if(!infoIndexValid_) {
++            rebuildInfoIndex();
++        }
++        if(!infoIndexDuplicates_) {
++            const auto found = infoRows_.constFind(info);
++            if(found == infoRows_.constEnd()) {
++                return items.end();
++            }
++            *row = found.value();
++            return items.begin() + *row;
++        }
++    }
+     QList<FolderModelItem>::iterator it = items.begin();
+     int i = 0;
+     while(it != items.end()) {
