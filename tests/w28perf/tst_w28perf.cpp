@@ -110,6 +110,30 @@ private Q_SLOTS:
         }
     }
 
+    // ---- C2 (F2): switching the view mode deletes the old child view; nothing may reach the filters of the dying widget ----------------
+    void switchingTheViewModeKeepsTheFiltersOfTheNewChild() {
+        auto w = open(mk(u"c2"_s));
+        QVERIFY(w);
+        auto* page = w->currentPage();
+        for(int round = 0; round < 3; ++round) {
+            for(auto mode : {Fm::FolderView::IconMode, Fm::FolderView::DetailedListMode, Fm::FolderView::CompactMode, Fm::FolderView::ThumbnailMode, Fm::FolderView::DetailedListMode}) {
+                QPointer<QAbstractItemView> before = page->folderView()->childView();
+                page->setViewMode(mode);
+                QCoreApplication::processEvents();
+                QCOMPARE(page->folderView()->viewMode(), mode);
+                QVERIFY(page->folderView()->childView());
+                if(mode == Fm::FolderView::DetailedListMode) QVERIFY(qobject_cast<QTreeView*>(page->folderView()->childView()));
+                else QVERIFY(qobject_cast<QListView*>(page->folderView()->childView()));
+                Q_UNUSED(before);
+            }
+        }
+        // the empty-folder label (View::eventFilter's Resize hook) still follows the NEW child's viewport
+        auto* label = page->folderView()->findChild<QLabel*>(u"explorerEmptyLabel"_s);
+        QVERIFY(label);
+        QTRY_VERIFY(label->isVisible());
+        QCOMPARE(label->parentWidget(), page->folderView()->childView()->viewport());
+    }
+
 
 };
 

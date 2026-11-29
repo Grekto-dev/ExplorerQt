@@ -1400,6 +1400,12 @@ void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
         }
     }
     Fm::FolderView::ViewMode prevMode = folderView_->viewMode();
+    if(prevMode != mode) {   // w28 (UBSan F2): the old child view may be deleted inside setViewMode(); see View::setViewMode (the filters are put back below)
+        if(auto* old = folderView_->childView()) {
+            old->removeEventFilter(this);
+            if(old->viewport()) old->viewport()->removeEventFilter(this);
+        }
+    }
     folderView_->setViewMode(mode);
     if(folderView_->isVisible()) { // in the current tab
         folderView_->childView()->setFocus();

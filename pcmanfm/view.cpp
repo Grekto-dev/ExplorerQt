@@ -189,6 +189,15 @@ bool View::event(QEvent* event) {
 
 void View::setViewMode(Fm::FolderView::ViewMode mode) {
     leftGesture_ = false;
+    // w28 (UBSan F2): libfm deletes the child view when the mode crosses list <-> tree, while childView() still points at it: the filter would be
+    // called with a half-destroyed widget (no QAbstractScrollArea left). Leave the old child's events alone first; applyRubberBandStyle() below
+    // installs the filter again on whichever child the view has afterwards.
+    if(mode != viewMode()) {
+        if(auto* old = childView()) {
+            old->removeEventFilter(this);
+            if(old->viewport()) old->viewport()->removeEventFilter(this);
+        }
+    }
     Fm::FolderView::setViewMode(mode);
     syncThumbnailSize();   // libfm gives the thumbnail loader the edge of the mode, which in "Ícones grandes" is the (bigger) icon edge
     applyRubberBandStyle();
