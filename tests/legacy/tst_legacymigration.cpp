@@ -170,6 +170,19 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(cfg + u"/win11-explorer-qt/default/big.bin"_s));
     }
 
+    // NAME-5: the entry of the former name is this application too (a folder opened from the desktop is not handed to "another file manager").
+    void theFormerDesktopIdIsThisApplicationToo() {
+        using PCManFM::ExplorerLegacyMigration::isOwnDesktopId;
+        QVERIFY(isOwnDesktopId("explorerqt.desktop"));
+        QVERIFY(isOwnDesktopId("win11-explorer-qt.desktop"));
+        QVERIFY(!isOwnDesktopId(nullptr));
+        QVERIFY(!isOwnDesktopId(""));
+        QVERIFY(!isOwnDesktopId("explorerqt"));
+        QVERIFY(!isOwnDesktopId("explorerqt.desktop.bak"));
+        QVERIFY(!isOwnDesktopId("org.example.Files.desktop"));
+        QVERIFY(!isOwnDesktopId("xexplorerqt.desktop"));
+    }
+
     void theCopyIsFastForTheRealSizes() {
         QTemporaryDir t;
         QVERIFY(t.isValid());

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerlegacymigration.h"
 
+#include <QByteArray>
 #include <QDir>
 #include <QFileInfo>
 #include <QStandardPaths>
@@ -18,6 +19,12 @@ namespace ExplorerLegacyMigration {
 const char* oldName() { return "win11-explorer-qt"; }
 const char* newName() { return "explorerqt"; }
 const char* oldOrgName() { return "Grekto"; }
+
+bool isOwnDesktopId(const char* desktopId) {
+    if(!desktopId) return false;
+    const QByteArray id(desktopId);
+    return id == QByteArray(newName()) + ".desktop" || id == QByteArray(oldName()) + ".desktop";
+}
 
 namespace {
 

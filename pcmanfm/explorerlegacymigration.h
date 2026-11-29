@@ -31,6 +31,10 @@ const char* oldName();    // "win11-explorer-qt"
 const char* newName();    // "explorerqt"
 const char* oldOrgName(); // "Grekto"
 
+// True for the desktop ids that ARE this application: the current one and the former one (when the previous build is still installed and the
+// user's default folder handler is its entry, a folder opened from the desktop must not be handed to "another file manager").
+bool isOwnDesktopId(const char* desktopId);
+
 // Copies, when `<configHome>/explorerqt` does not exist and `<configHome>/win11-explorer-qt` does:
 //   config: <configHome>/win11-explorer-qt/**  and  <configHome>/Grekto/win11-explorer-qt/** (transfer-dialog.conf) -> <configHome>/explorerqt/**
 // and, when `<dataHome>/explorerqt` does not exist:

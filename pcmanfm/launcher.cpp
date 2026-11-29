@@ -22,6 +22,7 @@
  */
 
 #include "launcher.h"
+#include "explorerlegacymigration.h"
 #include <QFileInfo>
 #include <QFile>
 #include <QFileDialog>
@@ -477,11 +478,11 @@ bool Launcher::openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folder
         // Launch folders with the default file manager if:
         //   1. There is no main window (i.e., folders are on desktop),
         //   2. The folders are not supposed to be opened in new tabs, and
-        //   3. The default file manager exists and is not this application (explorerqt.desktop).
+        //   3. The default file manager exists and is not this application (explorerqt.desktop, or the entry of the former name).
         if(openWithDefaultFileManager_ && !openInNewTab_) {
             auto defaultApp = Fm::GAppInfoPtr{g_app_info_get_default_for_type("inode/directory", FALSE), false};
             if(defaultApp != nullptr
-               && strcmp(g_app_info_get_id(defaultApp.get()), "explorerqt.desktop") != 0) {
+               && !ExplorerLegacyMigration::isOwnDesktopId(g_app_info_get_id(defaultApp.get()))) {
                 for(const auto & folder : folderInfos) {
                     Fm::FileLauncher::launchWithDefaultApp(folder, ctx);
                 }
