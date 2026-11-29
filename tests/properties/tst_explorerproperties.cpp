@@ -2,6 +2,7 @@
 // Windows 11 Propriedades dialog: real functions + measured geometry. Env: HOME/XDG/bus private (set in main()).
 #include "application.h"
 #include "explorericons.h"
+#include "explorerfileicon.h"
 #include "synthetic_windows_set.h"
 #include "explorerproperties.h"
 #include "explorerdialogchrome.h"
@@ -1319,7 +1320,7 @@ private Q_SLOTS:
             classes->setCurrentRow(1);
         }
         app->setWindowsIconTheme(false);
-        const auto fluentPixmap = info->icon()->qicon().pixmap(label->size()).toImage();
+        const auto fluentPixmap = PCManFM::ExplorerFileIcon::fromInfo(info->icon()).pixmap(label->size()).toImage();   // the icon the dialog really draws (w25: through the frame)
         QVERIFY(!fluentPixmap.isNull());
         QVERIFY(cleanPixmap != fluentPixmap);   // fixture actually has different artwork at this size
         QVERIFY(dialog && dialog->isVisible());

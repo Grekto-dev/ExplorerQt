@@ -21,13 +21,14 @@ OUT = REPO / 'pcmanfm' / 'explorericonframe_table.inc'
 # Sheet   : a document page (portrait): ink height = frame, width follows (Windows: 64x84 of 96)
 # Folder  : folders, libraries, archives drawn as a folder: ink width = frame (Windows: 84x67 of 96)
 # Device  : computers, drives, the recycle bin, the network: fit inside the frame (Windows: 84x75, 87x69, 72x84)
+# (`home`, the house of the address bar / Início, is a glyph at exact sizes, like the other glyphs of the chrome: not framed)
 # App     : program windows and fonts, a little wider than the rest (Windows: 96x72 of 96)
 FRAME = {
     'Sheet': ['document-generic', 'text-document', 'document-word', 'spreadsheet', 'presentation', 'pdf', 'image', 'audio', 'video', 'code',
               'csv', 'database', 'disk-image', 'unknown', 'file-unknown', 'file-zero', 'file-config', 'file-css', 'file-dll', 'file-hidden',
               'file-ps1', 'file-url', 'file-web', 'shortcut'],
     'Folder': ['folder', 'folder-contacts', 'folder-empty', 'folder-hidden', 'folder-links', 'folder-open', 'folder-saved-games',
-               'folder-searches', 'folder-with-items', 'folder-zip', 'archive', 'desktop', 'documents', 'downloads', 'favorites', 'home',
+               'folder-searches', 'folder-with-items', 'folder-zip', 'archive', 'desktop', 'documents', 'downloads', 'favorites',
                'library-documents', 'library-music', 'library-pictures', 'library-videos', 'music', 'onedrive', 'pictures', 'shared-folder',
                'user-home', 'videos'],
     'Device': ['computer', 'drive', 'drive-network', 'drive-network-disconnected', 'drive-system', 'network', 'optical-drive',

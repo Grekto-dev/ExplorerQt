@@ -164,6 +164,13 @@ QRgb inkColour(const QImage& img, bool darkestOnly = false) {
         }
     QRgb best = 0; int n = 0;
     for(auto it = counts.cbegin(); it != counts.cend(); ++it) if(it.value() > n) { n = it.value(); best = it.key(); }
+    if(darkestOnly && n) {
+        // The outline: the darkest of the dark colours that really are drawn (at least a quarter as many pixels as the commonest one). The commonest
+        // alone is an anti-aliasing shade that changes with the exact size the frame (wave 25) renders the glyph at.
+        double lowest = luminance(best);
+        for(auto it = counts.cbegin(); it != counts.cend(); ++it)
+            if(it.value() >= qMax(2, n / 4) && luminance(it.key()) < lowest) { lowest = luminance(it.key()); best = it.key(); }
+    }
     return n ? best : 0;
 }
 QSet<QString> compositeNames() {

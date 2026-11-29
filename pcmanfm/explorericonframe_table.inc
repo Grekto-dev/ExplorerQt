@@ -120,7 +120,6 @@
 {QStringLiteral("font-woff"), Category::App},
 {QStringLiteral("font-woff2"), Category::App},
 {QStringLiteral("font-x-generic"), Category::App},
-{QStringLiteral("home"), Category::Folder},
 {QStringLiteral("image"), Category::Sheet},
 {QStringLiteral("image-x-generic"), Category::Sheet},
 {QStringLiteral("inode-directory"), Category::Folder},

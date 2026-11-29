@@ -7,6 +7,7 @@
 #include "exploreraddressicon.h"
 #include "explorerfolderoptions.h"
 #include "explorericontheme.h"
+#include "explorericonframe.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
 #include "explorermessagebox.h"
@@ -80,17 +81,21 @@ QString fromNames(const QString& names, const QString& role) {   // role -> "<co
     if(!f.open(QIODevice::ReadOnly)) return {};
     return QJsonDocument::fromJson(f.readAll()).object().value(role).toString();
 }
-QImage redrawnReference(const QString& role, bool dark, int side) {
+QImage redrawnReference(const QString& role, bool dark, int side, bool framed = true) {
     const QString file = fromNames(QStringLiteral(":/icons/redrawn-names.json"), role);
     if(file.isEmpty()) return {};
     const QString theme = QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn")) + QLatin1Char('/');
     const QString sized = theme + QString::number(side) + QLatin1Char('x') + QString::number(side) + QLatin1Char('/') + file + QStringLiteral(".svg");
-    return QIcon(QFile::exists(sized) ? sized : theme + QStringLiteral("scalable/") + file + QStringLiteral(".svg")).pixmap(side, side).toImage();
+    return IconFrame::normalize([&](int px) {   // the engine frames the file / folder / drive roles (docs/fidelity/icon-sizing.md): so does the reference (unless `framed` is false: a plain Qt theme lookup)
+        const QString sizedPx = theme + QString::number(px) + QLatin1Char('x') + QString::number(px) + QLatin1Char('/') + file + QStringLiteral(".svg");
+        return QIcon(QFile::exists(sizedPx) ? sizedPx : theme + QStringLiteral("scalable/") + file + QStringLiteral(".svg")).pixmap(px, px).toImage();
+    }, framed ? IconFrame::categoryOf(role) : IconFrame::Category::None, side);
 }
 QImage fluentReference(const QString& role, bool dark, int side) {
     const QString file = fromNames(QStringLiteral(":/icons/names.json"), role);
     if(file.isEmpty()) return {};
-    return QIcon(QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent")) + QStringLiteral("/scalable/") + file + QStringLiteral(".svg")).pixmap(side, side).toImage();
+    const QIcon art(QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent")) + QStringLiteral("/scalable/") + file + QStringLiteral(".svg"));
+    return IconFrame::normalize([&](int px) { return art.pixmap(px, px).toImage(); }, IconFrame::categoryOf(role), side);
 }
 QImage drawn(const QString& role, int side = 32) { return ExplorerIcons::icon(role).pixmap(side, side).toImage(); }
 bool hasInk(const QImage& image) {
@@ -687,7 +692,7 @@ private Q_SLOTS:
         // the freedesktop names the file views resolve go through the same order: Hayden theme -> redrawn theme -> Fluent
         QCOMPARE(QIcon::themeName(), WindowsIcons::themeName());
         QVERIFY(QIcon::fallbackThemeName().startsWith(QLatin1String("win11-redrawn")));
-        QCOMPARE(QIcon::fromTheme(QStringLiteral("text-x-python")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("code"), false, 32));   // an alias of the redrawn `code`
+        QCOMPARE(QIcon::fromTheme(QStringLiteral("text-x-python")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("code"), false, 32, false));   // an alias of the redrawn `code`
         QVERIFY(countNear(QIcon::fromTheme(QStringLiteral("inode-directory")).pixmap(32, 32).toImage(), windowsFolderColour()) > 40);                // Hayden before the redrawn `folder`
     }
     void theFluentThemeNeverUsesTheRedrawnArt_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }

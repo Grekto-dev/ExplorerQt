@@ -5,6 +5,8 @@
 #include <QIconEngine>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QMutex>
+#include <QMutexLocker>
 #include <QPainter>
 #include <QPaintDevice>
 #include <QPixmap>
@@ -182,7 +184,21 @@ private:
         const IconFrame::Category category = IconFrame::categoryOf(name_);
         QImage image;
         if(category != IconFrame::Category::None && IconFrame::enabled()) {
-            image = IconFrame::normalize(layerImage, category, pixels);
+            // Process-wide, because ExplorerIcons::icon() makes a new engine at every call: the framed picture of a role at a size is made once per theme epoch.
+            const QString framedKey = QStringLiteral("%1|%2|%3|%4|%5|%6").arg(name_).arg(pixels).arg(dark).arg(key.layer).arg(int(state)).arg(key.epoch);
+            static QMutex framedMutex;
+            static QHash<QString, QImage> framed;
+            {
+                QMutexLocker lock(&framedMutex);
+                const auto found = framed.constFind(framedKey);
+                if(found != framed.cend()) image = found.value();
+            }
+            if(image.isNull()) {
+                image = IconFrame::normalize(layerImage, category, pixels);
+                QMutexLocker lock(&framedMutex);
+                if(framed.size() > 4096) framed.clear();
+                framed.insert(framedKey, image);
+            }
         } else if(useHayden) {
             image = hayden;
         } else {
