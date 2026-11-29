@@ -12,6 +12,7 @@
 #include "explorerhomepage.h"
 #include "explorerhomesource.h"
 #include "explorerhomestore.h"
+#include "explorertheme.h"
 #include "settings.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
@@ -397,6 +398,57 @@ private Q_SLOTS:
         const auto root = QJsonDocument::fromJson(f.readAll()).object();
         QVERIFY(root.value(u"folders"_s).toObject().isEmpty());
         QVERIFY(!root.contains(u"defaults"_s));
+    }
+
+    void redefinirPastasPutsTheOpenViewBackToTheFactoryWidths() {
+        auto w = open(dirs_.at(0));
+        details(*w);
+        const int c = Fm::FolderModel::ColumnFileSize;
+        const int factory = sz(*w, c);
+        dragDivider(treeOf(*w), c, +60);
+        QVERIFY(sz(*w, c) > factory + 50);
+        QTest::qWait(400);
+        // what Opções de Pasta > Redefinir Pastas does (explorerfolderoptions.cpp apply())
+        ExplorerFolderViews::instance()->clear();
+        st().setCustomColumnWidths(Settings::defaultColumnWidths());
+        st().setHiddenColumns({});
+        w->applyExplorerFolderDefaults(st(), false, true);
+        QTest::qWait(300);
+        QCOMPARE(sz(*w, c), factory);
+        QVERIFY(!ExplorerFolderViews::instance()->columnsFor(dirs_.at(0)));
+    }
+
+    // Evidence (W26W_SHOTS=<dir>): the window grabbed before the restart and after it, light and dark; the two pictures must be the same.
+    void capturesBeforeAndAfterARestart() {
+        const QString dir = qEnvironmentVariable("W26W_SHOTS");
+        if(dir.isEmpty()) QSKIP("W26W_SHOTS not set");
+        QDir().mkpath(dir);
+        const QString tag = QString::number(qApp->devicePixelRatio()) + u"x"_s;
+        for(const bool dark : {false, true}) {
+            ExplorerTheme::apply(dark ? ThemePreference::Dark : ThemePreference::Light);
+            ExplorerFolderViews::instance()->clear(); st().setNavPaneWidth(0); st().setRememberFolderViews(true); st().save();
+            auto w = open(dirs_.at(0));
+            details(*w);
+            dragHandle(*w, +70);
+            dragDivider(treeOf(*w), Fm::FolderModel::ColumnFileSize, +45);
+            dragDivider(treeOf(*w), Fm::FolderModel::ColumnFileName, -40);
+            QTest::qWait(500);
+            QTRY_VERIFY_WITH_TIMEOUT(!ExplorerFolderViews::instance()->hasPendingWrite(), 1500);
+            const QString name = (dark ? u"dark-"_s : u"light-"_s) + tag;
+            const QImage before = w->grab().toImage();
+            QVERIFY(before.save(dir + u"/"_s + name + u"-before.png"_s));
+            restart(w);
+            w = open(dirs_.at(0));
+            QTest::qWait(400);
+            const QImage after = w->grab().toImage();
+            QVERIFY(after.save(dir + u"/"_s + name + u"-after.png"_s));
+            QCOMPARE(after.size(), before.size());
+            qint64 diff = 0;
+            for(int y = 0; y < before.height(); ++y) for(int x = 0; x < before.width(); ++x) if(before.pixel(x, y) != after.pixel(x, y)) ++diff;
+            qInfo() << name << "pixels that differ before/after the restart:" << diff << "of" << before.width() * before.height();
+            QCOMPARE(diff, qint64(0));
+        }
+        ExplorerTheme::apply(ThemePreference::System);
     }
 
     // ---- Início (Recentes) and Este Computador (Detalhes) draw their own columns ----------------------------------------------------------------
