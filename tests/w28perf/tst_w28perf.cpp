@@ -480,6 +480,8 @@ private Q_SLOTS:
         QTRY_COMPARE(page->folderView()->model()->rowCount(), 70);
         QTest::qWait(100);
         QVERIFY2(tree->uniformRowHeights(), "Details is a uniform-height tree");
+        // a tree that Qt laid out before it had its sections would keep the uniform height at -1: every row would have an empty rect (hover plate, drop row, auto-scroll)
+        for(int r = 0; r < 8; ++r) QVERIFY2(tree->visualRect(tree->model()->index(r, 0)).height() == tree->sizeHintForRow(0), qPrintable(QStringLiteral("row %1 has no height").arg(r)));
         // the invariant that makes it legitimate: the delegate/style give the SAME height to every cell of every row
         const int first = tree->sizeHintForRow(0);
         QVERIFY(first > 0);

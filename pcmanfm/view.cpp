@@ -121,6 +121,7 @@ void View::applyRubberBandStyle() {
         // A tree that libfm created for a mode switch already holds the rows it laid out without the flag: Qt measures the uniform height while it
         // lays the rows out, so lay them out again once (without it the rows of a switch list/icons -> Details had height -1 and were not painted).
         if(!wasUniform && tree->model() && tree->model()->rowCount() > 0) tree->doItemsLayout();
+        QTimer::singleShot(0, this, [this] { healUniformRows(); });
         tree->header()->setStyle(localStyle);   // header paints through the same local style (never the app style)
         tree->header()->setSectionsClickable(true);
         tree->header()->setHighlightSections(false);
@@ -153,7 +154,17 @@ void View::scheduleEmptyLabelUpdate() {
         emptyUpdateQueued_ = false;
         watchFolderForEmptyLabel();
         updateEmptyLabel();
+        healUniformRows();
     });
+}
+
+// w28 (A4): with uniformRowHeights Qt measures the one row height while it lays the rows out; a layout that ran before the header had its
+// sections (or before the style was local) leaves the height at -1 and every row has an empty rect (no hover plate, no drop row, no auto-scroll).
+// The rows are all kRowHeight tall, so when the first row has no height the tree lays itself out again.
+void View::healUniformRows() {
+    auto* tree = qobject_cast<QTreeView*>(childView());
+    if(!tree || !tree->uniformRowHeights() || !tree->model() || tree->model()->rowCount() <= 0) return;
+    if(tree->visualRect(tree->model()->index(0, 0)).height() <= 0) tree->doItemsLayout();
 }
 
 // FolderView::folder() dereferences the proxy's source model, which a page that has not entered a folder yet does not have.

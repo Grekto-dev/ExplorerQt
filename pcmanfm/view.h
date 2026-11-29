@@ -83,6 +83,7 @@ private Q_SLOTS:
 
 private:
     std::shared_ptr<Fm::Folder> safeFolder() const;
+    void healUniformRows();
     void scheduleEmptyLabelUpdate();
     void watchEmptyLabelSources();
     void watchFolderForEmptyLabel();
