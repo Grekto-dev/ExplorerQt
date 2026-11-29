@@ -69,10 +69,10 @@ longo de tinta na mesma categoria; as maiores discrepâncias antes eram `file-ps
 |---|---:|---|---:|---|---|---:|---:|
 | windows | 16 | sheet | 24 | 14 `pdf` → 16 `audio` | 16 `audio` → 16 `audio` | **1.14 → 1.00** | 1.35 → 1.17 |
 | windows | 16 | folder | 26 | 14 `pictures` → 16 `archive` | 16 `archive` → 16 `archive` | **1.14 → 1.00** | 2.67 → 3.04 |
-| windows | 16 | device | 11 | 14 `drive` → 16 `computer` | 16 `computer` → 16 `computer` | **1.14 → 1.00** | 2.39 → 1.66 |
-| windows | 16 | app | 4 | 15 `file-bat` → 16 `executable` | 16 `executable` → 16 `executable` | **1.07 → 1.00** | 1.15 → 1.10 |
-| windows | 96 | sheet | 24 | 84 `audio` → 84 `audio` | 96 `file-ps1` → 84 `audio` | **1.14 → 1.00** | 1.48 → 1.25 |
-| windows | 96 | folder | 26 | 84 `desktop` → 84 `archive` | 90 `shared-folder` → 84 `archive` | **1.07 → 1.00** | 1.49 → 1.44 |
+| windows | 16 | device | 11 | 14 `drive` → 15 `drive-system` | 16 `computer` → 16 `computer` | **1.14 → 1.07** | 2.39 → 1.96 |
+| windows | 16 | app | 4 | 15 `file-bat` → 15 `file-bat` | 16 `executable` → 16 `executable` | **1.07 → 1.07** | 1.15 → 1.15 |
+| windows | 96 | sheet | 24 | 84 `audio` → 84 `audio` | 96 `file-url` → 84 `audio` | **1.14 → 1.00** | 1.42 → 1.25 |
+| windows | 96 | folder | 26 | 84 `desktop` → 84 `archive` | 90 `shared-folder` → 84 `archive` | **1.07 → 1.00** | 1.49 → 1.15 |
 | windows | 96 | device | 11 | 80 `usb` → 83 `recycle-bin-full` | 90 `optical-drive` → 84 `computer` | **1.12 → 1.01** | 2.04 → 1.85 |
 | windows | 96 | app | 4 | 84 `font` → 89 `file-msi` | 96 `executable` → 90 `executable` | **1.14 → 1.01** | 1.33 → 1.04 |
 | fluent | 16 | sheet | 15 | 12 `disk-image` → 16 `audio` | 15 `unknown` → 16 `audio` | **1.25 → 1.00** | 2.28 → 2.59 |
@@ -87,7 +87,7 @@ longo de tinta na mesma categoria; as maiores discrepâncias antes eram `file-ps
 (A razão de **área** da tinta entre ícones de uma categoria sobe um pouco no Fluent depois do quadro porque os glifos de traço ocupam menos área que as
 ilustrações cheias; a altura/largura, que é o que o olho compara, fica a ≤ 1 %.)
 
-O contorno do `file-ps1` a 106 px: 103×106 → 91×93 (a ilustração de 1,0 da caixa passou ao quadro da folha).
+O `file-ps1` a 106 px: 101×105 → 90×93 (a ilustração de 1,0 da caixa passou ao quadro da folha). A 16 px o resultado do `.ico` pode ficar 1 px abaixo do quadro (razão ≤ 1,07).
 
 ## Inferido (não medido)
 
