@@ -92,6 +92,7 @@ public:
     static QColor tipBorder();
     static QColor tipInk();
     static QColor cardBadge();
+    static QColor cardBorder();   // follows the theme (see the .cpp)
 protected:
     void paintEvent(QPaintEvent*) override;
 private:

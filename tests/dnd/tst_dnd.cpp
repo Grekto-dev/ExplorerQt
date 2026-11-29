@@ -270,6 +270,12 @@ private Q_SLOTS:
             DragOverlay o; o.setTip(Qt::CopyAction, QStringLiteral("x"));
             const QImage img = o.renderForTest(1).toImage();
             QCOMPARE(hex(img.pixelColor(o.tipRect().left() + 15, o.tipRect().top() + 2)), QStringLiteral("#f9f9f9"));
+            o.setCard(QIcon(), 2);
+            const QImage withCard = o.renderForTest(1).toImage();
+            const QRect card = o.cardRect();
+            QCOMPARE(hex(withCard.pixelColor(card.left() + 50, card.top())), hex(DragOverlay::cardBorder()));   // 1 px outline, themed
+            QCOMPARE(hex(DragOverlay::cardBorder()), dark ? QStringLiteral("#2b2b2b") : QStringLiteral("#585858"));
+            QCOMPARE(hex(withCard.pixelColor(card.left() + 6, card.top() + 6)), QStringLiteral("#ffffff"));   // the card itself stays white
         }
     }
 

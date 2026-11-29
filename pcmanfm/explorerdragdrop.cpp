@@ -3,6 +3,7 @@
 #include "explorerdragdrop.h"
 #include "explorerbreadcrumb.h"
 #include "explorermessagebox.h"
+#include "exploreranimation.h"
 #include "explorersafetext.h"
 #include <libfm-qt6/fileoperation.h>
 #include <QAbstractItemView>
@@ -147,6 +148,7 @@ QColor DragOverlay::tipBackground() { return QColor(0xf9, 0xf9, 0xf9); }
 QColor DragOverlay::tipBorder() { return QColor(0xe5, 0xe5, 0xe5); }
 QColor DragOverlay::tipInk() { return QColor(0x1b, 0x1b, 0x1b); }
 QColor DragOverlay::cardBadge() { return QColor(0x00, 0x74, 0xcc); }
+QColor DragOverlay::cardBorder() { return ExplorerAnimation::darkMode() ? QColor(0x2b, 0x2b, 0x2b) : QColor(0x58, 0x58, 0x58); }
 
 DragOverlay::DragOverlay(QWidget* parent) : QWidget(parent, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowTransparentForInput
                                                         | Qt::WindowDoesNotAcceptFocus | Qt::NoDropShadowWindowHint) {
@@ -202,7 +204,13 @@ void DragOverlay::relayout() {
         return g;
     };
     QRegion shape;
-    if(hasCard_) shape += rounded(cardRect(), 3);
+    if(hasCard_) {
+        shape += rounded(cardRect(), 3);
+        // The card lies over the pointer (it ends 8 px below it). X11 finds the drop target by walking the windows under the pointer: a window
+        // there that is not the target's would swallow the drag. The pointer pixel (and one around it, hidden by the cursor arrow) is therefore
+        // NOT part of the shape, so the window under the pointer is the application's own (docs/fidelity/drag-drop.md).
+        shape -= QRegion(QRect(origin_ - QPoint(1, 1), QSize(3, 3)));
+    }
     if(!tip.isEmpty()) shape += rounded(tipRect(), 4);
     if(shape.isEmpty()) shape = QRegion(QRect(0, 0, 1, 1));
     setMask(shape);
@@ -229,9 +237,11 @@ void DragOverlay::paintInto(QPainter& p) const {
     p.setRenderHint(QPainter::Antialiasing, true);
     const QRect card = cardRect();
     if(!card.isEmpty()) {
-        p.setPen(Qt::NoPen);
-        p.setBrush(Qt::white);   // the card is white in both themes (measured)
-        p.drawRoundedRect(QRectF(card), 3, 3);
+        // white in both themes (measured); 1 px outline: #585858 on a light desktop (measured), a dark #2b2b2b one on a dark desktop (INFERIDO from a
+        // graded #131313 > #202020 > #2b2b2b edge)
+        p.setPen(QPen(cardBorder(), 1));
+        p.setBrush(Qt::white);
+        p.drawRoundedRect(QRectF(card).adjusted(0.5, 0.5, -0.5, -0.5), 3, 3);
         const QRect inner = card.adjusted(8, 8, -8, -8);
         if(count_ <= 1) {
             if(!icon_.isNull()) {
