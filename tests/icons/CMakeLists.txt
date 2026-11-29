@@ -46,6 +46,14 @@ if(TARGET pcmanfm-core)
         add_executable(iconsheet ${REPO_ROOT}/tests/iconsizing/iconsheet.cpp)
         target_include_directories(iconsheet PRIVATE ${REPO_ROOT}/pcmanfm)
         target_link_libraries(iconsheet PRIVATE pcmanfm-core)
+        # Wave 25: one frame per icon category in every layer and theme (docs/fidelity/icon-sizing.md).
+        add_executable(tst_iconsizing ${REPO_ROOT}/tests/iconsizing/tst_iconsizing.cpp)
+        target_include_directories(tst_iconsizing PRIVATE ${REPO_ROOT}/pcmanfm ${REPO_ROOT}/tests/common)
+        target_link_libraries(tst_iconsizing PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
+        target_compile_definitions(tst_iconsizing PRIVATE ROLE_CATEGORIES_JSON="${REPO_ROOT}/tools/icons/role-categories.json")
+        add_test(NAME icon-sizing COMMAND tst_iconsizing)
+        set_tests_properties(icon-sizing PROPERTIES TIMEOUT 600
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         add_test(NAME windows-icons COMMAND tst_windowsicons)
         set_tests_properties(windows-icons PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
@@ -79,6 +87,8 @@ if(Python3_Interpreter_FOUND)
     # No Windows icon in the repository, the manifest policy, the Fluent MIT attribution, the removed clean theme (docs/fidelity/icon-themes.md).
     add_test(NAME windows-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_windows_icons.py" -v)
     set_tests_properties(windows-icons-contract PROPERTIES TIMEOUT 120)
+    add_test(NAME icon-frames-table COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_LIST_DIR}/../../tools/icons/gen_icon_frames.py --check)
+    set_tests_properties(icon-frames-table PROPERTIES TIMEOUT 60)
     add_test(NAME fluent-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_fluent_icons.py" -v)
     set_tests_properties(fluent-icons-contract PROPERTIES TIMEOUT 120)
 endif()

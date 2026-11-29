@@ -50,7 +50,7 @@ double frameFraction(Category category, int side) {
     else if(side <= 32) f = 0.917 - (side - 24) / 8.0 * (0.917 - 0.875);
     else f = 0.875;
     // programs are drawn wider (96 of 96 in Windows); half the margin here so that they never touch the border above 16 px
-    if(category == Category::App && side > 16) f = qMin(1.0, f + 0.0625);
+    if(category == Category::App && side > 16) f = qMin(f + 0.0625, (side - 2.0) / side);
     return f;
 }
 
@@ -107,7 +107,7 @@ QImage normalize(const std::function<QImage(int)>& render, Category category, in
     if(side <= 64) {
         const int dir = longest(bestInk) < target ? 1 : -1;
         int p = pixels;
-        for(int step = 0; step < 8 && bestErr > 0.5; ++step) {
+        for(int step = 0; step < 8 && (bestErr > 0.5 || longest(bestInk) > target + 0.5); ++step) {
             p += dir;
             if(p < 1) break;
             QImage img = square(render(p));
@@ -115,7 +115,8 @@ QImage normalize(const std::function<QImage(int)>& render, Category category, in
             if(img.isNull() || r.isEmpty()) break;
             const double err = qAbs(longest(r) - target);
             const bool crossed = (dir > 0) == (longest(r) >= target);
-            if(err < bestErr) { best = img; bestInk = r; bestErr = err; }
+            // on a tie the smaller picture wins: the ink never ends up past the frame
+            if(err < bestErr || (err == bestErr && longest(r) < longest(bestInk))) { best = img; bestInk = r; bestErr = err; }
             if(crossed) break;
         }
     } else if(bestErr > 0.5) {
