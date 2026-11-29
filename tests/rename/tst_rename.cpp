@@ -597,12 +597,13 @@ private Q_SLOTS:
         QCOMPARE(textOf(e), QStringLiteral("ab"));          // M-C: the character is NOT inserted ("a" "/" "b" -> "ab")
         R::NameBalloon* b = R::balloonOf(e);
         QVERIFY(b);
+        QPointer<QWidget> guard(b);   // w28 (ASan F7): the balloon dies with the editor; reading `b` afterwards was a heap-use-after-free in the TEST
         QTRY_VERIFY(b->isVisible());
         QCOMPARE(b->lines().value(1), QStringLiteral("\\ / : * ? \" < > |"));
         QCOMPARE(b->lines().value(0), QStringLiteral("Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:"));
         QTest::keyClick(e, Qt::Key_Escape);
         QTRY_VERIFY(!editorOf(w));
-        QTRY_VERIFY(!b || !b->isVisible());
+        QTRY_VERIFY(!guard || !guard->isVisible());
     }
     void balloonGeometryAndTimeMatchTheMeasures() {
         QTemporaryDir d;
