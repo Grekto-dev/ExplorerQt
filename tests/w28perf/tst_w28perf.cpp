@@ -348,6 +348,87 @@ private Q_SLOTS:
         QVERIFY(!ExplorerMemTrim::trimPendingForTests());
     }
 
+    // ---- A5: the cached date text is the text the formatter makes, and a change of language / zone is seen -------------------------------
+private:
+    static QString referenceDate(const QDateTime& when, const QLocale& locale) {   // the formatter of before w28, verbatim
+        if(!when.isValid()) return {};
+        if(locale.language() == QLocale::Portuguese) return locale.toString(when, QStringLiteral("dd/MM/yyyy HH:mm"));
+        if(locale.language() == QLocale::English) {
+            const bool american = locale.territory() == QLocale::UnitedStates || locale.territory() == QLocale::AnyTerritory;
+            return locale.toString(when, american ? QStringLiteral("M/d/yyyy h:mm AP") : QStringLiteral("dd/MM/yyyy HH:mm"));
+        }
+        QString dateFormat = locale.dateFormat(QLocale::ShortFormat);
+        dateFormat.replace(QRegularExpression(QStringLiteral("(?<!y)yy(?!y)")), QStringLiteral("yyyy"));
+        QString text = locale.toString(when.date(), dateFormat) + QLatin1Char(' ') + locale.toString(when.time(), locale.timeFormat(QLocale::ShortFormat));
+        return text.replace(QChar(0x202F), QLatin1Char(' '));
+    }
+private Q_SLOTS:
+    void cachedDatesEqualTheFormatterForEveryLocale() {
+        const QLocale saved = QLocale();
+        auto restore = qScopeGuard([saved] { QLocale::setDefault(saved); });
+        const QList<QLocale> locales{QLocale(QLocale::Portuguese, QLocale::Brazil), QLocale(QLocale::English, QLocale::UnitedStates), QLocale(QLocale::English, QLocale::UnitedKingdom),
+                                     QLocale(QLocale::German, QLocale::Germany), QLocale(QLocale::Japanese, QLocale::Japan), QLocale(QLocale::Arabic, QLocale::Egypt),
+                                     QLocale(QLocale::French, QLocale::France), QLocale(QLocale::C)};
+        explorerDateCacheClearForTests();
+        for(const QLocale& locale : locales) {
+            QLocale::setDefault(locale);
+            for(int round = 0; round < 2; ++round) {   // round 0 fills the cache, round 1 is answered from it: both equal the formatter
+                for(qint64 secs : {qint64(0), qint64(86399), qint64(1700000000), qint64(1796000000), qint64(951782400), qint64(1710054000), qint64(1730588400)}) {
+                    const QDateTime when = QDateTime::fromSecsSinceEpoch(secs);
+                    QCOMPARE(explorerDateText(secs), referenceDate(when, explorerAppLocale()));
+                    QCOMPARE(explorerShortDateTime(when, explorerAppLocale()), referenceDate(when, explorerAppLocale()));
+                }
+            }
+        }
+        QVERIFY(explorerDateCacheHitsForTests() > 0);
+        QCOMPARE(explorerShortDateTime(QDateTime(), QLocale(QLocale::English)), QString());
+    }
+    void theDateCacheFollowsTheLocaleAndTheTimeZone() {
+        const QLocale saved = QLocale();
+        auto restore = qScopeGuard([saved] { QLocale::setDefault(saved); });
+        const qint64 secs = 1796128800;   // 2026-12-01 12:40 UTC
+        QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
+        const QString pt = explorerDateText(secs);
+        QCOMPARE(pt, referenceDate(QDateTime::fromSecsSinceEpoch(secs), QLocale(QLocale::Portuguese, QLocale::Brazil)));
+        QCOMPARE(explorerDateText(secs), pt);   // from the cache
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        const QString us = explorerDateText(secs);
+        QVERIFY2(us != pt, qPrintable(us + u" / "_s + pt));
+        QCOMPARE(us, referenceDate(QDateTime::fromSecsSinceEpoch(secs), QLocale(QLocale::English, QLocale::UnitedStates)));
+        QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
+        QCOMPARE(explorerDateText(secs), pt);   // and back
+        // time zone: the same instant read in Tokyo and in Sao Paulo (the process zone is switched like `TZ=... app` would)
+        const QByteArray oldTz = qgetenv("TZ");
+        const bool hadTz = qEnvironmentVariableIsSet("TZ");
+        auto restoreTz = qScopeGuard([&] { if(hadTz) qputenv("TZ", oldTz); else qunsetenv("TZ"); tzset(); });
+        qputenv("TZ", "Asia/Tokyo"); tzset();
+        const QString tokyo = explorerDateText(secs);
+        QCOMPARE(tokyo, QStringLiteral("01/12/2026 21:40"));
+        qputenv("TZ", "America/Sao_Paulo"); tzset();
+        const QString saoPaulo = explorerDateText(secs);
+        QCOMPARE(saoPaulo, QStringLiteral("01/12/2026 09:40"));
+        qputenv("TZ", "Asia/Tokyo"); tzset();
+        QCOMPARE(explorerDateText(secs), tokyo);
+    }
+    void theDateCacheIsBoundedAndFasterThanTheFormatter() {
+        explorerDateCacheClearForTests();
+        const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
+        QElapsedTimer clock;
+        const int distinct = 3000, rounds = 20;
+        clock.start();
+        for(int r = 0; r < rounds; ++r) for(int i = 0; i < distinct; ++i) { volatile int n = referenceDate(QDateTime::fromSecsSinceEpoch(1700000000 + qint64(i) * 3600), explorerAppLocale()).size(); Q_UNUSED(n); }
+        const qint64 uncached = clock.nsecsElapsed();
+        clock.start();
+        for(int r = 0; r < rounds; ++r) for(int i = 0; i < distinct; ++i) { volatile int n = explorerDateText(1700000000 + qint64(i) * 3600).size(); Q_UNUSED(n); }
+        const qint64 cached = clock.nsecsElapsed();
+        qInfo("date text, %d distinct dates x %d passes: formatter %.1f ms, cache %.1f ms (%.1fx); %lld hits %lld misses", distinct, rounds, uncached / 1e6, cached / 1e6, double(uncached) / double(qMax<qint64>(1, cached)),
+              explorerDateCacheHitsForTests(), explorerDateCacheMissesForTests());
+        QVERIFY(cached < uncached);
+        QCOMPARE(explorerDateCacheMissesForTests(), qint64(distinct));   // every date was formatted once
+        for(int i = 0; i < 20000; ++i) explorerDateText(1700000000 + qint64(i) * 60);
+        QVERIFY2(explorerDateCacheEntriesForTests() <= 8192, "the cache is bounded");
+    }
+
     // ---- A4: uniform row heights in Details change no pixel --------------------------------------------------------------------------
     void everyDetailsRowIsAsTallAsTheFirstAndThePixelsDoNotChange_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void everyDetailsRowIsAsTallAsTheFirstAndThePixelsDoNotChange() {
