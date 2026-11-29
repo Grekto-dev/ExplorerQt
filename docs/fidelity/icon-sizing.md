@@ -117,7 +117,7 @@ O contorno do `file-ps1` a 106 px: 103×106 → 91×93 (a ilustração de 1,0 da
   gravado** (hash da árvore igual), caminho do libfm e troca de tema ao vivo. RED: `W25_MUTATE_NOFRAME=1` (quadro desligado) → 14 falhas de 21; GREEN: 21/21.
 - `tools/icons/gen_icon_frames.py --check` (CTest `icon-frames-table`).
 
-## Cache ccru e o cache real
+## O cache real e o cache de imagens enquadradas
 
 `W25_REAL_ICONS=<dir do icons-windows> tst_iconsizing theWindowsThemeFitsEveryFileRoleToItsFrame` roda a mesma verificação com os 41 `.ico` reais baixados (a cópia verificada
 do cache do perfil `visual-preview`): 8/8 (claro/escuro × DPR 1, 1,5, 2). Um processo a mais de cache: `ExplorerIcons::icon()` cria um motor por chamada, por isso as imagens
