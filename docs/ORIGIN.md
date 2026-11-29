@@ -29,23 +29,23 @@ O número é gravado em arquivo e **nunca é calculado quando o programa roda**.
 | Medida | Valor |
 |---|---|
 | Base (último commit do upstream) | `56312ce4a0` (tag 2.4.1), 1.757 commits do upstream |
-| Medido no commit | `33cee270af` (667 commits do projeto depois da base) |
+| Medido no commit | `25d98dba40` (669 commits do projeto depois da base) |
 | Fonte do aplicativo na base (`pcmanfm/*.{cpp,h,ui}`) | 43 arquivos, 17.542 linhas |
-| Fonte do aplicativo agora | 147 arquivos, 57.419 linhas |
-| Linhas ainda originais (blame -w -M -C) | 16.849 (29,3 % do código atual) |
-| Linhas novas | 40.570 (70,7 % do código atual) |
-| Linhas não vazias novas | 71,6 % |
-| Do código da base, ainda presente | 96,0 % das 17.542 linhas |
-| Só o que é compilado (listado em `pcmanfm/CMakeLists.txt`) | 90 arquivos, 46.298 linhas, 77,9 % novas |
-| Arquivos novos / removidos | 104 / 0 |
-| Arquivos do upstream: idênticos / alterados / reescritos (< 50 % original) | 19 / 24 / 5 |
-| `git diff --shortstat` base..atual em `pcmanfm/` | +58.473 −3.503 linhas |
-| Testes | 115 arquivos, 59.755 linhas, ~1.629 funções de teste, 225 entradas de CTest (o upstream não tinha testes) |
+| Fonte do aplicativo agora | 150 arquivos, 57.714 linhas |
+| Linhas ainda originais (blame -w -M -C) | 16.641 (28,8 % do código atual) |
+| Linhas novas | 41.073 (71,2 % do código atual) |
+| Linhas não vazias novas | 72,1 % |
+| Do código da base, ainda presente | 94,9 % das 17.542 linhas |
+| Só o que é compilado (listado em `pcmanfm/CMakeLists.txt`) | 93 arquivos, 46.581 linhas, 78,5 % novas |
+| Arquivos novos / removidos | 108 / 1 |
+| Arquivos do upstream: idênticos / alterados / reescritos (< 50 % original) | 13 / 29 / 5 |
+| `git diff --shortstat` base..atual em `pcmanfm/` | +60.012 −3.458 linhas |
+| Testes | 119 arquivos, 60.461 linhas, ~1.643 funções de teste, 227 entradas de CTest (o upstream não tinha testes) |
 | Patches locais da libfm-qt | 5 (+574 −57 linhas) |
 <!-- origin-stats:end -->
 
 ## Veredito
 
 - A maior parte do código **de hoje** é nova (mais de dois terços das linhas de `pcmanfm/`), e o conjunto de testes, que não existia, é maior que o próprio aplicativo.
-- Mas o código **original** quase não foi reescrito: a imensa maioria das linhas que o PCManFM-Qt 2.4.1 tinha ainda está lá, nenhum arquivo do upstream foi removido, e só uma minoria dos arquivos do upstream tem menos da metade de linhas originais. O ExplorerQt **acrescentou** (a interface do Explorador, diálogos, ícones, transferências, página Início, etc.) muito mais do que **substituiu**.
+- Mas o código **original** quase não foi reescrito: a imensa maioria (mais de 90 %) das linhas que o PCManFM-Qt 2.4.1 tinha ainda está lá, só um arquivo do upstream foi removido (o `about.ui` da página Sobre antiga, substituída por código novo) e só uma minoria dos arquivos do upstream tem menos da metade de linhas originais. O ExplorerQt **acrescentou** (a interface do Explorador, diálogos, ícones, transferências, página Início, etc.) muito mais do que **substituiu**.
 - Portanto, «o projeto reescreveu boa parte do original» descreve mal o que aconteceu; o que se pode dizer com os números é «a maior parte do código atual foi escrita depois do fork, em cima do PCManFM-Qt, que continua sendo a base». É isso que a página Sobre registra.

@@ -46,6 +46,14 @@ class OriginStats(unittest.TestCase):
         for needle in ('git blame -w -M -C', 'tools/origin_stats.py', 'Hong Jen Yee', 'libfm-qt', 'LGPL-2.1', 'GPL-2.0-or-later', 'Veredito'):
             self.assertIn(needle, doc)
 
+    def test_the_verdict_text_is_what_the_numbers_say(self):
+        s = SAVED
+        self.assertGreater(s['pct_new_lines'], 66.7)           # "mais de dois terços ... é nova"
+        self.assertGreater(s['pct_base_surviving'], 90.0)      # "mais de 90 % das linhas do PCManFM-Qt ainda estão lá"
+        self.assertLessEqual(s['files_removed'], 1)            # "só um arquivo do upstream foi removido"
+        self.assertLess(s['files_rewritten'], s['base_files'] / 2)   # "só uma minoria ... menos da metade original"
+        self.assertGreater(s['test_lines'], s['head_lines'])   # "o conjunto de testes é maior que o próprio aplicativo"
+
     def test_reproduced_from_the_git_history(self):
         if not have_commit(SAVED['measured_at']):
             self.skipTest('the commit the numbers were measured at is not in this clone')
