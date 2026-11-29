@@ -1889,8 +1889,11 @@ void MainWindow::updateViewMenuForCurrentPage() {
         sortActions[Fm::FolderModel::ColumnFileGroup] = ui.actionByGroup;
         if (auto group = ui.actionByFileName->actionGroup()) {
             const auto actions = group->actions();
-            auto action = sortActions[tabPage->sortColumn()];
-            if(actions.contains(action)) {
+            // w28 (ASan F1): the column is -1 while a tab is being created (no sort yet) and a virtual page may hold any id: an index outside
+            // the table is "no sort action" (nullptr), never a read before/after the array.
+            const int column = tabPage->sortColumn();
+            auto action = (column >= 0 && column < Fm::FolderModel::NumOfColumns) ? sortActions[column] : nullptr;
+            if(action && actions.contains(action)) {
                 action->setChecked(true);
             }
             else {

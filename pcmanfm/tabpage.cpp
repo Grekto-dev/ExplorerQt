@@ -1477,7 +1477,11 @@ void TabPage::saveFolderSorting() {
         return;
     }
     folderSettings_.setSortOrder(proxyModel_->sortOrder());
-    folderSettings_.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(proxyModel_->sortColumn()));
+    // w28 (ASan F1): a QSortFilterProxyModel that was never sorted answers -1 ("no sort column"), which is not a ColumnId; the sort filter signal
+    // fires from the constructor (addFilter) before the first sort(). Keep the column the settings already hold until the proxy has a real one.
+    const int proxyColumn = proxyModel_->sortColumn();
+    const bool sortedProxy = proxyColumn >= 0 && proxyColumn < Fm::FolderModel::NumOfColumns;
+    if(sortedProxy) folderSettings_.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(proxyColumn));
     folderSettings_.setSortFolderFirst(proxyModel_->folderFirst());
     folderSettings_.setSortHiddenLast(proxyModel_->hiddenLast());
     folderSettings_.setSortCaseSensitive(proxyModel_->sortCaseSensitivity());
@@ -1491,7 +1495,7 @@ void TabPage::saveFolderSorting() {
     }
     // Wave 22: a new sort column/order chosen in THIS folder is remembered (a hidden-files toggle or a filter does not create an entry)
     const int col = int(folderSettings_.sortColumn()), ord = int(folderSettings_.sortOrder());
-    if(!changingDir_ && (col != lastSortColumn_ || ord != lastSortOrder_)) {
+    if(sortedProxy && !changingDir_ && (col != lastSortColumn_ || ord != lastSortOrder_)) {
         lastSortColumn_ = col;
         lastSortOrder_ = ord;
         if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {
