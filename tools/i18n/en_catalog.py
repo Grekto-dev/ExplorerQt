@@ -1437,3 +1437,18 @@ for _ctx in ("ExplorerFolderOptions", "PCManFM::PreferencesDialog"):
 add("ExplorerFolderOptions", [
     ("Abrir novas abas em", "Open new tabs in"),
 ])
+
+# w23: the places list under the leading chevron of the address bar (Início, Este Computador) and the name of the list for assistive technology
+add("PCManFM::BreadcrumbBehavior", [
+    ("Início", "Home"),
+    ("Área de Trabalho", "Desktop"),
+    ("Documentos", "Documents"),
+    ("Downloads", "Downloads"),
+    ("Imagens", "Pictures"),
+    ("Músicas", "Music"),
+    ("Vídeos", "Videos"),
+    ("Este Computador", "This PC"),
+    ("Rede", "Network"),
+    ("Lixeira", "Recycle Bin"),
+    ("Locais", "Places"),
+])
