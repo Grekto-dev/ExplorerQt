@@ -47,3 +47,20 @@ Nada solto é executado; URIs de fora (`file://host/...`, sem esquema, relativos
 inconsistente; o destino é validado (pasta nela mesma/descendente é recusada, com a mensagem `Não é possível mover ou copiar a pasta para dentro dela mesma` (texto INFERIDO: não foi medido no Windows));
 nomes hostis passam por `explorerSafeText` e o rótulo é texto simples. A decisão mover/copiar usa a tabela de montagens em cache
 (`isRemoteMountCached`/`MountTable`), sem `stat` na GUI; sem a tabela ou com destino remoto: **copiar**.
+
+## Como o app reproduz (pcmanfm/explorerdragdrop.{h,cpp}, view.cpp, explorerstyle_nav.cpp; testes em tests/dnd)
+
+| Parte | Implementação |
+|---|---|
+| Ação padrão | `planDrop()`: mesma montagem = mover, outra/desconhecida/remota/destino não local = copiar; Ctrl copiar, Shift mover, Alt ou Ctrl+Shift criar link; cai para Mover→Copiar→Link conforme o que a origem permite. A montagem vem de `CrumbIO::mountPointOfCached` (tabela em cache, sem `stat` nem E/S na GUI; sem tabela = copiar) |
+| Imagem de arrasto | `DragOverlay`: janela sem moldura, sem foco e transparente à entrada, com o cartão 100x100 e o rótulo, que segue o ponteiro (temporizador de 16 ms + cada evento de arrasto). A janela de imagem do próprio Qt (`QShapedPixmapWindow`) fica com máscara 1x1. O pixel do ponteiro (3x3) fica fora da forma: no X11 o alvo do XDND é a janela sob o ponteiro (verificado com um arrasto real num Xephyr privado: sem isso o soltar não chegava) |
+| Rótulo | texto simples desenhado com `drawText`, nome passado por `explorerSafeText`; cores fixas (#F9F9F9/#E5E5E5/#1B1B1B), iguais no claro e no escuro (como medido); contraste tinta/fundo ≥ 4,5:1 (testado) |
+| Cursor | `QDrag::setDragCursor` com a seta comum para Mover/Copiar/Link (o sinal está só no rótulo) |
+| Destaque | token `dropFill`/`dropBorder` (lista: `paintRowPill`, propriedade `explorerDropRow`; barra lateral: `explorerNavDrop` no delegado) |
+| Spring-loaded | só na barra lateral: `HoverDwell` 1000 ms expande o nó com filhos |
+| Auto-rolagem | `AutoScroller`: zona de 11 px, 1 linha a cada 270 ms (1º passo em 150 ms), sem aceleração, nas duas listas |
+| Soltar / Esc | nada anima: rótulo, cartão e destaque somem no mesmo quadro (medido: ≤70 ms, sem voo, sem fade); por isso não há `QPropertyAnimation` nem dependência da preferência de animações |
+| Recusas | pasta nela mesma/descendente: aceita o arrasto de propósito (só um arrasto aceito recebe o Drop), sem rótulo nem destaque, e ao soltar mostra a caixa e não faz nada; URL de fora (host ≠ vazio/localhost, sem esquema, http, `/`, NUL, query) recusa a entrada |
+| Botão direito / outros | o que não é arrasto com o botão esquerdo continua no menu de soltar de antes (`Copiar aqui / Mover aqui / Criar atalhos aqui`) |
+
+Limites e INFERIDO: Wayland não deixa o cliente esconder a imagem de arrasto do compositor (o cartão e o rótulo próprios aparecem, mas a imagem do compositor continua); a miniatura do cartão é o ícone do tema, não a miniatura de página do Windows; o contorno do cartão no escuro; o hotspot `(0,0)` das setas de cursor; a largura da zona de auto-rolagem; a aba e o breadcrumb não são alvos (não medido no Windows).
