@@ -24,3 +24,8 @@ Só `pcmanfm/translations/pcmanfm-qt_en.ts` e `pcmanfm-qt_en_GB.ts` (mesclando `
 | c | Com a coluna Nome estreita (restaurada de disco), a pasta recebe o soltar sobre qualquer coluna visível; mesmo volume = mover, Ctrl = copiar; arquivo não é alvo; pasta dentro dela mesma é recusada. |
 | d | O Sobre diz ExplorerQt 0.1.0, mostra os números de `explorerorigindata.h` e nenhum nome antigo; `w27-origin-unified` exige que `measured_at` seja descendente das quatro pontas e contenha os arquivos de cada lote. |
 | e | Trocando o tema ao vivo com um arrasto em andamento e o Sobre aberto: o contorno do cartão muda (#585858 → #2b2b2b), o rótulo mantém #f9f9f9, a linha da lista e a da barra lateral mudam para #626262 (e voltam a #cce8ff), o Sobre repinta. |
+
+## Um teste que a renomeação tornou instável
+`explorer-chrome` (`inactiveTabsHaveNoFillAndActiveTabHasMeasuredCardWidth`) falhava **também isolado** (4 de 5 rodadas), não só sob carga: a pasta do teste vinha de `QTemporaryDir()`, cujo modelo começa com o
+nome do aplicativo, e o título longo da aba (`explorerqt-XXXXXX`, sufixo aleatório) chega ao meio do cartão de 240 px, onde o teste amostra a cor do cartão: a amostra caía num pixel de letra do sufixo
+(`#d2e5b2`, `#804255`, `#2e2f30` …). Com o nome antigo a mesma amostra caía sempre na mesma letra fixa. Correção só no teste: modelo fixo e curto (`tc-XXXXXX`); 6 de 6 passam. Nenhum código de produção mudou.

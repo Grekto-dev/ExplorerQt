@@ -167,7 +167,9 @@ QMap<QString, QByteArray> fluentIconHashes() {
 
 class ChromeTest : public QObject {
     Q_OBJECT
-    QTemporaryDir folder_;
+    // A short, fixed-length name: QTemporaryDir's default template starts with the application name, and a long tab title reaches the middle of the
+    // 240 px card where the card-colour probes sample (the probes hit a random glyph pixel of the random suffix).
+    QTemporaryDir folder_{QDir::tempPath() + QStringLiteral("/tc-XXXXXX")};
     QString out_ = qEnvironmentVariable("CHROME_ARTIFACTS");
     using WinPtr = std::unique_ptr<PCManFM::MainWindow>;
     WinPtr open(const QPalette& pal) {
