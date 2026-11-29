@@ -1574,10 +1574,12 @@ QWidget#explorerAddress { background:@field@; border:0; border-radius:4px; }
 QWidget#explorerAddress[explorerBarHot="true"] { background:@fieldHover@; }
 QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 33px 0 9px; margin:0; min-height:32px; max-height:32px; color:@text@; }
 QWidget#explorerAddress QToolButton[explorerChevron="false"] { padding-right:9px; }
-QWidget#explorerAddress QToolButton[explorerLead="true"] { padding:0 33px 0 13px; }
-QWidget#explorerAddress QToolButton[explorerLead="true"][explorerChevron="false"] { padding-right:9px; }
-QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"] { padding:0 13px 0 33px; }
-QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:9px; }
+/* the leading crumb (Início, Este Computador): 13 px, the 57 px icon box (16 px glyph + the room of the chevron plate), the name; QToolButton paints the name 4 px after
+   the icon box and reserves 14, so the right padding is 0 (nothing after the name) / 24 (the chevron box) instead of 9 / 33: the name gets the Windows 9 px of room */
+QWidget#explorerAddress QToolButton[explorerLead="true"] { padding:0 24px 0 13px; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][explorerChevron="false"] { padding-right:0; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"] { padding:0 13px 0 24px; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:0; }
 QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"] { padding:0 9px 0 33px; }
 QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:9px; }
 QWidget#explorerAddress QToolButton#explorerPathMore, QWidget#explorerAddress QToolButton#explorerPathEnd { padding:0; margin:2px 0; min-height:28px; max-height:28px; }

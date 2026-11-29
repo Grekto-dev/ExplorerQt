@@ -1355,6 +1355,10 @@ bool BreadcrumbBehavior::eventFilter(QObject* watched, QEvent* event) {
                 bar_->closeEditor();
                 return true;
             }
+            // Início / Este Computador show their NAME in the field (Windows), not the URI: Enter on the untouched name goes back to the page.
+            if((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && edit->property("explorerShownText").isValid()
+               && edit->text() == edit->property("explorerShownText").toString())
+                edit->setText(edit->property("explorerShownUri").toString());
         }
         return false;
     }
@@ -1396,6 +1400,15 @@ void BreadcrumbBehavior::polishEditor() {
         if(edit->property("explorerEscFilter").toBool()) continue;
         edit->setProperty("explorerEscFilter", true);
         edit->installEventFilter(this);
+        // Windows, edit mode on the pages that have no folder path: the field reads "Início" (selected) / "Este Computador", never "home:///".
+        const QString uri = bar_->path().isValid() ? QString::fromUtf8(bar_->path().uri().get()) : QString();
+        const QString shown = uri == QLatin1String("home:///") ? tr("Início") : uri == QLatin1String("computer:///") ? tr("Este Computador") : QString();
+        if(!shown.isEmpty() && edit->text() == uri) {
+            edit->setProperty("explorerShownText", shown);
+            edit->setProperty("explorerShownUri", uri);
+            edit->setText(shown);
+            edit->selectAll();
+        }
     }
 }
 

@@ -228,8 +228,8 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
         }
     }
     {
-        // The lead crumb's icon box is 52 px wide (16 px glyph + the room of the chevron that follows it); Fm::PathButton puts 24 back on a style change.
-        const QSize want = segment->property("explorerLead").toBool() ? QSize(52, 16) : QSize();
+        // The lead crumb's icon box is 57 px wide (16 px glyph + the room of the chevron that follows it); Fm::PathButton puts 24 back on a style change.
+        const QSize want = segment->property("explorerLead").toBool() ? QSize(57, 16) : QSize();
         if(want.isValid() && segment->iconSize() != want) segment->setIconSize(want);
     }
     segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Início page: the coloured house in the Fluent set (the other roots keep the monitor)
@@ -239,7 +239,7 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
         segment->setIcon(icon(segment, kind));
         // Fm::PathButton re-applies PM_ToolBarIconSize (24) on a style change; the glyph is painted as a fixed 16 px cell anyway
         // (AddressGlyphEngine::paint), so this is NOT repeated on every refresh: a geometry change would close the overflow popup.
-        segment->setIconSize(segment->property("explorerLead").toBool() ? QSize(52, 16) : QSize(16, 16));
+        segment->setIconSize(segment->property("explorerLead").toBool() ? QSize(57, 16) : QSize(16, 16));
     }
     if(current.isNative()) {
         if(!segment->property("explorerComputer").toBool()) {
