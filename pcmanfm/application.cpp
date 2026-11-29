@@ -72,6 +72,7 @@
 #include <QStyleHints>
 #include <QGuiApplication>
 #include "xdgdir.h"
+#include "explorermemtrim.h"
 #include "connectserverdialog.h"
 
 #include <X11/Xlib.h>
@@ -440,6 +441,7 @@ bool Application::parseCommandLineArgs() {
 }
 
 void Application::init() {
+    ExplorerMemTrim::installIdleHook();   // w28 (A2): the heap is trimmed once, shortly after the application stops being the active one
     ::qInitResources_explorer_icons();
     ::qInitResources_fluent_icons();
     // Fluent UI System Icons (MIT) as theme and fallback, set before any view exists and only for this process

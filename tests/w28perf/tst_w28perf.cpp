@@ -9,6 +9,7 @@
 #include "explorerdialogchrome.h"
 #include "explorerfolderviews.h"
 #include "settings.h"
+#include "explorermemtrim.h"
 #include "explorerdatetime.h"
 #include "explorerwindowsicons.h"
 #include <QBuffer>
@@ -45,6 +46,24 @@ using namespace PCManFM;
 using namespace Qt::StringLiterals;
 
 namespace {
+#if defined(__SANITIZE_ADDRESS__)
+constexpr bool kSanitizedHeap = true;
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+constexpr bool kSanitizedHeap = true;
+#else
+constexpr bool kSanitizedHeap = false;
+#endif
+#else
+constexpr bool kSanitizedHeap = false;
+#endif
+// resident set of this process in MB (/proc/self/statm field 2)
+double rssMb() {
+    QFile f(QStringLiteral("/proc/self/statm"));
+    if(!f.open(QIODevice::ReadOnly)) return -1;
+    const QList<QByteArray> parts = f.readAll().split(' ');
+    return parts.size() > 1 ? parts[1].toDouble() * double(sysconf(_SC_PAGESIZE)) / (1024.0 * 1024.0) : -1;
+}
 bool writeFile(const QString& path, const QByteArray& data = QByteArray("x")) {
     QFile f(path);
     return f.open(QIODevice::WriteOnly) && f.write(data) == data.size();
@@ -146,6 +165,75 @@ private Q_SLOTS:
             delete dialog;
             QVERIFY(!guard);
         }
+    }
+
+    // ---- A2: the heap of a big folder goes back to the system -------------------------------------------------------------------------
+    void leavingABigFolderTrimsTheHeapOnce() {
+        if(kSanitizedHeap) QSKIP("malloc_trim does not act on the sanitizer's allocator");
+        ExplorerMemTrim::setDelaysForTests(400, 400);
+        auto restore = qScopeGuard([] { ExplorerMemTrim::setDelaysForTests(0, 0); });
+        const QString big = mk(u"a2-big"_s);
+        for(int i = 0; i < 20000; ++i) QVERIFY(writeFile(QStringLiteral("%1/file-%2.txt").arg(big).arg(i, 6, 10, QLatin1Char('0')), QByteArray()));
+        const QString small = mk(u"a2-small"_s);
+        QVERIFY(writeFile(small + u"/a.txt"_s));
+        auto w = open(small);
+        QVERIFY(w);
+        QTRY_COMPARE(w->currentPage()->folderView()->model()->rowCount(), 1);
+        QTest::qWait(900);   // (the window itself and its first folder may schedule trims: let them pass)
+        ExplorerMemTrim::trimNow();
+        const double base = rssMb();
+        const int before = ExplorerMemTrim::trimCountForTests();
+        w->currentPage()->chdir(Fm::FilePath::fromLocalPath(big.toUtf8().constData()));
+        QTRY_COMPARE_WITH_TIMEOUT(w->currentPage()->folderView()->model()->rowCount(), 20000, 120000);
+        QTest::qWait(300);
+        const double peak = rssMb();
+        QCOMPARE(ExplorerMemTrim::trimCountForTests(), before);   // nothing is trimmed while the big folder is shown
+        w->currentPage()->chdir(Fm::FilePath::fromLocalPath(small.toUtf8().constData()));
+        QTRY_COMPARE(w->currentPage()->folderView()->model()->rowCount(), 1);
+        QTRY_VERIFY_WITH_TIMEOUT(ExplorerMemTrim::trimCountForTests() > before, 5000);
+        const double after = rssMb();
+        qInfo("RSS MB: base %.1f, big folder %.1f, after trim %.1f (trims %d)", base, peak, after, ExplorerMemTrim::trimCountForTests() - before);
+        QVERIFY2(peak - base > 30, "the 20 000-entry folder did not grow the heap: the fixture proves nothing");
+        QVERIFY2(after < base + 0.5 * (peak - base), qPrintable(QStringLiteral("base %1 peak %2 after %3").arg(base).arg(peak).arg(after)));
+        // the app still works after the trim: the small folder lists, the tab navigates
+        QCOMPARE(w->currentPage()->folderView()->model()->rowCount(), 1);
+    }
+    void smallFoldersDoNotScheduleAndTabClosesCoalesce() {
+        ExplorerMemTrim::setDelaysForTests(300, 300);
+        auto restore = qScopeGuard([] { ExplorerMemTrim::setDelaysForTests(0, 0); });
+        auto w = open(mk(u"a2-t1"_s));
+        QVERIFY(w);
+        QTest::qWait(700);
+        const int c0 = ExplorerMemTrim::trimCountForTests();
+        w->currentPage()->chdir(Fm::FilePath::fromLocalPath(mk(u"a2-t2"_s).toUtf8().constData()));
+        QTest::qWait(700);
+        QCOMPARE(ExplorerMemTrim::trimCountForTests(), c0);   // a small folder left: no trim at all
+        for(int i = 0; i < 3; ++i) w->addTab(Fm::FilePath::fromLocalPath(mk(u"a2-t3"_s).toUtf8().constData()));
+        QTest::qWait(300);
+        const int c1 = ExplorerMemTrim::trimCountForTests();
+        auto* tabs = w->findChild<QTabBar*>(u"explorerTabs"_s);
+        QVERIFY(tabs && tabs->count() == 4);
+        for(int i = 0; i < 3; ++i) Q_EMIT tabs->tabCloseRequested(tabs->count() - 1);
+        QCOMPARE(tabs->count(), 1);
+        QVERIFY(ExplorerMemTrim::trimPendingForTests() || ExplorerMemTrim::trimCountForTests() > c1);
+        QTRY_VERIFY_WITH_TIMEOUT(ExplorerMemTrim::trimCountForTests() == c1 + 1, 3000);   // three closes, ONE trim
+        QTest::qWait(700);
+        QCOMPARE(ExplorerMemTrim::trimCountForTests(), c1 + 1);
+    }
+    void anInactiveApplicationTrimsOnceAndNothingRepeats() {
+        ExplorerMemTrim::setDelaysForTests(300, 300);
+        auto restore = qScopeGuard([] { ExplorerMemTrim::setDelaysForTests(0, 0); });
+        QTest::qWait(500);
+        const int c0 = ExplorerMemTrim::trimCountForTests();
+        ExplorerMemTrim::onApplicationStateChanged(Qt::ApplicationActive);
+        QTest::qWait(500);
+        QCOMPARE(ExplorerMemTrim::trimCountForTests(), c0);   // becoming active asks for nothing
+        ExplorerMemTrim::onApplicationStateChanged(Qt::ApplicationInactive);
+        ExplorerMemTrim::onApplicationStateChanged(Qt::ApplicationHidden);
+        QTRY_VERIFY_WITH_TIMEOUT(ExplorerMemTrim::trimCountForTests() == c0 + 1, 3000);
+        QTest::qWait(900);
+        QCOMPARE(ExplorerMemTrim::trimCountForTests(), c0 + 1);   // single shot: it does not repeat while idle
+        QVERIFY(!ExplorerMemTrim::trimPendingForTests());
     }
 
 

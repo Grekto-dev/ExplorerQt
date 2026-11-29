@@ -52,6 +52,7 @@
 #include "application.h"
 #include "desktopentrydialog.h"
 #include <QTimer>
+#include "explorermemtrim.h"
 #include <QDebug>
 #include <memory>
 
@@ -190,6 +191,7 @@ TabPage::TabPage(QWidget* parent):
 
 TabPage::~TabPage() {
     freeFolder();
+    ExplorerMemTrim::noteTabClosed();   // w28 (A2): one coalesced malloc_trim after the tab's memory is released
     if(proxyFilter_) {
         delete proxyFilter_;
     }
@@ -315,6 +317,7 @@ void TabPage::onFilterStringChanged(QString str) {
 
 void TabPage::freeFolder() {
     if(folder_) {
+        if(folderModel_) ExplorerMemTrim::noteFolderLeft(folderModel_->rowCount());   // w28 (A2): the big folder's memory goes back to the system once it is freed
         if(folderSettings_.isCustomized()) {
             // save custom view settings for this folder
             static_cast<Application*>(qApp)->settings().saveFolderSettings(folder_->path(), folderSettings_);
@@ -863,6 +866,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
 
         // free the previous model
         if(folderModel_) {
+            ExplorerMemTrim::noteFolderLeft(folderModel_->rowCount());   // w28 (A2): a big folder is left: give its memory back after it is freed
             disconnect(folderModel_, &Fm::FolderModel::fileSizeChanged, this, &TabPage::onFileSizeChanged);
             disconnect(folderModel_, &Fm::FolderModel::filesAdded, this, &TabPage::onFilesAdded);
             proxyModel_->setSourceModel(nullptr);
