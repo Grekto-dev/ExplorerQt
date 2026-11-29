@@ -120,6 +120,7 @@ class TabPage : public QWidget {
     Q_OBJECT
 
 public:
+    void resetDetailsColumns();                // Redefinir Pastas: back to the factory columns
     enum StatusTextType {
         StatusTextNormal,
         StatusTextSelectedFiles,
@@ -368,6 +369,9 @@ private:
     void recordDetailsColumns();               // header state -> the store (its write is debounced)
     void bindDetailsHeader();                  // once per (re)created tree: user moves / hides
     QTreeView* detailsTree() const;
+    void loadBaseColumns();
+    void applyPageColumns(bool home);          // Início / Este Computador
+    void recordPageColumns(bool home);
     bool applyingColumns_ = false;
     bool hiddenTouched_ = false;
     QList<int> hiddenLogical_;                 // columns hidden through the header menu (logical ids)

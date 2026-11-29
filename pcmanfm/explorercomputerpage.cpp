@@ -511,12 +511,60 @@ void ExplorerComputerPage::layoutList(int top, int width) {
     contentHeight_ = maxBottom + kTopMargin;
 }
 
+int ExplorerComputerPage::colRight(int i) const {
+    int x = kLeftMargin;
+    for(int k = 0; k <= i && k < 4; ++k) x += colW_[k];
+    return x;
+}
+
+QMap<int, int> ExplorerComputerPage::columnWidths() const {
+    QMap<int, int> m;
+    for(int i = 0; i < 4; ++i) m.insert(i, colW_[i]);
+    return m;
+}
+
+void ExplorerComputerPage::setColumnWidths(const QMap<int, int>& widths) {
+    bool changed = false;
+    for(int i = 0; i < 4; ++i) {
+        if(!widths.contains(i)) continue;
+        const int w = qBound(kColumnMin, widths.value(i), kColumnMax);
+        if(w != colW_[i]) { colW_[i] = w; changed = true; }
+    }
+    if(changed) { rebuild(); viewport()->update(); }
+}
+
+int ExplorerComputerPage::dividerAt(const QPoint& vp) const {
+    if(mode_ != Mode::Details || vp.y() >= 6 + 25) return -1;   // the column header strip
+    const int hs = horizontalScrollBar()->value();
+    for(int i = 0; i < 4; ++i) if(qAbs(vp.x() - (colRight(i) - hs)) <= 3) return i;
+    return -1;
+}
+
+void ExplorerComputerPage::fitColumn(int i) {   // double click on a divider: the width the content needs
+    const QFontMetrics fm(textFont(), viewport());
+    static const char* const titles[4] = {QT_TR_NOOP("Nome"), QT_TR_NOOP("Tipo"), QT_TR_NOOP("Tamanho Total"), QT_TR_NOOP("Espaço livre")};
+    int need = fm.horizontalAdvance(tr(titles[i])) + (i == 0 ? 16 : 7) + 12;
+    for(int idx : std::as_const(visible_)) {
+        const auto& e = entries_.at(idx);
+        switch(i) {
+        case 0: need = std::max(need, 26 + fm.horizontalAdvance(e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label) + 8); break;
+        case 1: need = std::max(need, fm.horizontalAdvance(e.typeText()) + 14); break;
+        case 2: if(hasCapacity(e)) need = std::max(need, fm.horizontalAdvance(explorerComputerSizeText(e.total)) + 16); break;
+        default: if(hasCapacity(e)) need = std::max(need, fm.horizontalAdvance(explorerComputerSizeText(e.free)) + 16); break;
+        }
+    }
+    colW_[i] = qBound(kColumnMin, need, kColumnMax);
+    rebuild();
+    viewport()->update();
+    Q_EMIT columnsResized();
+}
+
 void ExplorerComputerPage::layoutDetails(int top, int width) {
     // Details: column header y136..160 (25 px, outside the scroll), group headers, rows 24 px high on a 28 px pitch.
     // Columns (content x): Nome [14,159) | Tipo [159,359) | Tamanho Total [359,487) | Espaço livre [487,615), dividers at the right edge of each.
     const int headH = 25;
     int y = top + headH;
-    const int rowH = 24, pitch = 28, rowW = 598;
+    const int rowH = 24, pitch = 28, rowW = colRight(3) - kLeftMargin - 3;
     const QFontMetrics fm(textFont(), viewport());
     contentWidth_ = kLeftMargin + rowW + kTopMargin;
     for(Group& g : groups_) {
@@ -534,7 +582,7 @@ void ExplorerComputerPage::layoutDetails(int top, int width) {
             it.rect = QRect(kLeftMargin, itemsTop + n * pitch, rowW, rowH);
             ++n;
             it.icon = QRect(it.rect.x() + 5, it.rect.y() + (rowH - 16) / 2, 16, 16);
-            it.text = QRect(it.icon.right() + 5, it.rect.y(), 159 - (it.icon.right() + 5) - 4, rowH);
+            it.text = QRect(it.icon.right() + 5, it.rect.y(), colRight(0) - (it.icon.right() + 5) - 4, rowH);
             const auto& e = entries_.at(it.entry);
             const QString s = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
             it.elided = fm.horizontalAdvance(s) > it.text.width();
@@ -852,6 +900,11 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
     if(event->button() == Qt::ForwardButton) { Q_EMIT forwardRequested(); event->accept(); return; }
     setFocus(Qt::MouseFocusReason);
     const QPoint pos = event->position().toPoint();
+    if(event->button() == Qt::LeftButton && dividerAt(pos) >= 0) {   // Wave 26: a column divider of the Details header
+        colDrag_ = dividerAt(pos); dragStartX_ = pos.x(); dragStartW_ = colW_[colDrag_];
+        event->accept();
+        return;
+    }
     QString id;
     int group = -1;
     const HitKind kind = hit(pos, &id, &group);
@@ -895,12 +948,14 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
 }
 
 void ExplorerComputerPage::mouseReleaseEvent(QMouseEvent* event) {
+    if(colDrag_ >= 0) { colDrag_ = -1; event->accept(); return; }
     pressedItem_ = -1;
     QAbstractScrollArea::mouseReleaseEvent(event);
 }
 
 void ExplorerComputerPage::mouseDoubleClickEvent(QMouseEvent* event) {
     if(event->button() != Qt::LeftButton) { QAbstractScrollArea::mouseDoubleClickEvent(event); return; }
+    if(const int d = dividerAt(event->position().toPoint()); d >= 0) { colDrag_ = -1; fitColumn(d); event->accept(); return; }
     QString id;
     int group = -1;
     const HitKind kind = hit(event->position().toPoint(), &id, &group);
@@ -910,6 +965,13 @@ void ExplorerComputerPage::mouseDoubleClickEvent(QMouseEvent* event) {
 }
 
 void ExplorerComputerPage::mouseMoveEvent(QMouseEvent* event) {
+    if(colDrag_ >= 0 && (event->buttons() & Qt::LeftButton)) {
+        const int w = qBound(kColumnMin, dragStartW_ + event->position().toPoint().x() - dragStartX_, kColumnMax);
+        if(w != colW_[colDrag_]) { colW_[colDrag_] = w; rebuild(); viewport()->update(); Q_EMIT columnsResized(); }
+        event->accept();
+        return;
+    }
+    viewport()->setCursor(dividerAt(event->position().toPoint()) >= 0 ? Qt::SplitHCursor : Qt::ArrowCursor);
     QString id;
     int group = -1;
     const HitKind kind = hit(event->position().toPoint(), &id, &group);
@@ -1281,11 +1343,11 @@ void ExplorerComputerPage::paintDetailsRow(QPainter& p, const Item& it, const QR
     const QString name = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
     const QRect nameRect = it.text.translated(d);
     p.drawText(QPoint(nameRect.x(), base), fm.elidedText(name, Qt::ElideRight, nameRect.width()));
-    p.drawText(QPoint(cx + 159 + 7, base), fm.elidedText(e.typeText(), Qt::ElideRight, 200 - 14));
+    p.drawText(QPoint(cx + colRight(0) + 7, base), fm.elidedText(e.typeText(), Qt::ElideRight, colW_[1] - 14));
     if(hasCapacity(e)) {
         const QString total = explorerComputerSizeText(e.total), free = explorerComputerSizeText(e.free);
-        p.drawText(QPoint(cx + 487 - 8 - fm.horizontalAdvance(total), base), total);
-        p.drawText(QPoint(cx + 615 - 8 - fm.horizontalAdvance(free), base), free);
+        p.drawText(QPoint(cx + colRight(2) - 8 - fm.horizontalAdvance(total), base), total);
+        p.drawText(QPoint(cx + colRight(3) - 8 - fm.horizontalAdvance(free), base), free);
     }
 }
 
@@ -1298,7 +1360,7 @@ void ExplorerComputerPage::paintColumnHeader(QPainter& p, const QRect& r, const 
     const int base = r.y() + (r.height() + fm.ascent() - fm.descent()) / 2;
     const int hs = horizontalScrollBar()->value();
     const struct { int left; int right; const char* title; } cols[] = {
-        {kLeftMargin, 159, QT_TR_NOOP("Nome")}, {159, 359, QT_TR_NOOP("Tipo")}, {359, 487, QT_TR_NOOP("Tamanho Total")}, {487, 615, QT_TR_NOOP("Espaço livre")}};
+        {kLeftMargin, colRight(0), QT_TR_NOOP("Nome")}, {colRight(0), colRight(1), QT_TR_NOOP("Tipo")}, {colRight(1), colRight(2), QT_TR_NOOP("Tamanho Total")}, {colRight(2), colRight(3), QT_TR_NOOP("Espaço livre")}};
     for(const auto& c : cols) {
         p.drawText(QPoint(c.left - hs + (c.left == kLeftMargin ? 16 : 7), base), tr(c.title));
         p.fillRect(QRect(c.right - hs, r.y(), 1, r.height()), t.divider);

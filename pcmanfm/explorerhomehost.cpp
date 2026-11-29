@@ -47,6 +47,7 @@ void TabPage::enterHome() {
             if(auto* mw = qobject_cast<MainWindow*>(window())) showExplorerFolderOptions(mw);
         });
         connect(homePage_, &ExplorerHomePage::statusChanged, this, &TabPage::updateHomeStatus);
+        connect(homePage_, &ExplorerHomePage::columnsResized, this, [this] { recordPageColumns(true); });
         connect(homePage_, &ExplorerHomePage::backRequested, this, &TabPage::backwardRequested);
         connect(homePage_, &ExplorerHomePage::forwardRequested, this, &TabPage::forwardRequested);
         homePage_->showProperties = [this](const QString& uri) {   // an explicit user action on a local item
@@ -68,6 +69,7 @@ void TabPage::enterHome() {
     homePage_->setFilter(QString());
     homePage_->setTypeFilter(HomeTypeFilter::All);   // w22 (VM): coming back to Início starts without a type filter, on Recentes
     homePage_->setPill(ExplorerHomePage::Pill::Recent);
+    applyPageColumns(true);   // wave 26: the widths of the Recentes columns
     homePage_->show();
     homePage_->setActive(true);   // the source reads the lists again while the page is shown
     statusText_[StatusTextFSInfo].clear();

@@ -2667,6 +2667,7 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
     // setShowHidden emits sortFilterChanged, which otherwise writes the active tab's
     // unrelated sort fields to Settings. Refresh the affected chrome explicitly instead.
     for(auto* page : findChildren<TabPage*>()) {
+        if(applyViewMode) page->resetDetailsColumns();   // wave 26: "Redefinir Pastas" also forgets the widths / order / hidden columns
         if(page->hasCustomizedView() || page->hasInheritedCustomizedView()) {
             continue;
         }

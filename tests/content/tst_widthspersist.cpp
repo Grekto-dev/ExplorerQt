@@ -8,6 +8,10 @@
 #include "view.h"
 #include "explorercontent.h"
 #include "explorerfolderviews.h"
+#include "explorercomputerpage.h"
+#include "explorerhomepage.h"
+#include "explorerhomesource.h"
+#include "explorerhomestore.h"
 #include "settings.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
@@ -24,11 +28,35 @@ using namespace PCManFM;
 using namespace Qt::StringLiterals;
 using Cols = ExplorerFolderViews::Columns;
 
+namespace {
+class FakeHome : public ExplorerHomeSource {
+public:
+    using ExplorerHomeSource::ExplorerHomeSource;
+    ExplorerHomeSnapshot snap;
+    ExplorerHomeSnapshot snapshot() const override { return snap; }
+    void refresh() override { Q_EMIT changed(); }
+    void setActive(bool) override {}
+    bool isPinned(const QString&) const override { return false; }
+    void setPinned(const QString&, bool) override {}
+};
+class FakeComputer : public ExplorerComputerSource {
+public:
+    using ExplorerComputerSource::ExplorerComputerSource;
+    QList<ExplorerDriveEntry> list;
+    QList<ExplorerDriveEntry> entries() const override { return list; }
+    void refresh() override { Q_EMIT changed(); }
+    void open(const QString&, std::function<void(const QString&, const QString&)> done) override { done(QString(), QString()); }
+    void eject(const QString&) override {}
+    void setActive(bool) override {}
+};
+}
+
 class WidthsPersistTest : public QObject {
     Q_OBJECT
     QTemporaryDir fixture_;
     QStringList dirs_;
-    static Fm::FilePath fp(const QString& p) { return Fm::FilePath::fromLocalPath(p.toUtf8().constData()); }
+    ExplorerHomeStore* homeStore_ = nullptr;
+    static Fm::FilePath fp(const QString& p) { return p.contains(u"://"_s) ? Fm::FilePath::fromUri(p.toUtf8().constData()) : Fm::FilePath::fromLocalPath(p.toUtf8().constData()); }
     static Settings& st() { return static_cast<Application*>(qApp)->settings(); }
     static QString storeFile() { return st().profileDir(st().profileName()) + u"/folder-views.json"_s; }
     static QString settingsFile() { return st().profileDir(st().profileName()) + u"/settings.conf"_s; }
@@ -94,6 +122,27 @@ private Q_SLOTS:
             dirs_ << fixture_.filePath(QString::fromLatin1(n));
             for(const char* f : {"b.txt", "a.txt", "c.png", "a-rather-long-file-name-for-fitting.txt"}) { QFile x(dirs_.last() + u'/' + QString::fromLatin1(f)); x.open(QIODevice::WriteOnly); x.write("x"); }
         }
+        homeStore_ = new ExplorerHomeStore(fixture_.filePath(u"home.conf"_s), this);
+        ExplorerHomeStore::setInstance(homeStore_);
+        explorerSetHomeSourceFactory([](QObject* parent) {
+            auto* h = new FakeHome(parent);
+            for(int i = 0; i < 12; ++i) {
+                ExplorerHomeFile f;
+                f.name = u"recent-file-%1.txt"_s.arg(i); f.uri = u"file:///fx/"_s + f.name; f.location = u"user/some/folder"_s; f.mime = u"text/plain"_s;
+                f.accessed = QDateTime(QDate(2026, 11, 26), QTime(11, 57), QTimeZone::UTC).addSecs(-i * 60); f.size = 10;
+                h->snap.recent << f;
+            }
+            return static_cast<ExplorerHomeSource*>(h);
+        });
+        explorerSetComputerSourceFactory([](QObject* parent) {
+            auto* c = new FakeComputer(parent);
+            for(const char* n : {"c", "d"}) {
+                ExplorerDriveEntry e; e.id = QString::fromLatin1(n); e.name = u"Windows (%1:)"_s.arg(QString::fromLatin1(n).toUpper()); e.kind = ExplorerDriveEntry::Fixed; e.mounted = true;
+                e.uri = u"file:///tmp/fx/"_s + e.id; e.total = 64LL << 30; e.free = 10LL << 30; e.fsType = u"NTFS"_s;
+                c->list << e;
+            }
+            return static_cast<ExplorerComputerSource*>(c);
+        });
         if(qEnvironmentVariableIntValue("W26W_MUTATE_NOWRITE")) { ExplorerFolderViews::setWritingEnabled(false); MainWindow::setNavWidthPersistenceEnabled(false); }
     }
     void init() {
@@ -348,6 +397,75 @@ private Q_SLOTS:
         const auto root = QJsonDocument::fromJson(f.readAll()).object();
         QVERIFY(root.value(u"folders"_s).toObject().isEmpty());
         QVERIFY(!root.contains(u"defaults"_s));
+    }
+
+    // ---- Início (Recentes) and Este Computador (Detalhes) draw their own columns ----------------------------------------------------------------
+    void theRecentesColumnsAreResizableAndPersist() {
+        auto w = open(u"home:///"_s, 1500);
+        TabPage* tab = w->currentPage();
+        QTRY_VERIFY(tab->isHomePage());
+        ExplorerHomePage* page = tab->homePage();
+        QTRY_VERIFY(page->dividerAtForTest(QPoint(page->dateColumnX() - 8, page->columnHeaderRect().center().y())) == 0);
+        const QMap<int, int> before = page->columnWidths();
+        QWidget* vp = page->viewport();
+        const QPoint d0(page->dateColumnX() - 8, page->columnHeaderRect().center().y());
+        drag(vp, d0, d0 + QPoint(70, 0));
+        const QMap<int, int> after = page->columnWidths();
+        QVERIFY2(qAbs(after.value(0) - (before.value(0) + 70)) <= 1, qPrintable(u"%1 -> %2"_s.arg(before.value(0)).arg(after.value(0))));
+        QCOMPARE(after.value(1), before.value(1));
+        const QPoint d1(page->dateColumnX() + after.value(1) - 8, page->columnHeaderRect().center().y());
+        drag(vp, d1, d1 + QPoint(-40, 0));
+        const QMap<int, int> twice = page->columnWidths();
+        QVERIFY2(qAbs(twice.value(1) - (after.value(1) - 40)) <= 1, qPrintable(u"%1 -> %2"_s.arg(after.value(1)).arg(twice.value(1))));
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerFolderViews::instance()->hasPendingWrite(), 1500);
+        restart(w);
+        w = open(u"home:///"_s, 1500);
+        QTRY_VERIFY(w->currentPage()->isHomePage());
+        const QMap<int, int> back = w->currentPage()->homePage()->columnWidths();
+        QVERIFY2(qAbs(back.value(0) - twice.value(0)) <= 1 && qAbs(back.value(1) - twice.value(1)) <= 1, qPrintable(u"%1/%2 vs %3/%4"_s.arg(back.value(0)).arg(back.value(1)).arg(twice.value(0)).arg(twice.value(1))));
+        // double click on the divider fits the column to its content; that persists too
+        ExplorerHomePage* again = w->currentPage()->homePage();
+        const QPoint e0(again->dateColumnX() - 8, again->columnHeaderRect().center().y());
+        QTest::mouseDClick(again->viewport(), Qt::LeftButton, {}, e0);
+        const int fitted = again->columnWidths().value(0);
+        QVERIFY2(fitted != back.value(0), "the double click changed nothing");
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerFolderViews::instance()->hasPendingWrite(), 1500);
+        restart(w);
+        w = open(u"home:///"_s, 1500);
+        QTRY_VERIFY(w->currentPage()->isHomePage());
+        QVERIFY(qAbs(w->currentPage()->homePage()->columnWidths().value(0) - fitted) <= 1);
+    }
+    void theComputerDetailsColumnsAreResizableAndPersist() {
+        auto w = open(u"computer:///"_s);
+        TabPage* tab = w->currentPage();
+        QTRY_VERIFY(tab->isComputerPage());
+        ExplorerComputerPage* page = tab->computerPage();
+        QVERIFY(page->setModeId("details"));
+        QTest::qWait(150);
+        const QMap<int, int> before = page->columnWidths();
+        QCOMPARE(before.value(1), 200);
+        const QPoint d(14 + before.value(0) + before.value(1) - 0, 10);   // the right edge of Tipo
+        drag(page->viewport(), d, d + QPoint(55, 0));
+        const QMap<int, int> after = page->columnWidths();
+        QVERIFY2(qAbs(after.value(1) - (before.value(1) + 55)) <= 1, qPrintable(u"%1 -> %2"_s.arg(before.value(1)).arg(after.value(1))));
+        QCOMPARE(after.value(0), before.value(0));
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerFolderViews::instance()->hasPendingWrite(), 1500);
+        restart(w);
+        w = open(u"computer:///"_s);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        QVERIFY(w->currentPage()->computerPage()->setModeId("details"));
+        QVERIFY(qAbs(w->currentPage()->computerPage()->columnWidths().value(1) - after.value(1)) <= 1);
+        // the double click on a divider fits the column
+        ExplorerComputerPage* again = w->currentPage()->computerPage();
+        const QPoint e(14 + again->columnWidths().value(0), 10);
+        QTest::mouseDClick(again->viewport(), Qt::LeftButton, {}, e);
+        QVERIFY(again->columnWidths().value(0) != 145);
+        const int fitted = again->columnWidths().value(0);
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerFolderViews::instance()->hasPendingWrite(), 1500);
+        restart(w);
+        w = open(u"computer:///"_s);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        QVERIFY(qAbs(w->currentPage()->computerPage()->columnWidths().value(0) - fitted) <= 1);
     }
 
     // ---- the store itself --------------------------------------------------------------------------------------------------------------------

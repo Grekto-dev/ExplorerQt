@@ -1159,6 +1159,10 @@ public:
 
     void addContentPattern(const QString& pattern);
 
+    static QList<int> defaultColumnWidths() {   // Nome, Data, Tipo, Tamanho, ... by visual position (the factory list of "CustomColumnWidths")
+        return QList<int>{258, 144, 120, 80, 180, 180, 100, 100};
+    }
+
     QList<int> getCustomColumnWidths() const {
         QList<int> l;
         for(auto width : std::as_const(customColumnWidths_)) {
