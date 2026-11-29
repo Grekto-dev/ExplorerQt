@@ -101,7 +101,7 @@ RSS / PSS em MB (Debug | Release completo). `anon` = heap+pilhas (o que é só d
 * **Custo por entrada ≈ 4,2 KB de heap** (228 MB anon / 50 000): FileInfo + GFileInfo + QString + ícone por item. É o maior consumo do app.
 * **A memória não volta ao SO**: depois de sair da pasta grande o RSS fica em 273 MB com só **16 MB em uso** (`mallinfo2`: arena 224 MB, `uordblks` 16 MB, `fordblks` 208 MB). `malloc_trim(0)` devolve **190 MB** (273 → 83 MB) sem custo perceptível → fragmentação do heap principal da glibc, não vazamento.
 * Entre abas/navegações: +0,03 MB por pasta navegada (50 pastas: +1,4 MB), +0,6 MB por aba aberta. Sem crescimento ilimitado visível nesses fluxos.
-* 30 min ocioso: ver §6 (rodada `mem-installed-idle30`, se concluída; ver "Lacunas").
+* Ocioso: após o `malloc_trim` o RSS ficou em **84,0 MB aos 5 e aos 10 min** (PSS 55→48 MB, anon 28,1 MB, 6 threads, 23 fds): **sem crescimento em repouso**. A rodada de 30 min **não completou**: o app encerrou sozinho (`aboutToQuit`, sem crash) entre 10 e 15 min — ver `findings.md`, Lacunas.
 * Caches (código lido): `ExplorerFileIcon::fromInfo` 2 048 entradas (limpa tudo ao estourar), `framed` de ícones enquadrados 4 096 imagens (limpa tudo), `ExplorerIcons` 512 pixmaps, `renderCache` do glifo do endereço sem limite (chave por tipo+tamanho: pequeno), `inkBoxOnCanvas` sem limite (chaves por papel/DPR: pequeno), `severityPixmap` sem limite (chaves finitas). Nenhum cache grande sem limite; `QPixmapCache` nunca é ajustado (padrão Qt 10 MB). Miniaturas libfm: 2 001 PNG em `$XDG_CACHE_HOME/thumbnails` após `img2000`, mais 1 entrada de `mkdir` por arquivo (§7).
 
 ## 4. Carga de trabalho (`tools/perf/workload.py`, 5 repetições; `workload-*.csv`; perfil SIGPROF por cenário)
@@ -187,5 +187,5 @@ Recursos embutidos (fontes `qrc_*.cpp` do build Release; array C ≈ 4× o paylo
 * Sem `perf` (paranoid=4): perfis por amostragem de `SIGPROF` (resolução ~1–2,5 ms, sem kernel); funções inlinadas no Release aparecem pelo símbolo exportado mais próximo.
 * Fixture de 50 000 entradas com arquivos **vazios** (20% `.png/.jpg` e 10% `.pdf`/`.doc` falsos): os 4× de ganho do Release e o O(n²) de miniaturas ocorrem aqui porque cada arquivo "tem miniatura" para tentar; numa pasta real de 50 000 `.txt` o caminho `onThumbnailLoaded` quase não é usado. O custo de Detalhes (`sizeFromContents`, filtro, `data()`) é independente disso.
 * **Perfil do usuário**: só medido no tema Windows a quente (o perfil real tem `IconTheme=windows`); a frio com perfil real e "gvfsd-trash preso" **não** foram medidos (o teste `startup-block` cobre o comportamento e passa no Release).
-* 30 min de ocioso: executado numa rodada separada (ver `findings`/final).
+* 30 min de ocioso: só 10 min medidos (o app foi encerrado por SIGTERM de origem desconhecida entre 10 e 15 min; ver `findings.md`).
 * Parede em máquina compartilhada: p90 de abertura tem ruído (outliers de 1–3 s com load > 12).
