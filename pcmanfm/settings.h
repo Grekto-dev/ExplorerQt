@@ -618,6 +618,15 @@ public:
         splitterPos_ = splitterPos;
     }
 
+    // Wave 26: width of the navigation pane in LOGICAL px (one width for every window, like the Windows pane); 0 = never dragged
+    int navPaneWidth() const {
+        return navPaneWidth_;
+    }
+
+    void setNavPaneWidth(int width) {
+        navPaneWidth_ = width;
+    }
+
     bool isSidePaneVisible() const {
         return sidePaneVisible_;
     }
@@ -1261,6 +1270,7 @@ private:
     int lastWindowHeight_;
     bool lastWindowMaximized_;
     int splitterPos_;
+    int navPaneWidth_ = 0;
     bool detailsPaneVisible_ = false;
     int detailsPaneWidth_ = 302;
     bool roundedWindowCorners_ = true;   // ExplorerWindowShape::kRoundedByDefault
