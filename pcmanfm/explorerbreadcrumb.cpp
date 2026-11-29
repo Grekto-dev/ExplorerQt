@@ -339,6 +339,13 @@ bool isRemoteMountCached(const QByteArray& path) {
     return table && table->isRemote(path);
 }
 
+QByteArray mountPointOfCached(const QByteArray& path) {
+    if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return QByteArray();
+    const auto table = guiMountTable();
+    if(!table || table->isRemote(path)) return QByteArray();
+    return table->mountPointOf(path);
+}
+
 namespace {
 enum class Resolved { Ok, Remote, Failed, Vetoed };
 

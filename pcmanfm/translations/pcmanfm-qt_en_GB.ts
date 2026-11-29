@@ -8395,4 +8395,27 @@ Do you still want to merge this folder</translation>
         <translation>Filter by file type</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Move to %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Copy to %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Create link in %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>You can't move or copy the folder &quot;%1&quot; into itself or into one of its subfolders.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Drag and drop</translation>
+    </message>
+</context>
 </TS>

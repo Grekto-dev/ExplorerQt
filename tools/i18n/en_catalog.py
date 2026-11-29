@@ -1473,3 +1473,13 @@ add("PCManFM::BreadcrumbBehavior", [
     ("Lixeira", "Recycle Bin"),
     ("Locais", "Places"),
 ])
+
+# w26-dnd: drag and drop (docs/fidelity/drag-drop.md); the label texts are the measured Windows 11 ones
+add("PCManFM::ExplorerDnd", [
+    ("Mover para %1", "Move to %1"),
+    ("Copiar para %1", "Copy to %1"),
+    ("Criar link em %1", "Create link in %1"),
+    ("Operação de arrastar e soltar", "Drag and drop"),
+    ("Não é possível mover ou copiar a pasta \"%1\" para dentro dela mesma ou de uma de suas subpastas.",
+     "You can't move or copy the folder \"%1\" into itself or into one of its subfolders."),
+])

@@ -70,6 +70,9 @@ bool isRemoteMount(const QByteArray& path, const QByteArray& mountInfo);
 // GUI side: the same question answered from the shared, expiring, already-interpreted table. Never reads /proc and never blocks: until a
 // worker has read the table (and when it is stale) only the gvfs path shape is known; a stale table is refreshed off the GUI thread.
 bool isRemoteMountCached(const QByteArray& path);
+// The mount point `path` lies on, from the same cached table (never reads /proc, never blocks). Empty when the table is not known yet or
+// the place is remote: whoever decides between "move" and "copy" from it then copies (drag and drop, wave 26).
+QByteArray mountPointOfCached(const QByteArray& path);
 // Reads the table on a background thread now (so that the first question already has an answer).
 void prewarmMountTable();
 // Test seams.

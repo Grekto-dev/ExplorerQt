@@ -41,6 +41,8 @@
 #include <QSplitter>
 #include <QStandardPaths>
 #include <QDrag>
+#include <QFileInfo>
+#include "explorerdragdrop.h"
 #include <QDragEnterEvent>
 #include <QDragLeaveEvent>
 #include <QDragMoveEvent>
@@ -174,7 +176,13 @@ public:
         const bool menuRow = tree_ && w && w->property("explorerNavCtx").value<QPersistentModelIndex>() == QPersistentModelIndex(index);
         p->save();
         p->setRenderHint(QPainter::Antialiasing, true);
-        if(menuRow) {
+        // the folder under a drag (wave 26, measured): the look of a selected non-current row, dark #626262 + #60cdff, light #cce8ff + #0078d4
+        const bool dropRow = tree_ && w && w->property("explorerNavDrop").value<QPersistentModelIndex>() == QPersistentModelIndex(index);
+        if(dropRow) {
+            const bool dark = ExplorerAnimation::darkMode();
+            p->setPen(QPen(dark ? QColor(0x60, 0xcd, 0xff) : QColor(0x00, 0x78, 0xd4), 1)); p->setBrush(dark ? QColor(0x62, 0x62, 0x62) : QColor(0xcc, 0xe8, 0xff));
+            p->drawRoundedRect(QRectF(row.adjusted(3, 0, -2, 0)).adjusted(0.5, 0.5, -0.5, -0.5), 4, 4);
+        } else if(menuRow) {
             const bool dark = ExplorerAnimation::darkMode();
             const QColor fill = !dark ? QColor(204, 232, 255) : (selected ? QColor(80, 80, 80) : QColor(98, 98, 98));
             const QColor edge = !dark ? QColor(0, 0, 0) : (selected ? QColor(195, 195, 195) : QColor(96, 205, 255));
@@ -519,11 +527,13 @@ protected:
     //    not on an unmounted volume, a mount, "Este Computador", "Rede" or the applications menu;
     //  - a bookmark row (application/x-bookmark-row) on another bookmark: reorders the bookmarks (PlacesModel does it).
     // Dropping a folder BETWEEN bookmarks to create one, and the insertion line between rows, are not restored (drop on the item only).
-    void dragEnterEvent(QDragEnterEvent* e) override { checkDrag(e); }
-    void dragMoveEvent(QDragMoveEvent* e) override { checkDrag(e); }
-    void dragLeaveEvent(QDragLeaveEvent* e) override { e->accept(); }
+    void dragEnterEvent(QDragEnterEvent* e) override { leftGesture_ = e->buttons() == Qt::LeftButton; checkDrag(e); }
+    void dragMoveEvent(QDragMoveEvent* e) override { leftGesture_ = e->buttons() == Qt::LeftButton; checkDrag(e); }
+    void dragLeaveEvent(QDragLeaveEvent* e) override { clearDrop(); e->accept(); }
     void dropEvent(QDropEvent* e) override {
         const QModelIndex pidx = dropTarget(e->mimeData(), e->position().toPoint());
+        clearDrop();
+        ExplorerDnd::Session::instance().dropped();
         if(!pidx.isValid()) { e->ignore(); return; }
         if(e->mimeData()->hasFormat(QStringLiteral("application/x-bookmark-row"))) {
             e->setDropAction(Qt::MoveAction);
@@ -532,6 +542,29 @@ protected:
         }
         Fm::PlacesModelItem* item = placesItem(pidx);
         const Fm::FilePath dest = item->path();
+        const bool trash = strcmp(dest.toString().get(), "trash:///") == 0;
+        const bool left = e->buttons() == Qt::LeftButton || (e->buttons() == Qt::NoButton && leftGesture_);
+        leftGesture_ = false;
+        const QString destLocal = localPathOf(dest);
+        if(left && !trash && !destLocal.isEmpty()) {
+            // a plain drag onto a local folder: Explorer's action (same volume moves, another copies, Ctrl/Shift/Alt choose), no menu
+            bool rejected = false;
+            const QStringList sources = ExplorerDnd::localPathsOf(e->mimeData(), &rejected);
+            if(rejected || sources.isEmpty()) { e->setDropAction(Qt::IgnoreAction); e->ignore(); return; }
+            ExplorerDnd::Request request;
+            request.sources = sources; request.destLocal = destLocal; request.modifiers = e->modifiers(); request.possible = e->possibleActions();
+            const ExplorerDnd::Plan plan = ExplorerDnd::planDrop(request);
+            if(plan.refusal == ExplorerDnd::Refusal::IntoItself) {
+                e->setDropAction(Qt::IgnoreAction); e->ignore();
+                const QString name = QFileInfo(sources.first()).fileName();
+                QTimer::singleShot(0, this, [this, name] { ExplorerDnd::showRefusal(ExplorerDnd::Refusal::IntoItself, window(), name); });
+                return;
+            }
+            if(!plan.ok()) { e->setDropAction(Qt::IgnoreAction); e->accept(); return; }
+            e->setDropAction(plan.action); e->accept();
+            QTimer::singleShot(0, this, [plan, sources, dest] { ExplorerDnd::perform(plan, sources, dest); });
+            return;
+        }
         const Fm::FilePathList sources = Fm::pathListFromQUrls(e->mimeData()->urls());
         const QPoint where = viewport()->mapToGlobal(e->position().toPoint());
         e->setDropAction(Qt::CopyAction); e->accept();
@@ -559,6 +592,9 @@ protected:
     }
 
 private:
+    bool leftGesture_ = false;
+    ExplorerDnd::HoverDwell* spring_ = nullptr;
+    ExplorerDnd::AutoScroller* scroller_ = nullptr;
     Fm::SidePane* pane() const { for(QWidget* w = parentWidget(); w; w = w->parentWidget()) if(auto* p = qobject_cast<Fm::SidePane*>(w)) return p; return nullptr; }
     Fm::PlacesModelItem* itemOf(const QModelIndex& node) const { return node.isValid() ? placesItem(proxyIndex(node)) : nullptr; }
     // The first row (Início) opens the Início page (home:///, docs/fidelity/home-page.md); the personal folder node under Este Computador
@@ -724,6 +760,7 @@ private:
         const char* const* known = g_vfs_get_supported_uri_schemes(g_vfs_get_default());
         for(const QUrl& u : urls) {
             bool ok = false;
+            if(u.scheme() == QLatin1String("file") && !u.host().isEmpty() && u.host() != QLatin1String("localhost")) return {};   // file://host/...: never a local file
             const QByteArray scheme = u.scheme().toLatin1();
             for(int i = 0; u.isValid() && !scheme.isEmpty() && known && known[i] && !ok; ++i) ok = scheme.compare(known[i], Qt::CaseInsensitive) == 0;
             if(!ok) return {};
@@ -737,10 +774,63 @@ private:
         if(uri == "menu://applications/" || uri == "network:///" || uri == "computer:///") return {};
         return pidx;
     }
+    void clearDrop() {
+        if(property("explorerNavDrop").value<QPersistentModelIndex>().isValid()) { setProperty("explorerNavDrop", QVariant::fromValue(QPersistentModelIndex())); viewport()->update(); }
+        if(spring_) spring_->cancel();
+        if(scroller_) scroller_->stop();
+        ExplorerDnd::Session::instance().hideTip();
+    }
     void checkDrag(QDragMoveEvent* e) {
-        const bool ok = dropTarget(e->mimeData(), e->position().toPoint()).isValid();
+        const QModelIndex pidx = dropTarget(e->mimeData(), e->position().toPoint());
+        const bool ok = pidx.isValid();
         e->setAccepted(ok);
-        if(ok) e->setDropAction(e->mimeData()->hasFormat(QStringLiteral("application/x-bookmark-row")) ? Qt::MoveAction : Qt::CopyAction);
+        if(!ok) { clearDrop(); return; }
+        if(e->mimeData()->hasFormat(QStringLiteral("application/x-bookmark-row"))) { e->setDropAction(Qt::MoveAction); return; }
+        const QModelIndex node = indexAt(e->position().toPoint());
+        Fm::PlacesModelItem* item = placesItem(pidx);
+        const Fm::FilePath dest = item->path();
+        const QString destLocal = localPathOf(dest);
+        const bool trash = strcmp(dest.toString().get(), "trash:///") == 0;
+        const bool direct = leftGesture_ && !trash && !destLocal.isEmpty();
+        ExplorerDnd::Plan plan;
+        bool rejected = false;
+        if(direct) {
+            ExplorerDnd::Request request;
+            request.sources = ExplorerDnd::localPathsOf(e->mimeData(), &rejected);
+            request.destLocal = destLocal; request.modifiers = e->modifiers(); request.possible = e->possibleActions();
+            plan = ExplorerDnd::planDrop(request);
+        }
+        if(direct && (rejected || plan.refusal == ExplorerDnd::Refusal::NoSources)) {
+            e->setAccepted(false);   // hostile / foreign URLs: refused, no highlight, no label
+            clearDrop();
+            return;
+        }
+        if(direct && plan.refusal == ExplorerDnd::Refusal::IntoItself) {
+            e->setDropAction(Qt::MoveAction); e->accept();   // accepted on purpose: its Drop answers with the message; no highlight, no label
+            clearDrop();
+            return;
+        }
+        // highlight of the node under the pointer
+        const QPersistentModelIndex now(node);
+        if(property("explorerNavDrop").value<QPersistentModelIndex>() != now) { setProperty("explorerNavDrop", QVariant::fromValue(now)); viewport()->update(); }
+        if(direct && plan.ok()) {
+            e->setDropAction(plan.action);
+            ExplorerDnd::Session::instance().showTip(plan.action, node.data(Qt::DisplayRole).toString());
+        } else {
+            e->setDropAction(direct ? Qt::MoveAction : Qt::CopyAction);   // (the menu of the old rules, or nothing to do)
+            ExplorerDnd::Session::instance().hideTip();
+        }
+        // spring-loaded: parked on a node with children for ~1 s expands it (measured on the navigation pane only)
+        if(!spring_) {
+            spring_ = new ExplorerDnd::HoverDwell(this);
+            connect(spring_, &ExplorerDnd::HoverDwell::activated, this, [this](quint64 key) {
+                const QModelIndex n = property("explorerNavDrop").value<QPersistentModelIndex>();
+                if(n.isValid() && quint64(quintptr(n.internalPointer())) == key && model_->hasChildren(n) && !isExpanded(n)) setExpanded(n, true);
+            });
+        }
+        spring_->pointerOver(model_->hasChildren(node) && !isExpanded(node) ? quint64(quintptr(node.internalPointer())) : 0);
+        if(!scroller_) scroller_ = new ExplorerDnd::AutoScroller(this, this);
+        scroller_->pointerMoved(e->position().toPoint());
     }
     void disconnectPlaces() {
         for(const QMetaObject::Connection& c : std::as_const(conns_)) disconnect(c);
