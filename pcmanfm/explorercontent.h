@@ -39,6 +39,8 @@ struct ExplorerContentTokens {
     // 1 px border of a selected row: non-current rows #0078d4 (dark #60cdff), the current OR hovered row #000000 (dark #c3c3c3),
     // inactive window #949494 (dark #2a2a2a) -- all measured in the VM (hover-states.md)
     QColor selectedBorder, selectedBorderCurrent, selectedBorderInactive;
+    // The folder under a drag (wave 26, measured): the look of a selected non-current row: dark #626262 + #60cdff, light #cce8ff + #0078d4.
+    QColor dropFill, dropBorder;
     QColor editorBorder;    // in-line rename editor border (MEASURED, M-C: #000 light / #fff dark)
     QColor headerDivider, headerHover, headerArrow;
     QColor scrollTrack, scrollThumb, scrollThumbHover;

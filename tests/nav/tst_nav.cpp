@@ -18,6 +18,8 @@
 #include <QFontMetrics>
 #include <QScreen>
 #include <QMimeData>
+#include "explorerdragdrop.h"
+#include "explorerbreadcrumb.h"
 #include <QPainter>
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/folderview.h>
@@ -272,13 +274,15 @@ class NavTest : public QObject {
 
     static bool menuVisible() { for(QWidget* t : QApplication::topLevelWidgets()) if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible()) return true; return false; }
     QPoint rowPos(QTreeView* tree, const QModelIndex& node) const { return QPoint(70, tree->visualRect(node).bottom() + 1 - kExplorerNavItemHeight / 2); }
+    // Wave 26: a plain LEFT drag onto a local place acts at once (Explorer's rules, no menu: aPlainLeftDragOnAPlaceNeedsNoMenu); the menu of the
+    // upstream rules stays for every other button, and this helper drives that path (right button).
     // Full drag (enter, move, drop) of `mime` on `node`. Returns whether the move was accepted; when it was, the drop menu is
     // answered with entry `entry` (-1: leave it alone) and `menuSize` tells how many actions it had.
     bool dragOnto(QTreeView* tree, const QModelIndex& node, QMimeData* mime, int entry, int* menuSize = nullptr, bool waitForMenu = true) {
         const QPoint pos = rowPos(tree, node);
-        QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, Qt::NoModifier);
+        QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::RightButton, Qt::NoModifier);
         QApplication::sendEvent(tree->viewport(), &enter);
-        QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, Qt::NoModifier);
+        QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::RightButton, Qt::NoModifier);
         QApplication::sendEvent(tree->viewport(), &move);
         QTimer poll; int picked = 0; int size = 0;
         QObject::connect(&poll, &QTimer::timeout, &poll, [&] {
@@ -286,7 +290,7 @@ class NavTest : public QObject {
                 if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible() && !realActions(m).isEmpty() && picked == 0) {
                     size = int(realActions(m).size());
                     menuTexts_.clear(); for(QAction* a : realActions(m)) menuTexts_ << a->text();
-                    if(entry >= 0) QTest::mouseClick(m, Qt::LeftButton, {}, m->actionGeometry(realActions(m)[entry]).center()); else m->close();
+                    if(entry >= 0) QTest::mouseClick(m, Qt::RightButton, {}, m->actionGeometry(realActions(m)[entry]).center()); else m->close();
                     ++picked;
                 }
                 // a job that fails shows its error dialog: it is not what is being tested, close it
@@ -294,7 +298,7 @@ class NavTest : public QObject {
             }
         });
         poll.start(40);
-        QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, Qt::NoModifier);
+        QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::RightButton, Qt::NoModifier);
         dropEv.setDropAction(Qt::CopyAction);
         QApplication::sendEvent(tree->viewport(), &dropEv);
         if(move.isAccepted() && waitForMenu) QTest::qWait(1500), QTest::qWait(0);      // the menu runs after the event: give it time
@@ -889,19 +893,19 @@ private Q_SLOTS:
         const auto drop = [&](const QString& file, const QString& label, int menuEntry) {
             QMimeData mime; mime.setUrls({QUrl::fromLocalFile(fx.filePath(file))});
             const QPoint pos(70, tree->visualRect(findRow(tree, label)).bottom() + 1 - kExplorerNavItemHeight / 2);
-            QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::RightButton, Qt::NoModifier);
             QApplication::sendEvent(tree->viewport(), &enter);
             QVERIFY2(enter.isAccepted(), "the pane accepts a file drag");
-            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::RightButton, Qt::NoModifier);
             QApplication::sendEvent(tree->viewport(), &move);
             QVERIFY(move.isAccepted());
             QTimer poll; int picked = 0;
             QObject::connect(&poll, &QTimer::timeout, &poll, [&] {      // the "Copy here / Move here / Create symlink here" menu of libfm
                 for(QWidget* t : QApplication::topLevelWidgets()) if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible() && realActions(m).size() >= 3) {
-                    QTest::mouseClick(m, Qt::LeftButton, {}, m->actionGeometry(realActions(m)[menuEntry]).center()); ++picked; }
+                    QTest::mouseClick(m, Qt::RightButton, {}, m->actionGeometry(realActions(m)[menuEntry]).center()); ++picked; }
             });
             poll.start(40);
-            QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::RightButton, Qt::NoModifier);
             dropEv.setDropAction(Qt::CopyAction);
             QApplication::sendEvent(tree->viewport(), &dropEv);
             QTRY_VERIFY_WITH_TIMEOUT(picked > 0, 4000);
@@ -918,7 +922,7 @@ private Q_SLOTS:
         for(const QString& label : {QStringLiteral("Este Computador"), QStringLiteral("Rede")}) {
             QMimeData mime; mime.setUrls({QUrl::fromLocalFile(fx.filePath(QStringLiteral("c.txt")))});
             const QPoint pos(70, tree->visualRect(findRow(tree, label)).bottom() + 1 - kExplorerNavItemHeight / 2);
-            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction, &mime, Qt::RightButton, Qt::NoModifier);
             QApplication::sendEvent(tree->viewport(), &move);
             QVERIFY2(!move.isAccepted(), qPrintable(label));
         }
@@ -1063,6 +1067,70 @@ private Q_SLOTS:
           QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copiar, Mover, Criar link, Cancelar
         QTRY_VERIFY_WITH_TIMEOUT(none(), 5000);
         QFile::remove(docs + QStringLiteral("/c.txt"));
+    }
+
+    // Wave 26 (docs/fidelity/drag-drop.md): a plain left drag onto a place acts at once, without the menu.
+    void aPlainLeftDragOnAPlaceNeedsNoMenu() {
+        QTemporaryDir fx; makeFixture(fx);
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        PCManFM::CrumbIO::setMountInfoForTests(QByteArray("30 1 0:1 / / rw - ext4 /dev/a rw\n"));    // one volume: the default is Move
+        for(int i = 0; i < 100 && PCManFM::CrumbIO::mountPointOfCached("/tmp").isEmpty(); ++i) { PCManFM::CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+        struct Got { int action; QStringList sources; QString dest; };
+        QList<Got> got; QStringList messages;
+        PCManFM::ExplorerDnd::setPerformHookForTests([&](const PCManFM::ExplorerDnd::Plan& p, const QStringList& s, const QString& d) { got.append({int(p.action), s, d}); });
+        PCManFM::ExplorerDnd::setRefusalHookForTests([&](const QString& t) { messages << t; });
+        const auto reset = qScopeGuard([] { PCManFM::ExplorerDnd::setPerformHookForTests({}); PCManFM::ExplorerDnd::setRefusalHookForTests({}); PCManFM::CrumbIO::clearMountInfoForTests(); });
+        const QString docs = QDir(home_).filePath(QStringLiteral("Documents"));
+        const QModelIndex node = findRow(tree, QStringLiteral("Documentos"));
+        QVERIFY(node.isValid());
+        const QPoint pos = rowPos(tree, node);
+        const auto drag = [&](QMimeData* mime, Qt::KeyboardModifiers mods, bool drop) {
+            QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, mods);
+            QApplication::sendEvent(tree->viewport(), &enter);
+            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::LeftButton, mods);
+            QApplication::sendEvent(tree->viewport(), &move);
+            QVERIFY(move.isAccepted());
+            if(drop) { QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, mime, Qt::NoButton, mods); QApplication::sendEvent(tree->viewport(), &dropEv); QTest::qWait(60); }
+        };
+        QMimeData file; file.setUrls({QUrl::fromLocalFile(fx.filePath(QStringLiteral("a.txt")))});
+        // the node is lit and the label says what will happen
+        drag(&file, Qt::NoModifier, false);
+        QCOMPARE(tree->property("explorerNavDrop").value<QPersistentModelIndex>(), QPersistentModelIndex(node));
+        QVERIFY(PCManFM::ExplorerDnd::Session::instance().overlay());
+        QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Mover para Documentos"));
+        { QDragLeaveEvent leave; QApplication::sendEvent(tree->viewport(), &leave); }
+        QVERIFY(!tree->property("explorerNavDrop").value<QPersistentModelIndex>().isValid());
+        // drop: Move; Ctrl: Copy; Alt: link; Shift: Move; no menu at any point
+        drag(&file, Qt::NoModifier, true);
+        QVERIFY(!menuVisible()); QCOMPARE(got.size(), 1); QCOMPARE(got[0].action, int(Qt::MoveAction)); QCOMPARE(got[0].dest, docs);
+        drag(&file, Qt::ControlModifier, true); QCOMPARE(got.size(), 2); QCOMPARE(got[1].action, int(Qt::CopyAction));
+        drag(&file, Qt::AltModifier, true);     QCOMPARE(got.size(), 3); QCOMPARE(got[2].action, int(Qt::LinkAction));
+        drag(&file, Qt::ShiftModifier, true);   QCOMPARE(got.size(), 4); QCOMPARE(got[3].action, int(Qt::MoveAction));
+        // another volume (the table says so): the default is Copy and the label says it
+        PCManFM::CrumbIO::setMountInfoForTests(QStringLiteral("30 1 0:1 / / rw - ext4 /dev/a rw\n31 1 0:2 / %1 rw - ext4 /dev/b rw\n").arg(docs).toUtf8());
+        for(int i = 0; i < 100 && PCManFM::CrumbIO::mountPointOfCached(docs.toUtf8()) != docs.toUtf8(); ++i) { PCManFM::CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+        drag(&file, Qt::NoModifier, false);
+        QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Copiar para Documentos"));
+        drag(&file, Qt::NoModifier, true); QCOMPARE(got.size(), 5); QCOMPARE(got[4].action, int(Qt::CopyAction));
+        // a folder into itself (through a bookmark of that very folder): refused with the message, no job, no menu
+        const QString top = fx.filePath(QStringLiteral("top"));
+        QVERIFY(QDir().mkpath(top + QStringLiteral("/inner")));
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name().startsWith(QStringLiteral("Loop "))) bookmarks->remove(b); });
+        bookmarks->insert(fp(top + QStringLiteral("/inner")), QStringLiteral("Loop inner"), -1);
+        QTRY_VERIFY(findRow(tree, QStringLiteral("Loop inner")).isValid());
+        const QPoint where = rowPos(tree, findRow(tree, QStringLiteral("Loop inner")));
+        QMimeData folder; folder.setUrls({QUrl::fromLocalFile(top)});
+        QDragEnterEvent enter(where, Qt::CopyAction | Qt::MoveAction, &folder, Qt::LeftButton, Qt::NoModifier); QApplication::sendEvent(tree->viewport(), &enter);
+        QVERIFY(enter.isAccepted());                      // accepted on purpose: only then does the drop come
+        QVERIFY(!tree->property("explorerNavDrop").value<QPersistentModelIndex>().isValid());
+        QDropEvent dropEv(where, Qt::CopyAction | Qt::MoveAction, &folder, Qt::NoButton, Qt::NoModifier); QApplication::sendEvent(tree->viewport(), &dropEv);
+        QTest::qWait(80);
+        QVERIFY(!menuVisible()); QCOMPARE(got.size(), 5); QCOMPARE(messages.size(), 1);
+        // hostile payloads never reach a job
+        QMimeData evil; evil.setUrls({QUrl(QStringLiteral("file://evil.example/x"), QUrl::TolerantMode)});
+        QVERIFY(![&] { QDragEnterEvent e(pos, Qt::CopyAction, &evil, Qt::LeftButton, Qt::NoModifier); QApplication::sendEvent(tree->viewport(), &e); return e.isAccepted(); }());
     }
 
     void droppingOnTheTrashOffersOnlyMoveAndTrashesTheFile() {

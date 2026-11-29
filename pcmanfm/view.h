@@ -36,6 +36,7 @@ class FolderMenu;
 
 namespace PCManFM {
 
+namespace ExplorerDnd { class AutoScroller; }
 class Settings;
 
 
@@ -90,7 +91,11 @@ private:
     bool explorerDark_ = false;
     QSize nominalIcon_[NumViewModes];
     void syncThumbnailSize();
-    QList<QUrl> leftDragUrls_;
+    bool leftGesture_ = false;
+    ExplorerDnd::AutoScroller* autoScroll_ = nullptr;
+    QPointer<QAbstractItemView> autoScrollArea_;
+    bool handleDrag(QEvent* event);
+    void clearDropFeedback();
     void applyRubberBandStyle();
     void launchFiles(Fm::FileInfoList files, bool inNewTabs = false);
     void openFolderAndSelectFile(const std::shared_ptr<const Fm::FileInfo>& fileInfo, bool inNewTab = false);

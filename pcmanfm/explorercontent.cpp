@@ -156,6 +156,7 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.hover = QColor(0xe5, 0xf3, 0xff);   // w7h (VM 2026-11-25, every mode): #e5f3ff; the older #d9eeff was not reproducible
         t.focusRect = QColor(0x00, 0x00, 0x00);   // R2: A07 pixel read #000000 (was #1b1b1b)
         t.selectedBorder = QColor(0x00, 0x78, 0xd4);
+        t.dropFill = QColor(0xcc, 0xe8, 0xff); t.dropBorder = QColor(0x00, 0x78, 0xd4);
         t.selectedBorderCurrent = QColor(0x00, 0x00, 0x00);
         t.selectedBorderInactive = QColor(0x94, 0x94, 0x94);
         t.editorBorder = QColor(0x00, 0x00, 0x00);   // L3, measured (M-C): the rename editor's border is black on light
@@ -180,6 +181,7 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.hover = QColor(0x4d, 0x4d, 0x4d);
         t.focusRect = QColor(0xff, 0xff, 0xff);
         t.selectedBorder = QColor(0x60, 0xcd, 0xff);
+        t.dropFill = QColor(0x62, 0x62, 0x62); t.dropBorder = QColor(0x60, 0xcd, 0xff);
         t.selectedBorderCurrent = QColor(0xc3, 0xc3, 0xc3);
         t.selectedBorderInactive = QColor(0x2a, 0x2a, 0x2a);
         t.editorBorder = QColor(0xff, 0xff, 0xff);   // L3, measured (M-C): white on dark
@@ -372,13 +374,15 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
     // from a pointer position that is long gone (a window opened under the old cursor lit an item that nobody was hovering).
     const bool hover = view->property("explorerHoverRow").toInt() == row + 1;   // 1-based, 0/unset = none; Qt's State_MouseOver can be stale
     QColor fill, border;
+    const bool dropTarget = view->property("explorerDropRow").toInt() == row + 1;   // 1-based, set by View while a drag is over this folder
     const bool active = vo->state & QStyle::State_Active;
     // "current" = the view's current ROW while the view has focus. State_HasFocus is only set on the cell of
     // currentIndex() (one column), so a click in Data/Tipo/Tamanho would otherwise lose the black border of column 0.
     const bool current = view->hasFocus() && view->currentIndex().isValid() && view->currentIndex().row() == row
                          && view->currentIndex().parent() == vo->index.parent();
     qreal radius = kPillRadius;
-    if(selected) {
+    if(dropTarget) { fill = t.dropFill; border = t.dropBorder; }
+    else if(selected) {
         // w7h, measured in every mode: the current item OR a hovered one has the emphasised look (fill of the active selection and
         // the strong border); a selected item that is neither keeps its own fill and the accent border; an inactive window greys
         // the selection out, EXCEPT under the pointer (hover wakes it up, even in an inactive window).
@@ -670,6 +674,8 @@ void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& 
     }
     const int hoverRow = list->property("explorerHoverRow").toInt() - 1;
     if(hoverRow >= 0) consider(list->model()->index(hoverRow, Fm::FolderModel::ColumnFileName));
+    const int dropRow = list->property("explorerDropRow").toInt() - 1;
+    if(dropRow >= 0) consider(list->model()->index(dropRow, Fm::FolderModel::ColumnFileName));
     const QModelIndex cur = list->currentIndex();
     if(cur.isValid() && list->hasFocus() && list->property("explorerKeyboardFocus").toBool()) consider(cur.siblingAtColumn(Fm::FolderModel::ColumnFileName));
     painter->save();

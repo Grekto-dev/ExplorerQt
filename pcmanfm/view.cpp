@@ -52,6 +52,9 @@
 #include <QListView>
 #include <QPaintEvent>
 #include "explorercontent.h"
+#include "explorerdragdrop.h"
+#include <QChildEvent>
+#include <QFileInfo>
 #include "exploreranimation.h"
 #include "explorertokens.h"
 #include <QMimeData>
@@ -185,7 +188,7 @@ bool View::event(QEvent* event) {
 }
 
 void View::setViewMode(Fm::FolderView::ViewMode mode) {
-    leftDragUrls_.clear();
+    leftGesture_ = false;
     Fm::FolderView::setViewMode(mode);
     syncThumbnailSize();   // libfm gives the thumbnail loader the edge of the mode, which in "Ícones grandes" is the (bigger) icon edge
     applyRubberBandStyle();
@@ -311,64 +314,109 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
             }
         }
     }
-    // libfm-qt asks which action to use for an unmodified drop. Explorer instead
-    // moves local files on the same filesystem. Keep other drops upstream,
-    // including explicit Ctrl-copy and nonlocal/unknown filesystem cases.
-    if(childView() && watched == childView()->viewport()
-       && (event->type() == QEvent::DragEnter || event->type() == QEvent::DragLeave)) {
-        leftDragUrls_.clear();
+    // Wave 26: drag and drop as Explorer does it (docs/fidelity/drag-drop.md). A QDrag created by the child view is dressed by the session
+    // (card, arrow cursor); the viewport's drag events pick the action, the target highlight, the tip label and the auto-scroll.
+    if(childView() && watched == childView() && event->type() == QEvent::ChildAdded) {
+        ExplorerDnd::Session::instance().watchChild(static_cast<QChildEvent*>(event)->child(), childView());
     }
-    if(childView() && watched == childView()->viewport()
-       && (event->type() == QEvent::Drop || event->type() == QEvent::DragMove)) {
-        auto* drop = static_cast<QDropEvent*>(event);
-        // Qt/XDND reports NoButton at release. Accept that only after this
-        // viewport observed an eligible left-button drag of the very same URLs.
-        // Consume the record on every move/drop; invalid/modifier/right drags
-        // cannot inherit a previous gesture's decision.
-        const auto previousLeftUrls = std::exchange(leftDragUrls_, {});
-        const bool leftGesture = drop->buttons() == Qt::LeftButton
-            || (event->type() == QEvent::Drop && drop->buttons() == Qt::NoButton
-                && !previousLeftUrls.isEmpty() && previousLeftUrls == drop->mimeData()->urls());
-        if(leftGesture && drop->modifiers() == Qt::NoModifier
-           && drop->possibleActions().testFlag(Qt::MoveAction) && model()
-           && drop->mimeData()->hasUrls()) {
-            auto destination = path();
-            const auto index = childView()->indexAt(drop->position().toPoint());
-            const auto info = model()->fileInfoFromIndex(index);
-            if(index.isValid() && (!info || !info->isDir())) {
-                return Fm::FolderView::eventFilter(watched, event);
-            }
-            if(info) destination = info->path();
-            const auto destinationName = destination.localPath();
-            struct stat destinationStat;
-            bool sameFilesystem = destinationName && ::stat(destinationName.get(), &destinationStat) == 0
-                                  && S_ISDIR(destinationStat.st_mode);
-            Fm::FilePathList sources;
-            for(const auto& url : drop->mimeData()->urls()) {
-                const auto sourceName = url.toLocalFile().toUtf8();
-                struct stat sourceStat;
-                if(!url.isLocalFile() || ::lstat(sourceName.constData(), &sourceStat) != 0
-                   || !sameFilesystem || sourceStat.st_dev != destinationStat.st_dev) {
-                    sameFilesystem = false;
-                    break;
-                }
-                sources.emplace_back(Fm::FilePath::fromLocalPath(sourceName.constData()));
-            }
-            if(sameFilesystem && !sources.empty()) {
-                if(event->type() == QEvent::DragMove) leftDragUrls_ = drop->mimeData()->urls();
-                drop->setDropAction(Qt::MoveAction);
-                drop->accept();
-                if(event->type() == QEvent::Drop) {
-                    QTimer::singleShot(0, this, [this, sources, destination] {
-                        Q_EMIT dropIsDecided(true);
-                        Fm::FileOperation::moveFiles(sources, destination);
-                    });
-                }
-                return true;
-            }
+    if(childView() && watched == childView()->viewport()) {
+        switch(event->type()) {
+        case QEvent::DragEnter: case QEvent::DragMove: case QEvent::DragLeave: case QEvent::Drop:
+            if(handleDrag(event)) return true;
+            break;
+        default: break;
         }
     }
     return Fm::FolderView::eventFilter(watched, event);
+}
+
+void View::clearDropFeedback() {
+    if(auto* c = childView()) {
+        if(c->property("explorerDropRow").toInt() != 0) {
+            c->setProperty("explorerDropRow", 0);
+            c->viewport()->update();
+        }
+    }
+    ExplorerDnd::Session::instance().hideTip();
+    if(autoScroll_) autoScroll_->stop();
+}
+
+bool View::handleDrag(QEvent* event) {
+    using namespace ExplorerDnd;
+    const QEvent::Type type = event->type();
+    if(type == QEvent::DragLeave) { leftGesture_ = false; clearDropFeedback(); return false; }
+    auto* drop = dynamic_cast<QDropEvent*>(event);   // QDragEnterEvent and QDragMoveEvent derive from it (a bare QEvent of the type carries nothing)
+    if(!drop) { leftGesture_ = false; return false; }
+    if(!model() || !childView() || !drop->mimeData() || !drop->mimeData()->hasUrls() || drop->mimeData()->urls().isEmpty()) return false;   // (an empty list is nobody's drop)
+    // Qt/XDND reports NoButton at the release: the gesture is the one seen during the moves
+    const bool left = drop->buttons() == Qt::LeftButton || (type == QEvent::Drop && drop->buttons() == Qt::NoButton && leftGesture_);
+    if(type != QEvent::Drop) leftGesture_ = drop->buttons() == Qt::LeftButton;
+    if(!left || drop->mimeData()->hasFormat(QStringLiteral("XdndDirectSave0"))) { clearDropFeedback(); return false; }   // other buttons / direct save: the upstream rules (menu)
+    Fm::FilePath destination = path();
+    QString destinationName;
+    int row = -1;
+    const QModelIndex index = childView()->indexAt(drop->position().toPoint());
+    const auto info = model()->fileInfoFromIndex(index);
+    if(index.isValid() && info && info->isDir()) { destination = info->path(); destinationName = info->displayName(); row = index.row(); }
+    else if(auto folder = folderInfo()) destinationName = folder->displayName();
+    if(!destination || !destination.isNative()) { clearDropFeedback(); return false; }   // computer:///, trash:///, network...: not a drop onto a local folder
+    const QString destinationLocal = QString::fromUtf8(destination.localPath().get());
+    if(destinationName.isEmpty()) destinationName = QFileInfo(destinationLocal).fileName();
+    bool rejected = false;
+    const QStringList sources = localPathsOf(drop->mimeData(), &rejected);
+    if(rejected || sources.isEmpty()) {   // hostile or foreign URLs (file://host/..., no scheme, http:...): nothing is done with them
+        clearDropFeedback();
+        if(type == QEvent::Drop) ExplorerDnd::Session::instance().dropped();
+        drop->setDropAction(Qt::IgnoreAction); drop->ignore();
+        return true;
+    }
+    Request request;
+    request.sources = sources;
+    request.destLocal = destinationLocal;
+    request.modifiers = drop->modifiers();
+    request.possible = drop->possibleActions();
+    const Plan plan = planDrop(request);
+    if(type == QEvent::Drop) {
+        clearDropFeedback();
+        Session::instance().dropped();
+        leftGesture_ = false;
+        if(plan.refusal == Refusal::IntoItself) {
+            drop->setDropAction(Qt::IgnoreAction); drop->ignore();
+            const QString name = QFileInfo(sources.first()).fileName();
+            QTimer::singleShot(0, this, [this, name] { showRefusal(Refusal::IntoItself, window(), name); });
+            return true;
+        }
+        if(!plan.ok()) { drop->setDropAction(Qt::IgnoreAction); drop->accept(); return true; }   // onto where it already is: nothing happens
+        drop->setDropAction(plan.action);
+        drop->accept();
+        QTimer::singleShot(0, this, [this, plan, sources, destination] {
+            Q_EMIT dropIsDecided(true);
+            perform(plan, sources, destination);
+        });
+        return true;
+    }
+    // enter / move
+    const bool target = plan.ok() && row >= 0;
+    const int wantRow = target ? row + 1 : 0;
+    if(childView()->property("explorerDropRow").toInt() != wantRow) {
+        childView()->setProperty("explorerDropRow", wantRow);
+        childView()->viewport()->update();
+    }
+    if(!plan.ok()) {   // onto itself / onto where it already is: no label, no highlight, a plain arrow. Accepted on purpose: only an accepted
+                       // drag gets its Drop, and the drop of a folder into itself must answer with the message (Explorer does)
+        Session::instance().hideTip();
+        drop->setDropAction(Qt::MoveAction); drop->accept();   // a plain arrow, nothing to do (Explorer shows no label here)
+    } else {
+        Session::instance().showTip(plan.action, destinationName);
+        drop->setDropAction(plan.action); drop->accept();
+    }
+    if(!autoScroll_ || autoScrollArea_ != childView()) {
+        delete autoScroll_;
+        autoScroll_ = new AutoScroller(childView(), this);
+        autoScrollArea_ = childView();
+    }
+    autoScroll_->pointerMoved(drop->position().toPoint());
+    return true;
 }
 
 void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fileInfo) {

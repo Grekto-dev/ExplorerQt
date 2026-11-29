@@ -2777,29 +2777,25 @@ private Q_SLOTS:
             event.ignore();
             return probe.eventFilter(probe.childView()->viewport(), &event);
         };
+        // Wave 26: a LEFT drag of local URLs onto a local folder is the view's (action chosen by volume and modifiers, label, no menu), whatever the
+        // modifiers and the actions on offer; right-button / no-button drags and payloads that are not URLs stay with the upstream rules.
         QVERIFY(consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {localUrl}));
         QVERIFY(!consumed(Qt::RightButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {localUrl}));
         QVERIFY(!consumed(Qt::NoButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {localUrl}));
         for(auto mods : {Qt::ControlModifier, Qt::ShiftModifier, Qt::AltModifier})
-            QVERIFY(!consumed(Qt::LeftButton, mods, Qt::CopyAction | Qt::MoveAction, {localUrl}));
-        QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction, {localUrl}));
+            QVERIFY(consumed(Qt::LeftButton, mods, Qt::CopyAction | Qt::MoveAction, {localUrl}));
+        QVERIFY(consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction, {localUrl}));
         QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {}));
-        QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction,
-                          {QUrl::fromLocalFile(fixture.filePath(QStringLiteral("missing")))}));
-        QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction,
-                          {QUrl(QStringLiteral("sftp://invalid.example/owned-test"))}));
-        // Read-only own-process procfs file: no foreign fixture or operation.
-        const QString foreign = QStringLiteral("/proc/self/comm");
-        QFile ownComm(foreign);
-        QVERIFY(ownComm.open(QIODevice::ReadOnly));
-        QVERIFY(!ownComm.readAll().isEmpty());
-        struct stat a{}, b{};
-        QVERIFY(::stat(source.fileName().toUtf8().constData(), &a) == 0);
-        QVERIFY(::stat(foreign.toUtf8().constData(), &b) == 0);
-        QVERIFY2(a.st_dev != b.st_dev, "Cross-filesystem regression needs a distinct procfs device");
-        QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction,
-                          {QUrl::fromLocalFile(foreign)}));
-
+        // a foreign URL is refused by the view itself (claimed AND not accepted): nothing reaches a job
+        {
+            mime.setUrls({QUrl(QStringLiteral("sftp://invalid.example/owned-test"))});
+            QDragMoveEvent event(QPoint(500,400), Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            event.accept();
+            QVERIFY(probe.eventFilter(probe.childView()->viewport(), &event));
+            QVERIFY(!event.isAccepted());
+        }
+        { QEvent leave(QEvent::DragLeave); probe.eventFilter(probe.childView()->viewport(), &leave); }   // the gestures above are over
+        // the drop itself is claimed only after the same gesture was seen during the moves (XDND reports NoButton at the release)
         auto leftMove = [&] {
             return consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {localUrl});
         };
@@ -2808,34 +2804,29 @@ private Q_SLOTS:
             QDropEvent event(QPointF(500,400), Qt::CopyAction | Qt::MoveAction, &mime, Qt::NoButton, mods);
             event.ignore();
             const bool claimed = probe.eventFilter(probe.childView()->viewport(), &event);
-            if(claimed && (!event.isAccepted() || event.dropAction() != Qt::MoveAction))
-                QTest::qFail("Claimed drop must explicitly accept Move", __FILE__, __LINE__);
+            if(claimed && !event.isAccepted())
+                QTest::qFail("A claimed drop must be accepted (its action tells what happened; Ignore = nothing)", __FILE__, __LINE__);
             return claimed;
         };
-        QVERIFY(!drop({localUrl}));
+        QVERIFY(!drop({localUrl}));            // no gesture seen: not claimed
         QVERIFY(leftMove());
-        QVERIFY(!drop({QUrl::fromLocalFile(fixture.path())})); // Different URLs consume record.
-        QVERIFY(!drop({localUrl}));
+        QVERIFY(drop({localUrl}));             // seen during the moves: claimed
+        QVERIFY(!drop({localUrl}));            // single use
         for(auto type : {QEvent::DragLeave, QEvent::DragEnter}) {
             QVERIFY(leftMove());
             QEvent boundary(type);
             probe.eventFilter(probe.childView()->viewport(), &boundary);
-            QVERIFY(!drop({localUrl}));
+            QVERIFY(!drop({localUrl}));        // a leave / a new enter ends the gesture
         }
         for(auto mods : {Qt::ControlModifier, Qt::ShiftModifier, Qt::AltModifier}) {
             QVERIFY(leftMove());
-            QVERIFY(!consumed(Qt::LeftButton, mods, Qt::CopyAction | Qt::MoveAction, {localUrl}));
-            QVERIFY(!drop({localUrl}));
-            QVERIFY(leftMove());
-            QVERIFY(!drop({localUrl}, mods));
+            QVERIFY(consumed(Qt::LeftButton, mods, Qt::CopyAction | Qt::MoveAction, {localUrl}));
+            QVERIFY(drop({localUrl}, mods));
             QVERIFY(!drop({localUrl}));
         }
         QVERIFY(leftMove());
         QVERIFY(!consumed(Qt::RightButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {localUrl}));
-        QVERIFY(!drop({localUrl}));
-        QVERIFY(leftMove());
-        QVERIFY(drop({localUrl}));
-        QVERIFY(!drop({localUrl})); // Single use after an eligible NoButton drop.
+        QVERIFY(!drop({localUrl}));            // another button in between: the gesture is lost
         // No event dispatch after accepting: probe destruction cancels its queued
         // FileOperation callback. These are state-policy tests, never transfers.
     }
