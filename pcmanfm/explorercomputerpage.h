@@ -11,6 +11,7 @@
 #define EXPLORERCOMPUTERPAGE_H
 
 #include <QAbstractScrollArea>
+#include <QMap>
 #include <QColor>
 #include <QList>
 #include <QPointer>
@@ -219,7 +220,14 @@ public:
     HitKind hit(const QPoint& viewportPos, QString* id, int* group) const;
     QSize sizeHint() const override { return QSize(900, 480); }
 
+    // Wave 26: the widths of the Details columns (0 Nome, 1 Tipo, 2 Tamanho Total, 3 Espaço livre) in logical px, user-resizable (divider drag,
+    // double click = fit to content); the host remembers them (folder-views.json: "computer:///" + the "computer" default)
+    QMap<int, int> columnWidths() const;
+    void setColumnWidths(const QMap<int, int>& widths);
+    static constexpr int kColumnMin = 40, kColumnMax = 1200;
+
 Q_SIGNALS:
+    void columnsResized();                                  // a divider was moved / a column fitted by the user
     void openRequested(const QString& uri, int target);   // OpenTarget; the host navigates
     void statusChanged();                                   // item count / selection changed
     void modeChanged();
@@ -271,6 +279,11 @@ private:
     void layoutSingleLine(int top, int width);
     void layoutList(int top, int width);
     void layoutDetails(int top, int width);
+    int colRight(int i) const;                    // content x of the right edge of Details column i
+    int dividerAt(const QPoint& viewportPos) const;
+    void fitColumn(int i);
+    int colW_[4] = {145, 200, 128, 128};          // measured Windows widths: Nome [14,159) Tipo [159,359) Total [359,487) Livre [487,615)
+    int colDrag_ = -1, dragStartX_ = 0, dragStartW_ = 0;
     void layoutContent(int top, int width);
     int itemAt(const QPoint& contentPos) const;
     int groupAt(const QPoint& contentPos) const;

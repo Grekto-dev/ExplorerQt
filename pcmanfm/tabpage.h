@@ -30,6 +30,7 @@ class QMenu;
 #include "view.h"
 #include "settings.h"
 #include "explorerneterrors.h"
+#include "explorerfolderviews.h"
 
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/filepath.h>
@@ -119,6 +120,7 @@ class TabPage : public QWidget {
     Q_OBJECT
 
 public:
+    void resetDetailsColumns();                // Redefinir Pastas: back to the factory columns
     enum StatusTextType {
         StatusTextNormal,
         StatusTextSelectedFiles,
@@ -362,6 +364,23 @@ private:
     void clearExplorerViewMode();
     void rememberViewMode(const QString& key, const char* id, const ExplorerViewModeSpec* spec);
     static QString viewKey(const Fm::FilePath& p);
+    // Wave 26: the columns of the details view (widths / order / hidden, by logical id) per folder, with the last choice as the default
+    void applyDetailsColumns();                // folder entry > default set > what Settings holds; before the model reset and after a view switch
+    void recordDetailsColumns();               // header state -> the store (its write is debounced)
+    void bindDetailsHeader();                  // once per (re)created tree: user moves / hides
+    QTreeView* detailsTree() const;
+    void loadBaseColumns();
+    void applyPageColumns(bool home);          // Início / Este Computador
+    void recordPageColumns(bool home);
+    bool applyingColumns_ = false;
+    bool hiddenTouched_ = false;
+    QList<int> hiddenLogical_;                 // columns hidden through the header menu (logical ids)
+    ExplorerFolderViews::Columns baseColumns_; // Settings' widths/hidden as logical ids: the default of a first run
+    bool baseAuto_ = false;                    // Settings holds "auto-resize columns"
+    QString columnsKey() const;
+private Q_SLOTS:
+    void onDetailsColumnHidden(int visualIndex, bool hidden);
+private:
     void applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& settings);
     const ExplorerViewModeSpec* explorerViewModeFor(Fm::FolderView::ViewMode mode) const;
     QString formatStatusText();

@@ -11,6 +11,7 @@
 #include <QAbstractScrollArea>
 #include <QColor>
 #include <QHash>
+#include <QMap>
 #include <QIcon>
 #include <QScrollBar>
 #include <QPointer>
@@ -150,7 +151,15 @@ public:
     // hooks the host wires
     std::function<void(const QString& uri)> showProperties;
 
+    // Wave 26: the widths of the two resizable columns of the Recentes list, logical px: 0 = Nome (from the header's text to where the date
+    // column starts), 1 = Data de acesso (to where Atividade starts); dragged by their (invisible, like the Windows ones) dividers, double click
+    // = fit to content. The host remembers them (folder-views.json: "home:///" + the "home" default).
+    QMap<int, int> columnWidths() const;
+    void setColumnWidths(const QMap<int, int>& widths);
+    int dividerAtForTest(const QPoint& viewportPos) const { return dividerAt(viewportPos); }
+
 Q_SIGNALS:
+    void columnsResized();
     void openFolderRequested(const QString& uri, int target);   // OpenTarget; the host navigates
     void openFileRequested(const QString& uri);                 // the host launches it
     void openLocationRequested(const QString& uri, int target); // the folder that holds the file; the host selects the file
@@ -179,6 +188,10 @@ private:
     struct Tokens;
     void reload();
     void relayout();
+    int dividerAt(const QPoint& viewportPos) const;
+    void fitColumn(int i);
+    int nameColW_ = 0, dateColW_ = 0;       // user widths (0 = the measured default)
+    int colDrag_ = -1, dragStartX_ = 0, dragStartW_ = 0;
     QFont textFont(int px = ExplorerHomeMetrics::kTextPx) const;
     QFont headerFont() const;
     int pillWidth(int pill) const;

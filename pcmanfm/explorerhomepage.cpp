@@ -201,6 +201,44 @@ int ExplorerHomePage::pillWidth(int pill) const {
     return std::max(measured[pill], kPillTextX + fm.horizontalAdvance(tr(labels[pill])) + kPillRightPad);
 }
 
+QMap<int, int> ExplorerHomePage::columnWidths() const {
+    return {{0, dateX_ - kColNameHeaderX}, {1, activityX_ - dateX_}};
+}
+
+void ExplorerHomePage::setColumnWidths(const QMap<int, int>& widths) {
+    const int n = widths.contains(0) ? qBound(60, widths.value(0), 4000) : nameColW_;
+    const int d = widths.contains(1) ? qBound(60, widths.value(1), 4000) : dateColW_;
+    if(n == nameColW_ && d == dateColW_) return;
+    nameColW_ = n; dateColW_ = d;
+    relayout();
+    viewport()->update();
+}
+
+// the dividers sit 8 px before the text of the next column (no line is drawn, like the Windows ones); only while the list and its header are shown
+int ExplorerHomePage::dividerAt(const QPoint& vp) const {
+    if(listCollapsed_ || rows_.isEmpty() || !columnHeaderRect().contains(vp)) return -1;
+    if(qAbs(vp.x() - (dateX_ - 8)) <= 4) return 0;
+    if(activityX_ + 90 <= viewport()->width() - kRowSideMargin && qAbs(vp.x() - (activityX_ - 8)) <= 4) return 1;
+    return -1;
+}
+
+void ExplorerHomePage::fitColumn(int i) {
+    const QFontMetrics fm(textFont(), viewport());
+    int need = 0;
+    for(const auto& row : std::as_const(rows_)) {
+        if(i == 0) need = std::max({need, fm.horizontalAdvance(row.name), fm.horizontalAdvance(row.location)});
+        else if(row.accessed.isValid()) need = std::max(need, fm.horizontalAdvance(explorerShortDateTime(row.accessed.toLocalTime())));
+    }
+    if(i == 0) need += kColNameX - kColNameHeaderX + 16;
+    else need += 16;
+    const QFontMetrics hm(textFont(kUiPx), viewport());
+    need = std::max(need, hm.horizontalAdvance(i == 0 ? tr("Nome") : tr("Data de acesso")) + 24);
+    if(i == 0) nameColW_ = qBound(60, need, 4000); else dateColW_ = qBound(60, need, 4000);
+    relayout();
+    viewport()->update();
+    Q_EMIT columnsResized();
+}
+
 void ExplorerHomePage::relayout() {
     const int w = viewport()->width();
     cols_ = std::max(1, (w - 37 + 14) / kTilePitchX);
@@ -208,7 +246,8 @@ void ExplorerHomePage::relayout() {
     const int quickH = quickRows_ > 0 ? quickRows_ * kTilePitchY + kQuickBottomPad : 0;
     listTop_ = quickHidden() ? kFilteredListTop : kQuickTop + (quickCollapsed_ ? kGapCollapsed : quickH + kGapExpanded);
     dateX_ = std::min({kColDateX, std::max(300, w * 51 / 100), std::max(150, w - kRowSideMargin - 125)});
-    activityX_ = dateX_ + (kColActivityX - kColDateX);
+    if(nameColW_ > 0) dateX_ = qBound(kColNameX + 60, kColNameHeaderX + nameColW_, std::max(kColNameX + 60, w - kRowSideMargin - 100));
+    activityX_ = dateX_ + (dateColW_ > 0 ? dateColW_ : kColActivityX - kColDateX);
     if(listCollapsed_) contentHeight_ = listTop_ + kPillDY + kPillH + 6;
     else if(rows_.isEmpty()) contentHeight_ = listTop_ + kEmptyBodyDY + 140;
     else contentHeight_ = listTop_ + kRowsDY + rows_.size() * kRowPitch + 6;
@@ -503,6 +542,12 @@ void ExplorerHomePage::mousePressEvent(QMouseEvent* e) {
     if(e->button() == Qt::BackButton) { Q_EMIT backRequested(); return; }
     if(e->button() == Qt::ForwardButton) { Q_EMIT forwardRequested(); return; }
     setFocus(Qt::MouseFocusReason);
+    if(e->button() == Qt::LeftButton && dividerAt(e->position().toPoint()) >= 0) {   // Wave 26: a column divider
+        colDrag_ = dividerAt(e->position().toPoint()); dragStartX_ = e->position().toPoint().x();
+        dragStartW_ = colDrag_ == 0 ? dateX_ - kColNameHeaderX : activityX_ - dateX_;
+        pressedKey_.clear();
+        return;
+    }
     int idx = -1;
     const HitKind kind = hit(e->position().toPoint(), &idx);
     pressedKey_.clear();
@@ -531,6 +576,7 @@ void ExplorerHomePage::mousePressEvent(QMouseEvent* e) {
 }
 
 void ExplorerHomePage::mouseReleaseEvent(QMouseEvent* e) {
+    if(colDrag_ >= 0) { colDrag_ = -1; return; }
     if(e->button() != Qt::LeftButton || pressedKey_.isEmpty()) return;
     int idx = -1;
     const HitKind kind = hit(e->position().toPoint(), &idx);
@@ -547,6 +593,7 @@ void ExplorerHomePage::mouseReleaseEvent(QMouseEvent* e) {
 
 void ExplorerHomePage::mouseDoubleClickEvent(QMouseEvent* e) {
     if(e->button() != Qt::LeftButton) return;
+    if(const int d = dividerAt(e->position().toPoint()); d >= 0) { colDrag_ = -1; fitColumn(d); return; }
     int idx = -1;
     const HitKind kind = hit(e->position().toPoint(), &idx);
     if(kind == HitKind::Tile) activateKey(tileKey(tiles_.at(idx).uri));
@@ -554,6 +601,17 @@ void ExplorerHomePage::mouseDoubleClickEvent(QMouseEvent* e) {
 }
 
 void ExplorerHomePage::mouseMoveEvent(QMouseEvent* e) {
+    if(colDrag_ >= 0 && (e->buttons() & Qt::LeftButton)) {
+        const int w = qBound(60, dragStartW_ + e->position().toPoint().x() - dragStartX_, 4000);
+        if(colDrag_ == 0 ? w != dateX_ - kColNameHeaderX : w != activityX_ - dateX_) {
+            if(colDrag_ == 0) nameColW_ = w; else dateColW_ = w;
+            relayout();
+            viewport()->update();
+            Q_EMIT columnsResized();
+        }
+        return;
+    }
+    viewport()->setCursor(dividerAt(e->position().toPoint()) >= 0 ? Qt::SplitHCursor : Qt::ArrowCursor);
     int idx = -1;
     const HitKind kind = hit(e->position().toPoint(), &idx);
     QString key;

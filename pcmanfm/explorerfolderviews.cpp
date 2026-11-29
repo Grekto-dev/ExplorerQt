@@ -8,11 +8,13 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSaveFile>
 #include <QStandardPaths>
+#include <QTimer>
 #include <algorithm>
 
 namespace PCManFM {
@@ -23,8 +25,19 @@ void ExplorerFolderViews::setWritingEnabled(bool enabled) { sWritingEnabled = en
 
 ExplorerFolderViews::ExplorerFolderViews(const QString& file) : file_(file) {}
 
+ExplorerFolderViews::~ExplorerFolderViews() {
+    flush();
+    delete timer_;
+}
+
 ExplorerFolderViews* ExplorerFolderViews::instance() {
-    static ExplorerFolderViews* sDefault = new ExplorerFolderViews();   // lives as long as the process; every change is already on disk
+    static ExplorerFolderViews* sDefault = [] {
+        auto* s = new ExplorerFolderViews();   // lives as long as the process; a choice is on disk at once, a column change 300 ms later
+        if(QCoreApplication::instance()) {
+            QObject::connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, QCoreApplication::instance(), [s] { s->flush(); });
+        }
+        return s;
+    }();
     return sDefault;
 }
 
@@ -36,23 +49,114 @@ QString ExplorerFolderViews::fileName() const {
     return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/explorerqt/default/folder-views.json");
 }
 
+// ---- columns: validation (everything read from disk and everything handed in passes through here) --------------------------------------------
+ExplorerFolderViews::Columns ExplorerFolderViews::sanitized(const Columns& c) {
+    Columns r;
+    for(auto it = c.widths.constBegin(); it != c.widths.constEnd() && r.widths.size() < kMaxColumns; ++it) {
+        if(it.key() < 0 || it.key() >= kMaxColumns) continue;
+        r.widths.insert(it.key(), qBound(kMinColumnWidth, it.value(), kMaxColumnWidth));
+    }
+    for(int id : c.order) {
+        if(id >= 0 && id < kMaxColumns && !r.order.contains(id) && r.order.size() < kMaxColumns) r.order << id;
+    }
+    for(int id : c.hidden) {
+        if(id >= 0 && id < kMaxColumns && !r.hidden.contains(id) && r.hidden.size() < kMaxColumns) r.hidden << id;
+    }
+    std::sort(r.hidden.begin(), r.hidden.end());
+    r.hiddenChosen = c.hiddenChosen || !r.hidden.isEmpty();
+    return r;
+}
+
+static QJsonObject columnsToJson(const ExplorerFolderViews::Columns& c) {
+    QJsonObject o;
+    if(!c.widths.isEmpty()) {
+        QJsonObject w;
+        for(auto it = c.widths.constBegin(); it != c.widths.constEnd(); ++it) w.insert(QString::number(it.key()), it.value());
+        o.insert(QStringLiteral("cw"), w);
+    }
+    if(!c.order.isEmpty()) {
+        QJsonArray a;
+        for(int id : c.order) a.append(id);
+        o.insert(QStringLiteral("co"), a);
+    }
+    if(c.hiddenChosen) {
+        QJsonArray a;
+        for(int id : c.hidden) a.append(id);
+        o.insert(QStringLiteral("ch"), a);
+    }
+    return o;
+}
+
+static ExplorerFolderViews::Columns columnsFromJson(const QJsonObject& o) {
+    ExplorerFolderViews::Columns c;
+    const QJsonValue w = o.value(QStringLiteral("cw"));
+    if(w.isObject()) {
+        const QJsonObject wo = w.toObject();
+        for(auto it = wo.begin(); it != wo.end(); ++it) {
+            bool ok = false;
+            const int id = it.key().toInt(&ok);
+            if(ok && it.value().isDouble()) c.widths.insert(id, int(qBound(-1.0, it.value().toDouble(), 1e6)));
+        }
+    }
+    const QJsonValue co = o.value(QStringLiteral("co"));
+    if(co.isArray()) for(const QJsonValue& v : co.toArray()) if(v.isDouble()) c.order << v.toInt(-1);
+    const QJsonValue ch = o.value(QStringLiteral("ch"));
+    if(ch.isArray()) {
+        c.hiddenChosen = true;
+        for(const QJsonValue& v : ch.toArray()) if(v.isDouble()) c.hidden << v.toInt(-1);
+    }
+    return ExplorerFolderViews::sanitized(c);
+}
+
 void ExplorerFolderViews::ensureLoaded() {
     if(loaded_) return;
     loaded_ = true;
     entries_.clear();
+    defaults_.clear();
+    keepOldFile_ = false;
     QFile f(fileName());   // a local file under ~/.config: the only file this class reads
     if(!f.open(QIODevice::ReadOnly)) return;
-    const QJsonDocument doc = QJsonDocument::fromJson(f.read(8 * 1024 * 1024));
+    QJsonParseError err;
+    const QJsonDocument doc = QJsonDocument::fromJson(f.read(8 * 1024 * 1024), &err);
+    if(err.error != QJsonParseError::NoError || !doc.isObject()) {   // corrupt / truncated / not ours: ignore it (kept as .bak before the first write)
+        keepOldFile_ = f.size() > 0;
+        return;
+    }
+    const int version = doc.object().value(QStringLiteral("version")).toInt(1);
+    if(version > kVersion || version < 1) {   // written by a later release: do not interpret it, do not destroy it
+        keepOldFile_ = true;
+        return;
+    }
     const QJsonObject folders = doc.object().value(QStringLiteral("folders")).toObject();
     for(auto it = folders.begin(); it != folders.end(); ++it) {
+        if(it.key().isEmpty() || it.key().size() > 4096 || !it.value().isObject()) continue;
         const QJsonObject o = it.value().toObject();
         Entry e;
-        e.mode = o.value(QStringLiteral("mode")).toString().toLatin1();
+        e.mode = o.value(QStringLiteral("mode")).toString().left(16).toLatin1();
         e.sortColumn = o.value(QStringLiteral("col")).toInt(-1);
         e.sortOrder = o.value(QStringLiteral("ord")).toInt(0) == int(Qt::DescendingOrder) ? int(Qt::DescendingOrder) : int(Qt::AscendingOrder);
         e.stamp = qint64(o.value(QStringLiteral("t")).toDouble());
         if(e.sortColumn < -1 || e.sortColumn > 64) e.sortColumn = -1;
-        if(!e.mode.isEmpty() || e.sortColumn >= 0) entries_.insert(it.key(), e);
+        e.columns = columnsFromJson(o);
+        if(!e.mode.isEmpty() || e.sortColumn >= 0 || !e.columns.isEmpty()) entries_.insert(it.key(), e);
+    }
+    const QJsonObject defs = doc.object().value(QStringLiteral("defaults")).toObject();
+    for(auto it = defs.begin(); it != defs.end() && defaults_.size() < 16; ++it) {
+        if(it.key().isEmpty() || it.key().size() > 32 || !it.value().isObject()) continue;
+        const Columns c = columnsFromJson(it.value().toObject());
+        if(!c.isEmpty()) defaults_.insert(it.key(), c);
+    }
+    trimToCap(QString());
+}
+
+void ExplorerFolderViews::trimToCap(const QString& keep) {
+    if(entries_.size() <= kMaxEntries) return;
+    QList<QPair<qint64, QString>> byAge;   // drop the oldest tenth
+    for(auto it = entries_.constBegin(); it != entries_.constEnd(); ++it) byAge.append({it->stamp, it.key()});
+    std::sort(byAge.begin(), byAge.end());
+    int drop = entries_.size() - kMaxEntries + kMaxEntries / 10;
+    for(int i = 0; i < byAge.size() && drop > 0; ++i) {
+        if(byAge.at(i).second != keep) { entries_.remove(byAge.at(i).second); --drop; }
     }
 }
 
@@ -63,11 +167,13 @@ std::optional<ExplorerFolderViews::Entry> ExplorerFolderViews::lookup(const QStr
     return *it;
 }
 
-bool ExplorerFolderViews::write() const {
+bool ExplorerFolderViews::write() {
     if(!sWritingEnabled) return false;
+    dirty_ = false;
+    if(timer_) timer_->stop();
     QJsonObject folders;
     for(auto it = entries_.constBegin(); it != entries_.constEnd(); ++it) {
-        QJsonObject o;
+        QJsonObject o = columnsToJson(it->columns);
         if(!it->mode.isEmpty()) o.insert(QStringLiteral("mode"), QString::fromLatin1(it->mode));
         if(it->sortColumn >= 0) {
             o.insert(QStringLiteral("col"), it->sortColumn);
@@ -76,11 +182,19 @@ bool ExplorerFolderViews::write() const {
         o.insert(QStringLiteral("t"), double(it->stamp));
         folders.insert(it.key(), o);
     }
+    QJsonObject defs;
+    for(auto it = defaults_.constBegin(); it != defaults_.constEnd(); ++it) defs.insert(it.key(), columnsToJson(it.value()));
     QJsonObject root;
-    root.insert(QStringLiteral("version"), 1);
+    root.insert(QStringLiteral("version"), kVersion);
     root.insert(QStringLiteral("folders"), folders);
+    if(!defs.isEmpty()) root.insert(QStringLiteral("defaults"), defs);
     const QString name = fileName();
     QDir().mkpath(QFileInfo(name).absolutePath());
+    if(keepOldFile_) {   // never destroy a file this release could not read
+        QFile::remove(name + QStringLiteral(".bak"));
+        QFile::rename(name, name + QStringLiteral(".bak"));
+        keepOldFile_ = false;
+    }
     QSaveFile out(name);   // temp file + rename: never a half-written store
     if(!out.open(QIODevice::WriteOnly)) return false;
     out.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
@@ -88,8 +202,24 @@ bool ExplorerFolderViews::write() const {
     return out.commit();
 }
 
+void ExplorerFolderViews::scheduleWrite() {
+    dirty_ = true;
+    if(!QCoreApplication::instance()) { write(); return; }
+    if(!timer_) {
+        timer_ = new QTimer();
+        timer_->setSingleShot(true);
+        timer_->setInterval(kWriteDelayMs);
+        QObject::connect(timer_, &QTimer::timeout, timer_, [this] { if(dirty_) write(); });
+    }
+    timer_->start();   // the debounce: restarts at every step of a drag
+}
+
+void ExplorerFolderViews::flush() {
+    if(dirty_) write();
+}
+
 bool ExplorerFolderViews::remember(const QString& key, const QByteArray& mode, int sortColumn, int sortOrder) {
-    if(key.isEmpty() || (mode.isEmpty() && sortColumn < 0)) return false;
+    if(key.isEmpty() || key.size() > 4096 || (mode.isEmpty() && sortColumn < 0)) return false;
     ensureLoaded();
     Entry e = entries_.value(key);
     const Entry before = e;
@@ -101,26 +231,60 @@ bool ExplorerFolderViews::remember(const QString& key, const QByteArray& mode, i
     if(entries_.contains(key) && e.mode == before.mode && e.sortColumn == before.sortColumn && e.sortOrder == before.sortOrder) return false;
     e.stamp = QDateTime::currentMSecsSinceEpoch();
     entries_.insert(key, e);
-    if(entries_.size() > kMaxEntries) {   // drop the oldest tenth
-        QList<QPair<qint64, QString>> byAge;
-        for(auto it = entries_.constBegin(); it != entries_.constEnd(); ++it) byAge.append({it->stamp, it.key()});
-        std::sort(byAge.begin(), byAge.end());
-        for(int i = 0; i < kMaxEntries / 10 && i < byAge.size(); ++i) {
-            if(byAge.at(i).second != key) entries_.remove(byAge.at(i).second);
-        }
-    }
-    write();
+    trimToCap(key);
+    write();   // also writes pending column changes
+    return true;
+}
+
+std::optional<ExplorerFolderViews::Columns> ExplorerFolderViews::columnsFor(const QString& key) {
+    ensureLoaded();
+    const auto it = entries_.constFind(key);
+    if(it == entries_.constEnd() || it->columns.isEmpty()) return std::nullopt;
+    return it->columns;
+}
+
+bool ExplorerFolderViews::rememberColumns(const QString& key, const Columns& columns) {
+    if(key.isEmpty() || key.size() > 4096) return false;
+    ensureLoaded();
+    const Columns c = sanitized(columns);
+    if(c.isEmpty()) return false;
+    Entry e = entries_.value(key);
+    if(entries_.contains(key) && e.columns == c) return false;
+    e.columns = c;
+    e.stamp = QDateTime::currentMSecsSinceEpoch();
+    entries_.insert(key, e);
+    trimToCap(key);
+    scheduleWrite();
+    return true;
+}
+
+ExplorerFolderViews::Columns ExplorerFolderViews::defaultColumns(const QString& set) {
+    ensureLoaded();
+    return defaults_.value(set);
+}
+
+bool ExplorerFolderViews::rememberDefaultColumns(const QString& set, const Columns& columns) {
+    if(set.isEmpty() || set.size() > 32) return false;
+    ensureLoaded();
+    if(!defaults_.contains(set) && defaults_.size() >= 16) return false;
+    const Columns c = sanitized(columns);
+    if(c.isEmpty() || (defaults_.contains(set) && defaults_.value(set) == c)) return false;
+    defaults_.insert(set, c);
+    scheduleWrite();
     return true;
 }
 
 void ExplorerFolderViews::clear() {
     ensureLoaded();
-    if(entries_.isEmpty()) return;
+    if(entries_.isEmpty() && defaults_.isEmpty()) return;
     entries_.clear();
+    defaults_.clear();
     write();
 }
 
 void ExplorerFolderViews::reload() {
+    dirty_ = false;
+    if(timer_) timer_->stop();
     loaded_ = false;
     ensureLoaded();
 }

@@ -587,7 +587,9 @@ private:
         if(pendingMode_) {   // Windows' "Aplicar às Pastas" / "Redefinir Pastas": the mode of every folder, the remembered ones included
             settings_.setViewMode(*pendingMode_);
             settings_.setExplorerViewModeDefault(pendingModeId_);
-            ExplorerFolderViews::instance()->clear();
+            ExplorerFolderViews::instance()->clear();   // modes, sorts and (wave 26) the columns of every folder
+            settings_.setCustomColumnWidths(Settings::defaultColumnWidths());
+            settings_.setHiddenColumns({});
         }
         applyContextMenuStyle();
         applyStatusInfo();

@@ -20,6 +20,8 @@
 
 #include "tabpage.h"
 #include "explorercontent.h"
+#include <QHeaderView>
+#include <QTreeView>
 #include "launcher.h"
 #include "explorercomputerpage.h"
 #include "explorerhomepage.h"
@@ -161,6 +163,9 @@ TabPage::TabPage(QWidget* parent):
     connect(folderView_, &View::columnHiddenByUser, this, [this, &settings]() {
         settings.setHiddenColumns(folderView_->getHiddenColumns());
     });
+    // Wave 26: remember what the user did to the columns (per folder + default); the hide toggle is fixed up by bindDetailsHeader()
+    connect(folderView_, &View::columnResizedByUser, this, [this] { recordDetailsColumns(); });
+    loadBaseColumns();
 
     proxyFilter_ = new ProxyFilter();
     proxyModel_->addFilter(proxyFilter_);
@@ -968,6 +973,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     proxyModel_->setHiddenLast(folderSettings_.sortHiddenLast());
     proxyModel_->setShowHidden(folderSettings_.showHidden());
     proxyModel_->setSortCaseSensitivity(folderSettings_.sortCaseSensitive() ? Qt::CaseSensitive : Qt::CaseInsensitive);
+    applyDetailsColumns();   // Wave 26: before the reset that follows, which re-applies the order and makes libfm lay the widths out
     proxyModel_->setSourceModel(folderModel_);
     // set view mode
     {
@@ -1211,6 +1217,158 @@ void TabPage::rememberViewMode(const QString& key, const char* id, const Explore
     }
 }
 
+// ---- Wave 26: the columns of the details view -----------------------------------------------------------------------------------------------
+// Widths (logical px), order and hidden columns are remembered per folder (when "Lembrar as configurações de exibição de cada pasta" is on)
+// and as the default of the folders that have none: the last change anywhere, like the view mode. All by LOGICAL column id: libfm keeps its
+// widths per VISUAL position and (for the header menu) hides by visual index, which is wrong as soon as a column is not where its id says.
+void TabPage::loadBaseColumns() {
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    const QList<int> order = explorerDefaultDetailsOrder(Fm::FolderModel::NumOfColumns);
+    const QList<int> widths = settings.getCustomColumnWidths();
+    baseColumns_ = ExplorerFolderViews::Columns();
+    baseAuto_ = widths.isEmpty();
+    for(int v = 0; v < widths.size() && v < order.size(); ++v) if(widths.at(v) > 0) baseColumns_.widths.insert(order.at(v), widths.at(v));
+    for(int id : settings.getHiddenColumns()) if(id > 0 && id < Fm::FolderModel::NumOfColumns) baseColumns_.hidden << id;
+    baseColumns_.hiddenChosen = !baseColumns_.hidden.isEmpty();
+    hiddenLogical_ = baseColumns_.hidden;
+}
+
+// "Redefinir Pastas": the store is empty again and Settings holds the factory widths: show them
+void TabPage::resetDetailsColumns() {
+    loadBaseColumns();
+    hiddenTouched_ = false;
+    applyDetailsColumns();
+}
+
+QTreeView* TabPage::detailsTree() const {
+    return folderView_->viewMode() == Fm::FolderView::DetailedListMode ? qobject_cast<QTreeView*>(folderView_->childView()) : nullptr;
+}
+
+QString TabPage::columnsKey() const {
+    return viewKey(path());
+}
+
+void TabPage::applyDetailsColumns() {
+    QTreeView* tree = detailsTree();
+    if(!tree || homeActive_ || computerActive_ || !path()) return;
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    auto* store = ExplorerFolderViews::instance();
+    ExplorerFolderViews::Columns folder;
+    if(settings.rememberFolderViews()) folder = store->columnsFor(columnsKey()).value_or(ExplorerFolderViews::Columns());
+    const ExplorerFolderViews::Columns def = store->defaultColumns(QStringLiteral("details"));
+    // field by field: this folder > the default set > Settings
+    ExplorerFolderViews::Columns eff = baseColumns_;
+    for(auto it = def.widths.constBegin(); it != def.widths.constEnd(); ++it) eff.widths.insert(it.key(), it.value());
+    for(auto it = folder.widths.constBegin(); it != folder.widths.constEnd(); ++it) eff.widths.insert(it.key(), it.value());
+    eff.order = !folder.order.isEmpty() ? folder.order : def.order;
+    if(folder.hiddenChosen) { eff.hidden = folder.hidden; eff.hiddenChosen = true; }
+    else if(def.hiddenChosen) { eff.hidden = def.hidden; eff.hiddenChosen = true; }
+    applyingColumns_ = true;
+    QVariantList order;
+    for(int id : std::as_const(eff.order)) order << id;
+    tree->setProperty("explorerColumnOrder", order);
+    explorerApplyDetailsOrder(tree);
+    hiddenLogical_ = eff.hidden;
+    hiddenLogical_.removeAll(int(Fm::FolderModel::ColumnFileName));
+    folderView_->setHiddenColumns(hiddenLogical_);
+    QList<int> widths;
+    if(!(baseAuto_ && eff.widths.isEmpty())) {
+        const QList<int> factory = settings.getCustomColumnWidths().isEmpty() ? Settings::defaultColumnWidths() : settings.getCustomColumnWidths();
+        const QList<int> defOrder = explorerDefaultDetailsOrder(Fm::FolderModel::NumOfColumns);
+        QHeaderView* h = tree->header();
+        for(int v = 0; v < Fm::FolderModel::NumOfColumns; ++v) {
+            const int logical = h->count() > v ? h->logicalIndex(v) : v;
+            int w = eff.widths.value(logical, 0);
+            if(w <= 0) { const int slot = defOrder.indexOf(logical); w = slot >= 0 && slot < factory.size() && factory.at(slot) > 0 ? factory.at(slot) : 100; }
+            widths << w;
+        }
+    }
+    folderView_->setCustomColumnWidths(widths);
+    applyingColumns_ = false;
+    bindDetailsHeader();
+}
+
+// Este Computador (Details) and Início (Recentes) draw their own columns: the page reports the widths, the store remembers them under
+// "computer:///" / "home:///" and, as the default of the others, under "computer" / "home"
+void TabPage::applyPageColumns(bool home) {
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    auto* store = ExplorerFolderViews::instance();
+    const QString key = home ? QStringLiteral("home:///") : QStringLiteral("computer:///"), set = home ? QStringLiteral("home") : QStringLiteral("computer");
+    QMap<int, int> w = store->defaultColumns(set).widths;
+    if(settings.rememberFolderViews()) if(auto f = store->columnsFor(key)) for(auto it = f->widths.constBegin(); it != f->widths.constEnd(); ++it) w.insert(it.key(), it.value());
+    if(w.isEmpty()) return;
+    if(home && homePage_) homePage_->setColumnWidths(w);
+    else if(!home && computerPage_) computerPage_->setColumnWidths(w);
+}
+
+void TabPage::recordPageColumns(bool home) {
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    auto* store = ExplorerFolderViews::instance();
+    ExplorerFolderViews::Columns c;
+    c.widths = home ? (homePage_ ? homePage_->columnWidths() : QMap<int, int>()) : (computerPage_ ? computerPage_->columnWidths() : QMap<int, int>());
+    if(settings.rememberFolderViews()) store->rememberColumns(home ? QStringLiteral("home:///") : QStringLiteral("computer:///"), c);
+    store->rememberDefaultColumns(home ? QStringLiteral("home") : QStringLiteral("computer"), c);
+}
+
+void TabPage::bindDetailsHeader() {
+    QTreeView* tree = detailsTree();
+    if(!tree || tree->property("explorerColumnsBound").toBool()) return;
+    tree->setProperty("explorerColumnsBound", true);
+    QHeaderView* h = tree->header();
+    // the user dragged a header section: libfm's widths follow their VISUAL slot, so rebuild them for the new order, then remember it
+    connect(h, &QHeaderView::sectionMoved, this, [this, h](int, int, int) {
+        if(applyingColumns_ || h->property("explorerOrderApplying").toBool() || changingDir_) return;
+        QList<int> widths;
+        for(int v = 0; v < h->count(); ++v) widths << qMax(ExplorerFolderViews::kMinColumnWidth, h->sectionSize(h->logicalIndex(v)));
+        if(!folderView_->getCustomColumnWidths().isEmpty()) folderView_->setCustomColumnWidths(widths);
+        recordDetailsColumns();
+    });
+    // the header menu of libfm toggles `hiddenColumns_` with the VISUAL index, but layoutColumns() reads LOGICAL ids: correct it here (this slot
+    // is connected after libfm's, so it runs after it)
+    connect(tree, SIGNAL(columnHiddenByUser(int,bool)), this, SLOT(onDetailsColumnHidden(int,bool)));
+}
+
+void TabPage::onDetailsColumnHidden(int visualIndex, bool hidden) {
+    QTreeView* tree = detailsTree();
+    if(!tree) return;
+    const int logical = tree->header()->logicalIndex(visualIndex);
+    if(logical < 0 || logical == int(Fm::FolderModel::ColumnFileName)) {   // the name column is never hidden
+        folderView_->setHiddenColumns(hiddenLogical_);
+        return;
+    }
+    if(hidden) { if(!hiddenLogical_.contains(logical)) hiddenLogical_ << logical; }
+    else hiddenLogical_.removeAll(logical);
+    hiddenTouched_ = true;
+    folderView_->setHiddenColumns(hiddenLogical_);
+    static_cast<Application*>(qApp)->settings().setHiddenColumns(hiddenLogical_);
+    recordDetailsColumns();
+}
+
+void TabPage::recordDetailsColumns() {
+    QTreeView* tree = detailsTree();
+    if(!tree || applyingColumns_ || changingDir_ || homeActive_ || computerActive_ || !path()) return;
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    auto* store = ExplorerFolderViews::instance();
+    QHeaderView* h = tree->header();
+    ExplorerFolderViews::Columns c;
+    // widths the user can see; a hidden column keeps what was remembered
+    ExplorerFolderViews::Columns previous = settings.rememberFolderViews() ? store->columnsFor(columnsKey()).value_or(ExplorerFolderViews::Columns()) : ExplorerFolderViews::Columns();
+    const ExplorerFolderViews::Columns def = store->defaultColumns(QStringLiteral("details"));
+    for(int logical = 0; logical < h->count(); ++logical) {
+        if(h->isSectionHidden(logical) || hiddenLogical_.contains(logical)) {
+            const int old = previous.widths.value(logical, def.widths.value(logical, 0));
+            if(old > 0) c.widths.insert(logical, old);
+            continue;
+        }
+        c.widths.insert(logical, h->sectionSize(logical));
+    }
+    for(int v = 0; v < h->count(); ++v) c.order << h->logicalIndex(v);
+    c.hidden = hiddenLogical_;
+    c.hiddenChosen = hiddenTouched_ || previous.hiddenChosen || def.hiddenChosen || !hiddenLogical_.isEmpty();
+    if(settings.rememberFolderViews()) store->rememberColumns(columnsKey(), c);
+    store->rememberDefaultColumns(QStringLiteral("details"), c);
+}
+
 void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {
     // Legacy commands opt out even when reselecting the same libfm mode.
     clearExplorerViewMode();
@@ -1257,6 +1415,7 @@ void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
         }
         onSelChanged();
     }
+    applyDetailsColumns();   // Wave 26: a recreated tree gets the folder's columns
 }
 
 void TabPage::sort(int col, Qt::SortOrder order) {
@@ -1553,6 +1712,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         connect(computerPage_, &ExplorerComputerPage::statusChanged, this, &TabPage::updateComputerStatus);
         connect(computerPage_, &ExplorerComputerPage::modeChanged, this, &TabPage::computerViewChanged);
         connect(computerPage_, &ExplorerComputerPage::sortChanged, this, &TabPage::computerViewChanged);
+        connect(computerPage_, &ExplorerComputerPage::columnsResized, this, [this] { recordPageColumns(false); });
         connect(computerPage_, &ExplorerComputerPage::backRequested, this, &TabPage::backwardRequested);
         connect(computerPage_, &ExplorerComputerPage::forwardRequested, this, &TabPage::forwardRequested);
         // L4: a failed mount / eject is reported in the Windows wording, through the tab's one non-modal box
@@ -1615,6 +1775,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         if(!computerPage_->setModeId(mode)) computerPage_->setModeId(sComputerMode);
         else sComputerMode = mode;
     }
+    applyPageColumns(false);   // wave 26: the widths of Este Computador's Details columns
     computerPage_->show();
     computerPage_->setActive(true);   // the source listens to the volumes only while the page is shown
     statusText_[StatusTextFSInfo].clear();

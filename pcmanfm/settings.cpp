@@ -520,6 +520,8 @@ bool Settings::loadFile(QString filePath) {
     tabPaths_ = settings.value(QStringLiteral("TabPaths")).toStringList();
     splitViewTabsNum_ = settings.value(QStringLiteral("SplitViewTabsNum")).toInt();
     splitterPos_ = settings.value(QStringLiteral("SplitterPos"), 180).toInt();
+    navPaneWidth_ = settings.value(QStringLiteral("NavPaneWidth"), 0).toInt();
+    if(navPaneWidth_ < 0 || navPaneWidth_ > 10000) navPaneWidth_ = 0;   // a hand-edited / corrupt value: back to the default
     detailsPaneVisible_ = settings.value(QStringLiteral("DetailsPaneVisible"), false).toBool();
     detailsPaneWidth_ = settings.value(QStringLiteral("DetailsPaneWidth"), 302).toInt();
     roundedWindowCorners_ = settings.value(QStringLiteral("RoundedWindowCorners"), true).toBool();
@@ -704,6 +706,7 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("TabPaths"), tabPaths_);
     settings.setValue(QStringLiteral("SplitViewTabsNum"), splitViewTabsNum_);
     settings.setValue(QStringLiteral("SplitterPos"), splitterPos_);
+    settings.setValue(QStringLiteral("NavPaneWidth"), navPaneWidth_);
     settings.setValue(QStringLiteral("DetailsPaneVisible"), detailsPaneVisible_);
     settings.setValue(QStringLiteral("DetailsPaneWidth"), detailsPaneWidth_);
     settings.setValue(QStringLiteral("RoundedWindowCorners"), roundedWindowCorners_);

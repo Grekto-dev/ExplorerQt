@@ -1001,16 +1001,33 @@ bool explorerApplyViewMode(TabPage* page, const char* id) {
     return true;
 }
 
+QList<int> explorerDefaultDetailsOrder(int count) {
+    QList<int> want{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize};
+    for(int l = 0; l < count; ++l) if(!want.contains(l)) want << l;
+    return want;
+}
+
 void explorerApplyDetailsOrder(QTreeView* tree) {
     if(!tree) return;
     QHeaderView* h = tree->header();
-    QList<int> want{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize};
-    for(int l = 0; l < h->count(); ++l) if(!want.contains(l)) want << l;
+    // Wave 26: the order the user chose for this folder (TabPage sets the property; the first column stays first) instead of the Windows one
+    QList<int> want = explorerDefaultDetailsOrder(h->count());
+    const QVariantList chosen = tree->property("explorerColumnOrder").toList();
+    if(!chosen.isEmpty()) {
+        QList<int> o;
+        for(const QVariant& v : chosen) { const int id = v.toInt(); if(id >= 0 && id < h->count() && !o.contains(id)) o << id; }
+        if(!o.isEmpty() && o.first() == Fm::FolderModel::ColumnFileName) {
+            for(int id : std::as_const(want)) if(!o.contains(id)) o << id;
+            want = o;
+        }
+    }
     bool moved = false;
+    h->setProperty("explorerOrderApplying", true);   // sectionMoved of this loop is not the user's (TabPage records only the user's)
     for(int v = 0; v < want.size() && v < h->count(); ++v) {
         const int from = h->visualIndex(want.at(v));
         if(from >= 0 && from != v) { h->moveSection(from, v); moved = true; }
     }
+    h->setProperty("explorerOrderApplying", false);
     // libfm keeps the widths per VISUAL column: a layout that ran before the move put them on the wrong columns (a fresh tab, where the
     // folder's rows may arrive before and after the move). layoutColumns() is libfm's private slot; this is its own idempotent relayout.
     if(moved) QMetaObject::invokeMethod(tree, "layoutColumns", Qt::QueuedConnection);

@@ -43,6 +43,7 @@
 #include <QDebug>
 #include <QTreeView>
 #include "explorerstyle_nav.h"
+#include "explorerfolderviews.h"
 #include <QHeaderView>
 
 #include "tabpage.h"
@@ -427,6 +428,7 @@ MainWindow::MainWindow(Fm::FilePath path):
         setAcceptDrops(true); // we want tab dnd in the simple mode
     }
     setupExplorerChrome();
+    setupNavPanePersistence();
     setupExplorerViewMenu();
     createPathBar(settings.pathBarButtons());
 
@@ -473,7 +475,13 @@ MainWindow::~MainWindow() {
 
 // Activate a view frame appropriately and give a special style to the inactive one(s).
 // NOTE: This function is called only with the split mode.
+static bool sNavWidthPersistence = true;   // Wave 26 test hook (MainWindow::setNavWidthPersistenceEnabled)
+
 bool MainWindow::eventFilter(QObject* watched, QEvent* event) {
+    if(event->type() == QEvent::MouseButtonRelease && navWidthSave_ && navWidthSave_->isActive() && watched == ui.splitter->handle(1)) {
+        navWidthSave_->stop();
+        if(sNavWidthPersistence) static_cast<Application*>(qApp)->settings().save();
+    }
     // C04: the breadcrumb bar creates a PathEdit child while editing and resolves its text
     // itself (without expanding "~"); expand it right before Return is processed.
     if(watched == pathBar_ && pathBar_ && event->type() == QEvent::ChildAdded) {
@@ -1663,6 +1671,7 @@ void MainWindow::closeTab(int index, ViewFrame* viewFrame, bool remember) {
 
 void MainWindow::resizeEvent(QResizeEvent* event) {
     QMainWindow::resizeEvent(event);
+    ui.sidePane->setMaximumWidth(qMax(navPaneMinWidth(), navPaneMaxWidth(width())));   // at most half the window
     Settings& settings = static_cast<Application*>(qApp)->settings();
     if(settings.rememberWindowSize()) {
         settings.setLastWindowMaximized(isMaximized());
@@ -1682,6 +1691,11 @@ void MainWindow::closeEvent(QCloseEvent* event) {
 
     QWidget::closeEvent(event);
     Settings& settings = static_cast<Application*>(qApp)->settings();
+    if(navWidthSave_ && navWidthSave_->isActive()) {   // a drag ended less than 300 ms ago
+        navWidthSave_->stop();
+        if(sNavWidthPersistence) settings.save();
+    }
+    ExplorerFolderViews::instance()->flush();   // a column drag ended less than 300 ms ago
     if(settings.rememberWindowSize()) {
         settings.setLastWindowMaximized(isMaximized());
 
@@ -2166,11 +2180,50 @@ void MainWindow::on_actionSidePane_triggered(bool checked) {
     Application* app = static_cast<Application*>(qApp);
     app->settings().showSidePane(checked);
     ui.sidePane->setVisible(checked);
+    if(checked) applyNavPaneWidth();   // a pane shown again comes back at the width the user chose
 }
 
 void MainWindow::onSplitterMoved(int pos, int /*index*/) {
     Application* app = static_cast<Application*>(qApp);
     app->settings().setSplitterPos(pos);
+    // Wave 26: only the user's drag reaches here (a window resize does not emit splitterMoved), so this is the width the user chose
+    const int width = qBound(navPaneMinWidth(), pos, qMax(navPaneMinWidth(), navPaneMaxWidth(this->width())));
+    if(app->settings().navPaneWidth() != width) {
+        app->settings().setNavPaneWidth(width);
+    }
+    if(navWidthSave_) navWidthSave_->start();   // debounced: written 300 ms after the last step (and at once when the mouse is released)
+}
+
+// ---- Wave 26: the navigation pane keeps the width the user dragged it to -------------------------------------------------------------------
+// One width for the whole app (like the Windows pane), in LOGICAL px (a DPR change keeps the same look), minimum 100 px (icon + a few letters;
+// the Windows minimum was not measured), maximum half the window. A window resize keeps the pane's width (the splitter stretches only the
+// file area). Written to settings.conf 300 ms after the last step of a drag and when the mouse is released: the app may be killed at any time.
+void MainWindow::setNavWidthPersistenceEnabled(bool on) { sNavWidthPersistence = on; }
+int MainWindow::navPaneMinWidth() { return 100; }
+int MainWindow::navPaneMaxWidth(int windowWidth) { return windowWidth / 2; }
+
+void MainWindow::applyNavPaneWidth() {
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    ui.sidePane->setMinimumWidth(navPaneMinWidth());
+    ui.sidePane->setMaximumWidth(qMax(navPaneMinWidth(), navPaneMaxWidth(width())));
+    const int total = ui.splitter->width() - ui.splitter->handleWidth();
+    if(total <= 0 || !ui.sidePane->isVisibleTo(this)) return;
+    const int want = qBound(navPaneMinWidth(), settings.navPaneWidth() > 0 ? settings.navPaneWidth() : kExplorerNavPaneWidth,
+                            qMax(navPaneMinWidth(), navPaneMaxWidth(width())));
+    if(total > want) ui.splitter->setSizes({want, total - want});
+}
+
+void MainWindow::setupNavPanePersistence() {
+    navWidthSave_ = new QTimer(this);
+    navWidthSave_->setSingleShot(true);
+    navWidthSave_->setInterval(kNavPaneSaveDelayMs);
+    connect(navWidthSave_, &QTimer::timeout, this, [] {
+        if(sNavWidthPersistence) static_cast<Application*>(qApp)->settings().save();
+    });
+    // the end of a drag: write at once instead of waiting for the debounce
+    if(QWidget* handle = ui.splitter->handle(1)) handle->installEventFilter(this);
+    // after setupExplorerNav() placed its default width (its zero timer was queued first)
+    QTimer::singleShot(0, this, [this] { applyNavPaneWidth(); });
 }
 
 void MainWindow::loadBookmarksMenu() {
@@ -2610,6 +2663,7 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
     // setShowHidden emits sortFilterChanged, which otherwise writes the active tab's
     // unrelated sort fields to Settings. Refresh the affected chrome explicitly instead.
     for(auto* page : findChildren<TabPage*>()) {
+        if(applyViewMode) page->resetDetailsColumns();   // wave 26: "Redefinir Pastas" also forgets the widths / order / hidden columns
         if(page->hasCustomizedView() || page->hasInheritedCustomizedView()) {
             continue;
         }

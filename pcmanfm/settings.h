@@ -618,6 +618,15 @@ public:
         splitterPos_ = splitterPos;
     }
 
+    // Wave 26: width of the navigation pane in LOGICAL px (one width for every window, like the Windows pane); 0 = never dragged
+    int navPaneWidth() const {
+        return navPaneWidth_;
+    }
+
+    void setNavPaneWidth(int width) {
+        navPaneWidth_ = width;
+    }
+
     bool isSidePaneVisible() const {
         return sidePaneVisible_;
     }
@@ -1150,6 +1159,10 @@ public:
 
     void addContentPattern(const QString& pattern);
 
+    static QList<int> defaultColumnWidths() {   // Nome, Data, Tipo, Tamanho, ... by visual position (the factory list of "CustomColumnWidths")
+        return QList<int>{258, 144, 120, 80, 180, 180, 100, 100};
+    }
+
     QList<int> getCustomColumnWidths() const {
         QList<int> l;
         for(auto width : std::as_const(customColumnWidths_)) {
@@ -1261,6 +1274,7 @@ private:
     int lastWindowHeight_;
     bool lastWindowMaximized_;
     int splitterPos_;
+    int navPaneWidth_ = 0;
     bool detailsPaneVisible_ = false;
     int detailsPaneWidth_ = 302;
     bool roundedWindowCorners_ = true;   // ExplorerWindowShape::kRoundedByDefault

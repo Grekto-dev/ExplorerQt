@@ -46,6 +46,16 @@ target_compile_options(tst_viewpersist PRIVATE -fexceptions)
 target_link_libraries(tst_viewpersist PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-view-persist COMMAND tst_viewpersist)
 set_tests_properties(explorer-view-persist PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
+# Wave 26: the width of the navigation pane and the columns of the details view persist (per folder + default, debounced atomic store).
+add_executable(tst_widthspersist content/tst_widthspersist.cpp)
+target_compile_options(tst_widthspersist PRIVATE -fexceptions)
+target_link_libraries(tst_widthspersist PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-widths-persist COMMAND tst_widthspersist)
+set_tests_properties(explorer-widths-persist PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
+foreach(_dpr IN ITEMS 1.5 2)   # the width is stored in LOGICAL px: the same slots at a scaled screen
+    add_test(NAME explorer-widths-persist-dpr-${_dpr} COMMAND tst_widthspersist)
+    set_tests_properties(explorer-widths-persist-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
+endforeach()
 # Wave 22: Preferências > Tema (system|light|dark), applied live to every window and persisted.
 add_executable(tst_themepref content/tst_themepref.cpp)
 target_compile_options(tst_themepref PRIVATE -fexceptions)

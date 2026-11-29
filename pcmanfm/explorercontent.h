@@ -100,7 +100,9 @@ bool explorerApplyViewMode(TabPage* page, const char* id);
 // Wave 6, item 2. Puts the sections of a Details tree in the Windows order (Nome, Data de modificação, Tipo, Tamanho, then the rest) and keeps
 // them there: a model reset (every navigation of the tab) makes QHeaderView forget a moved section, and libfm lays the widths out per VISUAL
 // column right after the reset. Idempotent; the reset hook is installed once per tree.
+// Wave 26: honours the tree's "explorerColumnOrder" property (logical ids in visual order, set by TabPage from the folder store) when present.
 void explorerApplyDetailsOrder(QTreeView* tree);
+QList<int> explorerDefaultDetailsOrder(int count);   // Nome, Data de modificação, Tipo, Tamanho, then the rest
 void explorerKeepDetailsOrder(QTreeView* tree);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.

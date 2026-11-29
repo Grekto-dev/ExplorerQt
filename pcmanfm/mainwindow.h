@@ -294,6 +294,16 @@ private:
     void openExplorerFilterMenu();
     QAction* explorerDetails_ = nullptr;
     class ExplorerDetailsPane* detailsPane_ = nullptr;   // Alt+Shift+P pane (explorerdetailspane.cpp)
+    // Wave 26: the width of the navigation pane persists (settings "NavPaneWidth", logical px; written 300 ms after the last drag step)
+    QTimer* navWidthSave_ = nullptr;
+    void setupNavPanePersistence();
+    void applyNavPaneWidth();
+public:
+    static void setNavWidthPersistenceEnabled(bool on);   // test hook: the RED mutation of the persistence test
+    static int navPaneMinWidth();
+    static int navPaneMaxWidth(int windowWidth);   // half of the window
+    static constexpr int kNavPaneSaveDelayMs = 300;
+private:
     class ExplorerFreeSpace* freeSpace_ = nullptr;       // free space of the current folder's drive (centred status text; explorerfreespace.cpp)
     void updateFreeSpaceLocation(TabPage* page);
     void syncFreeSpaceActivity();                         // active only while the option is on and the window is shown
