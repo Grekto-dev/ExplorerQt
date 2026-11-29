@@ -29,7 +29,7 @@ def one(s, folder, binkey, cold, wrapper=(), extra_env=None, settle=1.2, limit=1
     if not top: return None
     pid = s.wait_pid(2)
     frames = []; last = None; last_change = None
-    first_crc = None
+    first_crc = None; c0 = cpu_seconds(pid) if pid else 0; tc = time.monotonic(); t_idle = 0.0
     while time.monotonic() - t0 < limit:
         try:
             g = w.get_geometry()
@@ -41,12 +41,16 @@ def one(s, folder, binkey, cold, wrapper=(), extra_env=None, settle=1.2, limit=1
         c = zlib.crc32(data); now = time.monotonic() - t0
         if first_crc is None: first_crc = c
         if c != last: frames.append((now, c)); last = c; last_change = now
-        if now - last_change > settle: break
+        if pid and time.monotonic() - tc >= 0.2:
+            c1 = cpu_seconds(pid)
+            if c1 - c0 >= 0.02: t_idle = now
+            c0 = c1; tc = time.monotonic()
+        if now - max(last_change, t_idle) > settle: break
         time.sleep(0.012)
     final = frames[-1][1]
     t_first = next((t for t, c in frames if c != first_crc), None)
     t_list = next((t for t, c in frames if c == final), None)
-    r = dict(t_map=t_map, t_first=t_first, t_list=t_list, t_stable=last_change, cpu=cpu_seconds(pid) if pid else float('nan'),
+    r = dict(t_map=t_map, t_first=t_first, t_list=t_list, t_stable=last_change, t_idle=t_idle, cpu=cpu_seconds(pid) if pid else float('nan'),
              rss_kb=smaps_rollup(pid).get('Rss', 0) if pid else 0, nframes=len(frames), load0=load0, load1=loadavg(), pid=pid)
     return r
 
@@ -59,7 +63,7 @@ def main():
     a = ap.parse_args()
     make_fixtures(); OUT.mkdir(parents=True, exist_ok=True)
     folder = FX / a.folder
-    hdr = ['bin', 'profile', 'icons', 'mode', 'folder', 'lang', 'tag', 'rep', 't_map', 't_first', 't_list', 't_stable', 'cpu_s', 'rss_kb', 'load_before', 'load_after']
+    hdr = ['bin', 'profile', 'icons', 'mode', 'folder', 'lang', 'tag', 'rep', 't_map', 't_first', 't_list', 't_stable', 't_cpuidle', 'cpu_s', 'rss_kb', 'load_before', 'load_after']
     rows = []
     if a.mode == 'cold':
         for i in range(a.reps):
@@ -73,8 +77,8 @@ def main():
                 s.kill_app(); time.sleep(0.7)
                 if r and i > 0: rows.append((i, r))
     for i, r in rows:
-        csv_append(OUT / 'startup.csv', hdr, [a.bin, a.profile, a.icons, a.mode, a.folder, a.lang, a.tag, i, *(f'{r[k]:.3f}' if r[k] is not None else '' for k in ('t_map', 't_first', 't_list', 't_stable', 'cpu')), r['rss_kb'], r['load0'], r['load1']])
-    for k in ('t_map', 't_first', 't_list', 't_stable', 'cpu'):
+        csv_append(OUT / 'startup.csv', hdr, [a.bin, a.profile, a.icons, a.mode, a.folder, a.lang, a.tag, i, *(f'{r[k]:.3f}' if r[k] is not None else '' for k in ('t_map', 't_first', 't_list', 't_stable', 't_idle', 'cpu')), r['rss_kb'], r['load0'], r['load1']])
+    for k in ('t_map', 't_first', 't_list', 't_stable', 't_idle', 'cpu'):
         v = [r[k] for _, r in rows if r[k] is not None]
         sm = summarize(v)
         print(f'{a.bin:9s} {a.profile:5s} {a.icons:7s} {a.mode:4s} {a.folder:7s} {k:9s} n={sm["n"]} median={sm["median"]:.3f} p90={sm["p90"]:.3f} min={sm["min"]:.3f} max={sm["max"]:.3f}')

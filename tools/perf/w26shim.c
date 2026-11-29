@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * LD_PRELOAD shim for the w26 perf baseline (no perf_event_open here: perf_event_paranoid=4).
- *  - W26_PROF=<file>   SIGPROF/ITIMER_PROF sampler (W26_HZ, default 250): raw backtraces + /proc/self/maps, written on SIGUSR1 and at exit
+ *  - W26_PROF=<file>   SIGPROF/ITIMER_PROF sampler (W26_HZ, default 250): raw backtraces + /proc/self/maps, written to <file>.<n> on SIGUSR1 (then reset) and at exit
  *  - SIGUSR2           malloc_trim(0) and malloc_info + mallinfo2 dumped to $W26_MALLOC (appended)
  *  - W26_TIMERFD=<f>   counts timerfd_settime / poll wakeups? (kept simple: logs timerfd_settime calls with interval)
  * Build: gcc -O1 -g -fPIC -shared -o w26shim.so w26shim.c -ldl -lpthread
@@ -37,10 +37,12 @@ static void on_prof(int sig, siginfo_t *si, void *uc) {
     ndepth[i] = backtrace(samples[i], DEPTH);
     tids[i] = (unsigned)syscall(SYS_gettid);
 }
+static int dumpno;
 static void dump_prof(void) {
     if (!proffile) return;
     int n = ns > MAXS ? MAXS : ns;
-    FILE *f = fopen(proffile, "w");
+    char name[1024]; snprintf(name, sizeof name, "%s.%d", proffile, dumpno++);
+    FILE *f = fopen(name, "w");
     if (!f) return;
     FILE *m = fopen("/proc/self/maps", "r");
     char line[1024];
@@ -53,7 +55,7 @@ static void dump_prof(void) {
     }
     fclose(f);
 }
-static void on_usr1(int s) { (void)s; dump_prof(); }
+static void on_usr1(int s) { (void)s; dump_prof(); ns = 0; } /* each SIGUSR1 = one file <W26_PROF>.<n>, then the counter restarts */
 static void on_usr2(int s) {
     (void)s;
     if (!mallocfile) return;
@@ -81,6 +83,21 @@ int timerfd_settime(int fd, int flags, const struct itimerspec *nv, struct itime
         }
     }
     return real(fd, flags, nv, old);
+}
+
+/* W26_QSS=<file>: log every QWidget::setStyleSheet(const QString&) call: time, widget, length (UTF-16 units), FNV hash of the text (identical re-application shows as a repeated hash on the same widget) */
+struct W26QStr { void *d; unsigned short *ptr; long size; };
+void _ZN7QWidget13setStyleSheetERK7QString(void *self, const struct W26QStr *s) {
+    static void (*real)(void *, const struct W26QStr *);
+    if (!real) real = dlsym(RTLD_NEXT, "_ZN7QWidget13setStyleSheetERK7QString");
+    const char *f = getenv("W26_QSS");
+    if (f && s) {
+        unsigned long h = 1469598103934665603UL;
+        for (long i = 0; i < s->size && s->ptr; i++) { h ^= s->ptr[i]; h *= 1099511628211UL; }
+        FILE *o = fopen(f, "a");
+        if (o) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); fprintf(o, "%ld.%06ld %p %ld %016lx\n", (long)t.tv_sec, t.tv_nsec / 1000, self, s->size, h); fclose(o); }
+    }
+    real(self, s);
 }
 __attribute__((constructor)) static void init(void) {
     mallocfile = getenv("W26_MALLOC");

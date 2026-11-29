@@ -16,10 +16,12 @@ SHIM = SCR / 'w26p-shim.so'
 BINS = {
     'installed': '/home/pedro/win11-explorer-qt/.state/worktrees/p8-int/.state/install/bin/win11-explorer-qt',
     'release': str(WT / '.state/build-release/pcmanfm/win11-explorer-qt'),
-    'relapp': str(WT / '.state/install-release/bin/win11-explorer-qt'),
+    'relapp': str(WT / '.state/install-release/bin/win11-explorer-qt'),     # Release app, Debug libfm-qt (the overlay the installed app uses)
+    'relfull': str(WT / '.state/install-release/bin/win11-explorer-qt'),    # Release app + Release libfm-qt (what scripts/build.sh --Release yields)
     'asan': str(WT / '.state/build-asan/pcmanfm/win11-explorer-qt'),
 }
 OVERLAY = WT / '.state/libfm-overlay-prefix'
+OVERLAY_REL = WT / '.state/libfm-overlay-release'
 USER_CFG = Path.home() / '.config/win11-explorer-qt'
 USER_HAYDEN = Path.home() / '.local/share/Grekto/win11-explorer-qt/icons-windows'
 CLEAN_PATH = '/usr/local/bin:/usr/bin:/bin'
@@ -213,7 +215,8 @@ class Session:
         d = get_deps()
         for k in ('LD_LIBRARY_PATH', 'QT_PLUGIN_PATH', 'QML2_IMPORT_PATH', 'QT_QPA_PLATFORM_PLUGIN_PATH', 'XDG_DATA_DIRS', 'PKG_CONFIG_PATH', 'QT_XKB_CONFIG_ROOT', 'XKB_CONFIG_ROOT', 'LIBGL_DRIVERS_PATH'):
             if k in d: e[k] = d[k]
-        e['LD_LIBRARY_PATH'] = f'{OVERLAY}/lib:' + e.get('LD_LIBRARY_PATH', '')
+        ov = OVERLAY_REL if binkey == 'relfull' else OVERLAY
+        e['LD_LIBRARY_PATH'] = f'{ov}/lib:' + e.get('LD_LIBRARY_PATH', '')
         e.update({'DISPLAY': self.disp, 'DBUS_SESSION_BUS_ADDRESS': self.bus, 'QT_QPA_PLATFORM': 'xcb', 'QT_STYLE_OVERRIDE': 'Fusion'})
         if extra: e.update(extra)
         return e
@@ -404,20 +407,27 @@ def summarize(values):
     return {'n': len(v), 'median': median(v), 'p90': p90(v), 'min': min(v) if v else float('nan'), 'max': max(v) if v else float('nan')}
 
 
-def settle(s, w, quiet=1.0, limit=90.0, region=(190, 170, 10, 45)):
-    """wait until the content region of window w stops changing for `quiet` s; returns (seconds until the LAST change, nchanges, timed_out)"""
-    t0 = time.monotonic(); last = None; lc = t0; n = 0
+def settle(s, w, quiet=1.0, limit=90.0, region=(190, 170, 10, 45), pid=None):
+    """wait until the content region of window w stops changing AND the app process is CPU-idle (<20 ms CPU per 200 ms) for `quiet` s.
+    (a busy GUI thread shows an unchanged frame: a pixel-only test ends too early.)  returns (seconds until the LAST activity, nchanges, timed_out)"""
+    pid = pid or getattr(s, 'cur_pid', None) or s.app_pid()
+    t0 = time.monotonic(); last = None; lc = t0; n = 0; c0 = cpu_seconds(pid) if pid else 0; tc = t0
     while time.monotonic() - t0 < limit:
+        now = time.monotonic()
         try:
             g = w.get_geometry()
             x0, y0 = region[0], region[1]
             data = s.grab(w, x0, y0, g.width - x0 - region[2], g.height - y0 - region[3])
+            c = zlib.crc32(data)
+            if c != last: last = c; lc = now; n += 1
         except Exception:
-            time.sleep(0.02); continue
-        c = zlib.crc32(data)
-        if c != last: last = c; lc = time.monotonic(); n += 1
-        if time.monotonic() - lc > quiet: return lc - t0, n, False
-        time.sleep(0.02)
+            pass
+        if pid and now - tc >= 0.2:
+            c1 = cpu_seconds(pid)
+            if c1 - c0 >= 0.02: lc = now
+            c0 = c1; tc = now
+        if now - lc > quiet: return lc - t0, n, False
+        time.sleep(0.03)
     return lc - t0, n, True
 
 
