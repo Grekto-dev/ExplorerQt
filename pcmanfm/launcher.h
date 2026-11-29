@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
 /*
  * <one line to give the library's name and an idea of what it does.>
  * Copyright (C) 2014  <copyright holder> <email>

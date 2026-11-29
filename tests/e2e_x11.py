@@ -53,7 +53,7 @@ def main():
                 # Window managers reparent clients; inspect one child level too.
                 candidates = [window] + list(window.query_tree().children)
                 for child in candidates:
-                    if ('win11-explorer-qt' in tuple(s.lower() for s in (child.get_wm_class() or ()))
+                    if ('explorerqt' in tuple(s.lower() for s in (child.get_wm_class() or ()))
                             and child.get_attributes().map_state == X.IsViewable
                             and child.get_geometry().width > 300
                             and child.get_wm_name() == 'source'):

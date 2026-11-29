@@ -118,7 +118,7 @@ class StrictRedirectHandler(urllib.request.HTTPRedirectHandler):
 def download(url, opener=None, limit=MAX_DOWNLOAD_BYTES):
     check_url(url)
     opener = opener or urllib.request.build_opener(StrictRedirectHandler())
-    req = urllib.request.Request(url, headers={'User-Agent': 'win11-explorer-qt-fetch-fluent-icons'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'explorerqt-fetch-fluent-icons'})
     with opener.open(req, timeout=60) as resp:
         data = resp.read(limit + 1)
     if len(data) > limit:

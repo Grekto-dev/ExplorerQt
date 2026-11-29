@@ -15,7 +15,7 @@ endforeach()
 # a compositor (opaque window + mask) and muffin with one (ARGB + shadow margin + _GTK_FRAME_EXTENTS). Absent tools => skipped (77).
 if(EXPLORER_X11_TESTS)
     foreach(_wm none compositor)
-        add_test(NAME main-window-x11-${_wm} COMMAND ${PROJECT_SOURCE_DIR}/tests/run_main_window_x11.sh $<TARGET_FILE:win11-explorer-qt> ${_wm} ${CMAKE_BINARY_DIR}/main-window-x11-${_wm})
+        add_test(NAME main-window-x11-${_wm} COMMAND ${PROJECT_SOURCE_DIR}/tests/run_main_window_x11.sh $<TARGET_FILE:explorerqt> ${_wm} ${CMAKE_BINARY_DIR}/main-window-x11-${_wm})
         set_tests_properties(main-window-x11-${_wm} PROPERTIES LABELS "x11;optional" TIMEOUT 300 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
             ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endforeach()

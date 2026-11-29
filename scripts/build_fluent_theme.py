@@ -23,7 +23,7 @@ FLUENT = REPO / 'icons' / 'fluent'
 THEMES = {'light': 'win11-fluent', 'dark': 'win11-fluent-dark'}
 SOURCE_FILL = '#212121'
 CONTEXTS = {'actions': ('Actions', 24), 'places': ('Places', 32), 'mimetypes': ('MimeTypes', 32)}
-MARKER = 'X-Win11ExplorerQt-Generated=true'
+MARKER = 'X-ExplorerQt-Generated=true'
 
 
 def die(msg):

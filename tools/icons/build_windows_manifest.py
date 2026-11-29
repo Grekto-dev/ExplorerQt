@@ -61,7 +61,7 @@ def main():
     files, total = [], 0
     for path in sorted({r['file'] for r in roles}):
         url = f'https://{HOST}/{REPO}/{args.commit}/' + '/'.join(urllib.parse.quote(s) for s in path.split('/'))
-        with opener.open(urllib.request.Request(url, headers={'User-Agent': 'win11-explorer-qt-manifest'}), timeout=60) as r:
+        with opener.open(urllib.request.Request(url, headers={'User-Agent': 'explorerqt-manifest'}), timeout=60) as r:
             data = r.read(MAX_FILE + 1)
         if len(data) > MAX_FILE or not valid_ico(data):
             sys.exit(f'{path}: too large or not an ICO')

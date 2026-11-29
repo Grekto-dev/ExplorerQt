@@ -37,6 +37,11 @@ set(pcmanfm_CORE_SRCS
     explorerhomepage.cpp
     explorerhomesource.cpp
     explorerhomestore.cpp
+    exploreraboutdialog.cpp
+    exploreraboutdialog.h
+    explorerorigindata.h
+    explorerlegacymigration.cpp
+    explorerlegacymigration.h
     explorercomputersource.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp
@@ -98,7 +103,6 @@ set_source_files_properties(${pcmanfm_DBUS_SRCS} PROPERTIES SKIP_AUTOGEN ON)
 
 set(pcmanfm_UIS
     main-win.ui
-    about.ui
     shortcuts.ui
     preferences.ui
     connect.ui
@@ -111,7 +115,7 @@ lxqt_translate_ts(QM_FILES
     UPDATE_TRANSLATIONS ${UPDATE_TRANSLATIONS}
     TEMPLATE pcmanfm-qt
     SOURCES ${pcmanfm_CORE_SRCS} ${pcmanfm_UIS}
-    INSTALL_DIR "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt/translations"
+    INSTALL_DIR "${CMAKE_INSTALL_DATADIR}/explorerqt/translations"
 )
 
 # Catalogues of the libraries whose strings the UI shows (libfm-qt: context menu "Open", "Create New", "Sorting"...; Qt: standard buttons,
@@ -131,7 +135,7 @@ foreach(_ts IN LISTS _explorer_ts)
         list(GET _spec 1 _dir)
         if(EXISTS "${_dir}/${_base}_${_locale}.qm")
             install(FILES "${_dir}/${_base}_${_locale}.qm"
-                DESTINATION "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt/translations")
+                DESTINATION "${CMAKE_INSTALL_DATADIR}/explorerqt/translations")
         endif()
     endforeach()
 endforeach()
@@ -146,7 +150,7 @@ add_library(pcmanfm-core STATIC
 file(GLOB_RECURSE EXPLORER_ICON_FILES CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/icons/explorer/*")
 qt6_add_resources(pcmanfm-core explorer_icons
-    PREFIX "/icons/win11-explorer-qt"
+    PREFIX "/icons/explorerqt"
     BASE "${PROJECT_SOURCE_DIR}/icons/explorer"
     FILES ${EXPLORER_ICON_FILES})
 # Address-bar root silhouettes (hand-drawn: icons/clean/svg/addressbar-*.svg, `currentColor`), embedded as `address_glyphs`
@@ -195,7 +199,9 @@ qt6_add_resources(pcmanfm-core selawik_fonts
           "${PROJECT_SOURCE_DIR}/fonts/selawik/selawksb.ttf")
 install(FILES "${PROJECT_SOURCE_DIR}/icons/explorer/scalable/places/folder.svg"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps"
-    RENAME win11-explorer-qt.svg)
+    RENAME explorerqt.svg)
+
+set_source_files_properties(exploreraboutdialog.cpp PROPERTIES COMPILE_DEFINITIONS "EXPLORERQT_GIT_COMMIT=\"${EXPLORERQT_GIT_COMMIT}\"")
 
 target_include_directories(pcmanfm-core PUBLIC
     ${CMAKE_CURRENT_BINARY_DIR}
@@ -209,8 +215,8 @@ if(NOT EXISTS "${LIBFMQT_SOURCE_DIR}/core/filetransferjob.h" OR NOT EXISTS "${LI
 endif()
 target_compile_definitions(pcmanfm-core
     PRIVATE
-        PCMANFM_DATA_DIR="${CMAKE_INSTALL_PREFIX}/share/win11-explorer-qt"
-        GREKTO_EXPLORER_VERSION="${GREKTO_EXPLORER_VERSION}"
+        PCMANFM_DATA_DIR="${CMAKE_INSTALL_PREFIX}/share/explorerqt"
+        EXPLORERQT_VERSION="${EXPLORERQT_VERSION}"
         PCMANFM_QT_VERSION="${PCMANFM_QT_VERSION}"
         LIBFM_DATA_DIR="${PKG_FM_PREFIX}/share/libfm"
 )
@@ -228,12 +234,12 @@ target_link_libraries(pcmanfm-core PUBLIC
     fm-qt6
 )
 
-add_executable(win11-explorer-qt pcmanfm.cpp)
-target_link_libraries(win11-explorer-qt PRIVATE pcmanfm-core)
-set_target_properties(win11-explorer-qt PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-install(TARGETS win11-explorer-qt RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+add_executable(explorerqt pcmanfm.cpp)
+target_link_libraries(explorerqt PRIVATE pcmanfm-core)
+set_target_properties(explorerqt PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
+install(TARGETS explorerqt RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-install(FILES "${PROJECT_SOURCE_DIR}/packaging/win11-explorer-qt.desktop"
+install(FILES "${PROJECT_SOURCE_DIR}/packaging/explorerqt.desktop"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
 
 # prevent the generated files from being deleted during make clean

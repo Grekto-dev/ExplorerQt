@@ -18,7 +18,7 @@ add_executable(tst_explorericons tst_explorericons.cpp ${REPO_ROOT}/pcmanfm/expl
 qt6_add_resources(tst_explorericons fluent_icons PREFIX "/icons" BASE "${CMAKE_CURRENT_BINARY_DIR}/fluent-theme" FILES ${FLUENT_THEME_FILES})
 qt6_add_resources(tst_explorericons redrawn_icons PREFIX "/icons" BASE "${CMAKE_CURRENT_BINARY_DIR}/redrawn-theme" FILES ${REDRAWN_THEME_FILES})
 target_compile_definitions(tst_explorericons PRIVATE FLUENT_MAPPING_JSON="${REPO_ROOT}/icons/fluent/mapping.json")
-qt6_add_resources(tst_explorericons explorer_icons PREFIX "/icons/win11-explorer-qt" BASE "${REPO_ROOT}/icons/explorer" FILES ${ICON_FILES})
+qt6_add_resources(tst_explorericons explorer_icons PREFIX "/icons/explorerqt" BASE "${REPO_ROOT}/icons/explorer" FILES ${ICON_FILES})
 target_include_directories(tst_explorericons PRIVATE "${REPO_ROOT}/pcmanfm")
 target_link_libraries(tst_explorericons PRIVATE Qt6::Widgets Qt6::Test)
 add_test(NAME explorer-icons COMMAND tst_explorericons)

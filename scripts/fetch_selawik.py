@@ -32,7 +32,7 @@ def sha(data):
 def get(url, cache):
     if cache.is_file():
         return cache.read_bytes()
-    req = urllib.request.Request(url, headers={'User-Agent': 'win11-explorer-qt-fetch-selawik'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'explorerqt-fetch-selawik'})
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = resp.read()
     cache.parent.mkdir(parents=True, exist_ok=True)

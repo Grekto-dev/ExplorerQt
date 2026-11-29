@@ -587,14 +587,14 @@ private Q_SLOTS:
         const QFontMetricsF fm(label->font(), label);
         int checked = 0, elided = 0;
         QStringList bad;
-        const double sampleWidth = fm.horizontalAdvance(QStringLiteral("/home/pedro/.hermes/cache/scratch/w5s-ct.abcdef/t/win11-explorer-qt-abcdef"));
+        const double sampleWidth = fm.horizontalAdvance(QStringLiteral("/home/pedro/.hermes/cache/scratch/w5s-ct.abcdef/t/explorerqt-abcdef"));
         for(int step = 0; step < 400; ++step) {
             label->setFixedWidth(qRound(sampleWidth * (0.45 + 0.5 * step / 400.0)));   // always narrower than the text: it is always elided
             QCoreApplication::processEvents();
             for(int k = 0; k < 75; ++k) {
                 QString leaf, scratch;
                 for(int i = 0; i < 6; ++i) { leaf += QLatin1Char(alpha[rng.bounded(62)]); scratch += QLatin1Char(alpha[rng.bounded(62)]); }
-                const QString full = QStringLiteral("/home/pedro/.hermes/cache/scratch/w5s-ct.%1/t/win11-explorer-qt-%2").arg(scratch, leaf);
+                const QString full = QStringLiteral("/home/pedro/.hermes/cache/scratch/w5s-ct.%1/t/explorerqt-%2").arg(scratch, leaf);
                 label->setText(full);
                 const TextFitCell cell = provider->textFitCells().first();
                 ++checked;

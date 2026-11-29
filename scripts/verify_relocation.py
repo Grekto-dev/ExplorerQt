@@ -79,7 +79,7 @@ def main():
         sys.exit(f'error: workdir/prefix live inside the dev tree that this proof hides: {hidden}')
     if overlaps_hidden(work, [str(src)]):
         sys.exit(f'error: workdir {work} overlaps the original prefix {src}, which this proof hides after copying')
-    moved = work / 'instalação com espaço' / 'Win11 Explorer'
+    moved = work / 'instalação com espaço' / 'ExplorerQt'
     shutil.copytree(src, moved, symlinks=True)
     home = work / 'home'
     for d in ('', '.config', '.local/share', '.cache', '.local/state', 'run'):
@@ -92,7 +92,7 @@ def main():
            'XDG_DATA_HOME': str(home / '.local/share'), 'XDG_CACHE_HOME': str(home / '.cache'),
            'XDG_STATE_HOME': str(home / '.local/state'), 'XDG_RUNTIME_DIR': str(home / 'run'),
            'QT_QPA_PLATFORM': 'offscreen', 'LANG': 'C.UTF-8'}
-    launcher = str(moved / 'bin/win11-explorer-qt')
+    launcher = str(moved / 'bin/explorerqt')
     log = []
     def say(*x):
         line = ' '.join(str(i) for i in x)
@@ -106,7 +106,7 @@ def main():
     say(f'# original prefix {src}: copied; it is hidden under tmpfs for the run below and must not appear in maps/strace')
     r = subprocess.run([launcher, '--version'], env=env, text=True, capture_output=True, timeout=60)
     say(f'--version rc={r.returncode} out={r.stdout.strip()!r} err={r.stderr.strip()[:200]!r}')
-    ok &= r.returncode == 0 and 'win11-explorer-qt' in r.stdout
+    ok &= r.returncode == 0 and 'explorerqt' in r.stdout
     # LD_DEBUG=libs: where each library was found (init lines only)
     bundled_dev = [str(d) for d in (REPO / '.deps/Qt/6.8.3/gcc_64/lib', REPO / '.state/libfm-overlay-prefix/lib', REPO / '.deps/prefix/lib')]
     dev_ld = ':'.join(['/nonexistent-poison'] + bundled_dev)

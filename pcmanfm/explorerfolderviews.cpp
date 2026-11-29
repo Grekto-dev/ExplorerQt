@@ -33,7 +33,7 @@ QString ExplorerFolderViews::fileName() const {
     if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) {
         return app->settings().profileDir(app->settings().profileName()) + QStringLiteral("/folder-views.json");
     }
-    return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/win11-explorer-qt/default/folder-views.json");
+    return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/explorerqt/default/folder-views.json");
 }
 
 void ExplorerFolderViews::ensureLoaded() {

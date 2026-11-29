@@ -90,7 +90,7 @@ void WindowsIconDownloader::fetch(const QString& urlText, int hops) {
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
     request.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
     request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
-    request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("win11-explorer-qt-icons"));
+    request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("explorerqt-icons"));
     request.setRawHeader("Accept", "image/x-icon, application/octet-stream");
     request.setTransferTimeout(perFileMs_);
     reply_ = nam_->get(request);

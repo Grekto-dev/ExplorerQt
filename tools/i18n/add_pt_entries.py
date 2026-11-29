@@ -25,7 +25,6 @@ OUTPUT = [("Fm::FileMenu", "Output", "Saída"), ("Fm::FolderMenu", "Output", "Sa
 # English-source strings pcmanfm-qt_pt_BR.ts did not know (found by tst_i18n everyStringOfTheSourceIsInTheCatalogues): the technical or
 # format-only ones are the same text on purpose (a finished identity translation), the four sentences are translated.
 PT_BR_EXTRA = [
-    ("AboutDialog", '<a href="https://github.com/lxqt/libfm-qt">libfm-qt (LXQt)</a> — LGPL-2.1-or-later<br/><a href="https://github.com/microsoft/fluentui-system-icons">Fluent UI System Icons</a> — MIT<br/><a href="https://github.com/microsoft/Selawik">Selawik</a> — SIL OFL 1.1', None),
     ("ExplorerFolderOptions", "OK", "OK"),
     ("PCManFM::ExplorerMenuEditor", "OK", "OK"),
     ("ExplorerTransferDialog", "%1 %2: %3", "%1 %2: %3"),

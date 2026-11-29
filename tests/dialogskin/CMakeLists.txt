@@ -4,7 +4,7 @@
 # DPR 1 / 1.5 / 2 and the text-fit sweep (DPR x font scale). Captures of every window go to $DIALOGSKIN_SHOTS.
 add_executable(tst_dialogskin tst_dialogskin.cpp)
 target_compile_options(tst_dialogskin PRIVATE -fexceptions)
-# ui_about.h / ui_shortcuts.h are generated for pcmanfm-core (its autogen include dir is PUBLIC): this target must not run uic on them again.
+# ui_shortcuts.h are generated for pcmanfm-core (its autogen include dir is PUBLIC): this target must not run uic on them again.
 set_target_properties(tst_dialogskin PROPERTIES AUTOUIC OFF)
 target_include_directories(tst_dialogskin PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/textfit)
 target_link_libraries(tst_dialogskin PRIVATE pcmanfm-core Qt6::Test)

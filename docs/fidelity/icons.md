@@ -65,7 +65,7 @@ Disabled é verificado por **razão**: `gap(Disabled) ≈ 0,36·gap(Normal) ±10
 legível também no tema claro; o piso fixo 40 foi removido.
 
 Tema de ícones no app: `Application::init()` instala `win11-fluent*` e `parseCommandLineArgs()` **não** o substitui
-mais pelo `FallbackIconThemeName` (default legado `win11-explorer-qt`); o combo de ícones das Preferências lista só o
+mais pelo `FallbackIconThemeName` (default legado `explorerqt`); o combo de ícones das Preferências lista só o
 tema embutido e fica desabilitado, e o OK não grava tema algum. Testado pelo caminho real em `tst_fluentapp`.
 
 # Histórico: reconstrução estática da fase 3 (arte desenhada à mão, substituída)

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ExplorerQt
+Name[pt_BR]=Explorador — ExplorerQt
+Comment=Native Linux file manager with the Windows 11 Explorer interface, derived from PCManFM-Qt
+Comment[pt_BR]=Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, derivado do PCManFM-Qt
+Exec=explorerqt %U
+Icon=explorerqt
+Terminal=false
+Categories=System;FileTools;FileManager;Qt;
+StartupNotify=true
+StartupWMClass=explorerqt

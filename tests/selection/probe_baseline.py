@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Report selection/DND ownership and phase-2 reference availability.
 
 This is a source-backed baseline probe, not a Windows behavior assertion.

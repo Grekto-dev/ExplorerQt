@@ -20,7 +20,7 @@
 #include "preferencesdialog.h"
 #include "settings.h"
 #include "textfit.h"
-#include "ui_about.h"
+#include "exploreraboutdialog.h"
 #include "ui_shortcuts.h"
 
 #include <libfm-qt6/core/bookmarks.h>
@@ -117,8 +117,7 @@ class DialogThemeTest : public QObject {
             {QStringLiteral("connect"), [](MainWindow* w) -> QWidget* { return new ConnectServerDialog(w); }},
             {QStringLiteral("launcher"), [](MainWindow* w) -> QWidget* { return new DesktopEntryDialog(w); }},
             {QStringLiteral("bulkrename"), [](MainWindow* w) -> QWidget* { return new BulkRenameDialog(w); }},
-            {QStringLiteral("about"), [](MainWindow* w) -> QWidget* {
-                auto* d = new QDialog(w); Ui::AboutDialog ui; ui.setupUi(d); ui.version->setText(QStringLiteral("Versão: 0.1.0-preview.1")); return d; }},
+            {QStringLiteral("about"), [](MainWindow* w) -> QWidget* { return new ExplorerAboutDialog(w); }},
             {QStringLiteral("shortcuts"), [](MainWindow* w) -> QWidget* {
                 auto* d = new QDialog(w); Ui::HiddenShortcutsDialog ui; ui.setupUi(d);
                 ui.treeWidget->resizeColumnToContents(0);   // what MainWindow does before it shows the real one

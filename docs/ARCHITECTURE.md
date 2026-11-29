@@ -1,4 +1,4 @@
-# Win11 Explorer Qt — arquitetura e referência
+# ExplorerQt — arquitetura e referência
 
 ## Escopo do primeiro marco
 
@@ -7,7 +7,7 @@ Fork real de `lxqt/pcmanfm-qt`, base fixada na tag **2.4.1**
 um gerenciador novo com `QFileSystemModel` substituindo o motor existente.
 Qt 6 + `libfm-qt` mantêm as páginas, histórico, modelos, clipboard e operações.
 
-O novo executável chama-se `win11-explorer-qt`. O nome é provisório e não
+O novo executável chama-se `explorerqt`. O nome é provisório e não
 indica vínculo com Microsoft ou LXQt. A interface é código original. Os ícones
 são os glifos MIT do repositório open source `microsoft/fluentui-system-icons`
 (terceiros; ver "Ícones Fluent" abaixo); não extraímos fontes, ícones,
@@ -39,7 +39,7 @@ bibliotecas, imagens de marca ou outros recursos proprietários do Windows.
 
 ## Limites de isolamento
 
-- Nemo continua como manipulador padrão de `inode/directory`.
+- O gerenciador de arquivos já configurado continua como manipulador padrão de `inode/directory`.
 - Não registrar nem entrar na fila de `org.freedesktop.FileManager1`.
 - Não instalar autostart, ativação D-Bus genérica nem associações MIME.
 - Configurações e serviço de instância única têm nomes próprios.
@@ -51,7 +51,7 @@ bibliotecas, imagens de marca ou outros recursos proprietários do Windows.
 
 `scripts/check-isolation.py` registra/verifica metadados locais, incluindo o
 proprietário do serviço FileManager1, o handler de pastas, os applets ativos,
-a configuração de ícones do Nemo e hashes de arquivos de associações MIME.
+a configuração de ícones da área de trabalho do gerenciador padrão e hashes de arquivos de associações MIME.
 A baseline real fica em `.state/`, ignorada pelo Git.
 
 ## Referência observada em 2026-10-30

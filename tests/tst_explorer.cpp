@@ -1535,9 +1535,9 @@ private Q_SLOTS:
         QCOMPARE(search->text(),QStringLiteral("alpha"));
     }
     void nativeWindowIdentityIsDistinct() {
-        QCOMPARE(qApp->applicationName(), QStringLiteral("win11-explorer-qt"));
-        QCOMPARE(QGuiApplication::desktopFileName(), QStringLiteral("win11-explorer-qt"));
-        QCOMPARE(QGuiApplication::applicationDisplayName(), QStringLiteral("Win11 Explorer Qt"));
+        QCOMPARE(qApp->applicationName(), QStringLiteral("explorerqt"));
+        QCOMPARE(QGuiApplication::desktopFileName(), QStringLiteral("explorerqt"));
+        QCOMPARE(QGuiApplication::applicationDisplayName(), QStringLiteral("ExplorerQt"));
     }
     void navigationAndTabsStayWiredAfterReparenting() {
         QTemporaryDir folder;
@@ -2473,7 +2473,7 @@ private Q_SLOTS:
         const QStringList dirs = PCManFM::Application::translationDirs();
         const QString appDir = QCoreApplication::applicationDirPath();
         QVERIFY(dirs.size() >= 3);
-        QCOMPARE(dirs.at(0), QDir::cleanPath(appDir + QStringLiteral("/../share/win11-explorer-qt/translations")));
+        QCOMPARE(dirs.at(0), QDir::cleanPath(appDir + QStringLiteral("/../share/explorerqt/translations")));
         QCOMPARE(dirs.at(1), QDir::cleanPath(appDir + QStringLiteral("/../share/pcmanfm-qt/translations")));
         QVERIFY(dirs.last().endsWith(QStringLiteral("/translations")));
         QVERIFY(QDir::isAbsolutePath(dirs.last()));

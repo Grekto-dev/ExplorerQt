@@ -65,7 +65,8 @@
 #include <libfm-qt6/pathbar.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/mountoperation.h>
-#include "ui_about.h"
+#include "exploreraboutdialog.h"
+#include <QTextEdit>
 #include "ui_shortcuts.h"
 #include "application.h"
 #include "bulkrename.h"
@@ -1376,12 +1377,7 @@ void MainWindow::on_actionEditBookmarks_triggered() {
 }
 
 void MainWindow::on_actionAbout_triggered() {
-    QDialog dialog(this);
-    Ui::AboutDialog ui;
-    ui.setupUi(&dialog);
-    ui.version->setText(tr("Version: %1").arg(QCoreApplication::applicationVersion()));
-    ui.upstreamVersion->setText(tr("Based on PCManFM-Qt %1").arg(QStringLiteral(PCMANFM_QT_VERSION)));
-
+    ExplorerAboutDialog dialog(this);
     dialog.exec();
 }
 
@@ -2731,7 +2727,7 @@ void MainWindow::on_actionOpenAsRoot_triggered() {
 
         if(!settings.suCommand().isEmpty()) {
             // run the su command
-            // FIXME: it's better to get the filename of the current process rather than hard-code pcmanfm-qt here.
+            // FIXME: it's better to get the filename of the current process rather than hard-code a name here.
             QByteArray suCommand = settings.suCommand().toLocal8Bit();
             QByteArray programCommand = app->applicationFilePath().toLocal8Bit();
             programCommand += " %U";

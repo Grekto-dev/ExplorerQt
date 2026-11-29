@@ -70,7 +70,7 @@ selecionada, janela ativa e inativa, claro e escuro, `clean` e Fluent, DPR 1/1,5
 | Open in New Tab / New Window / Terminal (menu de contexto moderno) | **do próprio app**: `view.cpp` | **sim, fonte em português** |
 | Open · Open With… · Create New · Paste · Select All · Sorting · Show Hidden · Folder Properties · Compress · Properties (menu de contexto moderno) | **libfm-qt** (`filemenu.cpp`/`foldermenu.cpp`), catálogo próprio `libfm-qt_pt_BR.qm` | **não** — lacuna ambiental |
 
-**Catálogos e o app instalado em pt-BR.** `Application::init()` carrega `pcmanfm-qt_<locale>.qm` de `<exe>/../share/win11-explorer-qt/translations`. Com o locale
+**Catálogos e o app instalado em pt-BR.** `Application::init()` carrega `pcmanfm-qt_<locale>.qm` de `<exe>/../share/explorerqt/translations`. Com o locale
 `pt_BR` **e** o `.qm` instalado (prefixo portátil e `.state/install`) tudo do app aparece em português (capturado: «Por nome», «Ascendente», cabeçalho «Nome · Data de modificação · Tipo · Tamanho», «Pasta de arquivos»).
 Executando o binário de um diretório de build (sem `share/`) ou com um locale que não é pt, aparece o inglês. Os textos de coluna e de tipo (`ExplorerContent`) continuam
 dependendo do catálogo (a tabela de tipos é inteira em inglês na fonte); a lista pedida pelo usuário (Mostrar, Abrir no Terminal, Crescente/Decrescente) passou a ter fonte em português.
@@ -79,7 +79,7 @@ Abrir em nova guia/janela, Abrir no Terminal. A tradução das entradas do `.ts`
 
 **LACUNA AMBIENTAL (corrigida na onda 8 / L6: ver `i18n-l6.md`; texto da época abaixo): libfm-qt sem catálogo.** `libfm-qt_pt_BR.qm` existe no SDK (`.deps/prefix/share/libfm-qt6/translations/`, contém «Show Hidden», «Create &New»…),
 mas o libfm-qt procura em `LIBFM_QT_DATA_DIR/translations` — no overlay privado é `<overlay>/share/libfm-qt6` (sem `translations/`) e o prefixo portátil instalado
-(`~/.local/opt/win11-explorer-qt/share`: `doc icons win11-explorer-qt`) não traz `share/libfm-qt6/translations`. Por isso Open, Open With…, Create New, Paste, Select All, Sorting, Show Hidden,
+(`~/.local/opt/explorerqt/share`: `doc icons explorerqt`) não traz `share/libfm-qt6/translations`. Por isso Open, Open With…, Create New, Paste, Select All, Sorting, Show Hidden,
 Folder Properties, Compress e Properties do menu de contexto moderno aparecem em inglês **mesmo em pt_BR** no app instalado. Corrigir é empacotamento (copiar os `.qm` do libfm-qt) ou
 substituir esses rótulos no menu clássico/moderno (hoje só o clássico é renomeado, `explorercontextmenu.cpp`); fora do escopo deste pedido.
 

@@ -1,6 +1,19 @@
+ExplorerQt:
+    Grekto (https://github.com/Grekto-dev) and contributors, 2026
+    ExplorerQt is a fork of PCManFM-Qt 2.4.1 (see docs/ORIGIN.md for how much of the
+    code is original and how much is new). The upstream authors below keep their copyright.
+
 Upstream Authors:
     LXQt team: https://lxqt-project.org
     Hong Jen Yee (PCMan) <pcman.tw@gmail.com>
 
 Copyright:
     Copyright (c) 2013-2017 LXQt team
+    Copyright (c) 2010-2013 Hong Jen Yee (PCMan) (PCManFM / libfm / the first Qt port)
+    Copyright (c) 2013-2026 PCManFM-Qt contributors (about 175 distinct author names in the git history up to
+        2.4.1, among them tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa and many translators)
+
+libfm-qt (used as a library, with local patches in patches/libfm-qt/):
+    Copyright (c) 2013-2017 LXQt team and Hong Jen Yee (PCMan); LGPL-2.1-or-later
+
+Third-party components redistributed with the packages: see packaging/THIRD_PARTY_NOTICES.md

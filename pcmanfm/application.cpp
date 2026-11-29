@@ -62,6 +62,7 @@
 #include "startupguard.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdialogskin.h"
+#include "explorerlegacymigration.h"
 #include "explorermessagebox.h"
 #include "explorertransient.h"
 #include "explorericons.h"
@@ -81,8 +82,8 @@ int qInitResources_fluent_icons();
 
 namespace PCManFM {
 
-static const char* serviceName = "org.grekto.Win11ExplorerQt";
-static const char* ifaceName = "org.grekto.Win11ExplorerQt.Application";
+static const char* serviceName = "org.grekto.ExplorerQt";
+static const char* ifaceName = "org.grekto.ExplorerQt.Application";
 
 int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* returnData) const {
     Application* app = static_cast<Application*>(qApp);
@@ -127,13 +128,16 @@ Application::Application(int& argc, char** argv):
     argc_ = argc;
     argv_ = argv;
 
-    setApplicationVersion(QStringLiteral(GREKTO_EXPLORER_VERSION));
-    setDesktopFileName(QStringLiteral("win11-explorer-qt"));
-    setApplicationName(QStringLiteral("win11-explorer-qt"));
-    setApplicationDisplayName(QStringLiteral("Win11 Explorer Qt"));
-    setOrganizationName(QStringLiteral("Grekto"));
+    setApplicationVersion(QStringLiteral(EXPLORERQT_VERSION));
+    setDesktopFileName(QStringLiteral("explorerqt"));
+    setApplicationName(QStringLiteral("explorerqt"));
+    setApplicationDisplayName(QStringLiteral("ExplorerQt"));
+    // No organisation folder: AppConfig/AppData/Cache locations are ~/.config/explorerqt, ~/.local/share/explorerqt, ~/.cache/explorerqt.
+    setOrganizationName(QString());
     setOrganizationDomain(QStringLiteral("grekto.dev"));
-    setWindowIcon(QIcon::fromTheme(QStringLiteral("win11-explorer-qt")));
+    // Before anything reads a setting: copy (never move) the folders of the former name on the first run, see explorerlegacymigration.h.
+    ExplorerLegacyMigration::migrate(ExplorerLegacyMigration::currentRoots());
+    setWindowIcon(QIcon::fromTheme(QStringLiteral("explorerqt")));
 
     Launcher::installAppChooserGuard(this); // D-02: Properties -> Open with -> Customize
     // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:
@@ -149,7 +153,7 @@ Application::Application(int& argc, char** argv):
     if(!dbus.isConnected()) {
         // D-06: without a session bus there is no single-instance service. Do not pretend
         // to be a second instance (that exited silently with rc=0); run standalone.
-        qWarning().noquote() << QStringLiteral("win11-explorer-qt: session D-Bus unavailable (%1); running without single-instance support")
+        qWarning().noquote() << QStringLiteral("explorerqt: session D-Bus unavailable (%1); running without single-instance support")
                                 .arg(dbus.lastError().message());
         isPrimaryInstance = true;
         setStyle(new ProxyStyle());
@@ -289,7 +293,7 @@ bool Application::parseCommandLineArgs() {
     };
     for(const QString& option : unsupportedOptions) {
         if(parser.isSet(option)) {
-            qCritical().noquote() << QStringLiteral("Unsupported option in Win11 Explorer Qt: --") + option;
+            qCritical().noquote() << QStringLiteral("Unsupported option in ExplorerQt: --") + option;
             std::exit(EXIT_FAILURE);
         }
     }
@@ -318,7 +322,7 @@ bool Application::parseCommandLineArgs() {
 
 
         // The bundled Fluent theme (installed by init()) stays the icon theme: the FallbackIconThemeName preference
-        // (default: the legacy "win11-explorer-qt") must not replace it, or views/places would lose the Fluent glyphs.
+        // (default: the legacy "explorerqt") must not replace it, or views/places would lose the Fluent glyphs.
         applyIconThemeAtStartup();
         ExplorerTheme::apply(settings_.themePreference());   // before any window: [Appearance] Theme
 
@@ -371,7 +375,7 @@ bool Application::parseCommandLineArgs() {
         iface.setTimeout(5000); // never hang the shell for the 25 s D-Bus default
         auto checkReply = [this](const QDBusMessage& reply) {
             if(reply.type() == QDBusMessage::ErrorMessage) {
-                qCritical().noquote() << QStringLiteral("win11-explorer-qt: request to the running instance failed: %1").arg(reply.errorMessage());
+                qCritical().noquote() << QStringLiteral("explorerqt: request to the running instance failed: %1").arg(reply.errorMessage());
                 exitCode_ = EXIT_FAILURE;
             }
         };
@@ -394,7 +398,7 @@ bool Application::parseCommandLineArgs() {
             bool menuRefused = false;
             const QStringList searchRoots = filterFindFilesPaths(parser.positionalArguments(), &menuRefused);
             if(menuRefused) {
-                qCritical().noquote() << QStringLiteral("win11-explorer-qt: cannot search 'menu:' locations: the Applications view is not available "
+                qCritical().noquote() << QStringLiteral("explorerqt: cannot search 'menu:' locations: the Applications view is not available "
                                                         "(the libmenu-cache helper \"menu-cached\" was not found)");
                 exitCode_ = EXIT_FAILURE;
             }
@@ -479,7 +483,7 @@ bool Application::usesSourceLanguageOrEnglish(const QString& locale) {
 // Directories searched for translations: relocatable ones first, the build-time prefix last.
 QStringList Application::translationDirs(const QString& appDir) {
     return {
-        QDir::cleanPath(appDir + QStringLiteral("/../share/win11-explorer-qt/translations")),
+        QDir::cleanPath(appDir + QStringLiteral("/../share/explorerqt/translations")),
         QDir::cleanPath(appDir + QStringLiteral("/../share/pcmanfm-qt/translations")),
         QStringLiteral(PCMANFM_DATA_DIR) + QStringLiteral("/translations")};
 }
@@ -711,7 +715,7 @@ QStringList Application::validateCliPaths(const QStringList& raw, const QString&
         }
         if(Launcher::isMenuCacheText(expanded) && Launcher::menuCacheUnusable()) {
             // any depth: even a child is queried (FileInfoJob) by the launcher before any chdir
-            qCritical().noquote() << QStringLiteral("win11-explorer-qt: cannot open '%1': the Applications view (menu:) is not available "
+            qCritical().noquote() << QStringLiteral("explorerqt: cannot open '%1': the Applications view (menu:) is not available "
                                                     "(the libmenu-cache helper \"menu-cached\" was not found)").arg(expanded);
             if(anyMissing) {
                 *anyMissing = true;
@@ -722,7 +726,7 @@ QStringList Application::validateCliPaths(const QStringList& raw, const QString&
             const QString absolute = QDir(cwd).absoluteFilePath(expanded);
             const QFileInfo info(absolute);
             if(!info.exists() && !info.isSymLink()) {
-                qCritical().noquote() << QStringLiteral("win11-explorer-qt: cannot open '%1': no such file or directory").arg(expanded);
+                qCritical().noquote() << QStringLiteral("explorerqt: cannot open '%1': no such file or directory").arg(expanded);
                 if(anyMissing) {
                     *anyMissing = true;
                 }
@@ -827,7 +831,7 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
         std::vector<StartupGuard::LateAnswer> late;
         silent = StartupGuard::unresponsiveNativePaths(natives, 1500, &late);
         for(const QString& it : std::as_const(silent)) {
-            qWarning().noquote() << QStringLiteral("win11-explorer-qt: the saved tab '%1' did not answer in time; it is opened when it answers and kept in the saved session meanwhile").arg(it);
+            qWarning().noquote() << QStringLiteral("explorerqt: the saved tab '%1' did not answer in time; it is opened when it answers and kept in the saved session meanwhile").arg(it);
         }
         // w20 (T1): a slow but alive mount is not a lost tab: the still-running stat() is watched, the tab opens when it returns, and the path
         // stays in pendingTabPaths() (saved with the session when the last window closes) until then.
@@ -930,7 +934,7 @@ void Application::openAnsweredLateTabs() {
                 ready.push_back(it->path);
             }
             else {   // the late answer is "no such folder": nothing to open (and no error box long after the start)
-                qWarning().noquote() << QStringLiteral("win11-explorer-qt: the saved tab '%1' answered late and no longer exists").arg(it->path);
+                qWarning().noquote() << QStringLiteral("explorerqt: the saved tab '%1' answered late and no longer exists").arg(it->path);
             }
             it = lateTabs_.erase(it);
         }

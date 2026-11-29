@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Source/build-plan contracts for the fork's safety boundary."""
 from pathlib import Path
 import re
@@ -15,10 +17,10 @@ class IsolationContracts(unittest.TestCase):
         root = text("CMakeLists.txt")
         app_cmake = text("pcmanfm/CMakeLists.txt")
         app = text("pcmanfm/application.cpp")
-        self.assertRegex(root, r"project\(win11-explorer-qt")
-        self.assertRegex(app_cmake, r"add_executable\(win11-explorer-qt")
-        self.assertIn('"org.grekto.Win11ExplorerQt"', app)
-        self.assertIn('"win11-explorer-qt"', app)
+        self.assertRegex(root, r"project\(explorerqt")
+        self.assertRegex(app_cmake, r"add_executable\(explorerqt")
+        self.assertIn('"org.grekto.ExplorerQt"', app)
+        self.assertIn('"explorerqt"', app)
         self.assertNotIn('"org.pcmanfm.PCManFM"', app)
 
     def test_filemanager1_service_is_not_registered_or_queued(self):
@@ -60,15 +62,15 @@ class IsolationContracts(unittest.TestCase):
         self.assertIn("explorerchrome.cpp", app_cmake)
         # The legacy man page may be rendered (version string) but must never be installed.
         self.assertIsNone(re.search(r"install\s*\([^)]*pcmanfm-qt\.1", root, re.S))
-        self.assertIn("packaging/win11-explorer-qt.desktop", app_cmake)
+        self.assertIn("packaging/explorerqt.desktop", app_cmake)
         self.assertNotIn("${DESKTOP_FILES}", app_cmake)
 
     def test_config_and_translation_paths_are_fork_scoped(self):
         app = text("pcmanfm/application.cpp")
         app_cmake = text("pcmanfm/CMakeLists.txt")
         settings = text("pcmanfm/settings.cpp")
-        self.assertIn("win11-explorer-qt", app)
-        self.assertIn("win11-explorer-qt", settings)
+        self.assertIn("explorerqt", app)
+        self.assertIn("explorerqt", settings)
         self.assertIn("PCMANFM_DATA_DIR", app_cmake)
         self.assertIn("pcmanfm-qt_", app)
         self.assertIn("translations/pcmanfm-qt_pt_BR.ts", "\n".join(p.as_posix() for p in (ROOT / "pcmanfm/translations").glob("*.ts")))

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
 /*
  *    Copyright (C) 2013  Hong Jen Yee (PCMan) <pcman.tw@gmail.com>
  *

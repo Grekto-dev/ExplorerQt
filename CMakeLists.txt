@@ -4,11 +4,18 @@ cmake_minimum_required(VERSION 3.18.0 FATAL_ERROR)
 # The cmake_minimum_required(VERSION) command implicitly invokes the cmake_policy(VERSION)
 # command to specify that the current project code is written for the given range of CMake
 # versions.
-project(win11-explorer-qt)
+project(explorerqt)
 
 # Single source of the fork version: About, --version, the man page and (read from this very line by
 # scripts/make-deb.sh, with "-" -> "~" for Debian) the .deb. Keep this line's exact shape.
-set(GREKTO_EXPLORER_VERSION "0.1.0-preview.1")
+set(EXPLORERQT_VERSION "0.1.0")
+
+# Short commit of the build (shown by the About page when git is available; empty otherwise). Only exploreraboutdialog.cpp sees it.
+execute_process(COMMAND git -C "${CMAKE_CURRENT_SOURCE_DIR}" rev-parse --short=7 HEAD
+    OUTPUT_VARIABLE EXPLORERQT_GIT_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE _eqt_git_rc)
+if(NOT _eqt_git_rc EQUAL 0)
+    set(EXPLORERQT_GIT_COMMIT "")
+endif()
 
 # PCManFM-Qt upstream base version
 set(PCMANFM_QT_VERSION_MAJOR 2)
@@ -18,7 +25,7 @@ set(PCMANFM_QT_VERSION_PATCH 1)
 set(PCMANFM_QT_VERSION ${PCMANFM_QT_VERSION_MAJOR}.${PCMANFM_QT_VERSION_MINOR}.${PCMANFM_QT_VERSION_PATCH})
 
 # Rendered man page (the template carries the fork version, not the upstream base version).
-configure_file("${CMAKE_CURRENT_SOURCE_DIR}/pcmanfm-qt.1.in" "${CMAKE_CURRENT_BINARY_DIR}/pcmanfm-qt.1" @ONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/explorerqt.1.in" "${CMAKE_CURRENT_BINARY_DIR}/explorerqt.1" @ONLY)
 
 # Minimum versions
 set(LIBFMQT_MINIMUM_VERSION "2.4.0")
@@ -48,7 +55,7 @@ include(GNUInstallDirs)
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/private-libfm-runtime-$<CONFIG>.txt"
     CONTENT "$<TARGET_FILE:fm-qt6>\n")
 install(FILES "${CMAKE_BINARY_DIR}/private-libfm-runtime-$<CONFIG>.txt"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/win11-explorer-qt"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/explorerqt"
     RENAME private-libfm-runtime.txt)
 option(BUILD_TESTING "Build tests" ON)
 option(EXPLORER_TEST_HOOKS "Compile the test hooks of the Windows icon download (never in a distributed build)" ${BUILD_TESTING})

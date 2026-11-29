@@ -27,7 +27,7 @@ class EmbeddedPaths(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             package = Path(tmp) / 'pkg'
             package.mkdir()
-            so = build_so(tmp, '/home/someone/win11-explorer-qt/.state/worktrees/old-wt/.state/libfm-overlay-prefix/share/libfm-qt6/terminals.list')
+            so = build_so(tmp, '/home/someone/explorerqt/.state/worktrees/old-wt/.state/libfm-overlay-prefix/share/libfm-qt6/terminals.list')
             found = checker.embedded_foreign_paths(so, package)
             self.assertEqual(len(found), 1, found)
             self.assertIn('old-wt', found[0])

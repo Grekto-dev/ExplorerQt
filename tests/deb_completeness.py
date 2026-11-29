@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Completeness of a .deb's Depends, derived from the ELF files it ships (not from a list).
 
-For every ELF under /opt/win11-explorer-qt: DT_NEEDED sonames that the package does not carry
+For every ELF under /opt/explorerqt: DT_NEEDED sonames that the package does not carry
 itself -> the file the host resolves them to (ldconfig -p) -> owning package (dpkg -S) -> that
 package must be declared in Depends or be reachable from it (apt-cache depends --recurse).
 The NEEDED closure continues through the system libraries, so a library that is only pulled in
@@ -149,7 +149,7 @@ def check_deb(deb):
         r = run(['dpkg-deb', '-x', str(deb), tmp])
         if r.returncode:
             raise RuntimeError(r.stderr)
-        hard, opt, unresolved = system_needed_by_package(Path(tmp) / 'opt/win11-explorer-qt')
+        hard, opt, unresolved = system_needed_by_package(Path(tmp) / 'opt/explorerqt')
     return {'hard': missing_packages(hard, dnames),
             'optional': missing_packages(opt, dnames + rnames),
             'unresolved': unresolved, 'depends': dnames, 'recommends': rnames}

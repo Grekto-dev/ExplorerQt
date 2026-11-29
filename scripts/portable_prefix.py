@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pkg_licenses  # noqa: E402
 
-MARKER = '.win11-explorer-qt-prefix'
+MARKER = '.explorerqt-prefix'
 MARKER_TEXT = 'created by scripts/make-portable-prefix.sh\n'
 # Without the xcb platform plugin (and every library it needs) the app cannot open a window on
 # the Mint/X11 desktop, so its absence is an ERROR, never a silent skip.
@@ -144,7 +144,7 @@ def is_elf(path):
 
 def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_libs, prefix, stage):
     """Build the complete prefix in `stage` (a sibling directory of the final prefix)."""
-    for d in ('bin', 'libexec', 'lib', 'plugins', 'share/win11-explorer-qt', 'share/icons/hicolor/scalable/apps', 'share/doc/win11-explorer-qt'):
+    for d in ('bin', 'libexec', 'lib', 'plugins', 'share/explorerqt', 'share/icons/hicolor/scalable/apps', 'share/doc/explorerqt'):
         (stage / d).mkdir(parents=True)
     (stage / MARKER).write_text(MARKER_TEXT)
 
@@ -194,29 +194,29 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
     fm_data = overlay / 'share/libfm-qt6'
     if fm_data.is_dir():
         shutil.copytree(fm_data, stage / 'share/libfm-qt6', dirs_exist_ok=True)
-    shutil.copy2(binary, stage / 'libexec/win11-explorer-qt')
+    shutil.copy2(binary, stage / 'libexec/explorerqt')
     for sub, p in plugins:
         (stage / 'plugins' / sub).mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, stage / 'plugins' / sub / p.name)
     (stage / 'libexec/qt.conf').write_text('[Paths]\nPrefix = ..\nPlugins = plugins\nLibraries = lib\n')
     # data: translations etc. from the install tree, but not the dev-only guard file
-    data = install / 'share/win11-explorer-qt'
+    data = install / 'share/explorerqt'
     if data.is_dir():
-        shutil.copytree(data, stage / 'share/win11-explorer-qt', dirs_exist_ok=True,
+        shutil.copytree(data, stage / 'share/explorerqt', dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns('private-libfm-runtime.txt'))
-    shutil.copy2(repo / 'packaging/win11-explorer-qt.sh', stage / 'bin/win11-explorer-qt')
-    os.chmod(stage / 'bin/win11-explorer-qt', 0o755)
-    shutil.copy2(repo / 'packaging/win11-explorer-qt.desktop.in', stage / 'share/win11-explorer-qt/win11-explorer-qt.desktop.in')
-    shutil.copy2(repo / 'packaging/icons/win11-explorer-qt.svg', stage / 'share/icons/hicolor/scalable/apps/win11-explorer-qt.svg')
-    pkg_licenses.install_license_docs(stage / 'share/doc/win11-explorer-qt', repo, qt_root,
+    shutil.copy2(repo / 'packaging/explorerqt.sh', stage / 'bin/explorerqt')
+    os.chmod(stage / 'bin/explorerqt', 0o755)
+    shutil.copy2(repo / 'packaging/explorerqt.desktop.in', stage / 'share/explorerqt/explorerqt.desktop.in')
+    shutil.copy2(repo / 'packaging/icons/explorerqt.svg', stage / 'share/icons/hicolor/scalable/apps/explorerqt.svg')
+    pkg_licenses.install_license_docs(stage / 'share/doc/explorerqt', repo, qt_root,
                                       menu_cache_copyright=sysroot / 'usr/share/doc/libmenu-cache3/copyright')
-    absent = pkg_licenses.missing_docs(stage / 'share/doc/win11-explorer-qt')
+    absent = pkg_licenses.missing_docs(stage / 'share/doc/explorerqt')
     if absent:
         die(f'license documents missing from the prefix: {absent}')
 
     # Debug info (RelWithDebInfo): keep it in separate files, ship stripped ELFs.
     (stage / 'lib/debug').mkdir()
-    for target in [stage / 'libexec/win11-explorer-qt'] + [p for p in lib.glob('libfm-qt6.so.*') if is_elf(p)]:
+    for target in [stage / 'libexec/explorerqt'] + [p for p in lib.glob('libfm-qt6.so.*') if is_elf(p)]:
         dbg = stage / 'lib/debug' / (target.name + '.debug')
         for cmd in (['objcopy', '--only-keep-debug', str(target), str(dbg)],
                     ['strip', '--strip-unneeded', str(target)],
@@ -231,7 +231,7 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
         r = run(pe + ['--force-rpath', '--set-rpath', value, str(path)])  # DT_RPATH wins over an inherited LD_LIBRARY_PATH
         if r.returncode:
             die(f'patchelf failed on {path}: {r.stderr}')
-    setrpath(stage / 'libexec/win11-explorer-qt', '$ORIGIN/../lib')
+    setrpath(stage / 'libexec/explorerqt', '$ORIGIN/../lib')
     for p in sorted(lib.iterdir()):
         if is_elf(p):
             setrpath(p, '$ORIGIN')
@@ -247,13 +247,13 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
     report += ['', '# Plugins skipped (optional, unresolved libraries on the build host)']
     report += [f'{n}: {m}' for n, m in skipped] or ['(none)']
     report += ['', '# Build tool', f'patchelf: {pe_desc}']
-    (stage / 'share/win11-explorer-qt/BUNDLED.txt').write_text('\n'.join(report) + '\n')
+    (stage / 'share/explorerqt/BUNDLED.txt').write_text('\n'.join(report) + '\n')
 
     # Self-check: relative RPATHs, nothing resolving into the dev tree, xcb present and resolvable.
     errors = []
     if not (stage / 'plugins/platforms/libqxcb.so').is_file():
         errors.append('plugins/platforms/libqxcb.so is missing')
-    for p in [stage / 'libexec/win11-explorer-qt'] + sorted(stage.rglob('*.so*')):
+    for p in [stage / 'libexec/explorerqt'] + sorted(stage.rglob('*.so*')):
         if not is_elf(p):
             continue
         dyn = run(['readelf', '-d', str(p)]).stdout
@@ -372,7 +372,7 @@ def main():
     overlay = Path(a.overlay).resolve()
     install = Path(a.install_dir).resolve()
     prefix = check_prefix(a.prefix, repo, os.environ.get('HOME', ''), protect=[overlay, install])
-    binary = install / 'bin/win11-explorer-qt'
+    binary = install / 'bin/explorerqt'
     if not binary.is_file():
         die(f'missing built binary {binary}; run scripts/build.sh first')
     fm_libs = sorted(overlay.glob('lib/libfm-qt6.so*'))

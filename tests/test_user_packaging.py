@@ -28,7 +28,7 @@ def load(name):
 
 def add_docs(prefix: Path):
     """Give a fake prefix the license documents the real assembler installs."""
-    dest = prefix / 'share/doc/win11-explorer-qt'
+    dest = prefix / 'share/doc/explorerqt'
     dest.mkdir(parents=True, exist_ok=True)
     pkg = load('pkg_licenses')
     for name in pkg.REQUIRED_DOCS:
@@ -45,17 +45,17 @@ def add_docs(prefix: Path):
 
 
 def fake_prefix(base: Path) -> Path:
-    prefix = base / 'opt dir ção' / 'win11-explorer-qt'
+    prefix = base / 'opt dir ção' / 'explorerqt'
     (prefix / 'bin').mkdir(parents=True)
-    (prefix / 'bin/win11-explorer-qt').write_text('#!/bin/sh\necho fake\n')
-    (prefix / 'bin/win11-explorer-qt').chmod(0o755)
-    (prefix / '.win11-explorer-qt-prefix').write_text('created by scripts/make-portable-prefix.sh\n')
+    (prefix / 'bin/explorerqt').write_text('#!/bin/sh\necho fake\n')
+    (prefix / 'bin/explorerqt').chmod(0o755)
+    (prefix / '.explorerqt-prefix').write_text('created by scripts/make-portable-prefix.sh\n')
     (prefix / 'share/icons/hicolor/scalable/apps').mkdir(parents=True)
-    (prefix / 'share/icons/hicolor/scalable/apps/win11-explorer-qt.svg').write_bytes(
-        (ROOT / 'packaging/icons/win11-explorer-qt.svg').read_bytes())
-    (prefix / 'share/win11-explorer-qt').mkdir(parents=True)
-    (prefix / 'share/win11-explorer-qt/win11-explorer-qt.desktop.in').write_text(
-        (ROOT / 'packaging/win11-explorer-qt.desktop.in').read_text())
+    (prefix / 'share/icons/hicolor/scalable/apps/explorerqt.svg').write_bytes(
+        (ROOT / 'packaging/icons/explorerqt.svg').read_bytes())
+    (prefix / 'share/explorerqt').mkdir(parents=True)
+    (prefix / 'share/explorerqt/explorerqt.desktop.in').write_text(
+        (ROOT / 'packaging/explorerqt.desktop.in').read_text())
     return prefix
 
 
@@ -109,7 +109,7 @@ class OverlayBuildType(unittest.TestCase):
 
 class DesktopEntry(unittest.TestCase):
     def setUp(self):
-        self.text = (ROOT / 'packaging/win11-explorer-qt.desktop.in').read_text()
+        self.text = (ROOT / 'packaging/explorerqt.desktop.in').read_text()
 
     def test_offers_folders_in_open_with_without_becoming_default(self):
         self.assertIn('MimeType=inode/directory;', self.text)
@@ -117,8 +117,8 @@ class DesktopEntry(unittest.TestCase):
         self.assertIn('Actions=NewWindow;', self.text)
 
     def test_exec_placeholder_is_replaced_by_installer_not_left_relative(self):
-        self.assertIn('Exec=@BINDIR@/win11-explorer-qt %U', self.text)
-        self.assertIn('Icon=win11-explorer-qt', self.text)
+        self.assertIn('Exec=@BINDIR@/explorerqt %U', self.text)
+        self.assertIn('Icon=explorerqt', self.text)
 
 
 class UserInstaller(unittest.TestCase):
@@ -129,9 +129,9 @@ class UserInstaller(unittest.TestCase):
         self.home = self.base / 'home'
         self.home.mkdir()
         self.prefix = fake_prefix(self.base)
-        self.desktop = self.home / '.local/share/applications/win11-explorer-qt.desktop'
-        self.launcher = self.home / '.local/bin/win11-explorer-qt'
-        self.icon = self.home / '.local/share/icons/hicolor/scalable/apps/win11-explorer-qt.svg'
+        self.desktop = self.home / '.local/share/applications/explorerqt.desktop'
+        self.launcher = self.home / '.local/bin/explorerqt'
+        self.icon = self.home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
 
     def test_dry_run_writes_nothing(self):
         result = run_install(self.home, self.prefix, '--dry-run')
@@ -144,10 +144,10 @@ class UserInstaller(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         text = self.desktop.read_text()
         self.assertFalse(self.desktop.is_symlink())
-        self.assertEqual(exec_argv(text), [f'{self.prefix}/bin/win11-explorer-qt', '%U'])
+        self.assertEqual(exec_argv(text), [f'{self.prefix}/bin/explorerqt', '%U'])
         self.assertNotIn('@BINDIR@', text)
         self.assertTrue(self.launcher.is_symlink())
-        self.assertEqual(os.readlink(self.launcher), str(self.prefix / 'bin/win11-explorer-qt'))
+        self.assertEqual(os.readlink(self.launcher), str(self.prefix / 'bin/explorerqt'))
         self.assertTrue(self.icon.is_file() and not self.icon.is_symlink())
         self.assertFalse((self.home / '.config').exists(), 'must not create mimeapps/config')
         self.assertFalse((self.home / '.local/share/applications/mimeapps.list').exists())
@@ -187,7 +187,7 @@ class UserInstaller(unittest.TestCase):
         self.assertEqual(self.launcher.read_text(), 'someone else')
 
     def test_rejects_prefix_without_binary(self):
-        (self.prefix / 'bin/win11-explorer-qt').unlink()
+        (self.prefix / 'bin/explorerqt').unlink()
         result = run_install(self.home, self.prefix)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse((self.home / '.local').exists())
@@ -195,7 +195,7 @@ class UserInstaller(unittest.TestCase):
 
 class Launcher(unittest.TestCase):
     def test_wrapper_template_is_hermetic(self):
-        text = (ROOT / 'packaging/win11-explorer-qt.sh').read_text()
+        text = (ROOT / 'packaging/explorerqt.sh').read_text()
         for forbidden in ('uv ', '.deps', 'env.sh', '.state', 'export LD_LIBRARY_PATH',
                           'export QT_PLUGIN_PATH', 'check-private-libfm-runtime'):
             self.assertNotIn(forbidden, text)
@@ -218,7 +218,7 @@ class PortablePrefixGuards(unittest.TestCase):
             (target / 'file').write_text('keep')
             install, overlay = Path(tmp) / 'install', Path(tmp) / 'overlay'
             (install / 'bin').mkdir(parents=True)
-            (install / 'bin/win11-explorer-qt').write_text('x')
+            (install / 'bin/explorerqt').write_text('x')
             (overlay / 'lib').mkdir(parents=True)
             (overlay / 'lib/libfm-qt6.so.17').write_text('x')
             result = self.make('--prefix', str(target), '--install-dir', str(install), '--overlay', str(overlay))
@@ -244,12 +244,12 @@ class DesktopQuoting(unittest.TestCase):
 
     def test_exec_roundtrips_for_hostile_prefixes(self):
         mod = load('render_desktop')
-        template = (ROOT / 'packaging/win11-explorer-qt.desktop.in').read_text()
+        template = (ROOT / 'packaging/explorerqt.desktop.in').read_text()
         for name in self.NASTY:
             bindir = f'/opt/{name}/bin'
             text = mod.render(template, bindir)
-            self.assertEqual(exec_argv(text), [f'{bindir}/win11-explorer-qt', '%U'], name)
-            self.assertEqual(exec_argv(text, 'NewWindow'), [f'{bindir}/win11-explorer-qt', '-n'], name)
+            self.assertEqual(exec_argv(text), [f'{bindir}/explorerqt', '%U'], name)
+            self.assertEqual(exec_argv(text, 'NewWindow'), [f'{bindir}/explorerqt', '-n'], name)
             self.assertNotIn('@BINDIR@', text)
 
     def test_newline_or_control_characters_are_rejected(self):
@@ -262,17 +262,17 @@ class DesktopQuoting(unittest.TestCase):
         for name in self.NASTY:
             with tempfile.TemporaryDirectory() as tmp:
                 base = Path(tmp)
-                prefix = base / name / 'win11-explorer-qt'
+                prefix = base / name / 'explorerqt'
                 fp = fake_prefix(base)
                 shutil.copytree(fp, prefix, symlinks=True)
                 home = base / 'home'
                 home.mkdir()
                 res = run_install(home, prefix)
                 self.assertEqual(res.returncode, 0, (name, res.stderr))
-                text = (home / '.local/share/applications/win11-explorer-qt.desktop').read_text()
-                self.assertEqual(exec_argv(text), [f'{prefix}/bin/win11-explorer-qt', '%U'], name)
+                text = (home / '.local/share/applications/explorerqt.desktop').read_text()
+                self.assertEqual(exec_argv(text), [f'{prefix}/bin/explorerqt', '%U'], name)
                 if shutil.which('desktop-file-validate'):
-                    v = subprocess.run(['desktop-file-validate', str(home / '.local/share/applications/win11-explorer-qt.desktop')],
+                    v = subprocess.run(['desktop-file-validate', str(home / '.local/share/applications/explorerqt.desktop')],
                                        text=True, capture_output=True)
                     self.assertEqual(v.returncode, 0, (name, v.stdout, v.stderr))
 
@@ -305,34 +305,34 @@ class InstallerHardening(unittest.TestCase):
     def test_foreign_symlink_launcher_is_not_overwritten(self):
         other = self.base / 'other' / 'bin'
         other.mkdir(parents=True)
-        (other / 'win11-explorer-qt').write_text('somebody else')
-        launcher = self.home / '.local/bin/win11-explorer-qt'
+        (other / 'explorerqt').write_text('somebody else')
+        launcher = self.home / '.local/bin/explorerqt'
         launcher.parent.mkdir(parents=True)
-        launcher.symlink_to(other / 'win11-explorer-qt')
+        launcher.symlink_to(other / 'explorerqt')
         res = run_install(self.home, self.prefix)
         self.assertNotEqual(res.returncode, 0)
-        self.assertEqual(os.readlink(launcher), str(other / 'win11-explorer-qt'))
+        self.assertEqual(os.readlink(launcher), str(other / 'explorerqt'))
 
     def test_foreign_desktop_and_icon_are_not_touched_by_install_or_uninstall(self):
         apps = self.home / '.local/share/applications'
         icons = self.home / '.local/share/icons/hicolor/scalable/apps'
         apps.mkdir(parents=True)
         icons.mkdir(parents=True)
-        (apps / 'win11-explorer-qt.desktop').write_text('[Desktop Entry]\nName=mine\n')
+        (apps / 'explorerqt.desktop').write_text('[Desktop Entry]\nName=mine\n')
         res = run_install(self.home, self.prefix)
         self.assertNotEqual(res.returncode, 0)
-        self.assertEqual((apps / 'win11-explorer-qt.desktop').read_text(), '[Desktop Entry]\nName=mine\n')
-        (icons / 'win11-explorer-qt.svg').write_text('<svg/>')
+        self.assertEqual((apps / 'explorerqt.desktop').read_text(), '[Desktop Entry]\nName=mine\n')
+        (icons / 'explorerqt.svg').write_text('<svg/>')
         run_install(self.home, self.prefix, '--uninstall')
-        self.assertEqual((apps / 'win11-explorer-qt.desktop').read_text(), '[Desktop Entry]\nName=mine\n')
-        self.assertEqual((icons / 'win11-explorer-qt.svg').read_text(), '<svg/>')
+        self.assertEqual((apps / 'explorerqt.desktop').read_text(), '[Desktop Entry]\nName=mine\n')
+        self.assertEqual((icons / 'explorerqt.svg').read_text(), '<svg/>')
 
     def test_dry_run_uninstall_removes_nothing(self):
         self.assertEqual(run_install(self.home, self.prefix).returncode, 0)
         res = run_install(self.home, self.prefix, '--uninstall', '--dry-run')
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn('[dry-run] remove', res.stdout)
-        self.assertTrue((self.home / '.local/share/applications/win11-explorer-qt.desktop').exists())
+        self.assertTrue((self.home / '.local/share/applications/explorerqt.desktop').exists())
 
     @unittest.skipUnless(shutil.which('update-desktop-database'), 'desktop-file-utils missing')
     def test_install_refreshes_only_the_users_application_cache_so_open_with_works(self):
@@ -341,10 +341,10 @@ class InstallerHardening(unittest.TestCase):
         self.assertFalse((self.home / '.local').exists())
         self.assertEqual(run_install(self.home, self.prefix).returncode, 0)
         cache = self.home / '.local/share/applications/mimeinfo.cache'
-        self.assertIn('inode/directory=win11-explorer-qt.desktop;', cache.read_text())
+        self.assertIn('inode/directory=explorerqt.desktop;', cache.read_text())
         self.assertFalse((self.home / '.config').exists(), 'no mimeapps.list / default handler is written')
         run_install(self.home, self.prefix, '--uninstall')
-        self.assertNotIn('win11-explorer-qt', cache.read_text() if cache.exists() else '')
+        self.assertNotIn('explorerqt', cache.read_text() if cache.exists() else '')
 
 
 class PatchelfPinned(unittest.TestCase):
@@ -482,8 +482,8 @@ class VerifyXcbOwner(unittest.TestCase):
         env = dict(CLEAN_ENV, **({'PATH': path} if path else {}), VERIFY_XCB_SOCKET_DIR=str(self.dir), VERIFY_XCB_OWNER_CHECK_ONLY='1')
         prefix = self.dir / 'prefix'
         (prefix / 'bin').mkdir(parents=True, exist_ok=True)
-        (prefix / 'bin/win11-explorer-qt').write_text('#!/bin/sh\n')
-        (prefix / 'bin/win11-explorer-qt').chmod(0o755)
+        (prefix / 'bin/explorerqt').write_text('#!/bin/sh\n')
+        (prefix / 'bin/explorerqt').chmod(0o755)
         return subprocess.run(['bash', str(ROOT / 'scripts/verify-xcb.sh'), str(prefix), f':{self.NUM}'],
                               env=env, text=True, capture_output=True)
 
@@ -542,17 +542,17 @@ class RelocationCoversOriginalPrefix(unittest.TestCase):
             self.assertIn(str((ROOT / '.state').resolve()) if (ROOT / '.state').is_dir() else str(src), hidden)
 
     def test_reloc_proof_fails_when_the_original_prefix_shows_up_in_maps_or_strace(self):
-        src = '/home/u/.local/opt/win11-explorer-qt'
-        maps = ['/home/u/.local/opt/win11-explorer-qt/lib/libQt6Core.so.6', '/tmp/moved/lib/libQt6Gui.so.6']
+        src = '/home/u/.local/opt/explorerqt'
+        maps = ['/home/u/.local/opt/explorerqt/lib/libQt6Core.so.6', '/tmp/moved/lib/libQt6Gui.so.6']
         self.assertEqual(self.mod.src_in_maps(maps, src), [maps[0]])
         self.assertEqual(self.mod.src_in_maps(maps[1:], src), [])
-        self.assertEqual(self.mod.src_in_maps(['/home/u/.local/opt/win11-explorer-qt-other/lib/x.so'], src), [])
-        strace = ('123 openat(AT_FDCWD, "/home/u/.local/opt/win11-explorer-qt/share/x.qm", O_RDONLY) = -1 ENOENT (No such file)\n'
+        self.assertEqual(self.mod.src_in_maps(['/home/u/.local/opt/explorerqt-other/lib/x.so'], src), [])
+        strace = ('123 openat(AT_FDCWD, "/home/u/.local/opt/explorerqt/share/x.qm", O_RDONLY) = -1 ENOENT (No such file)\n'
                   '123 openat(AT_FDCWD, "/tmp/moved/share/y.qm", O_RDONLY) = 3\n'
-                  '123 statx(AT_FDCWD, "/home/u/.local/opt/win11-explorer-qt", 0) = -1 ENOENT\n'
-                  '123 openat(AT_FDCWD, "/home/u/.local/opt/win11-explorer-qt-other/z", O_RDONLY) = 3\n')
+                  '123 statx(AT_FDCWD, "/home/u/.local/opt/explorerqt", 0) = -1 ENOENT\n'
+                  '123 openat(AT_FDCWD, "/home/u/.local/opt/explorerqt-other/z", O_RDONLY) = 3\n')
         self.assertEqual(self.mod.src_in_strace(strace, src),
-                         ['/home/u/.local/opt/win11-explorer-qt', '/home/u/.local/opt/win11-explorer-qt/share/x.qm'])
+                         ['/home/u/.local/opt/explorerqt', '/home/u/.local/opt/explorerqt/share/x.qm'])
 
     def test_workdir_inside_or_containing_the_original_prefix_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -606,18 +606,18 @@ class AtomicAssembly(unittest.TestCase):
             tmp = Path(tmp)
             prefix = tmp / 'a' / 'prefix'
             (prefix / 'bin').mkdir(parents=True)
-            (prefix / 'bin/win11-explorer-qt').write_text('previous working install')
-            (prefix / '.win11-explorer-qt-prefix').write_text('created by scripts/make-portable-prefix.sh\n')
+            (prefix / 'bin/explorerqt').write_text('previous working install')
+            (prefix / '.explorerqt-prefix').write_text('created by scripts/make-portable-prefix.sh\n')
             install, overlay = tmp / 'install', tmp / 'overlay'
             (install / 'bin').mkdir(parents=True)
-            (install / 'bin/win11-explorer-qt').write_text('not an ELF: assembly must fail midway')
+            (install / 'bin/explorerqt').write_text('not an ELF: assembly must fail midway')
             (overlay / 'lib').mkdir(parents=True)
             (overlay / 'lib/libfm-qt6.so.17').write_text('x')
             res = subprocess.run(['bash', str(ROOT / 'scripts/make-portable-prefix.sh'), '--prefix', str(prefix),
                                   '--install-dir', str(install), '--overlay', str(overlay)],
                                  env=dict(CLEAN_ENV, HOME=str(tmp)), text=True, capture_output=True)
             self.assertNotEqual(res.returncode, 0, res.stdout)
-            self.assertEqual((prefix / 'bin/win11-explorer-qt').read_text(), 'previous working install')
+            self.assertEqual((prefix / 'bin/explorerqt').read_text(), 'previous working install')
             self.assertEqual(sorted(p.name for p in (tmp / 'a').iterdir()), ['prefix'], 'no staging leftovers')
 
 
@@ -626,8 +626,8 @@ MARKER_TEXT = 'created by scripts/make-portable-prefix.sh\n'
 
 def make_prefix_dir(path: Path, text='x'):
     (path / 'bin').mkdir(parents=True)
-    (path / 'bin/win11-explorer-qt').write_text(text)
-    (path / '.win11-explorer-qt-prefix').write_text(MARKER_TEXT)
+    (path / 'bin/explorerqt').write_text(text)
+    (path / '.explorerqt-prefix').write_text(MARKER_TEXT)
     return path
 
 
@@ -660,7 +660,7 @@ class SwapRobustness(unittest.TestCase):
         make_prefix_dir(self.prefix, 'old')
         stage = self.stage()
         self.mod.publish(self.prefix, stage, self.prev)
-        self.assertEqual((self.prefix / 'bin/win11-explorer-qt').read_text(), 'new')
+        self.assertEqual((self.prefix / 'bin/explorerqt').read_text(), 'new')
         self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ['prefix'])
 
     def test_prev_without_marker_is_never_removed_and_stage_is_cleaned(self):
@@ -671,7 +671,7 @@ class SwapRobustness(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.mod.publish(self.prefix, stage, self.prev)
         self.assertEqual((self.prev / 'precious').read_text(), 'keep')
-        self.assertEqual((self.prefix / 'bin/win11-explorer-qt').read_text(), 'old')
+        self.assertEqual((self.prefix / 'bin/explorerqt').read_text(), 'old')
         self.assertFalse(stage.exists(), 'stage must not be left behind')
 
     def test_prev_symlink_is_refused_not_followed_and_stage_is_cleaned(self):
@@ -682,7 +682,7 @@ class SwapRobustness(unittest.TestCase):
         stage = self.stage()
         with self.assertRaises(SystemExit):
             self.mod.publish(self.prefix, stage, self.prev)
-        self.assertTrue((target / 'bin/win11-explorer-qt').is_file())
+        self.assertTrue((target / 'bin/explorerqt').is_file())
         self.assertFalse(stage.exists())
 
     def test_failure_of_the_first_rename_cleans_stage_and_keeps_prefix(self):
@@ -698,7 +698,7 @@ class SwapRobustness(unittest.TestCase):
         with self.assertRaises(OSError):
             self.mod.publish(self.prefix, stage, self.prev)
         self.mod.os.rename = real
-        self.assertEqual((self.prefix / 'bin/win11-explorer-qt').read_text(), 'old')
+        self.assertEqual((self.prefix / 'bin/explorerqt').read_text(), 'old')
         self.assertFalse(stage.exists())
         self.assertFalse(self.prev.exists())
 
@@ -715,7 +715,7 @@ class SwapRobustness(unittest.TestCase):
         with self.assertRaises(OSError):
             self.mod.publish(self.prefix, stage, self.prev)
         self.mod.os.rename = real
-        self.assertEqual((self.prefix / 'bin/win11-explorer-qt').read_text(), 'old')
+        self.assertEqual((self.prefix / 'bin/explorerqt').read_text(), 'old')
         self.assertFalse(stage.exists())
         self.assertFalse(self.prev.exists())
 
@@ -760,12 +760,12 @@ class SwapRobustness(unittest.TestCase):
         link = self.dir / f'.prefix.new.{dead_pid()}'
         link.symlink_to(target)
         self.mod.clean_orphans(self.prefix, self.prev)
-        self.assertTrue((target / 'bin/win11-explorer-qt').is_file())
+        self.assertTrue((target / 'bin/explorerqt').is_file())
 
     def test_lone_prev_left_by_a_kill_in_the_swap_window_is_restored(self):
         make_prefix_dir(self.prev, 'old')
         self.mod.clean_orphans(self.prefix, self.prev)
-        self.assertEqual((self.prefix / 'bin/win11-explorer-qt').read_text(), 'old')
+        self.assertEqual((self.prefix / 'bin/explorerqt').read_text(), 'old')
         self.assertFalse(self.prev.exists())
 
     def test_lone_prev_without_marker_is_not_touched(self):
@@ -847,7 +847,7 @@ class IcuLicenseAndCopyright(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 pkg.install_license_docs(Path(tmp) / 'doc', repo, Path(tmp) / 'qt', menu_cache_copyright=None)
 
-    # W7R-03: the catalogues the install puts in share/win11-explorer-qt/translations are redistributed components too.
+    # W7R-03: the catalogues the install puts in share/explorerqt/translations are redistributed components too.
     def test_translation_catalogues_are_in_the_notices_and_the_bsd3_notice_is_reproduced(self):
         import hashlib
         pkg = load('pkg_licenses')
@@ -918,7 +918,7 @@ def missing_build_inputs(root=ROOT, environ=None, which=shutil.which):
         return []
     root = Path(root)
     why = []
-    if not ((root / '.state/install/bin/win11-explorer-qt').is_file()
+    if not ((root / '.state/install/bin/explorerqt').is_file()
             and list((root / '.state/libfm-overlay-prefix/lib').glob('libfm-qt6.so*')) and (root / '.deps').is_dir()):
         why.append('build tree missing (.state/install, .state/libfm-overlay-prefix, .deps): run scripts/build.sh, '
                    'or point WIN11_TEST_PREFIX at an existing prefix')
@@ -956,7 +956,7 @@ def real_prefix_deb(case):
     if not prefix:
         home = Path(tmp) / 'home'
         home.mkdir()
-        prefix = str(Path(tmp) / 'p' / 'win11-explorer-qt')
+        prefix = str(Path(tmp) / 'p' / 'explorerqt')
         res = subprocess.run(['bash', str(ROOT / 'scripts/make-portable-prefix.sh'), '--prefix', prefix],
                              env=dict(CLEAN_ENV, HOME=str(home)), text=True, capture_output=True)
         case.assertEqual(res.returncode, 0, f'make-portable-prefix.sh failed (a REAL failure, not a skip):\n{res.stderr}')
@@ -1003,9 +1003,9 @@ class CompletenessGate(unittest.TestCase):
 
 
 def fork_version():
-    """GREKTO_EXPLORER_VERSION, the one authority (CMakeLists.txt), read independently of make-deb.sh."""
-    m = re.search(r'(?m)^set\(GREKTO_EXPLORER_VERSION "([^"]+)"\)', (ROOT / 'CMakeLists.txt').read_text())
-    assert m, 'GREKTO_EXPLORER_VERSION not found in CMakeLists.txt'
+    """EXPLORERQT_VERSION, the one authority (CMakeLists.txt), read independently of make-deb.sh."""
+    m = re.search(r'(?m)^set\(EXPLORERQT_VERSION "([^"]+)"\)', (ROOT / 'CMakeLists.txt').read_text())
+    assert m, 'EXPLORERQT_VERSION not found in CMakeLists.txt'
     return m.group(1)
 
 
@@ -1020,7 +1020,7 @@ class VersionAuthority(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             res, out = DebPackage.build(self, tmp)
             self.assertEqual(res.returncode, 0, res.stderr)
-            debs = list(out.glob('win11-explorer-qt_*_amd64.deb'))
+            debs = list(out.glob('explorerqt_*_amd64.deb'))
             self.assertEqual(len(debs), 1, debs)
             version = subprocess.run(['dpkg-deb', '-f', str(debs[0]), 'Version'], text=True, capture_output=True).stdout.strip()
             return version, debs[0].name
@@ -1030,7 +1030,7 @@ class VersionAuthority(unittest.TestCase):
         self.assertRegex(fork, r'^\d+\.\d+\.\d+-preview\.\d+$')
         version, filename = self.deb_version()
         self.assertEqual(version.split(':', 1)[-1].replace('~', '-', 1), fork)
-        self.assertEqual(filename, f'win11-explorer-qt_{version.split(":", 1)[-1]}_amd64.deb')
+        self.assertEqual(filename, f'explorerqt_{version.split(":", 1)[-1]}_amd64.deb')
         self.assertNotEqual(version.split(':', 1)[-1], fork, 'a plain "-" would be read by dpkg as a Debian revision')
 
     def test_binary_version_matches_the_package(self):
@@ -1058,11 +1058,11 @@ class VersionAuthority(unittest.TestCase):
         self.assertTrue(dpkg_cmp('0.1.0~preview.2', 'gt', '0.1.0~preview.1'))
 
     def test_man_page_uses_the_fork_version(self):
-        title = (ROOT / 'pcmanfm-qt.1.in').read_text().splitlines()[0]
-        self.assertIn('@GREKTO_EXPLORER_VERSION@', title)
+        title = (ROOT / 'explorerqt.1.in').read_text().splitlines()[0]
+        self.assertIn('@EXPLORERQT_VERSION@', title)
         self.assertNotIn('@PCMANFM_QT_VERSION@', title)
-        rendered = title.replace('@CMAKE_PROJECT_NAME@', 'win11-explorer-qt').replace('@GREKTO_EXPLORER_VERSION@', fork_version())
-        self.assertIn(f'"win11-explorer-qt {fork_version()}"', rendered)
+        rendered = title.replace('@CMAKE_PROJECT_NAME@', 'explorerqt').replace('@EXPLORERQT_VERSION@', fork_version())
+        self.assertIn(f'"explorerqt {fork_version()}"', rendered)
 
     def test_no_other_script_pins_a_package_version(self):
         self.assertNotIn('2.4.1+win11explorer1', (ROOT / 'scripts/make-deb.sh').read_text())
@@ -1082,15 +1082,15 @@ class DebPackage(unittest.TestCase):
         (prefix / 'lib/libmenu-cache.so.3').write_text('bundled copy hardcodes /usr/lib/menu-cache')
         (prefix / 'lib/libQt6Core.so.6').write_text('qt')
         (prefix / 'libexec').mkdir()
-        shutil.copy2('/usr/bin/ls', prefix / 'libexec/win11-explorer-qt')
+        shutil.copy2('/usr/bin/ls', prefix / 'libexec/explorerqt')
         for rel in (extra or []):
             shutil.copy2(rel, prefix / 'lib' / Path(rel).name)
         if with_docs:
             add_docs(prefix)
             if icu_text is not None:
-                (prefix / 'share/doc/win11-explorer-qt/LICENSE.ICU').write_text(icu_text)
+                (prefix / 'share/doc/explorerqt/LICENSE.ICU').write_text(icu_text)
             if fluent_text is not None:
-                (prefix / 'share/doc/win11-explorer-qt/LICENSE.Fluent-MIT').write_text(fluent_text)
+                (prefix / 'share/doc/explorerqt/LICENSE.Fluent-MIT').write_text(fluent_text)
         out = Path(tmp) / 'out'
         args = ['bash', str(ROOT / 'scripts/make-deb.sh'), '--prefix', str(prefix), '--out', str(out)]
         if version is not None:
@@ -1099,7 +1099,7 @@ class DebPackage(unittest.TestCase):
         return res, out
 
     def deb(self, out):
-        debs = list(out.glob('win11-explorer-qt_*_amd64.deb'))
+        debs = list(out.glob('explorerqt_*_amd64.deb'))
         self.assertEqual(len(debs), 1, debs)
         return debs[0]
 
@@ -1114,9 +1114,9 @@ class DebPackage(unittest.TestCase):
                 res, out = self.build(tmp, version=override)
                 self.assertEqual(res.returncode, 0, res.stderr)
                 deb = self.deb(out)
-                self.assertEqual(deb.name, f'win11-explorer-qt_{expected.split(":")[-1]}_amd64.deb')  # no epoch in file names
+                self.assertEqual(deb.name, f'explorerqt_{expected.split(":")[-1]}_amd64.deb')  # no epoch in file names
                 control = self.control(deb).splitlines()
-                self.assertIn('Package: win11-explorer-qt', control)
+                self.assertIn('Package: explorerqt', control)
                 self.assertIn(f'Version: {expected}', control)
 
     def test_every_depends_name_exists(self):
@@ -1174,13 +1174,13 @@ class DebPackage(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             deb = self.deb(out)
             listing = subprocess.run(['dpkg-deb', '-c', str(deb)], text=True, capture_output=True).stdout
-            self.assertIn('./opt/win11-explorer-qt/bin/win11-explorer-qt', listing)
-            self.assertIn('./usr/bin/win11-explorer-qt -> /opt/win11-explorer-qt/bin/win11-explorer-qt', listing)
-            self.assertIn('./opt/win11-explorer-qt/lib/libQt6Core.so.6', listing)
+            self.assertIn('./opt/explorerqt/bin/explorerqt', listing)
+            self.assertIn('./usr/bin/explorerqt -> /opt/explorerqt/bin/explorerqt', listing)
+            self.assertIn('./opt/explorerqt/lib/libQt6Core.so.6', listing)
             self.assertNotIn('libmenu-cache.so', listing, 'the system libmenu-cache3 must be used')
-            self.assertIn('./usr/share/doc/win11-explorer-qt/copyright', listing)
+            self.assertIn('./usr/share/doc/explorerqt/copyright', listing)
             for doc in load('pkg_licenses').REQUIRED_DOCS:
-                self.assertIn(f'./usr/share/doc/win11-explorer-qt/{doc}', listing)
+                self.assertIn(f'./usr/share/doc/explorerqt/{doc}', listing)
             owners = {line.split()[1] for line in listing.splitlines() if line.strip()}
             self.assertEqual(owners, {'root/root'})
             modes = [line.split()[0] for line in listing.splitlines() if line.strip()]
@@ -1192,9 +1192,9 @@ class DebPackage(unittest.TestCase):
             fsys = subprocess.run(['dpkg-deb', '--fsys-tarfile', str(deb)], capture_output=True).stdout
             def member(name):
                 return subprocess.run(['tar', '-xO', name], input=fsys, capture_output=True).stdout.decode()
-            self.assertEqual(exec_argv(member('./usr/share/applications/win11-explorer-qt.desktop')),
-                             ['/opt/win11-explorer-qt/bin/win11-explorer-qt', '%U'])
-            copyright_text = member('./usr/share/doc/win11-explorer-qt/copyright')
+            self.assertEqual(exec_argv(member('./usr/share/applications/explorerqt.desktop')),
+                             ['/opt/explorerqt/bin/explorerqt', '%U'])
+            copyright_text = member('./usr/share/doc/explorerqt/copyright')
             for needle in ('GPL-2', 'LGPL-3', 'Qt', 'ICU', 'libfm-qt', 'Format:'):
                 self.assertIn(needle, copyright_text)
 
@@ -1231,10 +1231,10 @@ class DebPackage(unittest.TestCase):
             fsys = subprocess.run(['dpkg-deb', '--fsys-tarfile', str(self.deb(out))], capture_output=True).stdout
             def member(name):
                 return subprocess.run(['tar', '-xO', name], input=fsys, capture_output=True).stdout
-            licence = member('./usr/share/doc/win11-explorer-qt/LICENSE.Fluent-MIT')
+            licence = member('./usr/share/doc/explorerqt/LICENSE.Fluent-MIT')
             self.assertEqual(hashlib.sha256(licence).hexdigest(), FLUENT_MIT_LICENSE_SHA256)
             self.assertIn(b'Copyright (c) 2020 Microsoft Corporation', licence)
-            copyright_text = member('./usr/share/doc/win11-explorer-qt/copyright').decode()
+            copyright_text = member('./usr/share/doc/explorerqt/copyright').decode()
             self.assertIn('icons/fluent/svg/*', copyright_text)
             self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', copyright_text)
 
@@ -1256,7 +1256,7 @@ class DebPackage(unittest.TestCase):
 
 class DocsAccuracy(unittest.TestCase):
     def test_desktop_template_does_not_claim_the_installer_skips_update_desktop_database(self):
-        text = (ROOT / 'packaging/win11-explorer-qt.desktop.in').read_text()
+        text = (ROOT / 'packaging/explorerqt.desktop.in').read_text()
         self.assertNotIn('neither runs xdg-mime nor update-desktop-database', text)
         self.assertIn('xdg-mime', text)  # still states that mimeapps/xdg-mime are never touched
         self.assertIn('update-desktop-database', text)
@@ -1267,7 +1267,7 @@ class DocsAccuracy(unittest.TestCase):
         text = (ROOT / 'docs/INSTALL.md').read_text()
         self.assertNotIn('RUNPATH', text)
         self.assertIn('DT_RPATH', text)
-        self.assertNotIn('RUNPATH', (ROOT / 'packaging/win11-explorer-qt.sh').read_text())
+        self.assertNotIn('RUNPATH', (ROOT / 'packaging/explorerqt.sh').read_text())
 
     def test_install_md_documents_the_swap_window_recovery_and_closing_the_app(self):
         text = (ROOT / 'docs/INSTALL.md').read_text()

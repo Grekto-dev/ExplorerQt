@@ -5,7 +5,7 @@ repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)
 if [[ -f "$repo/.deps/env.sh" ]]; then
     source "$repo/.deps/env.sh"
 fi
-binary="$repo/.state/install/bin/win11-explorer-qt"
+binary="$repo/.state/install/bin/explorerqt"
 overlay="${LIBFMQT_OVERLAY_PREFIX:-$repo/.state/libfm-overlay-prefix}"
 overlay="$(cd "$overlay" 2>/dev/null && pwd -P)" || {
     printf 'Private libfm-qt runtime overlay not found. Build first: %s/scripts/build.sh\n' "$repo" >&2
@@ -22,6 +22,6 @@ fi
 export LD_LIBRARY_PATH="$overlay/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 /usr/bin/python3 "$repo/scripts/fidelity/check-private-libfm-runtime.py" \
     "$overlay" "$binary" \
-    "$repo/.state/install/share/win11-explorer-qt/private-libfm-runtime.txt"
+    "$repo/.state/install/share/explorerqt/private-libfm-runtime.txt"
 export QT_STYLE_OVERRIDE=Fusion
 exec "$binary" "$@"

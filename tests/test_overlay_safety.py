@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Destructive regression fixtures never reference the real SDK as a destination."""
 import os
 from pathlib import Path

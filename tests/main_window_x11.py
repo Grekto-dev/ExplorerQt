@@ -83,7 +83,7 @@ def main():
     for name in ('Leia-me.txt', 'Notas.txt', 'relatorio-final.txt'):
         (root / 'source' / name).write_text('conteudo\n' * 50)
     if S_ != 1.0:   # a scaled window must fit the (small) test screen: ask for a smaller visible size in the profile
-        prof = root / 'config' / 'win11-explorer-qt' / 'p8k'
+        prof = root / 'config' / 'explorerqt' / 'p8k'
         prof.mkdir(parents=True)
         (prof / 'settings.conf').write_text('[Window]\nLastWindowWidth=800\nLastWindowHeight=500\n')
     env = dict(os.environ, QT_QPA_PLATFORM='xcb', QT_QPA_PLATFORMTHEME='', HOME=str(root / 'home'), XDG_CONFIG_HOME=str(root / 'config'),
