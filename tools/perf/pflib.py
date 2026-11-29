@@ -10,15 +10,24 @@ from pathlib import Path
 
 WT = Path(__file__).resolve().parents[2]
 SCR = Path(os.environ.get('W26_SCRATCH', '/home/pedro/.hermes/cache/scratch'))
-OUT = WT / '.state/p8/w26-perf'
-FX = Path('/dev/shm/w26p-fx')
-SHIM = WT / '.state/w26p-shim.so'
+OUT = WT / '.state/p8/w28-perf'   # (w26 data stays in .state/p8/w26-perf of the p8-w26-perf worktree)
+FX = Path('/dev/shm/w28p-fx')
+SHIM = WT / '.state/w28p-shim.so'
 BINS = {
     'installed': '/home/pedro/win11-explorer-qt/.state/worktrees/p8-int/.state/install/bin/explorerqt',
     'release': str(WT / '.state/build-release/pcmanfm/explorerqt'),
     'relapp': str(WT / '.state/install-release/bin/explorerqt'),     # Release app, Debug libfm-qt (the overlay the installed app uses)
     'relfull': str(WT / '.state/install-release/bin/explorerqt'),    # Release app + Release libfm-qt (what scripts/build.sh --Release yields)
     'asan': str(WT / '.state/build-asan/pcmanfm/explorerqt'),
+    # w28: the installed app (BEFORE) and the build of this worktree (AFTER); each runs against ITS OWN libfm-qt overlay (see OVERLAYS)
+    'after': str(WT / '.state/build-fluent/pcmanfm/explorerqt'),
+    'afterrel': str(WT / '.state/build-release/pcmanfm/explorerqt'),
+    'beforerel': str(WT / '.state/build-release/pcmanfm/explorerqt'),   # the SAME Release app against the Release libfm WITHOUT patch 0006 (isolates B1)
+}
+OVERLAYS = {
+    'installed': Path('/home/pedro/win11-explorer-qt/.state/worktrees/p8-int/.state/libfm-overlay-prefix'),   # the overlay the installed app was built with (0001..0005)
+    'afterrel': WT / '.state/libfm-overlay-release',      # Release libfm-qt with patch 0006 (built by scripts/build-libfm-overlay.sh, see docs/perf/baseline.md)
+    'beforerel': Path('/home/pedro/win11-explorer-qt/.state/worktrees/p8-w26-perf/.state/libfm-overlay-release'),   # Release libfm-qt of w26 (0001..0005)
 }
 OVERLAY = WT / '.state/libfm-overlay-prefix'
 OVERLAY_REL = WT / '.state/libfm-overlay-release'
@@ -140,7 +149,7 @@ class Session:
 
     def __init__(self, tag='s', size='1280x800', lang='pt', profile='clean', icons='fluent', wm=True, home_files=True, trash_hung=False):
         self.tag, self.size, self.lang, self.profile, self.icons = tag, size, lang, profile, icons
-        self.root = Path(tempfile.mkdtemp(prefix=f'w26p-sess-{tag}-', dir=SCR))
+        self.root = Path(tempfile.mkdtemp(prefix=f'w28p-sess-{tag}-', dir=SCR))
         for d in ('h', 'c', 'd', 'k', 's', 'r', 't', 'wmhome'): (self.root / d).mkdir(mode=0o700)
         self.pids = []
         self.app = None
@@ -218,7 +227,7 @@ class Session:
         d = get_deps()
         for k in ('LD_LIBRARY_PATH', 'QT_PLUGIN_PATH', 'QML2_IMPORT_PATH', 'QT_QPA_PLATFORM_PLUGIN_PATH', 'XDG_DATA_DIRS', 'PKG_CONFIG_PATH', 'QT_XKB_CONFIG_ROOT', 'XKB_CONFIG_ROOT', 'LIBGL_DRIVERS_PATH'):
             if k in d: e[k] = d[k]
-        ov = OVERLAY_REL if binkey == 'relfull' else OVERLAY
+        ov = OVERLAY_REL if binkey == 'relfull' else OVERLAYS.get(binkey, OVERLAY)
         e['LD_LIBRARY_PATH'] = f'{ov}/lib:' + e.get('LD_LIBRARY_PATH', '')
         e.update({'DISPLAY': self.disp, 'DBUS_SESSION_BUS_ADDRESS': self.bus, 'QT_QPA_PLATFORM': 'xcb', 'QT_STYLE_OVERRIDE': 'Fusion'})
         if extra: e.update(extra)
@@ -247,7 +256,7 @@ class Session:
     def _belongs(self, pid):
         try:
             env = open(f'/proc/{pid}/environ', 'rb').read()
-            return f'XDG_CACHE_HOME={self.root}/k'.encode() in env and open(f'/proc/{pid}/comm').read().strip().startswith('win11-explorer')
+            return f'XDG_CACHE_HOME={self.root}/k'.encode() in env and open(f'/proc/{pid}/comm').read().strip().startswith(('win11-explorer', 'explorerqt'))
         except OSError: return False
 
     def wait_pid(self, timeout=10):
@@ -369,7 +378,7 @@ class Session:
                 try:
                     if str(self.root).encode() in open(f'/proc/{p.name}/environ', 'rb').read(): os.kill(int(p.name), signal.SIGKILL)
                 except Exception: pass
-        assert '/w26p-sess-' in str(self.root)
+        assert '/w28p-sess-' in str(self.root)
         for q in self.root.rglob('*'):
             try:
                 if q.is_dir() and not q.is_symlink(): os.chmod(q, 0o755)
@@ -382,7 +391,7 @@ class Session:
 
 # ---- fixtures -------------------------------------------------------------------------------------------------------------------
 def make_fixtures():
-    """/dev/shm/w26p-fx: small (Projeto, ~60 entries), big50k (50 000 files+dirs), img2000 (2 000 small PNGs), nav50 (50 folders each with 5 files)"""
+    """/dev/shm/w28p-fx: small (Projeto, ~60 entries), big50k (50 000 files+dirs), img2000 (2 000 small PNGs), nav50 (50 folders each with 5 files)"""
     FX.mkdir(exist_ok=True)
     P = FX / 'small'
     if not P.exists():
