@@ -29,3 +29,27 @@ Só `pcmanfm/translations/pcmanfm-qt_en.ts` e `pcmanfm-qt_en_GB.ts` (mesclando `
 `explorer-chrome` (`inactiveTabsHaveNoFillAndActiveTabHasMeasuredCardWidth`) falhava **também isolado** (4 de 5 rodadas), não só sob carga: a pasta do teste vinha de `QTemporaryDir()`, cujo modelo começa com o
 nome do aplicativo, e o título longo da aba (`explorerqt-XXXXXX`, sufixo aleatório) chega ao meio do cartão de 240 px, onde o teste amostra a cor do cartão: a amostra caía num pixel de letra do sufixo
 (`#d2e5b2`, `#804255`, `#2e2f30` …). Com o nome antigo a mesma amostra caía sempre na mesma letra fixa. Correção só no teste: modelo fixo e curto (`tc-XXXXXX`); 6 de 6 passam. Nenhum código de produção mudou.
+
+## Correções da revisão independente da onda 26 (`phase8/w28-fix`)
+Achados de `.state/p8/reviews/w26-review.md`, já integrados em `phase8/int`, corrigidos com teste (RED comportamental, depois GREEN). Arrastar e soltar: `docs/fidelity/drag-drop.md`, seção «Revisão independente da onda 26».
+
+| Achado | Correção | Teste |
+|---|---|---|
+| DND-1 alta | análise linear dos URLs + cache por `QMimeData` + plano por pasta | `explorer-dnd`: 50 000 URLs, cada evento < 100 ms (CPU), análise feita uma vez |
+| DND-2 alta | Lixeira / rede / celular voltam a ser aceitos (lista de esquemas); Lixeira move, o resto copia; `recent:` e desconhecidos recusados | `explorer-dnd`, `nav-ui`, `explorer-ui` (contrato do `eventFilter` restaurado) |
+| DND-3 média | tabela de montagens com menos de 2 s e caminho real (links) antes de comparar; senão copia | `explorer-dnd`: dois `st_dev` reais (`/dev/shm` × disco), destino que é link para outra unidade, tabela velha |
+| DND-4 média | «dentro dela mesma» também por caminho real (link para a origem / para algo dentro dela) | `explorer-dnd`: links para a origem, para uma subpasta, para o pai |
+| DND-5 média | o Windows não confirma soltar na barra lateral: mantido; teste que de fato move, copia e cria link (trabalhos reais do libfm) | `nav-ui` |
+| NAME-1 média | pasta temporária por `mkdtemp` ao lado do destino (nome imprevisível, 0700); remoção sem seguir links, só do que a própria chamada criou | `legacy-migration`: link plantado no nome antigo `<destino>.migrating-<pid>` |
+| NAME-2 média | origem raiz que é link simbólico para uma pasta do próprio usuário é seguida UMA vez; links dentro da árvore não; o `Report` vai para o log (`qInfo`/`qWarning`: copiados, pulados, falhas, links seguidos, nomes não UTF-8) | `legacy-migration` |
+| NAME-3 média | `launcher.{h,cpp}`: o texto é LGPL-2.1+ do upstream, o id passou a `LGPL-2.1-or-later`; `test_licenses.py` compara id e texto de cada arquivo (e `debian-copyright` cita os dois arquivos) | `license-headers` |
+| NAME-5 média | o `.deb` declara `Replaces:` e `Conflicts:` com o pacote do nome anterior (sem `Provides:`: não é substituto direto, outros ids e binário); `Launcher::openFolder` reconhece o id novo **e** o antigo (`ExplorerLegacyMigration::isOwnDesktopId`) | `user-packaging-contract`, `legacy-migration` |
+
+Baixas (NAME-6 e outras):
+* **setuid/setgid/sticky** na migração: implementado (só os bits `0777` são copiados), teste `specialModeBitsAreNotCarriedOver`.
+* **Nome não UTF-8** na migração: em vez de omitir, é copiado byte a byte (a enumeração agora é por `readdir`, nomes como bytes) e dito no log.
+* **Teto de 256 MiB**: o comentário do `.h` dizia «a árvore maior fica onde está»; o teto é o **total de bytes copiados numa chamada** (configuração e dados juntos); o arquivo que passaria dele é pulado e listado em `skipped`, o resto é copiado. Comentário corrigido.
+* **Não implementado, só documentado** (todas BAIXA): sem `fsync` antes do `rename` (queda de energia logo depois pode deixar arquivos vazios e a migração não repete); cópia síncrona no construtor do `Application` (sem teto de tempo nem de número de entradas, só profundidade 16); pastas `<destino>.migrating-XXXXXX` de execuções mortas não são limpas; DND-6 (pasta somente leitura aceita o soltar, o erro vem do libfm depois); DND-7 (rótulo sem elisão para nomes longos); WID-1/WID-2/WID-3 (larguras).
+* **Não mexido de propósito**: a «Página do projeto» do Sobre (`https://github.com/Grekto-dev/ExplorerQt`) dá 404 até o repositório ser criado; o coordenador cria o repositório.
+* **Limites conhecidos do DND-3**: a decisão olha a pasta onde cada origem está, não o próprio item (um item que é ponto de montagem é decidido pela pasta que o contém); com mais de 64 pastas de origem diferentes nada é resolvido no disco e a ação padrão é copiar.
+
