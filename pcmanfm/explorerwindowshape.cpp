@@ -25,6 +25,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <vector>
 
 namespace PCManFM {
 
@@ -199,23 +200,36 @@ QImage makeShadow(const QSize& logical, qreal dpr, int margin, int radius) {
     const qreal cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + off, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2;
     const qreal tail = kShadowAlpha * std::exp(-margin / kShadowTau);
     const qreal corner = r + 2;
+    // w28 (A6): the alpha is a function of the signed distance sd only. Along the four straight edges (qx <= 0 or qy <= 0) sd depends on ONE
+    // coordinate, so it is computed once per row / per column instead of once per pixel (hypot + exp per pixel of the whole margin ring was the
+    // 15 % of a resize); the corners keep the exact per-pixel formula. Every value comes from the same expression as before: the image is
+    // byte for byte the old one (tests/w28perf compares it with a copy of the per-pixel version).
+    const auto alphaAt = [&](qreal sd) { return std::clamp(kShadowAlpha * std::exp(-std::max(sd, 0.0) / dpr / kShadowTau) - tail, 0.0, kShadowAlpha); };
+    const auto sdOf = [&](qreal qx, qreal qy) { return std::hypot(std::max(qx, 0.0), std::max(qy, 0.0)) + std::min(std::max(qx, qy), 0.0) - r; };
+    std::vector<qreal> rowQ(px.height()), rowA(px.height()), colQ(px.width()), colA(px.width());
+    for(int y = 0; y < px.height(); ++y) { rowQ[y] = std::fabs(y + 0.5 - cy) - (hy - r); rowA[y] = rowQ[y] > 0 ? alphaAt(sdOf(-1.0, rowQ[y])) : 0.0; }
+    for(int x = 0; x < px.width(); ++x) { colQ[x] = std::fabs(x + 0.5 - cx) - (hx - r); colA[x] = colQ[x] > 0 ? alphaAt(sdOf(colQ[x], -1.0)) : 0.0; }
     for(int y = 0; y < px.height(); ++y) {
         auto* line = reinterpret_cast<QRgb*>(img.scanLine(y));
         const bool rowInside = y >= y0 + corner && y < y1 - corner;
+        const qreal qy = rowQ[y];
         for(int x = 0; x < px.width(); ++x) {
-            if(rowInside && x >= x0 + corner && x < x1 - corner) { x = int(x1 - corner) - 1; continue; }   // interior of the window
+            if(rowInside && x >= x0 + corner && x < x1 - corner) { x = int(std::ceil(x1 - corner)) - 1; continue; }   // interior of the window (w28: ceil -- with a fractional edge, e.g. dpr 1.5 and an odd margin, floor() jumped BACK and the loop never ended)
             const bool inFrame = x >= x0 && x < x1 && y >= y0 && y < y1;
             if(inFrame && !((x < x0 + corner || x >= x1 - corner) && (y < y0 + corner || y >= y1 - corner))) continue;
-            // signed distance (device px) to the rounded rectangle, moved down by `off`
-            const qreal qx = std::fabs(x + 0.5 - cx) - (hx - r), qy = std::fabs(y + 0.5 - cy) - (hy - r);
-            const qreal sd = std::hypot(std::max(qx, 0.0), std::max(qy, 0.0)) + std::min(std::max(qx, qy), 0.0) - r;
-            const qreal a = std::clamp(kShadowAlpha * std::exp(-std::max(sd, 0.0) / dpr / kShadowTau) - tail, 0.0, kShadowAlpha);
+            const qreal qx = colQ[x];
+            qreal a;
+            if(qx <= 0 && qy > 0) a = rowA[y];          // above / below the frame: depends on y only
+            else if(qy <= 0 && qx > 0) a = colA[x];     // left / right of the frame: depends on x only
+            else a = alphaAt(sdOf(qx, qy));             // the corners (and the frame's own area): per pixel, as before
             line[x] = qRgba(0, 0, 0, int(a * 255 + 0.5));
         }
     }
     return img;
 }
 }  // namespace
+
+QImage ExplorerWindowShape::shadowImageForTests(const QSize& logical, qreal dpr, int margin, int radius) { return makeShadow(logical, dpr, margin, radius); }
 
 // Lowest child: the shadow in the margin and the frame filled with the window colour, clipped to the rounded rectangle.
 class WindowBackdrop final : public QWidget {
@@ -260,6 +274,9 @@ public:
     void refreshMask() {
         const QRect f(QPoint(0, 0), size());
         const int c = ctl_->radius() + 2;
+        if(maskFor_ == f.size() && maskCorner_ == c) return;   // w28 (A6): the same geometry gives the same mask: no new region on a state change
+        maskFor_ = f.size();
+        maskCorner_ = c;
         QRegion ring = QRegion(f) - QRegion(f.adjusted(1, 1, -1, -1));
         ring += QRect(0, 0, c, c);
         ring += QRect(f.width() - c, 0, c, c);
@@ -301,6 +318,8 @@ protected:
     }
 private:
     ExplorerWindowShapeController* ctl_;
+    QSize maskFor_;
+    int maskCorner_ = -1;
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -472,6 +491,7 @@ void ExplorerWindowShapeController::rebuildShadow() {
     shadowDpr_ = dpr;
     shadowMargin_ = margin_ * 1000 + r;
     shadow_ = makeShadow(window_->size(), dpr, margin_, r);
+    ++shadowBuilds_;
     corner_ = QImage();
     if(r <= 0) return;
     // The corner patch: the shadow inside the frame's four corner squares, scaled by the coverage of the part outside the arc.

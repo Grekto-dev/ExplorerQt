@@ -51,6 +51,8 @@ Chrome automaticChrome();
 Chrome chromeFromName(const QByteArray& name, Chrome fallback);
 
 QPainterPath roundedPath(const QRectF& rect, qreal radius);
+// The shadow image of a window (device pixels, premultiplied ARGB) as the controller builds it; exposed for the pixel-exactness test (w28 A6).
+QImage shadowImageForTests(const QSize& logical, qreal dpr, int margin, int radius);
 // Opaque window: clip it to a rounded rectangle with a region (QWidget::setMask). Radius in logical px; 0 removes the mask.
 void applyRoundedMask(QWidget* window, qreal radius);
 // `_GTK_FRAME_EXTENTS` (left, right, top, bottom; logical px, published in device pixels): how much of the window is shadow, so the window
@@ -101,6 +103,7 @@ public:
     QSize shadowImageSizeForTests() const { return shadow_.size(); }
     qreal shadowImageDprForTests() const { return shadow_.devicePixelRatio(); }
     int extentsPublishCountForTests() const { return publishCount_; }
+    int shadowBuildCountForTests() const { return shadowBuilds_; }   // how many times the shadow image was really computed (w28 A6)
     void setDevicePixelRatioForTests(qreal dpr);   // pretend the window moved to a screen with another scale (0 = the real one)
     static int lookupScansForTests();              // how many times a lookup had to walk the window's children (0 now: the controllers are registered)
     void setTiled(bool tiled);                    // fed by the X11 edge-constraints watcher (and by tests)
@@ -137,6 +140,7 @@ private:
     qreal shadowDpr_ = 0;
     int shadowMargin_ = -1;
     int publishCount_ = 0;
+    int shadowBuilds_ = 0;
     qreal dprOverride_ = 0;
     QPointer<QWindow> watchedWindow_;
     QPointer<QWidget> backdrop_;
