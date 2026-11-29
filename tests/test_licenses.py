@@ -36,18 +36,31 @@ class Licences(unittest.TestCase):
         self.assertEqual(missing, [], 'a source file without a licence notice')
 
     def test_the_application_code_is_gpl_2_or_later_exactly_as_upstream(self):
+        # The SPDX id and the notice text of a file must say the same thing. Upstream's launcher.{h,cpp} carry the LGPL-2.1+ text: their id is
+        # LGPL-2.1-or-later (GPL-2.0-or-later over it would contradict the text); every other file is GPL-2.0-or-later.
+        lgpl_text = re.compile(r'GNU Lesser General Public[\s*]+License.{0,200}?version[\s*]+2\.1.{0,100}?any later version', re.S)
         wrong = []
         for p in tracked():
             if not (p.startswith('pcmanfm/') and p.endswith(('.cpp', '.h'))):
                 continue
             h = head(p, 2500)
+            lgpl = bool(lgpl_text.search(h))
+            expected = 'LGPL-2.1-or-later' if lgpl else 'GPL-2.0-or-later'
             m = re.search(r'SPDX-License-Identifier:\s*([^\n*]+)', h)
             if m:
-                if m.group(1).strip() != 'GPL-2.0-or-later':
-                    wrong.append((p, m.group(1).strip()))
-            elif not re.search(r'either version 2 of the License, or\s*\(at your option\) any later version', h, re.S):
+                if m.group(1).strip() != expected:
+                    wrong.append((p, m.group(1).strip(), 'text says ' + expected))
+            elif not lgpl and not re.search(r'either version 2 of the License, or\s*\(at your option\) any later version', h, re.S):
                 wrong.append((p, 'no GPL-2+ text'))
         self.assertEqual(wrong, [])
+
+    def test_the_lgpl_files_are_the_two_of_the_launcher_and_the_package_says_so(self):
+        lgpl = sorted(p for p in tracked() if p.startswith('pcmanfm/') and p.endswith(('.cpp', '.h'))
+                      and re.search(r'GNU Lesser General Public[\s*]+License', head(p, 2500)))
+        self.assertEqual(lgpl, ['pcmanfm/launcher.cpp', 'pcmanfm/launcher.h'])
+        c = (ROOT / 'packaging/debian-copyright').read_text()
+        self.assertIn('pcmanfm/launcher.{h,cpp} (LGPL-2.1+', c)
+        self.assertIn('License: GPL-2+ and MIT and LGPL-2.1+', c)
 
     def test_authors_credit_upstream_and_this_project(self):
         authors = (ROOT / 'AUTHORS').read_text()
