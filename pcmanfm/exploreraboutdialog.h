@@ -13,6 +13,7 @@
 #include <QList>
 #include <QUrl>
 
+class QLabel;
 class QTabWidget;
 class QTextBrowser;
 
@@ -47,6 +48,7 @@ protected:
 
 private:
     void refreshPages();
+    QLabel* icon_ = nullptr;
     QTabWidget* tabs_ = nullptr;
     QTextBrowser* browsers_[PageCount] = {};
     QColor shownText_, shownBase_;

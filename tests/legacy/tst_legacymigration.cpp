@@ -8,6 +8,7 @@
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QtTest>
@@ -77,7 +78,7 @@ private Q_SLOTS:
         QVERIFY(app->settings().load(u"visual-preview"_s));
         QVERIFY(app->settings().singleClick());
         QVERIFY(app->settings().load(u"default"_s));
-        QCOMPARE(app->settings().lastWindowWidth(), 1111);
+        QCOMPARE(QSettings(app->settings().profileDir(u"default"_s) + u"/settings.conf"_s, QSettings::IniFormat).value(u"Window/LastWindowWidth"_s).toInt(), 1111);
         // the files keep their bits: home.conf and the editor file are private (0600)
         QCOMPARE(modeOf(cfg + u"/explorerqt/visual-preview/home.conf"_s), mode_t(0600));
         QCOMPARE(modeOf(cfg + u"/explorerqt/visual-preview/context-menu-editor.conf"_s), mode_t(0600));

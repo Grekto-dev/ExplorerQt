@@ -164,7 +164,8 @@ ExplorerAboutDialog::ExplorerAboutDialog(QWidget* parent)
     // The dialog owns its look (the application's `QWidget { color }` sheet reaches a child window and beats a palette): light = the classic Win32
     // body with the skin's light controls, dark = the skin's dark dialog.
     followApp(ExplorerDialogSkin::styleSheetFor(false)
-                  + QStringLiteral("QDialog#AboutDialog QLabel { color:#1b1b1b; background:transparent; }"),
+                  + QStringLiteral("QDialog#AboutDialog QLabel { color:#1b1b1b; background:transparent; }"
+                                  "QDialog#AboutDialog QTabBar::tab:!selected { color:#55565a; }"),   // 6.0:1 on #f0f0f0 (the skin's dim grey is 4.3:1)
               QStringLiteral("QDialog#AboutDialog QLabel { background:transparent; }"));
 
     auto* root = new QVBoxLayout(client());
@@ -174,12 +175,9 @@ ExplorerAboutDialog::ExplorerAboutDialog(QWidget* parent)
     auto* head = new QHBoxLayout;
     head->setSpacing(14);
     auto* icon = new QLabel(client());
+    icon_ = icon;
     icon->setObjectName(QStringLiteral("aboutIcon"));
-    QIcon appIcon = QIcon::fromTheme(QStringLiteral("explorerqt"));
-    if(appIcon.isNull()) appIcon = PCManFM::ExplorerIcons::icon(QStringLiteral("folder"));
-    const int edge = 56;
-    icon->setPixmap(appIcon.pixmap(QSize(edge, edge), devicePixelRatioF()));
-    icon->setFixedSize(edge, edge);
+    icon->setFixedSize(56, 56);
     icon->setAccessibleName(tr("Ícone do ExplorerQt"));
     head->addWidget(icon, 0, Qt::AlignTop);
     auto* names = new QVBoxLayout;
@@ -250,6 +248,9 @@ void ExplorerAboutDialog::refreshPages() {
     if(text == shownText_ && base == shownBase_) return;
     shownText_ = text;
     shownBase_ = base;
+    QIcon appIcon = QIcon::fromTheme(QStringLiteral("explorerqt"));   // the installed icon, else the scheme-aware folder of the app
+    if(appIcon.isNull()) appIcon = PCManFM::ExplorerIcons::icon(QStringLiteral("folder"));
+    icon_->setPixmap(appIcon.pixmap(icon_->size(), devicePixelRatioF()));
     const QColor linkColor = readableLink(QColor(base.lightness() < 128 ? 0x60 : 0x00, base.lightness() < 128 ? 0xcd : 0x67, base.lightness() < 128 ? 0xff : 0xc0), base);
     for(int i = 0; i < PageCount; ++i) {
         const int scroll = browsers_[i]->verticalScrollBar()->value();

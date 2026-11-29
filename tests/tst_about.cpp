@@ -94,7 +94,7 @@ QStringList hrefs(const QString& html) {
 }
 
 void setScheme(bool dark) {
-    ExplorerTheme::apply(dark ? ExplorerTheme::ThemePreference::Dark : ExplorerTheme::ThemePreference::Light);
+    PCManFM::ExplorerTheme::apply(dark ? PCManFM::ThemePreference::Dark : PCManFM::ThemePreference::Light);
     QCoreApplication::processEvents();
     QTest::qWait(60);
     QCoreApplication::processEvents();
@@ -157,7 +157,7 @@ private Q_SLOTS:
             for(const QString& n : {QString::fromLatin1(kBaseTag), QString::fromLatin1(kBaseCommit), QString::fromLatin1(kMeasuredAt), num(kHeadLines), num(kHeadFiles),
                                     num(kBaseLines), num(kBuiltFiles), num(kBuiltLines), num(kFilesNew), num(kFilesRewritten), num(kFilesRemoved), num(kFilesUnchanged),
                                     num(kTestFiles), num(kTestLines), num(kCtestEntries), num(kPatches), num(kPatchAdded), num(kPatchRemoved), num(kUpstreamAuthorNames),
-                                    pct(kPctNewLines) + u" %"_s, pct(kPctOriginalOfHead) + u" %"_s, pct(kPctBaseSurviving) + u" %"_s, pct(kPctNewBuilt) + u" %"_s})
+                                    QString(pct(kPctNewLines) + u" %"_s), QString(pct(kPctOriginalOfHead) + u" %"_s), QString(pct(kPctBaseSurviving) + u" %"_s), QString(pct(kPctNewBuilt) + u" %"_s)})
                 QVERIFY2(o.contains(n), qPrintable(n));
             // honest by construction: the summary sentence is only there while the numbers support it
             QVERIFY(kPctNewLines + kPctOriginalOfHead > 99.9 && kPctNewLines + kPctOriginalOfHead < 100.1);
@@ -324,7 +324,7 @@ private Q_SLOTS:
             QVERIFY2(lic.contains(u"WITHOUT ANY WARRANTY"_s), qPrintable(lic));
             QVERIFY(d->findChild<QLabel*>(u"aboutDescription"_s)->text().contains(u"native file manager for Linux"_s));
             const QRegularExpression portuguese(u"não|são|você|ícones|Licença|código"_s);
-            for(const QString& t : {about, origin, lic}) QVERIFY2(!t.contains(portuguese), qPrintable(t.mid(std::max(0, t.indexOf(portuguese) - 20), 60)));
+            for(const QString& t : {about, origin, lic}) QVERIFY2(!t.contains(portuguese), qPrintable(t.mid(std::max<qsizetype>(0, t.indexOf(portuguese) - 20), 60)));
         });
     }
 
