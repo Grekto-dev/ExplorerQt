@@ -348,6 +348,73 @@ private Q_SLOTS:
         QVERIFY(!ExplorerMemTrim::trimPendingForTests());
     }
 
+    // ---- A4: uniform row heights in Details change no pixel --------------------------------------------------------------------------
+    void everyDetailsRowIsAsTallAsTheFirstAndThePixelsDoNotChange_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void everyDetailsRowIsAsTallAsTheFirstAndThePixelsDoNotChange() {
+        QFETCH(bool, dark);
+        const QString d = mk(dark ? u"a4-dark"_s : u"a4-light"_s);
+        for(int i = 0; i < 70; ++i) {
+            if(i % 7 == 0) QDir().mkpath(QStringLiteral("%1/pasta-%2 com um nome bem comprido para ser cortado no fim").arg(d).arg(i, 3, 10, QLatin1Char('0')));
+            else QVERIFY(writeFile(QStringLiteral("%1/arquivo-%2%3").arg(d).arg(i, 3, 10, QLatin1Char('0')).arg(i % 3 == 0 ? u".txt"_s : i % 3 == 1 ? u".png"_s : u""_s), QByteArray(size_t(i) * 37, 'x')));
+        }
+        QPalette p = QApplication::palette();
+        p.setColor(QPalette::Window, dark ? QColor(32, 32, 32) : QColor(243, 243, 243)); p.setColor(QPalette::WindowText, dark ? QColor(240, 240, 240) : QColor(26, 26, 26));
+        p.setColor(QPalette::Base, dark ? QColor(32, 32, 32) : QColor(255, 255, 255)); p.setColor(QPalette::Text, dark ? QColor(240, 240, 240) : QColor(26, 26, 26));
+        const QPalette oldPalette = QApplication::palette();
+        auto restore = qScopeGuard([oldPalette] { QApplication::setPalette(oldPalette); });
+        QApplication::setPalette(p);
+        auto w = open(d);
+        QVERIFY(w);
+        auto* page = w->currentPage();
+        page->setViewMode(Fm::FolderView::DetailedListMode);
+        auto* tree = qobject_cast<QTreeView*>(page->folderView()->childView());
+        QVERIFY(tree);
+        QTRY_COMPARE(page->folderView()->model()->rowCount(), 70);
+        QTest::qWait(100);
+        QVERIFY2(tree->uniformRowHeights(), "Details is a uniform-height tree");
+        // the invariant that makes it legitimate: the delegate/style give the SAME height to every cell of every row
+        const int first = tree->sizeHintForRow(0);
+        QVERIFY(first > 0);
+        for(int r = 0; r < tree->model()->rowCount(); ++r) {
+            QCOMPARE(tree->sizeHintForRow(r), first);
+            for(int c = 0; c < tree->model()->columnCount(); ++c) {
+                const QModelIndex ix = tree->model()->index(r, c);
+                QStyleOptionViewItem opt;
+                opt.initFrom(tree); opt.index = ix; opt.widget = tree;
+                QCOMPARE(tree->itemDelegateForIndex(ix)->sizeHint(opt, ix).height(), first);
+            }
+        }
+        const auto frame = [&] { QCoreApplication::processEvents(); QTest::qWait(60); return tree->grab().toImage(); };   // the list (header, rows, scrollbar): the command bar's own enabled state is not what is compared
+        const auto both = [&](const char* what) {
+            tree->setUniformRowHeights(true);
+            const QImage withUniform = frame();
+            tree->setUniformRowHeights(false);
+            const QImage without = frame();
+            tree->setUniformRowHeights(true);
+            if(withUniform != without) {
+                int n = 0; QRect box;
+                for(int y = 0; y < withUniform.height(); ++y) for(int x = 0; x < withUniform.width(); ++x) if(withUniform.pixel(x, y) != without.pixel(x, y)) { ++n; box |= QRect(x, y, 1, 1); }
+                qWarning("%s: %d pixels differ in %d,%d %dx%d", what, n, box.x(), box.y(), box.width(), box.height());
+                const QString dump = qEnvironmentVariable("W28_SHOTS");
+                if(!dump.isEmpty()) { withUniform.save(dump + u"/uniform-"_s + QLatin1String(what) + u".png"_s); without.save(dump + u"/plain-"_s + QLatin1String(what) + u".png"_s); }
+            }
+            QVERIFY2(withUniform == without, qPrintable(QStringLiteral("pixels differ (%1)").arg(QLatin1String(what))));
+            QCOMPARE(tree->visualRect(tree->model()->index(5, 0)).height(), first);
+        };
+        both("top");
+        tree->selectionModel()->select(QItemSelection(tree->model()->index(2, 0), tree->model()->index(6, tree->model()->columnCount() - 1)), QItemSelectionModel::ClearAndSelect);
+        tree->setCurrentIndex(tree->model()->index(4, 0));
+        both("selection");
+        tree->verticalScrollBar()->setValue(tree->verticalScrollBar()->maximum() / 2);
+        both("middle");
+        tree->verticalScrollBar()->setValue(tree->verticalScrollBar()->maximum());
+        both("bottom");
+        tree->sortByColumn(Fm::FolderModel::ColumnFileName, Qt::DescendingOrder);
+        both("sorted");
+        tree->sortByColumn(Fm::FolderModel::ColumnFileSize, Qt::AscendingOrder);
+        both("by size");
+    }
+
 
 };
 

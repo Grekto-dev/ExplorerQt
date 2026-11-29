@@ -112,6 +112,11 @@ void View::applyRubberBandStyle() {
     explorerApplyContentTheme(child, explorerDark_);
     if(auto* tree = qobject_cast<QTreeView*>(child)) {
         tree->setIndentation(0);
+        // w28 (A4): every Details row is kRowHeight tall (ExplorerContentStyle::sizeFromContents answers the same height for any cell: no multi-line
+        // labels, no per-row icon size, no per-row font), so the tree may measure ONE row instead of asking the delegate/style for each of the
+        // (50 000) rows on every layout: that was 26-49 % of the CPU of scrolling / sorting / opening in this mode. tests/w28perf proves the rows
+        // and the pixels are the same as without it.
+        tree->setUniformRowHeights(true);
         tree->header()->setStyle(localStyle);   // header paints through the same local style (never the app style)
         tree->header()->setSectionsClickable(true);
         tree->header()->setHighlightSections(false);
