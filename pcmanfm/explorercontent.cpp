@@ -21,6 +21,7 @@
 #include <QHash>
 #include <QHeaderView>
 #include <QIcon>
+#include "explorerfileicon.h"
 #include <QIconEngine>
 #include <QLayout>
 #include <QDir>
@@ -275,6 +276,14 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
         }
     }
     const QVariant base = Fm::ProxyFolderModel::data(index, role);
+    // The icon of a file or folder comes from the same layers and the same frame as every other icon of the app (explorerfileicon.h); a
+    // thumbnail (a QImage) is not an icon and stays as libfm made it.
+    if(role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QIcon>()) {
+        if(auto info = fileInfoFromIndex(index)) {
+            const QIcon icon = ExplorerFileIcon::fromInfo(info->icon());
+            if(!icon.isNull()) return icon;
+        }
+    }
     if(centreThumbnails_ && role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QImage>()) {
         return QVariant::fromValue(QIcon(new CentredPixmapIconEngine(QPixmap::fromImage(qvariant_cast<QImage>(base)))));
     }

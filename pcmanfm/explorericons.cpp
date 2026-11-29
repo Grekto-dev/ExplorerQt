@@ -12,6 +12,7 @@
 #include <QRgb>
 #include <QStringList>
 #include "exploreranimation.h"
+#include "explorericonframe.h"
 #include "explorerwindowsicons.h"
 
 static void initializeExplorerIconResources() {
@@ -97,14 +98,15 @@ struct RasterKey {
     QIcon::State state;
     bool dark;
     int layer;   // 0 Fluent, 1 redrawn, 2 downloaded Windows icon
+    quint64 epoch;   // IconFrame::epoch(): a theme change or a re-download drops what was framed before
 
     friend bool operator==(const RasterKey& a, const RasterKey& b) noexcept {
         return a.pixelBox == b.pixelBox && a.dpr == b.dpr && a.mode == b.mode && a.state == b.state
-            && a.dark == b.dark && a.layer == b.layer;
+            && a.dark == b.dark && a.layer == b.layer && a.epoch == b.epoch;
     }
     friend size_t qHash(const RasterKey& key, size_t seed) noexcept {
         return qHashMulti(seed, key.pixelBox.width(), key.pixelBox.height(), key.dpr,
-                          int(key.mode), int(key.state), key.dark, key.layer);
+                          int(key.mode), int(key.state), key.dark, key.layer, key.epoch);
     }
 };
 
@@ -147,47 +149,59 @@ private:
         const bool redrawn = !windows && ExplorerIcons::hasRedrawnArt(name_);
         // The resource variant is a function of name_ (per engine), the scheme/theme and the fitted physical size.
         // The cached pixmap also carries DPR metadata, so keep the exact value even for identical physical boxes.
-        const RasterKey key{pixelBox, dpr, mode, state, dark, windows ? 2 : redrawn ? 1 : 0};
+        const RasterKey key{pixelBox, dpr, mode, state, dark, windows ? 2 : redrawn ? 1 : 0, IconFrame::epoch()};
         const auto hit = cache_.constFind(key);
         if(hit != cache_.cend()) return hit.value();
         // The bundled canvases are square; match the variant to the edge that actually limits the raster.
         const int pixels = qMin(pixelBox.width(), pixelBox.height());
-        if(windows) {   // the user's downloaded icon: coloured, the same in both schemes; the best frame of the ICO for this size
-            QImage frame = WindowsIcons::bestFrame(name_, pixels);
-            if(!frame.isNull()) {
-                QPixmap base = QPixmap::fromImage(frame);
-                if(mode == QIcon::Disabled) {
-                    QPixmap faded(base.size());
-                    faded.fill(Qt::transparent);
-                    QPainter painter(&faded);
-                    painter.setOpacity(kDisabledOpacity);
-                    painter.drawPixmap(0, 0, base);
-                    painter.end();
-                    base = faded;
-                }
-                base.setDevicePixelRatio(dpr);
-                if(cache_.size() > 512) cache_.clear();
-                cache_.insert(key, base);
-                return base;
-            }
-            // nothing decodable: the role falls to the next layer
-        }
+        QImage hayden;   // the user's downloaded icon: coloured, the same in both schemes; the best frame of the ICO for this size
+        if(windows) hayden = WindowsIcons::bestFrame(name_, pixels);   // nothing decodable: the role falls to the next layer
+        const bool useHayden = !hayden.isNull();
         const bool redrawnFallback = !redrawn && ExplorerIcons::hasRedrawnArt(name_);   // a downloaded icon that could not be decoded
         const QString stand = fluentStandIn(name_);
         const QString& fluentName = ExplorerIcons::resourcePath(name_, false).isEmpty() && !stand.isEmpty() ? stand : name_;
-        // redrawn: the hand-hinted variant for exactly this device-pixel size when there is one (<name>@16 ...), else the scalable art
         const bool useRedrawn = redrawn || redrawnFallback;
-        const QString darkPath = useRedrawn ? ExplorerIcons::resourcePath(name_, true, pixels) : ExplorerIcons::resourcePath(fluentName, true);
-        const QString lightPath = useRedrawn ? ExplorerIcons::resourcePath(name_, false, pixels) : ExplorerIcons::resourcePath(fluentName, false);
-        const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
-        const QString path = dark ? darkPath : lightPath;
-        const bool recolor = dark && !darkArt && !lightPath.isEmpty();
-        const QString& source = recolor ? lightPath : path;
-        // Render at 1× into the already physical box; never let the inner engine apply DPR again.
-        const auto baseMode = mode == QIcon::Disabled ? QIcon::Normal : mode;
-        QPixmap base = source.isEmpty() ? QPixmap() : fileIcon(source).pixmap(pixelBox, 1.0, baseMode, state);
-        if(base.isNull()) return base;
-        if(recolor) base = QPixmap::fromImage(ExplorerIcons::recolorForDark(base.toImage()));
+        // One layer's picture of this role at a device-pixel `side` (normal mode; Disabled is applied once at the end).
+        const auto layerImage = [&](int side) -> QImage {
+            if(useHayden) return side == pixels ? hayden : WindowsIcons::bestFrame(name_, side);
+            // redrawn: the hand-hinted variant for exactly this device-pixel size when there is one (<name>@16 ...), else the scalable art
+            const QString darkPath = useRedrawn ? ExplorerIcons::resourcePath(name_, true, side) : ExplorerIcons::resourcePath(fluentName, true);
+            const QString lightPath = useRedrawn ? ExplorerIcons::resourcePath(name_, false, side) : ExplorerIcons::resourcePath(fluentName, false);
+            const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
+            const QString path = dark ? darkPath : lightPath;
+            const bool recolor = dark && !darkArt && !lightPath.isEmpty();
+            const QString& source = recolor ? lightPath : path;
+            // Render at 1× into the already physical box; never let the inner engine apply DPR again.
+            QPixmap px = source.isEmpty() ? QPixmap() : fileIcon(source).pixmap(QSize(side, side), 1.0, QIcon::Normal, state);
+            if(px.isNull()) return {};
+            QImage img = px.toImage();
+            return recolor ? ExplorerIcons::recolorForDark(img) : img;
+        };
+        // THE seam of the icon sizes (docs/fidelity/icon-sizing.md): whichever layer answered, a file / folder / drive role is fitted to the
+        // standard frame of its category here, after the layers and before anything is painted; the sources are never modified.
+        const IconFrame::Category category = IconFrame::categoryOf(name_);
+        QImage image;
+        if(category != IconFrame::Category::None && IconFrame::enabled()) {
+            image = IconFrame::normalize(layerImage, category, pixels);
+        } else if(useHayden) {
+            image = hayden;
+        } else {
+            // not framed: the layer as it is (a non-square box keeps its aspect)
+            const int w = pixelBox.width(), h = pixelBox.height();
+            if(w == h) image = layerImage(w);
+            else {
+                const QString darkPath = useRedrawn ? ExplorerIcons::resourcePath(name_, true, pixels) : ExplorerIcons::resourcePath(fluentName, true);
+                const QString lightPath = useRedrawn ? ExplorerIcons::resourcePath(name_, false, pixels) : ExplorerIcons::resourcePath(fluentName, false);
+                const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
+                const QString path = dark ? darkPath : lightPath;
+                const bool recolor = dark && !darkArt && !lightPath.isEmpty();
+                const QString& source = recolor ? lightPath : path;
+                const QPixmap px = source.isEmpty() ? QPixmap() : fileIcon(source).pixmap(pixelBox, 1.0, QIcon::Normal, state);
+                if(!px.isNull()) image = recolor ? ExplorerIcons::recolorForDark(px.toImage()) : px.toImage();
+            }
+        }
+        if(image.isNull()) return {};
+        QPixmap base = QPixmap::fromImage(image);
         if(mode == QIcon::Disabled) {
             QPixmap faded(base.size());
             faded.fill(Qt::transparent);
@@ -278,6 +292,7 @@ QIcon ExplorerIcons::icon(const QString& name) {
 
 void ExplorerIcons::installTheme() {
     initializeExplorerIconResources();
+    IconFrame::bumpEpoch();   // what the frame normaliser measured belongs to the previous theme
     QStringList paths = QIcon::themeSearchPaths();
     if(!paths.contains(QStringLiteral(":/icons"))) {   // in-process only: no configuration is touched
         paths << QStringLiteral(":/icons");

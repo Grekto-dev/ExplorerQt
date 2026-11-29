@@ -17,6 +17,7 @@
     51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
+#include "explorerfileicon.h"
 #include "mainwindow.h"
 #include "explorerdetailspane.h"
 #include "explorerfreespace.h"
@@ -945,7 +946,7 @@ void MainWindow::updateRecenMenu() {
             auto mimeType = Fm::MimeType::guessFromFileName(recentFiles.at(i).toLocal8Bit().constData());
             if(!mimeType->isUnknownType()) {
                 if(auto icn = mimeType->icon()) {
-                    icon = icn->qicon();
+                    icon = ExplorerFileIcon::fromInfo(icn);
                 }
             }
             actions.at(i)->setIcon(icon);

@@ -20,6 +20,8 @@ set(pcmanfm_CORE_SRCS
     explorernavmenu.cpp
     explorernavmenu.h
     explorericons.cpp
+    explorericonframe.cpp
+    explorerfileicon.cpp
     explorericontheme.cpp
     explorericontheme.h
     explorerwindowsicons.cpp

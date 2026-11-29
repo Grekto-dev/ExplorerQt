@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+#include "explorerfileicon.h"
 #include "explorerfileprompts.h"
 #include "application.h"
 #include "settings.h"
@@ -242,7 +243,7 @@ ExplorerFilePrompts::Facts factsFromInfo(const Fm::FilePath& path, const Fm::GFi
     f.created = qint64(g_file_info_get_attribute_uint64(gi, "time::created"));
     if(const char* orig = g_file_info_get_attribute_byte_string(gi, "trash::orig-path")) f.originalPath = QFile::decodeName(orig);
     Fm::FileInfo fi(info, path);
-    if(const auto& icon = fi.icon()) f.icon = icon->qicon();
+    if(const auto& icon = fi.icon()) f.icon = ExplorerFileIcon::fromInfo(icon);
     return f;
 }
 

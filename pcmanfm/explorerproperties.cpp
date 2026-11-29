@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+#include "explorerfileicon.h"
 #include "explorerproperties.h"
 #include "explorerdatetime.h"
 #include "explorericons.h"
@@ -1171,7 +1172,7 @@ private:
     void refreshFileIcons() {
         if(!icon_ || !iconLabel_ || files_.empty()) return;
         const auto& info = files_.front()->icon();
-        const QIcon icon = info ? info->qicon() : QIcon();
+        const QIcon icon = info ? ExplorerFileIcon::fromInfo(info) : QIcon();
         icon_->setPixmap(icon.pixmap(S(16), S(16)));
         iconLabel_->setPixmap(icon.pixmap(S(32), S(32)));
         if(!icon.isNull()) setWindowIcon(icon);   // its own icon in the window list / Alt+Tab
