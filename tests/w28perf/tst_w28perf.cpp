@@ -343,6 +343,7 @@ private Q_SLOTS:
         auto w = open(mk(u"a2-t1"_s));
         QVERIFY(w);
         QTest::qWait(700);
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerMemTrim::trimPendingForTests(), 5000);
         const int c0 = ExplorerMemTrim::trimCountForTests();
         w->currentPage()->chdir(Fm::FilePath::fromLocalPath(mk(u"a2-t2"_s).toUtf8().constData()));
         QTest::qWait(700);
@@ -363,6 +364,7 @@ private Q_SLOTS:
         ExplorerMemTrim::setDelaysForTests(300, 300);
         auto restore = qScopeGuard([] { ExplorerMemTrim::setDelaysForTests(0, 0); });
         QTest::qWait(500);
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerMemTrim::trimPendingForTests(), 5000);   // the trim the previous test's window left pending (loaded machine: it may fire late) is not this test's
         const int c0 = ExplorerMemTrim::trimCountForTests();
         ExplorerMemTrim::onApplicationStateChanged(Qt::ApplicationActive);
         QTest::qWait(500);
