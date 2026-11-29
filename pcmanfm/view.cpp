@@ -130,12 +130,55 @@ void View::applyRubberBandStyle() {
     else if(emptyLabel_->parentWidget() != child->viewport()) {
         emptyLabel_->setParent(child->viewport());
     }
-    if(!emptyTimerStarted_) {
-        emptyTimerStarted_ = true;
-        auto* timer = new QTimer(this);
-        timer->setInterval(200);
-        connect(timer, &QTimer::timeout, this, &View::updateEmptyLabel);
-        timer->start();
+    // w28 (A3): the text is decided from the model's and the folder's signals (watchEmptyLabelSources), not by a 200 ms timer that woke the
+    // process 5 times a second for ever (also with the window minimised); this is the update of a (re)created child view.
+    scheduleEmptyLabelUpdate();
+}
+
+// The "folder is empty" text depends on: the rows of the (filtered) proxy, whether the folder finished loading, the palette/language/font
+// and the viewport's size. Each of them calls this; the calls of one burst (50 000 inserted rows) run ONE update from the event loop.
+void View::scheduleEmptyLabelUpdate() {
+    if(emptyUpdateQueued_) return;
+    emptyUpdateQueued_ = true;
+    QTimer::singleShot(0, this, [this] {
+        emptyUpdateQueued_ = false;
+        watchFolderForEmptyLabel();
+        updateEmptyLabel();
+    });
+}
+
+// FolderView::folder() dereferences the proxy's source model, which a page that has not entered a folder yet does not have.
+std::shared_ptr<Fm::Folder> View::safeFolder() const {
+    auto* proxy = model();
+    auto* source = proxy ? qobject_cast<Fm::FolderModel*>(proxy->sourceModel()) : nullptr;
+    return source ? source->folder() : nullptr;
+}
+
+void View::watchEmptyLabelSources() {
+    for(const auto& c : std::as_const(emptyConnections_)) disconnect(c);
+    emptyConnections_.clear();
+    auto* proxy = model();
+    if(proxy) {
+        const auto schedule = [this] { scheduleEmptyLabelUpdate(); };
+        emptyConnections_ << connect(proxy, &QAbstractItemModel::rowsInserted, this, schedule)
+                          << connect(proxy, &QAbstractItemModel::rowsRemoved, this, schedule)
+                          << connect(proxy, &QAbstractItemModel::modelReset, this, schedule)
+                          << connect(proxy, &QAbstractItemModel::layoutChanged, this, schedule)
+                          << connect(proxy, &QAbstractProxyModel::sourceModelChanged, this, [this] { watchFolderForEmptyLabel(); scheduleEmptyLabelUpdate(); });
+    }
+    watchFolderForEmptyLabel();
+    scheduleEmptyLabelUpdate();
+}
+
+// The folder of the proxy's source model: its loading state flips the text (a folder that is still loading is not "empty").
+void View::watchFolderForEmptyLabel() {
+    const auto current = safeFolder();
+    if(current.get() == watchedFolder_.data()) return;
+    if(watchedFolder_) disconnect(watchedFolder_.data(), nullptr, this, nullptr);
+    watchedFolder_ = current.get();
+    if(watchedFolder_) {
+        connect(watchedFolder_.data(), &Fm::Folder::startLoading, this, &View::scheduleEmptyLabelUpdate);
+        connect(watchedFolder_.data(), &Fm::Folder::finishLoading, this, &View::scheduleEmptyLabelUpdate);
     }
 }
 
@@ -153,7 +196,8 @@ void View::reapplyContentTheme() {
 void View::updateEmptyLabel() {
     auto* child = childView();
     if(!child || !emptyLabel_ || emptyLabel_->parentWidget() != child->viewport()) return;
-    const bool empty = model() && model()->rowCount() == 0 && folder() && folder()->isLoaded();
+    const auto shownFolder = safeFolder();
+    const bool empty = model() && model()->rowCount() == 0 && shownFolder && shownFolder->isLoaded();
     if(empty) {
         const QColor c = explorerContentTokens(explorerDark_).secondaryText;
         QPalette p = emptyLabel_->palette();
@@ -168,6 +212,12 @@ void View::updateEmptyLabel() {
 }
 
 bool View::event(QEvent* event) {
+    switch(event->type()) {   // the label's ink / text / size follow these (w28: they used to be picked up by the 200 ms timer)
+    case QEvent::LanguageChange: case QEvent::FontChange: case QEvent::ApplicationFontChange: case QEvent::StyleChange:
+        scheduleEmptyLabelUpdate();
+        break;
+    default: break;
+    }
     if(event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::PaletteChange) {
         const auto sync = [this] {
             const bool dark = ExplorerAnimation::darkMode();
@@ -181,7 +231,7 @@ bool View::event(QEvent* event) {
         // their sheet) AFTER this event: the child view's ink must be set again one turn later or a live change leaves the old colour (wave 22).
         if(!themeRecheckQueued_) {
             themeRecheckQueued_ = true;
-            QTimer::singleShot(0, this, [this] { themeRecheckQueued_ = false; reapplyContentTheme(); });
+            QTimer::singleShot(0, this, [this] { themeRecheckQueued_ = false; reapplyContentTheme(); scheduleEmptyLabelUpdate(); });
         }
     }
     return Fm::FolderView::event(event);
@@ -219,6 +269,7 @@ void View::setIconSize(Fm::FolderView::ViewMode mode, QSize size) {
 
 void View::setModel(Fm::ProxyFolderModel* model) {
     Fm::FolderView::setModel(model);
+    watchEmptyLabelSources();
     syncThumbnailSize();
 }
 
@@ -292,7 +343,7 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
                 child->setProperty("explorerKeyboardFocus", false);   // focus rectangle only after keyboard use
                 break;
             case QEvent::Resize:
-                QTimer::singleShot(0, this, &View::updateEmptyLabel);
+                scheduleEmptyLabelUpdate();
                 break;
             case QEvent::ChildAdded: {
                 // An item editor was parented to the viewport. libfm-qt's FolderItemDelegate::setEditorData selects 0..lastIndexOf('.'),

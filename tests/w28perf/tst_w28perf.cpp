@@ -167,6 +167,118 @@ private Q_SLOTS:
         }
     }
 
+    // ---- A3: the "this folder is empty" text follows the model, not a 200 ms timer ---------------------------------------------------
+private:
+    static QLabel* emptyLabel(MainWindow* w) { return w->currentPage()->folderView()->findChild<QLabel*>(u"explorerEmptyLabel"_s); }
+    static bool shown(MainWindow* w) { auto* l = emptyLabel(w); return l && l->isVisible(); }
+    static QString emptyText() { return QStringLiteral("Esta pasta está vazia."); }
+
+private Q_SLOTS:
+    void noRepeatingTimerRunsInTheViewWhenIdle() {
+        auto w = open(mk(u"a3-idle"_s));
+        QVERIFY(w);
+        QTRY_VERIFY(shown(w.get()));
+        QTest::qWait(300);
+        auto* dispatcher = QAbstractEventDispatcher::instance();
+        QObjectList all{w->currentPage()};
+        all << w->currentPage()->findChildren<QObject*>();
+        QStringList found;
+        for(QObject* o : std::as_const(all)) {
+            for(const auto& t : dispatcher->registeredTimers(o)) {
+                if(t.interval == 200) found << QString::fromLatin1(o->metaObject()->className()) + u":"_s + QString::number(t.interval);
+            }
+        }
+        QVERIFY2(found.isEmpty(), qPrintable(found.join(u", "_s)));
+    }
+    void anEmptyFolderShowsTheTextAndAFullOneDoesNot() {
+        QDir().mkpath(root_.filePath(u"a3-full"_s));
+        QVERIFY(writeFile(root_.filePath(u"a3-full/a.txt"_s)));
+        auto w = open(mk(u"a3-empty"_s));
+        QVERIFY(w);
+        QTRY_VERIFY(shown(w.get()));
+        QCOMPARE(emptyLabel(w.get())->text(), emptyText());
+        const auto* vp = w->currentPage()->folderView()->childView()->viewport();
+        QCOMPARE(emptyLabel(w.get())->parentWidget(), vp);
+        w->currentPage()->chdir(Fm::FilePath::fromLocalPath(root_.filePath(u"a3-full"_s).toUtf8().constData()));
+        QTRY_VERIFY(w->currentPage()->folderView()->model()->rowCount() == 1);
+        QTRY_VERIFY(!shown(w.get()));
+        w->currentPage()->chdir(Fm::FilePath::fromLocalPath(root_.filePath(u"a3-empty"_s).toUtf8().constData()));
+        QTRY_VERIFY(shown(w.get()));   // back to the empty folder: it is loaded again and the text returns
+    }
+    void deletingTheLastItemShowsTheTextAndCreatingOneHidesIt() {
+        const QString d = mk(u"a3-last"_s);
+        QVERIFY(writeFile(d + u"/only.txt"_s));
+        auto w = open(d);
+        QVERIFY(w);
+        QTRY_COMPARE(w->currentPage()->folderView()->model()->rowCount(), 1);
+        QTRY_VERIFY(!shown(w.get()));
+        QVERIFY(QFile::remove(d + u"/only.txt"_s));
+        QTRY_VERIFY_WITH_TIMEOUT(shown(w.get()), 5000);
+        QVERIFY(writeFile(d + u"/new.txt"_s));
+        QTRY_VERIFY_WITH_TIMEOUT(!shown(w.get()), 5000);
+    }
+    void hiddenFilesAndTheFilterDecideTheTextLikeTheRowCount() {
+        const QString d = mk(u"a3-hidden"_s);
+        QVERIFY(writeFile(d + u"/.secret"_s));
+        auto w = open(d);
+        QVERIFY(w);
+        auto* page = w->currentPage();
+        page->setShowHidden(false);
+        QTRY_COMPARE(page->folderView()->model()->rowCount(), 0);
+        QTRY_VERIFY(shown(w.get()));   // only a hidden file: nothing to show
+        page->setShowHidden(true);
+        QTRY_COMPARE(page->folderView()->model()->rowCount(), 1);
+        QTRY_VERIFY(!shown(w.get()));
+        page->setShowHidden(false);
+        QTRY_VERIFY(shown(w.get()));
+        // the name filter hides every row of a folder that has items: same rule (rows == 0 and loaded)
+        QVERIFY(writeFile(d + u"/visible.txt"_s));
+        QTRY_COMPARE(page->folderView()->model()->rowCount(), 1);
+        QTRY_VERIFY(!shown(w.get()));
+        page->setFilterStr(u"zzz-no-match"_s);
+        page->applyFilter();
+        QTRY_COMPARE(page->folderView()->model()->rowCount(), 0);
+        QTRY_VERIFY(shown(w.get()));
+        page->setFilterStr(QString());
+        page->applyFilter();
+        QTRY_COMPARE(page->folderView()->model()->rowCount(), 1);
+        QTRY_VERIFY(!shown(w.get()));
+    }
+    void theTextSurvivesViewModeChangesAndResizes() {
+        auto w = open(mk(u"a3-modes"_s));
+        QVERIFY(w);
+        auto* page = w->currentPage();
+        QTRY_VERIFY(shown(w.get()));
+        for(auto mode : {Fm::FolderView::IconMode, Fm::FolderView::DetailedListMode, Fm::FolderView::CompactMode, Fm::FolderView::ThumbnailMode}) {
+            page->setViewMode(mode);
+            QTRY_VERIFY(shown(w.get()));
+            QCOMPARE(emptyLabel(w.get())->parentWidget(), page->folderView()->childView()->viewport());
+            w->resize(700 + 40 * int(mode), 500);
+            QTest::qWait(50);
+            auto* vp = page->folderView()->childView()->viewport();
+            auto* label = emptyLabel(w.get());
+            QTRY_VERIFY2(qAbs(label->geometry().center().x() - vp->width() / 2) <= 6, qPrintable(QStringLiteral("x %1 of %2").arg(label->geometry().center().x()).arg(vp->width())));
+        }
+    }
+    void theTextFollowsTheThemeAndTheLanguage() {
+        auto w = open(mk(u"a3-theme"_s));
+        QVERIFY(w);
+        QTRY_VERIFY(shown(w.get()));
+        const QPalette old = QApplication::palette();
+        auto restore = qScopeGuard([old] { QApplication::setPalette(old); });
+        QPalette dark = old;
+        dark.setColor(QPalette::Window, QColor(32, 32, 32)); dark.setColor(QPalette::WindowText, QColor(240, 240, 240));
+        dark.setColor(QPalette::Base, QColor(32, 32, 32)); dark.setColor(QPalette::Text, QColor(240, 240, 240));
+        QApplication::setPalette(dark);
+        QTRY_COMPARE(emptyLabel(w.get())->palette().color(QPalette::WindowText), explorerContentTokens(true).secondaryText);
+        QApplication::setPalette(old);
+        QTRY_COMPARE(emptyLabel(w.get())->palette().color(QPalette::WindowText), explorerContentTokens(false).secondaryText);
+        QCoreApplication::removeTranslator(&translator_);
+        QTRY_COMPARE(emptyLabel(w.get())->text(), QStringLiteral("This folder is empty."));
+        QVERIFY(QCoreApplication::installTranslator(&translator_));
+        QTRY_COMPARE(emptyLabel(w.get())->text(), emptyText());
+    }
+
     // ---- A2: the heap of a big folder goes back to the system -------------------------------------------------------------------------
     void leavingABigFolderTrimsTheHeapOnce() {
         if(kSanitizedHeap) QSKIP("malloc_trim does not act on the sanitizer's allocator");
