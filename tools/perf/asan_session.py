@@ -16,7 +16,7 @@ from pflib import *
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--bin', default='asan'); ap.add_argument('--out', default=str(OUT / 'asan-session'))
     a = ap.parse_args(); make_fixtures(); outd = Path(a.out); outd.mkdir(parents=True, exist_ok=True)
-    san = {'ASAN_OPTIONS': f'detect_leaks=1:log_path={outd}/san:abort_on_error=0:fast_unwind_on_malloc=0',
+    san = {'ASAN_OPTIONS': f'detect_leaks=1:log_path={outd}/san:abort_on_error=0:fast_unwind_on_malloc=0:intercept_strchr=0:intercept_strndup=0:intercept_strlen=0:intercept_strstr=0',
            'UBSAN_OPTIONS': f'print_stacktrace=1:log_path={outd}/ubsan', 'LSAN_OPTIONS': f'log_path={outd}/lsan'}
     steps = []
     with Session('asan') as s:
@@ -27,7 +27,7 @@ def main():
             top, w = s.find_app_window()
             if top: break
             time.sleep(0.1)
-        if not top: print('NO WINDOW'); print(open(s.root / 'app.log').read()[-3000:]); return
+        if not top: print('NO WINDOW'); (outd / 'app.log').write_text(open(s.root / 'app.log', errors='replace').read()); return
         s.cur_pid = pid; settle(s, w, 2.0, 120); s.wmove(500, 300)
         import PIL.Image as I
 
@@ -45,10 +45,10 @@ def main():
         for nm, k in (('icons', '1'), ('thumbs', '2'), ('compact', '3'), ('details', '4')):
             step(f'view {nm}', lambda k=k: s.key(k, ('Control_L', 'Shift_L')), snap=True)
         step('sort by type', lambda: s.wclick(650, 172))
-        step('Preferences (Ctrl+,)', lambda: s.key('comma', ('Control_L',)), 2.0, snap=True); step('close Preferences', lambda: s.key('Escape'), 1.0)
-        step('Opcoes de Pasta', lambda: (s.wclick(681, 137), time.sleep(0.8), s.wclick(545, 337)), 2.0, snap=True); step('close Opcoes', lambda: s.key('Escape'), 1.0)
-        step('menu Ajuda > Sobre', lambda: (s.wclick(46, 48), time.sleep(0.6), s.wclick(42, 251), time.sleep(0.6), s.key('Right'), time.sleep(0.4), s.key('Return')), 2.0, snap=True)
-        step('close Sobre', lambda: s.key('Escape'), 1.0)
+        step('Preferences (Ctrl+,)', lambda: s.key('comma', ('Control_L',)), 2.0, snap=True); step('close Preferences (Alt+F4)', lambda: s.key('F4', ('Alt_L',)), 1.0)
+        step('Opcoes de Pasta (menu ... > ultima entrada)', lambda: (s.wclick(1000, 400), time.sleep(0.4), s.wclick(657, 112), time.sleep(0.8), s.key('Up'), s.key('Return')), 2.0, snap=True); step('close Opcoes (Escape)', lambda: s.key('Escape'), 1.0)
+        step('menu Ajuda > Sobre', lambda: (s.wclick(20, 24), time.sleep(0.6), s.key('h'), time.sleep(0.5), s.key('Return')), 2.0, snap=True)
+        step('close Sobre (Escape)', lambda: s.key('Escape'), 1.0)
         step('tabs open x4', lambda: [s.key('t', ('Control_L',)) or time.sleep(0.5) for _ in range(4)], 1.5, snap=True)
         step('tabs close x4', lambda: [s.key('w', ('Control_L',)) or time.sleep(0.5) for _ in range(4)], 1.5)
         s.wclick(500, 300)
@@ -63,7 +63,7 @@ def main():
         step('Este Computador', lambda: goto(s, 'computer:///'), 2.0); step('Lixeira', lambda: goto(s, 'trash:///'), 2.0); step('Rede', lambda: goto(s, 'network:///'), 2.0, 60)
         step('Inicio', lambda: s.key('Home', ('Alt_L',)), 2.0)
         goto(s, FX / 'img2000'); step('img2000 thumbnails', lambda: s.key('2', ('Control_L', 'Shift_L')), 2.0, 240)
-        step('quit (Ctrl+Q)', lambda: s.key('q', ('Control_L',)), 1.0, 30)
+        step('quit (Alt+F4 on main window)', lambda: (s.wclick(500, 300), s.key('F4', ('Alt_L',))), 1.0, 30)
         for _ in range(100):
             if s.app.poll() is not None: break
             time.sleep(0.3)
