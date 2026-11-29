@@ -282,5 +282,6 @@ add_subdirectory(w17int)
 add_subdirectory(libfmdata)
 add_subdirectory(startup)
 add_subdirectory(w19int)
+add_subdirectory(w27int)
 
 add_subdirectory(legacy)
