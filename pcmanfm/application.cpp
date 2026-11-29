@@ -86,9 +86,10 @@ static const char* serviceName = "org.grekto.ExplorerQt";
 static const char* ifaceName = "org.grekto.ExplorerQt.Application";
 
 int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* returnData) const {
-    Application* app = static_cast<Application*>(qApp);
+    // w28 (UBSan F4): the style is also used under a plain QApplication (tests): qApp is not always an Application
+    Application* app = qobject_cast<Application*>(qApp);
     if(hint == QStyle::SH_ItemView_ActivateItemOnSingleClick) {
-        if (app->settings().singleClick()) {
+        if (app && app->settings().singleClick()) {
             return true;
         }
         // follow the style
