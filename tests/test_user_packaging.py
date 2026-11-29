@@ -1027,11 +1027,14 @@ class VersionAuthority(unittest.TestCase):
 
     def test_deb_version_is_the_fork_version_with_debian_spelling(self):
         fork = fork_version()
-        self.assertRegex(fork, r'^\d+\.\d+\.\d+-preview\.\d+$')
+        self.assertRegex(fork, r'^\d+\.\d+\.\d+(-preview\.\d+)?$')   # a release (0.1.0) or a pre-release
         version, filename = self.deb_version()
         self.assertEqual(version.split(':', 1)[-1].replace('~', '-', 1), fork)
         self.assertEqual(filename, f'explorerqt_{version.split(":", 1)[-1]}_amd64.deb')
-        self.assertNotEqual(version.split(':', 1)[-1], fork, 'a plain "-" would be read by dpkg as a Debian revision')
+        if '-' in fork:
+            self.assertNotEqual(version.split(':', 1)[-1], fork, 'a plain "-" would be read by dpkg as a Debian revision')
+        else:
+            self.assertEqual(version.split(':', 1)[-1], fork)
 
     def test_binary_version_matches_the_package(self):
         binary = os.environ.get('EXPLORER_BINARY')
@@ -1052,7 +1055,10 @@ class VersionAuthority(unittest.TestCase):
         self.assertTrue(dpkg_cmp('0.1.0-preview.1', 'gt', '0.1.0'), 'documents why "-" is wrong for Debian')
         version, _ = self.deb_version()
         base = version.split('~')[0]
-        self.assertTrue(dpkg_cmp(version, 'lt', base), (version, base))
+        if '~' in version:   # a pre-release sorts before its release; the release itself is the base
+            self.assertTrue(dpkg_cmp(version, 'lt', base), (version, base))
+        else:
+            self.assertTrue(dpkg_cmp(version, 'eq', base), (version, base))
         # upgrade from the 2.4.1+win11explorer1 packages earlier revisions of make-deb.sh produced
         self.assertTrue(dpkg_cmp(version, 'gt', '2.4.1+win11explorer1'), version)
         self.assertTrue(dpkg_cmp('0.1.0~preview.2', 'gt', '0.1.0~preview.1'))
