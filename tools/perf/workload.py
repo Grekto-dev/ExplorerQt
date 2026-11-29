@@ -27,7 +27,7 @@ def main():
             top, w = s.find_app_window()
             if top: break
             time.sleep(0.1)
-        settle(s, w, 1.5, 30); s.move(600, 400); s.click(600, 400)
+        settle(s, w, 1.5, 30); s.wmove(500, 300); s.wclick(500, 300)
         dumps = [0]
 
         def run(name, fn, quiet=1.0, limit=240):
@@ -37,7 +37,7 @@ def main():
             fn()
             dt, n, to = settle(s, w, quiet, limit)
             c1 = cpu_seconds(pid)
-            rows.append([name, f'{time.monotonic() - t0 - quiet:.2f}', f'{dt:.2f}', f'{c1 - c0:.2f}', n, int(to), l0, loadavg()])
+            rows.append([name, f'{time.monotonic() - t0 - quiet:.2f}', f'{dt:.2f}', f'{c1 - c0:.2f}', n, int(to), l0, loadavg(), s.thumb_files()])
             print(rows[-1], flush=True)
             if a.profile:
                 os.kill(pid, signal.SIGUSR1); time.sleep(0.5)
@@ -47,21 +47,22 @@ def main():
                 dumps[0] += 1
         run('open-big50k-details', lambda: goto(s, FX / 'big50k'), 1.5)
         run('select-all-50k', lambda: s.key('a', ('Control_L',)), 1.0)
-        s.key('Escape'); s.click(600, 400)
+        s.key('Escape'); s.wclick(500, 300)
         run('scroll-200-details', lambda: s.wheel(200), 1.0)
         for nm, k in (('icons', '1'), ('thumbs', '2'), ('compact', '3'), ('details', '4')):
             run(f'view-{nm}', lambda k=k: s.key(k, ('Control_L', 'Shift_L')), 1.0)
             if nm == 'icons': run('scroll-200-icons', lambda: s.wheel(200), 1.0)
-        for col, x in (('size', 770), ('type', 660), ('date', 520), ('name', 300)):
-            run(f'sort-{col}', lambda x=x: s.click(x, 172), 1.0)
+        for col, x in (('size', 750), ('type', 650), ('date', 520), ('name', 300)):
+            run(f'sort-{col}', lambda x=x: s.wclick(x, 172), 1.0)
         def resize():
             for i in range(20):
                 w.configure(width=900 + (i % 2) * 300, height=600 + (i % 2) * 150); s.x().sync(); time.sleep(0.08)
         run('resize-x20', resize, 1.0)
-        run('open-img2000-thumbs', lambda: (goto(s, FX / 'img2000'), time.sleep(0.2), s.key('2', ('Control_L', 'Shift_L'))), 2.0)
+        run('open-img2000-details', lambda: (goto(s, FX / 'img2000'), time.sleep(0.2), s.key('4', ('Control_L', 'Shift_L'))), 2.0)
+        run('open-img2000-thumbs', lambda: s.key('2', ('Control_L', 'Shift_L')), 2.0)
         run('scroll-200-thumbs', lambda: s.wheel(200), 1.0)
         run('back-to-small', lambda: goto(s, FX / 'small'), 1.0)
-    hdr = ['scenario', 'wall_s', 'last_activity_s', 'cpu_s', 'frame_changes', 'timed_out', 'load_before', 'load_after']
+    hdr = ['scenario', 'wall_s', 'last_activity_s', 'cpu_s', 'frame_changes', 'timed_out', 'load_before', 'load_after', 'thumbnail_files_in_cache']
     for r in rows: csv_append(OUT / f'workload-{a.bin}{a.tag}.csv', hdr, r)
 
 

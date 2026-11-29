@@ -36,7 +36,7 @@ def main():
             top, w = s.find_app_window()
             if top: break
             time.sleep(0.1)
-        s.move(600, 400)
+        s.wmove(500, 300)
         dt, n, to = settle(s, w); snap(s, pid, 'fresh', dt, rows)
         t0 = time.monotonic()
         for i in range(50):
@@ -47,10 +47,10 @@ def main():
         dt, n, to = settle(s, w, 0.8); snap(s, pid, 'tabs8', time.monotonic() - t0, rows)
         s.key('Home', ('Alt_L',)); dt, n, to = settle(s, w); snap(s, pid, 'home', dt, rows)
         t0 = time.monotonic(); goto(s, FX / 'big50k'); dt, n, to = settle(s, w, 1.5, 180); snap(s, pid, 'big50k-open', dt, rows)
-        t0 = time.monotonic(); s.click(600, 400); s.key('a', ('Control_L',)); dt, n, to = settle(s, w, 0.8, 120); snap(s, pid, 'big50k-selectall', dt, rows)
+        t0 = time.monotonic(); s.wclick(400, 250); s.key('a', ('Control_L',)); dt, n, to = settle(s, w, 0.8, 120); snap(s, pid, 'big50k-selectall', dt, rows)
         for nm, k in (('icons', '1'), ('thumbs', '2'), ('compact', '3'), ('details', '4')):
             s.key(k, ('Control_L', 'Shift_L')); dt, n, to = settle(s, w, 1.0, 120); snap(s, pid, f'big50k-view-{nm}', dt, rows)
-        s.click(330, 190); dt, n, to = settle(s, w, 1.0, 120); snap(s, pid, 'big50k-sort-click', dt, rows)
+        s.wclick(300, 172); dt, n, to = settle(s, w, 1.0, 120); snap(s, pid, 'big50k-sort-click', dt, rows)
         goto(s, FX / 'img2000'); s.key('2', ('Control_L', 'Shift_L')); dt, n, to = settle(s, w, 2.0, 180); snap(s, pid, 'img2000-thumbs', dt, rows)
         for i in range(7): s.key('w', ('Control_L',)); time.sleep(0.3)
         dt, n, to = settle(s, w, 1.0); snap(s, pid, 'closetabs', dt, rows)

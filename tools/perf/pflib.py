@@ -12,7 +12,7 @@ WT = Path(__file__).resolve().parents[2]
 SCR = Path(os.environ.get('W26_SCRATCH', '/home/pedro/.hermes/cache/scratch'))
 OUT = WT / '.state/p8/w26-perf'
 FX = Path('/dev/shm/w26p-fx')
-SHIM = SCR / 'w26p-shim.so'
+SHIM = WT / '.state/w26p-shim.so'
 BINS = {
     'installed': '/home/pedro/win11-explorer-qt/.state/worktrees/p8-int/.state/install/bin/win11-explorer-qt',
     'release': str(WT / '.state/build-release/pcmanfm/win11-explorer-qt'),
@@ -140,14 +140,17 @@ class Session:
 
     def __init__(self, tag='s', size='1280x800', lang='pt', profile='clean', icons='fluent', wm=True, home_files=True, trash_hung=False):
         self.tag, self.size, self.lang, self.profile, self.icons = tag, size, lang, profile, icons
-        self.root = Path(tempfile.mkdtemp(prefix=f'w26p-{tag}-', dir=SCR))
+        self.root = Path(tempfile.mkdtemp(prefix=f'w26p-sess-{tag}-', dir=SCR))
         for d in ('h', 'c', 'd', 'k', 's', 'r', 't', 'wmhome'): (self.root / d).mkdir(mode=0o700)
         self.pids = []
         self.app = None
         self.xconn = None
-        self._start_x(wm)
-        self._start_bus()
-        self._seed_profile(home_files)
+        try:
+            self._start_x(wm)
+            self._start_bus()
+            self._seed_profile(home_files)
+        except BaseException:
+            self.stop(); raise
 
     # processes
     def spawn(self, cmd, **kw):
@@ -163,7 +166,7 @@ class Session:
             time.sleep(.1)
         ss = subprocess.run(['ss', '-xlp'], capture_output=True, text=True).stdout
         owner = [m for l in ss.splitlines() if re.search(rf'X{n}\b', l) for m in re.findall(r'pid=(\d+)', l)]
-        assert owner and int(owner[0]) == xp.pid, f'display owner {owner} != {xp.pid}'
+        assert owner and xp.pid in [int(o) for o in owner], f'display owner {owner} != {xp.pid}'
         assert self.disp not in (':0', ':1')
         if wm:
             self.spawn(['metacity', f'--display={self.disp}', '--sm-disable', '--no-composite'],
@@ -319,6 +322,23 @@ class Session:
         for _ in range(2 if double else 1):
             xtest.fake_input(d, X.ButtonPress, button); xtest.fake_input(d, X.ButtonRelease, button); d.sync(); time.sleep(0.03)
 
+    def origin(self):
+        if getattr(self, '_origin', None) is None:
+            top, w = self.find_app_window(); g = top.get_geometry(); self._origin = (g.x, g.y)
+        return self._origin
+
+    def wclick(self, x, y, button=1, double=False):
+        """click at WINDOW coordinates (the app draws its own caption, so the frame origin is the window origin)"""
+        ox, oy = self.origin(); self.click(ox + x, oy + y, button, double)
+
+    def wmove(self, x, y):
+        ox, oy = self.origin(); self.move(ox + x, oy + y)
+
+    def thumb_files(self):
+        n = 0
+        for _, _, fs in os.walk(self.root / 'k' / 'thumbnails'): n += len(fs)
+        return n
+
     def wheel(self, n, up=False):
         from Xlib import X
         from Xlib.ext import xtest
@@ -349,7 +369,7 @@ class Session:
                 try:
                     if str(self.root).encode() in open(f'/proc/{p.name}/environ', 'rb').read(): os.kill(int(p.name), signal.SIGKILL)
                 except Exception: pass
-        assert '/w26p-' in str(self.root)
+        assert '/w26p-sess-' in str(self.root)
         for q in self.root.rglob('*'):
             try:
                 if q.is_dir() and not q.is_symlink(): os.chmod(q, 0o755)
