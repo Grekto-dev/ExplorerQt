@@ -46,6 +46,31 @@ using namespace PCManFM;
 using namespace Qt::StringLiterals;
 
 namespace {
+QByteArray le(quint32 v, int bytes) { QByteArray b; for(int i = 0; i < bytes; ++i) b.append(char((v >> (8 * i)) & 0xff)); return b; }
+// A real ICO container with PNG frames of noise (so the files have a size worth hashing)
+QByteArray makeIco(quint32 seed, const QList<int>& sizes) {
+    QList<QByteArray> frames;
+    QRandomGenerator rng(seed);
+    for(int side : sizes) {
+        QImage image(side, side, QImage::Format_ARGB32);
+        for(int y = 0; y < side; ++y) for(int x = 0; x < side; ++x) image.setPixel(x, y, qRgba(rng.bounded(256), rng.bounded(256), rng.bounded(256), 255));
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        image.save(&buffer, "PNG");
+        frames << png;
+    }
+    QByteArray out = le(0, 2) + le(1, 2) + le(sizes.size(), 2);
+    quint32 offset = 6 + 16 * sizes.size();
+    for(int i = 0; i < sizes.size(); ++i) {
+        const int side = sizes.at(i);
+        out += char(side >= 256 ? 0 : side) + QByteArray(1, char(side >= 256 ? 0 : side)) + QByteArray(2, '\0') + le(1, 2) + le(32, 2) + le(frames.at(i).size(), 4) + le(offset, 4);
+        offset += frames.at(i).size();
+    }
+    for(const QByteArray& f : frames) out += f;
+    return out;
+}
+
 #if defined(__SANITIZE_ADDRESS__)
 constexpr bool kSanitizedHeap = true;
 #elif defined(__has_feature)
@@ -494,6 +519,173 @@ private Q_SLOTS:
         both("sorted");
         tree->sortByColumn(Fm::FolderModel::ColumnFileSize, Qt::AscendingOrder);
         both("by size");
+    }
+
+    // ---- B5: the Windows-theme verification stamp ---------------------------------------------------------------------------------------
+private:
+    struct IconCache {
+        QTemporaryDir dir{QDir::tempPath() + u"/w28i-XXXXXX"_s};
+        WindowsIcons::Manifest manifest;
+        QHash<QString, QByteArray> data;
+        QStringList order;
+        bool build(int files, const QList<int>& sizes) {
+            if(!dir.isValid()) return false;
+            const QString commit = u"0123456789abcdef0123456789abcdef01234567"_s;
+            manifest = WindowsIcons::Manifest();
+            manifest.repository = u"https://example.invalid/synthetic"_s; manifest.commit = commit; manifest.scheme = u"https"_s; manifest.host = u"raw.githubusercontent.com"_s;
+            manifest.basePath = u"/x/"_s + commit + u"/"_s;
+            for(int i = 0; i < files; ++i) {
+                const QString path = QStringLiteral("Icons/folders/item%1.ico").arg(i);
+                const QByteArray ico = makeIco(quint32(i + 1), sizes);
+                data.insert(path, ico);
+                order << path;
+                WindowsIcons::FileEntry e;
+                e.path = path; e.size = ico.size(); e.sha256 = WindowsIcons::sha256Hex(ico);
+                manifest.files.append(e);
+                manifest.roleNames << QStringLiteral("role%1").arg(i);
+                manifest.roles.insert(QStringLiteral("role%1").arg(i), path);
+            }
+            WindowsIcons::setCacheRootForTest(dir.filePath(u"icons-windows"_s));
+            WindowsIcons::setManifestForTest(manifest);
+            return install();
+        }
+        bool install() {
+            QString why;
+            const QString stage = WindowsIcons::makeStageDir();
+            if(stage.isEmpty()) return false;
+            for(const auto& e : std::as_const(manifest.files)) if(!WindowsIcons::writeStagedFile(stage, e, data.value(e.path), &why)) return false;
+            return WindowsIcons::installStagedCache(stage, &why);
+        }
+        QString file(int i) const { return WindowsIcons::icoDir() + u"/"_s + WindowsIcons::icoFileName(order.at(i)); }
+        ~IconCache() { WindowsIcons::removeCache(); WindowsIcons::setManifestForTest(WindowsIcons::Manifest()); WindowsIcons::setCacheRootForTest(QString()); }
+    };
+    static bool restoreMtime(const QString& path, const struct timespec times[2]) { return ::utimensat(AT_FDCWD, QFile::encodeName(path).constData(), times, AT_SYMLINK_NOFOLLOW) == 0; }
+
+private Q_SLOTS:
+    void aFullVerificationIsDoneOnceAndTheStampIsTrustedAfterwards() {
+        IconCache c;
+        QVERIFY(c.build(6, {16, 32, 48}));
+        QVERIFY(QFileInfo::exists(WindowsIcons::stampPathForTests()));
+        QCOMPARE(QFileInfo(WindowsIcons::stampPathForTests()).permissions() & (QFileDevice::ReadGroup | QFileDevice::ReadOther | QFileDevice::WriteGroup | QFileDevice::WriteOther), QFileDevice::Permissions());
+        int full = WindowsIcons::fullVerificationCountForTests();
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QVERIFY(WindowsIcons::lastLoadUsedStampForTests());
+        QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full);   // not one file was hashed
+        QVERIFY(!WindowsIcons::frames(u"role0"_s).isEmpty());          // and the icons still decode
+        // no stamp (first start of an older version, cache wiped): the full check runs and renews it
+        QVERIFY(QFile::remove(WindowsIcons::stampPathForTests()));
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QVERIFY(!WindowsIcons::lastLoadUsedStampForTests());
+        QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full + 1);
+        QVERIFY(QFileInfo::exists(WindowsIcons::stampPathForTests()));
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QVERIFY(WindowsIcons::lastLoadUsedStampForTests());
+        QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full + 1);
+        // cacheState() (install, Preferences re-activation) is ALWAYS the full verification
+        QCOMPARE(WindowsIcons::cacheState(), WindowsIcons::CacheState::Valid);
+        QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full + 2);
+        // a damaged / foreign / link stamp is no stamp
+        for(const QByteArray& junk : {QByteArray("garbage\n"), QByteArray(), QByteArray("explorerqt windows icons verified 1\nzz\n")}) {
+            QFile st(WindowsIcons::stampPathForTests());
+            QVERIFY(st.open(QIODevice::WriteOnly | QIODevice::Truncate));
+            st.write(junk);
+            st.close();
+            const int before = WindowsIcons::fullVerificationCountForTests();
+            QVERIFY(WindowsIcons::load(nullptr, false));
+            QVERIFY(!WindowsIcons::lastLoadUsedStampForTests());
+            QCOMPARE(WindowsIcons::fullVerificationCountForTests(), before + 1);
+        }
+        const QString target = c.dir.filePath(u"real-stamp"_s);
+        QVERIFY(QFile::rename(WindowsIcons::stampPathForTests(), target));
+        QVERIFY(QFile::link(target, WindowsIcons::stampPathForTests()));
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QVERIFY2(!WindowsIcons::lastLoadUsedStampForTests(), "a stamp that is a symlink is not trusted");
+    }
+    void anEditedIcoIsRefusedEvenWithItsSizeAndModificationTimeRestored() {
+        IconCache c;
+        QVERIFY(c.build(6, {16, 32}));
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QVERIFY(WindowsIcons::lastLoadUsedStampForTests());
+        const QString victim = c.file(2);
+        struct stat before;
+        QVERIFY(::stat(QFile::encodeName(victim).constData(), &before) == 0);
+        {   // same size, bytes changed in place
+            QFile f(victim);
+            QVERIFY(f.open(QIODevice::ReadWrite));
+            f.seek(f.size() - 40);
+            const QByteArray old = f.read(8);
+            f.seek(f.size() - 40);
+            QByteArray changed = old;
+            changed[0] = char(changed[0] ^ 0x5a);
+            QCOMPARE(f.write(changed), qint64(changed.size()));
+        }
+        const struct timespec restore[2] = {before.st_atim, before.st_mtim};
+        QVERIFY(restoreMtime(victim, restore));
+        struct stat after;
+        QVERIFY(::stat(QFile::encodeName(victim).constData(), &after) == 0);
+        QCOMPARE(qint64(after.st_size), qint64(before.st_size));
+        QCOMPARE(qint64(after.st_mtim.tv_sec), qint64(before.st_mtim.tv_sec));
+        QCOMPARE(qint64(after.st_mtim.tv_nsec), qint64(before.st_mtim.tv_nsec));   // the attacker's file looks untouched to stat's size and mtime...
+        const int full = WindowsIcons::fullVerificationCountForTests();
+        QString why;
+        QVERIFY2(!WindowsIcons::load(&why, false), "the edited ICO must not be accepted");
+        QVERIFY(!WindowsIcons::lastLoadUsedStampForTests());
+        QVERIFY2(why.contains(u"sha256"_s), qPrintable(why));   // ...but its change time moved: the complete check ran and refused it
+        QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full + 1);
+        QVERIFY(!WindowsIcons::loaded());
+        QVERIFY2(!QFileInfo::exists(WindowsIcons::stampPathForTests()), "no stamp survives a refused cache");
+    }
+    void aReplacedTruncatedOrTouchedFileIsVerifiedInFull() {
+        IconCache c;
+        QVERIFY(c.build(5, {16, 32}));
+        struct Case { const char* name; std::function<void(const QString&)> act; bool stillValid; };
+        const QList<Case> cases = {
+            {"replaced by a copy with the same bytes, size and mtime", [](const QString& p) {
+                 struct stat st; QVERIFY(::stat(QFile::encodeName(p).constData(), &st) == 0);
+                 QFile in(p); QVERIFY(in.open(QIODevice::ReadOnly)); const QByteArray bytes = in.readAll(); in.close();
+                 QVERIFY(QFile::remove(p)); QFile out(p); QVERIFY(out.open(QIODevice::WriteOnly)); out.write(bytes); out.close();
+                 ::chmod(QFile::encodeName(p).constData(), 0600);
+                 const struct timespec t[2] = {st.st_atim, st.st_mtim}; QVERIFY(restoreMtime(p, t)); }, true},
+            {"only touched (mtime moved, content intact)", [](const QString& p) { const struct timespec t[2] = {{1, 0}, {1000, 0}}; QVERIFY(restoreMtime(p, t)); }, true},
+            {"truncated", [](const QString& p) { QFile f(p); QVERIFY(f.open(QIODevice::ReadWrite)); QVERIFY(f.resize(f.size() - 1)); }, false},
+            {"grown", [](const QString& p) { QFile f(p); QVERIFY(f.open(QIODevice::Append)); f.write("x"); }, false},
+            {"removed", [](const QString& p) { QVERIFY(QFile::remove(p)); }, false},
+            {"turned into a symlink", [&c](const QString& p) { const QString other = c.file(0); QVERIFY(QFile::remove(p)); QVERIFY(QFile::link(other, p)); }, false},
+        };
+        for(const Case& k : cases) {
+            QVERIFY(WindowsIcons::load(nullptr, false));
+            QVERIFY2(WindowsIcons::lastLoadUsedStampForTests(), k.name);
+            k.act(c.file(3));
+            const int full = WindowsIcons::fullVerificationCountForTests();
+            const bool ok = WindowsIcons::load(nullptr, false);
+            QVERIFY2(!WindowsIcons::lastLoadUsedStampForTests(), k.name);
+            QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full + 1);
+            QVERIFY2(ok == k.stillValid, k.name);
+            if(!k.stillValid) { WindowsIcons::removeCache(); QVERIFY(c.install()); }
+            else QVERIFY2(QFileInfo::exists(WindowsIcons::stampPathForTests()), k.name);   // verified in full and stamped again
+        }
+        // another manifest (a new pinned commit) is another binding: nothing of the old stamp applies
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QVERIFY(WindowsIcons::lastLoadUsedStampForTests());
+        WindowsIcons::Manifest other = c.manifest;
+        other.commit = u"fedcba9876543210fedcba9876543210fedcba98"_s;
+        WindowsIcons::setManifestForTest(other);
+        const int full = WindowsIcons::fullVerificationCountForTests();
+        WindowsIcons::load(nullptr, false);
+        QVERIFY(!WindowsIcons::lastLoadUsedStampForTests());
+        QCOMPARE(WindowsIcons::fullVerificationCountForTests(), full + 1);
+    }
+    void theStampMakesTheLoadMuchCheaper() {
+        IconCache c;
+        QVERIFY(c.build(40, {64, 128, 200}));
+        qint64 total = 0;
+        for(const auto& e : std::as_const(c.manifest.files)) total += e.size;
+        QElapsedTimer clock;
+        qint64 stamped = 0, full = 0;
+        for(int i = 0; i < 5; ++i) { clock.start(); QVERIFY(WindowsIcons::load(nullptr, false)); stamped += clock.nsecsElapsed(); QVERIFY(WindowsIcons::lastLoadUsedStampForTests()); }
+        for(int i = 0; i < 5; ++i) { QFile::remove(WindowsIcons::stampPathForTests()); clock.start(); QVERIFY(WindowsIcons::load(nullptr, false)); full += clock.nsecsElapsed(); QVERIFY(!WindowsIcons::lastLoadUsedStampForTests()); }
+        qInfo("Windows icons load, %d files / %.1f MB: full verification %.2f ms, stamp %.2f ms (%.1fx)", int(c.manifest.files.size()), total / 1048576.0, full / 5e6, stamped / 5e6, double(full) / double(qMax<qint64>(1, stamped)));
+        QVERIFY(stamped < full);
     }
 
 

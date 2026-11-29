@@ -67,6 +67,11 @@ QString icoFileName(const QString& path);   // "Icons/folders/folder.ico" -> "fo
 // regular file, exactly the manifest's size, a valid ICO, the pinned sha256). Does not modify anything.
 enum class CacheState { Absent, Valid, Invalid };
 CacheState cacheState(QString* why = nullptr);
+// ---- w28 (B5): load() skips re-hashing the ICO files when a stamp of an earlier full verification still matches every file's identity
+// (device, inode, size, mtime AND ctime, same manifest, same root); anything else is verified in full again. cacheState() always verifies in full.
+int fullVerificationCountForTests();     // how many complete verifications ran in this process
+bool lastLoadUsedStampForTests();        // did the last load() trust the stamp
+QString stampPathForTests();
 // Deletes the cache (the directory with everything below it, no symlink is followed). True when nothing is left.
 bool removeCache();
 // Moves a fully staged directory into place (verified by the caller) and generates the theme inside it. Replaces an existing cache
