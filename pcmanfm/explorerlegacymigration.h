@@ -3,7 +3,8 @@
 //
 // First-run migration of the data of the app's former name ("win11-explorer-qt") to ExplorerQt's own folders. COPY ONLY: the old folders are never
 // moved, changed or deleted (the previous build may still be installed and keeps using them). The copy is idempotent (nothing happens once the new
-// folder exists), never overwrites, does not follow symbolic links, keeps the permission bits of every file (home.conf is 0600) and lands in a
+// folder exists), never overwrites, does not follow symbolic links inside the tree, keeps the permission bits of every file (home.conf is 0600; the
+// setuid / setgid / sticky bits are not carried over) and lands in a
 // private temporary sibling first that is renamed into place, so a crash half way never leaves a partial "new" folder.
 #pragma once
 
@@ -23,7 +24,9 @@ struct Report {
     bool dataCopied = false;
     int files = 0;
     qint64 bytes = 0;
+    int failed = 0;        // copies / folders that could not be made (a subset of what `skipped` tells)
     QStringList skipped;   // human readable reasons (symlinks, special files, copy errors, over budget)
+    QStringList notes;     // things that were done but worth saying: a root that is a symbolic link was followed, a name that is not UTF-8 was copied as it is
 };
 
 // Names (single source for the code, the tests and docs/ORIGIN.md).
@@ -39,8 +42,13 @@ bool isOwnDesktopId(const char* desktopId);
 //   config: <configHome>/win11-explorer-qt/**  and  <configHome>/Grekto/win11-explorer-qt/** (transfer-dialog.conf) -> <configHome>/explorerqt/**
 // and, when `<dataHome>/explorerqt` does not exist:
 //   data:   <dataHome>/Grekto/win11-explorer-qt/** (the downloaded Windows icon cache) and <dataHome>/win11-explorer-qt/** -> <dataHome>/explorerqt/**
-// (the thumbnail/menu caches under ~/.cache are regenerated, not migrated). `maxBytes` bounds each copy; a bigger tree is left where it is.
+// (the thumbnail/menu caches under ~/.cache are regenerated, not migrated). `maxBytes` bounds the TOTAL bytes copied by one call (config and data
+// together): a file that would go past it is skipped (and listed in `skipped`) while the rest is still copied.
+// A source folder that is itself a symbolic link (a dotfiles manager) is followed ONCE when its target is a folder of the user; links inside the
+// tree are never followed. The temporary folder is made by mkdtemp next to the destination, so a name planted beforehand is never used.
 Report migrate(const Roots& roots, qint64 maxBytes = Q_INT64_C(256) * 1024 * 1024);
+// Writes what happened to the log: one line (qInfo) when something was copied, and the skipped / failed items (qWarning, at most 20 lines).
+void logReport(const Report& report);
 
 // The Roots of the running user (QStandardPaths::ConfigLocation / GenericDataLocation).
 Roots currentRoots();

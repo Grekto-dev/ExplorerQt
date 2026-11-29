@@ -136,7 +136,7 @@ Application::Application(int& argc, char** argv):
     setOrganizationName(QString());
     setOrganizationDomain(QStringLiteral("grekto.dev"));
     // Before anything reads a setting: copy (never move) the folders of the former name on the first run, see explorerlegacymigration.h.
-    ExplorerLegacyMigration::migrate(ExplorerLegacyMigration::currentRoots());
+    ExplorerLegacyMigration::logReport(ExplorerLegacyMigration::migrate(ExplorerLegacyMigration::currentRoots()));
     setWindowIcon(QIcon::fromTheme(QStringLiteral("explorerqt")));
 
     Launcher::installAppChooserGuard(this); // D-02: Properties -> Open with -> Customize
