@@ -6,6 +6,7 @@
  * Build: gcc -O1 -g -fPIC -shared -o w26shim.so w26shim.c -ldl -lpthread
  */
 #define _GNU_SOURCE
+#include <errno.h>
 #include <execinfo.h>
 #include <malloc.h>
 #include <signal.h>
@@ -105,6 +106,8 @@ __attribute__((constructor)) static void init(void) {
     signal(SIGUSR2, on_usr2);
     proffile = getenv("W26_PROF");
     if (!proffile) return;
+    /* the shim is also preloaded into `nice`/`strace` wrappers: an armed ITIMER_PROF survives exec and would kill the app with SIGPROF; only the app arms it */
+    if (strncmp(program_invocation_short_name, "win11-explorer", 14) != 0) { proffile = NULL; return; }
     void *tmp[4]; backtrace(tmp, 4); /* load libgcc outside the handler */
     samples = calloc(MAXS, sizeof *samples);
     struct sigaction sa; memset(&sa, 0, sizeof sa);

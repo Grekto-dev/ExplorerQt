@@ -27,6 +27,8 @@ def main():
             top, w = s.find_app_window()
             if top: break
             time.sleep(0.1)
+        if not top:
+            print('NO WINDOW; exit', s.app.poll(), open(s.root / 'app.log', errors='replace').read()[-1500:]); return
         settle(s, w, 1.5, 30); s.wmove(500, 300); s.wclick(500, 300)
         dumps = [0]
 
@@ -39,6 +41,11 @@ def main():
             c1 = cpu_seconds(pid)
             rows.append([name, f'{time.monotonic() - t0 - quiet:.2f}', f'{dt:.2f}', f'{c1 - c0:.2f}', n, int(to), l0, loadavg(), s.thumb_files()])
             print(rows[-1], flush=True)
+            try:
+                import PIL.Image as I
+                g = w.get_geometry(); (OUT / f'workload-shots-{a.bin}{a.tag}').mkdir(exist_ok=True)
+                I.frombytes('RGB', (g.width, g.height), s.grab(w), 'raw', 'BGRX').resize((g.width // 3, g.height // 3)).save(OUT / f'workload-shots-{a.bin}{a.tag}' / f'{len(rows):02d}-{name}.png')
+            except Exception as e: print('shot failed', e)
             if a.profile:
                 os.kill(pid, signal.SIGUSR1); time.sleep(0.5)
                 f = s.root / f'prof.{dumps[0]}'

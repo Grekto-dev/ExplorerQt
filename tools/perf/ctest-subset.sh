@@ -7,11 +7,11 @@ set -u
 WT="$(cd "$(dirname "$0")/../.." && pwd)"
 B=$1; RX=$2; OUTD=$3; TO=${4:-600}
 cd "$WT"; source .state/w5a-env.sh >/dev/null 2>&1; cd "$WT"
-mkdir -p "$OUTD"
+mkdir -p "$OUTD"; OUTD=$(cd "$OUTD" && pwd)
 s=$(mktemp -d /home/pedro/.hermes/cache/scratch/w26p-ct.XXXXXX); install -dm700 "$s"/{h,c,d,k,s,r,t}
 SAN=()
 if [[ $B == *asan* ]]; then
-  SAN=(ASAN_OPTIONS="detect_leaks=1:log_path=$OUTD/san:abort_on_error=0:detect_stack_use_after_return=0:strict_string_checks=1:fast_unwind_on_malloc=0" UBSAN_OPTIONS="print_stacktrace=1:log_path=$OUTD/ubsan" LSAN_OPTIONS="log_path=$OUTD/lsan")
+  SAN=(ASAN_OPTIONS="detect_leaks=1:abort_on_error=0:detect_stack_use_after_return=0:strict_string_checks=1:fast_unwind_on_malloc=0" UBSAN_OPTIONS="print_stacktrace=1:log_path=$OUTD/ubsan" LSAN_OPTIONS="report_objects=0")
 fi
 env -u DISPLAY -u WAYLAND_DISPLAY -u DBUS_SESSION_BUS_ADDRESS -u LIBFMQT_OVERLAY_PREFIX -u LANGUAGE -u GTK_THEME -u QT_STYLE_OVERRIDE -u EXPLORER_ICON_SET \
  HOME="$s/h" XDG_CONFIG_HOME="$s/c" XDG_DATA_HOME="$s/d" XDG_CACHE_HOME="$s/k" XDG_STATE_HOME="$s/s" XDG_RUNTIME_DIR="$s/r" TMPDIR="$s/t" \
