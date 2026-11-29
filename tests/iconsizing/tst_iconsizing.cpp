@@ -215,7 +215,7 @@ private Q_SLOTS:
         QFile f(QStringLiteral(ROLE_CATEGORIES_JSON));
         QVERIFY(f.open(QIODevice::ReadOnly));
         const QJsonObject doc = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("roles")).toObject();
-        static const QStringList glyphs{QStringLiteral("add-to-favorites"), QStringLiteral("collapse"), QStringLiteral("expand"), QStringLiteral("file-lnk-overlay"), QStringLiteral("pin"), QStringLiteral("pin-nav"), QStringLiteral("pin-to-quick-access"), QStringLiteral("tree-expand")};
+        static const QStringList glyphs{QStringLiteral("add-to-favorites"), QStringLiteral("collapse"), QStringLiteral("expand"), QStringLiteral("file-lnk-overlay"), QStringLiteral("home"), QStringLiteral("pin"), QStringLiteral("pin-nav"), QStringLiteral("pin-to-quick-access"), QStringLiteral("tree-expand")};
         QStringList missing;
         for(auto it = doc.begin(); it != doc.end(); ++it) {
             const QString cat = it.value().toString();
@@ -228,6 +228,7 @@ private Q_SLOTS:
         QCOMPARE(IconFrame::categoryOf(QStringLiteral("inode-directory")), IconFrame::Category::Folder);
         QCOMPARE(IconFrame::categoryOf(QStringLiteral("application-x-executable")), IconFrame::Category::App);
         QCOMPARE(IconFrame::categoryOf(QStringLiteral("go-next")), IconFrame::Category::None);
+        QCOMPARE(IconFrame::categoryOf(QStringLiteral("home")), IconFrame::Category::None);   // the house of Início / the address bar is a glyph at exact sizes
     }
 
     void theWindowsThemeFitsEveryFileRoleToItsFrame_data() {
