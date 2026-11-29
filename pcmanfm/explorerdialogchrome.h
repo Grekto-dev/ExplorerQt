@@ -107,6 +107,7 @@ protected:
 private:
     void layoutButtons();
     QPointer<QDialog> dialog_;
+    QObject* watched_ = nullptr;   // the dialog as a plain QObject: the filter sees events while the dialog is being destroyed, when a QPointer<QDialog> conversion is not valid any more (w28)
     QSize visible_;
     ExplorerDialogTheme theme_;
     QString title_;

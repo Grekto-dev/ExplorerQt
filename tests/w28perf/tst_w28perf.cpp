@@ -134,6 +134,20 @@ private Q_SLOTS:
         QCOMPARE(label->parentWidget(), page->folderView()->childView()->viewport());
     }
 
+    // ---- C3 (F3): a chrome filter sees the dialog's last events while it is destroyed ------------------------------------------------
+    void aDialogWithAChromeIsDestroyedQuietly() {
+        for(int i = 0; i < 5; ++i) {
+            auto* dialog = new QDialog;
+            auto* chrome = new ExplorerDialogChrome(dialog, 300, 200, ExplorerDialogChrome::Mode::Dialog, "EXPLORER_TRANSFER");
+            Q_UNUSED(chrome);
+            dialog->show();
+            QTest::qWait(10);
+            QPointer<QDialog> guard(dialog);
+            delete dialog;
+            QVERIFY(!guard);
+        }
+    }
+
 
 };
 

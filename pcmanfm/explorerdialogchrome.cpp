@@ -144,7 +144,7 @@ bool ExplorerDialogTheme::paletteIsDark() {
 }
 
 ExplorerDialogChrome::ExplorerDialogChrome(QDialog* dialog, int visibleWidth, int visibleHeight, Mode mode, const char* envPrefix, bool resizable)
-    : QObject(dialog), dialog_(dialog), visible_(visibleWidth, visibleHeight), theme_(ExplorerDialogTheme::of(true)), resizable_(resizable) {
+    : QObject(dialog), dialog_(dialog), watched_(dialog), visible_(visibleWidth, visibleHeight), theme_(ExplorerDialogTheme::of(true)), resizable_(resizable) {
     const QByteArray prefix(envPrefix ? envPrefix : "EXPLORER_TRANSFER");
     const QByteArray chromeVar = prefix + QByteArray("_CHROME"), shadowVar = prefix + QByteArray("_SHADOW");
     chrome_ = int(PCManFM::ExplorerWindowShape::chromeFromName(qgetenv(chromeVar.constData()),
@@ -309,7 +309,7 @@ bool ExplorerDialogChrome::inTitle(const QPoint& pos) const {
 bool ExplorerDialogChrome::startMove() { return dialog_ && dialog_->windowHandle() && dialog_->windowHandle()->startSystemMove(); }
 
 bool ExplorerDialogChrome::eventFilter(QObject* watched, QEvent* event) {
-    if(watched == dialog_ && event->type() == QEvent::MouseButtonPress) {
+    if(watched == watched_ && event->type() == QEvent::MouseButtonPress) {   // (raw QObject compare: see watched_)
         auto* me = static_cast<QMouseEvent*>(event);
         if(me->button() == Qt::LeftButton && inTitle(me->position().toPoint()) && startMove()) return true;
     }
