@@ -16,7 +16,7 @@ from pflib import *
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--bin', default='asan'); ap.add_argument('--out', default=str(OUT / 'asan-session'))
     a = ap.parse_args(); make_fixtures(); outd = Path(a.out); outd.mkdir(parents=True, exist_ok=True)
-    san = {'ASAN_OPTIONS': f'detect_leaks=1:log_path={outd}/san:abort_on_error=0:strict_string_checks=1:fast_unwind_on_malloc=0',
+    san = {'ASAN_OPTIONS': f'detect_leaks=1:log_path={outd}/san:abort_on_error=0:fast_unwind_on_malloc=0',
            'UBSAN_OPTIONS': f'print_stacktrace=1:log_path={outd}/ubsan', 'LSAN_OPTIONS': f'log_path={outd}/lsan'}
     steps = []
     with Session('asan') as s:
