@@ -100,6 +100,25 @@ int main(int argc, char** argv) {
                 }
                 if(inSheet) ++row;
             }
+            // The path the file views took BEFORE wave 25: libfm looked the freedesktop name up in the generated theme (QIcon::fromTheme), where an
+            // .ico frame is a fixed-size entry that Qt never enlarges: a 64 px frame stays 64 px in a 106 px box.
+            if(qEnvironmentVariableIsSet("ICONSHEET_THEME_PATH") && !dark) {
+                QFile tcsv(out + QStringLiteral("/measure-theme-%1.csv").arg(themeName));
+                if(tcsv.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                    tcsv.write("theme,role,size,box,ink_w,ink_h,w_frac,h_frac\n");
+                    for(const QJsonValue& v : roles) {
+                        const QString role = v.toObject().value(QStringLiteral("role")).toString();
+                        const QIcon icon = QIcon::fromTheme(role);
+                        if(icon.isNull()) continue;
+                        for(const int side : sizes) {
+                            const QImage img = icon.pixmap(QSize(side, side)).toImage().convertToFormat(QImage::Format_ARGB32);
+                            const QRect ink = IconFrame::inkRect(img);
+                            tcsv.write(QStringLiteral("%1,%2,%3,%4,%5,%6,%7,%8\n").arg(themeName, role).arg(side).arg(img.width()).arg(ink.width()).arg(ink.height())
+                                           .arg(ink.isEmpty() ? 0 : double(ink.width()) / img.width(), 0, 'f', 3).arg(ink.isEmpty() ? 0 : double(ink.height()) / img.height(), 0, 'f', 3).toUtf8());
+                        }
+                    }
+                }
+            }
             // the strip of the file types of the user's screenshot (and a few neighbours), at 96 / 48 / 24 px
             {
                 const QStringList key{QStringLiteral("video"), QStringLiteral("pdf"), QStringLiteral("file-ps1"), QStringLiteral("text-document"), QStringLiteral("audio"), QStringLiteral("image"),

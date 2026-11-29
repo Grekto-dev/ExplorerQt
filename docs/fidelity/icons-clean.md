@@ -276,3 +276,11 @@ Um desenho independente protege contra cópia de arquivos, mas **não** impede q
 considerado derivado ou confundível. O conjunto é um experimento de fidelidade visual. **Decisão do dono (27/11/2026):** a arte entra no
 executável como camada 2 do tema Windows (opt-in: o usuário escolhe «Windows» e aceita o aviso do download; no tema Fluent, o padrão, ela não
 é usada); o risco acima foi assumido, junto com o dos `.ico` do Hayden. O dono **confirmou** essa decisão explicitamente («confirmo isso», 27/11/2026) depois de ver a tabela papel → fonte e o aviso de risco. O padrão continua sendo o Fluent (MIT), o conjunto seguro.
+
+
+## Onda 25: traço das folhas redesenhadas e quadro padrão
+
+O contorno das folhas redesenhadas (`document-word`, `spreadsheet`, `presentation`, `code`, `csv`, `database`, `file-*`, `shortcut`…) que a regra `product_paint` de
+`icons/clean/palette.json` alargava de 1/3 para 12 unidades de 256 passa a **5** (≈2 px a 106 px; antes ≈5 px, o «contorno grosso» do `.ps1`): a tinta azul-marinho continua a mesma. O
+tamanho visual de todos os papéis de arquivo/pasta/unidade, redesenhados incluídos, é decidido a jusante pelo quadro padrão da categoria ([icon-sizing.md](icon-sizing.md)): os SVGs
+medidos em `icons/clean/svg` e suas margens não foram alterados.

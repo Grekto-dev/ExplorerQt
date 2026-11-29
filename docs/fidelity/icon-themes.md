@@ -276,3 +276,12 @@ Os documentos de ondas anteriores (`bars-alignment.md`, `hover-states.md`, `list
   (10,6:1 contra o menu `#F9F9F9`) e anel `#0067C0` (5,4:1). O anexo só trazia o esquema escuro.
 * Teste: `tests/chrome/tst_optionsicon.cpp` (`explorer-options-icon`): o pixel do menu = o SVG do anexo renderizado (verbatim, `QSvgRenderer`, cores trocadas no claro) em
   claro/escuro e DPR 1, 1,5, 2 e 4, nas duas camadas, mais contraste ≥ 3:1. RED com o ícone da onda 21: falha.
+
+
+## Tamanho dos ícones (onda 25)
+
+Os papéis de arquivo, pasta, unidade e sistema passam por um **quadro padrão por categoria** (`pcmanfm/explorericonframe.cpp`, ponto único a jusante das três camadas
+e do Fluent, em tempo de execução; os `.ico` baixados não são tocados nem redistribuídos). A regra foi medida no Windows da VM e a tabela antes/depois está em
+[icon-sizing.md](icon-sizing.md). Consequências para este documento: (1) um papel do Hayden é reescalado/centrado pelo quadro, usando o maior quadro embutido do `.ico`
+reduzido com suavização (nunca ampliado além de 256 px sem aviso); (2) o redesenho e o Fluent passam pelo mesmo normalizador para ficarem na mesma escala; (3) as visões
+de arquivos do libfm deixam de usar o tema freedesktop gerado (onde um quadro de 64 px ficava em 64 px numa caixa de 106) e usam `ExplorerFileIcon::fromInfo`.
