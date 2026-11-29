@@ -116,7 +116,11 @@ void View::applyRubberBandStyle() {
         // labels, no per-row icon size, no per-row font), so the tree may measure ONE row instead of asking the delegate/style for each of the
         // (50 000) rows on every layout: that was 26-49 % of the CPU of scrolling / sorting / opening in this mode. tests/w28perf proves the rows
         // and the pixels are the same as without it.
+        const bool wasUniform = tree->uniformRowHeights();
         tree->setUniformRowHeights(true);
+        // A tree that libfm created for a mode switch already holds the rows it laid out without the flag: Qt measures the uniform height while it
+        // lays the rows out, so lay them out again once (without it the rows of a switch list/icons -> Details had height -1 and were not painted).
+        if(!wasUniform && tree->model() && tree->model()->rowCount() > 0) tree->doItemsLayout();
         tree->header()->setStyle(localStyle);   // header paints through the same local style (never the app style)
         tree->header()->setSectionsClickable(true);
         tree->header()->setHighlightSections(false);
