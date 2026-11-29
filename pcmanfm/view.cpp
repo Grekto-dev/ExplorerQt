@@ -344,9 +344,10 @@ void View::clearDropFeedback() {
 bool View::handleDrag(QEvent* event) {
     using namespace ExplorerDnd;
     const QEvent::Type type = event->type();
-    if(type == QEvent::DragLeave) { clearDropFeedback(); return false; }
-    auto* drop = static_cast<QDropEvent*>(event);   // QDragEnterEvent and QDragMoveEvent derive from it
-    if(!model() || !childView() || !drop->mimeData() || !drop->mimeData()->hasUrls()) return false;
+    if(type == QEvent::DragLeave) { leftGesture_ = false; clearDropFeedback(); return false; }
+    auto* drop = dynamic_cast<QDropEvent*>(event);   // QDragEnterEvent and QDragMoveEvent derive from it (a bare QEvent of the type carries nothing)
+    if(!drop) { leftGesture_ = false; return false; }
+    if(!model() || !childView() || !drop->mimeData() || !drop->mimeData()->hasUrls() || drop->mimeData()->urls().isEmpty()) return false;   // (an empty list is nobody's drop)
     // Qt/XDND reports NoButton at the release: the gesture is the one seen during the moves
     const bool left = drop->buttons() == Qt::LeftButton || (type == QEvent::Drop && drop->buttons() == Qt::NoButton && leftGesture_);
     if(type != QEvent::Drop) leftGesture_ = drop->buttons() == Qt::LeftButton;
