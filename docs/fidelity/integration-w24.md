@@ -1,0 +1,17 @@
+# Integração da onda 24 (`phase8/w24-int` = `phase8/w22-fix` + `phase8/w23-fix`)
+
+## O que foi mesclado
+- **w22** (`7a43a564`): modo de visualização por pasta persistente, dropdown Preferências > Tema (`[Appearance] Theme=system|light|dark`), Início > Filtro.
+- **w23** (`f8a1820e`): engrenagem do item «Opções» = SVG do usuário (`icons/clean/source/icone-engrenagem.svg`) e novo início da barra de endereço (casa inerte, chevron com placa e lista de locais, nome).
+- Conflito de texto único: `tools/i18n/en_catalog.py` (dois blocos `add(...)` adjacentes, mantidos os dois; `py_compile` ok). `pcmanfm-qt_en.ts` / `_en_GB.ts`: lado `ours` + `lupdate` + `ts_merge_new.py` (+11) + `fill_en.py`; nunca à mão. As duas mensagens de «Opções de Pasta» que o w23 ainda tinha e o w22 reescreveu ficam só na versão do w22.
+
+## Integração semântica (teste `tests/w24int/tst_w24int.cpp`, CTest `explorer-w24int`)
+A referência de uma troca de tema ao vivo é sempre uma janela aberta DEPOIS no tema de destino: a janela viva tem de ter os mesmos pixels (diferença máxima ≤ 4 por canal).
+1. **Engrenagem do menu «···»** (claro e escuro): o dropdown real de Preferências (`themeMode`, `activated`) em uma janela já aberta troca Escuro → Claro → Sistema; a cada troca o menu aberto traz o SVG do usuário na cor do esquema (comparação com o SVG verbatim renderizado, max ≤ 8, média ≤ 1) e o fundo do menu no esquema certo. Não havia cache a invalidar: `paintOptionsGear` escolhe o renderizador pelo `darkMode()` a cada pintura. RED: forçar o renderizador claro → `dropdown-dark: max 122, mean 29.25` (`.state/w24-red-gear.log`).
+2. **Barra de endereço na página Início** (claro→escuro e escuro→claro): em repouso, placa de hover do chevron, placa de hover do nome e lista de locais (flyout) da janela viva = janela nova. As cores da placa e do flyout são lidas do `darkMode()` na pintura; nenhum cache de cor sobrevive à troca. O teste exige que a barra mude de fato (não é cego) e que as placas existam.
+3. **Início + Filtro + barra nova**: com o Filtro em PDF, três trocas ao vivo (escuro, claro, escuro) mantêm o filtro (página e botão), o nome «Início», o início «lead» da barra, e o botão fica igual ao de uma janela nova com o mesmo filtro; ir para uma pasta tira o botão e o «lead», voltar ao Início traz os dois e o filtro volta a «Todos».
+Lição do teste: sob o plugin offscreen uma SEGUNDA janela de topo rouba o ponteiro da primeira (a placa de hover da janela nova não aparece com a antiga aberta): captura-se a janela viva, fecha-se, e só então abre-se a de referência.
+
+## Veredito sobre a linha clara (247,247,247) no tema escuro (Fase 0)
+- **Separadores da barra de status: intencionais.** A VM tem exatamente isso: coluna 1×12 `#f7f7f7` sobre a barra `#1c1c1c` em x=233 (e 397 com seleção) em `.state/p5/visual-20261118/vm-dark-selected-full.png` e `.state/p5/annotated-20261119/guest-dark-closed-full.png` (reconferido nesta onda, mesmos pixels); `kDark.statusSeparator` = `#f7f7f7` está medido nos dois temas; ver `status-info.md` («Divisória quase branca no escuro») e o teste `statusDividerIsTheMeasuredF7F7F7InBothSchemes`. Nenhuma cor mudou.
+- **Splitter entre painel e lista: NÃO deve ser claro no escuro** (`kDark.splitter` = `#2b2b2b`). O que o w22 viu no app instalado era a barra de status; o erro real era outro: depois de uma troca ao vivo para o escuro o splitter e os separadores da barra de status ficavam com o claro do esquema anterior. Corrigido em `7a43a564` (`theHairlinesFollowTheLiveChange`, RED no splitter).

@@ -207,6 +207,14 @@ foreach(_dpr IN ITEMS 1.5 2)
     set_tests_properties(explorer-addressstart-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
 
+# Wave 24 integration: the live theme dropdown (w22) x the gear of the "···" menu and the new start of the address bar (w23) x Início > Filtro (w22).
+add_executable(tst_w24int w24int/tst_w24int.cpp)
+target_include_directories(tst_w24int PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_w24int PRIVATE pcmanfm-core Qt6::Test Qt6::Svg)
+target_compile_definitions(tst_w24int PRIVATE OPTIONS_ICON_SVG="${PROJECT_SOURCE_DIR}/icons/clean/source/icone-engrenagem.svg")
+add_test(NAME explorer-w24int COMMAND tst_w24int)
+set_tests_properties(explorer-w24int PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=1;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
 add_executable(tst_addressbar_flyout chrome/tst_addressbar_flyout.cpp)
 target_include_directories(tst_addressbar_flyout PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_addressbar_flyout PRIVATE pcmanfm-core Qt6::Test)
