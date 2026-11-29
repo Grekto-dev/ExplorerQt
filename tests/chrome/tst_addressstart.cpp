@@ -235,6 +235,7 @@ private Q_SLOTS:
             const QString t = dark ? u"dark"_s : u"light"_s;
             for(const auto& [name, uri] : {std::pair<QString, QString>{u"home"_s, u"home:///"_s}, {u"pc"_s, u"computer:///"_s}, {u"folder"_s, shortDir}}) {
                 auto w = openAt(dark, uri);
+                park(w.get());
                 shot(w.get(), name + u"-"_s + t + u"-dpr%1"_s.arg(qApp->devicePixelRatio()));
                 if(name == u"home"_s && oneX()) {
                     auto* seg = firstSeg(w.get());
