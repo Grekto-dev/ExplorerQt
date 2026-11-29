@@ -216,6 +216,13 @@ void StatusBar::resizeEvent(QResizeEvent* event) {
 void StatusBar::changeEvent(QEvent* event) {
     QStatusBar::changeEvent(event);
     if(event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange || event->type() == QEvent::LocaleChange) updateCenter();
+    if(event->type() == QEvent::StyleChange && separator_ && trailingSeparator_) {   // a live theme change (wave 22) restyles this bar: the separators follow
+        for(QWidget* d : {separator_, trailingSeparator_}) {
+            QPalette pal = d->palette();
+            pal.setColor(QPalette::Window, explorerNavTokens(ExplorerAnimation::darkMode()).statusSeparator);
+            d->setPalette(pal);
+        }
+    }
 }
 
 // The centre of the line is the centre of the bar (= of the window). It may use as much width as is free on BOTH sides of that centre: the

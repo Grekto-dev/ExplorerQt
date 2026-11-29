@@ -13,11 +13,14 @@
 #include "exploreranimation.h"
 #include "explorertokens.h"
 #include "explorercontent.h"
+#include "explorerstyle_nav.h"
+#include "statusbar.h"
 #include "settings.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
 #include <QTemporaryDir>
 #include <QComboBox>
+#include <QSplitter>
 #include <QSettings>
 #include <QScreen>
 #include <QStyleHints>
@@ -236,6 +239,30 @@ private Q_SLOTS:
         QTest::qWait(400);
         shot(u"folder-dark-live"_s);
         for(const auto& b : bodies()) QVERIFY2(b.second < 90, qPrintable(b.first + u" (folder) did not repaint dark: %1"_s.arg(b.second)));
+    }
+
+    // The hairlines (splitter between sidebar and list, the status bar's separators) were the last thing still in the OLD scheme after a live
+    // change (seen in the installed app: a white line down the dark window)
+    void theHairlinesFollowTheLiveChange() {
+        pretendSystemIs(false);
+        MainWindow window(fp(fixture_.path()));
+        window.resize(1100, 700);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QTest::qWait(300);
+        auto* split = window.findChild<QSplitter*>(u"splitter"_s);
+        auto* bar = window.findChild<StatusBar*>();
+        QVERIFY(split && bar);
+        const auto seps = [&] { QList<QColor> out; for(auto* w : bar->findChildren<QWidget*>()) if(w->width() == 1 && w->height() == 12) out << w->palette().color(QPalette::Window); return out; };
+        for(const bool dark : {true, false, true}) {
+            ExplorerTheme::apply(dark ? ThemePreference::Dark : ThemePreference::Light);
+            QTest::qWait(300);
+            const QColor want = explorerNavTokens(dark).splitter;
+            QVERIFY2(split->styleSheet().contains(want.name(), Qt::CaseInsensitive), qPrintable(u"splitter sheet %1 lacks %2 (dark=%3)"_s.arg(split->styleSheet(), want.name()).arg(dark)));
+            const auto list = seps();
+            QCOMPARE(list.size(), 2);
+            for(const QColor& c : list) QCOMPARE(c.name(), explorerNavTokens(dark).statusSeparator.name());
+        }
     }
 
     // a new window opened after the choice starts in it (startup applies the stored value before any window)

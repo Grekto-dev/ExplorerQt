@@ -1686,6 +1686,7 @@ void MainWindow::applyExplorerTheme() {
     }
     if(explorerSearch_) { syncSearchActions(explorerSearch_); explorerSearch_->update(); }
     applyExplorerNavStyle(ui.sidePane, ui.statusbar, dark);   // nav front
+    if(ui.splitter) ui.splitter->setStyleSheet(QStringLiteral("QSplitter::handle { background:%1; width:1px; }").arg(explorerNavTokens(dark).splitter.name()));   // same rule as setupExplorerNav()
     // The QIcon resolves lazily, but the window may have already published its old pixmaps.
     setWindowIcon(icon("folder"));
 }
