@@ -152,6 +152,8 @@ private Q_SLOTS:
         st().setRememberFolderViews(true);
         st().setExplorerViewModeDefault({});
         st().setNavPaneWidth(0);
+        st().setCustomColumnWidths(Settings::defaultColumnWidths());   // the previous slot's resizes also went to Settings (libfm's own global list)
+        st().setHiddenColumns({});
         st().setViewMode(Fm::FolderView::DetailedListMode);
         st().save();
     }
