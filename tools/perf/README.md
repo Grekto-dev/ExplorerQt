@@ -33,3 +33,7 @@ LIBFMQT_OVERLAY_PREFIX=<worktree>/.state/libfm-overlay-release scripts/fidelity/
 
 Load: every CSV row records the system load average before/after (`load_before`/`load_after`); the machine is shared with other builds, so prefer the
 `cpu_s` / `cpu_pct` / wake-up columns (insensitive to load) over wall-clock columns, and compare Debug vs Release rows measured in the same chain.
+
+## Estado ao fim da fase w26
+`.state/build-release`, `.state/build-asan`, `.state/install-release`, `/dev/shm/w26p-fx` e o scratch `w26p-*` foram **apagados** (reconstruir com `.state/w26p-cfg.sh`/`w26p-build.sh`, não versionados; flags em "Build recipes used" acima). **Mantidos**: `.state/libfm-overlay-release` (libfm-qt6 Release, 4,3 MB, pronta para `LD_LIBRARY_PATH`/`pflib.BINS['relfull']`), `.state/w26p-shim.so` e os dados em `.state/p8/w26-perf/`. Fixtures são recriadas por `pflib.make_fixtures()`.
+Ao rodar `ctest-subset.sh` com `build-asan`, os relatórios de ASan/LSan/UBSan caem todos em `<out>/ubsan.<pid>` (runtime compartilhado), não no `ctest.log`; `ASAN_LEAKS=0` desliga o LSan.
