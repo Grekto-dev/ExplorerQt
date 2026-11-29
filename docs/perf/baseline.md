@@ -149,6 +149,8 @@ Onde o tempo vai (perfis `prof-*-<cenário>.txt`):
 
 Flags **atuais** do instalado (`DW_AT_producer`): `GNU C++20 13.3.0 -mtune=generic -march=x86-64 -g -std=c++20 -fno-exceptions -fvisibility=hidden -fvisibility-inlines-hidden -fPIC -fasynchronous-unwind-tables -fstack-protector-strong -fstack-clash-protection -fcf-protection` — **sem nenhum `-O`** (`CMAKE_BUILD_TYPE=Debug`, `CMAKE_CXX_FLAGS` vazio). `-fno-exceptions` e `-fvisibility=hidden` já vêm do projeto.
 
+Observação: o Debug do instalado vem da **receita de instalação** (`configure-install-w16.sh`, `-DCMAKE_BUILD_TYPE=Debug`); `scripts/build.sh` usa `RelWithDebInfo` por padrão (aceita só Debug|RelWithDebInfo) e repassa o tipo ao overlay da libfm — o build `Release` medido aqui é equivalente em velocidade ao `RelWithDebInfo` (`-O2 -g -DNDEBUG`), que **não foi medido** (ELF maior por causa do `-g`).
+
 Recursos embutidos (fontes `qrc_*.cpp` do build Release; array C ≈ 4× o payload): `redrawn_icons` 5,25 MB de C (≈1,3 MB: 1,6 MB de SVG em `icons/clean`, só consultado no tema Windows), `fluent_icons` 2,0 MB de C (≈0,5 MB), `selawik_fonts` 0,64 MB (152 KB), `explorer_icons` 0,12 MB. Os recursos não são lidos do disco (ficam no `.rodata` mapeado e só são paginados ao serem usados). **Catálogos**: 128 `.qm` instalados (56 `pcmanfm-qt_*`, 45 `libfm-qt_*`, 27 `qtbase_*`) = 8,5 MB em disco; **carregado em runtime só o do idioma ativo (3 arquivos)**.
 
 ### 5.1 Testes de GUI no Release (`tools/perf/ctest-subset.sh build-release …`)
