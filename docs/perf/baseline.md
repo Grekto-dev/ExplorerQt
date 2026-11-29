@@ -174,13 +174,25 @@ Recursos embutidos (fontes `qrc_*.cpp` do build Release; array C ≈ 4× o paylo
 * Threads vivas: **13–14** no arranque (`win11-explorer-qt`, `QXcbEventQueue`, `gmain`, `gdbus`, `QDBusConnection`, `pool-spawner`, `pool`, 7× `Thread (pooled)`); 6–7 depois de ociosas (a pool devolve). Fds: 31 (7 arquivos, 8 sockets, 13 eventfd, **2 inotify**, 1 epoll). **Watches inotify: 4 no total** (2 fds), não crescem com abas (8 abas = 4) → monitoramento de pasta é barato.
 * 5,6 wake-ups/s ≈ 0,03% de CPU: irrelevante para a bateria de um desktop, mas é o único consumo em repouso e some trocando o timer por sinais (`rowsInserted/Removed`, `folder->loaded`).
 
-## 7. Caminhos frios de I/O na thread da GUI (`tools/perf/iotrace.py`)
+## 7. Caminhos frios de I/O na thread da GUI (`tools/perf/iotrace.py`, `strace -f -T`, `iotrace-{installed,relfull}.json`)
 
-* `strace -f -T` da thread principal: **nenhuma syscall ≥ 5 ms de leitura/rede** nos fluxos comuns (menu de contexto, Propriedades, pasta mista, Início). Exceções, todas de **gravação síncrona**: **`fdatasync` de 3–40 ms (13 chamadas, 163 ms no total numa sessão de 10 fluxos) na GUI ao salvar `home.conf`** (`ExplorerHomeStore::flush`, `explorerhomestore.cpp:93-135` usa `QSettings`+lock+`fdatasync`), disparado por *abrir Este Computador / Rede / Início*; `QSettings::sync` do `settings.conf` idem.
-* "Este Computador" e "Rede": 17–24 `openat`, 150–180 `stat`, 0,67 s até ocioso, 0,16–0,19 s de CPU; 1 `connect`. Lixeira: 4 `stat`, 40 ms.
-* Pasta de 2 000 imagens: **38 990 `openat` / 19 361 `stat`** (ver §4): consulta de tipo MIME por arquivo é local (`g_content_type_guess` via cache `mime.cache`, sem `execve` nem D-Bus por arquivo), mas há 1 `statfs` + 1 acesso a `gvfs-metadata/root` + 1 `mkdir` por arquivo.
-* **Nenhum `execve` além dos miniaturizadores** (`xapp-mp3-thumbnailer`, `xreader-thumbnailer`).
-* (O primeiro `iotrace` foi rodado antes de corrigir o clique em coordenadas da janela: os fluxos "menu de contexto/Propriedades" no `iotrace-installed.json` original não clicaram na janela; reexecutado ao final, ver "Lacunas".)
+Por fluxo (Debug | Release completo): tempo até ociosidade, CPU, `execve`/`connect`/`openat`/`stat` totais e syscalls ≥ 5 ms **na thread da GUI**.
+
+| fluxo | ocioso após (s) | CPU (s) | openat | stat | syscalls lentas na GUI (Debug) |
+|---|---|---|---|---|---|
+| menu de contexto num arquivo | 0,24 \| 0,20 | 0,05 \| 0,03 | 42 \| 43 | 83 \| 90 | 1 `write` 7 ms |
+| **Propriedades de pasta com 50 000 entradas** (Alt+Enter) | 2,28 \| 1,45 | 0,67 \| 0,49 | 59 \| 59 | **48 449** \| 48 394 | nenhuma (a soma roda fora da GUI; ok, w12 M8) |
+| Este Computador (`computer:///`) | 0,21 \| 0,21 | 0,17 \| 0,13 | 17 \| 6 | 140 \| 130 | 2 × `fdatasync` 14+6 ms |
+| Lixeira (`trash:///`) | 0,21 \| 0,04 | 0,02 \| 0,02 | 0 \| 5 | 4 \| 25 | — |
+| Rede (`network:///`) | 0,21 \| 0,21 | 0,12 \| 0,12 | 10 \| 5 | 150 \| 115 | — |
+| pasta mista (Detalhes, 45 itens) | 0,03 \| 0,04 | 0,03 \| 0,01 | 5 \| 5 | 25 \| 42 | 2 × `fdatasync` 34+13 ms (Debug), 1 × 10 ms (Release) |
+| pasta de 2 000 imagens | 7,0 \| 6,1 | 4,24 \| 3,64 | **39 758** \| 39 731 | **20 076** \| 20 043 | 1 × `fdatasync` 12 ms |
+| Início (`home:///`) | 0,21 \| 0,20 | 0,05 \| 0,05 | 14 \| 14 | 61 \| 57 | — |
+
+* Nenhum `execve` nem `connect` por arquivo/pasta nos fluxos comuns (os 2 `connect` das Propriedades são o bus/gvfs); nenhuma leitura/rede ≥ 5 ms na GUI. Os tipos MIME vêm do cache local do GIO (`mime.cache`), sem processo externo.
+* **Única pausa síncrona real da GUI**: **`fdatasync` de 6–34 ms ao salvar `home.conf`/`settings.conf`** (`ExplorerHomeStore::flush`, `explorerhomestore.cpp:93-135`, QSettings + arquivo de trava; `Settings::save`, `settings.cpp:732`), disparado por abrir Este Computador/Início/pasta mista; 13 chamadas = 163 ms numa sessão. Em HDD seria bem mais.
+* Pasta de 2 000 imagens: 20 `openat` + 10 `stat` por imagem (cada PNG aberto 2×; `mkdir` do diretório de miniaturas 2 003×, `statfs` 2 004×, `gvfs-metadata/root` aberto 2 001×) — ver §4 e proposta B3.
+* `QFileInfo` na GUI: as Propriedades de pasta grande não bloqueiam (0 syscalls lentas); o resto dos fluxos usa o `FileInfo` do libfm (sem `stat` extra na GUI além dos listados).
 
 ## 8. Limitações / lacunas desta baseline
 
