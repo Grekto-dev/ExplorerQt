@@ -15,7 +15,7 @@ de renderização, a jusante das três camadas do tema Windows (Hayden baixado �
    `code` 71×94 e `file-ps1` **101×105**. É o `.mp4` de ~40 px da captura do usuário ao lado do `.pdf` de ~75 px.
 3. **Contorno grosso no redesenho.** A regra `product_paint` de `icons/clean/palette.json` alargava o contorno das folhas redesenhadas (`document-word`,
    `spreadsheet`, `presentation`, `code`, `csv`…) de 1/3 para 12 unidades de 256 (4,7 %), com tinta azul-marinho: na caixa de 106 px, um traço de ~5 px
-   contra o traço de ~1 px dos `.ico`. Agora 5 unidades (≈2 px a 106 px; 0,94 px a 48 px, ainda 3:1 contra a folha clara).
+   contra o traço de ~1 px dos `.ico`. Agora 4 unidades (≈1,7 px a 106 px; 0,75 px a 48 px; o `.ico` do Hayden tem 3 unidades, de tinta cinza; a cor azul-marinho segue a mesma e o contraste 3:1 contra a folha clara se mantém).
 
 ## Regra do Windows (medida na VM, 2026-11-29)
 
@@ -56,7 +56,7 @@ respondeu e antes de pintar.
 - **Todas as superfícies**: as que já usavam `ExplorerIcons::icon` (lateral, Início, Este Computador, barra de endereços, abas, diálogos, Preferências) passam
   pelo ponto sem mudar; as que pediam o `QIcon` do libfm (lista de arquivos nos 6 modos, painel de detalhes, propriedades, pedidos de confirmação, menu de
   recentes) usam `ExplorerFileIcon::fromInfo` (`explorerfileicon.cpp`), que traduz os nomes do GIcon para `ExplorerIcons::icon` (mesma ordem de nomes do libfm).
-  **Miniaturas de imagem/vídeo (QImage) não mudam.** Emblemas (atalho, bloqueio, nuvem) continuam desenhados pelo delegate a 1/2 do ícone do quadro.
+  **Miniaturas de imagem/vídeo (QImage) não mudam.** `ExplorerFileIcon` também pula emblemas (`emblem-*`, a seta que o libfm lista em segundo para um `.lnk`) e traduz `application-x-ms-shortcut` → `shortcut` e `application-x-powershell` → `file-ps1`, que têm arte própria (sem isso o `.lnk` virava só a seta e o `.ps1` a folha em branco). Emblemas (atalho, bloqueio, nuvem) continuam desenhados pelo delegate a 1/2 do ícone do quadro.
 
 ## Antes → depois (Windows e Fluent, claro, dpr 1, caixa de 96 e de 16 px)
 

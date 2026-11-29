@@ -355,6 +355,19 @@ private Q_SLOTS:
         QVERIFY2(qAbs(qMax(ink.box.width(), ink.box.height()) - want) <= 1.5, qPrintable(QStringLiteral("%1x%2 want %3").arg(ink.box.width()).arg(ink.box.height()).arg(want)));
         const Ink direct = measure(ExplorerIcons::icon(QStringLiteral("video")), 96, 1.0);
         QCOMPARE(ink.box, direct.box);
+        // a .lnk: libfm lists the arrow emblem second; the file is drawn with the shortcut art in the page frame, never with the bare emblem
+        const char* lnames[] = {"application-x-ms-shortcut", "emblem-symbolic-link", nullptr};
+        GIcon* g3 = g_themed_icon_new_from_names(const_cast<char**>(lnames), -1);
+        const auto linfo = Fm::IconInfo::fromGIcon(g3);
+        g_object_unref(g3);
+        const Ink lnk = measure(ExplorerFileIcon::fromInfo(linfo), 96, 1.0);
+        QVERIFY2(qAbs(qMax(lnk.box.width(), lnk.box.height()) - IconFrame::frameFraction(IconFrame::Category::Sheet, 96) * 96) <= 1.5, qPrintable(QStringLiteral("lnk %1x%2").arg(lnk.box.width()).arg(lnk.box.height())));
+        QCOMPARE(lnk.box, measure(ExplorerIcons::icon(QStringLiteral("shortcut")), 96, 1.0).box);
+        const char* pnames[] = {"application-x-powershell", "text-x-script", nullptr};
+        GIcon* g4 = g_themed_icon_new_from_names(const_cast<char**>(pnames), -1);
+        const auto pinfo = Fm::IconInfo::fromGIcon(g4);
+        g_object_unref(g4);
+        QCOMPARE(measure(ExplorerFileIcon::fromInfo(pinfo), 96, 1.0).box, measure(ExplorerIcons::icon(QStringLiteral("file-ps1")), 96, 1.0).box);
         // a folder
         const char* fnames[] = {"inode-directory", "folder", nullptr};
         GIcon* g2 = g_themed_icon_new_from_names(const_cast<char**>(fnames), -1);

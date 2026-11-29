@@ -281,6 +281,6 @@ executável como camada 2 do tema Windows (opt-in: o usuário escolhe «Windows�
 ## Onda 25: traço das folhas redesenhadas e quadro padrão
 
 O contorno das folhas redesenhadas (`document-word`, `spreadsheet`, `presentation`, `code`, `csv`, `database`, `file-*`, `shortcut`…) que a regra `product_paint` de
-`icons/clean/palette.json` alargava de 1/3 para 12 unidades de 256 passa a **5** (≈2 px a 106 px; antes ≈5 px, o «contorno grosso» do `.ps1`): a tinta azul-marinho continua a mesma. O
+`icons/clean/palette.json` alargava de 1/3 para 12 unidades de 256 passa a **4** (≈1,7 px a 106 px; antes ≈5 px, o «contorno grosso» do `.ps1`): a tinta azul-marinho continua a mesma. O
 tamanho visual de todos os papéis de arquivo/pasta/unidade, redesenhados incluídos, é decidido a jusante pelo quadro padrão da categoria ([icon-sizing.md](icon-sizing.md)): os SVGs
 medidos em `icons/clean/svg` e suas margens não foram alterados.

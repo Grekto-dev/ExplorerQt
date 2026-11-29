@@ -18,6 +18,14 @@ struct Entry {
 };
 }
 
+// File types the icon set knows under a role name, not under the freedesktop name the MIME database gives them (the shortcut and the PowerShell script
+// have their own art; without this they fell to the generic page / an emblem).
+static QString translated(const QString& name) {
+    if(name == QLatin1String("application-x-ms-shortcut")) return QStringLiteral("shortcut");
+    if(name == QLatin1String("application-x-powershell")) return QStringLiteral("file-ps1");
+    return name;
+}
+
 QIcon fromInfo(const std::shared_ptr<const Fm::IconInfo>& info) {
     if(!info) return {};
     static QHash<const Fm::IconInfo*, Entry> cache;
@@ -28,7 +36,10 @@ QIcon fromInfo(const std::shared_ptr<const Fm::IconInfo>& info) {
     if(gicon && G_IS_EMBLEMED_ICON(gicon)) gicon = g_emblemed_icon_get_icon(G_EMBLEMED_ICON(gicon));
     if(gicon && G_IS_THEMED_ICON(gicon)) {
         for(const gchar* const* name = g_themed_icon_get_names(G_THEMED_ICON(gicon)); name && *name; ++name) {
-            icon = ExplorerIcons::icon(QString::fromUtf8(*name));
+            const QString n = QString::fromUtf8(*name);
+            // An emblem (the arrow libfm lists second for a .lnk) is an overlay, never the picture of a file; the symbolic variants are monochrome glyphs.
+            if(n.startsWith(QLatin1String("emblem-")) || n.endsWith(QLatin1String("-symbolic"))) continue;
+            icon = ExplorerIcons::icon(translated(n));
             if(!icon.isNull()) break;
         }
     }
