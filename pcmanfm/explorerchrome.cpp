@@ -61,6 +61,8 @@
 #include <QScrollBar>
 #include <climits>
 #include <QPointer>
+#include "explorerhomefilter.h"
+#include "explorerhomepage.h"
 #include <cerrno>
 #include <cstdio>
 #include <fcntl.h>
@@ -1639,6 +1641,32 @@ void MainWindow::updateExplorerDeleteLabel() {
     }
 }
 
+void MainWindow::syncExplorerFilter() {
+    auto* page = currentPage();
+    auto* home = page && page->isHomePage() ? page->homePage() : nullptr;
+    if(!explorerFilterAction_) return;
+    explorerFilterAction_->setVisible(home != nullptr);
+    if(!home) return;
+    explorerFilter_->setType(home->typeFilter());
+    connect(home, &ExplorerHomePage::typeFilterChanged, this, &MainWindow::syncExplorerFilter, Qt::UniqueConnection);
+}
+
+void MainWindow::openExplorerFilterMenu() {
+    auto* page = currentPage();
+    auto* home = page && page->isHomePage() ? page->homePage() : nullptr;
+    if(!home || !explorerFilter_) return;
+    if(!explorerFilterPopup_) {
+        explorerFilterPopup_ = new ExplorerHomeFilterPopup(this);
+        connect(explorerFilterPopup_, &ExplorerHomeFilterPopup::closed, explorerFilter_, [this] { explorerFilter_->setMenuOpen(false); });
+        connect(explorerFilterPopup_, &ExplorerHomeFilterPopup::typeChosen, this, [this](int type) {
+            if(auto* current = currentPage(); current && current->isHomePage()) current->homePage()->setTypeFilter(HomeTypeFilter(type));
+        });
+    }
+    explorerFilterPopup_->setType(home->typeFilter());
+    explorerFilter_->setMenuOpen(true);
+    explorerFilterPopup_->popupBelow(explorerFilter_);
+}
+
 void MainWindow::applyExplorerTheme() {
     const bool dark = ExplorerAnimation::darkMode();
     const QString iconSet = ExplorerIcons::iconSetName();   // fluent <-> windows (Application::setWindowsIconTheme sends ThemeChange)
@@ -1756,7 +1784,13 @@ void MainWindow::setupExplorerChrome() {
     menuButton(ui.menuSorting,"explorerSort",QIcon(new CommandIcon(CommandGlyph::Sort)),tr("Classificar"),119); // Hidden/thumbnails live in the Exibir submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
     ui.menu_View_2->addAction(ui.actionShowHidden); ui.menu_View_2->addAction(ui.actionShowThumbnails);
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
-    menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117); divider();
+    menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117);
+    // Wave 22: "Filtro", only on Início (VM: no such button on a folder). Hidden until the page asks for it (syncExplorerFilter).
+    explorerFilter_ = new ExplorerHomeFilterButton(explorerCommands_);
+    explorerFilterAction_ = explorerCommands_->addWidget(explorerFilter_);
+    explorerFilterAction_->setVisible(false);
+    connect(explorerFilter_, &QAbstractButton::clicked, this, &MainWindow::openExplorerFilterMenu);
+    divider();
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
     auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
     more->setToolButtonStyle(Qt::ToolButtonIconOnly);

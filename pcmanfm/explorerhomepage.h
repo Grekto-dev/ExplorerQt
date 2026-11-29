@@ -17,6 +17,7 @@
 #include <QSet>
 #include <functional>
 #include "explorerhomesource.h"
+#include "explorerhomefilter.h"
 
 class QMenu;
 namespace Fm { class FilePath; }
@@ -58,6 +59,7 @@ inline constexpr int kRowNameY = 7, kRowLocY = 23, kRowDateY = 15;
 inline constexpr int kRowButton = 24;          // inline buttons 24x24 (RESUMO), centres x672/712/752 = date-108/-68/-28, y = row+20; this app has no Copilot: only the first and the last
 inline constexpr int kTextPx = 12;             // tile / row text (RESUMO: 12 px)
 inline constexpr int kUiPx = 14;               // header (semibold), column headers, pills
+inline constexpr int kFilteredListTop = 12;     // w22 (VM): with a type filter active "Acesso rápido" is gone and the pill group starts at viewport y 12 (pills at y 21..51)
 inline constexpr int kEmptyIllustrationDY = 121, kEmptyTitleDY = 246, kEmptyBodyDY = 265, kEmptyBodyW = 384, kEmptyLine = 20, kEmptyLinkGap = 4;
 }
 
@@ -76,6 +78,11 @@ public:
     void setDark(bool dark);
     bool dark() const;
     void setFilter(const QString& text);
+    // Wave 22: the "Filtro" button of the command bar (by file type). While a type is chosen "Acesso rápido" is hidden and the lists show only that type; the
+    // state belongs to the page instance (leaving Início and coming back, or a new tab, starts with "Todos os Tipos de Arquivo").
+    HomeTypeFilter typeFilter() const { return typeFilter_; }
+    void setTypeFilter(HomeTypeFilter type);
+    bool quickHidden() const { return typeFilter_ != HomeTypeFilter::All; }
     QString filter() const { return filter_; }
     void refresh();
     void setActive(bool active);
@@ -150,6 +157,7 @@ Q_SIGNALS:
     void privacySettingsRequested();                            // the link of the "Recentes desativado" state: the host opens Opções de Pasta
     void statusChanged();
     void backRequested();
+    void typeFilterChanged();
     void forwardRequested();
 
 protected:
@@ -205,6 +213,7 @@ private:
     int hoverButton_ = 0;                  // 1 = location, 2 = more (on hoverKey_)
     int hoverHeader_ = 0;                  // 1 quick, 2 list, 3-5 pills
     QString filter_;
+    HomeTypeFilter typeFilter_ = HomeTypeFilter::All;
     Pill pill_ = Pill::Recent;
     bool quickCollapsed_ = false, listCollapsed_ = false;
     bool dark_ = true, darkForced_ = false, active_ = true;

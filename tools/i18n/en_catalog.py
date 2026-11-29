@@ -106,12 +106,15 @@ add("ExplorerFolderOptions", [
     ("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.",
      "Opens the classic menu directly on right-click, instead of the Windows 11 menu. Applies to all open windows."),
     ("Modos de exibição de pasta", "Folder views"),
-    ("Use o modo atual nas pastas sem exibição personalizada. Não apaga a classificação nem as colunas salvas.",
-     "Use the current view for folders without a custom view. It does not erase the saved sorting or columns."),
+    ("Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.",
+     "Use the current view for all folders and forget the view and sorting remembered for each one. It does not erase the saved columns."),
+    ("Lembrar as configurações de exibição de cada pasta", "Remember each folder's view settings"),
+    ("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.",
+     "On: the view (Icons, List, Details…) and the sorting chosen in each folder come back when it is opened again."),
     ("Aplicar às Pastas", "Apply to Folders"),
     ("Redefinir Pastas", "Reset Folders"),
-    ("Restaura o modo de exibição padrão sem apagar configurações salvas para pastas específicas.",
-     "Restores the default view without erasing settings saved for specific folders."),
+    ("Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.",
+     "Restores the default view and forgets the view and sorting remembered for each folder."),
     ("Configurações avançadas:", "Advanced settings:"),
     ("Arquivos e Pastas", "Files and Folders"),
     ("Exibir atributos de criptografia e compactação NTFS", "Show encrypted or compressed NTFS files in color"),
@@ -1436,4 +1439,23 @@ for _ctx in ("ExplorerFolderOptions", "PCManFM::PreferencesDialog"):
     ])
 add("ExplorerFolderOptions", [
     ("Abrir novas abas em", "Open new tabs in"),
+])
+
+# w22: Preferências > Tema, Início > Filtro
+add("PCManFM::PreferencesDialog", [
+    ("Tema:", "Theme:"),
+    ("Usar configuração do sistema", "Use system setting"),
+    ("Claro", "Light"),
+    ("Escuro", "Dark"),
+])
+add("PCManFM::ExplorerHomeFilter", [
+    ("Todos os Tipos de Arquivo", "All File Types"),
+    ("Word", "Word"),
+    ("Excel", "Excel"),
+    ("PowerPoint", "PowerPoint"),
+    ("Imagens", "Images"),
+    ("Vídeos", "Videos"),
+    ("PDF", "PDF"),
+    ("Filtro", "Filter"),
+    ("Filtrar por tipo de arquivo", "Filter by file type"),
 ])

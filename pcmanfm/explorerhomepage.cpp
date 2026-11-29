@@ -127,9 +127,9 @@ void ExplorerHomePage::reload() {
     const QString needle = matchText(filter_.trimmed());
     tiles_.clear();
     rows_.clear();
-    for(const auto& f : std::as_const(snap_.quick)) if(needle.isEmpty() || matchText(f.name).contains(needle)) tiles_.append(f);
+    if(!quickHidden()) for(const auto& f : std::as_const(snap_.quick)) if(needle.isEmpty() || matchText(f.name).contains(needle)) tiles_.append(f);   // a type filter hides the whole group
     const QList<ExplorerHomeFile>& src = pill_ == Pill::Recent ? snap_.recent : pill_ == Pill::Favorites ? snap_.favorites : snap_.shared;
-    for(const auto& f : src) if(needle.isEmpty() || matchText(f.name).contains(needle)) rows_.append(f);
+    for(const auto& f : src) if((needle.isEmpty() || matchText(f.name).contains(needle)) && ExplorerHomeFilter::matches(typeFilter_, f.name)) rows_.append(f);
     // drop the selection / current / hover of items that are gone
     QSet<QString> keys;
     for(const auto& t : std::as_const(tiles_)) keys.insert(tileKey(t.uri));
@@ -153,6 +153,14 @@ void ExplorerHomePage::setFilter(const QString& text) {
     if(text == filter_) return;
     filter_ = text;
     reload();
+}
+
+void ExplorerHomePage::setTypeFilter(HomeTypeFilter type) {
+    if(type == typeFilter_) return;
+    typeFilter_ = type;
+    verticalScrollBar()->setValue(0);
+    reload();
+    Q_EMIT typeFilterChanged();
 }
 
 void ExplorerHomePage::setPill(Pill pill) {
@@ -198,7 +206,7 @@ void ExplorerHomePage::relayout() {
     cols_ = std::max(1, (w - 37 + 14) / kTilePitchX);
     quickRows_ = quickCollapsed_ ? 0 : (tiles_.size() + cols_ - 1) / cols_;
     const int quickH = quickRows_ > 0 ? quickRows_ * kTilePitchY + kQuickBottomPad : 0;
-    listTop_ = kQuickTop + (quickCollapsed_ ? kGapCollapsed : quickH + kGapExpanded);
+    listTop_ = quickHidden() ? kFilteredListTop : kQuickTop + (quickCollapsed_ ? kGapCollapsed : quickH + kGapExpanded);
     dateX_ = std::min({kColDateX, std::max(300, w * 51 / 100), std::max(150, w - kRowSideMargin - 125)});
     activityX_ = dateX_ + (kColActivityX - kColDateX);
     if(listCollapsed_) contentHeight_ = listTop_ + kPillDY + kPillH + 6;
@@ -290,7 +298,7 @@ QRect ExplorerHomePage::emptyLinkRect() const {
 
 ExplorerHomePage::HitKind ExplorerHomePage::hit(const QPoint& pos, int* index) const {
     if(index) *index = -1;
-    if(quickChevronRect().contains(pos) || quickHeaderRect().contains(pos)) return HitKind::QuickHeader;
+    if(!quickHidden() && (quickChevronRect().contains(pos) || quickHeaderRect().contains(pos))) return HitKind::QuickHeader;
     if(!quickCollapsed_) {
         for(int i = 0; i < tiles_.size(); ++i) {
             if(tilePlateRect(i).contains(pos)) { if(index) *index = i; return HitKind::Tile; }
@@ -997,7 +1005,7 @@ void ExplorerHomePage::paintEvent(QPaintEvent*) {
     p.setRenderHint(QPainter::TextAntialiasing, true);
     const QRect clip = viewport()->rect();
     // Acesso rápido
-    paintHeader(p, quickChevronRect(), tr("Acesso rápido"), quickCollapsed_, hoverHeader_ == 1, t);
+    if(!quickHidden()) paintHeader(p, quickChevronRect(), tr("Acesso rápido"), quickCollapsed_, hoverHeader_ == 1, t);
     if(!quickCollapsed_) {
         for(int i = 0; i < tiles_.size(); ++i) {
             if(!tileHitRect(i).intersects(clip)) continue;

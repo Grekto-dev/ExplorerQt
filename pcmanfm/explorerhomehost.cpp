@@ -66,6 +66,8 @@ void TabPage::enterHome() {
     folderView_->hide();
     folderView_->childView()->setFocusProxy(homePage_);   // MainWindow focuses folderView()->childView(): the page gets it
     homePage_->setFilter(QString());
+    homePage_->setTypeFilter(HomeTypeFilter::All);   // w22 (VM): coming back to Início starts without a type filter, on Recentes
+    homePage_->setPill(ExplorerHomePage::Pill::Recent);
     homePage_->show();
     homePage_->setActive(true);   // the source reads the lists again while the page is shown
     statusText_[StatusTextFSInfo].clear();

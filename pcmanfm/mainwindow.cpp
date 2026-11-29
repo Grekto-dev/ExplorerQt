@@ -823,6 +823,7 @@ int MainWindow::addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath
             chdir(target);
         }
     });
+    connect(page, &TabPage::titleChanged, this, &MainWindow::syncExplorerFilter);   // Início <-> a folder: the Filtro button comes and goes
     connect(page, &TabPage::computerViewChanged, this, [this, page] { viewModeChanged(page); });
     connect(page, &TabPage::computerViewMenuRequested, this, [this](QMenu* menu) { fillContextViewMenu(menu); });
     connect(page, &TabPage::computerAddNetworkRequested, this, [this] { on_actionConnectToServer_triggered(); });
@@ -1940,6 +1941,7 @@ void MainWindow::updateSelectedActions() {
 void MainWindow::updateUIForCurrentPage(bool setFocus) {
     TabPage* tabPage = currentPage();
     updateExplorerSearch();
+    syncExplorerFilter();
     if(detailsPane_) detailsPane_->setPage(tabPage);
 
     if(tabPage) {

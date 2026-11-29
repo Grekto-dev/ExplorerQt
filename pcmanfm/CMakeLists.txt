@@ -61,6 +61,7 @@ set(pcmanfm_CORE_SRCS
     preferencesdialog.cpp
     explorerfolderoptions.cpp
     explorerfolderviews.cpp
+    explorerhomefilter.cpp
     explorertheme.cpp
     explorerproperties.cpp
     explorerattrjob.cpp

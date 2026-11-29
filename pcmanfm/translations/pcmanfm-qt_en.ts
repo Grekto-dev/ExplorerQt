@@ -1111,11 +1111,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Folder views</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Use o modo atual nas pastas sem exibição personalizada. Não apaga a classificação nem as colunas salvas.</source>
-        <translation>Use the current view for folders without a custom view. It does not erase the saved sorting or columns.</translation>
-    </message>
-    <message>
         <location line="+3"/>
         <source>Aplicar às Pastas</source>
         <translation>Apply to Folders</translation>
@@ -1124,11 +1119,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="+1"/>
         <source>Redefinir Pastas</source>
         <translation>Reset Folders</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Restaura o modo de exibição padrão sem apagar configurações salvas para pastas específicas.</source>
-        <translation>Restores the default view without erasing settings saved for specific folders.</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -1335,6 +1325,22 @@ Reorder, add entries and subentries with your own commands, export and import.</
     <message>
         <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
         <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Use the current view for all folders and forget the view and sorting remembered for each one. It does not erase the saved columns.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Restores the default view and forgets the view and sorting remembered for each folder.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Remember each folder's view settings</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>On: the view (Icons, List, Details…) and the sorting chosen in each folder come back when it is opened again.</translation>
     </message>
 </context>
 <context>
@@ -5323,6 +5329,22 @@ They might be useful if those folders are created again.</source>
         <source>Abrir novas abas em:</source>
         <translation>Open new tabs in:</translation>
     </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Theme:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Use system setting</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Dark</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>
@@ -8268,6 +8290,45 @@ Do you still want to merge this folder</translation>
     <message>
         <source>Atividade</source>
         <translation>Activity</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>All File Types</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Images</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filter by file type</translation>
     </message>
 </context>
 </TS>

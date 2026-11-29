@@ -287,6 +287,11 @@ private:
     QToolBar* explorerCommands_ = nullptr;
     QLineEdit* explorerSearch_ = nullptr;
     QAction* explorerShare_ = nullptr;
+    class ExplorerHomeFilterButton* explorerFilter_ = nullptr;   // "Filtro" of Início (explorerhomefilter.cpp); its action is visible only on that page
+    QAction* explorerFilterAction_ = nullptr;
+    QPointer<class ExplorerHomeFilterPopup> explorerFilterPopup_;
+    void syncExplorerFilter();
+    void openExplorerFilterMenu();
     QAction* explorerDetails_ = nullptr;
     class ExplorerDetailsPane* detailsPane_ = nullptr;   // Alt+Shift+P pane (explorerdetailspane.cpp)
     class ExplorerFreeSpace* freeSpace_ = nullptr;       // free space of the current folder's drive (centred status text; explorerfreespace.cpp)
