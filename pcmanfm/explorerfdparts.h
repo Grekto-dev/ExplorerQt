@@ -1,32 +1,79 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #pragma once
-// File dialog, upper and middle part: address bar + navigation pane + file view + command bar (docs/fidelity/file-dialog-design.md 3.2, FD-2b).
+// File dialog, upper and middle part: address bar + navigation pane + file view + command bar (docs/fidelity/file-dialog-design.md 3.2, FD-2b;
+// measured x chosen: docs/fidelity/file-dialog-parts.md).
 //
-// L0 SCAFFOLD: interface only (batch FD-2b fills explorerfdparts.cpp). No `Application*>(qApp)` here: the configuration comes from
-// ExplorerFd::environment() (explorerfdcore.h). No drag out, no app context menu, no thumbnails by default.
+// No `Application*>(qApp)` here: the configuration comes from ExplorerFd::environment() (explorerfdcore.h). No drag out, no app context menu, no
+// thumbnails, no launcher: ExplorerFdView is a Fm::FolderView that only reports what the user chose.
 #include "explorerfdcore.h"
 
 #include <libfm-qt6/folderview.h>
 
+#include <QColor>
 #include <QString>
 #include <QStringList>
 #include <QWidget>
 
 #include <memory>
 
+class QLineEdit;
+class QMenu;
+class QToolButton;
+class QTreeView;
+namespace Fm { class PathBar; }
+
 // Minimal view of the dialog: Fm::FolderView without the main window's behaviour (context menus, DnD, launcher, opening on the 2nd click).
+// Details by default; rows, header, columns and selection colours are the ones measured in the Windows dialog (file-dialog-parts.md).
 class ExplorerFdView : public Fm::FolderView {
     Q_OBJECT
 public:
+    // MEDIDO (open-light, round2/G): row pitch 28, header 25, columns Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80.
+    static constexpr int kRowHeight = 28;
+    static constexpr int kHeaderHeight = 25;
+    static constexpr int kColName = 272, kColDate = 144, kColType = 120, kColSize = 80;
+
     explicit ExplorerFdView(QWidget* parent = nullptr);
     ~ExplorerFdView() override;
+
+    // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
+    void setMode(Fm::FolderView::ViewMode mode);
+    // Plates of the row (fill + 1 px border; an invalid colour = none) for the current theme; tests compare pixels with them.
+    struct Plate { QColor fill, border; };
+    Plate selectionPlate(bool viewHasFocus) const;
+    Plate hoverPlate() const;
+    bool dark() const;
+    int hoverRow() const;              // 0-based, -1 = none (follows the real pointer)
+    void setDarkOverride(int state);   // -1 follow the application palette (default), 0 light, 1 dark (tests)
+
+Q_SIGNALS:
+    void itemActivated(const QString& path, bool isDir);   // double click / Enter: the view itself opens nothing
+
+protected:
+    void contextMenuEvent(QContextMenuEvent* event) override;   // no menu of the app / of libfm
+    void childDragEnterEvent(QDragEnterEvent* event) override;  // no drop
+    void childDragMoveEvent(QDragMoveEvent* event) override;
+    void childDropEvent(QDropEvent* event) override;
+    void onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fileInfo) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
+    bool event(QEvent* event) override;
+
+private:
+    class Private;
+    std::unique_ptr<Private> d;
 };
 
 class ExplorerFdParts : public QWidget {
     Q_OBJECT
 public:
     enum class ViewMode { Details, List, Icons };
+
+    // MEDIDO (open-light/RESUMO.md, 96 dpi, client area of the 706x473 frame).
+    static constexpr int kAddressRowHeight = 55;     // navigation strip
+    static constexpr int kAddressBarHeight = 34;     // the address box: 341x34 at the dialog's default width
+    static constexpr int kSearchWidth = 204, kSearchHeight = 36;
+    static constexpr int kCommandBarHeight = 31;
+    static constexpr int kNavPaneWidth = 154;
 
     explicit ExplorerFdParts(QWidget* parent = nullptr);
     ~ExplorerFdParts() override;
@@ -45,11 +92,53 @@ public:
     ViewMode viewMode() const;
     ExplorerFdView* view() const;
 
+    // ---- history / navigation (the buttons call these) ----
+    bool canGoBack() const;
+    bool canGoForward() const;
+    bool canGoUp() const;
+    void goBack();
+    void goForward();
+    void goUp();
+    QStringList backHistory() const;      // folders Back would visit, nearest first (the "Locais recentes" list shows them)
+
+    // ---- command bar ----
+    // Creates "Nova pasta" (or "Nova pasta (2)"...) in the current folder, selects it and opens the inline editor. Returns its path; empty when
+    // read-only, remote, not writable or the folder does not exist. Never touches a remote path.
+    QString createNewFolder();
+    void setNavigationPaneVisible(bool on);
+    bool navigationPaneVisible() const;
+
+    // ---- what the user sees (tests and the footer) ----
+    QString emptyText() const;            // "Esta pasta está vazia." / "Nenhum item corresponde à pesquisa." / the permission message; empty = items shown
+    QStringList visibleNames() const;     // file names in the order of the view
+    int itemCount() const;
+    bool isLoading() const;
+
+    // ---- children (objectNames explorerFdAddressRow, explorerFdCommandBar, explorerFdNavPane, explorerFdSearch, ...) ----
+    QWidget* addressRow() const;
+    QWidget* commandBar() const;
+    QWidget* navPane() const;
+    QTreeView* navTree() const;           // the Windows-like places tree (null until the first event-loop turn)
+    Fm::PathBar* pathBar() const;
+    QToolButton* backButton() const;
+    QToolButton* forwardButton() const;
+    QToolButton* recentButton() const;
+    QToolButton* upButton() const;
+    QLineEdit* searchBox() const;
+    QToolButton* organizeButton() const;
+    QToolButton* newFolderButton() const;
+    QToolButton* viewModeButton() const;
+    QMenu* organizeMenu() const;
+    QMenu* viewMenu() const;
+
 Q_SIGNALS:
     void activated(const QString& path, bool isDir);        // double click / Enter on an item
     void currentPathEdited(const QString& text);            // the address bar was edited by hand
     void directoryChanged(const QString& path);             // navigation finished (also when the footer asked for it)
     void selectionChanged();
+
+protected:
+    void changeEvent(QEvent* event) override;
 
 private:
     class Private;
