@@ -36,6 +36,7 @@ public:
     explicit ExplorerFdView(QWidget* parent = nullptr);
     ~ExplorerFdView() override;
 
+    void setMultiSelection(bool on);   // ExtendedSelection (ExistingFiles) / SingleSelection (default)
     // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
     void setMode(Fm::FolderView::ViewMode mode);
     // Plates of the row (fill + 1 px border; an invalid colour = none) for the current theme; tests compare pixels with them.
@@ -43,11 +44,13 @@ public:
     Plate selectionPlate(bool viewHasFocus) const;
     Plate hoverPlate() const;
     bool dark() const;
-    int hoverRow() const;              // 0-based, -1 = none (follows the real pointer)
-    void setDarkOverride(int state);   // -1 follow the application palette (default), 0 light, 1 dark (tests)
+    int hoverRow() const;              // 0-based, -1 = none (follows the pointer over the list)
+
+    enum class Key { Back, Forward, Up, Rename, Delete, Refresh };
 
 Q_SIGNALS:
     void itemActivated(const QString& path, bool isDir);   // double click / Enter: the view itself opens nothing
+    void keyCommand(ExplorerFdView::Key key);               // Alt+Left / Alt+Right / Alt+Up|Backspace / F2 / Delete / F5 in the list
 
 protected:
     void contextMenuEvent(QContextMenuEvent* event) override;   // no menu of the app / of libfm
@@ -59,6 +62,8 @@ protected:
     bool event(QEvent* event) override;
 
 private:
+    void dress();
+    void healRows();
     class Private;
     std::unique_ptr<Private> d;
 };

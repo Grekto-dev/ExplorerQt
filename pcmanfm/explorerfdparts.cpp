@@ -1,73 +1,1088 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+// File dialog, upper and middle part (FD-2b). Measured x chosen: docs/fidelity/file-dialog-parts.md.
 #include "explorerfdparts.h"
 
-// RED scaffold: state is stored and read back, no child widgets (the first test run is meant to fail on every slot that needs them).
-class ExplorerFdView::Private {};
-class ExplorerFdParts::Private {
+#include "explorerbreadcrumb.h"
+#include "explorerchrome.h"
+#include "exploreranimation.h"
+#include "explorercontent.h"
+#include "explorerfileprompts.h"
+#include "explorericons.h"
+#include "explorerproperties.h"
+#include "explorerrenameprompts.h"
+#include "explorersafetext.h"
+#include "explorerstyle_nav.h"
+#include "explorertokens.h"
+
+#include <libfm-qt6/cachedfoldermodel.h>
+#include <libfm-qt6/core/filepath.h>
+#include <libfm-qt6/core/folder.h>
+#include <libfm-qt6/foldermodel.h>
+#include <libfm-qt6/pathbar.h>
+#include <libfm-qt6/pathedit.h>
+#include <libfm-qt6/proxyfoldermodel.h>
+#include <libfm-qt6/sidepane.h>
+#include <libfm-qt6/utilities.h>
+
+#include <QAbstractItemView>
+#include <QAction>
+#include <QActionGroup>
+#include <QApplication>
+#include <QChildEvent>
+#include <QClipboard>
+#include <QComboBox>
+#include <QContextMenuEvent>
+#include <QCoreApplication>
+#include <QDir>
+#include <QDragEnterEvent>
+#include <QFileInfo>
+#include <QHeaderView>
+#include <QHelpEvent>
+#include <QKeyEvent>
+#include <QLabel>
+#include <QLayout>
+#include <QLineEdit>
+#include <QListView>
+#include <QMenu>
+#include <QMimeData>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPointer>
+#include <QResizeEvent>
+#include <QSignalBlocker>
+#include <QVBoxLayout>
+#include <QProxyStyle>
+#include <QScrollBar>
+#include <QShortcut>
+#include <QStyleOptionViewItem>
+#include <QTimer>
+#include <QToolButton>
+#include <QToolTip>
+#include <QTreeView>
+
+#include <functional>
+
+namespace {
+
+// ---- theme --------------------------------------------------------------------------------------------------------------------------------
+
+bool paletteDark() { return PCManFM::ExplorerAnimation::darkMode(); }
+
+QString safe(const QString& text) {
+    const auto& env = ExplorerFd::environment();
+    return env.safeText ? env.safeText(text) : PCManFM::explorerSafeText(text);
+}
+
+// "&" in an action text is a mnemonic marker: a file name must not create one.
+QString noMnemonic(const QString& text) { QString t = text; return t.replace(QLatin1Char('&'), QStringLiteral("&&")); }
+
+bool isRemote(const QString& path) {
+    const auto& env = ExplorerFd::environment();
+    if(env.isRemoteMount) return env.isRemoteMount(path);
+    return PCManFM::CrumbIO::isRemoteMountCached(path.toLocal8Bit());   // never reads /proc, never blocks
+}
+
+QString folderLabel(const QString& path) {
+    const QString name = QFileInfo(path).fileName();
+    return name.isEmpty() ? path : name;
+}
+
+// Plates of the rows: measured light (open-light: selection #CCE8FF + 1 px #0078D4, hover #E5F3FF) and dark (round2/G: selected with focus #505050 +
+// 1 px #C3C3C3, selected without focus #333333 and no contour; the hover of the dark list was not measured: the main window's measured #4D4D4D).
+struct Plates { QColor selFill, selBorder, blurFill, blurBorder, hover; };
+Plates platesFor(bool dark) {
+    Plates p;
+    if(dark) {
+        p.selFill = QColor(0x50, 0x50, 0x50); p.selBorder = QColor(0xc3, 0xc3, 0xc3);
+        p.blurFill = QColor(0x33, 0x33, 0x33); p.blurBorder = QColor();
+        p.hover = QColor(0x4d, 0x4d, 0x4d);
+    }
+    else {
+        p.selFill = QColor(0xcc, 0xe8, 0xff); p.selBorder = QColor(0x00, 0x78, 0xd4);
+        p.blurFill = QColor(0xcc, 0xe8, 0xff); p.blurBorder = QColor(0x00, 0x78, 0xd4);   // round 1 measured the light selection once: same look with/without focus
+        p.hover = QColor(0xe5, 0xf3, 0xff);
+    }
+    return p;
+}
+
+constexpr int kPillInsetY = 2;       // 24 px plate in the 28 px row (measured)
+constexpr int kPillShortRight = 4;
+
+int firstVisibleLogical(const QHeaderView* h) {
+    for(int v = 0; v < h->count(); ++v) {
+        const int l = h->logicalIndex(v);
+        if(!h->isSectionHidden(l)) return l;
+    }
+    return 0;
+}
+
+// The local style of the list: the Explorer content style (header, metrics, scroll bars) with the plates of THE DIALOG painted by this class. The
+// content style paints the plate of a selected / hovered row from the main window's tokens; the dialog's measured ones differ, so the state flags it
+// reads are stripped and the plate is painted here first.
+class FdStyle final : public QProxyStyle {
 public:
-    QString directory;
-    ExplorerFdView* view = nullptr;
+    explicit FdStyle(const QString& baseName): QProxyStyle(new PCManFM::ExplorerContentStyle(baseName)) {}
+
+    void drawControl(ControlElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override {
+        const auto* view = qobject_cast<const QAbstractItemView*>(widget);
+        const auto* vo = element == CE_ItemViewItem ? qstyleoption_cast<const QStyleOptionViewItem*>(option) : nullptr;
+        if(view && vo) {
+            paintPlate(vo, painter, view);
+            QStyleOptionViewItem copy(*vo);
+            copy.state &= ~(State_Selected | State_MouseOver | State_HasFocus);
+            QProxyStyle::drawControl(element, &copy, painter, widget);
+            return;
+        }
+        QProxyStyle::drawControl(element, option, painter, widget);
+    }
+
+private:
+    static void paintPlate(const QStyleOptionViewItem* vo, QPainter* painter, const QAbstractItemView* view) {
+        const bool selected = vo->state & QStyle::State_Selected;
+        const int row = vo->index.row();
+        const bool hover = view->property("fdHoverRow").toInt() == row + 1;
+        if(!selected && !hover) return;
+        const Plates p = platesFor(view->property("fdDark").toBool());
+        QColor fill, border;
+        if(selected) {
+            const bool focus = view->hasFocus();
+            fill = (focus || hover) ? p.selFill : p.blurFill;
+            border = (focus || hover) ? p.selBorder : p.blurBorder;
+        }
+        else fill = p.hover;
+        QRect rect = vo->rect;
+        const auto* tree = qobject_cast<const QTreeView*>(view);
+        bool slice = false;
+        if(tree) {
+            // One plate spans the whole row; every cell paints its own slice of it (a repaint of one column must not lose it).
+            const int left = tree->header()->sectionViewportPosition(firstVisibleLogical(tree->header()));
+            rect = QRect(left, vo->rect.top(), qMax(0, tree->header()->length() - kPillShortRight), vo->rect.height());
+            slice = true;
+        }
+        const QRect pill = rect.adjusted(0, kPillInsetY, 0, -kPillInsetY);
+        painter->save();
+        if(slice) painter->setClipRect(vo->rect, Qt::IntersectClip);
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(fill);
+        painter->drawRoundedRect(QRectF(pill), selected ? 1.0 : 2.0, selected ? 1.0 : 2.0);
+        if(border.isValid()) {
+            painter->setPen(QPen(border, 1));
+            painter->setBrush(Qt::NoBrush);
+            painter->drawRoundedRect(QRectF(pill).adjusted(0.5, 0.5, -0.5, -0.5), 1.0, 1.0);
+        }
+        painter->restore();
+    }
 };
 
-ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::DetailedListMode, parent), d(new Private) {}
-ExplorerFdView::~ExplorerFdView() = default;
-void ExplorerFdView::setMode(Fm::FolderView::ViewMode) {}
-ExplorerFdView::Plate ExplorerFdView::selectionPlate(bool) const { return {}; }
-ExplorerFdView::Plate ExplorerFdView::hoverPlate() const { return {}; }
-bool ExplorerFdView::dark() const { return false; }
-int ExplorerFdView::hoverRow() const { return -1; }
-void ExplorerFdView::setDarkOverride(int) {}
-void ExplorerFdView::contextMenuEvent(QContextMenuEvent*) {}
-void ExplorerFdView::childDragEnterEvent(QDragEnterEvent*) {}
-void ExplorerFdView::childDragMoveEvent(QDragMoveEvent*) {}
-void ExplorerFdView::childDropEvent(QDropEvent*) {}
-void ExplorerFdView::onFileClicked(int, const std::shared_ptr<const Fm::FileInfo>&) {}
-bool ExplorerFdView::eventFilter(QObject* w, QEvent* e) { return Fm::FolderView::eventFilter(w, e); }
-bool ExplorerFdView::event(QEvent* e) { return Fm::FolderView::event(e); }
+// ---- the filter of the list ---------------------------------------------------------------------------------------------------------------
 
-ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Private) {}
-ExplorerFdParts::~ExplorerFdParts() = default;
-void ExplorerFdParts::setDirectory(const QString& path) { d->directory = path; }
-QString ExplorerFdParts::directory() const { return d->directory; }
-QStringList ExplorerFdParts::selection() const { return {}; }
-void ExplorerFdParts::setNameFilter(const ExplorerFd::NameFilter&) {}
-void ExplorerFdParts::setShowOnlyDirs(bool) {}
-bool ExplorerFdParts::showOnlyDirs() const { return false; }
-void ExplorerFdParts::setMultiSelection(bool) {}
-void ExplorerFdParts::setReadOnly(bool) {}
-void ExplorerFdParts::setSearchText(const QString&) {}
-QString ExplorerFdParts::searchText() const { return {}; }
-void ExplorerFdParts::setViewMode(ViewMode) {}
-ExplorerFdParts::ViewMode ExplorerFdParts::viewMode() const { return ViewMode::Details; }
+class FdFilter final : public Fm::ProxyFolderModelFilter {
+public:
+    bool filterAcceptsRow(const Fm::ProxyFolderModel*, const std::shared_ptr<const Fm::FileInfo>& info) const override {
+        if(!info) return true;
+        const QString name = QString::fromStdString(info->name());
+        if(!search.isEmpty() && !name.contains(search, Qt::CaseInsensitive)) return false;
+        if(info->isDir()) return true;                       // folders always pass the type filter (they are how one navigates)
+        if(onlyDirs) return false;
+        if(!filter.patterns.isEmpty() && !ExplorerFd::matches(filter, name)) return false;
+        return true;
+    }
+    ExplorerFd::NameFilter filter;
+    QString search;
+    bool onlyDirs = false;
+};
+
+// Calls a function when a widget is resized (the parts place their children by hand: the measured positions are not a layout's).
+class ResizeHook final : public QObject {
+public:
+    ResizeHook(QWidget* w, std::function<void()> fn): QObject(w), fn_(std::move(fn)) { w->installEventFilter(this); }
+    bool eventFilter(QObject*, QEvent* e) override { if(e->type() == QEvent::Resize) fn_(); return false; }
+private:
+    std::function<void()> fn_;
+};
+
+// Plain-text tooltips: a folder named "<b>x" must not be rendered as HTML (item 36(c) of the build skill): the text stays in toolTip(),
+// the tip shown is the escaped rich text of it.
+class PlainTips final : public QObject {
+public:
+    using QObject::QObject;
+    bool eventFilter(QObject* watched, QEvent* e) override {
+        if(e->type() != QEvent::ToolTip) return false;
+        auto* w = qobject_cast<QWidget*>(watched);
+        if(!w || w->toolTip().isEmpty()) return false;
+        QToolTip::showText(static_cast<QHelpEvent*>(e)->globalPos(), Qt::convertFromPlainText(w->toolTip(), Qt::WhiteSpaceNormal), w);
+        return true;
+    }
+};
+
+}  // namespace
+
+// ============================================================================================================================================
+// ExplorerFdView
+// ============================================================================================================================================
+
+class ExplorerFdView::Private {
+public:
+    int hover = -1;
+    bool multi = false;
+    QPointer<QAbstractItemView> filtered;   // the child the filters are installed on
+};
+
+ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::DetailedListMode, parent), d(new Private) {
+    setObjectName(QStringLiteral("explorerFdView"));
+    setAcceptDrops(false);
+    setIconSize(Fm::FolderView::DetailedListMode, QSize(16, 16));
+    setIconSize(Fm::FolderView::CompactMode, QSize(16, 16));
+    setIconSize(Fm::FolderView::IconMode, QSize(48, 48));
+    setIconSize(Fm::FolderView::ThumbnailMode, QSize(48, 48));
+    setHiddenColumns({int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime), int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)});
+    dress();
+}
+
+ExplorerFdView::~ExplorerFdView() = default;
+
+bool ExplorerFdView::dark() const { return paletteDark(); }
+int ExplorerFdView::hoverRow() const { return d->hover; }
+ExplorerFdView::Plate ExplorerFdView::selectionPlate(bool focus) const {
+    const Plates p = platesFor(dark());
+    return focus ? Plate{p.selFill, p.selBorder} : Plate{p.blurFill, p.blurBorder};
+}
+ExplorerFdView::Plate ExplorerFdView::hoverPlate() const { return Plate{platesFor(dark()).hover, QColor()}; }
+
+void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) {
+    if(auto* old = childView()) {   // libfm deletes the child when the mode crosses list <-> tree: leave its events alone first
+        if(mode != viewMode()) { old->removeEventFilter(this); if(old->viewport()) old->viewport()->removeEventFilter(this); }
+    }
+    Fm::FolderView::setViewMode(mode);
+    dress();
+}
+
+void ExplorerFdView::setMultiSelection(bool on) {
+    d->multi = on;
+    if(auto* c = childView()) c->setSelectionMode(on ? QAbstractItemView::ExtendedSelection : QAbstractItemView::SingleSelection);
+}
+
+// Everything the dialog does to the child view libfm made (called again whenever libfm recreates it).
+void ExplorerFdView::dress() {
+    QAbstractItemView* child = childView();
+    if(!child) return;
+    const bool dk = dark();
+    QProxyStyle* local = nullptr;
+    for(QObject* o : child->children()) if((local = dynamic_cast<FdStyle*>(o))) break;
+    if(!local) {
+        local = new FdStyle(qApp->style()->objectName());
+        local->setParent(child);
+        child->setStyle(local);
+    }
+    child->viewport()->installEventFilter(this);
+    child->installEventFilter(this);
+    child->setMouseTracking(true);
+    child->viewport()->setMouseTracking(true);
+    child->setAttribute(Qt::WA_Hover, true);
+    // no drag out, no drop in (security 6): the list is a chooser, not a file manager
+    child->setDragEnabled(false);
+    child->setAcceptDrops(false);
+    child->viewport()->setAcceptDrops(false);
+    child->setDragDropMode(QAbstractItemView::NoDragDrop);
+    child->setSelectionMode(d->multi ? QAbstractItemView::ExtendedSelection : QAbstractItemView::SingleSelection);
+    child->setEditTriggers(QAbstractItemView::NoEditTriggers);   // only F2 / "Nova pasta" / the menu start an edit
+    PCManFM::explorerApplyContentTheme(child, dk);
+    child->setProperty("fdDark", dk);
+    if(QWidget* owner = child->parentWidget()) if(owner->layout()) owner->layout()->setContentsMargins(0, 0, 0, 0);   // the dialog's list has no 15 px indent
+    if(auto* tree = qobject_cast<QTreeView*>(child)) {
+        tree->setIndentation(0);
+        // every Details row is kRowHeight tall (the style answers it for any cell): Qt may measure ONE row (50 000 rows). Item 45(b): the cache is
+        // taken while the rows are laid out, so a tree that already laid them out without the flag lays them out again once.
+        const bool wasUniform = tree->uniformRowHeights();
+        tree->setUniformRowHeights(true);
+        if(!wasUniform && tree->model() && tree->model()->rowCount() > 0) tree->doItemsLayout();
+        QTimer::singleShot(0, this, [this] { healRows(); });
+        tree->header()->setStyle(local);
+        tree->header()->setSectionsClickable(true);
+        tree->header()->setHighlightSections(false);
+        tree->header()->setMouseTracking(true);
+        tree->header()->viewport()->setMouseTracking(true);
+        tree->header()->viewport()->setAttribute(Qt::WA_Hover, true);
+        tree->header()->setMinimumSectionSize(40);
+        tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+        PCManFM::explorerApplyDetailsOrder(tree);
+        // MEDIDO: Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80 (per visual column; 0 = hidden columns)
+        setCustomColumnWidths({kColName, kColDate, kColType, kColSize, 0, 0, 0, 0});
+    }
+}
+
+// uniformRowHeights caches -1 when the first layout ran before the header had its sections: heal it (no hover plate / no rect otherwise).
+void ExplorerFdView::healRows() {
+    auto* tree = qobject_cast<QTreeView*>(childView());
+    if(!tree || !tree->uniformRowHeights() || !tree->model() || tree->model()->rowCount() <= 0) return;
+    if(tree->visualRect(tree->model()->index(0, 0)).height() <= 0) tree->doItemsLayout();
+}
+
+void ExplorerFdView::contextMenuEvent(QContextMenuEvent* event) { event->accept(); }   // no menu of libfm, none of the app
+void ExplorerFdView::childDragEnterEvent(QDragEnterEvent* event) { event->ignore(); }
+void ExplorerFdView::childDragMoveEvent(QDragMoveEvent* event) { event->ignore(); }
+void ExplorerFdView::childDropEvent(QDropEvent* event) { event->ignore(); }
+
+void ExplorerFdView::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& info) {
+    if(type != ActivatedClick || !info) return;   // no menu on right / middle click, nothing is launched
+    const auto local = info->path().localPath();
+    if(!local) return;   // not a local item (phase 1: no remote places)
+    Q_EMIT itemActivated(QString::fromLocal8Bit(local.get()), info->isDir());
+}
+
+bool ExplorerFdView::event(QEvent* e) {
+    if(e->type() == QEvent::PaletteChange || e->type() == QEvent::ApplicationPaletteChange) {
+        // QApplication::setPalette re-resolves every palette AFTER this event: dress again one turn later (the sheet first, the palette second)
+        QTimer::singleShot(0, this, [this] {
+            if(QAbstractItemView* c = childView()) { if(c->property("fdDark").toBool() != dark()) { dress(); c->viewport()->update(); } }
+        });
+    }
+    return Fm::FolderView::event(e);
+}
+
+bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
+    QAbstractItemView* child = childView();
+    if(child && watched == child->viewport()) {
+        switch(e->type()) {
+        case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
+            const QPoint pos = e->type() == QEvent::MouseMove ? static_cast<QMouseEvent*>(e)->position().toPoint() : static_cast<QHoverEvent*>(e)->position().toPoint();
+            const QModelIndex idx = child->indexAt(pos);
+            const int row = idx.isValid() ? idx.row() : -1;
+            if(row != d->hover) { d->hover = row; child->setProperty("fdHoverRow", row + 1); child->viewport()->update(); }
+            break;
+        }
+        case QEvent::Leave: case QEvent::HoverLeave:
+            if(d->hover != -1) { d->hover = -1; child->setProperty("fdHoverRow", 0); child->viewport()->update(); }
+            break;
+        case QEvent::Paint:
+            if(auto* list = qobject_cast<QListView*>(child)) {
+                if(list->viewMode() == QListView::IconMode) {   // the icon modes light the whole item: plates under the delegate's icon and label
+                    child->setProperty("explorerHoverRow", d->hover + 1);
+                    QPainter p(child->viewport());
+                    PCManFM::explorerPaintCellPlates(list, &p, static_cast<QPaintEvent*>(e)->region());
+                }
+            }
+            break;
+        case QEvent::ChildAdded: {
+            QPointer<QObject> editor = static_cast<QChildEvent*>(e)->child();
+            ExplorerRename::EditorFilter::attach(this, editor.data());   // invalid-character balloon, extension / name-taken boxes
+            break;
+        }
+        default: break;
+        }
+    }
+    else if(child && watched == child && e->type() == QEvent::KeyPress) {
+        auto* k = static_cast<QKeyEvent*>(e);
+        const Qt::KeyboardModifiers m = k->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
+        const auto fire = [this](Key key) { Q_EMIT keyCommand(key); return true; };
+        if(m == Qt::AltModifier && k->key() == Qt::Key_Left) return fire(Key::Back);
+        if(m == Qt::AltModifier && k->key() == Qt::Key_Right) return fire(Key::Forward);
+        if(m == Qt::AltModifier && k->key() == Qt::Key_Up) return fire(Key::Up);
+        if(m == Qt::NoModifier && k->key() == Qt::Key_Backspace) return fire(Key::Up);
+        if(m == Qt::NoModifier && k->key() == Qt::Key_F2) return fire(Key::Rename);
+        if(m == Qt::NoModifier && k->key() == Qt::Key_Delete) return fire(Key::Delete);
+        if(m == Qt::NoModifier && k->key() == Qt::Key_F5) return fire(Key::Refresh);
+    }
+    return Fm::FolderView::eventFilter(watched, e);
+}
+
+// ============================================================================================================================================
+// ExplorerFdParts
+// ============================================================================================================================================
+
+class ExplorerFdParts::Private {
+public:
+    ExplorerFdParts* q = nullptr;
+    // children
+    QWidget* row = nullptr; QWidget* command = nullptr; QWidget* nav = nullptr;
+    Fm::PathBar* bar = nullptr;
+    QToolButton *back = nullptr, *forward = nullptr, *recent = nullptr, *up = nullptr;
+    QLineEdit* search = nullptr;
+    QToolButton *organize = nullptr, *newFolder = nullptr, *viewButton = nullptr;
+    QMenu *organizeMenu = nullptr, *viewMenu = nullptr, *layoutMenu = nullptr, *recentMenu = nullptr;
+    QAction *actCut = nullptr, *actCopy = nullptr, *actPaste = nullptr, *actUndo = nullptr, *actRedo = nullptr, *actSelectAll = nullptr, *actLayout = nullptr, *actOptions = nullptr,
+            *actDelete = nullptr, *actRename = nullptr, *actRemoveProps = nullptr, *actProps = nullptr, *actClose = nullptr, *actNavPane = nullptr;
+    Fm::SidePane* side = nullptr;
+    QLabel* emptyLabel = nullptr;
+    ExplorerFdView* view = nullptr;
+    // model
+    PCManFM::ExplorerFolderProxy* proxy = nullptr;
+    Fm::CachedFolderModel* model = nullptr;
+    std::shared_ptr<Fm::Folder> folder;
+    FdFilter filter;
+    QTimer searchTimer;
+    // state
+    QString current;                     // the folder shown (cleaned absolute path)
+    QStringList backList, forwardList;   // nearest last / nearest first
+    bool readOnly = false, multi = false, navVisible = true, errored = false, darkNow = false, themeQueued = false;
+    int errorCode = 0;
+    quint64 generation = 0;
+    ViewMode mode = ViewMode::Details;
+    QString pendingEdit;                 // the "Nova pasta" waiting for its row
+    int pendingTries = 0;
+    QTimer pendingTimer;
+
+    QStringList recentAll() const {
+        QStringList l;
+        for(int i = backList.size() - 1; i >= 0; --i) l << backList.at(i);
+        for(const QString& f : forwardList) l << f;
+        return l;
+    }
+
+    bool navigate(const QString& raw, bool record);
+    void leaveFolder();
+    void syncChrome();
+    void updateEmpty();
+    void applyFilter();
+    void applyTheme();
+    void buildAddressRow();
+    void buildCommandBar();
+    void buildNavPane();
+    void refreshOrganize();
+    void tryPendingEdit();
+    QString emptyMessage() const;
+    QString makeNewFolder();
+    int itemCountNow() const;
+};
+
+// ---- stylesheets of the two strips ---------------------------------------------------------------------------------------------------------
+namespace {
+
+QString rowSheet(bool dark) {
+    const auto& c = PCManFM::ExplorerTokens::chrome(dark);
+    const QString bg = dark ? QStringLiteral("#191919") : QStringLiteral("#FFFFFF");               // MEDIDO: faixa de navegação / campos
+    const QString border = dark ? QStringLiteral("#3A3A3A") : QStringLiteral("#D9D9D9");           // light MEDIDO (#D9D9D9); dark INFERIDO
+    return PCManFM::explorerStyleSheet(dark) + QStringLiteral(
+        "QWidget#explorerFdAddressRow { background:%1; }\n"
+        "QToolButton#explorerFdNav { background:transparent; border:0; border-radius:4px; padding:0; margin:0; min-height:0; }\n"
+        "QToolButton#explorerFdNav:hover:enabled { background:%2; }\n"
+        "QToolButton#explorerFdNav:pressed:enabled { background:%3; }\n"
+        "QToolButton#explorerFdNav::menu-indicator { image:none; width:0; }\n"
+        "QWidget#explorerAddress { background:%1; border:1px solid %4; border-radius:4px; }\n"
+        "QLineEdit#explorerFdSearch { background:%1; color:%5; border:1px solid %4; border-radius:4px; padding:0 6px; min-height:0; max-height:36px; selection-background-color:%6; selection-color:#ffffff; }\n"
+        "QLineEdit#explorerFdSearch:focus { border:1px solid #0078D4; }\n")
+        .arg(bg, QString::fromLatin1(c.navHover), QString::fromLatin1(c.navPressed), border, QString::fromLatin1(c.text), QString::fromLatin1(c.accent));
+}
+
+QString commandSheet(bool dark) {
+    const auto& c = PCManFM::ExplorerTokens::chrome(dark);
+    const QString bg = dark ? QStringLiteral("#202020") : QStringLiteral("#F5F6F7");               // MEDIDO (claro #F5F6F7, fio #E8E9EA; escuro #202020)
+    const QString line = dark ? QStringLiteral("#2B2B2B") : QStringLiteral("#E8E9EA");             // dark INFERIDO
+    const QString hover = dark ? QString::fromLatin1(c.cmdHover) : QStringLiteral("#DCEBF4");      // MEDIDO (claro): hover de Organizar
+    return QStringLiteral(
+        "QWidget#explorerFdCommandBar { background:%1; border:0; border-bottom:1px solid %2; }\n"
+        "QToolButton#explorerFdCmd { background:transparent; border:0; border-radius:4px; padding:0 8px; margin:0; min-height:0; color:%3; }\n"
+        "QToolButton#explorerFdCmd:hover:enabled { background:%4; }\n"
+        "QToolButton#explorerFdCmd:pressed:enabled { background:%5; }\n"
+        "QToolButton#explorerFdCmd:disabled { color:%6; }\n"
+        "QToolButton#explorerFdCmd[popupMode=\"2\"] { padding-right:20px; }\n"
+        "QToolButton#explorerFdCmd::menu-indicator { image:url(%7); width:8px; height:8px; subcontrol-origin:padding; subcontrol-position:right center; right:6px; }\n"
+        "QToolButton#explorerFdCmd[explorerNoIndicator=\"true\"]::menu-indicator { image:none; width:0; height:0; }\n")
+        .arg(bg, line, QString::fromLatin1(c.text), hover, QString::fromLatin1(c.cmdPressed), QString::fromLatin1(c.textDisabled),
+             PCManFM::ExplorerIcons::resourcePath(QStringLiteral("chevron-down"), dark));
+}
+
+QToolButton* flatButton(QWidget* parent, const char* name) {
+    auto* b = new QToolButton(parent);
+    b->setObjectName(QString::fromLatin1(name));
+    b->setAutoRaise(false);
+    b->setFocusPolicy(Qt::TabFocus);
+    return b;
+}
+
+}  // namespace
+
+void ExplorerFdParts::Private::buildAddressRow() {
+    row = new QWidget(q);
+    row->setObjectName(QStringLiteral("explorerFdAddressRow"));
+    row->setAttribute(Qt::WA_StyledBackground, true);
+    auto* tips = new PlainTips(row);
+    const auto nav = [&](QToolButton*& b, const QString& icon, const QString& accessible) {
+        b = flatButton(row, "explorerFdNav");
+        b->setIconSize(QSize(16, 16));
+        b->setIcon(PCManFM::ExplorerIcons::icon(icon));
+        b->setAccessibleName(accessible);
+        b->installEventFilter(tips);
+    };
+    nav(back, QStringLiteral("back"), QCoreApplication::translate("ExplorerFileDialog", "Voltar"));
+    nav(forward, QStringLiteral("forward"), QCoreApplication::translate("ExplorerFileDialog", "Avançar"));
+    nav(recent, QStringLiteral("chevron-down"), QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
+    nav(up, QStringLiteral("up"), QCoreApplication::translate("ExplorerFileDialog", "Subir"));
+    recent->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
+    forward->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Avançar (Alt + Seta para a Direita)"));
+    recentMenu = new QMenu(recent);
+    PCManFM::ExplorerAnimation::styleMenu(recentMenu);
+    recent->setMenu(recentMenu);
+    recent->setPopupMode(QToolButton::InstantPopup);
+    QObject::connect(recentMenu, &QMenu::aboutToShow, q, [this] {
+        recentMenu->clear();
+        for(const QString& path : recentAll()) {
+            QAction* a = recentMenu->addAction(noMnemonic(safe(path)));
+            QObject::connect(a, &QAction::triggered, q, [this, path] { navigate(path, true); });
+        }
+        if(recentMenu->isEmpty()) recentMenu->addAction(QCoreApplication::translate("ExplorerFileDialog", "(nenhum)"))->setEnabled(false);
+    });
+    QObject::connect(back, &QToolButton::clicked, q, [this] { q->goBack(); });
+    QObject::connect(forward, &QToolButton::clicked, q, [this] { q->goForward(); });
+    QObject::connect(up, &QToolButton::clicked, q, [this] { q->goUp(); });
+
+    bar = new Fm::PathBar(row);
+    bar->setObjectName(QStringLiteral("explorerAddress"));
+    bar->setAttribute(Qt::WA_StyledBackground, true);
+    bar->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Barra de endereços"));
+    PCManFM::explorerPolishAddress(bar);
+    QObject::connect(bar, &Fm::PathBar::chdir, q, [this](const Fm::FilePath& p) {
+        const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
+        if(!local) return;   // phase 1: local folders only (no sftp / smb / computer:///)
+        navigate(QString::fromLocal8Bit(local.get()), true);
+    });
+    if(auto* edit = bar->findChild<Fm::PathEdit*>()) {
+        QPointer<Fm::PathEdit> guard(edit);
+        QObject::connect(edit, &QLineEdit::returnPressed, q, [this, guard] { if(guard) Q_EMIT q->currentPathEdited(guard->text()); });
+    }
+
+    search = new QLineEdit(row);
+    search->setObjectName(QStringLiteral("explorerFdSearch"));
+    search->setClearButtonEnabled(true);
+    search->addAction(PCManFM::ExplorerIcons::icon(QStringLiteral("search")), QLineEdit::TrailingPosition);
+    search->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar"));
+    searchTimer.setSingleShot(true);
+    searchTimer.setInterval(150);   // debounce: the filter is one O(n) pass, not one per key
+    QObject::connect(search, &QLineEdit::textChanged, q, [this] { searchTimer.start(); });
+    QObject::connect(&searchTimer, &QTimer::timeout, q, [this] {
+        if(filter.search == search->text()) return;
+        filter.search = search->text();
+        applyFilter();
+    });
+
+    new ResizeHook(row, [this] {
+        const int w = row->width();
+        back->setGeometry(4, 11, 32, 32);
+        forward->setGeometry(36, 11, 32, 32);
+        recent->setGeometry(68, 11, 32, 32);
+        up->setGeometry(100, 11, 36, 36);
+        const int barW = qMax(100, w - 4 - 96 - 36 - 1 - 11 - kSearchWidth - 11);
+        bar->setGeometry(137, 10, barW, kAddressBarHeight);
+        search->setGeometry(w - 11 - kSearchWidth, 9, kSearchWidth, kSearchHeight);
+    });
+}
+
+void ExplorerFdParts::Private::buildCommandBar() {
+    command = new QWidget(q);
+    command->setObjectName(QStringLiteral("explorerFdCommandBar"));
+    command->setAttribute(Qt::WA_StyledBackground, true);
+    const auto cmd = [&](const QString& text) {
+        QToolButton* b = flatButton(command, "explorerFdCmd");
+        b->setText(text);
+        b->setToolButtonStyle(Qt::ToolButtonTextOnly);
+        return b;
+    };
+    organize = cmd(QCoreApplication::translate("ExplorerFileDialog", "Organizar"));
+    newFolder = cmd(QCoreApplication::translate("ExplorerFileDialog", "Nova pasta"));
+    viewButton = cmd(QString());
+    viewButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    viewButton->setIconSize(QSize(16, 16));
+    viewButton->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("view")));
+    viewButton->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Modo de exibição"));
+    viewButton->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Modo de exibição"));
+    viewButton->installEventFilter(new PlainTips(viewButton));
+
+    // ---- Organizar: the 13 items in the MEASURED order (round2/A); the states follow the selection (see refreshOrganize) ----
+    organizeMenu = new QMenu(organize);
+    PCManFM::ExplorerAnimation::styleMenu(organizeMenu);
+    const auto item = [&](const QString& text, const char* icon) {
+        QAction* a = organizeMenu->addAction(text);
+        if(icon) a->setIcon(PCManFM::ExplorerIcons::icon(QString::fromLatin1(icon)));
+        return a;
+    };
+    actCut = item(QCoreApplication::translate("ExplorerFileDialog", "Recortar"), "cut");
+    actCopy = item(QCoreApplication::translate("ExplorerFileDialog", "Copiar"), "copy");
+    actPaste = item(QCoreApplication::translate("ExplorerFileDialog", "Colar"), "paste");
+    actUndo = item(QCoreApplication::translate("ExplorerFileDialog", "Desfazer"), nullptr);
+    actRedo = item(QCoreApplication::translate("ExplorerFileDialog", "Refazer"), nullptr);
+    organizeMenu->addSeparator();
+    actSelectAll = item(QCoreApplication::translate("ExplorerFileDialog", "Selecionar tudo"), nullptr);
+    organizeMenu->addSeparator();
+    layoutMenu = new QMenu(organizeMenu);
+    PCManFM::ExplorerAnimation::styleMenu(layoutMenu);
+    actNavPane = layoutMenu->addAction(QCoreApplication::translate("ExplorerFileDialog", "Painel de navegação"));
+    actNavPane->setCheckable(true);
+    actNavPane->setChecked(true);
+    actLayout = organizeMenu->addMenu(layoutMenu);
+    actLayout->setText(QCoreApplication::translate("ExplorerFileDialog", "Layout"));
+    actOptions = item(QCoreApplication::translate("ExplorerFileDialog", "Opções"), nullptr);
+    organizeMenu->addSeparator();
+    actDelete = item(QCoreApplication::translate("ExplorerFileDialog", "Excluir"), "delete");
+    actRename = item(QCoreApplication::translate("ExplorerFileDialog", "Renomear"), "rename");
+    actRemoveProps = item(QCoreApplication::translate("ExplorerFileDialog", "Remover propriedades"), nullptr);
+    actProps = item(QCoreApplication::translate("ExplorerFileDialog", "Propriedades"), "properties");
+    organizeMenu->addSeparator();
+    actClose = item(QCoreApplication::translate("ExplorerFileDialog", "Fechar"), nullptr);
+    organize->setMenu(organizeMenu);
+    organize->setPopupMode(QToolButton::InstantPopup);
+    QObject::connect(organizeMenu, &QMenu::aboutToShow, q, [this] { refreshOrganize(); });
+
+    QObject::connect(actCut, &QAction::triggered, q, [this] { if(!readOnly) Fm::cutFilesToClipboard(view->selectedFilePaths()); });
+    QObject::connect(actCopy, &QAction::triggered, q, [this] { Fm::copyFilesToClipboard(view->selectedFilePaths()); });
+    QObject::connect(actPaste, &QAction::triggered, q, [this] {
+        if(!readOnly && folder && !isRemote(current)) Fm::pasteFilesFromClipboard(folder->path(), q->window());
+    });
+    QObject::connect(actSelectAll, &QAction::triggered, q, [this] { if(multi) view->selectAll(); });
+    QObject::connect(actNavPane, &QAction::toggled, q, [this](bool on) { q->setNavigationPaneVisible(on); });
+    QObject::connect(actDelete, &QAction::triggered, q, [this] { if(!readOnly) q->view()->keyCommand(ExplorerFdView::Key::Delete); });
+    QObject::connect(actRename, &QAction::triggered, q, [this] { if(!readOnly) q->view()->keyCommand(ExplorerFdView::Key::Rename); });
+    QObject::connect(actProps, &QAction::triggered, q, [this] {
+        const auto files = view->selectedFiles();
+        if(!files.empty()) PCManFM::showExplorerProperties(files, q->window());
+        else if(auto info = view->folderInfo()) PCManFM::showExplorerProperties(info, q->window());
+    });
+
+    QObject::connect(newFolder, &QToolButton::clicked, q, [this] { q->createNewFolder(); });
+
+    // ---- modo de exibição (MEDIDO: menu with extra grandes, grandes, médios, pequenos, Lista, Detalhes (+ Blocos, Conteúdo: libfm has no layout)) ----
+    viewMenu = new QMenu(viewButton);
+    PCManFM::ExplorerAnimation::styleMenu(viewMenu);
+    auto* group = new QActionGroup(viewMenu);
+    struct Mode { const char* text; ViewMode mode; Fm::FolderView::ViewMode libfm; int icon; };
+    static const Mode modes[] = {
+        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones extra grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 128}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 96},
+        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones médios"), ViewMode::Icons, Fm::FolderView::IconMode, 48}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones pequenos"), ViewMode::List, Fm::FolderView::CompactMode, 16},
+        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Lista"), ViewMode::List, Fm::FolderView::CompactMode, 16}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Detalhes"), ViewMode::Details, Fm::FolderView::DetailedListMode, 16}};
+    for(const Mode& m : modes) {
+        QAction* a = viewMenu->addAction(QCoreApplication::translate("ExplorerFileDialog", m.text));
+        a->setCheckable(true);
+        a->setActionGroup(group);
+        a->setChecked(m.mode == ViewMode::Details);
+        QObject::connect(a, &QAction::triggered, q, [this, m] {
+            mode = m.mode;
+            view->setIconSize(m.libfm, QSize(m.icon, m.icon));
+            view->setMode(m.libfm);
+            if(emptyLabel && view->childView()) emptyLabel->setParent(view->childView()->viewport());
+            updateEmpty();
+        });
+    }
+    viewButton->setMenu(viewMenu);
+    viewButton->setPopupMode(QToolButton::InstantPopup);
+
+    new ResizeHook(command, [this] {
+        organize->setGeometry(3, 2, 95, 26);
+        newFolder->setGeometry(98, 2, 89, 26);
+        viewButton->setGeometry(command->width() - 128, 2, 55, 26);   // Windows keeps the preview-pane and help buttons to its right (not built)
+    });
+    refreshOrganize();
+}
+
+void ExplorerFdParts::Private::refreshOrganize() {
+    const bool any = view && view->hasSelection();
+    const bool clipFiles = QApplication::clipboard() && QApplication::clipboard()->mimeData() && QApplication::clipboard()->mimeData()->hasUrls();
+    actCut->setEnabled(any && !readOnly);
+    actCopy->setEnabled(any);
+    actPaste->setEnabled(!readOnly && clipFiles && folder);
+    actUndo->setEnabled(false);          // MEDIDO: always disabled (nothing to undo in a dialog)
+    actRedo->setEnabled(false);
+    actSelectAll->setEnabled(multi && itemCountNow() > 0);   // MEDIDO: disabled; enabled here only where it selects (ExistingFiles): divergence, see the doc
+    actLayout->setEnabled(true);
+    actOptions->setEnabled(false);       // MEDIDO: disabled
+    actDelete->setEnabled(any && !readOnly);
+    actRename->setEnabled(any && !readOnly);
+    actRemoveProps->setEnabled(false);   // MEDIDO: enabled for a file; not built (no property writer): disabled, documented divergence
+    actProps->setEnabled(true);
+    actClose->setEnabled(false);         // MEDIDO: disabled in every state
+}
+
+void ExplorerFdParts::Private::buildNavPane() {
+    nav = new QWidget(q);
+    nav->setObjectName(QStringLiteral("explorerFdNavPane"));
+    nav->setFixedWidth(kNavPaneWidth);
+    auto* lay = new QVBoxLayout(nav);
+    lay->setContentsMargins(0, 0, 0, 0);
+    side = new Fm::SidePane(nav);
+    lay->addWidget(side);
+    if(auto* combo = side->findChild<QComboBox*>()) combo->hide();
+    if(side->layout()) side->layout()->setContentsMargins(0, 0, 0, 0);
+    side->setIconSize(QSize(16, 16));
+    side->setMode(Fm::SidePane::ModePlaces);
+    PCManFM::setupExplorerNav(side, nullptr);
+    PCManFM::applyExplorerNavStyle(side, nullptr, paletteDark());
+    // the pane navigates and nothing else: no menu (mount / eject / hide / delete / properties), no drag out, no drop in
+    if(QTreeView* tree = PCManFM::explorerNavTree(side)) {
+        tree->setAcceptDrops(false);
+        tree->viewport()->setAcceptDrops(false);
+        tree->setDragEnabled(false);
+        tree->setDragDropMode(QAbstractItemView::NoDragDrop);
+        tree->setContextMenuPolicy(Qt::PreventContextMenu);
+        tree->viewport()->setContextMenuPolicy(Qt::PreventContextMenu);
+    }
+    QObject::connect(side, &Fm::SidePane::chdirRequested, q, [this](int type, const Fm::FilePath& p) {
+        if(type != 0) return;                      // no new tab / window in a dialog
+        if(p.hasUriScheme("computer")) { navigate(QStringLiteral("/"), true); return; }   // "Este Computador" = the root of the file system (no drives page)
+        const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
+        if(local) navigate(QString::fromLocal8Bit(local.get()), true);   // trash:/// network:/// and other places: phase 1 has no remote / virtual folders
+    });
+    // MEDIDO (round2/D): the Windows tree opens scrolled so that "Vídeos" is the first row. Done only when the scroll range lets the row land
+    // exactly on the top (a clamped scroll would cut a row in half).
+    QTimer::singleShot(60, q, [this] {
+        QTreeView* tree = PCManFM::explorerNavTree(side);
+        if(!tree) return;
+        const QString videos = QCoreApplication::translate("PCManFM::ExplorerNav", "Vídeos");
+        for(int r = 0; r < tree->model()->rowCount(); ++r) {
+            const QModelIndex idx = tree->model()->index(r, 0);
+            if(idx.data().toString() != videos) continue;
+            const int target = tree->verticalScrollBar()->value() + tree->visualRect(idx).top();
+            if(target > 0 && target <= tree->verticalScrollBar()->maximum()) tree->verticalScrollBar()->setValue(target);
+            break;
+        }
+    });
+}
+
+// ---- ExplorerFdParts ------------------------------------------------------------------------------------------------------------------------
+
+ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Private) {
+    d->q = this;
+    setObjectName(QStringLiteral("explorerFdParts"));
+    d->darkNow = paletteDark();
+    d->proxy = new PCManFM::ExplorerFolderProxy(this);
+    d->proxy->setShowHidden(false);
+    d->proxy->setShowThumbnails(false);   // no thumbnails: nothing is read from a file to draw its icon
+    d->proxy->setFolderFirst(true);
+    d->proxy->addFilter(&d->filter);
+    d->view = new ExplorerFdView(this);
+    d->view->setModel(d->proxy);
+    d->proxy->sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
+    d->emptyLabel = new QLabel(d->view->childView()->viewport());
+    d->emptyLabel->setObjectName(QStringLiteral("explorerFdEmptyLabel"));
+    d->emptyLabel->setTextFormat(Qt::PlainText);
+    d->emptyLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
+    d->emptyLabel->hide();
+    d->buildAddressRow();
+    d->buildCommandBar();
+    d->buildNavPane();
+
+    new ResizeHook(this, [this] {
+        const int w = width(), h = height();
+        d->row->setGeometry(0, 0, w, kAddressRowHeight);
+        d->command->setGeometry(0, kAddressRowHeight, w, kCommandBarHeight);
+        const int top = kAddressRowHeight + kCommandBarHeight;
+        d->nav->setVisible(d->navVisible);
+        if(d->navVisible) d->nav->setGeometry(2, top, kNavPaneWidth, qMax(0, h - top));
+        const int left = d->navVisible ? 160 : 2;
+        d->view->setGeometry(left, top, qMax(0, w - left), qMax(0, h - top));
+    });
+
+    connect(d->view, &ExplorerFdView::itemActivated, this, [this](const QString& path, bool isDir) {
+        Q_EMIT activated(path, isDir);
+        if(isDir) QTimer::singleShot(0, this, [this, path] { d->navigate(path, true); });   // a folder is entered; the owner may also act on `activated`
+    });
+    connect(d->view, &Fm::FolderView::selChanged, this, [this] { d->refreshOrganize(); Q_EMIT selectionChanged(); });
+    connect(d->view, &ExplorerFdView::keyCommand, this, [this](ExplorerFdView::Key key) {
+        switch(key) {
+        case ExplorerFdView::Key::Back: goBack(); break;
+        case ExplorerFdView::Key::Forward: goForward(); break;
+        case ExplorerFdView::Key::Up: goUp(); break;
+        case ExplorerFdView::Key::Refresh: if(d->folder) d->folder->reload(); break;
+        case ExplorerFdView::Key::Rename:
+            if(!d->readOnly && d->view->childView()->currentIndex().isValid() && d->view->hasSelection()) d->view->childView()->edit(d->view->childView()->currentIndex());
+            break;
+        case ExplorerFdView::Key::Delete:
+            if(!d->readOnly && d->view->hasSelection() && d->folder && !isRemote(d->current)) PCManFM::ExplorerFilePrompts::trashFiles(d->view->selectedFilePaths(), true, window());
+            break;
+        }
+    });
+    const auto kick = [this] { d->updateEmpty(); d->tryPendingEdit(); };
+    connect(d->proxy, &QAbstractItemModel::rowsInserted, this, kick);
+    connect(d->proxy, &QAbstractItemModel::rowsRemoved, this, kick);
+    connect(d->proxy, &QAbstractItemModel::modelReset, this, kick);
+    connect(d->proxy, &QAbstractItemModel::layoutChanged, this, kick);
+    d->pendingTimer.setSingleShot(true);
+    d->pendingTimer.setInterval(50);
+    connect(&d->pendingTimer, &QTimer::timeout, this, [this] { d->tryPendingEdit(); });
+
+    // keyboard: Alt+Left / Right / Up anywhere in the parts, F4 edits the address, Ctrl+E reaches the search box (Windows; Ctrl+L and Alt+D do nothing there)
+    const auto key = [this](const QKeySequence& seq, std::function<void()> fn) {
+        auto* sc = new QShortcut(seq, this);
+        sc->setContext(Qt::WidgetWithChildrenShortcut);
+        connect(sc, &QShortcut::activated, this, std::move(fn));
+    };
+    key(QKeySequence(Qt::ALT | Qt::Key_Left), [this] { goBack(); });
+    key(QKeySequence(Qt::ALT | Qt::Key_Right), [this] { goForward(); });
+    key(QKeySequence(Qt::ALT | Qt::Key_Up), [this] { goUp(); });
+    key(QKeySequence(Qt::Key_F4), [this] { d->bar->openEditor(); });
+    key(QKeySequence(Qt::CTRL | Qt::Key_E), [this] { d->search->setFocus(); d->search->selectAll(); });
+
+    d->applyTheme();
+    resize(704, 400);
+}
+
+ExplorerFdParts::~ExplorerFdParts() {
+    d->pendingTimer.stop();
+    d->searchTimer.stop();
+    d->leaveFolder();
+    d->proxy->removeFilter(&d->filter);
+}
+
+void ExplorerFdParts::Private::applyTheme() {
+    darkNow = paletteDark();
+    row->setStyleSheet(rowSheet(darkNow));
+    command->setStyleSheet(commandSheet(darkNow));
+    back->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("back")));
+    forward->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("forward")));
+    recent->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("chevron-down")));
+    up->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("up")));
+    viewButton->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("view")));
+    PCManFM::applyExplorerNavStyle(side, nullptr, darkNow);
+    QPalette p = emptyLabel->palette();
+    p.setColor(QPalette::WindowText, PCManFM::explorerContentTokens(darkNow).secondaryText);
+    emptyLabel->setPalette(p);
+}
+
+void ExplorerFdParts::changeEvent(QEvent* e) {
+    QWidget::changeEvent(e);
+    if(e->type() == QEvent::PaletteChange || e->type() == QEvent::StyleChange) {
+        if(!d->themeQueued) {
+            d->themeQueued = true;   // QApplication::setPalette re-resolves palettes after this event: sheets first, one turn later
+            QTimer::singleShot(0, this, [this] { d->themeQueued = false; if(paletteDark() != d->darkNow) d->applyTheme(); });
+        }
+    }
+}
+
+// ---- navigation ----------------------------------------------------------------------------------------------------------------------------
+
+void ExplorerFdParts::Private::leaveFolder() {
+    ++generation;
+    if(folder) QObject::disconnect(folder.get(), nullptr, q, nullptr);
+    if(model) {
+        proxy->setSourceModel(nullptr);
+        model->unref();
+        model = nullptr;
+    }
+    folder.reset();
+}
+
+bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
+    const QString path = QDir::cleanPath(raw);
+    if(path.isEmpty() || !QDir::isAbsolutePath(path)) return false;
+    if(path == current && folder) return true;
+    if(isRemote(path)) return false;   // phase 1: no remote places, and never a stat / open on a mount that may not answer
+    errored = false; errorCode = 0;
+    leaveFolder();
+    const quint64 gen = generation;
+    const QByteArray local = path.toLocal8Bit();
+    folder = Fm::Folder::fromPath(Fm::FilePath::fromLocalPath(local.constData()));
+    const QPointer<ExplorerFdParts> self(q);
+    QObject::connect(folder.get(), &Fm::Folder::finishLoading, q, [this, gen] { if(gen == generation) { updateEmpty(); tryPendingEdit(); } });
+    QObject::connect(folder.get(), &Fm::Folder::error, q, [self, this, gen](const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity, Fm::Job::ErrorAction&) {
+        const int code = err.domain() == G_IO_ERROR ? err.code() : -1;   // the default answer of the job stays: no box of libfm opens from here
+        QMetaObject::invokeMethod(self.data(), [self, this, gen, code] { if(self && gen == generation) { errored = true; errorCode = code; updateEmpty(); } }, Qt::QueuedConnection);
+    });
+    model = Fm::CachedFolderModel::modelFromFolder(folder);
+    model->setShowFullName(true);
+    proxy->setSourceModel(model);
+    if(record && !current.isEmpty() && current != path) {
+        backList << current;
+        while(backList.size() > 200) backList.removeFirst();
+        forwardList.clear();
+    }
+    current = path;
+    if(!filter.search.isEmpty() || !search->text().isEmpty()) {   // a search belongs to the folder it was typed in
+        searchTimer.stop();
+        search->blockSignals(true); search->clear(); search->blockSignals(false);
+        filter.search.clear();
+        proxy->updateFilters();
+    }
+    syncChrome();
+    updateEmpty();
+    Q_EMIT q->directoryChanged(path);
+    return true;
+}
+
+void ExplorerFdParts::Private::syncChrome() {
+    const QByteArray local = current.toLocal8Bit();
+    const Fm::FilePath fp = Fm::FilePath::fromLocalPath(local.constData());
+    bar->setPath(fp);
+    side->setCurrentPath(fp);
+    search->setPlaceholderText(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar em %1").arg(safe(folderLabel(current))));
+    back->setEnabled(!backList.isEmpty());
+    forward->setEnabled(!forwardList.isEmpty());
+    up->setEnabled(q->canGoUp());
+    back->setToolTip(backList.isEmpty() ? QCoreApplication::translate("ExplorerFileDialog", "Voltar (Alt + Seta para a Esquerda)")
+                                        : QCoreApplication::translate("ExplorerFileDialog", "Voltar para %1 (Alt + Seta para a Esquerda)").arg(safe(folderLabel(backList.last()))));
+    const int slash = current.lastIndexOf(QLatin1Char('/'));
+    const QString parent = slash <= 0 ? QStringLiteral("/") : current.left(slash);
+    up->setToolTip(q->canGoUp() ? QCoreApplication::translate("ExplorerFileDialog", "Subir para \"%1\" (Alt + Seta para Cima)").arg(safe(folderLabel(parent))) : QCoreApplication::translate("ExplorerFileDialog", "Subir (Alt + Seta para Cima)"));
+}
+
+void ExplorerFdParts::setDirectory(const QString& path) { d->navigate(path, true); }
+QString ExplorerFdParts::directory() const { return d->current; }
+bool ExplorerFdParts::canGoBack() const { return !d->backList.isEmpty(); }
+bool ExplorerFdParts::canGoForward() const { return !d->forwardList.isEmpty(); }
+bool ExplorerFdParts::canGoUp() const { return !d->current.isEmpty() && d->current != QLatin1String("/"); }
+QStringList ExplorerFdParts::backHistory() const { QStringList l; for(int i = d->backList.size() - 1; i >= 0; --i) l << d->backList.at(i); return l; }
+
+void ExplorerFdParts::goBack() {
+    if(d->backList.isEmpty()) return;
+    const QString target = d->backList.takeLast();
+    const QString from = d->current;
+    if(d->navigate(target, false)) d->forwardList.prepend(from);
+    else d->backList << target;
+    d->syncChrome();
+}
+void ExplorerFdParts::goForward() {
+    if(d->forwardList.isEmpty()) return;
+    const QString target = d->forwardList.takeFirst();
+    const QString from = d->current;
+    if(d->navigate(target, false)) d->backList << from;
+    else d->forwardList.prepend(target);
+    d->syncChrome();
+}
+void ExplorerFdParts::goUp() {
+    if(!canGoUp()) return;
+    const int slash = d->current.lastIndexOf(QLatin1Char('/'));
+    d->navigate(slash <= 0 ? QStringLiteral("/") : d->current.left(slash), true);
+}
+
+// ---- selection / filters ------------------------------------------------------------------------------------------------------------------
+
+QStringList ExplorerFdParts::selection() const {
+    QStringList out;
+    for(const Fm::FilePath& p : d->view->selectedFilePaths()) {
+        const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
+        if(local) out << QString::fromLocal8Bit(local.get());
+    }
+    return out;
+}
+
+void ExplorerFdParts::Private::applyFilter() {
+    proxy->updateFilters();
+    updateEmpty();
+}
+
+void ExplorerFdParts::setNameFilter(const ExplorerFd::NameFilter& filter) { d->filter.filter = filter; d->applyFilter(); }
+void ExplorerFdParts::setShowOnlyDirs(bool on) { d->filter.onlyDirs = on; d->applyFilter(); }
+bool ExplorerFdParts::showOnlyDirs() const { return d->filter.onlyDirs; }
+void ExplorerFdParts::setMultiSelection(bool on) { d->multi = on; d->view->setMultiSelection(on); d->refreshOrganize(); }
+void ExplorerFdParts::setReadOnly(bool on) { d->readOnly = on; d->newFolder->setEnabled(!on); d->refreshOrganize(); }
+void ExplorerFdParts::setSearchText(const QString& text) {
+    d->searchTimer.stop();
+    d->search->setText(text);   // (starts the debounce, stopped right below: this call applies at once)
+    d->searchTimer.stop();
+    if(d->filter.search != text) { d->filter.search = text; d->applyFilter(); }
+}
+QString ExplorerFdParts::searchText() const { return d->search->text(); }
+
+void ExplorerFdParts::setViewMode(ViewMode mode) {
+    const int index = mode == ViewMode::Details ? 5 : (mode == ViewMode::List ? 4 : 2);   // Detalhes / Lista / Ícones médios
+    if(QAction* a = d->viewMenu->actions().value(index)) a->trigger();
+}
+ExplorerFdParts::ViewMode ExplorerFdParts::viewMode() const { return d->mode; }
 ExplorerFdView* ExplorerFdParts::view() const { return d->view; }
-bool ExplorerFdParts::canGoBack() const { return false; }
-bool ExplorerFdParts::canGoForward() const { return false; }
-bool ExplorerFdParts::canGoUp() const { return false; }
-void ExplorerFdParts::goBack() {}
-void ExplorerFdParts::goForward() {}
-void ExplorerFdParts::goUp() {}
-QStringList ExplorerFdParts::backHistory() const { return {}; }
-QString ExplorerFdParts::createNewFolder() { return {}; }
-void ExplorerFdParts::setNavigationPaneVisible(bool) {}
-bool ExplorerFdParts::navigationPaneVisible() const { return false; }
-QString ExplorerFdParts::emptyText() const { return {}; }
-QStringList ExplorerFdParts::visibleNames() const { return {}; }
-int ExplorerFdParts::itemCount() const { return 0; }
-bool ExplorerFdParts::isLoading() const { return false; }
-QWidget* ExplorerFdParts::addressRow() const { return nullptr; }
-QWidget* ExplorerFdParts::commandBar() const { return nullptr; }
-QWidget* ExplorerFdParts::navPane() const { return nullptr; }
-QTreeView* ExplorerFdParts::navTree() const { return nullptr; }
-Fm::PathBar* ExplorerFdParts::pathBar() const { return nullptr; }
-QToolButton* ExplorerFdParts::backButton() const { return nullptr; }
-QToolButton* ExplorerFdParts::forwardButton() const { return nullptr; }
-QToolButton* ExplorerFdParts::recentButton() const { return nullptr; }
-QToolButton* ExplorerFdParts::upButton() const { return nullptr; }
-QLineEdit* ExplorerFdParts::searchBox() const { return nullptr; }
-QToolButton* ExplorerFdParts::organizeButton() const { return nullptr; }
-QToolButton* ExplorerFdParts::newFolderButton() const { return nullptr; }
-QToolButton* ExplorerFdParts::viewModeButton() const { return nullptr; }
-QMenu* ExplorerFdParts::organizeMenu() const { return nullptr; }
-QMenu* ExplorerFdParts::viewMenu() const { return nullptr; }
-void ExplorerFdParts::changeEvent(QEvent* e) { QWidget::changeEvent(e); }
+
+// ---- command bar ----------------------------------------------------------------------------------------------------------------------------
+
+QString ExplorerFdParts::createNewFolder() { return d->makeNewFolder(); }
+
+QString ExplorerFdParts::Private::makeNewFolder() {
+    if(readOnly || current.isEmpty() || !folder || isRemote(current)) return QString();
+    const QString base = QCoreApplication::translate("ExplorerFileDialog", "Nova pasta");
+    for(int n = 1; n < 1000; ++n) {
+        const QString name = n == 1 ? base : QStringLiteral("%1 (%2)").arg(base).arg(n);   // MEDIDO: "Nova pasta"; the numbered form is Windows'
+        GError* err = nullptr;
+        if(folder->makeDirectory(name.toUtf8().constData(), &err)) {
+            const QString path = (current == QLatin1String("/") ? QString() : current) + QLatin1Char('/') + name;
+            pendingEdit = path;
+            pendingTries = 0;
+            tryPendingEdit();
+            return path;
+        }
+        const bool exists = err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_EXISTS;
+        if(err) g_error_free(err);
+        if(!exists) return QString();
+    }
+    return QString();
+}
+
+// The new folder reaches the list through the file monitor: wait for its row, then select it and open the editor with the whole name selected.
+void ExplorerFdParts::Private::tryPendingEdit() {
+    if(pendingEdit.isEmpty()) return;
+    const QByteArray local = pendingEdit.toLocal8Bit();
+    const QModelIndex idx = proxy->indexFromPath(Fm::FilePath::fromLocalPath(local.constData()));
+    if(!idx.isValid()) {
+        if(++pendingTries > 80) pendingEdit.clear();   // filtered out or lost: give up silently after ~4 s
+        else pendingTimer.start();
+        return;
+    }
+    pendingEdit.clear();
+    QAbstractItemView* c = view->childView();
+    c->setFocus(Qt::OtherFocusReason);
+    c->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    c->scrollTo(idx);
+    c->edit(idx);
+}
+
+void ExplorerFdParts::setNavigationPaneVisible(bool on) {
+    d->navVisible = on;
+    if(d->actNavPane->isChecked() != on) { QSignalBlocker b(d->actNavPane); d->actNavPane->setChecked(on); }
+    d->nav->setVisible(on);
+    QResizeEvent ev(size(), size());
+    QCoreApplication::sendEvent(this, &ev);
+}
+bool ExplorerFdParts::navigationPaneVisible() const { return d->navVisible; }
+
+// ---- what the user sees ----------------------------------------------------------------------------------------------------------------------
+
+int ExplorerFdParts::Private::itemCountNow() const { return proxy ? proxy->rowCount() : 0; }
+
+QString ExplorerFdParts::Private::emptyMessage() const {
+    if(!folder) return QString();
+    if(errored) {
+        switch(errorCode) {
+        case G_IO_ERROR_PERMISSION_DENIED: return QCoreApplication::translate("ExplorerFileDialog", "Você não tem permissão para acessar esta pasta.");   // INFERIDO
+        case G_IO_ERROR_NOT_FOUND: return QCoreApplication::translate("ExplorerFileDialog", "O caminho não existe.");                                       // MEDIDO (round2/C, the same sentence)
+        case G_IO_ERROR_NOT_DIRECTORY: return QCoreApplication::translate("ExplorerFileDialog", "O caminho não é uma pasta.");                              // INFERIDO
+        default: return QCoreApplication::translate("ExplorerFileDialog", "Não foi possível abrir esta pasta.");                                           // INFERIDO
+        }
+    }
+    if(!folder->isLoaded() || proxy->rowCount() > 0) return QString();
+    const bool filtered = !filter.search.isEmpty() || !filter.filter.patterns.isEmpty() || filter.onlyDirs;
+    if(filtered && model && model->rowCount() > 0) return QCoreApplication::translate("ExplorerFileDialog", "Nenhum item corresponde à pesquisa.");   // MEDIDO (behaviors 5, round2/E)
+    return QCoreApplication::translate("ExplorerFileDialog", "Esta pasta está vazia.");                                                                    // INFERIDO (the VM text was lost, round2/E)
+}
+
+void ExplorerFdParts::Private::updateEmpty() {
+    if(!emptyLabel || !view->childView()) return;
+    if(emptyLabel->parentWidget() != view->childView()->viewport()) emptyLabel->setParent(view->childView()->viewport());
+    const QString text = emptyMessage();
+    emptyLabel->setText(text);
+    if(text.isEmpty()) { emptyLabel->hide(); return; }
+    emptyLabel->adjustSize();
+    emptyLabel->move((view->childView()->viewport()->width() - emptyLabel->width()) / 2, 10);
+    emptyLabel->show();
+    emptyLabel->raise();
+}
+
+QString ExplorerFdParts::emptyText() const { return d->emptyMessage(); }
+int ExplorerFdParts::itemCount() const { return d->itemCountNow(); }
+bool ExplorerFdParts::isLoading() const { return d->folder && !d->errored && !d->folder->isLoaded(); }
+
+QStringList ExplorerFdParts::visibleNames() const {
+    QStringList out;
+    for(int r = 0; r < d->proxy->rowCount(); ++r) out << d->proxy->index(r, 0).data(Qt::DisplayRole).toString();
+    return out;
+}
+
+QWidget* ExplorerFdParts::addressRow() const { return d->row; }
+QWidget* ExplorerFdParts::commandBar() const { return d->command; }
+QWidget* ExplorerFdParts::navPane() const { return d->nav; }
+QTreeView* ExplorerFdParts::navTree() const { return PCManFM::explorerNavTree(d->side); }
+Fm::PathBar* ExplorerFdParts::pathBar() const { return d->bar; }
+QToolButton* ExplorerFdParts::backButton() const { return d->back; }
+QToolButton* ExplorerFdParts::forwardButton() const { return d->forward; }
+QToolButton* ExplorerFdParts::recentButton() const { return d->recent; }
+QToolButton* ExplorerFdParts::upButton() const { return d->up; }
+QLineEdit* ExplorerFdParts::searchBox() const { return d->search; }
+QToolButton* ExplorerFdParts::organizeButton() const { return d->organize; }
+QToolButton* ExplorerFdParts::newFolderButton() const { return d->newFolder; }
+QToolButton* ExplorerFdParts::viewModeButton() const { return d->viewButton; }
+QMenu* ExplorerFdParts::organizeMenu() const { return d->organizeMenu; }
+QMenu* ExplorerFdParts::viewMenu() const { return d->viewMenu; }

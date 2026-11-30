@@ -177,7 +177,7 @@ private Q_SLOTS:
         QTRY_COMPARE(t->model()->rowCount(), 3);
         const qreal dpr = t->devicePixelRatioF();
         const QModelIndex i0 = t->model()->index(0, 0), i2 = t->model()->index(2, 0);
-        const int x = 10 + 272 + 144 + 120 + 20;                           // inside the Tamanho column of a folder: no text, only the plate
+        const int x = 405;                                                  // right of the date text of a folder row (Data column 272..416): only the plate
         auto sample = [&](const QModelIndex& idx, int px, int dy) { return pixelAt(t->viewport()->grab().toImage(), QPointF(px, t->visualRect(idx).top() + dy), dpr); };
         const QColor base = dark ? QColor(0x19, 0x19, 0x19) : QColor(0xff, 0xff, 0xff);
         QCOMPARE(hex(sample(i0, 20, 14)), hex(base));                       // nothing selected, nothing hovered: the list's own colour
