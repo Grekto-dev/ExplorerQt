@@ -1075,7 +1075,7 @@ class VersionAuthority(unittest.TestCase):
 
 
 class DebPackage(unittest.TestCase):
-    ALLOWED = {'libc6', 'libstdc++6', 'libglib2.0-0t64', 'libmenu-cache3', 'libxcb-cursor0', 'libxkbcommon-x11-0',
+    ALLOWED = {'libc6', 'libstdc++6', 'libglib2.0-0t64', 'libmenu-cache3', 'libexif12', 'libxcb-cursor0', 'libxkbcommon-x11-0',
                'libxkbcommon0', 'libgl1', 'libegl1', 'libfontconfig1', 'libfreetype6', 'libdbus-1-3', 'libx11-xcb1',
                'libxcb-icccm4', 'libxcb-image0', 'libxcb-keysyms1', 'libxcb-render-util0', 'libxcb-shape0',
                'libxcb-sync1', 'libxcb-xfixes0', 'libxcb-xinerama0', 'libxcb-randr0', 'libxcb-xkb1', 'libharfbuzz0b',
