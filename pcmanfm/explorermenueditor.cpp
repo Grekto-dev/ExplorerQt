@@ -17,7 +17,7 @@
 #include <QDragMoveEvent>
 #include <QDropEvent>
 #include <QFile>
-#include <QFileDialog>
+#include "explorerfiledialog.h"
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QFontMetrics>
@@ -1318,13 +1318,13 @@ void ExplorerMenuEditor::onExport() {
     box.addButton(tr("Cancelar"), QMessageBox::RejectRole);
     box.exec();
     if(box.clickedButton() != all && box.clickedButton() != custom) return;
-    const QString path = QFileDialog::getSaveFileName(this, tr("Exportar menu de contexto"), QDir::homePath() + QStringLiteral("/menu-de-contexto.json"), tr("Menu de contexto (*.json);;Todos os arquivos (*)"));
+    const QString path = ExplorerFileDialog::getSaveFileName(this, tr("Exportar menu de contexto"), QDir::homePath() + QStringLiteral("/menu-de-contexto.json"), tr("Menu de contexto (*.json);;Todos os arquivos (*)"));
     if(path.isEmpty()) return;
     exportTo(path, box.clickedButton() == all ? EMC::ExportScope::All : EMC::ExportScope::CustomOnly);
 }
 
 void ExplorerMenuEditor::onImport() {
-    const QString path = QFileDialog::getOpenFileName(this, tr("Importar menu de contexto"), QDir::homePath(), tr("Menu de contexto (*.json);;Todos os arquivos (*)"));
+    const QString path = ExplorerFileDialog::getOpenFileName(this, tr("Importar menu de contexto"), QDir::homePath(), tr("Menu de contexto (*.json);;Todos os arquivos (*)"));
     if(!path.isEmpty()) importFile(path);
 }
 

@@ -5,7 +5,7 @@
 #include <QFile>
 #include <QDir>
 #include <QStandardPaths>
-#include <QFileDialog>
+#include "explorerfiledialog.h"
 #include <QWhatsThis>
 
 namespace PCManFM {
@@ -65,9 +65,9 @@ void DesktopEntryDialog::onClickingIconButton() {
             return;
         }
     }
-    const QString iconPath = QFileDialog::getOpenFileName(this, tr("Select an icon"),
-                                                          iconDir,
-                                                          tr("Images (*.png *.xpm *.svg *.svgz )"));
+    const QString iconPath = ExplorerFileDialog::getOpenFileName(this, tr("Select an icon"),
+                                                                  iconDir,
+                                                                  tr("Images (*.png *.xpm *.svg *.svgz )"));
     if(!iconPath.isEmpty()) {
         if(iconPath.startsWith(iconDir)) { // a theme icon
             QStringList parts = iconPath.split(QStringLiteral("/"), Qt::SkipEmptyParts);
@@ -88,17 +88,17 @@ void DesktopEntryDialog::onClickingIconButton() {
 
 void DesktopEntryDialog::onClickingCommandButton() {
     if(ui.typeCombo->currentIndex() == 0) {
-        const QString path = QFileDialog::getOpenFileName(this,
-                                                          tr("Select an executable file"),
-                                                          QString::fromUtf8(Fm::FilePath::homeDir().toString().get()));
+        const QString path = ExplorerFileDialog::getOpenFileName(this,
+                                                                  tr("Select an executable file"),
+                                                                  QString::fromUtf8(Fm::FilePath::homeDir().toString().get()));
         if(!path.isEmpty()) {
             ui.commandEdit->setText(path);
         }
     }
     else {
-        const QUrl url = QFileDialog::getOpenFileUrl(this,
-                                                     tr("Select a file"),
-                                                     QUrl(QString::fromUtf8(Fm::FilePath::homeDir().toString().get())));
+        const QUrl url = ExplorerFileDialog::getOpenFileUrl(this,
+                                                             tr("Select a file"),
+                                                             QUrl(QString::fromUtf8(Fm::FilePath::homeDir().toString().get())));
         if(!url.isEmpty()) {
             ui.commandEdit->setText(url.toString());
         }

@@ -35,3 +35,4 @@ foreach(_fd_dpr 1.5 2)
 endforeach()
 fd_add_test(tst_fdfooter fd-footer)
 fd_add_test(tst_fdlook filedialog-look)
+fd_add_test(tst_fdcallers fd-callers)   # FD-3: every real caller opens ExplorerFileDialog (menu editor, shortcut dialog, "Abrir com" picker) + EXPLORER_FILE_DIALOG=qt

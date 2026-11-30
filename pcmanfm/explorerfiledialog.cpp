@@ -652,6 +652,10 @@ void ExplorerFileDialog::hideEvent(QHideEvent* e) {
 
 namespace {
 // Common tail of every static: run the script (tests / CLI) or exec(), report whether something was accepted.
+// EXPLORER_FILE_DIALOG=qt: the statics hand the call to the toolkit's QFileDialog (the way the app asked for the common dialog before this one
+// existed; kept for one version). Read at every call: nothing is cached, nothing is stored.
+bool useQtDialog() { return qgetenv("EXPLORER_FILE_DIALOG").trimmed().toLower() == "qt"; }
+
 bool runStatic(ExplorerFileDialog& dlg, QString* selectedFilter) {
     const int result = dlg.exec();   // exec() runs the test script when one is set
     if(result != QDialog::Accepted || dlg.selectedFiles().isEmpty()) {
@@ -670,6 +674,7 @@ void preselect(ExplorerFileDialog& dlg, const QString* selectedFilter) {
 void ExplorerFileDialog::setScriptForTesting(std::function<void(ExplorerFileDialog&)> script) { scriptHook() = std::move(script); }
 
 QString ExplorerFileDialog::getOpenFileName(QWidget* parent, const QString& caption, const QString& dir, const QString& filter, QString* selectedFilter, Options options) {
+    if(useQtDialog()) return QFileDialog::getOpenFileName(parent, caption, dir, filter, selectedFilter, options);
     ExplorerFileDialog dlg(parent, caption, dir, filter);
     dlg.setFileMode(QFileDialog::ExistingFile);
     dlg.setAcceptMode(QFileDialog::AcceptOpen);
@@ -679,6 +684,7 @@ QString ExplorerFileDialog::getOpenFileName(QWidget* parent, const QString& capt
 }
 
 QStringList ExplorerFileDialog::getOpenFileNames(QWidget* parent, const QString& caption, const QString& dir, const QString& filter, QString* selectedFilter, Options options) {
+    if(useQtDialog()) return QFileDialog::getOpenFileNames(parent, caption, dir, filter, selectedFilter, options);
     ExplorerFileDialog dlg(parent, caption, dir, filter);
     dlg.setFileMode(QFileDialog::ExistingFiles);
     dlg.setAcceptMode(QFileDialog::AcceptOpen);
@@ -688,6 +694,7 @@ QStringList ExplorerFileDialog::getOpenFileNames(QWidget* parent, const QString&
 }
 
 QString ExplorerFileDialog::getSaveFileName(QWidget* parent, const QString& caption, const QString& dir, const QString& filter, QString* selectedFilter, Options options) {
+    if(useQtDialog()) return QFileDialog::getSaveFileName(parent, caption, dir, filter, selectedFilter, options);
     ExplorerFileDialog dlg(parent, caption, dir, filter);
     dlg.setFileMode(QFileDialog::AnyFile);
     dlg.setAcceptMode(QFileDialog::AcceptSave);
@@ -697,6 +704,7 @@ QString ExplorerFileDialog::getSaveFileName(QWidget* parent, const QString& capt
 }
 
 QString ExplorerFileDialog::getExistingDirectory(QWidget* parent, const QString& caption, const QString& dir, Options options) {
+    if(useQtDialog()) return QFileDialog::getExistingDirectory(parent, caption, dir, options);
     ExplorerFileDialog dlg(parent, caption, dir);
     dlg.setFileMode(QFileDialog::Directory);
     dlg.setAcceptMode(QFileDialog::AcceptOpen);
@@ -705,6 +713,7 @@ QString ExplorerFileDialog::getExistingDirectory(QWidget* parent, const QString&
 }
 
 QUrl ExplorerFileDialog::getOpenFileUrl(QWidget* parent, const QString& caption, const QUrl& dir, const QString& filter, QString* selectedFilter, Options options, const QStringList& supportedSchemes) {
+    if(useQtDialog()) return QFileDialog::getOpenFileUrl(parent, caption, dir, filter, selectedFilter, options, supportedSchemes);
     ExplorerFileDialog dlg(parent, caption, localFileOf(dir), filter);
     dlg.setFileMode(QFileDialog::ExistingFile);
     dlg.setAcceptMode(QFileDialog::AcceptOpen);
@@ -715,6 +724,7 @@ QUrl ExplorerFileDialog::getOpenFileUrl(QWidget* parent, const QString& caption,
 }
 
 QList<QUrl> ExplorerFileDialog::getOpenFileUrls(QWidget* parent, const QString& caption, const QUrl& dir, const QString& filter, QString* selectedFilter, Options options, const QStringList& supportedSchemes) {
+    if(useQtDialog()) return QFileDialog::getOpenFileUrls(parent, caption, dir, filter, selectedFilter, options, supportedSchemes);
     ExplorerFileDialog dlg(parent, caption, localFileOf(dir), filter);
     dlg.setFileMode(QFileDialog::ExistingFiles);
     dlg.setAcceptMode(QFileDialog::AcceptOpen);
@@ -725,6 +735,7 @@ QList<QUrl> ExplorerFileDialog::getOpenFileUrls(QWidget* parent, const QString& 
 }
 
 QUrl ExplorerFileDialog::getSaveFileUrl(QWidget* parent, const QString& caption, const QUrl& dir, const QString& filter, QString* selectedFilter, Options options, const QStringList& supportedSchemes) {
+    if(useQtDialog()) return QFileDialog::getSaveFileUrl(parent, caption, dir, filter, selectedFilter, options, supportedSchemes);
     ExplorerFileDialog dlg(parent, caption, localFileOf(dir), filter);
     dlg.setFileMode(QFileDialog::AnyFile);
     dlg.setAcceptMode(QFileDialog::AcceptSave);
@@ -735,6 +746,7 @@ QUrl ExplorerFileDialog::getSaveFileUrl(QWidget* parent, const QString& caption,
 }
 
 QUrl ExplorerFileDialog::getExistingDirectoryUrl(QWidget* parent, const QString& caption, const QUrl& dir, Options options, const QStringList& supportedSchemes) {
+    if(useQtDialog()) return QFileDialog::getExistingDirectoryUrl(parent, caption, dir, options, supportedSchemes);
     ExplorerFileDialog dlg(parent, caption, localFileOf(dir));
     dlg.setFileMode(QFileDialog::Directory);
     dlg.setAcceptMode(QFileDialog::AcceptOpen);

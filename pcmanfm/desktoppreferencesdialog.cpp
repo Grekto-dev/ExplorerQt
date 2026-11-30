@@ -22,7 +22,7 @@
 #include "settings.h"
 #include "application.h"
 #include "xdgdir.h"
-#include <QFileDialog>
+#include "explorerfiledialog.h"
 #include <QImageReader>
 #include <QFile>
 #include <QDir>
@@ -32,7 +32,6 @@
 
 #include <algorithm>
 
-#include <libfm-qt6/filedialog.h>
 
 namespace PCManFM {
 
@@ -267,12 +266,8 @@ void DesktopPreferencesDialog::onWallpaperModeChanged(int index) {
 }
 
 void DesktopPreferencesDialog::onBrowseClicked() {
-  Settings& settings = static_cast<Application*>(qApp)->settings();
-
-  // use LXQt file dialog directly to set its view to thumbnail mode
-  Fm::FileDialog dlg(this);
-  dlg.resize(settings.wallpaperDialogSize());
-  dlg.setSplitterPos(settings.wallpaperDialogSplitterPos());
+  // (dead code: the desktop mode is not built) the common file dialog of the app; no thumbnail mode / splitter memory: it has its own
+  ExplorerFileDialog dlg(this);
   dlg.setAcceptMode(QFileDialog::AcceptOpen);
   dlg.setFileMode(QFileDialog::ExistingFile);
   dlg.setWindowTitle(tr("Select Wallpaper"));
@@ -289,35 +284,27 @@ void DesktopPreferencesDialog::onBrowseClicked() {
   }
   filter += QLatin1Char(')');
   dlg.setNameFilters(QStringList() << filter);
-  dlg.setViewMode(Fm::FolderView::ThumbnailMode);
 
   // select an appropriate file
   QString path = ui.imageFile->text();
   if(path.isEmpty() || !QFile::exists(path)) {
-      dlg.setDirectory(QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation)));
+      dlg.setDirectory(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
   }
   else if(QFileInfo(path).isDir()) {
-      dlg.setDirectory(QUrl::fromLocalFile(path));
+      dlg.setDirectory(path);
   }
   else { // the path is a file
-      dlg.setDirectory(QUrl::fromLocalFile(path.section(QLatin1String("/"), 0, -2)));
-      dlg.selectFile(QUrl::fromLocalFile(path));
+      dlg.setDirectory(path.section(QLatin1String("/"), 0, -2));
+      dlg.selectFile(path);
   }
 
-  connect(&dlg, &QDialog::finished, [this, &dlg, &settings](int result) {
-    if(result == QDialog::Accepted) {
-      QString filename;
-      filename = dlg.selectedFiles().constFirst().toLocalFile();
-      ui.imageFile->setText(filename);
-    }
-    settings.setWallpaperDialogSplitterPos(dlg.splitterPos());
-    settings.setWallpaperDialogSize(dlg.size());
-  });
-  dlg.exec();
+  if(dlg.exec() == QDialog::Accepted && !dlg.selectedFiles().isEmpty()) {
+    ui.imageFile->setText(dlg.selectedFiles().constFirst());
+  }
 }
 
 void DesktopPreferencesDialog::onFolderBrowseClicked() {
-  QFileDialog dlg(this);
+  ExplorerFileDialog dlg(this);
   dlg.setAcceptMode(QFileDialog::AcceptOpen);
   dlg.setFileMode(QFileDialog::Directory);
   dlg.setOption(QFileDialog::ShowDirsOnly);
@@ -343,7 +330,7 @@ void DesktopPreferencesDialog::onFolderBrowseClicked() {
 
 void DesktopPreferencesDialog::onBrowseDesktopFolderClicked()
 {
-  QFileDialog dlg(this);
+  ExplorerFileDialog dlg(this);
   dlg.setAcceptMode(QFileDialog::AcceptOpen);
   dlg.setAcceptMode(QFileDialog::AcceptOpen);
   dlg.setFileMode(QFileDialog::Directory);

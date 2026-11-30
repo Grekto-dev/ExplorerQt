@@ -25,7 +25,6 @@
 #include "explorerlegacymigration.h"
 #include <QFileInfo>
 #include <QFile>
-#include <QFileDialog>
 #include <QPointer>
 #include <QAction>
 #include <libfm-qt6/filemenu.h>

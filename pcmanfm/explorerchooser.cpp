@@ -6,7 +6,7 @@
 
 #include <QApplication>
 #include <QCoreApplication>
-#include <QFileDialog>
+#include "explorerfiledialog.h"
 #include <QFileInfo>
 #include <QFontMetrics>
 #include <QKeyEvent>
@@ -485,11 +485,11 @@ Result choose(QWidget* parent, const QString& mimeName, const QString& extension
     });
     dlg.setBrowseProvider([&]() -> ExplorerAppChooser::Entry {
         // A file picker child of the chooser keeps it open (it does not count as losing the focus). Not the native one: a portal window is not ours.
-        QFileDialog picker(&dlg, QCoreApplication::translate("ExplorerAppChooser", "Escolher um aplicativo"), QStringLiteral("/usr/bin"));
-        picker.setFileMode(QFileDialog::ExistingFile);
-        picker.setOption(QFileDialog::DontUseNativeDialog, true);
-        if(picker.exec() != QDialog::Accepted || picker.selectedFiles().isEmpty()) return {};
-        const AppPtr app = appFromExecutable(picker.selectedFiles().first());
+        // (a static with the chooser as PARENT: a widget child of the chooser, whose focus-loss rule walks the parent chain)
+        const QString executable = ExplorerFileDialog::getOpenFileName(&dlg, QCoreApplication::translate("ExplorerAppChooser", "Escolher um aplicativo"), QStringLiteral("/usr/bin"),
+                                                                       QString(), nullptr, QFileDialog::DontUseNativeDialog);
+        if(executable.isEmpty()) return {};
+        const AppPtr app = appFromExecutable(executable);
         if(!app) return {};
         apps.push_back(app);
         return entryOf(app.get());
