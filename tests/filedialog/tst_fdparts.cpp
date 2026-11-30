@@ -709,6 +709,47 @@ private Q_SLOTS:
         QCOMPARE(parts.directory(), fx.path(u"ok"_s));
     }
 
+    // ---- keyboard: Tab inside the parts (MEDIDO round2/F): Subir -> address crumbs -> search -> commands -> navigation pane -> list ----
+    void tabOrderInsideThePartsIsTheMeasuredOne() {
+        Fixture fx; fx.mkdir(u"a/b"_s);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path(u"a/b"_s));
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        const auto chain = [&parts] {
+            QList<QWidget*> out;
+            QWidget* start = parts.upButton();
+            QWidget* w = start;
+            do {
+                if(w->isVisibleTo(&parts) && w->isEnabled() && (w->focusPolicy() & Qt::TabFocus) && parts.isAncestorOf(w)) out << w;
+                w = w->nextInFocusChain();
+            } while(w != start && out.size() < 100);
+            return out;
+        };
+        const auto check = [&](const QString& when) {
+            const QList<QWidget*> c = chain();
+            QVERIFY2(c.size() >= 8, qPrintable(when));
+            QCOMPARE(c.first(), static_cast<QWidget*>(parts.upButton()));
+            QVERIFY2(!c.contains(parts.backButton()) && !c.contains(parts.forwardButton()) && !c.contains(parts.recentButton()), qPrintable(when));
+            const int search = int(c.indexOf(parts.searchBox())), organize = int(c.indexOf(parts.organizeButton())), nav = int(c.indexOf(parts.navTree())),
+                      list = int(c.indexOf(parts.view()->childView())), view = int(c.indexOf(parts.viewModeButton())), nf = int(c.indexOf(parts.newFolderButton()));
+            QVERIFY2(search > 1, qPrintable(when));                          // the address crumbs sit between Subir and the search box
+            for(int i = 1; i < search; ++i) QVERIFY2(parts.pathBar()->isAncestorOf(c.at(i)), qPrintable(when));
+            QVERIFY2(search < organize && organize < nf && nf < view && view < nav && nav < list, qPrintable(when + u": "_s + QString::number(search) + u","_s + QString::number(organize) + u","_s + QString::number(nav) + u","_s + QString::number(list)));
+            QCOMPARE(c.last(), static_cast<QWidget*>(parts.view()->childView()));   // the list is the last stop
+        };
+        check(u"after loading"_s);
+        parts.setViewMode(ExplorerFdParts::ViewMode::List);                  // libfm made a new child view
+        QTest::qWait(100);                                                   // (shown by the next layout pass)
+        check(u"after the mode switch"_s);
+        parts.setViewMode(ExplorerFdParts::ViewMode::Details);
+        QTest::qWait(100);
+        parts.goUp();                                                        // the crumbs were rebuilt
+        QTRY_COMPARE(parts.directory(), fx.path(u"a"_s));
+        QTest::qWait(100);
+        check(u"after navigating"_s);
+    }
+
     // ---- live theme: a switch of the application palette repaints every part (the sheet first, the palette second, one turn later) ----
     void liveThemeSwitchEqualsAWindowOpenedAfterIt() {
         Fixture fx; fx.mkdir(u"pasta"_s); touch(fx.path(u"a.txt"_s));

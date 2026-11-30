@@ -49,6 +49,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPointer>
+#include <QScrollArea>
 #include <QResizeEvent>
 #include <QSignalBlocker>
 #include <QVBoxLayout>
@@ -445,6 +446,7 @@ public:
     void syncChrome();
     void updateEmpty();
     QLabel* ensureEmptyLabel();
+    void applyTabOrder();
     void applyFilter();
     void applyTheme();
     void buildAddressRow();
@@ -520,6 +522,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     nav(forward, QStringLiteral("forward"), QCoreApplication::translate("ExplorerFileDialog", "Avançar"));
     nav(recent, QStringLiteral("chevron-down"), QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
     nav(up, QStringLiteral("up"), QCoreApplication::translate("ExplorerFileDialog", "Subir"));
+    for(QToolButton* b : {back, forward, recent}) b->setFocusPolicy(Qt::NoFocus);   // MEDIDO (round2/F): Tab goes Subir -> address -> search -> commands -> pane -> list; Alt+Left/Right and the menu reach these
     recent->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
     forward->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Avançar (Alt + Seta para a Direita)"));
     recentMenu = new QMenu(recent);
@@ -543,6 +546,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     bar->setAttribute(Qt::WA_StyledBackground, true);
     bar->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Barra de endereços"));
     PCManFM::explorerPolishAddress(bar);
+    if(auto* area = bar->findChild<QScrollArea*>()) area->setFocusPolicy(Qt::NoFocus);   // the crumbs are the tab stops, not their scroll area
     QObject::connect(bar, &Fm::PathBar::chdir, q, [this](const Fm::FilePath& p) {
         // PathBar::onReturnPressed -> setPath -> chdir: while its editor exists (closeEditor hides it explicitly, then deletes it) the path came from the
         // hand of the user. (A just-created editor is not yet shown: only an EXPLICIT hide counts as closed.)
@@ -670,6 +674,7 @@ void ExplorerFdParts::Private::buildCommandBar() {
             view->setIconSize(m.libfm, QSize(m.icon, m.icon));
             view->setMode(m.libfm);
             updateEmpty();
+            applyTabOrder();   // the new child view is a new widget at the end of the chain
         });
     }
     viewButton->setMenu(viewMenu);
@@ -820,6 +825,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     key(QKeySequence(Qt::Key_F4), [this] { d->bar->openEditor(); });
     key(QKeySequence(Qt::CTRL | Qt::Key_E), [this] { d->search->setFocus(); d->search->selectAll(); });
 
+    d->applyTabOrder();
     d->applyTheme();
     resize(704, 400);
 }
@@ -908,10 +914,28 @@ bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
     return true;
 }
 
+// MEDIDO (round2/F, Tab from the footer): Subir -> the address bar (its crumbs) -> search -> the command bar -> the navigation pane -> the list (last).
+void ExplorerFdParts::Private::applyTabOrder() {
+    QList<QWidget*> order;
+    order << up;
+    if(auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore"))) order << more;   // the overflow "..." comes first (it hides the first crumbs)
+    if(auto* area = bar->findChild<QScrollArea*>())
+        if(QWidget* content = area->widget())
+            if(QLayout* lay = content->layout())
+                for(int i = 0; i < lay->count(); ++i)
+                    if(QWidget* w = lay->itemAt(i)->widget()) order << w;
+    if(auto* end = bar->findChild<QToolButton*>(QStringLiteral("explorerPathEnd"))) order << end;
+    order << search << organize << newFolder << viewButton;
+    if(QTreeView* tree = PCManFM::explorerNavTree(side)) order << tree;
+    if(view->childView()) order << view->childView();
+    for(int i = 0; i + 1 < order.size(); ++i) QWidget::setTabOrder(order.at(i), order.at(i + 1));
+}
+
 void ExplorerFdParts::Private::syncChrome() {
     const QByteArray local = current.toLocal8Bit();
     const Fm::FilePath fp = Fm::FilePath::fromLocalPath(local.constData());
     bar->setPath(fp);
+    applyTabOrder();   // the crumbs were just rebuilt: they are new widgets at the end of the focus chain
     side->setCurrentPath(fp);
     search->setPlaceholderText(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar em %1").arg(safe(folderLabel(current))));
     back->setEnabled(!backList.isEmpty());
