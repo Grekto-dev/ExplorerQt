@@ -33,6 +33,15 @@ const Fs& Fs::real() {
     return fs;
 }
 
+void setRealFsTimeoutMs(int) {}
+void setRealFsProbeHookForTesting(std::function<void()>) {}
+QString joinTypedNames(const QStringList&) { return QString(); }
+QString selectionFieldText(const QStringList&, int) { return QString(); }
+QStringList typedNamesForMode(const QString&, FileMode) { return QStringList(); }
+QList<Resolved> resolveTypedList(const QStringList&, const QString&, FileMode, AcceptMode, const Fs&, const Policy&) { return QList<Resolved>(); }
+Resolved resolveTypedWithSuffix(const QString&, const QString&, FileMode, AcceptMode, const QString&, const NameFilter*, const Fs&, const Policy&) { return Resolved(); }
+NameFilter filterFromWildcard(const QString&) { return NameFilter(); }
+
 QList<NameFilter> parseNameFilters(const QStringList&, bool) { return QList<NameFilter>(); }
 bool matches(const NameFilter&, const QString&) { return false; }
 
