@@ -44,6 +44,8 @@ struct FileFacts {                       // what lstat (NOFOLLOW) says; stat() f
     bool exists = false;
     FileType type = FileType::None;
     bool symlinkToDirectory = false;     // type == Symlink and the target is a folder (the view draws it as a folder)
+    FileType targetType = FileType::None;   // FD-1 addition: type of the target of a Symlink (None = not known / dangling, see danglingLink)
+    bool danglingLink = false;           // FD-1 addition: type == Symlink and the target does not exist
     bool readable = false, writable = false;
     quint64 dev = 0, ino = 0;
     qint64 mtimeNs = 0;                  // identity for commit(): (dev, ino, mtimeNs, type)
@@ -67,6 +69,11 @@ public:
     static const Fs& real();                                          // the real file system (statx / CrumbIO-like scan)
 };
 
+// FD-1 additions (compatible): the real Fs never blocks the caller for more than this (statx / readdir run in a detached pthread, the caller waits
+// with a deadline and gets `inconclusive` / `timedOut`); a path that environment().isRemoteMount() calls remote is not even touched.
+void setRealFsTimeoutMs(int ms);                              // default 1500
+void setRealFsProbeHookForTesting(std::function<void()> hook);   // runs in the worker thread before the system call (tests make it sleep)
+
 // ---- decisions as NAMED values (what the VM measurement may still change is one line here) --------------------------------------------
 struct Policy {
     bool expandTilde = true;             // only "~" and "~/..." (never ~user)
@@ -87,9 +94,19 @@ bool matches(const NameFilter&, const QString& fileName);               // case-
 
 // ---- what the user typed in "File name" ----------------------------------------------------------------------------------------------
 QStringList splitTypedNames(const QString& text, bool* ok);             // "a b.txt" "c.txt" ; one word without quotes = 1 name (spaces included); unbalanced quotes -> ok=false
+// FD-1 additions (compatible): the text of the field for a list of names (1 name = plain, several = each one quoted, a quote doubled: it round-trips
+// through splitTypedNames), the field text for a selection (focused item FIRST, then the others in list order: measured), the names a mode takes out of
+// the field (ExistingFiles: split; every other mode: the whole text is ONE name, measured), and the cap on the number of names.
+QString joinTypedNames(const QStringList& names);
+QString selectionFieldText(const QStringList& selectionInListOrder, int focusIndex);
+QStringList typedNamesForMode(const QString& text, FileMode mode);
 enum class Typed { Empty, File, ExistingFolder, MissingFile, MissingFolder, Wildcard, InvalidName, TooLong, NotAllowedHere, Remote };
 struct Resolved { Typed kind = Typed::Empty; QString path /*absolute, last component NOT resolved*/; QString filterToApply; QString reason; };
 Resolved resolveTyped(const QString& typed, const QString& currentDir, FileMode, AcceptMode, const Fs&, const Policy&);   // ~ and $VARS only if Policy allows
+QList<Resolved> resolveTypedList(const QStringList& names, const QString& currentDir, FileMode, AcceptMode, const Fs&, const Policy&);   // TooLong (1 element) when > Policy::maxTypedNames
+// Save: resolve, add the default suffix to a NEW file name, resolve again (a folder keeps its name: `Documentos` navigates, it does not become `Documentos.txt`).
+Resolved resolveTypedWithSuffix(const QString& typed, const QString& currentDir, FileMode, AcceptMode, const QString& defaultSuffix, const NameFilter* current, const Fs&, const Policy&);
+NameFilter filterFromWildcard(const QString& pattern);                  // a typed *.log as a filter (label = display = pattern)
 QString withDefaultSuffix(const QString& name, const QString& defaultSuffix, const NameFilter* current);   // does not duplicate "x.txt"+txt; trailing '.'?
 bool validComponent(const QString& name, QString* why);                 // no '/', NUL, "." "..", <= 255 UTF-8 BYTES; no control / bidi characters
 
