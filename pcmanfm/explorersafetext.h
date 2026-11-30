@@ -17,6 +17,11 @@ namespace PCManFM {
 
 QString explorerSafeText(const QString& text);
 
+// True when a name holds what explorerSafeText would replace (control / format / line and paragraph separators; ZWNJ / ZWJ allowed) or what
+// cannot be written in UTF-8 (a surrogate without its pair), looking at whole code points, so astral format characters (tag characters) count
+// too. The file dialog REFUSES such a name instead of showing it sanitised. Same rule, same file.
+bool explorerHasUnsafeText(const QString& text);
+
 }  // namespace PCManFM
 
 namespace ExplorerSafeText {

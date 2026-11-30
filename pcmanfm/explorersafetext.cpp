@@ -16,4 +16,23 @@ QString explorerSafeText(const QString& text) {
     return out;
 }
 
+bool explorerHasUnsafeText(const QString& text) {
+    for(int i = 0; i < text.size(); ++i) {
+        const QChar c = text.at(i);
+        char32_t cp = c.unicode();
+        if(c.isHighSurrogate()) {
+            if(i + 1 >= text.size() || !text.at(i + 1).isLowSurrogate()) return true;
+            cp = QChar::surrogateToUcs4(c, text.at(i + 1));
+            ++i;
+        }
+        else if(c.isLowSurrogate()) return true;
+        if(cp == 0x200C || cp == 0x200D) continue;
+        const auto cat = QChar::category(cp);
+        if(cat == QChar::Other_Control || cat == QChar::Other_Format || cat == QChar::Separator_Line
+           || cat == QChar::Separator_Paragraph)
+            return true;
+    }
+    return false;
+}
+
 }  // namespace PCManFM

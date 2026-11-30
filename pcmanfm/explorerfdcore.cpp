@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerfdcore.h"
+#include "explorersafetext.h"
 
 // FD-1: the logic core of the common file dialog, QtCore only (no QWidget / QtGui / Application / libfm): docs/fidelity/file-dialog-design.md 3.1
 // and docs/fidelity/file-dialog-core.md (every rule: MEDIDO on the Windows 11 VM x ESCOLHA for Linux).
@@ -94,32 +95,10 @@ QString trimSpaces(const QString& s) {   // only U+0020: a tab or a newline is a
     return s.mid(b, e - b);
 }
 
-// Hostile characters of a file name (section 6.1): controls (NUL, newline, tab, DEL, C1), format characters (bidi, zero width, BOM; except ZWNJ /
-// ZWJ that real names need), line / paragraph separators and surrogates that do not form a pair (they cannot be written in UTF-8).
-// '/' is NOT looked at here.
+// Hostile characters of a file name (section 6.1): the ONE rule of explorersafetext.cpp (controls, format characters, line / paragraph separators,
+// surrogates without a pair; ZWNJ / ZWJ allowed). '/' is NOT looked at here.
 bool hasHostileChar(const QString& s) {
-    for(int i = 0; i < s.size(); ++i) {
-        const QChar c = s.at(i);
-        char32_t cp = c.unicode();
-        if(c.isHighSurrogate()) {
-            if(i + 1 >= s.size() || !s.at(i + 1).isLowSurrogate()) {
-                return true;
-            }
-            cp = QChar::surrogateToUcs4(c, s.at(i + 1));
-            ++i;
-        }
-        else if(c.isLowSurrogate()) {
-            return true;
-        }
-        if(cp == 0x200C || cp == 0x200D) {
-            continue;
-        }
-        const QChar::Category cat = QChar::category(cp);
-        if(cat == QChar::Other_Control || cat == QChar::Other_Format || cat == QChar::Separator_Line || cat == QChar::Separator_Paragraph) {
-            return true;
-        }
-    }
-    return false;
+    return PCManFM::explorerHasUnsafeText(s);
 }
 
 enum class Component { Ok, Invalid, TooLong };
