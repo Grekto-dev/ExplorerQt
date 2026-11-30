@@ -109,6 +109,8 @@ class Sandbox:
             return
         # the daemon has no DISPLAY (measured on the real session): the .service of the sandbox gives one unless a test says None
         env = {'FAKE_DIALOG_DIR': self.fake, 'EXPLORERQT_PORTAL_DIALOG': FAKE_DIALOG, 'DISPLAY': ':99'}
+        if os.environ.get('EXPLORERQT_PORTAL_MUTATE'):        # mutation runs: the switch must reach the activated backend too
+            env['EXPLORERQT_PORTAL_MUTATE'] = os.environ['EXPLORERQT_PORTAL_MUTATE']
         env.update(extra_env or {})
         env = {k: v for k, v in env.items() if v is not None}
         # the daemon splits Exec at blanks: no shell, `env` sets the variables
@@ -208,6 +210,8 @@ class Sandbox:
     def start_backend(self, env_extra=None, hooks=True, display=':99'):
         env = dict(self.env)
         env['EXPLORERQT_PORTAL_DIALOG'] = FAKE_DIALOG
+        if os.environ.get('EXPLORERQT_PORTAL_MUTATE'):
+            env['EXPLORERQT_PORTAL_MUTATE'] = os.environ['EXPLORERQT_PORTAL_MUTATE']
         if display:
             env['DISPLAY'] = display
         env.update(env_extra or {})

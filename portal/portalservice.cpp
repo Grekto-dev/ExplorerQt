@@ -295,7 +295,7 @@ private:
             return;
         }
         m_finishing = true;
-        if(m_proc && !m_delegated) {
+        if(m_proc && !m_delegated && m_svc->tuning().killOnClose) {  // (killOnClose is only ever false in a mutation run of the tests)
             abandonChild();
         }
         const qint64 elapsed = m_since.elapsed();
