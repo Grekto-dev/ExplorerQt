@@ -43,6 +43,10 @@ Only the X11 (xcb) platform is shipped and tested. Wayland is untested.
 
 If you ran an earlier build under its former name (`win11-explorer-qt`), the first run **copies** (never moves or deletes) its settings and downloaded-icon cache to `~/.config/explorerqt` and `~/.local/share/explorerqt`, once, if the new folders do not exist yet.
 
+## Open / Save dialog
+
+ExplorerQt has its own Windows 11-style Open, Save and Select folder dialog, used by the application itself. It can also be shown on its own for scripts: `explorerqt --file-dialog open|open-multiple|save|folder [--title T] [--dir D] [--name N] [--filter F] [--json] ...` (`--help` lists the options; exit code 0 = chosen, paths on stdout, 1 = cancelled, 2 = usage error; nothing is stored). Phase 1 browses local folders only (no sftp/smb, no recent list).
+
 ## File chooser portal (optional, off by default)
 
 Other applications that ask the desktop portal for an open/save dialog (Flatpak apps, GTK apps started with `GTK_USE_PORTAL=1`, Qt apps with the `xdgdesktopportal` platform theme) can use ExplorerQt's dialog instead of the GTK one. This is **opt-in and reversible**: the `.deb` only ships an inactive backend (`/opt/explorerqt/libexec/explorerqt-portal`) and two small data files under `/usr/share`; nothing changes until you run `explorerqt-portal --enable`, which writes only `~/.config/xdg-desktop-portal/portals.conf` (a backup of an existing file is kept, `--disable` restores it) and tells you to restart the portal yourself. The same switch is in Preferences, page "Outros aplicativos" ("Usar este diálogo em outros aplicativos"), which shows the real state and, when the system files are missing, the exact command to copy (the program never runs `sudo`). If ExplorerQt's dialog cannot be shown, the request is handed to the GTK backend. Details, limits and what is not proven: [docs/fidelity/file-dialog-portal.md](docs/fidelity/file-dialog-portal.md) (Portuguese).
