@@ -140,7 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           deb="$(ls dist/explorerqt_*_amd64.deb)"
-          dpkg-deb -I "$deb"; dpkg-deb -c "$deb" | head -40
+          dpkg-deb -I "$deb"; dpkg-deb -c "$deb" | sed -n "1,40p"
           scripts/verify-deb.sh "$deb" --xserver Xvfb
           # installing it as root on the runner: the real dpkg path (Depends resolution, Conflicts line, no maintainer scripts)
           sudo apt-get install -y --no-install-recommends "./$deb"
