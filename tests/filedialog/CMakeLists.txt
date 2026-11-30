@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Common file dialog (Open / Save as / Select folder), docs/fidelity/file-dialog-design.md. One QtTest binary per batch:
+#   tst_fdcore (FD-1 logic, no GUI) · tst_filedialog (FD-2a API / states) · tst_fdparts (FD-2b) · tst_fdfooter (FD-2c) · tst_fdlook (FD-4).
+# L0 scaffold: the five binaries are empty (they only prove that the units link). Each batch edits ONLY its own tst_*.cpp (+ its CTest line below).
+# QtTest binaries linking pcmanfm-core see QT_NO_KEYWORDS: `private Q_SLOTS:`, `Q_SIGNALS`, `Q_EMIT`. ui_*.h of pcmanfm-core are generated for it:
+# these targets must not run uic again (AUTOUIC OFF).
+set(_fd_env "EXPLORER_ICON_SET=fluent;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+function(fd_add_test target ctest_name)
+    add_executable(${target} ${target}.cpp)
+    target_compile_options(${target} PRIVATE -fexceptions)
+    set_target_properties(${target} PROPERTIES AUTOUIC OFF)
+    target_include_directories(${target} PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/textfit)
+    target_link_libraries(${target} PRIVATE pcmanfm-core Qt6::Test)
+    add_test(NAME ${ctest_name} COMMAND ${target})
+    set_tests_properties(${ctest_name} PROPERTIES TIMEOUT 600
+        ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr1.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=1")
+endfunction()
+
+fd_add_test(tst_fdcore fd-core)
+fd_add_test(tst_filedialog filedialog-api)
+fd_add_test(tst_fdparts fd-parts)
+fd_add_test(tst_fdfooter fd-footer)
+fd_add_test(tst_fdlook filedialog-look)
