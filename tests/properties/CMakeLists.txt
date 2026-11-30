@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-add_executable(tst_explorerproperties tst_explorerproperties.cpp)
-target_include_directories(tst_explorerproperties PRIVATE ${PROJECT_SOURCE_DIR}/tests/common)
-target_link_libraries(tst_explorerproperties PRIVATE pcmanfm-core Qt6::Test)
-add_test(NAME explorer-properties COMMAND tst_explorerproperties)
-set_tests_properties(explorer-properties PROPERTIES TIMEOUT 90
-    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+# Needs the Windows-icon test hooks (synthetic set): not part of a distributable (Release, -DEXPLORER_TEST_HOOKS=OFF) build.
+if(EXPLORER_TEST_HOOKS)
+    add_executable(tst_explorerproperties tst_explorerproperties.cpp)
+    target_include_directories(tst_explorerproperties PRIVATE ${PROJECT_SOURCE_DIR}/tests/common)
+    target_link_libraries(tst_explorerproperties PRIVATE pcmanfm-core Qt6::Test)
+    add_test(NAME explorer-properties COMMAND tst_explorerproperties)
+    set_tests_properties(explorer-properties PROPERTIES TIMEOUT 90
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endif()
 
 # Process lifetime with Propriedades open: needs the real event loop and Qt's default quit-on-last-window (the QtTest suites turn it off).
 add_executable(tst_props_lifetime tst_props_lifetime.cpp)

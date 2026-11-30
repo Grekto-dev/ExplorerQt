@@ -1,0 +1,186 @@
+name: Build .deb and release
+
+# Tag v<major>.<minor>.<patch> (e.g. v0.1.0) -> build the Release, test it, make the .deb, publish the GitHub release.
+# Manual run (workflow_dispatch): same build and tests, always uploaded as a workflow artifact; it publishes the release only
+# when "publish" is ticked (the tag must then already exist: the release is attached to it).
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0). Empty = v<EXPLORERQT_VERSION of CMakeLists.txt>'
+        required: false
+        default: ''
+      publish:
+        description: 'Create/update the GitHub release for the tag with the built files'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # only to create the release and upload its assets (gh release); nothing else is granted
+
+concurrency:
+  group: build-deb-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # CTest subset run on the Release build (names of docs/PACKAGING.md; offscreen, no X server needed)
+  CTEST_SUBSET: '^(explorer-ui|explorer-content|explorer-hover|explorer-large-icons|explorer-view-persist|explorer-theme-pref|nav-ui|explorer-about|explorer-chrome|explorer-addressbar|explorer-computer|explorer-ctxmenu|explorer-dnd|explorer-home|explorer-icons|fluent-app|explorer-navmenu|explorer-folder-options|explorer-transferdlg|explorer-w27int|w19int|w17int|attrjob|i18n-catalogues|libfm-data-dir|legacy-migration|startup-block|menu-config-model|cosm-dates|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|user-packaging-contract|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety|private-libfm-.*)$'
+  EXPLORERQT_JOBS: '4'
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Version and tag
+        id: ver
+        shell: bash
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^set(EXPLORERQT_VERSION "\([^"]*\)").*$/\1/p' CMakeLists.txt)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]] || { echo "bad EXPLORERQT_VERSION '$version'" >&2; exit 1; }
+          if [[ "${GITHUB_REF_TYPE}" = tag ]]; then
+            tag="${GITHUB_REF_NAME}"
+            [[ "$tag" = "v$version" ]] || { echo "tag $tag does not match EXPLORERQT_VERSION $version (CMakeLists.txt)" >&2; exit 1; }
+          else
+            tag="${INPUT_TAG:-v$version}"
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]] || { echo "bad tag '$tag'" >&2; exit 1; }
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "ExplorerQt $version ($tag) from $(git rev-parse --short=7 HEAD)"
+
+      - name: Build environment (apt packages, cached Qt SDK, .deps)
+        uses: ./.github/actions/setup-build
+
+      - name: Verify the bundled assets (Fluent icons, Selawik fonts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Offline hash check of what is committed ...
+          python3 scripts/fetch_fluent_icons.py --check
+          python3 scripts/fetch_selawik.py --check
+          # ... and the same files fetched again from their pinned upstream commits (hash-verified by the scripts):
+          # the committed bytes must equal what upstream serves.
+          python3 scripts/fetch_fluent_icons.py
+          python3 scripts/fetch_selawik.py
+          git diff --exit-code -- icons/fluent fonts/selawik
+          git status --porcelain --untracked-files=no | { ! grep .; }
+
+      - name: Build libfm-qt (pinned, patched) and ExplorerQt in Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          scripts/build.sh Release \
+            --overlay-prefix .state/libfm-overlay-release \
+            --build-dir .state/build-release \
+            --install-dir .state/install-release
+          ls -l .state/install-release/bin/explorerqt .state/libfm-overlay-release/lib/
+
+      - name: Smoke test (offscreen)
+        shell: bash
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          source .deps/env.sh
+          home="$(mktemp -d)"; chmod 700 "$home"
+          export LD_LIBRARY_PATH="$PWD/.state/libfm-overlay-release/lib:$LD_LIBRARY_PATH"
+          run=(env HOME="$home" XDG_CONFIG_HOME="$home/c" XDG_CACHE_HOME="$home/k" XDG_DATA_HOME="$home/d" XDG_RUNTIME_DIR="$home" QT_QPA_PLATFORM=offscreen)
+          "${run[@]}" .state/install-release/bin/explorerqt --version | tee version.txt
+          grep -q "$APP_VERSION" version.txt
+          mkdir "$home/files"; : > "$home/files/a.txt"
+          set +e
+          "${run[@]}" timeout 15 dbus-run-session -- .state/install-release/bin/explorerqt "$home/files"
+          rc=$?
+          set -e
+          [[ $rc = 124 ]] || { echo "the application did not stay up for 15 s (rc=$rc)"; exit 1; }
+
+      - name: CTest subset (Release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .deps/env.sh
+          export LD_LIBRARY_PATH="$PWD/.state/libfm-overlay-release/lib:$LD_LIBRARY_PATH"
+          unset LANGUAGE
+          export LC_ALL=C.UTF-8 LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen
+          home="$(mktemp -d)"; chmod 700 "$home"
+          cd .state/build-release
+          ctest -N | tail -1
+          env HOME="$home" XDG_CONFIG_HOME="$home/c" XDG_CACHE_HOME="$home/k" XDG_DATA_HOME="$home/d" TMPDIR="$home" \
+            dbus-run-session -- ctest -R "$CTEST_SUBSET" --output-on-failure --timeout 300 --no-tests=error
+
+      - name: Assemble the prefix and the .deb
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .deps/env.sh
+          mkdir -p dist "$RUNNER_TEMP/prefix"
+          scripts/make-portable-prefix.sh --prefix "$RUNNER_TEMP/prefix/explorerqt" \
+            --install-dir .state/install-release --overlay .state/libfm-overlay-release
+          scripts/make-deb.sh --prefix "$RUNNER_TEMP/prefix/explorerqt" --out dist --without-debug
+          ls -l dist
+
+      - name: Verify the .deb (contents, dependencies, extracted binary runs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          deb="$(ls dist/explorerqt_*_amd64.deb)"
+          dpkg-deb -I "$deb"; dpkg-deb -c "$deb" | head -40
+          scripts/verify-deb.sh "$deb" --xserver Xvfb
+          # installing it as root on the runner: the real dpkg path (Depends resolution, Conflicts line, no maintainer scripts)
+          sudo apt-get install -y --no-install-recommends "./$deb"
+          dpkg -s explorerqt | sed -n '1,12p'
+          env -i PATH=/usr/bin:/bin HOME="$(mktemp -d)" QT_QPA_PLATFORM=offscreen explorerqt --version
+          test -s /usr/share/man/man1/explorerqt.1.gz
+
+      - name: Source tarball and checksums
+        shell: bash
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          v="$VERSION"
+          # the exact tree that was built (project sources + patches/libfm-qt + the pins that name libfm-qt 4294f29)
+          git archive --format=tar.gz --prefix="explorerqt-$v/" -o "dist/explorerqt-$v-source.tar.gz" HEAD
+          (cd dist && sha256sum -- *.deb *.tar.gz > SHA256SUMS && cat SHA256SUMS && sha256sum -c SHA256SUMS)
+
+      - name: Keep the files as a workflow artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: explorerqt-${{ steps.ver.outputs.version }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish the GitHub release
+        if: github.ref_type == 'tag' || github.event.inputs.publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="docs/RELEASE_NOTES_${VERSION}.md"
+          args=(--title "ExplorerQt ${VERSION}" --verify-tag)
+          [[ "$VERSION" == *-* ]] && args+=(--prerelease)
+          if [[ -s "$notes" ]]; then args+=(--notes-file "$notes"); else args+=(--generate-notes); fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG exists: replacing its assets"
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* "${args[@]}"
+          fi
+          gh release view "$TAG" --json tagName,isPrerelease,assets --jq '{tag: .tagName, prerelease: .isPrerelease, assets: [.assets[].name]}'

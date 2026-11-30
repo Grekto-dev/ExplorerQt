@@ -1,0 +1,38 @@
+name: Set up the ExplorerQt build environment
+description: >
+  Ubuntu 24.04 runner -> apt build/test/package dependencies, the cached Qt 6.8.3 SDK and the .deps layout
+  (scripts/ci/setup-deps.sh). Used by build-deb.yml and ci.yml so the two cannot drift apart.
+runs:
+  using: composite
+  steps:
+    - name: Install build dependencies (apt)
+      shell: bash
+      run: |
+        set -euxo pipefail
+        sudo apt-get update
+        # build: toolchain, cmake>=3.18 (24.04: 3.28), development files of the libraries the app and libfm-qt use
+        # test: Python with Pillow/python-xlib/numpy (the CTest suite), dbus session, xvfb
+        # package: patchelf, dpkg tools, desktop-file-utils, man, lintian (informational), the runtime libraries the
+        #          Qt xcb platform plugin needs (the .deb Depends on them; the smoke test loads the plugin)
+        sudo apt-get install -y --no-install-recommends \
+          build-essential cmake ninja-build git curl ca-certificates pkg-config \
+          python3 python3-venv python3-pil python3-xlib python3-numpy \
+          libglib2.0-dev libexif-dev libmenu-cache-dev libmenu-cache3 libxkbcommon-dev libxkbcommon-x11-dev libxcb-util-dev \
+          libgl-dev libegl-dev libopengl-dev libvulkan-dev libfontconfig-dev libfreetype-dev libx11-xcb-dev libdbus-1-dev \
+          libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-sync1 \
+          libxcb-xfixes0 libxcb-xinerama0 libxcb-randr0 libxcb-xkb1 libgssapi-krb5-2 libopengl0 libgl1 libegl1 \
+          patchelf binutils dpkg-dev desktop-file-utils man-db xz-utils zstd \
+          dbus dbus-x11 xvfb xauth gvfs lintian
+        cmake --version | head -1; g++ --version | head -1; patchelf --version
+
+    - name: Cache Qt SDK
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+      with:
+        path: |
+          .deps/Qt
+          .deps/downloads
+        key: qt-6.8.3-${{ hashFiles('scripts/ci/setup-deps.sh', 'scripts/ci/requirements-aqt.txt') }}
+
+    - name: Build the SDK layout (.deps)
+      shell: bash
+      run: scripts/ci/setup-deps.sh

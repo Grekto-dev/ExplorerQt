@@ -64,19 +64,25 @@ mkdir -p "$OVERLAY_SOURCE"
 # Only committed files from the exact pin: no ignored/untracked/dirty checkout
 # files, and the original LGPL LICENSE and AUTHORS remain in the archive.
 git -C "$SDK_SOURCE" archive --format=tar "$EXPECTED_REV" | tar -xf - -C "$OVERLAY_SOURCE"
-patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0001-opt-in-progress-dialog.patch"
-patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0002-cooperative-local-copy-pause.patch"
-patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0003-file-operation-data-safety.patch"
-patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0004-places-trash-async.patch"
-patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0005-runtime-data-dir.patch"
-patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0006-foldermodel-hash-index.patch"
+# EVERY patch of patches/libfm-qt/ is applied, in name order (0001-..., 0002-...): a new patch needs no edit here.
+# The count is printed so a build log shows which set the library was made from.
+shopt -s nullglob
+PATCHES=("$ROOT"/patches/libfm-qt/[0-9][0-9][0-9][0-9]-*.patch)
+shopt -u nullglob
+((${#PATCHES[@]})) || { echo "No patches in $ROOT/patches/libfm-qt" >&2; exit 2; }
+for patch_file in "${PATCHES[@]}"; do
+    printf 'libfm-qt patch: %s\n' "${patch_file##*/}"
+    patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$patch_file"
+done
 
 # Self-contained binary: no absolute build path (source, build dir, prefix, SDK headers) may stay inside the .so
 # (assert/__FILE__ strings, debug info). The data directory is resolved at run time (patch 0005), never from the
 # build prefix. Later -ffile-prefix-map entries win, so the narrow ones come last.
 PREFIX_MAP="-ffile-prefix-map=$ROOT=worktree -ffile-prefix-map=$(readlink -f "$ROOT/.deps")=deps -ffile-prefix-map=$OVERLAY_SOURCE=libfm-qt-src -ffile-prefix-map=$BUILD_DIR=libfm-qt-build -ffile-prefix-map=$PREFIX=overlay"
+# Release = "-O2 -DNDEBUG" (explicit, so it does not depend on the CMake version's default of -O3).
 cmake -S "$OVERLAY_SOURCE" -B "$BUILD_DIR" -GNinja \
     -DCMAKE_C_FLAGS="$PREFIX_MAP" -DCMAKE_CXX_FLAGS="$PREFIX_MAP" \
+    -DCMAKE_C_FLAGS_RELEASE="-O2 -DNDEBUG" -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG" \
     -DCMAKE_MAKE_PROGRAM="$NINJA_BIN" \
     -DCMAKE_BUILD_TYPE="${LIBFMQT_OVERLAY_BUILD_TYPE:-Debug}" \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" \
@@ -84,8 +90,14 @@ cmake -S "$OVERLAY_SOURCE" -B "$BUILD_DIR" -GNinja \
     -DCMAKE_MODULE_PATH="$SDK_PREFIX/share/cmake/lxqt2-build-tools/find-modules" \
     -DXKB_INCLUDE_DIR="$SYSROOT/usr/include" \
     -DXKB_LIBRARY="$SYSROOT/usr/lib/x86_64-linux-gnu/libxkbcommon.so"
-cmake --build "$BUILD_DIR" --parallel 2
+cmake --build "$BUILD_DIR" --parallel "${EXPLORERQT_JOBS:-2}"
 cmake --install "$BUILD_DIR"
+
+# The heavy transfer test below (2 GiB of files) is a development check, not part of a release build.
+if [[ "${LIBFMQT_OVERLAY_SKIP_TESTS:-0}" = 1 ]]; then
+    printf 'Private libfm-qt overlay installed in %s (tests skipped)\n' "$PREFIX"
+    exit 0
+fi
 
 cmake -S "$ROOT/tests/transfer" -B "$TEST_BUILD" \
     -DCMAKE_PREFIX_PATH="$PREFIX;$SDK_PREFIX;$QT_ROOT" \

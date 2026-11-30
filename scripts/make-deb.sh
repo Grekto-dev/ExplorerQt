@@ -54,7 +54,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 dest=/opt/explorerqt
 mkdir -p "$stage/DEBIAN" "$stage/opt" "$stage/usr/bin" "$stage/usr/share/applications" \
-    "$stage/usr/share/icons/hicolor/scalable/apps" "$out"
+    "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/man/man1" "$out"
 cp -a -- "$prefix" "$stage/opt/explorerqt"
 rm -f -- "$stage/opt/explorerqt/.explorerqt-prefix"
 ((strip_debug)) && rm -rf -- "$stage/opt/explorerqt/lib/debug"
@@ -70,6 +70,10 @@ rm -rf -- "$stage/opt/explorerqt/share/doc"
 ln -s /usr/share/doc/explorerqt "$stage/opt/explorerqt/share/doc"
 cp -- "$repo/packaging/debian-copyright" "$stage/usr/share/doc/explorerqt/copyright"
 cp -- "$prefix/share/icons/hicolor/scalable/apps/explorerqt.svg" "$stage/usr/share/icons/hicolor/scalable/apps/"
+# Man page: the same template CMake renders into the build tree (@VAR@ substitution), gzip -9n (reproducible).
+sed -e 's/@CMAKE_PROJECT_NAME@/explorerqt/g' -e "s/@EXPLORERQT_VERSION@/$fork_version/g" "$repo/explorerqt.1.in" \
+    | gzip -9n > "$stage/usr/share/man/man1/explorerqt.1.gz"
+! grep -q '@[A-Z_]*@' < <(gzip -dc "$stage/usr/share/man/man1/explorerqt.1.gz") || { echo "explorerqt.1.in has an unexpanded @VARIABLE@" >&2; exit 1; }
 size_kb="$(du -sk "$stage/opt" | cut -f1)"
 # Explicit Depends: the private libs are not known to dpkg, so SHLIBDEPS cannot be used.
 # tests/test_user_packaging.py (test_depends_cover_every_system_library...) derives the required set from the
@@ -80,6 +84,7 @@ Package: explorerqt
 Version: $version
 Architecture: amd64
 Maintainer: Grekto-dev <noreply@invalid>
+Homepage: https://github.com/Grekto-dev/ExplorerQt
 Section: utils
 Priority: optional
 Installed-Size: $size_kb
