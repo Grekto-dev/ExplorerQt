@@ -19,6 +19,7 @@
 
 
 #include "settings.h"
+#include "explorerlanguage.h"
 #include <QDir>
 #include <QFile>
 #include <QStringBuilder>
@@ -359,6 +360,13 @@ bool Settings::loadFile(QString filePath) {
     themePreference_ = ExplorerTheme::fromString(settings.value(QStringLiteral("Theme")).toString());
     settings.endGroup();
 
+    settings.beginGroup(QStringLiteral("UI"));
+    {
+        const QString language = ExplorerLanguage::normalize(settings.value(QStringLiteral("Language")).toString());
+        language_ = language.isEmpty() ? ExplorerLanguage::englishCode() : language;
+    }
+    settings.endGroup();
+
     settings.beginGroup(QStringLiteral("Behavior"));
     classicContextMenu_ = settings.value(QStringLiteral("ClassicContextMenu"), false).toBool();
     centeredStatusInfo_ = settings.value(QStringLiteral("CenteredStatusInfo"), false).toBool();
@@ -569,6 +577,10 @@ bool Settings::saveFile(QString filePath) {
     settings.remove(QStringLiteral("IconSet"));   // the old "clean" theme key
     settings.setValue(QStringLiteral("IconTheme"), windowsIconTheme_ ? QStringLiteral("windows") : QStringLiteral("fluent"));
     settings.setValue(QStringLiteral("Theme"), ExplorerTheme::toString(themePreference_));
+    settings.endGroup();
+
+    settings.beginGroup(QStringLiteral("UI"));
+    settings.setValue(QStringLiteral("Language"), language_);
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("Behavior"));

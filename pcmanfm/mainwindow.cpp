@@ -1750,6 +1750,21 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     static_cast<Application*>(qApp)->scheduleSettingsSave();
 }
 
+QStringList MainWindow::tabPaths() const {
+    QStringList paths;
+    for(int i = 0; i < ui.viewSplitter->count(); ++i) {
+        if(ViewFrame* viewFrame = qobject_cast<ViewFrame*>(ui.viewSplitter->widget(i))) {
+            const int n = viewFrame->getStackedWidget()->count();
+            for(int j = 0; j < n; ++j) {
+                if(TabPage* page = static_cast<TabPage*>(viewFrame->getStackedWidget()->widget(j))) {
+                    paths.append(QString::fromUtf8(page->path().toString().get()));
+                }
+            }
+        }
+    }
+    return paths;
+}
+
 void MainWindow::onTabBarCurrentChanged(int index) {
     TabBar* tabBar = static_cast<TabBar*>(sender());
     if(ViewFrame* viewFrame = viewFrameForTabBar(tabBar)) {

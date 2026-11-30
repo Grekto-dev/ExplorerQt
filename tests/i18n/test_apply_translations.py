@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""tools/i18n/apply_translations.py on a small fixture: applies, adds missing messages, fixes plural forms, is idempotent, refuses invalid JSON,
+tolerates partial languages and writes the 'status:' marker of docs/i18n-translations.md.
+Usage: test_apply_translations.py TOOL"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+TOOL = sys.argv[1]
+del sys.argv[1]
+
+TODO = [
+    {"id": 0, "context": "Ctx", "source": "Abrir '%1'", "en": "Open '%1'", "numerus": False, "comment": None},
+    {"id": 1, "context": "Ctx", "source": "Fechar &janela", "en": "Close &window", "numerus": False, "comment": None},
+    {"id": 2, "context": "Other", "source": "%n item(ns)", "en": ["%n item", "%n items"], "numerus": True, "comment": None},
+    {"id": 3, "context": "Other", "source": "<b>Atenção</b>\nlinha 2", "en": "<b>Warning</b>\nline 2", "numerus": False, "comment": None},
+]
+TS = """<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="%s" sourcelanguage="en">
+<context>
+    <name>Ctx</name>
+    <message>
+        <source>Abrir &apos;%%1&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Upstream text</source>
+        <translation>Texto upstream</translation>
+    </message>
+</context>
+<context>
+    <name>Other</name>
+    <message numerus="yes">
+        <source>%%n item(ns)</source>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+    </message>
+</context>
+</TS>
+"""
+
+
+class ApplyTool(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="w29i-apply-")
+        r = self.tmp.name
+        self.todo, self.ts, self.doc = os.path.join(r, "todo"), os.path.join(r, "ts"), os.path.join(r, "doc", "i18n-translations.md")
+        os.makedirs(os.path.join(self.todo, "out"))
+        os.makedirs(self.ts)
+        json.dump(TODO, open(os.path.join(self.todo, "todo.json"), "w"))
+        json.dump({"xx": 2, "yy": 3}, open(os.path.join(self.todo, "nplurals.json"), "w"))
+        json.dump(["xx", "yy"], open(os.path.join(self.todo, "langs.json"), "w"))
+        for l in ("xx", "yy"):
+            open(os.path.join(self.ts, "pcmanfm-qt_%s.ts" % l), "w", encoding="utf-8").write(TS % l)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def out(self, lang, data):
+        json.dump(data, open(os.path.join(self.todo, "out", lang + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+    def run_tool(self, *extra):
+        return subprocess.run([sys.executable, TOOL, "--todo-dir", self.todo, "--ts-dir", self.ts, "--doc", self.doc, *extra], capture_output=True, text=True)
+
+    def read(self, lang):
+        return open(os.path.join(self.ts, "pcmanfm-qt_%s.ts" % lang), encoding="utf-8").read()
+
+    def messages(self, lang):
+        root = ET.fromstring(self.read(lang))
+        out = {}
+        for c in root.findall("context"):
+            for m in c.findall("message"):
+                t = m.find("translation")
+                out[(c.find("name").text, m.find("source").text)] = (m.get("numerus"), t.get("type"), t.text if t.find("numerusform") is None else [f.text for f in t.findall("numerusform")])
+        return out
+
+    GOOD_XX = {"0": "Öffnen '%1'", "1": "Fenster &schließen", "2": ["%n Element", "%n Elemente"], "3": "<b>Achtung</b>\nZeile 2"}
+
+    def test_applies_adds_and_finishes(self):
+        self.out("xx", self.GOOD_XX)
+        r = self.run_tool()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        m = self.messages("xx")
+        self.assertEqual(m[("Ctx", "Abrir '%1'")], (None, None, "Öffnen '%1'"))                    # existing unfinished: finished
+        self.assertEqual(m[("Ctx", "Fechar &janela")], (None, None, "Fenster &schließen"))          # missing message: added
+        self.assertEqual(m[("Other", "%n item(ns)")], ("yes", None, ["%n Element", "%n Elemente"]))
+        self.assertEqual(m[("Other", "<b>Atenção</b>\nlinha 2")][2], "<b>Achtung</b>\nZeile 2")      # tags and newline survive the XML round trip
+        self.assertEqual(m[("Ctx", "Upstream text")], (None, None, "Texto upstream"))               # what the tool does not know is untouched
+        self.assertNotIn('type="unfinished"', self.read("xx"))
+
+    def test_idempotent(self):
+        self.out("xx", self.GOOD_XX)
+        self.run_tool()
+        first = self.read("xx")
+        r = self.run_tool()
+        self.assertEqual(self.read("xx"), first)
+        self.assertIn("+0 new, 0 replaced", r.stdout)
+
+    def test_plural_forms_follow_nplurals(self):
+        self.out("yy", dict(self.GOOD_XX, **{"2": ["a %n", "b %n", "c %n"]}))
+        self.assertEqual(self.run_tool().returncode, 0)
+        self.assertEqual(self.messages("yy")[("Other", "%n item(ns)")][2], ["a %n", "b %n", "c %n"])
+        before = self.read("xx")
+        self.out("xx", dict(self.GOOD_XX, **{"2": ["only one", "two", "three"]}))   # xx has 2 forms
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(self.read("xx"), before)
+        self.assertIn("plural forms", r.stdout)
+
+    def test_refuses_the_whole_file_on_a_bad_entry(self):
+        before = self.read("xx")
+        for bad in ({"0": "Öffnen"},                          # lost %1
+                    {"3": "Achtung\nZeile 2"},                # lost the tags
+                    {"3": "<b>Achtung</b> Zeile 2"},          # lost the newline
+                    {"1": "   "},                             # empty
+                    {"99": "x"}):                             # unknown id
+            self.out("xx", dict(self.GOOD_XX, **bad))
+            r = self.run_tool("--langs", "xx")
+            self.assertEqual(r.returncode, 1, bad)
+            self.assertIn("refused", r.stdout)
+            self.assertEqual(self.read("xx"), before, "nothing of a refused file is written: %r" % bad)
+
+    def test_skip_invalid_applies_the_valid_ones(self):
+        self.out("xx", dict(self.GOOD_XX, **{"0": "kaputt"}))
+        r = self.run_tool("--langs", "xx", "--skip-invalid")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        m = self.messages("xx")
+        self.assertEqual(m[("Ctx", "Fechar &janela")][2], "Fenster &schließen")
+        self.assertEqual(m[("Ctx", "Abrir '%1'")][1], "unfinished")
+
+    def test_partial_language_reports_missing(self):
+        self.out("xx", {k: v for k, v in self.GOOD_XX.items() if k in ("0", "1")})
+        r = self.run_tool()
+        self.assertEqual(r.returncode, 0)
+        line = [l for l in r.stdout.splitlines() if l.startswith("xx")][0]
+        self.assertRegex(line, r"applied\s+2/4\s+missing\s+2")
+        yy = [l for l in r.stdout.splitlines() if l.startswith("yy")][0]
+        self.assertIn("absent", yy)
+        m = self.messages("xx")
+        self.assertEqual(m[("Other", "%n item(ns)")][1], "unfinished")          # the missing id stays unfinished
+
+    def test_check_writes_nothing(self):
+        self.out("xx", self.GOOD_XX)
+        before = self.read("xx")
+        self.assertEqual(self.run_tool("--check").returncode, 0)
+        self.assertEqual(self.read("xx"), before)
+        self.assertFalse(os.path.exists(self.doc))
+
+    def test_status_marker(self):
+        self.out("xx", self.GOOD_XX)
+        json.dump({"confidence": "alta", "notes": "native | check"}, open(os.path.join(self.todo, "out", "xx.meta.json"), "w"))
+        self.run_tool()
+        doc = open(self.doc, encoding="utf-8").read()
+        self.assertIn("status: partial", doc)
+        self.assertIn("languages applied: 1/2", doc)
+        self.assertRegex(doc, r"\| xx \| xx \| alta \| 2 \| LTR \| 4 \| 0 \|")
+        self.assertNotIn("status: complete", doc)
+        self.out("yy", dict(self.GOOD_XX, **{"2": ["a %n", "b %n", "c %n"]}))
+        self.run_tool()
+        doc = open(self.doc, encoding="utf-8").read()
+        self.assertIn("status: complete", doc)
+        self.assertIn("languages applied: 2/2", doc)
+        self.assertRegex(doc, r"\| yy \| yy \| n/a \| 3 \|")
+        # a partial language takes the marker back
+        self.out("yy", {"0": "x '%1'"})
+        self.run_tool()
+        self.assertIn("status: partial", open(self.doc, encoding="utf-8").read())
+
+
+if __name__ == "__main__":
+    unittest.main()

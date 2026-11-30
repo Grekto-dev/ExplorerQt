@@ -68,6 +68,10 @@ public:
     virtual ~Application();
 
     void init();
+    // The language in effect since start-up: "en", "system" or a catalogue code (EXPLORERQT_LANG, else [UI] Language, else "en").
+    QString languageChoice() const {
+        return languageChoice_;
+    }
     int exec();
 
     Settings& settings() {
@@ -89,6 +93,15 @@ public:
     // w20 (T1): saved tabs whose folder did not answer a stat() in the start-up budget. They are opened as soon as the answer comes and, until
     // then, written back to the saved session when the last window closes (never dropped silently).
     QStringList pendingTabPaths() const;
+
+    // Applies a language chosen in Preferences: the catalogues are looked up at start-up (docs/fidelity/i18n-l7.md), so the app starts again.
+    // The tabs of every window are written to a private file named by EXPLORERQT_RESTORE_TABS, the settings are saved, and the new process is
+    // started from aboutToQuit (after the D-Bus name is released); doLaunchFiles() of the new process opens those tabs.
+    void restartForLanguage();
+    // The restart file protocol, public for the tests: write the tabs, get the program arguments / environment of the new process, read them back.
+    static QString writeRestartTabs(const QStringList& paths);              // -> file path ("" on failure)
+    static QStringList takeRestartTabs();                                    // reads and removes the file named by the environment variable
+    static QStringList restartArguments(const QString& profile);
 
     // public interface exported via dbus. It only queues the work: the D-Bus caller must
     // never wait for a nested event loop (error dialogs, FileInfoJob) of this instance.
@@ -209,6 +222,7 @@ private Q_SLOTS:
 private:
     void initWatch();
     void installSigtermHandler();
+    void installLanguage(const QString& choice);
     void doLaunchFiles(const QString& cwd, const QStringList& paths, bool inNewWindow, bool reopenLastTabs);
 
     void watchLateTabs(std::vector<StartupGuard::LateAnswer> late, const QString& cwd);
@@ -231,6 +245,9 @@ private:
     QPointer<PreferencesDialog> preferencesDialog_;
     QPointer<DesktopPreferencesDialog> desktopPreferencesDialog_;
     QPointer<Fm::EditBookmarksDialog> editBookmarksialog_;
+    bool restartRequested_ = false;
+    QString restartTabsFile_;
+    QString languageChoice_ = QStringLiteral("en");   // the choice in effect since start-up
     QTranslator translator;
     QTranslator fallbackTranslator;   // pcmanfm-qt_en under the locale's own catalogue (see init())
     QTranslator qtTranslator;

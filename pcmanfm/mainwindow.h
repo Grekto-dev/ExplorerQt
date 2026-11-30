@@ -105,6 +105,9 @@ public:
     // Classic context menu "Exibir": one exclusive entry per available Visualizar mode (same actions as the toolbar menu).
     void fillContextViewMenu(QMenu* menu);
 
+    // The folder of every tab of this window (all view frames, in order): what a restart reopens (Application::restartForLanguage()).
+    QStringList tabPaths() const;
+
     static MainWindow* lastActive() {
         return lastActive_;
     }

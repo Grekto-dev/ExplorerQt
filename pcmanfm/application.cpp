@@ -19,6 +19,7 @@
 
 
 #include "application.h"
+#include "explorerlanguage.h"
 #include "mainwindow.h"
 
 #include <QDBusConnection>
@@ -28,6 +29,8 @@
 #include <QFileInfo>
 #include <QVector>
 #include <QLocale>
+#include <QTemporaryFile>
+#include <QProcess>
 #include <QLibraryInfo>
 #include <QFile>
 #include <QMessageBox>
@@ -446,8 +449,25 @@ void Application::init() {
     ExplorerIcons::installTheme();
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [] { ExplorerIcons::installTheme(); });
 
-    const QString locale = QLocale::system().name();
+    // Interface language (docs/fidelity/i18n-l7.md): EXPLORERQT_LANG, else [UI] Language of the profile, else English. init() runs before the profile's
+    // settings are loaded (the profile comes from the command line), so the key is read from the file here.
+    const QString profile = ExplorerLanguage::profileFromArguments(arguments());
+    languageChoice_ = ExplorerLanguage::effective(ExplorerLanguage::readFromFile(settings_.profileDir(profile, true) + QStringLiteral("/settings.conf")));
+    installLanguage(languageChoice_);
+}
+
+void Application::installLanguage(const QString& choice) {
     const QString appDir = QCoreApplication::applicationDirPath();
+    QString locale = ExplorerLanguage::localeName(choice);
+    const QStringList installed = ExplorerLanguage::installedCodes(translationDirs(appDir));
+    if(choice != ExplorerLanguage::systemCode() && !installed.contains(locale) && !installed.contains(locale.section(QLatin1Char('_'), 0, 0))) {
+        locale = ExplorerLanguage::englishCode();   // a language that was saved but has no catalogue (any more): English, never a half-translated mix
+    }
+    if(choice != ExplorerLanguage::systemCode()) {
+        QLocale::setDefault(QLocale(locale));   // dates, numbers and sorting follow the chosen language, not the desktop's
+    }
+    // Layout direction coherent with the language (Arabic, Hebrew, Uyghur: right to left), set explicitly so no catalogue flips it later.
+    QGuiApplication::setLayoutDirection(ExplorerLanguage::isRightToLeft(locale) ? Qt::RightToLeft : Qt::LeftToRight);
 
     // install the translations built-into Qt itself: the strings of the standard buttons ("Yes", "Cancel"), the file dialog... are in
     // qtbase_<locale>.qm. Loaded by name (not through the qt_<locale>.qm meta catalogue) so that the copy CMake installs next to the
@@ -457,6 +477,10 @@ void Application::init() {
     }
 
     // install libfm-qt translator (its own data directory first; our install's directories when that one is missing)
+    // libfm-qt loaded the catalogue of the DESKTOP language when it started: forget it when another one was chosen.
+    if(choice != ExplorerLanguage::systemCode()) {
+        (void)libFm_.translator()->load(QStringLiteral("/nonexistent/libfm-qt-none"));   // a failed load() empties the translator
+    }
     ensureLibfmCatalogue(*libFm_.translator(), locale, translationDirs(appDir));
     installTranslator(libFm_.translator());
 
@@ -538,6 +562,76 @@ void Application::onAboutToQuit() {
     qDebug("aboutToQuit");
 
     settings_.save();
+    if(restartRequested_) {
+        restartRequested_ = false;
+        // Settings are on disk. Release the single-instance name so the new process becomes the primary one, then start it.
+        QDBusConnection::sessionBus().unregisterService(QLatin1String(serviceName));
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        if(!restartTabsFile_.isEmpty()) {
+            env.insert(QStringLiteral("EXPLORERQT_RESTORE_TABS"), restartTabsFile_);
+        }
+        QProcess child;
+        child.setProgram(QCoreApplication::applicationFilePath());
+        child.setArguments(restartArguments(profileName_));
+        child.setProcessEnvironment(env);
+        child.startDetached();
+    }
+}
+
+void Application::restartForLanguage() {
+    if(restartRequested_) {
+        return;
+    }
+    QStringList tabs;
+    const QWidgetList windows = topLevelWidgets();
+    for(QWidget* window : windows) {
+        if(auto* mainWindow = qobject_cast<MainWindow*>(window)) {
+            if(mainWindow->isVisible()) {
+                tabs += mainWindow->tabPaths();
+            }
+        }
+    }
+    restartTabsFile_ = tabs.isEmpty() ? QString() : writeRestartTabs(tabs);
+    restartRequested_ = true;
+    quit();
+}
+
+static const char* const kRestartEnv = "EXPLORERQT_RESTORE_TABS";
+
+QString Application::writeRestartTabs(const QStringList& paths) {
+    QTemporaryFile file(QDir::tempPath() + QStringLiteral("/explorerqt-restart-XXXXXX.txt"));
+    file.setAutoRemove(false);
+    if(!file.open()) {
+        return QString();
+    }
+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    file.write(paths.join(QLatin1Char('\n')).toUtf8());
+    file.close();
+    return file.fileName();
+}
+
+QStringList Application::takeRestartTabs() {
+    const QString path = qEnvironmentVariable(kRestartEnv);
+    qunsetenv(kRestartEnv);   // once: a later launch (a second window) must not reopen them again, and children do not inherit it
+    if(path.isEmpty() || !QFileInfo(path).fileName().startsWith(QLatin1String("explorerqt-restart-"))) {
+        return QStringList();
+    }
+    QFile file(path);
+    QStringList paths;
+    if(file.open(QIODevice::ReadOnly)) {
+        paths = QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        file.close();
+    }
+    QFile::remove(path);
+    return paths;
+}
+
+QStringList Application::restartArguments(const QString& profile) {
+    QStringList args;
+    if(!profile.isEmpty() && profile != QLatin1String("default")) {
+        args << QStringLiteral("--profile") << profile;
+    }
+    return args;
 }
 
 // D-11: settings were only written in aboutToQuit, so a crash lost window size/tabs.
@@ -810,8 +904,13 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
     auto _paths = paths;
     bool menuRefused = false;
 
-    openingLastTabs_ = reopenLastTabs && settings_.reopenLastTabs() && !settings_.tabPaths().isEmpty();
-    if(openingLastTabs_) {
+    const QStringList restartTabs = reopenLastTabs ? takeRestartTabs() : QStringList();   // a restart for a new language: the tabs it left
+    openingLastTabs_ = reopenLastTabs && (!restartTabs.isEmpty() || (settings_.reopenLastTabs() && !settings_.tabPaths().isEmpty()));
+    if(openingLastTabs_ && !restartTabs.isEmpty()) {
+        _paths = restartTabs;
+        settings_.setSplitViewTabsNum(0);
+    }
+    else if(openingLastTabs_) {
         _paths = settings_.tabPaths();
         // forget tab paths with next windows until the last one is closed
         settings_.setTabPaths(QStringList());

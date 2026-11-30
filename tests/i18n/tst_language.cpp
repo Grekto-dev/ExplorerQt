@@ -1,0 +1,413 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Wave 29: the interface language. English is the default (new profile, migrated profile without the key, even on a pt_BR desktop); the choice comes
+// from [UI] Language of settings.conf or from EXPLORERQT_LANG (wins), "system" follows LANG; a language without catalogue falls to English; the
+// combo of Preferences lists the installed catalogues by native name; right-to-left languages mirror the layout. Each scenario runs Application::init()
+// for real in a child process (relocated prefix: bin/ + share/explorerqt/translations, like `cmake --install`) with a private HOME.
+#include <QAction>
+#include <QComboBox>
+#include <QDir>
+#include <QFile>
+#include <QLabel>
+#include <QAbstractItemView>
+#include <QCollator>
+#include <QLibraryInfo>
+#include <QProcess>
+#include <QSettings>
+#include <QTemporaryDir>
+#include <QTextStream>
+#include <QTranslator>
+#include <QtTest>
+
+#include <libfm-qt6/core/folderconfig.h>
+
+#include "application.h"
+#include "explorerlanguage.h"
+#include "mainwindow.h"
+#include "preferencesdialog.h"
+#include "settings.h"
+
+namespace {
+const char* kLangs[] = {"en", "en_GB", "pt_BR", "pt", "de", "ja", "ar", "he", "es", "fr"};
+
+QString appQm() { return QStringLiteral(APP_QM_DIR); }
+QString libfmQm() { return QStringLiteral(LIBFM_QM_DIR); }
+
+QString T(const char* ctx, const char* src) { return QCoreApplication::translate(ctx, src); }
+QString plain(QString s) { return s.remove(QLatin1Char('&')); }
+}  // namespace
+
+class LanguageTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir prefix_;
+    QString exe_;
+
+    struct Run { QStringList lines; QString err; int code; };
+    QString lineValue(const Run& r, const QString& key) const {
+        for(const QString& l : r.lines) if(l.startsWith(key + QLatin1Char('='))) return l.mid(key.size() + 1);
+        return QStringLiteral("<missing %1>").arg(key);
+    }
+    // home: private HOME; settingsKey: the [UI] Language of the profile "langtest" ("" = no file / no key); env: EXPLORERQT_LANG ("" = unset)
+    Run run(const QString& mode, const QString& lcAll, const QString& settingsKey, const QString& env, bool settingsFile = true, const QStringList& extra = {}) {
+        QTemporaryDir home;
+        if(!home.isValid()) return {{}, QStringLiteral("no home"), -1};
+        const QString dir = home.filePath(QStringLiteral(".config/explorerqt/langtest"));
+        if(settingsFile) {
+            QDir().mkpath(dir);
+            QFile f(dir + QStringLiteral("/settings.conf"));
+            if(!f.open(QIODevice::WriteOnly)) return {{}, QStringLiteral("no settings"), -1};
+            QTextStream(&f) << "[Appearance]\nTheme=dark\n[Behavior]\nNewTabOpensHome=true\n" << (settingsKey.isEmpty() ? QString() : QStringLiteral("[UI]\nLanguage=%1\n").arg(settingsKey));
+        }
+        QProcess child;
+        QProcessEnvironment e = QProcessEnvironment::systemEnvironment();
+        for(const char* k : {"EXPLORERQT_LANG", "LANG", "LC_ALL", "LC_MESSAGES", "LANGUAGE"}) e.remove(QString::fromLatin1(k));
+        e.insert(QStringLiteral("HOME"), home.path());
+        e.insert(QStringLiteral("XDG_CONFIG_HOME"), home.filePath(QStringLiteral(".config")));
+        e.insert(QStringLiteral("XDG_DATA_HOME"), home.filePath(QStringLiteral(".local/share")));
+        e.insert(QStringLiteral("XDG_CACHE_HOME"), home.filePath(QStringLiteral(".cache")));
+        e.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
+        if(!lcAll.isEmpty()) { e.insert(QStringLiteral("LC_ALL"), lcAll); e.insert(QStringLiteral("LANGUAGE"), lcAll.section(QLatin1Char('.'), 0, 0)); }
+        if(!env.isEmpty()) e.insert(QStringLiteral("EXPLORERQT_LANG"), env);
+        child.setProcessEnvironment(e);
+        child.start(exe_, QStringList{mode, QStringLiteral("--profile"), QStringLiteral("langtest")} + extra);
+        if(!child.waitForFinished(90000)) { child.kill(); return {{}, QStringLiteral("timeout"), -1}; }
+        Run r;
+        r.code = child.exitCode();
+        r.lines = QString::fromUtf8(child.readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        r.err = QString::fromUtf8(child.readAllStandardError());
+        // keep what the child wrote for the checks that read the settings after it
+        const QString conf = dir + QStringLiteral("/settings.conf");
+        if(QFile::exists(conf)) { QSettings s(conf, QSettings::IniFormat); r.lines << QStringLiteral("file.language=") + s.value(QStringLiteral("UI/Language")).toString(); }
+        return r;
+    }
+    QString shown(const Run& r) const { return r.lines.join(QStringLiteral("\n")) + QStringLiteral("\n") + r.err; }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(prefix_.isValid());
+        const QString share = prefix_.filePath(QStringLiteral("share/explorerqt/translations"));
+        QVERIFY(QDir().mkpath(share));
+        QVERIFY(QDir().mkpath(prefix_.filePath(QStringLiteral("bin"))));
+        const QString qtDir = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
+        for(const char* lang : kLangs) {
+            const QString l = QString::fromLatin1(lang);
+            for(const QString& qm : QStringList{appQm() + QStringLiteral("/pcmanfm-qt_") + l + QStringLiteral(".qm"), libfmQm() + QStringLiteral("/libfm-qt_") + l + QStringLiteral(".qm"),
+                                                qtDir + QStringLiteral("/qtbase_") + l + QStringLiteral(".qm")})
+                if(QFileInfo::exists(qm)) QVERIFY(QFile::copy(qm, share + QLatin1Char('/') + QFileInfo(qm).fileName()));
+        }
+        exe_ = prefix_.filePath(QStringLiteral("bin/tst_language"));
+        QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe_));
+        QFile::setPermissions(exe_, QFile::permissions(QCoreApplication::applicationFilePath()));
+        for(const char* lang : {"de", "ja", "ar", "pt_BR", "he"})
+            QVERIFY2(QFileInfo::exists(share + QStringLiteral("/pcmanfm-qt_") + QString::fromLatin1(lang) + QStringLiteral(".qm")), lang);
+    }
+
+    // ---- the default is English --------------------------------------------------------------------------------------------------------------------
+    void newProfileOpensInEnglishOnAPtBrDesktop() {
+        const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QString(), /*settingsFile*/ false);
+        QCOMPARE(r.code, 0);
+        QCOMPARE(lineValue(r, QStringLiteral("choice")), QStringLiteral("en"));
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Ascending"));    // a menu of the main window, English
+        QCOMPARE(lineValue(r, QStringLiteral("app.show")), QStringLiteral("Show"));
+        QCOMPARE(lineValue(r, QStringLiteral("libfm.open")), QStringLiteral("Open"));            // libfm-qt had loaded pt_BR for the desktop: dropped
+        QCOMPARE(lineValue(r, QStringLiteral("qt.cancel")), QStringLiteral("Cancel"));
+        QCOMPARE(lineValue(r, QStringLiteral("dir")), QStringLiteral("ltr"));
+    }
+    void migratedProfileWithoutTheKeyOpensInEnglish() {
+        // an old settings.conf (theme, behaviour...) with no [UI] section, on pt_BR and on de
+        for(const char* lc : {"pt_BR.UTF-8", "de_DE.UTF-8"}) {
+            const Run r = run(QStringLiteral("--lang-probe"), QString::fromLatin1(lc), QString(), QString(), /*settingsFile*/ true);
+            QCOMPARE(r.code, 0);
+            QCOMPARE(lineValue(r, QStringLiteral("choice")), QStringLiteral("en"));
+            QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Ascending"));
+        }
+    }
+
+    // ---- the choice picks the catalogue: by the file and by the environment (which wins) ---------------------------------------------------------------
+    void settingChoosesTheCatalogue_data() {
+        QTest::addColumn<QString>("code");
+        QTest::addColumn<QString>("ascending");
+        QTest::addColumn<QString>("libfmOpen");
+        QTest::addColumn<QString>("qtCancel");
+        QTest::newRow("de") << "de" << "Aufsteigend" << "Öffnen" << "Abbrechen";
+        QTest::newRow("pt_BR") << "pt_BR" << "Crescente" << "Abrir" << "Cancelar";
+        QTest::newRow("ja") << "ja" << "" << "開く" << "キャンセル";
+        QTest::newRow("ar") << "ar" << "" << "فتح" << "إلغاء";
+        QTest::newRow("en") << "en" << "Ascending" << "Open" << "Cancel";
+    }
+    void settingChoosesTheCatalogue() {
+        QFETCH(QString, code); QFETCH(QString, ascending); QFETCH(QString, libfmOpen); QFETCH(QString, qtCancel);
+        const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("en_US.UTF-8"), code, QString());   // the desktop says English; the file says <code>
+        QCOMPARE(r.code, 0);
+        QCOMPARE(lineValue(r, QStringLiteral("choice")), code);
+        QCOMPARE(lineValue(r, QStringLiteral("qt.cancel")), qtCancel);
+        QCOMPARE(lineValue(r, QStringLiteral("libfm.open")), libfmOpen);
+        if(!ascending.isEmpty()) QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), ascending);
+    }
+    void environmentChoosesTheCatalogueAndWinsOverTheFile_data() { settingChoosesTheCatalogue_data(); }
+    void environmentChoosesTheCatalogueAndWinsOverTheFile() {
+        QFETCH(QString, code); QFETCH(QString, ascending); QFETCH(QString, libfmOpen); QFETCH(QString, qtCancel);
+        const QString other = code == QLatin1String("en") ? QStringLiteral("de") : QStringLiteral("en");
+        const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), other, code);   // file: another language; env: <code>
+        QCOMPARE(r.code, 0);
+        QCOMPARE(lineValue(r, QStringLiteral("choice")), code);
+        QCOMPARE(lineValue(r, QStringLiteral("qt.cancel")), qtCancel);
+        QCOMPARE(lineValue(r, QStringLiteral("libfm.open")), libfmOpen);
+        if(!ascending.isEmpty()) QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), ascending);
+    }
+    void systemFollowsTheDesktop() {
+        Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("de_DE.UTF-8"), QStringLiteral("system"), QString());
+        QCOMPARE(lineValue(r, QStringLiteral("choice")), QStringLiteral("system"));
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Aufsteigend"));
+        QCOMPARE(lineValue(r, QStringLiteral("qt.cancel")), QStringLiteral("Abbrechen"));
+        r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QStringLiteral("system"), QString());
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Crescente"));
+        r = run(QStringLiteral("--lang-probe"), QStringLiteral("de_DE.UTF-8"), QString(), QStringLiteral("system"));    // by the environment
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Aufsteigend"));
+        r = run(QStringLiteral("--lang-probe"), QStringLiteral("C"), QStringLiteral("system"), QString());               // no language at all: the source (Portuguese)
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Crescente"));
+    }
+    void aSavedLanguageWithoutACatalogueFallsToEnglish() {
+        // "zz" is saved but there is no pcmanfm-qt_zz.qm; the desktop is German: the app must show English, not a half-German mix
+        Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("de_DE.UTF-8"), QStringLiteral("zz"), QString());
+        QCOMPARE(r.code, 0);
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Ascending"));
+        QCOMPARE(lineValue(r, QStringLiteral("libfm.open")), QStringLiteral("Open"));
+        QCOMPARE(lineValue(r, QStringLiteral("qt.cancel")), QStringLiteral("Cancel"));
+        r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QStringLiteral("zz"));
+        QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Ascending"));
+    }
+    void spellingsOfTheCodeAreAccepted() {
+        for(const char* spelling : {"de_DE.UTF-8", "DE", "de-DE"}) {
+            const Run r = run(QStringLiteral("--lang-probe"), QString(), QString(), QString::fromLatin1(spelling));
+            QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Aufsteigend"));
+        }
+    }
+
+    // ---- right-to-left -----------------------------------------------------------------------------------------------------------------------------------
+    void rtlLanguagesMirrorTheLayout_data() {
+        QTest::addColumn<QString>("code");
+        QTest::addColumn<QString>("dir");
+        QTest::newRow("ar") << "ar" << "rtl";
+        QTest::newRow("he") << "he" << "rtl";
+        QTest::newRow("en") << "en" << "ltr";
+        QTest::newRow("de") << "de" << "ltr";
+        QTest::newRow("ja") << "ja" << "ltr";
+    }
+    void rtlLanguagesMirrorTheLayout() {
+        QFETCH(QString, code); QFETCH(QString, dir);
+        const QString captures = qEnvironmentVariable("EXPLORERQT_TEST_CAPTURES");
+        const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("en_US.UTF-8"), QString(), code, true, captures.isEmpty() ? QStringList() : QStringList{QStringLiteral("--capture"), captures + QStringLiteral("/lang-") + code + QStringLiteral(".png")});
+        QVERIFY2(r.code == 0, qPrintable(shown(r)));
+        QCOMPARE(lineValue(r, QStringLiteral("dir")), dir);
+        const bool rtl = dir == QLatin1String("rtl");
+        // the navigation pane is on the starting edge: left in LTR, right in RTL; the address bar keeps filling the toolbar inside the window
+        QCOMPARE(lineValue(r, QStringLiteral("nav.onRight")), rtl ? QStringLiteral("1") : QStringLiteral("0"));
+        QCOMPARE(lineValue(r, QStringLiteral("address.inside")), QStringLiteral("1"));
+        QVERIFY2(lineValue(r, QStringLiteral("address.width")).toInt() > 200, qPrintable(shown(r)));
+        QVERIFY2(lineValue(r, QStringLiteral("content.width")).toInt() > 300, qPrintable(shown(r)));
+    }
+
+    // ---- Preferences: the combo and the key ---------------------------------------------------------------------------------------------------------------
+    void theComboListsExactlyTheInstalledLanguages() {
+        const Run r = run(QStringLiteral("--prefs-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QString());
+        QVERIFY2(r.code == 0, qPrintable(shown(r)));
+        QStringList got;
+        for(const QString& l : r.lines) if(l.startsWith(QLatin1String("item="))) got << l.mid(5);
+        QVERIFY2(got.size() >= 12, qPrintable(shown(r)));
+        QCOMPARE(got.at(0), QStringLiteral("en|English"));                                      // English first (and the default)
+        QCOMPARE(got.at(1), QStringLiteral("system|Seguir o sistema / Follow system"));
+        // what is installed in the prefix + English, no more, no less
+        QStringList want;
+        for(const QString& f : QDir(prefix_.filePath(QStringLiteral("share/explorerqt/translations"))).entryList({QStringLiteral("pcmanfm-qt_*.qm")}))
+            want << f.mid(10, f.size() - 13);
+        if(!want.contains(QStringLiteral("en"))) want << QStringLiteral("en");
+        QStringList codes;
+        for(const QString& g : got.mid(1)) codes << g.section(QLatin1Char('|'), 0, 0);
+        codes.removeAll(QStringLiteral("system"));
+        codes.prepend(QStringLiteral("en"));
+        std::sort(codes.begin(), codes.end()); std::sort(want.begin(), want.end());
+        QCOMPARE(codes, want);
+        // native names
+        QVERIFY2(got.contains(QStringLiteral("de|Deutsch")), qPrintable(got.join(QLatin1Char('\n'))));
+        QVERIFY(got.contains(QStringLiteral("ja|日本語")));
+        QVERIFY(got.contains(QStringLiteral("pt_BR|Português (Brasil)")));
+        QVERIFY(got.contains(QStringLiteral("ar|العربية")));
+        QVERIFY(got.contains(QStringLiteral("en_GB|English (United Kingdom)")));
+        // sorted by native name after the two fixed entries
+        QStringList names;
+        for(const QString& g : got.mid(2)) names << g.section(QLatin1Char('|'), 1);
+        QCollator collator{QLocale(QStringLiteral("en"))};
+        collator.setCaseSensitivity(Qt::CaseInsensitive);
+        QStringList sorted = names;
+        std::sort(sorted.begin(), sorted.end(), [&](const QString& a, const QString& b) { return collator.compare(a, b) < 0; });
+        QCOMPARE(names, sorted);
+        QCOMPARE(lineValue(r, QStringLiteral("current")), QStringLiteral("en"));                // no key: English is selected
+        QCOMPARE(lineValue(r, QStringLiteral("restart.visible")), QStringLiteral("0"));
+        QVERIFY(lineValue(r, QStringLiteral("notice")).startsWith(QStringLiteral("Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model")));
+    }
+    void changingTheComboWritesTheKeyAndOffersTheRestart() {
+        Run r = run(QStringLiteral("--prefs-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QString(), true, {QStringLiteral("--pick"), QStringLiteral("de")});
+        QVERIFY2(r.code == 0, qPrintable(shown(r)));
+        QCOMPARE(lineValue(r, QStringLiteral("file.language")), QStringLiteral("de"));          // persisted at once
+        QCOMPARE(lineValue(r, QStringLiteral("restart.visible")), QStringLiteral("1"));          // "A mudança vale na próxima abertura" + "Reiniciar agora"
+        r = run(QStringLiteral("--prefs-probe"), QStringLiteral("pt_BR.UTF-8"), QStringLiteral("de"), QString(), true, {QStringLiteral("--pick"), QStringLiteral("system")});
+        QCOMPARE(lineValue(r, QStringLiteral("file.language")), QStringLiteral("system"));
+        r = run(QStringLiteral("--prefs-probe"), QStringLiteral("pt_BR.UTF-8"), QStringLiteral("de"), QString(), true, {QStringLiteral("--pick"), QStringLiteral("de")});
+        QCOMPARE(lineValue(r, QStringLiteral("restart.visible")), QStringLiteral("0"));         // already the language in use
+        QCOMPARE(lineValue(r, QStringLiteral("current")), QStringLiteral("de"));
+    }
+
+    // ---- the restart reopens the same tabs ----------------------------------------------------------------------------------------------------------------
+    void restartKeepsTheTabs() {
+        const Run r = run(QStringLiteral("--restart-probe"), QStringLiteral("en_US.UTF-8"), QString(), QString());
+        QVERIFY2(r.code == 0, qPrintable(shown(r)));
+        QCOMPARE(lineValue(r, QStringLiteral("tabs")), QStringLiteral("2"));
+        QCOMPARE(lineValue(r, QStringLiteral("roundtrip")), QStringLiteral("ok"));
+        QCOMPARE(lineValue(r, QStringLiteral("again")), QStringLiteral("empty"));               // the file is consumed once
+        QCOMPARE(lineValue(r, QStringLiteral("args.default")), QStringLiteral(""));
+        QCOMPARE(lineValue(r, QStringLiteral("args.profile")), QStringLiteral("--profile work"));
+    }
+
+    // ---- pure functions ---------------------------------------------------------------------------------------------------------------------------------
+    void normalizeAcceptsEveryWayToWriteACode() {
+        using namespace PCManFM::ExplorerLanguage;
+        QCOMPARE(normalize(QStringLiteral(" PT-br.UTF-8 ")), QStringLiteral("pt_BR"));
+        QCOMPARE(normalize(QStringLiteral("SYSTEM")), QStringLiteral("system"));
+        QCOMPARE(normalize(QStringLiteral("zh_cn")), QStringLiteral("zh_CN"));
+        QCOMPARE(normalize(QStringLiteral("")), QString());
+        QCOMPARE(effective(QString()), QStringLiteral("en"));
+        QCOMPARE(effective(QStringLiteral("ja")), QStringLiteral("ja"));
+        QCOMPARE(profileFromArguments({QStringLiteral("x"), QStringLiteral("-p"), QStringLiteral("a")}), QStringLiteral("a"));
+        QCOMPARE(profileFromArguments({QStringLiteral("x"), QStringLiteral("--profile=b")}), QStringLiteral("b"));
+        QCOMPARE(profileFromArguments({QStringLiteral("x")}), QStringLiteral("default"));
+        QVERIFY(isRightToLeft(QStringLiteral("ar")) && isRightToLeft(QStringLiteral("he_IL")) && isRightToLeft(QStringLiteral("ug")));
+        QVERIFY(!isRightToLeft(QStringLiteral("de")) && !isRightToLeft(QStringLiteral("C")));
+    }
+    void everyCatalogueOfTheBuildLoadsAndHasAName() {
+        const QStringList codes = PCManFM::ExplorerLanguage::installedCodes({appQm()});
+        QVERIFY2(codes.size() >= 50, qPrintable(QString::number(codes.size())));
+        for(const QString& code : codes) {
+            if(code != QLatin1String("en") || QFileInfo::exists(appQm() + QStringLiteral("/pcmanfm-qt_en.qm"))) {
+                QTranslator t;
+                QVERIFY2(t.load(QStringLiteral("pcmanfm-qt_") + code, appQm()), qPrintable(code));
+                QVERIFY2(!t.isEmpty(), qPrintable(code));
+            }
+            const QString name = PCManFM::ExplorerLanguage::nativeName(code);
+            QVERIFY2(!name.isEmpty() && name != code, qPrintable(code + QStringLiteral(" has no native name: ") + name));
+        }
+    }
+
+};
+
+static int probe(PCManFM::Application& app, const QStringList& args) {
+    QTextStream out(stdout);
+    out.setEncoding(QStringConverter::Utf8);
+    const auto line = [&](const char* key, const QString& value) { out << key << '=' << value << '\n'; };
+    const auto arg = [&](const QString& name) { const int i = args.indexOf(name); return i >= 0 && i + 1 < args.size() ? args.at(i + 1) : QString(); };
+    const QString profile = QStringLiteral("langtest");
+    app.settings().load(profile);
+    Fm::FolderConfig::init(QDir::homePath().toUtf8() + "/folders.conf");
+    app.setQuitOnLastWindowClosed(false);
+    line("choice", app.languageChoice());
+    line("dir", app.layoutDirection() == Qt::RightToLeft ? QStringLiteral("rtl") : QStringLiteral("ltr"));
+    if(args.contains(QStringLiteral("--lang-probe"))) {
+        line("libfm.open", T("Fm::FileMenu", "Open"));
+        line("qt.cancel", T("QPlatformTheme", "Cancel"));
+        line("app.show", T("MainWindow", "Mostrar"));
+        QTemporaryDir folder;
+        for(const char* name : {"Alpha", "Beta"}) QDir().mkpath(folder.filePath(QString::fromLatin1(name)));
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
+        line("app.ascending", plain(window.findChild<QAction*>(QStringLiteral("actionAscending"))->text()));
+        window.resize(1100, 700);
+        window.show();
+        QTest::qWait(600);
+        auto* tree = window.findChild<QWidget*>(QStringLiteral("explorerNavTree"));
+        auto* address = window.findChild<QWidget*>(QStringLiteral("explorerAddress"));
+        const QRect win = window.rect();
+        if(tree) {
+            const QPoint c = tree->mapTo(&window, tree->rect().center());
+            line("nav.onRight", c.x() > win.width() / 2 ? QStringLiteral("1") : QStringLiteral("0"));
+        }
+        if(address) {
+            const QRect a(address->mapTo(&window, QPoint(0, 0)), address->size());
+            line("address.inside", win.contains(a) ? QStringLiteral("1") : QStringLiteral("0"));
+            line("address.width", QString::number(a.width()));
+        }
+        // the largest widget that is neither the tree nor the address bar: the file list
+        int content = 0;
+        for(auto* w : window.findChildren<QWidget*>()) {
+            if(w->isVisible() && w->metaObject()->inherits(&QAbstractItemView::staticMetaObject) && w != tree) content = qMax(content, w->width());
+        }
+        line("content.width", QString::number(content));
+        const QString capture = arg(QStringLiteral("--capture"));
+        if(!capture.isEmpty()) window.grab().save(capture);
+        out.flush();
+        return 0;
+    }
+    if(args.contains(QStringLiteral("--prefs-probe"))) {
+        auto* dialog = new PCManFM::PreferencesDialog(QStringLiteral("language"));
+        dialog->show();
+        auto* combo = dialog->findChild<QComboBox*>(QStringLiteral("languageMode"));
+        if(!combo) { line("error", QStringLiteral("no languageMode combo")); out.flush(); return 3; }
+        for(int i = 0; i < combo->count(); ++i) line("item", combo->itemData(i).toString() + QLatin1Char('|') + combo->itemText(i));
+        line("current", combo->currentData().toString());
+        line("notice", dialog->findChild<QLabel*>(QStringLiteral("languageAiNotice"))->text());
+        const QString pick = arg(QStringLiteral("--pick"));
+        if(!pick.isEmpty()) {
+            const int i = combo->findData(pick);
+            if(i < 0) { line("error", QStringLiteral("no item ") + pick); out.flush(); return 3; }
+            combo->setCurrentIndex(i);
+            QMetaObject::invokeMethod(combo, "activated", Q_ARG(int, i));
+        }
+        line("restart.visible", dialog->findChild<QWidget*>(QStringLiteral("languageRestart"))->isVisible() ? QStringLiteral("1") : QStringLiteral("0"));
+        out.flush();
+        return 0;
+    }
+    if(args.contains(QStringLiteral("--restart-probe"))) {
+        QTemporaryDir folder;
+        QDir().mkpath(folder.filePath(QStringLiteral("a")));
+        QDir().mkpath(folder.filePath(QStringLiteral("b")));
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.filePath(QStringLiteral("a")).toUtf8().constData()));
+        window.addTab(Fm::FilePath::fromLocalPath(folder.filePath(QStringLiteral("b")).toUtf8().constData()));
+        window.show();
+        QTest::qWait(300);
+        const QStringList tabs = window.tabPaths();
+        line("tabs", QString::number(tabs.size()));
+        const QString file = PCManFM::Application::writeRestartTabs(tabs);
+        qputenv("EXPLORERQT_RESTORE_TABS", file.toUtf8());
+        const QStringList back = PCManFM::Application::takeRestartTabs();
+        line("roundtrip", back == tabs && tabs.size() == 2 && tabs.at(0).endsWith(QLatin1String("/a")) && tabs.at(1).endsWith(QLatin1String("/b")) && !QFile::exists(file) ? QStringLiteral("ok") : QStringLiteral("bad: ") + back.join(QLatin1Char(',')));
+        line("again", PCManFM::Application::takeRestartTabs().isEmpty() ? QStringLiteral("empty") : QStringLiteral("again"));
+        line("args.default", PCManFM::Application::restartArguments(QStringLiteral("default")).join(QLatin1Char(' ')));
+        line("args.profile", PCManFM::Application::restartArguments(QStringLiteral("work")).join(QLatin1Char(' ')));
+        out.flush();
+        return 0;
+    }
+    return 2;
+}
+
+int main(int argc, char** argv) {
+    QTemporaryDir isolated;
+    if(!isolated.isValid()) return 2;
+    bool isProbe = false;   // a child of the tests below: its HOME, XDG_* and profile come from the parent
+    for(int i = 1; i < argc; ++i) {
+        const QByteArray a(argv[i]);
+        isProbe = isProbe || a == "--lang-probe" || a == "--prefs-probe" || a == "--restart-probe";
+    }
+    if(!isProbe) {
+        for(const char* key : {"HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME"}) {
+            const QString dir = isolated.filePath(QString::fromLatin1(key));
+            if(!QDir().mkpath(dir)) return 2;
+            qputenv(key, dir.toUtf8());
+        }
+    }
+    PCManFM::Application app(argc, argv);
+    app.init();
+    const QStringList args = app.arguments();
+    for(const char* mode : {"--lang-probe", "--prefs-probe", "--restart-probe"}) {
+        if(args.contains(QString::fromLatin1(mode))) return probe(app, args);
+    }
+    LanguageTest test;
+    return QTest::qExec(&test, argc, argv);
+}
+#include "tst_language.moc"
