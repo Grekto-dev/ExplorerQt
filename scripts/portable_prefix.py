@@ -81,7 +81,7 @@ def patchelf_cmd(repo, which=shutil.which):
         if r.returncode or not exe.is_file():
             die(f'could not fetch patchelf=={PATCHELF_PIN} (network needed once; or `sudo apt install patchelf`): {r.stderr.strip()[-300:]}')
     ver = run([str(exe), '--version']).stdout.strip()
-    return [str(exe)], f'pinned patchelf=={PATCHELF_PIN} (sha256-verified wheel) at {exe} ({ver}) sha256 {sha256_file(exe)}'
+    return [str(exe)], f'pinned patchelf=={PATCHELF_PIN} (sha256-verified wheel, .state/tools/patchelf-{PATCHELF_PIN}/bin/patchelf) ({ver}) sha256 {sha256_file(exe)}'
 
 
 def check_prefix(prefix_arg, repo, home, protect=()):

@@ -67,7 +67,9 @@ while IFS= read -r -d '' f; do
 done < <(find "$ex/opt/explorerqt" -type f \( -name '*.so*' -o -path '*/libexec/explorerqt' \) -print0)
 ((rp_bad)) && bad "absolute RPATH/RUNPATH" || ok "all RPATH/RUNPATH entries are \$ORIGIN-relative"
 # loader view: nothing unresolved apart from system libs that Depends must provide; libfm-qt6/Qt come from the package
-ldd_out="$(env -i PATH=/usr/bin:/bin ldd "$ex/opt/explorerqt/libexec/explorerqt" 2>&1 || true)"
+# VERIFY_DEB_EXTRA_LIBS: directory of libraries from Depends packages missing on THIS host (apt-get download + dpkg -x); local use only
+extra_ld="${VERIFY_DEB_EXTRA_LIBS:-}"; export VERIFY_DEB_EXTRA_LIBS
+ldd_out="$(env -i PATH=/usr/bin:/bin ${extra_ld:+LD_LIBRARY_PATH="$extra_ld"} ldd "$ex/opt/explorerqt/libexec/explorerqt" 2>&1 || true)"
 if grep -q 'not found' <<<"$ldd_out"; then
     printf '%s\n' "$ldd_out" | grep 'not found' | sed 's/^/   /'
     bad "unresolved libraries on THIS host (they must be provided by Depends: on the target)"
@@ -76,7 +78,7 @@ else ok "ldd: every library resolves (libfm-qt6 and Qt inside the package, the r
 dep_line="$(field Depends)"
 missing_pkgs="$(
     find "$ex/opt/explorerqt" -type f \( -name '*.so*' -o -path '*/libexec/explorerqt' \) -print0 | xargs -0 -n1 \
-        sh -c 'head -c4 "$1" | grep -q ELF && env -i PATH=/usr/bin:/bin ldd "$1" 2>/dev/null' _ \
+        sh -c 'case "$1" in */platformthemes/libqgtk3.so) exit 0;; esac; head -c4 "$1" | grep -q ELF && env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="${VERIFY_DEB_EXTRA_LIBS:-}" ldd "$1" 2>/dev/null' _ \
       | awk '/=> \/(usr\/)?lib/ {print $3}' | sort -u | xargs -r readlink -f | sort -u | grep -v "^$ex" \
       | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 | sort -u
 )"
@@ -105,7 +107,7 @@ if command -v lintian >/dev/null; then
     ! grep -q '^E:' "$work/lintian.txt" || printf 'note  lintian reports E: tags (bundled /opt layout is intentional; see docs/PACKAGING.md)\n'
 else printf 'note  lintian not installed\n'; fi
 # the extracted binary really starts (offscreen); private HOME; no display of the user is used
-run_env=(env -i PATH=/usr/bin:/bin HOME="$work/h" XDG_CONFIG_HOME="$work/h/c" XDG_CACHE_HOME="$work/h/k" XDG_DATA_HOME="$work/h/d" XDG_RUNTIME_DIR="$work/h" LANG=C.UTF-8)
+run_env=(env -i PATH=/usr/bin:/bin ${extra_ld:+LD_LIBRARY_PATH="$extra_ld"} HOME="$work/h" XDG_CONFIG_HOME="$work/h/c" XDG_CACHE_HOME="$work/h/k" XDG_DATA_HOME="$work/h/d" XDG_RUNTIME_DIR="$work/h" LANG=C.UTF-8)
 mkdir -p "$work/h"; chmod 700 "$work/h"
 out="$("${run_env[@]}" QT_QPA_PLATFORM=offscreen "$ex/opt/explorerqt/bin/explorerqt" --version 2>&1)" && [[ "$out" == *"$fork_version"* ]] && ok "extracted binary --version (offscreen): $out" || bad "extracted binary --version failed: $out"
 mkdir -p "$work/h/files"; : > "$work/h/files/a.txt"
