@@ -42,6 +42,8 @@ set(pcmanfm_CORE_SRCS
     explorerorigindata.h
     explorerlegacymigration.cpp
     explorerlegacymigration.h
+    explorerportaloptin.cpp
+    explorerportaloptin.h
     explorercomputersource.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp

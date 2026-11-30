@@ -1,0 +1,6 @@
+# Installed by ExplorerQt (package explorerqt, or scripts/portal-system-files.sh). The bus starts the backend only when a portal call
+# reaches it, which happens only after the user turned the option on. @PREFIX@ is /opt/explorerqt in the package; the script fills in the
+# prefix of a copy under ~/.local/opt/explorerqt. Exec is not run by a shell: absolute path, arguments split at blanks.
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.explorerqt
+Exec=@PREFIX@/libexec/explorerqt-portal --backend

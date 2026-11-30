@@ -71,6 +71,7 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 add_subdirectory(pcmanfm)
+add_subdirectory(portal)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
