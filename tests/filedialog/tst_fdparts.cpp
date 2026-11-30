@@ -631,13 +631,15 @@ private Q_SLOTS:
             QVERIFY2(cutRows.isEmpty(), qPrintable(why + u": "_s + cutRows.join(u'|')));
         };
         nav->expandAll();
+        QTest::qWait(80);   // the pane widens for the children one turn after they show
         cut(u"the places of the pt-BR source"_s);
         // a long label on a pinned row and on a child row
         for(int r = 0; r < model->rowCount(); ++r)
             if(model->item(r)->data(Qt::UserRole + 101).toBool()) { model->item(r)->setText(u"Uma pasta fixada de nome bastante longo"_s); break; }
         parts.resize(704, 400);
-        QTest::qWait(50);
+        QTest::qWait(80);
         nav->expandAll();
+        QTest::qWait(80);
         cut(u"a long pinned label"_s);
     }
     void navigationPaneItemNavigatesTheList() {

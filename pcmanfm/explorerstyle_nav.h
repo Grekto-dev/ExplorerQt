@@ -68,7 +68,8 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter);
 // the tree). nullptr when the pane is in the directory-tree mode.
 QTreeView* explorerNavTree(Fm::SidePane* pane);
 // The pane width (frame and scroll bar included) at which no label of `tree` is elided: for every row the label's left edge (plus the indent of a
-// child row), the label, the right pad and the pin of a pinned row. The same constants as the delegate paints with.
+// child row), the label, the right pad and the pin of a pinned row; hidden rows and the children of a collapsed row are not counted (nothing of them
+// is on screen). The same constants as the delegate paints with.
 int explorerNavWidthFor(QTreeView* tree);
 // Test seam: runs a command of the pane menu (an ExplorerNavMenu::Cmd value) on `node` exactly as its menu row does (Excluir, Renomear and
 // Esvaziar Lixeira show real dialogs; the Windows tables only offer Excluir/Renomear on tree folders, which this tree never builds).

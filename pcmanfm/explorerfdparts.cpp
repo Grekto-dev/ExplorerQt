@@ -904,6 +904,9 @@ void ExplorerFdParts::Private::hookNavModel() {
     QObject::connect(m, &QAbstractItemModel::modelReset, q, again);
     QObject::connect(m, &QAbstractItemModel::dataChanged, q, again);
     QObject::connect(m, &QAbstractItemModel::layoutChanged, q, again);
+    QObject::connect(tree, &QTreeView::expanded, q, again);       // an expanded row shows its children: they may need more room
+    QObject::connect(tree, &QTreeView::collapsed, q, again);
+    if(tree->verticalScrollBar()) QObject::connect(tree->verticalScrollBar(), &QAbstractSlider::rangeChanged, q, again);   // a scroll bar takes 16 px of the pane
     again();
 }
 // What the parts need to show everything without overlap: the address row (buttons + a 100 px crumb box + the search box), and the pane + 240 px of list.

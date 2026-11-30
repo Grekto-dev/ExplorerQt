@@ -1238,15 +1238,18 @@ int explorerNavWidthFor(QTreeView* tree) {
     std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& parent) {
         QAbstractItemModel* m = tree->model();
         for(int r = 0; r < m->rowCount(parent) && r < 200; ++r) {
+            if(tree->isRowHidden(r, parent)) continue;   // a hidden row (a group header, a place the user hid) needs no room
             const QModelIndex i = m->index(r, 0, parent);
             const int off = parent.isValid() ? kExplorerNavChildIndent : 0;
             const int row = kTextLeft + off + fm.horizontalAdvance(i.data(Qt::DisplayRole).toString()) + kLabelRightPad + (i.data(kPinnedKey).toBool() ? kPinWidth : 0) + 1;
             need = qMax(need, row);
-            if(parent.isValid() || m->rowCount(i) > 0) walk(i);
+            if(tree->isExpanded(i) && m->rowCount(i) > 0) walk(i);   // the children of a collapsed row are not on screen
         }
     };
     walk(QModelIndex());
-    return need + 2 * tree->frameWidth() + (tree->verticalScrollBar() && tree->verticalScrollBar()->isVisible() ? tree->verticalScrollBar()->width() : 0);
+    QScrollBar* vsb = tree->verticalScrollBar();
+    const bool scrolls = vsb && tree->verticalScrollBarPolicy() != Qt::ScrollBarAlwaysOff && (tree->verticalScrollBarPolicy() == Qt::ScrollBarAlwaysOn || vsb->maximum() > vsb->minimum());   // by the range: the bar is shown a moment later
+    return need + 2 * tree->frameWidth() + (scrolls ? qMax(tree->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, tree), vsb->sizeHint().width()) : 0);
 }
 
 QTreeView* explorerNavTree(Fm::SidePane* pane) {
