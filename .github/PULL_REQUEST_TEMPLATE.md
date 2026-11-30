@@ -8,7 +8,7 @@
 ## Checklist
 
 - [ ] New source files start with `SPDX-License-Identifier: GPL-2.0-or-later`; upstream headers are untouched.
-- [ ] No Microsoft assets (icons, fonts, images, Windows screenshots) are added.
+- [ ] Nothing taken from Windows (icons, fonts, images, screenshots) is added.
 - [ ] I added or updated tests for behavior changes.
 - [ ] Translation changes are by a native or fluent speaker (say which locale).
 - [ ] Docs and `CHANGELOG.md` updated when users are affected.

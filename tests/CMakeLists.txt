@@ -105,6 +105,7 @@ add_test(NAME no-other-fm-names COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SO
 add_test(NAME origin-stats-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_origin_stats.py)
 set_tests_properties(origin-stats-contract PROPERTIES TIMEOUT 120)
 add_test(NAME license-headers COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_licenses.py)
+add_test(NAME public-docs COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_public_docs.py)
 add_subdirectory(options)
 add_subdirectory(dnd)
 add_subdirectory(ctxmenu)

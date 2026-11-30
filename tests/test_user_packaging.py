@@ -1277,14 +1277,14 @@ class DocsAccuracy(unittest.TestCase):
 
     def test_install_md_documents_the_swap_window_recovery_and_closing_the_app(self):
         text = (ROOT / 'docs/INSTALL.md').read_text()
-        for needle in ('.prev', '.new.', 'feche o app', 'recuper', 'janela'):
+        for needle in ('.prev', '.new.', 'close the app', 'recover', 'swap window'):
             self.assertIn(needle, text.lower())
 
 
 class Docs(unittest.TestCase):
     def test_install_md_documents_requirements_licenses_and_debug_path(self):
         text = (ROOT / 'docs/INSTALL.md').read_text()
-        for needle in ('Requisitos de build', 'patchelf==', 'rede', 'THIRD_PARTY_NOTICES', 'debug-file-directory',
+        for needle in ('Build requirements', 'patchelf==', 'network', 'THIRD_PARTY_NOTICES', 'debug-file-directory',
                        'verify-xcb.sh', 'update-desktop-database', 'libmenu-cache3'):
             self.assertIn(needle, text)
         for src in (text, (ROOT / 'scripts/make-deb.sh').read_text()):

@@ -158,10 +158,10 @@ class Attribution(unittest.TestCase):
 
     def test_readme_has_the_icons_section(self):
         readme = (REPO / 'README.md').read_text(encoding='utf-8')
-        self.assertRegex(readme, r'(?m)^## Ícones$')
-        sec = readme.split('## Ícones', 1)[1].split('\n## ', 1)[0]
-        for needle in ('Fluent', 'MIT', 'Windows', 'Microsoft', 'não fazem parte deste software', 'HaydenReeve/WindowsIcons', '9442e3e',
-                       'por conta e risco', 'Remover ícones baixados', 'icon-themes.md'):
+        self.assertRegex(readme, r'(?m)^## Windows icons$')
+        sec = readme.split('## Windows icons', 1)[1].split('\n## ', 1)[0]
+        for needle in ('Fluent', 'MIT', 'Windows', 'Microsoft', 'not part of this software', 'HaydenReeve/WindowsIcons', '9442e3e',
+                       'at your own risk', 'Remove downloaded icons', 'icon-themes.md'):
             self.assertIn(needle, sec)
 
 

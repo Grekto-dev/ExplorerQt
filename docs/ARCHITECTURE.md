@@ -1,116 +1,62 @@
-# ExplorerQt — arquitetura e referência
+# ExplorerQt: architecture and reference
 
-## Escopo do primeiro marco
+## Scope
 
-Fork real de `lxqt/pcmanfm-qt`, base fixada na tag **2.4.1**
-(`56312ce4a0c728155a9127372bc7b84651caad08`), não uma interface web nem
-um gerenciador novo com `QFileSystemModel` substituindo o motor existente.
-Qt 6 + `libfm-qt` mantêm as páginas, histórico, modelos, clipboard e operações.
+ExplorerQt is a real fork of `lxqt/pcmanfm-qt`, based on tag **2.4.1** (`56312ce4a0c728155a9127372bc7b84651caad08`). It is neither a web interface nor a new file manager with `QFileSystemModel` replacing the existing engine: Qt 6 and `libfm-qt` keep the pages, history, models, clipboard and file operations, and the Explorer interface is built on top of them in `pcmanfm/`. How much of the original code survives, measured with `git blame`, is in [ORIGIN.md](ORIGIN.md).
 
-O novo executável chama-se `explorerqt`. O nome é provisório e não
-indica vínculo com Microsoft ou LXQt. A interface é código original. Os ícones
-são os glifos MIT do repositório open source `microsoft/fluentui-system-icons`
-(terceiros; ver "Ícones Fluent" abaixo); não extraímos fontes, ícones,
-bibliotecas, imagens de marca ou outros recursos proprietários do Windows.
+The executable is `explorerqt` (package, desktop entry and D-Bus name `explorerqt` / `org.grekto.ExplorerQt`). The name does not imply any affiliation with Microsoft or LXQt. The interface code is the project's own; the default icons are the MIT glyphs of the open-source `microsoft/fluentui-system-icons` repository (third-party; see "Fluent icons" below). No Windows font, icon, library, brand image or other proprietary resource is extracted or distributed.
 
-## Ícones Fluent (fase 5)
+## Fluent icons
 
-* Origem: `microsoft/fluentui-system-icons` tag 1.1.346, commit
-  `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`, licença MIT (© Microsoft
-  Corporation). SVGs em `icons/fluent/svg/` (cópias sem alteração), hashes
-  e origem de cada arquivo em `icons/fluent/manifest.json`, texto da licença
-  em `icons/fluent/LICENSE`, aviso em `icons/fluent/NOTICE`.
-  `scripts/fetch_fluent_icons.py` baixa/verifica (URL+SHA fixos; `--check` é
-  offline).
-* Nossos: `icons/fluent/mapping.json` (nome de uso + aliases freedesktop →
-  arquivo, com `approximate`/`reason` quando o Fluent não tem o glifo exato),
-  `icons/fluent/palette.json` (cor por categoria, tema claro e escuro; troque
-  só este arquivo para ajustar às medições) e `scripts/build_fluent_theme.py`,
-  que gera deterministicamente os temas `win11-fluent` e `win11-fluent-dark`
-  (troca o preenchimento #212121 pela cor da paleta).
-* O CMake gera os temas na configuração (`${build}/fluent-theme`) e os
-  embute no qrc `fluent_icons` (prefixo `/icons`); `Application::init()`
-  inicializa o recurso e define o tema (e o fallback) antes de criar as views,
-  só dentro do processo (sem tocar na configuração de tema do usuário).
-  `ExplorerIcons` resolve os nomes de uso do chrome para esses SVGs;
-  `ThemedSvgEngine` escolhe a variante clara/escura, gera o estado
-  Disabled com opacidade 0,36 e implementa `scaledPixmap()` (dpr aplicado
-  uma única vez).
+* Origin: `microsoft/fluentui-system-icons` tag 1.1.346, commit `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`, MIT license (c) Microsoft Corporation. The SVGs are in `icons/fluent/svg/` (unmodified copies); the hashes and origin of every file are in `icons/fluent/manifest.json`, the license text in `icons/fluent/LICENSE`, the notice in `icons/fluent/NOTICE`. `scripts/fetch_fluent_icons.py` downloads and verifies them (fixed URL and SHA; `--check` is offline).
+* Ours: `icons/fluent/mapping.json` (usage name plus freedesktop aliases to file, with `approximate`/`reason` where Fluent has no exact glyph), `icons/fluent/palette.json` (color per category, light and dark) and `scripts/build_fluent_theme.py`, which deterministically generates the `win11-fluent` and `win11-fluent-dark` themes (the #212121 fill is replaced by the palette color).
+* CMake generates the themes at configure time and embeds them in the `fluent_icons` Qt resource; `Application::init()` registers the resource and sets the theme (and fallback) before any view is created, inside the process only (the user's theme settings are not touched). `ExplorerIcons` resolves the chrome's usage names to those SVGs; `ThemedSvgEngine` picks the light or dark variant, produces the Disabled state at 0.36 opacity and implements `scaledPixmap()`.
 
-## Limites de isolamento
+## Windows icon theme (optional)
 
-- O gerenciador de arquivos já configurado continua como manipulador padrão de `inode/directory`.
-- Não registrar nem entrar na fila de `org.freedesktop.FileManager1`.
-- Não instalar autostart, ativação D-Bus genérica nem associações MIME.
-- Configurações e serviço de instância única têm nomes próprios.
-- Backend de desktop, alteração de papel de parede, daemon de sessão,
-  automontagem e autorun não fazem parte desta aplicação.
-- Nenhum `gsettings set`, modificação de applets, atalho Win+E ou
-  substituição de arquivos de pacotes do sistema.
-- Testes de escrita usam pastas temporárias próprias; nunca dados pessoais.
+Selected in Preferences and Folder Options (`[Appearance] IconTheme=fluent|windows`). Per role: an icon from the Hayden package downloaded on demand after a notice (HTTPS, pinned commit, sha256 table in `pcmanfm/data/windows-icons-manifest.json`; stored in `~/.local/share/explorerqt/icons-windows`), else the project's own redrawn SVGs (`icons/clean`, a Qt resource used only by this theme), else Fluent. The Windows icons are never in the repository or the packages. Role-to-source mapping, legal notes and gaps: [fidelity/icon-themes.md](fidelity/icon-themes.md), [fidelity/icons-clean.md](fidelity/icons-clean.md).
 
-`scripts/check-isolation.py` registra/verifica metadados locais, incluindo o
-proprietário do serviço FileManager1, o handler de pastas, os applets ativos,
-a configuração de ícones da área de trabalho do gerenciador padrão e hashes de arquivos de associações MIME.
-A baseline real fica em `.state/`, ignorada pelo Git.
+## Isolation limits
 
-## Referência observada em 2026-10-30
+- The file manager already configured on the system stays the default handler of `inode/directory`.
+- ExplorerQt does not register or queue for `org.freedesktop.FileManager1`.
+- It installs no autostart entry, no generic D-Bus activation and no MIME associations.
+- Its settings and single-instance service have their own names (`~/.config/explorerqt`, `org.grekto.ExplorerQt`).
+- The desktop backend, wallpaper changes, session daemon, automounting and autorun of the upstream project are not part of this application.
+- No `gsettings set`, no applet changes, no Win+E shortcut, no replacement of system package files.
+- Tests that write use their own temporary folders and never touch personal data.
 
-VM Windows, Explorer em português, `DisplayVersion=26H2`, build
-`26300.9711`. É a referência específica deste projeto, não uma afirmação
-sobre todos os lançamentos estáveis do Windows 11.
+`scripts/check-isolation.py` records and verifies local metadata, including the owner of the FileManager1 service, the folder handler, active applets, the default file manager's desktop-icon settings and hashes of MIME association files. The real baseline lives in `.state/`, which Git ignores (do not overwrite an existing baseline).
 
-MCP verificado por execução de comandos e árvore UIA. Captura limpa com
-`virsh screenshot`, após desaparecerem os indicadores transitórios do MCP.
-Janela pedida: `(120,100)`, `1120×650`; recorte visual sem bordas invisíveis
-do DWM: `(128,100)–(1232,742)`, **1104×642**.
+## Visual reference
 
-| Região | Intervalo vertical na captura | Altura |
-|---|---:|---:|
-| Abas e controles da janela | 100–140 | 40 px |
-| Voltar, avançar, subir, atualizar, endereço, pesquisa | 140–189 | 49 px |
-| Novo, operações, Classificar, Visualizar, mais | 189–236 | 47 px |
-| Barra de status | 718–742 | 24 px |
+The look was measured against one Windows 11 installation (Explorer in Portuguese, `DisplayVersion=26H2`, build `26300.9711`), observed on 2026-10-30. It is the project's specific reference, not a claim about every stable Windows 11 release. Measured on a 1104x642 window crop:
 
-Cores amostradas dos pixels, sem estimativa por miniatura:
+| Region | Height |
+|---|---:|
+| Tabs and window controls | 40 px |
+| Back, forward, up, refresh, address, search | 49 px |
+| New, operations, Sort, View, more | 47 px |
+| Status bar | 24 px |
 
-| Superfície | Cor |
+Sampled colors (light theme):
+
+| Surface | Color |
 |---|---|
-| Fundo das abas inativas | `#e8e8e8` |
-| Navegação | `#f8f8f8` |
-| Campo de endereço | `#fdfdfd` |
-| Comandos, conteúdo, lateral, status | `#ffffff` |
-| Divisória horizontal | `#d6d6d6` |
+| Inactive tab background | `#e8e8e8` |
+| Navigation | `#f8f8f8` |
+| Address field | `#fdfdfd` |
+| Commands, content, sidebar, status | `#ffffff` |
+| Horizontal divider | `#d6d6d6` |
 
-A referência contém um conjunto sintético: pastas Documentos, Imagens e
-Projetos; arquivos Leia-me.txt e Notas.txt. Capturas e medições brutas ficam
-em `.state/reference/` e não são incorporadas como recursos da aplicação.
+Reference captures are never used as application resources.
 
-### Recorte da barra de endereços
+## Address bar clipping
 
-A barra usa os segmentos reais do `PathBar`. Como em `d2f6a86`, se o
-limite do viewport corta um ancestral, pode sobrar um fragmento visível e
-clicável depois das reticências. O menu inclui esse ancestral; nenhuma
-máscara remove a área clicável sem remover o widget do percurso de foco.
-O teste de teclado verifica que Tab revela o segmento e Espaço navega;
-isso não equivale a uma auditoria de acessibilidade com leitor de tela.
+The bar uses the real `PathBar` segments. If the viewport limit cuts an ancestor, a visible and clickable fragment can remain after the ellipsis; the menu includes that ancestor, and no mask removes the clickable area without removing the widget from the focus chain. The keyboard test checks that Tab reveals the segment and Space navigates; this is not the same as an accessibility audit with a screen reader.
 
-Em RTL, a camada de interface converte o deslocamento físico do viewport
-para o sentido lógico da rolagem. Ela corrige a revelação do segmento ativo
-depois da atualização de caminho/layout do libfm-qt, sem mudar seu backend.
-Um segmento mais largo que o viewport ainda exige rolagem para ler o resto.
-O menu é fechado se a posição, a área visível ou a direção usadas na
-abertura ficarem obsoletas, mesmo sem mudança no valor da barra de rolagem.
+In RTL, the interface layer converts the viewport's physical offset to the logical scroll direction. This fixes revealing the active segment after the path/layout update of libfm-qt, without changing its backend. A segment wider than the viewport still needs scrolling to read the rest. The menu is closed if the position, visible area or direction used to open it become stale, even without a change in the scroll bar value.
 
-## Etapas seguintes, sem promessa de paridade nesta primeira versão
+## Not implemented
 
-1. Estrutura da janela e navegação funcional sobre os componentes upstream.
-2. Lapidar sidebar, breadcrumbs, colunas, seleção, ícones e menus por
-   comparação de capturas equivalentes, incluindo temas claro e escuro.
-3. Páginas próprias equivalentes a Início/Este Computador, painéis de
-   detalhes/visualização, opções e fluxos que fizerem sentido no Linux.
-4. Acessibilidade, idiomas, testes extensivos de operações e empacotamento
-   nativo. Não simular OneDrive/conta Microsoft ou letras de unidades.
-
-Cada marco precisa compilar, abrir e ter os controles realmente exercitados.
-Uma captura bonita não prova que copiar, renomear ou navegar funciona.
+ExplorerQt does not simulate OneDrive or a Microsoft account, or drive letters; the filter box searches only the open folder. Wayland is untested. Each milestone must compile, open and have its controls actually exercised: a good-looking screenshot does not prove that copying, renaming or navigating works (see [VERIFICATION.md](VERIFICATION.md)).
