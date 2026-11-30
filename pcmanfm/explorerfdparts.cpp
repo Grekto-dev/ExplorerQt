@@ -517,6 +517,11 @@ QString rowSheet(bool dark) {
         "QToolButton#explorerFdNav:pressed:enabled { background:%3; }\n"
         "QToolButton#explorerFdNav::menu-indicator { image:none; width:0; }\n"
         "QWidget#explorerAddress { background:%1; border:1px solid %4; border-radius:0; }\n"
+        // the in-box history chevron / Refresh: the app's own sheet pads every QToolButton of the address bar (33 px) for the crumbs; these are glyph-only
+        "QWidget#explorerAddress QToolButton#explorerFdBarBtn { background:transparent; border:0; border-radius:4px; padding:0; margin:0; min-height:0; max-height:32px; }\n"
+        "QWidget#explorerAddress QToolButton#explorerFdBarBtn:hover:enabled { background:%2; }\n"
+        "QWidget#explorerAddress QToolButton#explorerFdBarBtn:pressed:enabled { background:%3; }\n"
+        "QWidget#explorerAddress QToolButton#explorerFdBarBtn::menu-indicator { image:none; width:0; }\n"
         "QLineEdit#explorerFdSearch { background:%1; color:%5; border:1px solid %4; border-radius:0; padding:0 6px; min-height:0; max-height:36px; selection-background-color:%6; selection-color:#ffffff; }\n"
         "QLineEdit#explorerFdSearch:focus { border:1px solid #0078D4; }\n")
         .arg(bg, QString::fromLatin1(c.navHover), QString::fromLatin1(c.navPressed), border, QString::fromLatin1(c.text), QString::fromLatin1(c.accent));
@@ -630,7 +635,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     barIcon->setAttribute(Qt::WA_TransparentForMouseEvents, true);
     barIcon->setAttribute(Qt::WA_TranslucentBackground, true);
     barIcon->setFixedSize(16, 16);
-    barHistory = flatButton(bar, "explorerFdNav");
+    barHistory = flatButton(bar, "explorerFdBarBtn");
     barHistory->setIconSize(QSize(16, 16));
     barHistory->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
     barHistory->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
@@ -638,7 +643,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     barHistory->installEventFilter(tips);
     barHistory->setMenu(recentMenu);
     barHistory->setPopupMode(QToolButton::InstantPopup);
-    barRefresh = flatButton(bar, "explorerFdNav");
+    barRefresh = flatButton(bar, "explorerFdBarBtn");
     barRefresh->setIconSize(QSize(16, 16));
     barRefresh->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Atualizar"));
     barRefresh->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Atualizar (F5)"));
@@ -985,7 +990,7 @@ void ExplorerFdParts::Private::applyTheme() {
     viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
     const QColor grey = darkNow ? QColor(0xC8, 0xC8, 0xC8) : QColor(0x6D, 0x6D, 0x6D);   // MEDIDO: the Windows lupa / chevron / refresh ink is a mid grey
     searchAction->setIcon(tinted(QStringLiteral("search"), 12, 16, grey));
-    barHistory->setIcon(tinted(QStringLiteral("chevron-down"), 12, 16, grey));
+    barHistory->setIcon(tinted(QStringLiteral("chevron-down"), 14, 16, grey));
     barRefresh->setIcon(tinted(QStringLiteral("refresh"), 14, 16, grey));
     barIcon->setPixmap(PCManFM::ExplorerIcons::icon(QStringLiteral("folder")).pixmap(QSize(16, 16), qApp->devicePixelRatio()));
     PCManFM::applyExplorerNavStyle(side, nullptr, darkNow);

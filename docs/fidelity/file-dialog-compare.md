@@ -1,4 +1,4 @@
-# Diálogo comum de arquivo: MEDIDO × IMPLEMENTADO (FD-3)
+# Diálogo comum de arquivo: MEDIDO × IMPLEMENTADO (FD-3, atualizado no FD-4)
 
 Autor: Grekto. Ramo `phase8/w31-fd`. O diálogo REAL (`explorerqt --file-dialog open|save|folder`, sem dono, `EXPLORER_DIALOG_CHROME=mask`) foi aberto num **Xephyr privado**
 (1280x800, `-dpi 96`, metacity, `QT_FONT_DPI=96`, `QT_SCALE_FACTOR=1`, `LC_ALL=pt_BR.UTF-8`, `EXPLORERQT_LANG=pt_BR`, 100 % DPI), com uma pasta fixture de 30 itens (as 6 pastas e
@@ -20,7 +20,7 @@ Capturas finais completas (não commitadas): `.state/w31-shots/` do worktree.
 |---|---|---|---|
 | Quadro visível | 706x473 | 706x473 (janela X 706x473 em `mask`; com compositor há mais 24 px de sombra por lado) | igual |
 | Mínimo | 611x299 | 611x299 (`tst_filedialog`: `setMinimumSize`) | igual |
-| Barra de título | 31 px, Mica #F9F1F0 (claro) / #2C1B1A (escuro), ícone 16x16 do dono, só ×, título Segoe UI | 31 px, #F3F3F3 / #202020, sem ícone (o CLI não tem dono), só ×, título Noto Sans | cor e ícone diferem (Mica depende do papel de parede) |
+| Barra de título | 31 px, Mica #F9F1F0 (claro) / #2C1B1A (escuro), ícone 16x16 do dono, só ×, título Segoe UI | 31 px, #F3F3F3 / #202020, ícone 16x16 do app (FD-4), só ×, título Noto Sans | só a cor difere (Mica depende do papel de parede) |
 | Barra de endereço | 341x34 em (138,41); borda 1 px #D9D9D9, cantos retos | 341x34 em (138,41) (linhas 41 e 74, colunas 138 e 478); borda #D9D9D9, cantos retos | igual |
 | Pesquisa | controle 204x36 em (490,40); caixa 202x34, borda x 491 e 692 | caixa 202x34, borda x 491 e 692 (antes da correção: 490/693 = 204x36) | igual |
 | Barra de comandos | 31 px (30 linhas #F5F6F7 + fio #E8E9EA na 116) | linhas 86..115 (30) + fio na 116 | igual |
@@ -140,23 +140,28 @@ Tabelas brutas do script (`w31-meas.py`, uma por caso; "medido" = Windows, "impl
 Nota sobre as tabelas brutas do escuro: o script procura a borda #3A3A3A (INFERIDA) nas caixas; no Windows escuro a borda real tem outra cor, então "borders@y57" e
 "addr box rows" do Windows escuro não são confiáveis (as linhas do claro são). As linhas de rodapé, botões, texto das linhas e cores de fundo valem nos dois temas.
 
-## 2. Diferenças VISUAIS que restam (olhando as imagens lado a lado)
+## 2. Diferenças VISUAIS que restam (olhando as imagens lado a lado, depois do FD-4)
 
-Ordem de cima para baixo. **[caro]** = não é barato (fica para um lote próprio), **[fonte]** = depende de fonte/plataforma, **[ok]** = escolha consciente.
+Ordem de cima para baixo. **[caro]** = não é barato (fica para um lote próprio), **[fonte]** = depende de fonte/plataforma, **[ok]** = escolha consciente, **[feito FD-4]** = fechado neste lote (com teste em `tests/filedialog/tst_fdlook.cpp`).
 
-1. **Ícone do app na barra de título** (16x16 do dono): o CLI não tem dono. [barato quando há dono: herdar `windowIcon` do pai; não feito]
+1. **Ícone do app na barra de título** [feito FD-4]: 16x16 em x=9, título em x=31 (`ExplorerDialogChrome::setTitleIcon`; o ícone é o do dono/app, a pasta do tema do app quando não há). Teste `titleHasTheAppIcon`.
 2. **Cor da barra de título**: Windows Mica (#F9F1F0 claro / #2C1B1A escuro, varia com o papel de parede); aqui #F3F3F3 / #202020 neutros. [ok]
-3. **Barra de endereço sem o chevron do histórico e o botão Atualizar (↻)** dentro da caixa (Windows: 68 px à direita da trilha). A trilha ocupa a caixa toda. [caro: a `Fm::PathBar` não tem esse miolo; precisa de um contêiner com a borda]
-4. **Migalhas**: aqui o caminho real (do Linux) com `…`, `>`; o Windows mostra `« Público > w31-fixtures >` com o ícone de pasta antes. Sem ícone de pasta na trilha. [caro]
-5. **Lupa da pesquisa**: a do Windows é pequena e cinza (ícone antigo inclinado); a nossa é maior e preta. [barato, mas é um ícone de `ExplorerIcons`: fora do lote]
-6. **Barra de comandos**: faltam o botão "Painel de visualização" e o "?" (Ajuda); o ícone do modo de exibição é outro (lista com marcadores contra linhas finas). Documentado em `file-dialog-parts.md` (NÃO FEITO de propósito). [ok]
+3. **Barra de endereço**: [feito FD-4] chevron do histórico (parada de Tab medida: Subir → trilha → chevron → pesquisa) e Atualizar (↻) DENTRO da caixa, centrados a 51 e 17 px da borda direita (como o Windows),
+   com a trilha entre o ícone e os botões (margens 28 / 68). Os botões usam o tema de ícones ativo (`ExplorerIcons`: Hayden/redesenhado/Fluent) pintados em cinza (#6D6D6D claro / #C8C8C8 escuro).
+   Teste `theAddressBoxHasTheFolderIconTheHistoryChevronAndRefresh` (inclui "desenham pixels").
+4. **Migalhas**: [feito FD-4 o ícone de pasta antes da trilha (16 px, x=9)]. Resta: o caminho real do Linux com `…` e `>`, não `« Público > w31-fixtures >` (o conteúdo é outro). [ok]
+5. **Lupa da pesquisa** [feito FD-4]: 12 px cinza (#6D6D6D / #C8C8C8) em vez de 16 px preta (Windows: 11x11, ~#787878). O deslocamento horizontal ainda difere ~6 px (a ação do `QLineEdit` fica à direita da caixa).
+6. **Barra de comandos**: [feito FD-4] o botão "Modo de exibição" mostra o glifo de linhas finas (Detalhes) ou 2x2 (Ícones) + a seta; **NÃO feitos de propósito**: "Painel de visualização" (o diálogo não tem painel de visualização: o botão faria nada)
+   e "?" (Ajuda): o que o Windows faz ao clicar NÃO foi medido (só o retângulo 28x26 em UIA: `HelpButton`/`PreviewButton`). O app não tem ajuda do diálogo; omitido em vez de um botão que não faz nada. [ok]
 7. **Painel de navegação**: conteúdo do Linux (Início, Área de Trabalho, Lixeira, Este Computador, Rede) em vez de Vídeos/Capturas/Público/mg/Windows (C:); ícones do tema do app. Não rola até "Vídeos" porque o `PlacesModel` tem poucas linhas. [ok]
 8. **Seta de ordenação** ao lado do "Nome": agora aparece (a skin deixou de tirar o estilo do cabeçalho), 1 px mais abaixo que a do Windows. [fonte/ok]
-9. **Fonte**: Segoe UI no Windows; Noto Sans (ou a do tema GTK no escuro: o escuro foi capturado com `QT_QPA_PLATFORMTHEME=gtk3`, fonte mais larga) aqui: textos ~8 % mais largos, por isso "Pasta de arquivos" e "Documento de Texto" cortam um pouco mais cedo
-   (a coluna Tipo, 120 px, corta "Documento de Te…" nos dois, mas o nosso corta antes). Os nomes cortados têm tooltip idêntico (regra do audit). [fonte]
-10. **Salvar: falta o link "^ Ocultar pastas"** no canto inferior esquerdo do rodapé (Windows: abre/fecha a lista e o painel e encolhe a janela). [caro: muda a altura da janela]
-11. **Alça de redimensionar** (pontinhos no canto inferior direito): não desenhada (a janela redimensiona pelas bordas). [barato, mas é do `ExplorerDialogChrome`: outro lote]
-12. **Campo "Pasta:" do seletor de pasta**: Windows desenha um campo plano com sublinhado azul de foco; o nosso é a caixa com borda de 1 px como o campo Nome. [barato; não feito]
+9. **Fonte**: Segoe UI no Windows; Noto Sans (ou a do tema GTK no escuro: o escuro foi capturado com `QT_QPA_PLATFORMTHEME=gtk3`, fonte mais larga) aqui: textos ~8 % mais largos, por isso "Pasta de arquivos" e "Documento de Texto" cortam um pouco mais cedo.
+   A elisão agora é DECLARADA **no meio** (`Pasta com nome m…logo de arquivos`, tooltip = o texto exato quando cortado; o Windows corta no fim: "Pasta com nome muito longo para testar…"): escolha do FD-4 (regra de text-fit do app, item 25 da skill). [fonte/ok]
+10. **Salvar: link "^ Ocultar pastas"** [feito FD-4]: canto inferior esquerdo (x 10, 99x22, 5 px abaixo do topo dos botões), parada de Tab entre Tipo e Salvar; ao usar vira "v Procurar Pasta", o painel, a barra de comandos e a lista somem e a janela ENCOLHE
+    (linha do endereço + rodapé = 243 px visíveis de altura a 100 %); outro uso restaura o tamanho de antes. Divergência: no Windows a janela encolhida tem 173 px visíveis e o campo Nome some atrás do "Tipo"
+    (captura `hide-folders-clicked.png`): não foi possível medir por que, e o Nome é necessário para salvar, então ele FICA aqui. A janela encolhida não é gravada na memória de tamanho. Teste `saveHasTheHideFoldersLinkWhichShrinksTheWindowAndComesBack`.
+11. **Alça de redimensionar** [feito FD-4]: 3 fileiras de pontos (1+2+3) no canto inferior direito do rodapé, cursor ↘ e `startSystemResize` ao arrastar. Teste `theFooterHasTheSizeGrip`.
+12. **Campo "Pasta:" do seletor de pasta** [feito FD-4]: plano, sem borda lateral, sublinhado de 2 px #0067C0 (medido: linhas 422/423 do quadro) quando focado. Teste `theSelectFolderFieldIsFlatWithABlueUnderline`. O escuro usa a cor de foco branca do campo Nome (não medida).
 13. **Escuro**: a tabela de cores bate (lista #191919, rodapé #383838, botões); a borda das caixas de endereço/pesquisa no escuro é INFERIDA (#3A3A3A) e não foi comparada pixel a pixel.
 
 ## 3. O que esta rodada corrigiu (todas com teste)
@@ -170,13 +175,17 @@ Ordem de cima para baixo. **[caro]** = não é barato (fica para um lote própri
 | CLI em pt_BR mostrava "File folder", "Date modified", "Text Document" | o CLI não carregava o catálogo `pt*` | carrega (a fonte das strings da lista é inglês) | captura + `cli-boundary` |
 | X do quadro "não fechava" nas varreduras | o escudo de 400 ms engole o clique logo após abrir | `setInputShieldMsForTesting(0)` na varredura da skin | `escapeAltF4AndTheXCloseEveryDressedDialog` |
 
+| A 120 % e 150 % de fonte o diálogo falhava no text-fit (larguras fixas) | botões 88 px, "Organizar" 95, coluna de data 144, combo Tipo 188, painel 154, alturas dos campos | as medidas do Windows viram o MÍNIMO: o que o texto precisa vence (sizeHint do botão, combo Tipo cresce até 45 % do rodapé e elide no MEIO com tooltip = texto exato, colunas Data/Tamanho, painel de navegação, alturas pela fonte); a janela só cresce (`minimumVisible`); a 100 % nada muda | `textFitMatrix` (pt-BR, +40 %, alemão+40 %, finlandês+40 %, claro/escuro, sem sobreposição), `measuredSizeAtTheMeasuredFont` |
+| RTL (ar/he) | posições manuais sem espelho | `put()`/`mirrored()` espelham rodapé, endereço, comandos e painel; o texto do combo/link vai para o outro lado | `rightToLeftDoesNotBreakTheDialog` |
+| Nome / Tipo da lista cortados sem declarar | elisão do delegate não era declarada | `FdProxy`: `kTextFitElidableRole` + tooltip = texto exato quando cortado, `ElideMiddle` | `textFitMatrix` (nomes longos na pasta de teste) |
+
 ## 4. Não verificado / incertezas
 
 - A fonte do Windows (Segoe UI) não existe no Linux: toda comparação de largura de texto é aproximada.
 - O Xephyr não tem compositor: o quadro foi capturado em `EXPLORER_DIALOG_CHROME=mask` (cantos por máscara, sem sombra). A sombra (24 px) e os cantos translúcidos são cobertos por `dialogtheme`
   (`cornersTransparent=4/4`) e não por esta comparação.
 - O escuro foi capturado com o tema GTK3 escuro (`GTK_THEME=Adwaita:dark`): a fonte vem do tema, não do padrão do app.
-- DPR 1,25/1,5/2 e fontes 120/150 % NÃO foram comparados com o Windows (só o 100 %): ver o item abaixo.
-- **Text-fit a 120 / 150 % de fonte do diálogo novo falha** (larguras fixas medidas: botões 88 px, "Organizar" 95 px, coluna de data 144 px, combo Tipo 188 px). As varreduras `dialogskin-textfit-*` e
-  `dialogtheme-textfit-*` PULAM os casos `explorerfd*` (comentário no código) até o FD-4 (`filedialog-look`) decidir como o diálogo cresce com a fonte; o que o audit achou em 120 %:
-  `Organizar`/`Nova pasta` (sizeHint 105/101 > 95/89), `Cancelar` (101 > 88), rótulo `Nome:` (24,5 > 24 px), colunas de data (146 > 128 px), combo Tipo (texto de 177 px num campo de 152 px).
+- DPR 1,5/2 e fontes 120/150 % NÃO foram comparados com o Windows (só o 100 %): o FD-4 testa que NADA corta, sobrepõe ou foge do quadro nessas escalas (CTest `filedialog-dpr-*` e `filedialog-textfit-dpr*-font*`), não que se pareça com o Windows ali.
+- As traduções "longas" são SIMULAÇÃO (alemão e finlandês: as legendas visíveis traduzidas à mão + 40 % de letras; pt-BR + 40 %). Não são catálogos entregues (FD-6 ainda não fez os `.ts`).
+- `Painel de visualização` e `?`: ver o item 6. O "Ocultar pastas": ver o item 10 (a altura da janela encolhida difere da do Windows).
+- RTL: verificado por geometria (espelhado, sem sobreposição, cabe) e pelo teste; não foi capturado em tela e comparado com o Windows em árabe/hebraico.

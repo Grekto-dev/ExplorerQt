@@ -264,7 +264,7 @@ private Q_SLOTS:
         QWidget* bar = d.parts()->pathBar();
         QVERIFY(bar);
         QList<QToolButton*> inside;
-        for(QToolButton* b : bar->findChildren<QToolButton*>(u"explorerFdNav"_s)) if(b->isVisibleTo(&d)) inside << b;
+        for(QToolButton* b : bar->findChildren<QToolButton*>(u"explorerFdBarBtn"_s)) if(b->isVisibleTo(&d)) inside << b;
         QCOMPARE(inside.size(), 2);   // the history chevron and Refresh
         QLabel* folder = bar->findChild<QLabel*>(u"explorerFdBarIcon"_s);
         QVERIFY(folder && folder->isVisibleTo(&d));
@@ -272,6 +272,16 @@ private Q_SLOTS:
         for(QToolButton* b : inside) QVERIFY(bar->rect().contains(b->geometry()));
         QVERIFY(inside.at(0)->geometry().right() < inside.at(1)->geometry().left() + 4 || inside.at(1)->geometry().right() < inside.at(0)->geometry().left() + 4);
         QVERIFY(std::max(inside.at(0)->geometry().right(), inside.at(1)->geometry().right()) >= bar->width() - 6);   // Refresh at the far end
+        // both buttons DRAW a glyph (grey ink on the white box)
+        const QImage img = bar->grab().toImage();
+        const qreal dpr = img.devicePixelRatio();
+        for(QToolButton* b : inside) {
+            int ink = 0;
+            for(int y = b->geometry().top() * dpr; y < (b->geometry().bottom() + 1) * dpr; ++y)
+                for(int x = b->geometry().left() * dpr; x < (b->geometry().right() + 1) * dpr; ++x)
+                    if(QColor::fromRgb(img.pixel(x, y)).lightness() < 200) ++ink;
+            QVERIFY2(ink > 4, qPrintable(u"%1 draws %2 px"_s.arg(b->accessibleName()).arg(ink)));
+        }
         // the crumbs sit between the icon and the buttons: never under them
         if(auto* scroll = bar->findChild<QScrollArea*>()) QVERIFY2(scroll->geometry().right() < std::min(inside.at(0)->geometry().left(), inside.at(1)->geometry().left()) + 2, qPrintable(u"%1 vs %2"_s.arg(scroll->geometry().right()).arg(inside.at(0)->geometry().left())));
     }
