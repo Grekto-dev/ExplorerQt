@@ -7,11 +7,21 @@ if (($#)) && [[ "$1" != --* ]]; then
     build_type="$1"
     shift
 fi
+usage="Usage: $0 [Debug|RelWithDebInfo|Release] [--overlay-prefix PATH] [--build-dir PATH] [--install-dir PATH] [--no-heavy-tests]   (Release: no heavy test, no test hooks)"
 case "$build_type" in
-    Debug|RelWithDebInfo) ;;
-    *) printf 'Usage: %s [Debug|RelWithDebInfo] [--overlay-prefix PATH]\n' "$0" >&2; exit 2 ;;
+    Debug|RelWithDebInfo|Release) ;;
+    *) printf '%s\n' "$usage" >&2; exit 2 ;;
 esac
+# Release = "-O2 -DNDEBUG" and nothing else (no -g; the packaging step strips what is left). docs/PACKAGING.md.
+# EXPLORERQT_JOBS (default 2) sets the compile parallelism of the overlay and of the app.
+jobs="${EXPLORERQT_JOBS:-2}"
+# A Release build is a distributable build: no test hooks (the Windows-icon download hook is never shipped) and no 2 GiB
+# transfer test (the overlay script runs it at its end); the other CTest entries are built and run normally.
+heavy_tests=ON; test_hooks=ON
+[[ "$build_type" = Release ]] && { heavy_tests=OFF; test_hooks=OFF; }
 overlay_prefix="$repo/.state/libfm-overlay-prefix"
+build_dir="$repo/.state/build"
+install_dir="$repo/.state/install"
 while (($#)); do
     case "$1" in
         --overlay-prefix)
@@ -20,7 +30,14 @@ while (($#)); do
             [[ "$requested_prefix" = /* ]] || requested_prefix="$repo/$requested_prefix"
             overlay_prefix="$requested_prefix"
             shift 2 ;;
-        *) printf 'Unknown option: %s\nUsage: %s [Debug|RelWithDebInfo] [--overlay-prefix PATH]\n' "$1" "$0" >&2; exit 2 ;;
+        --build-dir|--install-dir)
+            (($# >= 2)) || { printf '%s requires a path\n' "$1" >&2; exit 2; }
+            requested_dir="$2"
+            [[ "$requested_dir" = /* ]] || requested_dir="$repo/$requested_dir"
+            case "$1" in --build-dir) build_dir="$requested_dir" ;; *) install_dir="$requested_dir" ;; esac
+            shift 2 ;;
+        --no-heavy-tests) heavy_tests=OFF; shift ;;
+        *) printf 'Unknown option: %s\n%s\n' "$1" "$usage" >&2; exit 2 ;;
     esac
 done
 case "$overlay_prefix" in
@@ -51,17 +68,17 @@ if ! "$python" -c 'import PIL, Xlib' >/dev/null 2>&1; then
 fi
 # Validate app mutation paths too, before rebuilding the dependency.
 "$python" "$repo/scripts/fidelity/overlay-preflight.py" "$repo" "$repo/.deps/src/libfm-qt" \
-    "$repo/.state/build" "$repo/.state/install" "$overlay_prefix"
+    "$build_dir" "$install_dir" "$overlay_prefix"
 export LIBFMQT_OVERLAY_PREFIX="$overlay_prefix"
 export LIBFMQT_OVERLAY_BUILD_TYPE="$build_type"
+export EXPLORERQT_JOBS="$jobs"
+[[ "$heavy_tests" = OFF ]] && export LIBFMQT_OVERLAY_SKIP_TESTS=1
 "$repo/scripts/fidelity/build-libfm-overlay.sh"
 overlay_source="$overlay_prefix/include/libfm-qt6"
 if [[ ! -f "$overlay_source/core/filetransferjob.h" || ! -f "$overlay_prefix/include/libfm-qt6/fm-qt6_export.h" ]]; then
     printf 'Private libfm-qt overlay is incomplete; refusing ABI-mismatched application build.\n' >&2
     exit 1
 fi
-build_dir="$repo/.state/build"
-install_dir="$repo/.state/install"
 mkdir -p -- "$build_dir" "$install_dir"
 if ! "$cmake_cmd" -S "$repo" -B "$build_dir" -DCMAKE_BUILD_TYPE="$build_type" \
     -DCMAKE_INSTALL_PREFIX="$install_dir" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
@@ -71,13 +88,14 @@ if ! "$cmake_cmd" -S "$repo" -B "$build_dir" -DCMAKE_BUILD_TYPE="$build_type" \
     -DXKB_LIBRARY="${SYSROOT:-$repo/.deps/sysroot}/usr/lib/x86_64-linux-gnu/libxkbcommon.so" \
     -DLIBFMQT_OVERLAY_PREFIX="$overlay_prefix" -DLIBFMQT_SOURCE_DIR="$overlay_source" \
     -DLIBFMQT_INCLUDE_DIR="$overlay_prefix/include/libfm-qt6" \
-    -DENABLE_HEAVY_TRANSFER_TESTS=ON -DPython3_EXECUTABLE="$python"; then
+    -DCMAKE_C_FLAGS_RELEASE="-O2 -DNDEBUG" -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG" \
+    -DEXPLORER_TEST_HOOKS="$test_hooks" -DENABLE_HEAVY_TRANSFER_TESTS="$heavy_tests" -DPython3_EXECUTABLE="$python"; then
     printf 'CMake configuration failed. Verify the private overlay and Qt/libfm-qt SDK; see docs/BUILDING.md.\n' >&2
     exit 1
 fi
-if ! "$cmake_cmd" --build "$build_dir" --parallel 2; then
+if ! "$cmake_cmd" --build "$build_dir" --parallel "$jobs"; then
     printf 'Build failed; see docs/BUILDING.md for SDK requirements.\n' >&2
     exit 1
 fi
 "$cmake_cmd" --install "$build_dir"
-printf 'Built and installed only to %s (libfm-qt overlay: %s)\n' "$install_dir" "$overlay_prefix"
+printf 'Built (%s) and installed only to %s (libfm-qt overlay: %s)\n' "$build_type" "$install_dir" "$overlay_prefix"
