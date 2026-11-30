@@ -54,6 +54,7 @@ protected Q_SLOTS:
 private:
     QComboBox* newTabOpens_ = nullptr;   // w20 (H6): "Abrir novas abas em: Início | Esta pasta" (Behavior/NewTabOpensHome)
     void initLanguagePage(Settings& settings);   // w29: Idioma / Language (a page added in code; docs/fidelity/i18n-l7.md)
+    void initPortalPage();   // w31 FD-9: "Usar este diálogo em outros aplicativos" (opt-in of the file portal; docs/fidelity/file-dialog-portal.md)
     void initIconThemes(Settings& settings);
     void initArchivers(Settings& settings);
     void initDisplayPage(Settings& settings);
