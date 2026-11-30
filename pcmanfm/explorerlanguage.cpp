@@ -117,7 +117,7 @@ QStringList installedCodes(const QStringList& dirs) {
 }
 
 QString nativeName(const QString& code) {
-    if(code == QLatin1String("pt")) return QStringLiteral("Português (Portugal)");   // QLocale("pt") is Brazil's
+    if(code == QLatin1String("pt")) return QStringLiteral("Portugu\u00eas (Portugal)");   // QLocale("pt") is Brazil's
     const QLocale loc(code);
     QString lang = loc.language() == QLocale::C ? QString() : loc.nativeLanguageName();
     if(code.section(QLatin1Char('_'), 0, 0) == QLatin1String("en")) lang = QStringLiteral("English");   // Qt says "American English" / "British English"
