@@ -157,7 +157,7 @@ Options parseOptions(Kind kind, const QString& parentWindow, const QString& titl
     o.multiple = options.value(QStringLiteral("multiple")).toBool();
     o.directory = options.value(QStringLiteral("directory")).toBool();
 
-    static const QRegularExpression x11(QStringLiteral("^x11:([0-9A-Fa-f]{1,16})$"));
+    static const QRegularExpression x11(QStringLiteral("^x11:(?:0[xX])?([0-9A-Fa-f]{1,16})$"));
     const QRegularExpressionMatch m = x11.match(parentWindow);
     if(m.hasMatch()) {
         bool ok = false;

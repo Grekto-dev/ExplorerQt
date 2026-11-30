@@ -277,7 +277,13 @@ QStringList searchOrder(const Dirs& d)
         }
         out << join(base, QLatin1String("portals.conf"));
     }
-    return out;
+    QStringList unique;  // the portal does not look at a directory twice (/usr/share is in XDG_DATA_DIRS and is also the compiled-in one)
+    for(const QString& p : std::as_const(out)) {
+        if(!unique.contains(p)) {
+            unique << p;
+        }
+    }
+    return unique;
 }
 
 QString effectiveConf(const Dirs& d)

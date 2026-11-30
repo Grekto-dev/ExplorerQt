@@ -66,6 +66,7 @@ class Sandbox:
             os.makedirs(os.path.join(r, d), exist_ok=True)
         os.chmod(os.path.join(r, 'rt'), 0o700)
         self.fake = os.path.join(r, 'fake')
+        self.backend_log = os.path.join(r, 'logs', 'backend.err')
         self.desktop = desktop
         self.sock = os.path.join(r, 'rt', 'bus')
         self.addr = 'unix:path=' + self.sock
@@ -91,10 +92,14 @@ class Sandbox:
     # ---- system files of the sandbox
     def _fill_xdp(self, installed):
         m = self.xdp_mount
-        shutil.rmtree(m, ignore_errors=True)
+        for name in os.listdir(m):          # empty it in place: the directory itself is the bind-mount source and must stay the same inode
+            p = os.path.join(m, name)
+            shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
         os.makedirs(os.path.join(m, 'portals'))
-        shutil.copy(os.path.join(SYSTEM_XDP, 'portals', 'gtk.portal'), os.path.join(m, 'portals', 'gtk.portal'))
-        shutil.copy(os.path.join(SYSTEM_XDP, 'x-cinnamon-portals.conf'), os.path.join(m, 'x-cinnamon-portals.conf'))
+        with open(os.path.join(m, 'portals', 'gtk.portal'), 'w') as f:   # the real gtk.portal, reduced to the one interface the fake serves
+            f.write('[portal]\nDBusName=%s\nInterfaces=org.freedesktop.impl.portal.FileChooser;\nUseIn=gnome\n' % GTK_NAME)
+        with open(os.path.join(m, 'x-cinnamon-portals.conf'), 'w') as f:   # same text as the Mint package ships (read on this machine, 2026-11-30)
+            f.write('[preferred]\ndefault=xapp;gtk;\norg.freedesktop.impl.portal.Secret=gnome-keyring;\n')
         if installed:
             shutil.copy(os.path.join(REPO, 'packaging', 'portal', 'explorerqt.portal'), os.path.join(m, 'portals', 'explorerqt.portal'))
 
@@ -102,8 +107,10 @@ class Sandbox:
         path = os.path.join(self.service_dir, BUS_NAME + '.service')
         if not installed:
             return
-        env = {'FAKE_DIALOG_DIR': self.fake, 'EXPLORERQT_PORTAL_DIALOG': FAKE_DIALOG}
+        # the daemon has no DISPLAY (measured on the real session): the .service of the sandbox gives one unless a test says None
+        env = {'FAKE_DIALOG_DIR': self.fake, 'EXPLORERQT_PORTAL_DIALOG': FAKE_DIALOG, 'DISPLAY': ':99'}
         env.update(extra_env or {})
+        env = {k: v for k, v in env.items() if v is not None}
         # the daemon splits Exec at blanks: no shell, `env` sets the variables
         envs = ' '.join('%s=%s' % kv for kv in env.items())
         with open(path, 'w') as f:
@@ -125,7 +132,8 @@ class Sandbox:
                 break
             time.sleep(0.05)
         else:
-            raise RuntimeError('private dbus-daemon did not start')
+            log.flush()
+            raise RuntimeError('private dbus-daemon did not start: ' + open(os.path.join(self.root, 'logs', 'dbus.log')).read()[-600:])
         import gi
         gi.require_version('Gio', '2.0')
         from gi.repository import Gio, GLib
