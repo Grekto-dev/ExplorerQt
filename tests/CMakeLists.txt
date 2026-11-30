@@ -283,6 +283,9 @@ add_subdirectory(libfmdata)
 add_subdirectory(startup)
 add_subdirectory(w19int)
 add_subdirectory(w27int)
-add_subdirectory(w28perf)
+# uses the Windows-icon test hooks (EXPLORER_TEST_HOOKS): not built in a distributable (Release) configuration
+if(EXPLORER_TEST_HOOKS)
+    add_subdirectory(w28perf)
+endif()
 
 add_subdirectory(legacy)
