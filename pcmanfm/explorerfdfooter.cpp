@@ -43,3 +43,20 @@ QPushButton* ExplorerFdFooter::acceptButton() const { return nullptr; }
 QPushButton* ExplorerFdFooter::cancelButton() const { return nullptr; }
 
 void ExplorerFdFooter::submit() {}
+
+// ---- temporary RED stubs of the additions (replaced by the real implementation) ----
+int ExplorerFdFooter::heightFor(ExplorerFd::FileMode, ExplorerFd::AcceptMode) { return 0; }
+QString ExplorerFdFooter::typedFilter() const { return QString(); }
+QSize ExplorerFdFooter::sizeHint() const { return QWidget::sizeHint(); }
+bool ExplorerFdFooter::suggestionsOpen() const { return false; }
+QStringList ExplorerFdFooter::suggestions() const { return QStringList(); }
+int ExplorerFdFooter::suggestionRow() const { return -1; }
+QWidget* ExplorerFdFooter::suggestionPopup() const { return nullptr; }
+void ExplorerFdFooter::setBoxShieldMsForTesting(int) {}
+int ExplorerFdFooter::boxShieldMs() { return 0; }
+void ExplorerFdFooter::setCompletionTimeoutMsForTesting(int) {}
+void ExplorerFdFooter::paintEvent(QPaintEvent*) {}
+void ExplorerFdFooter::resizeEvent(QResizeEvent*) {}
+void ExplorerFdFooter::changeEvent(QEvent*) {}
+bool ExplorerFdFooter::eventFilter(QObject*, QEvent*) { return false; }
+void ExplorerFdFooter::hideEvent(QHideEvent*) {}
