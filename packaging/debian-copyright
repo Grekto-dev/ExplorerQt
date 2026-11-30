@@ -41,8 +41,8 @@ Files: icons/fluent/svg/*
  opt/explorerqt/libexec/explorerqt
  usr/share/doc/explorerqt/LICENSE.Fluent-MIT
 Copyright: 2020 Microsoft Corporation (Fluent UI System Icons glyphs);
- the binary also contains GPL-2+ project code
-License: GPL-2+ and MIT
+ the binary also contains GPL-2+ project code and pcmanfm/launcher.{h,cpp} (LGPL-2.1+, as upstream)
+License: GPL-2+ and MIT and LGPL-2.1+
 Comment: Fluent UI System Icons (https://github.com/microsoft/fluentui-system-icons, commit
  67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44): the glyphs are in icons/fluent/svg of the source tree and, recoloured
  (and, for the folder, composed from the filled and regular glyphs), embedded as a Qt resource in the binary

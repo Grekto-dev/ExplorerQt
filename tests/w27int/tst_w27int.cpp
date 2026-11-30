@@ -173,7 +173,7 @@ class W27IntTest : public QObject {
     }
     static void waitForMountTable(const QString& path) {
         const QByteArray p = QFile::encodeName(path);
-        for(int i = 0; i < 100 && CrumbIO::mountPointOfCached(p).isEmpty(); ++i) { CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+        for(int i = 0; i < 100 && !CrumbIO::realPlaceOfCached(p).ok; ++i) { CrumbIO::prewarmMountTable(); QTest::qWait(30); }
     }
     static QString tipNow() { auto* o = Session::instance().overlay(); return o ? o->tipLabel() : QString(); }
     static QPoint rowPoint(QAbstractItemView* v, int row, int column) { return v->visualRect(v->model()->index(row, column)).center(); }
@@ -181,6 +181,7 @@ class W27IntTest : public QObject {
 private Q_SLOTS:
     void initTestCase() {
         QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
+        CrumbIO::setDecisionMaxAgeForTests(600000);   // (the decision looks at the REAL mount table of this machine, which must not be "old" in the middle of a test)
         if(pt_.load(u"pcmanfm-qt_pt_BR"_s, QStringLiteral(EXPLORER_QM_DIR))) QCoreApplication::installTranslator(&pt_);
         setPerformHookForTests([this](const Plan& plan, const QStringList& sources, const QString& dest) { performed_.append({plan, sources, dest}); });
         setRefusalHookForTests([this](const QString& text) { refusals_ << text; });

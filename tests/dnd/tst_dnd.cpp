@@ -20,7 +20,12 @@
 #include <QMimeData>
 #include <QDrag>
 #include <QTranslator>
+#include <QElapsedTimer>
+#include <memory>
+#include <vector>
 #include <cmath>
+#include <sys/stat.h>
+#include <unistd.h>
 
 using namespace PCManFM;
 using namespace PCManFM::ExplorerDnd;
@@ -43,6 +48,14 @@ QMimeData* urlsOf(const QStringList& paths) {
     return m;
 }
 struct Captured { Plan plan; QStringList sources; QString dest; };
+// CPU time of the calling thread: what the code costs, whatever the other processes of a busy machine do.
+struct CpuTimer {
+    qint64 start_ = 0;
+    static qint64 nowMs() { timespec ts {}; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return qint64(ts.tv_sec) * 1000 + ts.tv_nsec / 1000000; }
+    void start() { start_ = nowMs(); }
+    void restart() { start(); }
+    qint64 elapsed() const { return nowMs() - start_; }
+};
 }  // namespace
 
 class DndTest : public QObject {
@@ -106,7 +119,20 @@ class DndTest : public QObject {
     static bool overlayVisible() { auto* o = Session::instance().overlay(); return o && o->isVisible(); }
     static QString tipNow() { auto* o = Session::instance().overlay(); return o ? o->tipLabel() : QString(); }
     void waitForMountTable(const QByteArray& path) {
-        for(int i = 0; i < 100 && CrumbIO::mountPointOfCached(path).isEmpty(); ++i) { CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+        // (what the decisions use: the real place of the path, from a table that is young enough)
+        for(int i = 0; i < 100 && !CrumbIO::realPlaceOfCached(path).ok; ++i) { CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+    }
+    // A tree in a folder of its own (DND-3/4): the fixture's disk, a second folder on /dev/shm (another st_dev) and links between them.
+    static QString realPath(const QString& p) { return QFileInfo(p).canonicalFilePath(); }
+    static void touch(const QString& path) { QDir().mkpath(QFileInfo(path).absolutePath()); QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+    static dev_t deviceOf(const QString& p) { struct stat st {}; return ::stat(QFile::encodeName(p).constData(), &st) == 0 ? st.st_dev : dev_t(-1); }
+    static void freshRealTable() { CrumbIO::clearMountInfoForTests(); CrumbIO::refreshMountTableNowForTests(); }
+    static QMimeData* urlsMime(const QStringList& urls) {
+        auto* m = new QMimeData;
+        QList<QUrl> list;
+        for(const QString& u : urls) list << QUrl(u, QUrl::TolerantMode);
+        m->setUrls(list);
+        return m;
     }
 
 private Q_SLOTS:
@@ -120,6 +146,7 @@ private Q_SLOTS:
         QLocale::setDefault(QLocale(QLocale::Portuguese, QLocale::Brazil));
         QVERIFY2(pt_.load(QStringLiteral("pcmanfm-qt_pt_BR"), QStringLiteral(EXPLORER_QM_DIR)), "pt_BR .qm not built");
         QVERIFY(QCoreApplication::installTranslator(&pt_));
+        CrumbIO::setDecisionMaxAgeForTests(600000);   // (the tests that look at a real, old table say so themselves)
         setPerformHookForTests([this](const Plan& plan, const QStringList& sources, const QString& dest) { performed_.append({plan, sources, dest}); });
         setRefusalHookForTests([this](const QString& text) { refusals_ << text; });
         HoverDwell::setDelayForTests(60);
@@ -127,7 +154,7 @@ private Q_SLOTS:
         Session::setForceTestWindows(true);
     }
     void init() { performed_.clear(); refusals_.clear(); entered_ = false; }
-    void cleanupTestCase() { setPerformHookForTests({}); setRefusalHookForTests({}); }
+    void cleanupTestCase() { setPerformHookForTests({}); setRefusalHookForTests({}); CrumbIO::setDecisionMaxAgeForTests(0); }
 
     // ---------- the decision ----------
     void defaultActionTable_data() {
@@ -432,6 +459,311 @@ private Q_SLOTS:
         Request r; r.sources = {QStringLiteral("/x/a")}; r.destLocal = QStringLiteral("/x/dst");
         QCOMPARE(int(planDrop(r, unknown).action), int(Qt::CopyAction));
         CrumbIO::clearMountInfoForTests();
+    }
+
+    // ---------- review of wave 26 (w28-fix): DND-1 .. DND-4 ----------
+    // DND-1: the analysis of a drop is linear (a hash for the duplicates) and made once per drag, not at every move.
+    void aHugeDropIsAnalysedInLinearTimeAndOnce() {
+        QList<QUrl> urls;
+        const int n = 50000;
+        urls.reserve(n + 5000);
+        for(int i = 0; i < n; ++i) urls << QUrl::fromLocalFile(QStringLiteral("/tmp/w28f-big/d%1/some-longer-file-name-%2.txt").arg(i / 100).arg(i));
+        for(int i = 0; i < 5000; ++i) urls << urls.at(i * 3);   // duplicates are dropped, the order is the first one
+        // The cost is measured in CPU time of this thread (a loaded machine does not make the code slower, only later) and is the best of three fresh drops.
+        std::vector<std::unique_ptr<QMimeData>> mimes;
+        for(int i = 0; i < 3; ++i) { mimes.emplace_back(new QMimeData); mimes.back()->setUrls(urls); }
+        qint64 firstMs = 1 << 30;
+        DropUrls first;
+        for(const auto& m : mimes) {
+            CpuTimer t;
+            t.start();
+            const DropUrls d = classifyDrop(m.get());
+            firstMs = std::min<qint64>(firstMs, t.elapsed());
+            first = d;
+        }
+        QCOMPARE(int(first.kind), int(UrlKind::LocalFiles));
+        QCOMPARE(first.paths.size(), n);
+        QCOMPARE(first.pathSet.size(), n);
+        QCOMPARE(first.folders.size(), 500);
+        QCOMPARE(first.paths.first(), QStringLiteral("/tmp/w28f-big/d0/some-longer-file-name-0.txt"));
+        QCOMPARE(first.paths.at(n - 1), QStringLiteral("/tmp/w28f-big/d499/some-longer-file-name-%1.txt").arg(n - 1));
+        QMimeData& mime = *mimes.back();
+        const quint64 before = dropClassificationsForTests();
+        CpuTimer t;
+        t.start();
+        for(int i = 0; i < 20; ++i) QCOMPARE(classifyDrop(&mime).paths.size(), n);   // every DragMove asks again
+        const qint64 againMs = t.elapsed() / 20;
+        QCOMPARE(dropClassificationsForTests(), before);                              // answered from the cache
+        Request r; r.sources = first.paths; r.destLocal = QStringLiteral("/tmp/w28f-big-dest"); r.modifiers = Qt::ControlModifier;
+        const MountOf same = [](const QByteArray&) -> QByteArray { return "/"; };
+        const CanonOf none = [](const QString&) { return QString(); };
+        qint64 planMs = 1 << 30, hintedMs = 1 << 30;
+        for(int i = 0; i < 3; ++i) {
+            t.restart();
+            QVERIFY(planDrop(r, same, none).ok());
+            planMs = std::min<qint64>(planMs, t.elapsed());
+        }
+        r.sourceSet = first.pathSet; r.sourceFolders = first.folders;                 // what the view passes on (analysed once per drag)
+        for(int i = 0; i < 3; ++i) {
+            t.restart();
+            QVERIFY(planDrop(r, same, none).ok());
+            hintedMs = std::min<qint64>(hintedMs, t.elapsed());
+        }
+        qInfo() << "50 000 URLs: first analysis" << firstMs << "ms, cached" << againMs << "ms, plan" << planMs << "ms, plan with the analysis passed on" << hintedMs << "ms";
+        QVERIFY2(firstMs < 100, qPrintable(QStringLiteral("first analysis %1 ms").arg(firstMs)));
+        QVERIFY2(againMs < 100, qPrintable(QStringLiteral("cached analysis %1 ms").arg(againMs)));
+        QVERIFY2(planMs < 100, qPrintable(QStringLiteral("plan %1 ms").arg(planMs)));
+        QVERIFY2(hintedMs < 20, qPrintable(QStringLiteral("plan with the analysis passed on %1 ms").arg(hintedMs)));
+        // the cache follows the data: other URLs in the same QMimeData are analysed again
+        mime.setUrls({QUrl::fromLocalFile(QStringLiteral("/tmp/other.txt"))});
+        QCOMPARE(classifyDrop(&mime).paths, QStringList{QStringLiteral("/tmp/other.txt")});
+        QCOMPARE(dropClassificationsForTests(), before + 1);
+    }
+    void aHugeDragMoveOnTheViewCostsLessThan100Ms() {
+        auto w = open(false, "details", fixture_.filePath(QStringLiteral("dst")));
+        QVERIFY(w.view);
+        QStringList paths;
+        for(int i = 0; i < 50000; ++i) paths << QStringLiteral("/tmp/w28f-big/d%1/some-longer-file-name-%2.txt").arg(i / 100).arg(i);
+        const QPoint over = viewportCentreOf(w, rowOf(w, QStringLiteral("Alfa")));
+        qint64 firstMs = 1 << 30, laterMs = 0;
+        for(int round = 0; round < 3; ++round) {   // (best of three fresh drags for the first event)
+            auto* mime = urlsOf(paths);
+            entered_ = false;
+            CpuTimer t;
+            t.start();
+            send(w, QEvent::DragEnter, over, mime);
+            firstMs = std::min<qint64>(firstMs, t.elapsed());
+            for(int i = 0; i < 4; ++i) {
+                t.restart();
+                send(w, QEvent::DragMove, over, mime);
+                laterMs = std::max<qint64>(laterMs, t.elapsed());
+            }
+            send(w, QEvent::DragLeave, over, mime);
+            delete mime;
+        }
+        qInfo() << "view: first event" << firstMs << "ms, the following moves" << laterMs << "ms (slowest)";
+        QVERIFY2(firstMs < 100, qPrintable(QStringLiteral("first event %1 ms").arg(firstMs)));
+        QVERIFY2(laterMs < 100, qPrintable(QStringLiteral("slowest later event %1 ms").arg(laterMs)));
+    }
+    // DND-2: the Lixeira, shares and phones are dropped onto a local folder (they were refused); the rest stays refused.
+    void urlsOfTheKindsGioKnowsAreAcceptedAndTheRestRefused_data() {
+        QTest::addColumn<QStringList>("urls");
+        QTest::addColumn<int>("kind");
+        QTest::addColumn<bool>("trash");
+        const int gio = int(UrlKind::Gio), local = int(UrlKind::LocalFiles), bad = int(UrlKind::Rejected);
+        QTest::newRow("trash") << QStringList{QStringLiteral("trash:///a.txt")} << gio << true;
+        QTest::newRow("two trash items") << QStringList{QStringLiteral("trash:///a.txt"), QStringLiteral("trash:///b%20c")} << gio << true;
+        QTest::newRow("smb") << QStringList{QStringLiteral("smb://nas/share/a.txt")} << gio << false;
+        QTest::newRow("sftp") << QStringList{QStringLiteral("sftp://user@host/home/u/a.txt")} << gio << false;
+        QTest::newRow("ftp") << QStringList{QStringLiteral("ftp://host/a.txt")} << gio << false;
+        QTest::newRow("mtp") << QStringList{QStringLiteral("mtp://Pixel_7_ABC123/Internal%20storage/a.jpg")} << gio << false;
+        QTest::newRow("gphoto2") << QStringList{QStringLiteral("gphoto2://Canon_Inc._Canon_Digital/DCIM/a.jpg")} << gio << false;
+        QTest::newRow("afp / nfs / dav / davs") << QStringList{QStringLiteral("afp://h/s/a"), QStringLiteral("nfs://h/s/a"), QStringLiteral("dav://h/a"), QStringLiteral("davs://h/a")} << gio << false;
+        QTest::newRow("google-drive / onedrive") << QStringList{QStringLiteral("google-drive://me@example.com/a"), QStringLiteral("onedrive://me/a")} << gio << false;
+        QTest::newRow("upper case scheme") << QStringList{QStringLiteral("SMB://nas/share/a.txt")} << gio << false;
+        QTest::newRow("local file and trash") << QStringList{QStringLiteral("file:///tmp/a.txt"), QStringLiteral("trash:///b")} << gio << false;
+        QTest::newRow("local files") << QStringList{QStringLiteral("file:///tmp/a.txt")} << local << false;
+        QTest::newRow("recent is not a place to take files from") << QStringList{QStringLiteral("recent:///a.txt")} << bad << false;
+        QTest::newRow("http") << QStringList{QStringLiteral("http://example.com/a")} << bad << false;
+        QTest::newRow("unknown scheme") << QStringList{QStringLiteral("nosuchscheme://x/y")} << bad << false;
+        QTest::newRow("file on another host") << QStringList{QStringLiteral("file://evil.example/share/a")} << bad << false;
+        QTest::newRow("relative") << QStringList{QStringLiteral("a/b.txt")} << bad << false;
+        QTest::newRow("a bad URL spoils the list") << QStringList{QStringLiteral("smb://nas/s/a"), QStringLiteral("http://x/y")} << bad << false;
+        QTest::newRow("query on a share") << QStringList{QStringLiteral("smb://nas/s/a?x=1")} << bad << false;
+        QTest::newRow("NUL in the path of a share") << QStringList{QStringLiteral("smb://nas/s/a%00b")} << bad << false;
+    }
+    void urlsOfTheKindsGioKnowsAreAcceptedAndTheRestRefused() {
+        QFETCH(QStringList, urls); QFETCH(int, kind); QFETCH(bool, trash);
+        QMimeData m; QList<QUrl> list;
+        for(const QString& u : urls) list << QUrl(u, QUrl::TolerantMode);
+        m.setUrls(list);
+        const DropUrls d = classifyDrop(&m);
+        QCOMPARE(int(d.kind), kind);
+        QCOMPARE(d.allTrash, trash);
+        bool rejected = false;
+        const QStringList local = localPathsOf(&m, &rejected);
+        QCOMPARE(rejected, kind != int(UrlKind::LocalFiles));
+        if(kind != int(UrlKind::LocalFiles)) QVERIFY(local.isEmpty());
+    }
+    void theDecisionForNonLocalSources() {
+        Request r; r.nonLocalSources = true; r.destLocal = QStringLiteral("/m/dst");
+        const MountOf same = [](const QByteArray&) -> QByteArray { return "/m"; };
+        const CanonOf noLinks = [](const QString& p) { return p; };
+        QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::CopyAction));         // a share / a phone: copy (nothing deleted at its origin unasked)
+        r.modifiers = Qt::ShiftModifier;
+        QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::MoveAction));        // ... unless Shift asks
+        r.modifiers = Qt::ControlModifier;
+        QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::CopyAction));
+        r.modifiers = Qt::AltModifier;
+        QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::IgnoreAction));      // no symlink to something that is not a local file
+        r.modifiers = {};
+        r.fromTrash = true;                                                              // the Lixeira: libfm moves out of trash:/// (restore elsewhere)
+        QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::MoveAction));
+        r.possible = Qt::CopyAction;                                                     // a source that only copies
+        QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::CopyAction));
+    }
+    void droppingFromTheLixeiraAndSharesOntoALocalFolderWorks() {
+        auto w = open(false, "details", fixture_.filePath(QStringLiteral("dst")));
+        QVERIFY(w.view);
+        const QPoint over = viewportCentreOf(w, rowOf(w, QStringLiteral("Alfa")));
+        struct Case { QStringList urls; Qt::KeyboardModifiers mods; int action; const char* tip; };
+        const QList<Case> cases = {
+            {{QStringLiteral("trash:///a.txt")}, {}, int(Qt::MoveAction), "Mover para Alfa"},
+            {{QStringLiteral("trash:///a.txt")}, Qt::ControlModifier, int(Qt::CopyAction), "Copiar para Alfa"},
+            {{QStringLiteral("smb://nas/share/a.txt"), QStringLiteral("smb://nas/share/b.txt")}, {}, int(Qt::CopyAction), "Copiar para Alfa"},
+            {{QStringLiteral("sftp://u@h/x/a.txt")}, Qt::ShiftModifier, int(Qt::MoveAction), "Mover para Alfa"},
+            {{QStringLiteral("mtp://Pixel_7_ABC123/Internal%20storage/a.jpg")}, {}, int(Qt::CopyAction), "Copiar para Alfa"},
+        };
+        for(const Case& c : cases) {
+            performed_.clear();
+            auto* mime = urlsMime(c.urls);
+            QVERIFY2(send(w, QEvent::DragEnter, over, mime, Qt::LeftButton, c.mods), qPrintable(c.urls.first()));
+            QVERIFY(send(w, QEvent::DragMove, over, mime, Qt::LeftButton, c.mods));
+            QCOMPARE(tipNow(), QString::fromUtf8(c.tip));
+            QVERIFY(send(w, QEvent::Drop, over, mime, Qt::NoButton, c.mods));
+            QTRY_COMPARE(performed_.size(), 1);
+            QCOMPARE(int(performed_[0].plan.action), c.action);
+            QCOMPARE(performed_[0].sources.size(), c.urls.size());
+            for(int i = 0; i < c.urls.size(); ++i) QCOMPARE(QUrl(performed_[0].sources.at(i)), QUrl(c.urls.at(i)));   // the jobs get the URLs themselves
+            QVERIFY(performed_[0].dest.endsWith(QStringLiteral("/dst/Alfa")));
+            delete mime;
+        }
+        // the unknown ones are refused at the door: no label, no job
+        performed_.clear();
+        for(const QString& bad : {QStringLiteral("recent:///a.txt"), QStringLiteral("nosuchscheme://x/y"), QStringLiteral("smb://nas/s/a?x=1")}) {
+            auto* mime = urlsMime({bad});
+            QVERIFY2(!send(w, QEvent::DragEnter, over, mime), qPrintable(bad));
+            QVERIFY(!overlayVisible());
+            QVERIFY2(!send(w, QEvent::Drop, over, mime, Qt::NoButton), qPrintable(bad));
+            delete mime;
+        }
+        QTest::qWait(60);
+        QVERIFY(performed_.isEmpty());
+    }
+    // DND-3: move or copy by the REAL place of the folders (st_dev as the kernel sees it), never from an old table.
+    void twoRealDevicesCopyAndOneDeviceMoves() {
+        QTemporaryDir shm(QStringLiteral("/dev/shm/w28f-XXXXXX"));
+        if(!shm.isValid()) QSKIP("/dev/shm is not available");
+        const QString disk = realPath(fixture_.path());
+        QVERIFY(deviceOf(shm.path()) != deviceOf(disk));   // two real, different devices (not a stand-in)
+        touch(disk + QStringLiteral("/dev3/src/a.txt"));
+        QVERIFY(QDir().mkpath(disk + QStringLiteral("/dev3/dst")));
+        QVERIFY(QDir().mkpath(shm.path() + QStringLiteral("/dst")));
+        freshRealTable();
+        Request r; r.sources = {disk + QStringLiteral("/dev3/src/a.txt")};
+        r.destLocal = shm.path() + QStringLiteral("/dst");
+        QCOMPARE(int(planDrop(r).action), int(Qt::CopyAction));       // another device: copy
+        r.destLocal = disk + QStringLiteral("/dev3/dst");
+        QCOMPARE(int(planDrop(r).action), int(Qt::MoveAction));       // the same device: move
+        r.sources = {shm.path() + QStringLiteral("/dst/b.txt")};     // and the other way round
+        QCOMPARE(int(planDrop(r).action), int(Qt::CopyAction));
+    }
+    void aDestinationThatIsALinkToAnotherDriveCopies() {
+        QTemporaryDir shm(QStringLiteral("/dev/shm/w28f-XXXXXX"));
+        if(!shm.isValid()) QSKIP("/dev/shm is not available");
+        const QString disk = realPath(fixture_.path());
+        touch(disk + QStringLiteral("/dev3l/src/a.txt"));
+        QVERIFY(QDir().mkpath(shm.path() + QStringLiteral("/target")));
+        QVERIFY(QFile::link(shm.path() + QStringLiteral("/target"), disk + QStringLiteral("/dev3l/tolink")));
+        QVERIFY(QFile::link(shm.path() + QStringLiteral("/target"), disk + QStringLiteral("/dev3l/src/viashm")));
+        freshRealTable();
+        Request r; r.sources = {disk + QStringLiteral("/dev3l/src/a.txt")};
+        r.destLocal = disk + QStringLiteral("/dev3l/tolink");            // its text is on the disk, it IS on /dev/shm
+        QCOMPARE(int(planDrop(r).action), int(Qt::CopyAction));
+        // the same for the folder of the sources reached through a link
+        r.sources = {disk + QStringLiteral("/dev3l/src/viashm/c.txt")};
+        r.destLocal = disk + QStringLiteral("/dev3l/src");
+        QCOMPARE(int(planDrop(r).action), int(Qt::CopyAction));
+        // through the view: the label says Copy
+        auto w = open(false, "details", disk + QStringLiteral("/dev3l"));
+        QVERIFY(w.view);
+        const int lnk = rowOf(w, QStringLiteral("tolink"));
+        QVERIFY(lnk >= 0);
+        auto* mime = urlsOf({disk + QStringLiteral("/dev3l/src/a.txt")});
+        send(w, QEvent::DragMove, viewportCentreOf(w, lnk), mime);
+        QCOMPARE(tipNow(), QStringLiteral("Copiar para tolink"));
+        send(w, QEvent::DragLeave, viewportCentreOf(w, lnk), mime);
+        delete mime;
+    }
+    void aTableOlderThanTwoSecondsDoesNotDecideAMove() {
+        const QString disk = realPath(fixture_.path());
+        touch(disk + QStringLiteral("/dev3t/src/a.txt"));
+        QVERIFY(QDir().mkpath(disk + QStringLiteral("/dev3t/dst")));
+        Request r; r.sources = {disk + QStringLiteral("/dev3t/src/a.txt")}; r.destLocal = disk + QStringLiteral("/dev3t/dst");
+        freshRealTable();
+        QCOMPARE(int(planDrop(r).action), int(Qt::MoveAction));
+        CrumbIO::setDecisionMaxAgeForTests(1);          // the table just read is "old" after a millisecond (a drive mounted since is not in it)
+        QTest::qWait(30);
+        QCOMPARE(int(planDrop(r).action), int(Qt::CopyAction));    // unknown: copy, and a new table is being read
+        CrumbIO::setDecisionMaxAgeForTests(600000);
+        for(int i = 0; i < 100 && !CrumbIO::realPlaceOfCached(QFile::encodeName(disk)).ok; ++i) QTest::qWait(20);   // (the refresh asked above lands)
+        QCOMPARE(int(planDrop(r).action), int(Qt::MoveAction));
+    }
+    void aTableTooOldIsRenewedWhileTheDragGoesOn() {
+        const QString disk = realPath(fixture_.path());
+        freshRealTable();
+        CrumbIO::setDecisionMaxAgeForTests(40);
+        const int before = CrumbIO::mountTableParseCount();
+        QTest::qWait(80);
+        const CrumbIO::RealPlace stale = CrumbIO::realPlaceOfCached(QFile::encodeName(disk));
+        QVERIFY(!stale.ok);                              // too old: no answer now ...
+        for(int i = 0; i < 100 && CrumbIO::mountTableParseCount() == before; ++i) QTest::qWait(10);
+        QVERIFY2(CrumbIO::mountTableParseCount() > before, "... and the table is read again, off the GUI thread");
+        CrumbIO::setDecisionMaxAgeForTests(600000);
+        QTest::qWait(30);
+    }
+    // DND-4: a folder is refused into itself by its REAL path too (a link to it, a link to something inside it).
+    void aLinkToTheSourceOrIntoItIsTheSourceItself() {
+        const QString base = realPath(fixture_.path()) + QStringLiteral("/dnd4");
+        QVERIFY(QDir().mkpath(base + QStringLiteral("/A/sub/deep")));
+        QVERIFY(QDir().mkpath(base + QStringLiteral("/other")));
+        QVERIFY(QFile::link(base + QStringLiteral("/A"), base + QStringLiteral("/linkToA")));
+        QVERIFY(QFile::link(base + QStringLiteral("/A/sub"), base + QStringLiteral("/other/linkToSub")));
+        QVERIFY(QFile::link(base, base + QStringLiteral("/A/sub/up")));                    // a link to a PARENT of the source, from inside it
+        QVERIFY(QFile::link(base + QStringLiteral("/other"), base + QStringLiteral("/linkToOther")));
+        freshRealTable();
+        Request r; r.sources = {base + QStringLiteral("/A")};
+        for(const char* dest : {"/linkToA", "/linkToA/sub", "/other/linkToSub", "/other/linkToSub/deep", "/A/sub/up/A", "/A/sub/up/linkToA/sub"}) {
+            r.destLocal = base + QString::fromLatin1(dest);
+            const Plan p = planDrop(r);
+            QVERIFY2(p.refusal == Refusal::IntoItself && !p.ok(), dest);
+        }
+        // not into itself: another folder, and a link to another folder
+        r.destLocal = base + QStringLiteral("/other"); QVERIFY(planDrop(r).ok());
+        r.destLocal = base + QStringLiteral("/linkToOther"); QVERIFY(planDrop(r).ok());
+        // a SOURCE that is a link is a leaf (the job moves/copies the link, it does not enter it): into the folder it points to is fine
+        Request lk; lk.sources = {base + QStringLiteral("/linkToA")}; lk.destLocal = base + QStringLiteral("/A/sub");
+        QVERIFY(planDrop(lk).ok());
+        // a link to the folder the sources are in = already there
+        QVERIFY(QFile::link(base, base + QStringLiteral("/other/toBase")));
+        Request mv; mv.sources = {base + QStringLiteral("/A")}; mv.destLocal = base + QStringLiteral("/other/toBase");
+        QCOMPARE(int(planDrop(mv).refusal), int(Refusal::AlreadyThere));
+        // with the table unknown nothing is resolved: the text rules alone (as before), and no input/output happens
+        CrumbIO::setDecisionMaxAgeForTests(1);
+        QTest::qWait(20);
+        r.destLocal = base + QStringLiteral("/A/sub");
+        QCOMPARE(int(planDrop(r).refusal), int(Refusal::IntoItself));   // (the text says so)
+        CrumbIO::setDecisionMaxAgeForTests(600000);
+        QTest::qWait(60);
+    }
+    void theViewRefusesAFolderDroppedOntoALinkToItself() {
+        const QString base = realPath(fixture_.path()) + QStringLiteral("/dnd4v");
+        QVERIFY(QDir().mkpath(base + QStringLiteral("/A/sub")));
+        QVERIFY(QFile::link(base + QStringLiteral("/A"), base + QStringLiteral("/lnk")));
+        freshRealTable();
+        auto w = open(false, "details", base);
+        QVERIFY(w.view);
+        const int lnk = rowOf(w, QStringLiteral("lnk"));
+        QVERIFY(lnk >= 0);
+        auto* mime = urlsOf({base + QStringLiteral("/A")});
+        const QPoint over = viewportCentreOf(w, lnk);
+        QVERIFY(send(w, QEvent::DragEnter, over, mime));
+        QVERIFY(send(w, QEvent::DragMove, over, mime));
+        QVERIFY(!overlayVisible() || tipNow().isEmpty());     // no label: nothing will happen
+        send(w, QEvent::Drop, over, mime, Qt::NoButton);   // (an IntoItself drop is not accepted: only the message tells)
+        QTRY_COMPARE(refusals_.size(), 1);
+        QVERIFY(performed_.isEmpty());
+        delete mime;
     }
     void theListScrollsAtTheEdgeAndStopsOnLeave() {
         auto w = open(false, "details", fixture_.filePath(QStringLiteral("many")));

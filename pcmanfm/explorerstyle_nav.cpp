@@ -548,11 +548,11 @@ protected:
         const QString destLocal = localPathOf(dest);
         if(left && !trash && !destLocal.isEmpty()) {
             // a plain drag onto a local folder: Explorer's action (same volume moves, another copies, Ctrl/Shift/Alt choose), no menu
-            bool rejected = false;
-            const QStringList sources = ExplorerDnd::localPathsOf(e->mimeData(), &rejected);
-            if(rejected || sources.isEmpty()) { e->setDropAction(Qt::IgnoreAction); e->ignore(); return; }
+            const ExplorerDnd::DropUrls dropUrls = ExplorerDnd::classifyDrop(e->mimeData());
+            if(dropUrls.kind == ExplorerDnd::UrlKind::Rejected) { e->setDropAction(Qt::IgnoreAction); e->ignore(); return; }
+            const QStringList sources = dropUrls.paths;
             ExplorerDnd::Request request;
-            request.sources = sources; request.destLocal = destLocal; request.modifiers = e->modifiers(); request.possible = e->possibleActions();
+            request.sources = sources; request.nonLocalSources = dropUrls.kind == ExplorerDnd::UrlKind::Gio; request.fromTrash = dropUrls.allTrash; request.sourceSet = dropUrls.pathSet; request.sourceFolders = dropUrls.folders; request.destLocal = destLocal; request.modifiers = e->modifiers(); request.possible = e->possibleActions();
             const ExplorerDnd::Plan plan = ExplorerDnd::planDrop(request);
             if(plan.refusal == ExplorerDnd::Refusal::IntoItself) {
                 e->setDropAction(Qt::IgnoreAction); e->ignore();
@@ -562,7 +562,11 @@ protected:
             }
             if(!plan.ok()) { e->setDropAction(Qt::IgnoreAction); e->accept(); return; }
             e->setDropAction(plan.action); e->accept();
-            QTimer::singleShot(0, this, [plan, sources, dest] { ExplorerDnd::perform(plan, sources, dest); });
+            const QList<QUrl> urls = request.nonLocalSources ? e->mimeData()->urls() : QList<QUrl>();
+            QTimer::singleShot(0, this, [plan, sources, urls, dest] {
+                if(urls.isEmpty()) ExplorerDnd::perform(plan, sources, dest);
+                else ExplorerDnd::performUrls(plan, urls, dest);
+            });
             return;
         }
         const Fm::FilePathList sources = Fm::pathListFromQUrls(e->mimeData()->urls());
@@ -754,16 +758,23 @@ private:
         if(!pidx.isValid() || !pidx.parent().isValid()) return {};
         if(mime->hasFormat(QStringLiteral("application/x-bookmark-row"))) return places_->model()->canDropMimeData(mime, Qt::MoveAction, -1, -1, pidx) ? pidx : QModelIndex();
         if(!mime->hasUrls()) return {};
-        // PlacesView refuses an empty list; here also a URL no job could read (no scheme, or a scheme GVfs does not know)
-        const QList<QUrl> urls = mime->urls();
-        if(urls.isEmpty()) return {};
-        const char* const* known = g_vfs_get_supported_uri_schemes(g_vfs_get_default());
-        for(const QUrl& u : urls) {
-            bool ok = false;
-            if(u.scheme() == QLatin1String("file") && !u.host().isEmpty() && u.host() != QLatin1String("localhost")) return {};   // file://host/...: never a local file
-            const QByteArray scheme = u.scheme().toLatin1();
-            for(int i = 0; u.isValid() && !scheme.isEmpty() && known && known[i] && !ok; ++i) ok = scheme.compare(known[i], Qt::CaseInsensitive) == 0;
-            if(!ok) return {};
+        // PlacesView refuses an empty list; here also a URL no job could read (no scheme, or a scheme GVfs does not know). Local files are settled by
+        // the cached analysis of the drag (linear, once per drag: this runs at every move); the others are checked scheme by scheme, not URL by URL.
+        const ExplorerDnd::DropUrls analysed = ExplorerDnd::classifyDrop(mime);
+        if(analysed.count == 0) return {};
+        if(analysed.kind != ExplorerDnd::UrlKind::LocalFiles) {
+            const QList<QUrl> urls = mime->urls();
+            const char* const* known = g_vfs_get_supported_uri_schemes(g_vfs_get_default());
+            QSet<QString> checked;
+            for(const QUrl& u : urls) {
+                if(u.scheme() == QLatin1String("file") && !u.host().isEmpty() && u.host() != QLatin1String("localhost")) return {};   // file://host/...: never a local file
+                if(u.isValid() && checked.contains(u.scheme())) continue;
+                bool ok = false;
+                const QByteArray scheme = u.scheme().toLatin1();
+                for(int i = 0; u.isValid() && !scheme.isEmpty() && known && known[i] && !ok; ++i) ok = scheme.compare(known[i], Qt::CaseInsensitive) == 0;
+                if(!ok) return {};
+                checked.insert(u.scheme());
+            }
         }
         Fm::PlacesModelItem* item = placesItem(pidx);
         if(!item || item->type() == Fm::PlacesModelItem::Mount) return {};
@@ -795,8 +806,11 @@ private:
         ExplorerDnd::Plan plan;
         bool rejected = false;
         if(direct) {
+            const ExplorerDnd::DropUrls dropUrls = ExplorerDnd::classifyDrop(e->mimeData());
+            rejected = dropUrls.kind == ExplorerDnd::UrlKind::Rejected;
             ExplorerDnd::Request request;
-            request.sources = ExplorerDnd::localPathsOf(e->mimeData(), &rejected);
+            request.sources = dropUrls.paths;
+            request.nonLocalSources = dropUrls.kind == ExplorerDnd::UrlKind::Gio; request.fromTrash = dropUrls.allTrash; request.sourceSet = dropUrls.pathSet; request.sourceFolders = dropUrls.folders;
             request.destLocal = destLocal; request.modifiers = e->modifiers(); request.possible = e->possibleActions();
             plan = ExplorerDnd::planDrop(request);
         }

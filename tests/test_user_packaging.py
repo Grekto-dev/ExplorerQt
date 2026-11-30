@@ -1124,6 +1124,11 @@ class DebPackage(unittest.TestCase):
                 control = self.control(deb).splitlines()
                 self.assertIn('Package: explorerqt', control)
                 self.assertIn(f'Version: {expected}', control)
+                # the package changed its name: installing it removes the former package instead of leaving two (own files, own ids, same menu entry)
+                former = 'win11-' + 'explorer-qt'
+                self.assertIn(f'Replaces: {former}', control)
+                self.assertIn(f'Conflicts: {former}', control)
+                self.assertFalse([line for line in control if line.startswith('Provides:')], 'not a drop-in: other ids, other binary')
 
     def test_every_depends_name_exists(self):
         with tempfile.TemporaryDirectory() as tmp:

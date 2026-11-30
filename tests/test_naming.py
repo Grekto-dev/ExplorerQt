@@ -16,7 +16,7 @@ TEXT_SUFFIXES = {'.cpp', '.h', '.ui', '.py', '.sh', '.md', '.txt', '.in', '.desk
 FORMER_NAME_ALLOWED = {
     'pcmanfm/explorerlegacymigration.cpp', 'pcmanfm/explorerlegacymigration.h', 'pcmanfm/explorermenuconfig.cpp',
     'tests/legacy/tst_legacymigration.cpp', 'tests/w27int/tst_w27int.cpp', 'tests/test_naming.py', 'docs/ORIGIN.md', 'docs/INSTALL.md', 'README.md', 'CHANGELOG',
-    'docs/origin-stats.json',
+    'docs/origin-stats.json', 'scripts/make-deb.sh',
 }
 
 

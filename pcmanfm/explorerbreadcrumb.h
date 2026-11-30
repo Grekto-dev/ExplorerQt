@@ -75,10 +75,24 @@ bool isRemoteMountCached(const QByteArray& path);
 QByteArray mountPointOfCached(const QByteArray& path);
 // Reads the table on a background thread now (so that the first question already has an answer).
 void prewarmMountTable();
+// Where `path` REALLY is, for a decision that must not be wrong (drag and drop: move or copy, a folder into itself): the links of the path are
+// followed (readlink/lstat, one component at a time, and NEVER into a remote place: no network IO from the GUI thread) and the mount point of the
+// result comes from the table. `ok` is false when the answer is not safe or not known: the table is older than kDecisionMaxAgeMs (a refresh is
+// started on a short-lived thread, so the next question has it), the path is remote, relative or does not exist. Callers then take the
+// conservative side (copy, no extra refusal).
+struct RealPlace {
+    bool ok = false;
+    QByteArray canonical;    // absolute, no links, no ".."
+    QByteArray mountPoint;   // the mount point of `canonical` (never empty when ok)
+};
+constexpr int kDecisionMaxAgeMs = 2000;
+RealPlace realPlaceOfCached(const QByteArray& path);
 // Test seams.
 void setMountInfoForTests(const QByteArray& text, bool dropTable = true);   // use this text instead of /proc/self/mountinfo (and drop the table read so far)
 void clearMountInfoForTests();
 void setMountTableMaxAgeForTests(int ms);             // 0 = the default (10 s)
+void setDecisionMaxAgeForTests(int ms);               // 0 = kDecisionMaxAgeMs
+void refreshMountTableNowForTests();                  // reads the table now, on the calling thread
 int mountTableParseCount();                           // how many times a mount table text was interpreted
 // A worker that does not answer (a dead NFS/FUSE or a yanked disk reached through a symlink, invisible to the textual check) is abandoned after
 // a timeout counted from the moment its scan STARTS (a request that waits in the queue is not stuck): the request gets an answer with

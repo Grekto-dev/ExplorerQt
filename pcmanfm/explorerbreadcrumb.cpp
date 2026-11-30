@@ -144,6 +144,7 @@ QMutex g_hookMutex;
 std::function<void(const QByteArray&)> g_scanHook;
 std::function<void(const QByteArray&)> g_entriesHook;
 std::atomic<int> g_maxStuck{0};
+std::atomic<int> g_decisionMaxAgeMs{kDecisionMaxAgeMs};
 
 // The table the UI and the workers share: interpreted once, kept for kDefaultMaxAge (the mounts change rarely), refreshed by whoever finds it
 // stale on a worker thread. The GUI never reads /proc and never waits for a worker: it uses what is there.
@@ -207,6 +208,22 @@ QSharedPointer<const MountTable> guiMountTable() {
         if(!spawnDetached([] { refreshMountTable(); mountCache().refreshing = false; })) c.refreshing = false;
     }
     return t;
+}
+
+// The table, but only when it is young enough to decide something that must not be wrong (drag and drop: a drive mounted a moment ago is not in an
+// old table and its files would look like they were on "/"). An old/missing table is renewed on a short-lived thread and the answer is null now.
+// A table made from a test text is never old.
+QSharedPointer<const MountTable> freshGuiMountTable() {
+    MountCache& c = mountCache();
+    QSharedPointer<const MountTable> t;
+    bool fresh;
+    { QMutexLocker l(&c.mutex); t = c.table; fresh = t && c.age.isValid() && (c.useText || !c.age.hasExpired(g_decisionMaxAgeMs.load())); }
+    if(fresh) return t;
+    bool expected = false;
+    if(c.refreshing.compare_exchange_strong(expected, true)) {
+        if(!spawnDetached([] { refreshMountTable(); mountCache().refreshing = false; })) c.refreshing = false;
+    }
+    return nullptr;
 }
 
 QByteArray unescapeMount(const QByteArray& in) {
@@ -284,6 +301,8 @@ int stuckWorkerCount() { SchedState& st = sched(); QMutexLocker l(&st.mutex); re
 int hungPlaceCount() { SchedState& st = sched(); QMutexLocker l(&st.mutex); return int(st.hungText.size() + st.hungMount.size()); }
 void setMaxActiveScansForTests(int n) { g_maxActiveScans = n; }
 void setMountTableMaxAgeForTests(int ms) { mountCache().maxAgeMs = ms > 0 ? ms : kDefaultMaxAgeMs; }
+void setDecisionMaxAgeForTests(int ms) { g_decisionMaxAgeMs = ms > 0 ? ms : kDecisionMaxAgeMs; }
+void refreshMountTableNowForTests() { refreshMountTable(); }
 void prewarmMountTable() { guiMountTable(); }
 
 MountTable MountTable::parse(const QByteArray& mountInfo) {
@@ -388,6 +407,22 @@ Resolved resolveReal(const QByteArray& dir, const MountTable& table, const std::
     return Resolved::Ok;
 }
 }  // namespace
+
+RealPlace realPlaceOfCached(const QByteArray& path) {
+    RealPlace r;
+    if(!path.startsWith('/') || path.contains('\0')) return r;
+    if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return r;   // (the shape needs no table)
+    const auto table = freshGuiMountTable();
+    if(!table || table->isRemote(path)) return r;
+    QByteArray real;
+    if(resolveReal(path, *table, {}, real) != Resolved::Ok) return r;   // stops before the first IO on a remote place on the way
+    if(table->isRemote(real)) return r;
+    r.mountPoint = table->mountPointOf(real);
+    if(r.mountPoint.isEmpty()) return r;
+    r.canonical = real;
+    r.ok = true;
+    return r;
+}
 
 Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled,
              const std::function<bool(const QByteArray&)>& touching) {

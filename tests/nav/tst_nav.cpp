@@ -1069,6 +1069,102 @@ private Q_SLOTS:
         QFile::remove(docs + QStringLiteral("/c.txt"));
     }
 
+    // Review of wave 26 (DND-2): a plain left drag of the Lixeira / a share / a phone onto a LOCAL place acts at once too (it was refused).
+    void aLeftDragFromTheLixeiraOrAShareOntoAPlaceActsAtOnce() {
+        QTemporaryDir fx; QVERIFY(fx.isValid());
+        MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        PCManFM::CrumbIO::setMountInfoForTests(QByteArray("30 1 0:1 / / rw - ext4 /dev/a rw\n"));
+        for(int i = 0; i < 100 && !PCManFM::CrumbIO::realPlaceOfCached("/tmp").ok; ++i) { PCManFM::CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+        struct Got { int action; QStringList sources; QString dest; };
+        QList<Got> got;
+        PCManFM::ExplorerDnd::setPerformHookForTests([&](const PCManFM::ExplorerDnd::Plan& p, const QStringList& s, const QString& d) { got.append({int(p.action), s, d}); });
+        const auto reset = qScopeGuard([] { PCManFM::ExplorerDnd::setPerformHookForTests({}); PCManFM::CrumbIO::clearMountInfoForTests(); });
+        const QModelIndex node = findRow(tree, QStringLiteral("Documentos"));
+        QVERIFY(node.isValid());
+        const QPoint pos = rowPos(tree, node);
+        const auto drag = [&](const QStringList& urls, Qt::KeyboardModifiers mods, bool drop) {
+            QMimeData mime; QList<QUrl> list; for(const QString& u : urls) list << QUrl(u, QUrl::TolerantMode); mime.setUrls(list);
+            QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, mods);
+            QApplication::sendEvent(tree->viewport(), &enter);
+            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, mods);
+            QApplication::sendEvent(tree->viewport(), &move);
+            const bool ok = move.isAccepted();
+            if(ok && drop) { QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::NoButton, mods); QApplication::sendEvent(tree->viewport(), &dropEv); QTest::qWait(60); }
+            return ok;
+        };
+        const auto leave = [&] { QDragLeaveEvent e; QApplication::sendEvent(tree->viewport(), &e); };
+        QVERIFY(drag({QStringLiteral("trash:///a.txt")}, Qt::NoModifier, false));
+        QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Mover para Documentos"));   // out of the Lixeira: libfm moves
+        leave();
+        QVERIFY(drag({QStringLiteral("smb://nas/share/a.txt")}, Qt::NoModifier, false));
+        QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Copiar para Documentos"));   // a share: copy
+        leave();
+        QVERIFY(drag({QStringLiteral("trash:///a.txt")}, Qt::NoModifier, true));
+        QVERIFY(!menuVisible()); QCOMPARE(got.size(), 1); QCOMPARE(got[0].action, int(Qt::MoveAction));
+        QCOMPARE(got[0].sources, QStringList{QStringLiteral("trash:///a.txt")});
+        QVERIFY(drag({QStringLiteral("sftp://u@host/x/b.txt")}, Qt::NoModifier, true));
+        QCOMPARE(got.size(), 2); QCOMPARE(got[1].action, int(Qt::CopyAction));
+        QVERIFY(drag({QStringLiteral("sftp://u@host/x/b.txt")}, Qt::ShiftModifier, true));
+        QCOMPARE(got.size(), 3); QCOMPARE(got[2].action, int(Qt::MoveAction));
+        QVERIFY(!menuVisible());
+        // not on the list of schemes: refused at the door
+        QVERIFY(!drag({QStringLiteral("recent:///a.txt")}, Qt::NoModifier, false)); leave();
+        QVERIFY(!drag({QStringLiteral("nosuchscheme://x/y")}, Qt::NoModifier, false)); leave();
+        QCOMPARE(got.size(), 3);
+    }
+
+    // Review of wave 26 (DND-5): the same drop with the REAL file jobs (no hook), in a temporary folder, waiting for them to finish.
+    void aPlainLeftDragOnAPlaceReallyMovesCopiesAndLinksTheFiles() {
+        QTemporaryDir fx; makeFixture(fx);
+        const QString src = QFileInfo(fx.path()).canonicalFilePath();
+        QVERIFY(QDir(src).mkdir(QStringLiteral("dest")));
+        const QString dest = src + QStringLiteral("/dest");
+        { QFile f(src + QStringLiteral("/sub/inner.txt")); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("inner"); }
+        MainWindow w(fp(src)); auto* tree = navTree(w); QVERIFY(tree);
+        QVERIFY(showAndFocusPane(w, tree));
+        auto bookmarks = Fm::Bookmarks::globalInstance();
+        const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name().startsWith(QStringLiteral("W28 "))) bookmarks->remove(b); PCManFM::CrumbIO::clearMountInfoForTests(); });
+        PCManFM::CrumbIO::setMountInfoForTests(QByteArray("30 1 0:1 / / rw - ext4 /dev/a rw\n"));    // one volume: the default is Move
+        bookmarks->insert(fp(dest), QStringLiteral("W28 dest"), -1);
+        QTRY_VERIFY(findRow(tree, QStringLiteral("W28 dest")).isValid());
+        for(int i = 0; i < 100 && !PCManFM::CrumbIO::realPlaceOfCached(QFile::encodeName(dest)).ok; ++i) { PCManFM::CrumbIO::prewarmMountTable(); QTest::qWait(30); }
+        const QPoint pos = rowPos(tree, findRow(tree, QStringLiteral("W28 dest")));
+        const auto drop = [&](const QStringList& names, Qt::KeyboardModifiers mods) {
+            QMimeData mime; QList<QUrl> urls; for(const QString& n : names) urls << QUrl::fromLocalFile(src + QLatin1Char('/') + n); mime.setUrls(urls);
+            QDragEnterEvent enter(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, mods);
+            QApplication::sendEvent(tree->viewport(), &enter);
+            QDragMoveEvent move(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::LeftButton, mods);
+            QApplication::sendEvent(tree->viewport(), &move);
+            QVERIFY(move.isAccepted());
+            QDropEvent dropEv(pos, Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, &mime, Qt::NoButton, mods);
+            QApplication::sendEvent(tree->viewport(), &dropEv);
+            QVERIFY(dropEv.isAccepted());
+        };
+        const auto size = [](const QString& p) { return QFileInfo(p).size(); };
+        // plain drag, same volume: MOVE (a.txt and b.txt leave the source; the file jobs ran, nothing was asked)
+        drop({QStringLiteral("a.txt"), QStringLiteral("b.txt")}, Qt::NoModifier);
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(dest + QStringLiteral("/a.txt")) && QFile::exists(dest + QStringLiteral("/b.txt")), 15000);
+        QCOMPARE(size(dest + QStringLiteral("/a.txt")), qint64(30720));
+        QVERIFY(!QFile::exists(src + QStringLiteral("/a.txt"))); QVERIFY(!QFile::exists(src + QStringLiteral("/b.txt")));
+        // a folder moves with what is inside it
+        drop({QStringLiteral("sub")}, Qt::NoModifier);
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(dest + QStringLiteral("/sub/inner.txt")), 15000);
+        QVERIFY(!QFile::exists(src + QStringLiteral("/sub")));
+        // Ctrl: COPY (c.txt stays)
+        drop({QStringLiteral("c.txt")}, Qt::ControlModifier);
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(dest + QStringLiteral("/c.txt")), 15000);
+        QCOMPARE(size(dest + QStringLiteral("/c.txt")), qint64(30720));
+        QVERIFY(QFile::exists(src + QStringLiteral("/c.txt")));
+        // Alt: a symbolic link to it
+        QFile::remove(dest + QStringLiteral("/c.txt"));
+        drop({QStringLiteral("c.txt")}, Qt::AltModifier);
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo(dest + QStringLiteral("/c.txt")).isSymLink(), 15000);
+        QCOMPARE(QFileInfo(dest + QStringLiteral("/c.txt")).symLinkTarget(), src + QStringLiteral("/c.txt"));
+        QVERIFY(!menuVisible());
+        QTest::qWait(300);   // (the jobs have finished and their windows are gone)
+    }
+
     // Wave 26 (docs/fidelity/drag-drop.md): a plain left drag onto a place acts at once, without the menu.
     void aPlainLeftDragOnAPlaceNeedsNoMenu() {
         QTemporaryDir fx; makeFixture(fx);

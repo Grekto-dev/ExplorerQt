@@ -1,5 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 2026 Grekto
+// (PCManFM-Qt's own file: its notice below is the GNU Lesser General Public License, 2.1 or any later version; the rest of the program is GPL-2.0-or-later)
 /*
  * <one line to give the library's name and an idea of what it does.>
  * Copyright (C) 2014  <copyright holder> <email>

@@ -2786,13 +2786,22 @@ private Q_SLOTS:
             QVERIFY(consumed(Qt::LeftButton, mods, Qt::CopyAction | Qt::MoveAction, {localUrl}));
         QVERIFY(consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction, {localUrl}));
         QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {}));
-        // a foreign URL is refused by the view itself (claimed AND not accepted): nothing reaches a job
-        {
-            mime.setUrls({QUrl(QStringLiteral("sftp://invalid.example/owned-test"))});
+        // What GIO knows how to read (the Lixeira, shares, phones: trash:///, smb://, sftp://, mtp://...) IS taken by the view (a plain left drag onto a
+        // local folder copies it, or moves it out of the Lixeira): claimed AND accepted. Review of wave 26: it had been refused.
+        for(const char* known : {"sftp://invalid.example/owned-test", "smb://invalid.example/share/a.txt", "trash:///owned-test.txt", "mtp://Phone_X/Internal/a.jpg"}) {
+            mime.setUrls({QUrl(QString::fromLatin1(known))});
+            QDragMoveEvent event(QPoint(500,400), Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            event.ignore();
+            QVERIFY2(probe.eventFilter(probe.childView()->viewport(), &event), known);
+            QVERIFY2(event.isAccepted(), known);
+        }
+        // anything else foreign is refused by the view itself (claimed AND not accepted): nothing reaches a job
+        for(const char* foreign : {"recent:///a.txt", "http://invalid.example/a", "nosuchscheme://x/y", "file://invalid.example/share/a", "relative/path.txt"}) {
+            mime.setUrls({QUrl(QString::fromLatin1(foreign), QUrl::TolerantMode)});
             QDragMoveEvent event(QPoint(500,400), Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);
             event.accept();
-            QVERIFY(probe.eventFilter(probe.childView()->viewport(), &event));
-            QVERIFY(!event.isAccepted());
+            QVERIFY2(probe.eventFilter(probe.childView()->viewport(), &event), foreign);
+            QVERIFY2(!event.isAccepted(), foreign);
         }
         { QEvent leave(QEvent::DragLeave); probe.eventFilter(probe.childView()->viewport(), &leave); }   // the gestures above are over
         // the drop itself is claimed only after the same gesture was seen during the moves (XDND reports NoButton at the release)
