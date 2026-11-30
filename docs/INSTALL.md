@@ -62,7 +62,7 @@ systemctl --user restart xdg-desktop-portal             # or log out and in: the
 /opt/explorerqt/libexec/explorerqt-portal --disable    # undo (then restart the portal again)
 ```
 
-For a per-user prefix the two data files must be copied by an administrator once; `~/.local/opt/explorerqt/current/share/explorerqt/portal/portal-system-files.sh install --prefix ~/.local/opt/explorerqt/current` prints the exact `sudo` commands and asks before running them (`remove` undoes it). The program never restarts the portal and refuses to edit a `portals.conf` that somebody else changed after it wrote it. Design, limits and what is unproven: [fidelity/file-dialog-portal.md](fidelity/file-dialog-portal.md) (Portuguese).
+For a per-user prefix the two data files must be copied by an administrator once; `~/.local/opt/explorerqt/current/share/explorerqt/portal/portal-system-files.sh install --prefix ~/.local/opt/explorerqt/current` prints the exact `sudo` commands and asks before running them (`remove` undoes it). The Preferences page "Outros aplicativos" does the same enable/disable and, for a copy without the system files, shows that command with a copy button. The program never restarts the portal and refuses to edit a `portals.conf` that somebody else changed after it wrote it. Design, limits and what is unproven: [fidelity/file-dialog-portal.md](fidelity/file-dialog-portal.md) (Portuguese).
 
 ## Prefix layout
 

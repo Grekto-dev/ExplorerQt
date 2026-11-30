@@ -31,6 +31,7 @@
 #include "application.h"
 #include "settings.h"
 #include "explorerlanguage.h"
+#include "explorerportalpage.h"
 #include <QGroupBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -59,6 +60,7 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
     ui.warningLabel->hide();
 
     initLanguagePage(static_cast<Application*>(qApp)->settings());   // adds its list item before the list is measured
+    initPortalPage();
 
     // resize the list widget according to the width of its content.
     ui.listWidget->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
@@ -160,6 +162,15 @@ void PreferencesDialog::initLanguagePage(Settings& settings) {
         restart->setVisible(ExplorerLanguage::fromEnvironment().isEmpty() && ExplorerLanguage::effective(code) != app->languageChoice());
     });
     connect(restartButton, &QPushButton::clicked, this, [app] { app->restartForLanguage(); });
+}
+
+// Preferências > Outros aplicativos: the opt-in that lets other programs use this file dialog through the file portal. A page of its own, right
+// after Idioma: it has a state (system files / program / on-off), a command to copy and two notices, too much for the Avançado page, and like
+// Idioma it acts at once (OK / Cancelar do not apply to it). Nothing here touches Settings.
+void PreferencesDialog::initPortalPage() {
+    auto* page = new ExplorerPortalPage(ui.stackedWidget);
+    ui.stackedWidget->addWidget(page);
+    ui.listWidget->addItem(tr("Outros aplicativos"));
 }
 
 void PreferencesDialog::initIconThemes(Settings& settings) {

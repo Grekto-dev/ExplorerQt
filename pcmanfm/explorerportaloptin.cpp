@@ -227,6 +227,13 @@ struct Lock {
 Result refuse(const char* code, const QString& detail = {}) { return {Outcome::Refused, L(code), detail, {}, false}; }
 Result fail(const char* code, const QString& detail = {}) { return {Outcome::Error, L(code), detail, {}, false}; }
 
+// A lock we could not take: another process holds it (busy), or WE cannot create it (no permission / no state directory: nothing can be recorded, so
+// nothing is changed).
+Result lockFailed(const Lock& lock)
+{
+    return lock.file.error() == QLockFile::LockFailedError ? refuse("busy") : fail("state-write-failed", lock.stateDir);
+}
+
 void rmdirIfEmpty(const QString& dir) { QDir().rmdir(dir); }
 
 }  // namespace
@@ -451,7 +458,7 @@ Result enable(const Dirs& d)
 {
     Lock lock(d);
     if(!lock.held) {
-        return refuse("busy");
+        return lockFailed(lock);
     }
     const Record rec = readRecord(d);
     if(rec.corrupt) {
@@ -561,7 +568,7 @@ Result disable(const Dirs& d)
 {
     Lock lock(d);
     if(!lock.held) {
-        return refuse("busy");
+        return lockFailed(lock);
     }
     const Record r = readRecord(d);
     if(r.corrupt) {
@@ -608,7 +615,7 @@ Result forget(const Dirs& d)
 {
     Lock lock(d);
     if(!lock.held) {
-        return refuse("busy");
+        return lockFailed(lock);
     }
     const Record r = readRecord(d);
     if(!r.present && !r.corrupt) {
