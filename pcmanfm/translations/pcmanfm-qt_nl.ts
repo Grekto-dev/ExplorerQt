@@ -83,6 +83,18 @@ Boston, MA 02110-1301 USA.</translation>
         <source>License</source>
         <translation>Licentie</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto en bijdragers</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Kennisgevingen van derden</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -847,7 +859,7 @@ zelfs als dat niet de standaard bestandsbeheerder is.</translation>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -1354,7 +1366,7 @@ zelfs als dat niet de standaard bestandsbeheerder is.</translation>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1369,7 +1381,7 @@ zelfs als dat niet de standaard bestandsbeheerder is.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1384,7 +1396,7 @@ zelfs als dat niet de standaard bestandsbeheerder is.</translation>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1510,6 +1522,10 @@ zelfs als dat niet de standaard bestandsbeheerder is.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Weergeven</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2095,6 +2111,14 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Ver mais</source>
         <translation>Meer weergeven</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Gebaseerd op PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Niet beschikbaar: de libmenu-cache-helper &quot;menu-cached&quot; is niet gevonden</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2175,6 +2199,34 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
     <message>
         <source>Escuro</source>
         <translation>Donker</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>De wijziging gaat in bij de volgende keer openen.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>De omgevingsvariabele EXPLORERQT_LANG is ingesteld (%1) en heeft in deze sessie voorrang op deze keuze.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (ingebouwd, volgt het lichte/donkere kleurenschema)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Nu opnieuw starten</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Het ingebouwde pictogramthema wordt altijd gebruikt en kan hier niet worden gewijzigd. Kies tussen de pictogrammen in Windows-stijl en Fluent bij Mapopties &gt; Algemeen.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Vertalingen anders dan Engels, Portugees (Brazilië) en Engels (VK) zijn gegenereerd door een AI-model en zijn niet gecontroleerd door moedertaalsprekers. Correcties zijn welkom.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows-stijl, opnieuw getekend (ingebouwd, volgt het lichte/donkere kleurenschema; Fluent voor nog niet opnieuw getekende pictogrammen)</translation>
     </message>
 </context>
 <context>
@@ -3252,6 +3304,14 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Início</source>
         <translation>Start</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 item</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3434,6 +3494,26 @@ In terminal: %1   Wachten tot het klaar is: %2
     <message>
         <source>Licenças</source>
         <translation>Licenties</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Vertalingen anders dan Engels, Portugees (Brazilië) en Engels (VK) zijn gegenereerd door een AI-model en zijn niet gecontroleerd door moedertaalsprekers. Correcties zijn welkom.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3620,6 +3700,10 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Menos detalhes</source>
         <translation>Minder details</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3717,6 +3801,50 @@ In terminal: %1   Wachten tot het klaar is: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Bestanden: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1-bestand</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Gecomprimeerde map</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Gewijzigd op</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Bestand</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Bestandsmap</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Grootte</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Tekstdocument</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Deze map is leeg.</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
     </message>
 </context>
 <context>
@@ -4076,6 +4204,10 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Aan: de in elke map gekozen weergave (Pictogrammen, Lijst, Details…) en sortering komen terug wanneer de map opnieuw wordt geopend.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4267,6 +4399,18 @@ Wilt u deze map nog steeds samenvoegen</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Items waarvan de naam al is gewijzigd, behouden hun nieuwe naam.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4433,6 +4577,14 @@ Wilt u deze map nog steeds samenvoegen</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>U hebt toestemming nodig om deze actie uit te voeren.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4487,6 +4639,10 @@ Wilt u deze map nog steeds samenvoegen</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Resterende tijd: ongeveer %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 item</translation>
     </message>
 </context>
 <context>
@@ -4546,6 +4702,10 @@ Wilt u deze map nog steeds samenvoegen</translation>
     <message>
         <source>Locais</source>
         <translation>Locaties</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
     </message>
 </context>
 <context>
@@ -4863,6 +5023,10 @@ Wilt u het bestand definitief verwijderen?</translation>
         <source>Excluir</source>
         <translation>Verwijderen</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4890,6 +5054,10 @@ Wilt u het bestand definitief verwijderen?</translation>
         <source>Armazenado localmente</source>
         <translation>Lokaal opgeslagen</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4912,6 +5080,22 @@ Wilt u het bestand definitief verwijderen?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filteren op bestandstype</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5146,6 +5330,10 @@ Wilt u het bestand definitief verwijderen?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>De gedownloade pictogrammen hebben de controle niet doorstaan en zijn verwijderd (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6344,6 +6532,14 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
         <source>Separador</source>
         <translation>Scheidingslijn</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Submenu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6472,6 +6668,10 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 opdracht(en) gebruiken de shell.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6593,6 +6793,14 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 vrij</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 item</translation>
     </message>
 </context>
 <context>
@@ -6859,6 +7067,10 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Details verbergen</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7408,6 +7620,14 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
         <source>Cancelando…</source>
         <translation>Annuleren…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7474,6 +7694,10 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
         <source>Cancelar</source>
         <translation>Annuleren</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7515,6 +7739,34 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
     <message>
         <source>Abrir com</source>
         <translation>Openen met</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Toepassingskiezer niet beschikbaar</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Kies een toepassing</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Geen toepassing gekoppeld</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Er is geen toepassing gekoppeld aan dit bestandstype.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>De weergave Toepassingen is niet beschikbaar in deze omgeving (de libmenu-cache-helper &quot;menu-cached&quot; is niet gevonden).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>De toepassingskiezer is niet beschikbaar in deze omgeving (de libmenu-cache-helper &quot;menu-cached&quot; is niet gevonden).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Gebruik &quot;Openen met&quot; om een toepassing te kiezen.</translation>
     </message>
 </context>
 <context>
@@ -7627,6 +7879,20 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Slepen en neerzetten</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Uitvoer</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Uitvoer</translation>
     </message>
 </context>
 </TS>

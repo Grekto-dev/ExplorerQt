@@ -84,6 +84,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>लाइसेंस</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto और योगदानकर्ता</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>तृतीय-पक्ष सूचनाएँ</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -954,7 +966,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -964,7 +976,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -974,7 +986,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -984,7 +996,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -1512,6 +1524,10 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <source>Mostrar</source>
         <translation>दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2097,6 +2113,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>और देखें</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>PCManFM-Qt %1 पर आधारित</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>अनुपलब्ध: libmenu-cache सहायक &quot;menu-cached&quot; नहीं मिला</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2177,6 +2201,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>गहरी</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>बदलाव अगली बार खोलने पर लागू होगा।</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>पर्यावरण चर EXPLORERQT_LANG सेट है (%1) और इस सत्र में इसे इस चयन पर प्राथमिकता मिलती है।</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (अंतर्निहित, हल्की/गहरी योजना का अनुसरण करता है)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>अभी पुनः आरंभ करें</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>अंतर्निहित आइकन थीम हमेशा उपयोग की जाती है और यहाँ बदली नहीं जा सकती। फ़ोल्डर विकल्प &gt; सामान्य में Windows-शैली और Fluent आइकन में से चुनें।</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>अंग्रेज़ी, पुर्तगाली (ब्राज़ील) और अंग्रेज़ी (यूके) के अलावा अन्य अनुवाद एआई मॉडल द्वारा तैयार किए गए हैं और मूल भाषियों द्वारा उनकी समीक्षा नहीं की गई है। सुधारों का स्वागत है।</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows-शैली, दोबारा बनाई गई (अंतर्निहित, हल्की/गहरी योजना का अनुसरण करती है; जिन आइकन को अभी दोबारा नहीं बनाया गया है उनके लिए Fluent)</translation>
     </message>
 </context>
 <context>
@@ -3249,6 +3301,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Início</source>
         <translation>होम</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 आइटम</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3431,6 +3491,26 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Licenças</source>
         <translation>लाइसेंस</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>कमिट</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>अंग्रेज़ी, पुर्तगाली (ब्राज़ील) और अंग्रेज़ी (यूके) के अलावा अन्य अनुवाद एआई मॉडल द्वारा तैयार किए गए हैं और मूल भाषियों द्वारा उनकी समीक्षा नहीं की गई है। सुधारों का स्वागत है।</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3697,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Menos detalhes</source>
         <translation>कम विवरण</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3714,6 +3798,50 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>फ़ाइलें: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 फ़ाइल</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 बाइट</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>संपीड़ित फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>संशोधन की तारीख</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>फ़ाइल</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>फ़ाइल फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>आकार</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>टेक्स्ट दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>यह फ़ोल्डर खाली है।</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>प्रकार</translation>
     </message>
 </context>
 <context>
@@ -4073,6 +4201,10 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>चालू: हर फ़ोल्डर में चुना गया दृश्य (आइकन, सूची, विवरण…) और क्रम उसके दोबारा खोले जाने पर वापस आ जाते हैं।</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4264,6 +4396,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>जिन आइटम का नाम पहले ही बदला जा चुका है, वे अपने नए नाम रखते हैं।</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 बाइट</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 बाइट</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4430,6 +4574,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>यह कार्रवाई करने के लिए आपको अनुमति की आवश्यकता है।</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4484,6 +4636,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>शेष समय: लगभग %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 आइटम</translation>
     </message>
 </context>
 <context>
@@ -4543,6 +4699,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Locais</source>
         <translation>स्थान</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>डाउनलोड</translation>
     </message>
 </context>
 <context>
@@ -4860,6 +5020,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Excluir</source>
         <translation>हटाएँ</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4887,6 +5051,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Armazenado localmente</source>
         <translation>स्थानीय रूप से संग्रहीत</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>डाउनलोड</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4909,6 +5077,22 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>फ़ाइल प्रकार के अनुसार फ़िल्टर करें</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5143,6 +5327,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>डाउनलोड किए गए आइकन सत्यापन में विफल रहे और हटा दिए गए (%1)।</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6341,6 +6529,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Separador</source>
         <translation>विभाजक</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>उप-मेनू</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6469,6 +6665,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 कमांड शेल का उपयोग करते हैं।</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6590,6 +6790,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>%1 livres</source>
         <translation>%1 खाली</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 बाइट</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 आइटम</translation>
     </message>
 </context>
 <context>
@@ -6856,6 +7064,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Ocultar detalhes</source>
         <translation>विवरण छिपाएँ</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7405,6 +7617,14 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelando…</source>
         <translation>रद्द हो रहा है…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7471,6 +7691,10 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelar</source>
         <translation>रद्द करें</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7512,6 +7736,34 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Abrir com</source>
         <translation>इसके साथ खोलें</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>ऐप्लिकेशन चयनकर्ता उपलब्ध नहीं है</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>कोई ऐप्लिकेशन चुनें</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>कोई ऐप्लिकेशन संबद्ध नहीं है</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>इस फ़ाइल प्रकार से कोई ऐप्लिकेशन संबद्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>इस परिवेश में ऐप्लिकेशन दृश्य उपलब्ध नहीं है (libmenu-cache सहायक &quot;menu-cached&quot; नहीं मिला)।</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>इस परिवेश में ऐप्लिकेशन चयनकर्ता उपलब्ध नहीं है (libmenu-cache सहायक &quot;menu-cached&quot; नहीं मिला)।</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>कोई ऐप्लिकेशन चुनने के लिए &quot;इसके साथ खोलें&quot; का उपयोग करें।</translation>
     </message>
 </context>
 <context>
@@ -7624,6 +7876,20 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>खींचें और छोड़ें</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>आउटपुट</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>आउटपुट</translation>
     </message>
 </context>
 </TS>

@@ -3153,6 +3153,22 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>Arquivos: %1</source>
         <translation>Fayiro: %1</translation>
     </message>
+    <message>
+        <source>File</source>
+        <translation>Fayiro</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Erinnya</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Obunene</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ekika</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

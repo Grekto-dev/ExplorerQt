@@ -49,7 +49,7 @@ RTL = {"ar", "he", "ug"}
 # English text is a "kept in English" item. When SAME_PARTIAL or more of a language is kept, the language is "partial": those items are NOT written, so the
 # message stays untranslated and the English catalogue (the safety net installed under every language) shows it. When SAME_NONE or more is kept, the
 # language was not translated at all ("none"): nothing is written and the language is not offered in Preferences (its .qm has no translations).
-SAME_PARTIAL = 0.04
+SAME_PARTIAL = 0.10   # ~4% of the items are legitimately identical to English (OK, shortcuts, ExplorerQt, Commit...), so 10% marks a real gap
 SAME_NONE = 0.90
 
 PLACEHOLDER = re.compile(r"%(?:n|L?\d+)")

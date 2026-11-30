@@ -68,6 +68,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Leyfi</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto og þátttakendur</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Tilkynningar frá þriðja aðila</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -832,7 +844,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -882,7 +894,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -892,7 +904,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -937,7 +949,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -947,7 +959,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -957,7 +969,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -967,7 +979,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -977,7 +989,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -987,7 +999,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -997,7 +1009,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1007,7 +1019,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1017,7 +1029,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1082,7 +1094,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1107,7 +1119,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
@@ -1127,7 +1139,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1162,7 +1174,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="950"/>
         <source>Ctrl+I</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="958"/>
@@ -1187,7 +1199,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1228,7 +1240,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1238,7 +1250,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1298,7 +1310,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1324,7 +1336,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1339,7 +1351,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1354,7 +1366,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1369,7 +1381,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1389,7 +1401,7 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1429,12 +1441,12 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1495,6 +1507,10 @@ vinstrismellt á þær, jafnvel þegar hann er ekki sjálfgefinn skráastjóri.<
     <message>
         <source>Mostrar</source>
         <translation>Sýna</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2079,6 +2095,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>Sjá meira</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Byggt á PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Ekki tiltækt: libmenu-cache hjálparforritið „menu-cached“ fannst ekki</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2159,6 +2183,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>Dökkt</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Breytingin tekur gildi næst þegar það er opnað.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Umhverfisbreytan EXPLORERQT_LANG er stillt (%1) og gildir umfram þetta val í þessari lotu.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (innbyggt, fylgir ljósu/dökku litasniði)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Endurræsa núna</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Innbyggða táknþemað er alltaf notað og ekki er hægt að breyta því hér. Veldu á milli tákna í Windows-stíl og Fluent undir Möppuvalkostir &gt; Almennt.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Þýðingar á öðrum tungumálum en ensku, portúgölsku (Brasilíu) og ensku (Bretlandi) voru búnar til af gervigreindarlíkani og hafa ekki verið yfirfarnar af móðurmálshöfum. Leiðréttingar eru vel þegnar.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows-stíll, endurteiknað (innbyggt, fylgir ljósu/dökku litasniði; Fluent fyrir tákn sem hafa ekki enn verið endurteiknuð)</translation>
     </message>
 </context>
 <context>
@@ -3225,6 +3277,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Início</source>
         <translation>Heim</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 atriði</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3407,6 +3467,26 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Licenças</source>
         <translation>Leyfi</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Þýðingar á öðrum tungumálum en ensku, portúgölsku (Brasilíu) og ensku (Bretlandi) voru búnar til af gervigreindarlíkani og hafa ekki verið yfirfarnar af móðurmálshöfum. Leiðréttingar eru vel þegnar.</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3593,6 +3673,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Menos detalhes</source>
         <translation>Færri upplýsingar</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3690,6 +3774,50 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Skrár: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1-skrá</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bæti</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Þjöppuð mappa</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Dagsetning breytingar</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Skrá</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Skráarmappa</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Heiti</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Stærð</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Textaskjal</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Þessi mappa er tóm.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Gerð</translation>
     </message>
 </context>
 <context>
@@ -4049,6 +4177,10 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Kveikt: sýnin (Tákn, Listi, Upplýsingar…) og röðunin sem valin er í hverri möppu koma aftur þegar hún er opnuð að nýju.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4240,6 +4372,18 @@ Viltu samt sameina þessa möppu</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Atriði sem þegar hafa verið endurnefnd halda nýju nöfnunum.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bæti</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bæti</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4406,6 +4550,14 @@ Viltu samt sameina þessa möppu</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Þú þarft heimild til að framkvæma þessa aðgerð.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4460,6 +4612,10 @@ Viltu samt sameina þessa möppu</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Tími eftir: Um það bil %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 atriði</translation>
     </message>
 </context>
 <context>
@@ -4519,6 +4675,10 @@ Viltu samt sameina þessa möppu</translation>
     <message>
         <source>Locais</source>
         <translation>Staðir</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Niðurhal</translation>
     </message>
 </context>
 <context>
@@ -4836,6 +4996,10 @@ Viltu eyða henni varanlega?</translation>
         <source>Excluir</source>
         <translation>Eyða</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4863,6 +5027,10 @@ Viltu eyða henni varanlega?</translation>
         <source>Armazenado localmente</source>
         <translation>Geymt á tölvunni</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Niðurhal</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4885,6 +5053,22 @@ Viltu eyða henni varanlega?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Sía eftir skráargerð</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5119,6 +5303,10 @@ Viltu eyða henni varanlega?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Sóttu táknin stóðust ekki sannprófun og var eytt (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6317,6 +6505,14 @@ Ef þú notar núna glatast þessar breytingar.</translation>
         <source>Separador</source>
         <translation>Aðgreinir</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Undirvalmynd</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6445,6 +6641,10 @@ Ef þú notar núna glatast þessar breytingar.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 skipanir nota skel.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6566,6 +6766,14 @@ Ef þú notar núna glatast þessar breytingar.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 laust</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bæti</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 atriði</translation>
     </message>
 </context>
 <context>
@@ -6832,6 +7040,10 @@ Ef þú notar núna glatast þessar breytingar.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Fela nánari upplýsingar</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
     </message>
 </context>
 <context>
@@ -7381,6 +7593,14 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
         <source>Cancelando…</source>
         <translation>Hætti við…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7447,6 +7667,10 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
         <source>Cancelar</source>
         <translation>Hætta við</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7488,6 +7712,34 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
     <message>
         <source>Abrir com</source>
         <translation>Opna með</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Forritaval er ekki tiltækt</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Veldu forrit</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Ekkert forrit tengt</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Ekkert forrit er tengt við þessa skráargerð.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Forritasýn er ekki tiltæk í þessu umhverfi (libmenu-cache hjálparforritið „menu-cached“ fannst ekki).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Forritavalið er ekki tiltækt í þessu umhverfi (libmenu-cache hjálparforritið „menu-cached“ fannst ekki).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Notaðu „Opna með“ til að velja forrit.</translation>
     </message>
 </context>
 <context>
@@ -7600,6 +7852,20 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Draga og sleppa</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Úttak</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Úttak</translation>
     </message>
 </context>
 </TS>

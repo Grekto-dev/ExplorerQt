@@ -84,6 +84,18 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</translation
         <source>License</source>
         <translation>Litsents</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto ja kaasautorid</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Kolmandate osapoolte teatised</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -898,7 +910,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -908,7 +920,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -993,7 +1005,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -1003,7 +1015,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -1013,7 +1025,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1023,7 +1035,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1143,7 +1155,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1244,7 +1256,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1314,7 +1326,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1340,7 +1352,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1370,7 +1382,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1385,7 +1397,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1405,7 +1417,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1445,12 +1457,12 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1511,6 +1523,10 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Kuva</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2096,6 +2112,14 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Ver mais</source>
         <translation>Kuva rohkem</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Põhineb rakendusel PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Pole saadaval: libmenu-cache abiprogrammi „menu-cached“ ei leitud</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2176,6 +2200,34 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
     <message>
         <source>Escuro</source>
         <translation>Tume</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Muudatus jõustub järgmisel avamisel.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Keskkonnamuutuja EXPLORERQT_LANG on määratud (%1) ja see on selles seansis olulisem kui see valik.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (sisseehitatud, järgib heledat/tumedat skeemi)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Taaskäivita kohe</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Alati kasutatakse sisseehitatud ikoonikomplekti ja seda ei saa siin muuta. Windowsi-stiilis ja Fluent-ikoonide vahel saate valida jaotises Kausta suvandid &gt; Üldine.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Muud tõlked peale inglise, portugali (Brasiilia) ja inglise (Ühendkuningriik) keele on loonud tehisintellekti mudel ning emakeelsed kõnelejad pole neid üle vaadanud. Parandused on teretulnud.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windowsi stiil, uuesti joonistatud (sisseehitatud, järgib heledat/tumedat skeemi; Fluent veel uuesti joonistamata ikoonide jaoks)</translation>
     </message>
 </context>
 <context>
@@ -3252,6 +3304,14 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Início</source>
         <translation>Avaleht</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 üksus</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3434,6 +3494,26 @@ Terminalis: %1   Oota lõpuni: %2
     <message>
         <source>Licenças</source>
         <translation>Litsentsid</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Muud tõlked peale inglise, portugali (Brasiilia) ja inglise (Ühendkuningriik) keele on loonud tehisintellekti mudel ning emakeelsed kõnelejad pole neid üle vaadanud. Parandused on teretulnud.</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3620,6 +3700,10 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Menos detalhes</source>
         <translation>Vähem üksikasju</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3717,6 +3801,50 @@ Terminalis: %1   Oota lõpuni: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Failid: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1-fail</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 baiti</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Tihendatud kaust</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Muutmiskuupäev</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fail</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Failikaust</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Suurus</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Tekstidokument</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>See kaust on tühi.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tüüp</translation>
     </message>
 </context>
 <context>
@@ -4076,6 +4204,10 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Sees: igas kaustas valitud vaade (Ikoonid, Loend, Üksikasjad…) ja sortimine tulevad tagasi, kui kaust uuesti avatakse.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4267,6 +4399,18 @@ Kas soovite selle kausta ikkagi ühendada</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Juba ümber nimetatud üksused säilitavad oma uued nimed.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 baiti</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bait</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4433,6 +4577,14 @@ Kas soovite selle kausta ikkagi ühendada</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Selle toimingu tegemiseks on vaja luba.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4487,6 +4639,10 @@ Kas soovite selle kausta ikkagi ühendada</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Järelejäänud aeg: umbes %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 üksus</translation>
     </message>
 </context>
 <context>
@@ -4546,6 +4702,10 @@ Kas soovite selle kausta ikkagi ühendada</translation>
     <message>
         <source>Locais</source>
         <translation>Asukohad</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Allalaadimised</translation>
     </message>
 </context>
 <context>
@@ -4863,6 +5023,10 @@ Kas soovite selle jäädavalt kustutada?</translation>
         <source>Excluir</source>
         <translation>Kustuta</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4890,6 +5054,10 @@ Kas soovite selle jäädavalt kustutada?</translation>
         <source>Armazenado localmente</source>
         <translation>Salvestatud kohapeal</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Allalaadimised</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4912,6 +5080,22 @@ Kas soovite selle jäädavalt kustutada?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtreeri failitüübi järgi</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5146,6 +5330,10 @@ Kas soovite selle jäädavalt kustutada?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Alla laaditud ikoonid ei läbinud kontrolli ja kustutati (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6344,6 +6532,14 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
         <source>Separador</source>
         <translation>Eraldaja</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Alammenüü</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6472,6 +6668,10 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 käsku kasutab kesta.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6593,6 +6793,14 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 vaba</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 baiti</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 üksus</translation>
     </message>
 </context>
 <context>
@@ -6859,6 +7067,10 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Peida üksikasjad</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7408,6 +7620,14 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelando…</source>
         <translation>Tühistamine…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7474,6 +7694,10 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelar</source>
         <translation>Loobu</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7515,6 +7739,34 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Abrir com</source>
         <translation>Ava rakendusega</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Rakenduse valija pole saadaval</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Valige rakendus</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Seotud rakendust pole</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Selle failitüübiga pole seotud ühtegi rakendust.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Vaade Rakendused pole selles keskkonnas saadaval (libmenu-cache abiprogrammi „menu-cached“ ei leitud).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Rakenduse valija pole selles keskkonnas saadaval (libmenu-cache abiprogrammi „menu-cached“ ei leitud).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Rakenduse valimiseks kasutage käsku „Ava rakendusega“.</translation>
     </message>
 </context>
 <context>
@@ -7627,6 +7879,20 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Lohistamine</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Väljund</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Väljund</translation>
     </message>
 </context>
 </TS>

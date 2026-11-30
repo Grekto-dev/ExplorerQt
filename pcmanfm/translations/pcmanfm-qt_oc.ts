@@ -68,6 +68,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Licéncia</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto e contributors</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Avisses de tèrces</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -822,7 +834,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -882,7 +894,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -927,7 +939,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -937,7 +949,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -947,7 +959,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -957,7 +969,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -967,7 +979,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -977,7 +989,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -987,7 +999,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -997,7 +1009,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1007,7 +1019,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1072,7 +1084,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1097,7 +1109,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
@@ -1117,7 +1129,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1152,7 +1164,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="950"/>
         <source>Ctrl+I</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="958"/>
@@ -1177,7 +1189,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1218,7 +1230,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1228,7 +1240,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1288,7 +1300,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1314,7 +1326,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1329,7 +1341,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1344,7 +1356,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1359,7 +1371,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1379,7 +1391,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1419,12 +1431,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1485,6 +1497,10 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <source>Mostrar</source>
         <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2069,6 +2085,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>Veire mai</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Basat sus PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Indisponible : l'ajudaire « menu-cached » de libmenu-cache es pas estat trobat</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2149,6 +2173,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>Escur</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Lo cambiament s'aplicarà a la dobertura venenta.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>La variabla d'environament EXPLORERQT_LANG es definida (%1) e a la prioritat sus aquesta causida dins aquesta session.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (integrat, seguís l'esquèma clar/escur)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Reaviar ara</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Lo tèma d'icònas integrat es totjorn utilizat e se pòt pas cambiar aquí. Causissètz entre las icònas d'estil Windows e Fluent dins Opcions del dorsièr &gt; General.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Las traduccions autras que l'anglés, lo portugués (Brasil) e l'anglés (Reialme Unit) son estadas generadas per un modèl d'IA e son pas estadas relegidas per de locutors nadius. Las correccions son benvengudas.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Estil Windows, redessenhat (integrat, seguís l'esquèma clar/escur ; Fluent per las icònas pas encara redessenhadas)</translation>
     </message>
 </context>
 <context>
@@ -3215,6 +3267,14 @@ Dins un terminal : %1   Esperar la fin : %2
         <source>Início</source>
         <translation>Acuèlh</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3397,6 +3457,26 @@ Dins un terminal : %1   Esperar la fin : %2
     <message>
         <source>Licenças</source>
         <translation>Licéncias</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Las traduccions autras que l'anglés, lo portugués (Brasil) e l'anglés (Reialme Unit) son estadas generadas per un modèl d'IA e son pas estadas relegidas per de locutors nadius. Las correccions son benvengudas.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3583,6 +3663,10 @@ Dins un terminal : %1   Esperar la fin : %2
         <source>Menos detalhes</source>
         <translation>Mens de detalhs</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3680,6 +3764,50 @@ Dins un terminal : %1   Esperar la fin : %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Fichièrs : %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Fichièr %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 octets</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Dorsièr compressat</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Data de modificacion</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fichièr</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Dorsièr de fichièrs</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Talha</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Document tèxte</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Aqueste dorsièr es void.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipe</translation>
     </message>
 </context>
 <context>
@@ -4039,6 +4167,10 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Activat : la vista (Icònas, Lista, Detalhs…) e lo classament causits dins cada dossièr tornan quand lo dobrissèm tornamai.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4230,6 +4362,18 @@ Volètz çaquelà fusionar aqueste dossièr</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Los elements ja renomenats gardan lors noms novèls.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 octets</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 octet</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4396,6 +4540,14 @@ Volètz çaquelà fusionar aqueste dossièr</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Avètz besonh d'una permission per efectuar aquesta accion.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4450,6 +4602,10 @@ Volètz çaquelà fusionar aqueste dossièr</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Temps restant : environ %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 element</translation>
     </message>
 </context>
 <context>
@@ -4509,6 +4665,10 @@ Volètz çaquelà fusionar aqueste dossièr</translation>
     <message>
         <source>Locais</source>
         <translation>Emplaçaments</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Telecargaments</translation>
     </message>
 </context>
 <context>
@@ -4826,6 +4986,10 @@ Volètz lo suprimir definitivament ?</translation>
         <source>Excluir</source>
         <translation>Suprimir</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4853,6 +5017,10 @@ Volètz lo suprimir definitivament ?</translation>
         <source>Armazenado localmente</source>
         <translation>Gardat localament</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Telecargaments</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4875,6 +5043,22 @@ Volètz lo suprimir definitivament ?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtrar per tipe de fichièr</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5109,6 +5293,10 @@ Volètz lo suprimir definitivament ?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Las icònas telecargadas an pas passat la verificacion e son estadas suprimidas (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6307,6 +6495,14 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
         <source>Separador</source>
         <translation>Separador</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Sosmenut</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6435,6 +6631,10 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 comanda(s) utilizan lo shell.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6556,6 +6756,14 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 liures</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 octets</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
     </message>
 </context>
 <context>
@@ -6822,6 +7030,10 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Amagar los detalhs</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7371,6 +7583,14 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
         <source>Cancelando…</source>
         <translation>Anullacion en cors…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7437,6 +7657,10 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
         <source>Cancelar</source>
         <translation>Anullar</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7478,6 +7702,34 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
     <message>
         <source>Abrir com</source>
         <translation>Dobrir amb</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Selector d'aplicacions indisponible</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Causir una aplicacion</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Cap d'aplicacion associada</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Cap d'aplicacion es pas associada a aquel tipe de fichièr.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>La vista Aplicacions es pas disponibla dins aqueste environament (l'ajudaire « menu-cached » de libmenu-cache es pas estat trobat).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Lo selector d'aplicacions es pas disponible dins aqueste environament (l'ajudaire « menu-cached » de libmenu-cache es pas estat trobat).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Utilizatz « Dobrir amb » per causir una aplicacion.</translation>
     </message>
 </context>
 <context>
@@ -7590,6 +7842,20 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Lisar e depausar</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Sortida</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Sortida</translation>
     </message>
 </context>
 </TS>

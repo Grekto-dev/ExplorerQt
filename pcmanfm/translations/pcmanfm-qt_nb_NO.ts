@@ -84,6 +84,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Lisens</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto og bidragsytere</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Merknader om tredjepartskomponenter</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -848,7 +860,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -898,7 +910,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -908,7 +920,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -953,7 +965,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -963,7 +975,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -973,7 +985,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -983,7 +995,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -993,7 +1005,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -1003,7 +1015,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -1013,7 +1025,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1023,7 +1035,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1033,7 +1045,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1143,7 +1155,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1178,7 +1190,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="950"/>
         <source>Ctrl+I</source>
-        <translation></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="958"/>
@@ -1244,7 +1256,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1254,7 +1266,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1314,7 +1326,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1340,7 +1352,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1355,7 +1367,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1370,7 +1382,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1405,7 +1417,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1445,12 +1457,12 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1511,6 +1523,10 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2096,6 +2112,14 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <source>Ver mais</source>
         <translation>Se mer</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Basert på PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Utilgjengelig: libmenu-cache-hjelperen «menu-cached» ble ikke funnet</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2176,6 +2200,34 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
     <message>
         <source>Escuro</source>
         <translation>Mørkt</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Endringen trer i kraft neste gang det åpnes.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Miljøvariabelen EXPLORERQT_LANG er satt (%1) og har forrang over dette valget i denne økten.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (innebygd, følger lyst/mørkt fargevalg)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Start på nytt nå</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Det innebygde ikontemaet brukes alltid og kan ikke endres her. Velg mellom ikoner i Windows-stil og Fluent under Mappealternativer &gt; Generelt.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Oversettelser til andre språk enn engelsk, portugisisk (Brasil) og engelsk (Storbritannia) er generert av en KI-modell og er ikke gjennomgått av morsmålsbrukere. Rettelser mottas med takk.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows-stil, tegnet på nytt (innebygd, følger lyst/mørkt fargevalg; Fluent for ikoner som ikke er tegnet på nytt ennå)</translation>
     </message>
 </context>
 <context>
@@ -3248,6 +3300,14 @@ I terminal: %1   Vent til slutt: %2
         <source>Início</source>
         <translation>Hjem</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3430,6 +3490,26 @@ I terminal: %1   Vent til slutt: %2
     <message>
         <source>Licenças</source>
         <translation>Lisenser</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Oversettelser til andre språk enn engelsk, portugisisk (Brasil) og engelsk (Storbritannia) er generert av en KI-modell og er ikke gjennomgått av morsmålsbrukere. Rettelser mottas med takk.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3616,6 +3696,10 @@ I terminal: %1   Vent til slutt: %2
         <source>Menos detalhes</source>
         <translation>Færre detaljer</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3713,6 +3797,50 @@ I terminal: %1   Vent til slutt: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Filer: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1-fil</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Komprimert mappe</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Endringsdato</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fil</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Filmappe</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Størrelse</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Tekstdokument</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Denne mappen er tom.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
     </message>
 </context>
 <context>
@@ -4072,6 +4200,10 @@ Endre rekkefølge, legg til oppføringer og underoppføringer med dine egne komm
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>På: visningen (Ikoner, Liste, Detaljer…) og sorteringen som er valgt i hver mappe kommer tilbake når den åpnes igjen.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4263,6 +4395,18 @@ Vil du likevel slå sammen denne mappen</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Elementer som allerede har fått nytt navn, beholder de nye navnene.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4429,6 +4573,14 @@ Vil du likevel slå sammen denne mappen</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Du trenger tillatelse for å utføre denne handlingen.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4483,6 +4635,10 @@ Vil du likevel slå sammen denne mappen</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Tid igjen: Omtrent %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 element</translation>
     </message>
 </context>
 <context>
@@ -4542,6 +4698,10 @@ Vil du likevel slå sammen denne mappen</translation>
     <message>
         <source>Locais</source>
         <translation>Steder</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Nedlastinger</translation>
     </message>
 </context>
 <context>
@@ -4859,6 +5019,10 @@ Vil du slette den permanent?</translation>
         <source>Excluir</source>
         <translation>Slett</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4886,6 +5050,10 @@ Vil du slette den permanent?</translation>
         <source>Armazenado localmente</source>
         <translation>Lagret lokalt</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Nedlastinger</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4908,6 +5076,22 @@ Vil du slette den permanent?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtrer etter filtype</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5142,6 +5326,10 @@ Vil du slette den permanent?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>De nedlastede ikonene bestod ikke verifiseringen og ble slettet (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6340,6 +6528,14 @@ Hvis du bruker nå, går disse endringene tapt.</translation>
         <source>Separador</source>
         <translation>Skillelinje</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Undermeny</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6468,6 +6664,10 @@ Hvis du bruker nå, går disse endringene tapt.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 kommando(er) bruker skallet.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6589,6 +6789,14 @@ Hvis du bruker nå, går disse endringene tapt.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 ledig</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
     </message>
 </context>
 <context>
@@ -6855,6 +7063,10 @@ Hvis du bruker nå, går disse endringene tapt.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Skjul detaljer</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7404,6 +7616,14 @@ Elementene har ulik tilstand: ingenting endres før du merker av eller fjerner a
         <source>Cancelando…</source>
         <translation>Avbryter…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7470,6 +7690,10 @@ Elementene har ulik tilstand: ingenting endres før du merker av eller fjerner a
         <source>Cancelar</source>
         <translation>Avbryt</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7511,6 +7735,34 @@ Elementene har ulik tilstand: ingenting endres før du merker av eller fjerner a
     <message>
         <source>Abrir com</source>
         <translation>Åpne med</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Programvelger er utilgjengelig</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Velg et program</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Ingen program er tilknyttet</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Ingen program er tilknyttet denne filtypen.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Programvisningen er ikke tilgjengelig i dette miljøet (libmenu-cache-hjelperen «menu-cached» ble ikke funnet).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Programvelgeren er ikke tilgjengelig i dette miljøet (libmenu-cache-hjelperen «menu-cached» ble ikke funnet).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Bruk «Åpne med» for å velge et program.</translation>
     </message>
 </context>
 <context>
@@ -7623,6 +7875,20 @@ Elementene har ulik tilstand: ingenting endres før du merker av eller fjerner a
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Dra og slipp</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Utdata</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Utdata</translation>
     </message>
 </context>
 </TS>

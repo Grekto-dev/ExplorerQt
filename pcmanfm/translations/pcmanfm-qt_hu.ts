@@ -83,6 +83,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA c
         <source>License</source>
         <translation>Licenc</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto és közreműködők</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Harmadik féltől származó közlemények</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -841,7 +853,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -946,7 +958,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -956,7 +968,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -966,7 +978,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -976,7 +988,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -1026,7 +1038,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1091,7 +1103,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1237,7 +1249,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1307,7 +1319,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1348,7 +1360,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1363,7 +1375,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1504,6 +1516,10 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <source>Mostrar</source>
         <translation>Megjelenítés</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2087,6 +2103,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>Továbbiak megtekintése</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>A PCManFM-Qt %1 alapján</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Nem érhető el: a libmenu-cache &quot;menu-cached&quot; segédprogramja nem található</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2167,6 +2191,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>Sötét</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>A módosítás a következő megnyitáskor lép életbe.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Az EXPLORERQT_LANG környezeti változó be van állítva (%1), és ebben a munkamenetben elsőbbséget élvez ezzel a választással szemben.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (beépített, követi a világos/sötét színsémát)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Újraindítás most</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>A beépített ikontéma használatos mindig, és itt nem módosítható. A Windows stílusú és a Fluent ikonok közül a Mappa beállításai &gt; Általános lapon választhat.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Az angolon, a portugálon (Brazília) és az angolon (Egyesült Királyság) kívüli fordításokat mesterséges intelligencia modell készítette, és anyanyelvi beszélők nem ellenőrizték őket. A javításokat szívesen fogadjuk.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows stílusú, újrarajzolt (beépített, követi a világos/sötét színsémát; Fluent a még nem újrarajzolt ikonokhoz)</translation>
     </message>
 </context>
 <context>
@@ -3230,6 +3282,14 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Início</source>
         <translation>Kezdőlap</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 elem</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3412,6 +3472,26 @@ Terminálban: %1   Várakozás a befejezésre: %2
     <message>
         <source>Licenças</source>
         <translation>Licencek</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Az angolon, a portugálon (Brazília) és az angolon (Egyesült Királyság) kívüli fordításokat mesterséges intelligencia modell készítette, és anyanyelvi beszélők nem ellenőrizték őket. A javításokat szívesen fogadjuk.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3598,6 +3678,10 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Menos detalhes</source>
         <translation>Kevesebb részlet</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3695,6 +3779,50 @@ Terminálban: %1   Várakozás a befejezésre: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Fájlok: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 fájl</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bájt</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Tömörített mappa</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Módosítás dátuma</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fájl</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Fájlmappa</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Méret</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Szöveges dokumentum</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Ez a mappa üres.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Típus</translation>
     </message>
 </context>
 <context>
@@ -4054,6 +4182,10 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Bekapcsolva: az egyes mappákban kiválasztott nézet (Ikonok, Lista, Részletek…) és rendezés visszatér, amikor a mappát újra megnyitja.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4245,6 +4377,18 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Az már átnevezett elemek megtartják új nevüket.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bájt</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bájt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4411,6 +4555,14 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>A művelet végrehajtásához engedélyre van szüksége.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4465,6 +4617,10 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Hátralévő idő: körülbelül %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 elem</translation>
     </message>
 </context>
 <context>
@@ -4524,6 +4680,10 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
     <message>
         <source>Locais</source>
         <translation>Helyek</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Letöltések</translation>
     </message>
 </context>
 <context>
@@ -4841,6 +5001,10 @@ Szeretné véglegesen törölni?</translation>
         <source>Excluir</source>
         <translation>Törlés</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4868,6 +5032,10 @@ Szeretné véglegesen törölni?</translation>
         <source>Armazenado localmente</source>
         <translation>Helyben tárolva</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Letöltések</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4890,6 +5058,22 @@ Szeretné véglegesen törölni?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Szűrés fájltípus szerint</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5124,6 +5308,10 @@ Szeretné véglegesen törölni?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>A letöltött ikonok nem mentek át az ellenőrzésen, ezért törölve lettek (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6322,6 +6510,14 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
         <source>Separador</source>
         <translation>Elválasztó</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Almenü</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6450,6 +6646,10 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 parancs a shellt használja.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6571,6 +6771,14 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 szabad</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bájt</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 elem</translation>
     </message>
 </context>
 <context>
@@ -6837,6 +7045,10 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Részletek elrejtése</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7386,6 +7598,14 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
         <source>Cancelando…</source>
         <translation>Megszakítás…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7452,6 +7672,10 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
         <source>Cancelar</source>
         <translation>Mégse</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7493,6 +7717,34 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
     <message>
         <source>Abrir com</source>
         <translation>Megnyitás ezzel</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Az alkalmazásválasztó nem érhető el</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Válasszon alkalmazást</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Nincs társított alkalmazás</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Ehhez a fájltípushoz nincs alkalmazás társítva.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Az Alkalmazások nézet nem érhető el ebben a környezetben (a libmenu-cache &quot;menu-cached&quot; segédprogramja nem található).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Az alkalmazásválasztó nem érhető el ebben a környezetben (a libmenu-cache &quot;menu-cached&quot; segédprogramja nem található).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Alkalmazás kiválasztásához használja a „Megnyitás ezzel” parancsot.</translation>
     </message>
 </context>
 <context>
@@ -7605,6 +7857,20 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Húzás és elengedés</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Kimenet</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Kimenet</translation>
     </message>
 </context>
 </TS>

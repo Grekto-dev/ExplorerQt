@@ -68,6 +68,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Licentie</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto e contributores</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -3187,6 +3191,10 @@ In terminal: %1   Atender li fine: %2
         <source>Início</source>
         <translation>Hem</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3632,6 +3640,18 @@ In terminal: %1   Atender li fine: %2
     <message>
         <source>Data de modificação: %1</source>
         <translation>Data de modification: %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nómine</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Ti folder es vacui.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
     </message>
 </context>
 <context>
@@ -4378,6 +4398,10 @@ Esque vu vole tamen fusionar ti folder</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Temp restant: Circa %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 element</translation>
     </message>
 </context>
 <context>
@@ -6355,6 +6379,10 @@ Si vu applica nu, ti changes va esser perdit.</translation>
         <source>%1 livres</source>
         <translation>%1 líber</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
@@ -7240,6 +7268,10 @@ Li elementes have diferent statu: null cose changea til que vu marca o desmarca.
     <message>
         <source>Abrir com</source>
         <translation>Aperter con</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Usar «Aperter con» por selecter un application.</translation>
     </message>
 </context>
 <context>
