@@ -245,8 +245,8 @@ protected:
         if(!edit) {
             p.setPen(isEnabled() ? pal->text : pal->textDim);
             // declared elision: the middle goes, the combo's tooltip carries the whole text (ExplorerFdFooter keeps it in step)
-            const QRect tr(rtl ? 22 : 7, 0, std::max(0, width() - 7 - 22), height());
-            p.drawText(tr, Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft), fontMetrics().elidedText(currentText(), Qt::ElideMiddle, tr.width()));
+            const QRect textR(rtl ? 22 : 7, 0, std::max(0, width() - 7 - 22), height());
+            p.drawText(textR, Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft), fontMetrics().elidedText(currentText(), Qt::ElideMiddle, textR.width()));
             if(hasFocus() && focusReason != Qt::MouseFocusReason) drawFocusDots(p, rect().adjusted(3, 3, -3, -3), pal->text);
         }
     }
@@ -336,8 +336,8 @@ protected:
         f.setUnderline(underMouse());
         p.setFont(f);
         p.setPen(pal->text);
-        const QRect tr(rtl ? 0 : 22, 0, std::max(0, width() - 22), height());
-        p.drawText(tr, Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft), fontMetrics().elidedText(stripMnemonic(text()), Qt::ElideMiddle, tr.width()));
+        const QRect textR(rtl ? 0 : 22, 0, std::max(0, width() - 22), height());
+        p.drawText(textR, Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft), fontMetrics().elidedText(stripMnemonic(text()), Qt::ElideMiddle, textR.width()));
         if(hasFocus() && keyFocus_) drawFocusDots(p, rect().adjusted(0, 1, 0, -1), pal->text);
     }
 private:
