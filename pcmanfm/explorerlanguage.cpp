@@ -102,7 +102,7 @@ QStringList installedCodes(const QStringList& dirs) {
     for(const QString& dir : dirs) {
         const QStringList files = QDir(dir).entryList(QStringList{QStringLiteral("pcmanfm-qt_*.qm")}, QDir::Files);
         for(const QString& f : files) {
-            const QString code = f.mid(10, f.size() - 10 - 3);
+            const QString code = f.mid(11, f.size() - 11 - 3);   // pcmanfm-qt_<code>.qm
             if(!code.isEmpty() && !codes.contains(code)) codes << code;
         }
     }
