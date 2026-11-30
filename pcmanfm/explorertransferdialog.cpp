@@ -448,8 +448,15 @@ QString ExplorerTransferDialog::summaryHtml() const {
     const QFontMetrics fm(f);
     constexpr int kSummaryWidth = 393;
     const bool both = showsDestination_ && !sourceName_.isEmpty() && !destinationName_.isEmpty();
+    // A language whose sentence is longer than the label even without the names (w29: Spanish "Enviando a la Papelera de reciclaje 1.234.567.890.123
+    // elementos de ..."): the names cannot be elided any further, so the whole plain sentence is elided to the label width (the tooltip keeps all of it).
+    const auto plainElided = [&](const QString& frame, const QString& full) -> QString {
+        if(fm.horizontalAdvance(frame) + fm.horizontalAdvance(QStringLiteral("…")) <= kSummaryWidth) return QString();
+        return fm.elidedText(full, Qt::ElideRight, kSummaryWidth, Qt::TextSingleLine).toHtmlEscaped();
+    };
     if(both) {
         const QString frame = tr("%1 %2 de %3 para %4").arg(verb_, count, QString(), QString());
+        if(const QString plain = plainElided(frame, tr("%1 %2 de %3 para %4").arg(verb_, count, sourceName_, destinationName_)); !plain.isEmpty()) return plain;
         const int room = std::max(40, (kSummaryWidth - fm.horizontalAdvance(frame)) / 2);
         const QString src = fm.elidedText(sourceName_, Qt::ElideMiddle, room, Qt::TextSingleLine);
         const QString dst = fm.elidedText(destinationName_, Qt::ElideMiddle, room, Qt::TextSingleLine);
@@ -457,15 +464,18 @@ QString ExplorerTransferDialog::summaryHtml() const {
     }
     if(itemsMode_ && !sourceName_.isEmpty()) {
         const QString frame = tr("%1 %2 de %3").arg(verb_, count, QString());
+        if(const QString plain = plainElided(frame, tr("%1 %2 de %3").arg(verb_, count, sourceName_)); !plain.isEmpty()) return plain;
         const QString src = fm.elidedText(sourceName_, Qt::ElideMiddle, std::max(40, kSummaryWidth - fm.horizontalAdvance(frame)), Qt::TextSingleLine);
         return tr("%1 %2 de %3").arg(verb_, count, link.arg(src.toHtmlEscaped(), color));
     }
     if(!sourceName_.isEmpty()) {
         const QString frame = tr("%1 %2: %3").arg(verb_, count, QString());
+        if(const QString plain = plainElided(frame, tr("%1 %2: %3").arg(verb_, count, sourceName_)); !plain.isEmpty()) return plain;
         const QString src = fm.elidedText(sourceName_, Qt::ElideMiddle, std::max(40, kSummaryWidth - fm.horizontalAdvance(frame)), Qt::TextSingleLine);
         return tr("%1 %2: %3").arg(verb_, count, src.toHtmlEscaped());
     }
-    return tr("%1 %2").arg(verb_, count);
+    const QString bare = tr("%1 %2").arg(verb_, count);
+    return fm.horizontalAdvance(bare) > kSummaryWidth ? fm.elidedText(bare, Qt::ElideRight, kSummaryWidth, Qt::TextSingleLine).toHtmlEscaped() : bare;
 }
 
 void ExplorerTransferDialog::setPrepared() {
