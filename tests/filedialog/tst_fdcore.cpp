@@ -1117,6 +1117,30 @@ private Q_SLOTS:
         QVERIFY(t.elapsed() < 1200);
         QThread::msleep(1600);   // let the detached workers end before the next slot
     }
+    void realFsDoesNotPileUpThreadsOnAHungFolder() {
+        // SEGURANÇA: Enter held down on a dead mount = many calls whose system call never returns: the number of workers is capped
+        setEnvironment(Environment());
+        setRealFsTimeoutMs(20);
+        std::atomic<int> probes{0};
+        setRealFsProbeHookForTesting([&probes]() {
+            probes++;
+            QThread::msleep(1200);
+        });
+        QElapsedTimer t;
+        t.start();
+        int inconclusive = 0;
+        for(int i = 0; i < 80; ++i) {
+            const FileFacts f = Fs::real().lstat(u"/tmp"_s);
+            inconclusive += f.inconclusive ? 1 : 0;
+        }
+        QCOMPARE(inconclusive, 80);   // every one of them said "I could not find out"
+        QVERIFY2(probes.load() <= 32, qPrintable(QString::number(probes.load())));   // and no more than 32 threads were ever started
+        QVERIFY2(t.elapsed() < 2000, qPrintable(QString::number(t.elapsed())));
+        QThread::msleep(1500);   // the workers end
+        setRealFsProbeHookForTesting(nullptr);
+        setRealFsTimeoutMs(1500);
+        QVERIFY(!Fs::real().lstat(u"/tmp"_s).inconclusive);   // and the cap is released
+    }
     void realFsListIsBoundedAndSane() {
         QTemporaryDir td;
         QVERIFY(td.isValid());

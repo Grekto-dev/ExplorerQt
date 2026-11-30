@@ -168,6 +168,11 @@ private Q_SLOTS:
             QVERIFY2(!p.ok, r.why);
             QVERIFY2(!p.error.isEmpty() && !p.error.contains(QLatin1Char('\n')), r.why);   // one line, for stderr
         }
+        QStringList many2 = {u"--file-dialog"_s, u"open"_s};
+        for(int i = 0; i < 70; ++i) {
+            many2 << u"--print0"_s;
+        }
+        QVERIFY(parseArguments(many2).error.contains(u"too many arguments"_s));   // cut off before anything is looked at
         // exactly at the limits is fine
         QVERIFY(parseArguments(QStringList({u"--file-dialog"_s, u"open"_s, u"--title"_s, longText(1024)})).ok);
         QVERIFY(parseArguments(QStringList({u"--file-dialog"_s, u"open"_s, u"--filter"_s, longText(16384)})).ok);

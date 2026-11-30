@@ -343,6 +343,14 @@ std::function<void()>& probeHook() {
     return h;
 }
 
+// Workers that have not finished (a hung folder keeps one in uninterruptible sleep): past this many the real Fs answers "inconclusive" at once
+// instead of piling up threads (an Enter held down on a dead mount must not exhaust the process).
+constexpr int kMaxOutstandingWorkers = 32;
+std::atomic<int>& outstandingWorkers() {
+    static std::atomic<int> n{0};
+    return n;
+}
+
 template <class R>
 struct Shared {
     QMutex mutex;
@@ -365,10 +373,13 @@ void* workerMain(void* raw) {
         args->hook();
     }
     R result = args->work();
-    QMutexLocker lock(&args->shared->mutex);
-    args->shared->value = std::move(result);
-    args->shared->done = true;
-    args->shared->cond.wakeAll();
+    {
+        QMutexLocker lock(&args->shared->mutex);
+        args->shared->value = std::move(result);
+        args->shared->done = true;
+        args->shared->cond.wakeAll();
+    }
+    outstandingWorkers().fetch_sub(1);
     return nullptr;
 }
 
@@ -376,6 +387,10 @@ void* workerMain(void* raw) {
 // shared state it co-owns) or no thread could be created. Never runs `work` on the caller's thread.
 template <class R>
 bool runBounded(std::function<R()> work, int timeoutMs, R* out) {
+    if(outstandingWorkers().fetch_add(1) >= kMaxOutstandingWorkers) {
+        outstandingWorkers().fetch_sub(1);
+        return false;
+    }
     auto shared = std::make_shared<Shared<R>>();
     auto* args = new WorkerArgs<R>{shared, std::move(work), std::function<void()>()};
     {
@@ -391,6 +406,7 @@ bool runBounded(std::function<R()> work, int timeoutMs, R* out) {
     pthread_attr_destroy(&attr);
     if(rc != 0) {
         delete args;
+        outstandingWorkers().fetch_sub(1);
         return false;
     }
     QMutexLocker lock(&shared->mutex);
