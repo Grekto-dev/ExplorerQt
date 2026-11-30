@@ -2231,6 +2231,10 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>U stilu sustava Windows, ponovno iscrtane (ugrađeno, prati svijetlu/tamnu shemu; Fluent za ikone koje još nisu ponovno iscrtane)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Ostale aplikacije</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7900,6 +7904,675 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Izlaz</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Naziv datoteke nije valjan.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Sintaksa naziva datoteke, naziva direktorija ili oznake volumena nije ispravna.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Datoteka nije pronađena.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Provjerite naziv datoteke i pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Putanja ne postoji.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Provjerite putanju i pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Mrežne lokacije još nisu podržane u ovom dijaloškom okviru.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Ova se lokacija nije mogla provjeriti na vrijeme.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Ova vrsta stavke (cijev, utičnica ili uređaj) ne može se ovdje odabrati.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Odaberite mapu, a ne datoteku.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Zamjenski znakovi nisu dopušteni pri odabiru mape.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Upišite punu putanju.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Ovaj naziv pripada mapi.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Ova poveznica pokazuje na odredište koje ne postoji.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Mapa s ovim nazivom već postoji.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Ima previše naziva.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Ništa nije odabrano.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Ova se stavka ne može zamijeniti.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Ova stavka nije datoteka koja se može otvoriti.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Datoteka se promijenila nakon upita.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Sve datoteke</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>U redu</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Mapa:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Odabir mape</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Naziv datoteke:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Spremi</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Otvori</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Vrsta &amp;datoteka:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Odustani</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Pregledaj mape</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>Sa&amp;krij mape</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Spremi kao</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Otvori</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Putanja ne postoji.
+Provjerite putanju i pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Datoteka nije pronađena.
+Provjerite naziv datoteke i pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Pristup ovoj lokaciji nije bio moguć.
+Provjerite putanju i pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 već postoji.
+Želite li ga zamijeniti?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Potvrda spremanja kao</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Natrag</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Naprijed</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Nedavne lokacije</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Gore</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Naprijed (Alt + strelica desno)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(nema)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adresna traka</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Osvježi</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Osvježi (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Traži</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organiziraj</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nova mapa</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Prikazi</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izreži</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Zalijepi</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Poništi</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ponovi</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Odaberi sve</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigacijsko okno</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Raspored</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Mogućnosti</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Ukloni svojstva</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Svojstva</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zatvori</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Vrlo velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Srednje ikone</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Male ikone</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Popis</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Pojedinosti</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Traži u: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Natrag (Alt + strelica lijevo)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Natrag na %1 (Alt + strelica lijevo)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Gore do „%1” (Alt + strelica gore)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Gore (Alt + strelica gore)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Nemate dopuštenje za pristup ovoj mapi.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Putanja nije mapa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Ova se mapa nije mogla otvoriti.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Nijedna stavka ne odgovara vašem pretraživanju.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ova je mapa prazna.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Sve datoteke (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Koristi ovaj dijalog u drugim aplikacijama</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Trenutačno samo ExplorerQt koristi vlastiti dijalog za otvaranje i spremanje. Kad uključite ovu opciju, aplikacije koje taj dijalog traže od sistemskog portala za datoteke prikazivat će dijalog ExplorerQt-a.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Ovo vrijedi samo za aplikacije koje koriste portal za datoteke: Flatpak aplikacije te GTK ili Qt aplikacije s uključenim portalom. Ostale aplikacije zadržavaju dijalog koji već koriste, a unaprijed se ne može znati koristi li određena aplikacija portal.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Ovo je neobavezno i povratno: ExplorerQt čuva kopiju konfiguracijske datoteke portala (ako ste je već imali), mijenja samo datoteku prikazanu u nastavku i, kad isključite opciju, vraća je kakva je bila. Ništa se ne zapisuje dok je ne uključite. Radnja vrijedi odmah, bez čekanja na U redu.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Sistemske datoteke:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Program portala:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stanje:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Datoteka koja će se promijeniti:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Sistemska datoteka na kojoj se temelji ova postavka promijenila se otkad ste je uključili. Za kopiranje nove verzije isključite je i ponovno uključite.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Uključi</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Sistemske datoteke</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Naredba za instalaciju sistemskih datoteka</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopiraj naredbu</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopira naredbu koja instalira sistemske datoteke</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Naredba je kopirana.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Ponovno pokretanje portala</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Da bi promjena stupila na snagu, odjavite se i ponovno prijavite ili pokrenite ovu naredbu u terminalu. ExplorerQt ne pokreće portal ponovno umjesto vas (dijalog otvoren u tom trenutku bio bi zatvoren).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Naredba za ponovno pokretanje portala</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopira naredbu koja ponovno pokreće portal</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>instalirane</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>nepotpune</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>nisu instalirane</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>pronađeno</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>nije pronađeno</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>zapis ExplorerQt-a nije čitljiv</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>uključeno</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>uključeno, ali je datoteku promijenio drugi program (ExplorerQt je ne dira)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>isključeno</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Isključi</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Vraća dijalog koji su aplikacije koristile prije</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Koristi dijalog ExplorerQt-a u aplikacijama koje koriste portal za datoteke</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Nedostupno: nedostaju sistemske datoteke, pogledajte u nastavku</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Nedostaju sistemske datoteke koje povezuju portal s ExplorerQt-om. Nalaze se u /usr/share i samo administrator može pisati u njih, pa ih ExplorerQt ne instalira: nikad ne koristi sudo niti piše u /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Sistemske datoteke postoje, ali program portala na koji upućuju nije pronađen. Ponovnim pokretanjem naredbe u nastavku datoteka se ponovno stvara s ispravnom lokacijom. ExplorerQt nikad ne koristi sudo niti piše u /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Otvorite terminal i pokrenite naredbu u nastavku: ona prikazuje što će učiniti, traži vašu potvrdu i tek tada od sudo-a traži vašu lozinku. Zatim se vratite ovamo; stanje se osvježava kad ponovno otvorite Postavke.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Putanja na kojoj je ExplorerQt instaliran sadrži znakove koje skripta ne prihvaća (razmake, navodnike ili ..). Premjestite instalaciju na jednostavnu putanju i ponovno otvorite Postavke.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Skripta portal-system-files.sh nije pronađena pokraj ovog programa. Paket .deb već instalira ove datoteke; u kopiji bez skripte koristite scripts/portal-system-files.sh iz izvornog koda (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Nisu instalirane sve sistemske datoteke ExplorerQt-a. Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Konfiguracijsku datoteku portala promijenio je drugi program nakon što ju je ExplorerQt zapisao. Kako ne biste izgubili svoje promjene, ExplorerQt nije ništa dirao.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Provjerite datoteku. Ako želite da ExplorerQt zaboravi što je zabilježio, bez diranja datoteke, pokrenite u terminalu: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Konfiguracijska datoteka portala je simbolička poveznica (možda njome upravlja drugi alat). ExplorerQt je ne zamjenjuje. Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Konfiguracijska datoteka portala nije se mogla pročitati (možda nema dopuštenja). Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Konfiguracijska datoteka portala prevelika je za sigurno uređivanje. Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Na mjestu mape s konfiguracijom portala nalazi se datoteka. Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Konfiguracija portala namjerno ima isključen birač datoteka. ExplorerQt to ne mijenja. Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Drugi proces trenutačno uključuje ili isključuje ovo. Pokušajte ponovno za trenutak.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Sigurnosna kopija konfiguracijske datoteke portala nije se mogla spremiti (možda nema dopuštenja). Zbog toga ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Datoteka se nije mogla zapisati (možda nema dopuštenja). Izvorna datoteka nije izgubljena.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Zapis ExplorerQt-a nije se mogao zapisati (možda nema dopuštenja). Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Zapis koji ExplorerQt čuva za ovu opciju nije čitljiv. Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Provjerite konfiguracijsku datoteku portala, a zatim pokrenite u terminalu: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Sigurnosna kopija ne odgovara zapisu; radi sigurnosti konfiguracijska datoteka portala nije dirana.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Konfiguracijska datoteka portala već koristi ExplorerQt, ručnim uređivanjem. Ništa nije zapisano i ExplorerQt neće poništiti to uređivanje.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Datoteka se već vratila na ono što je bila prije. Stari zapis ExplorerQt-a je očišćen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Nije bilo moguće uključiti (kôd: %1). Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Nije bilo moguće isključiti (kôd: %1). Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Datoteke koje nedostaju:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Datoteka:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Uključeno: dijalog ExplorerQt-a koristit će aplikacije koje koriste portal nakon ponovnog pokretanja portala.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Isključeno: konfiguracijska datoteka vratila se na ono što je bila.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Već je bilo uključeno.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf već počinje s explorerqt u retku FileChooser (učinjeno ručno); ništa nije zapisano i mi ništa nećemo poništiti.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nije bilo uključeno; nema se što poništiti.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Zapis ExplorerQt-a je izbrisan; portals.conf nije dirnut.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Nisu instalirane sve sistemske datoteke (.portal, .service i izvršna datoteka pozadinskog programa): instalirajte paket .deb ili pokrenite scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf je promijenjen nakon našeg zapisivanja; odbijamo ga dirati. Pregledajte ga ručno, a zatim koristite --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf je simbolička poveznica (njome upravlja drugi alat); odbijamo je zamijeniti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf nije se mogao pročitati.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf veći je od 64 KiB; odbijamo ga uređivati.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal postoji, ali nije mapa.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfiguracija ima FileChooser=none (korisnik je isključio birač datoteka); odbijamo to promijeniti.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Nema zapisa ExplorerQt-a koji bi se zaboravio.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Zapis ExplorerQt-a bio je zastario (datoteka se već vratila na ono što je bila) i izbrisan je.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Drugi proces trenutačno uključuje/isključuje portal; pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Sigurnosna kopija datoteke portals.conf nije se mogla zapisati; ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf nije se mogao zapisati; ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Zapis ExplorerQt-a nije se mogao zapisati; ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Zapis ExplorerQt-a nije čitljiv; izbrišite ga s --forget nakon što provjerite portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Sigurnosna kopija ne odgovara zapisu; portals.conf nije dirnut.</translation>
     </message>
 </context>
 </TS>

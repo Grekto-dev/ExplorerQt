@@ -2231,6 +2231,10 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Estil Windows, redibuixades (integrat, segueix l'esquema clar/fosc; Fluent per a les icones que encara no s'han redibuixat)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Altres aplicacions</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7898,6 +7902,675 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
     <message>
         <source>Output</source>
         <translation>Sortida</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>El nom del fitxer no és vàlid.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>La sintaxi del nom del fitxer, del nom del directori o de l’etiqueta del volum és incorrecta.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>No s’ha trobat el fitxer.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Comproveu el nom del fitxer i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>El camí no existeix.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Comproveu el camí i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Les ubicacions de xarxa encara no s’admeten en aquest diàleg.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>No s’ha pogut comprovar aquesta ubicació a temps.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Aquí no es pot triar aquest tipus d’element (canonada, sòcol o dispositiu).</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Seleccioneu una carpeta, no un fitxer.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Els comodins no s’accepten en seleccionar una carpeta.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Escriviu el camí complet.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Aquest nom és el d’una carpeta.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Aquest enllaç apunta a una destinació que no existeix.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Ja existeix una carpeta amb aquest nom.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Hi ha massa noms.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>No s’ha triat res.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Aquest element no es pot substituir.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Aquest element no és un fitxer que es pugui obrir.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>El fitxer ha canviat després de la pregunta.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Tots els fitxers</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Sí</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;No</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>D’acord</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Carpeta:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Selecciona una carpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Nom del fitxer:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Desa</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Obre</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>&amp;Tipus:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Navega per les carpetes</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Amaga les carpetes</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Anomena i desa</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Obre</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>El camí no existeix.
+Comproveu el camí i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>No s’ha trobat el fitxer.
+Comproveu el nom del fitxer i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>No s’ha pogut accedir a aquesta ubicació.
+Comproveu el camí i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 ja existeix.
+Voleu substituir-lo?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Confirma Anomena i desa</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Enrere</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Endavant</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Ubicacions recents</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Amunt</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Endavant (Alt + Fletxa dreta)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(cap)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Barra d’adreces</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Actualitza</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Actualitza (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Cerca</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organitza</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Carpeta nova</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Visualització</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Retalla</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Enganxa</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desfés</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refés</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Selecciona-ho tot</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Tauler de navegació</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Disseny</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcions</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Suprimeix</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Canvia el nom</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Elimina les propietats</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propietats</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Tanca</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Icones molt grans</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Icones grans</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Icones mitjanes</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Icones petites</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Llista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalls</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Cerca a %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Enrere (Alt + Fletxa esquerra)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Torna a %1 (Alt + Fletxa esquerra)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Fins a «%1» (Alt + Fletxa amunt)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Amunt (Alt + Fletxa amunt)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>No teniu permís per accedir a aquesta carpeta.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>El camí no és una carpeta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>No s’ha pogut obrir aquesta carpeta.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Cap element coincideix amb la cerca.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Aquesta carpeta és buida.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Tots els fitxers (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Utilitza aquest diàleg en altres aplicacions</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Actualment només l’ExplorerQt utilitza el seu propi diàleg d’obrir i desar. En activar aquesta opció, les aplicacions que demanen aquest diàleg al portal de fitxers del sistema mostraran el de l’ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Només s’aplica a les aplicacions que utilitzen el portal de fitxers: les de Flatpak i les aplicacions GTK o Qt amb el portal activat. La resta mantenen el diàleg que ja utilitzen, i no hi ha manera de saber per endavant si una aplicació concreta utilitza el portal.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>És opcional i reversible: l’ExplorerQt en desa una còpia del fitxer de configuració del portal (si ja en teníeu un), només canvia el fitxer indicat a continuació i, en desactivar l’opció, el deixa tal com estava. No s’escriu res fins que no l’activeu. L’acció té efecte a l’instant, sense esperar el D’acord.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Fitxers del sistema:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Programa del portal:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Estat:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Fitxer que es canviarà:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>El fitxer del sistema en què es basava aquest paràmetre ha canviat des que el vau activar. Per copiar-ne la versió nova, desactiveu-lo i torneu-lo a activar.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Activa</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Fitxers del sistema</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Ordre per instal·lar els fitxers del sistema</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Copia l’ordre</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Copia l’ordre que instal·la els fitxers del sistema</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>S’ha copiat l’ordre.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Reinici del portal</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Perquè el canvi tingui efecte, tanqueu la sessió i torneu-la a iniciar, o executeu aquesta ordre en un terminal. L’ExplorerQt no reinicia el portal per vosaltres (un diàleg obert en aquest moment es tancaria).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Ordre per reiniciar el portal</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Copia l’ordre que reinicia el portal</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>instal·lats</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>incomplets</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>no instal·lats</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>trobat</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>no trobat</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>el registre de l’ExplorerQt és il·legible</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>activat, però el fitxer ha estat modificat per un altre programa (l’ExplorerQt no hi toca)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>desactivat</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Desactiva</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Torna al diàleg que les aplicacions utilitzaven abans</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Utilitza el diàleg de l’ExplorerQt en les aplicacions que utilitzen el portal de fitxers</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>No disponible: falten fitxers del sistema, vegeu a continuació</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Falten els fitxers del sistema que connecten el portal amb l’ExplorerQt. Són a /usr/share i només l’administrador hi pot escriure, per això l’ExplorerQt no els instal·la: mai no utilitza sudo ni escriu a /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Els fitxers del sistema existeixen, però no s’ha trobat el programa del portal al qual apunten. Si torneu a executar l’ordre següent, es refarà el fitxer amb la ubicació correcta. L’ExplorerQt mai no utilitza sudo ni escriu a /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Obriu un terminal i executeu l’ordre següent: us mostra què farà, us demana confirmació i només aleshores demana la contrasenya al sudo. Després torneu aquí; l’estat s’actualitza en reobrir les Preferències.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>El camí on està instal·lat l’ExplorerQt conté caràcters que l’script no accepta (espais, cometes o ..). Moveu la instal·lació a un camí senzill i torneu a obrir les Preferències.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>No s’ha trobat l’script portal-system-files.sh al costat d’aquest programa. El paquet .deb ja instal·la aquests fitxers; en una còpia sense l’script, utilitzeu scripts/portal-system-files.sh del codi font (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>No tots els fitxers del sistema de l’ExplorerQt estan instal·lats. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>El fitxer de configuració del portal ha estat modificat per un altre programa després que l’ExplorerQt l’escrivís. Per no perdre els vostres canvis, l’ExplorerQt no hi ha tocat res.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Reviseu el fitxer. Si voleu que l’ExplorerQt oblidi el que va registrar, sense tocar el fitxer, executeu això en un terminal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>El fitxer de configuració del portal és un enllaç simbòlic (potser gestionat per una altra eina). L’ExplorerQt no el substitueix. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>No s’ha pogut llegir el fitxer de configuració del portal (potser per manca de permís). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>El fitxer de configuració del portal és massa gran per editar-lo amb seguretat. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Hi ha un fitxer en lloc de la carpeta de configuració del portal. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>La configuració del portal té el selector de fitxers desactivat expressament. L’ExplorerQt no ho canvia. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Un altre procés està activant o desactivant això ara mateix. Torneu-ho a provar d’aquí a una estona.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>No s’ha pogut desar la còpia de seguretat del fitxer de configuració del portal (potser per manca de permís). Per això no s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>No s’ha pogut escriure el fitxer (potser per manca de permís). El fitxer original no s’ha perdut.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>No s’ha pogut escriure el registre de l’ExplorerQt (potser per manca de permís). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>El registre que l’ExplorerQt manté d’aquesta opció és il·legible. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Reviseu el fitxer de configuració del portal i, després, executeu això en un terminal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>La còpia de seguretat no coincideix amb el registre; per seguretat no s’ha tocat el fitxer de configuració del portal.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>El fitxer de configuració del portal ja utilitza l’ExplorerQt, per una edició feta a mà. No s’ha escrit res i l’ExplorerQt no desfarà aquesta edició.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>El fitxer ja havia tornat a com era abans. S’ha esborrat l’antic registre de l’ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>No s’ha pogut activar (codi: %1). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>No s’ha pogut desactivar (codi: %1). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Fitxers que falten:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fitxer:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Activat: el diàleg de l’ExplorerQt serà utilitzat per les aplicacions que utilitzen el portal després del reinici del portal.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Desactivat: el fitxer de configuració ha tornat a com era.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Ja estava activat.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>El portals.conf ja comença amb explorerqt a la línia FileChooser (fet a mà); no s’ha escrit res i no desfarem res.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>No estava activat; no hi ha res a desfer.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>S’ha esborrat el registre de l’ExplorerQt; no s’ha tocat el portals.conf.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>No tots els fitxers del sistema (.portal, .service i l’executable del backend) estan instal·lats: instal·leu el paquet .deb o executeu scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>El portals.conf ha estat modificat després de la nostra escriptura; ens negem a tocar-lo. Reviseu-lo a mà i, després, utilitzeu --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>El portals.conf és un enllaç simbòlic (gestionat per una altra eina); ens negem a substituir-lo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>No s’ha pogut llegir el portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>El portals.conf té més de 64 KiB; ens negem a editar-lo.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal existeix però no és una carpeta.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>La configuració té FileChooser=none (l’usuari ha desactivat el selector de fitxers); ens negem a canviar-ho.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>No hi ha cap registre de l’ExplorerQt per oblidar.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>El registre de l’ExplorerQt estava obsolet (el fitxer ja havia tornat a com era) i s’ha esborrat.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Un altre procés està activant o desactivant el portal ara mateix; torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>No s’ha pogut escriure la còpia de seguretat del portals.conf; no s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>No s’ha pogut escriure el portals.conf; no s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>No s’ha pogut escriure el registre de l’ExplorerQt; no s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>El registre de l’ExplorerQt és il·legible; esborreu-lo amb --forget després de revisar el portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>La còpia de seguretat no coincideix amb el registre; no s’ha tocat el portals.conf.</translation>
     </message>
 </context>
 </TS>

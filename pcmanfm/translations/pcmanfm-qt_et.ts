@@ -2229,6 +2229,10 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windowsi stiil, uuesti joonistatud (sisseehitatud, järgib heledat/tumedat skeemi; Fluent veel uuesti joonistamata ikoonide jaoks)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Muud rakendused</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7893,6 +7897,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>Väljund</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Failinimi ei kehti.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Failinime, kataloogi nime või köite sildi süntaks on vale.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Faili ei leitud.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Kontrollige failinime ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Teed ei ole olemas.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Kontrollige teed ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Võrgukohti ei toetata selles dialoogis veel.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Seda asukohta ei õnnestunud õigeaegselt kontrollida.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Seda tüüpi üksust (toru, pesa või seade) ei saa siin valida.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Valige kaust, mitte fail.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Kausta valimisel ei aktsepteerita metamärke.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Tippige täielik tee.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>See nimi kuulub kaustale.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>See link viitab sihtkohale, mida ei ole olemas.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Sellise nimega kaust on juba olemas.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Nimesid on liiga palju.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Midagi ei valitud.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Seda üksust ei saa asendada.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>See üksus ei ole fail, mida saaks avada.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Fail muutus pärast küsimist.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Kõik failid</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jah</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ei</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Kaust:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Vali kaust</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Faili&amp;nimi:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Salvesta</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ava</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Fail&amp;itüüp:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Sirvi kaustu</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Peida kaustad</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Salvesta nimega</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ava</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Teed ei ole olemas.
+Kontrollige teed ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Faili ei leitud.
+Kontrollige failinime ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Sellele asukohale ei õnnestunud juurde pääseda.
+Kontrollige teed ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 on juba olemas.
+Kas soovite selle asendada?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Kinnita Salvesta nimega</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Tagasi</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Edasi</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Hiljutised asukohad</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Üles</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Edasi (Alt + paremnool)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(puudub)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Aadressiriba</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Värskenda (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Otsi</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Korralda</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Uus kaust</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Vaated</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Lõika</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopeeri</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Kleebi</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Võta tagasi</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Tee uuesti</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Vali kõik</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigeerimispaan</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Paigutus</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Valikud</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kustuta</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Eemalda atribuudid</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Atribuudid</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Sulge</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Eriti suured ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Suured ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Keskmised ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Väikesed ikoonid</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Loend</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Üksikasjad</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Otsi asukohast %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Tagasi (Alt + vasaknool)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Tagasi asukohta %1 (Alt + vasaknool)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Üles asukohta „%1” (Alt + ülesnool)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Üles (Alt + ülesnool)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Teil ei ole luba sellele kaustale juurde pääseda.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Tee ei ole kaust.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Seda kausta ei õnnestunud avada.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Ükski üksus ei vasta teie otsingule.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>See kaust on tühi.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Kõik failid (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Kasuta seda dialoogi ka teistes rakendustes</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Praegu kasutab ainult ExplorerQt oma Avamise ja Salvestamise dialoogi. Kui lülitate selle valiku sisse, näitavad rakendused, mis küsivad seda dialoogi süsteemi failiportaalilt, ExplorerQt dialoogi.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>See kehtib ainult rakendustele, mis kasutavad failiportaali: Flatpaki rakendused ning GTK- või Qt-rakendused, mille portaal on sisse lülitatud. Kõik teised rakendused säilitavad dialoogi, mida nad juba kasutavad, ja ette ei saa teada, kas konkreetne rakendus portaali kasutab.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>See on valikuline ja tagasivõetav: ExplorerQt säilitab portaali konfiguratsioonifaili koopia (kui teil see juba oli), muudab ainult allpool näidatud faili ja lülitamisel välja taastab selle endisel kujul. Midagi ei kirjutata enne, kui selle sisse lülitate. Toiming jõustub kohe, ootamata OK-d.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Süsteemifailid:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portaali programm:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Olek:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Fail, mida muudetakse:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Süsteemifail, millel see säte põhines, on pärast sisselülitamist muutunud. Uue versiooni kopeerimiseks lülitage see välja ja uuesti sisse.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Lülita sisse</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Süsteemifailid</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Süsteemifailide installimise käsk</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopeeri käsk</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopeerib süsteemifailid installiva käsu</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Käsk kopeeritud.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Portaali taaskäivitamine</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Muudatuse jõustumiseks logige välja ja uuesti sisse või käivitage see käsk terminalis. ExplorerQt ei käivita portaali teie eest uuesti (sel hetkel avatud dialoog suletaks).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Portaali taaskäivitamise käsk</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopeerib portaali taaskäivitava käsu</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>installitud</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>poolik</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>pole installitud</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>leitud</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>ei leitud</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt kirje on loetamatu</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>sees</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>sees, kuid faili on muutnud mõni muu programm (ExplorerQt seda ei puuduta)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>väljas</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Lülita välja</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Naaseb dialoogi juurde, mida rakendused enne kasutasid</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Kasutab ExplorerQt dialoogi rakendustes, mis kasutavad failiportaali</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Pole saadaval: süsteemifailid puuduvad, vt allpool</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Süsteemifailid, mis ühendavad portaali ExplorerQt-ga, puuduvad. Need asuvad kaustas /usr/share ja neisse saab kirjutada ainult administraator, seetõttu ExplorerQt neid ei installi: ta ei kasuta kunagi sudot ega kirjuta kausta /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Süsteemifailid on olemas, kuid portaali programmi, millele need viitavad, ei leitud. Allolevat käsku uuesti käivitades luuakse fail uuesti õige asukohaga. ExplorerQt ei kasuta kunagi sudot ega kirjuta kausta /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Avage terminal ja käivitage allolev käsk: see näitab, mida ta teeb, küsib teie kinnitust ja alles siis küsib sudolt teie parooli. Seejärel tulge siia tagasi; olek uueneb, kui avate Eelistused uuesti.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Tee, kuhu ExplorerQt on installitud, sisaldab märke, mida skript ei aktsepteeri (tühikud, jutumärgid või ..). Teisaldage installi lihtsale teele ja avage Eelistused uuesti.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Skripti portal-system-files.sh ei leitud selle programmi kõrvalt. Pakett .deb installib need failid juba; skriptita koopias kasutage lähtekoodi faili scripts/portal-system-files.sh (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Kõik ExplorerQt süsteemifailid ei ole installitud. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Portaali konfiguratsioonifaili muutis mõni muu programm pärast seda, kui ExplorerQt selle kirjutas. Teie muudatuste kaotamise vältimiseks ei puudutanud ExplorerQt midagi.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Kontrollige faili. Kui soovite, et ExplorerQt unustaks, mida ta salvestas, faili puudutamata, käivitage terminalis: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Portaali konfiguratsioonifail on sümbolilink (võib-olla haldab seda mõni muu tööriist). ExplorerQt ei asenda seda. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Portaali konfiguratsioonifaili ei õnnestunud lugeda (võib-olla puudub luba). Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Portaali konfiguratsioonifail on turvaliseks redigeerimiseks liiga suur. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Portaali konfiguratsioonikausta asemel on fail. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Portaali konfiguratsioonis on failivalija tahtlikult välja lülitatud. ExplorerQt seda ei muuda. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Mõni muu protsess lülitab seda praegu sisse või välja. Proovige hetke pärast uuesti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Portaali konfiguratsioonifaili varukoopiat ei õnnestunud salvestada (võib-olla puudub luba). Seetõttu ei muudetud midagi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Faili ei õnnestunud kirjutada (võib-olla puudub luba). Algne fail ei kadunud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt kirjet ei õnnestunud kirjutada (võib-olla puudub luba). Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Kirje, mida ExplorerQt selle valiku jaoks hoiab, on loetamatu. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Kontrollige portaali konfiguratsioonifaili ja käivitage seejärel terminalis: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Varukoopia ei ühti kirjega; turvalisuse huvides ei puudutatud portaali konfiguratsioonifaili.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Portaali konfiguratsioonifail kasutab ExplorerQt-d juba käsitsi tehtud muudatuse kaudu. Midagi ei kirjutatud ja ExplorerQt ei võta seda muudatust tagasi.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Fail oli juba taastunud endisele kujule. ExplorerQt vana kirje kustutati.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Sisselülitamine ebaõnnestus (kood: %1). Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Väljalülitamine ebaõnnestus (kood: %1). Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Puuduvad failid:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fail:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Sisse lülitatud: ExplorerQt dialoogi kasutavad portaali kasutavad rakendused pärast portaali taaskäivitamist.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Välja lülitatud: konfiguratsioonifail on endisel kujul tagasi.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Oli juba sisse lülitatud.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf algab juba väärtusega explorerqt reas FileChooser (tehtud käsitsi); midagi ei kirjutatud ja me ei võta midagi tagasi.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Ei olnud sisse lülitatud; pole midagi tagasi võtta.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt kirje kustutati; portals.conf-i ei puudutatud.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Kõik süsteemifailid (.portal, .service ja taustaprogrammi käivitatav fail) ei ole installitud: installige pakett .deb või käivitage scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf-i muudeti pärast meie kirjutamist; keeldume seda puudutamast. Vaadake see käsitsi üle ja kasutage seejärel --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf on sümbolilink (mida haldab mõni muu tööriist); keeldume seda asendamast.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf-i ei õnnestunud lugeda.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf on suurem kui 64 KiB; keeldume seda redigeerimast.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal on olemas, kuid ei ole kaust.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfiguratsioonis on FileChooser=none (kasutaja lülitas failivalija välja); keeldume seda muutmast.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Unustamiseks pole ühtegi ExplorerQt kirjet.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt kirje oli aegunud (fail oli juba endisele kujule taastunud) ja see kustutati.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Mõni muu protsess lülitab portaali praegu sisse/välja; proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf-i varukoopiat ei õnnestunud kirjutada; midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf-i ei õnnestunud kirjutada; midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt kirjet ei õnnestunud kirjutada; midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt kirje on loetamatu; kustutage see käsuga --forget pärast portals.conf-i kontrollimist.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Varukoopia ei ühti kirjega; portals.conf-i ei puudutatud.</translation>
     </message>
 </context>
 </TS>

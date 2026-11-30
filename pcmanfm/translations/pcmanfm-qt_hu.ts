@@ -2220,6 +2220,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows stílusú, újrarajzolt (beépített, követi a világos/sötét színsémát; Fluent a még nem újrarajzolt ikonokhoz)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Egyéb alkalmazások</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7871,6 +7875,675 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
     <message>
         <source>Output</source>
         <translation>Kimenet</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>A fájlnév érvénytelen.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>A fájlnév, a könyvtárnév vagy a kötetcímke szintaxisa helytelen.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>A fájl nem található.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Ellenőrizze a fájlnevet, majd próbálja újra.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Az elérési út nem létezik.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Ellenőrizze az elérési utat, majd próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>A hálózati helyeket ez a párbeszédpanel még nem támogatja.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Ezt a helyet nem sikerült időben ellenőrizni.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Az ilyen típusú elem (cső, socket vagy eszköz) itt nem választható.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Mappát válasszon, ne fájlt.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Mappa kiválasztásakor a helyettesítő karakterek nem fogadhatók el.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Adja meg a teljes elérési utat.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Ez a név egy mappához tartozik.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Ez a hivatkozás egy nem létező célra mutat.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Ilyen nevű mappa már létezik.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Túl sok név van.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nem lett semmi kiválasztva.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Ez az elem nem cserélhető le.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Ez az elem nem megnyitható fájl.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>A fájl megváltozott a kérdés feltevése után.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Minden fájl</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Igen</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nem</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Mappa:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Mappa kiválasztása</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Fájlnév:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Mentés</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Megnyitás</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Fájl&amp;típus:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>Mappák &amp;tallózása</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>Mappák &amp;elrejtése</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Mentés másként</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Megnyitás</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Az elérési út nem létezik.
+Ellenőrizze az elérési utat, majd próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>A fájl nem található.
+Ellenőrizze a fájlnevet, majd próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Ez a hely nem érhető el.
+Ellenőrizze az elérési utat, majd próbálja újra.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>A(z) %1 már létezik.
+Szeretné lecserélni?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Mentés másként megerősítése</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Vissza</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Előre</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Legutóbbi helyek</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Fel</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Előre (Alt + jobbra nyíl)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(nincs)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Címsor</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Frissítés (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Keresés</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Rendezés</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Új mappa</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Nézetek</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kivágás</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Beillesztés</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Visszavonás</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ismétlés</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Összes kijelölése</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigációs ablak</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Elrendezés</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Tulajdonságok eltávolítása</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra nagy ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Nagy ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Közepes ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Kis ikonok</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Keresés itt: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Vissza (Alt + balra nyíl)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Vissza ide: %1 (Alt + balra nyíl)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Fel ide: „%1” (Alt + felfelé nyíl)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Fel (Alt + felfelé nyíl)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Nincs engedélye a mappa eléréséhez.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Az elérési út nem mappa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>A mappát nem sikerült megnyitni.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Egy elem sem felel meg a keresésnek.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ez a mappa üres.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Minden fájl (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>A párbeszédpanel használata más alkalmazásokban</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Jelenleg csak az ExplorerQt használja a saját Megnyitás és Mentés párbeszédpaneljét. Ha bekapcsolja ezt a beállítást, azok az alkalmazások, amelyek a rendszer fájlportáljától kérik ezt a párbeszédpanelt, az ExplorerQt panelét fogják megjeleníteni.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Ez csak a fájlportált használó alkalmazásokra vonatkozik: a Flatpak-alkalmazásokra, valamint a bekapcsolt portállal rendelkező GTK- vagy Qt-alkalmazásokra. A többi alkalmazás a már használt párbeszédpanelt tartja meg, és előre nem lehet tudni, hogy egy adott alkalmazás használja-e a portált.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Ez nem kötelező és visszafordítható: az ExplorerQt megőrzi a portál konfigurációs fájljának másolatát (ha már volt ilyenje), csak az alább megadott fájlt módosítja, kikapcsoláskor pedig visszaállítja az eredeti állapotot. Amíg nem kapcsolja be, semmi sem íródik. A művelet azonnal érvénybe lép, nem kell várni az OK gombra.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Rendszerfájlok:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portálprogram:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Állapot:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>A módosítandó fájl:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>A rendszerfájl, amelyre ez a beállítás épült, megváltozott a bekapcsolás óta. Az új verzió átmásolásához kapcsolja ki, majd be újra.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Bekapcsolás</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Rendszerfájlok</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>A rendszerfájlokat telepítő parancs</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Parancs másolása</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Átmásolja a rendszerfájlokat telepítő parancsot</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>A parancs átmásolva.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>A portál újraindítása</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>A változás érvénybe lépéséhez jelentkezzen ki, majd be újra, vagy futtassa ezt a parancsot egy terminálban. Az ExplorerQt nem indítja újra a portált helyette (az ebben a pillanatban megnyitott párbeszédpanel bezáródna).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>A portált újraindító parancs</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Átmásolja a portált újraindító parancsot</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>telepítve</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>hiányos</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>nincs telepítve</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>megtalálva</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>nem található</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>az ExplorerQt nyilvántartása olvashatatlan</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>bekapcsolva</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>bekapcsolva, de a fájlt egy másik program módosította (az ExplorerQt nem nyúl hozzá)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>kikapcsolva</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Kikapcsolás</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Visszatér ahhoz a párbeszédpanelhez, amelyet az alkalmazások korábban használtak</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Az ExplorerQt párbeszédpanelét használja a fájlportált használó alkalmazásokban</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Nem érhető el: hiányoznak a rendszerfájlok, lásd alább</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Hiányoznak a portált az ExplorerQt-hoz kötő rendszerfájlok. A /usr/share mappában vannak, és csak a rendszergazda írhat oda, ezért az ExplorerQt nem telepíti őket: soha nem használ sudót, és soha nem ír a /usr mappába.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>A rendszerfájlok léteznek, de a portálprogram, amelyre mutatnak, nem található. Az alábbi parancs ismételt futtatása újra létrehozza a fájlt a megfelelő hellyel. Az ExplorerQt soha nem használ sudót, és soha nem ír a /usr mappába.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Nyisson meg egy terminált, és futtassa az alábbi parancsot: megmutatja, mit fog tenni, megerősítést kér, és csak ezután kéri el a sudótól a jelszavát. Utána térjen vissza ide; az állapot a Beállítások újbóli megnyitásakor frissül.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Az ExplorerQt telepítési útvonala olyan karaktereket tartalmaz, amelyeket a szkript nem fogad el (szóköz, idézőjel vagy ..). Helyezze át a telepítést egy egyszerű útvonalra, és nyissa meg újra a Beállításokat.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>A portal-system-files.sh szkript nem található a program mellett. A .deb csomag már telepíti ezeket a fájlokat; a szkript nélküli példányban használja a forráskód scripts/portal-system-files.sh szkriptjét (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Az ExplorerQt rendszerfájljai nincsenek mind telepítve. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>A portál konfigurációs fájlját egy másik program módosította azután, hogy az ExplorerQt kiírta. A módosításai elvesztésének elkerülése végett az ExplorerQt nem nyúlt semmihez.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Ellenőrizze a fájlt. Ha azt szeretné, hogy az ExplorerQt elfelejtse, amit feljegyzett, a fájl érintése nélkül, futtassa ezt egy terminálban: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>A portál konfigurációs fájlja szimbolikus hivatkozás (talán egy másik eszköz kezeli). Az ExplorerQt nem cseréli le. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>A portál konfigurációs fájlját nem sikerült beolvasni (talán nincs engedély). Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>A portál konfigurációs fájlja túl nagy ahhoz, hogy biztonságosan szerkeszthető legyen. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>A portál konfigurációs mappájának helyén egy fájl van. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>A portál konfigurációjában a fájlválasztó szándékosan ki van kapcsolva. Az ExplorerQt ezt nem módosítja. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Egy másik folyamat éppen most kapcsolja be vagy ki ezt. Próbálja újra egy pillanat múlva.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>A portál konfigurációs fájljának biztonsági másolatát nem sikerült elmenteni (talán nincs engedély). Emiatt semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>A fájlt nem sikerült kiírni (talán nincs engedély). Az eredeti fájl nem veszett el.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Az ExplorerQt nyilvántartását nem sikerült kiírni (talán nincs engedély). Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Az a nyilvántartás, amelyet az ExplorerQt ehhez a beállításhoz vezet, olvashatatlan. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Ellenőrizze a portál konfigurációs fájlját, majd futtassa ezt egy terminálban: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>A biztonsági másolat nem egyezik a nyilvántartással; biztonsági okból a portál konfigurációs fájlját nem módosítottuk.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>A portál konfigurációs fájlja már az ExplorerQt-ot használja, kézi szerkesztés miatt. Semmi sem íródott ki, és az ExplorerQt nem fogja visszavonni ezt a szerkesztést.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>A fájl már visszatért a korábbi állapotába. Az ExplorerQt régi nyilvántartása törölve lett.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>A bekapcsolás nem sikerült (kód: %1). Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>A kikapcsolás nem sikerült (kód: %1). Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Hiányzó fájlok:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fájl:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Bekapcsolva: a portál újraindítása után a portált használó alkalmazások az ExplorerQt párbeszédpaneljét fogják használni.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Kikapcsolva: a konfigurációs fájl visszatért a korábbi állapotába.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Már be volt kapcsolva.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>A portals.conf már explorerqt-vel kezdődik a FileChooser sorban (kézzel készítve); semmi sem íródott ki, és mi sem fogunk semmit visszavonni.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nem volt bekapcsolva; nincs mit visszavonni.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Az ExplorerQt nyilvántartása törölve lett; a portals.conf-hoz nem nyúltunk.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>A rendszerfájlok (.portal, .service és a háttérszolgáltatás futtatható fájlja) nincsenek mind telepítve: telepítse a .deb csomagot, vagy futtassa a scripts/portal-system-files.sh install parancsot.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>A portals.conf megváltozott az írásunk után; nem nyúlunk hozzá. Nézze át kézzel, majd használja a --forget kapcsolót.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>A portals.conf szimbolikus hivatkozás (más eszköz kezeli); nem cseréljük le.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>A portals.conf nem olvasható.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>A portals.conf nagyobb 64 KiB-nál; nem szerkesztjük.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>A ~/.config/xdg-desktop-portal létezik, de nem mappa.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>A konfigurációban FileChooser=none szerepel (a felhasználó kikapcsolta a fájlválasztót); ezt nem módosítjuk.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Nincs elfelejthető ExplorerQt-nyilvántartás.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Az ExplorerQt nyilvántartása elavult volt (a fájl már visszatért a korábbi állapotába), ezért törölve lett.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Egy másik folyamat éppen most kapcsolja be/ki a portált; próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>A portals.conf biztonsági másolatát nem sikerült kiírni; semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>A portals.conf-ot nem sikerült kiírni; semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Az ExplorerQt nyilvántartását nem sikerült kiírni; semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Az ExplorerQt nyilvántartása olvashatatlan; a portals.conf ellenőrzése után törölje a --forget kapcsolóval.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>A biztonsági másolat nem egyezik a nyilvántartással; a portals.conf-hoz nem nyúltunk.</translation>
     </message>
 </context>
 </TS>

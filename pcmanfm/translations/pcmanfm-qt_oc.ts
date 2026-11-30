@@ -2202,6 +2202,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Estil Windows, redessenhat (integrat, seguís l'esquèma clar/escur ; Fluent per las icònas pas encara redessenhadas)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Autras aplicacions</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7856,6 +7860,675 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
     <message>
         <source>Output</source>
         <translation>Sortida</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Lo nom del fichièr es pas valid.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>La sintaxi del nom del fichièr, del nom del repertòri o de l’etiqueta del volum es incorrècta.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Fichièr pas trobat.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Verificatz lo nom del fichièr e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Lo camin existís pas.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Verificatz lo camin e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Los emplaçaments de ret son pas encara presses en carga dins aquesta bóstia de dialòg.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Aqueste emplaçament a pas pogut èsser verificat a temps.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Aqueste tipe d’element (tuberia, sòcol o periferic) pòt pas èsser causit aquí.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Seleccionatz un dossièr, pas un fichièr.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Los caractèrs jòcker son pas acceptats al moment de seleccionar un dossièr.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Picatz lo camin complet.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Aqueste nom es aquel d’un dossièr.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Aqueste ligam apunta cap a una cibla que existís pas.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Un dossièr amb aqueste nom existís ja.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>I a tròp de noms.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Res es pas estat causit.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Aqueste element pòt pas èsser remplaçat.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Aqueste element es pas un fichièr que se pòt dobrir.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Lo fichièr a cambiat aprèp la question.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Totes los fichièrs</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Òc</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Non</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>D’acòrdi</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Dossièr :</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Seleccionar un dossièr</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Nom del fichièr :</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Enregistrar</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Dobrir</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>&amp;Tipe :</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Percórrer los dossièrs</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Amagar los dossièrs</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Enregistrar jos</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Dobrir</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Lo camin existís pas.
+Verificatz lo camin e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Fichièr pas trobat.
+Verificatz lo nom del fichièr e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Aqueste emplaçament es pas accessible.
+Verificatz lo camin e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 existís ja.
+Volètz lo remplaçar ?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Confirmar Enregistrar jos</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Seguent</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Emplaçaments recents</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Amont</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Seguent (Alt + Sageta dreita)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(cap)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Barra d’adreças</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Actualizar</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Actualizar (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Recercar</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organizar</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Dossièr novèl</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Afichatge</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Talhar</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Pegar</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refar</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Seleccionar tot</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Panèl de navigacion</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Disposicion</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcions</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Suprimir</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Tornar nomenar</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Suprimir las proprietats</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietats</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Tampar</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Icònas fòrça grandas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Icònas grandas</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Icònas mejanas</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Icònas pichonas</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalhs</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Recercar dins %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Precedent (Alt + Sageta esquèrra)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Tornar a %1 (Alt + Sageta esquèrra)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Montar a « %1 » (Alt + Sageta amont)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Amont (Alt + Sageta amont)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Avètz pas l’autorizacion d’accedir a aqueste dossièr.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Lo camin es pas un dossièr.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Aqueste dossièr a pas pogut èsser dobèrt.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Cap d’element correspond pas a vòstra recèrca.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Aqueste dossièr es void.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Totes los fichièrs (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Utilizar aquesta bóstia de dialòg dins d’autras aplicacions</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Actualament, sol ExplorerQt utiliza sa pròpria bóstia de dialòg Dobrir e Enregistrar. Quand activatz aquesta opcion, las aplicacions que demandan aquesta bóstia de dialòg al portal de fichièrs del sistèma mostraràn la d’ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Aquò s’aplica pas qu’a las aplicacions que utilizan lo portal de fichièrs : las de Flatpak e las aplicacions GTK o Qt amb lo portal activat. Totas las autras gardan la bóstia de dialòg qu’utilizan ja, e se pòt pas saber pr’avançada se una aplicacion donada utiliza lo portal.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Es facultatiu e reversible : ExplorerQt garda una còpia del fichièr de configuracion del portal (se n’aviatz ja un), modifica pas que lo fichièr indicat çaijós e, quand desactivatz l’opcion, lo remet coma èra. Res es pas escrich tant que l’activatz pas. L’accion pren efièch immediatament, sens esperar D’acòrdi.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Fichièrs del sistèma :</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Programa del portal :</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Estat :</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Fichièr que serà modificat :</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Lo fichièr del sistèma sus lo qual aquesta preferéncia se basava a cambiat dempuèi qu’avètz activat. Per copiar la version novèla, desactivatz puèi tornatz activar.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Fichièrs del sistèma</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Comanda per installar los fichièrs del sistèma</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Copiar la comanda</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Còpia la comanda que installa los fichièrs del sistèma</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Comanda copiada.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Reaviada del portal</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Perque lo cambiament prenga efièch, tampatz la session puèi tornatz-vos connectar, o executatz aquesta comanda dins un terminal. ExplorerQt reaviá pas lo portal en plaça vòstra (una bóstia de dialòg dobèrta a aqueste moment seriá tampada).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Comanda per reaviar lo portal</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Còpia la comanda que reavia lo portal</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>installats</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>incomplèts</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>pas installats</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>trobat</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>pas trobat</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>lo registre d’ExplorerQt es illegible</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>activat, mas lo fichièr es estat modificat per un autre programa (ExplorerQt i tòca pas)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>desactivat</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Torna a la bóstia de dialòg qu’utilizavan las aplicacions abans</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Utiliza la bóstia de dialòg d’ExplorerQt dins las aplicacions que utilizan lo portal de fichièrs</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Indisponible : manca de fichièrs del sistèma, vejatz çaijós</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Mancan los fichièrs del sistèma que ligan lo portal a ExplorerQt. Son dins /usr/share e sol l’administrator i pòt escriure, per aquò ExplorerQt los installa pas : utiliza jamai sudo ni escriu pas dins /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Los fichièrs del sistèma existisson, mas lo programa del portal cap al qual apuntan es pas estat trobat. Tornar executar la comanda çaijós torna crear lo fichièr amb l’emplaçament bon. ExplorerQt utiliza jamai sudo ni escriu pas dins /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Dobrissètz un terminal e executatz la comanda çaijós : mostra çò que va far, demanda vòstra confirmacion e pas qu’alara demanda a sudo vòstre senhal. Puèi tornatz aquí ; l’estat s’actualiza quand tornatz dobrir las Preferéncias.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Lo camin ont ExplorerQt es installat conten de caractèrs que lo script accepta pas (espacis, verguetas o ..). Desplaçatz l’installacion cap a un camin simple e tornatz dobrir las Preferéncias.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Lo script portal-system-files.sh es pas estat trobat a costat d’aqueste programa. Lo paquet .deb installa ja aqueles fichièrs ; dins una còpia sens lo script, utilizatz scripts/portal-system-files.sh del còde font (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Los fichièrs del sistèma d’ExplorerQt son pas totes installats. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Lo fichièr de configuracion del portal es estat modificat per un autre programa aprèp qu’ExplorerQt l’aguèsse escrich. Per evitar de perdre vòstres cambiaments, ExplorerQt a tocat a res.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Verificatz lo fichièr. Se volètz qu’ExplorerQt oblide çò qu’a enregistrat, sens tocar lo fichièr, executatz aquò dins un terminal : %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Lo fichièr de configuracion del portal es un ligam simbolic (benlèu gerit per un autre esplech). ExplorerQt lo remplaça pas. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Lo fichièr de configuracion del portal a pas pogut èsser legit (benlèu per manca d’autorizacion). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Lo fichièr de configuracion del portal es tròp gròs per èsser modificat en seguretat. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>I a un fichièr al lòc del dossièr de configuracion del portal. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>La configuracion del portal a lo selector de fichièrs desactivat exprès. ExplorerQt cambia pas aquò. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Un autre processús es a activar o desactivar aquò ara. Tornatz ensajar d’aquí un moment.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>La còpia de salvament del fichièr de configuracion del portal a pas pogut èsser enregistrada (benlèu per manca d’autorizacion). Per aquela rason, res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Lo fichièr a pas pogut èsser escrich (benlèu per manca d’autorizacion). Lo fichièr d’origina es pas estat perdut.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Lo registre d’ExplorerQt a pas pogut èsser escrich (benlèu per manca d’autorizacion). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Lo registre qu’ExplorerQt gardava per aquesta opcion es illegible. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Verificatz lo fichièr de configuracion del portal puèi executatz aquò dins un terminal : %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>La còpia de salvament correspond pas al registre ; per seguretat, lo fichièr de configuracion del portal es pas estat tocat.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Lo fichièr de configuracion del portal utiliza ja ExplorerQt, per una modificacion facha a la man. Res es pas estat escrich e ExplorerQt anullarà pas aquela modificacion.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Lo fichièr èra ja tornat a çò qu’èra abans. L’ancian registre d’ExplorerQt es estat escafat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Impossible d’activar (còde : %1). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Impossible de desactivar (còde : %1). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Fichièrs mancants :</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fichièr :</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Activat : la bóstia de dialòg d’ExplorerQt serà utilizada per las aplicacions que utilizan lo portal aprèp la reaviada del portal.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Desactivat : lo fichièr de configuracion es tornat a çò qu’èra.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Èra ja activat.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf comença ja per explorerqt sus la linha FileChooser (fach a la man) ; res es pas estat escrich, e anullarem pas res.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Èra pas activat ; res d’anullar.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Lo registre d’ExplorerQt es estat suprimit ; portals.conf es pas estat tocat.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Los fichièrs del sistèma (.portal, .service e l’executable del backend) son pas totes installats : installatz lo paquet .deb o executatz scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf es estat modificat aprèp nòstra escritura ; refusam de lo tocar. Tornatz-lo legir a la man puèi utilizatz --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf es un ligam simbolic (gerit per un autre esplech) ; refusam de lo remplaçar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf a pas pogut èsser legit.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf fa mai de 64 KiB ; refusam de lo modificar.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal existís mas es pas un dossièr.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>La configuracion conten FileChooser=none (l’utilizaire a desactivat lo selector de fichièrs) ; refusam de modificar aquò.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>I a pas cap de registre d’ExplorerQt d’oblidar.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Lo registre d’ExplorerQt èra obsolèt (lo fichièr èra ja tornat a çò qu’èra) e es estat suprimit.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Un autre processús es a activar/desactivar lo portal ara ; tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>La còpia de salvament de portals.conf a pas pogut èsser escricha ; res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf a pas pogut èsser escrich ; res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Lo registre d’ExplorerQt a pas pogut èsser escrich ; res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Lo registre d’ExplorerQt es illegible ; suprimissètz-lo amb --forget aprèp aver verificat portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>La còpia de salvament correspond pas al registre ; portals.conf es pas estat tocat.</translation>
     </message>
 </context>
 </TS>

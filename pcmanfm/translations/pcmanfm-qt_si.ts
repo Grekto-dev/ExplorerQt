@@ -2222,6 +2222,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-ශෛලිය, යළි ඇඳ ඇත (ඇතුළත් කළ, ආලෝක/අඳුරු යෝජනා ක්‍රමය අනුගමනය කරයි; තවමත් යළි ඇඳ නැති නිරූපක සඳහා Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>වෙනත් යෙදුම්</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7877,6 +7881,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>ප්‍රතිදානය</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>ගොනු නාමය වලංගු නොවේ.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>ගොනු නාමයේ, නාමාවලි නාමයේ හෝ ධාරික ලේබලයේ වාක්‍ය ඛණ්ඩය වැරදිය.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>ගොනුව හමු නොවීය.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ගොනු නාමය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>මාර්ගය නොපවතී.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>මාර්ගය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>ජාල ස්ථාන තවමත් මෙම සංවාදයේ සහාය නොදක්වයි.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>මෙම ස්ථානය නියමිත වේලාවට පරීක්ෂා කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>මෙම වර්ගයේ අයිතමය (නල, සොකට් හෝ උපාංගය) මෙහි තෝරා ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>ගොනුවක් නොව ෆෝල්ඩරයක් තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>ෆෝල්ඩරයක් තෝරන විට වයිල්ඩ්කාඩ් පිළිගනු නොලැබේ.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>සම්පූර්ණ මාර්ගය ටයිප් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>මෙම නම ෆෝල්ඩරයකට අයත් වේ.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>මෙම සබැඳිය නොපවතින ඉලක්කයකට යොමු වේ.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>මෙම නමින් ෆෝල්ඩරයක් දැනටමත් පවතී.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>නම් ඕනෑවට වඩා ඇත.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>කිසිවක් තෝරා නැත.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>මෙම අයිතමය ප්‍රතිස්ථාපනය කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>මෙම අයිතමය විවෘත කළ හැකි ගොනුවක් නොවේ.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>ඔබෙන් විමසූ පසු ගොනුව වෙනස් විය.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>සියලු ගොනු</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;ඔව්</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;නැත</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>හරි</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;ෆෝල්ඩරය:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>ෆෝල්ඩරය තෝරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>ගොනු &amp;නාමය:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;සුරකින්න</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>ගොනු &amp;වර්ගය:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>ෆෝල්ඩර &amp;පිරික්සන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>ෆෝල්ඩර &amp;සඟවන්න</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>ලෙස සුරකින්න</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>මාර්ගය නොපවතී.
+මාර්ගය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ගොනුව හමු නොවීය.
+ගොනු නාමය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>මෙම ස්ථානයට ප්‍රවේශ විය නොහැකි විය.
+මාර්ගය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 දැනටමත් පවතී.
+ඔබට එය ප්‍රතිස්ථාපනය කිරීමට අවශ්‍යද?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>ලෙස සුරකීම තහවුරු කරන්න</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>ආපසු</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>ඉදිරියට</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>මෑත ස්ථාන</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>ඉහළට</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>ඉදිරියට (Alt + දකුණු ඊතලය)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(කිසිවක් නැත)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>ලිපින තීරුව</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>නැවුම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>නැවුම් කරන්න (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>සොයන්න</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>සංවිධානය කරන්න</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>නව ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>දසුන්</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>කපන්න</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>අලවන්න</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>අස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>යළි කරන්න</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>සියල්ල තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>සංචලන කවුළුව</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>පිරිසැලසුම</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>විකල්ප</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>නම වෙනස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>ගුණාංග ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>වසන්න</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>අතිවිශාල නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>විශාල නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>මධ්‍යම නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>කුඩා නිරූපක</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>ලැයිස්තුව</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 තුළ සොයන්න</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>ආපසු (Alt + වම් ඊතලය)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1 වෙත ආපසු (Alt + වම් ඊතලය)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; දක්වා ඉහළට (Alt + ඉහළ ඊතලය)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>ඉහළට (Alt + ඉහළ ඊතලය)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>මෙම ෆෝල්ඩරයට ප්‍රවේශ වීමට ඔබට අවසර නැත.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>මාර්ගය ෆෝල්ඩරයක් නොවේ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>මෙම ෆෝල්ඩරය විවෘත කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>ඔබේ සෙවුමට ගැළපෙන අයිතම නැත.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>මෙම ෆෝල්ඩරය හිස්ය.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>සියලු ගොනු (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>මෙම සංවාදය වෙනත් යෙදුම්වල භාවිතා කරන්න</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>දැනට ExplorerQt පමණක් එහිම විවෘත කිරීමේ සහ සුරැකීමේ සංවාදය භාවිතා කරයි. මෙම විකල්පය ක්‍රියාත්මක කළ විට, පද්ධති ගොනු ද්වාරයෙන් එම සංවාදය ඉල්ලන යෙදුම් ExplorerQt හි සංවාදය පෙන්වයි.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>මෙය අදාළ වන්නේ ගොනු ද්වාරය භාවිතා කරන යෙදුම්වලට පමණි: Flatpak යෙදුම් සහ ද්වාරය සක්‍රිය කර ඇති GTK හෝ Qt යෙදුම්. අනෙක් සියල්ල දැනටමත් භාවිතා කරන සංවාදයම රඳවා ගන්නා අතර, නිශ්චිත යෙදුමක් ද්වාරය භාවිතා කරන්නේද යන්න කල්තියා දැන ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>මෙය විකල්පයකි, ආපසු හැරවිය හැකිය: ExplorerQt ද්වාරයේ වින්‍යාස ගොනුවේ පිටපතක් තබා ගනී (ඔබ සතුව දැනටමත් එකක් තිබුණේ නම්), පහත පෙන්වන ගොනුව පමණක් වෙනස් කරයි, ඔබ මෙය ක්‍රියාවිරහිත කළ විට එය පෙර තිබූ ලෙසම නැවත තබයි. ඔබ ක්‍රියාත්මක කරන තුරු කිසිවක් ලියනු නොලැබේ. ක්‍රියාව හරි ඔබන තුරු නොසිට වහාම බලපායි.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>පද්ධති ගොනු:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>ද්වාර වැඩසටහන:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>තත්ත්වය:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>වෙනස් කරන ගොනුව:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>මෙම සැකසුම පදනම් වූ පද්ධති ගොනුව ඔබ එය ක්‍රියාත්මක කළ පසු වෙනස් වී ඇත. නව අනුවාදය පිටපත් කිරීමට, ක්‍රියාවිරහිත කර නැවත ක්‍රියාත්මක කරන්න.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>ක්‍රියාත්මක කරන්න</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>පද්ධති ගොනු</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>පද්ධති ගොනු ස්ථාපනය කිරීමේ විධානය</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>විධානය පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>පද්ධති ගොනු ස්ථාපනය කරන විධානය පිටපත් කරයි</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>විධානය පිටපත් කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>ද්වාරය යළි ආරම්භ කිරීම</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>වෙනස බලපැවැත්වීමට, ඉවත් වී නැවත පිවිසෙන්න, නැතහොත් මෙම විධානය ටර්මිනලයක ධාවනය කරන්න. ExplorerQt ඔබ වෙනුවෙන් ද්වාරය යළි ආරම්භ නොකරයි (එම මොහොතේ විවෘතව ඇති සංවාදයක් වැසෙනු ඇත).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>ද්වාරය යළි ආරම්භ කිරීමේ විධානය</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>ද්වාරය යළි ආරම්භ කරන විධානය පිටපත් කරයි</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>ස්ථාපිතයි</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>අසම්පූර්ණයි</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>ස්ථාපිත නැත</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>හමු විය</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>හමු නොවීය</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt වාර්තාව කියවිය නොහැක</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>සක්‍රියයි</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>සක්‍රියයි, නමුත් ගොනුව වෙනත් වැඩසටහනක් විසින් වෙනස් කර ඇත (ExplorerQt එය අල්ලන්නේ නැත)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>අක්‍රියයි</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>ක්‍රියාවිරහිත කරන්න</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>යෙදුම් පෙර භාවිතා කළ සංවාදයට ආපසු යයි</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>ගොනු ද්වාරය භාවිතා කරන යෙදුම්වල ExplorerQt සංවාදය භාවිතා කරයි</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>ලබා ගත නොහැක: පද්ධති ගොනු අස්ථානගතයි, පහත බලන්න</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>ද්වාරය ExplorerQt සමඟ සම්බන්ධ කරන පද්ධති ගොනු නැත. ඒවා /usr/share හි ඇති අතර ඒවාට ලිවිය හැක්කේ පරිපාලකයාට පමණි, එබැවින් ExplorerQt ඒවා ස්ථාපනය නොකරයි: එය කිසිවිටෙක sudo භාවිතා නොකරන අතර /usr වෙත නොලියයි.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>පද්ධති ගොනු ඇත, නමුත් ඒවා යොමු වන ද්වාර වැඩසටහන හමු නොවීය. පහත විධානය නැවත ධාවනය කිරීමෙන් ගොනුව නිවැරදි ස්ථානයෙන් යළි සාදයි. ExplorerQt කිසිවිටෙක sudo භාවිතා නොකරන අතර /usr වෙත නොලියයි.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>ටර්මිනලයක් විවෘත කර පහත විධානය ධාවනය කරන්න: එය කරන්නට යන දේ පෙන්වයි, ඔබේ තහවුරු කිරීම ඉල්ලයි, ඉන් පසුව පමණක් sudo ඔබේ මුරපදය ඉල්ලයි. ඉන්පසු මෙහි ආපසු එන්න; අභිරුචි නැවත විවෘත කළ විට තත්ත්වය නැවුම් වේ.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt ස්ථාපනය කර ඇති මාර්ගයේ ස්ක්‍රිප්ට් එක පිළිගන්නේ නැති අක්ෂර ඇත (හිස්තැන්, උද්ධෘත හෝ ..). ස්ථාපනය සරල මාර්ගයකට ගෙන ගොස් අභිරුචි නැවත විවෘත කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>මෙම වැඩසටහන අසල portal-system-files.sh ස්ක්‍රිප්ට් එක සොයා ගැනීමට නොහැකි විය. .deb පැකේජය මෙම ගොනු දැනටමත් ස්ථාපනය කරයි; ස්ක්‍රිප්ට් නොමැති පිටපතක, මූල කේතයේ scripts/portal-system-files.sh භාවිතා කරන්න (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt හි පද්ධති ගොනු සියල්ලම ස්ථාපිත කර නැත. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>ExplorerQt ලියූ පසු ද්වාරයේ වින්‍යාස ගොනුව වෙනත් වැඩසටහනක් විසින් වෙනස් කර ඇත. ඔබේ වෙනස්කම් නැති නොවීමට ExplorerQt කිසිවක් අල්ලා නැත.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>ගොනුව පරීක්ෂා කරන්න. ExplorerQt එය වාර්තා කළ දේ ගොනුව ස්පර්ශ නොකර අමතක කළ යුතු නම්, ටර්මිනලයේ ධාවනය කරන්න: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>ද්වාරයේ වින්‍යාස ගොනුව සංකේතාත්මක සබැඳියකි (සමහරවිට වෙනත් මෙවලමක් විසින් කළමනාකරණය කරයි). ExplorerQt එය ප්‍රතිස්ථාපනය නොකරයි. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ද්වාරයේ වින්‍යාස ගොනුව කියවිය නොහැකි විය (සමහරවිට අවසර නැත). කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>ද්වාරයේ වින්‍යාස ගොනුව ආරක්ෂිතව සංස්කරණය කිරීමට විශාල වැඩිය. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>ද්වාරයේ වින්‍යාස ෆෝල්ඩරය තිබිය යුතු තැන ගොනුවක් ඇත. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>ද්වාරයේ වින්‍යාසයේ ගොනු තෝරකය හිතාමතා අක්‍රිය කර ඇත. ExplorerQt එය වෙනස් නොකරයි. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>වෙනත් ක්‍රියාවලියක් දැන් මෙය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරමින් සිටී. මොහොතකින් නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>ද්වාරයේ වින්‍යාස ගොනුවේ උපස්ථ පිටපත සුරැකිය නොහැකි විය (සමහරවිට අවසර නැත). ඒ නිසා කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>ගොනුව ලිවිය නොහැකි විය (සමහරවිට අවසර නැත). මුල් ගොනුව නැති වී නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt හි වාර්තාව ලිවිය නොහැකි විය (සමහරවිට අවසර නැත). කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt මෙම විකල්පය සඳහා තබා ඇති වාර්තාව කියවිය නොහැක. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>ද්වාරයේ වින්‍යාස ගොනුව පරීක්ෂා කර, ඉන්පසු ටර්මිනලයේ ධාවනය කරන්න: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>උපස්ථ පිටපත වාර්තාවට නොගැළපේ; ආරක්ෂාව සඳහා ද්වාරයේ වින්‍යාස ගොනුව ස්පර්ශ කර නැත.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>ද්වාරයේ වින්‍යාස ගොනුව අතින් කළ සංස්කරණයක් මගින් දැනටමත් ExplorerQt භාවිතා කරයි. කිසිවක් ලියා නැති අතර ExplorerQt එම සංස්කරණය අස් නොකරයි.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>ගොනුව දැනටමත් පෙර තිබූ තත්ත්වයට ආපසු පැමිණ තිබුණි. ExplorerQt හි පැරණි වාර්තාව මකා දමන ලදී.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>ක්‍රියාත්මක කළ නොහැකි විය (කේතය: %1). කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>ක්‍රියාවිරහිත කළ නොහැකි විය (කේතය: %1). කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>අස්ථානගත ගොනු:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>ගොනුව:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>සක්‍රියයි: ද්වාරය යළි ආරම්භ වූ පසු ද්වාරය භාවිතා කරන යෙදුම් ExplorerQt සංවාදය භාවිතා කරයි.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>අක්‍රියයි: වින්‍යාස ගොනුව පෙර තිබූ තත්ත්වයට ආපසු පැමිණ ඇත.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>දැනටමත් සක්‍රියව තිබුණි.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf FileChooser පේළියේ දැනටමත් explorerqt වලින් ආරම්භ වේ (අතින් කර ඇත); කිසිවක් ලියා නැත, අප කිසිවක් අස් නොකරන්නෙමු.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>සක්‍රිය නොවීය; අස් කිරීමට කිසිවක් නැත.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt වාර්තාව මකා දමන ලදී; portals.conf ස්පර්ශ කර නැත.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>පද්ධති ගොනු (.portal, .service සහ බැක්එන්ඩ් ක්‍රියාත්මක ගොනුව) සියල්ලම ස්ථාපිත කර නැත: .deb පැකේජය ස්ථාපනය කරන්න හෝ scripts/portal-system-files.sh install ධාවනය කරන්න.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf අපගේ ලිවීමෙන් පසු වෙනස් කර ඇත; එය ස්පර්ශ කිරීම අපි ප්‍රතික්ෂේප කරමු. එය අතින් සමාලෝචනය කර ඉන්පසු --forget භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf සංකේතාත්මක සබැඳියකි (වෙනත් මෙවලමක් විසින් කළමනාකරණය කරයි); එය ප්‍රතිස්ථාපනය කිරීම අපි ප්‍රතික්ෂේප කරමු.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf කියවිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 KiB ට වඩා විශාලය; එය සංස්කරණය කිරීම අපි ප්‍රතික්ෂේප කරමු.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal පවතී, නමුත් එය ෆෝල්ඩරයක් නොවේ.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>වින්‍යාසයේ FileChooser=none ඇත (පරිශීලකයා ගොනු තෝරකය අක්‍රිය කර ඇත); එය වෙනස් කිරීම අපි ප්‍රතික්ෂේප කරමු.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>අමතක කිරීමට ExplorerQt වාර්තාවක් නැත.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt වාර්තාව ඉවත් වූවකි (ගොනුව දැනටමත් පෙර තිබූ තත්ත්වයට ආපසු පැමිණ තිබුණි) සහ එය මකා දමන ලදී.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>වෙනත් ක්‍රියාවලියක් දැන් ද්වාරය ක්‍රියාත්මක/ක්‍රියාවිරහිත කරමින් සිටී; නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf හි උපස්ථ පිටපත ලිවිය නොහැකි විය; කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf ලිවිය නොහැකි විය; කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt වාර්තාව ලිවිය නොහැකි විය; කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt වාර්තාව කියවිය නොහැක; portals.conf පරීක්ෂා කළ පසු එය --forget සමඟ මකන්න.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>උපස්ථ පිටපත වාර්තාවට නොගැළපේ; portals.conf ස්පර්ශ කර නැත.</translation>
     </message>
 </context>
 </TS>

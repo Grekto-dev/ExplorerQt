@@ -2202,6 +2202,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-stilo, redesegnita (enkonstruita, sekvas la helan/malhelan skemon; Fluent por piktogramoj ankoraŭ ne redesegnitaj)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Aliaj aplikaĵoj</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7856,6 +7860,675 @@ La eroj havas malsamajn statojn: nenio ŝanĝiĝas ĝis vi markas aŭ malmarkas.
     <message>
         <source>Output</source>
         <translation>Eligo</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>La dosiernomo ne validas.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>La sintakso de la dosiernomo, dosierujnomo aŭ volumeneto estas malĝusta.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Dosiero ne troviĝis.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Kontrolu la dosiernomon kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>La vojo ne ekzistas.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Kontrolu la vojon kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Retaj lokoj ankoraŭ ne estas subtenataj en ĉi tiu dialogo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Ĉi tiun lokon ne eblis kontroli ĝustatempe.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Ĉi tiu speco de ero (dukto, ingo aŭ aparato) ne elekteblas ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Elektu dosierujon, ne dosieron.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Ĵokeroj ne estas akceptataj kiam oni elektas dosierujon.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Tajpu la plenan vojon.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Ĉi tiu nomo apartenas al dosierujo.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Ĉi tiu ligilo montras al celo, kiu ne ekzistas.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Dosierujo kun ĉi tiu nomo jam ekzistas.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Estas tro da nomoj.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nenio estis elektita.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Ĉi tiu ero ne povas esti anstataŭigita.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Ĉi tiu ero ne estas malfermebla dosiero.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>La dosiero ŝanĝiĝis post la demando.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Ĉiuj dosieroj</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jes</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Bone</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Dosierujo:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Elekti dosierujon</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Dosier&amp;nomo:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Konservi</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Malfermi</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Dosier&amp;tipo:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Foliumi dosierujojn</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Kaŝi dosierujojn</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Konservi kiel</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Malfermi</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>La vojo ne ekzistas.
+Kontrolu la vojon kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Dosiero ne troviĝis.
+Kontrolu la dosiernomon kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Ĉi tiun lokon ne eblis aliri.
+Kontrolu la vojon kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 jam ekzistas.
+Ĉu vi volas anstataŭigi ĝin?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Konfirmi konservon kiel</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Reen</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Antaŭen</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Lastaj lokoj</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Supren</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Antaŭen (Alt + Dekstra sago)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(neniu)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adresa breto</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Aktualigi</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Aktualigi (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Serĉi</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organizi</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nova dosierujo</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Vidoj</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Eltondi</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopii</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Alglui</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Malfari</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refari</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Elekti ĉion</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigada panelo</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Aranĝo</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcioj</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Forigi atributojn</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Atributoj</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Fermi</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ekstragrandaj bildsimboloj</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Grandaj bildsimboloj</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Mezgrandaj bildsimboloj</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Malgrandaj bildsimboloj</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listo</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaloj</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Serĉi en %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Reen (Alt + Maldekstra sago)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Reen al %1 (Alt + Maldekstra sago)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Supren al “%1” (Alt + Supra sago)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Supren (Alt + Supra sago)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Vi ne havas permeson aliri ĉi tiun dosierujon.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>La vojo ne estas dosierujo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Ĉi tiun dosierujon ne eblis malfermi.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Neniu ero kongruas kun via serĉo.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ĉi tiu dosierujo estas malplena.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Ĉiuj dosieroj (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Uzi ĉi tiun dialogon en aliaj aplikaĵoj</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Nuntempe nur ExplorerQt uzas sian propran dialogon por Malfermi kaj Konservi. Kiam vi ŝaltas ĉi tiun opcion, aplikaĵoj, kiuj petas tiun dialogon de la sistema dosierportalo, montros tiun de ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Tio validas nur por aplikaĵoj, kiuj uzas la dosierportalon: tiuj de Flatpak kaj aplikaĵoj de GTK aŭ Qt kun ŝaltita portalo. Ĉiuj aliaj konservas la dialogon, kiun ili jam uzas, kaj oni ne povas antaŭscii, ĉu iu aparta aplikaĵo uzas la portalon.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Ĝi estas libervola kaj repaŝebla: ExplorerQt konservas kopion de la agorda dosiero de la portalo (se vi jam havis tian), ŝanĝas nur la suban dosieron kaj, kiam vi malŝaltas ĝin, redonas ĝin kiel ĝi estis. Nenio estas skribata ĝis vi ŝaltas ĝin. La ago efikas tuj, sen atendi la butonon Bone.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Sistemaj dosieroj:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portala programo:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stato:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Dosiero, kiu estos ŝanĝita:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>La sistema dosiero, sur kiu baziĝis ĉi tiu agordo, ŝanĝiĝis ekde kiam vi ŝaltis ĝin. Por kopii la novan version, malŝaltu kaj ŝaltu denove.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Ŝalti</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Sistemaj dosieroj</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Komando por instali la sistemajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopii komandon</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopias la komandon, kiu instalas la sistemajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Komando kopiita.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Restartigo de la portalo</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Por ke la ŝanĝo efiku, elsalutu kaj resalutu, aŭ rulu ĉi tiun komandon en terminalo. ExplorerQt ne restartigas la portalon por vi (dialogo malfermita tiumomente estus fermita).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Komando por restartigi la portalon</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopias la komandon, kiu restartigas la portalon</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>instalitaj</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>nekompletaj</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>ne instalitaj</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>trovita</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>ne trovita</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>la registro de ExplorerQt ne legeblas</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ŝaltita</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ŝaltita, sed la dosiero estis ŝanĝita de alia programo (ExplorerQt ne tuŝas ĝin)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>malŝaltita</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Malŝalti</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Revenas al la dialogo, kiun la aplikaĵoj uzis antaŭe</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Uzas la dialogon de ExplorerQt en aplikaĵoj, kiuj uzas la dosierportalon</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Nedisponebla: mankas sistemaj dosieroj, vidu sube</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Mankas la sistemaj dosieroj, kiuj ligas la portalon al ExplorerQt. Ili troviĝas en /usr/share kaj nur la administranto povas skribi al ili, tial ExplorerQt ne instalas ilin: ĝi neniam uzas sudo nek skribas al /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>La sistemaj dosieroj ekzistas, sed la portala programo, al kiu ili montras, ne troviĝis. Rulante la suban komandon denove, la dosiero estos refarita kun la ĝusta loko. ExplorerQt neniam uzas sudo nek skribas al /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Malfermu terminalon kaj rulu la suban komandon: ĝi montras, kion ĝi faros, petas vian konfirmon kaj nur poste petas de sudo vian pasvorton. Poste revenu ĉi tien; la stato aktualiĝas kiam vi remalfermas la Preferojn.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>La vojo, kie ExplorerQt estas instalita, enhavas signojn, kiujn la skripto ne akceptas (spacoj, citiloj aŭ ..). Movu la instaladon al simpla vojo kaj remalfermu la Preferojn.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>La skripto portal-system-files.sh ne troviĝis apud ĉi tiu programo. La pakaĵo .deb jam instalas tiujn dosierojn; en kopio sen la skripto, uzu scripts/portal-system-files.sh el la fontkodo (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Ne ĉiuj sistemaj dosieroj de ExplorerQt estas instalitaj. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>La agorda dosiero de la portalo estis ŝanĝita de alia programo post kiam ExplorerQt skribis ĝin. Por ne perdi viajn ŝanĝojn, ExplorerQt ne tuŝis ion ajn.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Kontrolu la dosieron. Se vi volas, ke ExplorerQt forgesu tion, kion ĝi registris, sen tuŝi la dosieron, rulu en terminalo: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>La agorda dosiero de la portalo estas simbola ligilo (eble administrata de alia ilo). ExplorerQt ne anstataŭigas ĝin. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>La agordan dosieron de la portalo ne eblis legi (eble pro manko de permeso). Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>La agorda dosiero de la portalo estas tro granda por esti redaktata sekure. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Estas dosiero tie, kie devus esti la agorda dosierujo de la portalo. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>La agordo de la portalo intence malŝaltas la dosierelektilon. ExplorerQt ne ŝanĝas tion. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Alia procezo ŝaltas aŭ malŝaltas ĉi tion ĝuste nun. Reprovu post momento.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>La rezervan kopion de la agorda dosiero de la portalo ne eblis konservi (eble pro manko de permeso). Pro tio nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>La dosieron ne eblis skribi (eble pro manko de permeso). La originala dosiero ne perdiĝis.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>La registron de ExplorerQt ne eblis skribi (eble pro manko de permeso). Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>La registro, kiun ExplorerQt tenas pri ĉi tiu opcio, ne legeblas. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Kontrolu la agordan dosieron de la portalo kaj poste rulu en terminalo: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>La rezerva kopio ne kongruas kun la registro; por sekureco, la agorda dosiero de la portalo ne estis tuŝita.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>La agorda dosiero de la portalo jam uzas ExplorerQt, per mane farita redakto. Nenio estis skribita kaj ExplorerQt ne malfaros tiun redakton.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>La dosiero jam revenis al tio, kio ĝi estis antaŭe. La malnova registro de ExplorerQt estis forviŝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Ne eblis ŝalti (kodo: %1). Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Ne eblis malŝalti (kodo: %1). Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Mankantaj dosieroj:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Dosiero:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Ŝaltita: la dialogo de ExplorerQt estos uzata de aplikaĵoj, kiuj uzas la portalon, post la restartigo de la portalo.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Malŝaltita: la agorda dosiero revenis al tio, kio ĝi estis.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Jam estis ŝaltita.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf jam komenciĝas per explorerqt en la linio FileChooser (mane farita); nenio estis skribita, kaj ni nenion malfaros.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Ne estis ŝaltita; nenio malfarenda.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>La registro de ExplorerQt estis forigita; portals.conf ne estis tuŝita.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Ne ĉiuj sistemaj dosieroj (.portal, .service kaj la plenumebla dosiero de la backend) estas instalitaj: instalu la pakaĵon .deb aŭ rulu scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf estis ŝanĝita post nia skribo; ni rifuzas tuŝi ĝin. Reviziu ĝin mane kaj poste uzu --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf estas simbola ligilo (administrata de alia ilo); ni rifuzas anstataŭigi ĝin.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf ne eblis legi.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf estas pli granda ol 64 KiB; ni rifuzas redakti ĝin.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal ekzistas, sed ne estas dosierujo.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>La agordo havas FileChooser=none (la uzanto malŝaltis la dosierelektilon); ni rifuzas ŝanĝi tion.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Ne ekzistas registro de ExplorerQt por forgesi.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>La registro de ExplorerQt estis malnoviĝinta (la dosiero jam revenis al tio, kio ĝi estis) kaj estis forigita.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Alia procezo ŝaltas/malŝaltas la portalon ĝuste nun; reprovu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>La rezervan kopion de portals.conf ne eblis skribi; nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf ne eblis skribi; nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>La registron de ExplorerQt ne eblis skribi; nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>La registro de ExplorerQt ne legeblas; forigu ĝin per --forget post kontrolo de portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>La rezerva kopio ne kongruas kun la registro; portals.conf ne estis tuŝita.</translation>
     </message>
 </context>
 </TS>

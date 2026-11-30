@@ -2203,6 +2203,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Arddull Windows, wedi'u hailluniadu (adeiledig, yn dilyn y cynllun golau/tywyll; Fluent ar gyfer eiconau nad ydynt wedi'u hailluniadu eto)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Rhaglenni eraill</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7869,6 +7873,675 @@ Ni fydd %1 o %2 eitem yn cael eu newid (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Allbwn</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Nid yw enw'r ffeil yn ddilys.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Mae cystrawen enw'r ffeil, enw'r cyfeiriadur neu label y gyfrol yn anghywir.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Heb ganfod y ffeil.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Gwiriwch enw'r ffeil a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Nid yw'r llwybr yn bodoli.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Gwiriwch y llwybr a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Nid yw lleoliadau rhwydwaith yn cael eu cefnogi yn y deialog hwn eto.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Doedd dim modd gwirio'r lleoliad hwn mewn pryd.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Does dim modd dewis y math hwn o eitem (pibell, soced neu ddyfais) yma.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Dewiswch ffolder, nid ffeil.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Ni dderbynnir nodau cerdyn gwyllt wrth ddewis ffolder.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Teipiwch y llwybr llawn.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Enw ffolder yw hwn.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Mae'r ddolen hon yn pwyntio at darged nad yw'n bodoli.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Mae ffolder gyda'r enw hwn eisoes yn bodoli.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Mae gormod o enwau.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Ni ddewiswyd dim.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Does dim modd disodli'r eitem hon.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Nid ffeil y gellir ei hagor yw'r eitem hon.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Newidiodd y ffeil ar ôl i chi gael eich holi.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Pob ffeil</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ie</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Na</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Iawn</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Ffolder:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Dewis ffolder</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Enw ffeil:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Cadw</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Agor</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>&amp;Math:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Pori ffolderi</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>C&amp;uddio ffolderi</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Cadw fel</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Agor</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Nid yw'r llwybr yn bodoli.
+Gwiriwch y llwybr a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Heb ganfod y ffeil.
+Gwiriwch enw'r ffeil a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Doedd dim modd cyrchu'r lleoliad hwn.
+Gwiriwch y llwybr a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>Mae %1 eisoes yn bodoli.
+Hoffech chi ei ddisodli?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Cadarnhau Cadw fel</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Yn ôl</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Ymlaen</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Lleoliadau diweddar</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>I fyny</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Ymlaen (Alt + Saeth Dde)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(dim)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Bar cyfeiriad</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Adnewyddu</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Adnewyddu (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Chwilio</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Trefnu</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Ffolder newydd</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Golygon</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Torri</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copïo</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Gludo</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Dadwneud</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ailwneud</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Dewis y cyfan</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Cwarel llywio</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Cynllun</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opsiynau</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Tynnu priodweddau</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Priodweddau</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Cau</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Eiconau mawr iawn</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Eiconau mawr</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Eiconau canolig</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Eiconau bach</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Rhestr</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Chwilio %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Yn ôl (Alt + Saeth Chwith)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Yn ôl i %1 (Alt + Saeth Chwith)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>I fyny i &quot;%1&quot; (Alt + Saeth i Fyny)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>I fyny (Alt + Saeth i Fyny)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Does gennych chi ddim caniatâd i gyrchu'r ffolder hon.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Nid ffolder yw'r llwybr.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Doedd dim modd agor y ffolder hon.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Does dim eitemau'n cyfateb i'ch chwiliad.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Mae'r ffolder hon yn wag.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Pob ffeil (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Defnyddio'r deialog hwn mewn rhaglenni eraill</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Ar hyn o bryd, dim ond ExplorerQt sy'n defnyddio ei ddeialog Agor a Chadw ei hun. Pan fyddwch yn troi'r opsiwn hwn ymlaen, bydd rhaglenni sy'n gofyn i borth ffeiliau'r system am y deialog hwnnw yn dangos un ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Dim ond i raglenni sy'n defnyddio'r porth ffeiliau y mae hyn yn berthnasol: rhaglenni Flatpak, a rhaglenni GTK neu Qt gyda'r porth wedi'i droi ymlaen. Mae pob rhaglen arall yn cadw'r deialog y maent yn ei ddefnyddio eisoes, a does dim ffordd o wybod ymlaen llaw a yw rhaglen benodol yn defnyddio'r porth.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Mae'n ddewisol ac yn gildroadwy: mae ExplorerQt yn cadw copi o ffeil ffurfweddu'r porth (os oedd gennych un eisoes), yn newid y ffeil a ddangosir isod yn unig ac, pan fyddwch yn troi hyn i ffwrdd, yn ei rhoi yn ôl fel yr oedd. Ni chaiff dim ei ysgrifennu nes i chi ei droi ymlaen. Mae'r weithred yn dod i rym ar unwaith, heb aros am Iawn.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Ffeiliau'r system:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Rhaglen y porth:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Statws:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Ffeil a gaiff ei newid:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Mae ffeil y system y seiliwyd y gosodiad hwn arni wedi newid ers i chi ei droi ymlaen. I gopïo'r fersiwn newydd, trowch i ffwrdd ac ymlaen eto.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Troi ymlaen</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Ffeiliau'r system</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Gorchymyn i osod ffeiliau'r system</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Copïo'r gorchymyn</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Yn copïo'r gorchymyn sy'n gosod ffeiliau'r system</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Copïwyd y gorchymyn.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Ailgychwyn y porth</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>I'r newid ddod i rym, allgofnodwch a mewngofnodwch eto, neu rhedwch y gorchymyn hwn mewn terfynell. Nid yw ExplorerQt yn ailgychwyn y porth ar eich rhan (byddai deialog sy'n agored bryd hynny yn cael ei gau).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Gorchymyn i ailgychwyn y porth</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Yn copïo'r gorchymyn sy'n ailgychwyn y porth</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>wedi'u gosod</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>anghyflawn</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>heb eu gosod</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>wedi'i ganfod</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>heb ei ganfod</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>mae cofnod ExplorerQt yn annarllenadwy</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ymlaen</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ymlaen, ond mae rhaglen arall wedi newid y ffeil (nid yw ExplorerQt yn ei chyffwrdd)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>i ffwrdd</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Troi i ffwrdd</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Yn mynd yn ôl i'r deialog yr oedd rhaglenni'n ei ddefnyddio o'r blaen</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Yn defnyddio deialog ExplorerQt mewn rhaglenni sy'n defnyddio'r porth ffeiliau</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Ddim ar gael: mae ffeiliau'r system ar goll, gweler isod</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Mae ffeiliau'r system sy'n cysylltu'r porth ag ExplorerQt ar goll. Maent yn /usr/share a dim ond y gweinyddwr all ysgrifennu atynt, felly nid yw ExplorerQt yn eu gosod: nid yw byth yn defnyddio sudo nac yn ysgrifennu i /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Mae ffeiliau'r system yn bodoli, ond ni chanfuwyd y rhaglen borth y maent yn pwyntio ati. Mae rhedeg y gorchymyn isod eto yn ail-greu'r ffeil gyda'r lleoliad cywir. Nid yw ExplorerQt byth yn defnyddio sudo nac yn ysgrifennu i /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Agorwch derfynell a rhedwch y gorchymyn isod: mae'n dangos beth y mae am ei wneud, yn gofyn am eich cadarnhad, a dim ond wedyn yn gofyn i sudo am eich cyfrinair. Yna dewch yn ôl yma; mae'r statws yn diweddaru pan fyddwch yn ailagor y Dewisiadau.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Mae'r llwybr lle mae ExplorerQt wedi'i osod yn cynnwys nodau nad yw'r sgript yn eu derbyn (bylchau, dyfynodau neu ..); symudwch y gosodiad i lwybr syml ac agorwch y Dewisiadau eto.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Methwyd canfod y sgript portal-system-files.sh wrth ymyl y rhaglen hon. Mae'r pecyn .deb eisoes yn gosod y ffeiliau hyn; mewn copi heb y sgript, defnyddiwch scripts/portal-system-files.sh o'r cod ffynhonnell (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Nid yw holl ffeiliau system ExplorerQt wedi'u gosod. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Mae rhaglen arall wedi newid ffeil ffurfweddu'r porth ar ôl i ExplorerQt ei hysgrifennu. Er mwyn peidio â cholli eich newidiadau, ni chyffyrddodd ExplorerQt â dim.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Gwiriwch y ffeil. Os ydych am i ExplorerQt anghofio'r hyn a gofnododd, heb gyffwrdd â'r ffeil, rhedwch hyn mewn terfynell: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Dolen symbolaidd yw ffeil ffurfweddu'r porth (efallai ei bod yn cael ei rheoli gan declyn arall). Nid yw ExplorerQt yn ei disodli. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Doedd dim modd darllen ffeil ffurfweddu'r porth (efallai nad oes caniatâd). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Mae ffeil ffurfweddu'r porth yn rhy fawr i'w golygu'n ddiogel. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Mae ffeil lle dylai ffolder ffurfweddu'r porth fod. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Mae ffurfweddiad y porth wedi troi'r dewisydd ffeiliau i ffwrdd yn fwriadol. Nid yw ExplorerQt yn newid hynny. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Mae proses arall yn troi hyn ymlaen neu i ffwrdd ar hyn o bryd. Rhowch gynnig arall arni ymhen eiliad.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Doedd dim modd cadw copi wrth gefn o ffeil ffurfweddu'r porth (efallai nad oes caniatâd). Oherwydd hynny, ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Doedd dim modd ysgrifennu'r ffeil (efallai nad oes caniatâd). Ni chollwyd y ffeil wreiddiol.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Doedd dim modd ysgrifennu cofnod ExplorerQt (efallai nad oes caniatâd). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Mae'r cofnod y mae ExplorerQt yn ei gadw ar gyfer yr opsiwn hwn yn annarllenadwy. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Gwiriwch ffeil ffurfweddu'r porth ac yna rhedwch hyn mewn terfynell: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Nid yw'r copi wrth gefn yn cyfateb i'r cofnod; er diogelwch, ni chyffyrddwyd â ffeil ffurfweddu'r porth.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Mae ffeil ffurfweddu'r porth eisoes yn defnyddio ExplorerQt, drwy olygiad a wnaed â llaw. Ni ysgrifennwyd dim ac ni fydd ExplorerQt yn dadwneud y golygiad hwnnw.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Roedd y ffeil eisoes wedi mynd yn ôl i'r hyn oedd hi o'r blaen. Clirwyd hen gofnod ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Doedd dim modd troi ymlaen (cod: %1). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Doedd dim modd troi i ffwrdd (cod: %1). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Ffeiliau ar goll:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Ffeil:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Wedi'i alluogi: bydd rhaglenni sy'n defnyddio'r porth yn defnyddio deialog ExplorerQt ar ôl i'r porth ailgychwyn.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Wedi'i analluogi: mae'r ffeil ffurfweddu wedi mynd yn ôl i'r hyn oedd hi.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Roedd eisoes wedi'i alluogi.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>Mae portals.conf eisoes yn dechrau gydag explorerqt ar y llinell FileChooser (wedi'i wneud â llaw); ni ysgrifennwyd dim, ac ni fyddwn yn dadwneud dim.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Doedd e ddim wedi'i alluogi; dim i'w ddadwneud.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Dilëwyd cofnod ExplorerQt; ni chyffyrddwyd â portals.conf.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Nid yw holl ffeiliau'r system (.portal, .service a gweithredadwy'r backend) wedi'u gosod: gosodwch y pecyn .deb neu rhedwch scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>Newidiwyd portals.conf ar ôl i ni ei ysgrifennu; rydym yn gwrthod cyffwrdd ag ef. Adolygwch ef â llaw ac yna defnyddiwch --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>Dolen symbolaidd yw portals.conf (wedi'i rheoli gan declyn arall); rydym yn gwrthod ei disodli.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Doedd dim modd darllen portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>Mae portals.conf yn fwy na 64 KiB; rydym yn gwrthod ei olygu.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>Mae ~/.config/xdg-desktop-portal yn bodoli ond nid yw'n ffolder.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Mae FileChooser=none yn y ffurfweddiad (diffoddodd y defnyddiwr y dewisydd ffeiliau); rydym yn gwrthod newid hynny.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Does dim cofnod ExplorerQt i'w anghofio.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Roedd cofnod ExplorerQt wedi dyddio (roedd y ffeil eisoes wedi mynd yn ôl i'r hyn oedd hi) a dilëwyd ef.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Mae proses arall yn galluogi/analluogi'r porth ar hyn o bryd; rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Doedd dim modd ysgrifennu'r copi wrth gefn o portals.conf; ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Doedd dim modd ysgrifennu portals.conf; ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Doedd dim modd ysgrifennu cofnod ExplorerQt; ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Mae cofnod ExplorerQt yn annarllenadwy; dilëwch ef gyda --forget ar ôl gwirio portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Nid yw'r copi wrth gefn yn cyfateb i'r cofnod; ni chyffyrddwyd â portals.conf.</translation>
     </message>
 </context>
 </TS>

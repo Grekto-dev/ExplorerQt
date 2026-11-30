@@ -2230,6 +2230,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Τύπου Windows, επανασχεδιασμένα (ενσωματωμένο, ακολουθεί το ανοιχτό/σκούρο θέμα· Fluent για εικονίδια που δεν έχουν ακόμη επανασχεδιαστεί)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Άλλες εφαρμογές</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7894,6 +7898,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>Έξοδος</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Το όνομα αρχείου δεν είναι έγκυρο.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Η σύνταξη του ονόματος αρχείου, του ονόματος καταλόγου ή της ετικέτας τόμου είναι εσφαλμένη.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Το αρχείο δεν βρέθηκε.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Ελέγξτε το όνομα αρχείου και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Η διαδρομή δεν υπάρχει.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Ελέγξτε τη διαδρομή και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Οι τοποθεσίες δικτύου δεν υποστηρίζονται ακόμη σε αυτό το παράθυρο διαλόγου.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Δεν ήταν δυνατός ο έλεγχος αυτής της τοποθεσίας εγκαίρως.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Αυτός ο τύπος στοιχείου (pipe, socket ή συσκευή) δεν μπορεί να επιλεγεί εδώ.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Επιλέξτε έναν φάκελο, όχι ένα αρχείο.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Οι χαρακτήρες μπαλαντέρ δεν γίνονται δεκτοί κατά την επιλογή φακέλου.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Πληκτρολογήστε την πλήρη διαδρομή.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Αυτό το όνομα ανήκει σε έναν φάκελο.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Αυτός ο σύνδεσμος δείχνει σε προορισμό που δεν υπάρχει.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Υπάρχει ήδη φάκελος με αυτό το όνομα.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Υπάρχουν πάρα πολλά ονόματα.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Δεν επιλέχθηκε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Αυτό το στοιχείο δεν μπορεί να αντικατασταθεί.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Αυτό το στοιχείο δεν είναι αρχείο που μπορεί να ανοιχτεί.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Το αρχείο άλλαξε μετά την ερώτηση.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Όλα τα αρχεία</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ναι</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Όχι</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Φάκελος:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Επιλογή φακέλου</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Όνο&amp;μα αρχείου:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>Απο&amp;θήκευση</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Αρχεία &amp;τύπου:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Άκυρο</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Περιήγηση φακέλων</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Απόκρυψη φακέλων</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Αποθήκευση ως</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Η διαδρομή δεν υπάρχει.
+Ελέγξτε τη διαδρομή και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Το αρχείο δεν βρέθηκε.
+Ελέγξτε το όνομα αρχείου και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Δεν ήταν δυνατή η πρόσβαση σε αυτήν την τοποθεσία.
+Ελέγξτε τη διαδρομή και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>Το %1 υπάρχει ήδη.
+Θέλετε να το αντικαταστήσετε;</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Επιβεβαίωση αποθήκευσης ως</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Πίσω</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Εμπρός</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Πρόσφατες τοποθεσίες</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Πάνω</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Εμπρός (Alt + δεξί βέλος)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(κανένα)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Γραμμή διευθύνσεων</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Ανανέωση</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Ανανέωση (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Οργάνωση</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Νέος φάκελος</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Προβολές</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Αποκοπή</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Επικόλληση</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Αναίρεση</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Επανάληψη</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Επιλογή όλων</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Παράθυρο περιήγησης</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Διάταξη</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Επιλογές</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Κατάργηση ιδιοτήτων</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Πολύ μεγάλα εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Μεγάλα εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Μεσαία εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Μικρά εικονίδια</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Λίστα</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Αναζήτηση σε %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Πίσω (Alt + αριστερό βέλος)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Πίσω στο %1 (Alt + αριστερό βέλος)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Πάνω στο «%1» (Alt + επάνω βέλος)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Πάνω (Alt + επάνω βέλος)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Δεν έχετε άδεια πρόσβασης σε αυτόν τον φάκελο.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Η διαδρομή δεν είναι φάκελος.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Δεν ήταν δυνατό το άνοιγμα αυτού του φακέλου.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Κανένα στοιχείο δεν ταιριάζει με την αναζήτησή σας.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Αυτός ο φάκελος είναι κενός.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Όλα τα αρχεία (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Χρήση αυτού του παραθύρου διαλόγου σε άλλες εφαρμογές</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Προς το παρόν μόνο το ExplorerQt χρησιμοποιεί το δικό του παράθυρο διαλόγου Άνοιγμα και Αποθήκευση. Όταν ενεργοποιήσετε αυτήν την επιλογή, οι εφαρμογές που ζητούν αυτό το παράθυρο από την πύλη αρχείων του συστήματος θα εμφανίζουν αυτό του ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Ισχύει μόνο για εφαρμογές που χρησιμοποιούν την πύλη αρχείων: εφαρμογές Flatpak και εφαρμογές GTK ή Qt με ενεργοποιημένη την πύλη. Οι υπόλοιπες διατηρούν το παράθυρο διαλόγου που ήδη χρησιμοποιούν και δεν υπάρχει τρόπος να γνωρίζετε εκ των προτέρων αν μια συγκεκριμένη εφαρμογή χρησιμοποιεί την πύλη.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Είναι προαιρετικό και αναστρέψιμο: το ExplorerQt κρατά αντίγραφο του αρχείου ρυθμίσεων της πύλης (αν είχατε ήδη ένα), αλλάζει μόνο το αρχείο που εμφανίζεται παρακάτω και, όταν το απενεργοποιήσετε, το επαναφέρει όπως ήταν. Τίποτα δεν γράφεται μέχρι να το ενεργοποιήσετε. Η ενέργεια ισχύει αμέσως, χωρίς να περιμένει το OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Αρχεία συστήματος:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Πρόγραμμα πύλης:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Κατάσταση:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Αρχείο που θα αλλάξει:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Το αρχείο συστήματος στο οποίο βασίζεται αυτή η ρύθμιση άλλαξε από τότε που την ενεργοποιήσατε. Για να αντιγράψετε τη νέα έκδοση, απενεργοποιήστε και ενεργοποιήστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Ενεργοποίηση</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Αρχεία συστήματος</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Εντολή για εγκατάσταση των αρχείων συστήματος</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Αντιγραφή εντολής</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Αντιγράφει την εντολή που εγκαθιστά τα αρχεία συστήματος</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Η εντολή αντιγράφηκε.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Επανεκκίνηση της πύλης</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Για να ισχύσει η αλλαγή, αποσυνδεθείτε και συνδεθείτε ξανά ή εκτελέστε αυτήν την εντολή σε τερματικό. Το ExplorerQt δεν επανεκκινεί την πύλη για εσάς (ένα παράθυρο διαλόγου που θα ήταν ανοιχτό εκείνη τη στιγμή θα έκλεινε).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Εντολή για επανεκκίνηση της πύλης</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Αντιγράφει την εντολή που επανεκκινεί την πύλη</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>εγκατεστημένα</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>ελλιπή</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>δεν είναι εγκατεστημένα</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>βρέθηκε</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>δεν βρέθηκε</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>η εγγραφή του ExplorerQt δεν είναι αναγνώσιμη</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ενεργό</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ενεργό, αλλά το αρχείο άλλαξε από άλλο πρόγραμμα (το ExplorerQt δεν το πειράζει)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>ανενεργό</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Απενεργοποίηση</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Επανέρχεται στο παράθυρο διαλόγου που χρησιμοποιούσαν οι εφαρμογές πριν</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Χρησιμοποιεί το παράθυρο διαλόγου του ExplorerQt σε εφαρμογές που χρησιμοποιούν την πύλη αρχείων</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Μη διαθέσιμο: λείπουν αρχεία συστήματος, δείτε παρακάτω</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Λείπουν τα αρχεία συστήματος που συνδέουν την πύλη με το ExplorerQt. Βρίσκονται στο /usr/share και μόνο ο διαχειριστής μπορεί να γράψει σε αυτά, γι' αυτό το ExplorerQt δεν τα εγκαθιστά: δεν χρησιμοποιεί ποτέ sudo ούτε γράφει στο /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Τα αρχεία συστήματος υπάρχουν, αλλά το πρόγραμμα της πύλης στο οποίο δείχνουν δεν βρέθηκε. Αν εκτελέσετε ξανά την παρακάτω εντολή, το αρχείο δημιουργείται εκ νέου με τη σωστή θέση. Το ExplorerQt δεν χρησιμοποιεί ποτέ sudo ούτε γράφει στο /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Ανοίξτε ένα τερματικό και εκτελέστε την παρακάτω εντολή: εμφανίζει τι πρόκειται να κάνει, ζητά την επιβεβαίωσή σας και μόνο τότε ζητά από το sudo τον κωδικό πρόσβασής σας. Έπειτα επιστρέψτε εδώ· η κατάσταση ανανεώνεται όταν ανοίξετε ξανά τις Προτιμήσεις.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Η διαδρομή όπου είναι εγκατεστημένο το ExplorerQt περιέχει χαρακτήρες που το script δεν δέχεται (κενά, εισαγωγικά ή ..). Μετακινήστε την εγκατάσταση σε μια απλή διαδρομή και ανοίξτε ξανά τις Προτιμήσεις.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Δεν βρέθηκε το script portal-system-files.sh δίπλα σε αυτό το πρόγραμμα. Το πακέτο .deb εγκαθιστά ήδη αυτά τα αρχεία· σε αντίγραφο χωρίς το script, χρησιμοποιήστε το scripts/portal-system-files.sh από τον πηγαίο κώδικα (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Δεν είναι εγκατεστημένα όλα τα αρχεία συστήματος του ExplorerQt. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Το αρχείο ρυθμίσεων της πύλης άλλαξε από άλλο πρόγραμμα αφότου το έγραψε το ExplorerQt. Για να μη χαθούν οι αλλαγές σας, το ExplorerQt δεν άγγιξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Ελέγξτε το αρχείο. Αν θέλετε το ExplorerQt να ξεχάσει ό,τι έχει καταγράψει, χωρίς να αγγίξει το αρχείο, εκτελέστε σε τερματικό: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Το αρχείο ρυθμίσεων της πύλης είναι συμβολικός σύνδεσμος (ίσως διαχειρίζεται από άλλο εργαλείο). Το ExplorerQt δεν τον αντικαθιστά. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του αρχείου ρυθμίσεων της πύλης (ίσως λόγω έλλειψης άδειας). Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Το αρχείο ρυθμίσεων της πύλης είναι πολύ μεγάλο για να επεξεργαστεί με ασφάλεια. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Υπάρχει ένα αρχείο στη θέση του φακέλου ρυθμίσεων της πύλης. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Οι ρυθμίσεις της πύλης έχουν απενεργοποιήσει σκόπιμα τον επιλογέα αρχείων. Το ExplorerQt δεν το αλλάζει αυτό. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Μια άλλη διεργασία ενεργοποιεί ή απενεργοποιεί αυτήν τη στιγμή αυτήν την επιλογή. Δοκιμάστε ξανά σε λίγο.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας του αρχείου ρυθμίσεων της πύλης (ίσως λόγω έλλειψης άδειας). Γι' αυτό δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή του αρχείου (ίσως λόγω έλλειψης άδειας). Το αρχικό αρχείο δεν χάθηκε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή της εγγραφής του ExplorerQt (ίσως λόγω έλλειψης άδειας). Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Η εγγραφή που κρατά το ExplorerQt για αυτήν την επιλογή δεν είναι αναγνώσιμη. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Ελέγξτε το αρχείο ρυθμίσεων της πύλης και έπειτα εκτελέστε σε τερματικό: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Το αντίγραφο ασφαλείας δεν ταιριάζει με την εγγραφή· για ασφάλεια, το αρχείο ρυθμίσεων της πύλης δεν αγγίχθηκε.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Το αρχείο ρυθμίσεων της πύλης χρησιμοποιεί ήδη το ExplorerQt, μέσω χειροκίνητης επεξεργασίας. Δεν γράφτηκε τίποτα και το ExplorerQt δεν θα αναιρέσει αυτήν την επεξεργασία.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Το αρχείο είχε ήδη επανέλθει σε ό,τι ήταν πριν. Η παλιά εγγραφή του ExplorerQt καθαρίστηκε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η ενεργοποίηση (κωδικός: %1). Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η απενεργοποίηση (κωδικός: %1). Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Αρχεία που λείπουν:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Αρχείο:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Ενεργό: το παράθυρο διαλόγου του ExplorerQt θα χρησιμοποιείται από τις εφαρμογές που χρησιμοποιούν την πύλη μετά την επανεκκίνησή της.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Ανενεργό: το αρχείο ρυθμίσεων επανήλθε σε ό,τι ήταν.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Ήταν ήδη ενεργό.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>Το portals.conf ξεκινά ήδη με explorerqt στη γραμμή FileChooser (έγινε χειροκίνητα)· δεν γράφτηκε τίποτα και δεν θα αναιρέσουμε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Δεν ήταν ενεργό· δεν υπάρχει τίποτα για αναίρεση.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Η εγγραφή του ExplorerQt διαγράφηκε· το portals.conf δεν αγγίχθηκε.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Δεν είναι εγκατεστημένα όλα τα αρχεία συστήματος (.portal, .service και το εκτελέσιμο του backend): εγκαταστήστε το πακέτο .deb ή εκτελέστε scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>Το portals.conf άλλαξε μετά την εγγραφή μας· αρνούμαστε να το αγγίξουμε. Ελέγξτε το χειροκίνητα και έπειτα χρησιμοποιήστε --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>Το portals.conf είναι συμβολικός σύνδεσμος (διαχειρίζεται από άλλο εργαλείο)· αρνούμαστε να τον αντικαταστήσουμε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>Το portals.conf είναι μεγαλύτερο από 64 KiB· αρνούμαστε να το επεξεργαστούμε.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>Το ~/.config/xdg-desktop-portal υπάρχει αλλά δεν είναι φάκελος.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Οι ρυθμίσεις έχουν FileChooser=none (ο χρήστης απενεργοποίησε τον επιλογέα αρχείων)· αρνούμαστε να το αλλάξουμε.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Δεν υπάρχει εγγραφή του ExplorerQt για να ξεχαστεί.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Η εγγραφή του ExplorerQt ήταν παρωχημένη (το αρχείο είχε ήδη επανέλθει σε ό,τι ήταν) και διαγράφηκε.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Μια άλλη διεργασία ενεργοποιεί/απενεργοποιεί την πύλη αυτήν τη στιγμή· δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή του αντιγράφου ασφαλείας του portals.conf· δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή του portals.conf· δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή της εγγραφής του ExplorerQt· δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Η εγγραφή του ExplorerQt δεν είναι αναγνώσιμη· διαγράψτε την με --forget αφού ελέγξετε το portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Το αντίγραφο ασφαλείας δεν ταιριάζει με την εγγραφή· το portals.conf δεν αγγίχθηκε.</translation>
     </message>
 </context>
 </TS>

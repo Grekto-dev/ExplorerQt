@@ -2231,6 +2231,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>نمط Windows، معاد رسمه (مدمج، يتبع النمط الفاتح/الداكن؛ Fluent للرموز التي لم تتم إعادة رسمها بعد)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>تطبيقات أخرى</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7910,6 +7914,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>الإخراج</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>اسم الملف غير صالح.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>بنية اسم الملف أو اسم الدليل أو تسمية وحدة التخزين غير صحيحة.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>لم يتم العثور على الملف.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>تحقق من اسم الملف وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>المسار غير موجود.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>تحقق من المسار وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>مواقع الشبكة غير مدعومة بعد في هذا المربع الحواري.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>تعذر فحص هذا الموقع في الوقت المناسب.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>لا يمكن اختيار هذا النوع من العناصر (أنبوب أو مقبس أو جهاز) هنا.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>حدد مجلدًا وليس ملفًا.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>لا يُسمح بأحرف البدل عند تحديد مجلد.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>اكتب المسار الكامل.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>هذا الاسم يخص مجلدًا.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>يشير هذا الارتباط إلى هدف غير موجود.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>يوجد مجلد بهذا الاسم بالفعل.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>عدد الأسماء كبير جدًا.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>لم يتم اختيار أي شيء.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>لا يمكن استبدال هذا العنصر.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>هذا العنصر ليس ملفًا يمكن فتحه.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>تغيّر الملف بعد أن طُرح عليك السؤال.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>كل الملفات</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;نعم</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;لا</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;المجلد:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>تحديد مجلد</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>ا&amp;سم الملف:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;حفظ</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;فتح</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>ال&amp;نوع:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>إلغاء الأمر</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;استعراض المجلدات</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>إ&amp;خفاء المجلدات</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>حفظ باسم</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>فتح</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>المسار غير موجود.
+تحقق من المسار وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>لم يتم العثور على الملف.
+تحقق من اسم الملف وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>تعذر الوصول إلى هذا الموقع.
+تحقق من المسار وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 موجود بالفعل.
+هل تريد استبداله؟</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>تأكيد الحفظ باسم</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>رجوع</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>إلى الأمام</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>المواقع الأخيرة</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>أعلى</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>إلى الأمام (Alt + السهم الأيمن)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(لا شيء)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>شريط العنوان</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>تحديث (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>تنظيم</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>مجلد جديد</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>طرق العرض</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>قص</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>لصق</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>تراجع</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>إعادة</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>تحديد الكل</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>جزء التنقل</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>التخطيط</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>خيارات</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>إزالة الخصائص</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>خصائص</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>أيقونات كبيرة جدًا</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>أيقونات كبيرة</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>أيقونات متوسطة</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>أيقونات صغيرة</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>قائمة</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>تفاصيل</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>بحث في %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>رجوع (Alt + السهم الأيسر)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>رجوع إلى %1 (Alt + السهم الأيسر)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>أعلى إلى &quot;%1&quot; (Alt + السهم لأعلى)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>أعلى (Alt + السهم لأعلى)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>ليس لديك إذن للوصول إلى هذا المجلد.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>المسار ليس مجلدًا.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>تعذر فتح هذا المجلد.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>لا توجد عناصر تطابق بحثك.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>هذا المجلد فارغ.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>كل الملفات (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>استخدام هذا المربع الحواري في تطبيقات أخرى</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>حاليًا يستخدم ExplorerQt وحده مربع حوار «فتح» و«حفظ» الخاص به. عند تشغيل هذا الخيار، ستعرض التطبيقات التي تطلب هذا المربع الحواري من بوابة الملفات في النظام مربع ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>ينطبق هذا فقط على التطبيقات التي تستخدم بوابة الملفات: تطبيقات Flatpak وتطبيقات GTK أو Qt التي تكون البوابة مفعّلة فيها. تحتفظ بقية التطبيقات بالمربع الحواري الذي تستخدمه بالفعل، ولا توجد طريقة لمعرفة مسبقًا ما إذا كان تطبيق معين يستخدم البوابة.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>هذا الخيار اختياري ويمكن التراجع عنه: يحتفظ ExplorerQt بنسخة من ملف إعدادات البوابة (إن كان لديك واحد بالفعل)، ويغيّر الملف الموضح أدناه فقط، وعند إيقاف تشغيله يعيده كما كان. لا يُكتب أي شيء حتى تقوم بتشغيله. يسري الإجراء فورًا دون انتظار الضغط على موافق.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>ملفات النظام:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>برنامج البوابة:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>الحالة:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>الملف الذي سيتم تغييره:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>تغيّر ملف النظام الذي استند إليه هذا الإعداد منذ أن شغّلته. لنسخ الإصدار الجديد، أوقف التشغيل ثم شغّله مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>ملفات النظام</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>أمر تثبيت ملفات النظام</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>نسخ الأمر</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>ينسخ الأمر الذي يثبّت ملفات النظام</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>تم نسخ الأمر.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>إعادة تشغيل البوابة</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>لكي يسري التغيير، سجّل الخروج ثم الدخول مرة أخرى أو شغّل هذا الأمر في الطرفية. لا يعيد ExplorerQt تشغيل البوابة نيابةً عنك (سيُغلق أي مربع حواري مفتوح في تلك اللحظة).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>أمر إعادة تشغيل البوابة</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>ينسخ الأمر الذي يعيد تشغيل البوابة</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>مثبّتة</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>غير مكتملة</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>غير مثبّتة</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>موجود</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>غير موجود</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>سجل ExplorerQt غير قابل للقراءة</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>قيد التشغيل</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>قيد التشغيل، لكن الملف تغيّر بواسطة برنامج آخر (لا يلمسه ExplorerQt)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>متوقف</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>إيقاف التشغيل</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>يعود إلى المربع الحواري الذي كانت التطبيقات تستخدمه من قبل</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>يستخدم مربع حوار ExplorerQt في التطبيقات التي تستخدم بوابة الملفات</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>غير متاح: ملفات النظام مفقودة، انظر أدناه</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>ملفات النظام التي تربط البوابة بـ ExplorerQt مفقودة. توجد في /usr/share ولا يستطيع الكتابة فيها سوى المسؤول، ولهذا لا يثبّتها ExplorerQt: فهو لا يستخدم sudo أبدًا ولا يكتب في /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>ملفات النظام موجودة، لكن لم يتم العثور على برنامج البوابة الذي تشير إليه. يؤدي تشغيل الأمر أدناه مرة أخرى إلى إعادة إنشاء الملف بالموقع الصحيح. لا يستخدم ExplorerQt sudo أبدًا ولا يكتب في /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>افتح طرفية وشغّل الأمر أدناه: فهو يعرض ما سيفعله، ويطلب تأكيدك، ثم يطلب منك كلمة المرور لـ sudo. ثم عد إلى هنا؛ تتحدّث الحالة عند إعادة فتح التفضيلات.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>المسار الذي ثُبّت فيه ExplorerQt يحتوي على أحرف لا يقبلها البرنامج النصي (مسافات أو علامات اقتباس أو ..). انقل التثبيت إلى مسار بسيط وأعد فتح التفضيلات.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>لم أعثر على البرنامج النصي portal-system-files.sh بجوار هذا البرنامج. تثبّت حزمة .deb هذه الملفات بالفعل؛ في نسخة بدون البرنامج النصي، استخدم scripts/portal-system-files.sh من الشيفرة المصدرية (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ليست جميع ملفات نظام ExplorerQt مثبّتة. لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>تغيّر ملف إعدادات البوابة بواسطة برنامج آخر بعد أن كتبه ExplorerQt. لتجنب فقدان تغييراتك، لم يلمس ExplorerQt أي شيء.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>تحقق من الملف. إذا أردت أن ينسى ExplorerQt ما سجّله دون لمس الملف، شغّل في الطرفية: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>ملف إعدادات البوابة ارتباط رمزي (ربما تديره أداة أخرى). لا يستبدله ExplorerQt. لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>تعذرت قراءة ملف إعدادات البوابة (ربما بسبب نقص الإذن). لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>ملف إعدادات البوابة كبير جدًا بحيث لا يمكن تحريره بأمان. لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>يوجد ملف في المكان الذي يُفترض أن يكون فيه مجلد إعدادات البوابة. لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>إعدادات البوابة تُبقي منتقي الملفات متوقفًا عمدًا. لا يغيّر ExplorerQt ذلك. لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>عملية أخرى تشغّل هذا الخيار أو توقفه الآن. حاول مرة أخرى بعد قليل.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>تعذر حفظ النسخة الاحتياطية من ملف إعدادات البوابة (ربما بسبب نقص الإذن). لذلك لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>تعذرت كتابة الملف (ربما بسبب نقص الإذن). لم يضِع الملف الأصلي.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>تعذرت كتابة سجل ExplorerQt (ربما بسبب نقص الإذن). لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>السجل الذي يحتفظ به ExplorerQt لهذا الخيار غير قابل للقراءة. لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>تحقق من ملف إعدادات البوابة ثم شغّل في الطرفية: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>النسخة الاحتياطية لا تطابق السجل؛ ولأسباب تتعلق بالأمان لم يُلمس ملف إعدادات البوابة.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>ملف إعدادات البوابة يستخدم ExplorerQt بالفعل عبر تعديل أُجري يدويًا. لم يُكتب أي شيء ولن يتراجع ExplorerQt عن هذا التعديل.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>كان الملف قد عاد بالفعل إلى ما كان عليه. تم مسح سجل ExplorerQt القديم.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>تعذر التشغيل (الرمز: %1). لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>تعذر إيقاف التشغيل (الرمز: %1). لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>الملفات المفقودة:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>الملف:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>تم التشغيل: ستستخدم التطبيقات التي تستخدم البوابة مربع حوار ExplorerQt بعد إعادة تشغيل البوابة.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>تم الإيقاف: عاد ملف الإعدادات إلى ما كان عليه.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>كان قيد التشغيل بالفعل.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>يبدأ portals.conf بالفعل بـ explorerqt في سطر FileChooser (تم يدويًا)؛ لم يُكتب أي شيء ولن نتراجع عن أي شيء.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>لم يكن قيد التشغيل؛ لا شيء للتراجع عنه.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>تم حذف سجل ExplorerQt؛ ولم يُلمس portals.conf.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>ليست جميع ملفات النظام (.portal و.service والملف التنفيذي للواجهة الخلفية) مثبّتة: ثبّت حزمة .deb أو شغّل scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>تغيّر portals.conf بعد أن كتبناه؛ نرفض لمسه. راجعه يدويًا ثم استخدم --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf ارتباط رمزي (تديره أداة أخرى)؛ نرفض استبداله.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>تعذرت قراءة portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>حجم portals.conf أكبر من 64 KiB؛ نرفض تحريره.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal موجود لكنه ليس مجلدًا.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>تحتوي الإعدادات على FileChooser=none (أوقف المستخدم منتقي الملفات)؛ نرفض تغيير ذلك.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>لا يوجد سجل ExplorerQt لنسيانه.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>كان سجل ExplorerQt قديمًا (كان الملف قد عاد بالفعل إلى ما كان عليه) وتم حذفه.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>عملية أخرى تقوم بتشغيل/إيقاف البوابة الآن؛ حاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>تعذرت كتابة النسخة الاحتياطية من portals.conf؛ لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>تعذرت كتابة portals.conf؛ لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>تعذرت كتابة سجل ExplorerQt؛ لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>سجل ExplorerQt غير قابل للقراءة؛ احذفه باستخدام --forget بعد التحقق من portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>النسخة الاحتياطية لا تطابق السجل؛ لم يُلمس portals.conf.</translation>
     </message>
 </context>
 </TS>

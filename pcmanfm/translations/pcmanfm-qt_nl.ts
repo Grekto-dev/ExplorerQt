@@ -2228,6 +2228,10 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-stijl, opnieuw getekend (ingebouwd, volgt het lichte/donkere kleurenschema; Fluent voor nog niet opnieuw getekende pictogrammen)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Andere apps</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7893,6 +7897,675 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
     <message>
         <source>Output</source>
         <translation>Uitvoer</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>De bestandsnaam is niet geldig.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>De syntaxis van de bestandsnaam, mapnaam of volumenaam is onjuist.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Bestand niet gevonden.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Controleer de bestandsnaam en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Het pad bestaat niet.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Controleer het pad en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Netwerklocaties worden in dit dialoogvenster nog niet ondersteund.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Deze locatie kon niet tijdig worden gecontroleerd.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Dit type item (pipe, socket of apparaat) kan hier niet worden gekozen.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Selecteer een map, geen bestand.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Jokertekens worden niet geaccepteerd bij het selecteren van een map.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Typ het volledige pad.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Deze naam hoort bij een map.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Deze koppeling verwijst naar een doel dat niet bestaat.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Er bestaat al een map met deze naam.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Er zijn te veel namen.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Er is niets gekozen.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Dit item kan niet worden vervangen.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Dit item is geen bestand dat kan worden geopend.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Het bestand is gewijzigd nadat de vraag was gesteld.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Alle bestanden</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nee</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Map:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Map selecteren</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Bestands&amp;naam:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>Op&amp;slaan</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Openen</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Bestands&amp;type:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>Mappen &amp;doorbladeren</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>Mappen &amp;verbergen</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Opslaan als</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Openen</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Het pad bestaat niet.
+Controleer het pad en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Bestand niet gevonden.
+Controleer de bestandsnaam en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Deze locatie was niet toegankelijk.
+Controleer het pad en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 bestaat al.
+Wilt u het vervangen?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Opslaan als bevestigen</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Terug</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Vooruit</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Recente locaties</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Omhoog</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Vooruit (Alt + pijl-rechts)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(geen)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adresbalk</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Vernieuwen</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Vernieuwen (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Zoeken</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organiseren</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nieuwe map</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Weergaven</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Knippen</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiëren</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Plakken</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Ongedaan maken</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Opnieuw</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Alles selecteren</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigatiedeelvenster</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Indeling</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opties</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Naam wijzigen</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Eigenschappen verwijderen</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Eigenschappen</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra grote pictogrammen</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Grote pictogrammen</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Middelgrote pictogrammen</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Kleine pictogrammen</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lijst</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Zoeken in %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Terug (Alt + pijl-links)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Terug naar %1 (Alt + pijl-links)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Omhoog naar &quot;%1&quot; (Alt + pijl-omhoog)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Omhoog (Alt + pijl-omhoog)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>U hebt geen toestemming om deze map te openen.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Het pad is geen map.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Deze map kon niet worden geopend.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Geen items komen overeen met uw zoekopdracht.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Deze map is leeg.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Alle bestanden (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Dit dialoogvenster in andere apps gebruiken</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Momenteel gebruikt alleen ExplorerQt zijn eigen dialoogvenster voor Openen en Opslaan. Als u deze optie inschakelt, tonen apps die dat dialoogvenster aan het bestandsportaal van het systeem vragen het dialoogvenster van ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Dit geldt alleen voor apps die het bestandsportaal gebruiken: Flatpak-apps en GTK- of Qt-apps waarbij het portaal is ingeschakeld. Alle andere apps houden het dialoogvenster dat ze al gebruiken, en het is vooraf niet te weten of een bepaalde app het portaal gebruikt.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Dit is optioneel en omkeerbaar: ExplorerQt bewaart een kopie van het configuratiebestand van het portaal (als u er al een had), wijzigt alleen het hieronder getoonde bestand en zet het bij het uitschakelen terug zoals het was. Er wordt niets geschreven totdat u het inschakelt. De actie gaat direct in, zonder op OK te wachten.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Systeembestanden:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portaalprogramma:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Bestand dat wordt gewijzigd:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Het systeembestand waarop deze instelling was gebaseerd, is gewijzigd sinds u de instelling inschakelde. Schakel de instelling uit en weer in om de nieuwe versie te kopiëren.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Inschakelen</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Systeembestanden</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Opdracht om de systeembestanden te installeren</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Opdracht kopiëren</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopieert de opdracht die de systeembestanden installeert</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Opdracht gekopieerd.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Portaal opnieuw starten</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Om de wijziging door te voeren, meldt u zich af en weer aan, of voert u deze opdracht uit in een terminal. ExplorerQt start het portaal niet voor u opnieuw op (een dialoogvenster dat op dat moment openstaat, zou worden gesloten).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Opdracht om het portaal opnieuw te starten</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopieert de opdracht die het portaal opnieuw start</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>geïnstalleerd</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>onvolledig</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>niet geïnstalleerd</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>gevonden</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>niet gevonden</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>het ExplorerQt-register is onleesbaar</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>aan</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>aan, maar het bestand is door een ander programma gewijzigd (ExplorerQt blijft eraf)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>uit</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Uitschakelen</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Keert terug naar het dialoogvenster dat apps eerder gebruikten</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Gebruikt het ExplorerQt-dialoogvenster in apps die het bestandsportaal gebruiken</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Niet beschikbaar: systeembestanden ontbreken, zie hieronder</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>De systeembestanden die het portaal met ExplorerQt verbinden, ontbreken. Ze staan in /usr/share en alleen de beheerder kan ernaar schrijven, daarom installeert ExplorerQt ze niet: het gebruikt nooit sudo en schrijft nooit naar /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>De systeembestanden bestaan, maar het portaalprogramma waarnaar ze verwijzen, is niet gevonden. Als u de onderstaande opdracht opnieuw uitvoert, wordt het bestand opnieuw aangemaakt met de juiste locatie. ExplorerQt gebruikt nooit sudo en schrijft nooit naar /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Open een terminal en voer de onderstaande opdracht uit: die laat zien wat hij gaat doen, vraagt om uw bevestiging en vraagt pas daarna sudo om uw wachtwoord. Kom daarna hier terug; de status wordt bijgewerkt wanneer u de Voorkeuren opnieuw opent.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Het pad waar ExplorerQt is geïnstalleerd, bevat tekens die het script niet accepteert (spaties, aanhalingstekens of ..). Verplaats de installatie naar een eenvoudig pad en open de Voorkeuren opnieuw.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Het script portal-system-files.sh is niet gevonden naast dit programma. Het .deb-pakket installeert deze bestanden al; gebruik in een kopie zonder het script scripts/portal-system-files.sh uit de broncode (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Niet alle systeembestanden van ExplorerQt zijn geïnstalleerd. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Het configuratiebestand van het portaal is door een ander programma gewijzigd nadat ExplorerQt het had geschreven. Om te voorkomen dat uw wijzigingen verloren gaan, heeft ExplorerQt niets aangeraakt.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Controleer het bestand. Als u wilt dat ExplorerQt vergeet wat het heeft vastgelegd, zonder het bestand aan te raken, voert u in een terminal uit: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Het configuratiebestand van het portaal is een symbolische koppeling (misschien beheerd door een ander hulpprogramma). ExplorerQt vervangt het niet. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Het configuratiebestand van het portaal kon niet worden gelezen (misschien ontbreekt de toestemming). Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Het configuratiebestand van het portaal is te groot om veilig te worden bewerkt. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Er staat een bestand op de plek van de configuratiemap van het portaal. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>In de configuratie van het portaal is de bestandskiezer met opzet uitgeschakeld. ExplorerQt wijzigt dat niet. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Een ander proces schakelt dit nu in of uit. Probeer het over een moment opnieuw.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>De back-upkopie van het configuratiebestand van het portaal kon niet worden opgeslagen (misschien ontbreekt de toestemming). Daarom is er niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Het bestand kon niet worden geschreven (misschien ontbreekt de toestemming). Het oorspronkelijke bestand is niet verloren gegaan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Het register van ExplorerQt kon niet worden geschreven (misschien ontbreekt de toestemming). Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Het register dat ExplorerQt voor deze optie bijhoudt, is onleesbaar. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Controleer het configuratiebestand van het portaal en voer daarna in een terminal uit: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>De back-upkopie komt niet overeen met het register; voor de veiligheid is het configuratiebestand van het portaal niet aangeraakt.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Het configuratiebestand van het portaal gebruikt ExplorerQt al, via een met de hand gemaakte bewerking. Er is niets geschreven en ExplorerQt maakt die bewerking niet ongedaan.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Het bestand was al teruggezet naar wat het eerder was. Het oude register van ExplorerQt is gewist.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Inschakelen is niet gelukt (code: %1). Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Uitschakelen is niet gelukt (code: %1). Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Ontbrekende bestanden:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Bestand:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Ingeschakeld: het ExplorerQt-dialoogvenster wordt na het opnieuw starten van het portaal gebruikt door apps die het portaal gebruiken.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Uitgeschakeld: het configuratiebestand is teruggezet naar wat het was.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Het was al ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf begint al met explorerqt op de FileChooser-regel (met de hand gedaan); er is niets geschreven en wij maken niets ongedaan.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Het was niet ingeschakeld; niets om ongedaan te maken.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Het register van ExplorerQt is verwijderd; portals.conf is niet aangeraakt.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Niet alle systeembestanden (.portal, .service en het uitvoerbare bestand van de backend) zijn geïnstalleerd: installeer het .deb-pakket of voer scripts/portal-system-files.sh install uit.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf is gewijzigd nadat wij het hadden geschreven; wij weigeren eraan te komen. Controleer het met de hand en gebruik daarna --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf is een symbolische koppeling (beheerd door een ander hulpprogramma); wij weigeren die te vervangen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf kon niet worden gelezen.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf is groter dan 64 KiB; wij weigeren het te bewerken.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal bestaat, maar is geen map.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>De configuratie bevat FileChooser=none (de gebruiker heeft de bestandskiezer uitgeschakeld); wij weigeren dat te wijzigen.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Er is geen ExplorerQt-register om te vergeten.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Het register van ExplorerQt was verouderd (het bestand was al teruggezet naar wat het was) en is verwijderd.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Een ander proces schakelt het portaal nu in/uit; probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>De back-upkopie van portals.conf kon niet worden geschreven; er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf kon niet worden geschreven; er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Het register van ExplorerQt kon niet worden geschreven; er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Het register van ExplorerQt is onleesbaar; verwijder het met --forget nadat u portals.conf hebt gecontroleerd.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>De back-upkopie komt niet overeen met het register; portals.conf is niet aangeraakt.</translation>
     </message>
 </context>
 </TS>

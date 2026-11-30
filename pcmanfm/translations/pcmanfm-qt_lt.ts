@@ -2231,6 +2231,10 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows stilius, perpieštos (įtaisytosios, atitinka šviesią/tamsią schemą; Fluent dar neperpieštoms piktogramoms)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Kitos programos</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7901,6 +7905,675 @@ Nebus pakeista elementų: %1 iš %2 (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Išvestis</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Failo vardas negalioja.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Failo vardo, katalogo vardo ar tomo žymos sintaksė neteisinga.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Failas nerastas.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Patikrinkite failo vardą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Kelias neegzistuoja.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Patikrinkite kelią ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Tinklo vietos šiame dialogo lange dar nepalaikomos.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Šios vietos nepavyko laiku patikrinti.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Šio tipo elemento (kanalo, lizdo ar įrenginio) čia pasirinkti negalima.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Pasirinkite aplanką, o ne failą.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Pasirenkant aplanką pakaitos simboliai nepriimami.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Įveskite visą kelią.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Šis vardas priklauso aplankui.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Ši nuoroda rodo į tikslą, kurio nėra.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Aplankas tokiu vardu jau yra.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Per daug vardų.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nieko nepasirinkta.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Šio elemento pakeisti negalima.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Šis elementas nėra failas, kurį būtų galima atidaryti.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Failas pasikeitė po to, kai buvote paklausti.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Visi failai</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Taip</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Gerai</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>Ap&amp;lankas:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Pasirinkti aplanką</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Failo &amp;vardas:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>Į&amp;rašyti</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atidaryti</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Failo &amp;tipas:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Naršyti aplankus</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Slėpti aplankus</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Įrašyti kaip</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Atidaryti</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Kelias neegzistuoja.
+Patikrinkite kelią ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Failas nerastas.
+Patikrinkite failo vardą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Šios vietos pasiekti nepavyko.
+Patikrinkite kelią ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 jau yra.
+Ar norite jį pakeisti?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Patvirtinti įrašymą kaip</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atgal</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Pirmyn</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Paskutinės vietos</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Aukštyn</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Pirmyn (Alt + dešinė rodyklė)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(nėra)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adreso juosta</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Atnaujinti (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Ieškoti</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Tvarkyti</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Naujas aplankas</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Rodiniai</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Iškirpti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Įklijuoti</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Atšaukti veiksmą</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Kartoti veiksmą</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Pasirinkti viską</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Naršymo sritis</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Maketas</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Parinktys</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Naikinti</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Pašalinti ypatybes</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ypatybės</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Labai didelės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Didelės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Vidutinės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Mažos piktogramos</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Sąrašas</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Ieškoti: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Atgal (Alt + kairė rodyklė)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Atgal į %1 (Alt + kairė rodyklė)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Aukštyn į „%1“ (Alt + rodyklė aukštyn)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Aukštyn (Alt + rodyklė aukštyn)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Neturite teisės pasiekti šio aplanko.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Kelias nėra aplankas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Šio aplanko atidaryti nepavyko.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Nėra elementų, atitinkančių paiešką.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Šis aplankas tuščias.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Visi failai (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Naudoti šį dialogo langą kitose programose</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Šiuo metu tik „ExplorerQt“ naudoja savo atidarymo ir įrašymo dialogo langą. Įjungus šią parinktį, programos, kurios šio dialogo lango prašo sistemos failų portalo, rodys „ExplorerQt“ dialogo langą.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Taikoma tik programoms, naudojančioms failų portalą: „Flatpak“ programoms ir GTK ar Qt programoms su įjungtu portalu. Likusios programos naudoja savo dialogo langą kaip anksčiau, o iš anksto sužinoti, ar konkreti programa naudoja portalą, neįmanoma.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Tai neprivaloma ir atkuriama: „ExplorerQt“ pasilieka portalo konfigūracijos failo kopiją (jei jį jau turėjote), keičia tik žemiau nurodytą failą, o išjungus grąžina jį į ankstesnę būseną. Nieko neįrašoma, kol neįjungiate. Veiksmas įsigalioja iškart, nelaukiant, kol spustelėsite Gerai.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Sistemos failai:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portalo programa:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Būsena:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Failas, kuris bus pakeistas:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Sistemos failas, kuriuo remiasi šis nustatymas, pasikeitė nuo tada, kai jį įjungėte. Norėdami nukopijuoti naują versiją, išjunkite ir vėl įjunkite.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Įjungti</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Sistemos failai</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Komanda sistemos failams įdiegti</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopijuoti komandą</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Nukopijuoja komandą, kuri įdiegia sistemos failus</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Komanda nukopijuota.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Portalo paleidimas iš naujo</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Kad pakeitimas įsigaliotų, atsijunkite ir vėl prisijunkite arba paleiskite šią komandą terminale. „ExplorerQt“ portalo iš naujo nepaleidžia už jus (tuo metu atidarytas dialogo langas būtų uždarytas).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Komanda portalui paleisti iš naujo</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Nukopijuoja komandą, kuri paleidžia portalą iš naujo</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>įdiegti</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>neišsamūs</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>neįdiegti</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>rasta</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>nerasta</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>„ExplorerQt“ įrašas neįskaitomas</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>įjungta</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>įjungta, bet failą pakeitė kita programa („ExplorerQt“ jo neliečia)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>išjungta</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Išjungti</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Grįžtama prie dialogo lango, kurį programos naudojo anksčiau</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Naudoja „ExplorerQt“ dialogo langą programose, kurios naudoja failų portalą</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Nepasiekiama: trūksta sistemos failų, žr. žemiau</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Trūksta sistemos failų, jungiančių portalą su „ExplorerQt“. Jie yra /usr/share, o rašyti į juos gali tik administratorius, todėl „ExplorerQt“ jų neįdiegia: ji niekada nenaudoja sudo ir nerašo į /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Sistemos failai yra, bet portalo programa, į kurią jie rodo, nerasta. Dar kartą paleidus žemiau esančią komandą failas sukuriamas iš naujo su teisinga vieta. „ExplorerQt“ niekada nenaudoja sudo ir nerašo į /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Atidarykite terminalą ir paleiskite žemiau esančią komandą: ji parodo, ką darys, paprašo jūsų patvirtinimo ir tik tada paprašo sudo slaptažodžio. Tada grįžkite čia; būsena atnaujinama iš naujo atidarius nuostatas.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Kelyje, kuriame įdiegta „ExplorerQt“, yra simbolių, kurių scenarijus nepriima (tarpų, kabučių ar ..); perkelkite diegimą į paprastą kelią ir vėl atidarykite nuostatas.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Šalia šios programos nerastas scenarijus portal-system-files.sh. Paketas .deb šiuos failus jau įdiegia; kopijoje be scenarijaus naudokite scripts/portal-system-files.sh iš šaltinio kodo (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Ne visi „ExplorerQt“ sistemos failai įdiegti. Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Portalo konfigūracijos failą pakeitė kita programa po to, kai jį įrašė „ExplorerQt“. Kad neprarastumėte savo pakeitimų, „ExplorerQt“ nieko neliesta.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Patikrinkite failą. Jei norite, kad „ExplorerQt“ pamirštų tai, ką užregistravo, neliesdama failo, paleiskite terminale: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Portalo konfigūracijos failas yra simbolinė nuoroda (galbūt valdoma kito įrankio). „ExplorerQt“ jos nekeičia. Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Portalo konfigūracijos failo perskaityti nepavyko (galbūt trūksta teisių). Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Portalo konfigūracijos failas per didelis, kad jį būtų galima saugiai redaguoti. Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Ten, kur turėtų būti portalo konfigūracijos aplankas, yra failas. Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Portalo konfigūracijoje failų parinkiklis sąmoningai išjungtas. „ExplorerQt“ to nekeičia. Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Kitas procesas dabar tai įjungia arba išjungia. Po akimirkos bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Portalo konfigūracijos failo atsarginės kopijos išsaugoti nepavyko (galbūt trūksta teisių). Todėl nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Failo įrašyti nepavyko (galbūt trūksta teisių). Pradinis failas neprarastas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>„ExplorerQt“ įrašo įrašyti nepavyko (galbūt trūksta teisių). Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Įrašas, kurį „ExplorerQt“ laiko šiai parinkčiai, neįskaitomas. Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Patikrinkite portalo konfigūracijos failą ir tada paleiskite terminale: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Atsarginė kopija neatitinka įrašo; saugumo sumetimais portalo konfigūracijos failas neliestas.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Portalo konfigūracijos failas jau naudoja „ExplorerQt“ dėl rankiniu būdu atlikto pakeitimo. Nieko neįrašyta, o „ExplorerQt“ šio pakeitimo neatšauks.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Failas jau buvo grįžęs į ankstesnę būseną. Senas „ExplorerQt“ įrašas išvalytas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Įjungti nepavyko (kodas: %1). Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Išjungti nepavyko (kodas: %1). Nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Trūkstami failai:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Failas:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Įjungta: „ExplorerQt“ dialogo langą naudos programos, kurios naudoja portalą, kai portalas bus paleistas iš naujo.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Išjungta: konfigūracijos failas grįžo į ankstesnę būseną.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Jau buvo įjungta.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf FileChooser eilutė jau prasideda explorerqt (padaryta rankiniu būdu); nieko neįrašyta, nieko neatšauksime.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nebuvo įjungta; nėra ką atšaukti.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>„ExplorerQt“ įrašas ištrintas; portals.conf neliestas.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Ne visi sistemos failai (.portal, .service ir backend vykdomasis failas) įdiegti: įdiekite paketą .deb arba paleiskite scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf buvo pakeistas po mūsų įrašymo; atsisakome jo liesti. Peržiūrėkite jį rankiniu būdu ir tada naudokite --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf yra simbolinė nuoroda (valdoma kito įrankio); atsisakome ją pakeisti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf perskaityti nepavyko.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf didesnis nei 64 KiB; atsisakome jį redaguoti.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal yra, bet tai ne aplankas.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfigūracijoje yra FileChooser=none (naudotojas išjungė failų parinkiklį); atsisakome to keisti.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Nėra „ExplorerQt“ įrašo, kurį būtų galima pamiršti.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>„ExplorerQt“ įrašas buvo pasenęs (failas jau buvo grįžęs į ankstesnę būseną) ir buvo ištrintas.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Kitas procesas dabar įjungia/išjungia portalą; bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf atsarginės kopijos įrašyti nepavyko; nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf įrašyti nepavyko; nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>„ExplorerQt“ įrašo įrašyti nepavyko; nieko nepakeista.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>„ExplorerQt“ įrašas neįskaitomas; ištrinkite jį naudodami --forget patikrinę portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Atsarginė kopija neatitinka įrašo; portals.conf neliestas.</translation>
     </message>
 </context>
 </TS>

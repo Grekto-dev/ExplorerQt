@@ -2228,6 +2228,10 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Kiểu Windows, được vẽ lại (tích hợp sẵn, theo giao diện sáng/tối; dùng Fluent cho các biểu tượng chưa được vẽ lại)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Ứng dụng khác</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7889,6 +7893,675 @@ Các mục có trạng thái khác nhau: không có gì thay đổi cho đến k
     <message>
         <source>Output</source>
         <translation>Kết quả xuất</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Tên tệp không hợp lệ.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Cú pháp của tên tệp, tên thư mục hoặc nhãn ổ đĩa không đúng.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Không tìm thấy tệp.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Hãy kiểm tra tên tệp và thử lại.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Đường dẫn không tồn tại.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Hãy kiểm tra đường dẫn và thử lại.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Hộp thoại này chưa hỗ trợ vị trí mạng.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Không thể kiểm tra vị trí này kịp thời.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Không thể chọn loại mục này (pipe, socket hoặc thiết bị) ở đây.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Hãy chọn một thư mục, không phải tệp.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Không chấp nhận ký tự đại diện khi chọn thư mục.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Hãy nhập đường dẫn đầy đủ.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Tên này thuộc về một thư mục.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Liên kết này trỏ đến một đích không tồn tại.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Đã có một thư mục với tên này.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Có quá nhiều tên.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Chưa chọn gì cả.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Không thể thay thế mục này.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Mục này không phải là tệp có thể mở.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Tệp đã thay đổi sau khi câu hỏi được đưa ra.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Tất cả tệp</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Có</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Không</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Thư mục:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Chọn thư mục</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Tên tệp:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Lưu</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Mở</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Loại &amp;tệp:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Duyệt thư mục</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>Ẩ&amp;n thư mục</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Lưu thành</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Mở</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Đường dẫn không tồn tại.
+Hãy kiểm tra đường dẫn và thử lại.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Không tìm thấy tệp.
+Hãy kiểm tra tên tệp và thử lại.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Không thể truy cập vị trí này.
+Hãy kiểm tra đường dẫn và thử lại.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 đã tồn tại.
+Bạn có muốn thay thế nó không?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Xác nhận Lưu thành</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Quay lại</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Tiến tới</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Vị trí gần đây</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Lên</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Tiến tới (Alt + Mũi tên phải)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(không có)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Thanh địa chỉ</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Làm mới</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Làm mới (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Sắp xếp</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Thư mục mới</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Chế độ xem</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Cắt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Dán</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Hoàn tác</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Làm lại</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Chọn tất cả</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Ngăn dẫn hướng</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Bố cục</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Tùy chọn</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Đổi tên</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Xóa thuộc tính</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Thuộc tính</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Đóng</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Biểu tượng rất lớn</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Biểu tượng lớn</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Biểu tượng vừa</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Biểu tượng nhỏ</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Danh sách</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Chi tiết</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Tìm trong %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Quay lại (Alt + Mũi tên trái)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Quay lại %1 (Alt + Mũi tên trái)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Lên “%1” (Alt + Mũi tên lên)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Lên (Alt + Mũi tên lên)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Bạn không có quyền truy cập thư mục này.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Đường dẫn không phải là thư mục.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Không thể mở thư mục này.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Không có mục nào khớp với tìm kiếm của bạn.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Thư mục này trống.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Tất cả tệp (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Dùng hộp thoại này trong các ứng dụng khác</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Hiện tại chỉ ExplorerQt dùng hộp thoại Mở và Lưu của riêng nó. Khi bạn bật tùy chọn này, các ứng dụng yêu cầu hộp thoại đó từ cổng tệp của hệ thống sẽ hiển thị hộp thoại của ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Tùy chọn này chỉ áp dụng cho các ứng dụng dùng cổng tệp: ứng dụng Flatpak và ứng dụng GTK hoặc Qt đã bật cổng. Các ứng dụng khác vẫn giữ hộp thoại mà chúng đang dùng, và không thể biết trước một ứng dụng cụ thể có dùng cổng hay không.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Tùy chọn này là tùy ý và có thể hoàn nguyên: ExplorerQt giữ một bản sao của tệp cấu hình cổng (nếu bạn đã có), chỉ thay đổi tệp được nêu bên dưới và khi bạn tắt, sẽ trả nó về như cũ. Không có gì được ghi cho đến khi bạn bật. Thao tác có hiệu lực ngay, không cần chờ nhấn OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Tệp hệ thống:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Chương trình cổng:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Trạng thái:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Tệp sẽ bị thay đổi:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Tệp hệ thống mà cài đặt này dựa vào đã thay đổi kể từ khi bạn bật. Để sao chép phiên bản mới, hãy tắt rồi bật lại.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Bật</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Tệp hệ thống</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Lệnh để cài đặt các tệp hệ thống</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Sao chép lệnh</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Sao chép lệnh cài đặt các tệp hệ thống</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Đã sao chép lệnh.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Khởi động lại cổng</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Để thay đổi có hiệu lực, hãy đăng xuất rồi đăng nhập lại, hoặc chạy lệnh này trong terminal. ExplorerQt không khởi động lại cổng thay bạn (hộp thoại đang mở vào lúc đó sẽ bị đóng).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Lệnh để khởi động lại cổng</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Sao chép lệnh khởi động lại cổng</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>đã cài đặt</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>chưa đầy đủ</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>chưa cài đặt</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>đã tìm thấy</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>không tìm thấy</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>bản ghi của ExplorerQt không đọc được</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>đang bật</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>đang bật, nhưng tệp đã bị chương trình khác thay đổi (ExplorerQt không động đến nó)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>đang tắt</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Quay về hộp thoại mà các ứng dụng đã dùng trước đó</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Dùng hộp thoại của ExplorerQt trong các ứng dụng dùng cổng tệp</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Không khả dụng: thiếu tệp hệ thống, xem bên dưới</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Thiếu các tệp hệ thống nối cổng với ExplorerQt. Chúng nằm trong /usr/share và chỉ quản trị viên mới ghi được, vì vậy ExplorerQt không cài chúng: nó không bao giờ dùng sudo hay ghi vào /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Các tệp hệ thống có tồn tại, nhưng không tìm thấy chương trình cổng mà chúng trỏ tới. Chạy lại lệnh bên dưới sẽ tạo lại tệp với vị trí đúng. ExplorerQt không bao giờ dùng sudo hay ghi vào /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Hãy mở terminal và chạy lệnh bên dưới: lệnh sẽ cho biết nó sắp làm gì, yêu cầu bạn xác nhận, và chỉ sau đó mới yêu cầu sudo nhập mật khẩu của bạn. Rồi quay lại đây; trạng thái sẽ được làm mới khi bạn mở lại Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Đường dẫn nơi ExplorerQt được cài đặt có ký tự mà tập lệnh không chấp nhận (dấu cách, dấu nháy hoặc ..). Hãy chuyển bản cài đặt sang một đường dẫn đơn giản và mở lại Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Không tìm thấy tập lệnh portal-system-files.sh bên cạnh chương trình này. Gói .deb đã cài các tệp này; với bản sao không có tập lệnh, hãy dùng scripts/portal-system-files.sh từ mã nguồn (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Không phải tất cả tệp hệ thống của ExplorerQt đều đã được cài đặt. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Tệp cấu hình cổng đã bị chương trình khác thay đổi sau khi ExplorerQt ghi nó. Để không mất các thay đổi của bạn, ExplorerQt không động đến gì cả.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Hãy kiểm tra tệp. Nếu bạn muốn ExplorerQt quên những gì đã ghi lại mà không động đến tệp, hãy chạy lệnh này trong terminal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Tệp cấu hình cổng là một liên kết tượng trưng (có thể do công cụ khác quản lý). ExplorerQt không thay thế nó. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Không thể đọc tệp cấu hình cổng (có thể do không có quyền). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Tệp cấu hình cổng quá lớn để chỉnh sửa an toàn. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Có một tệp ở chỗ lẽ ra là thư mục cấu hình cổng. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Cấu hình cổng cố ý tắt trình chọn tệp. ExplorerQt không thay đổi điều đó. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Một tiến trình khác đang bật hoặc tắt tùy chọn này. Hãy thử lại sau giây lát.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Không thể lưu bản sao lưu của tệp cấu hình cổng (có thể do không có quyền). Vì vậy không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Không thể ghi tệp (có thể do không có quyền). Tệp gốc không bị mất.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Không thể ghi bản ghi của ExplorerQt (có thể do không có quyền). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Bản ghi mà ExplorerQt lưu cho tùy chọn này không đọc được. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Hãy kiểm tra tệp cấu hình cổng, sau đó chạy lệnh này trong terminal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Bản sao lưu không khớp với bản ghi; để an toàn, tệp cấu hình cổng đã không bị động đến.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Tệp cấu hình cổng đã dùng ExplorerQt, do một chỉnh sửa thủ công. Không có gì được ghi và ExplorerQt sẽ không hoàn tác chỉnh sửa đó.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Tệp đã trở về như trước. Bản ghi cũ của ExplorerQt đã bị xóa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Không thể bật (mã: %1). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Không thể tắt (mã: %1). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Tệp còn thiếu:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Tệp:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Đã bật: các ứng dụng dùng cổng sẽ dùng hộp thoại của ExplorerQt sau khi cổng được khởi động lại.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Đã tắt: tệp cấu hình đã trở về như trước.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Đã được bật từ trước.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf đã bắt đầu bằng explorerqt ở dòng FileChooser (làm thủ công); không có gì được ghi và chúng tôi sẽ không hoàn tác gì cả.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Chưa được bật; không có gì để hoàn tác.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Bản ghi của ExplorerQt đã bị xóa; portals.conf không bị động đến.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Không phải tất cả tệp hệ thống (.portal, .service và tệp thực thi của backend) đều đã được cài đặt: hãy cài gói .deb hoặc chạy scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf đã bị thay đổi sau khi chúng tôi ghi; chúng tôi từ chối động đến nó. Hãy xem lại thủ công rồi dùng --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf là một liên kết tượng trưng (do công cụ khác quản lý); chúng tôi từ chối thay thế nó.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Không thể đọc portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf lớn hơn 64 KiB; chúng tôi từ chối chỉnh sửa nó.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal có tồn tại nhưng không phải là thư mục.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Cấu hình có FileChooser=none (người dùng đã tắt trình chọn tệp); chúng tôi từ chối thay đổi điều đó.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Không có bản ghi nào của ExplorerQt để quên.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Bản ghi của ExplorerQt đã lỗi thời (tệp đã trở về như trước) và đã bị xóa.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Một tiến trình khác đang bật/tắt cổng; hãy thử lại.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Không thể ghi bản sao lưu của portals.conf; không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Không thể ghi portals.conf; không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Không thể ghi bản ghi của ExplorerQt; không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Bản ghi của ExplorerQt không đọc được; hãy xóa nó bằng --forget sau khi kiểm tra portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Bản sao lưu không khớp với bản ghi; portals.conf không bị động đến.</translation>
     </message>
 </context>
 </TS>

@@ -2229,6 +2229,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows 樣式，重新繪製（內建，跟隨淺色/深色配色；尚未重新繪製的圖示使用 Fluent）</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>其他應用程式</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7890,6 +7894,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>輸出</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>檔案名稱無效。</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>檔案名稱、目錄名稱或磁碟區標籤的語法不正確。</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>找不到檔案。</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>請檢查檔案名稱，然後再試一次。</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>路徑不存在。</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>請檢查路徑，然後再試一次。</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>此對話方塊尚不支援網路位置。</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>無法及時檢查此位置。</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>無法在此選擇這種類型的項目 (管道、通訊端或裝置)。</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>請選取資料夾，而非檔案。</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>選取資料夾時不接受萬用字元。</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>請輸入完整路徑。</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>此名稱屬於一個資料夾。</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>此連結指向的目標不存在。</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>已有同名的資料夾。</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>名稱太多。</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>未選擇任何項目。</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>無法取代此項目。</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>此項目不是可開啟的檔案。</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>檔案在詢問之後已變更。</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>所有檔案</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>是(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>否(&amp;N)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>資料夾(&amp;F):</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>選取資料夾</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>檔案名稱(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>儲存(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>開啟(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>檔案類型(&amp;T):</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>瀏覽資料夾(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>隱藏資料夾(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>另存新檔</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>開啟</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>路徑不存在。
+請檢查路徑，然後再試一次。</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>找不到檔案。
+請檢查檔案名稱，然後再試一次。</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>無法存取此位置。
+請檢查路徑，然後再試一次。</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 已存在。
+您要取代它嗎？</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>確認另存新檔</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>上一頁</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>下一頁</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>最近的位置</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>上一層</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>下一頁 (Alt + 向右鍵)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(無)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>網址列</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>重新整理</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>重新整理 (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>搜尋</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>組合管理</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>新增資料夾</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>檢視</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>剪下</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>複製</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>貼上</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>復原</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>取消復原</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>全選</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>導覽窗格</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>版面配置</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>選項</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>刪除</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>重新命名</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>移除內容</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>內容</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>特大圖示</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大圖示</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>中圖示</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>小圖示</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>清單</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細資料</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>搜尋 %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>上一頁 (Alt + 向左鍵)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>返回 %1 (Alt + 向左鍵)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>上移至「%1」(Alt + 向上鍵)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>上一層 (Alt + 向上鍵)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>您沒有權限存取此資料夾。</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>此路徑不是資料夾。</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>無法開啟此資料夾。</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>沒有符合搜尋的項目。</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>此資料夾是空的。</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>所有檔案 (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>在其他應用程式中使用此對話方塊</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>目前只有 ExplorerQt 使用自己的「開啟」和「儲存」對話方塊。開啟此選項後，向系統檔案入口網站要求該對話方塊的應用程式，將改為顯示 ExplorerQt 的對話方塊。</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>僅適用於使用檔案入口網站的應用程式：Flatpak 應用程式，以及已啟用入口網站的 GTK 或 Qt 應用程式。其他應用程式會繼續使用原本的對話方塊，而且無法事先得知特定應用程式是否使用入口網站。</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>此功能為選用且可還原：ExplorerQt 會保留入口網站設定檔的備份 (如果您原本就有的話)，只修改下方所示的檔案，並在關閉時將它還原成原來的樣子。在您開啟之前不會寫入任何內容。此動作會立即生效，不需等待按下「確定」。</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>系統檔案：</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>入口網站程式：</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>狀態：</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>將會變更的檔案：</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>這項設定所依據的系統檔案在您開啟之後已經變更。若要複製新版本，請先關閉再重新開啟。</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>開啟</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>系統檔案</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>安裝系統檔案的命令</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>複製命令</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>複製安裝系統檔案的命令</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>已複製命令。</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>重新啟動入口網站</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>若要讓變更生效，請登出後再登入，或在終端機中執行此命令。ExplorerQt 不會替您重新啟動入口網站 (此時開啟的對話方塊會被關閉)。</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>重新啟動入口網站的命令</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>複製重新啟動入口網站的命令</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>已安裝</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>不完整</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>未安裝</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>已找到</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>找不到</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt 的記錄無法讀取</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>已開啟</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>已開啟，但檔案已被其他程式變更 (ExplorerQt 不會動它)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>已關閉</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>還原成應用程式先前使用的對話方塊</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>在使用檔案入口網站的應用程式中使用 ExplorerQt 對話方塊</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>無法使用：缺少系統檔案，請見下方</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>缺少將入口網站連接到 ExplorerQt 的系統檔案。這些檔案位於 /usr/share，只有系統管理員能寫入，因此 ExplorerQt 不會安裝它們：它從不使用 sudo，也不會寫入 /usr。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>系統檔案存在，但找不到它們所指向的入口網站程式。再次執行下方命令，會以正確的位置重新建立該檔案。ExplorerQt 從不使用 sudo，也不會寫入 /usr。</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>開啟終端機並執行下方命令：它會顯示將要執行的動作、要求您確認，然後才向 sudo 要求您的密碼。接著請回到這裡；重新開啟偏好設定時，狀態會更新。</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt 的安裝路徑含有指令碼不接受的字元 (空格、引號或 ..)；請將安裝移到簡單的路徑，然後再次開啟偏好設定。</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>在此程式旁找不到 portal-system-files.sh 指令碼。.deb 套件已會安裝這些檔案；若是沒有該指令碼的副本，請使用原始碼中的 scripts/portal-system-files.sh (install --prefix &lt;installation folder&gt;)。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>並非所有 ExplorerQt 系統檔案都已安裝。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>入口網站設定檔在 ExplorerQt 寫入之後被其他程式變更。為避免遺失您的變更，ExplorerQt 未動任何內容。</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>請檢查該檔案。如果您希望 ExplorerQt 忘記它所記錄的內容，且不動該檔案，請在終端機中執行：%1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>入口網站設定檔是符號連結 (可能由其他工具管理)。ExplorerQt 不會取代它。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>無法讀取入口網站設定檔 (可能沒有權限)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>入口網站設定檔太大，無法安全地編輯。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>入口網站設定資料夾應在的位置有一個檔案。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>入口網站設定刻意關閉了檔案選擇器。ExplorerQt 不會變更這點。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>另一個處理程序正在開啟或關閉此項目。請稍後再試一次。</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>無法儲存入口網站設定檔的備份 (可能沒有權限)。因此未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>無法寫入檔案 (可能沒有權限)。原始檔案並未遺失。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>無法寫入 ExplorerQt 的記錄 (可能沒有權限)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt 為此選項保存的記錄無法讀取。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>請檢查入口網站設定檔，然後在終端機中執行：%1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>備份與記錄不符；為安全起見，未動入口網站設定檔。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>入口網站設定檔已透過手動編輯使用 ExplorerQt。未寫入任何內容，ExplorerQt 也不會復原該編輯。</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>檔案已經還原成之前的樣子。ExplorerQt 的舊記錄已清除。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>無法開啟 (代碼：%1)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>無法關閉 (代碼：%1)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>缺少的檔案：</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>檔案：</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>已啟用：入口網站重新啟動後，使用入口網站的應用程式將使用 ExplorerQt 對話方塊。</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>已停用：設定檔已還原成原來的樣子。</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>先前已啟用。</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf 的 FileChooser 行已經以 explorerqt 開頭 (手動完成)；未寫入任何內容，我們也不會復原任何東西。</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>先前未啟用；沒有可復原的內容。</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>已刪除 ExplorerQt 的記錄；未動 portals.conf。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>並非所有系統檔案 (.portal、.service 和後端可執行檔) 都已安裝：請安裝 .deb 套件，或執行 scripts/portal-system-files.sh install。</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf 在我們寫入之後被變更；我們拒絕動它。請手動檢查，然後使用 --forget。</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf 是符號連結 (由其他工具管理)；我們拒絕取代它。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>無法讀取 portals.conf。</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 超過 64 KiB；我們拒絕編輯它。</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal 存在，但不是資料夾。</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>設定中有 FileChooser=none (使用者已關閉檔案選擇器)；我們拒絕變更這點。</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>沒有可忘記的 ExplorerQt 記錄。</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt 的記錄已過期 (檔案已經還原成原來的樣子)，已被刪除。</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>另一個處理程序正在啟用/停用入口網站；請再試一次。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>無法寫入 portals.conf 的備份；未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>無法寫入 portals.conf；未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>無法寫入 ExplorerQt 的記錄；未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt 的記錄無法讀取；請在檢查 portals.conf 之後，用 --forget 將它刪除。</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>備份與記錄不符；未動 portals.conf。</translation>
     </message>
 </context>
 </TS>

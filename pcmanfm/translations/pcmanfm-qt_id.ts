@@ -2229,6 +2229,10 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Gaya Windows, digambar ulang (bawaan, mengikuti skema terang/gelap; Fluent untuk ikon yang belum digambar ulang)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Aplikasi lain</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7890,6 +7894,675 @@ Item memiliki status berbeda: tidak ada yang berubah sampai Anda mencentang atau
     <message>
         <source>Output</source>
         <translation>Output</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Nama file tidak valid.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Sintaks nama file, nama direktori, atau label volume salah.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>File tidak ditemukan.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Periksa nama file lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Jalur tidak ada.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Periksa jalur lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Lokasi jaringan belum didukung di dialog ini.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Lokasi ini tidak dapat diperiksa tepat waktu.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Jenis item ini (pipa, soket, atau perangkat) tidak dapat dipilih di sini.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Pilih folder, bukan file.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Karakter pengganti tidak diterima saat memilih folder.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Ketik jalur lengkap.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Nama ini milik sebuah folder.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Tautan ini menunjuk ke target yang tidak ada.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Folder dengan nama ini sudah ada.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Terlalu banyak nama.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Tidak ada yang dipilih.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Item ini tidak dapat diganti.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Item ini bukan file yang dapat dibuka.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>File berubah setelah Anda ditanya.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Semua file</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ya</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Tidak</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Folder:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Pilih Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Nama file:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Simpan</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buka</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>File dengan &amp;tipe:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Telusuri Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Sembunyikan Folder</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Simpan Sebagai</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Jalur tidak ada.
+Periksa jalur lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>File tidak ditemukan.
+Periksa nama file lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Lokasi ini tidak dapat diakses.
+Periksa jalur lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 sudah ada.
+Apakah Anda ingin menggantinya?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Konfirmasi Simpan Sebagai</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Kembali</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Maju</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Lokasi terbaru</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Naik</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Maju (Alt + Panah Kanan)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(tidak ada)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Bilah alamat</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Segarkan</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Segarkan (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Cari</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Atur</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Folder baru</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Tampilan</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Potong</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Tempel</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Urungkan</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ulangi</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Pilih semua</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Panel navigasi</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Tata letak</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opsi</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Hapus properti</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ikon ekstra besar</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikon besar</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Ikon sedang</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Ikon kecil</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Daftar</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Cari %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Kembali (Alt + Panah Kiri)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Kembali ke %1 (Alt + Panah Kiri)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Naik ke &quot;%1&quot; (Alt + Panah Atas)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Naik (Alt + Panah Atas)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Anda tidak memiliki izin untuk mengakses folder ini.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Jalur ini bukan folder.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Folder ini tidak dapat dibuka.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Tidak ada item yang cocok dengan pencarian Anda.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Folder ini kosong.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Semua file (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Gunakan dialog ini di aplikasi lain</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Saat ini hanya ExplorerQt yang menggunakan dialog Buka dan Simpan miliknya sendiri. Saat opsi ini diaktifkan, aplikasi yang meminta dialog tersebut ke portal file sistem akan menampilkan dialog ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Ini hanya berlaku untuk aplikasi yang menggunakan portal file: aplikasi Flatpak, serta aplikasi GTK atau Qt dengan portal diaktifkan. Aplikasi lain tetap memakai dialog yang sudah mereka gunakan, dan tidak ada cara untuk mengetahui sebelumnya apakah suatu aplikasi menggunakan portal.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Ini opsional dan dapat dikembalikan: ExplorerQt menyimpan salinan file konfigurasi portal (jika Anda sudah memilikinya), hanya mengubah file yang ditampilkan di bawah, dan saat dinonaktifkan akan mengembalikannya seperti semula. Tidak ada yang ditulis sampai Anda mengaktifkannya. Tindakan ini langsung berlaku, tanpa menunggu OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>File sistem:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Program portal:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>File yang akan diubah:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>File sistem yang menjadi dasar pengaturan ini telah berubah sejak Anda mengaktifkannya. Untuk menyalin versi baru, nonaktifkan lalu aktifkan kembali.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Aktifkan</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>File sistem</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Perintah untuk memasang file sistem</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Salin perintah</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Menyalin perintah yang memasang file sistem</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Perintah disalin.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Mulai ulang portal</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Agar perubahan berlaku, keluar lalu masuk kembali, atau jalankan perintah ini di terminal. ExplorerQt tidak memulai ulang portal untuk Anda (dialog yang sedang terbuka saat itu akan tertutup).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Perintah untuk memulai ulang portal</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Menyalin perintah yang memulai ulang portal</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>terpasang</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>tidak lengkap</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>tidak terpasang</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>ditemukan</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>tidak ditemukan</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>catatan ExplorerQt tidak dapat dibaca</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>aktif</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>aktif, tetapi file diubah oleh program lain (ExplorerQt tidak mengubahnya)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>nonaktif</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Nonaktifkan</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Kembali ke dialog yang digunakan aplikasi sebelumnya</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Menggunakan dialog ExplorerQt di aplikasi yang menggunakan portal file</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Tidak tersedia: file sistem tidak ada, lihat di bawah</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>File sistem yang menghubungkan portal ke ExplorerQt tidak ada. File tersebut berada di /usr/share dan hanya administrator yang dapat menulis ke sana, jadi ExplorerQt tidak memasangnya: ExplorerQt tidak pernah memakai sudo atau menulis ke /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>File sistem ada, tetapi program portal yang dituju tidak ditemukan. Menjalankan kembali perintah di bawah akan membuat ulang file dengan lokasi yang benar. ExplorerQt tidak pernah memakai sudo atau menulis ke /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Buka terminal dan jalankan perintah di bawah: perintah itu menampilkan apa yang akan dilakukan, meminta konfirmasi Anda, dan baru setelah itu meminta sudo untuk kata sandi Anda. Lalu kembali ke sini; status diperbarui saat Anda membuka kembali Preferensi.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Jalur tempat ExplorerQt dipasang memiliki karakter yang tidak diterima skrip (spasi, tanda kutip, atau ..). Pindahkan instalasi ke jalur yang sederhana lalu buka Preferensi kembali.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Skrip portal-system-files.sh tidak ditemukan di samping program ini. Paket .deb sudah memasang file-file ini; pada salinan tanpa skrip, gunakan scripts/portal-system-files.sh dari kode sumber (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Tidak semua file sistem ExplorerQt terpasang. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>File konfigurasi portal diubah oleh program lain setelah ExplorerQt menulisnya. Agar perubahan Anda tidak hilang, ExplorerQt membiarkan semuanya apa adanya.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Periksa file tersebut. Jika Anda ingin ExplorerQt melupakan apa yang dicatatnya, tanpa menyentuh file, jalankan ini di terminal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>File konfigurasi portal adalah tautan simbolik (mungkin dikelola alat lain). ExplorerQt tidak menggantinya. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>File konfigurasi portal tidak dapat dibaca (mungkin tidak ada izin). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>File konfigurasi portal terlalu besar untuk diedit dengan aman. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Ada sebuah file di tempat folder konfigurasi portal seharusnya berada. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Konfigurasi portal sengaja menonaktifkan pemilih file. ExplorerQt tidak mengubahnya. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Proses lain sedang mengaktifkan atau menonaktifkan ini. Coba lagi sebentar lagi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Salinan cadangan file konfigurasi portal tidak dapat disimpan (mungkin tidak ada izin). Karena itu, tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>File tidak dapat ditulis (mungkin tidak ada izin). File asli tidak hilang.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Catatan ExplorerQt tidak dapat ditulis (mungkin tidak ada izin). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Catatan yang disimpan ExplorerQt untuk opsi ini tidak dapat dibaca. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Periksa file konfigurasi portal, lalu jalankan ini di terminal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Salinan cadangan tidak cocok dengan catatan; demi keamanan, file konfigurasi portal tidak disentuh.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>File konfigurasi portal sudah menggunakan ExplorerQt, melalui pengeditan manual. Tidak ada yang ditulis dan ExplorerQt tidak akan membatalkan pengeditan itu.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>File sudah kembali seperti sebelumnya. Catatan lama ExplorerQt dihapus.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Tidak dapat mengaktifkan (kode: %1). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Tidak dapat menonaktifkan (kode: %1). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>File yang hilang:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>File:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Diaktifkan: dialog ExplorerQt akan digunakan oleh aplikasi yang memakai portal setelah portal dimulai ulang.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Dinonaktifkan: file konfigurasi sudah kembali seperti semula.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Sudah diaktifkan.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf sudah diawali explorerqt pada baris FileChooser (dilakukan manual); tidak ada yang ditulis, dan kami tidak akan membatalkan apa pun.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Belum diaktifkan; tidak ada yang perlu dibatalkan.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Catatan ExplorerQt dihapus; portals.conf tidak disentuh.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Tidak semua file sistem (.portal, .service, dan executable backend) terpasang: pasang paket .deb atau jalankan scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf diubah setelah kami menulisnya; kami menolak menyentuhnya. Tinjau secara manual lalu gunakan --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf adalah tautan simbolik (dikelola alat lain); kami menolak menggantinya.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf tidak dapat dibaca.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf lebih besar dari 64 KiB; kami menolak mengeditnya.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal ada tetapi bukan folder.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfigurasi memiliki FileChooser=none (pengguna menonaktifkan pemilih file); kami menolak mengubahnya.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Tidak ada catatan ExplorerQt untuk dilupakan.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Catatan ExplorerQt sudah usang (file sudah kembali seperti semula) dan telah dihapus.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Proses lain sedang mengaktifkan/menonaktifkan portal; coba lagi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Salinan cadangan portals.conf tidak dapat ditulis; tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf tidak dapat ditulis; tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Catatan ExplorerQt tidak dapat ditulis; tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Catatan ExplorerQt tidak dapat dibaca; hapus dengan --forget setelah memeriksa portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Salinan cadangan tidak cocok dengan catatan; portals.conf tidak disentuh.</translation>
     </message>
 </context>
 </TS>

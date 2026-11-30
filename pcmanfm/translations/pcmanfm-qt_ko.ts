@@ -2226,6 +2226,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows 스타일, 다시 그림(내장, 밝은/어두운 테마를 따름. 아직 다시 그리지 않은 아이콘은 Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>기타 앱</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7887,6 +7891,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>출력</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>파일 이름이 잘못되었습니다.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>파일 이름, 디렉터리 이름 또는 볼륨 레이블 구문이 잘못되었습니다.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>파일을 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>파일 이름을 확인하고 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>경로가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>경로를 확인하고 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>이 대화 상자에서는 아직 네트워크 위치를 지원하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>이 위치를 제때 확인하지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>이 형식의 항목(파이프, 소켓 또는 장치)은 여기서 선택할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>파일이 아니라 폴더를 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>폴더를 선택할 때는 와일드카드를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>전체 경로를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>이 이름은 폴더의 이름입니다.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>이 링크가 가리키는 대상이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>이 이름의 폴더가 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>이름이 너무 많습니다.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>선택한 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>이 항목은 바꿀 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>이 항목은 열 수 있는 파일이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>확인을 요청한 후 파일이 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>모든 파일</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>예(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>아니요(&amp;N)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>폴더(&amp;F):</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>폴더 선택</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>파일 이름(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>저장(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>열기(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>파일 형식(&amp;T):</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>폴더 찾아보기(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>폴더 숨기기(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>다른 이름으로 저장</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>열기</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>경로가 없습니다.
+경로를 확인하고 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>파일을 찾을 수 없습니다.
+파일 이름을 확인하고 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>이 위치에 액세스할 수 없습니다.
+경로를 확인하고 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1이(가) 이미 있습니다.
+바꾸시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>다른 이름으로 저장 확인</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>뒤로</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>앞으로</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>최근 위치</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>위로</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>앞으로(Alt + 오른쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(없음)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>주소 표시줄</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>새로 고침(F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>구성</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>새 폴더</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>보기</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>잘라내기</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>붙여넣기</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>실행 취소</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>다시 실행</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>모두 선택</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>탐색 창</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>레이아웃</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>옵션</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>속성 제거</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>아주 큰 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>큰 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>보통 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>작은 아이콘</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>목록</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 검색</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>뒤로(Alt + 왼쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1(으)로 돌아가기(Alt + 왼쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot;(으)로 위로(Alt + 위쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>위로(Alt + 위쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>이 폴더에 액세스할 권한이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>이 경로는 폴더가 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>이 폴더를 열 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>검색과 일치하는 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>이 폴더가 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>모든 파일(*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>다른 앱에서 이 대화 상자 사용</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>현재는 ExplorerQt만 자체 열기 및 저장 대화 상자를 사용합니다. 이 옵션을 켜면 시스템 파일 포털에 해당 대화 상자를 요청하는 앱에 ExplorerQt 대화 상자가 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>이 설정은 파일 포털을 사용하는 앱에만 적용됩니다. 즉 Flatpak 앱과 포털이 켜진 GTK 또는 Qt 앱입니다. 다른 앱은 이미 사용하던 대화 상자를 그대로 유지하며, 특정 앱이 포털을 사용하는지 미리 알 방법은 없습니다.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>이 기능은 선택 사항이며 되돌릴 수 있습니다. ExplorerQt는 포털 구성 파일의 사본(이미 있는 경우)을 보관하고, 아래에 표시된 파일만 변경하며, 끄면 원래대로 되돌립니다. 켜기 전에는 아무것도 기록되지 않습니다. 이 동작은 확인을 기다리지 않고 즉시 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>시스템 파일:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>포털 프로그램:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>상태:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>변경될 파일:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>이 설정의 기준이 된 시스템 파일이 켠 이후 변경되었습니다. 새 버전을 복사하려면 껐다가 다시 켜십시오.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>켜기</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>시스템 파일</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>시스템 파일을 설치하는 명령</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>명령 복사</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>시스템 파일을 설치하는 명령을 복사합니다</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>명령을 복사했습니다.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>포털 다시 시작</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>변경 사항을 적용하려면 로그아웃했다가 다시 로그인하거나 터미널에서 이 명령을 실행하십시오. ExplorerQt는 포털을 대신 다시 시작하지 않습니다(그 순간 열려 있는 대화 상자가 닫히기 때문입니다).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>포털을 다시 시작하는 명령</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>포털을 다시 시작하는 명령을 복사합니다</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>설치됨</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>불완전함</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>설치되지 않음</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>찾음</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>찾을 수 없음</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt 기록을 읽을 수 없음</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>켜짐, 하지만 다른 프로그램이 파일을 변경함(ExplorerQt는 건드리지 않음)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>꺼짐</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>앱이 이전에 사용하던 대화 상자로 되돌립니다</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>파일 포털을 사용하는 앱에서 ExplorerQt 대화 상자를 사용합니다</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>사용할 수 없음: 시스템 파일이 없습니다. 아래를 참조하십시오</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>포털을 ExplorerQt에 연결하는 시스템 파일이 없습니다. 이 파일은 /usr/share에 있으며 관리자만 쓸 수 있으므로 ExplorerQt는 설치하지 않습니다. sudo를 사용하거나 /usr에 쓰는 일은 절대 없습니다.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>시스템 파일은 있지만 해당 파일이 가리키는 포털 프로그램을 찾을 수 없습니다. 아래 명령을 다시 실행하면 올바른 위치로 파일이 다시 만들어집니다. ExplorerQt는 sudo를 사용하거나 /usr에 쓰는 일이 절대 없습니다.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>터미널을 열고 아래 명령을 실행하십시오. 이 명령은 수행할 작업을 보여 주고, 확인을 요청한 다음, 그제야 sudo에 암호를 요청합니다. 그런 다음 여기로 돌아오십시오. 환경 설정을 다시 열면 상태가 새로 고쳐집니다.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt가 설치된 경로에 스크립트가 허용하지 않는 문자(공백, 따옴표 또는 ..)가 있습니다. 설치 위치를 단순한 경로로 옮기고 환경 설정을 다시 여십시오.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>이 프로그램 옆에서 portal-system-files.sh 스크립트를 찾을 수 없습니다. .deb 패키지는 이미 이 파일들을 설치합니다. 스크립트가 없는 사본에서는 소스 코드의 scripts/portal-system-files.sh를 사용하십시오(install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt 시스템 파일이 모두 설치되어 있지는 않습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>ExplorerQt가 기록한 후 다른 프로그램이 포털 구성 파일을 변경했습니다. 변경 내용을 잃지 않도록 ExplorerQt는 아무것도 건드리지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>파일을 확인하십시오. 파일은 건드리지 않고 ExplorerQt가 기록한 내용만 잊게 하려면 터미널에서 다음을 실행하십시오: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>포털 구성 파일이 심볼릭 링크입니다(다른 도구가 관리하는 것일 수 있음). ExplorerQt는 이를 대체하지 않습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>포털 구성 파일을 읽을 수 없습니다(권한이 없을 수 있음). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>포털 구성 파일이 너무 커서 안전하게 편집할 수 없습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>포털 구성 폴더가 있어야 할 자리에 파일이 있습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>포털 구성에서 파일 선택기가 의도적으로 꺼져 있습니다. ExplorerQt는 이를 변경하지 않습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>다른 프로세스가 지금 이 기능을 켜거나 끄고 있습니다. 잠시 후 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>포털 구성 파일의 백업 사본을 저장할 수 없습니다(권한이 없을 수 있음). 그래서 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>파일을 쓸 수 없습니다(권한이 없을 수 있음). 원본 파일은 손실되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt 기록을 쓸 수 없습니다(권한이 없을 수 있음). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt가 이 옵션에 대해 보관하는 기록을 읽을 수 없습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>포털 구성 파일을 확인한 다음 터미널에서 다음을 실행하십시오: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>백업 사본이 기록과 일치하지 않습니다. 안전을 위해 포털 구성 파일은 건드리지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>포털 구성 파일이 직접 편집한 내용을 통해 이미 ExplorerQt를 사용하고 있습니다. 아무것도 기록되지 않았으며 ExplorerQt는 그 편집을 되돌리지 않습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>파일이 이미 이전 상태로 돌아가 있었습니다. ExplorerQt의 이전 기록을 지웠습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>켤 수 없습니다(코드: %1). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>끌 수 없습니다(코드: %1). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>없는 파일:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>파일:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>사용함: 포털을 다시 시작하면 포털을 사용하는 앱에서 ExplorerQt 대화 상자를 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>사용 안 함: 구성 파일이 원래대로 돌아갔습니다.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>이미 사용 중이었습니다.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf의 FileChooser 줄이 이미 explorerqt로 시작합니다(직접 수정함). 아무것도 기록하지 않았으며 아무것도 되돌리지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>사용 중이 아니었으므로 되돌릴 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt 기록을 삭제했습니다. portals.conf는 건드리지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>시스템 파일(.portal, .service 및 백엔드 실행 파일)이 모두 설치되어 있지는 않습니다. .deb 패키지를 설치하거나 scripts/portal-system-files.sh install을 실행하십시오.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf가 우리가 기록한 후 변경되었습니다. 건드리지 않겠습니다. 직접 검토한 다음 --forget을 사용하십시오.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf가 심볼릭 링크입니다(다른 도구가 관리함). 대체하지 않겠습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf를 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf가 64 KiB보다 큽니다. 편집하지 않겠습니다.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal이(가) 있지만 폴더가 아닙니다.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>구성에 FileChooser=none이 있습니다(사용자가 파일 선택기를 껐음). 변경하지 않겠습니다.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>잊을 ExplorerQt 기록이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt 기록이 오래되어(파일이 이미 이전 상태로 돌아가 있었음) 삭제했습니다.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>다른 프로세스가 지금 포털을 켜거나 끄고 있습니다. 다시 시도하십시오.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf의 백업 사본을 쓸 수 없습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf를 쓸 수 없습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt 기록을 쓸 수 없습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt 기록을 읽을 수 없습니다. portals.conf를 확인한 후 --forget으로 삭제하십시오.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>백업 사본이 기록과 일치하지 않습니다. portals.conf는 건드리지 않았습니다.</translation>
     </message>
 </context>
 </TS>

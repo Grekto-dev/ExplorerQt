@@ -2211,6 +2211,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Stíl Windows, athdhearadh (ionsuite, leanann an scéim sholas/dorcha; Fluent do dheilbhíní nár athdhearadh go fóill)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Aipeanna eile</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7869,6 +7873,675 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Aschur</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Níl ainm an chomhaid bailí.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Tá comhréir ainm an chomhaid, ainm an eolaire nó lipéad an imleabhair mícheart.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Níor aimsíodh an comhad.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Seiceáil ainm an chomhaid agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Níl an cosán ann.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Seiceáil an cosán agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Ní thacaítear le suíomhanna líonra sa dialóg seo go fóill.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Níorbh fhéidir an suíomh seo a sheiceáil in am.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Ní féidir an cineál mír seo (píopa, soicéad nó gléas) a roghnú anseo.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Roghnaigh fillteán, ní comhad.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Ní ghlactar le saoróga agus fillteán á roghnú.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Clóscríobh an cosán iomlán.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Is le fillteán an t-ainm seo.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Díríonn an nasc seo ar sprioc nach bhfuil ann.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Tá fillteán leis an ainm seo ann cheana.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Tá an iomarca ainmneacha ann.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Níor roghnaíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Ní féidir an mhír seo a athsholáthar.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Ní comhad inoscailte í an mhír seo.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Athraíodh an comhad tar éis duit an cheist a fháil.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Gach comhad</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Tá</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Níl</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ceart go leor</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Fillteán:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Roghnaigh Fillteán</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Ainm comhaid:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Sábháil</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Oscail</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Comhaid de &amp;chineál:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Brabhsáil Fillteáin</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Folaigh Fillteáin</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Sábháil Mar</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Oscail</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Níl an cosán ann.
+Seiceáil an cosán agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Níor aimsíodh an comhad.
+Seiceáil ainm an chomhaid agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Níorbh fhéidir an suíomh seo a rochtain.
+Seiceáil an cosán agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>Tá %1 ann cheana.
+An bhfuil fonn ort é a athsholáthar?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Deimhnigh Sábháil Mar</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Siar</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Suíomhanna le déanaí</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Suas</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Ar aghaidh (Alt + Saighead Dheas)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(ceann ar bith)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Barra seoltaí</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Athnuaigh</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Athnuaigh (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Cuardaigh</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Eagraigh</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Fillteán nua</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Radhairc</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gearr</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Greamaigh</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Athdhéan</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Roghnaigh gach rud</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Pána nascleanúna</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Leagan amach</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Roghanna</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Scrios</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Bain airíonna</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Airíonna</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Dún</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Deilbhíní an-mhóra</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Deilbhíní móra</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Deilbhíní meánmhéide</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Deilbhíní beaga</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liosta</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mionsonraí</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Cuardaigh %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Siar (Alt + Saighead Chlé)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Ar ais go %1 (Alt + Saighead Chlé)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Suas go &quot;%1&quot; (Alt + Saighead Suas)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Suas (Alt + Saighead Suas)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Níl cead agat an fillteán seo a rochtain.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Ní fillteán é an cosán.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Níorbh fhéidir an fillteán seo a oscailt.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Níl aon mhír ag teacht le do chuardach.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Tá an fillteán seo folamh.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Gach comhad (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Úsáid an dialóg seo in aipeanna eile</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Faoi láthair ní úsáideann ach ExplorerQt a dhialóg féin Oscail agus Sábháil. Nuair a chuirfidh tú an rogha seo ar siúl, taispeánfaidh na haipeanna a iarrann an dialóg sin ar thairseach chomhad an chórais ceann ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Ní bhaineann sé seo ach le haipeanna a úsáideann an tairseach comhad: aipeanna Flatpak, agus aipeanna GTK nó Qt a bhfuil an tairseach ar siúl acu. Coimeádann gach aip eile an dialóg a úsáideann siad cheana, agus níl aon bhealach lena fháil amach roimh ré an úsáideann aip áirithe an tairseach.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Tá sé roghnach agus inchúlghairthe: coimeádann ExplorerQt cóip de chomhad cumraíochta na tairsí (má bhí ceann agat cheana), ní athraíonn sé ach an comhad a thaispeántar thíos agus, nuair a chuireann tú as é, cuireann sé ar ais mar a bhí é. Ní scríobhtar aon rud go dtí go gcuirfidh tú ar siúl é. Tagann an gníomh i bhfeidhm láithreach, gan fanacht le Ceart go leor.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Comhaid chórais:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Clár na tairsí:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stádas:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Comhad a athrófar:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>D'athraigh an comhad córais ar a raibh an socrú seo bunaithe ó chuir tú ar siúl é. Chun an leagan nua a chóipeáil, cuir as é agus ar siúl arís.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Cuir ar siúl</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Comhaid chórais</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Ordú chun na comhaid chórais a shuiteáil</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Cóipeáil an t-ordú</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Cóipeálann sé an t-ordú a shuiteálann na comhaid chórais</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Cóipeáladh an t-ordú.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Atosú na tairsí</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Chun go dtiocfaidh an t-athrú i bhfeidhm, logáil amach agus isteach arís, nó rith an t-ordú seo i dteirminéal. Ní atosaíonn ExplorerQt an tairseach duit (dhúnfaí dialóg a bheadh oscailte ag an nóiméad sin).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Ordú chun an tairseach a atosú</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Cóipeálann sé an t-ordú a atosaíonn an tairseach</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>suiteáilte</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>neamhiomlán</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>gan suiteáil</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>aimsithe</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>gan aimsiú</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>tá taifead ExplorerQt do-léite</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ar siúl</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ar siúl, ach d'athraigh clár eile an comhad (fágann ExplorerQt é ina aonar)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>as</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Cuir as</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Téann sé ar ais go dtí an dialóg a d'úsáid aipeanna roimhe seo</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Úsáideann sé dialóg ExplorerQt in aipeanna a úsáideann an tairseach comhad</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Níl sé ar fáil: tá comhaid chórais ar iarraidh, féach thíos</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Tá na comhaid chórais a nascann an tairseach le ExplorerQt ar iarraidh. Tá siad in /usr/share agus ní féidir ach leis an riarthóir scríobh chucu, mar sin ní shuiteálann ExplorerQt iad: ní úsáideann sé sudo riamh ná ní scríobhann sé in /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Tá na comhaid chórais ann, ach níor aimsíodh clár na tairsí a dhíríonn siad air. Má rithfidh tú an t-ordú thíos arís, athchruthófar an comhad leis an suíomh ceart. Ní úsáideann ExplorerQt sudo riamh ná ní scríobhann sé in /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Oscail teirminéal agus rith an t-ordú thíos: taispeánann sé cad atá sé ar tí a dhéanamh, iarrann sé do dheimhniú, agus ansin amháin iarrann sé do phasfhocal ar sudo. Ansin fill anseo; athnuaitear an stádas nuair a osclóidh tú Sainroghanna arís.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Tá carachtair sa chosán ina bhfuil ExplorerQt suiteáilte nach nglacann an script leo (spásanna, comharthaí athfhriotail nó ..). Bog an tsuiteáil go cosán simplí agus oscail Sainroghanna arís.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Níor aimsíodh an script portal-system-files.sh in aice leis an gclár seo. Suiteálann an pacáiste .deb na comhaid seo cheana; i gcóip gan an script, úsáid scripts/portal-system-files.sh ón mbunchód (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Níl gach comhad córais de chuid ExplorerQt suiteáilte. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>D'athraigh clár eile comhad cumraíochta na tairsí tar éis do ExplorerQt é a scríobh. Chun nach gcaillfí d'athruithe, d'fhág ExplorerQt gach rud ina aonar.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Seiceáil an comhad. Más mian leat go ndéanfadh ExplorerQt dearmad ar a thaifead, gan teagmháil leis an gcomhad, rith é seo i dteirminéal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Is nasc siombalach é comhad cumraíochta na tairsí (b'fhéidir go mbainistíonn uirlis eile é). Ní athsholáthraíonn ExplorerQt é. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Níorbh fhéidir comhad cumraíochta na tairsí a léamh (b'fhéidir nach bhfuil cead ann). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Tá comhad cumraíochta na tairsí ró-mhór le heagarthóireacht shábháilte. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Tá comhad ann san áit ar chóir fillteán cumraíochta na tairsí a bheith. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Tá roghnóir comhad cumraíochta na tairsí curtha as d'aon turas. Ní athraíonn ExplorerQt é sin. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Tá próiseas eile á chur ar siúl nó as faoi láthair. Bain triail eile as i gceann nóiméid.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Níorbh fhéidir cóip chúltaca de chomhad cumraíochta na tairsí a shábháil (b'fhéidir nach bhfuil cead ann). Dá bhrí sin, níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Níorbh fhéidir an comhad a scríobh (b'fhéidir nach bhfuil cead ann). Níor cailleadh an bunchomhad.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Níorbh fhéidir taifead ExplorerQt a scríobh (b'fhéidir nach bhfuil cead ann). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Tá an taifead a choinníonn ExplorerQt don rogha seo do-léite. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Seiceáil comhad cumraíochta na tairsí agus ansin rith é seo i dteirminéal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Ní hionann an chóip chúltaca agus an taifead; ar mhaithe le sábháilteacht, níor bhaineadh le comhad cumraíochta na tairsí.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Úsáideann comhad cumraíochta na tairsí ExplorerQt cheana, trí eagarthóireacht a rinneadh de láimh. Níor scríobhadh aon rud agus ní chealóidh ExplorerQt an eagarthóireacht sin.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Bhí an comhad tar éis filleadh ar an gcaoi a raibh sé cheana. Glanadh sean-taifead ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Níorbh fhéidir é a chur ar siúl (cód: %1). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Níorbh fhéidir é a chur as (cód: %1). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Comhaid atá ar iarraidh:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Comhad:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Cumasaithe: úsáidfidh aipeanna a úsáideann an tairseach dialóg ExplorerQt tar éis don tairseach atosú.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Díchumasaithe: tá an comhad cumraíochta ar ais mar a bhí.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Bhí sé cumasaithe cheana.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>Tosaíonn portals.conf le explorerqt cheana ar líne FileChooser (de láimh); níor scríobhadh aon rud, agus ní chealóimid rud ar bith.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Ní raibh sé cumasaithe; níl aon rud le cealú.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Scriosadh taifead ExplorerQt; níor baineadh le portals.conf.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Níl na comhaid chórais go léir (.portal, .service agus comhad inrite an chúlcheann) suiteáilte: suiteáil an pacáiste .deb nó rith scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>Athraíodh portals.conf tar éis dúinn é a scríobh; diúltaímid bheith ag teagmháil leis. Déan athbhreithniú air de láimh agus ansin úsáid --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>Is nasc siombalach é portals.conf (á bhainistiú ag uirlis eile); diúltaímid é a athsholáthar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Níorbh fhéidir portals.conf a léamh.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>Tá portals.conf níos mó ná 64 KiB; diúltaímid é a chur in eagar.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>Tá ~/.config/xdg-desktop-portal ann ach ní fillteán é.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Tá FileChooser=none sa chumraíocht (chuir an t-úsáideoir an roghnóir comhad as); diúltaímid é sin a athrú.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Níl aon taifead ExplorerQt ann le dearmad a dhéanamh air.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Bhí taifead ExplorerQt as dáta (bhí an comhad tar éis filleadh ar an gcaoi a raibh sé cheana) agus scriosadh é.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Tá próiseas eile ag cumasú/díchumasú na tairsí faoi láthair; bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Níorbh fhéidir cóip chúltaca de portals.conf a scríobh; níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Níorbh fhéidir portals.conf a scríobh; níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Níorbh fhéidir taifead ExplorerQt a scríobh; níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Tá taifead ExplorerQt do-léite; scrios é le --forget tar éis duit portals.conf a sheiceáil.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Ní hionann an chóip chúltaca agus an taifead; níor baineadh le portals.conf.</translation>
     </message>
 </context>
 </TS>

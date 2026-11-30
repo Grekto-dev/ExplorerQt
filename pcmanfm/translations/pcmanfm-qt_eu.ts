@@ -2209,6 +2209,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows estiloa, berriro marraztua (integratua, kolore-eskema argia/iluna jarraitzen du; Fluent oraindik berriro marraztu gabeko ikonoetarako)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Beste aplikazio batzuk</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7865,6 +7869,675 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
     <message>
         <source>Output</source>
         <translation>Irteera</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Fitxategi-izena ez da baliozkoa.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Fitxategi-izenaren, direktorio-izenaren edo bolumen-etiketaren sintaxia okerra da.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Ez da fitxategia aurkitu.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Egiaztatu fitxategi-izena eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Bide-izena ez dago.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Egiaztatu bide-izena eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Sareko kokalekuak ez dira oraindik onartzen elkarrizketa-koadro honetan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Kokaleku hau ezin izan da garaiz egiaztatu.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Elementu mota hau (hodia, socketa edo gailua) ezin da hemen hautatu.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Hautatu karpeta bat, ez fitxategi bat.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Komodinak ez dira onartzen karpeta bat hautatzean.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Idatzi bide-izen osoa.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Izen hau karpeta batena da.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Esteka honek ez dagoen helburu bat adierazten du.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Izen hori duen karpeta bat badago lehendik.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Izen gehiegi daude.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Ez da ezer hautatu.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Elementu hau ezin da ordezkatu.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Elementu hau ez da ireki daitekeen fitxategi bat.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Fitxategia aldatu egin da galdetu zenizunetik.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Fitxategi guztiak</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Bai</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ez</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ados</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Karpeta:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Hautatu karpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Fitxategi-izena:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Gorde</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ireki</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Fitxategi-m&amp;ota:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Arakatu karpetak</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>E&amp;zkutatu karpetak</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Gorde honela</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ireki</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Bide-izena ez dago.
+Egiaztatu bide-izena eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Ez da fitxategia aurkitu.
+Egiaztatu fitxategi-izena eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Kokaleku honetara ezin izan da sartu.
+Egiaztatu bide-izena eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 badago lehendik.
+Ordezkatu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Berretsi Gorde honela</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atzera</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Aurrera</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Azken kokalekuak</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Gora</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Aurrera (Alt + eskuineko gezia)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(bat ere ez)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Helbide-barra</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Freskatu</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Freskatu (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Bilatu</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Antolatu</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Karpeta berria</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Bistak</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Ebaki</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Itsatsi</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desegin</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Berregin</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Hautatu guztiak</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Nabigazio-panela</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Diseinua</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Aukerak</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Kendu propietateak</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Itxi</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ikono oso handiak</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikono handiak</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Ikono ertainak</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Ikono txikiak</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Zerrenda</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Xehetasunak</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Bilatu %1(e)n</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Atzera (Alt + ezkerreko gezia)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Itzuli %1(e)ra (Alt + ezkerreko gezia)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Igo &quot;%1&quot;(e)ra (Alt + gora gezia)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Gora (Alt + gora gezia)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Ez duzu karpeta honetara sartzeko baimenik.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Bide-izena ez da karpeta bat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Karpeta hau ezin izan da ireki.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Ez dago zure bilaketarekin bat datorren elementurik.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Karpeta hau hutsik dago.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Fitxategi guztiak (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Erabili elkarrizketa-koadro hau beste aplikazioetan</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Gaur-gaurkoz, ExplorerQt-ek bakarrik erabiltzen du Ireki eta Gorde elkarrizketa-koadro propioa. Aukera hau aktibatzen duzunean, sistemaren fitxategi-atariari elkarrizketa-koadro hori eskatzen dioten aplikazioek ExplorerQt-ena erakutsiko dute.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Hau fitxategi-atariaren bidez lan egiten duten aplikazioei bakarrik aplikatzen zaie: Flatpak aplikazioak, eta atari aktibatuta duten GTK edo Qt aplikazioak. Beste aplikazio guztiek lehendik erabiltzen duten elkarrizketa-koadroari eusten diote, eta ez dago aldez aurretik jakiterik aplikazio jakin batek ataria erabiltzen duen ala ez.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Aukerakoa eta itzulgarria da: ExplorerQt-ek atariaren konfigurazio-fitxategiaren kopia bat gordetzen du (lehendik baduzu), beheko fitxategia soilik aldatzen du eta, desaktibatzean, lehen zegoen bezala uzten du berriro. Ez da ezer idazten aktibatu arte. Ekintzak berehala du eragina, Ados sakatu arte itxaron gabe.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Sistemako fitxategiak:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Atariaren programa:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Egoera:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Aldatuko den fitxategia:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Ezarpen honen oinarri izan zen sistemako fitxategia aldatu egin da aktibatu zenuenetik. Bertsio berria kopiatzeko, desaktibatu eta aktibatu berriro.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Aktibatu</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Sistemako fitxategiak</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Sistemako fitxategiak instalatzeko komandoa</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopiatu komandoa</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Sistemako fitxategiak instalatzen dituen komandoa kopiatzen du</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Komandoa kopiatu da.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Atariaren berrabiarazketa</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Aldaketak eragina izan dezan, amaitu saioa eta hasi berriro, edo exekutatu komando hau terminal batean. ExplorerQt-ek ez du ataria berrabiaraziko zure ordez (une horretan irekita dagoen elkarrizketa-koadro bat itxiko litzateke).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Ataria berrabiarazteko komandoa</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Ataria berrabiarazten duen komandoa kopiatzen du</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>instalatuta</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>osatu gabe</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>instalatu gabe</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>aurkitu da</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>ez da aurkitu</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt-en erregistroa ezin da irakurri</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>aktibatuta</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>aktibatuta, baina beste programa batek aldatu du fitxategia (ExplorerQt-ek ez du ukitzen)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>desaktibatuta</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Desaktibatu</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Aplikazioek lehenago erabiltzen zuten elkarrizketa-koadrora itzultzen da</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>ExplorerQt-en elkarrizketa-koadroa erabiltzen du fitxategi-atariaren bidez lan egiten duten aplikazioetan</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Ez dago erabilgarri: sistemako fitxategiak falta dira, ikus behean</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Ataria ExplorerQt-ekin lotzen duten sistemako fitxategiak falta dira. /usr/share karpetan daude, eta administratzaileak bakarrik idatz dezake bertan; beraz, ExplorerQt-ek ez ditu instalatzen: ez du inoiz sudo erabiltzen eta ez du /usr karpetan idazten.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Sistemako fitxategiak badaude, baina ez da aurkitu horiek adierazten duten atariaren programa. Beheko komandoa berriro exekutatuz gero, fitxategia kokaleku egokiarekin birsortzen da. ExplorerQt-ek ez du inoiz sudo erabiltzen eta ez du /usr karpetan idazten.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Ireki terminal bat eta exekutatu beheko komandoa: zer egingo duen erakusten du, zure baieztapena eskatzen du eta, orduan bakarrik, sudo-ri zure pasahitza eskatzen dio. Gero itzuli hona; egoera Hobespenak berriro irekitzean freskatzen da.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt instalatuta dagoen bide-izenak scriptak onartzen ez dituen karaktereak ditu (zuriuneak, komatxoak edo ..). Eraman instalazioa bide-izen sinple batera eta ireki Hobespenak berriro.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Ez da programa honen ondoan portal-system-files.sh scripta aurkitu. .deb paketeak fitxategi hauek dagoeneko instalatzen ditu; scriptik gabeko kopia batean, erabili iturburu-kodeko scripts/portal-system-files.sh (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt-en sistemako fitxategi guztiak ez daude instalatuta. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Atariaren konfigurazio-fitxategia beste programa batek aldatu du ExplorerQt-ek idatzi ondoren. Zure aldaketak ez galtzeko, ExplorerQt-ek dena utzi du dagoen bezala.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Egiaztatu fitxategia. ExplorerQt-ek erregistratutakoa ahaztea nahi baduzu, fitxategia ukitu gabe, exekutatu hau terminal batean: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Atariaren konfigurazio-fitxategia esteka sinbolikoa da (agian beste tresna batek kudeatua). ExplorerQt-ek ez du ordezkatzen. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Atariaren konfigurazio-fitxategia ezin izan da irakurri (agian baimenik ez dagoelako). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Atariaren konfigurazio-fitxategia handiegia da seguru editatzeko. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Atariaren konfigurazio-karpeta egon beharko lukeen lekuan fitxategi bat dago. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Atariaren konfigurazioan fitxategi-hautatzailea nahita desaktibatuta dago. ExplorerQt-ek ez du hori aldatzen. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Beste prozesu bat hau aktibatzen edo desaktibatzen ari da orain. Saiatu berriro une batean.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Atariaren konfigurazio-fitxategiaren babeskopia ezin izan da gorde (agian baimenik ez dagoelako). Horregatik, ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Fitxategia ezin izan da idatzi (agian baimenik ez dagoelako). Jatorrizko fitxategia ez da galdu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt-en erregistroa ezin izan da idatzi (agian baimenik ez dagoelako). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt-ek aukera honetarako gordetzen duen erregistroa ezin da irakurri. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Egiaztatu atariaren konfigurazio-fitxategia eta gero exekutatu hau terminal batean: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Babeskopia ez dator bat erregistroarekin; segurtasunagatik, atariaren konfigurazio-fitxategia ez da ukitu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Atariaren konfigurazio-fitxategiak dagoeneko ExplorerQt erabiltzen du, eskuz egindako edizio baten bidez. Ez da ezer idatzi eta ExplorerQt-ek ez du edizio hori desegingo.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Fitxategia lehengo egoerara itzulita zegoen jada. ExplorerQt-en erregistro zaharra garbitu da.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Ezin izan da aktibatu (kodea: %1). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Ezin izan da desaktibatu (kodea: %1). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Falta diren fitxategiak:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fitxategia:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Gaituta: atariaren berrabiarazketaren ondoren, ataria erabiltzen duten aplikazioek ExplorerQt-en elkarrizketa-koadroa erabiliko dute.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Desgaituta: konfigurazio-fitxategia lehen zegoen bezala dago berriro.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Gaituta zegoen jada.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf-ek jada explorerqt-rekin hasten du FileChooser lerroa (eskuz eginda); ez da ezer idatzi eta ez dugu ezer desegingo.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Ez zegoen gaituta; ez dago ezer desegiterik.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt-en erregistroa ezabatu da; portals.conf ez da ukitu.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Sistemako fitxategi guztiak (.portal, .service eta backend-aren exekutagarria) ez daude instalatuta: instalatu .deb paketea edo exekutatu scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf aldatu egin da guk idatzi ondoren; ukitzeari uko egiten diogu. Berrikusi eskuz eta gero erabili --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf esteka sinbolikoa da (beste tresna batek kudeatua); ordezkatzeari uko egiten diogu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf ezin izan da irakurri.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 KiB baino handiagoa da; editatzeari uko egiten diogu.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal badago, baina ez da karpeta bat.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfigurazioak FileChooser=none du (erabiltzaileak fitxategi-hautatzailea desaktibatu zuen); hori aldatzeari uko egiten diogu.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Ez dago ahazteko ExplorerQt-en erregistrorik.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt-en erregistroa zaharkituta zegoen (fitxategia lehengo egoerara itzulita zegoen jada) eta ezabatu egin da.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Beste prozesu bat atari hau gaitzen/desgaitzen ari da orain; saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf-en babeskopia ezin izan da idatzi; ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf ezin izan da idatzi; ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt-en erregistroa ezin izan da idatzi; ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt-en erregistroa ezin da irakurri; ezabatu --forget erabiliz portals.conf egiaztatu ondoren.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Babeskopia ez dator bat erregistroarekin; portals.conf ez da ukitu.</translation>
     </message>
 </context>
 </TS>

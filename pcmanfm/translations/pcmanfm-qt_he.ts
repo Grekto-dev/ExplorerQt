@@ -2229,6 +2229,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>בסגנון Windows, מצויר מחדש (מובנה, תואם לערכת הצבעים בהירה/כהה; Fluent עבור סמלים שעדיין לא צוירו מחדש)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>אפליקציות אחרות</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7896,6 +7900,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>פלט</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>שם הקובץ אינו חוקי.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>התחביר של שם הקובץ, שם הספרייה או תווית הכרך שגוי.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>הקובץ לא נמצא.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>בדוק את שם הקובץ ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>הנתיב אינו קיים.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>בדוק את הנתיב ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>מיקומי רשת עדיין אינם נתמכים בתיבת דו-שיח זו.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>לא ניתן היה לבדוק מיקום זה בזמן.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>לא ניתן לבחור כאן סוג פריט זה (צינור, שקע או התקן).</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>בחר תיקיה, לא קובץ.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>תווים כלליים אינם מתקבלים בעת בחירת תיקיה.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>הקלד את הנתיב המלא.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>שם זה שייך לתיקיה.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>קישור זה מצביע על יעד שאינו קיים.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>כבר קיימת תיקיה בשם זה.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>יש יותר מדי שמות.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>לא נבחר דבר.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>לא ניתן להחליף פריט זה.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>פריט זה אינו קובץ שניתן לפתוח.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>הקובץ השתנה לאחר שנשאלת.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>כל הקבצים</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;כן</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;לא</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>אישור</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;תיקיה:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>בחירת תיקיה</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;שם קובץ:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;שמירה</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;פתיחה</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>סוג &amp;קובץ:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;עיון בתיקיות</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>ה&amp;סתרת תיקיות</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>שמירה בשם</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>פתיחה</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>הנתיב אינו קיים.
+בדוק את הנתיב ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>הקובץ לא נמצא.
+בדוק את שם הקובץ ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>לא ניתן היה לגשת למיקום זה.
+בדוק את הנתיב ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 כבר קיים.
+האם ברצונך להחליף אותו?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>אישור שמירה בשם</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>אחורה</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>קדימה</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>מיקומים אחרונים</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>למעלה</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>קדימה (Alt + חץ ימינה)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(ללא)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>שורת כתובת</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>רענון</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>רענון (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>חיפוש</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>ארגון</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>תיקיה חדשה</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>תצוגות</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>גזירה</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>העתקה</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>הדבקה</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>ביטול פעולה</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>ביצוע חוזר</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>בחירת הכול</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>חלונית ניווט</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>פריסה</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>אפשרויות</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>מחיקה</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>שינוי שם</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>הסרת מאפיינים</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>מאפיינים</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>סגירה</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>סמלים גדולים במיוחד</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>סמלים גדולים</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>סמלים בינוניים</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>סמלים קטנים</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>רשימה</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>פרטים</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>חיפוש ב-%1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>אחורה (Alt + חץ שמאלה)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>חזרה אל %1 (Alt + חץ שמאלה)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>למעלה אל &quot;%1&quot; (Alt + חץ למעלה)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>למעלה (Alt + חץ למעלה)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>אין לך הרשאה לגשת לתיקיה זו.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>הנתיב אינו תיקיה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>לא ניתן היה לפתוח תיקיה זו.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>אין פריטים התואמים את החיפוש שלך.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>תיקיה זו ריקה.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>כל הקבצים (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>שימוש בתיבת דו-שיח זו באפליקציות אחרות</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>כיום רק ExplorerQt משתמש בתיבת הדו-שיח פתיחה ושמירה שלו. כשתפעיל אפשרות זו, אפליקציות שמבקשות תיבת דו-שיח זו מפורטל הקבצים של המערכת יציגו את זו של ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>האפשרות חלה רק על אפליקציות שמשתמשות בפורטל הקבצים: אפליקציות Flatpak ואפליקציות GTK או Qt שהפורטל מופעל בהן. שאר האפליקציות ממשיכות להשתמש בתיבת הדו-שיח שבה הן משתמשות כבר, ואין דרך לדעת מראש אם אפליקציה מסוימת משתמשת בפורטל.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>האפשרות היא אופציונלית וניתנת לביטול: ExplorerQt שומר עותק של קובץ התצורה של הפורטל (אם כבר היה לך כזה), משנה רק את הקובץ המוצג להלן, וכשתכבה את האפשרות הוא מחזיר אותו למצבו הקודם. דבר אינו נכתב עד שתפעיל אותה. הפעולה נכנסת לתוקף מיד, בלי להמתין ללחיצה על אישור.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>קובצי מערכת:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>תוכנית הפורטל:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>מצב:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>הקובץ שישתנה:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>קובץ המערכת שעליו התבססה הגדרה זו השתנה מאז שהפעלת אותה. כדי להעתיק את הגרסה החדשה, כבה והפעל שוב.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>הפעלה</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>קובצי מערכת</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>פקודה להתקנת קובצי המערכת</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>העתקת הפקודה</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>מעתיק את הפקודה שמתקינה את קובצי המערכת</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>הפקודה הועתקה.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>הפעלה מחדש של הפורטל</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>כדי שהשינוי ייכנס לתוקף, התנתק והתחבר שוב או הפעל פקודה זו במסוף. ExplorerQt אינו מפעיל מחדש את הפורטל עבורך (תיבת דו-שיח שפתוחה באותו רגע תיסגר).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>פקודה להפעלה מחדש של הפורטל</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>מעתיק את הפקודה שמפעילה מחדש את הפורטל</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>מותקנים</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>חלקיים</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>לא מותקנים</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>נמצא</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>לא נמצא</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>הרישום של ExplorerQt אינו קריא</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>מופעל</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>מופעל, אבל הקובץ שונה על ידי תוכנית אחרת (ExplorerQt אינו נוגע בו)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>כבוי</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>כיבוי</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>חוזר לתיבת הדו-שיח שבה השתמשו האפליקציות קודם</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>משתמש בתיבת הדו-שיח של ExplorerQt באפליקציות שמשתמשות בפורטל הקבצים</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>לא זמין: חסרים קובצי מערכת, ראה להלן</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>חסרים קובצי המערכת שמחברים את הפורטל אל ExplorerQt. הם נמצאים ב-/usr/share ורק מנהל המערכת יכול לכתוב אליהם, ולכן ExplorerQt אינו מתקין אותם: הוא אף פעם לא משתמש ב-sudo ולא כותב ל-/usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>קובצי המערכת קיימים, אבל תוכנית הפורטל שהם מצביעים עליה לא נמצאה. הפעלה חוזרת של הפקודה שלהלן יוצרת מחדש את הקובץ עם המיקום הנכון. ExplorerQt אף פעם לא משתמש ב-sudo ולא כותב ל-/usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>פתח מסוף והפעל את הפקודה שלהלן: היא מציגה מה היא עומדת לעשות, מבקשת את אישורך ורק לאחר מכן מבקשת ממך סיסמה עבור sudo. לאחר מכן חזור לכאן; המצב מתרענן כשתפתח שוב את ההעדפות.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>הנתיב שבו ExplorerQt מותקן כולל תווים שהסקריפט אינו מקבל (רווחים, מרכאות או ..). העבר את ההתקנה לנתיב פשוט ופתח שוב את ההעדפות.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>לא מצאתי את הסקריפט portal-system-files.sh לצד תוכנית זו. חבילת ה-.deb כבר מתקינה קבצים אלה; בעותק ללא הסקריפט, השתמש ב-scripts/portal-system-files.sh מקוד המקור (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>לא כל קובצי המערכת של ExplorerQt מותקנים. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>קובץ התצורה של הפורטל שונה על ידי תוכנית אחרת לאחר ש-ExplorerQt כתב אותו. כדי לא לאבד את השינויים שלך, ExplorerQt לא נגע בדבר.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>בדוק את הקובץ. אם ברצונך ש-ExplorerQt ישכח את מה שרשם, בלי לגעת בקובץ, הפעל במסוף: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>קובץ התצורה של הפורטל הוא קישור סימבולי (אולי מנוהל על ידי כלי אחר). ExplorerQt אינו מחליף אותו. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>לא ניתן היה לקרוא את קובץ התצורה של הפורטל (אולי חסרה הרשאה). דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>קובץ התצורה של הפורטל גדול מדי לעריכה בטוחה. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>קיים קובץ במקום שבו אמורה להיות תיקיית התצורה של הפורטל. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>בתצורת הפורטל בורר הקבצים כבוי בכוונה. ExplorerQt אינו משנה זאת. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>תהליך אחר מפעיל או מכבה זאת ברגע זה. נסה שוב בעוד רגע.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>לא ניתן היה לשמור את עותק הגיבוי של קובץ התצורה של הפורטל (אולי חסרה הרשאה). לכן דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>לא ניתן היה לכתוב את הקובץ (אולי חסרה הרשאה). הקובץ המקורי לא אבד.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>לא ניתן היה לכתוב את הרישום של ExplorerQt (אולי חסרה הרשאה). דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>הרישום ש-ExplorerQt שומר עבור אפשרות זו אינו קריא. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>בדוק את קובץ התצורה של הפורטל ולאחר מכן הפעל במסוף: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>עותק הגיבוי אינו תואם את הרישום; מטעמי בטיחות לא נגעו בקובץ התצורה של הפורטל.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>קובץ התצורה של הפורטל כבר משתמש ב-ExplorerQt, באמצעות עריכה שנעשתה ידנית. דבר לא נכתב ו-ExplorerQt לא יבטל עריכה זו.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>הקובץ כבר חזר למצבו הקודם. הרישום הישן של ExplorerQt נמחק.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>לא ניתן היה להפעיל (קוד: %1). דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>לא ניתן היה לכבות (קוד: %1). דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>קבצים חסרים:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>קובץ:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>מופעל: תיבת הדו-שיח של ExplorerQt תהיה בשימוש האפליקציות שמשתמשות בפורטל לאחר הפעלה מחדש של הפורטל.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>כבוי: קובץ התצורה חזר למצבו הקודם.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>כבר היה מופעל.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf כבר מתחיל ב-explorerqt בשורת FileChooser (נעשה ידנית); דבר לא נכתב ואיננו נבטל דבר.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>לא היה מופעל; אין מה לבטל.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>הרישום של ExplorerQt נמחק; portals.conf לא נגעו בו.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>לא כל קובצי המערכת (.portal, .service וקובץ ההפעלה של הקצה האחורי) מותקנים: התקן את חבילת ה-.deb או הפעל scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf שונה לאחר שכתבנו אותו; אנו מסרבים לגעת בו. עיין בו ידנית ולאחר מכן השתמש ב---forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf הוא קישור סימבולי (מנוהל על ידי כלי אחר); אנו מסרבים להחליף אותו.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>לא ניתן היה לקרוא את portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf גדול מ-64 KiB; אנו מסרבים לערוך אותו.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal קיים אבל אינו תיקיה.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>בתצורה יש FileChooser=none (המשתמש כיבה את בורר הקבצים); אנו מסרבים לשנות זאת.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>אין רישום של ExplorerQt לשכוח.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>הרישום של ExplorerQt היה מיושן (הקובץ כבר חזר למצבו הקודם) ונמחק.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>תהליך אחר מפעיל/מכבה את הפורטל ברגע זה; נסה שוב.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>לא ניתן היה לכתוב את עותק הגיבוי של portals.conf; דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>לא ניתן היה לכתוב את portals.conf; דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>לא ניתן היה לכתוב את הרישום של ExplorerQt; דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>הרישום של ExplorerQt אינו קריא; מחק אותו באמצעות --forget לאחר שתבדוק את portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>עותק הגיבוי אינו תואם את הרישום; לא נגעו ב-portals.conf.</translation>
     </message>
 </context>
 </TS>

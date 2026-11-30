@@ -2229,6 +2229,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows стилі, қайта сызылған (кірістірілген, ашық/күңгірт схемаға сәйкес; әлі қайта сызылмаған белгішелер үшін Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Басқа қолданбалар</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7894,6 +7898,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>Шығыс</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Файл атауы жарамсыз.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Файл атауының, каталог атауының немесе том белгісінің синтаксисі дұрыс емес.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Файл табылмады.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Файл атауын тексеріп, қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Жол жоқ.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Жолды тексеріп, қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Желілік орындар бұл диалогта әлі қолдау таппайды.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Бұл орынды уақытында тексеру мүмкін болмады.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Элементтің бұл түрін (арна, сокет немесе құрылғы) мұнда таңдау мүмкін емес.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Файлды емес, қалтаны таңдаңыз.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Қалтаны таңдағанда жұлдызша таңбалар қабылданбайды.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Толық жолды енгізіңіз.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Бұл атау қалтаға тиесілі.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Бұл сілтеме жоқ нысанаға көрсетеді.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Осындай атаумен қалта бұрыннан бар.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Атаулар тым көп.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Ештеңе таңдалмады.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Бұл элементті ауыстыру мүмкін емес.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Бұл элемент ашуға болатын файл емес.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Сұрақтан кейін файл өзгерді.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Барлық файлдар</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Иә</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Жоқ</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ЖАРАЙДЫ</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Қалта:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Қалтаны таңдау</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Файл атауы:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Сақтау</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ашу</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Файл &amp;түрі:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Бас тарту</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>Қалталарды &amp;шолу</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>Қалталарды &amp;жасыру</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Басқаша сақтау</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ашу</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Жол жоқ.
+Жолды тексеріп, қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Файл табылмады.
+Файл атауын тексеріп, қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Бұл орынға қол жеткізу мүмкін болмады.
+Жолды тексеріп, қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 бұрыннан бар.
+Оны ауыстырғыңыз келе ме?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Басқаша сақтауды растау</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Артқа</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Алға</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Соңғы орындар</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Жоғары</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Алға (Alt + Оң жақ көрсеткі)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(жоқ)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Мекенжай жолағы</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Жаңарту</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Жаңарту (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Іздеу</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Реттеу</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Жаңа қалта</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Көріністер</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Қиып алу</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Көшіру</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Қою</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Болдырмау</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Қайталау</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Барлығын таңдау</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Навигация тақтасы</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Орналасу</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Параметрлер</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Жою</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Атын өзгерту</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Қасиеттерді өшіру</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Қасиеттер</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Жабу</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Өте үлкен таңбашалар</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Үлкен таңбашалар</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Орташа таңбашалар</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Кіші таңбашалар</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Тізім</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Мәліметтер</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 ішінен іздеу</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Артқа (Alt + Сол жақ көрсеткі)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1 қалтасына оралу (Alt + Сол жақ көрсеткі)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>«%1» қалтасына көтерілу (Alt + Жоғары көрсеткі)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Жоғары (Alt + Жоғары көрсеткі)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Бұл қалтаға кіруге рұқсатыңыз жоқ.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Жол қалта емес.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Бұл қалтаны ашу мүмкін болмады.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Іздеуіңізге сәйкес келетін элемент жоқ.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Бұл қалта бос.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Барлық файлдар (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Бұл диалогты басқа қолданбаларда пайдалану</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Қазіргі уақытта өзінің Ашу және Сақтау диалогын тек ExplorerQt пайдаланады. Бұл параметрді қосқанда, жүйенің файл порталынан осы диалогты сұрайтын қолданбалар ExplorerQt диалогын көрсетеді.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Бұл тек файл порталын пайдаланатын қолданбаларға қатысты: Flatpak қолданбаларына және порталы қосылған GTK немесе Qt қолданбаларына. Қалған қолданбалар өздері пайдаланып жүрген диалогты сақтайды, ал белгілі бір қолданбаның порталды пайдаланатынын алдын ала білу мүмкін емес.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Бұл міндетті емес және қайтарылады: ExplorerQt портал конфигурация файлының көшірмесін сақтайды (егер сізде бұрыннан болса), тек төменде көрсетілген файлды өзгертеді және өшірген кезде оны бұрынғы қалпына келтіреді. Сіз қоспайынша ештеңе жазылмайды. Әрекет бірден күшіне енеді, ЖАРАЙДЫ түймесін күтпейді.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Жүйелік файлдар:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Портал бағдарламасы:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Күйі:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Өзгертілетін файл:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Бұл параметр негізделген жүйелік файл сіз қосқаннан бері өзгерді. Жаңа нұсқаны көшіру үшін өшіріп, қайта қосыңыз.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Қосу</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Жүйелік файлдар</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Жүйелік файлдарды орнату пәрмені</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Пәрменді көшіру</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Жүйелік файлдарды орнататын пәрменді көшіреді</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Пәрмен көшірілді.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Порталды қайта іске қосу</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Өзгеріс күшіне енуі үшін жүйеден шығып, қайта кіріңіз немесе осы пәрменді терминалда орындаңыз. ExplorerQt порталды сіздің орныңызға қайта іске қоспайды (сол сәтте ашық тұрған диалог жабылып қалар еді).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Порталды қайта іске қосу пәрмені</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Порталды қайта іске қосатын пәрменді көшіреді</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>орнатылған</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>толық емес</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>орнатылмаған</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>табылды</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>табылмады</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt жазбасы оқылмайды</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>қосулы</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>қосулы, бірақ файлды басқа бағдарлама өзгерткен (ExplorerQt оған тиіспейді)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>өшірулі</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Өшіру</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Қолданбалар бұрын пайдаланған диалогқа оралады</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Файл порталын пайдаланатын қолданбаларда ExplorerQt диалогын пайдаланады</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Қолжетімсіз: жүйелік файлдар жоқ, төменде қараңыз</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Порталды ExplorerQt-ке байланыстыратын жүйелік файлдар жоқ. Олар /usr/share ішінде орналасқан және оларға тек әкімші жаза алады, сондықтан ExplorerQt оларды орнатпайды: ол ешқашан sudo пайдаланбайды және /usr ішіне жазбайды.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Жүйелік файлдар бар, бірақ олар көрсететін портал бағдарламасы табылмады. Төмендегі пәрменді қайта орындау файлды дұрыс орынмен қайта жасайды. ExplorerQt ешқашан sudo пайдаланбайды және /usr ішіне жазбайды.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Терминалды ашып, төмендегі пәрменді орындаңыз: ол не істейтінін көрсетеді, растауыңызды сұрайды және содан кейін ғана sudo-дан құпиясөзіңізді сұрайды. Содан кейін осында оралыңыз; күй Баптауларды қайта ашқанда жаңартылады.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt орнатылған жолда скрипт қабылдамайтын таңбалар бар (бос орындар, тырнақшалар немесе ..). Орнатуды қарапайым жолға жылжытып, Баптауларды қайта ашыңыз.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Осы бағдарламаның жанынан portal-system-files.sh скрипті табылмады. .deb бумасы бұл файлдарды бұрыннан орнатады; скриптсіз көшірмеде бастапқы кодтағы scripts/portal-system-files.sh пайдаланыңыз (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt жүйелік файлдарының бәрі орнатылмаған. Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Портал конфигурация файлын ExplorerQt жазғаннан кейін басқа бағдарлама өзгертті. Өзгерістеріңіз жоғалмауы үшін ExplorerQt ештеңеге тиіспеді.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Файлды тексеріңіз. ExplorerQt жазып қойғанын файлға тиіспей ұмытсын десеңіз, терминалда мынаны орындаңыз: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Портал конфигурация файлы символдық сілтеме (мүмкін, басқа құрал басқарады). ExplorerQt оны ауыстырмайды. Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Портал конфигурация файлын оқу мүмкін болмады (мүмкін, рұқсат жоқ). Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Портал конфигурация файлы қауіпсіз өңдеуге тым үлкен. Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Портал конфигурация қалтасының орнында файл бар. Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Портал конфигурациясында файл таңдағыш әдейі өшірілген. ExplorerQt мұны өзгертпейді. Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Басқа процесс мұны дәл қазір қосып немесе өшіріп жатыр. Біраздан кейін қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Портал конфигурация файлының сақтық көшірмесін сақтау мүмкін болмады (мүмкін, рұқсат жоқ). Сондықтан ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Файлды жазу мүмкін болмады (мүмкін, рұқсат жоқ). Түпнұсқа файл жоғалған жоқ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt жазбасын жазу мүмкін болмады (мүмкін, рұқсат жоқ). Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt осы параметр үшін сақтайтын жазба оқылмайды. Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Портал конфигурация файлын тексеріп, содан кейін терминалда мынаны орындаңыз: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Сақтық көшірме жазбаға сәйкес келмейді; қауіпсіздік үшін портал конфигурация файлына тиіспедік.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Портал конфигурация файлы қолмен жасалған өңдеудің арқасында ExplorerQt-ті пайдаланып тұр. Ештеңе жазылмады және ExplorerQt бұл өңдеуді болдырмайды.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Файл бұрынғы қалпына оралған екен. ExplorerQt-тің ескі жазбасы тазаланды.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Қосу мүмкін болмады (код: %1). Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Өшіру мүмкін болмады (код: %1). Ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Жетіспейтін файлдар:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Файл:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Қосылды: портал қайта іске қосылғаннан кейін порталды пайдаланатын қолданбалар ExplorerQt диалогын пайдаланады.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Өшірілді: конфигурация файлы бұрынғы қалпына оралды.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Бұрыннан қосулы болған.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf FileChooser жолында explorerqt-пен басталып тұр (қолмен жасалған); ештеңе жазылмады, біз ештеңені болдырмаймыз.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Қосулы болмаған; болдырмайтын ештеңе жоқ.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt жазбасы жойылды; portals.conf-қа тиіспедік.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Жүйелік файлдардың (.portal, .service және бэкендтің орындалатын файлы) бәрі орнатылмаған: .deb бумасын орнатыңыз немесе scripts/portal-system-files.sh install орындаңыз.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf біз жазғаннан кейін өзгерген; оған тиіспейміз. Оны қолмен қарап шығып, содан кейін --forget пайдаланыңыз.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf символдық сілтеме (басқа құрал басқарады); оны ауыстырмаймыз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf оқу мүмкін болмады.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 КиБ-тан үлкен; оны өңдемейміз.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal бар, бірақ қалта емес.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Конфигурацияда FileChooser=none бар (пайдаланушы файл таңдағышты өшірген); мұны өзгертпейміз.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>ExplorerQt-тің ұмытатын жазбасы жоқ.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt жазбасы ескірген еді (файл бұрынғы қалпына оралған) және жойылды.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Басқа процесс порталды дәл қазір қосып/өшіріп жатыр; қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf сақтық көшірмесін жазу мүмкін болмады; ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf жазу мүмкін болмады; ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt жазбасын жазу мүмкін болмады; ештеңе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt жазбасы оқылмайды; portals.conf тексергеннен кейін оны --forget арқылы жойыңыз.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Сақтық көшірме жазбаға сәйкес келмейді; portals.conf-қа тиіспедік.</translation>
     </message>
 </context>
 </TS>

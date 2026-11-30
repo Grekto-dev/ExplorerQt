@@ -2228,6 +2228,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows スタイル、再描画済み (組み込み、ライト/ダーク配色に従います。未再描画のアイコンは Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>その他のアプリ</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7889,6 +7893,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>出力</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>ファイル名が正しくありません。</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>ファイル名、ディレクトリ名、またはボリューム ラベルの構文が正しくありません。</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>ファイルが見つかりません。</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ファイル名を確認して、もう一度やり直してください。</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>パスが存在しません。</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>パスを確認して、もう一度やり直してください。</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>このダイアログでは、ネットワークの場所はまだサポートされていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>この場所を時間内に確認できませんでした。</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>この種類の項目 (パイプ、ソケット、デバイス) はここでは選択できません。</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>ファイルではなく、フォルダーを選択してください。</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>フォルダーを選択するときは、ワイルドカードは使用できません。</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>完全なパスを入力してください。</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>この名前はフォルダーに使われています。</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>このリンクは、存在しない対象を指しています。</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>この名前のフォルダーは既に存在します。</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>名前の数が多すぎます。</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>何も選択されていません。</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>この項目は置き換えることができません。</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>この項目は、開くことができるファイルではありません。</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>確認後にファイルが変更されました。</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>すべてのファイル</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>はい(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>いいえ(&amp;N)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>フォルダー(&amp;F):</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>フォルダーの選択</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>ファイル名(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>保存(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>開く(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>ファイルの種類(&amp;T):</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>フォルダーの参照(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>フォルダーを隠す(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>名前を付けて保存</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>パスが存在しません。
+パスを確認して、もう一度やり直してください。</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ファイルが見つかりません。
+ファイル名を確認して、もう一度やり直してください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>この場所にアクセスできませんでした。
+パスを確認して、もう一度やり直してください。</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 は既に存在します。
+置き換えますか?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>名前を付けて保存の確認</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>進む</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>最近表示した場所</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>上へ</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>進む (Alt + 右方向キー)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(なし)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>アドレス バー</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>更新 (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>整理</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>新しいフォルダー</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>切り取り</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>貼り付け</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>やり直し</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>すべて選択</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>ナビゲーション ウィンドウ</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>レイアウト</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>オプション</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>プロパティの削除</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>特大アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>中アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>小アイコン</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>一覧</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 の検索</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>戻る (Alt + 左方向キー)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1 に戻る (Alt + 左方向キー)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; に上がる (Alt + 上方向キー)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>上へ (Alt + 上方向キー)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>このフォルダーにアクセスする権限がありません。</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>このパスはフォルダーではありません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>このフォルダーを開けませんでした。</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>検索条件に一致する項目はありません。</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>このフォルダーは空です。</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>すべてのファイル (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>このダイアログを他のアプリで使う</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>現在、独自の [開く] ダイアログと [保存] ダイアログを使うのは ExplorerQt だけです。このオプションをオンにすると、システムのファイル ポータルにそのダイアログを要求するアプリには、ExplorerQt のダイアログが表示されます。</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>これが適用されるのは、ファイル ポータルを使うアプリ (Flatpak アプリ、およびポータルを有効にした GTK アプリや Qt アプリ) のみです。それ以外のアプリは、これまで使っていたダイアログをそのまま使い続けます。特定のアプリがポータルを使うかどうかを事前に知る方法はありません。</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>この設定は任意で、元に戻すこともできます。ExplorerQt はポータル構成ファイルのコピーを保持し (既にある場合)、下に表示されているファイルだけを変更し、オフにするときは元の状態に戻します。オンにするまでは何も書き込まれません。この操作は [OK] を待たずにすぐに反映されます。</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>システム ファイル:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>ポータル プログラム:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>状態:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>変更されるファイル:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>この設定の元になったシステム ファイルが、オンにした後で変更されました。新しいバージョンをコピーするには、いったんオフにしてからもう一度オンにしてください。</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>オンにする</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>システム ファイル</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>システム ファイルをインストールするコマンド</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>コマンドをコピー</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>システム ファイルをインストールするコマンドをコピーします</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>コマンドをコピーしました。</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>ポータルの再起動</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>変更を反映するには、サインアウトしてからもう一度サインインするか、ターミナルでこのコマンドを実行してください。ExplorerQt はポータルを自動では再起動しません (その時点で開いているダイアログが閉じてしまうため)。</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>ポータルを再起動するコマンド</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>ポータルを再起動するコマンドをコピーします</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>インストール済み</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>不完全</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>未インストール</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>見つかりました</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>見つかりません</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt の記録を読み取れません</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>オン (ただし、ファイルが別のプログラムによって変更されています。ExplorerQt はそのままにします)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>オフにする</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>アプリが以前使っていたダイアログに戻します</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>ファイル ポータルを使うアプリで ExplorerQt のダイアログを使います</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>使用できません: システム ファイルがありません。下をご覧ください</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>ポータルと ExplorerQt を接続するシステム ファイルがありません。これらは /usr/share にあり、書き込めるのは管理者だけなので、ExplorerQt はインストールしません。ExplorerQt が sudo を使ったり /usr に書き込んだりすることはありません。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>システム ファイルは存在しますが、それらが指すポータル プログラムが見つかりませんでした。下のコマンドをもう一度実行すると、正しい場所を指すファイルが再作成されます。ExplorerQt が sudo を使ったり /usr に書き込んだりすることはありません。</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>ターミナルを開いて下のコマンドを実行してください。実行内容が表示され、確認を求められ、その後で初めて sudo によってパスワードが求められます。実行後にここへ戻ってください。設定を開き直すと状態が更新されます。</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt のインストール先のパスに、スクリプトが受け付けない文字 (スペース、引用符、..) が含まれています。インストール先を単純なパスに移動してから、設定を開き直してください。</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>このプログラムと同じ場所に portal-system-files.sh スクリプトが見つかりませんでした。.deb パッケージには、これらのファイルが既に含まれています。スクリプトのないコピーでは、ソース コードの scripts/portal-system-files.sh を使ってください (install --prefix &lt;installation folder&gt;)。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt のシステム ファイルがすべてインストールされているわけではありません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>ExplorerQt が書き込んだ後で、ポータル構成ファイルが別のプログラムによって変更されました。変更内容が失われないように、ExplorerQt は何も変更していません。</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>ファイルを確認してください。ファイルには触れずに、ExplorerQt が記録した内容を破棄したい場合は、ターミナルで次を実行してください: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>ポータル構成ファイルはシンボリック リンクです (別のツールで管理されている可能性があります)。ExplorerQt は置き換えません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ポータル構成ファイルを読み取れませんでした (アクセス許可がない可能性があります)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>ポータル構成ファイルが大きすぎて、安全に編集できません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>ポータル構成フォルダーがあるはずの場所に、ファイルがあります。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>ポータル構成で、ファイル選択が意図的にオフになっています。ExplorerQt はこれを変更しません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>別のプロセスが、今この設定をオンまたはオフにしています。しばらくしてからもう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>ポータル構成ファイルのバックアップ コピーを保存できませんでした (アクセス許可がない可能性があります)。そのため、何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>ファイルを書き込めませんでした (アクセス許可がない可能性があります)。元のファイルは失われていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt の記録を書き込めませんでした (アクセス許可がない可能性があります)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>このオプションのために ExplorerQt が保持している記録を読み取れません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>ポータル構成ファイルを確認してから、ターミナルで次を実行してください: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>バックアップ コピーが記録と一致しません。安全のため、ポータル構成ファイルには触れていません。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>ポータル構成ファイルは、手動での編集により、既に ExplorerQt を使う設定になっています。何も書き込まれておらず、ExplorerQt はその編集を元に戻しません。</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>ファイルは既に元の状態に戻っていました。ExplorerQt の古い記録は消去されました。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>オンにできませんでした (コード: %1)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>オフにできませんでした (コード: %1)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>不足しているファイル:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>ファイル:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>有効にしました: ポータルを再起動すると、ポータルを使うアプリで ExplorerQt のダイアログが使われます。</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>無効にしました: 構成ファイルは元の状態に戻りました。</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>既に有効になっています。</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf は、FileChooser 行で既に explorerqt から始まっています (手動で設定済み)。何も書き込まず、何も元に戻しません。</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>有効になっていませんでした。元に戻すものはありません。</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt の記録を削除しました。portals.conf には触れていません。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>システム ファイル (.portal、.service、およびバックエンドの実行ファイル) がすべてインストールされているわけではありません。.deb パッケージをインストールするか、scripts/portal-system-files.sh install を実行してください。</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf は、書き込んだ後で変更されました。変更はお断りします。手動で確認してから --forget を使ってください。</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf はシンボリック リンクです (別のツールで管理されています)。置き換えはお断りします。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf を読み取れませんでした。</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf が 64 KiB を超えています。編集はお断りします。</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal は存在しますが、フォルダーではありません。</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>構成に FileChooser=none があります (ユーザーがファイル選択をオフにしました)。変更はお断りします。</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>破棄する ExplorerQt の記録がありません。</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt の記録は古くなっていたため (ファイルは既に元の状態に戻っていました)、削除しました。</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>別のプロセスが、今ポータルを有効化/無効化しています。もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf のバックアップ コピーを書き込めませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf を書き込めませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt の記録を書き込めませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt の記録を読み取れません。portals.conf を確認してから、--forget で削除してください。</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>バックアップ コピーが記録と一致しません。portals.conf には触れていません。</translation>
     </message>
 </context>
 </TS>

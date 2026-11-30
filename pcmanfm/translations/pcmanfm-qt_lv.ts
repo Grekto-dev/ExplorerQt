@@ -2222,6 +2222,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows stila, pārzīmētas (iebūvēta, seko gaišajai/tumšajai shēmai; Fluent ikonām, kas vēl nav pārzīmētas)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Citas lietotnes</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7881,6 +7885,675 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Izvade</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Faila nosaukums nav derīgs.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Faila nosaukuma, direktorija nosaukuma vai sējuma etiķetes sintakse ir nepareiza.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Fails nav atrasts.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Pārbaudiet faila nosaukumu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Ceļš nepastāv.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Pārbaudiet ceļu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Tīkla atrašanās vietas šajā dialoglodziņā vēl netiek atbalstītas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Šo atrašanās vietu nevarēja pārbaudīt laikus.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Šāda veida vienumu (cauruli, ligzdu vai ierīci) šeit nevar izvēlēties.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Atlasiet mapi, nevis failu.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Atlasot mapi, aizstājējzīmes netiek pieņemtas.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Ievadiet pilnu ceļu.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Šis nosaukums pieder mapei.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Šī saite norāda uz mērķi, kas nepastāv.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Mape ar šādu nosaukumu jau pastāv.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Nosaukumu ir pārāk daudz.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nekas netika izvēlēts.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Šo vienumu nevar aizstāt.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Šis vienums nav fails, ko var atvērt.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Fails mainījās pēc jautājuma uzdošanas.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Visi faili</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jā</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nē</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Labi</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Mape:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Atlasīt mapi</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Faila &amp;nosaukums:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Saglabāt</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atvērt</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Faila &amp;tips:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Pārlūkot mapes</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Paslēpt mapes</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Saglabāt kā</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Atvērt</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Ceļš nepastāv.
+Pārbaudiet ceļu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Fails nav atrasts.
+Pārbaudiet faila nosaukumu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Šai atrašanās vietai nevarēja piekļūt.
+Pārbaudiet ceļu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 jau pastāv.
+Vai vēlaties to aizstāt?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Apstiprināt Saglabāt kā</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atpakaļ</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Uz priekšu</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Nesenās atrašanās vietas</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Uz augšu</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Uz priekšu (Alt + labā bulttaustiņš)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(nav)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adreses josla</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Atsvaidzināt (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Meklēt</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Kārtot</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Jauna mape</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Skati</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izgriezt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Ielīmēt</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Atsaukt</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Atkārtot</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Atlasīt visu</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigācijas rūts</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Izkārtojums</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcijas</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dzēst</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārdēvēt</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Noņemt rekvizītus</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ļoti lielas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Lielas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Vidējas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Mazas ikonas</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Saraksts</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalizēta informācija</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Meklēt šeit: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Atpakaļ (Alt + kreisais bulttaustiņš)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Atpakaļ uz %1 (Alt + kreisais bulttaustiņš)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Uz augšu līdz &quot;%1&quot; (Alt + augšupvērstais bulttaustiņš)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Uz augšu (Alt + augšupvērstais bulttaustiņš)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Jums nav atļaujas piekļūt šai mapei.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Ceļš nav mape.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Šo mapi nevarēja atvērt.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Neviens vienums neatbilst jūsu meklēšanai.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Šī mape ir tukša.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Visi faili (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Izmantot šo dialoglodziņu citās lietotnēs</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Pašlaik tikai ExplorerQt izmanto savu dialoglodziņu Atvērt un Saglabāt. Kad ieslēgsiet šo opciju, lietotnes, kas šo dialoglodziņu pieprasa sistēmas failu portālam, rādīs ExplorerQt dialoglodziņu.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Tas attiecas tikai uz lietotnēm, kas izmanto failu portālu: Flatpak lietotnēm un GTK vai Qt lietotnēm ar ieslēgtu portālu. Visas pārējās lietotnes saglabā dialoglodziņu, ko tās jau izmanto, un iepriekš nevar zināt, vai konkrēta lietotne izmanto portālu.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Tas ir neobligāti un atgriezeniski: ExplorerQt saglabā portāla konfigurācijas faila kopiju (ja tāds jums jau bija), maina tikai tālāk norādīto failu un, izslēdzot šo opciju, atjauno to iepriekšējā stāvoklī. Nekas netiek rakstīts, kamēr neieslēdzat. Darbība stājas spēkā uzreiz, negaidot Labi.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Sistēmas faili:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portāla programma:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Statuss:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Fails, kas tiks mainīts:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Sistēmas fails, uz kura balstījās šis iestatījums, ir mainījies kopš tā ieslēgšanas. Lai kopētu jauno versiju, izslēdziet un ieslēdziet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Ieslēgt</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Sistēmas faili</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Komanda sistēmas failu instalēšanai</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopēt komandu</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopē komandu, kas instalē sistēmas failus</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Komanda nokopēta.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Portāla restartēšana</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Lai izmaiņas stātos spēkā, izrakstieties un pierakstieties vēlreiz vai palaidiet šo komandu terminālī. ExplorerQt nerestartē portālu jūsu vietā (tobrīd atvērts dialoglodziņš tiktu aizvērts).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Komanda portāla restartēšanai</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopē komandu, kas restartē portālu</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>instalēti</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>nepilnīgi</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>nav instalēti</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>atrasts</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>nav atrasts</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt ieraksts ir nelasāms</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ieslēgts</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ieslēgts, bet failu ir mainījusi cita programma (ExplorerQt to neaiztiek)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>izslēgts</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Izslēgt</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Atgriežas pie dialoglodziņa, ko lietotnes izmantoja iepriekš</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Izmanto ExplorerQt dialoglodziņu lietotnēs, kas izmanto failu portālu</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Nav pieejams: trūkst sistēmas failu, skatiet tālāk</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Trūkst sistēmas failu, kas savieno portālu ar ExplorerQt. Tie atrodas mapē /usr/share, un tajos var rakstīt tikai administrators, tāpēc ExplorerQt tos neinstalē: tas nekad neizmanto sudo un nerakstī mapē /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Sistēmas faili pastāv, bet portāla programma, uz kuru tie norāda, netika atrasta. Vēlreiz palaižot tālāk norādīto komandu, fails tiek izveidots no jauna ar pareizo atrašanās vietu. ExplorerQt nekad neizmanto sudo un nerakstī mapē /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Atveriet termināli un palaidiet tālāk norādīto komandu: tā parāda, ko darīs, lūdz jūsu apstiprinājumu un tikai tad pieprasa sudo paroli. Pēc tam atgriezieties šeit; statuss atjaunojas, kad atkal atverat Preferences.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Ceļā, kurā ir instalēts ExplorerQt, ir rakstzīmes, ko skripts nepieņem (atstarpes, pēdiņas vai ..). Pārvietojiet instalāciju uz vienkāršu ceļu un atveriet Preferences vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Skripts portal-system-files.sh netika atrasts blakus šai programmai. Pakotne .deb šos failus jau instalē; kopijā bez skripta izmantojiet scripts/portal-system-files.sh no pirmkoda (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Ne visi ExplorerQt sistēmas faili ir instalēti. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Portāla konfigurācijas failu ir mainījusi cita programma pēc tam, kad ExplorerQt to uzrakstīja. Lai nezaudētu jūsu izmaiņas, ExplorerQt neko neaiztika.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Pārbaudiet failu. Ja vēlaties, lai ExplorerQt aizmirstu, ko tas ierakstīja, neaizskarot failu, palaidiet terminālī: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Portāla konfigurācijas fails ir simboliska saite (iespējams, to pārvalda cits rīks). ExplorerQt to neaizstāj. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Portāla konfigurācijas failu nevarēja nolasīt (iespējams, nav atļaujas). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Portāla konfigurācijas fails ir pārāk liels, lai to droši rediģētu. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Portāla konfigurācijas mapes vietā ir fails. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Portāla konfigurācijā failu izvēlētājs ir ar nolūku izslēgts. ExplorerQt to nemaina. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Cits process šobrīd to ieslēdz vai izslēdz. Pēc brītiņa mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Portāla konfigurācijas faila rezerves kopiju nevarēja saglabāt (iespējams, nav atļaujas). Tāpēc nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Failu nevarēja ierakstīt (iespējams, nav atļaujas). Oriģinālais fails netika zaudēts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt ierakstu nevarēja ierakstīt (iespējams, nav atļaujas). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Ieraksts, ko ExplorerQt glabā par šo opciju, ir nelasāms. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Pārbaudiet portāla konfigurācijas failu un pēc tam palaidiet terminālī: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Rezerves kopija neatbilst ierakstam; drošības labad portāla konfigurācijas fails netika aiztikts.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Portāla konfigurācijas fails jau izmanto ExplorerQt ar rokām veiktu labojumu. Nekas netika ierakstīts, un ExplorerQt šo labojumu neatsauks.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Fails jau bija atgriezies iepriekšējā stāvoklī. ExplorerQt vecais ieraksts tika notīrīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Neizdevās ieslēgt (kods: %1). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Neizdevās izslēgt (kods: %1). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Trūkstošie faili:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fails:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Ieslēgts: ExplorerQt dialoglodziņu izmantos lietotnes, kas izmanto portālu, pēc portāla restartēšanas.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Izslēgts: konfigurācijas fails ir atgriezies iepriekšējā stāvoklī.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Jau bija ieslēgts.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf jau sākas ar explorerqt rindā FileChooser (izdarīts ar rokām); nekas netika ierakstīts, un mēs neko neatsauksim.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nebija ieslēgts; nav ko atsaukt.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt ieraksts tika izdzēsts; portals.conf netika aiztikts.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Ne visi sistēmas faili (.portal, .service un aizmugursistēmas izpildfails) ir instalēti: instalējiet pakotni .deb vai palaidiet scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf tika mainīts pēc mūsu ierakstīšanas; mēs atsakāmies to aiztikt. Pārskatiet to ar rokām un pēc tam izmantojiet --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf ir simboliska saite (to pārvalda cits rīks); mēs atsakāmies to aizstāt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf nevarēja nolasīt.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf ir lielāks par 64 KiB; mēs atsakāmies to rediģēt.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal pastāv, bet nav mape.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfigurācijā ir FileChooser=none (lietotājs izslēdza failu izvēlētāju); mēs atsakāmies to mainīt.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Nav ExplorerQt ieraksta, ko aizmirst.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt ieraksts bija novecojis (fails jau bija atgriezies iepriekšējā stāvoklī) un tika izdzēsts.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Cits process šobrīd ieslēdz/izslēdz portālu; mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf rezerves kopiju nevarēja ierakstīt; nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf nevarēja ierakstīt; nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt ierakstu nevarēja ierakstīt; nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt ieraksts ir nelasāms; izdzēsiet to ar --forget pēc portals.conf pārbaudes.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Rezerves kopija neatbilst ierakstam; portals.conf netika aiztikts.</translation>
     </message>
 </context>
 </TS>

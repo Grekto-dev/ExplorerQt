@@ -2229,6 +2229,10 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows tarzı, yeniden çizilmiş (yerleşik, açık/koyu düzeni izler; henüz yeniden çizilmemiş simgeler için Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Diğer uygulamalar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7890,6 +7894,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>Çıktı</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Dosya adı geçerli değil.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Dosya adı, dizin adı veya birim etiketi söz dizimi yanlış.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Dosya bulunamadı.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Dosya adını denetleyin ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Yol yok.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Yolu denetleyin ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Ağ konumları bu iletişim kutusunda henüz desteklenmiyor.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Bu konum zamanında denetlenemedi.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Bu öğe türü (kanal, soket veya aygıt) burada seçilemez.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Bir dosya değil, bir klasör seçin.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Klasör seçilirken joker karakterler kabul edilmez.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Tam yolu yazın.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Bu ad bir klasöre ait.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Bu bağlantı, var olmayan bir hedefe işaret ediyor.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Bu ada sahip bir klasör zaten var.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Çok fazla ad var.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Hiçbir şey seçilmedi.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Bu öğe değiştirilemez.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Bu öğe açılabilecek bir dosya değil.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Soru sorulduktan sonra dosya değişti.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Tüm dosyalar</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Evet</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Hayır</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>Kla&amp;sör:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Klasör seç</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Dosya a&amp;dı:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Kaydet</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Aç</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Dosya &amp;türü:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>Klasörlere &amp;Gözat</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>Klasörleri &amp;Gizle</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Farklı Kaydet</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Yol yok.
+Yolu denetleyin ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Dosya bulunamadı.
+Dosya adını denetleyin ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Bu konuma erişilemedi.
+Yolu denetleyin ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 zaten var.
+Bunu değiştirmek istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Farklı Kaydet Onayı</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Geri</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>İleri</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Son konumlar</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Yukarı</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>İleri (Alt + Sağ Ok)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(yok)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adres çubuğu</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Yenile (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Yeni klasör</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Görünümler</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kes</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Yapıştır</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Geri al</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Yinele</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Tümünü seç</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Gezinti bölmesi</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Düzen</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Seçenekler</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Özellikleri kaldır</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Özellikler</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Çok büyük simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Büyük simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Orta simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Küçük simgeler</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 içinde ara</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Geri (Alt + Sol Ok)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1 konumuna geri dön (Alt + Sol Ok)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; konumuna yukarı çık (Alt + Yukarı Ok)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Yukarı (Alt + Yukarı Ok)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Bu klasöre erişim izniniz yok.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Yol bir klasör değil.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Bu klasör açılamadı.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Aramanızla eşleşen öğe yok.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Bu klasör boş.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Tüm dosyalar (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Bu iletişim kutusunu diğer uygulamalarda kullan</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Şu anda yalnızca ExplorerQt kendi Aç ve Kaydet iletişim kutusunu kullanıyor. Bu seçeneği açtığınızda, bu iletişim kutusunu sistemin dosya portalından isteyen uygulamalar ExplorerQt'inkini gösterir.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Yalnızca dosya portalını kullanan uygulamalar için geçerlidir: Flatpak uygulamaları ile portalı açık olan GTK veya Qt uygulamaları. Diğer tüm uygulamalar zaten kullandıkları iletişim kutusunu korur ve belirli bir uygulamanın portalı kullanıp kullanmadığını önceden bilmenin bir yolu yoktur.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>İsteğe bağlıdır ve geri alınabilir: ExplorerQt portal yapılandırma dosyasının bir kopyasını saklar (zaten varsa), yalnızca aşağıda gösterilen dosyayı değiştirir ve kapattığınızda dosyayı eski haline getirir. Siz açmadıkça hiçbir şey yazılmaz. Eylem, Tamam'a basmayı beklemeden hemen geçerli olur.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Sistem dosyaları:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portal programı:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Durum:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Değiştirilecek dosya:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Bu ayarın dayandığı sistem dosyası, siz açtığınızdan beri değişti. Yeni sürümü kopyalamak için kapatıp yeniden açın.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Sistem dosyaları</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Sistem dosyalarını yükleme komutu</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Komutu kopyala</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Sistem dosyalarını yükleyen komutu kopyalar</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Komut kopyalandı.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Portalı yeniden başlatma</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Değişikliğin geçerli olması için oturumu kapatıp yeniden açın veya bu komutu bir terminalde çalıştırın. ExplorerQt portalı sizin için yeniden başlatmaz (o sırada açık olan bir iletişim kutusu kapanırdı).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Portalı yeniden başlatma komutu</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Portalı yeniden başlatan komutu kopyalar</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>yüklü</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>eksik</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>yüklü değil</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>bulundu</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>bulunamadı</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt kaydı okunamıyor</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>açık</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>açık, ancak dosya başka bir program tarafından değiştirilmiş (ExplorerQt ona dokunmaz)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>kapalı</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Uygulamaların daha önce kullandığı iletişim kutusuna geri döner</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Dosya portalını kullanan uygulamalarda ExplorerQt iletişim kutusunu kullanır</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Kullanılamıyor: sistem dosyaları eksik, aşağıya bakın</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Portalı ExplorerQt'e bağlayan sistem dosyaları eksik. Bunlar /usr/share içinde bulunur ve yalnızca yönetici bunlara yazabilir; bu nedenle ExplorerQt onları yüklemez: asla sudo kullanmaz ve /usr içine yazmaz.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Sistem dosyaları var, ancak işaret ettikleri portal programı bulunamadı. Aşağıdaki komutu yeniden çalıştırmak, dosyayı doğru konumla yeniden oluşturur. ExplorerQt asla sudo kullanmaz ve /usr içine yazmaz.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Bir terminal açın ve aşağıdaki komutu çalıştırın: ne yapacağını gösterir, onayınızı ister ve ancak ondan sonra sudo'dan parolanızı ister. Ardından buraya dönün; durum, Tercihler'i yeniden açtığınızda yenilenir.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt'in yüklü olduğu yol, betiğin kabul etmediği karakterler içeriyor (boşluk, tırnak veya ..). Yüklemeyi basit bir yola taşıyın ve Tercihler'i yeniden açın.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>portal-system-files.sh betiği bu programın yanında bulunamadı. .deb paketi bu dosyaları zaten yükler; betiği olmayan bir kopyada kaynak koddaki scripts/portal-system-files.sh dosyasını kullanın (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt sistem dosyalarının hepsi yüklü değil. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Portal yapılandırma dosyası, ExplorerQt yazdıktan sonra başka bir program tarafından değiştirildi. Değişikliklerinizi kaybetmemek için ExplorerQt hiçbir şeye dokunmadı.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Dosyayı denetleyin. ExplorerQt'in kaydettiklerini dosyaya dokunmadan unutmasını istiyorsanız bir terminalde şunu çalıştırın: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Portal yapılandırma dosyası bir sembolik bağlantı (belki başka bir araç tarafından yönetiliyor). ExplorerQt onu değiştirmez. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Portal yapılandırma dosyası okunamadı (belki izin yok). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Portal yapılandırma dosyası güvenle düzenlenemeyecek kadar büyük. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Portal yapılandırma klasörünün olması gereken yerde bir dosya var. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Portal yapılandırmasında dosya seçici bilerek kapatılmış. ExplorerQt bunu değiştirmez. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Başka bir işlem şu anda bunu açıyor veya kapatıyor. Birazdan yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Portal yapılandırma dosyasının yedek kopyası kaydedilemedi (belki izin yok). Bu nedenle hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Dosya yazılamadı (belki izin yok). Özgün dosya kaybolmadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt kaydı yazılamadı (belki izin yok). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt'in bu seçenek için tuttuğu kayıt okunamıyor. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Portal yapılandırma dosyasını denetleyin ve ardından bir terminalde şunu çalıştırın: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Yedek kopya kayıtla eşleşmiyor; güvenlik için portal yapılandırma dosyasına dokunulmadı.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Portal yapılandırma dosyası, elle yapılmış bir düzenleme sayesinde zaten ExplorerQt'i kullanıyor. Hiçbir şey yazılmadı ve ExplorerQt bu düzenlemeyi geri almayacak.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Dosya zaten eski haline dönmüştü. ExplorerQt'in eski kaydı temizlendi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Açılamadı (kod: %1). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Kapatılamadı (kod: %1). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Eksik dosyalar:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Dosya:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Açıldı: ExplorerQt iletişim kutusu, portal yeniden başlatıldıktan sonra portalı kullanan uygulamalar tarafından kullanılacak.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Kapatıldı: yapılandırma dosyası eski haline döndü.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Zaten açıktı.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf, FileChooser satırında zaten explorerqt ile başlıyor (elle yapılmış); hiçbir şey yazılmadı ve hiçbir şeyi geri almayacağız.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Açık değildi; geri alınacak bir şey yok.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt kaydı silindi; portals.conf'a dokunulmadı.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Sistem dosyalarının (.portal, .service ve arka uç yürütülebilir dosyası) hepsi yüklü değil: .deb paketini yükleyin veya scripts/portal-system-files.sh install komutunu çalıştırın.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf, biz yazdıktan sonra değiştirilmiş; ona dokunmayı reddediyoruz. Elle gözden geçirin ve ardından --forget kullanın.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf bir sembolik bağlantı (başka bir araç tarafından yönetiliyor); onu değiştirmeyi reddediyoruz.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf okunamadı.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 KiB'tan büyük; onu düzenlemeyi reddediyoruz.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal var ama bir klasör değil.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Yapılandırmada FileChooser=none var (kullanıcı dosya seçiciyi kapatmış); bunu değiştirmeyi reddediyoruz.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Unutulacak bir ExplorerQt kaydı yok.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt kaydı eskimişti (dosya zaten eski haline dönmüştü) ve silindi.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Başka bir işlem şu anda portalı etkinleştiriyor/devre dışı bırakıyor; yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf yedek kopyası yazılamadı; hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf yazılamadı; hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt kaydı yazılamadı; hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt kaydı okunamıyor; portals.conf'u denetledikten sonra --forget ile silin.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Yedek kopya kayıtla eşleşmiyor; portals.conf'a dokunulmadı.</translation>
     </message>
 </context>
 </TS>

@@ -2230,6 +2230,10 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Ve stylu Windows, překreslené (vestavěné, řídí se světlým/tmavým schématem; Fluent pro dosud nepřekreslené ikony)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Jiné aplikace</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7899,6 +7903,675 @@ Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete ne
     <message>
         <source>Output</source>
         <translation>Výstup</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Název souboru není platný.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Syntaxe názvu souboru, názvu adresáře nebo popisku svazku je nesprávná.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Soubor nebyl nalezen.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Zkontrolujte název souboru a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Cesta neexistuje.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Zkontrolujte cestu a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Síťová umístění zatím nejsou v tomto dialogu podporována.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Toto umístění se nepodařilo včas zkontrolovat.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Tento typ položky (rouru, soket nebo zařízení) zde nelze vybrat.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Vyberte složku, ne soubor.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Při výběru složky nejsou zástupné znaky povoleny.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Zadejte úplnou cestu.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Tento název patří složce.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Tento odkaz ukazuje na cíl, který neexistuje.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Složka s tímto názvem již existuje.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Je zadáno příliš mnoho názvů.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nic nebylo vybráno.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Tuto položku nelze nahradit.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Tato položka není soubor, který lze otevřít.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Soubor se změnil po zobrazení dotazu.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Všechny soubory</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ano</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Složka:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Vybrat složku</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Název souboru:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Uložit</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Otevřít</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Soubory &amp;typu:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Procházet složky</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Skrýt složky</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Uložit jako</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Otevřít</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Cesta neexistuje.
+Zkontrolujte cestu a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Soubor nebyl nalezen.
+Zkontrolujte název souboru a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>K tomuto umístění se nepodařilo získat přístup.
+Zkontrolujte cestu a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 již existuje.
+Chcete jej nahradit?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Potvrdit Uložit jako</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Vpřed</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Poslední umístění</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Nahoru</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Vpřed (Alt + šipka doprava)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(žádný)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adresní řádek</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Aktualizovat</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Aktualizovat (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Hledat</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Uspořádat</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nová složka</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Zobrazení</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Vyjmout</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopírovat</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Vložit</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Znovu</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Vybrat vše</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigační podokno</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Rozložení</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Možnosti</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Odstranit</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Odebrat vlastnosti</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra velké ikony</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velké ikony</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Střední ikony</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Malé ikony</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Hledat: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Zpět (Alt + šipka doleva)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Zpět na %1 (Alt + šipka doleva)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Nahoru do „%1“ (Alt + šipka nahoru)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Nahoru (Alt + šipka nahoru)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Nemáte oprávnění k přístupu k této složce.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Cesta není složka.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Tuto složku se nepodařilo otevřít.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Hledanému výrazu neodpovídají žádné položky.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Tato složka je prázdná.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Všechny soubory (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Používat tento dialog i v jiných aplikacích</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>V současné době používá vlastní dialog Otevřít a Uložit pouze ExplorerQt. Po zapnutí této možnosti budou aplikace, které si tento dialog vyžádají od systémového portálu souborů, zobrazovat dialog ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Týká se to jen aplikací, které používají portál souborů: aplikací Flatpak a aplikací GTK nebo Qt se zapnutým portálem. Ostatní aplikace si ponechají dialog, který již používají, a předem nelze zjistit, zda konkrétní aplikace portál používá.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Je to volitelné a vratné: ExplorerQt uchovává kopii konfiguračního souboru portálu (pokud jste jej již měli), mění pouze soubor zobrazený níže a při vypnutí jej vrátí do původního stavu. Dokud to nezapnete, nic se nezapisuje. Akce se projeví okamžitě, bez čekání na OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Systémové soubory:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Program portálu:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stav:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Soubor, který bude změněn:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Systémový soubor, na kterém toto nastavení vzniklo, se od zapnutí změnil. Chcete-li zkopírovat novou verzi, vypněte jej a znovu zapněte.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Zapnout</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Systémové soubory</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Příkaz k instalaci systémových souborů</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopírovat příkaz</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Zkopíruje příkaz, který nainstaluje systémové soubory</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Příkaz byl zkopírován.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Restart portálu</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Aby se změna projevila, odhlaste se a znovu přihlaste, nebo spusťte tento příkaz v terminálu. ExplorerQt portál za vás nerestartuje (dialog otevřený v tu chvíli by se zavřel).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Příkaz k restartu portálu</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Zkopíruje příkaz, který restartuje portál</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>nainstalováno</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>neúplné</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>nenainstalováno</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>nalezeno</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>nenalezeno</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>záznam ExplorerQt je nečitelný</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>zapnuto</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>zapnuto, ale soubor byl změněn jiným programem (ExplorerQt jej nechává být)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>vypnuto</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Vypnout</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Vrátí se k dialogu, který aplikace používaly dříve</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Používá dialog ExplorerQt v aplikacích, které používají portál souborů</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Nedostupné: chybí systémové soubory, viz níže</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Chybí systémové soubory, které propojují portál s ExplorerQt. Nacházejí se v /usr/share a zapisovat do nich může jen správce, proto je ExplorerQt neinstaluje: nikdy nepoužívá sudo ani nezapisuje do /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Systémové soubory existují, ale program portálu, na který odkazují, nebyl nalezen. Opětovným spuštěním níže uvedeného příkazu se soubor vytvoří znovu se správným umístěním. ExplorerQt nikdy nepoužívá sudo ani nezapisuje do /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Otevřete terminál a spusťte níže uvedený příkaz: ukáže, co hodlá udělat, požádá o potvrzení a teprve potom si od sudo vyžádá vaše heslo. Poté se vraťte sem; stav se obnoví při opětovném otevření Předvoleb.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Cesta, kde je ExplorerQt nainstalován, obsahuje znaky, které skript nepřijímá (mezery, uvozovky nebo ..). Přesuňte instalaci do jednoduché cesty a znovu otevřete Předvolby.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Vedle tohoto programu se nepodařilo najít skript portal-system-files.sh. Balíček .deb tyto soubory již instaluje; v kopii bez skriptu použijte scripts/portal-system-files.sh ze zdrojového kódu (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Nejsou nainstalovány všechny systémové soubory ExplorerQt. Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Konfigurační soubor portálu byl změněn jiným programem poté, co jej zapsal ExplorerQt. Abyste o své změny nepřišli, ExplorerQt nechal vše být.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Zkontrolujte soubor. Pokud chcete, aby ExplorerQt zapomněl, co si zaznamenal, aniž by se soubor měnil, spusťte v terminálu: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Konfigurační soubor portálu je symbolický odkaz (možná spravovaný jiným nástrojem). ExplorerQt jej nenahrazuje. Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Konfigurační soubor portálu se nepodařilo přečíst (možná chybí oprávnění). Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Konfigurační soubor portálu je příliš velký na bezpečné úpravy. Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Tam, kde má být složka s konfigurací portálu, je soubor. Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Konfigurace portálu má výběr souborů záměrně vypnutý. ExplorerQt to nemění. Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Jiný proces právě tuto volbu zapíná nebo vypíná. Zkuste to za chvíli znovu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Zálohu konfiguračního souboru portálu se nepodařilo uložit (možná chybí oprávnění). Proto nebylo nic změněno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Soubor se nepodařilo zapsat (možná chybí oprávnění). Původní soubor nebyl ztracen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Záznam ExplorerQt se nepodařilo zapsat (možná chybí oprávnění). Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Záznam, který ExplorerQt pro tuto volbu uchovává, je nečitelný. Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Zkontrolujte konfigurační soubor portálu a poté spusťte v terminálu: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Záloha neodpovídá záznamu; z bezpečnostních důvodů nebyl konfigurační soubor portálu změněn.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Konfigurační soubor portálu již používá ExplorerQt díky ruční úpravě. Nic nebylo zapsáno a ExplorerQt tuto úpravu nevrátí zpět.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Soubor se již vrátil do původního stavu. Starý záznam ExplorerQt byl vymazán.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Zapnutí se nezdařilo (kód: %1). Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Vypnutí se nezdařilo (kód: %1). Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Chybějící soubory:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Soubor:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Zapnuto: aplikace používající portál budou po restartu portálu používat dialog ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Vypnuto: konfigurační soubor je zpět v původním stavu.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Už bylo zapnuto.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf již začíná na explorerqt na řádku FileChooser (provedeno ručně); nic nebylo zapsáno a nic nevrátíme zpět.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nebylo zapnuto; není co vracet.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Záznam ExplorerQt byl odstraněn; portals.conf nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Nejsou nainstalovány všechny systémové soubory (.portal, .service a spustitelný soubor backendu): nainstalujte balíček .deb nebo spusťte scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf byl změněn po našem zápisu; odmítáme jej měnit. Zkontrolujte jej ručně a poté použijte --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf je symbolický odkaz (spravovaný jiným nástrojem); odmítáme jej nahradit.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Soubor portals.conf se nepodařilo přečíst.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf je větší než 64 KiB; odmítáme jej upravovat.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal existuje, ale není to složka.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfigurace obsahuje FileChooser=none (uživatel vypnul výběr souborů); odmítáme to měnit.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Není žádný záznam ExplorerQt, který by se dal zapomenout.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Záznam ExplorerQt byl zastaralý (soubor se již vrátil do původního stavu) a byl odstraněn.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Jiný proces právě zapíná nebo vypíná portál; zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Zálohu portals.conf se nepodařilo zapsat; nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Soubor portals.conf se nepodařilo zapsat; nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Záznam ExplorerQt se nepodařilo zapsat; nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Záznam ExplorerQt je nečitelný; po kontrole portals.conf jej odstraňte pomocí --forget.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Záloha neodpovídá záznamu; portals.conf nebyl změněn.</translation>
     </message>
 </context>
 </TS>

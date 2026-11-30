@@ -2212,6 +2212,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-stíll, endurteiknað (innbyggt, fylgir ljósu/dökku litasniði; Fluent fyrir tákn sem hafa ekki enn verið endurteiknuð)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Önnur forrit</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7866,6 +7870,675 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
     <message>
         <source>Output</source>
         <translation>Úttak</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Skráarheitið er ekki gilt.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Málskipan skráarheitis, möppuheitis eða heitis drifs er röng.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Skráin fannst ekki.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Athugaðu skráarheitið og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Slóðin er ekki til.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Athugaðu slóðina og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Netstaðsetningar eru ekki studdar í þessum glugga ennþá.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Ekki tókst að athuga þessa staðsetningu í tæka tíð.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Ekki er hægt að velja þessa tegund atriðis (pípu, tengil eða tæki) hér.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Veldu möppu, ekki skrá.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Algildisstafir eru ekki leyfðir þegar mappa er valin.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Sláðu inn alla slóðina.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Þetta heiti tilheyrir möppu.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Þessi tengill vísar á áfangastað sem er ekki til.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Mappa með þessu heiti er þegar til.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Of mörg heiti.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Ekkert var valið.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Ekki er hægt að skipta þessu atriði út.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Þetta atriði er ekki skrá sem hægt er að opna.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Skránni var breytt eftir að spurt var.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Allar skrár</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Já</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nei</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Í lagi</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Mappa:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Veldu möppu</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Skráar&amp;heiti:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Vista</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Opna</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Skráar&amp;gerð:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Skoða möppur</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Fela möppur</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Vista sem</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Opna</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Slóðin er ekki til.
+Athugaðu slóðina og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Skráin fannst ekki.
+Athugaðu skráarheitið og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Ekki tókst að opna þessa staðsetningu.
+Athugaðu slóðina og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 er þegar til.
+Viltu skipta því út?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Staðfesta Vista sem</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Til baka</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Áfram</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Nýlegar staðsetningar</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Upp</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Áfram (Alt + hægri ör)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(ekkert)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Veffangastika</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Endurnýja</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Endurnýja (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Leita</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Skipuleggja</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Ný mappa</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Sýnir</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Klippa</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Afrita</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Líma</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Afturkalla</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Endurgera</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Velja allt</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Yfirlitsrúða</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Útlit</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Valkostir</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Eyða</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Endurnefna</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Fjarlægja eiginleika</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Eiginleikar</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Loka</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Mjög stór tákn</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Stór tákn</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Meðalstór tákn</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Lítil tákn</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listi</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Upplýsingar</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Leita í %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Til baka (Alt + vinstri ör)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Til baka í %1 (Alt + vinstri ör)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Upp í „%1“ (Alt + upp ör)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Upp (Alt + upp ör)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Þú hefur ekki aðgangsheimild að þessari möppu.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Slóðin er ekki mappa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Ekki tókst að opna þessa möppu.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Engin atriði passa við leitina.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Þessi mappa er tóm.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Allar skrár (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Nota þennan glugga í öðrum forritum</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Eins og er notar aðeins ExplorerQt sinn eigin glugga fyrir Opna og Vista. Þegar þú kveikir á þessum valkosti munu forrit sem biðja skráagátt kerfisins um þann glugga sýna glugga ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Á aðeins við um forrit sem nota skráagáttina: Flatpak-forrit og GTK- eða Qt-forrit þar sem kveikt er á gáttinni. Önnur forrit halda áfram að nota gluggann sem þau nota nú þegar, og ekki er hægt að vita fyrirfram hvort tiltekið forrit notar gáttina.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Þetta er valfrjálst og afturkræft: ExplorerQt geymir afrit af stillingaskrá gáttarinnar (ef þú áttir hana fyrir), breytir aðeins skránni sem sýnd er hér að neðan og skilar henni eins og hún var þegar slökkt er á þessu. Ekkert er skrifað fyrr en þú kveikir á þessu. Aðgerðin tekur gildi strax, án þess að bíða eftir Í lagi.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Kerfisskrár:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Gáttarforrit:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Staða:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Skrá sem verður breytt:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Kerfisskránni sem þessi stilling byggðist á hefur verið breytt síðan þú kveiktir á henni. Til að afrita nýju útgáfuna skaltu slökkva og kveikja aftur.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Kveikja</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Kerfisskrár</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Skipun til að setja upp kerfisskrárnar</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Afrita skipun</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Afritar skipunina sem setur upp kerfisskrárnar</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Skipun afrituð.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Endurræsing gáttarinnar</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Til að breytingin taki gildi skaltu skrá þig út og inn aftur eða keyra þessa skipun í skeljarglugga. ExplorerQt endurræsir ekki gáttina fyrir þig (gluggi sem væri opinn á þeirri stundu yrði lokað).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Skipun til að endurræsa gáttina</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Afritar skipunina sem endurræsir gáttina</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>uppsett</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>ófullgert</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>ekki uppsett</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>fannst</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>fannst ekki</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>skrá ExplorerQt er ólæsileg</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>kveikt</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>kveikt, en annað forrit breytti skránni (ExplorerQt snertir hana ekki)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>slökkt</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Slökkva</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Fer aftur í gluggann sem forritin notuðu áður</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Notar glugga ExplorerQt í forritum sem nota skráagáttina</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Ekki tiltækt: kerfisskrár vantar, sjá hér að neðan</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Kerfisskrárnar sem tengja gáttina við ExplorerQt vantar. Þær eru í /usr/share og aðeins kerfisstjóri getur skrifað í þær, þess vegna setur ExplorerQt þær ekki upp: það notar aldrei sudo og skrifar aldrei í /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Kerfisskrárnar eru til, en gáttarforritið sem þær vísa á fannst ekki. Ef skipunin hér að neðan er keyrð aftur er skráin búin til aftur með réttri staðsetningu. ExplorerQt notar aldrei sudo og skrifar aldrei í /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Opnaðu skeljarglugga og keyrðu skipunina hér að neðan: hún sýnir hvað hún ætlar að gera, biður um staðfestingu þína og biður ekki sudo um lykilorðið þitt fyrr en þá. Komdu svo aftur hingað; staðan uppfærist þegar þú opnar Stillingar aftur.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Slóðin þar sem ExplorerQt er uppsett inniheldur stafi sem skriftan tekur ekki við (bil, gæsalappir eða ..); færðu uppsetninguna á einfalda slóð og opnaðu Stillingar aftur.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Skriftan portal-system-files.sh fannst ekki við hliðina á þessu forriti. .deb-pakkinn setur þessar skrár nú þegar upp; í afriti án skriftunnar skaltu nota scripts/portal-system-files.sh úr frumkóðanum (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Ekki eru allar kerfisskrár ExplorerQt uppsettar. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Stillingaskrá gáttarinnar var breytt af öðru forriti eftir að ExplorerQt skrifaði hana. Til að glata ekki breytingunum þínum lét ExplorerQt allt vera.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Athugaðu skrána. Ef þú vilt að ExplorerQt gleymi því sem það skráði, án þess að snerta skrána, keyrðu þá þetta í skeljarglugga: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Stillingaskrá gáttarinnar er táknrænn tengill (kannski stýrt af öðru verkfæri). ExplorerQt skiptir honum ekki út. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Ekki tókst að lesa stillingaskrá gáttarinnar (kannski vantar heimild). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Stillingaskrá gáttarinnar er of stór til að breyta henni á öruggan hátt. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Skrá er þar sem stillingamappa gáttarinnar ætti að vera. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Slökkt er viljandi á skráarvali í stillingum gáttarinnar. ExplorerQt breytir því ekki. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Annað ferli er að kveikja eða slökkva á þessu núna. Reyndu aftur eftir augnablik.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Ekki tókst að vista öryggisafrit af stillingaskrá gáttarinnar (kannski vantar heimild). Þess vegna var engu breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Ekki tókst að skrifa skrána (kannski vantar heimild). Upprunalega skráin glataðist ekki.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Ekki tókst að skrifa skrá ExplorerQt (kannski vantar heimild). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Skráin sem ExplorerQt geymir fyrir þennan valkost er ólæsileg. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Athugaðu stillingaskrá gáttarinnar og keyrðu síðan þetta í skeljarglugga: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Öryggisafritið passar ekki við skrána; af öryggisástæðum var stillingaskrá gáttarinnar ekki snert.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Stillingaskrá gáttarinnar notar nú þegar ExplorerQt, með breytingu sem gerð var í höndunum. Ekkert var skrifað og ExplorerQt mun ekki afturkalla þá breytingu.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Skráin var þegar komin aftur í fyrra horf. Gömul skrá ExplorerQt var hreinsuð.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Ekki tókst að kveikja (kóði: %1). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Ekki tókst að slökkva (kóði: %1). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Skrár sem vantar:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Skrá:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Kveikt: gluggi ExplorerQt verður notaður af forritum sem nota gáttina eftir að gáttin er endurræst.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Slökkt: stillingaskráin er komin aftur í fyrra horf.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Var þegar kveikt.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf byrjar nú þegar á explorerqt í FileChooser-línunni (gert í höndunum); ekkert var skrifað og við afturköllum ekkert.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Var ekki kveikt; ekkert að afturkalla.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Skrá ExplorerQt var eytt; portals.conf var ekki snert.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Ekki eru allar kerfisskrárnar (.portal, .service og keyrsluskrá bakenda) uppsettar: settu upp .deb-pakkann eða keyrðu scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf var breytt eftir að við skrifuðum það; við neitum að snerta það. Skoðaðu það í höndunum og notaðu síðan --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf er táknrænn tengill (stýrt af öðru verkfæri); við neitum að skipta honum út.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Ekki tókst að lesa portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf er stærra en 64 KiB; við neitum að breyta því.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal er til en er ekki mappa.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Stillingarnar innihalda FileChooser=none (notandinn slökkti á skráarvali); við neitum að breyta því.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Engin skrá ExplorerQt er til til að gleyma.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Skrá ExplorerQt var úrelt (skráin var þegar komin aftur í fyrra horf) og var eytt.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Annað ferli er að kveikja/slökkva á gáttinni núna; reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Ekki tókst að skrifa öryggisafrit af portals.conf; engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Ekki tókst að skrifa portals.conf; engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Ekki tókst að skrifa skrá ExplorerQt; engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Skrá ExplorerQt er ólæsileg; eyddu henni með --forget eftir að hafa athugað portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Öryggisafritið passar ekki við skrána; portals.conf var ekki snert.</translation>
     </message>
 </context>
 </TS>

@@ -2154,6 +2154,10 @@ They might be useful if those folders are created again.</source>
         <source>Escuro</source>
         <translation>Obscur</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Altri aplicationes</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7384,6 +7388,318 @@ Li elementes have diferent statu: null cose changea til que vu marca o desmarca.
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Trainar e lassar</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Li nómine del file ne es valid.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Li sintaxe del nómine del file, del nómine del directoria o del etiquette del volume es incorrect.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>File ne trovat.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Controla li nómine del file e tenta denov.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Li via ne existe.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Controla li via e tenta denov.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Locs de rete ancor ne es suportat in ti dialog.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Selecte un fólder, ne un file.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Scrive li via complet.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Un fólder con ti nómine ja existe.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nequo ha esset selectet.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Omni files</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Fólder:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Selecter fólder</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Nómine del file:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Gardar</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Aperter</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Tip del &amp;files:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Gardar quam</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Aperter</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Li via ne existe.
+Controla li via e tenta denov.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>File ne trovat.
+Controla li nómine del file e tenta denov.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 ja existe.
+Contenta vu remplazzar it?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Confirmar Gardar quam</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Retro</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Avan</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Locs recent</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Ad-sus</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Avan (Alt + Sagitte dextri)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(necun)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Barre de adresse</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Refrescar</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Refrescar (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Serchar</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Ordinar</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nov fólder</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Vistas</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Tallar</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Collar</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desfar</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refar</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Selecter omni</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Optiones</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Deleter</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Renominar</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietás</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Cluder</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra grand icones</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Grand icones</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Médie icones</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Poc icones</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detallies</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Serchar in %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Retro (Alt + Sagitte sinistri)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Retro a %1 (Alt + Sagitte sinistri)</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Li via ne es un fólder.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ti fólder es vacui.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Omni files (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Usar ti dialog in altri aplicationes</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Files del sistema:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Statu:</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Files del sistema</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Copiar comande</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Comande copiat.</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>ne installed</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>trovat</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>ne trovat</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>desactivat</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Files mancant:</translation>
     </message>
 </context>
 </TS>

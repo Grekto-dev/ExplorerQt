@@ -2230,6 +2230,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>У стилі Windows, перемальовані (вбудована, відповідає світлій/темній схемі; Fluent для ще не перемальованих піктограм)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Інші програми</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7899,6 +7903,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>Вивід</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Недійсне ім’я файлу.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Синтаксис імені файлу, імені каталогу або мітки тому неправильний.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Файл не знайдено.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Перевірте ім’я файлу та повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Шлях не існує.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Перевірте шлях і повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Мережеві розташування поки що не підтримуються в цьому діалозі.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Не вдалося вчасно перевірити це розташування.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Цей тип елемента (канал, сокет або пристрій) не можна вибрати тут.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Виберіть папку, а не файл.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Символи підстановки не приймаються під час вибору папки.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Введіть повний шлях.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Це ім’я належить папці.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Це посилання вказує на ціль, якої не існує.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Папка з такою назвою вже існує.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Забагато імен.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Нічого не вибрано.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Цей елемент неможливо замінити.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Цей елемент не є файлом, який можна відкрити.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Файл змінився після того, як вам поставили запитання.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Усі файли</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Так</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ні</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Папка:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Вибір папки</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Ім’я файлу:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Зберегти</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Відкрити</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>&amp;Тип файлів:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>Пере&amp;гляд папок</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Сховати папки</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Зберегти як</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Відкрити</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Шлях не існує.
+Перевірте шлях і повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Файл не знайдено.
+Перевірте ім’я файлу та повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Не вдалося отримати доступ до цього розташування.
+Перевірте шлях і повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 уже існує.
+Замінити його?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Підтвердження збереження як</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Вперед</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Нещодавні розташування</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Вгору</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Вперед (Alt + стрілка вправо)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(немає)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Адресний рядок</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Оновити</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Оновити (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Пошук</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Упорядкувати</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Нова папка</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Вигляд</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Вирізати</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Вставити</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Скасувати дію</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Повторити дію</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Вибрати все</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Область переходів</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Макет</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Параметри</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Видалити</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Перейменувати</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Видалити властивості</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Властивості</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Дуже великі піктограми</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Великі піктограми</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Середні піктограми</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Малі піктограми</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Список</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Подробиці</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Пошук у «%1»</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Назад (Alt + стрілка вліво)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Назад до «%1» (Alt + стрілка вліво)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Вгору до «%1» (Alt + стрілка вгору)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Вгору (Alt + стрілка вгору)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>У вас немає дозволу на доступ до цієї папки.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Цей шлях не є папкою.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Не вдалося відкрити цю папку.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Жоден елемент не відповідає вашому пошуку.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ця папка порожня.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Усі файли (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Використовувати цей діалог в інших програмах</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Наразі лише ExplorerQt використовує власний діалог відкриття та збереження. Якщо ввімкнути цей параметр, програми, які просять цей діалог у системного порталу файлів, показуватимуть діалог ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Це стосується лише програм, які використовують портал файлів: програм Flatpak, а також програм GTK або Qt з увімкненим порталом. Решта програм зберігає діалог, яким вони вже користуються, і наперед не можна дізнатися, чи використовує конкретна програма портал.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Це необов’язково й оборотно: ExplorerQt зберігає копію файлу конфігурації порталу (якщо він у вас уже був), змінює лише файл, указаний нижче, а після вимкнення повертає його в початковий стан. Нічого не записується, доки ви не ввімкнете. Дія набуває чинності негайно, не чекаючи натискання OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Системні файли:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Програма порталу:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Стан:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Файл, який буде змінено:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Системний файл, на якому ґрунтується цей параметр, змінився відтоді, як ви його ввімкнули. Щоб скопіювати нову версію, вимкніть і ввімкніть знову.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Увімкнути</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Системні файли</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Команда для встановлення системних файлів</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Копіювати команду</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Копіює команду, яка встановлює системні файли</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Команду скопійовано.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Перезапуск порталу</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Щоб зміна набула чинності, вийдіть із сеансу й увійдіть знову або виконайте цю команду в терміналі. ExplorerQt не перезапускає портал за вас (діалог, відкритий у цей момент, було б закрито).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Команда для перезапуску порталу</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Копіює команду, яка перезапускає портал</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>встановлено</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>неповні</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>не встановлено</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>знайдено</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>не знайдено</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>запис ExplorerQt нечитабельний</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>увімкнено</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>увімкнено, але файл було змінено іншою програмою (ExplorerQt його не чіпає)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>вимкнено</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Вимкнути</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Повертає діалог, яким програми користувалися раніше</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Використовує діалог ExplorerQt у програмах, які використовують портал файлів</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Недоступно: бракує системних файлів, див. нижче</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Бракує системних файлів, які з’єднують портал з ExplorerQt. Вони розташовані в /usr/share, і записувати в них може лише адміністратор, тому ExplorerQt їх не встановлює: він ніколи не використовує sudo й не пише в /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Системні файли існують, але програму порталу, на яку вони вказують, не знайдено. Повторний запуск наведеної нижче команди відтворює файл із правильним розташуванням. ExplorerQt ніколи не використовує sudo й не пише в /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Відкрийте термінал і виконайте наведену нижче команду: вона покаже, що збирається зробити, попросить вашого підтвердження і лише потім запитає у sudo ваш пароль. Потім поверніться сюди; стан оновиться, коли ви знову відкриєте «Параметри».</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Шлях, куди встановлено ExplorerQt, містить символи, які скрипт не приймає (пробіли, лапки або ..). Перемістіть встановлення на простіший шлях і знову відкрийте «Параметри».</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Не вдалося знайти скрипт portal-system-files.sh поруч із цією програмою. Пакет .deb уже встановлює ці файли; у копії без скрипта скористайтеся scripts/portal-system-files.sh з вихідного коду (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Не всі системні файли ExplorerQt встановлено. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Файл конфігурації порталу було змінено іншою програмою після того, як ExplorerQt його записав. Щоб не втратити ваші зміни, ExplorerQt нічого не чіпав.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Перевірте файл. Якщо ви хочете, щоб ExplorerQt забув те, що записав, не чіпаючи файл, виконайте в терміналі: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Файл конфігурації порталу є символічним посиланням (можливо, ним керує інший інструмент). ExplorerQt його не замінює. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Не вдалося прочитати файл конфігурації порталу (можливо, немає дозволу). Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Файл конфігурації порталу завеликий, щоб безпечно його редагувати. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>На місці папки конфігурації порталу є файл. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>У конфігурації порталу засіб вибору файлів навмисно вимкнено. ExplorerQt цього не змінює. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Інший процес зараз вмикає або вимикає цей параметр. Спробуйте ще раз за мить.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Не вдалося зберегти резервну копію файлу конфігурації порталу (можливо, немає дозволу). Через це нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Не вдалося записати файл (можливо, немає дозволу). Початковий файл не втрачено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Не вдалося записати запис ExplorerQt (можливо, немає дозволу). Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Запис, який ExplorerQt зберігає для цього параметра, нечитабельний. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Перевірте файл конфігурації порталу, а потім виконайте в терміналі: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Резервна копія не збігається із записом; з міркувань безпеки файл конфігурації порталу не чіпали.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Файл конфігурації порталу вже використовує ExplorerQt завдяки редагуванню вручну. Нічого не записано, і ExplorerQt не скасовуватиме цього редагування.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Файл уже повернувся до попереднього стану. Старий запис ExplorerQt очищено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Не вдалося ввімкнути (код: %1). Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Не вдалося вимкнути (код: %1). Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Відсутні файли:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Файл:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Увімкнено: діалог ExplorerQt використовуватимуть програми, що працюють через портал, після перезапуску порталу.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Вимкнено: файл конфігурації повернувся до попереднього стану.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Уже було ввімкнено.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf уже починається з explorerqt у рядку FileChooser (зроблено вручну); нічого не записано, і ми нічого не скасовуватимемо.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Не було ввімкнено; нічого скасовувати.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Запис ExplorerQt видалено; portals.conf не чіпали.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Не всі системні файли (.portal, .service і виконуваний файл бекенда) встановлено: встановіть пакет .deb або виконайте scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf було змінено після нашого запису; ми відмовляємося його чіпати. Перегляньте його вручну, а потім скористайтеся --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf є символічним посиланням (ним керує інший інструмент); ми відмовляємося його замінювати.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Не вдалося прочитати portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf більший за 64 KiB; ми відмовляємося його редагувати.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal існує, але не є папкою.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>У конфігурації є FileChooser=none (користувач вимкнув засіб вибору файлів); ми відмовляємося це змінювати.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Немає запису ExplorerQt, який можна було б забути.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Запис ExplorerQt було застарілим (файл уже повернувся до попереднього стану) і його видалено.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Інший процес зараз вмикає/вимикає портал; спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Не вдалося записати резервну копію portals.conf; нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Не вдалося записати portals.conf; нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Не вдалося записати запис ExplorerQt; нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Запис ExplorerQt нечитабельний; видаліть його за допомогою --forget після перевірки portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Резервна копія не збігається із записом; portals.conf не чіпали.</translation>
     </message>
 </context>
 </TS>

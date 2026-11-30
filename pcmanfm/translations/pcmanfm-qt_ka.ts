@@ -2229,6 +2229,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-ის სტილის, თავიდან დახატული (ჩაშენებული, მიჰყვება ღია/მუქ სქემას; Fluent ჯერ თავიდან დაუხატავი ხატულებისთვის)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>სხვა აპლიკაციები</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7894,6 +7898,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>გამოტანა</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>ფაილის სახელი არასწორია.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>ფაილის სახელის, დირექტორიის სახელის ან ტომის ჭდის სინტაქსი არასწორია.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>ფაილი ვერ მოიძებნა.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>შეამოწმეთ ფაილის სახელი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>ბილიკი არ არსებობს.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>შეამოწმეთ ბილიკი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>ქსელური მდებარეობები ამ დიალოგში ჯერ არ არის მხარდაჭერილი.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>ამ მდებარეობის დროულად შემოწმება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>ელემენტის ამ ტიპის (არხი, სოკეტი ან მოწყობილობა) არჩევა აქ შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>აირჩიეთ საქაღალდე და არა ფაილი.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>საქაღალდის არჩევისას შემცვლელი სიმბოლოები მიუღებელია.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>შეიყვანეთ სრული ბილიკი.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>ეს სახელი საქაღალდეს ეკუთვნის.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>ეს ბმული არარსებულ სამიზნეზე მიუთითებს.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>ამ სახელის მქონე საქაღალდე უკვე არსებობს.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>სახელები ძალიან ბევრია.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>არაფერი არჩეულა.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>ამ ელემენტის ჩანაცვლება შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>ეს ელემენტი არ არის ფაილი, რომლის გახსნაც შესაძლებელია.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>ფაილი შეიცვალა კითხვის დასმის შემდეგ.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>ყველა ფაილი</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;დიახ</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;არა</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;საქაღალდე:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>საქაღალდის არჩევა</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>ფაილის &amp;სახელი:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;შენახვა</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;გახსნა</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>ფაილის &amp;ტიპი:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>საქაღალდეების &amp;დათვალიერება</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>საქაღალდეების და&amp;მალვა</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>შენახვა როგორც</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>გახსნა</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>ბილიკი არ არსებობს.
+შეამოწმეთ ბილიკი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ფაილი ვერ მოიძებნა.
+შეამოწმეთ ფაილის სახელი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>ამ მდებარეობაზე წვდომა ვერ მოხერხდა.
+შეამოწმეთ ბილიკი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 უკვე არსებობს.
+გსურთ მისი ჩანაცვლება?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>შენახვის როგორც დადასტურება</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>უკან</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>წინ</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>ბოლო მდებარეობები</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>ზევით</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>წინ (Alt + მარჯვენა ისარი)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(არცერთი)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>მისამართის ზოლი</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>განახლება</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>განახლება (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>ძებნა</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>ორგანიზება</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>ახალი საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>ხედები</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>ამოჭრა</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>ჩასმა</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>დაბრუნება</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>გამეორება</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>ყველას მონიშვნა</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>ნავიგაციის არე</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>განლაგება</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>პარამეტრები</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>თვისებების წაშლა</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>თვისებები</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>დახურვა</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>ძალიან დიდი ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>დიდი ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>საშუალო ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>პატარა ხატულები</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>სია</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>ძებნა: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>უკან (Alt + მარცხენა ისარი)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>უკან: %1 (Alt + მარცხენა ისარი)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>ზევით: „%1“ (Alt + ზემოთ ისარი)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>ზევით (Alt + ზემოთ ისარი)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>ამ საქაღალდეზე წვდომის უფლება არ გაქვთ.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>ბილიკი არ არის საქაღალდე.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>ამ საქაღალდის გახსნა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>თქვენს ძიებას არცერთი ელემენტი არ შეესაბამება.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>ეს საქაღალდე ცარიელია.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>ყველა ფაილი (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>ამ დიალოგის გამოყენება სხვა აპლიკაციებში</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>ამჟამად მხოლოდ ExplorerQt იყენებს საკუთარ გახსნისა და შენახვის დიალოგს. ამ პარამეტრის ჩართვისას აპლიკაციები, რომლებიც ამ დიალოგს სისტემის ფაილების პორტალს სთხოვენ, ExplorerQt-ის დიალოგს აჩვენებენ.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>ეს მხოლოდ იმ აპლიკაციებს ეხება, რომლებიც ფაილების პორტალს იყენებენ: Flatpak-ის აპლიკაციებს და GTK ან Qt აპლიკაციებს ჩართული პორტალით. დანარჩენები ინარჩუნებენ დიალოგს, რომელსაც უკვე იყენებენ, და წინასწარ ვერ გაიგებთ, იყენებს თუ არა კონკრეტული აპლიკაცია პორტალს.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>ეს არჩევითია და შექცევადი: ExplorerQt ინახავს პორტალის კონფიგურაციის ფაილის ასლს (თუ უკვე გქონდათ), ცვლის მხოლოდ ქვემოთ მითითებულ ფაილს და გამორთვისას აბრუნებს ისე, როგორც იყო. ჩართვამდე არაფერი იწერება. მოქმედება მაშინვე ძალაში შედის, OK-ს დაჭერის მოლოდინის გარეშე.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>სისტემის ფაილები:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>პორტალის პროგრამა:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>მდგომარეობა:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>ფაილი, რომელიც შეიცვლება:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>სისტემის ფაილი, რომელსაც ეს პარამეტრი ეფუძნებოდა, ჩართვის შემდეგ შეიცვალა. ახალი ვერსიის დასაკოპირებლად გამორთეთ და კვლავ ჩართეთ.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>ჩართვა</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>სისტემის ფაილები</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>სისტემის ფაილების დაყენების ბრძანება</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>ბრძანების კოპირება</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>აკოპირებს ბრძანებას, რომელიც სისტემის ფაილებს აყენებს</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>ბრძანება დაკოპირდა.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>პორტალის გადატვირთვა</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>ცვლილების ძალაში შესასვლელად გამოდით სისტემიდან და ხელახლა შედით, ან გაუშვით ეს ბრძანება ტერმინალში. ExplorerQt პორტალს თქვენ მაგივრად არ გადატვირთავს (იმ მომენტში გახსნილი დიალოგი დაიხურებოდა).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>პორტალის გადატვირთვის ბრძანება</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>აკოპირებს ბრძანებას, რომელიც პორტალს ხელახლა ჩართავს</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>დაყენებულია</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>არასრულია</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>დაყენებული არ არის</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>ნაპოვნია</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>ვერ მოიძებნა</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt-ის ჩანაწერი არ იკითხება</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ჩართულია</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ჩართულია, მაგრამ ფაილი სხვა პროგრამამ შეცვალა (ExplorerQt მას არ ეხება)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>გამორთულია</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>გამორთვა</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>აბრუნებს დიალოგს, რომელსაც აპლიკაციები ადრე იყენებდნენ</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>იყენებს ExplorerQt-ის დიალოგს იმ აპლიკაციებში, რომლებიც ფაილების პორტალს იყენებენ</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>მიუწვდომელია: სისტემის ფაილები აკლია, იხილეთ ქვემოთ</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>აკლია სისტემის ფაილები, რომლებიც პორტალს ExplorerQt-თან აკავშირებს. ისინი /usr/share-შია და მათში ჩაწერა მხოლოდ ადმინისტრატორს შეუძლია, ამიტომ ExplorerQt მათ არ აყენებს: ის არასდროს იყენებს sudo-ს და არ წერს /usr-ში.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>სისტემის ფაილები არსებობს, მაგრამ პორტალის პროგრამა, რომელზეც ისინი მიუთითებენ, ვერ მოიძებნა. ქვემოთ მოცემული ბრძანების ხელახლა გაშვება ფაილს სწორი მდებარეობით თავიდან შექმნის. ExplorerQt არასდროს იყენებს sudo-ს და არ წერს /usr-ში.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>გახსენით ტერმინალი და გაუშვით ქვემოთ მოცემული ბრძანება: ის გაჩვენებთ, რას გააკეთებს, თქვენს დადასტურებას მოითხოვს და მხოლოდ ამის შემდეგ სთხოვს sudo-ს თქვენს პაროლს. შემდეგ აქ დაბრუნდით; მდგომარეობა განახლდება პარამეტრების ხელახლა გახსნისას.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ბილიკი, სადაც ExplorerQt არის დაყენებული, შეიცავს სიმბოლოებს, რომლებსაც სკრიპტი არ იღებს (ჰარები, ბრჭყალები ან ..). გადაიტანეთ დაყენება მარტივ ბილიკზე და ხელახლა გახსენით პარამეტრები.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>ამ პროგრამის გვერდით სკრიპტი portal-system-files.sh ვერ მოვძებნე. .deb პაკეტი ამ ფაილებს უკვე აყენებს; სკრიპტის გარეშე არსებულ ასლში გამოიყენეთ scripts/portal-system-files.sh საწყისი კოდიდან (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt-ის სისტემის ფაილები ყველა დაყენებული არ არის. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>პორტალის კონფიგურაციის ფაილი სხვა პროგრამამ შეცვალა მას შემდეგ, რაც ExplorerQt-მა ჩაწერა. თქვენი ცვლილებების დაკარგვის თავიდან ასაცილებლად ExplorerQt-ს არაფერს შეხებია.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>შეამოწმეთ ფაილი. თუ გსურთ, რომ ExplorerQt-მა დაივიწყოს ჩაწერილი, ფაილის შეხების გარეშე, გაუშვით ტერმინალში: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>პორტალის კონფიგურაციის ფაილი სიმბოლური ბმულია (შესაძლოა, სხვა ხელსაწყო მართავს). ExplorerQt მას არ ანაცვლებს. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>პორტალის კონფიგურაციის ფაილის წაკითხვა ვერ მოხერხდა (შესაძლოა, უფლება არ არის). არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>პორტალის კონფიგურაციის ფაილი ძალიან დიდია უსაფრთხოდ სარედაქტიროდ. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>პორტალის კონფიგურაციის საქაღალდის ადგილას ფაილია. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>პორტალის კონფიგურაციაში ფაილების ამომრჩევი განზრახ არის გამორთული. ExplorerQt ამას არ ცვლის. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>სხვა პროცესი ახლა ამას რთავს ან თიშავს. სცადეთ ცოტა ხანში ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>პორტალის კონფიგურაციის ფაილის სარეზერვო ასლის შენახვა ვერ მოხერხდა (შესაძლოა, უფლება არ არის). ამიტომ არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>ფაილის ჩაწერა ვერ მოხერხდა (შესაძლოა, უფლება არ არის). ორიგინალი ფაილი არ დაკარგულა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt-ის ჩანაწერის ჩაწერა ვერ მოხერხდა (შესაძლოა, უფლება არ არის). არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ჩანაწერი, რომელსაც ExplorerQt ამ პარამეტრისთვის ინახავს, არ იკითხება. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>შეამოწმეთ პორტალის კონფიგურაციის ფაილი და შემდეგ გაუშვით ტერმინალში: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>სარეზერვო ასლი ჩანაწერს არ ემთხვევა; უსაფრთხოებისთვის პორტალის კონფიგურაციის ფაილს არ შეხებიან.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>პორტალის კონფიგურაციის ფაილი ExplorerQt-ს უკვე იყენებს ხელით შესრულებული რედაქტირებით. არაფერი ჩაწერილა და ExplorerQt ამ რედაქტირებას არ გააუქმებს.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>ფაილი უკვე დაბრუნებულიყო ძველ მდგომარეობაში. ExplorerQt-ის ძველი ჩანაწერი გასუფთავდა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>ჩართვა ვერ მოხერხდა (კოდი: %1). არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>გამორთვა ვერ მოხერხდა (კოდი: %1). არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>ფაილები, რომლებიც აკლია:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>ფაილი:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>ჩართულია: ExplorerQt-ის დიალოგს პორტალის გადატვირთვის შემდეგ გამოიყენებენ აპლიკაციები, რომლებიც პორტალს იყენებენ.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>გამორთულია: კონფიგურაციის ფაილი დაუბრუნდა ძველ მდგომარეობას.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>უკვე ჩართული იყო.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf უკვე იწყება explorerqt-ით FileChooser-ის ხაზზე (ხელით გაკეთებულია); არაფერი ჩაწერილა და ჩვენ არაფერს გავაუქმებთ.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>ჩართული არ იყო; გასაუქმებელი არაფერია.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt-ის ჩანაწერი წაიშალა; portals.conf-ს არ შეხებიან.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>სისტემის ფაილები (.portal, .service და ბექენდის შესრულებადი ფაილი) ყველა დაყენებული არ არის: დააყენეთ .deb პაკეტი ან გაუშვით scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf შეიცვალა ჩვენი ჩაწერის შემდეგ; მასზე შეხებაზე უარს ვამბობთ. გადახედეთ ხელით და შემდეგ გამოიყენეთ --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf სიმბოლური ბმულია (სხვა ხელსაწყო მართავს); მის ჩანაცვლებაზე უარს ვამბობთ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf-ის წაკითხვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 KiB-ზე დიდია; მის რედაქტირებაზე უარს ვამბობთ.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal არსებობს, მაგრამ საქაღალდე არ არის.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>კონფიგურაციაში არის FileChooser=none (მომხმარებელმა ფაილების ამომრჩევი გამორთო); მის შეცვლაზე უარს ვამბობთ.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>ExplorerQt-ის დასავიწყებელი ჩანაწერი არ არის.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt-ის ჩანაწერი მოძველებული იყო (ფაილი უკვე დაბრუნებულიყო ძველ მდგომარეობაში) და წაიშალა.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>სხვა პროცესი ახლა პორტალს რთავს/თიშავს; სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf-ის სარეზერვო ასლის ჩაწერა ვერ მოხერხდა; არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf-ის ჩაწერა ვერ მოხერხდა; არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt-ის ჩანაწერის ჩაწერა ვერ მოხერხდა; არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt-ის ჩანაწერი არ იკითხება; წაშალეთ --forget-ით portals.conf-ის შემოწმების შემდეგ.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>სარეზერვო ასლი ჩანაწერს არ ემთხვევა; portals.conf-ს არ შეხებიან.</translation>
     </message>
 </context>
 </TS>

@@ -2230,6 +2230,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-शैली, दोबारा बनाई गई (अंतर्निहित, हल्की/गहरी योजना का अनुसरण करती है; जिन आइकन को अभी दोबारा नहीं बनाया गया है उनके लिए Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>अन्य ऐप्स</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7890,6 +7894,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>आउटपुट</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>फ़ाइल का नाम मान्य नहीं है.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>फ़ाइल नाम, निर्देशिका नाम या वॉल्यूम लेबल का सिंटैक्स गलत है.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>फ़ाइल नहीं मिली.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>फ़ाइल का नाम जाँचें और फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>पथ मौजूद नहीं है.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>पथ जाँचें और फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>इस डायलॉग में नेटवर्क स्थान अभी समर्थित नहीं हैं.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>इस स्थान की जाँच समय पर नहीं हो सकी.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>इस प्रकार का आइटम (पाइप, सॉकेट या डिवाइस) यहाँ नहीं चुना जा सकता.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>फ़ाइल नहीं, कोई फ़ोल्डर चुनें.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>फ़ोल्डर चुनते समय वाइल्डकार्ड स्वीकार नहीं किए जाते.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>पूरा पथ लिखें.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>यह नाम किसी फ़ोल्डर का है.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>यह लिंक ऐसे लक्ष्य की ओर इशारा करता है जो मौजूद नहीं है.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>इस नाम का फ़ोल्डर पहले से मौजूद है.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>बहुत अधिक नाम हैं.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>कुछ भी नहीं चुना गया.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>इस आइटम को बदला नहीं जा सकता.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>यह आइटम ऐसी फ़ाइल नहीं है जिसे खोला जा सके.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>आपसे पूछे जाने के बाद फ़ाइल बदल गई.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>सभी फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>हाँ (&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>नहीं (&amp;N)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>फ़ोल्डर (&amp;F):</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>फ़ोल्डर चुनें</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>फ़ाइल नाम (&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>सहेजें (&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>खोलें (&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>फ़ाइल का प्रकार (&amp;T):</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>फ़ोल्डर ब्राउज़ करें (&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>फ़ोल्डर छिपाएँ (&amp;H)</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>इस रूप में सहेजें</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>खोलें</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>पथ मौजूद नहीं है.
+पथ जाँचें और फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>फ़ाइल नहीं मिली.
+फ़ाइल का नाम जाँचें और फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>इस स्थान तक पहुँचा नहीं जा सका.
+पथ जाँचें और फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 पहले से मौजूद है.
+क्या आप इसे बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>इस रूप में सहेजने की पुष्टि करें</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>पीछे</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>आगे</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>हाल के स्थान</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>ऊपर</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>आगे (Alt + दायाँ तीर)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(कोई नहीं)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>पता बार</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>रीफ़्रेश करें</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>रीफ़्रेश करें (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>खोजें</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>व्यवस्थित करें</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>नया फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>दृश्य</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>कट करें</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>पूर्ववत करें</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>फिर से करें</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>सभी चुनें</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>नेविगेशन फलक</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>लेआउट</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>विकल्प</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>गुण हटाएँ</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>अतिरिक्त बड़े आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>बड़े आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>मध्यम आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>छोटे आइकन</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>सूची</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 में खोजें</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>पीछे (Alt + बायाँ तीर)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1 पर वापस जाएँ (Alt + बायाँ तीर)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; तक ऊपर जाएँ (Alt + ऊपर तीर)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>ऊपर (Alt + ऊपर तीर)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>आपके पास इस फ़ोल्डर तक पहुँचने की अनुमति नहीं है.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>यह पथ कोई फ़ोल्डर नहीं है.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>यह फ़ोल्डर खोला नहीं जा सका.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>कोई आइटम आपकी खोज से मेल नहीं खाता.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>यह फ़ोल्डर खाली है.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>सभी फ़ाइलें (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>इस डायलॉग का उपयोग अन्य ऐप्स में करें</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>फ़िलहाल केवल ExplorerQt ही अपने खोलें और सहेजें डायलॉग का उपयोग करता है. यह विकल्प चालू करने पर, जो ऐप्स सिस्टम फ़ाइल पोर्टल से वह डायलॉग माँगते हैं, वे ExplorerQt वाला डायलॉग दिखाएँगे.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>यह केवल उन ऐप्स पर लागू होता है जो फ़ाइल पोर्टल का उपयोग करते हैं: Flatpak ऐप्स, और पोर्टल चालू किए हुए GTK या Qt ऐप्स. अन्य सभी ऐप्स अपना मौजूदा डायलॉग ही रखते हैं, और पहले से यह जानने का कोई तरीका नहीं है कि कोई खास ऐप पोर्टल का उपयोग करता है या नहीं.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>यह वैकल्पिक और पूर्ववत करने योग्य है: ExplorerQt पोर्टल कॉन्फ़िगरेशन फ़ाइल की एक प्रति रखता है (यदि आपके पास पहले से थी), केवल नीचे दिखाई गई फ़ाइल को बदलता है और इसे बंद करने पर उसे पहले जैसा लौटा देता है. इसे चालू करने तक कुछ भी नहीं लिखा जाता. यह कार्रवाई ठीक है दबाए बिना तुरंत प्रभावी हो जाती है.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>सिस्टम फ़ाइलें:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>पोर्टल प्रोग्राम:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>स्थिति:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>जो फ़ाइल बदली जाएगी:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>जिस सिस्टम फ़ाइल पर यह सेटिंग आधारित थी, वह इसे चालू करने के बाद बदल गई है. नया संस्करण कॉपी करने के लिए, इसे बंद करके फिर से चालू करें.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>चालू करें</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>सिस्टम फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>सिस्टम फ़ाइलें इंस्टॉल करने का कमांड</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>कमांड कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>वह कमांड कॉपी करता है जो सिस्टम फ़ाइलें इंस्टॉल करता है</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>कमांड कॉपी हो गया.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>पोर्टल का पुनः आरंभ</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>बदलाव प्रभावी होने के लिए, साइन आउट करके दोबारा साइन इन करें, या टर्मिनल में यह कमांड चलाएँ. ExplorerQt आपके लिए पोर्टल को पुनः आरंभ नहीं करता (उस समय खुला कोई डायलॉग बंद हो जाएगा).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>पोर्टल को पुनः आरंभ करने का कमांड</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>वह कमांड कॉपी करता है जो पोर्टल को पुनः आरंभ करता है</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>इंस्टॉल है</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>अधूरा</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>इंस्टॉल नहीं है</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>मिली</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>नहीं मिली</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt का रिकॉर्ड पढ़ने योग्य नहीं है</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>चालू, लेकिन फ़ाइल किसी अन्य प्रोग्राम द्वारा बदली गई थी (ExplorerQt उसे नहीं छूता)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>ऐप्स पहले जो डायलॉग उपयोग करते थे, उस पर वापस जाता है</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>फ़ाइल पोर्टल का उपयोग करने वाले ऐप्स में ExplorerQt का डायलॉग उपयोग करता है</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>अनुपलब्ध: सिस्टम फ़ाइलें गायब हैं, नीचे देखें</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>पोर्टल को ExplorerQt से जोड़ने वाली सिस्टम फ़ाइलें गायब हैं. वे /usr/share में रहती हैं और केवल व्यवस्थापक ही उनमें लिख सकता है, इसलिए ExplorerQt उन्हें इंस्टॉल नहीं करता: वह कभी sudo का उपयोग नहीं करता और /usr में नहीं लिखता.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>सिस्टम फ़ाइलें मौजूद हैं, लेकिन वे जिस पोर्टल प्रोग्राम की ओर इशारा करती हैं, वह नहीं मिला. नीचे दिया गया कमांड फिर से चलाने पर फ़ाइल सही स्थान के साथ दोबारा बन जाती है. ExplorerQt कभी sudo का उपयोग नहीं करता और /usr में नहीं लिखता.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>टर्मिनल खोलें और नीचे दिया गया कमांड चलाएँ: वह दिखाता है कि वह क्या करने वाला है, आपकी पुष्टि माँगता है, और उसके बाद ही sudo से आपका पासवर्ड माँगता है. फिर यहाँ लौट आएँ; वरीयताएँ दोबारा खोलने पर स्थिति रीफ़्रेश हो जाती है.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>जिस पथ पर ExplorerQt इंस्टॉल है, उसमें ऐसे वर्ण हैं जिन्हें स्क्रिप्ट स्वीकार नहीं करती (रिक्त स्थान, उद्धरण चिह्न या ..). इंस्टॉलेशन को किसी सरल पथ पर ले जाएँ और वरीयताएँ फिर से खोलें.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>इस प्रोग्राम के बगल में portal-system-files.sh स्क्रिप्ट नहीं मिली. .deb पैकेज ये फ़ाइलें पहले ही इंस्टॉल कर देता है; स्क्रिप्ट के बिना किसी प्रति में, सोर्स कोड से scripts/portal-system-files.sh का उपयोग करें (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt की सभी सिस्टम फ़ाइलें इंस्टॉल नहीं हैं. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>ExplorerQt द्वारा लिखे जाने के बाद पोर्टल कॉन्फ़िगरेशन फ़ाइल किसी अन्य प्रोग्राम द्वारा बदली गई. आपके बदलाव न खोएँ, इसलिए ExplorerQt ने सब कुछ वैसा ही छोड़ दिया.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>फ़ाइल जाँचें. यदि आप चाहते हैं कि ExplorerQt फ़ाइल को छुए बिना अपना दर्ज किया हुआ रिकॉर्ड भुला दे, तो टर्मिनल में यह चलाएँ: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन फ़ाइल एक सिंबॉलिक लिंक है (शायद किसी अन्य टूल द्वारा प्रबंधित). ExplorerQt उसे नहीं बदलता. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन फ़ाइल पढ़ी नहीं जा सकी (शायद अनुमति नहीं है). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन फ़ाइल सुरक्षित रूप से संपादित करने के लिए बहुत बड़ी है. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>जहाँ पोर्टल कॉन्फ़िगरेशन फ़ोल्डर होना चाहिए, वहाँ एक फ़ाइल है. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन में फ़ाइल चयनकर्ता जानबूझकर बंद किया गया है. ExplorerQt इसे नहीं बदलता. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>कोई दूसरी प्रक्रिया अभी इसे चालू या बंद कर रही है. थोड़ी देर बाद फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन फ़ाइल की बैकअप प्रति सहेजी नहीं जा सकी (शायद अनुमति नहीं है). इसलिए कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>फ़ाइल लिखी नहीं जा सकी (शायद अनुमति नहीं है). मूल फ़ाइल नहीं खोई.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt का रिकॉर्ड लिखा नहीं जा सका (शायद अनुमति नहीं है). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>इस विकल्प के लिए ExplorerQt जो रिकॉर्ड रखता है, वह पढ़ने योग्य नहीं है. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन फ़ाइल जाँचें और फिर टर्मिनल में यह चलाएँ: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>बैकअप प्रति रिकॉर्ड से मेल नहीं खाती; सुरक्षा के लिए पोर्टल कॉन्फ़िगरेशन फ़ाइल को छुआ नहीं गया.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>पोर्टल कॉन्फ़िगरेशन फ़ाइल पहले से ही हाथ से किए गए संपादन के ज़रिए ExplorerQt का उपयोग करती है. कुछ भी नहीं लिखा गया और ExplorerQt उस संपादन को पूर्ववत नहीं करेगा.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>फ़ाइल पहले ही पहले जैसी हो चुकी थी. ExplorerQt का पुराना रिकॉर्ड साफ़ कर दिया गया.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>चालू नहीं किया जा सका (कोड: %1). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>बंद नहीं किया जा सका (कोड: %1). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>गायब फ़ाइलें:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>फ़ाइल:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>सक्षम किया गया: पोर्टल के पुनः आरंभ होने के बाद, पोर्टल का उपयोग करने वाले ऐप्स ExplorerQt का डायलॉग उपयोग करेंगे.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>अक्षम किया गया: कॉन्फ़िगरेशन फ़ाइल पहले जैसी हो गई है.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>यह पहले से सक्षम था.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf में FileChooser पंक्ति पहले से explorerqt से शुरू होती है (हाथ से की गई); कुछ भी नहीं लिखा गया और हम कुछ भी पूर्ववत नहीं करेंगे.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>यह सक्षम नहीं था; पूर्ववत करने के लिए कुछ नहीं है.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt का रिकॉर्ड हटा दिया गया; portals.conf को छुआ नहीं गया.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>सभी सिस्टम फ़ाइलें (.portal, .service और बैकएंड एक्ज़ीक्यूटेबल) इंस्टॉल नहीं हैं: .deb पैकेज इंस्टॉल करें या scripts/portal-system-files.sh install चलाएँ.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>हमारे लिखने के बाद portals.conf बदल दी गई; हम उसे छूने से इनकार करते हैं. उसे हाथ से जाँचें और फिर --forget का उपयोग करें.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf एक सिंबॉलिक लिंक है (किसी अन्य टूल द्वारा प्रबंधित); हम उसे बदलने से इनकार करते हैं.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf पढ़ी नहीं जा सकी.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 KiB से बड़ी है; हम उसे संपादित करने से इनकार करते हैं.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal मौजूद है लेकिन फ़ोल्डर नहीं है.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>कॉन्फ़िगरेशन में FileChooser=none है (उपयोगकर्ता ने फ़ाइल चयनकर्ता बंद किया है); हम इसे बदलने से इनकार करते हैं.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>भुलाने के लिए ExplorerQt का कोई रिकॉर्ड नहीं है.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt का रिकॉर्ड पुराना हो चुका था (फ़ाइल पहले ही पहले जैसी हो चुकी थी) और उसे हटा दिया गया.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>कोई दूसरी प्रक्रिया अभी पोर्टल को सक्षम/अक्षम कर रही है; फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf की बैकअप प्रति लिखी नहीं जा सकी; कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf लिखी नहीं जा सकी; कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt का रिकॉर्ड लिखा नहीं जा सका; कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt का रिकॉर्ड पढ़ने योग्य नहीं है; portals.conf जाँचने के बाद इसे --forget से हटाएँ.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>बैकअप प्रति रिकॉर्ड से मेल नहीं खाती; portals.conf को छुआ नहीं गया.</translation>
     </message>
 </context>
 </TS>

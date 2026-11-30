@@ -2230,6 +2230,10 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>W stylu Windows, przerysowane (wbudowane, zgodne z jasnym/ciemnym motywem; Fluent dla ikon jeszcze nieprzerysowanych)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Inne aplikacje</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7899,6 +7903,675 @@ Niezmienione elementy: %1 z %2 (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Dane wyjściowe</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Nazwa pliku jest nieprawidłowa.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Składnia nazwy pliku, nazwy katalogu lub etykiety woluminu jest niepoprawna.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Nie znaleziono pliku.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Sprawdź nazwę pliku i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Ścieżka nie istnieje.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Sprawdź ścieżkę i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Lokalizacje sieciowe nie są jeszcze obsługiwane w tym oknie dialogowym.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Nie udało się sprawdzić tej lokalizacji w odpowiednim czasie.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Tego typu elementu (potoku, gniazda lub urządzenia) nie można tutaj wybrać.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Wybierz folder, a nie plik.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Symbole wieloznaczne nie są akceptowane podczas wybierania folderu.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Wpisz pełną ścieżkę.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Ta nazwa należy do folderu.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>To łącze wskazuje nieistniejący element docelowy.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Folder o tej nazwie już istnieje.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Podano zbyt wiele nazw.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nic nie wybrano.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Tego elementu nie można zastąpić.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Ten element nie jest plikiem, który można otworzyć.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Plik został zmieniony po wyświetleniu pytania.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Wszystkie pliki</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Tak</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nie</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>Fo&amp;lder:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Wybierz folder</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Nazwa pliku:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Zapisz</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Otwórz</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Pliki &amp;typu:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Przeglądaj foldery</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Ukryj foldery</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Zapisz jako</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Otwórz</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Ścieżka nie istnieje.
+Sprawdź ścieżkę i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Nie znaleziono pliku.
+Sprawdź nazwę pliku i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Nie udało się uzyskać dostępu do tej lokalizacji.
+Sprawdź ścieżkę i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 już istnieje.
+Czy chcesz go zamienić?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Potwierdź zapisywanie jako</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Wstecz</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Do przodu</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Ostatnie lokalizacje</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>W górę</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Do przodu (Alt + Strzałka w prawo)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(brak)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Pasek adresu</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Odśwież</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Odśwież (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Wyszukaj</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organizuj</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nowy folder</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Widoki</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Wytnij</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiuj</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Wklej</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Cofnij</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ponów</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Zaznacz wszystko</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Okienko nawigacji</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Układ</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcje</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Zmień nazwę</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Usuń właściwości</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Właściwości</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zamknij</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Bardzo duże ikony</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Duże ikony</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Średnie ikony</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Małe ikony</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Szczegóły</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Szukaj: %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Wstecz (Alt + Strzałka w lewo)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Wstecz do: %1 (Alt + Strzałka w lewo)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>W górę do „%1” (Alt + Strzałka w górę)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>W górę (Alt + Strzałka w górę)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Nie masz uprawnień dostępu do tego folderu.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Ta ścieżka nie jest folderem.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Nie udało się otworzyć tego folderu.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Żadne elementy nie pasują do wyszukiwania.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ten folder jest pusty.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Wszystkie pliki (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Używaj tego okna dialogowego w innych aplikacjach</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Obecnie tylko ExplorerQt używa własnego okna dialogowego Otwórz i Zapisz. Po włączeniu tej opcji aplikacje, które poproszą systemowy portal plików o takie okno, wyświetlą okno ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Dotyczy to tylko aplikacji korzystających z portalu plików: aplikacji Flatpak oraz aplikacji GTK lub Qt z włączonym portalem. Pozostałe aplikacje zachowują okno dialogowe, którego już używają, a nie ma sposobu, aby z góry wiedzieć, czy dana aplikacja korzysta z portalu.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Jest to opcjonalne i odwracalne: ExplorerQt przechowuje kopię pliku konfiguracji portalu (jeśli już go miałeś), zmienia tylko plik pokazany poniżej, a po wyłączeniu przywraca go do poprzedniego stanu. Nic nie jest zapisywane, dopóki tego nie włączysz. Akcja działa natychmiast, bez czekania na OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Pliki systemowe:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Program portalu:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stan:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Plik, który zostanie zmieniony:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Plik systemowy, na którym oparto to ustawienie, zmienił się od czasu jego włączenia. Aby skopiować nową wersję, wyłącz je i włącz ponownie.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Włącz</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Pliki systemowe</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Polecenie instalujące pliki systemowe</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopiuj polecenie</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopiuje polecenie instalujące pliki systemowe</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Skopiowano polecenie.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Restart portalu</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Aby zmiana zaczęła działać, wyloguj się i zaloguj ponownie albo uruchom to polecenie w terminalu. ExplorerQt nie uruchamia ponownie portalu za Ciebie (otwarte w tym momencie okno dialogowe zostałoby zamknięte).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Polecenie restartujące portal</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopiuje polecenie restartujące portal</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>zainstalowane</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>niekompletne</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>niezainstalowane</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>znaleziono</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>nie znaleziono</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>rekord ExplorerQt jest nieczytelny</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>włączone</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>włączone, ale plik został zmieniony przez inny program (ExplorerQt go nie rusza)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>wyłączone</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Wyłącz</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Wraca do okna dialogowego, którego aplikacje używały wcześniej</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Używa okna dialogowego ExplorerQt w aplikacjach korzystających z portalu plików</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Niedostępne: brakuje plików systemowych, zobacz poniżej</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Brakuje plików systemowych łączących portal z ExplorerQt. Znajdują się w /usr/share i tylko administrator może w nich zapisywać, dlatego ExplorerQt ich nie instaluje: nigdy nie używa sudo ani nie zapisuje w /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Pliki systemowe istnieją, ale nie znaleziono programu portalu, na który wskazują. Ponowne uruchomienie poniższego polecenia odtworzy plik z właściwą lokalizacją. ExplorerQt nigdy nie używa sudo ani nie zapisuje w /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Otwórz terminal i uruchom poniższe polecenie: pokaże, co zamierza zrobić, poprosi o potwierdzenie i dopiero wtedy poprosi sudo o hasło. Następnie wróć tutaj; stan odświeży się po ponownym otwarciu Preferencji.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Ścieżka, w której zainstalowano ExplorerQt, zawiera znaki nieakceptowane przez skrypt (spacje, cudzysłowy lub ..). Przenieś instalację do prostej ścieżki i ponownie otwórz Preferencje.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Nie znaleziono skryptu portal-system-files.sh obok tego programu. Pakiet .deb już instaluje te pliki; w kopii bez skryptu użyj scripts/portal-system-files.sh z kodu źródłowego (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Nie wszystkie pliki systemowe ExplorerQt są zainstalowane. Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Plik konfiguracji portalu został zmieniony przez inny program po tym, jak zapisał go ExplorerQt. Aby nie utracić Twoich zmian, ExplorerQt niczego nie ruszył.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Sprawdź plik. Jeśli chcesz, aby ExplorerQt zapomniał to, co zapisał, bez ruszania pliku, uruchom to w terminalu: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Plik konfiguracji portalu jest dowiązaniem symbolicznym (być może zarządzanym przez inne narzędzie). ExplorerQt go nie zastępuje. Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Nie udało się odczytać pliku konfiguracji portalu (może brak uprawnień). Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Plik konfiguracji portalu jest zbyt duży, aby można go było bezpiecznie edytować. Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>W miejscu, gdzie powinien być folder konfiguracji portalu, znajduje się plik. Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Konfiguracja portalu celowo ma wyłączony wybór plików. ExplorerQt tego nie zmienia. Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Inny proces właśnie włącza lub wyłącza tę opcję. Spróbuj ponownie za chwilę.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Nie udało się zapisać kopii zapasowej pliku konfiguracji portalu (może brak uprawnień). Z tego powodu nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Nie udało się zapisać pliku (może brak uprawnień). Oryginalny plik nie został utracony.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Nie udało się zapisać rekordu ExplorerQt (może brak uprawnień). Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Rekord, który ExplorerQt przechowuje dla tej opcji, jest nieczytelny. Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Sprawdź plik konfiguracji portalu, a następnie uruchom to w terminalu: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Kopia zapasowa nie zgadza się z rekordem; dla bezpieczeństwa plik konfiguracji portalu nie został ruszony.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Plik konfiguracji portalu już używa ExplorerQt, dzięki ręcznej edycji. Nic nie zapisano, a ExplorerQt nie cofnie tej edycji.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Plik już wrócił do stanu sprzed zmian. Stary rekord ExplorerQt został wyczyszczony.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Nie udało się włączyć (kod: %1). Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Nie udało się wyłączyć (kod: %1). Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Brakujące pliki:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Plik:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Włączono: aplikacje korzystające z portalu będą używać okna dialogowego ExplorerQt po ponownym uruchomieniu portalu.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Wyłączono: plik konfiguracji wrócił do poprzedniego stanu.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Było już włączone.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf już zaczyna się od explorerqt w wierszu FileChooser (ręcznie); nic nie zapisano i niczego nie cofniemy.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nie było włączone; nie ma czego cofać.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Rekord ExplorerQt został usunięty; portals.conf nie został ruszony.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Nie wszystkie pliki systemowe (.portal, .service i plik wykonywalny backendu) są zainstalowane: zainstaluj pakiet .deb lub uruchom scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf został zmieniony po tym, jak go zapisaliśmy; odmawiamy jego ruszania. Przejrzyj go ręcznie, a następnie użyj --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf jest dowiązaniem symbolicznym (zarządzanym przez inne narzędzie); odmawiamy jego zastąpienia.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Nie udało się odczytać portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf jest większy niż 64 KiB; odmawiamy jego edycji.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal istnieje, ale nie jest folderem.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfiguracja ma FileChooser=none (użytkownik wyłączył wybór plików); odmawiamy zmiany tego.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Nie ma rekordu ExplorerQt do zapomnienia.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Rekord ExplorerQt był nieaktualny (plik już wrócił do poprzedniego stanu) i został usunięty.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Inny proces właśnie włącza lub wyłącza portal; spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Nie udało się zapisać kopii zapasowej portals.conf; nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Nie udało się zapisać portals.conf; nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Nie udało się zapisać rekordu ExplorerQt; nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Rekord ExplorerQt jest nieczytelny; usuń go za pomocą --forget po sprawdzeniu portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Kopia zapasowa nie zgadza się z rekordem; portals.conf nie został ruszony.</translation>
     </message>
 </context>
 </TS>

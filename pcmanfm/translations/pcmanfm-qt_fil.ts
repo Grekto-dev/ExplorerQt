@@ -2203,6 +2203,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-style, iginuhit muli (built-in, sumusunod sa light/dark na scheme; Fluent para sa mga icon na hindi pa iginuguhit muli)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Iba pang app</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7392,6 +7396,651 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>I-drag at i-drop</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Hindi valid ang pangalan ng file.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Mali ang syntax ng pangalan ng file, pangalan ng direktoryo, o label ng volume.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Hindi nahanap ang file.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Tingnan ang pangalan ng file at subukan muli.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Hindi umiiral ang path.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Tingnan ang path at subukan muli.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Hindi pa sinusuportahan ang mga lokasyon sa network sa dialog na ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Hindi nasuri sa tamang oras ang lokasyong ito.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Hindi mapipili rito ang ganitong uri ng item (pipe, socket o device).</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Pumili ng folder, hindi file.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Hindi tinatanggap ang mga wildcard kapag pumipili ng folder.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>I-type ang buong path.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Pangalan ng isang folder ang pangalang ito.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Tumuturo ang link na ito sa target na hindi umiiral.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>May folder na may ganitong pangalan na.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Napakaraming pangalan.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Walang napili.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Hindi mapapalitan ang item na ito.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Hindi file na mabubuksan ang item na ito.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Nagbago ang file pagkatapos kang tanungin.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Lahat ng file</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Oo</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Hindi</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Pumili ng folder</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>&amp;Pangalan ng file:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;I-save</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buksan</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>&amp;Uri:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Mag-browse ng mga folder</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>I&amp;tago ang mga folder</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>I-save bilang</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Buksan</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Hindi umiiral ang path.
+Tingnan ang path at subukan muli.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Hindi nahanap ang file.
+Tingnan ang pangalan ng file at subukan muli.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Hindi ma-access ang lokasyong ito.
+Tingnan ang path at subukan muli.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>Umiiral na ang %1.
+Gusto mo bang palitan ito?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Kumpirmahin ang I-save bilang</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Bumalik</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Sumulong</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Mga kamakailang lokasyon</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Pataas</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Sumulong (Alt + Kanang Arrow)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(wala)</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>I-refresh</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>I-refresh (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Maghanap</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Ayusin</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Bagong folder</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Mga view</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>I-cut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>I-paste</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>I-undo</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>I-redo</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Piliin lahat</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Mga opsyon</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Tanggalin</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Alisin ang mga property</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Mga property</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Isara</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Napakalalaking icon</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Malalaking icon</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Katamtamang laki ng icon</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Maliliit na icon</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listahan</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mga detalye</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Maghanap sa %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Bumalik (Alt + Kaliwang Arrow)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Bumalik sa %1 (Alt + Kaliwang Arrow)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Pataas sa &quot;%1&quot; (Alt + Pataas na Arrow)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Pataas (Alt + Pataas na Arrow)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Wala kang pahintulot na i-access ang folder na ito.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Hindi folder ang path.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Hindi mabuksan ang folder na ito.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Walang item na tumutugma sa iyong paghahanap.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Walang laman ang folder na ito.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Lahat ng file (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Gamitin ang dialog na ito sa iba pang app</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>Sa ngayon, ang ExplorerQt lang ang gumagamit ng sarili nitong dialog ng Buksan at I-save. Kapag in-on mo ang opsyong ito, ipapakita ng mga app na humihingi ng dialog na iyon sa file portal ng system ang dialog ng ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Nalalapat lang ito sa mga app na gumagamit ng file portal: mga Flatpak app, at mga GTK o Qt app na naka-on ang portal. Patuloy na gagamitin ng iba pang app ang dialog na ginagamit na nila, at walang paraan para malaman nang maaga kung gumagamit ng portal ang isang partikular na app.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Opsyonal ito at mababawi: nagtatabi ang ExplorerQt ng kopya ng configuration file ng portal (kung mayroon ka na nito), binabago lang nito ang file na ipinapakita sa ibaba at, kapag ino-off mo ito, ibinabalik ito sa dati. Walang isinusulat hangga't hindi mo ito ino-on. Agad na magkakabisa ang aksyon, nang hindi naghihintay sa OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Mga file ng system:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Program ng portal:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Katayuan:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>File na babaguhin:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Nagbago ang file ng system na pinagbatayan ng setting na ito mula nang i-on mo ito. Para kopyahin ang bagong bersyon, i-off at i-on itong muli.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>I-on</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Mga file ng system</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Command para i-install ang mga file ng system</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopyahin ang command</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kinokopya ang command na nag-i-install ng mga file ng system</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Nakopya ang command.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Pag-restart ng portal</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Para magkabisa ang pagbabago, mag-sign out at mag-sign in muli, o patakbuhin ang command na ito sa isang terminal. Hindi nire-restart ng ExplorerQt ang portal para sa iyo (isasara ang dialog na bukas sa sandaling iyon).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Command para i-restart ang portal</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kinokopya ang command na nagre-restart ng portal</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>naka-install</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>hindi kumpleto</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>hindi naka-install</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>nahanap</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>hindi nahanap</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>hindi mabasa ang talaan ng ExplorerQt</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>naka-on</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>naka-on, pero binago ng ibang program ang file (hindi ginagalaw ng ExplorerQt ito)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>naka-off</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>I-off</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Bumabalik sa dialog na ginagamit ng mga app dati</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Ginagamit ang dialog ng ExplorerQt sa mga app na gumagamit ng file portal</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Hindi available: kulang ang mga file ng system, tingnan sa ibaba</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Kulang ang mga file ng system na nag-uugnay sa portal at ExplorerQt. Nasa /usr/share ang mga ito at administrator lang ang makakasulat sa mga ito, kaya hindi ito ini-install ng ExplorerQt: hindi ito kailanman gumagamit ng sudo o sumusulat sa /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Umiiral ang mga file ng system, pero hindi nahanap ang program ng portal na tinuturo ng mga ito. Kapag pinatakbong muli ang command sa ibaba, muling gagawin ang file na may tamang lokasyon. Hindi kailanman gumagamit ng sudo o sumusulat sa /usr ang ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Magbukas ng terminal at patakbuhin ang command sa ibaba: ipinapakita nito ang gagawin nito, humihingi ng kumpirmasyon mo, at saka pa lang hihingin ang password mo sa sudo. Pagkatapos ay bumalik dito; nagre-refresh ang katayuan kapag binuksan mong muli ang Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>May mga karakter ang path kung saan naka-install ang ExplorerQt na hindi tinatanggap ng script (mga espasyo, quote o ..); ilipat ang installation sa simpleng path at buksang muli ang Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Hindi nahanap ang script na portal-system-files.sh sa tabi ng program na ito. Ini-install na ng package na .deb ang mga file na ito; sa kopyang walang script, gamitin ang scripts/portal-system-files.sh mula sa source code (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Hindi lahat ng file ng system ng ExplorerQt ay naka-install. Walang binago.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Binago ng ibang program ang configuration file ng portal pagkatapos itong isulat ng ExplorerQt. Para hindi mawala ang mga pagbabago mo, wala talagang ginalaw ang ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Tingnan ang file. Kung gusto mong kalimutan ng ExplorerQt ang inirekord nito, nang hindi ginagalaw ang file, patakbuhin ito sa terminal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Symbolic link ang configuration file ng portal (maaaring pinamamahalaan ng ibang tool). Hindi ito pinapalitan ng ExplorerQt. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Hindi mabasa ang configuration file ng portal (maaaring walang pahintulot). Walang binago.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Masyadong malaki ang configuration file ng portal para ligtas na i-edit. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>May file sa lugar kung saan dapat naroon ang configuration folder ng portal. Walang binago.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Sadyang naka-off ang file chooser sa configuration ng portal. Hindi ito binabago ng ExplorerQt. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>May ibang prosesong nag-o-on o nag-o-off nito ngayon. Subukan muli sa ilang sandali.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Hindi na-save ang backup na kopya ng configuration file ng portal (maaaring walang pahintulot). Dahil dito, walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Hindi naisulat ang file (maaaring walang pahintulot). Hindi nawala ang orihinal na file.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Hindi naisulat ang talaan ng ExplorerQt (maaaring walang pahintulot). Walang binago.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Hindi mabasa ang talaang itinatago ng ExplorerQt para sa opsyong ito. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Tingnan ang configuration file ng portal at pagkatapos ay patakbuhin ito sa terminal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Hindi tugma ang backup na kopya sa talaan; para sa kaligtasan, hindi ginalaw ang configuration file ng portal.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Ginagamit na ng configuration file ng portal ang ExplorerQt, sa pamamagitan ng manu-manong pag-edit. Walang isinulat at hindi babawiin ng ExplorerQt ang pag-edit na iyon.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Bumalik na ang file sa dati. Nilinis ang lumang talaan ng ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Hindi ma-on (code: %1). Walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Hindi ma-off (code: %1). Walang binago.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Mga file na kulang:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Naka-enable: gagamitin ng mga app na gumagamit ng portal ang dialog ng ExplorerQt pagkatapos mag-restart ng portal.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Naka-disable: bumalik na sa dati ang configuration file.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Naka-enable na ito.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>Nagsisimula na ang portals.conf sa explorerqt sa linya ng FileChooser (manu-manong ginawa); walang isinulat, at walang babawiin ng amin.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Hindi ito naka-enable; walang babawiin.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Binura ang talaan ng ExplorerQt; hindi ginalaw ang portals.conf.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Hindi lahat ng file ng system (.portal, .service at ang executable ng backend) ay naka-install: i-install ang package na .deb o patakbuhin ang scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>Binago ang portals.conf pagkatapos naming isulat ito; tumatanggi kaming galawin ito. Suriin ito nang mano-mano at pagkatapos ay gamitin ang --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>Symbolic link ang portals.conf (pinamamahalaan ng ibang tool); tumatanggi kaming palitan ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Hindi mabasa ang portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>Mas malaki sa 64 KiB ang portals.conf; tumatanggi kaming i-edit ito.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>Umiiral ang ~/.config/xdg-desktop-portal pero hindi ito folder.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>May FileChooser=none ang configuration (ini-off ng user ang file chooser); tumatanggi kaming baguhin iyon.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Walang talaan ng ExplorerQt na makakalimutan.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Luma na ang talaan ng ExplorerQt (bumalik na sa dati ang file) at binura ito.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>May ibang prosesong nag-e-enable/nagdi-disable ng portal ngayon; subukan muli.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Hindi naisulat ang backup na kopya ng portals.conf; walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Hindi naisulat ang portals.conf; walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Hindi naisulat ang talaan ng ExplorerQt; walang binago.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Hindi mabasa ang talaan ng ExplorerQt; burahin ito gamit ang --forget pagkatapos suriin ang portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Hindi tugma ang backup na kopya sa talaan; hindi ginalaw ang portals.conf.</translation>
     </message>
 </context>
 </TS>

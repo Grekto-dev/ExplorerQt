@@ -4365,4 +4365,39 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <translation>Zzaawo</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yee</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nedda</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Tereka</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ggulawo</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ggulawo</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Ddayo</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Noonya</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Ggalawo</translation>
+    </message>
+</context>
 </TS>

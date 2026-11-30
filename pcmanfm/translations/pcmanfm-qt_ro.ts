@@ -2230,6 +2230,10 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Stil Windows, redesenat (încorporat, urmează schema deschis/întunecat; Fluent pentru pictogramele încă neredesenate)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Alte aplicații</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7889,6 +7893,675 @@ Elemente care nu vor fi modificate: %1 din %2 (%3)</translation>
     <message>
         <source>Output</source>
         <translation>Ieșire</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Numele fișierului nu este valid.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Sintaxa numelui fișierului, a numelui directorului sau a etichetei volumului este incorectă.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Fișierul nu a fost găsit.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Verificați numele fișierului și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Calea nu există.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Verificați calea și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Locațiile din rețea nu sunt încă acceptate în această casetă de dialog.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Această locație nu a putut fi verificată la timp.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Acest tip de element (pipe, socket sau dispozitiv) nu poate fi ales aici.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Selectați un dosar, nu un fișier.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Metacaracterele nu sunt acceptate la selectarea unui dosar.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Tastați calea completă.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Acest nume aparține unui dosar.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Această legătură indică o țintă care nu există.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Există deja un dosar cu acest nume.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Sunt prea multe nume.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Nu a fost ales nimic.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Acest element nu poate fi înlocuit.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Acest element nu este un fișier care poate fi deschis.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Fișierul s-a modificat după ce ați fost întrebat.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Toate fișierele</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nu</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>Do&amp;sar:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Selectare dosar</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Nu&amp;me fișier:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Salvare</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Deschidere</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>&amp;Tip fișier:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Răsfoire dosare</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Ascundere dosare</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Salvare ca</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Deschidere</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Calea nu există.
+Verificați calea și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Fișierul nu a fost găsit.
+Verificați numele fișierului și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Această locație nu a putut fi accesată.
+Verificați calea și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 există deja.
+Doriți să-l înlocuiți?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Confirmare Salvare ca</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Înapoi</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Înainte</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Locații recente</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Sus</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Înainte (Alt + Săgeată dreapta)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(niciunul)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Bară de adrese</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Reîmprospătare</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Reîmprospătare (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Căutare</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Organizare</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Dosar nou</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Vizualizări</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Decupare</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiere</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Lipire</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refacere</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Selectare totală</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Panou de navigare</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Aspect</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opțiuni</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Eliminare proprietăți</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietăți</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Închidere</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Pictograme foarte mari</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Pictograme mari</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Pictograme medii</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Pictograme mici</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listă</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Căutare în %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Înapoi (Alt + Săgeată stânga)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Înapoi la %1 (Alt + Săgeată stânga)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Sus la „%1” (Alt + Săgeată sus)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Sus (Alt + Săgeată sus)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Nu aveți permisiunea de a accesa acest dosar.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Calea nu este un dosar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Acest dosar nu a putut fi deschis.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Niciun element nu corespunde căutării.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Acest dosar este gol.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Toate fișierele (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Folosește această casetă de dialog în alte aplicații</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>În prezent, numai ExplorerQt folosește propria casetă de dialog Deschidere și Salvare. Când activați această opțiune, aplicațiile care solicită această casetă de dialog portalului de fișiere al sistemului o vor afișa pe cea din ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Se aplică numai aplicațiilor care folosesc portalul de fișiere: cele Flatpak și aplicațiile GTK sau Qt cu portalul activat. Celelalte aplicații păstrează caseta de dialog pe care o folosesc deja și nu există nicio modalitate de a ști dinainte dacă o anumită aplicație folosește portalul.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Este opțional și reversibil: ExplorerQt păstrează o copie a fișierului de configurare al portalului (dacă aveați deja unul), modifică doar fișierul afișat mai jos și, când dezactivați opțiunea, îl repune așa cum era. Nu se scrie nimic până nu activați opțiunea. Acțiunea se aplică imediat, fără a aștepta OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Fișiere de sistem:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Programul portalului:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stare:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Fișierul care va fi modificat:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Fișierul de sistem pe care s-a bazat această setare s-a modificat de când ați activat-o. Pentru a copia versiunea nouă, dezactivați și activați din nou.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Activează</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Fișiere de sistem</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Comanda pentru instalarea fișierelor de sistem</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Copiază comanda</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Copiază comanda care instalează fișierele de sistem</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Comandă copiată.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Repornirea portalului</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>Pentru ca modificarea să aibă efect, închideți sesiunea și reconectați-vă sau rulați această comandă într-un terminal. ExplorerQt nu repornește portalul în locul dvs. (o casetă de dialog deschisă în acel moment ar fi închisă).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Comanda pentru repornirea portalului</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Copiază comanda care repornește portalul</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>instalate</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>incomplete</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>neinstalate</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>găsit</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>negăsit</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>înregistrarea ExplorerQt este ilizibilă</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>activat, dar fișierul a fost modificat de un alt program (ExplorerQt nu îl atinge)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>dezactivat</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Dezactivează</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Revine la caseta de dialog folosită anterior de aplicații</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Folosește caseta de dialog ExplorerQt în aplicațiile care folosesc portalul de fișiere</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Indisponibil: lipsesc fișiere de sistem, vedeți mai jos</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Lipsesc fișierele de sistem care conectează portalul la ExplorerQt. Se află în /usr/share și numai administratorul poate scrie în ele, de aceea ExplorerQt nu le instalează: nu folosește niciodată sudo și nu scrie în /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Fișierele de sistem există, dar programul portalului către care indică nu a fost găsit. Rularea din nou a comenzii de mai jos recreează fișierul cu locația corectă. ExplorerQt nu folosește niciodată sudo și nu scrie în /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Deschideți un terminal și rulați comanda de mai jos: ea arată ce urmează să facă, cere confirmarea dvs. și abia apoi cere parola de la sudo. Apoi reveniți aici; starea se actualizează când redeschideți Preferințele.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Calea în care este instalat ExplorerQt conține caractere pe care scriptul nu le acceptă (spații, ghilimele sau ..). Mutați instalarea într-o cale simplă și deschideți din nou Preferințele.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Nu am găsit scriptul portal-system-files.sh lângă acest program. Pachetul .deb instalează deja aceste fișiere; într-o copie fără script, folosiți scripts/portal-system-files.sh din codul sursă (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Nu toate fișierele de sistem ExplorerQt sunt instalate. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Fișierul de configurare al portalului a fost modificat de un alt program după ce ExplorerQt l-a scris. Pentru a nu vă pierde modificările, ExplorerQt nu a atins nimic.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Verificați fișierul. Dacă doriți ca ExplorerQt să uite ce a înregistrat, fără a atinge fișierul, rulați într-un terminal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Fișierul de configurare al portalului este o legătură simbolică (poate gestionată de un alt instrument). ExplorerQt nu o înlocuiește. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Fișierul de configurare al portalului nu a putut fi citit (poate lipsește permisiunea). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Fișierul de configurare al portalului este prea mare pentru a fi editat în siguranță. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Există un fișier în locul dosarului de configurare al portalului. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Configurația portalului are selectorul de fișiere dezactivat intenționat. ExplorerQt nu modifică acest lucru. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>Un alt proces activează sau dezactivează acest lucru chiar acum. Încercați din nou peste puțin timp.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Copia de rezervă a fișierului de configurare al portalului nu a putut fi salvată (poate lipsește permisiunea). Din acest motiv, nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Fișierul nu a putut fi scris (poate lipsește permisiunea). Fișierul original nu s-a pierdut.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Înregistrarea ExplorerQt nu a putut fi scrisă (poate lipsește permisiunea). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Înregistrarea pe care ExplorerQt o păstrează pentru această opțiune este ilizibilă. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Verificați fișierul de configurare al portalului, apoi rulați într-un terminal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Copia de rezervă nu se potrivește cu înregistrarea; din motive de siguranță, fișierul de configurare al portalului nu a fost atins.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Fișierul de configurare al portalului folosește deja ExplorerQt, printr-o modificare făcută manual. Nu s-a scris nimic, iar ExplorerQt nu va anula acea modificare.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Fișierul revenise deja la ce era înainte. Vechea înregistrare ExplorerQt a fost ștearsă.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Nu s-a putut activa (cod: %1). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Nu s-a putut dezactiva (cod: %1). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Fișiere lipsă:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fișier:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>Activat: caseta de dialog ExplorerQt va fi folosită de aplicațiile care folosesc portalul după repornirea portalului.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Dezactivat: fișierul de configurare a revenit la ce era.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Era deja activat.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf începe deja cu explorerqt pe linia FileChooser (făcut manual); nu s-a scris nimic și nu vom anula nimic.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Nu era activat; nimic de anulat.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>Înregistrarea ExplorerQt a fost ștearsă; portals.conf nu a fost atins.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Nu toate fișierele de sistem (.portal, .service și executabilul backend) sunt instalate: instalați pachetul .deb sau rulați scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf a fost modificat după ce l-am scris noi; refuzăm să îl atingem. Revizuiți-l manual, apoi folosiți --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf este o legătură simbolică (gestionată de un alt instrument); refuzăm să îl înlocuim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf nu a putut fi citit.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf are mai mult de 64 KiB; refuzăm să îl edităm.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal există, dar nu este un dosar.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Configurația are FileChooser=none (utilizatorul a dezactivat selectorul de fișiere); refuzăm să modificăm acest lucru.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Nu există nicio înregistrare ExplorerQt de uitat.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>Înregistrarea ExplorerQt era depășită (fișierul revenise deja la ce era) și a fost ștearsă.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>Un alt proces activează/dezactivează portalul chiar acum; încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Copia de rezervă a portals.conf nu a putut fi scrisă; nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf nu a putut fi scris; nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Înregistrarea ExplorerQt nu a putut fi scrisă; nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>Înregistrarea ExplorerQt este ilizibilă; ștergeți-o cu --forget după ce verificați portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Copia de rezervă nu se potrivește cu înregistrarea; portals.conf nu a fost atins.</translation>
     </message>
 </context>
 </TS>

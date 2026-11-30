@@ -2229,6 +2229,10 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows-stil, omritat (inbyggt, följer det ljusa/mörka färgschemat; Fluent för ikoner som ännu inte ritats om)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Andra appar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7894,6 +7898,675 @@ Objekten har olika tillstånd: inget ändras förrän du markerar eller avmarker
     <message>
         <source>Output</source>
         <translation>Utdata</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>Filnamnet är inte giltigt.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>Syntaxen för filnamnet, katalognamnet eller volymetiketten är felaktig.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Filen hittades inte.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Kontrollera filnamnet och försök igen.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>Sökvägen finns inte.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>Kontrollera sökvägen och försök igen.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>Nätverksplatser stöds inte i den här dialogrutan ännu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>Det gick inte att kontrollera den här platsen i tid.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>Den här typen av objekt (pipe, socket eller enhet) kan inte väljas här.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>Välj en mapp, inte en fil.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>Jokertecken godtas inte när en mapp väljs.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>Ange den fullständiga sökvägen.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>Det här namnet tillhör en mapp.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>Den här länken pekar på ett mål som inte finns.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>Det finns redan en mapp med det här namnet.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>Det finns för många namn.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>Inget valdes.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>Det här objektet kan inte ersättas.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>Det här objektet är inte en fil som kan öppnas.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>Filen ändrades efter att frågan ställdes.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Alla filer</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nej</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Mapp:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Välj mapp</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>Fil&amp;namn:</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Spara</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Öppna</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>Filt&amp;yp:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>&amp;Bläddra bland mappar</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>&amp;Dölj mappar</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>Spara som</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Öppna</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>Sökvägen finns inte.
+Kontrollera sökvägen och försök igen.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>Filen hittades inte.
+Kontrollera filnamnet och försök igen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>Det gick inte att komma åt den här platsen.
+Kontrollera sökvägen och försök igen.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 finns redan.
+Vill du ersätta den?</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>Bekräfta Spara som</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Bakåt</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Framåt</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>Senaste platser</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>Upp</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>Framåt (Alt + högerpil)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(ingen)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adressfält</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Uppdatera</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Uppdatera (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Sök</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>Ordna</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Ny mapp</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>Visningar</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Klipp ut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiera</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Klistra in</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Ångra</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Gör om</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Markera alla</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigeringsfönster</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Alternativ</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Byt namn</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>Ta bort egenskaper</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Egenskaper</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra stora ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Stora ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Medelstora ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Små ikoner</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Information</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Sök i %1</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>Bakåt (Alt + vänsterpil)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>Bakåt till %1 (Alt + vänsterpil)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Upp till &quot;%1&quot; (Alt + uppåtpil)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>Upp (Alt + uppåtpil)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>Du har inte behörighet att komma åt den här mappen.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>Sökvägen är inte en mapp.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>Det gick inte att öppna den här mappen.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>Inga objekt matchar sökningen.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Den här mappen är tom.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Alla filer (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>Använd den här dialogrutan i andra appar</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>För närvarande är det bara ExplorerQt som använder sin egen dialogruta för Öppna och Spara. När du slår på det här alternativet visar appar som begär den dialogrutan från systemets filportal ExplorerQts dialogruta i stället.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>Gäller bara appar som använder filportalen: Flatpak-appar samt GTK- eller Qt-appar där portalen är aktiverad. Alla andra appar behåller den dialogruta de redan använder, och det går inte att veta i förväg om en viss app använder portalen.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>Det är valfritt och kan ångras: ExplorerQt sparar en kopia av portalens konfigurationsfil (om du redan hade en), ändrar bara filen som visas nedan och återställer den som den var när du slår av det. Ingenting skrivs förrän du slår på det. Åtgärden gäller direkt, utan att vänta på OK.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>Systemfiler:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>Portalprogram:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>Fil som kommer att ändras:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>Systemfilen som den här inställningen baserades på har ändrats sedan du slog på den. Om du vill kopiera den nya versionen slår du av och på igen.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>Slå på</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>Systemfiler</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>Kommando för att installera systemfilerna</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>Kopiera kommando</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>Kopierar kommandot som installerar systemfilerna</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>Kommandot kopierades.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>Omstart av portalen</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>För att ändringen ska gälla loggar du ut och in igen eller kör det här kommandot i en terminal. ExplorerQt startar inte om portalen åt dig (en dialogruta som är öppen just då skulle stängas).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>Kommando för att starta om portalen</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>Kopierar kommandot som startar om portalen</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>installerade</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>ofullständiga</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>inte installerade</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>hittad</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>hittades inte</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQts register är oläsligt</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>på</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>på, men filen har ändrats av ett annat program (ExplorerQt rör den inte)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>av</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>Slå av</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>Går tillbaka till den dialogruta som apparna använde tidigare</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>Använder ExplorerQts dialogruta i appar som använder filportalen</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>Inte tillgängligt: systemfiler saknas, se nedan</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>Systemfilerna som kopplar portalen till ExplorerQt saknas. De ligger i /usr/share och bara administratören kan skriva till dem, så ExplorerQt installerar dem inte: det använder aldrig sudo och skriver aldrig till /usr.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>Systemfilerna finns, men portalprogrammet som de pekar på hittades inte. Om du kör kommandot nedan igen skapas filen på nytt med rätt plats. ExplorerQt använder aldrig sudo och skriver aldrig till /usr.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Öppna en terminal och kör kommandot nedan: det visar vad det ska göra, ber om din bekräftelse och först därefter ber sudo om ditt lösenord. Kom sedan tillbaka hit; statusen uppdateras när du öppnar Inställningar igen.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Sökvägen där ExplorerQt är installerat innehåller tecken som skriptet inte godtar (mellanslag, citattecken eller ..); flytta installationen till en enkel sökväg och öppna Inställningar igen.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Hittade inte skriptet portal-system-files.sh bredvid det här programmet. .deb-paketet installerar redan de här filerna; i en kopia utan skriptet använder du scripts/portal-system-files.sh från källkoden (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>Inte alla ExplorerQts systemfiler är installerade. Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>Portalens konfigurationsfil har ändrats av ett annat program efter att ExplorerQt skrev den. För att inte förlora dina ändringar lät ExplorerQt allt vara.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>Kontrollera filen. Om du vill att ExplorerQt ska glömma det som registrerats, utan att röra filen, kör du det här i en terminal: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>Portalens konfigurationsfil är en symbolisk länk (kanske hanterad av ett annat verktyg). ExplorerQt ersätter den inte. Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Det gick inte att läsa portalens konfigurationsfil (kanske saknas behörighet). Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>Portalens konfigurationsfil är för stor för att redigeras säkert. Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>Det finns en fil där portalens konfigurationsmapp borde vara. Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>Portalens konfiguration har filväljaren avstängd med avsikt. ExplorerQt ändrar inte det. Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>En annan process slår på eller av det här just nu. Försök igen om en stund.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>Det gick inte att spara säkerhetskopian av portalens konfigurationsfil (kanske saknas behörighet). Därför har ingenting ändrats.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>Det gick inte att skriva filen (kanske saknas behörighet). Originalfilen gick inte förlorad.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>Det gick inte att skriva ExplorerQts register (kanske saknas behörighet). Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>Registret som ExplorerQt för över det här alternativet är oläsligt. Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>Kontrollera portalens konfigurationsfil och kör sedan det här i en terminal: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>Säkerhetskopian stämmer inte med registret; av säkerhetsskäl rördes inte portalens konfigurationsfil.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>Portalens konfigurationsfil använder redan ExplorerQt genom en redigering som gjorts för hand. Ingenting skrevs och ExplorerQt ångrar inte den redigeringen.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>Filen hade redan återgått till hur den var tidigare. ExplorerQts gamla register rensades.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>Det gick inte att slå på (kod: %1). Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>Det gick inte att slå av (kod: %1). Ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>Filer som saknas:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Fil:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>På: ExplorerQts dialogruta används av appar som använder portalen efter att portalen startats om.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>Av: konfigurationsfilen är tillbaka som den var.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>Det var redan på.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf börjar redan med explorerqt på FileChooser-raden (gjort för hand); ingenting skrevs och vi ångrar ingenting.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>Det var inte på; inget att ångra.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQts register raderades; portals.conf rördes inte.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>Inte alla systemfiler (.portal, .service och backendens körbara fil) är installerade: installera .deb-paketet eller kör scripts/portal-system-files.sh install.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf ändrades efter att vi skrev den; vi vägrar röra den. Granska den för hand och använd sedan --forget.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf är en symbolisk länk (hanterad av ett annat verktyg); vi vägrar ersätta den.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>Det gick inte att läsa portals.conf.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf är större än 64 KiB; vi vägrar redigera den.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal finns men är inte en mapp.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>Konfigurationen har FileChooser=none (användaren stängde av filväljaren); vi vägrar ändra det.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>Det finns inget ExplorerQt-register att glömma.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQts register var inaktuellt (filen hade redan återgått till hur den var) och raderades.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>En annan process slår på/av portalen just nu; försök igen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>Det gick inte att skriva säkerhetskopian av portals.conf; ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>Det gick inte att skriva portals.conf; ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>Det gick inte att skriva ExplorerQts register; ingenting har ändrats.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQts register är oläsligt; radera det med --forget efter att ha kontrollerat portals.conf.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>Säkerhetskopian stämmer inte med registret; portals.conf rördes inte.</translation>
     </message>
 </context>
 </TS>

@@ -2050,6 +2050,10 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Escuro</source>
         <translation>Aberkan</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>Isnasen-nniḍen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -5548,6 +5552,128 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Output</source>
         <translation>Tuffɣa</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>Ur yettwaf ara ufaylu.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>Akk ifuyla</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ih</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Uhu</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Akaram:</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>Fren akaram</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>&amp;Sekles</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ldi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ldi</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Uɣal</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Ɣer zdat</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Smiren</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>Smiren (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Nadi</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Akaram amaynut</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gzem</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Nɣel</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Senṭeḍ</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Fren akk</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Iɣewwaren</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kkes</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Snifel isem</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Mdel</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Tabdart</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Nadi deg %1</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Akk ifuyla (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Arquivo:</source>
+        <translation>Afaylu:</translation>
     </message>
 </context>
 </TS>

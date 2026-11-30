@@ -2199,6 +2199,10 @@ They might be useful if those folders are created again.</source>
         <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
         <translation>Windows ئۇسلۇبى، قايتا سىزىلغان (ئىچكى، يورۇق/قاراڭغۇ ئۇسلۇبقا ئەگىشىدۇ؛ تېخى قايتا سىزىلمىغان سىنبەلگىلەر ئۈچۈن Fluent)</translation>
     </message>
+    <message>
+        <source>Outros aplicativos</source>
+        <translation>باشقا ئەپلەر</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7849,6 +7853,675 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Output</source>
         <translation>چىقىرىش</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFileDialog</name>
+    <message>
+        <source>O nome do arquivo não é válido.</source>
+        <translation>ھۆججەت نامى ئىناۋەتسىز.</translation>
+    </message>
+    <message>
+        <source>A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta.</source>
+        <translation>ھۆججەت نامى، مۇندەرىجە نامى ياكى دېسكا بەلگىسىنىڭ گرامماتىكىسى خاتا.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.</source>
+        <translation>ھۆججەت تېپىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ھۆججەت نامىنى تەكشۈرۈپ، قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.</source>
+        <translation>يول يوق.</translation>
+    </message>
+    <message>
+        <source>Verifique o caminho e tente novamente.</source>
+        <translation>يولنى تەكشۈرۈپ، قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Locais de rede ainda não são aceitos neste diálogo.</source>
+        <translation>بۇ سۆزلەشكۈدە تور ئورنى ھازىرچە قوللانمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar este local a tempo.</source>
+        <translation>بۇ ئورۇننى ۋاقتىدا تەكشۈرگىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Este tipo de item (pipe, soquete ou dispositivo) não pode ser escolhido aqui.</source>
+        <translation>بۇ تىپتىكى تۈرنى (تۇرۇبا، socket ياكى ئۈسكۈنە) بۇ يەردە تاللىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Selecione uma pasta, não um arquivo.</source>
+        <translation>ھۆججەتنى ئەمەس، قىسقۇچنى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>Curingas não são aceitos ao selecionar uma pasta.</source>
+        <translation>قىسقۇچ تاللىغاندا ئورۇن ئالماشتۇرۇش بەلگىلىرى (wildcard) قوبۇل قىلىنمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Digite o caminho completo.</source>
+        <translation>تولۇق يولنى كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Este nome é de uma pasta.</source>
+        <translation>بۇ ئىسىم بىر قىسقۇچقا تەۋە.</translation>
+    </message>
+    <message>
+        <source>Este link aponta para um destino que não existe.</source>
+        <translation>بۇ ئۇلىنىش مەۋجۇت بولمىغان نىشانغا يۆنىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Já existe uma pasta com este nome.</source>
+        <translation>بۇ ئىسىمدىكى قىسقۇچ ئاللىبۇرۇن بار.</translation>
+    </message>
+    <message>
+        <source>Há nomes demais.</source>
+        <translation>ئىسىملار بەك كۆپ.</translation>
+    </message>
+    <message>
+        <source>Nada foi escolhido.</source>
+        <translation>ھېچنېمە تاللانمىدى.</translation>
+    </message>
+    <message>
+        <source>Este item não pode ser substituído.</source>
+        <translation>بۇ تۈرنى ئالماشتۇرغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Este item não é um arquivo que possa ser aberto.</source>
+        <translation>بۇ تۈر ئاچقىلى بولىدىغان ھۆججەت ئەمەس.</translation>
+    </message>
+    <message>
+        <source>O arquivo mudou depois da pergunta.</source>
+        <translation>ئاڭلىتىلغاندىن كېيىن ھۆججەت ئۆزگەردى.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos</source>
+        <translation>بارلىق ھۆججەتلەر</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>ھە(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>ياق(&amp;N)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ماقۇل</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>قىسقۇچ(&amp;F):</translation>
+    </message>
+    <message>
+        <source>Selecionar pasta</source>
+        <translation>قىسقۇچ تاللاش</translation>
+    </message>
+    <message>
+        <source>&amp;Nome:</source>
+        <translation>ھۆججەت نامى(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Salvar</source>
+        <translation>ساقلاش(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>ئېچىش(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <translation>ھۆججەت تىپى(&amp;T):</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىلىش</translation>
+    </message>
+    <message>
+        <source>&amp;Procurar Pasta</source>
+        <translation>قىسقۇچلارنى كۆرۈش(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Ocultar pastas</source>
+        <translation>قىسقۇچلارنى يوشۇرۇش(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Salvar como</source>
+        <translation>باشقا ئاتتا ساقلاش</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>ئېچىش</translation>
+    </message>
+    <message>
+        <source>O caminho não existe.
+Verifique o caminho e tente novamente.</source>
+        <translation>يول يوق.
+يولنى تەكشۈرۈپ، قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Arquivo não encontrado.
+Verifique o nome do arquivo e tente novamente.</source>
+        <translation>ھۆججەت تېپىلمىدى.
+ھۆججەت نامىنى تەكشۈرۈپ، قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar este local.
+Verifique o caminho e tente novamente.</source>
+        <translation>بۇ ئورۇنغا كىرگىلى بولمىدى.
+يولنى تەكشۈرۈپ، قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>%1 já existe.
+Deseja substituí-lo?</source>
+        <translation>%1 ئاللىبۇرۇن بار.
+ئۇنى ئالماشتۇرامسىز؟</translation>
+    </message>
+    <message>
+        <source>Confirmar Salvar como</source>
+        <translation>باشقا ئاتتا ساقلاشنى جەزملەش</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>كەينىگە</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>ئالدىغا</translation>
+    </message>
+    <message>
+        <source>Locais recentes</source>
+        <translation>يېقىنقى ئورۇنلار</translation>
+    </message>
+    <message>
+        <source>Subir</source>
+        <translation>ئۈستىگە</translation>
+    </message>
+    <message>
+        <source>Avançar (Alt + Seta para a Direita)</source>
+        <translation>ئالدىغا (Alt + ئوڭ يا ئوق)</translation>
+    </message>
+    <message>
+        <source>(nenhum)</source>
+        <translation>(يوق)</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>ئادرېس بالداق</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>يېڭىلاش</translation>
+    </message>
+    <message>
+        <source>Atualizar (F5)</source>
+        <translation>يېڭىلاش (F5)</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>ئىزدەش</translation>
+    </message>
+    <message>
+        <source>Organizar</source>
+        <translation>ئورۇنلاشتۇرۇش</translation>
+    </message>
+    <message>
+        <source>Nova pasta</source>
+        <translation>يېڭى قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Modo de exibição</source>
+        <translation>كۆرۈنۈشلەر</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>كېسىش</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>كۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>چاپلاش</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>بىكار قىلىش</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>قايتا قىلىش</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>ھەممىنى تاللاش</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>يول باشلاش تاختىسى</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>ئورۇنلاشتۇرۇش شەكلى</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>تاللانمىلار</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>ئۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>ئات ئۆزگەرتىش</translation>
+    </message>
+    <message>
+        <source>Remover propriedades</source>
+        <translation>خاسلىقلارنى ئۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>تاقاش</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>ئىنتايىن چوڭ ئىكونلار</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>چوڭ ئىكونلار</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>ئوتتۇرا ئىكونلار</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>كىچىك ئىكونلار</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>تەپسىلاتى</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 ئىچىدە ئىزدەش</translation>
+    </message>
+    <message>
+        <source>Voltar (Alt + Seta para a Esquerda)</source>
+        <translation>كەينىگە (Alt + سول يا ئوق)</translation>
+    </message>
+    <message>
+        <source>Voltar para %1 (Alt + Seta para a Esquerda)</source>
+        <translation>%1 غا قايتىش (Alt + سول يا ئوق)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; غا چىقىش (Alt + يۇقىرى يا ئوق)</translation>
+    </message>
+    <message>
+        <source>Subir (Alt + Seta para Cima)</source>
+        <translation>ئۈستىگە (Alt + يۇقىرى يا ئوق)</translation>
+    </message>
+    <message>
+        <source>Você não tem permissão para acessar esta pasta.</source>
+        <translation>بۇ قىسقۇچقا كىرىش ئىجازىتىڭىز يوق.</translation>
+    </message>
+    <message>
+        <source>O caminho não é uma pasta.</source>
+        <translation>بۇ يول قىسقۇچ ئەمەس.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir esta pasta.</source>
+        <translation>بۇ قىسقۇچنى ئاچقىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à pesquisa.</source>
+        <translation>ئىزدىگىنىڭىزگە ماس كېلىدىغان تۈر يوق.</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>بۇ قىسقۇچ بوش.</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>بارلىق ھۆججەتلەر (*)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerPortalPage</name>
+    <message>
+        <source>Usar este diálogo em outros aplicativos</source>
+        <translation>بۇ سۆزلەشكۈنى باشقا ئەپلەردە ئىشلىتىش</translation>
+    </message>
+    <message>
+        <source>Hoje só o ExplorerQt usa o diálogo próprio de Abrir e Salvar. Ao ativar esta opção, os aplicativos que pedem esse diálogo ao portal de arquivos do sistema passam a mostrar o do ExplorerQt.</source>
+        <translation>ھازىرچە پەقەت ExplorerQt لا ئۆزىنىڭ ئېچىش ۋە ساقلاش سۆزلەشكۈسىنى ئىشلىتىدۇ. بۇ تاللانمىنى ئاچقاندا، سېستېما ھۆججەت پورتالىدىن شۇ سۆزلەشكۈنى تەلەپ قىلىدىغان ئەپلەر ExplorerQt نىڭ سۆزلەشكۈسىنى كۆرسىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Vale só para aplicativos que usam o portal de arquivos: os do Flatpak e os aplicativos GTK ou Qt com o portal ativo. Os demais continuam com o diálogo que já usam, e não dá para garantir de antemão que um aplicativo específico use o portal.</source>
+        <translation>بۇ پەقەت ھۆججەت پورتالىنى ئىشلىتىدىغان ئەپلەرگىلا ماس كېلىدۇ: Flatpak ئەپلىرى ۋە پورتالى ئوچۇق GTK ياكى Qt ئەپلىرى. باشقا بارلىق ئەپلەر ئىلگىرى ئىشلىتىپ كەلگەن سۆزلەشكۈسىنى ساقلاپ قالىدۇ، مەلۇم بىر ئەپنىڭ پورتالنى ئىشلىتىدىغان-ئىشلەتمەيدىغانلىقىنى ئالدىن بىلىشنىڭ ئامالى يوق.</translation>
+    </message>
+    <message>
+        <source>É opcional e reversível: o ExplorerQt guarda uma cópia do arquivo de configuração do portal (se você já tinha um), altera só o arquivo indicado abaixo e, ao desativar, devolve-o como estava. Nada é gravado enquanto você não ativar. A ação vale na hora, sem esperar o OK.</source>
+        <translation>بۇ ئىختىيارىي ھەم قايتۇرۇشقا بولىدۇ: ExplorerQt پورتال سەپلىمە ھۆججىتىنىڭ بىر نۇسخىسىنى ساقلايدۇ (ئەگەر ئاللىبۇرۇن بولسا)، پەقەت تۆۋەندە كۆرسىتىلگەن ھۆججەتنىلا ئۆزگەرتىدۇ، ئۇنى ئۆچۈرگەندە ئەسلىدىكى ھالىتىگە قايتۇرىدۇ. ئاچقۇچە ھېچنېمە يېزىلمايدۇ. بۇ مەشغۇلات «ماقۇل» نى كۈتمەي، دەرھال كۈچكە ئىگە بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema:</source>
+        <translation>سېستېما ھۆججەتلىرى:</translation>
+    </message>
+    <message>
+        <source>Programa do portal:</source>
+        <translation>پورتال پروگراممىسى:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>ھالىتى:</translation>
+    </message>
+    <message>
+        <source>Arquivo que será alterado:</source>
+        <translation>ئۆزگەرتىلىدىغان ھۆججەت:</translation>
+    </message>
+    <message>
+        <source>O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo.</source>
+        <translation>بۇ تەڭشەك ئاساسلانغان سېستېما ھۆججىتى سىز ئاچقاندىن كېيىن ئۆزگەرگەن. يېڭى نۇسخىسىنى كۆچۈرۈش ئۈچۈن، ئۇنى ئۆچۈرۈپ قايتا ئېچىڭ.</translation>
+    </message>
+    <message>
+        <source>Ativar</source>
+        <translation>ئېچىش</translation>
+    </message>
+    <message>
+        <source>Arquivos do sistema</source>
+        <translation>سېستېما ھۆججەتلىرى</translation>
+    </message>
+    <message>
+        <source>Comando para instalar os arquivos do sistema</source>
+        <translation>سېستېما ھۆججەتلىرىنى قاچىلاش بۇيرۇقى</translation>
+    </message>
+    <message>
+        <source>Copiar comando</source>
+        <translation>بۇيرۇقنى كۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Copia o comando que instala os arquivos do sistema</source>
+        <translation>سېستېما ھۆججەتلىرىنى قاچىلايدىغان بۇيرۇقنى كۆچۈرىدۇ</translation>
+    </message>
+    <message>
+        <source>Comando copiado.</source>
+        <translation>بۇيرۇق كۆچۈرۈلدى.</translation>
+    </message>
+    <message>
+        <source>Reinício do portal</source>
+        <translation>پورتالنى قايتا قوزغىتىش</translation>
+    </message>
+    <message>
+        <source>Para a mudança valer, encerre e inicie a sessão ou rode este comando no terminal. O ExplorerQt não reinicia o portal por você (um diálogo aberto nesse instante seria fechado).</source>
+        <translation>ئۆزگىرىشنىڭ كۈچكە ئىگە بولۇشى ئۈچۈن، تىزىمدىن چىقىپ قايتا كىرىڭ ياكى بۇ بۇيرۇقنى تېرمىنالدا ئىجرا قىلىڭ. ExplorerQt پورتالنى سىز ئۈچۈن قايتا قوزغاتمايدۇ (شۇ پەيتتە ئوچۇق تۇرغان سۆزلەشكۈ تاقىلىپ كېتىدۇ).</translation>
+    </message>
+    <message>
+        <source>Comando para reiniciar o portal</source>
+        <translation>پورتالنى قايتا قوزغىتىش بۇيرۇقى</translation>
+    </message>
+    <message>
+        <source>Copia o comando que reinicia o portal</source>
+        <translation>پورتالنى قايتا قوزغىتىدىغان بۇيرۇقنى كۆچۈرىدۇ</translation>
+    </message>
+    <message>
+        <source>instalados</source>
+        <translation>قاچىلانغان</translation>
+    </message>
+    <message>
+        <source>incompletos</source>
+        <translation>تولۇق ئەمەس</translation>
+    </message>
+    <message>
+        <source>não instalados</source>
+        <translation>قاچىلانمىغان</translation>
+    </message>
+    <message>
+        <source>encontrado</source>
+        <translation>تېپىلدى</translation>
+    </message>
+    <message>
+        <source>não encontrado</source>
+        <translation>تېپىلمىدى</translation>
+    </message>
+    <message>
+        <source>o registro do ExplorerQt está ilegível</source>
+        <translation>ExplorerQt خاتىرىسىنى ئوقۇغىلى بولمايدۇ</translation>
+    </message>
+    <message>
+        <source>ativado</source>
+        <translation>ئوچۇق</translation>
+    </message>
+    <message>
+        <source>ativado, mas o arquivo foi alterado por outro programa (o ExplorerQt não mexe nele)</source>
+        <translation>ئوچۇق، لېكىن ھۆججەتنى باشقا پروگرامما ئۆزگەرتىۋەتكەن (ExplorerQt ئۇنىڭغا تېگىشمەيدۇ)</translation>
+    </message>
+    <message>
+        <source>desativado</source>
+        <translation>تاقاق</translation>
+    </message>
+    <message>
+        <source>Desativar</source>
+        <translation>ئۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Volta ao diálogo que os aplicativos usavam antes</source>
+        <translation>ئەپلەر ئىلگىرى ئىشلىتىپ كەلگەن سۆزلەشكۈگە قايتىدۇ</translation>
+    </message>
+    <message>
+        <source>Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos</source>
+        <translation>ھۆججەت پورتالىنى ئىشلىتىدىغان ئەپلەردە ExplorerQt سۆزلەشكۈسىنى ئىشلىتىدۇ</translation>
+    </message>
+    <message>
+        <source>Indisponível: faltam arquivos do sistema, veja abaixo</source>
+        <translation>ئىشلەتكىلى بولمايدۇ: سېستېما ھۆججەتلىرى كەم، تۆۋەنگە قاراڭ</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
+        <translation>پورتالنى ExplorerQt بىلەن ئۇلايدىغان سېستېما ھۆججەتلىرى كەم. ئۇلار /usr/share ئىچىدە بولۇپ، پەقەت باشقۇرغۇچىلا ئۇ يەرگە يازالايدۇ، شۇڭا ExplorerQt ئۇلارنى قاچىلىمايدۇ: ئۇ ھەرگىز sudo ئىشلەتمەيدۇ ۋە /usr غا يازمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
+        <translation>سېستېما ھۆججەتلىرى بار، لېكىن ئۇلار كۆرسىتىدىغان پورتال پروگراممىسى تېپىلمىدى. تۆۋەندىكى بۇيرۇقنى قايتا ئىجرا قىلسىڭىز، ھۆججەت توغرا ئورۇن بىلەن قايتا قۇرۇلىدۇ. ExplorerQt ھەرگىز sudo ئىشلەتمەيدۇ ۋە /usr غا يازمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>تېرمىنال ئېچىپ تۆۋەندىكى بۇيرۇقنى ئىجرا قىلىڭ: ئۇ نېمە قىلىدىغانلىقىنى كۆرسىتىدۇ، جەزملەشنى سورايدۇ، ئاندىن sudo دىن پارولىڭىزنى سورايدۇ. ئاندىن بۇ يەرگە قايتىپ كېلىڭ؛ مايىللىقنى قايتا ئاچقاندا ھالەت يېڭىلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt قاچىلانغان يولدا ئارخىپ (script) قوبۇل قىلمايدىغان ھەرپ-بەلگىلەر بار (بوشلۇق، تىرناق ياكى ..). قاچىلاشنى ئاددىي يولغا يۆتكەپ، مايىللىقنى قايتا ئېچىڭ.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>بۇ پروگراممىنىڭ يېنىدا portal-system-files.sh ئارخىپى تېپىلمىدى. .deb بوغچىسى بۇ ھۆججەتلەرنى ئاللىبۇرۇن قاچىلايدۇ؛ ئارخىپسىز نۇسخىدا، مەنبە كودىدىكى scripts/portal-system-files.sh نى ئىشلىتىڭ (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
+        <translation>ExplorerQt نىڭ بارلىق سېستېما ھۆججەتلىرى قاچىلانمىغان. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.</source>
+        <translation>پورتال سەپلىمە ھۆججىتىنى ExplorerQt يازغاندىن كېيىن باشقا پروگرامما ئۆزگەرتىۋەتكەن. ئۆزگەرتىشلىرىڭىزنى يوقىتىپ قويماسلىق ئۈچۈن، ExplorerQt ھەممىنى ئۇنىڭ ھالىچە قالدۇردى.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1</source>
+        <translation>ھۆججەتنى تەكشۈرۈڭ. ExplorerQt خاتىرىلىگەنلىرىنى، ھۆججەتكە تېگىشمەي ئۇنتۇشىنى خالىسىڭىز، تېرمىنالدا بۇنى ئىجرا قىلىڭ: %1</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é um link simbólico (talvez gerenciado por outra ferramenta). O ExplorerQt não o substitui. Nada foi alterado.</source>
+        <translation>پورتال سەپلىمە ھۆججىتى سىمۋوللۇق ئۇلىنىش (ئېھتىمال باشقا قورال باشقۇرىدۇ). ExplorerQt ئۇنى ئالماشتۇرمايدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo de configuração do portal (talvez sem permissão). Nada foi alterado.</source>
+        <translation>پورتال سەپلىمە ھۆججىتىنى ئوقۇغىلى بولمىدى (ئېھتىمال ئىجازەت يوق). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal é grande demais para ser editado com segurança. Nada foi alterado.</source>
+        <translation>پورتال سەپلىمە ھۆججىتى بىخەتەر تەھرىرلەشكە بەك چوڭ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Existe um arquivo no lugar da pasta de configuração do portal. Nada foi alterado.</source>
+        <translation>پورتال سەپلىمە قىسقۇچى بولۇشى كېرەك يەردە بىر ھۆججەت بار. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>A configuração do portal tem o seletor de arquivos desligado de propósito. O ExplorerQt não muda isso. Nada foi alterado.</source>
+        <translation>پورتال سەپلىمىسىدە ھۆججەت تاللىغۇچ ئاڭلىق ھالدا تاقالغان. ExplorerQt ئۇنى ئۆزگەرتمەيدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando ou desativando isto agora. Tente de novo em instantes.</source>
+        <translation>باشقا بىر جەريان ھازىر بۇنى ئېچىۋاتىدۇ ياكى تاقاۋاتىدۇ. ئازدىن كېيىن قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia de segurança do arquivo de configuração do portal (talvez sem permissão). Por isso nada foi alterado.</source>
+        <translation>پورتال سەپلىمە ھۆججىتىنىڭ زاپاس نۇسخىسىنى ساقلىغىلى بولمىدى (ئېھتىمال ئىجازەت يوق). شۇڭا ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o arquivo (talvez sem permissão). O arquivo original não foi perdido.</source>
+        <translation>ھۆججەتنى يازغىلى بولمىدى (ئېھتىمال ئىجازەت يوق). ئەسلى ھۆججەت يوقالمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt (talvez sem permissão). Nada foi alterado.</source>
+        <translation>ExplorerQt نىڭ خاتىرىسىنى يازغىلى بولمىدى (ئېھتىمال ئىجازەت يوق). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O registro que o ExplorerQt mantém desta opção está ilegível. Nada foi alterado.</source>
+        <translation>ExplorerQt بۇ تاللانما ئۈچۈن ساقلىغان خاتىرىنى ئوقۇغىلى بولمايدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Confira o arquivo de configuração do portal e, depois, rode no terminal: %1</source>
+        <translation>پورتال سەپلىمە ھۆججىتىنى تەكشۈرۈڭ، ئاندىن تېرمىنالدا بۇنى ئىجرا قىلىڭ: %1</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.</source>
+        <translation>زاپاس نۇسخا خاتىرىگە ماس كەلمەيدۇ؛ بىخەتەرلىك ئۈچۈن پورتال سەپلىمە ھۆججىتىگە تېگىشىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.</source>
+        <translation>پورتال سەپلىمە ھۆججىتى قولدا قىلىنغان تەھرىر ئارقىلىق ئاللىبۇرۇن ExplorerQt نى ئىشلىتىۋاتىدۇ. ھېچنېمە يېزىلمىدى، ExplorerQt بۇ تەھرىرنى بىكار قىلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.</source>
+        <translation>ھۆججەت ئاللىبۇرۇن ئەسلىدىكى ھالىتىگە قايتقان ئىدى. ExplorerQt نىڭ كونا خاتىرىسى تازىلاندى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ativar (código: %1). Nada foi alterado.</source>
+        <translation>ئاچقىلى بولمىدى (كود: %1). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível desativar (código: %1). Nada foi alterado.</source>
+        <translation>تاقىغىلى بولمىدى (كود: %1). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Arquivos que faltam:</source>
+        <translation>كەم ھۆججەتلەر:</translation>
+    </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>ھۆججەت:</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPortalOptIn</name>
+    <message>
+        <source>Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.</source>
+        <translation>قوزغىتىلدى: پورتال قايتا قوزغىتىلغاندىن كېيىن، پورتالنى ئىشلىتىدىغان ئەپلەر ExplorerQt سۆزلەشكۈسىنى ئىشلىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Desativado: o arquivo de configuração voltou ao que era.</source>
+        <translation>چەكلەندى: سەپلىمە ھۆججىتى ئەسلىدىكى ھالىتىگە قايتتى.</translation>
+    </message>
+    <message>
+        <source>Já estava ativado.</source>
+        <translation>ئاللىبۇرۇن قوزغىتىلغان ئىدى.</translation>
+    </message>
+    <message>
+        <source>O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.</source>
+        <translation>portals.conf نىڭ FileChooser قۇرى ئاللىبۇرۇن explorerqt بىلەن باشلىنىدۇ (قولدا قىلىنغان)؛ ھېچنېمە يېزىلمىدى، بىز ھېچنېمىنى بىكار قىلمايمىز.</translation>
+    </message>
+    <message>
+        <source>Não estava ativado; nada a desfazer.</source>
+        <translation>قوزغىتىلمىغان ئىدى؛ بىكار قىلىدىغان ھېچنېمە يوق.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.</source>
+        <translation>ExplorerQt خاتىرىسى ئۆچۈرۈلدى؛ portals.conf غا تېگىشىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.</source>
+        <translation>بارلىق سېستېما ھۆججەتلىرى (.portal، .service ۋە ئارقا سەھنە ئىجرا ھۆججىتى) قاچىلانمىغان: .deb بوغچىسىنى قاچىلاڭ ياكى scripts/portal-system-files.sh install نى ئىجرا قىلىڭ.</translation>
+    </message>
+    <message>
+        <source>O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.</source>
+        <translation>portals.conf بىز يازغاندىن كېيىن ئۆزگەرتىلگەن؛ بىز ئۇنىڭغا تېگىشنى رەت قىلىمىز. ئۇنى قولدا تەكشۈرۈپ، ئاندىن --forget نى ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.</source>
+        <translation>portals.conf سىمۋوللۇق ئۇلىنىش (باشقا قورال باشقۇرىدۇ)؛ بىز ئۇنى ئالماشتۇرۇشنى رەت قىلىمىز.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o portals.conf.</source>
+        <translation>portals.conf نى ئوقۇغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>O portals.conf tem mais de 64 KiB; recusamos editá-lo.</source>
+        <translation>portals.conf 64 KiB دىن چوڭ؛ بىز ئۇنى تەھرىرلەشنى رەت قىلىمىز.</translation>
+    </message>
+    <message>
+        <source>~/.config/xdg-desktop-portal existe mas não é uma pasta.</source>
+        <translation>~/.config/xdg-desktop-portal بار، لېكىن قىسقۇچ ئەمەس.</translation>
+    </message>
+    <message>
+        <source>A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.</source>
+        <translation>سەپلىمىدە FileChooser=none بار (ئىشلەتكۈچى ھۆججەت تاللىغۇچنى تاقىغان)؛ بىز ئۇنى ئۆزگەرتىشنى رەت قىلىمىز.</translation>
+    </message>
+    <message>
+        <source>Não há registro do ExplorerQt para esquecer.</source>
+        <translation>ئۇنتۇلىدىغان ExplorerQt خاتىرىسى يوق.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.</source>
+        <translation>ExplorerQt خاتىرىسى كونىراپ كەتكەن ئىدى (ھۆججەت ئاللىبۇرۇن ئەسلىدىكى ھالىتىگە قايتقان) ھەمدە ئۆچۈرۈلدى.</translation>
+    </message>
+    <message>
+        <source>Outro processo está ativando/desativando o portal agora; tente de novo.</source>
+        <translation>باشقا بىر جەريان ھازىر پورتالنى قوزغىتىۋاتىدۇ/چەكلەۋاتىدۇ؛ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.</source>
+        <translation>portals.conf نىڭ زاپاس نۇسخىسىنى يازغىلى بولمىدى؛ ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o portals.conf; nada foi alterado.</source>
+        <translation>portals.conf نى يازغىلى بولمىدى؛ ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar o registro do ExplorerQt; nada foi alterado.</source>
+        <translation>ExplorerQt خاتىرىسىنى يازغىلى بولمىدى؛ ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.</source>
+        <translation>ExplorerQt خاتىرىسىنى ئوقۇغىلى بولمايدۇ؛ portals.conf نى تەكشۈرگەندىن كېيىن ئۇنى --forget بىلەن ئۆچۈرۈڭ.</translation>
+    </message>
+    <message>
+        <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
+        <translation>زاپاس نۇسخا خاتىرىگە ماس كەلمەيدۇ؛ portals.conf غا تېگىشىلمىدى.</translation>
     </message>
 </context>
 </TS>
