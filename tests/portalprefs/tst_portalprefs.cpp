@@ -24,6 +24,7 @@
 #include <QListWidget>
 #include <QPointer>
 #include <QPushButton>
+#include <QScrollArea>
 #include <QStackedWidget>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -645,6 +646,15 @@ private Q_SLOTS:
                 const auto limited = TextFit::screenLimitProblems(a.limited(), {}, 0);
                 problems += limited;
                 problems += legibility(d, tag);
+                // the area never scrolls sideways (its bar is off): a text wider than the window would be hidden, and the audit trusts a scroll area's content
+                if(auto* page = find<QScrollArea>(u"portalPage"_s)) {
+                    if(page->widget()->width() > page->viewport()->width()) problems << tag + QStringLiteral(": a página é mais larga (%1) que a área visível (%2): texto fora da janela").arg(page->widget()->width()).arg(page->viewport()->width());
+                    for(QLabel* l : page->widget()->findChildren<QLabel*>()) {
+                        if(!l->isVisibleTo(page->widget()) || l->text().isEmpty()) continue;
+                        const QRect r(l->mapTo(page->widget(), QPoint(0, 0)), l->size());
+                        if(r.right() >= page->viewport()->width() || r.left() < 0) problems << tag + QStringLiteral(": %1 sai da área visível").arg(l->objectName());
+                    }
+                }
                 shot(QStringLiteral("state%1").arg(int(s)), dark);
                 closeDialog();
             }
