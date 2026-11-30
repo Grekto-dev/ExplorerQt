@@ -150,7 +150,10 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
 
     dev_ld = ':'.join(str(p) for p in (overlay / 'lib', sdk / 'lib/x86_64-linux-gnu', sdk / 'lib',
                                         sysroot / 'usr/lib/x86_64-linux-gnu', qt_root / 'lib'))
-    roots = [binary] + [p for p in fm_libs if p.is_file()]
+    portal_binary = install / 'libexec/explorerqt-portal'
+    if not portal_binary.is_file():
+        die(f'missing {portal_binary}: the portal backend (explorerqt-portal) was not built/installed; run scripts/build.sh without --targets')
+    roots = [binary, portal_binary] + [p for p in fm_libs if p.is_file()]
     plugins, skipped = collect_plugins(qt_root, dev_ld)
     require_platform_plugins(plugins)
     syslibs = system_sonames()
@@ -195,6 +198,7 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
     if fm_data.is_dir():
         shutil.copytree(fm_data, stage / 'share/libfm-qt6', dirs_exist_ok=True)
     shutil.copy2(binary, stage / 'libexec/explorerqt')
+    shutil.copy2(portal_binary, stage / 'libexec/explorerqt-portal')   # xdg-desktop-portal FileChooser backend + its opt-in command line
     for sub, p in plugins:
         (stage / 'plugins' / sub).mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, stage / 'plugins' / sub / p.name)
@@ -207,6 +211,12 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
     shutil.copy2(repo / 'packaging/explorerqt.sh', stage / 'bin/explorerqt')
     os.chmod(stage / 'bin/explorerqt', 0o755)
     shutil.copy2(repo / 'packaging/explorerqt.desktop.in', stage / 'share/explorerqt/explorerqt.desktop.in')
+    # the two inert system files of the portal backend (the .deb installs them under /usr/share; a rootless copy uses the script)
+    (stage / 'share/explorerqt/portal').mkdir()
+    for name in ('explorerqt.portal', 'org.freedesktop.impl.portal.desktop.explorerqt.service.in'):
+        shutil.copy2(repo / 'packaging/portal' / name, stage / 'share/explorerqt/portal' / name)
+    shutil.copy2(repo / 'scripts/portal-system-files.sh', stage / 'share/explorerqt/portal/portal-system-files.sh')
+    os.chmod(stage / 'share/explorerqt/portal/portal-system-files.sh', 0o755)
     shutil.copy2(repo / 'packaging/icons/explorerqt.svg', stage / 'share/icons/hicolor/scalable/apps/explorerqt.svg')
     pkg_licenses.install_license_docs(stage / 'share/doc/explorerqt', repo, qt_root,
                                       menu_cache_copyright=sysroot / 'usr/share/doc/libmenu-cache3/copyright')
@@ -216,7 +226,7 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
 
     # Debug info (RelWithDebInfo): keep it in separate files, ship stripped ELFs.
     (stage / 'lib/debug').mkdir()
-    for target in [stage / 'libexec/explorerqt'] + [p for p in lib.glob('libfm-qt6.so.*') if is_elf(p)]:
+    for target in [stage / 'libexec/explorerqt', stage / 'libexec/explorerqt-portal'] + [p for p in lib.glob('libfm-qt6.so.*') if is_elf(p)]:
         dbg = stage / 'lib/debug' / (target.name + '.debug')
         for cmd in (['objcopy', '--only-keep-debug', str(target), str(dbg)],
                     ['strip', '--strip-unneeded', str(target)],
@@ -232,6 +242,7 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
         if r.returncode:
             die(f'patchelf failed on {path}: {r.stderr}')
     setrpath(stage / 'libexec/explorerqt', '$ORIGIN/../lib')
+    setrpath(stage / 'libexec/explorerqt-portal', '$ORIGIN/../lib')
     for p in sorted(lib.iterdir()):
         if is_elf(p):
             setrpath(p, '$ORIGIN')
@@ -253,7 +264,7 @@ def assemble(a, repo, deps, qt_root, sdk, sysroot, overlay, install, binary, fm_
     errors = []
     if not (stage / 'plugins/platforms/libqxcb.so').is_file():
         errors.append('plugins/platforms/libqxcb.so is missing')
-    for p in [stage / 'libexec/explorerqt'] + sorted(stage.rglob('*.so*')):
+    for p in [stage / 'libexec/explorerqt', stage / 'libexec/explorerqt-portal'] + sorted(stage.rglob('*.so*')):
         if not is_elf(p):
             continue
         dyn = run(['readelf', '-d', str(p)]).stdout

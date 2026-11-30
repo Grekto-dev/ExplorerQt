@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 # uso: shot-during.sh PNG SEGS -- cmd... : roda cmd em background e tira screenshot do Xephyr privado após 3 s
 T=/home/pedro/win11-explorer-qt/.state/worktrees/p8-w31-fd/tools/portal-spike
 . $T/session.sh env "$S"

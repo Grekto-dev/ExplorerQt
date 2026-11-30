@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Cliente de teste do FileChooser do portal (frontend org.freedesktop.portal.FileChooser).
 Uso: portal_client.py [--method OpenFile|SaveFile|SaveFiles] [--parent ""] [--title T]
                       [--options 'GVARIANT-TEXT a{sv}'] [--timeout S]

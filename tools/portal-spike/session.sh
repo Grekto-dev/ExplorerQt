@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 # Sessão PRIVADA para o spike do portal. Nada toca ~/.config, ~/.local, nem o barramento real.
 #   session.sh start [SCRATCH]   cria scratch, Xephyr privado, dbus-daemon privado (arquivos .pid em $S/log)
 #   session.sh stop  [SCRATCH]   mata SÓ os PIDs gravados em $S/log/*.pid (por PID, nunca pkill)

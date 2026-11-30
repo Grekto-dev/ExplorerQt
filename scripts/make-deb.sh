@@ -28,6 +28,12 @@ done
 [[ -x "$prefix/bin/explorerqt" && -f "$prefix/share/explorerqt/explorerqt.desktop.in" ]] || {
     printf 'Not a prefix from make-portable-prefix.sh: %s\n' "$prefix" >&2; exit 1; }
 docs="$prefix/share/doc/explorerqt"
+# the FileChooser portal backend (opt-in by the user; the package only carries it and two inert data files)
+[[ -x "$prefix/libexec/explorerqt-portal" ]] || { printf 'The prefix lacks libexec/explorerqt-portal (the portal backend): rebuild the prefix with make-portable-prefix.sh\n' >&2; exit 1; }
+portal_src="$prefix/share/explorerqt/portal"
+for f in explorerqt.portal org.freedesktop.impl.portal.desktop.explorerqt.service.in; do
+    [[ -s "$portal_src/$f" ]] || { printf 'The prefix lacks share/explorerqt/portal/%s: rebuild the prefix with make-portable-prefix.sh\n' "$f" >&2; exit 1; }
+done
 for d in LICENSE LICENSE.libfm-qt.LGPL-2.1 LICENSE.Qt-LGPL-3.0 LICENSE.Qt-GPL-3.0 LICENSE.ICU LICENSE.Fluent-MIT LICENSE.Selawik-OFL LICENSE.Qt-translations-BSD-3-Clause THIRD_PARTY_NOTICES.md; do
     [[ -s "$docs/$d" ]] || { printf 'The prefix lacks the license document %s (redistributing Qt/ICU without it is not allowed); rebuild the prefix\n' "$d" >&2; exit 1; }
 done
@@ -54,7 +60,8 @@ stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 dest=/opt/explorerqt
 mkdir -p "$stage/DEBIAN" "$stage/opt" "$stage/usr/bin" "$stage/usr/share/applications" \
-    "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/man/man1" "$out"
+    "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/man/man1" \
+    "$stage/usr/share/xdg-desktop-portal/portals" "$stage/usr/share/dbus-1/services" "$out"
 cp -a -- "$prefix" "$stage/opt/explorerqt"
 rm -f -- "$stage/opt/explorerqt/.explorerqt-prefix"
 ((strip_debug)) && rm -rf -- "$stage/opt/explorerqt/lib/debug"
@@ -67,6 +74,13 @@ mkdir -p "$stage/usr/share/doc/explorerqt"
 cp -- "$docs"/* "$stage/usr/share/doc/explorerqt/"
 rm -f -- "$stage/usr/share/doc/explorerqt/copyright.libmenu-cache3"  # that library is not shipped in the .deb
 rm -rf -- "$stage/opt/explorerqt/share/doc"
+# Portal backend data: INERT. xdg-desktop-portal only picks a backend named in a portals.conf, and no portals.conf is shipped: the user's
+# opt-in (`explorerqt-portal --enable`) writes ~/.config/xdg-desktop-portal/portals.conf. No maintainer script, nothing in /etc.
+cp -- "$portal_src/explorerqt.portal" "$stage/usr/share/xdg-desktop-portal/portals/explorerqt.portal"
+sed "s#@PREFIX@#$dest#g" "$portal_src/org.freedesktop.impl.portal.desktop.explorerqt.service.in" \
+    > "$stage/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"
+! grep -q '@[A-Z_]*@' "$stage/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service" || { echo "unexpanded @VARIABLE@ in the portal .service" >&2; exit 1; }
+rm -rf -- "$stage/opt/explorerqt/share/explorerqt/portal"   # the data lives under /usr/share in the package; the rootless script is not needed
 ln -s /usr/share/doc/explorerqt "$stage/opt/explorerqt/share/doc"
 cp -- "$repo/packaging/debian-copyright" "$stage/usr/share/doc/explorerqt/copyright"
 cp -- "$prefix/share/icons/hicolor/scalable/apps/explorerqt.svg" "$stage/usr/share/icons/hicolor/scalable/apps/"
@@ -96,6 +110,7 @@ Description: Native file manager with the Windows 11 Explorer interface (derived
  ExplorerQt is an independent project, not affiliated with Microsoft.
  Bundles Qt 6.8 and a patched libfm-qt under /opt/explorerqt.
  Does not register itself as default file manager, MIME handler or autostart.
+ Ships an optional, inactive backend for the desktop file-chooser portal; it is used only after the user turns it on.
 CONTROL
 (cd "$stage" && find opt usr -type f -print0 | sort -z | xargs -0 md5sum > DEBIAN/md5sums)
 chmod -R u+rwX,go+rX,go-w,a-s,-t "$stage"

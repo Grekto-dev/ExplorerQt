@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
 // Cliente Qt de teste: QFileDialog estático. Uso: qt_open_test [open|openmulti|save|dir]
 // Imprime o que o QFileDialog devolveu e se o diálogo "nativo" (portal) foi usado.
 #include <QApplication>

@@ -1,0 +1,9 @@
+# Installed by ExplorerQt (package explorerqt, or scripts/portal-system-files.sh). Inert on its own: xdg-desktop-portal picks a backend for
+# an interface only from portals.conf; this file just says what the backend CAN do. It is used only after the user turns the option on
+# (explorerqt-portal --enable writes ~/.config/xdg-desktop-portal/portals.conf) and the portal is restarted.
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.explorerqt
+Interfaces=org.freedesktop.impl.portal.FileChooser;
+# UseIn is the old way of choosing a backend by desktop name (used only when no portals.conf exists at all). A name no desktop uses keeps
+# this backend from ever being chosen that way: the opt-in is the portals.conf line, nothing else.
+UseIn=x-explorerqt-optin
