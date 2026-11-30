@@ -826,9 +826,13 @@ public:
         if(folder()) return QCoreApplication::translate("ExplorerFileDialog", "Selecionar pasta");
         return save() ? QCoreApplication::translate("ExplorerFileDialog", "Salvar como") : QCoreApplication::translate("ExplorerFileDialog", "Abrir");
     }
+    void backToField() {
+        if(QWidget* w = q->window()) w->activateWindow();   // the box closed: the dialog takes the activation back (some window managers do not)
+        edit()->setFocus(Qt::OtherFocusReason);              // the text stays; the focus returns to the field
+    }
     void say(const QString& first, const QString& message) {
         runBox(q->window(), boxTitle(), showable(first) + QLatin1Char('\n') + message, false);
-        edit()->setFocus(Qt::OtherFocusReason);   // the text stays; the focus returns to the field
+        backToField();
     }
     void sayNotFound(const QString& typed) {
         const QString shown = typed.contains(QLatin1Char('/')) ? baseName(typed) : typed;   // measured: only the last component
@@ -851,17 +855,29 @@ public:
     bool askOverwrite(const QString& path) {
         const QString text = QCoreApplication::translate("ExplorerFileDialog", "%1 já existe.\nDeseja substituí-lo?").arg(showable(baseName(path)));
         const int id = runBox(q->window(), QCoreApplication::translate("ExplorerFileDialog", "Confirmar Salvar como"), text, true);
-        edit()->setFocus(Qt::OtherFocusReason);
+        backToField();
         return id == QMessageBox::Yes;
     }
 
     QStringList typedItems(const QString& text) const {
         if(hasOverride && text == overrideText) return overrideItems;
-        bool ok = false;
-        const QStringList names = ExplorerFd::splitTypedNames(text, &ok);
-        if(ok && !names.isEmpty() && (fileMode == FileMode::ExistingFiles || names.size() == 1)) return names;
-        return QStringList{text};   // several quoted names where only one is allowed (and unbalanced quotes): ONE name, as Windows does
+        return ExplorerFd::typedNamesForMode(text, fileMode);   // measured: without multi-selection `"a" "b"` is ONE name
     }
+
+    // An item that came from the view's selection is a REAL path of an entry that was listed: it does not go through the typed-text rules (a
+    // name with a bidi character or a newline is a perfectly good file name there), only through what the file system says now.
+    ExplorerFd::Resolved resolveChosen(const QString& path) const {
+        ExplorerFd::Resolved r;
+        r.path = QDir::cleanPath(path);
+        const ExplorerFd::FileFacts f = theFs().lstat(r.path);
+        if(f.inconclusive) { r.kind = Typed::Remote; return r; }
+        const ExplorerFd::FileFacts st = theFs().stat(r.path);
+        if(!f.exists) r.kind = Typed::MissingFile;
+        else if(st.exists && st.type == ExplorerFd::FileType::Directory) r.kind = Typed::ExistingFolder;
+        else r.kind = Typed::File;
+        return r;
+    }
+    bool itemsAreChosen(const QString& text) const { return hasOverride && text == overrideText && !overrideItems.isEmpty() && overrideItems.first().startsWith(QLatin1Char('/')); }
 
     void submit() {
         if(submitting) return;
@@ -877,10 +893,11 @@ public:
         const QStringList items = typedItems(text);
         QStringList finalPaths;
         for(const QString& item : items) {
-            ExplorerFd::Resolved r = ExplorerFd::resolveTyped(item, directory, fileMode, acceptMode, fsys, policy);
+            const bool chosen = itemsAreChosen(text);
+            ExplorerFd::Resolved r = chosen ? resolveChosen(item) : ExplorerFd::resolveTyped(item, directory, fileMode, acceptMode, fsys, policy);
             if(r.kind == Typed::Empty) { if(items.size() == 1) return; continue; }
             // Save: the default suffix goes on the name BEFORE the existence check (a folder name must still navigate, hence resolve first)
-            if(save() && !folder() && !defaultSuffix.isEmpty() && (r.kind == Typed::File || r.kind == Typed::MissingFile)) {
+            if(!chosen && save() && !folder() && !defaultSuffix.isEmpty() && (r.kind == Typed::File || r.kind == Typed::MissingFile)) {
                 const QString withSuffix = ExplorerFd::withDefaultSuffix(item, defaultSuffix, currentFilter());
                 if(withSuffix != item) r = ExplorerFd::resolveTyped(withSuffix, directory, fileMode, acceptMode, fsys, policy);
             }
@@ -1058,9 +1075,7 @@ void ExplorerFdFooter::setSelectionFromView(const QStringList& absolutePaths) {
     if(shown.size() == 1) {
         text = shown.first();
     } else {
-        QStringList quoted;
-        for(const QString& s : shown) quoted << QLatin1Char('"') + s + QLatin1Char('"');
-        text = quoted.join(QLatin1Char(' '));   // measured: every name between quotes, separated by a space
+        text = ExplorerFd::joinTypedNames(shown);   // measured: every name between quotes, separated by a space (a quote inside a name is doubled)
     }
     d->hasOverride = true;
     d->overrideText = text;
@@ -1105,10 +1120,6 @@ void ExplorerFdFooter::resizeEvent(QResizeEvent* e) {
 void ExplorerFdFooter::changeEvent(QEvent* e) {
     QWidget::changeEvent(e);
     switch(e->type()) {
-    case QEvent::ApplicationPaletteChange:
-        // a palette change makes Qt resolve every widget's palette AFTER this event: one turn later (sheet first, then what depends on it)
-        QTimer::singleShot(0, this, [this] { d->applyTheme(); });
-        break;
     case QEvent::LanguageChange:
         d->applyTexts();
         d->relayout();
@@ -1118,6 +1129,14 @@ void ExplorerFdFooter::changeEvent(QEvent* e) {
         break;
     default: break;
     }
+}
+
+bool ExplorerFdFooter::event(QEvent* e) {
+    if(e->type() == QEvent::ApplicationPaletteChange || e->type() == QEvent::PaletteChange) {
+        // Qt resolves every widget's palette AFTER this event: one turn later (the sheet first, then what depends on it); only when the scheme changed
+        QTimer::singleShot(0, this, [this] { if(ExplorerDialogTheme::paletteIsDark() != d->pal.dark) d->applyTheme(); });
+    }
+    return QWidget::event(e);
 }
 
 void ExplorerFdFooter::hideEvent(QHideEvent* e) {

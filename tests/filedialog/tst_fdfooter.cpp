@@ -102,8 +102,8 @@ public:
 private:
     void poll() {
         auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
-        if(!box || box == last_) return;
-        last_ = box;
+        if(!box || box->property("fdDriven").toBool()) return;   // a box is marked, not remembered by address: the next one may reuse it (a stack object)
+        box->setProperty("fdDriven", true);
         box->ensureBuilt();
         BoxRecord r;
         const auto& spec = box->spec();
@@ -128,8 +128,13 @@ private:
     std::function<void(ExplorerMessageBox*, int)> act_;
     QTimer timer_;
     QElapsedTimer clock_;
-    QObject* last_ = nullptr;
 };
+
+// Enter goes to the widget that has the focus in the box (the default button), like a user's key
+void enterOn(ExplorerMessageBox* box) {
+    QWidget* target = box->focusWidget() ? box->focusWidget() : box;
+    QTest::keyClick(target, Qt::Key_Return);
+}
 
 void clickBoxButton(ExplorerMessageBox* box, const QString& plainText) {
     for(const auto& b : box->spec().orderedButtons()) {
@@ -145,6 +150,8 @@ void clickBoxButton(ExplorerMessageBox* box, const QString& plainText) {
 class TstFdFooter : public QObject {
     Q_OBJECT
     QTemporaryDir dir_;
+    QTimer* watchdog_ = nullptr;
+    bool stuck_ = false;
     QString p(const QString& name) const { return dir_.filePath(name); }
     void touchFile(const QString& name, const QByteArray& content = "x") {
         QFile f(p(name));
@@ -188,9 +195,22 @@ private Q_SLOTS:
         for(const char* n : {"a.txt", "b.log", "leia-me.txt", "lista.txt", "dados.csv", "relatorio.txt"}) touchFile(QString::fromLatin1(n));
     }
     void init() {
+        // a box that no driver answers would hang the CTest: close it after 6 s and fail the slot
+        watchdog_ = new QTimer(this);
+        watchdog_->setInterval(6000);
+        connect(watchdog_, &QTimer::timeout, this, [this] {
+            if(auto* w = QApplication::activeModalWidget()) { stuck_ = true; w->close(); }
+        });
+        watchdog_->start();
+        stuck_ = false;
         ExplorerFdFooter::setBoxShieldMsForTesting(0);
         qunsetenv("EXPLORER_TRANSFER_THEME");
         QApplication::setPalette(makePalette(false));
+    }
+    void cleanup() {
+        delete watchdog_;
+        watchdog_ = nullptr;
+        QVERIFY2(!stuck_, "a modal box nobody answered had to be closed by the watchdog");
     }
 
     // ---- geometry (measured; logical px, so it holds at DPR 1 / 1.5 / 2 and at any font) -------------------------------------------
@@ -214,7 +234,7 @@ private Q_SLOTS:
         QVERIFY(nome->isVisible());
         QCOMPARE(nome->textFormat(), Qt::PlainText);
         QVERIFY(nome->geometry().right() < f->nameCombo()->x());
-        QCOMPARE(nome->geometry().y(), 13);
+        QVERIFY(std::abs(nome->geometry().center().y() - rel(*f, f->nameCombo()).center().y()) <= 1);   // measured: centred on the field
         QVERIFY(nome->geometry().x() >= 100);   // measured x = 130 (36 px wide)
     }
     void typeComboFollowsTheRightEdgeWhenTheDialogGrows() {
@@ -277,7 +297,7 @@ private Q_SLOTS:
         QCOMPARE(hex(px(5, 5)), u"#F0F0F0"_s);                       // strip
         QCOMPARE(hex(px(f->width() - 3, f->height() - 3)), u"#F0F0F0"_s);
         const QRect ok = rel(*f, f->acceptButton());
-        QCOMPARE(hex(px(ok.x() + 40, ok.y() + 8)), u"#FDFDFD"_s);   // body of the button (the 86 x 24 inside the 88 x 26 slot)
+        QCOMPARE(hex(px(ok.x() + 10, ok.y() + 8)), u"#FDFDFD"_s);   // body of the button (the 86 x 24 inside the 88 x 26 slot)
         QCOMPARE(hex(px(ok.x() + 1, ok.y() + 1 + 12)).size(), 7);
         if(dpr == 1.0) {
             QCOMPARE(hex(px(ok.x(), ok.y() + 12)), u"#F0F0F0"_s);       // the 1 px of the slot around the visible button
@@ -287,7 +307,7 @@ private Q_SLOTS:
             const QRect cancel = rel(*f, f->cancelButton());
             QCOMPARE(hex(px(cancel.x() + 1, cancel.y() + 12)), u"#D0D0D0"_s);
             QCOMPARE(hex(px(cancel.x() + 40, cancel.y() + 24)), u"#BABABA"_s);
-            QCOMPARE(hex(px(cancel.x() + 40, cancel.y() + 8)), u"#FDFDFD"_s);
+            QCOMPARE(hex(px(cancel.x() + 10, cancel.y() + 8)), u"#FDFDFD"_s);
             const QRect type = rel(*f, f->typeCombo());
             QCOMPARE(hex(px(type.x(), type.y() + 10)), u"#D2D2D2"_s);
             QCOMPARE(hex(px(type.x() + 60, type.bottom())), u"#BCBCBC"_s);
@@ -319,7 +339,7 @@ private Q_SLOTS:
         auto px = [&](double x, double y) { return QColor(img.pixel(int((x + 0.5) * dpr), int((y + 0.5) * dpr))); };
         QCOMPARE(hex(px(5, 5)), u"#383838"_s);
         const QRect ok = rel(*f, f->acceptButton());
-        QCOMPARE(hex(px(ok.x() + 40, ok.y() + 8)), u"#333333"_s);
+        QCOMPARE(hex(px(ok.x() + 10, ok.y() + 8)), u"#333333"_s);
         if(dpr == 1.0) {
             QCOMPARE(hex(px(ok.x() + 1, ok.y() + 12)), u"#FFFFFF"_s);    // default button: white border in dark
             const QRect type = rel(*f, f->typeCombo());
@@ -373,7 +393,7 @@ private Q_SLOTS:
         QTest::keyClick(f.get(), Qt::Key_T, Qt::AltModifier);
         QCOMPARE(f->focusWidget(), static_cast<QWidget*>(f->typeCombo()));   // measured: Alt+T works in Open (the combo has no visible label)
         QTest::keyClick(f.get(), Qt::Key_N, Qt::AltModifier);
-        QCOMPARE(f->focusWidget(), static_cast<QWidget*>(f->nameCombo()->lineEdit()));
+        QVERIFY(f->nameCombo()->lineEdit()->hasFocus());
         QString accept = f->acceptButton()->text();
         QVERIFY(accept.contains(u'&'));   // Alt+A
         QCOMPARE(QKeySequence::mnemonic(accept), QKeySequence(Qt::ALT | Qt::Key_A));
@@ -526,7 +546,8 @@ private Q_SLOTS:
         QVERIFY(!f->suggestionsOpen());
         QVERIFY(le->hasFocus());
         QCOMPARE(accepted.count(), 0);
-        QTest::keyClicks(le, u"i"_s);                // reopen
+        le->clear();
+        QTest::keyClicks(le, u"li"_s);               // reopen (the text after Esc stays as the row left it)
         QTRY_VERIFY(f->suggestionsOpen());
         QTest::keyClick(le, Qt::Key_Tab);            // Tab: the popup closes and the focus moves on to the type combo
         QVERIFY(!f->suggestionsOpen());
@@ -656,7 +677,7 @@ private Q_SLOTS:
     void openAMissingFileShowsTheMeasuredBox() {
         auto f = make(FileMode::ExistingFile, AcceptMode::AcceptOpen);
         QVERIFY(f);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         QSignalSpy accepted(f.get(), &ExplorerFdFooter::acceptRequested);
         f->nameCombo()->lineEdit()->setText(u"naoexiste.txt"_s);
         f->submit();
@@ -669,12 +690,12 @@ private Q_SLOTS:
         QCOMPARE(r.format, Qt::PlainText);
         QCOMPARE(r.profile, ExplorerMessageBoxSpec::Profile::Win32);   // light even in a dark app, like the measured TaskDialog
         QCOMPARE(f->nameCombo()->lineEdit()->text(), u"naoexiste.txt"_s);   // text kept
-        QVERIFY(f->nameCombo()->lineEdit()->hasFocus());                     // the focus returns to the field
+        QTRY_VERIFY(f->nameCombo()->lineEdit()->hasFocus());                // the focus returns to the field
     }
     void openALastComponentOnlyAndAMissingFolderPath() {
         auto f = make(FileMode::ExistingFile, AcceptMode::AcceptOpen);
         QVERIFY(f);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         f->nameCombo()->lineEdit()->setText(u"Documentos/naoexiste.txt"_s);   // folder exists, file does not: last component only
         f->submit();
         f->nameCombo()->lineEdit()->setText(u"naoexiste/sub"_s);              // folder does not exist
@@ -698,7 +719,7 @@ private Q_SLOTS:
     void invalidAndTooLongNamesShowTheMeasuredTexts() {
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         QSignalSpy accepted(f.get(), &ExplorerFdFooter::acceptRequested);
         f->nameCombo()->lineEdit()->setText(u"a/b\\c/../x"_s);
         f->nameCombo()->lineEdit()->setText(u"x/y.txt"_s);   // folder "x" does not exist
@@ -717,7 +738,7 @@ private Q_SLOTS:
     void a255ByteNameIsAcceptedAnd256IsNot() {
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         QSignalSpy accepted(f.get(), &ExplorerFdFooter::acceptRequested);
         f->nameCombo()->lineEdit()->setText(QString(251, u'a') + u".txt"_s);
         f->submit();
@@ -746,7 +767,7 @@ private Q_SLOTS:
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
         f->setDefaultSuffix(u"txt"_s);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         QSignalSpy accepted(f.get(), &ExplorerFdFooter::acceptRequested);
         f->nameCombo()->lineEdit()->setText(u"novo-sem-ext"_s);
         f->submit();
@@ -768,7 +789,7 @@ private Q_SLOTS:
     void overwriteBoxIsTheMeasuredOneAndNoIsTheDefault() {
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });   // Enter = the default button
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });   // Enter = the default button
         QSignalSpy accepted(f.get(), &ExplorerFdFooter::acceptRequested);
         f->nameCombo()->lineEdit()->setText(u"relatorio.txt"_s);
         f->submit();
@@ -781,7 +802,7 @@ private Q_SLOTS:
         QCOMPARE(r.format, Qt::PlainText);
         QCOMPARE(r.profile, ExplorerMessageBoxSpec::Profile::Win32);
         QCOMPARE(accepted.count(), 0);                      // Enter answered "Não": nothing is accepted
-        QVERIFY(f->nameCombo()->lineEdit()->hasFocus());
+        QTRY_VERIFY(f->nameCombo()->lineEdit()->hasFocus());
         QCOMPARE(f->fileName(), u"relatorio.txt"_s);
     }
     void escapeOnTheOverwriteBoxDoesNotConfirm() {
@@ -809,7 +830,7 @@ private Q_SLOTS:
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
         f->setConfirmOverwrite(false);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         QSignalSpy accepted(f.get(), &ExplorerFdFooter::acceptRequested);
         f->nameCombo()->lineEdit()->setText(u"relatorio.txt"_s);
         f->submit();
@@ -846,7 +867,7 @@ private Q_SLOTS:
                 touchFile(u"troca2.txt"_s, "dois, outro arquivo");
                 clickBoxButton(b, u"Sim"_s);
             } else {
-                QTest::keyClick(b, Qt::Key_Return);   // default = Não
+                enterOn(b);   // default = Não
             }
         });
         f->nameCombo()->lineEdit()->setText(u"troca2.txt"_s);
@@ -861,7 +882,7 @@ private Q_SLOTS:
         touchFile(evil);
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
-        BoxDriver driver([](ExplorerMessageBox* b, int) { QTest::keyClick(b, Qt::Key_Return); });
+        BoxDriver driver([](ExplorerMessageBox* b, int) { enterOn(b); });
         f->setSelectionFromView({p(evil)});
         f->submit();
         QCOMPARE(driver.seen.size(), 1);
